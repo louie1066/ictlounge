@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>snake_case and camelCase: two ways to write a name with two words</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two words in one name</text>
+  <rect x="20" y="66" width="600" height="164" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="100" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">snake_case</text>
+  <rect x="150" y="114" width="340" height="68" rx="8" fill="#0b1220"/>
+  <text x="180.9 206.2 231.5 256.8 282.1 307.4 332.6 357.9 383.2 408.5 433.8" y="162" font-size="42" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">$game_title</tspan></text>
+  <rect x="305" y="118" width="30" height="61" rx="6" fill="none" stroke="#86efac" stroke-width="3"/>
+  <text x="320" y="212" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">small letters, _ between the words</text>
+  <rect x="20" y="246" width="600" height="164" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="320" y="280" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">camelCase</text>
+  <rect x="150" y="294" width="340" height="68" rx="8" fill="#0b1220"/>
+  <text x="193.6 218.9 244.1 269.4 294.7 320.0 345.3 370.6 395.9 421.1" y="342" font-size="42" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">$gameTitle</tspan></text>
+  <rect x="318" y="298" width="30" height="61" rx="6" fill="none" stroke="#86efac" stroke-width="3"/>
+  <text x="320" y="392" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">a capital starts each new word</text>
+  <text x="320" y="450" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Pick one style and use it everywhere.</text>
+</svg>

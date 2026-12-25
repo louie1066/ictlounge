@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A program with four lines. Line 10 shows One, line 20 shows Two and line 30 is STOP. Line 40, which would show Three, never runs. The screen shows only One and Two.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">STOP ends the program</text>
+  <rect x="30" y="90" width="290" height="191" rx="8" fill="#0b1220"/>
+  <text x="50" y="136.0" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">10 </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#86efac"> "One"</tspan></text>
+  <text x="50" y="173.7" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">20 </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#86efac"> "Two"</tspan></text>
+  <text x="50" y="211.39999999999998" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">30 </tspan><tspan fill="#f0abfc">STOP</tspan><tspan fill="#f8fafc"></tspan></text>
+  <text x="50" y="249.1" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">40 </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#86efac"> "Three"</tspan></text>
+  <rect x="38" y="222" width="274" height="42" rx="6" fill="#0b1220" opacity="0.6"/>
+  <path d="M400 240H326" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="410" y="232" font-size="23" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Line 40</text>
+  <text x="410" y="262" font-size="23" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">never runs</text>
+  <path d="M175 292V320" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="65" y="330" width="220" height="120" rx="12" fill="#1e293b"/>
+  <rect x="75" y="340" width="200" height="100" rx="4" fill="#ffffff"/>
+  <text x="87" y="380.0" font-size="30" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">One</text>
+  <text x="87" y="422.0" font-size="30" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Two</text>
+  <text x="460" y="382" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The screen shows</text>
+  <text x="460" y="414" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">only One and Two.</text>
+</svg>

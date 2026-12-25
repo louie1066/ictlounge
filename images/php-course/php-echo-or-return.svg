@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>echo shows the answer on the page, and return gives it back to the code</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">echo or return?</text>
+  <rect x="16" y="62" width="296" height="316" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="40" y="82" width="248" height="56" rx="8" fill="#0b1220"/>
+  <text x="73.7 88.8 103.8 118.8 133.9 148.9 164.0 179.1 194.1 209.2 224.2 239.2" y="118.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">echo </tspan><tspan fill="#fcd34d">$p</tspan><tspan fill="#e2e8f0"> / 2;</tspan></text>
+  <text x="164" y="182" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">shows the answer</text>
+  <text x="164" y="212" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">on the page</text>
+  <rect x="74" y="236" width="180" height="84" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M74 256H254" stroke="#475569" stroke-width="2"/>
+  <text x="164" y="302" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">10</text>
+  <text x="164" y="356" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The code gets nothing.</text>
+  <rect x="328" y="62" width="296" height="316" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="352" y="82" width="248" height="56" rx="8" fill="#0b1220"/>
+  <text x="370.6 385.7 400.8 415.8 430.8 445.9 460.9 476.0 491.0 506.1 521.1 536.2 551.2 566.3" y="118.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">return </tspan><tspan fill="#fcd34d">$p</tspan><tspan fill="#e2e8f0"> / 2;</tspan></text>
+  <text x="476" y="182" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">gives the answer</text>
+  <text x="476" y="212" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">back to the code</text>
+  <rect x="406" y="250" width="140" height="70" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="436.0" y="230" width="80" height="38" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="476.0" y="257" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$new</text>
+  <text x="476.0" y="307.0" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">10</text>
+  <text x="476" y="356" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The page shows nothing yet.</text>
+  <text x="320" y="420" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">With return, you can store the answer,</text>
+  <text x="320" y="450" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">show it, or use it in a sum.</text>
+</svg>

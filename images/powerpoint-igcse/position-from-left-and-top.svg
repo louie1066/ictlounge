@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A slide with a bicycle logo near the bottom. One line goes from the left side of the slide to the logo: this is the horizontal position. Another line goes from the top of the slide down to the logo: this is the vertical position. Both lines end at the top left corner of the logo</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two numbers say where it is</text>
+  <rect x="40" y="60" width="560" height="315" rx="3" fill="#ffffff" stroke="#475569" stroke-width="4"/>
+  <text x="66" y="112" font-size="30" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">How it works</text>
+  <path d="M42 250H336" stroke="#b7472a" stroke-width="4"/>
+  <path d="M43 241v18" stroke="#b7472a" stroke-width="4"/>
+  <path d="M337 241v18" stroke="#b7472a" stroke-width="4"/>
+  <path d="M340 62V246" stroke="#b7472a" stroke-width="4"/>
+  <path d="M331 63h18" stroke="#b7472a" stroke-width="4"/>
+  <rect x="340" y="250" width="150" height="100" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <g fill="none" stroke="#1e293b" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><circle cx="382" cy="312" r="22"/><circle cx="448" cy="312" r="22"/><path d="M382 312l18 -34h34l14 34M400 278l16 34h-34M416 312l18 -34M394 272h14M434 278l-4 -10h12"/></g>
+  <circle cx="340" cy="250" r="9" fill="#b7472a"/>
+  <text x="188" y="238" font-size="21" text-anchor="middle" fill="#b7472a" font-weight="700" xml:space="preserve">10 cm from the left</text>
+  <text x="354" y="150" font-size="21" text-anchor="start" fill="#b7472a" font-weight="700" xml:space="preserve">6 cm from</text>
+  <text x="354" y="178" font-size="21" text-anchor="start" fill="#b7472a" font-weight="700" xml:space="preserve">the top</text>
+  <rect x="20" y="392" width="294" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="167" y="422" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Horizontal position</text>
+  <text x="167" y="450" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">from the left side</text>
+  <rect x="326" y="392" width="294" height="74" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="473" y="422" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Vertical position</text>
+  <text x="473" y="450" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">from the top</text>
+</svg>

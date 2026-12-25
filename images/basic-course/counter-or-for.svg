@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two programs that show 1, 2, 3. With GO TO you need four lines: set the counter, show it, add 1, jump back. With FOR and NEXT you need three lines, because FOR and NEXT do the counting.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two ways to count to 3</text>
+  <text x="180.0" y="92" font-size="25" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">With GO TO</text>
+  <rect x="20" y="110" width="320" height="150" rx="8" fill="#0b1220"/>
+  <text x="36" y="146.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">10</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">LET</tspan><tspan fill="#f8fafc"> n=1</tspan></text>
+  <text x="36" y="175.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">20</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#f8fafc"> n</tspan></text>
+  <text x="36" y="204.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">30</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">LET</tspan><tspan fill="#f8fafc"> n=n+1</tspan></text>
+  <text x="36" y="233.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">40</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">IF</tspan><tspan fill="#f8fafc"> n&lt;4 </tspan><tspan fill="#f0abfc">THEN</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">GO TO</tspan><tspan fill="#f8fafc"> 20</tspan></text>
+  <text x="180.0" y="312" font-size="23" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">4 lines:</text>
+  <text x="180.0" y="340" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">you do the counting</text>
+  <text x="485.0" y="92" font-size="25" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">With FOR...NEXT</text>
+  <rect x="350" y="110" width="270" height="150" rx="8" fill="#0b1220"/>
+  <text x="366" y="146.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">10</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">FOR</tspan><tspan fill="#f8fafc"> n=1 </tspan><tspan fill="#f0abfc">TO</tspan><tspan fill="#f8fafc"> 3</tspan></text>
+  <text x="366" y="175.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">20</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">PRINT</tspan><tspan fill="#f8fafc"> n</tspan></text>
+  <text x="366" y="204.0" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">30</tspan><tspan fill="#f8fafc"> </tspan><tspan fill="#f0abfc">NEXT</tspan><tspan fill="#f8fafc"> n</tspan></text>
+  <text x="485.0" y="312" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">3 lines:</text>
+  <text x="485.0" y="340" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">BASIC does the counting</text>
+  <rect x="240" y="360" width="160" height="96" rx="12" fill="#1e293b"/>
+  <rect x="250" y="370" width="140" height="76" rx="4" fill="#ffffff"/>
+  <text x="320" y="416" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1 2 3</text>
+  <path d="M180 356V408H230" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M485 356V408H410" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+</svg>

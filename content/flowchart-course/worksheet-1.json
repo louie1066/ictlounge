@@ -1,0 +1,187 @@
+{
+ "symbols": [
+  "decision",
+  "terminator",
+  "process"
+ ],
+ "order": {
+  "text": "You want to eat an orange. Which step is first? Write a number for each step.",
+  "steps": [
+   "Pick an orange",
+   "Peel the orange",
+   "Eat the orange",
+   "Wash your sticky hands"
+  ],
+  "shown": [
+   "Eat the orange",
+   "Wash your sticky hands",
+   "Pick an orange",
+   "Peel the orange"
+  ]
+ },
+ "follow": {
+  "name": "Go to the shop",
+  "code": "Walk to the shop\nIF Is the shop open? THEN\nBuy some milk\nELSE\nLook at the sign\nENDIF\nREPEAT\nWalk on\nUNTIL Are you home?",
+  "asks": [
+   [
+    "The shop is open. What do you do straight after the first question?",
+    [
+     "Buy some milk",
+     "Look at the sign",
+     "Walk on"
+    ]
+   ],
+   [
+    "The shop is not open. Which step do you never do?",
+    [
+     "Buy some milk",
+     "Look at the sign",
+     "Walk on"
+    ]
+   ],
+   [
+    "The answers to “Are you home?” are No, No, Yes. How many times do you walk on?",
+    [
+     "3 times",
+     "1 time",
+     "2 times"
+    ]
+   ]
+  ]
+ },
+ "words": [
+  [
+   "A question goes in a",
+   ".",
+   [
+    "decision",
+    "process",
+    "terminator"
+   ]
+  ],
+  [
+   "Put",
+   "step in each box.",
+   [
+    "one",
+    "two",
+    "every"
+   ]
+  ],
+  [
+   "Both paths must lead on to",
+   ".",
+   [
+    "STOP",
+    "START",
+    "a loop"
+   ]
+  ],
+  [
+   "An arrow that goes back to an earlier step makes a",
+   ".",
+   [
+    "loop",
+    "question",
+    "symbol"
+   ]
+  ]
+ ],
+ "gaps": {
+  "name": "Feed the bird",
+  "code": "(1)\nIF (2)? THEN\n(3)\nENDIF\n(4)",
+  "text": "Every day, you open the cage. If the bird is hungry, you give it seeds. Then you close the cage. Which words go in each symbol?",
+  "right": [
+   "Open the cage",
+   "Is the bird hungry?",
+   "Give it seeds",
+   "Close the cage"
+  ],
+  "extra": []
+ },
+ "draw": [
+  {
+   "text": "Is the bin full? If Yes, empty the bin. Then wash your hands, every time.",
+   "flow": {
+    "answer": "IF Is the bin full? THEN\nEmpty the bin\nENDIF\nWash your hands",
+    "symbols": [
+     "terminator",
+     "process",
+     "decision"
+    ],
+    "words": true,
+    "cases": [
+     {
+      "name": "When the bin is full",
+      "ask": {
+       "Is the bin full?": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "name": "When the bin is not full",
+      "ask": {
+       "Is the bin full?": [
+        "no"
+       ]
+      }
+     }
+    ]
+   },
+   "checks": [
+    "complete",
+    "symbols",
+    "decision",
+    "path"
+   ]
+  },
+  {
+   "text": "Blow into the balloon until it is big. Then tie a knot.",
+   "flow": {
+    "answer": "REPEAT\nBlow into the balloon\nUNTIL Is the balloon big?\nTie a knot",
+    "symbols": [
+     "terminator",
+     "process",
+     "decision"
+    ],
+    "words": true,
+    "cases": [
+     {
+      "name": "Big after 1 blow",
+      "ask": {
+       "Is the balloon big?": [
+        "yes"
+       ]
+      }
+     },
+     {
+      "name": "Big after 3 blows",
+      "ask": {
+       "Is the balloon big?": [
+        "no",
+        "no",
+        "yes"
+       ]
+      }
+     }
+    ]
+   },
+   "checks": [
+    "complete",
+    "symbols",
+    "loop",
+    "path"
+   ]
+  }
+ ],
+ "mistake": {
+  "text": "Ella draws a loop: “Eat a grape. Is the bowl empty?” Her Yes arrow and her No arrow both go back to “Eat a grape”. What is wrong?",
+  "options": [
+   "The loop has no way out. The Yes arrow must go on to the next step.",
+   "A loop must not have a question. She must take the diamond away.",
+   "The arrows must go back to START. Then the flowchart begins again.",
+   "Nothing is wrong. She eats grapes until the bowl is empty."
+  ]
+ }
+}

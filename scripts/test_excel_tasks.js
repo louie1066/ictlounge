@@ -27,6 +27,7 @@ if (expertCharts) { globalThis.ExcelExpertCharts = expertCharts; }   // histogra
 const advFile = path.join(ROOT, "js", "excel-advanced.js");
 if (fs.existsSync(advFile)) { globalThis.ExcelAdvanced = require(advFile); }
 const X = require(path.join(ROOT, "js", "excel-course.js"));
+const VBA = require(path.join(ROOT, "js", "excel-vba.js"));
 const args = process.argv.slice(2), at = args.indexOf("--dump"), dump = at >= 0 ? args.splice(at, 2)[1] : null;
 const courses = args.length ? args : ["excel-course", "excel-igcse", "excel-advanced", "excel-expert"].filter((c) => fs.existsSync(path.join(ROOT, "content", c)));
 
@@ -62,7 +63,9 @@ for (const course of courses) {
         if (st.type !== "code") { return; }
         tasks++;
         let a, z;
-        if (st.sheet.adv) {
+        if (st.vba) {   // a box for VBA code (Excel Expert, Section 9)
+          a = VBA.mark(st.checks, (st.vba.start || []).join("\n")); z = VBA.mark(st.checks, st.solution.join("\n"));
+        } else if (st.sheet.adv) {
           const A = globalThis.ExcelAdvanced;
           a = A.mark(st.checks, A.start(st.sheet)); z = A.mark(st.checks, A.solve(st.sheet, st.solution));
         } else {

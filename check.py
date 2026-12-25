@@ -50,7 +50,7 @@ def main():
         text = post.read_text(encoding="utf-8")
         if re.search(r'<dl[^>]*class="[^"]*blog-facts', text):
             errors.append(f"{post.relative_to(ROOT)}: 'at a glance' facts must be a bulleted list (<ul class=\"blog-facts\">), not a definition list")
-    for folder in ("python-course", "python-course-2", "html-course", "css-course", "html-course-2", "markdown-course", "js-course", "logo-course", "logo-course-2", "excel-course", "excel-igcse", "excel-advanced", "excel-expert", "word-course", "powerpoint-course", "access-course", "logic-course", "logic-course-2"):   # Python Courses 1 and 2, HTML Course 1, Logo Courses 1 and 2 and Excel Basic: every step and check must be one the course script understands
+    for folder in ("python-course", "python-course-2", "html-course", "css-course", "html-course-2", "markdown-course", "js-course", "php-course", "php-course-2", "logo-course", "logo-course-2", "excel-course", "excel-igcse", "excel-advanced", "excel-expert", "word-course", "powerpoint-course", "powerpoint-igcse", "access-course", "basic-course", "logic-course", "logic-course-2", "flowchart-course", "flowchart-course-2"):   # Python Courses 1 and 2, HTML Course 1, Logo Courses 1 and 2 and Excel Basic: every step and check must be one the course script understands
         try:
             G.load_pycourse(folder)
         except SystemExit as e:

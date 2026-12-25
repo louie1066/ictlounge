@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The query string search.php?game=Maze&amp;qty=2 and the two values that PHP gets</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Values in the address</text>
+  <rect x="30" y="72" width="580" height="62" rx="31" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="66.0 85.3 104.5 123.8 143.1 162.3 181.6 200.8 220.1 239.4 258.6 277.9 297.2 316.4 335.7 355.0 374.2 393.5 412.8 432.0 451.3 470.5 489.8 509.1 528.3 547.6" y="112" font-size="32" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#475569">search.php</tspan><tspan fill="#b91c1c">?</tspan><tspan fill="#1d4ed8">game=Maze</tspan><tspan fill="#b91c1c">&amp;</tspan><tspan fill="#15803d">qty=2</tspan></text>
+  <path d="M162 176V142" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="162" y="200" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">the page</text>
+  <path d="M365 142V252" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M519 142V252" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="110" y="262" width="420" height="128" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="128" y="274" width="220" height="46" rx="8" fill="#0b1220"/>
+  <text x="155.8 168.5 181.1 193.8 206.4 219.0 231.7 244.3 257.0 269.6 282.2 294.9 307.5" y="304.14" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">$_GET</tspan><tspan fill="#e2e8f0">[</tspan><tspan fill="#86efac">"game"</tspan><tspan fill="#e2e8f0">]</tspan></text>
+  <rect x="128" y="332" width="220" height="46" rx="8" fill="#0b1220"/>
+  <text x="162.1 174.8 187.4 200.1 212.7 225.4 238.0 250.6 263.3 275.9 288.6 301.2" y="362.14" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">$_GET</tspan><tspan fill="#e2e8f0">[</tspan><tspan fill="#86efac">"qty"</tspan><tspan fill="#e2e8f0">]</tspan></text>
+  <text x="376" y="306" font-size="28" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Maze</text>
+  <text x="376" y="364" font-size="28" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">2</text>
+  <text x="320" y="424" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">? starts the values, and &amp; stands between them.</text>
+  <text x="320" y="456" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Anyone can change them.</text>
+</svg>

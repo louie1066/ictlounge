@@ -1,23 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>SPIRAL 5 draws a line of 5, turns, and then runs SPIRAL 10. That draws a line of 10, turns, and runs SPIRAL 15, and so on. When the size is bigger than 100, the IF line runs STOP and the chain of procedures ends</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker><marker id="b-s362" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.62" markerHeight="3.62" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="36" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A procedure that uses itself</text>
   <rect x="20" y="70" width="130" height="120" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
   <text x="85" y="104" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SPIRAL 5</text>
   <text x="85" y="138" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FD 5</text>
   <text x="85" y="168" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">RT 90</text>
-  <path d="M152 130H168" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#b)"/>
+  <path d="M152 130H168" fill="none" stroke="#1d4ed8" stroke-width="3.8" marker-end="url(#b-s362)"/>
   <rect x="170" y="70" width="130" height="120" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
   <text x="235" y="104" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SPIRAL 10</text>
   <text x="235" y="138" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FD 10</text>
   <text x="235" y="168" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">RT 90</text>
-  <path d="M302 130H318" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#b)"/>
+  <path d="M302 130H318" fill="none" stroke="#1d4ed8" stroke-width="3.8" marker-end="url(#b-s362)"/>
   <rect x="320" y="70" width="130" height="120" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
   <text x="385" y="104" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SPIRAL 15</text>
   <text x="385" y="138" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FD 15</text>
   <text x="385" y="168" font-size="22" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">RT 90</text>
-  <path d="M452 130H468" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#b)"/>
+  <path d="M452 130H468" fill="none" stroke="#1d4ed8" stroke-width="3.8" marker-end="url(#b-s362)"/>
   <text x="572" y="138" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">...</text>
   <rect x="430" y="210" width="190" height="90" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
   <text x="525" y="246" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SPIRAL 105</text>

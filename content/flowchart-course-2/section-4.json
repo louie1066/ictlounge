@@ -1,0 +1,3145 @@
+{
+ "lessons": [
+  {
+   "id": "range-and-length-checks",
+   "title": "Range and Length Checks",
+   "summary": "Stop wrong data at the door. Check that a number is not too big or too small, and that a word is not too long or too short.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A very hot fish tank",
+     "html": "<p>A tank with tropical fish has a small heater. You type the temperature, and the heater does what you say.</p><p>One day your finger slips. You type <strong>80</strong> in place of 25. The heater does not know that this is silly. Poor fish!</p><p>So the program must check the data <strong>before</strong> it uses it. This is called <strong>validation</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Validation",
+       "say": "An automatic check that data is sensible before the program uses it.",
+       "eg": "Age 200 is rejected"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/check-at-the-door.svg",
+      "alt": "Data goes to a check before it goes into the program. 25 is sensible, so it goes in. 80 is not sensible, so it goes back and the program asks again.",
+      "width": 640,
+      "height": 420
+     },
+     "cheat": [
+      {
+       "code": "Validation",
+       "say": "Is the data sensible?"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Sensible is not the same as right",
+     "html": "<p>Validation asks only one thing: <strong>is this data sensible?</strong> It does not know what you wanted to type.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">You want</th><th scope=\"col\">You type</th><th scope=\"col\">Is it sensible?</th><th scope=\"col\">The program must</th></tr></thead><tbody><tr><td>25</td><td>25</td><td>Yes</td><td>Accept it</td></tr><tr><td>25</td><td>80</td><td>No</td><td>Reject it</td></tr><tr><td>25</td><td>24</td><td>Yes</td><td>Accept it, but it is wrong</td></tr></tbody></table></div><p>Look at the last row. 24 is a good temperature for fish, so it passes. The program cannot see this mistake.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "The range check",
+     "html": "<p>These fish need 22 to 28 degrees. So there is a lowest value and a highest value. A <strong>range check</strong> tests both.</p><!--term--><p>The two limits go into one condition:</p><p><strong>Temp &gt;= 22 AND Temp &lt;= 28</strong></p><ul><li>Use <strong>AND</strong>, because both parts must be true.</li><li>Use <strong>&gt;=</strong> and <strong>&lt;=</strong>, because 22 and 28 are good too.</li></ul>",
+     "terms": [
+      {
+       "word": "Range check",
+       "say": "The value is between a lowest and a highest value.",
+       "eg": "22 to 28 degrees"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/range-check-line.svg",
+      "alt": "A number line from 20 to 30. The part from 22 to 28 is green: accept. The numbers 20 and 21 on the left and 29 and 30 on the right are red: reject. Lowest is 22 and highest is 28.",
+      "width": 640,
+      "height": 380
+     },
+     "cheat": [
+      {
+       "code": "Temp >= 22 AND Temp <= 28",
+       "say": "Range check: 22 to 28"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch it run",
+     "html": "<p>What happens after a wrong value? The program asks again. The No arrow goes back to the input.</p><!--flow--><p><strong>What to notice:</strong> the program cannot go on until the temperature passes. So only a safe value comes to the heater.</p>",
+     "watch": {
+      "name": "Fish tank heater",
+      "code": "REPEAT\nINPUT Temp\nUNTIL Temp >= 22 AND Temp <= 28?\nOUTPUT \"Set to \", Temp",
+      "pick": "You type",
+      "tries": [
+       {
+        "label": "20, 30, 25",
+        "in": [
+         20,
+         30,
+         25
+        ]
+       },
+       {
+        "label": "28",
+        "in": [
+         28
+        ]
+       }
+      ],
+      "scene": "tank"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The same check in pseudocode",
+     "html": "<p>A loop that asks until the data is good is a <strong>REPEAT</strong> loop. You must ask at least one time.</p><div class=\"pc-pair\"><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Flowchart</p><!--flow--></div><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Pseudocode</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code><span class=\"ce-kw\">REPEAT</span>\n    <span class=\"ce-kw\">INPUT</span> Temp\n<span class=\"ce-kw\">UNTIL</span> Temp &gt;= <span class=\"ce-num\">22</span> <span class=\"ce-kw\">AND</span> Temp &lt;= <span class=\"ce-num\">28</span>\n<span class=\"ce-kw\">OUTPUT</span> <span class=\"ce-str\">&quot;Set to &quot;</span>, Temp</code></pre></div>\n</div><details class=\"pc-hint\"><summary>See it in Python</summary><pre class=\"pc-code\"><code>temp = int(input())\nwhile temp &lt; 22 or temp &gt; 28:\n    temp = int(input())\nprint(\"Set to\", temp)</code></pre><p><strong>Exam note:</strong> in Cambridge 0478 exams up to 2028, write your answers in pseudocode. Python gets no marks there, except in the 15-mark question.</p></details><p>Say it in words: “Ask for the temperature. Do it again until it is at least 22 and at most 28.”</p><p>A good program also says what is wrong, for example: Type 22 to 28. Our flowchart is short, so it only asks again.</p>",
+     "chart": {
+      "name": "Fish tank heater",
+      "code": "REPEAT\nINPUT Temp\nUNTIL Temp >= 22 AND Temp <= 28?\nOUTPUT \"Set to \", Temp"
+     },
+     "cheat": [
+      {
+       "code": "REPEAT ... UNTIL",
+       "say": "Ask again until the data passes"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Somebody writes OR in place of AND. You type 50. What does the program do?",
+     "options": [
+      "It sets the tank to 50",
+      "It asks again",
+      "It sets the tank to 28",
+      "It stops with an error"
+     ],
+     "answer": 0,
+     "explain": "50 is more than 22, so the first part is true. With OR, one true part is enough. Every number passes this check!",
+     "pos": 2,
+     "title": "Predict, then run",
+     "watch": {
+      "name": "OR in a range check",
+      "code": "REPEAT\nINPUT Temp\nUNTIL Temp >= 22 OR Temp <= 28?\nOUTPUT \"Set to \", Temp",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "50",
+        "in": [
+         50
+        ]
+       }
+      ],
+      "scene": "tank",
+      "wait": true,
+      "oops": [
+       "50"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "This program has > in place of >=. You type 22, and then 25. What does it show?",
+     "options": [
+      "Set to 25",
+      "Set to 22",
+      "Set to 22, then Set to 25",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "22 > 22 is false, so the program rejects 22. But 22 is a good temperature! Take care with the two limits.",
+     "pos": 1,
+     "title": "Predict, then run",
+     "watch": {
+      "name": "The lowest value is lost",
+      "code": "REPEAT\nINPUT Temp\nUNTIL Temp > 22 AND Temp <= 28?\nOUTPUT \"Set to \", Temp",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "22, 25",
+        "in": [
+         22,
+         25
+        ]
+       }
+      ],
+      "scene": "tank",
+      "wait": true
+     }
+    },
+    {
+     "type": "trace",
+     "ask": "You type 15, 29 and 22. Finish the trace table.",
+     "chart": {
+      "name": "Fish tank heater",
+      "code": "REPEAT\nINPUT Temp\nUNTIL Temp >= 22 AND Temp <= 28?\nOUTPUT \"Set to \", Temp"
+     },
+     "columns": [
+      "Temp",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "15 is too low and 29 is too high. 22 is the lowest good value, so the loop stops and the output comes.",
+     "rows": [
+      [
+       "15",
+       null
+      ],
+      [
+       "29",
+       ""
+      ],
+      [
+       "22",
+       "Set to 22"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you.",
+     "title": "Your turn: trace the check"
+    },
+    {
+     "type": "learn",
+     "title": "The length check",
+     "html": "<p>A game asks for a nickname. It must fit on the screen, so it has 3 to 8 characters. A <strong>length check</strong> counts the characters.</p><!--term--><p>A character is a letter, a digit, a space or a sign. <strong>LENGTH</strong> counts them for you:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">You write</th><th scope=\"col\">You get</th><th scope=\"col\">3 to 8?</th></tr></thead><tbody><tr><td>LENGTH(\"Jo\")</td><td>2</td><td>Too short</td></tr><tr><td>LENGTH(\"Mango\")</td><td>5</td><td>Good</td></tr><tr><td>LENGTH(\"Sunflower\")</td><td>9</td><td>Too long</td></tr></tbody></table></div><p>After that, it is the same idea as a range check. But you check the <strong>number of characters</strong>, not the value.</p>",
+     "terms": [
+      {
+       "word": "Length check",
+       "say": "The data has the right number of characters.",
+       "eg": "A nickname of 3 to 8 characters"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "LENGTH(Nick)",
+       "say": "How many characters"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch the length check",
+     "html": "<p>Count the letters before you press Play.</p><!--flow--><p><strong>What to notice:</strong> the condition uses LENGTH(Nick) two times: one time for each limit.</p>",
+     "watch": {
+      "name": "Choose a nickname",
+      "code": "REPEAT\nINPUT Nick\nUNTIL LENGTH(Nick) >= 3 AND LENGTH(Nick) <= 8?\nOUTPUT \"Hi \", Nick",
+      "pick": "You type",
+      "tries": [
+       {
+        "label": "Jo, Mango",
+        "in": [
+         "Jo",
+         "Mango"
+        ]
+       },
+       {
+        "label": "Sunflower, Sunny",
+        "in": [
+         "Sunflower",
+         "Sunny"
+        ]
+       }
+      ],
+      "scene": "nickname"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A bus card code must have exactly 6 characters. Which condition is right?",
+     "options": [
+      "LENGTH(Code) = 6",
+      "Code = 6",
+      "LENGTH(Code) >= 6",
+      "Code <= 6"
+     ],
+     "answer": 0,
+     "explain": "LENGTH counts the characters, and “exactly” needs the = sign. Code = 6 asks if the code itself is 6.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing parts. A month number must be from 1 to 12.",
+     "code": [
+      "REPEAT",
+      "    [[INPUT]] Month",
+      "UNTIL Month [[>=]] 1 [[AND]] Month [[<=]] 12"
+     ],
+     "extra": [
+      "OR",
+      "<",
+      "OUTPUT"
+     ],
+     "explain": "Both limits are good values, so use >= and <=. Both parts must be true, so use AND."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: save the fish",
+     "html": "<p><strong>Story:</strong> The new helper wrote this check for the fish tank. It accepts every number, even 50. Nobody is safe!</p><ol><li>Run it with 50. It says “Set to 50”.</li><li>Look at the condition. How many parts must be true?</li><li>Correct it. Then test it with 50, and then 25.</li></ol>",
+     "flow": {
+      "answer": "REPEAT\nINPUT Temp\nUNTIL Temp >= 22 AND Temp <= 28?\nOUTPUT \"Set to \", Temp",
+      "symbols": [
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         50,
+         25
+        ],
+        "out": [
+         "Set to 25"
+        ]
+       },
+       {
+        "in": [
+         20,
+         30,
+         22
+        ],
+        "out": [
+         "Set to 22"
+        ]
+       },
+       {
+        "in": [
+         28
+        ],
+        "out": [
+         "Set to 28"
+        ]
+       }
+      ],
+      "start": "REPEAT\nINPUT Temp\nUNTIL Temp >= 22 OR Temp <= 28?\nOUTPUT \"Set to \", Temp",
+      "scene": "tank",
+      "extra": [
+       "Temp >= 22 OR Temp <= 28?",
+       "Temp > 22 AND Temp < 28?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "A good temperature is at least 22, and it is also at most 28. Both parts must be true.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Temp",
+      "Decision: Temp >= 22 AND Temp <= 28? Yes goes to “OUTPUT \"Set to \", Temp”. No goes to “INPUT Temp”.",
+      "Input / output: OUTPUT \"Set to \", Temp",
+      "STOP"
+     ],
+     "done": "Now both limits work. The fish thank you!"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the rowing boat",
+     "html": "<p><strong>Story:</strong> A small rowing boat on a lake takes <strong>1 to 5</strong> people. You type the number of people. The program asks again until the number is good. Then it shows the number.</p><ol><li>Draw the input.</li><li>Ask one question with both limits.</li><li><strong>No</strong> goes back to the input.</li><li><strong>Yes</strong> goes on. Show the number, and end with STOP.</li></ol><p>Test it with 0, 6 and 4. It must show only 4.</p>",
+     "flow": {
+      "answer": "REPEAT\nINPUT People\nUNTIL People >= 1 AND People <= 5?\nOUTPUT People",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         0,
+         6,
+         4
+        ],
+        "out": [
+         4
+        ]
+       },
+       {
+        "in": [
+         1
+        ],
+        "out": [
+         1
+        ]
+       },
+       {
+        "in": [
+         5
+        ],
+        "out": [
+         5
+        ]
+       },
+       {
+        "in": [
+         -2,
+         3
+        ],
+        "out": [
+         3
+        ]
+       }
+      ],
+      "scene": "boat",
+      "extra": [
+       "People >= 1 OR People <= 5?",
+       "People > 1 AND People < 5?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Look at the fish tank again. The lowest is 1 and the highest is 5.",
+     "solution": [
+      "START",
+      "Input / output: INPUT People",
+      "Decision: People >= 1 AND People <= 5? Yes goes to “OUTPUT People”. No goes to “INPUT People”.",
+      "Input / output: OUTPUT People",
+      "STOP"
+     ],
+     "done": "Nobody gets wet. Your range check works at both limits."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now check a number and the length of a word.</p>",
+     "remember": [
+      "A range check needs AND: both limits must be true.",
+      "Ask again until the data passes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "presence-type-and-format-checks",
+   "title": "Presence, Type and Format Checks",
+   "summary": "Check that a box is not empty, that a number has only digits, and that a code follows its pattern.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The parcel with no name",
+     "html": "<p>You work in a post office. For each parcel you type a name, a weight and a code.</p><p>Today a parcel comes with no name on it. Who gets it? Nobody knows!</p><p>A <strong>presence check</strong> makes sure that something has been typed.</p><!--term--><p>How do you write “nothing”? Use two speech marks with nothing between them: <strong>\"\"</strong>.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Condition</th><th scope=\"col\">It means</th></tr></thead><tbody><tr><td>Name = \"\"</td><td>The box is empty</td></tr><tr><td>Name &lt;&gt; \"\"</td><td>Something is in the box</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "Presence check",
+       "say": "Something has been typed.",
+       "eg": "The name box is not empty"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Name <> \"\"",
+       "say": "Presence check: not empty"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch it run",
+     "html": "<p>In the first try, somebody presses Enter and types nothing.</p><!--flow--><p><strong>What to notice:</strong> the program asks again until there is a name. It does not check <strong>which</strong> name it is.</p>",
+     "watch": {
+      "name": "A name for the parcel",
+      "code": "REPEAT\nINPUT Name\nUNTIL Name <> \"\"?\nOUTPUT \"Thank you\"",
+      "pick": "You type",
+      "tries": [
+       {
+        "label": "nothing, Lee",
+        "in": [
+         "",
+         "Lee"
+        ]
+       },
+       {
+        "label": "Lee",
+        "in": [
+         "Lee"
+        ]
+       }
+      ],
+      "scene": "parcel"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Somebody writes = in place of <>. You type Lee, and then nothing. What happens?",
+     "options": [
+      "It rejects Lee and accepts the empty box",
+      "It accepts Lee",
+      "It rejects both",
+      "It stops with an error"
+     ],
+     "answer": 0,
+     "explain": "The check is upside down. It says: ask again until the box is empty.",
+     "pos": 0,
+     "title": "Predict, then run",
+     "watch": {
+      "name": "The check is upside down",
+      "code": "REPEAT\nINPUT Name\nUNTIL Name = \"\"?\nOUTPUT \"Thank you\"",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "Lee, nothing",
+        "in": [
+         "Lee",
+         ""
+        ]
+       }
+      ],
+      "scene": "parcel",
+      "wait": true,
+      "oops": [
+       "Lee, nothing"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The type check",
+     "html": "<p>Next, you type the weight. It must be a whole number. But somebody types <strong>two</strong>. You cannot add up words!</p><p>A <strong>type check</strong> makes sure that the data is the right kind.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Weight</th><th scope=\"col\">Is it a whole number?</th></tr></thead><tbody><tr><td>12</td><td>Good: only digits</td></tr><tr><td>two</td><td>Bad: letters</td></tr><tr><td>4kg</td><td>Bad: a digit, and then letters</td></tr></tbody></table></div><p>Our program reads the weight as text first. Then it looks at each character.</p>",
+     "terms": [
+      {
+       "word": "Type check",
+       "say": "The data is the right kind.",
+       "eg": "A weight is digits, not words"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Type check",
+       "say": "Is it the right kind of data?"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "One character at a time",
+     "html": "<p><strong>SUBSTRING</strong> cuts a piece from a text. SUBSTRING(Weight, 2, 1) means: begin at character 2, and take 1 character.</p><p>Weight is 4kg:</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Index</th><th scope=\"col\">SUBSTRING(Weight, Index, 1)</th><th scope=\"col\">From \"0\" to \"9\"?</th></tr></thead><tbody><tr><td>1</td><td>4</td><td>Yes</td></tr><tr><td>2</td><td>k</td><td>No</td></tr><tr><td>3</td><td>g</td><td>No</td></tr></tbody></table></div><p>The program needs a <strong>flag</strong>, a variable that is only TRUE or FALSE. We call it <strong>Good</strong>.</p><ol><li>Good begins as TRUE.</li><li>One bad character makes it FALSE.</li><li>At the end, look at Good.</li></ol>",
+     "cheat": [
+      {
+       "code": "SUBSTRING(Weight, 2, 1)",
+       "say": "1 character, from place 2"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch the type check",
+     "html": "<p>The loop goes from 1 to the last character.</p><!--flow--><p><strong>What to notice:</strong> the condition uses <strong>OR</strong> here. It looks for a <strong>bad</strong> character: before \"0\" or after \"9\".</p>",
+     "watch": {
+      "name": "Is it a whole number?",
+      "code": "INPUT Weight\nGood ← TRUE\nFOR Index ← 1 TO LENGTH(Weight)\nDigit ← SUBSTRING(Weight, Index, 1)\nIF Digit < \"0\" OR Digit > \"9\"? THEN\nGood ← FALSE\nENDIF\nNEXT Index\nOUTPUT Good",
+      "pick": "Weight",
+      "tries": [
+       {
+        "label": "12",
+        "in": [
+         "12"
+        ]
+       },
+       {
+        "label": "4kg",
+        "in": [
+         "4kg"
+        ]
+       },
+       {
+        "label": "two",
+        "in": [
+         "two"
+        ]
+       }
+      ],
+      "scene": "parcel"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You type nothing for the weight. What does this type check show?",
+     "options": [
+      "TRUE",
+      "FALSE",
+      "Nothing",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "There are no characters, so the loop does not run at all. Good stays TRUE. That is why you do the presence check first!",
+     "pos": 2,
+     "title": "Predict, then run",
+     "watch": {
+      "name": "An empty weight",
+      "code": "INPUT Weight\nGood ← TRUE\nFOR Index ← 1 TO LENGTH(Weight)\nDigit ← SUBSTRING(Weight, Index, 1)\nIF Digit < \"0\" OR Digit > \"9\"? THEN\nGood ← FALSE\nENDIF\nNEXT Index\nOUTPUT Good",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "nothing",
+        "in": [
+         ""
+        ]
+       }
+      ],
+      "scene": "parcel",
+      "wait": true,
+      "oops": [
+       "nothing"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The format check",
+     "html": "<p>Each parcel has a code, such as <strong>PK481</strong>. All the codes follow the same pattern: the letters PK, and then 3 digits.</p><p>A <strong>format check</strong> tests the pattern.</p><!--term--><p>Break the pattern into parts, and check each part:</p><ol><li>Are there 5 characters?</li><li>Are the first two PK?</li><li>Are characters 3, 4 and 5 all digits?</li></ol>",
+     "terms": [
+      {
+       "word": "Format check",
+       "say": "The characters follow a set pattern.",
+       "eg": "PK, then 3 digits: PK481"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/format-check-parts.svg",
+      "alt": "The code PK481 in five boxes with the numbers 1 to 5. Boxes 1 and 2 hold the letters PK. Boxes 3 to 5 hold three digits. Below: PL481 has the wrong letters, PK48 is too short, and PK4A1 has a letter in place of a digit.",
+      "width": 640,
+      "height": 440
+     },
+     "cheat": [
+      {
+       "code": "Format check",
+       "say": "Does it follow the pattern?"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch the format check",
+     "html": "<p>There is one question for each part of the pattern.</p><!--flow--><p><strong>What to notice:</strong> one bad part is enough. Good becomes FALSE, and it never becomes TRUE again.</p>",
+     "watch": {
+      "name": "Parcel code",
+      "code": "INPUT Code\nGood ← TRUE\nIF LENGTH(Code) <> 5? THEN\nGood ← FALSE\nENDIF\nIF SUBSTRING(Code, 1, 2) <> \"PK\"? THEN\nGood ← FALSE\nENDIF\nFOR Index ← 3 TO 5\nDigit ← SUBSTRING(Code, Index, 1)\nIF Digit < \"0\" OR Digit > \"9\"? THEN\nGood ← FALSE\nENDIF\nNEXT Index\nOUTPUT Good",
+      "pick": "Code",
+      "tries": [
+       {
+        "label": "PK481",
+        "in": [
+         "PK481"
+        ]
+       },
+       {
+        "label": "PL481",
+        "in": [
+         "PL481"
+        ]
+       },
+       {
+        "label": "PK48",
+        "in": [
+         "PK48"
+        ]
+       },
+       {
+        "label": "PK4A1",
+        "in": [
+         "PK4A1"
+        ]
+       }
+      ],
+      "scene": "parcel"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The format check in pseudocode",
+     "html": "<p>Find the three parts of the pattern in the code.</p><div class=\"pc-pair\"><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Flowchart</p><!--flow--></div><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Pseudocode</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code><span class=\"ce-kw\">INPUT</span> Code\nGood ← <span class=\"ce-kw\">TRUE</span>\n<span class=\"ce-kw\">IF</span> LENGTH(Code) &lt;&gt; <span class=\"ce-num\">5</span>\n  <span class=\"ce-kw\">THEN</span>\n    Good ← <span class=\"ce-kw\">FALSE</span>\n<span class=\"ce-kw\">ENDIF</span>\n<span class=\"ce-kw\">IF</span> SUBSTRING(Code, <span class=\"ce-num\">1</span>, <span class=\"ce-num\">2</span>) &lt;&gt; <span class=\"ce-str\">&quot;PK&quot;</span>\n  <span class=\"ce-kw\">THEN</span>\n    Good ← <span class=\"ce-kw\">FALSE</span>\n<span class=\"ce-kw\">ENDIF</span>\n<span class=\"ce-kw\">FOR</span> Index ← <span class=\"ce-num\">3</span> <span class=\"ce-kw\">TO</span> <span class=\"ce-num\">5</span>\n    Digit ← SUBSTRING(Code, Index, <span class=\"ce-num\">1</span>)\n    <span class=\"ce-kw\">IF</span> Digit &lt; <span class=\"ce-str\">&quot;0&quot;</span> <span class=\"ce-kw\">OR</span> Digit &gt; <span class=\"ce-str\">&quot;9&quot;</span>\n      <span class=\"ce-kw\">THEN</span>\n        Good ← <span class=\"ce-kw\">FALSE</span>\n    <span class=\"ce-kw\">ENDIF</span>\n<span class=\"ce-kw\">NEXT</span> Index\n<span class=\"ce-kw\">OUTPUT</span> Good</code></pre></div>\n</div><details class=\"pc-hint\"><summary>See it in Python</summary><pre class=\"pc-code\"><code>code = input()\ngood = True\nif len(code) != 5:\n    good = False\nif code[0:2] != \"PK\":\n    good = False\nfor i in range(2, 5):\n    digit = code[i:i + 1]\n    if digit &lt; \"0\" or digit &gt; \"9\":\n        good = False\nprint(str(good).upper())</code></pre><p><strong>Exam note:</strong> in Cambridge 0478 exams up to 2028, write your answers in pseudocode. Python gets no marks there, except in the 15-mark question.</p></details><p>Be careful: \"pk\" and \"PK\" are different for a computer. So this check rejects pk481.</p>",
+     "chart": {
+      "name": "Parcel code",
+      "code": "INPUT Code\nGood ← TRUE\nIF LENGTH(Code) <> 5? THEN\nGood ← FALSE\nENDIF\nIF SUBSTRING(Code, 1, 2) <> \"PK\"? THEN\nGood ← FALSE\nENDIF\nFOR Index ← 3 TO 5\nDigit ← SUBSTRING(Code, Index, 1)\nIF Digit < \"0\" OR Digit > \"9\"? THEN\nGood ← FALSE\nENDIF\nNEXT Index\nOUTPUT Good"
+     }
+    },
+    {
+     "type": "trace",
+     "ask": "You type 4k for the weight. Finish the trace table.",
+     "chart": {
+      "name": "Is it a whole number?",
+      "code": "INPUT Weight\nGood ← TRUE\nFOR Index ← 1 TO LENGTH(Weight)\nDigit ← SUBSTRING(Weight, Index, 1)\nIF Digit < \"0\" OR Digit > \"9\"? THEN\nGood ← FALSE\nENDIF\nNEXT Index\nOUTPUT Good"
+     },
+     "columns": [
+      "Weight",
+      "Good",
+      "Index",
+      "Digit",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "4 is a digit, so Good does not change. k comes after \"9\", so Good becomes FALSE. Index is 3 at the end, and the loop stops.",
+     "rows": [
+      [
+       "4k",
+       "TRUE",
+       "1",
+       "4",
+       null
+      ],
+      [
+       "",
+       "",
+       "2",
+       "k",
+       ""
+      ],
+      [
+       "",
+       "FALSE",
+       "3",
+       "",
+       "FALSE"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you.",
+     "title": "Your turn: trace the type check"
+    },
+    {
+     "type": "sort",
+     "ask": "Which check finds each problem? Choose one check for each problem.",
+     "sort": {
+      "groups": [
+       "Presence check",
+       "Type check",
+       "Length check",
+       "Format check"
+      ],
+      "items": [
+       [
+        "The email box is empty",
+        "Presence check"
+       ],
+       [
+        "Somebody types “many” for the number of eggs",
+        "Type check"
+       ],
+       [
+        "A 4-digit PIN has only 3 digits",
+        "Length check"
+       ],
+       [
+        "A date must look like 25/12/2026, but it looks like 25-Dec",
+        "Format check"
+       ],
+       [
+        "Somebody forgets to type a surname",
+        "Presence check"
+       ]
+      ]
+     },
+     "explain": "Ask what is wrong: nothing there, the wrong kind, the wrong number of characters, or the wrong pattern.",
+     "title": "Which check?"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing parts. The first character of a room code must be R, and the code has 4 characters.",
+     "code": [
+      "INPUT Room",
+      "First ← [[SUBSTRING]](Room, [[1]], 1)",
+      "IF [[LENGTH]](Room) = 4 [[AND]] First = \"R\"",
+      "  THEN",
+      "    OUTPUT \"Valid\"",
+      "ENDIF"
+     ],
+     "extra": [
+      "OR",
+      "4",
+      "MOD"
+     ],
+     "explain": "SUBSTRING takes a piece of the text. LENGTH counts the characters. Both parts must be true."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the upside-down check",
+     "html": "<p><strong>Story:</strong> The post office has a problem. The program accepts parcels with no name, and it rejects Lee!</p><ol><li>Run it and type Lee. What happens?</li><li>Run it again. Leave the box empty, and tap <strong>Enter</strong>.</li><li>Correct the condition.</li></ol>",
+     "flow": {
+      "answer": "REPEAT\nINPUT Name\nUNTIL Name <> \"\"?\nOUTPUT \"Thank you\"",
+      "symbols": [
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         "",
+         "Lee"
+        ],
+        "out": [
+         "Thank you"
+        ]
+       },
+       {
+        "in": [
+         "Lee"
+        ],
+        "out": [
+         "Thank you"
+        ]
+       },
+       {
+        "in": [
+         "",
+         "",
+         "Ana"
+        ],
+        "out": [
+         "Thank you"
+        ]
+       }
+      ],
+      "start": "REPEAT\nINPUT Name\nUNTIL Name = \"\"?\nOUTPUT \"Thank you\"",
+      "scene": "parcel",
+      "extra": [
+       "Name = \"\"?",
+       "Name <> \"Lee\"?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "The loop must stop when the name is not empty. Which sign means “not equal”?",
+     "solution": [
+      "START",
+      "Input / output: INPUT Name",
+      "Decision: Name <> \"\"? Yes goes to “OUTPUT \"Thank you\"”. No goes to “INPUT Name”.",
+      "Input / output: OUTPUT \"Thank you\"",
+      "STOP"
+     ],
+     "done": "Now every parcel has a name on it."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: seats in row A",
+     "html": "<p><strong>Story:</strong> You check the seats at a school show. A seat code in row A has <strong>3 characters</strong>. The first one is <strong>A</strong>, such as A12.</p><p>Type a seat code. The program shows: Valid, or: Not valid.</p><ol><li>Input Seat.</li><li>Put the first character in <strong>First</strong>.</li><li>Ask one question with two parts: the length and the first character.</li><li>Show one message on each path.</li></ol><p>Test it with A12, B12 and A1.</p>",
+     "flow": {
+      "answer": "INPUT Seat\nFirst ← SUBSTRING(Seat, 1, 1)\nIF LENGTH(Seat) = 3 AND First = \"A\"? THEN\nOUTPUT \"Valid\"\nELSE\nOUTPUT \"Not valid\"\nENDIF",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         "A12"
+        ],
+        "out": [
+         "Valid"
+        ]
+       },
+       {
+        "in": [
+         "B12"
+        ],
+        "out": [
+         "Not valid"
+        ]
+       },
+       {
+        "in": [
+         "A1"
+        ],
+        "out": [
+         "Not valid"
+        ]
+       },
+       {
+        "in": [
+         "A123"
+        ],
+        "out": [
+         "Not valid"
+        ]
+       }
+      ],
+      "scene": "seatcode",
+      "extra": [
+       "First ← SUBSTRING(Seat, 3, 1)",
+       "LENGTH(Seat) = 3 OR First = \"A\"?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "The first character is SUBSTRING(Seat, 1, 1). Both parts of the question must be true, so use AND.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Seat",
+      "Process: First ← SUBSTRING(Seat, 1, 1)",
+      "Decision: LENGTH(Seat) = 3 AND First = \"A\"? Yes goes to “OUTPUT \"Valid\"”. No goes to “OUTPUT \"Not valid\"”.",
+      "Input / output: OUTPUT \"Valid\"",
+      "Input / output: OUTPUT \"Not valid\"",
+      "STOP"
+     ],
+     "done": "Your check looks at two parts of the pattern: the length and the first letter."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now do a presence check, a type check and a format check.</p>",
+     "remember": [
+      "Do the presence check first: an empty box can pass a type check.",
+      "A format check looks at each part of the pattern."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "check-digits",
+   "title": "Check Digits",
+   "summary": "Work out an extra digit from the other digits. Then use it to find typing mistakes in a card number.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The gym card",
+     "html": "<p>Your gym card has a number: <strong>5276</strong>. The machine is broken, so the helper types it. But she types 2576! Two digits changed places.</p><p>A range check does not help. 2576 is also a sensible number.</p><p>So the last digit has a special job. It is a <strong>check digit</strong>.</p><!--term--><p>The gym gives you the number 527. The computer works out the 6 and puts it at the end.</p>",
+     "terms": [
+      {
+       "word": "Check digit",
+       "say": "An extra digit, worked out from the other digits, that shows many typing mistakes.",
+       "eg": "527 becomes 5276"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Check digit",
+       "say": "An extra digit, worked out from the others"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How to work it out",
+     "html": "<p>Each place has its own number to multiply by, called a <strong>weight</strong>. This gym uses 3, 2 and 1.</p><ol><li>Multiply each digit by its weight.</li><li>Add up the answers. This is the total.</li><li>Divide the total by 10. The <strong>remainder</strong> is the check digit.</li></ol><p>The remainder is what is left. 26 divided by 10 is 2, and 6 is left. In pseudocode you write <strong>MOD(26, 10)</strong>.</p>",
+     "image": {
+      "src": "flowchart-course-2/check-digit-steps.svg",
+      "alt": "How to make a check digit for 5, 2, 7. 5 times 3 is 15. 2 times 2 is 4. 7 times 1 is 7. The total is 26. 26 divided by 10 leaves 6, so the check digit is 6 and the card number is 5276.",
+      "width": 640,
+      "height": 500
+     },
+     "cheat": [
+      {
+       "code": "MOD(Total, 10)",
+       "say": "What is left after dividing by 10"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The weights in the loop",
+     "html": "<p>You type one digit at a time. <strong>Place</strong> counts 1, 2, 3. But the weights go down: 3, 2, 1.</p><p>So the program works out the weight: <strong>4 - Place</strong>.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Place</th><th scope=\"col\">Weight</th><th scope=\"col\">Digit</th><th scope=\"col\">Multiply</th><th scope=\"col\">Total</th></tr></thead><tbody><tr><td>1</td><td>4 - 1 = 3</td><td>5</td><td>5 * 3 = 15</td><td>15</td></tr><tr><td>2</td><td>4 - 2 = 2</td><td>2</td><td>2 * 2 = 4</td><td>19</td></tr><tr><td>3</td><td>4 - 3 = 1</td><td>7</td><td>7 * 1 = 7</td><td>26</td></tr></tbody></table></div><p>Why do we use different weights? Then the <strong>order</strong> matters. 5, 2, 7 and 2, 5, 7 have the same digits, but they get different totals.</p>",
+     "cheat": [
+      {
+       "code": "Digit * (4 - Place)",
+       "say": "Digit times its weight"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch it run",
+     "html": "<p>Choose a card. The digits go in one by one.</p><!--flow--><p><strong>What to notice:</strong> the total can be a large number. But MOD(Total, 10) is always one digit, from 0 to 9.</p>",
+     "watch": {
+      "name": "Make a check digit",
+      "code": "Total ← 0\nFOR Place ← 1 TO 3\nINPUT Digit\nTotal ← Total + Digit * (4 - Place)\nNEXT Place\nOUTPUT MOD(Total, 10)",
+      "pick": "Card",
+      "tries": [
+       {
+        "label": "5, 2, 7",
+        "in": [
+         5,
+         2,
+         7
+        ]
+       },
+       {
+        "label": "9, 1, 4",
+        "in": [
+         9,
+         1,
+         4
+        ]
+       }
+      ],
+      "scene": "gymcard"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Work it out by hand with the weights 3, 2 and 1. What is the check digit for 3, 4, 2?",
+     "options": [
+      "9",
+      "19",
+      "1",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "3 * 3 = 9, 4 * 2 = 8 and 2 * 1 = 2. The total is 19. 19 divided by 10 leaves 9.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Test a typed card",
+     "html": "<p>Now somebody types the whole card: 5, 2, 7 and then 6. The program does the <strong>same sum again</strong> with the first three digits. Then it compares:</p><ul><li>The answer is the same as the last digit: <strong>Valid</strong>.</li><li>The answer is different: <strong>Not valid</strong>. There is a typing mistake.</li></ul><!--flow--><p><strong>What to notice:</strong> 2576 has the same digits as 5276. But the total is 23, so the rule gives 3, not 6.</p>",
+     "watch": {
+      "name": "Test a card",
+      "code": "Total ← 0\nFOR Place ← 1 TO 3\nINPUT Digit\nTotal ← Total + Digit * (4 - Place)\nNEXT Place\nINPUT Check\nIF MOD(Total, 10) = Check? THEN\nOUTPUT \"Valid\"\nELSE\nOUTPUT \"Not valid\"\nENDIF",
+      "pick": "Card",
+      "tries": [
+       {
+        "label": "5276",
+        "in": [
+         5,
+         2,
+         7,
+         6
+        ]
+       },
+       {
+        "label": "2576",
+        "in": [
+         2,
+         5,
+         7,
+         6
+        ]
+       }
+      ],
+      "scene": "gymcard"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The test in pseudocode",
+     "html": "<p>The first part makes the total. The second part compares.</p><div class=\"pc-pair\"><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Flowchart</p><!--flow--></div><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Pseudocode</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code>Total ← <span class=\"ce-num\">0</span>\n<span class=\"ce-kw\">FOR</span> Place ← <span class=\"ce-num\">1</span> <span class=\"ce-kw\">TO</span> <span class=\"ce-num\">3</span>\n    <span class=\"ce-kw\">INPUT</span> Digit\n    Total ← Total + Digit * (<span class=\"ce-num\">4</span> - Place)\n<span class=\"ce-kw\">NEXT</span> Place\n<span class=\"ce-kw\">INPUT</span> Check\n<span class=\"ce-kw\">IF</span> <span class=\"ce-kw\">MOD</span>(Total, <span class=\"ce-num\">10</span>) = Check\n  <span class=\"ce-kw\">THEN</span>\n    <span class=\"ce-kw\">OUTPUT</span> <span class=\"ce-str\">&quot;Valid&quot;</span>\n  <span class=\"ce-kw\">ELSE</span>\n    <span class=\"ce-kw\">OUTPUT</span> <span class=\"ce-str\">&quot;Not valid&quot;</span>\n<span class=\"ce-kw\">ENDIF</span></code></pre></div>\n</div><details class=\"pc-hint\"><summary>See it in Python</summary><pre class=\"pc-code\"><code>total = 0\nfor place in range(1, 4):\n    digit = int(input())\n    total = total + digit * (4 - place)\ncheck = int(input())\nif total % 10 == check:\n    print(\"Valid\")\nelse:\n    print(\"Not valid\")</code></pre><p><strong>Exam note:</strong> in Cambridge 0478 exams up to 2028, write your answers in pseudocode. Python gets no marks there, except in the 15-mark question.</p></details><p>In Python, <strong>%</strong> does the same job as MOD.</p>",
+     "chart": {
+      "name": "Test a card",
+      "code": "Total ← 0\nFOR Place ← 1 TO 3\nINPUT Digit\nTotal ← Total + Digit * (4 - Place)\nNEXT Place\nINPUT Check\nIF MOD(Total, 10) = Check? THEN\nOUTPUT \"Valid\"\nELSE\nOUTPUT \"Not valid\"\nENDIF"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "It does not find every mistake",
+     "html": "<p>A check digit is good, but it is not perfect. Look at the last card. Somebody typed 7 in place of 2:</p><p>5 * 3 + 7 * 2 + 7 * 1 = 36. The remainder is <strong>6 again</strong>! So the wrong card passes.</p><p>Real systems, such as the numbers on books, use longer rules. They find more mistakes. But no check digit finds them all.</p>",
+     "image": {
+      "src": "flowchart-course-2/check-digit-found-and-missed.svg",
+      "alt": "Three typed cards. 5276: the rule gives 6 and the last digit is 6, so it is valid. 2576, two digits swapped: the rule gives 3, not 6, so the mistake is found. 5776, one digit wrong: the rule gives 6, so the mistake is missed.",
+      "width": 640,
+      "height": 430
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A card passes the check digit test. What do you know?",
+     "options": [
+      "The number was probably typed correctly",
+      "The number is certainly correct",
+      "The person has paid for the gym",
+      "The card has 10 digits"
+     ],
+     "answer": 0,
+     "explain": "Most typing mistakes change the check digit. But a few mistakes give the same digit, so you cannot be certain.",
+     "pos": 3
+    },
+    {
+     "type": "trace",
+     "ask": "The digits are 9, 1 and 4. Finish the trace table.",
+     "chart": {
+      "name": "Make a check digit",
+      "code": "Total ← 0\nFOR Place ← 1 TO 3\nINPUT Digit\nTotal ← Total + Digit * (4 - Place)\nNEXT Place\nOUTPUT MOD(Total, 10)"
+     },
+     "columns": [
+      "Total",
+      "Place",
+      "Digit",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "9 * 3 is 27. Then 27 + 1 * 2 is 29, and 29 + 4 * 1 is 33. 33 divided by 10 leaves 3.",
+     "rows": [
+      [
+       "0",
+       "1",
+       "9",
+       null
+      ],
+      [
+       "27",
+       "2",
+       "1",
+       ""
+      ],
+      [
+       "29",
+       "3",
+       "4",
+       ""
+      ],
+      [
+       "33",
+       "4",
+       "",
+       "3"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you.",
+     "title": "Your turn: trace the total"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing parts. A library card has 4 digits with the weights 4, 3, 2 and 1.",
+     "code": [
+      "Total ← [[0]]",
+      "FOR Place ← 1 TO [[4]]",
+      "    INPUT Digit",
+      "    Total ← Total + Digit * ([[5]] - Place)",
+      "NEXT Place",
+      "OUTPUT [[MOD]](Total, 10)"
+     ],
+     "extra": [
+      "3",
+      "DIV",
+      "10"
+     ],
+     "explain": "At place 1 the weight must be 4, and 5 - 1 is 4. MOD gives the remainder."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the wrong weights",
+     "html": "<p><strong>Story:</strong> The gym has a new computer. It gives 5, 2, 7 the check digit 0. But all the cards say 5276!</p><ol><li>The weights must be 3, 2 and 1. Which weights does this program use?</li><li>Correct the box that adds to the total.</li><li>Test it with 5, 2, 7. The answer must be 6.</li></ol>",
+     "flow": {
+      "answer": "Total ← 0\nFOR Place ← 1 TO 3\nINPUT Digit\nTotal ← Total + Digit * (4 - Place)\nNEXT Place\nOUTPUT MOD(Total, 10)",
+      "symbols": [
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         5,
+         2,
+         7
+        ],
+        "out": [
+         6
+        ]
+       },
+       {
+        "in": [
+         3,
+         1,
+         2
+        ],
+        "out": [
+         3
+        ]
+       },
+       {
+        "in": [
+         1,
+         0,
+         0
+        ],
+        "out": [
+         3
+        ]
+       }
+      ],
+      "start": "Total ← 0\nFOR Place ← 1 TO 3\nINPUT Digit\nTotal ← Total + Digit * Place\nNEXT Place\nOUTPUT MOD(Total, 10)",
+      "scene": "gymcard",
+      "extra": [
+       "Total ← Total + Digit * Place",
+       "Total ← Total + Digit * (3 - Place)"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Place goes 1, 2, 3. The weight must go 3, 2, 1. So take Place away from 4.",
+     "solution": [
+      "START",
+      "Process: Total ← 0",
+      "Process: Place ← 1",
+      "Decision: Place <= 3? Yes goes to “INPUT Digit”. No goes to “OUTPUT MOD(Total, 10)”.",
+      "Input / output: INPUT Digit",
+      "Process: Total ← Total + Digit * (4 - Place)",
+      "Process: Place ← Place + 1",
+      "Input / output: OUTPUT MOD(Total, 10)",
+      "STOP"
+     ],
+     "done": "Now the new computer uses the same rule as the old one."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: open the gate",
+     "html": "<p><strong>Story:</strong> The gate of the gym opens only for a valid card. You type the three digits, and then the check digit.</p><p>The board works out the total. Add the test:</p><ol><li>Tap <strong>Place &lt;= 3?</strong> and add an input. It is on the No path, after the loop. Its words are INPUT Check.</li><li>Ask if the remainder is the same as Check.</li><li>Show: Valid, or: Not valid. Both paths go to STOP.</li></ol><p>Test it with 5, 2, 7, 6 and then with 2, 5, 7, 6.</p>",
+     "flow": {
+      "answer": "Total ← 0\nFOR Place ← 1 TO 3\nINPUT Digit\nTotal ← Total + Digit * (4 - Place)\nNEXT Place\nINPUT Check\nIF MOD(Total, 10) = Check? THEN\nOUTPUT \"Valid\"\nELSE\nOUTPUT \"Not valid\"\nENDIF",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         5,
+         2,
+         7,
+         6
+        ],
+        "out": [
+         "Valid"
+        ]
+       },
+       {
+        "in": [
+         2,
+         5,
+         7,
+         6
+        ],
+        "out": [
+         "Not valid"
+        ]
+       },
+       {
+        "in": [
+         9,
+         1,
+         4,
+         3
+        ],
+        "out": [
+         "Valid"
+        ]
+       },
+       {
+        "in": [
+         5,
+         2,
+         7,
+         0
+        ],
+        "out": [
+         "Not valid"
+        ]
+       }
+      ],
+      "start": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 150,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "process",
+         "text": "Total ← 0",
+         "x": 150,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "process",
+         "text": "Place ← 1",
+         "x": 150,
+         "y": 206
+        },
+        {
+         "id": 6,
+         "type": "decision",
+         "text": "Place <= 3?",
+         "x": 150,
+         "y": 298
+        },
+        {
+         "id": 8,
+         "type": "io",
+         "text": "INPUT Digit",
+         "x": 150,
+         "y": 420
+        },
+        {
+         "id": 10,
+         "type": "process",
+         "text": "Total ← Total + Digit * (4 - Place)",
+         "x": 150,
+         "y": 512
+        },
+        {
+         "id": 12,
+         "type": "process",
+         "text": "Place ← Place + 1",
+         "x": 150,
+         "y": 612
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 11,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 10,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 13,
+         "from": 10,
+         "fromSide": "bottom",
+         "to": 12,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 14,
+         "from": 12,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        }
+       ]
+      },
+      "scene": "gymcard",
+      "extra": [
+       "Total = Check?",
+       "MOD(Total, 10) = Digit?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Compare MOD(Total, 10) with Check. Do not compare the total itself.",
+     "solution": [
+      "START",
+      "Process: Total ← 0",
+      "Process: Place ← 1",
+      "Decision: Place <= 3? Yes goes to “INPUT Digit”. No goes to “INPUT Check”.",
+      "Input / output: INPUT Digit",
+      "Process: Total ← Total + Digit * (4 - Place)",
+      "Process: Place ← Place + 1",
+      "Input / output: INPUT Check",
+      "Decision: MOD(Total, 10) = Check? Yes goes to “OUTPUT \"Valid\"”. No goes to “OUTPUT \"Not valid\"”.",
+      "Input / output: OUTPUT \"Valid\"",
+      "Input / output: OUTPUT \"Not valid\"",
+      "STOP"
+     ],
+     "done": "Your gate finds swapped digits. Well done!"
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now make a check digit, and use it to find typing mistakes.</p>",
+     "remember": [
+      "Use the same rule to make the check digit and to test it.",
+      "A check digit finds many mistakes, not all of them."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "verification-checks",
+   "title": "Verification: Double Entry and Visual Checks",
+   "summary": "Check that data was entered without changes: type it twice, or read it back and compare.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A tag for Pickle",
+     "html": "<p>A shop makes metal tags for pets. The dog is called <strong>Pickle</strong>. The helper types <strong>Pikle</strong>, and the machine cuts it into the metal. Too late!</p><p>Can validation help? The box is not empty. The length is fine. There are only letters. So Pikle passes every check.</p><p>We need a different question: is this <strong>the same</strong> as the original? This is <strong>verification</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Verification",
+       "say": "A check that data was entered or copied without changes.",
+       "eg": "Type it twice"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Verification",
+       "say": "Was it entered without changes?"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Two words that look the same",
+     "html": "<p>Many people mix up these two words. Remember the two questions:</p><ul><li><strong>Validation:</strong> is it sensible? The computer has a rule.</li><li><strong>Verification:</strong> was it entered correctly? Compare it with something.</li></ul><p>You often need both. First check that the data is sensible. Then check that it was entered correctly.</p>",
+     "image": {
+      "src": "flowchart-course-2/validation-or-verification.svg",
+      "alt": "Two cards. Validation: is it sensible? The computer uses a rule, such as 1 to 5 people. Verification: was it entered correctly? Compare it with the original, or type it twice. The name Pikle passes validation, but it is not what the owner wrote: Pickle.",
+      "width": 640,
+      "height": 470
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Double entry",
+     "html": "<p>In a <strong>double entry check</strong>, you type the data two times. The computer compares the two.</p><!--term--><p>If they are different, there is a mistake in one of them. The computer does not know which one. So you type <strong>both</strong> again.</p><p>You know this from websites. When you choose a new password, you type it twice.</p>",
+     "terms": [
+      {
+       "word": "Double entry check",
+       "say": "The data is typed twice, and the computer compares the two.",
+       "eg": "Pickle, Pickle"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "First = Second",
+       "say": "Double entry: are they the same?"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch the double entry check",
+     "html": "<p>In the first try, the helper makes a mistake the first time.</p><!--flow--><p><strong>What to notice:</strong> the No arrow goes back to <strong>INPUT First</strong>, not to INPUT Second.</p>",
+     "watch": {
+      "name": "Type the name twice",
+      "code": "REPEAT\nINPUT First\nINPUT Second\nUNTIL First = Second?\nOUTPUT \"Saved \", First",
+      "pick": "Try",
+      "tries": [
+       {
+        "label": "With a mistake",
+        "in": [
+         "Pickle",
+         "Pikle",
+         "Pickle",
+         "Pickle"
+        ]
+       },
+       {
+        "label": "No mistake",
+        "in": [
+         "Max",
+         "Max"
+        ]
+       }
+      ],
+      "scene": "pettag"
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Double entry in pseudocode",
+     "html": "<p>There are two inputs in the loop, and one comparison.</p><div class=\"pc-pair\"><div class=\"pc-pair-col\"><p class=\"pc-pair-label\">Flowchart</p><!--flow--></div><div class=\"pc-pseudo\"><p class=\"pc-pair-label pc-pair-label--pseudo\">Pseudocode</p><pre class=\"pc-code pc-pseudocode\" tabindex=\"0\"><code><span class=\"ce-kw\">REPEAT</span>\n    <span class=\"ce-kw\">INPUT</span> First\n    <span class=\"ce-kw\">INPUT</span> Second\n<span class=\"ce-kw\">UNTIL</span> First = Second\n<span class=\"ce-kw\">OUTPUT</span> <span class=\"ce-str\">&quot;Saved &quot;</span>, First</code></pre></div>\n</div><details class=\"pc-hint\"><summary>See it in Python</summary><pre class=\"pc-code\"><code>first = input()\nsecond = input()\nwhile first != second:\n    first = input()\n    second = input()\nprint(\"Saved\", first)</code></pre><p><strong>Exam note:</strong> in Cambridge 0478 exams up to 2028, write your answers in pseudocode. Python gets no marks there, except in the 15-mark question.</p></details><p>What if you make the <strong>same</strong> mistake two times? Then both are Pikle, and the check does not find it. This does not happen often.</p>",
+     "chart": {
+      "name": "Type the name twice",
+      "code": "REPEAT\nINPUT First\nINPUT Second\nUNTIL First = Second?\nOUTPUT \"Saved \", First"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Somebody writes First = First. You type Pickle, and then Pikle. What happens?",
+     "options": [
+      "It saves Pickle and does not see the mistake",
+      "It asks for both names again",
+      "It saves Pikle",
+      "It never stops"
+     ],
+     "answer": 0,
+     "explain": "First is always the same as First. So the answer is always Yes, and Second is never used.",
+     "pos": 1,
+     "title": "Predict, then run",
+     "watch": {
+      "name": "It compares with itself",
+      "code": "REPEAT\nINPUT First\nINPUT Second\nUNTIL First = First?\nOUTPUT \"Saved \", First",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "Pickle, Pikle",
+        "in": [
+         "Pickle",
+         "Pikle"
+        ]
+       }
+      ],
+      "scene": "pettag",
+      "wait": true,
+      "oops": [
+       "Pickle, Pikle"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The visual check",
+     "html": "<p>In a <strong>visual check</strong>, a person does the work. The screen shows the data. You look at it, and compare it with the original.</p><!--term--><p>You do this when you order food. The screen says: “Toast. Is this right?” You wanted soup, so you say no.</p><ul><li><strong>Good:</strong> you type everything only once.</li><li><strong>Bad:</strong> people are tired or in a hurry. They say yes, and do not look.</li></ul>",
+     "terms": [
+      {
+       "word": "Visual check",
+       "say": "A person looks at the data and compares it with the original.",
+       "eg": "“Toast. Is this right?”"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Visual check",
+       "say": "A person compares it with the original"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch the visual check",
+     "html": "<p>You want soup, but you tap Toast. <strong>Correct</strong> is Y for yes, or N for no.</p><!--flow--><p><strong>What to notice:</strong> the program only shows the data and asks. The <strong>person</strong> decides if it is right.</p>",
+     "watch": {
+      "name": "A snack order",
+      "code": "REPEAT\nINPUT Snack\nOUTPUT Snack\nINPUT Correct\nUNTIL Correct = \"Y\"?\nOUTPUT \"Ordered \", Snack",
+      "pick": "You type",
+      "tries": [
+       {
+        "label": "Toast, N, Soup, Y",
+        "in": [
+         "Toast",
+         "N",
+         "Soup",
+         "Y"
+        ]
+       },
+       {
+        "label": "Soup, Y",
+        "in": [
+         "Soup",
+         "Y"
+        ]
+       }
+      ],
+      "scene": "snack"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "In a visual check, the computer decides if the data is correct.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The computer only shows the data. A person looks at it and compares it with the original."
+    },
+    {
+     "type": "sort",
+     "ask": "Is each check validation or verification?",
+     "sort": {
+      "groups": [
+       "Validation",
+       "Verification"
+      ],
+      "items": [
+       [
+        "Type a new password twice",
+        "Verification"
+       ],
+       [
+        "The age must be from 5 to 18",
+        "Validation"
+       ],
+       [
+        "Read the phone number back to the customer",
+        "Verification"
+       ],
+       [
+        "The name box must not be empty",
+        "Validation"
+       ],
+       [
+        "The code must be 2 letters and 3 digits",
+        "Validation"
+       ],
+       [
+        "Compare the list on the screen with the paper list",
+        "Verification"
+       ]
+      ]
+     },
+     "explain": "Validation uses a rule: is it sensible? Verification compares the data with the original, or with a second copy.",
+     "title": "Validation or verification?"
+    },
+    {
+     "type": "trace",
+     "ask": "The helper types Rex, Rxe, Rex and Rex. Finish the trace table.",
+     "chart": {
+      "name": "Type the name twice",
+      "code": "REPEAT\nINPUT First\nINPUT Second\nUNTIL First = Second?\nOUTPUT \"Saved \", First"
+     },
+     "columns": [
+      "First",
+      "Second",
+      "OUTPUT"
+     ],
+     "given": 1,
+     "explain": "Rex and Rxe are different, so both names are typed again. Then they are the same, and the name is saved.",
+     "rows": [
+      [
+       "Rex",
+       "Rxe",
+       null
+      ],
+      [
+       "Rex",
+       "Rex",
+       "Saved Rex"
+      ]
+     ],
+     "note": "Go from left to right. Leave a box empty if nothing changes there. The first row is done for you.",
+     "title": "Your turn: trace the double entry"
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the missing parts. This is a visual check for a phone number.",
+     "code": [
+      "REPEAT",
+      "    INPUT Phone",
+      "    [[OUTPUT]] Phone",
+      "    OUTPUT \"Is this right?\"",
+      "    INPUT [[Correct]]",
+      "[[UNTIL]] Correct = [[\"Y\"]]"
+     ],
+     "extra": [
+      "\"N\"",
+      "IF",
+      "Second"
+     ],
+     "explain": "Show the number, and ask the person. Do it again until the answer is Y."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the check that never says no",
+     "html": "<p><strong>Story:</strong> The shop types each name twice. But the tags are still wrong! Yesterday it made a tag for Pikle.</p><ol><li>Run it. Type Pickle, and then Pikle.</li><li>It is happy! What does the question compare?</li><li>Correct the question, and test it again.</li></ol>",
+     "flow": {
+      "answer": "REPEAT\nINPUT First\nINPUT Second\nUNTIL First = Second?\nOUTPUT \"Saved \", First",
+      "symbols": [
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         "Pickle",
+         "Pikle",
+         "Pickle",
+         "Pickle"
+        ],
+        "out": [
+         "Saved Pickle"
+        ]
+       },
+       {
+        "in": [
+         "Max",
+         "Max"
+        ],
+        "out": [
+         "Saved Max"
+        ]
+       },
+       {
+        "in": [
+         "Rex",
+         "Rxe",
+         "Bella",
+         "Bella"
+        ],
+        "out": [
+         "Saved Bella"
+        ]
+       }
+      ],
+      "start": "REPEAT\nINPUT First\nINPUT Second\nUNTIL First = First?\nOUTPUT \"Saved \", First",
+      "scene": "pettag",
+      "extra": [
+       "First = First?",
+       "First <> Second?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "The question must use both names: the first one and the second one.",
+     "solution": [
+      "START",
+      "Input / output: INPUT First",
+      "Input / output: INPUT Second",
+      "Decision: First = Second? Yes goes to “OUTPUT \"Saved \", First”. No goes to “INPUT First”.",
+      "Input / output: OUTPUT \"Saved \", First",
+      "STOP"
+     ],
+     "done": "Now the shop finds the mistake before it cuts the metal."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: order a snack",
+     "html": "<p><strong>Story:</strong> A café has a screen for orders. You type a snack. The screen shows it. Then you type <strong>Y</strong> if it is right, or <strong>N</strong> if it is wrong.</p><ol><li>Input Snack, and show it.</li><li>Input <strong>Correct</strong>.</li><li>Ask if Correct is \"Y\". <strong>No</strong> goes back to INPUT Snack.</li><li>At the end, show: Ordered, and the snack.</li></ol><p>Test it with Toast, N, Soup, Y.</p>",
+     "flow": {
+      "answer": "REPEAT\nINPUT Snack\nOUTPUT Snack\nINPUT Correct\nUNTIL Correct = \"Y\"?\nOUTPUT \"Ordered \", Snack",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         "Toast",
+         "N",
+         "Soup",
+         "Y"
+        ],
+        "out": [
+         "Toast",
+         "Soup",
+         "Ordered Soup"
+        ]
+       },
+       {
+        "in": [
+         "Salad",
+         "Y"
+        ],
+        "out": [
+         "Salad",
+         "Ordered Salad"
+        ]
+       },
+       {
+        "in": [
+         "Tea",
+         "N",
+         "Tea",
+         "N",
+         "Milk",
+         "Y"
+        ],
+        "out": [
+         "Tea",
+         "Tea",
+         "Milk",
+         "Ordered Milk"
+        ]
+       }
+      ],
+      "scene": "snack",
+      "extra": [
+       "Correct = \"N\"?",
+       "OUTPUT Correct"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Three steps are in the loop: input the snack, show the snack, input the answer.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Snack",
+      "Input / output: OUTPUT Snack",
+      "Input / output: INPUT Correct",
+      "Decision: Correct = \"Y\"? Yes goes to “OUTPUT \"Ordered \", Snack”. No goes to “INPUT Snack”.",
+      "Input / output: OUTPUT \"Ordered \", Snack",
+      "STOP"
+     ],
+     "done": "You get the snack that you wanted. That is a visual check."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You now know the difference between validation and verification.</p>",
+     "remember": [
+      "Validation: is it sensible? Verification: was it entered correctly?",
+      "Neither one proves that the data is true."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "test-data",
+   "title": "Test Data",
+   "summary": "Choose normal, abnormal, extreme and boundary data, and use it to find mistakes at the limits.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "How do you test a check?",
+     "html": "<p>A quiz program accepts marks from <strong>0 to 20</strong>. You wrote a range check. Does it work?</p><p>You cannot test every number in the world. So choose a few values that are good at finding mistakes. This is <strong>test data</strong>.</p><p>For each value, first say what <strong>should</strong> happen: accept or reject. Then run the program and compare.</p><p>There are four kinds of test data. You will meet them one by one.</p>",
+     "cheat": [
+      {
+       "code": "Test data",
+       "say": "Values that you choose to test a program"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Normal and abnormal data",
+     "html": "<p><strong>Normal data</strong> is sensible. Most people type values like this. The program must accept it.</p><!--term--><p><strong>Abnormal data</strong> is wrong. The program must reject it.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Kind</th><th scope=\"col\">Marks from 0 to 20</th><th scope=\"col\">What should happen</th></tr></thead><tbody><tr><td>Normal</td><td>7, 12, 15</td><td>Accept</td></tr><tr><td>Abnormal</td><td>35, -8, “ten”</td><td>Reject</td></tr></tbody></table></div><p>Abnormal data can also be the wrong <strong>type</strong>, such as the word ten. A type check must stop it.</p>",
+     "terms": [
+      {
+       "word": "Normal data",
+       "say": "Sensible data that should be accepted.",
+       "eg": "12, for marks from 0 to 20"
+      },
+      {
+       "word": "Abnormal data",
+       "say": "Data that should be rejected.",
+       "eg": "35, or “ten”"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Normal",
+       "say": "Accept"
+      },
+      {
+       "code": "Abnormal",
+       "say": "Reject"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Extreme data",
+     "html": "<p>Most mistakes hide at the limits. So test the limits!</p><p><strong>Extreme data</strong> is the largest and the smallest value that the program <strong>accepts</strong>.</p><!--term--><p>For marks from 0 to 20, the extreme data is <strong>0</strong> and <strong>20</strong>. There are only two values.</p>",
+     "terms": [
+      {
+       "word": "Extreme data",
+       "say": "The largest and the smallest values that are accepted.",
+       "eg": "0 and 20"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Extreme",
+       "say": "The largest and smallest accepted"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Boundary data",
+     "html": "<p>A limit is like a wall between good and bad values. <strong>Boundary data</strong> is a <strong>pair</strong>: one value on each side of the wall.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Limit</th><th scope=\"col\">Reject</th><th scope=\"col\">Accept</th></tr></thead><tbody><tr><td>Bottom</td><td>-1</td><td>0</td></tr><tr><td>Top</td><td>21</td><td>20</td></tr></tbody></table></div><p>So 20 has two jobs. It is extreme data, and it is also one half of a boundary pair.</p>",
+     "terms": [
+      {
+       "word": "Boundary data",
+       "say": "The values on each side of a limit: the last accepted and the first rejected.",
+       "eg": "20 and 21"
+      }
+     ],
+     "image": {
+      "src": "flowchart-course-2/test-data-line.svg",
+      "alt": "A number line for marks from 0 to 20. Green, accept: 0 and 20 are extreme, and 12 is normal. Red, reject: -1 and 21 are just outside, and 35 is abnormal. The pairs -1 and 0, and 20 and 21, are boundary data.",
+      "width": 640,
+      "height": 430
+     },
+     "cheat": [
+      {
+       "code": "Boundary",
+       "say": "A pair: last accepted, first rejected"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Watch the tests",
+     "html": "<p>Before you press Play, say it: accept or reject?</p><!--flow--><p><strong>What to notice:</strong> -1 and 0 are neighbours, but they follow different paths. That is the boundary.</p>",
+     "watch": {
+      "name": "Marks from 0 to 20",
+      "code": "INPUT Score\nIF Score >= 0 AND Score <= 20? THEN\nOUTPUT \"Accept\"\nELSE\nOUTPUT \"Reject\"\nENDIF",
+      "pick": "Mark",
+      "tries": [
+       {
+        "label": "12",
+        "in": [
+         12
+        ]
+       },
+       {
+        "label": "35",
+        "in": [
+         35
+        ]
+       },
+       {
+        "label": "-1",
+        "in": [
+         -1
+        ]
+       },
+       {
+        "label": "0",
+        "in": [
+         0
+        ]
+       },
+       {
+        "label": "20",
+        "in": [
+         20
+        ]
+       },
+       {
+        "label": "21",
+        "in": [
+         21
+        ]
+       }
+      ],
+      "scene": "marks"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A lift takes 1 to 8 people. What is the extreme data?",
+     "options": [
+      "1 and 8",
+      "0 and 9",
+      "8 and 9",
+      "4 and 5"
+     ],
+     "answer": 0,
+     "explain": "Extreme data is always accepted. 0 and 9 are rejected, so they are not extreme data.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "This program has > in place of >=. Which test finds the mistake?",
+     "options": [
+      "0",
+      "12",
+      "20",
+      "35"
+     ],
+     "answer": 0,
+     "explain": "0 should be accepted, but 0 > 0 is false. The other three tests give the right result, so they do not see the mistake.",
+     "pos": 0,
+     "title": "Predict, then run",
+     "watch": {
+      "name": "The smallest mark is lost",
+      "code": "INPUT Score\nIF Score > 0 AND Score <= 20? THEN\nOUTPUT \"Accept\"\nELSE\nOUTPUT \"Reject\"\nENDIF",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "0",
+        "in": [
+         0
+        ]
+       },
+       {
+        "label": "12",
+        "in": [
+         12
+        ]
+       }
+      ],
+      "scene": "marks",
+      "wait": true,
+      "oops": [
+       "0"
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "This program has 21 in place of 20. Which test finds the mistake?",
+     "options": [
+      "21",
+      "20",
+      "0",
+      "35"
+     ],
+     "answer": 0,
+     "explain": "21 should be rejected, but the program accepts it. This is why you need both halves of the boundary pair.",
+     "pos": 2,
+     "title": "Predict, then run",
+     "watch": {
+      "name": "One mark too many",
+      "code": "INPUT Score\nIF Score >= 0 AND Score <= 21? THEN\nOUTPUT \"Accept\"\nELSE\nOUTPUT \"Reject\"\nENDIF",
+      "pick": "Input",
+      "tries": [
+       {
+        "label": "21",
+        "in": [
+         21
+        ]
+       },
+       {
+        "label": "20",
+        "in": [
+         20
+        ]
+       }
+      ],
+      "scene": "marks",
+      "wait": true,
+      "oops": [
+       "21"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A test plan",
+     "html": "<p>Write your tests in a table before you run the program. In an exam, give the <strong>value</strong>, the <strong>kind</strong> and the <strong>reason</strong>.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Value</th><th scope=\"col\">Kind</th><th scope=\"col\">Reason</th><th scope=\"col\">Expected result</th></tr></thead><tbody><tr><td>12</td><td>Normal</td><td>A usual mark</td><td>Accept</td></tr><tr><td>35</td><td>Abnormal</td><td>Too large</td><td>Reject</td></tr><tr><td>0</td><td>Extreme</td><td>The smallest accepted</td><td>Accept</td></tr><tr><td>20</td><td>Extreme</td><td>The largest accepted</td><td>Accept</td></tr><tr><td>20 and 21</td><td>Boundary</td><td>Each side of the top limit</td><td>Accept 20, reject 21</td></tr></tbody></table></div><p>Be exact. “A large number” is not test data. Write 35.</p>",
+     "cheat": [
+      {
+       "code": "Expected result",
+       "say": "Accept or reject. Decide it first"
+      }
+     ]
+    },
+    {
+     "type": "sort",
+     "ask": "A swimming club takes children from 7 to 17 years old. What kind of test data is each value?",
+     "sort": {
+      "groups": [
+       "Normal",
+       "Abnormal",
+       "Extreme"
+      ],
+      "items": [
+       [
+        "12",
+        "Normal"
+       ],
+       [
+        "7",
+        "Extreme"
+       ],
+       [
+        "40",
+        "Abnormal"
+       ],
+       [
+        "17",
+        "Extreme"
+       ],
+       [
+        "10",
+        "Normal"
+       ],
+       [
+        "“six”",
+        "Abnormal"
+       ]
+      ]
+     },
+     "explain": "7 and 17 are the limits, and the club accepts them. 40 is too old, and “six” is a word.",
+     "title": "Which kind?"
+    },
+    {
+     "type": "quiz",
+     "ask": "The same club takes ages 7 to 17. Which pair is boundary data for the lowest age?",
+     "options": [
+      "6 and 7",
+      "7 and 8",
+      "7 and 17",
+      "5 and 6"
+     ],
+     "answer": 0,
+     "explain": "6 is the first rejected value, and 7 is the last accepted value on this side.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "[[Normal]] data should be accepted.",
+      "[[Abnormal]] data should be rejected.",
+      "The largest accepted value is [[extreme]] data.",
+      "One value on each side of a limit is [[boundary]] data."
+     ],
+     "extra": [
+      "Visual",
+      "random"
+     ],
+     "explain": "These four names are in the syllabus. Learn them well."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: find two mistakes",
+     "html": "<p><strong>Story:</strong> A teacher types the marks of a quiz, from <strong>0 to 20</strong>. This program has <strong>two</strong> mistakes in one condition. With 12, everything looks fine!</p><ol><li>Test the bottom limit: -1 and 0.</li><li>Test the top limit: 20 and 21.</li><li>Which two tests give the wrong result? Correct the condition.</li></ol>",
+     "flow": {
+      "answer": "INPUT Score\nIF Score >= 0 AND Score <= 20? THEN\nOUTPUT \"Accept\"\nELSE\nOUTPUT \"Reject\"\nENDIF",
+      "symbols": [
+       "process"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         0
+        ],
+        "out": [
+         "Accept"
+        ]
+       },
+       {
+        "in": [
+         21
+        ],
+        "out": [
+         "Reject"
+        ]
+       },
+       {
+        "in": [
+         -1
+        ],
+        "out": [
+         "Reject"
+        ]
+       },
+       {
+        "in": [
+         20
+        ],
+        "out": [
+         "Accept"
+        ]
+       },
+       {
+        "in": [
+         12
+        ],
+        "out": [
+         "Accept"
+        ]
+       }
+      ],
+      "start": "INPUT Score\nIF Score > 0 AND Score <= 21? THEN\nOUTPUT \"Accept\"\nELSE\nOUTPUT \"Reject\"\nENDIF",
+      "scene": "marks",
+      "extra": [
+       "Score > 0 AND Score <= 21?",
+       "Score > 0 AND Score <= 20?",
+       "Score >= 0 AND Score <= 21?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "0 must be accepted, so use >=. 21 must be rejected, so the top limit is 20.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Score",
+      "Decision: Score >= 0 AND Score <= 20? Yes goes to “OUTPUT \"Accept\"”. No goes to “OUTPUT \"Reject\"”.",
+      "Input / output: OUTPUT \"Accept\"",
+      "Input / output: OUTPUT \"Reject\"",
+      "STOP"
+     ],
+     "done": "Your boundary data found both mistakes. Normal data alone found nothing!"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the swimming club",
+     "html": "<p><strong>Story:</strong> The swimming club takes children from <strong>7 to 17</strong>. Type an age. The program shows: Accept, or: Reject.</p><p>First write a test plan on paper: one normal value, one abnormal value, the two extreme values and the two boundary pairs. Then draw the program, and run your tests.</p>",
+     "flow": {
+      "answer": "INPUT Age\nIF Age >= 7 AND Age <= 17? THEN\nOUTPUT \"Accept\"\nELSE\nOUTPUT \"Reject\"\nENDIF",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         6
+        ],
+        "out": [
+         "Reject"
+        ]
+       },
+       {
+        "in": [
+         7
+        ],
+        "out": [
+         "Accept"
+        ]
+       },
+       {
+        "in": [
+         12
+        ],
+        "out": [
+         "Accept"
+        ]
+       },
+       {
+        "in": [
+         17
+        ],
+        "out": [
+         "Accept"
+        ]
+       },
+       {
+        "in": [
+         18
+        ],
+        "out": [
+         "Reject"
+        ]
+       },
+       {
+        "in": [
+         40
+        ],
+        "out": [
+         "Reject"
+        ]
+       }
+      ],
+      "scene": "swim",
+      "extra": [
+       "Age > 7 AND Age < 17?",
+       "Age >= 7 OR Age <= 17?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Ask one question with two parts. Both 7 and 17 are accepted.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Age",
+      "Decision: Age >= 7 AND Age <= 17? Yes goes to “OUTPUT \"Accept\"”. No goes to “OUTPUT \"Reject\"”.",
+      "Input / output: OUTPUT \"Accept\"",
+      "Input / output: OUTPUT \"Reject\"",
+      "STOP"
+     ],
+     "done": "Your program passes all the tests: 6, 7, 12, 17, 18 and 40."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now choose test data that finds mistakes.</p>",
+     "remember": [
+      "Say the value and what should happen: accept or reject.",
+      "Boundary data comes in pairs."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ticket-checker",
+   "title": "Quiz and Project: Ticket Checker",
+   "summary": "Answer 8 questions. Then make a program for the school show: it makes a check digit, tests a ticket and counts the seats.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 4 review",
+     "html": "<p>You know six validation checks and two verification checks now. Each validation check asks a different question:</p><ul><li>First, answer 8 questions.</li><li>Then do the project: a ticket checker for the school show.</li></ul><p>If you get stuck, go back to the lesson and come again.</p>",
+     "image": {
+      "src": "flowchart-course-2/which-check.svg",
+      "alt": "A table of questions and checks. Is anything there? Presence check. Is it the right kind? Type check. Is it too big or too small? Range check. How many characters? Length check. Does it fit the pattern? Format check. Is a digit wrong? Check digit.",
+      "width": 640,
+      "height": 520
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which check makes sure that a month number is from 1 to 12?",
+     "options": [
+      "Range check",
+      "Length check",
+      "Presence check",
+      "Check digit"
+     ],
+     "answer": 0,
+     "explain": "There is a lowest value, 1, and a highest value, 12.",
+     "pos": 2,
+     "title": "Question 1 of 8"
+    },
+    {
+     "type": "quiz",
+     "ask": "A form rejects an empty name box. Which check is this?",
+     "options": [
+      "Presence check",
+      "Format check",
+      "Type check",
+      "Range check"
+     ],
+     "answer": 0,
+     "explain": "A presence check makes sure that something has been typed.",
+     "pos": 1,
+     "title": "Question 2 of 8"
+    },
+    {
+     "type": "quiz",
+     "ask": "A PIN must have 4 characters. Which check rejects 12345?",
+     "options": [
+      "Length check",
+      "Visual check",
+      "Double entry check",
+      "Presence check"
+     ],
+     "answer": 0,
+     "explain": "12345 has 5 characters. A length check counts them.",
+     "pos": 3,
+     "title": "Question 3 of 8"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is verification?",
+     "options": [
+      "Typing an email address twice",
+      "Checking that an age is from 11 to 16",
+      "Checking that a box is not empty",
+      "Testing a check digit"
+     ],
+     "answer": 0,
+     "explain": "Double entry compares the data with a second copy. The others use a rule, so they are validation.",
+     "pos": 0,
+     "title": "Question 4 of 8"
+    },
+    {
+     "type": "quiz",
+     "ask": "A check digit is (3 x first + 2 x second + third) MOD 10. What is the check digit for 413?",
+     "options": [
+      "7",
+      "8",
+      "17",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "12 + 2 + 3 is 17. 17 divided by 10 leaves 7.",
+     "pos": 2,
+     "title": "Question 5 of 8"
+    },
+    {
+     "type": "quiz",
+     "ask": "A program accepts marks from 1 to 50. What is the boundary data for the top limit?",
+     "options": [
+      "50 and 51",
+      "1 and 50",
+      "49 and 50",
+      "51 and 52"
+     ],
+     "answer": 0,
+     "explain": "50 is the last accepted value, and 51 is the first rejected value.",
+     "pos": 1,
+     "title": "Question 6 of 8"
+    },
+    {
+     "type": "fill",
+     "title": "Question 7 of 8: fill in the blanks",
+     "ask": "This program accepts ages from 5 to 11. Tap the missing parts.",
+     "code": [
+      "REPEAT",
+      "    INPUT Age",
+      "UNTIL Age [[>=]] 5 [[AND]] Age <= 11"
+     ],
+     "extra": [
+      "OR",
+      "<="
+     ],
+     "explain": "5 is accepted, so use >=. Both parts must be true, so use AND."
+    },
+    {
+     "type": "fill",
+     "title": "Question 8 of 8: fill in the blanks",
+     "ask": "This is a double entry check. Tap the missing parts.",
+     "code": [
+      "REPEAT",
+      "    INPUT First",
+      "    INPUT [[Second]]",
+      "UNTIL First [[=]] Second"
+     ],
+     "extra": [
+      "First",
+      "<>"
+     ],
+     "explain": "Type the data twice. Stop when the two are the same."
+    },
+    {
+     "type": "learn",
+     "title": "Project: ticket checker",
+     "html": "<p>Your school has a show tonight. Each ticket has 4 digits and a check digit. People at the door type the number. You make the programs.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">What it does</th><th scope=\"col\">Check</th></tr></thead><tbody><tr><td>1. Make the digit</td><td>Work out the check digit for a new ticket</td><td>Check digit</td></tr><tr><td>2. Check a ticket</td><td>Say if a typed ticket is valid</td><td>Check digit</td></tr><tr><td>3. How many tickets?</td><td>Sell 1 to 6 tickets to each person</td><td>Range check</td></tr></tbody></table></div><p>The weights are 4, 3, 2 and 1. Try it by hand with ticket 4173:</p><p>4 * 4 + 1 * 3 + 7 * 2 + 3 * 1 = 36. The remainder is 6, so the ticket says <strong>41736</strong>.</p>",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Part 1: make the check digit",
+     "html": "<p>The board has a loop that asks for 4 digits. But it does not work out anything yet. Add three boxes:</p><ol><li>Set the total to 0 <strong>before</strong> the loop. Tap START and add a process.</li><li>Tap <strong>INPUT Digit</strong> and add a process. Multiply the digit by its weight, and add it to the total.</li><li>Tap <strong>Place &lt;= 4?</strong> and add an output. It is on the No path. Show the remainder, and then add STOP.</li></ol><p>For 4, 1, 7, 3 it must show 6.</p>",
+     "flow": {
+      "answer": "Total ← 0\nFOR Place ← 1 TO 4\nINPUT Digit\nTotal ← Total + Digit * (5 - Place)\nNEXT Place\nOUTPUT MOD(Total, 10)",
+      "symbols": [
+       "terminator",
+       "process",
+       "output"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         4,
+         1,
+         7,
+         3
+        ],
+        "out": [
+         6
+        ]
+       },
+       {
+        "in": [
+         4,
+         7,
+         1,
+         3
+        ],
+        "out": [
+         2
+        ]
+       },
+       {
+        "in": [
+         2,
+         5,
+         8,
+         0
+        ],
+        "out": [
+         9
+        ]
+       },
+       {
+        "in": [
+         9,
+         9,
+         9,
+         9
+        ],
+        "out": [
+         0
+        ]
+       }
+      ],
+      "start": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 140,
+         "y": 30
+        },
+        {
+         "id": 4,
+         "type": "process",
+         "text": "Place ← 1",
+         "x": 140,
+         "y": 206
+        },
+        {
+         "id": 6,
+         "type": "decision",
+         "text": "Place <= 4?",
+         "x": 140,
+         "y": 298
+        },
+        {
+         "id": 8,
+         "type": "io",
+         "text": "INPUT Digit",
+         "x": 140,
+         "y": 420
+        },
+        {
+         "id": 12,
+         "type": "process",
+         "text": "Place ← Place + 1",
+         "x": 140,
+         "y": 612
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 11,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 12,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 14,
+         "from": 12,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        }
+       ]
+      },
+      "scene": "ticket",
+      "extra": [
+       "Total ← Total + Digit * Place",
+       "OUTPUT Total",
+       "Total ← 1"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Place goes 1, 2, 3, 4 and the weights go 4, 3, 2, 1. So the weight is 5 - Place.",
+     "solution": [
+      "START",
+      "Process: Total ← 0",
+      "Process: Place ← 1",
+      "Decision: Place <= 4? Yes goes to “INPUT Digit”. No goes to “OUTPUT MOD(Total, 10)”.",
+      "Input / output: INPUT Digit",
+      "Process: Total ← Total + Digit * (5 - Place)",
+      "Process: Place ← Place + 1",
+      "Input / output: OUTPUT MOD(Total, 10)",
+      "STOP"
+     ],
+     "done": "You can print the tickets now!",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Part 2: check a ticket",
+     "html": "<p>It is 7 o’clock. People come to the door. You type the 4 digits of a ticket, and then the check digit.</p><p>The board works out the total. Add the rest:</p><ol><li>Tap <strong>Place &lt;= 4?</strong> and add an input for the check digit.</li><li>Ask if the remainder is the same.</li><li>Show: Valid, or: Not valid. Both paths go to STOP.</li></ol><p>41736 must be valid. If two digits change places, 47136, it must not be valid.</p>",
+     "flow": {
+      "answer": "Total ← 0\nFOR Place ← 1 TO 4\nINPUT Digit\nTotal ← Total + Digit * (5 - Place)\nNEXT Place\nINPUT Check\nIF MOD(Total, 10) = Check? THEN\nOUTPUT \"Valid\"\nELSE\nOUTPUT \"Not valid\"\nENDIF",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         4,
+         1,
+         7,
+         3,
+         6
+        ],
+        "out": [
+         "Valid"
+        ]
+       },
+       {
+        "in": [
+         4,
+         7,
+         1,
+         3,
+         6
+        ],
+        "out": [
+         "Not valid"
+        ]
+       },
+       {
+        "in": [
+         9,
+         9,
+         9,
+         9,
+         0
+        ],
+        "out": [
+         "Valid"
+        ]
+       },
+       {
+        "in": [
+         2,
+         5,
+         8,
+         0,
+         8
+        ],
+        "out": [
+         "Not valid"
+        ]
+       }
+      ],
+      "start": {
+       "words": [
+        "Yes",
+        "No"
+       ],
+       "shapes": [
+        {
+         "id": 1,
+         "type": "terminator",
+         "text": "START",
+         "x": 150,
+         "y": 30
+        },
+        {
+         "id": 2,
+         "type": "process",
+         "text": "Total ← 0",
+         "x": 150,
+         "y": 114
+        },
+        {
+         "id": 4,
+         "type": "process",
+         "text": "Place ← 1",
+         "x": 150,
+         "y": 206
+        },
+        {
+         "id": 6,
+         "type": "decision",
+         "text": "Place <= 4?",
+         "x": 150,
+         "y": 298
+        },
+        {
+         "id": 8,
+         "type": "io",
+         "text": "INPUT Digit",
+         "x": 150,
+         "y": 420
+        },
+        {
+         "id": 10,
+         "type": "process",
+         "text": "Total ← Total + Digit * (5 - Place)",
+         "x": 150,
+         "y": 512
+        },
+        {
+         "id": 12,
+         "type": "process",
+         "text": "Place ← Place + 1",
+         "x": 150,
+         "y": 612
+        }
+       ],
+       "lines": [
+        {
+         "id": 3,
+         "from": 1,
+         "fromSide": "bottom",
+         "to": 2,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 5,
+         "from": 2,
+         "fromSide": "bottom",
+         "to": 4,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 7,
+         "from": 4,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 9,
+         "from": 6,
+         "fromSide": "bottom",
+         "to": 8,
+         "toSide": "top",
+         "label": "yes"
+        },
+        {
+         "id": 11,
+         "from": 8,
+         "fromSide": "bottom",
+         "to": 10,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 13,
+         "from": 10,
+         "fromSide": "bottom",
+         "to": 12,
+         "toSide": "top",
+         "label": ""
+        },
+        {
+         "id": 14,
+         "from": 12,
+         "fromSide": "bottom",
+         "to": 6,
+         "toSide": "top",
+         "label": ""
+        }
+       ]
+      },
+      "scene": "ticket",
+      "extra": [
+       "Total = Check?",
+       "MOD(Total, 10) <> Check?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Do the same as with the gym card: compare MOD(Total, 10) with Check.",
+     "solution": [
+      "START",
+      "Process: Total ← 0",
+      "Process: Place ← 1",
+      "Decision: Place <= 4? Yes goes to “INPUT Digit”. No goes to “INPUT Check”.",
+      "Input / output: INPUT Digit",
+      "Process: Total ← Total + Digit * (5 - Place)",
+      "Process: Place ← Place + 1",
+      "Input / output: INPUT Check",
+      "Decision: MOD(Total, 10) = Check? Yes goes to “OUTPUT \"Valid\"”. No goes to “OUTPUT \"Not valid\"”.",
+      "Input / output: OUTPUT \"Valid\"",
+      "Input / output: OUTPUT \"Not valid\"",
+      "STOP"
+     ],
+     "done": "Now try 9, 1, 7, 3, 6. It is a wrong ticket, but it passes! A check digit finds many mistakes, not all of them.",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Part 3: how many tickets?",
+     "html": "<p>One person can buy <strong>1 to 6</strong> tickets. Draw the whole program. It asks for the number of tickets, and asks again until the number is good. Then it shows the number.</p><p>Before you begin, choose your test data. What is the boundary data at each limit?</p><p>For 0, 7 and 3 it must show only 3.</p>",
+     "flow": {
+      "answer": "REPEAT\nINPUT Tickets\nUNTIL Tickets >= 1 AND Tickets <= 6?\nOUTPUT Tickets",
+      "symbols": [
+       "terminator",
+       "input",
+       "output",
+       "process",
+       "decision"
+      ],
+      "words": true,
+      "cases": [
+       {
+        "in": [
+         0,
+         7,
+         3
+        ],
+        "out": [
+         3
+        ]
+       },
+       {
+        "in": [
+         1
+        ],
+        "out": [
+         1
+        ]
+       },
+       {
+        "in": [
+         6
+        ],
+        "out": [
+         6
+        ]
+       }
+      ],
+      "scene": "ticket",
+      "extra": [
+       "Tickets > 1 AND Tickets < 6?",
+       "Tickets >= 1 OR Tickets <= 6?"
+      ]
+     },
+     "checks": [
+      {
+       "type": "complete",
+       "label": "Has START, STOP and all its arrows",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "symbols",
+       "label": "Has every step in the right symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "decision",
+       "label": "Asks a question in a decision symbol",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "loop",
+       "label": "Has a loop: an arrow that goes back",
+       "fail": "Look at this part again."
+      },
+      {
+       "type": "output",
+       "label": "Shows the right answer in every test",
+       "fail": "Look at this part again."
+      }
+     ],
+     "hint": "Input the number first, and then ask one question with both limits. No goes back to the input.",
+     "solution": [
+      "START",
+      "Input / output: INPUT Tickets",
+      "Decision: Tickets >= 1 AND Tickets <= 6? Yes goes to “OUTPUT Tickets”. No goes to “INPUT Tickets”.",
+      "Input / output: OUTPUT Tickets",
+      "STOP"
+     ],
+     "done": "The show can begin! The boundary data is 0 and 1, and 6 and 7. Your program passes all four.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You can now stop wrong data, and choose good test data for your checks.</p>",
+     "remember": [
+      "Choose the right check for each input, then test it at its limits."
+     ]
+    }
+   ]
+  }
+ ]
+}

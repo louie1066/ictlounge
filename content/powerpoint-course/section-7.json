@@ -1,0 +1,2890 @@
+{
+ "lessons": [
+  {
+   "id": "words-table-or-chart",
+   "title": "Words, Table or Chart?",
+   "summary": "Look at your facts, then choose the best way to show them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Facts that are easy to find",
+     "html": "<p>Your audience has only a few seconds for each slide. Long sentences with many facts are slow to read.</p><!--term--><p>Try it: read slide 1. Then click slide 2. Where is the art club? Now the club has a new day: click <strong>Tuesday</strong> and change it to <strong>Thursday</strong>.</p>",
+     "terms": [
+      {
+       "word": "Table",
+       "say": "Facts set out in rows and columns, so that they are easy to find."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our clubs in words",
+        "body": [
+         "Chess is on Monday in Room 4",
+         "Art is on Tuesday in Room 12, and drama is on Friday in the hall"
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Our clubs in a table",
+        "pics": [
+         {
+          "table": [
+           [
+            "Club",
+            "Day",
+            "Room"
+           ],
+           [
+            "Chess",
+            "Monday",
+            "4"
+           ],
+           [
+            "Art",
+            "Tuesday",
+            "12"
+           ],
+           [
+            "Drama",
+            "Friday",
+            "Hall"
+           ]
+          ],
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "ts": 24
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cells"
+      ]
+     },
+     "after": "<p>In the table, you go to <strong>Art</strong> and look across. You do not have to read about the other clubs.</p>",
+     "powerpoint": {
+      "mouse": "click a cell, then type",
+      "note": "To move the whole table, drag its <strong>edge</strong>. On our practice slides, you can drag any part of it."
+     },
+     "cheat": [
+      {
+       "code": "Table",
+       "say": "For exact facts about many things"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is best in a table?",
+     "options": [
+      "The size and price of five tents",
+      "The name of your school",
+      "The story of your holiday",
+      "One photo of a mountain"
+     ],
+     "answer": 0,
+     "explain": "Every tent has the same kinds of facts: a size and a price. A table puts them in order.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Numbers that people compare",
+     "html": "<p>Sometimes the exact numbers do not matter so much. You want people to see which one is the biggest.</p><!--term--><p>Look at the picture. The two sides have the same numbers. Which side tells you faster that Tuesday was the busiest day?</p>",
+     "terms": [
+      {
+       "word": "Chart",
+       "say": "A picture of numbers. It makes them easy to compare."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/same-numbers-table-and-chart.svg",
+      "alt": "The books borrowed on four days, in a table and in a column chart: Monday 12, Tuesday 30, Wednesday 18, Thursday 24. In the table you read each exact number. In the chart you see at once that Tuesday was the busiest day",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>With the chart, you do not even read the numbers. The tallest column is the answer. You will make your own charts later in this section.</p>",
+     "cheat": [
+      {
+       "code": "Chart",
+       "say": "For numbers that people should compare"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Which one is best?",
+     "ask": "A café sold ice cream in six months. You want people to see at once which month was the best. What do you use?",
+     "options": [
+      "A chart",
+      "A table",
+      "A long sentence",
+      "A text box for each month"
+     ],
+     "answer": 0,
+     "explain": "People should compare six numbers, and the tallest column shows the best month. In a table they must read all six numbers first.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "One fact needs only words",
+     "html": "<p>A table and a chart both need some time to read. For one or two facts, a short line in big letters is better.</p><p>Ask yourself:</p><ul><li>One or two facts? Use <strong>words</strong>.</li><li>Exact facts about many things? Use a <strong>table</strong>.</li><li>Numbers to compare? Use a <strong>chart</strong>.</li></ul>",
+     "image": {
+      "src": "powerpoint-course/words-table-or-chart.svg",
+      "alt": "Three ways to show facts. Words are for one or two facts, such as We open at 9:00. A table is for exact facts about many things, such as the day and the room of each club. A chart is for numbers that people should compare, such as books on four days",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Words",
+       "say": "For one or two facts"
+      }
+     ],
+     "remember": [
+      "Use a table to show exact facts. Use a chart to compare numbers quickly.",
+      "If you have only one or two facts, use words."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "One fact: use [[words]].",
+      "Exact facts: use a [[table]].",
+      "Compare numbers: use a [[chart]]."
+     ],
+     "extra": [
+      "theme",
+      "layout"
+     ],
+     "explain": "First look at your facts. Then choose how to show them."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a table with one fact",
+     "html": "<p>This table has only one fact in it. The words are small, and the grid does not help anybody.</p><ul><li>Delete the table.</li><li>Type <strong>We open at 9:00</strong> in the empty box.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "The library",
+        "body": [],
+        "pics": [
+         {
+          "table": [
+           [
+            "What",
+            "Time"
+           ],
+           [
+            "We open at",
+            "9:00"
+           ]
+          ],
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "box": "body"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "rows"
+      ]
+     },
+     "hint": "Click the table. Click Delete, then Delete Table. The empty box comes back. Click it and type We open at 9:00.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "The table is gone",
+       "fail": "The table {got}. Click it, then use Delete and Delete Table.",
+       "slide": 1,
+       "gone": true
+      },
+      {
+       "type": "text",
+       "label": "The box says We open at 9:00",
+       "fail": "The box should say: We open at 9:00. It is {got}.",
+       "slide": 1,
+       "box": "body",
+       "is": "We open at 9:00"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: The library",
+      "- We open at 9:00",
+      "[Delete Table 1 from slide 1]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: when is the pool open?",
+     "html": "<p>Visitors want to know when they can swim. Put these facts in the table:</p><ul><li>Monday: opens at 8:00 and closes at 20:00</li><li>Saturday: opens at 10:00 and closes at 18:00</li><li>Sunday: opens at 10:00 and closes at 16:00</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our swimming pool",
+        "pics": [
+         {
+          "table": [
+           [
+            "Day",
+            "Opens",
+            "Closes"
+           ],
+           [
+            "Monday",
+            "",
+            ""
+           ],
+           [
+            "Saturday",
+            "",
+            ""
+           ],
+           [
+            "Sunday",
+            "",
+            ""
+           ]
+          ],
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "ts": 24
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cells"
+      ]
+     },
+     "hint": "Find the row Monday and the column Opens. Click that cell and type 8:00. Press Tab to go to the next cell.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "Every time is in the right cell",
+       "fail": "The table {got}. Look at the row and the column of that cell.",
+       "slide": 1,
+       "cells": [
+        [
+         "Day",
+         "Opens",
+         "Closes"
+        ],
+        [
+         "Monday",
+         "8:00",
+         "20:00"
+        ],
+        [
+         "Saturday",
+         "10:00",
+         "18:00"
+        ],
+        [
+         "Sunday",
+         "10:00",
+         "16:00"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Our swimming pool",
+      "[Fill in Table 1, slide 1: Day | Opens | Closes / Monday | 8:00 | 20:00 / Saturday | 10:00 | 18:00 / Sunday | 10:00 | 16:00]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "insert-a-table",
+   "title": "Insert a Table",
+   "summary": "Name the parts of a table, put a new table on a slide, and fill it in with the keyboard.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The parts of a table",
+     "html": "<p>You need three words for nearly every table tool.</p><!--term--><!--term--><!--term--><p>Try it: the parrot had a birthday. Find the row <strong>Parrot</strong> and the column <strong>Age</strong>. Change <strong>12</strong> to <strong>13</strong>.</p>",
+     "terms": [
+      {
+       "word": "Row",
+       "say": "A line of boxes that goes across a table."
+      },
+      {
+       "word": "Column",
+       "say": "A line of boxes that goes down a table."
+      },
+      {
+       "word": "Cell",
+       "say": "One box in a table."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/rows-columns-and-cells.svg",
+      "alt": "A table of pets with their age and food. A row goes across, a column goes down, and a cell is one box, such as the box with the word Fish",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our pets",
+        "pics": [
+         {
+          "table": [
+           [
+            "Pet",
+            "Age",
+            "Food"
+           ],
+           [
+            "Rabbit",
+            "3",
+            "Hay"
+           ],
+           [
+            "Parrot",
+            "12",
+            "Seeds"
+           ],
+           [
+            "Cat",
+            "7",
+            "Fish"
+           ]
+          ],
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "ts": 24,
+          "al": "lrl"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cells"
+      ]
+     },
+     "after": "<p>You changed one cell. The other cells stayed the same.</p>",
+     "cheat": [
+      {
+       "code": "Row",
+       "say": "Goes across"
+      },
+      {
+       "code": "Column",
+       "say": "Goes down"
+      },
+      {
+       "code": "Cell",
+       "say": "One box"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You look in the row Museum and the column Next bus. What do you find?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Bus times",
+        "pics": [
+         {
+          "table": [
+           [
+            "Stop",
+            "First bus",
+            "Next bus"
+           ],
+           [
+            "Park",
+            "9:10",
+            "9:40"
+           ],
+           [
+            "Museum",
+            "9:25",
+            "9:55"
+           ]
+          ],
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "ts": 24
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "9:55",
+      "9:25",
+      "9:40",
+      "9:10"
+     ],
+     "answer": 0,
+     "explain": "Go to Museum and look across. Stop under Next bus. That cell says 9:55.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Put a table on the slide",
+     "html": "<p>To make a table, you say how many columns and rows it has.</p><!--term--><p>Try it:</p><ol><li>Click <strong>Table</strong>.</li><li>Point at the squares until you see <strong>2x3 Table</strong>, then click. On a phone, type the two numbers and tap <strong>OK</strong>.</li><li>Type a film in the first cell.</li></ol>",
+     "terms": [
+      {
+       "word": "Table grid",
+       "say": "The small squares under Insert &gt; Table. Point at them to choose how many columns and rows you want."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/table-grid-on-a-slide.svg",
+      "alt": "Under Insert, Table there are small squares. The mouse points at the third square in the fourth line, and the menu says 3x4 Table. The slide gets a table with 3 columns and 4 rows. The first number is the columns, the second is the rows",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "My favourite films",
+        "body": []
+       }
+      ],
+      "tools": [
+       "table"
+      ]
+     },
+     "after": "<p>The table went into the empty box, under the title. The columns come first: 2x3 means 2 columns and 3 rows.</p>",
+     "powerpoint": {
+      "path": "Insert > Table",
+      "note": "Point at the squares and click. To type the numbers, choose <strong>Insert Table</strong> under the squares. If the slide has an empty content box, the table goes into it."
+     },
+     "cheat": [
+      {
+       "code": "Insert > Table",
+       "say": "Puts a table on the slide"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You choose 4x2 Table. What do you get?",
+     "options": [
+      "4 columns and 2 rows",
+      "4 rows and 2 columns",
+      "4 tables with 2 cells",
+      "2 tables with 4 cells"
+     ],
+     "answer": 0,
+     "explain": "The number of columns comes first, then the number of rows.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Tab from cell to cell",
+     "html": "<p>You can fill in a table without the mouse.</p><p>Try it: click <strong>Name</strong> and press <kbd>Tab</kbd>. Type <strong>Snack</strong>. Go on with <kbd>Tab</kbd> until you are in the last cell. Then press <kbd>Tab</kbd> once more. On a phone, use the <strong>Tab</strong> button under the slide.</p>",
+     "image": {
+      "src": "powerpoint-course/tab-makes-a-new-row.svg",
+      "alt": "The cursor is in the last cell of a table. The Tab key makes a new empty row below. Tab goes to the next cell, and Shift and Tab goes to the cell before",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Who brings what?",
+        "pics": [
+         {
+          "table": [
+           [
+            "Name",
+            ""
+           ],
+           [
+            "Ivo",
+            "Apples"
+           ],
+           [
+            "Sana",
+            "Nuts"
+           ]
+          ],
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "ts": 24
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cells"
+      ]
+     },
+     "after": "<p>After the last cell, <kbd>Tab</kbd> made a new row. So you can start with a small table and let it grow.</p>",
+     "powerpoint": {
+      "win": "Tab (next cell)",
+      "mac": "Tab",
+      "note": "<kbd>Shift</kbd> + <kbd>Tab</kbd> goes back. <kbd>Enter</kbd> does not go to the next cell. It starts a new line in the same cell."
+     },
+     "cheat": [
+      {
+       "code": "Tab",
+       "say": "Next cell. In the last cell: a new row"
+      },
+      {
+       "code": "Shift + Tab",
+       "say": "The cell before"
+      }
+     ],
+     "remember": [
+      "To add a table, choose Insert, then Table.",
+      "Press Tab to go to the next cell. Press Tab in the last cell to add a new row."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The cursor is in the cell Fish. You press Tab. What happens?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our pets",
+        "pics": [
+         {
+          "table": [
+           [
+            "Pet",
+            "Age",
+            "Food"
+           ],
+           [
+            "Rabbit",
+            "3",
+            "Hay"
+           ],
+           [
+            "Parrot",
+            "12",
+            "Seeds"
+           ],
+           [
+            "Cat",
+            "7",
+            "Fish"
+           ]
+          ],
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "ts": 24,
+          "al": "lrl"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "A new empty row comes at the bottom",
+      "The cursor goes to the title",
+      "The word Fish is deleted",
+      "A new column comes on the right"
+     ],
+     "answer": 0,
+     "explain": "Fish is in the last cell of the table. There, Tab makes a new row, and you can go on typing.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "1. Click [[Insert]], then Table.",
+      "2. Point at the [[squares]].",
+      "3. Type, then press [[Tab]]."
+     ],
+     "extra": [
+      "Enter",
+      "Design"
+     ],
+     "explain": "Tab goes to the next cell. Enter only starts a new line in the same cell."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a table made with spaces",
+     "html": "<p>Somebody pressed the space bar many times to make columns. The times do not line up. PowerPoint cannot turn these words into a table, so you must make a new one.</p><ol><li>Delete all the words in the box.</li><li>Insert a table with <strong>3 columns</strong> and <strong>3 rows</strong>.</li><li>Fill it in:<ul><li>Top row: Stop, First bus, Next bus</li><li>Park: 9:10, 9:40</li><li>Museum: 9:25, 9:55</li></ul></li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Bus times",
+        "body": [
+         "Stop      First bus     Next bus",
+         "Park        9:10      9:40",
+         "Museum     9:25       9:55"
+        ]
+       }
+      ],
+      "tools": [
+       "table",
+       "rows"
+      ]
+     },
+     "hint": "Click the words, press Ctrl + A and then Delete. Then click Table and choose 3x3. Type Stop, press Tab, type First bus, press Tab, and so on.",
+     "checks": [
+      {
+       "type": "lines",
+       "label": "The words with the rows of spaces are gone",
+       "fail": "The box still has {got} line(s). Click in it, select all the words and press Delete.",
+       "slide": 1,
+       "box": "body",
+       "max": 0
+      },
+      {
+       "type": "table",
+       "label": "The table has 3 columns and 3 rows",
+       "fail": "The table {got}. You need 3 columns and 3 rows.",
+       "slide": 1,
+       "cols": 3,
+       "rows": 3
+      },
+      {
+       "type": "table",
+       "label": "Every cell has the right words",
+       "fail": "The table {got}. Read the list again.",
+       "slide": 1,
+       "cells": [
+        [
+         "Stop",
+         "First bus",
+         "Next bus"
+        ],
+        [
+         "Park",
+         "9:10",
+         "9:40"
+        ],
+        [
+         "Museum",
+         "9:25",
+         "9:55"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Bus times",
+      "[Insert Table on slide 1: 3 columns, 3 rows]",
+      "[Fill in Table 1, slide 1: Stop | First bus | Next bus / Park | 9:10 | 9:40 / Museum | 9:25 | 9:55]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: plan for the day",
+     "html": "<p>Your class goes to a lake. Make a table with the plan.</p><ol><li>Insert a table with <strong>2 columns</strong> and <strong>4 rows</strong>.</li><li>Type <strong>Time</strong> and <strong>What we do</strong> in the top row.</li><li>Fill in the other rows:<ul><li>9:00: The bus leaves</li><li>10:30: Boat ride</li><li>12:30: Lunch by the lake</li></ul></li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our day at the lake",
+        "body": []
+       }
+      ],
+      "tools": [
+       "table",
+       "rows"
+      ]
+     },
+     "hint": "Click Table and choose 2x4. Type Time, press Tab, type What we do, press Tab, and so on. One row too many? Click it, then use Delete and Delete Rows.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "The table has 2 columns and 4 rows",
+       "fail": "The table {got}. You need 2 columns and 4 rows.",
+       "slide": 1,
+       "cols": 2,
+       "rows": 4
+      },
+      {
+       "type": "table",
+       "label": "Every cell has the right words",
+       "fail": "The table {got}. Read the plan again.",
+       "slide": 1,
+       "cells": [
+        [
+         "Time",
+         "What we do"
+        ],
+        [
+         "9:00",
+         "The bus leaves"
+        ],
+        [
+         "10:30",
+         "Boat ride"
+        ],
+        [
+         "12:30",
+         "Lunch by the lake"
+        ]
+       ]
+      },
+      {
+       "type": "table",
+       "label": "The table is on the slide, below the title",
+       "fail": "The table {got}.",
+       "slide": 1,
+       "inside": true,
+       "clear": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Our day at the lake",
+      "[Insert Table on slide 1: 2 columns, 4 rows]",
+      "[Fill in Table 1, slide 1: Time | What we do / 9:00 | The bus leaves / 10:30 | Boat ride / 12:30 | Lunch by the lake]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "make-a-table-easy-to-read",
+   "title": "Make a Table Easy to Read",
+   "summary": "Give a table a header row and a style, keep it small, and line up the numbers.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What is in each column?",
+     "html": "<p>A number alone does not say much. Is 30 a price, an age or a room?</p><!--term--><!--term--><p>Try it: click in the table, then click <strong>Header Row</strong>. Look at the top row.</p>",
+     "terms": [
+      {
+       "word": "Header row",
+       "say": "The top row of a table. It says what is in each column."
+      },
+      {
+       "word": "Table Design tab",
+       "say": "A tab of tools that change how a table looks."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/header-row-on-a-slide.svg",
+      "alt": "Two tables about trips. Without a header row, nobody knows what $8 and 30 are. With the header row Trip, Price, Places, everyone knows that $8 is a price and 30 is the number of places",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Class trips",
+        "pics": [
+         {
+          "table": [
+           [
+            "Trip",
+            "Price",
+            "Places"
+           ],
+           [
+            "Zoo",
+            "$8",
+            "30"
+           ],
+           [
+            "Farm",
+            "$5",
+            "24"
+           ],
+           [
+            "Castle",
+            "$12",
+            "18"
+           ]
+          ],
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "al": "lrr",
+          "hr": false,
+          "ts": 24
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "tstyle"
+      ]
+     },
+     "after": "<p>Now people see at once that the top row is different. <strong>Header Row</strong> also tells a screen reader which words are the headings.</p>",
+     "powerpoint": {
+      "path": "Table Design > Header Row",
+      "note": "It is a small tick box on the left of the tab. For a new table it is on already."
+     },
+     "cheat": [
+      {
+       "code": "Table Design > Header Row",
+       "say": "Gives the top row its own look"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you type in a header row?",
+     "options": [
+      "What is in each column",
+      "The title of the slide",
+      "Your name and the date",
+      "The biggest number"
+     ],
+     "answer": 0,
+     "explain": "A header row names the columns, such as Trip, Price and Places. The title of the slide goes in the title box.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "More rows, fewer rows",
+     "html": "<p>Plans change, and a table can change with them.</p><!--term--><p>Try it: click <strong>Tuesday</strong> and click <strong>Insert Below</strong>. Type <strong>Wednesday</strong>. Then click <strong>Monday</strong>, click <strong>Delete</strong> and choose <strong>Delete Rows</strong>.</p>",
+     "terms": [
+      {
+       "word": "Table Layout tab",
+       "say": "A tab of tools for rows, columns and cells. It shows only when you are working in a table."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Classroom jobs",
+        "pics": [
+         {
+          "table": [
+           [
+            "Day",
+            "Job"
+           ],
+           [
+            "Monday",
+            "Water the plants"
+           ],
+           [
+            "Tuesday",
+            "Feed the fish"
+           ],
+           [
+            "Thursday",
+            "Clean the board"
+           ]
+          ],
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "ts": 24
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "rows"
+      ]
+     },
+     "after": "<p>The tools always start from the cell with the cursor. So click in the right row or column first.</p>",
+     "powerpoint": {
+      "path": "Table Layout > Insert Below",
+      "mouse": "right-click a cell to find <strong>Insert</strong> and <strong>Delete</strong> there too",
+      "note": "In some versions this tab is called <strong>Layout</strong>. It is on the right, next to <strong>Table Design</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Insert Above / Below",
+       "say": "Adds a row"
+      },
+      {
+       "code": "Insert Left / Right",
+       "say": "Adds a column"
+      },
+      {
+       "code": "Delete > Delete Rows",
+       "say": "Takes a row away"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Colours that match your slides",
+     "html": "<p>You do not have to colour every cell yourself.</p><!--term--><p>Try it: click in the table, click <strong>Table Styles</strong> and try each one. Then click <strong>Themes</strong> and choose another theme.</p>",
+     "terms": [
+      {
+       "word": "Table style",
+       "say": "A ready-made set of colours and lines for a table."
+      }
+     ],
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Class trips",
+        "pics": [
+         {
+          "table": [
+           [
+            "Trip",
+            "Price",
+            "Places"
+           ],
+           [
+            "Zoo",
+            "$8",
+            "30"
+           ],
+           [
+            "Farm",
+            "$5",
+            "24"
+           ],
+           [
+            "Castle",
+            "$12",
+            "18"
+           ]
+          ],
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "al": "lrr",
+          "ts": 24
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "tstyle",
+       "theme"
+      ]
+     },
+     "after": "<p>The table has the colours of the theme, so it always fits your slides. In some styles, every second row has another colour. That helps people stay on the same line.</p>",
+     "powerpoint": {
+      "path": "Table Design > Table Styles",
+      "note": "PowerPoint has many styles. Point at one to see it on your table before you click. The arrow at the end of the row shows more."
+     },
+     "cheat": [
+      {
+       "code": "Table Design > Table Styles",
+       "say": "Colours and lines for the whole table"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The slide has the theme Harbour. You choose the theme Meadow. What happens to the table?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Class trips",
+        "skin": "th:harbour",
+        "pics": [
+         {
+          "table": [
+           [
+            "Trip",
+            "Price",
+            "Places"
+           ],
+           [
+            "Zoo",
+            "$8",
+            "30"
+           ],
+           [
+            "Farm",
+            "$5",
+            "24"
+           ],
+           [
+            "Castle",
+            "$12",
+            "18"
+           ]
+          ],
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "al": "lrr",
+          "ts": 24
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "It gets the green of the new theme",
+      "It keeps its blue colour",
+      "Its words are deleted",
+      "Its header row disappears"
+     ],
+     "answer": 0,
+     "explain": "A table style takes its colours from the theme. The words and the rows stay the same.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Small table, big words",
+     "html": "<p>A big table has tiny words. Nobody at the back can read them. Show only what your audience needs.</p><p>Try it: these words are <strong>12 pt</strong>. Click in the table, click <strong>Font Size</strong> and choose <strong>24</strong>.</p>",
+     "image": {
+      "src": "powerpoint-course/small-table-big-words.svg",
+      "alt": "Two slides with a table of classes. The table with 5 columns and 7 rows has tiny words. The table with 3 columns and 4 rows has words that everyone can read. When there is too much, take away what people do not need, use two slides, or print the long table",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Sport after school",
+        "pics": [
+         {
+          "table": [
+           [
+            "Class",
+            "Day",
+            "Time"
+           ],
+           [
+            "Yoga",
+            "Monday",
+            "16:00"
+           ],
+           [
+            "Dance",
+            "Tuesday",
+            "16:00"
+           ],
+           [
+            "Boxing",
+            "Friday",
+            "17:00"
+           ]
+          ],
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "ts": 12,
+          "rh": 0.8
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "tsize"
+      ]
+     },
+     "after": "<p>The rows got higher to make room. With 3 columns and 4 rows, there is still a lot of space.</p>",
+     "cheat": [
+      {
+       "code": "18 pt or bigger",
+       "say": "For words in a table"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Words left, numbers right",
+     "html": "<p>We write numbers so that the ones are under the ones and the tens are under the tens. Then people compare them easily.</p><p>Try it: click <strong>$2</strong>, then click <strong>Align Right</strong>.</p>",
+     "image": {
+      "src": "powerpoint-course/words-left-numbers-right.svg",
+      "alt": "Two price lists. When the prices are on the left, $2 and $14 are hard to compare. When they are on the right, the ones are under the ones. The heading goes on the same side as its numbers",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Drinks",
+        "pics": [
+         {
+          "table": [
+           [
+            "Drink",
+            "Price"
+           ],
+           [
+            "Lemonade",
+            "$2"
+           ],
+           [
+            "Hot chocolate",
+            "$3"
+           ],
+           [
+            "Party jug",
+            "$14"
+           ]
+          ],
+          "id": 1,
+          "x": 8,
+          "y": 5.07,
+          "w": 18,
+          "ts": 24
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "talign"
+      ]
+     },
+     "after": "<p>The heading <strong>Price</strong> moved too, so it is above its numbers.</p>",
+     "powerpoint": {
+      "path": "Home > Font Size",
+      "note": "Click the edge of the table first, and the new size goes to all its words. To align a column, choose <strong>Table Layout &gt; Select &gt; Select Column</strong>, then <strong>Align Right</strong>. On our practice slides, one click on <strong>Align Right</strong> does the whole column."
+     },
+     "cheat": [
+      {
+       "code": "Align Right",
+       "say": "For a column of numbers"
+      }
+     ],
+     "remember": [
+      "Give every table a header row.",
+      "Keep the table small, so that the text can be 18 pt or bigger.",
+      "Put words on the left and line up numbers on the right."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules.",
+     "code": [
+      "Top row: a [[header row]].",
+      "Words go on the [[left]].",
+      "Numbers go on the [[right]].",
+      "Text: [[18 pt]] or bigger."
+     ],
+     "extra": [
+      "12 pt",
+      "footer"
+     ],
+     "explain": "With these four rules, people can read your table from the back of the room."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: hard to read",
+     "html": "<p>This table has three problems. Repair them:</p><ul><li>The words are tiny. Make them <strong>18 pt or bigger</strong>.</li><li>The column <strong>Notes</strong> is empty. Delete it.</li><li>The top row looks like all the others. Turn <strong>Header Row</strong> on.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Sport after school",
+        "pics": [
+         {
+          "table": [
+           [
+            "Class",
+            "Day",
+            "Time",
+            "Notes"
+           ],
+           [
+            "Yoga",
+            "Monday",
+            "16:00",
+            ""
+           ],
+           [
+            "Dance",
+            "Tuesday",
+            "16:00",
+            ""
+           ],
+           [
+            "Boxing",
+            "Friday",
+            "17:00",
+            ""
+           ]
+          ],
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "ts": 12,
+          "rh": 0.7,
+          "hr": false
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "rows",
+       "tsize",
+       "tstyle"
+      ]
+     },
+     "hint": "Click the cell Notes. Click Delete, then Delete Columns. Then click Font Size and choose 20 or 24. Click Header Row last.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "The words are 18 pt or bigger",
+       "fail": "The table {got}. Click Font Size.",
+       "slide": 1,
+       "min_size": 18
+      },
+      {
+       "type": "table",
+       "label": "The column Notes is gone, and the other words are still there",
+       "fail": "The table {got}. It should have only the columns Class, Day and Time.",
+       "slide": 1,
+       "cells": [
+        [
+         "Class",
+         "Day",
+         "Time"
+        ],
+        [
+         "Yoga",
+         "Monday",
+         "16:00"
+        ],
+        [
+         "Dance",
+         "Tuesday",
+         "16:00"
+        ],
+        [
+         "Boxing",
+         "Friday",
+         "17:00"
+        ]
+       ]
+      },
+      {
+       "type": "table",
+       "label": "Header Row is on",
+       "fail": "The table {got}.",
+       "slide": 1,
+       "header": true
+      },
+      {
+       "type": "table",
+       "label": "The table fits on the slide",
+       "fail": "The table {got}.",
+       "slide": 1,
+       "inside": true,
+       "clear": true,
+       "fits": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Sport after school",
+      "[Change Table 1, slide 1: Delete column 4, Text 24 pt, Header Row on]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: prices for a bike shop",
+     "html": "<p>People want to know the price of a bike for one day. Make this table ready for them.</p><ol><li>Add a row <strong>above</strong> City bike. Type <strong>Bike</strong> and <strong>Price</strong> in it, and turn <strong>Header Row</strong> on.</li><li>Add a row at the <strong>bottom</strong>: <strong>Child bike</strong>, <strong>$8</strong>.</li><li>Line up the prices on the <strong>right</strong>.</li><li>Make all the words <strong>18 pt or bigger</strong>.</li><li>Choose a table style that you like.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Bikes for a day",
+        "pics": [
+         {
+          "table": [
+           [
+            "City bike",
+            "$12"
+           ],
+           [
+            "Mountain bike",
+            "$18"
+           ]
+          ],
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "hr": false,
+          "ts": 14
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "rows",
+       "talign",
+       "tsize",
+       "tstyle"
+      ]
+     },
+     "hint": "Click City bike and click Insert Above. Type Bike, press Tab and type Price. Click Header Row. For the last row, click $18 and press Tab. Then click a price and click Align Right.",
+     "checks": [
+      {
+       "type": "table",
+       "label": "The top row says Bike and Price, and Child bike is at the bottom",
+       "fail": "The table {got}. It should have the rows Bike, City bike, Mountain bike and Child bike.",
+       "slide": 1,
+       "cells": [
+        [
+         "Bike",
+         "Price"
+        ],
+        [
+         "City bike",
+         "$12"
+        ],
+        [
+         "Mountain bike",
+         "$18"
+        ],
+        [
+         "Child bike",
+         "$8"
+        ]
+       ]
+      },
+      {
+       "type": "table",
+       "label": "Header Row is on",
+       "fail": "The table {got}.",
+       "slide": 1,
+       "header": true
+      },
+      {
+       "type": "table",
+       "label": "The prices are on the right, and the bikes are on the left",
+       "fail": "The table {got}.",
+       "slide": 1,
+       "align": {
+        "1": "left",
+        "2": "right"
+       }
+      },
+      {
+       "type": "table",
+       "label": "The words are 18 pt or bigger",
+       "fail": "The table {got}. Click Font Size.",
+       "slide": 1,
+       "min_size": 18
+      },
+      {
+       "type": "table",
+       "label": "The table fits on the slide",
+       "fail": "The table {got}.",
+       "slide": 1,
+       "inside": true,
+       "clear": true,
+       "fits": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Bikes for a day",
+      "[Change Table 1, slide 1: Insert Above row 1]",
+      "[Type in Table 1, row 1, column 1, slide 1: Bike]",
+      "[Type in Table 1, row 1, column 2, slide 1: Price]",
+      "[Change Table 1, slide 1: Header Row on, Insert Below row 3]",
+      "[Type in Table 1, row 4, column 1, slide 1: Child bike]",
+      "[Type in Table 1, row 4, column 2, slide 1: $8]",
+      "[Change Table 1, slide 1: Align column 2 Right, Text 24 pt, Style Light]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "make-a-column-chart",
+   "title": "Make a Column Chart",
+   "summary": "Put a chart on a slide, type your own numbers in its grid, and delete the sample ones.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Taller means more",
+     "html": "<p>In lesson 1 you saw that a chart shows the biggest number at once. This is the kind of chart that people use most.</p><!--term--><p>Look at the picture. Every column starts at 0. So a column that is twice as tall shows twice as much.</p>",
+     "terms": [
+      {
+       "word": "Column chart",
+       "say": "Upright bars that compare amounts."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/parts-of-a-column-chart.svg",
+      "alt": "A column chart called Trees planted. Class 5 planted 14 trees, Class 6 planted 9 and Class 7 planted 17. Labels show the title, a column, the scale on the left that starts at 0, and a category under a column. Class 7 has the tallest column",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Column chart",
+       "say": "Compares amounts. Taller means more"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Class 6 plants 9 more trees tomorrow. Which class has the tallest column then?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Trees we planted",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Trees"
+           ],
+           [
+            "Class 5",
+            "14"
+           ],
+           [
+            "Class 6",
+            "9"
+           ],
+           [
+            "Class 7",
+            "17"
+           ]
+          ],
+          "title": "Trees planted by each class",
+          "lab": "value",
+          "leg": false
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "Class 6",
+      "Class 5",
+      "Class 7",
+      "All three are the same"
+     ],
+     "answer": 0,
+     "explain": "9 and 9 make 18. That is more than 17, so the column of Class 6 is the tallest.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Put a chart on the slide",
+     "html": "<p>A new chart is not empty. It comes with sample words and numbers, and you type your own over them.</p><!--term--><p>Try it:</p><ol><li>Click <strong>Chart</strong>, then <strong>Column</strong>.</li><li>Look at the grid under the slide. Click <strong>Category 1</strong> and type <strong>Robin</strong>.</li><li>Click <strong>4.3</strong> and type <strong>9</strong>. Watch the first column.</li></ol>",
+     "terms": [
+      {
+       "word": "Chart data",
+       "say": "The small grid of cells where you type the words and numbers for a chart."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/a-chart-and-its-grid.svg",
+      "alt": "A slide with a column chart of birds, and the grid with its data: Robin 9, Magpie 3, Sparrow 6. An arrow goes from the grid to the chart, because a new number gives a new column height. On our practice slides the grid opens under the slide. In PowerPoint it opens in a small window of its own",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Birds in our garden",
+        "body": []
+       }
+      ],
+      "tools": [
+       "charts"
+      ]
+     },
+     "after": "<p>The chart changes while you type. You never draw the columns yourself.</p>",
+     "powerpoint": {
+      "path": "Insert > Chart",
+      "note": "Choose <strong>Column</strong> and click <strong>OK</strong>. The numbers are in a small window of their own. Type over them, then close the window. You can also click the small chart picture in an empty content box. On a Mac, the numbers open in Excel."
+     },
+     "cheat": [
+      {
+       "code": "Insert > Chart",
+       "say": "Puts a chart on the slide"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What goes where in the grid?",
+     "html": "<p>The names in the grid become the words on the chart.</p><!--term--><!--term--><p>Try it: this chart has two series, Cake and Juice. On Tuesday they sold <strong>10</strong> juices, not 5. Click the chart and click <strong>Edit Data</strong>. Find the row <strong>Tuesday</strong> and the column <strong>Juice</strong>, and change the number.</p>",
+     "terms": [
+      {
+       "word": "Category",
+       "say": "The label for each group of bars, such as Monday or Tuesday."
+      },
+      {
+       "word": "Series",
+       "say": "One set of numbers in a chart. All its bars have the same colour."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/categories-and-series.svg",
+      "alt": "A grid and its column chart. The categories Monday, Tuesday and Wednesday are in the first column of the grid and under the groups of bars. The series Cake and Juice are in the top row of the grid and in the legend. Each series is one set of numbers in one colour",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our snack stall",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Cake",
+            "Juice"
+           ],
+           [
+            "Monday",
+            "12",
+            "5"
+           ],
+           [
+            "Tuesday",
+            "9",
+            "5"
+           ],
+           [
+            "Wednesday",
+            "15",
+            "11"
+           ]
+          ],
+          "title": "Snacks sold on three days"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cdata"
+      ]
+     },
+     "after": "<p>Only one column changed. The <strong>legend</strong> under the chart tells people which colour is cake and which is juice.</p>",
+     "cheat": [
+      {
+       "code": "First column of the grid",
+       "say": "The categories"
+      },
+      {
+       "code": "Top row of the grid",
+       "say": "The names of the series"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In the grid, the first column says Monday, Tuesday and Wednesday. The top row says Cake and Juice. How many series does the chart have?",
+     "options": [
+      "2",
+      "3",
+      "5",
+      "6"
+     ],
+     "answer": 0,
+     "explain": "Cake and Juice are the two series. Monday, Tuesday and Wednesday are the categories.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Take away the sample numbers",
+     "html": "<p>The sample has 4 categories and 3 series. You often need fewer. If you leave them, your audience sees numbers that mean nothing.</p><p>Try it: click the chart and click <strong>Edit Data</strong>.</p><ol><li>Click <strong>Series 3</strong>, then <strong>Delete Column</strong>.</li><li>Do the same with <strong>Series 2</strong>.</li><li>Click <strong>Category 4</strong>, then <strong>Delete Row</strong>.</li></ol>",
+     "image": {
+      "src": "powerpoint-course/delete-the-sample-data.svg",
+      "alt": "The grid of a chart about birds. A blue line is around the three birds and their numbers. Series 2, Series 3 and Category 4 are red, because they are sample data. With the sample data, people see bars that mean nothing. Without it, the chart has only three columns, for Robin, Magpie and Sparrow",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Birds in our garden",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Birds",
+            "Series 2",
+            "Series 3"
+           ],
+           [
+            "Robin",
+            "6",
+            "2.4",
+            "2"
+           ],
+           [
+            "Magpie",
+            "3",
+            "4.4",
+            "2"
+           ],
+           [
+            "Sparrow",
+            "11",
+            "1.8",
+            "3"
+           ],
+           [
+            "Category 4",
+            "4.5",
+            "2.8",
+            "5"
+           ]
+          ]
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cdata"
+      ]
+     },
+     "after": "<p>Now everything on the chart is true. With only one series, PowerPoint also uses its name as the title.</p>",
+     "powerpoint": {
+      "mouse": "right-click the number of the row or the letter of the column, then choose Delete",
+      "note": "A blue line goes around the numbers that are in the chart. You can also drag its bottom right corner until only your own numbers are inside."
+     },
+     "cheat": [
+      {
+       "code": "Delete Row / Delete Column",
+       "say": "Takes sample numbers out of the chart"
+      }
+     ],
+     "remember": [
+      "To add a chart, choose Insert, then Chart. Type your own words and numbers in place of the sample ones.",
+      "Delete the sample rows and columns that you do not need."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You type your own numbers over Series 1, and you do nothing with Series 2 and Series 3. What does your audience see?",
+     "options": [
+      "Extra columns that mean nothing",
+      "Only your own numbers",
+      "An empty slide",
+      "A table"
+     ],
+     "answer": 0,
+     "explain": "PowerPoint does not know which numbers are yours. Delete the columns that you do not need.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "1. Click Insert, then [[Chart]].",
+      "2. Type over the [[sample]] words.",
+      "3. [[Delete]] the extra rows."
+     ],
+     "extra": [
+      "Table",
+      "Align"
+     ],
+     "explain": "Type your own words and numbers, and take away the rest. Then only your facts are on the slide."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: whose numbers are these?",
+     "html": "<p>Lena counted how many cups of soup they sold. She typed her own numbers, but she forgot something.</p><ul><li>Find the sample numbers that are still in the grid.</li><li>Delete them. Keep Friday, Saturday and Sunday, with one column of numbers.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The soup stall",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Cups of soup",
+            "Series 2",
+            "Series 3"
+           ],
+           [
+            "Friday",
+            "24",
+            "2.4",
+            "2"
+           ],
+           [
+            "Saturday",
+            "41",
+            "4.4",
+            "2"
+           ],
+           [
+            "Sunday",
+            "33",
+            "1.8",
+            "3"
+           ],
+           [
+            "Category 4",
+            "4.5",
+            "2.8",
+            "5"
+           ]
+          ]
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cdata"
+      ]
+     },
+     "hint": "Click the chart and click Edit Data. Click Series 3 and then Delete Column. Do the same with Series 2. Click Category 4 and then Delete Row.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "Only Lena's own words and numbers are in the chart",
+       "fail": "The chart {got}.",
+       "slide": 1,
+       "cells": [
+        [
+         "",
+         "Cups of soup"
+        ],
+        [
+         "Friday",
+         "24"
+        ],
+        [
+         "Saturday",
+         "41"
+        ],
+        [
+         "Sunday",
+         "33"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: The soup stall",
+      "[Change Chart 1, slide 1: Delete column D, Delete column C, Delete row 5]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: books we read",
+     "html": "<p>A reading club counted its books. Show the numbers in a column chart.</p><ol><li>Insert a <strong>column chart</strong>.</li><li>In the grid, type <strong>Books</strong> in place of Series 1.</li><li>Type these categories and numbers:<ul><li>March: 9</li><li>April: 14</li><li>May: 11</li></ul></li><li>Delete the sample rows and columns that you do not need.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our reading club",
+        "body": []
+       }
+      ],
+      "tools": [
+       "charts"
+      ]
+     },
+     "hint": "Click Chart, then Column. Click Series 1 and type Books. Press Enter to go down, and type 9, 14 and 11. Click Category 1 and type March, and so on. Then delete Series 2, Series 3 and Category 4.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "There is a column chart",
+       "fail": "The chart {got}. Use Change Chart Type, or delete it and start again.",
+       "slide": 1,
+       "kind": "column"
+      },
+      {
+       "type": "chart",
+       "label": "The grid has only Books, March, April and May, with the right numbers",
+       "fail": "The chart {got}.",
+       "slide": 1,
+       "cells": [
+        [
+         "",
+         "Books"
+        ],
+        [
+         "March",
+         "9"
+        ],
+        [
+         "April",
+         "14"
+        ],
+        [
+         "May",
+         "11"
+        ]
+       ]
+      },
+      {
+       "type": "chart",
+       "label": "The chart is on the slide, below the title",
+       "fail": "The chart {got}.",
+       "slide": 1,
+       "inside": true,
+       "clear": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Our reading club",
+      "[Insert Column Chart on slide 1]",
+      "[Fill in Chart 1, slide 1: (empty) | Books / March | 9 / April | 14 / May | 11]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "change-a-chart",
+   "title": "Change the Numbers, the Title and the Chart Type",
+   "summary": "Edit the data of a chart, give it a clear title, turn it into a pie chart and add data labels.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The numbers have changed",
+     "html": "<p>You do not need a new chart when a number changes. Open the grid again.</p><p>Try it: two more people got a dog. Click the chart, then click <strong>Edit Data</strong>. Change <strong>9</strong> to <strong>11</strong>. Then click the first empty cell under Rabbit and type <strong>Bird</strong>, with the number <strong>2</strong> beside it.</p>",
+     "image": {
+      "src": "powerpoint-course/edit-data-changes-the-chart.svg",
+      "alt": "Before, the grid says Dog 9 and Cat 7, and the chart has two columns. After Edit Data, the grid says Dog 11, and the column for Dog is taller. You do not need to make a new chart",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Pets in our street",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Pets"
+           ],
+           [
+            "Dog",
+            "9"
+           ],
+           [
+            "Cat",
+            "7"
+           ],
+           [
+            "Fish",
+            "4"
+           ],
+           [
+            "Rabbit",
+            "5"
+           ]
+          ],
+          "title": "Pets in Mill Street",
+          "leg": false
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cdata"
+      ]
+     },
+     "after": "<p>The first column is taller now, and there is a new column for the birds. Words that you type right under the grid become a new category.</p>",
+     "powerpoint": {
+      "path": "Chart Design > Edit Data",
+      "note": "Click the chart first, or you do not see this tab. On a Mac, the button is called <strong>Edit Data in Excel</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Chart Design > Edit Data",
+       "say": "Opens the grid with the numbers"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Say what the chart shows",
+     "html": "<p>A new chart is called <strong>Chart Title</strong>, or it has the name of its series. Neither tells people much.</p><!--term--><p>Try it: click the chart, then click <strong>Chart Title</strong> above the slide. Type <strong>How we come to school</strong> and click <strong>OK</strong>.</p>",
+     "terms": [
+      {
+       "word": "Chart title",
+       "say": "The heading that says what the chart shows."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/clear-chart-titles.svg",
+      "alt": "The same column chart with two titles. With Chart Title, nobody knows what the numbers are. With How we come to school, everybody knows. A good chart title answers: what did you count, who or where, and when",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our class",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Pupils"
+           ],
+           [
+            "Walk",
+            "12"
+           ],
+           [
+            "Bus",
+            "9"
+           ],
+           [
+            "Bicycle",
+            "6"
+           ],
+           [
+            "Car",
+            "3"
+           ]
+          ],
+          "title": "Chart Title",
+          "leg": false
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "celems"
+      ]
+     },
+     "after": "<p>Now somebody who missed the start of your talk still understands the numbers.</p>",
+     "powerpoint": {
+      "mouse": "click the title on the chart, select the words and type",
+      "note": "Is there no title? Choose <strong>Chart Design &gt; Add Chart Element &gt; Chart Title</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Chart title",
+       "say": "Says what the chart shows"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A chart shows how many visitors came to a museum in each month of summer. Which chart title is best?",
+     "options": [
+      "Museum visitors in summer",
+      "Chart Title",
+      "Numbers",
+      "Look at this!"
+     ],
+     "answer": 0,
+     "explain": "It says who was counted and when. The other titles fit any chart, so they do not help.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Parts of a whole",
+     "html": "<p>Sometimes the question is not “Which is the biggest?” but “How big a part of everything is it?” Then you need another kind of chart.</p><!--term--><!--term--><p>Try it: click the chart, click <strong>Change Chart Type</strong> and choose <strong>Pie</strong>. Do about half of the pupils walk, or fewer?</p>",
+     "terms": [
+      {
+       "word": "Pie chart",
+       "say": "A circle cut into slices that show parts of a whole."
+      },
+      {
+       "word": "Change Chart Type",
+       "say": "Switches a chart to another kind without starting again."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/column-chart-or-pie-chart.svg",
+      "alt": "The same numbers in a column chart and in a pie chart: Walk 12, Bus 9, Bike 6, Car 3. A column chart shows which one is the biggest. A pie chart shows how big a part of the whole each one is. A pie has only one series and about 6 slices or fewer. If the numbers do not make a whole, use columns",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our class",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Pupils"
+           ],
+           [
+            "Walk",
+            "12"
+           ],
+           [
+            "Bus",
+            "9"
+           ],
+           [
+            "Bicycle",
+            "6"
+           ],
+           [
+            "Car",
+            "3"
+           ]
+          ],
+          "title": "How we come to school"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "ctype"
+      ]
+     },
+     "after": "<p>The slice for Walk is a little less than half of the circle. All the slices together are the whole class. A pie shows only <strong>one series</strong>.</p>",
+     "powerpoint": {
+      "path": "Chart Design > Change Chart Type",
+      "note": "Choose <strong>Pie</strong> on the left and click <strong>OK</strong>. The words and numbers stay the same."
+     },
+     "cheat": [
+      {
+       "code": "Change Chart Type",
+       "say": "Column to pie, or back again"
+      },
+      {
+       "code": "Pie chart",
+       "say": "For parts of a whole"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these fits a pie chart?",
+     "options": [
+      "What a class of 30 eats for lunch, one answer each",
+      "The height of five mountains",
+      "The temperature on seven days",
+      "The price of three phones"
+     ],
+     "answer": 0,
+     "explain": "All the answers together make one whole: the class. Mountains, days and phones do not add up to anything.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Write the numbers on the chart",
+     "html": "<p>Two slices can look nearly the same. Then a number helps.</p><!--term--><p>Try it: click the chart and click <strong>Chart Elements</strong>. Choose <strong>Value</strong>. Then open the list again and choose <strong>Percentage</strong>.</p>",
+     "terms": [
+      {
+       "word": "Data labels",
+       "say": "Numbers or percentages written on the chart."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-course/data-labels-on-a-pie.svg",
+      "alt": "Three pie charts of how 30 pupils come to school. The first has no data labels. The second has the values 12, 9, 6 and 3. The third has the percentages 40%, 30%, 20% and 10%",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our class",
+        "pics": [
+         {
+          "chart": "pie",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Pupils"
+           ],
+           [
+            "Walk",
+            "12"
+           ],
+           [
+            "Bus",
+            "9"
+           ],
+           [
+            "Bicycle",
+            "6"
+           ],
+           [
+            "Car",
+            "3"
+           ]
+          ],
+          "title": "How we come to school"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "celems"
+      ]
+     },
+     "after": "<p>12 of the 30 pupils walk. That is 40%. PowerPoint works out the percentages for you.</p>",
+     "powerpoint": {
+      "path": "Chart Design > Add Chart Element > Data Labels",
+      "note": "The <strong>+</strong> button beside the chart has the same list. For percentages, choose <strong>More Data Label Options</strong> and tick <strong>Percentage</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Data labels",
+       "say": "Values or percentages on the chart"
+      }
+     ],
+     "remember": [
+      "To change the numbers, click the chart, then choose Chart Design and Edit Data.",
+      "Give every chart a title that says what it shows.",
+      "Use a pie chart only for parts of a whole, with about 6 slices or fewer."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A chart for everyone",
+     "html": "<p>A person who cannot see the chart needs <strong>alt text</strong>, as with a picture. Say what kind of chart it is and what it tells you. You do not have to read out every number.</p><p>Try it: click the chart and click <strong>Alt Text</strong>. Type <strong>Pie chart: most pupils walk or take the bus</strong> and click <strong>Done</strong>.</p>",
+     "image": {
+      "src": "powerpoint-course/alt-text-for-a-chart.svg",
+      "alt": "A pie chart with the slices Walk, Bus, Bike and Car. The alt text Chart does not help anybody. The alt text Pie chart: most pupils walk or take the bus is good, because it says the kind of chart and the most important thing that it shows",
+      "width": 640,
+      "height": 480
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our class",
+        "pics": [
+         {
+          "chart": "pie",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Pupils"
+           ],
+           [
+            "Walk",
+            "12"
+           ],
+           [
+            "Bus",
+            "9"
+           ],
+           [
+            "Bicycle",
+            "6"
+           ],
+           [
+            "Car",
+            "3"
+           ]
+          ],
+          "title": "How we come to school",
+          "lab": "percent"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "alt",
+       "celems"
+      ]
+     },
+     "after": "<p>Good alt text gives the message of the chart: walking and the bus are the two biggest slices.</p>",
+     "powerpoint": {
+      "mouse": "right-click the edge of the chart, then click View Alt Text",
+      "note": "Are the words on your chart small? Click the edge of the chart, then choose <strong>Home &gt; Font Size</strong> and 18 or more. On our practice slides they are 18 pt already."
+     },
+     "cheat": [
+      {
+       "code": "Alt text for a chart",
+       "say": "Its kind and its message"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "This chart has two series. You change it to a pie chart. What do you see?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our snack stall",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Cake",
+            "Juice"
+           ],
+           [
+            "Monday",
+            "12",
+            "5"
+           ],
+           [
+            "Tuesday",
+            "9",
+            "5"
+           ],
+           [
+            "Wednesday",
+            "15",
+            "11"
+           ]
+          ],
+          "title": "Snacks sold on three days"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "One pie, with only the numbers for cake",
+      "Two pies beside each other",
+      "One pie with six slices",
+      "An error message"
+     ],
+     "answer": 0,
+     "explain": "A pie shows only one series, and it takes the first one. For two series, keep the column chart.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "To change a number: [[Edit Data]].",
+      "Parts of a whole: a [[pie]] chart.",
+      "Every chart needs a [[title]]."
+     ],
+     "extra": [
+      "Themes",
+      "header row"
+     ],
+     "explain": "Right numbers, the right kind of chart and a clear title: then people understand it in a few seconds."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a pie of temperatures",
+     "html": "<p>This pie chart shows the temperature on three days. But three temperatures together are not a whole of anything. The title does not help either.</p><ul><li>Change it to a <strong>column chart</strong>.</li><li>Give it the title <strong>Temperature on three days</strong>.</li></ul>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Weather in our town",
+        "pics": [
+         {
+          "chart": "pie",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Degrees"
+           ],
+           [
+            "Monday",
+            "14"
+           ],
+           [
+            "Tuesday",
+            "19"
+           ],
+           [
+            "Wednesday",
+            "11"
+           ]
+          ],
+          "title": "Chart Title"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "ctype",
+       "celems"
+      ]
+     },
+     "hint": "Click the chart. Click Change Chart Type and choose Column. Then click Chart Title, type the new title and click OK.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "It is a column chart",
+       "fail": "The chart {got}. Use Change Chart Type.",
+       "slide": 1,
+       "kind": "column"
+      },
+      {
+       "type": "chart",
+       "label": "The title says Temperature on three days",
+       "fail": "The chart {got}.",
+       "slide": 1,
+       "title": [
+        "temperature on three days"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Weather in our town",
+      "[Change Chart 1, slide 1: Type Column, Title Temperature on three days]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: where does the water go?",
+     "html": "<p>A family used 100 litres of water in one day. The chart is not ready yet.</p><ol><li>The number for <strong>Shower</strong> is wrong. It should be <strong>50</strong>.</li><li>These are parts of a whole, so make it a <strong>pie chart</strong>.</li><li>Give it a title that has the word <strong>water</strong> in it.</li><li>Show the <strong>percentages</strong> on the chart.</li><li>Write <strong>alt text</strong> for it, with three words or more.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "One day at home",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Litres"
+           ],
+           [
+            "Shower",
+            "5"
+           ],
+           [
+            "Toilet",
+            "30"
+           ],
+           [
+            "Kitchen",
+            "20"
+           ]
+          ]
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cdata",
+       "ctype",
+       "celems",
+       "alt"
+      ]
+     },
+     "hint": "Click the chart. Use Edit Data and change 5 to 50. Use Change Chart Type for the pie. Click Chart Title and type, for example, How we use our water. Then open Chart Elements and choose Percentage. Use Alt Text last.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "The numbers are 50, 30 and 20",
+       "fail": "The chart {got}.",
+       "slide": 1,
+       "cells": [
+        [
+         "",
+         "Litres"
+        ],
+        [
+         "Shower",
+         "50"
+        ],
+        [
+         "Toilet",
+         "30"
+        ],
+        [
+         "Kitchen",
+         "20"
+        ]
+       ]
+      },
+      {
+       "type": "chart",
+       "label": "It is a pie chart",
+       "fail": "The chart {got}. Use Change Chart Type.",
+       "slide": 1,
+       "kind": "pie"
+      },
+      {
+       "type": "chart",
+       "label": "The chart title has the word water in it",
+       "fail": "The chart {got}.",
+       "slide": 1,
+       "title": [
+        "water"
+       ]
+      },
+      {
+       "type": "chart",
+       "label": "The percentages are on the chart",
+       "fail": "The chart {got}. Open Chart Elements and choose Percentage.",
+       "slide": 1,
+       "labels": "percent"
+      },
+      {
+       "type": "chart",
+       "label": "The chart has alt text",
+       "fail": "The chart {got}.",
+       "slide": 1,
+       "alt": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: One day at home",
+      "[Type in Chart 1, row 2, column 2, slide 1: 50]",
+      "[Change Chart 1, slide 1: Type Pie, Title How we use our water, Data Labels Percentage]",
+      "[Alt text Chart 1, slide 1: Pie chart: half of the water is for the shower]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-7-quiz-and-project",
+   "title": "Section 7 Quiz and Project",
+   "summary": "Check what you know, then show the results of a survey with two charts and a table, here and in PowerPoint.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You have finished the first five lessons of this section. Now you can:</p><ul><li>choose between words, a table and a chart</li><li>insert a table and fill it in</li><li>give it a header row, and keep it small and easy to read</li><li>make a column chart with your own numbers</li><li>change the numbers, the title and the kind of a chart</li><li>add data labels and alt text</li></ul><p>This lesson has a short quiz and a project. You can open the cheat sheet at any time.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to show the day, the time and the room of four classes. What do you use?",
+     "options": [
+      "A table",
+      "A column chart",
+      "A pie chart",
+      "One long sentence"
+     ],
+     "answer": 0,
+     "explain": "These are exact facts about many things. There is nothing to add up or compare.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "The cursor is in the last cell of a table. Which key makes a new row?",
+     "options": [
+      "Tab",
+      "Enter",
+      "Esc",
+      "F5"
+     ],
+     "answer": 0,
+     "explain": "Tab goes to the next cell. After the last cell there is no next one, so PowerPoint makes a new row.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "In a table, a column of numbers is easiest to compare when the numbers are on the right.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Then the ones are under the ones, and the tens are under the tens."
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you do with the sample rows that you do not need in a new chart?",
+     "options": [
+      "Delete them",
+      "Make them white",
+      "Leave them",
+      "Cover them with a shape"
+     ],
+     "answer": 0,
+     "explain": "Delete them from the grid. Then only your own numbers are in the chart.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which button opens the grid with the numbers of a chart?",
+     "options": [
+      "Edit Data",
+      "Header Row",
+      "Table Styles",
+      "Align"
+     ],
+     "answer": 0,
+     "explain": "Click the chart, then choose Chart Design and Edit Data.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A pie chart is a good choice for the heights of six buildings.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. The heights are not parts of a whole. Use a column chart."
+    },
+    {
+     "type": "quiz",
+     "ask": "In a survey, 20 of 40 people say Yes. How big is the slice for Yes in the pie chart?",
+     "options": [
+      "Half of the circle",
+      "A quarter of the circle",
+      "The whole circle",
+      "Twenty small slices"
+     ],
+     "answer": 0,
+     "explain": "20 is half of 40, so the slice is half of the circle, or 50%.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The top row: a [[header row]].",
+      "One set of numbers: a [[series]].",
+      "25% on a pie: [[data label]]."
+     ],
+     "extra": [
+      "footer",
+      "theme"
+     ],
+     "explain": "With these words you can find every tool on the Table Design and Chart Design tabs."
+    },
+    {
+     "type": "code",
+     "project": true,
+     "title": "Project: Club survey results",
+     "html": "<p>A school asked 40 students about new clubs. (The survey is made up.) Show the results.</p><ol><li><strong>Slide 2:</strong> insert a <strong>column chart</strong> with one series, <strong>Votes</strong>: Art 8, Chess 6, Coding 12, Football 14. Give it the title <strong>Which new club do you want?</strong></li><li><strong>Slide 3:</strong> change the chart to a <strong>pie chart</strong>. Give it the title <strong>When should clubs meet?</strong> and show the <strong>percentages</strong>.</li><li>Write <strong>alt text</strong> for both charts.</li><li><strong>Slide 4:</strong> insert a <strong>table</strong> with 3 columns and 3 rows:<ul><li>Top row: Club, Day, Place</li><li>Football: Tuesday, Sports field</li><li>Coding: Thursday, Room 8</li></ul></li><li>Run the slide show from slide 1 to the last slide.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Club Survey Results",
+        "subtitle": "40 students, one answer to each question"
+       },
+       {
+        "layout": "content",
+        "title": "The two winners",
+        "body": []
+       },
+       {
+        "layout": "only",
+        "title": "The best time",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "data": [
+           [
+            "",
+            "Votes"
+           ],
+           [
+            "Lunch time",
+            "10"
+           ],
+           [
+            "After school",
+            "24"
+           ],
+           [
+            "Saturday",
+            "6"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Our two new clubs",
+        "body": []
+       }
+      ],
+      "tools": [
+       "charts",
+       "alt",
+       "tables",
+       "show"
+      ]
+     },
+     "hint": "Slide 2: click Chart, then Column. Type your own words and numbers over the sample ones, and delete Series 2 and Series 3. You need all four rows. Then click Chart Title. Slide 3: click the chart and use Change Chart Type, Chart Title and Chart Elements. Slide 4: click Table and choose 3x3. Do the slide show last.",
+     "checks": [
+      {
+       "type": "chart",
+       "label": "Slide 2: a column chart with the votes for the four clubs",
+       "fail": "The chart on slide 2 {got}.",
+       "slide": 2,
+       "kind": "column",
+       "cells": [
+        [
+         "",
+         "Votes"
+        ],
+        [
+         "Art",
+         "8"
+        ],
+        [
+         "Chess",
+         "6"
+        ],
+        [
+         "Coding",
+         "12"
+        ],
+        [
+         "Football",
+         "14"
+        ]
+       ]
+      },
+      {
+       "type": "chart",
+       "label": "Slide 2: the chart title says Which new club do you want?",
+       "fail": "The chart on slide 2 {got}.",
+       "slide": 2,
+       "title": [
+        "which new club do you want"
+       ]
+      },
+      {
+       "type": "chart",
+       "label": "Slide 3: a pie chart with the votes for the three times",
+       "fail": "The chart on slide 3 {got}.",
+       "slide": 3,
+       "kind": "pie",
+       "cells": [
+        [
+         "",
+         "Votes"
+        ],
+        [
+         "Lunch time",
+         "10"
+        ],
+        [
+         "After school",
+         "24"
+        ],
+        [
+         "Saturday",
+         "6"
+        ]
+       ]
+      },
+      {
+       "type": "chart",
+       "label": "Slide 3: the chart title says When should clubs meet?",
+       "fail": "The chart on slide 3 {got}.",
+       "slide": 3,
+       "title": [
+        "when should clubs meet"
+       ]
+      },
+      {
+       "type": "chart",
+       "label": "Slide 3: the percentages are on the chart",
+       "fail": "The chart on slide 3 {got}. Open Chart Elements and choose Percentage.",
+       "slide": 3,
+       "labels": "percent"
+      },
+      {
+       "type": "chart",
+       "label": "Slide 2: the chart has alt text",
+       "fail": "The chart on slide 2 {got}.",
+       "slide": 2,
+       "alt": true
+      },
+      {
+       "type": "chart",
+       "label": "Slide 3: the chart has alt text",
+       "fail": "The chart on slide 3 {got}.",
+       "slide": 3,
+       "alt": true
+      },
+      {
+       "type": "table",
+       "label": "Slide 4: a table with the two new clubs",
+       "fail": "The table on slide 4 {got}.",
+       "slide": 4,
+       "cells": [
+        [
+         "Club",
+         "Day",
+         "Place"
+        ],
+        [
+         "Football",
+         "Tuesday",
+         "Sports field"
+        ],
+        [
+         "Coding",
+         "Thursday",
+         "Room 8"
+        ]
+       ],
+       "any": true
+      },
+      {
+       "type": "table",
+       "label": "Slide 4: Header Row is on, and the words are 18 pt or bigger",
+       "fail": "The table on slide 4 {got}.",
+       "slide": 4,
+       "header": true,
+       "min_size": 18
+      },
+      {
+       "type": "show",
+       "label": "You ran the slide show from slide 1 to the last slide",
+       "fail": "Run the slide show from slide 1 and go on to the last slide. The show {got}."
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Club Survey Results",
+      "Subtitle: 40 students, one answer to each question",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: The two winners",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: The best time",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Our two new clubs",
+      "[Insert Column Chart on slide 2]",
+      "[Fill in Chart 1, slide 2: (empty) | Votes / Art | 8 / Chess | 6 / Coding | 12 / Football | 14]",
+      "[Change Chart 1, slide 2: Title Which new club do you want?]",
+      "[Alt text Chart 1, slide 2: Column chart: Football has the most votes, then Coding]",
+      "[Change Chart 1, slide 3: Type Pie, Title When should clubs meet?, Data Labels Percentage]",
+      "[Alt text Chart 1, slide 3: Pie chart: more than half of the students want clubs after school]",
+      "[Insert Table on slide 4: 3 columns, 3 rows]",
+      "[Fill in Table 1, slide 4: Club | Day | Place / Football | Tuesday | Sports field / Coding | Thursday | Room 8]",
+      "[Run the slide show from slide 1]"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "practice": true,
+     "html": "<p>Do the same kind of job in the real program. The practice file is a talk about a school recycling week. Its numbers are made up.</p><ol><li>Download the practice file and open it in PowerPoint. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li><strong>Slide 2:</strong> this plan is hard to read. Delete the words and make a table with 3 columns and 4 rows: <strong>Day</strong>, <strong>What to bring</strong> and <strong>Where</strong> in the top row.</li><li><strong>Slide 3:</strong> turn <strong>Header Row</strong> on, make the words 20 pt, and align the prices on the right.</li><li><strong>Slide 4:</strong> delete the sample numbers that are still in the chart. Give the chart the title <strong>Bags of paper from each class</strong>.</li><li><strong>Slide 5:</strong> change the chart to a pie chart. Add the title <strong>What was in our bins?</strong>, percentages and alt text.</li><li>Press <kbd>F5</kbd> and look at every slide. Then save the file with a clear name.</li></ol>",
+     "after": "<p>Compare your slides with the model answer. Your colours and styles can be different. What matters is that people can read every word, and that every number on the charts is yours.</p>"
+    }
+   ]
+  }
+ ]
+}

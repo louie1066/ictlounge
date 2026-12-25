@@ -3,6 +3,8 @@
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#EF5D15"/>
+    </marker><marker id="arr-s542" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.42" markerHeight="5.42" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EF5D15"/>
     </marker>
     <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#475569"/>
@@ -51,7 +53,7 @@
 
   <!-- arrows: wheel and pedals control the car -->
   <path d="M 218 88 L 266 88" stroke="#EF5D15" stroke-width="3" stroke-linecap="round" marker-end="url(#arr)" fill="none"/>
-  <path d="M 366 210 L 366 192" stroke="#EF5D15" stroke-width="3" stroke-linecap="round" marker-end="url(#arr)" fill="none"/>
+  <path d="M 366 210 L 366 192" stroke="#EF5D15" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-s542)" fill="none"/>
 
   <!-- pedals -->
   <rect x="302" y="238" width="48" height="58" rx="9" fill="#dc2626" stroke="#1f2937" stroke-width="3"/>

@@ -3,7 +3,7 @@
 <desc id="d">The bits of 10111000 (184) move four places to the right. Four new 0s fill the left. The four right-most bits, 1000, are pushed out, and one of them is a 1. The register now holds 00001011, which is 11, but 184 ÷ 16 is 11.5, so the answer is wrong.</desc>
 <style>text{font-family:Verdana,Arial,sans-serif}</style>
 <rect width="680" height="346" fill="#ffffff"/>
-<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker></defs>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker></defs>
 <text x="340" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#1f2937">Shift 10111000 four places to the right</text>
 <text x="85" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">128</text>
 <text x="141" y="66" text-anchor="middle" font-size="17" font-weight="bold" fill="#1d4ed8">64</text>

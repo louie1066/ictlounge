@@ -1,0 +1,692 @@
+{
+ "title": "Section 1 notes: Meet PHP",
+ "summary": "Step-by-step notes for Section 1: servers and browsers, echo, PHP inside HTML, semicolons, comments and error messages, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "what-a-server-does",
+   "lesson": "what-a-server-does",
+   "title": "What a server does",
+   "intro": "<p>A web page comes from a <strong>server</strong>, a computer that sends pages to people who ask. Your <strong>browser</strong> asks with a <strong>request</strong>. The server answers with a <strong>response</strong>, most often the HTML of a page. <strong>PHP</strong> runs on the server. It builds the page before the page is sent.</p>",
+   "terms": [
+    {
+     "term": "Server",
+     "say": "A computer that sends web pages to people who ask for them.",
+     "eg": "computelounge.com",
+     "mark": "computelounge.com"
+    },
+    {
+     "term": "Browser",
+     "say": "The program that asks for a page and shows it.",
+     "eg": "Chrome, Safari, Firefox"
+    },
+    {
+     "term": "Request",
+     "say": "The message a browser sends to ask for a page.",
+     "eg": "GET /index.php",
+     "mark": "/index.php"
+    },
+    {
+     "term": "Response",
+     "say": "What the server sends back, such as a page.",
+     "eg": "<h1>Pixel Games Shop</h1>"
+    },
+    {
+     "term": "PHP",
+     "say": "A language that runs on the server and builds pages.",
+     "eg": "echo \"Hello\";",
+     "mark": "echo"
+    }
+   ],
+   "steps": [
+    "You open a page or press a link.",
+    "The browser sends a request to the server.",
+    "The server runs the PHP code in the page. The code makes HTML.",
+    "The server sends the HTML back.",
+    "The browser shows the page."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-request-response.svg",
+     "alt": "A browser and a server. 1: the browser sends a request, GET /index.php. 2: the server finds the page and gets it ready. 3: the server sends a response, the HTML of the page. The browser then shows Pixel Games Shop."
+    },
+    {
+     "src": "php-course/php-on-the-server.svg",
+     "alt": "Three steps from left to right. On the server, the file index.php holds PHP code. PHP runs the code and builds HTML: h1, Welcome!, end of h1. The browser gets only this HTML and shows Welcome! as a big heading. The browser never sees the PHP code."
+    }
+   ],
+   "example": {
+    "title": "PHP builds a part of the page",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Look at <strong>Page</strong>, then at <strong>HTML sent</strong>.</p>",
+    "code": [
+     "<h1>Pixel Games Shop</h1>",
+     "<?php",
+     "echo \"Welcome to our shop!\";",
+     "?>"
+    ],
+    "explain": [
+     "The heading is HTML, so it is sent as it is.",
+     "PHP runs the <code>echo</code> line and sends the words.",
+     "HTML sent has no PHP code in it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Double-click index.php\nto open it",
+     "why": "The browser cannot run PHP. On your own computer, a PHP file needs a server program. In this course, press Run.",
+     "right": "Press ▶ Run"
+    },
+    {
+     "wrong": "<!-- password: cat123 -->",
+     "why": "Everything in the HTML is sent, so visitors can read it. Never put a secret in HTML.",
+     "right": "Keep secrets out of the HTML"
+    }
+   ],
+   "remember": [
+    "The browser asks for a page. The server sends it.",
+    "PHP runs on the server, before the page is sent.",
+    "The browser gets HTML. It never sees your PHP code.",
+    "In this course, a small copy of PHP runs inside your browser, so you need no server."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "New shop name",
+     "task": "<p>Change the heading to <code>Pixel Games Shop</code>.</p>",
+     "starter": [
+      "<h1>My shop</h1>",
+      "<?php",
+      "echo \"Hello!\";",
+      "?>"
+     ],
+     "solution": [
+      "<h1>Pixel Games Shop</h1>",
+      "<?php",
+      "echo \"Hello!\";",
+      "?>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The heading is normal HTML.</li><li>Nothing else needs to change.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "New words from PHP",
+     "task": "<p>Change the words that PHP sends to <code>Games for all ages</code>.</p>",
+     "starter": [
+      "<h1>Pixel Games Shop</h1>",
+      "<?php",
+      "echo \"Hello!\";",
+      "?>"
+     ],
+     "solution": [
+      "<h1>Pixel Games Shop</h1>",
+      "<?php",
+      "echo \"Games for all ages\";",
+      "?>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The words after <code>echo</code> are inside quote marks.</li><li>Keep the quote marks and the semicolon.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "HTML or PHP?",
+     "task": "<p>Move the word <code>Welcome!</code> from the HTML paragraph into PHP. The page must look almost the same.</p>",
+     "starter": [
+      "<h1>Pixel Games Shop</h1>",
+      "<p>Welcome!</p>"
+     ],
+     "solution": [
+      "<h1>Pixel Games Shop</h1>",
+      "<?php",
+      "echo \"<p>Welcome!</p>\";",
+      "?>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Now PHP makes the paragraph on the server.</li><li>The browser still gets the same HTML, so visitors see no difference.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "your-first-php",
+   "lesson": "your-first-php",
+   "title": "Your first PHP",
+   "intro": "<p>PHP code starts with a <strong>PHP tag</strong>, <code>&lt;?php</code>. The word <code>echo</code> sends <strong>text</strong> to the page. Text goes inside quote marks. After Run, <strong>Page</strong> shows how it looks, and <strong>HTML sent</strong> shows what the browser gets.</p>",
+   "terms": [
+    {
+     "term": "PHP tags",
+     "say": "The marks that show where PHP code starts and ends.",
+     "eg": "<?php ... ?>",
+     "mark": [
+      "<?php",
+      "?>"
+     ]
+    },
+    {
+     "term": "echo",
+     "say": "Sends text to the page.",
+     "eg": "echo \"Hello\";",
+     "mark": "echo"
+    },
+    {
+     "term": "Text (string)",
+     "say": "Words inside quote marks.",
+     "eg": "\"Hello\"",
+     "mark": "\"Hello\""
+    },
+    {
+     "term": "HTML sent",
+     "say": "What the server sends to the browser after your PHP has run.",
+     "eg": "Hello",
+     "mark": "Hello"
+    }
+   ],
+   "steps": [
+    "Type <code>&lt;?php</code> on the first line.",
+    "On the next line, type <code>echo</code> and a space.",
+    "Type your words inside quote marks.",
+    "End the line with a semicolon <code>;</code>.",
+    "Press Run."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-first-line.svg",
+     "alt": "The parts of a first PHP file. The opening tag starts the PHP code. echo sends text to the page. The word Hello is text, inside quote marks. A semicolon ends the line. The page shows Hello."
+    },
+    {
+     "src": "php-course/php-page-and-sent.svg",
+     "alt": "The same run in two views. The code is echo, then h1, Hello, end of h1 in quote marks. The Page view shows Hello as a big heading. The HTML sent view shows the HTML itself, with its h1 tags."
+    }
+   ],
+   "example": {
+    "title": "two words, one line",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then delete the space after Pixel and run it again.</p>",
+    "code": [
+     "<?php",
+     "echo \"Pixel \";",
+     "echo \"Games\";"
+    ],
+    "explain": [
+     "Each <code>echo</code> sends its own text.",
+     "PHP adds no space and no new line. The space is inside the quote marks."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "echo \"Hello\";",
+     "why": "There is no <?php tag, so PHP never starts. The page shows the code itself.",
+     "right": "<?php\necho \"Hello\";"
+    },
+    {
+     "wrong": "<?php\necho Hello;",
+     "why": "Hello has no quote marks, so PHP does not know that it is text.",
+     "right": "<?php\necho \"Hello\";"
+    },
+    {
+     "wrong": "<?php\necho \"Hello';",
+     "why": "The text starts with \" but ends with '. Use the same quote mark at both ends.",
+     "right": "<?php\necho \"Hello\";"
+    }
+   ],
+   "remember": [
+    "PHP code starts with <code>&lt;?php</code>.",
+    "<code>echo</code> sends text to the page.",
+    "Text goes inside quote marks."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Say hello",
+     "task": "<p>Send the words <code>Hello, players!</code> to the page.</p>",
+     "starter": [
+      "<?php"
+     ],
+     "solution": [
+      "<?php",
+      "echo \"Hello, players!\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The comma and the exclamation mark are part of the text.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Mind the gap",
+     "task": "<p>The page shows <code>StarRacer</code>. Make it show <code>Star Racer</code>, with a space.</p>",
+     "starter": [
+      "<?php",
+      "echo \"Star\";",
+      "echo \"Racer\";"
+     ],
+     "solution": [
+      "<?php",
+      "echo \"Star \";",
+      "echo \"Racer\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Put the space inside the quote marks.</li><li>You can also put it before Racer.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three mistakes",
+     "task": "<p>Fix the code. It must show <code>Maze Cat is new</code>.</p>",
+     "starter": [
+      "<php",
+      "echo Maze Cat ;",
+      "print it \"is new\";"
+     ],
+     "solution": [
+      "<?php",
+      "echo \"Maze Cat \";",
+      "echo \"is new\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Line 1 needs a question mark.</li><li>Line 2 needs quote marks round the text.</li><li>Line 3 needs the word <code>echo</code>.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "php-inside-html",
+   "lesson": "php-inside-html",
+   "title": "PHP inside HTML",
+   "intro": "<p>A page with PHP in it has a name that ends in .php, such as <strong>index.php</strong>. Write normal HTML in it. Start PHP where you need it, and stop it with the <strong>closing tag</strong> <code class=\"pc-nb\">?&gt;</code>. A <strong>static page</strong> is the same every time. A <strong>dynamic page</strong> is built by PHP each time someone asks for it.</p>",
+   "terms": [
+    {
+     "term": "index.php",
+     "say": "A page with PHP in it. Its name ends in .php, not .html.",
+     "eg": "index.php",
+     "mark": ".php"
+    },
+    {
+     "term": "Closing tag",
+     "say": "Ends the PHP part, so HTML can carry on.",
+     "eg": "?>",
+     "mark": "?>"
+    },
+    {
+     "term": "Static page",
+     "say": "A page that is the same every time, until someone edits the file.",
+     "eg": "about.html",
+     "mark": ".html"
+    },
+    {
+     "term": "Dynamic page",
+     "say": "A page that PHP builds each time someone asks for it.",
+     "eg": "echo date(\"l\");",
+     "mark": "date(\"l\")"
+    }
+   ],
+   "steps": [
+    "Write the HTML at the top of the page.",
+    "Start PHP with <code>&lt;?php</code>.",
+    "Send HTML with <code>echo</code>. Put the tags inside the quote marks.",
+    "Stop PHP with <code class=\"pc-nb\">?&gt;</code>.",
+    "Carry on with HTML."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-inside-html.svg",
+     "alt": "A file called index.php in three parts. An HTML heading is sent as it is. Then PHP starts, an echo line sends a paragraph, and the closing tag stops PHP. Then an HTML paragraph is sent as it is. The browser gets one page with a heading and two paragraphs."
+    },
+    {
+     "src": "php-course/php-static-dynamic.svg",
+     "alt": "Two pages. A static page, about.html, is the same on Monday and on Friday: We sell games. A dynamic page, index.php, is built each time: on Monday it says Today is Monday, and on Friday it says Today is Friday."
+    }
+   ],
+   "example": {
+    "title": "start PHP two times",
+    "intro": "<p>Click <strong>Try it</strong>, press Run and open <strong>HTML sent</strong>. PHP starts and stops two times in this file.</p>",
+    "code": [
+     "<h1>Pixel Games Shop</h1>",
+     "<?php",
+     "echo \"<p>Welcome!</p>\";",
+     "?>",
+     "<h2>Today</h2>",
+     "<?php",
+     "echo date(\"l\");",
+     "?>"
+    ],
+    "explain": [
+     "The two headings are HTML.",
+     "<code>date(\"l\")</code> gives the name of the day. It is a small letter L.",
+     "Some tags share one line, because PHP removes the line break straight after <code class=\"pc-nb\">?&gt;</code>. The page looks the same."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<?php\necho \"Hi\";\n<p>Bye</p>",
+     "why": "PHP is still running when it gets to the paragraph, and it cannot read HTML. Stop PHP first.",
+     "right": "<?php\necho \"Hi\";\n?>\n<p>Bye</p>"
+    },
+    {
+     "wrong": "<?php\n<p>Hello</p>\n?>",
+     "why": "Inside PHP you cannot type HTML on its own. Send it with echo.",
+     "right": "<?php\necho \"<p>Hello</p>\";\n?>"
+    },
+    {
+     "wrong": "page.html\nwith PHP code in it",
+     "why": "Most servers run PHP only in files that end in .php.",
+     "right": "page.php"
+    }
+   ],
+   "remember": [
+    "HTML outside the PHP tags is sent just as it is.",
+    "You can start and stop PHP many times in one file.",
+    "<code>echo</code> can send HTML tags too: <code>echo \"&lt;h1&gt;Hi&lt;/h1&gt;\";</code>"
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Send a heading",
+     "task": "<p>Use <code>echo</code> to send the heading <code>&lt;h1&gt;Games&lt;/h1&gt;</code>.</p>",
+     "starter": [
+      "<?php"
+     ],
+     "solution": [
+      "<?php",
+      "echo \"<h1>Games</h1>\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The tags are inside the quote marks, with the text.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Stop in time",
+     "task": "<p>Add the missing line, so the page shows both paragraphs.</p>",
+     "starter": [
+      "<?php",
+      "echo \"<p>From PHP</p>\";",
+      "<p>From HTML</p>"
+     ],
+     "solution": [
+      "<?php",
+      "echo \"<p>From PHP</p>\";",
+      "?>",
+      "<p>From HTML</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The closing tag stops PHP before the HTML paragraph.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Today's page",
+     "task": "<p>Make a page with the HTML heading <code>Today</code>, then the name of the day from PHP, then an HTML paragraph <code>Have fun!</code></p>",
+     "starter": [
+      "<h1>Today</h1>"
+     ],
+     "solution": [
+      "<h1>Today</h1>",
+      "<?php",
+      "echo date(\"l\");",
+      "?>",
+      "<p>Have fun!</p>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>This is a dynamic page. It changes every day.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "semicolons-and-comments",
+   "lesson": "semicolons-and-comments",
+   "title": "Semicolons and comments",
+   "intro": "<p>One instruction for PHP is a <strong>statement</strong>. It ends with a <strong>semicolon</strong>. A <strong>comment</strong> is a note for people, and PHP skips it. Use <code>//</code> for one line. Use a <strong>block comment</strong>, <code>/* */</code>, for many lines.</p>",
+   "terms": [
+    {
+     "term": "Statement",
+     "say": "One instruction for PHP.",
+     "eg": "echo \"Open\";",
+     "mark": "echo \"Open\";"
+    },
+    {
+     "term": "Semicolon",
+     "say": "The ; that ends a statement.",
+     "eg": "echo \"Open\";",
+     "mark": ";"
+    },
+    {
+     "term": "Comment",
+     "say": "A note for people. PHP skips it.",
+     "eg": "// opening times",
+     "mark": "//"
+    },
+    {
+     "term": "Block comment",
+     "say": "A comment that can cover many lines.",
+     "eg": "/* Shop page */",
+     "mark": [
+      "/*",
+      "*/"
+     ]
+    }
+   ],
+   "steps": [
+    "Write one statement on each line.",
+    "End each statement with <code>;</code>.",
+    "Write a short comment above code that needs a note.",
+    "To switch a line off, put <code>//</code> in front of it.",
+    "Delete the <code>//</code> to switch it on again."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-semicolons.svg",
+     "alt": "Two statements: echo Open, and echo Until 6 pm. Each statement is one instruction, and each one ends with a semicolon, like a full stop at the end of a sentence."
+    },
+    {
+     "src": "php-course/php-comments.svg",
+     "alt": "Four lines of a page and what the browser gets. A PHP comment that starts with two slashes is not sent. A PHP block comment is not sent. An echo line sends Open. An HTML comment is sent, so visitors can read it in the page's code."
+    }
+   ],
+   "example": {
+    "title": "notes that visitors never see",
+    "intro": "<p>Click <strong>Try it</strong>, press Run and open <strong>HTML sent</strong>. Can you find the comments?</p>",
+    "code": [
+     "<?php",
+     "/* Welcome page",
+     "   by Ana */",
+     "echo \"<p>Open</p>\";",
+     "// no sale today",
+     "// echo \"<p>Sale</p>\";"
+    ],
+    "explain": [
+     "The block comment covers lines 2 and 3.",
+     "Line 6 is switched off, so there is no Sale paragraph.",
+     "HTML sent has no PHP comments in it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "echo \"A\"\necho \"B\";",
+     "why": "The first statement has no semicolon. PHP reports the mistake on the next line.",
+     "right": "echo \"A\";\necho \"B\";"
+    },
+    {
+     "wrong": "/* a long note\necho \"Hi\";",
+     "why": "The block comment never ends, so PHP skips the rest of the code.",
+     "right": "/* a long note */\necho \"Hi\";"
+    },
+    {
+     "wrong": "<!-- staff only: 1234 -->",
+     "why": "HTML comments are sent to every visitor. A PHP comment is not.",
+     "right": "// a note for the team"
+    }
+   ],
+   "remember": [
+    "End every statement with a semicolon.",
+    "<code>//</code> makes the rest of the line a comment.",
+    "PHP comments are never sent to the browser. HTML comments are."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add a note",
+     "task": "<p>Add the comment <code>welcome text</code> above the <code>echo</code> line.</p>",
+     "starter": [
+      "<?php",
+      "echo \"<p>Hello!</p>\";"
+     ],
+     "solution": [
+      "<?php",
+      "// welcome text",
+      "echo \"<p>Hello!</p>\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The page does not change, because PHP skips the comment.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Switch it off",
+     "task": "<p>Switch off the line about the sale. Do not delete it.</p>",
+     "starter": [
+      "<?php",
+      "echo \"<p>New games</p>\";",
+      "echo \"<p>Big sale</p>\";"
+     ],
+     "solution": [
+      "<?php",
+      "echo \"<p>New games</p>\";",
+      "// echo \"<p>Big sale</p>\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Two slashes turn the line into a comment.</li><li>You can switch it on again later.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Secret note",
+     "task": "<p>The HTML comment is sent to visitors. Turn it into a PHP comment inside the PHP part.</p>",
+     "starter": [
+      "<!-- call Ana about price -->",
+      "<?php",
+      "echo \"<p>Maze Cat</p>\";"
+     ],
+     "solution": [
+      "<?php",
+      "// call Ana about price",
+      "echo \"<p>Maze Cat</p>\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Open HTML sent to check. The note is gone.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "reading-an-error-message",
+   "lesson": "reading-an-error-message",
+   "title": "Reading an error message",
+   "intro": "<p>An <strong>error message</strong> says what went wrong and on which line. A <strong>parse error</strong> means that PHP cannot read the code, so nothing runs. A <strong>fatal error</strong> stops PHP at one line. After a <strong>warning</strong>, PHP carries on.</p>",
+   "terms": [
+    {
+     "term": "Error message",
+     "say": "Says what went wrong, and on which line.",
+     "eg": "on line 3",
+     "mark": "line 3"
+    },
+    {
+     "term": "Parse error",
+     "say": "PHP cannot read the code, so nothing on the page runs.",
+     "eg": "Parse error: syntax error",
+     "mark": "Parse error"
+    },
+    {
+     "term": "Fatal error",
+     "say": "PHP had to stop at this line.",
+     "eg": "Call to undefined function",
+     "mark": "undefined function"
+    },
+    {
+     "term": "Warning",
+     "say": "Something is wrong, but PHP carries on.",
+     "eg": "Warning: Undefined variable",
+     "mark": "Warning"
+    }
+   ],
+   "steps": [
+    "Read the line number at the end of the message.",
+    "Look at that line. Is the spelling right? Are the quote marks there?",
+    "If the line looks right, look at the line above it. Is there a semicolon?",
+    "Fix one mistake.",
+    "Press Run again."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-error-message.svg",
+     "alt": "An error message in three parts. Parse error is the kind of mistake. Syntax error, unexpected token echo, is what went wrong. On line 3 is where PHP noticed it. The code under it shows that line 2 has no semicolon at the end: PHP noticed the mistake on line 3, but it is on line 2."
+    },
+    {
+     "src": "php-course/php-error-kinds.svg",
+     "alt": "Three kinds of error, for a page with three lines. With a parse error PHP cannot read the code, so no line runs. With a fatal error on line 2, line 1 runs and then PHP stops. With a warning on line 2, PHP shows the warning and carries on, so lines 1 and 3 both run."
+    }
+   ],
+   "example": {
+    "title": "PHP stops at line 3",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Read the message, then fix the spelling of <code>datte</code>.</p>",
+    "code": [
+     "<?php",
+     "echo \"<h1>Today</h1>\";",
+     "echo datte(\"l\");",
+     "echo \"<p>Bye</p>\";"
+    ],
+    "explain": [
+     "Line 2 runs, so the heading is there.",
+     "PHP does not know <code>datte</code>. It stops at line 3.",
+     "Line 4 never runs."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Fix five things at once",
+     "why": "One mistake can hide another. Fix one, then let PHP check again.",
+     "right": "Fix one mistake, then Run"
+    },
+    {
+     "wrong": "Look only at the line\nin the message",
+     "why": "PHP often notices a missing semicolon on the next line.",
+     "right": "Look at the line above too"
+    }
+   ],
+   "remember": [
+    "Read the line number first.",
+    "If that line looks right, check the line above it.",
+    "A missing semicolon is often reported on the next line.",
+    "Fix one mistake, then run again."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One small sign",
+     "task": "<p>Press Run, read the message and fix the code.</p>",
+     "starter": [
+      "<?php",
+      "echo \"<p>Star Racer</p>\"",
+      "echo \"<p>Maze Cat</p>\";"
+     ],
+     "solution": [
+      "<?php",
+      "echo \"<p>Star Racer</p>\";",
+      "echo \"<p>Maze Cat</p>\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The message says line 3, but the semicolon is missing on line 2.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A spelling mistake",
+     "task": "<p>Press Run, read the message and fix the code. The page must show the name of today.</p>",
+     "starter": [
+      "<?php",
+      "echo \"<h1>Today</h1>\";",
+      "echo daet(\"l\");"
+     ],
+     "solution": [
+      "<?php",
+      "echo \"<h1>Today</h1>\";",
+      "echo date(\"l\");"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>This is a fatal error. The heading was sent before PHP stopped.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three to find",
+     "task": "<p>Fix three mistakes. The page must show a heading and two paragraphs.</p>",
+     "starter": [
+      "<?php",
+      "echo \"<h1>Games</h1>\"",
+      "echo \"<p>Maze Cat</p>;",
+      "ecko \"<p>Drum Planet</p>\";"
+     ],
+     "solution": [
+      "<?php",
+      "echo \"<h1>Games</h1>\";",
+      "echo \"<p>Maze Cat</p>\";",
+      "echo \"<p>Drum Planet</p>\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Line 2 has no semicolon.</li><li>Line 3 has no closing quote mark.</li><li>Line 4 has a spelling mistake in <code>echo</code>.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

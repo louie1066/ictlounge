@@ -1,0 +1,2483 @@
+{
+ "lessons": [
+  {
+   "id": "one-name-many-values",
+   "title": "One Name, Many Values",
+   "summary": "Keep many numbers under one name with an array, so that your game can have many falling things.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Too many names",
+     "html": "<p>Soon, six things will fall at the same time. Your program must remember the row of each one.</p><p>You could use six variables, such as <code>y1</code>, <code>y2</code> and <code>y3</code>. But then you need the same lines six times. An array is a better way.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Array",
+       "say": "A set of variables that share one name. Each one has its own number.",
+       "eg": "y(1), y(2), y(3)"
+      },
+      {
+       "word": "DIM",
+       "say": "Makes an array and sets its size.",
+       "eg": "DIM y(6)",
+       "mark": "DIM"
+      }
+     ],
+     "image": {
+      "src": "basic-course/six-boxes-one-name.svg",
+      "alt": "An array called y drawn as six boxes in a row, with the numbers 1 to 6 under them. y(1) holds 5, y(2) holds 12 and the other four hold 0. DIM y(6) makes the six boxes.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "10 DIM y(6)",
+      "20 LET y(1)=5",
+      "30 LET y(2)=12",
+      "40 PRINT y(1)",
+      "50 PRINT y(2)",
+      "60 PRINT y(3)"
+     ],
+     "after": "<ul><li>Line 10 makes six boxes, <code>y(1)</code> to <code>y(6)</code>.</li><li>Lines 20 and 30 put numbers in the first two boxes.</li><li>Line 60 shows <strong>0</strong>. Nothing was put in <code>y(3)</code>, and a new array is full of zeros.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Which box?",
+     "html": "<p>The number in brackets chooses the box.</p><!--term--><p>You can use <code>y(3)</code> like any other variable. You can print it, change it and do sums with it.</p>",
+     "terms": [
+      {
+       "word": "Index",
+       "say": "The number in brackets. It says which value in the array you mean.",
+       "eg": "y(3)",
+       "mark": "3"
+      }
+     ],
+     "image": {
+      "src": "basic-course/parts-of-an-array.svg",
+      "alt": "The parts of LET y(3)=8. y is the name of the array. 3, in brackets, is the index: it says which box. 8 is the value that goes into the box.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "10 DIM y(6)",
+      "20 LET y(3)=8",
+      "30 LET y(3)=y(3)+1",
+      "40 PRINT y(3)",
+      "50 PRINT y(2)"
+     ],
+     "after": "<ul><li>Line 30 adds 1 to box 3, so line 40 shows 9.</li><li>Nothing was put in box 2, so line 50 shows 0.</li><li>The index is <strong>not</strong> the value. In line 20, the index is 3 and the value is 8.</li></ul>",
+     "cheat": [
+      {
+       "code": "LET y(3)=8",
+       "say": "Puts 8 in box 3 of the array y."
+      },
+      {
+       "code": "PRINT y(3)",
+       "say": "Shows the value in box 3."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Outside the array",
+     "html": "<p><code>DIM y(6)</code> makes boxes 1 to 6. What happens if you ask for box 7?</p>",
+     "code": [
+      "10 DIM y(6)",
+      "20 LET y(6)=4",
+      "30 PRINT y(6)"
+     ],
+     "after": "<ul><li>Run it. Box 6 is the last box, so this works.</li><li>Change <code>y(6)</code> to <code>y(7)</code> in line 20 and run it again. The program stops, and the yellow box tells you which boxes there are.</li></ul>",
+     "remember": [
+      "<code>DIM y(6)</code> makes <code>y(1)</code> to <code>y(6)</code>. There is no <code>y(0)</code>.",
+      "Every number in a new array starts at 0.",
+      "An array name is one letter."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does DIM t(4) do?",
+     "options": [
+      "Makes an array with 4 numbers",
+      "Puts 4 in the variable t",
+      "Shows the number in box 4",
+      "Makes 4 arrays"
+     ],
+     "answer": 0,
+     "pos": 2,
+     "explain": "DIM makes an array. The number in brackets is its size, so you get t(1), t(2), t(3) and t(4)."
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this program show?",
+     "options": [
+      "13",
+      "10",
+      "3",
+      "0"
+     ],
+     "answer": 0,
+     "pos": 0,
+     "explain": "a(1) is 10 and a(2) is 3. 10+3 is 13.",
+     "predict": true,
+     "code": [
+      "10 DIM a(3)",
+      "20 LET a(1)=10",
+      "30 LET a(2)=3",
+      "40 PRINT a(1)+a(2)"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "DIM y(6) makes a box called y(0).",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. The first box is y(1), and the last box is y(6)."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the program. It makes an array with 5 numbers and puts 20 in box 4.",
+     "code": [
+      "10 [[DIM]] r([[5]])",
+      "20 LET r([[4]])=[[20]]"
+     ],
+     "extra": [
+      "LET",
+      "0"
+     ],
+     "explain": "DIM makes the array, and 5 is its size. The index 4 goes in the brackets, and the value 20 goes after the equals sign."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: no array yet",
+     "html": "<p>This program should show <strong>7</strong>. Run it and read the yellow box. Then fix the order of the lines.</p>",
+     "starter": [
+      "10 LET y(1)=7",
+      "20 DIM y(3)",
+      "30 PRINT y(1)"
+     ],
+     "hint": "Make the array before you use it. Change the line numbers, or type the two lines again in the right order. DIM must run only once, because it fills the array with zeros.",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "7",
+       "label": "Shows 7",
+       "fail": "DIM y(3) must run first. Then put 7 in y(1), and then print it."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 DIM y(3)",
+      "20 LET y(1)=7",
+      "30 PRINT y(1)"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: four rows",
+     "html": "<p>Four meteors are at different rows. Keep the rows in an array:</p><ol><li>Line 10 makes an array called <code>y</code> with <strong>4</strong> numbers.</li><li>Line 20 puts <strong>3</strong> in box <strong>1</strong>.</li><li>Line 30 puts <strong>8</strong> in box <strong>2</strong>.</li><li>Line 40 puts <strong>20</strong> in box <strong>4</strong>.</li></ol><p>Do not put anything in box 3. Lines 50 to 80 show all four boxes.</p>",
+     "starter": [
+      "10 ",
+      "50 PRINT y(1)",
+      "60 PRINT y(2)",
+      "70 PRINT y(3)",
+      "80 PRINT y(4)"
+     ],
+     "hint": "Line 10 is DIM y(4). Line 20 is LET y(1)=3.",
+     "checks": [
+      {
+       "type": "line",
+       "n": 10,
+       "pattern": "^DIM\\s+y\\s*\\(\\s*4\\s*\\)\\s*$",
+       "label": "Line 10 makes the array",
+       "fail": "Line 10 should be DIM y(4)."
+      },
+      {
+       "type": "line",
+       "n": 20,
+       "pattern": "^LET\\s+y\\s*\\(\\s*1\\s*\\)\\s*=\\s*3\\s*$",
+       "label": "Line 20 fills box 1",
+       "fail": "Line 20 should be LET y(1)=3."
+      },
+      {
+       "type": "line",
+       "n": 30,
+       "pattern": "^LET\\s+y\\s*\\(\\s*2\\s*\\)\\s*=\\s*8\\s*$",
+       "label": "Line 30 fills box 2",
+       "fail": "Line 30 should be LET y(2)=8."
+      },
+      {
+       "type": "line",
+       "n": 40,
+       "pattern": "^LET\\s+y\\s*\\(\\s*4\\s*\\)\\s*=\\s*20\\s*$",
+       "label": "Line 40 fills box 4",
+       "fail": "Line 40 should be LET y(4)=20."
+      },
+      {
+       "type": "order",
+       "text": [
+        "3",
+        "8",
+        "0",
+        "20"
+       ],
+       "label": "Shows 3, 8, 0 and 20",
+       "fail": "The screen should show 3, 8, 0 and 20. Keep lines 50 to 80 as they were."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 DIM y(4)",
+      "20 LET y(1)=3",
+      "30 LET y(2)=8",
+      "40 LET y(4)=20",
+      "50 PRINT y(1)",
+      "60 PRINT y(2)",
+      "70 PRINT y(3)",
+      "80 PRINT y(4)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fill-an-array-with-a-loop",
+   "title": "Fill an Array with a Loop",
+   "summary": "Use FOR...NEXT to fill a whole array, and give six meteors a random column each.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The index can be a variable",
+     "html": "<p>You can put a variable in the brackets. BASIC looks at its value first, and then chooses the box.</p><p>So a loop can visit every box in turn. Many programmers call the counter <code>i</code>, for index.</p>",
+     "image": {
+      "src": "basic-course/index-in-a-loop.svg",
+      "alt": "The line PRINT y(i) in a loop with three turns. When i is 1, y(i) means y(1), which is 4. When i is 2, it means y(2), which is 9. When i is 3, it means y(3), which is 15.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "10 DIM y(3)",
+      "20 LET y(1)=4",
+      "30 LET y(2)=9",
+      "40 LET y(3)=15",
+      "50 FOR i=1 TO 3",
+      "60 PRINT \"Box \";i;\": \";y(i)",
+      "70 NEXT i"
+     ],
+     "after": "<ul><li>Line 60 is written once, but it shows three boxes.</li><li><code>i</code> is the number of the box. <code>y(i)</code> is the value inside it.</li></ul>",
+     "cheat": [
+      {
+       "code": "PRINT y(i)",
+       "say": "Shows the box whose number is in i."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Fill it with a loop",
+     "html": "<p>A loop can fill the array too. One loop fills the boxes, and another loop shows them.</p>",
+     "code": [
+      "10 DIM y(6)",
+      "20 FOR i=1 TO 6",
+      "30 LET y(i)=i*3",
+      "40 NEXT i",
+      "50 FOR i=1 TO 6",
+      "60 PRINT y(i)",
+      "70 NEXT i"
+     ],
+     "after": "<ul><li>In the first turn, <code>i</code> is 1, so line 30 puts 3 in <code>y(1)</code>. In the second turn, it puts 6 in <code>y(2)</code>.</li><li>To have 20 boxes, you change only the three 6s. You need no new lines.</li></ul>",
+     "cheat": [
+      {
+       "code": "FOR i=1 TO 6\nLET y(i)=i*3\nNEXT i",
+       "say": "Fills six boxes, one in each turn."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A random column for each",
+     "html": "<p>In the game, things start in a random column. A meteor is <strong>two</strong> columns wide. So the last column where it can start is <strong>30</strong>, not 31.</p><p><code>INT (RND*31)</code> gives a whole number from 0 to 30.</p>",
+     "image": {
+      "src": "basic-course/two-columns-wide.svg",
+      "alt": "The columns of the screen from 0 to 31. A meteor is two columns wide. The first place for it is column 0, where it fills columns 0 and 1. The last place is column 30, where it fills columns 30 and 31.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "10 DIM c(6)",
+      "20 FOR i=1 TO 6",
+      "30 LET c(i)=INT (RND*31)",
+      "40 NEXT i",
+      "50 FOR i=1 TO 6",
+      "60 PRINT AT i*3,c(i);\"##\"",
+      "70 NEXT i"
+     ],
+     "after": "<ul><li>Each <code>##</code> is a place for one meteor.</li><li>Line 60 uses <code>i</code> twice: <code>i*3</code> gives the row, and <code>c(i)</code> gives the column.</li><li>Run it again. The columns change.</li></ul>",
+     "cheat": [
+      {
+       "code": "LET c(i)=INT (RND*31)",
+       "say": "Puts a random column, 0 to 30, in box i."
+      }
+     ],
+     "remember": [
+      "The index can be a variable. When <code>i</code> is 2, <code>y(i)</code> means <code>y(2)</code>.",
+      "One loop can fill or show the whole array.",
+      "<code>INT (RND*31)</code> gives a random column from 0 to 30."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "i is 5. Which box does c(i) mean?",
+     "options": [
+      "c(5)",
+      "c(1)",
+      "c(i+1)",
+      "Every box in c"
+     ],
+     "answer": 0,
+     "pos": 1,
+     "explain": "BASIC looks at the value of i first. It is 5, so c(i) means c(5)."
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this program show?",
+     "options": [
+      "20",
+      "2",
+      "10",
+      "30"
+     ],
+     "answer": 0,
+     "pos": 3,
+     "explain": "In the turn where i is 2, line 30 puts 2*10 in box 2. So a(2) is 20.",
+     "predict": true,
+     "code": [
+      "10 DIM a(3)",
+      "20 FOR i=1 TO 3",
+      "30 LET a(i)=i*10",
+      "40 NEXT i",
+      "50 PRINT a(2)"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "INT (RND*31) can give the number 31.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. It gives a whole number from 0 to 30. That is right for a picture with two columns."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the loop. It fills all six boxes of c with random columns.",
+     "code": [
+      "10 DIM c([[6]])",
+      "20 FOR i=1 TO 6",
+      "30 LET c([[i]])=INT (RND*[[31]])",
+      "40 [[NEXT]] i"
+     ],
+     "extra": [
+      "32",
+      "c"
+     ],
+     "explain": "The array has 6 boxes. The index i chooses the box, RND*31 gives the columns 0 to 30, and NEXT goes on to the next box."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: one turn too many",
+     "html": "<p>This program should show the numbers <strong>5, 10, 15</strong> and <strong>20</strong>. It shows nothing. Run it, read the yellow box and fix line 20.</p>",
+     "starter": [
+      "10 DIM a(4)",
+      "20 FOR i=1 TO 5",
+      "30 LET a(i)=i*5",
+      "40 NEXT i",
+      "50 FOR i=1 TO 4",
+      "60 PRINT a(i)",
+      "70 NEXT i"
+     ],
+     "hint": "How many boxes does the array have? The loop must stop at the last box.",
+     "checks": [
+      {
+       "type": "line",
+       "n": 10,
+       "pattern": "^DIM\\s+a\\s*\\(\\s*4\\s*\\)\\s*$",
+       "label": "Line 10 still makes 4 boxes",
+       "fail": "Line 10 should be DIM a(4)."
+      },
+      {
+       "type": "line",
+       "n": 20,
+       "pattern": "^FOR\\s+i\\s*=\\s*1\\s+TO\\s+4\\s*$",
+       "label": "Line 20 stops at box 4",
+       "fail": "Line 20 should be FOR i=1 TO 4."
+      },
+      {
+       "type": "order",
+       "text": [
+        "5",
+        "10",
+        "15",
+        "20"
+       ],
+       "label": "Shows 5, 10, 15 and 20",
+       "fail": "The screen should show 5, 10, 15 and 20."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 DIM a(4)",
+      "20 FOR i=1 TO 4",
+      "30 LET a(i)=i*5",
+      "40 NEXT i",
+      "50 FOR i=1 TO 4",
+      "60 PRINT a(i)",
+      "70 NEXT i"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: six meteors in the sky",
+     "html": "<p>The meteor picture is ready in <code>u$</code> and <code>d$</code>. Show six meteors, each in a random column:</p><ol><li>Line 110 makes an array called <code>c</code> with <strong>6</strong> numbers.</li><li>Line 120 starts a loop. The counter <code>i</code> goes from <strong>1 to 6</strong>.</li><li>Line 130 puts a random column, <strong>0 to 30</strong>, in box <code>i</code>.</li><li>Line 140 ends the loop.</li></ol><p>Lines 150 to 180 draw the six meteors. They do not move yet.</p>",
+     "starter": [
+      "10 BORDER 0",
+      "20 PAPER 0",
+      "30 CLS",
+      "40 FOR n=0 TO 31",
+      "50 READ b",
+      "60 POKE USR \"a\"+n,b",
+      "70 NEXT n",
+      "80 LET u$=CHR$ 144+CHR$ 145",
+      "90 LET d$=CHR$ 146+CHR$ 147",
+      "100 INK 2",
+      "150 FOR i=1 TO 6",
+      "160 PRINT AT i*3,c(i);u$",
+      "170 PRINT AT i*3+1,c(i);d$",
+      "180 NEXT i",
+      "300 DATA 7,27,47,110",
+      "310 DATA 126,254,223,143",
+      "320 DATA 192,240,88,60",
+      "330 DATA 190,54,254,253",
+      "340 DATA 222,252,126,119",
+      "350 DATA 61,63,15,3",
+      "360 DATA 253,127,254,246",
+      "370 DATA 220,252,208,192"
+     ],
+     "hint": "Line 110 is DIM c(6). Lines 120 to 140 are the same as in the loop with the ## signs.",
+     "checks": [
+      {
+       "type": "line",
+       "n": 110,
+       "pattern": "^DIM\\s+c\\s*\\(\\s*6\\s*\\)\\s*$",
+       "label": "Line 110 makes the array",
+       "fail": "Line 110 should be DIM c(6)."
+      },
+      {
+       "type": "line",
+       "n": 120,
+       "pattern": "^FOR\\s+i\\s*=\\s*1\\s+TO\\s+6\\s*$",
+       "label": "Line 120 starts the loop",
+       "fail": "Line 120 should be FOR i=1 TO 6."
+      },
+      {
+       "type": "line",
+       "n": 130,
+       "pattern": "^LET\\s+c[(]i[)]\\s*=\\s*INT\\s*\\(\\s*RND\\s*\\*\\s*31\\s*\\)\\s*$",
+       "label": "Line 130 picks a random column",
+       "fail": "Line 130 should be LET c(i)=INT (RND*31)."
+      },
+      {
+       "type": "line",
+       "n": 140,
+       "pattern": "^NEXT\\s+i\\s*$",
+       "label": "Line 140 ends the loop",
+       "fail": "Line 140 should be NEXT i."
+      },
+      {
+       "type": "drawn",
+       "rows": [
+        7,
+        27,
+        47,
+        110,
+        126,
+        254,
+        223,
+        143,
+        192,
+        240,
+        88,
+        60,
+        190,
+        54,
+        254,
+        253
+       ],
+       "label": "Red meteors are on the screen",
+       "fail": "Keep lines 150 to 180 as they were. They draw the meteors.",
+       "ink": 2
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 BORDER 0",
+      "20 PAPER 0",
+      "30 CLS",
+      "40 FOR n=0 TO 31",
+      "50 READ b",
+      "60 POKE USR \"a\"+n,b",
+      "70 NEXT n",
+      "80 LET u$=CHR$ 144+CHR$ 145",
+      "90 LET d$=CHR$ 146+CHR$ 147",
+      "100 INK 2",
+      "110 DIM c(6)",
+      "120 FOR i=1 TO 6",
+      "130 LET c(i)=INT (RND*31)",
+      "140 NEXT i",
+      "150 FOR i=1 TO 6",
+      "160 PRINT AT i*3,c(i);u$",
+      "170 PRINT AT i*3+1,c(i);d$",
+      "180 NEXT i",
+      "300 DATA 7,27,47,110",
+      "310 DATA 126,254,223,143",
+      "320 DATA 192,240,88,60",
+      "330 DATA 190,54,254,253",
+      "340 DATA 222,252,126,119",
+      "350 DATA 61,63,15,3",
+      "360 DATA 253,127,254,246",
+      "370 DATA 220,252,208,192"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "one-meteor-falls",
+   "title": "One Meteor Falls",
+   "summary": "Make one meteor fall slowly from a random column, and start again at the top.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Fall one row at a time",
+     "html": "<p>Falling is like the laser in Section 5, but it goes the other way. Draw it, wait, rub it out, and draw it one row lower.</p><p>Rows count from the top, so the row number gets <strong>bigger</strong> as a thing falls.</p>",
+     "code": [
+      "10 FOR y=0 TO 21",
+      "20 PRINT AT y,15;\"O\"",
+      "30 PAUSE 5",
+      "40 PRINT AT y,15;\" \"",
+      "50 NEXT y"
+     ],
+     "after": "<ul><li>The ball falls from row 0 to row 21.</li><li>But the program can do nothing else while it falls. In a game, the ship must move at the same time.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "A quarter of a row",
+     "html": "<p>The game loop must go round quickly, or the ship feels slow. But a meteor that falls one row in every turn is too fast.</p><p>The answer: add only <strong>0.25</strong> to <code>y</code> in each turn. Then use <code>INT</code> to get the whole row.</p>",
+     "image": {
+      "src": "basic-course/quarter-steps.svg",
+      "alt": "A table of five turns. y goes 5, 5.25, 5.5, 5.75, 6. INT y stays 5 for the first four and then becomes 6, so the meteor moves down one row after four turns.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "10 LET y=5",
+      "20 FOR t=1 TO 8",
+      "30 LET y=y+0.25",
+      "40 PRINT y;\" is in row \";INT y",
+      "50 NEXT t"
+     ],
+     "after": "<ul><li>Look at the last number in each row. It changes only once in four turns.</li><li>Change 0.25 to 0.5. Now the row changes every two turns, so the meteor would fall twice as fast.</li></ul>",
+     "cheat": [
+      {
+       "code": "LET y=y+0.25\nLET n=INT y",
+       "say": "Moves down a quarter of a row, then finds the whole row."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Rub out only when it moves",
+     "html": "<p>In each turn, keep the old row in <code>r</code> and work out the new row in <code>n</code>. Then compare them.</p><ul><li>If <code>n</code> is the same as <code>r</code>, the meteor has not moved, so there is nothing to rub out.</li><li>If <code>n</code> is different, rub out the old meteor first.</li></ul><p>The meteor has two rows and two columns. So print <strong>two spaces</strong> on row <code>r</code>, and two more on row <code>r+1</code>.</p>",
+     "image": {
+      "src": "basic-course/rub-out-both-rows.svg",
+      "alt": "Three small screens. 1, the old meteor is at rows r and r+1. 2, two spaces are printed on each of the two rows, so it disappears. 3, the meteor is drawn one row lower, at row n.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "10 LET y=0",
+      "20 LET r=INT y",
+      "30 LET y=y+0.25",
+      "40 LET n=INT y",
+      "50 IF n=r THEN GO TO 80",
+      "60 PRINT AT r,15;\"  \"",
+      "70 PRINT AT r+1,15;\"  \"",
+      "80 PRINT AT n,15;\"AB\"",
+      "90 PRINT AT n+1,15;\"CD\"",
+      "100 PAUSE 3",
+      "110 IF n<20 THEN GO TO 20"
+     ],
+     "after": "<ul><li>AB is the top half, and CD is the bottom half.</li><li>Line 50 jumps over the two rub-out lines when the row is the same.</li><li>Line 110 goes back while the row is less than 20.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Start again at the top",
+     "html": "<p>The last row for <code>PRINT</code> is 21. The meteor is two rows tall, so its top half can go down to row <strong>20</strong>.</p><p>When <code>n</code> is more than 20, the meteor has gone. Go back to the line that chooses a new random column and sets <code>y</code> to 0.</p>",
+     "image": {
+      "src": "basic-course/one-meteor-plan.svg",
+      "alt": "The steps of the loop. Remember the old row. Add 0.25. Work out the new row. If the row is the same, go straight to drawing. If not, rub out the old meteor first. If the new row is below the screen, go back and start a new meteor at the top.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Add 0.25 to the row each turn, and the meteor moves down one row every four turns.",
+      "<code>INT</code> gives the whole row number for <code>PRINT AT</code>."
+     ],
+     "cheat": [
+      {
+       "code": "IF n>20 THEN GO TO 110",
+       "say": "Past the bottom: start a new meteor."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "y is 7.75. At which row is the meteor drawn?",
+     "options": [
+      "Row 7",
+      "Row 8",
+      "Row 7.75",
+      "Row 0"
+     ],
+     "answer": 0,
+     "pos": 3,
+     "explain": "INT rounds down, so INT 7.75 is 7."
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this program show?",
+     "options": [
+      "3",
+      "3.5",
+      "4",
+      "2"
+     ],
+     "answer": 0,
+     "pos": 1,
+     "explain": "Six turns add 6 x 0.25, which is 1.5. So y is 3.5, and INT gives 3.",
+     "predict": true,
+     "code": [
+      "10 LET y=2",
+      "20 FOR t=1 TO 6",
+      "30 LET y=y+0.25",
+      "40 NEXT t",
+      "50 PRINT INT y"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "If you add 0.1 to the row, not 0.25, the meteor falls more slowly.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. With 0.1, it needs ten turns to move down one row. With 0.25, it needs four."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the lines. They move the meteor down half a row and find its new row.",
+     "code": [
+      "30 LET r=[[INT]] y",
+      "40 LET y=y+[[0.5]]",
+      "50 LET n=INT [[y]]"
+     ],
+     "extra": [
+      "RND",
+      "2"
+     ],
+     "explain": "r is the old row, and n is the new row. INT gives the whole row number, and 0.5 is half a row."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: always the same column",
+     "html": "<p>The first meteor falls in a random column. But every meteor after it falls in the <strong>same</strong> column. Run it and watch. Then fix <strong>one</strong> line, so that each meteor gets a new column.</p>",
+     "starter": [
+      "10 BORDER 0",
+      "20 PAPER 0",
+      "30 CLS",
+      "40 FOR n=0 TO 31",
+      "50 READ b",
+      "60 POKE USR \"a\"+n,b",
+      "70 NEXT n",
+      "80 LET u$=CHR$ 144+CHR$ 145",
+      "90 LET d$=CHR$ 146+CHR$ 147",
+      "100 INK 2",
+      "110 LET c=INT (RND*31)",
+      "120 LET y=0",
+      "130 LET r=INT y",
+      "140 LET y=y+0.25",
+      "150 LET n=INT y",
+      "160 IF n=r THEN GO TO 200",
+      "170 PRINT AT r,c;\"  \"",
+      "180 PRINT AT r+1,c;\"  \"",
+      "190 IF n>20 THEN GO TO 120",
+      "200 PRINT AT n,c;u$",
+      "210 PRINT AT n+1,c;d$",
+      "220 PAUSE 3",
+      "230 GO TO 130",
+      "300 DATA 7,27,47,110",
+      "310 DATA 126,254,223,143",
+      "320 DATA 192,240,88,60",
+      "330 DATA 190,54,254,253",
+      "340 DATA 222,252,126,119",
+      "350 DATA 61,63,15,3",
+      "360 DATA 253,127,254,246",
+      "370 DATA 220,252,208,192"
+     ],
+     "hint": "Which line chooses the random column? The program must go back to that line.",
+     "checks": [
+      {
+       "type": "line",
+       "n": 190,
+       "pattern": "^IF\\s+n\\s*>\\s*20\\s+THEN\\s+GO\\s*TO\\s+110\\s*$",
+       "label": "Line 190 goes back to the random column",
+       "fail": "Line 190 should be IF n>20 THEN GO TO 110."
+      },
+      {
+       "type": "line",
+       "n": 110,
+       "pattern": "^LET\\s+c\\s*=\\s*INT\\s*\\(\\s*RND\\s*\\*\\s*31\\s*\\)\\s*$",
+       "label": "Line 110 picks a random column",
+       "fail": "Line 110 should be LET c=INT (RND*31)."
+      },
+      {
+       "type": "endless",
+       "yes": true,
+       "label": "The program keeps running",
+       "fail": "Keep line 230 as GO TO 130."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 BORDER 0",
+      "20 PAPER 0",
+      "30 CLS",
+      "40 FOR n=0 TO 31",
+      "50 READ b",
+      "60 POKE USR \"a\"+n,b",
+      "70 NEXT n",
+      "80 LET u$=CHR$ 144+CHR$ 145",
+      "90 LET d$=CHR$ 146+CHR$ 147",
+      "100 INK 2",
+      "110 LET c=INT (RND*31)",
+      "120 LET y=0",
+      "130 LET r=INT y",
+      "140 LET y=y+0.25",
+      "150 LET n=INT y",
+      "160 IF n=r THEN GO TO 200",
+      "170 PRINT AT r,c;\"  \"",
+      "180 PRINT AT r+1,c;\"  \"",
+      "190 IF n>20 THEN GO TO 110",
+      "200 PRINT AT n,c;u$",
+      "210 PRINT AT n+1,c;d$",
+      "220 PAUSE 3",
+      "230 GO TO 130",
+      "300 DATA 7,27,47,110",
+      "310 DATA 126,254,223,143",
+      "320 DATA 192,240,88,60",
+      "330 DATA 190,54,254,253",
+      "340 DATA 222,252,126,119",
+      "350 DATA 61,63,15,3",
+      "360 DATA 253,127,254,246",
+      "370 DATA 220,252,208,192"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a falling meteor",
+     "html": "<p>The picture is ready. Write the lines that make the meteor fall:</p><ol><li>Line 110 puts a random column, <strong>0 to 30</strong>, in <code>c</code>.</li><li>Line 140 adds <strong>0.25</strong> to <code>y</code>.</li><li>Line 150 puts the new whole row in <code>n</code>.</li><li>Line 170 prints two spaces at row <code>r</code>, column <code>c</code>.</li><li>Line 180 prints two spaces one row lower.</li><li>Line 190 goes back to line <strong>110</strong> if <code>n</code> is more than <strong>20</strong>.</li></ol>",
+     "starter": [
+      "10 BORDER 0",
+      "20 PAPER 0",
+      "30 CLS",
+      "40 FOR n=0 TO 31",
+      "50 READ b",
+      "60 POKE USR \"a\"+n,b",
+      "70 NEXT n",
+      "80 LET u$=CHR$ 144+CHR$ 145",
+      "90 LET d$=CHR$ 146+CHR$ 147",
+      "100 INK 2",
+      "120 LET y=0",
+      "130 LET r=INT y",
+      "160 IF n=r THEN GO TO 200",
+      "200 PRINT AT n,c;u$",
+      "210 PRINT AT n+1,c;d$",
+      "220 PAUSE 3",
+      "230 GO TO 130",
+      "300 DATA 7,27,47,110",
+      "310 DATA 126,254,223,143",
+      "320 DATA 192,240,88,60",
+      "330 DATA 190,54,254,253",
+      "340 DATA 222,252,126,119",
+      "350 DATA 61,63,15,3",
+      "360 DATA 253,127,254,246",
+      "370 DATA 220,252,208,192"
+     ],
+     "hint": "Line 150 is LET n=INT y. Line 180 is the same as line 170, but with r+1.",
+     "checks": [
+      {
+       "type": "line",
+       "n": 110,
+       "pattern": "^LET\\s+c\\s*=\\s*INT\\s*\\(\\s*RND\\s*\\*\\s*31\\s*\\)\\s*$",
+       "label": "Line 110 picks a random column",
+       "fail": "Line 110 should be LET c=INT (RND*31)."
+      },
+      {
+       "type": "line",
+       "n": 140,
+       "pattern": "^LET\\s+y\\s*=\\s*y\\s*\\+\\s*0?\\.25\\s*$",
+       "label": "Line 140 adds a quarter of a row",
+       "fail": "Line 140 should be LET y=y+0.25."
+      },
+      {
+       "type": "line",
+       "n": 150,
+       "pattern": "^LET\\s+n\\s*=\\s*INT\\s*\\(?\\s*y\\s*\\)?\\s*$",
+       "label": "Line 150 finds the new row",
+       "fail": "Line 150 should be LET n=INT y."
+      },
+      {
+       "type": "line",
+       "n": 170,
+       "pattern": "^PRINT\\s+AT\\s+r\\s*,\\s*c\\s*;\\s*\"  \"\\s*$",
+       "label": "Line 170 rubs out the top half",
+       "fail": "Line 170 should be PRINT AT r,c;\"  \" with two spaces."
+      },
+      {
+       "type": "line",
+       "n": 180,
+       "pattern": "^PRINT\\s+AT\\s+r\\s*[+]\\s*1\\s*,\\s*c\\s*;\\s*\"  \"\\s*$",
+       "label": "Line 180 rubs out the bottom half",
+       "fail": "Line 180 should be PRINT AT r+1,c;\"  \" with two spaces."
+      },
+      {
+       "type": "line",
+       "n": 190,
+       "pattern": "^IF\\s+n\\s*>\\s*20\\s+THEN\\s+GO\\s*TO\\s+110\\s*$",
+       "label": "Line 190 starts a new meteor",
+       "fail": "Line 190 should be IF n>20 THEN GO TO 110."
+      },
+      {
+       "type": "drawn",
+       "rows": [
+        7,
+        27,
+        47,
+        110,
+        126,
+        254,
+        223,
+        143,
+        192,
+        240,
+        88,
+        60,
+        190,
+        54,
+        254,
+        253
+       ],
+       "label": "A red meteor is on the screen",
+       "fail": "Keep lines 200 and 210 as they were.",
+       "ink": 2
+      },
+      {
+       "type": "endless",
+       "yes": true,
+       "label": "The program keeps running",
+       "fail": "Keep line 230 as GO TO 130."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 BORDER 0",
+      "20 PAPER 0",
+      "30 CLS",
+      "40 FOR n=0 TO 31",
+      "50 READ b",
+      "60 POKE USR \"a\"+n,b",
+      "70 NEXT n",
+      "80 LET u$=CHR$ 144+CHR$ 145",
+      "90 LET d$=CHR$ 146+CHR$ 147",
+      "100 INK 2",
+      "110 LET c=INT (RND*31)",
+      "120 LET y=0",
+      "130 LET r=INT y",
+      "140 LET y=y+0.25",
+      "150 LET n=INT y",
+      "160 IF n=r THEN GO TO 200",
+      "170 PRINT AT r,c;\"  \"",
+      "180 PRINT AT r+1,c;\"  \"",
+      "190 IF n>20 THEN GO TO 110",
+      "200 PRINT AT n,c;u$",
+      "210 PRINT AT n+1,c;d$",
+      "220 PAUSE 3",
+      "230 GO TO 130",
+      "300 DATA 7,27,47,110",
+      "310 DATA 126,254,223,143",
+      "320 DATA 192,240,88,60",
+      "330 DATA 190,54,254,253",
+      "340 DATA 222,252,126,119",
+      "350 DATA 61,63,15,3",
+      "360 DATA 253,127,254,246",
+      "370 DATA 220,252,208,192"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "six-at-once",
+   "title": "Six at Once",
+   "summary": "Use three arrays and one loop to move six meteors, each at its own speed.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three arrays, one thing",
+     "html": "<p>To move one meteor, you need three facts: its <strong>column</strong>, its <strong>row</strong> and its <strong>speed</strong>. For six meteors, use three arrays:</p><ul><li><code>c</code> holds the columns.</li><li><code>y</code> holds the rows.</li><li><code>f</code> holds the speeds (f for fall).</li></ul><p>The same index always means the same meteor.</p>",
+     "image": {
+      "src": "basic-course/three-arrays-one-thing.svg",
+      "alt": "A table with six columns, for things 1 to 6, and three rows, for the arrays c, y and f. The column for thing 2 is marked: c(2) is 12, y(2) is 5 and f(2) is 0.3. Together they say where thing 2 is and how fast it falls.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "10 DIM c(6)",
+      "20 DIM y(6)",
+      "30 DIM f(6)",
+      "40 LET c(2)=12",
+      "50 LET y(2)=5",
+      "60 LET f(2)=0.3",
+      "70 LET y(2)=y(2)+f(2)",
+      "80 PRINT \"Column \";c(2)",
+      "90 PRINT \"Row \";y(2)"
+     ],
+     "after": "<ul><li>Lines 40 to 60 describe meteor number 2.</li><li>Line 70 moves it down by its own speed, so its row is now 5.3.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "One loop moves them all",
+     "html": "<p>Put the lines that move one meteor inside <code>FOR i=1 TO 6</code>. Write <code>c(i)</code>, <code>y(i)</code> and <code>f(i)</code>, and the loop does the same job for each one.</p><p>The program moves them one after another. It is so fast that they seem to fall together.</p>",
+     "image": {
+      "src": "basic-course/one-loop-moves-six.svg",
+      "alt": "FOR i=1 TO 6 at the top, NEXT i at the bottom, and an arrow back. In the first turn, meteor 1 moves. In the second turn, meteor 2 moves, and so on up to meteor 6. Then the program pauses and starts the loop again.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "10 DIM c(6)",
+      "20 DIM y(6)",
+      "30 DIM f(6)",
+      "40 FOR i=1 TO 6",
+      "50 LET c(i)=i*5-3",
+      "60 LET f(i)=i/10",
+      "70 NEXT i",
+      "80 FOR i=1 TO 6",
+      "90 PRINT AT INT y(i),c(i);\" \"",
+      "100 LET y(i)=y(i)+f(i)",
+      "110 IF y(i)>21 THEN LET y(i)=0",
+      "120 PRINT AT INT y(i),c(i);\"*\"",
+      "130 NEXT i",
+      "140 PAUSE 3",
+      "150 GO TO 80"
+     ],
+     "after": "<ul><li>Lines 40 to 70 get the six stars ready. Star 1 has speed 0.1, and star 6 has speed 0.6.</li><li>Lines 80 to 130 move each star once. Then line 140 waits.</li><li><code>PAUSE</code> is <strong>after</strong> the loop. Inside the loop, it would make the game six times slower.</li></ul>",
+     "cheat": [
+      {
+       "code": "LET y(i)=y(i)+f(i)",
+       "say": "Moves thing i down by its own speed."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A random speed",
+     "html": "<p>If all six meteors have the same speed, they fall in one straight line. A random speed looks better.</p><p><code>RND*0.3</code> gives a number from 0 up to 0.3. Add 0.1, so that no meteor stands still.</p>",
+     "code": [
+      "10 FOR i=1 TO 6",
+      "20 PRINT 0.1+RND*0.3",
+      "30 NEXT i"
+     ],
+     "after": "<ul><li>Every number is between 0.1 and 0.4.</li><li>There is no <code>INT</code> here, because a speed can be a part of a row.</li></ul>",
+     "cheat": [
+      {
+       "code": "LET f(i)=0.1+RND*0.3",
+       "say": "A random speed from 0.1 to 0.4 rows a turn."
+      }
+     ],
+     "remember": [
+      "One <code>FOR...NEXT</code> loop moves all six things, one after another.",
+      "<code>c(2)</code>, <code>y(2)</code> and <code>f(2)</code> all belong to thing number 2."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which three belong to the same meteor?",
+     "options": [
+      "c(4), y(4), f(4)",
+      "c(1), c(2), c(3)",
+      "c(1), y(2), f(3)",
+      "y(4), y(5), y(6)"
+     ],
+     "answer": 0,
+     "pos": 2,
+     "explain": "The index says which meteor. All three have the index 4, so they are the column, the row and the speed of meteor 4."
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this program show?",
+     "options": [
+      "7",
+      "6",
+      "4",
+      "1"
+     ],
+     "answer": 0,
+     "pos": 0,
+     "explain": "The first loop puts 6 in y(3). The second loop adds 1 to every box, so y(3) is 7.",
+     "predict": true,
+     "code": [
+      "10 DIM y(3)",
+      "20 FOR i=1 TO 3",
+      "30 LET y(i)=i*2",
+      "40 NEXT i",
+      "50 FOR i=1 TO 3",
+      "60 LET y(i)=y(i)+1",
+      "70 NEXT i",
+      "80 PRINT y(3)"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "To move six meteors, you need six FOR loops.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. One loop with six turns moves them all, because the index i changes in each turn."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the loop. It moves all six meteors down by their own speed.",
+     "code": [
+      "10 FOR i=1 TO [[6]]",
+      "20 LET y(i)=[[y(i)]]+[[f(i)]]",
+      "30 [[NEXT]] i"
+     ],
+     "extra": [
+      "c(i)",
+      "y(1)"
+     ],
+     "explain": "In each turn, the row of meteor i grows by the speed of meteor i. c(i) is the column, so it does not change while the meteor falls."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: all the same speed",
+     "html": "<p>Each meteor has its own speed in <code>f</code>. But when you run this, all six fall in one straight line. Fix <strong>one</strong> line.</p>",
+     "starter": [
+      "10 BORDER 0",
+      "20 PAPER 0",
+      "30 CLS",
+      "40 FOR n=0 TO 31",
+      "50 READ b",
+      "60 POKE USR \"a\"+n,b",
+      "70 NEXT n",
+      "80 LET u$=CHR$ 144+CHR$ 145",
+      "90 LET d$=CHR$ 146+CHR$ 147",
+      "100 INK 2",
+      "110 DIM c(6)",
+      "120 DIM y(6)",
+      "130 DIM f(6)",
+      "140 FOR i=1 TO 6",
+      "150 LET c(i)=INT (RND*31)",
+      "160 LET f(i)=0.1+RND*0.3",
+      "170 NEXT i",
+      "180 FOR i=1 TO 6",
+      "190 LET r=INT y(i)",
+      "200 LET y(i)=y(i)+f(1)",
+      "210 LET n=INT y(i)",
+      "220 IF n=r THEN GO TO 290",
+      "230 PRINT AT r,c(i);\"  \"",
+      "240 PRINT AT r+1,c(i);\"  \"",
+      "250 IF n<21 THEN GO TO 290",
+      "260 LET c(i)=INT (RND*31)",
+      "270 LET y(i)=0",
+      "280 LET n=0",
+      "290 PRINT AT n,c(i);u$",
+      "300 PRINT AT n+1,c(i);d$",
+      "310 NEXT i",
+      "320 PAUSE 3",
+      "330 GO TO 180",
+      "400 DATA 7,27,47,110",
+      "410 DATA 126,254,223,143",
+      "420 DATA 192,240,88,60",
+      "430 DATA 190,54,254,253",
+      "440 DATA 222,252,126,119",
+      "450 DATA 61,63,15,3",
+      "460 DATA 253,127,254,246",
+      "470 DATA 220,252,208,192"
+     ],
+     "hint": "Look at line 200. Whose speed does it use?",
+     "checks": [
+      {
+       "type": "line",
+       "n": 200,
+       "pattern": "^LET\\s+y\\(i\\)\\s*=\\s*y\\(i\\)\\s*\\+\\s*f\\(i\\)\\s*$",
+       "label": "Line 200 uses the speed of meteor i",
+       "fail": "Line 200 should be LET y(i)=y(i)+f(i)."
+      },
+      {
+       "type": "line",
+       "n": 160,
+       "pattern": "^LET\\s+f\\(i\\)\\s*=\\s*0\\.1\\s*\\+\\s*RND\\s*\\*\\s*0\\.3\\s*$",
+       "label": "Line 160 still gives random speeds",
+       "fail": "Line 160 should be LET f(i)=0.1+RND*0.3."
+      },
+      {
+       "type": "endless",
+       "yes": true,
+       "label": "The program keeps running",
+       "fail": "Keep line 330 as GO TO 180."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 BORDER 0",
+      "20 PAPER 0",
+      "30 CLS",
+      "40 FOR n=0 TO 31",
+      "50 READ b",
+      "60 POKE USR \"a\"+n,b",
+      "70 NEXT n",
+      "80 LET u$=CHR$ 144+CHR$ 145",
+      "90 LET d$=CHR$ 146+CHR$ 147",
+      "100 INK 2",
+      "110 DIM c(6)",
+      "120 DIM y(6)",
+      "130 DIM f(6)",
+      "140 FOR i=1 TO 6",
+      "150 LET c(i)=INT (RND*31)",
+      "160 LET f(i)=0.1+RND*0.3",
+      "170 NEXT i",
+      "180 FOR i=1 TO 6",
+      "190 LET r=INT y(i)",
+      "200 LET y(i)=y(i)+f(i)",
+      "210 LET n=INT y(i)",
+      "220 IF n=r THEN GO TO 290",
+      "230 PRINT AT r,c(i);\"  \"",
+      "240 PRINT AT r+1,c(i);\"  \"",
+      "250 IF n<21 THEN GO TO 290",
+      "260 LET c(i)=INT (RND*31)",
+      "270 LET y(i)=0",
+      "280 LET n=0",
+      "290 PRINT AT n,c(i);u$",
+      "300 PRINT AT n+1,c(i);d$",
+      "310 NEXT i",
+      "320 PAUSE 3",
+      "330 GO TO 180",
+      "400 DATA 7,27,47,110",
+      "410 DATA 126,254,223,143",
+      "420 DATA 192,240,88,60",
+      "430 DATA 190,54,254,253",
+      "440 DATA 222,252,126,119",
+      "450 DATA 61,63,15,3",
+      "460 DATA 253,127,254,246",
+      "470 DATA 220,252,208,192"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a meteor shower",
+     "html": "<p>This program is like the one with one meteor. Lines 250 to 280 are ready: they give a meteor a new column at the top when it has gone past the bottom. Add the arrays and the moves:</p><ol><li>Lines 110, 120 and 130 make the arrays <code>c</code>, <code>y</code> and <code>f</code>, with <strong>6</strong> numbers each.</li><li>Line 150 puts a random column, <strong>0 to 30</strong>, in <code>c(i)</code>.</li><li>Line 160 puts <strong>0.1+RND*0.3</strong> in <code>f(i)</code>.</li><li>Line 200 adds the speed to the row of meteor <code>i</code>.</li><li>Line 230 prints two spaces at row <code>r</code>, column <code>c(i)</code>.</li><li>Line 240 prints two spaces one row lower.</li></ol>",
+     "starter": [
+      "10 BORDER 0",
+      "20 PAPER 0",
+      "30 CLS",
+      "40 FOR n=0 TO 31",
+      "50 READ b",
+      "60 POKE USR \"a\"+n,b",
+      "70 NEXT n",
+      "80 LET u$=CHR$ 144+CHR$ 145",
+      "90 LET d$=CHR$ 146+CHR$ 147",
+      "100 INK 2",
+      "140 FOR i=1 TO 6",
+      "170 NEXT i",
+      "180 FOR i=1 TO 6",
+      "190 LET r=INT y(i)",
+      "210 LET n=INT y(i)",
+      "220 IF n=r THEN GO TO 290",
+      "250 IF n<21 THEN GO TO 290",
+      "260 LET c(i)=INT (RND*31)",
+      "270 LET y(i)=0",
+      "280 LET n=0",
+      "290 PRINT AT n,c(i);u$",
+      "300 PRINT AT n+1,c(i);d$",
+      "310 NEXT i",
+      "320 PAUSE 3",
+      "330 GO TO 180",
+      "400 DATA 7,27,47,110",
+      "410 DATA 126,254,223,143",
+      "420 DATA 192,240,88,60",
+      "430 DATA 190,54,254,253",
+      "440 DATA 222,252,126,119",
+      "450 DATA 61,63,15,3",
+      "460 DATA 253,127,254,246",
+      "470 DATA 220,252,208,192"
+     ],
+     "hint": "Line 110 is DIM c(6). Line 200 is LET y(i)=y(i)+f(i). Lines 230 and 240 are the rub-out lines of the last lesson, with c(i) as the column.",
+     "checks": [
+      {
+       "type": "line",
+       "n": 110,
+       "pattern": "^DIM\\s+c\\s*\\(\\s*6\\s*\\)\\s*$",
+       "label": "Line 110 makes the array c",
+       "fail": "Line 110 should be DIM c(6)."
+      },
+      {
+       "type": "line",
+       "n": 120,
+       "pattern": "^DIM\\s+y\\s*\\(\\s*6\\s*\\)\\s*$",
+       "label": "Line 120 makes the array y",
+       "fail": "Line 120 should be DIM y(6)."
+      },
+      {
+       "type": "line",
+       "n": 130,
+       "pattern": "^DIM\\s+f\\s*\\(\\s*6\\s*\\)\\s*$",
+       "label": "Line 130 makes the array f",
+       "fail": "Line 130 should be DIM f(6)."
+      },
+      {
+       "type": "line",
+       "n": 150,
+       "pattern": "^LET\\s+c[(]i[)]\\s*=\\s*INT\\s*\\(\\s*RND\\s*\\*\\s*31\\s*\\)\\s*$",
+       "label": "Line 150 picks a random column",
+       "fail": "Line 150 should be LET c(i)=INT (RND*31)."
+      },
+      {
+       "type": "line",
+       "n": 160,
+       "pattern": "^LET\\s+f\\(i\\)\\s*=\\s*0?\\.1\\s*\\+\\s*RND\\s*\\*\\s*0?\\.3\\s*$",
+       "label": "Line 160 sets a random speed",
+       "fail": "Line 160 should be LET f(i)=0.1+RND*0.3."
+      },
+      {
+       "type": "line",
+       "n": 200,
+       "pattern": "^LET\\s+y\\(i\\)\\s*=\\s*y\\(i\\)\\s*\\+\\s*f\\(i\\)\\s*$",
+       "label": "Line 200 moves meteor i",
+       "fail": "Line 200 should be LET y(i)=y(i)+f(i)."
+      },
+      {
+       "type": "line",
+       "n": 230,
+       "pattern": "^PRINT\\s+AT\\s+r\\s*,\\s*c[(]i[)]\\s*;\\s*\"  \"\\s*$",
+       "label": "Line 230 rubs out the top half",
+       "fail": "Line 230 should be PRINT AT r,c(i);\"  \" with two spaces."
+      },
+      {
+       "type": "line",
+       "n": 240,
+       "pattern": "^PRINT\\s+AT\\s+r\\s*[+]\\s*1\\s*,\\s*c[(]i[)]\\s*;\\s*\"  \"\\s*$",
+       "label": "Line 240 rubs out the bottom half",
+       "fail": "Line 240 should be PRINT AT r+1,c(i);\"  \" with two spaces."
+      },
+      {
+       "type": "drawn",
+       "rows": [
+        7,
+        27,
+        47,
+        110,
+        126,
+        254,
+        223,
+        143,
+        192,
+        240,
+        88,
+        60,
+        190,
+        54,
+        254,
+        253
+       ],
+       "label": "Red meteors are on the screen",
+       "fail": "Keep lines 290 and 300 as they were.",
+       "ink": 2
+      },
+      {
+       "type": "endless",
+       "yes": true,
+       "label": "The program keeps running",
+       "fail": "Keep line 330 as GO TO 180."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 BORDER 0",
+      "20 PAPER 0",
+      "30 CLS",
+      "40 FOR n=0 TO 31",
+      "50 READ b",
+      "60 POKE USR \"a\"+n,b",
+      "70 NEXT n",
+      "80 LET u$=CHR$ 144+CHR$ 145",
+      "90 LET d$=CHR$ 146+CHR$ 147",
+      "100 INK 2",
+      "110 DIM c(6)",
+      "120 DIM y(6)",
+      "130 DIM f(6)",
+      "140 FOR i=1 TO 6",
+      "150 LET c(i)=INT (RND*31)",
+      "160 LET f(i)=0.1+RND*0.3",
+      "170 NEXT i",
+      "180 FOR i=1 TO 6",
+      "190 LET r=INT y(i)",
+      "200 LET y(i)=y(i)+f(i)",
+      "210 LET n=INT y(i)",
+      "220 IF n=r THEN GO TO 290",
+      "230 PRINT AT r,c(i);\"  \"",
+      "240 PRINT AT r+1,c(i);\"  \"",
+      "250 IF n<21 THEN GO TO 290",
+      "260 LET c(i)=INT (RND*31)",
+      "270 LET y(i)=0",
+      "280 LET n=0",
+      "290 PRINT AT n,c(i);u$",
+      "300 PRINT AT n+1,c(i);d$",
+      "310 NEXT i",
+      "320 PAUSE 3",
+      "330 GO TO 180",
+      "400 DATA 7,27,47,110",
+      "410 DATA 126,254,223,143",
+      "420 DATA 192,240,88,60",
+      "430 DATA 190,54,254,253",
+      "440 DATA 222,252,126,119",
+      "450 DATA 61,63,15,3",
+      "460 DATA 253,127,254,246",
+      "470 DATA 220,252,208,192"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "meteors-aliens-and-astronauts",
+   "title": "Meteors, Aliens and Astronauts",
+   "summary": "Keep the pictures in text arrays, and let one more array say what each falling thing is.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Arrays can hold text",
+     "html": "<p>The sky needs three kinds of things. Their names and their pictures are text, so you need an array for text.</p><!--term--><p><code>DIM n$(3,9)</code> makes <strong>3</strong> texts with <strong>9</strong> characters each. The name still ends with <code>$</code>.</p>",
+     "terms": [
+      {
+       "word": "Text array",
+       "say": "An array that holds text. The last number in <code>DIM</code> is how many characters each text has.",
+       "eg": "DIM u$(4,2)",
+       "mark": "2"
+      }
+     ],
+     "image": {
+      "src": "basic-course/text-array-rows.svg",
+      "alt": "The array n$ made with DIM n$(3,9), drawn as three rows of nine squares. Row 1 holds METEOR and three spaces. Row 2 holds ALIEN and four spaces. Row 3 holds ASTRONAUT, which fills all nine squares.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "10 DIM n$(3,9)",
+      "20 LET n$(1)=\"METEOR\"",
+      "30 LET n$(2)=\"ALIEN\"",
+      "40 LET n$(3)=\"ASTRONAUT\"",
+      "50 FOR k=1 TO 3",
+      "60 PRINT k;\" \";n$(k);\"!\"",
+      "70 NEXT k"
+     ],
+     "after": "<ul><li>Look at the <code>!</code> signs. They are in one straight line, because BASIC adds spaces to a short text to make 9 characters.</li><li>If a text is too long, BASIC cuts off the end.</li></ul>",
+     "cheat": [
+      {
+       "code": "DIM n$(3,9)",
+       "say": "Makes 3 texts with 9 characters each."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Four pictures in two arrays",
+     "html": "<p>Each picture has a top half and a bottom half, and each half is <strong>2</strong> characters. You have <strong>4</strong> pictures. So use <code>DIM u$(4,2)</code> for the top halves and <code>DIM d$(4,2)</code> for the bottom halves.</p><p>The kind <code>k</code> chooses the picture: 1 meteor, 2 alien, 3 astronaut, 4 ship.</p>",
+     "image": {
+      "src": "basic-course/four-kinds-in-two-arrays.svg",
+      "alt": "Four pictures, each cut into a top half and a bottom half. 1 is the meteor, 2 the alien, 3 the astronaut and 4 the ship. The top halves are u$(1) to u$(4), and the bottom halves are d$(1) to d$(4).",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "10 DIM u$(4,2)",
+      "20 DIM d$(4,2)",
+      "30 FOR k=1 TO 4",
+      "40 LET a=140+k*4",
+      "50 LET u$(k)=CHR$ a+CHR$ (a+1)",
+      "60 LET a=a+2",
+      "70 LET d$(k)=CHR$ a+CHR$ (a+1)",
+      "80 PRINT AT k*4,8;u$(k)",
+      "90 PRINT AT k*4+1,8;d$(k)",
+      "100 NEXT k"
+     ],
+     "after": "<ul><li>You see letters, because this short program does not load the pictures. AB and CD are the four squares of the meteor.</li><li>For kind 1, <code>a</code> is 144. For kind 2, it is 148. Each kind has four squares.</li></ul>",
+     "cheat": [
+      {
+       "code": "PRINT AT n,c(i);u$(k)\nPRINT AT n+1,c(i);d$(k)",
+       "say": "Draws a thing of kind k: the top half, then the bottom half."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What is it?",
+     "html": "<p>One more array, <code>t</code>, says what each thing is (t for type). <strong>0</strong> means that the place is empty.</p><p>The colour comes from the kind: <code>INK 2*k</code> gives red (2), green (4) or yellow (6).</p>",
+     "image": {
+      "src": "basic-course/what-t-says.svg",
+      "alt": "What the number in t(i) means. 0 is an empty place. 1 is a red meteor, INK 2. 2 is a green alien, INK 4. 3 is a yellow astronaut, INK 6. The colour is always 2 times the kind.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "10 DIM t(6)",
+      "20 PAPER 0",
+      "30 CLS",
+      "40 FOR i=1 TO 6",
+      "50 LET t(i)=INT (RND*3)+1",
+      "60 LET k=t(i)",
+      "70 INK 2*k",
+      "80 PRINT i;\" is kind \";k",
+      "90 NEXT i"
+     ],
+     "after": "<ul><li>Line 50 chooses 1, 2 or 3, like a dice with three sides.</li><li>Line 60 copies the kind into <code>k</code>, so the lines after it are shorter.</li></ul>",
+     "cheat": [
+      {
+       "code": "LET t(i)=INT (RND*3)+1",
+       "say": "Chooses a random kind: 1, 2 or 3."
+      },
+      {
+       "code": "INK 2*k",
+       "say": "Kind 1 is red, 2 is green and 3 is yellow."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Wait before the next one",
+     "html": "<p>All six things must not start together. Use a variable called <code>gap</code> as a countdown.</p><ul><li>Take 1 from <code>gap</code> in each turn.</li><li>While <code>gap</code> is more than 0, start nothing new.</li><li>When you start a new thing, set <code>gap</code> to 14 again.</li></ul>",
+     "image": {
+      "src": "basic-course/wait-between-things.svg",
+      "alt": "A line of turns. A new thing starts at turn 1, turn 15 and turn 29. Between them, gap counts down from 14 to 1, and nothing new starts.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "10 LET gap=0",
+      "20 LET gap=gap-1",
+      "30 IF gap>0 THEN GO TO 60",
+      "40 PRINT \"A new thing falls\"",
+      "50 LET gap=14",
+      "60 PAUSE 3",
+      "70 GO TO 20"
+     ],
+     "after": "<ul><li>A new line of text comes a little less than once a second.</li><li>Change 14 to 5. Things come much faster, so the game would be harder.</li></ul>",
+     "cheat": [
+      {
+       "code": "LET gap=14",
+       "say": "Wait 14 turns before the next new thing."
+      }
+     ],
+     "remember": [
+      "<code>t(i)</code> says what the thing is: 1 meteor, 2 alien, 3 astronaut. 0 means empty.",
+      "Wait a few turns before each new thing, so they do not all fall together."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "t(3) is 0. What does that mean?",
+     "options": [
+      "Place 3 is empty",
+      "Thing 3 is a meteor",
+      "Thing 3 is at the top",
+      "Thing 3 is black"
+     ],
+     "answer": 0,
+     "pos": 1,
+     "explain": "0 means that nothing is there. A new thing can start in that place."
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this program show?",
+     "options": [
+      "AL",
+      "AN",
+      "ALIEN",
+      "ROBOT"
+     ],
+     "answer": 0,
+     "pos": 3,
+     "explain": "The last number in DIM is 2, so each text keeps only 2 characters. ALIEN becomes AL.",
+     "predict": true,
+     "code": [
+      "10 DIM a$(2,2)",
+      "20 LET a$(1)=\"ROBOT\"",
+      "30 LET a$(2)=\"ALIEN\"",
+      "40 PRINT a$(2)"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "With INK 2*k, a thing of kind 3 is yellow.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. 2 x 3 is 6, and INK 6 is yellow. That is the astronaut."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the program. It makes 4 texts with 6 characters each and fills the first one.",
+     "code": [
+      "10 DIM w$([[4]],[[6]])",
+      "20 LET [[w$(1)]]=\"PLANET\""
+     ],
+     "extra": [
+      "w(1)",
+      "24"
+     ],
+     "explain": "The first number is how many texts there are. The last number is how many characters each one has. The name of a text array needs the $ sign."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a short astronaut",
+     "html": "<p>The third name should be ASTRONAUT, but the screen shows <strong>ASTRON</strong>. Fix line 10.</p>",
+     "starter": [
+      "10 DIM n$(3,6)",
+      "20 LET n$(1)=\"METEOR\"",
+      "30 LET n$(2)=\"ALIEN\"",
+      "40 LET n$(3)=\"ASTRONAUT\"",
+      "50 FOR k=1 TO 3",
+      "60 PRINT n$(k)",
+      "70 NEXT k"
+     ],
+     "hint": "How many letters does ASTRONAUT have? The last number in DIM must be at least that big.",
+     "checks": [
+      {
+       "type": "output_has",
+       "text": "ASTRONAUT",
+       "label": "Shows the whole word ASTRONAUT",
+       "fail": "ASTRONAUT has 9 letters, so line 10 should be DIM n$(3,9)."
+      },
+      {
+       "type": "output_has",
+       "text": "METEOR",
+       "label": "Still shows METEOR",
+       "fail": "Keep line 20 as it was."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 DIM n$(3,9)",
+      "20 LET n$(1)=\"METEOR\"",
+      "30 LET n$(2)=\"ALIEN\"",
+      "40 LET n$(3)=\"ASTRONAUT\"",
+      "50 FOR k=1 TO 3",
+      "60 PRINT n$(k)",
+      "70 NEXT k"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three kinds of things",
+     "html": "<p>The pictures and the arrays are ready, and so are the lines that move the things. Add the kinds and the wait:</p><ol><li>Line 400 takes <strong>1</strong> from <code>gap</code>.</li><li>Line 440 jumps to line <strong>620</strong> while <code>gap</code> is more than <strong>0</strong>.</li><li>Line 450 puts a random kind, <strong>1 to 3</strong>, in <code>t(i)</code>.</li><li>Line 490 sets <code>gap</code> to <strong>14</strong>.</li><li>Line 590 sets the ink to <strong>2*k</strong>.</li><li>Line 600 draws <code>u$(k)</code> at row <code>n</code>, column <code>c(i)</code>.</li><li>Line 610 draws <code>d$(k)</code> one row lower.</li></ol><p>Line 430 goes to line 500 when the place is not empty. Lines 440 to 495 start a new thing in an empty place.</p>",
+     "starter": [
+      "10 BORDER 0",
+      "20 PAPER 0",
+      "30 CLS",
+      "40 FOR n=0 TO 127",
+      "50 READ b",
+      "60 POKE USR \"a\"+n,b",
+      "70 NEXT n",
+      "80 DIM u$(4,2)",
+      "90 DIM d$(4,2)",
+      "100 FOR k=1 TO 4",
+      "110 LET a=140+k*4",
+      "120 LET u$(k)=CHR$ a+CHR$ (a+1)",
+      "130 LET a=a+2",
+      "140 LET d$(k)=CHR$ a+CHR$ (a+1)",
+      "150 NEXT k",
+      "160 DIM t(6)",
+      "170 DIM c(6)",
+      "180 DIM y(6)",
+      "190 DIM f(6)",
+      "200 LET gap=0",
+      "410 FOR i=1 TO 6",
+      "420 LET k=t(i)",
+      "430 IF k>0 THEN GO TO 500",
+      "460 LET c(i)=INT (RND*31)",
+      "470 LET y(i)=0",
+      "480 LET f(i)=0.1+RND*0.2",
+      "495 GO TO 620",
+      "500 LET r=INT y(i)",
+      "510 LET y(i)=y(i)+f(i)",
+      "520 LET n=INT y(i)",
+      "530 IF n=r THEN GO TO 590",
+      "540 PRINT AT r,c(i);\"  \"",
+      "550 PRINT AT r+1,c(i);\"  \"",
+      "560 IF n<21 THEN GO TO 590",
+      "570 LET t(i)=0",
+      "580 GO TO 620",
+      "620 NEXT i",
+      "700 PAUSE 3",
+      "710 GO TO 400",
+      "800 DATA 7,27,47,110",
+      "805 DATA 126,254,223,143",
+      "810 DATA 192,240,88,60",
+      "815 DATA 190,54,254,253",
+      "820 DATA 222,252,126,119",
+      "825 DATA 61,63,15,3",
+      "830 DATA 253,127,254,246",
+      "835 DATA 220,252,208,192",
+      "840 DATA 16,8,15,63",
+      "845 DATA 127,103,195,219",
+      "850 DATA 8,16,240,252",
+      "855 DATA 254,230,195,219",
+      "860 DATA 219,231,255,126",
+      "865 DATA 63,54,99,192",
+      "870 DATA 219,231,255,126",
+      "875 DATA 252,108,198,3",
+      "880 DATA 7,15,24,19",
+      "885 DATA 150,216,111,63",
+      "890 DATA 224,240,24,8",
+      "895 DATA 9,27,246,252",
+      "900 DATA 14,13,14,15",
+      "905 DATA 14,12,28,60",
+      "910 DATA 112,176,112,240",
+      "915 DATA 112,48,56,60",
+      "920 DATA 1,1,3,3",
+      "925 DATA 6,4,6,15",
+      "930 DATA 128,128,192,192",
+      "935 DATA 96,32,96,240",
+      "940 DATA 143,159,191,254",
+      "945 DATA 253,238,198,130",
+      "950 DATA 241,249,253,127",
+      "955 DATA 191,119,99,65"
+     ],
+     "hint": "Line 450 is LET t(i)=INT (RND*3)+1. Line 610 is like line 600, with n+1 and d$(k).",
+     "checks": [
+      {
+       "type": "line",
+       "n": 400,
+       "pattern": "^LET\\s+gap\\s*=\\s*gap\\s*-\\s*1\\s*$",
+       "label": "Line 400 counts down the wait",
+       "fail": "Line 400 should be LET gap=gap-1."
+      },
+      {
+       "type": "line",
+       "n": 440,
+       "pattern": "^IF\\s+gap\\s*>\\s*0\\s+THEN\\s+GO\\s*TO\\s+620\\s*$",
+       "label": "Line 440 starts nothing while gap is more than 0",
+       "fail": "Line 440 should be IF gap>0 THEN GO TO 620."
+      },
+      {
+       "type": "line",
+       "n": 450,
+       "pattern": "^LET\\s+t\\(i\\)\\s*=\\s*INT\\s*\\(\\s*RND\\s*\\*\\s*3\\s*\\)\\s*\\+\\s*1\\s*$",
+       "label": "Line 450 chooses the kind",
+       "fail": "Line 450 should be LET t(i)=INT (RND*3)+1."
+      },
+      {
+       "type": "line",
+       "n": 490,
+       "pattern": "^LET\\s+gap\\s*=\\s*14\\s*$",
+       "label": "Line 490 sets the wait",
+       "fail": "Line 490 should be LET gap=14."
+      },
+      {
+       "type": "line",
+       "n": 590,
+       "pattern": "^INK\\s+(2\\s*\\*\\s*k|k\\s*\\*\\s*2)\\s*$",
+       "label": "Line 590 sets the colour",
+       "fail": "Line 590 should be INK 2*k."
+      },
+      {
+       "type": "line",
+       "n": 600,
+       "pattern": "^PRINT\\s+AT\\s+n\\s*,\\s*c\\(i\\)\\s*;\\s*u\\$\\(k\\)\\s*$",
+       "label": "Line 600 draws the top half",
+       "fail": "Line 600 should be PRINT AT n,c(i);u$(k)."
+      },
+      {
+       "type": "line",
+       "n": 610,
+       "pattern": "^PRINT\\s+AT\\s+n\\s*\\+\\s*1\\s*,\\s*c\\(i\\)\\s*;\\s*d\\$\\(k\\)\\s*$",
+       "label": "Line 610 draws the bottom half",
+       "fail": "Line 610 should be PRINT AT n+1,c(i);d$(k)."
+      },
+      {
+       "type": "picture",
+       "letter": "a",
+       "rows": [
+        7,
+        27,
+        47,
+        110,
+        126,
+        254,
+        223,
+        143,
+        192,
+        240,
+        88,
+        60,
+        190,
+        54,
+        254,
+        253,
+        222,
+        252,
+        126,
+        119,
+        61,
+        63,
+        15,
+        3,
+        253,
+        127,
+        254,
+        246,
+        220,
+        252,
+        208,
+        192,
+        16,
+        8,
+        15,
+        63,
+        127,
+        103,
+        195,
+        219,
+        8,
+        16,
+        240,
+        252,
+        254,
+        230,
+        195,
+        219,
+        219,
+        231,
+        255,
+        126,
+        63,
+        54,
+        99,
+        192,
+        219,
+        231,
+        255,
+        126,
+        252,
+        108,
+        198,
+        3,
+        7,
+        15,
+        24,
+        19,
+        150,
+        216,
+        111,
+        63,
+        224,
+        240,
+        24,
+        8,
+        9,
+        27,
+        246,
+        252,
+        14,
+        13,
+        14,
+        15,
+        14,
+        12,
+        28,
+        60,
+        112,
+        176,
+        112,
+        240,
+        112,
+        48,
+        56,
+        60,
+        1,
+        1,
+        3,
+        3,
+        6,
+        4,
+        6,
+        15,
+        128,
+        128,
+        192,
+        192,
+        96,
+        32,
+        96,
+        240,
+        143,
+        159,
+        191,
+        254,
+        253,
+        238,
+        198,
+        130,
+        241,
+        249,
+        253,
+        127,
+        191,
+        119,
+        99,
+        65
+       ],
+       "label": "The pictures are loaded",
+       "fail": "Keep lines 40 to 70 and the DATA lines as they were."
+      },
+      {
+       "type": "endless",
+       "yes": true,
+       "label": "The program keeps running",
+       "fail": "Keep line 710 as GO TO 400."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 BORDER 0",
+      "20 PAPER 0",
+      "30 CLS",
+      "40 FOR n=0 TO 127",
+      "50 READ b",
+      "60 POKE USR \"a\"+n,b",
+      "70 NEXT n",
+      "80 DIM u$(4,2)",
+      "90 DIM d$(4,2)",
+      "100 FOR k=1 TO 4",
+      "110 LET a=140+k*4",
+      "120 LET u$(k)=CHR$ a+CHR$ (a+1)",
+      "130 LET a=a+2",
+      "140 LET d$(k)=CHR$ a+CHR$ (a+1)",
+      "150 NEXT k",
+      "160 DIM t(6)",
+      "170 DIM c(6)",
+      "180 DIM y(6)",
+      "190 DIM f(6)",
+      "200 LET gap=0",
+      "400 LET gap=gap-1",
+      "410 FOR i=1 TO 6",
+      "420 LET k=t(i)",
+      "430 IF k>0 THEN GO TO 500",
+      "440 IF gap>0 THEN GO TO 620",
+      "450 LET t(i)=INT (RND*3)+1",
+      "460 LET c(i)=INT (RND*31)",
+      "470 LET y(i)=0",
+      "480 LET f(i)=0.1+RND*0.2",
+      "490 LET gap=14",
+      "495 GO TO 620",
+      "500 LET r=INT y(i)",
+      "510 LET y(i)=y(i)+f(i)",
+      "520 LET n=INT y(i)",
+      "530 IF n=r THEN GO TO 590",
+      "540 PRINT AT r,c(i);\"  \"",
+      "550 PRINT AT r+1,c(i);\"  \"",
+      "560 IF n<21 THEN GO TO 590",
+      "570 LET t(i)=0",
+      "580 GO TO 620",
+      "590 INK 2*k",
+      "600 PRINT AT n,c(i);u$(k)",
+      "610 PRINT AT n+1,c(i);d$(k)",
+      "620 NEXT i",
+      "700 PAUSE 3",
+      "710 GO TO 400",
+      "800 DATA 7,27,47,110",
+      "805 DATA 126,254,223,143",
+      "810 DATA 192,240,88,60",
+      "815 DATA 190,54,254,253",
+      "820 DATA 222,252,126,119",
+      "825 DATA 61,63,15,3",
+      "830 DATA 253,127,254,246",
+      "835 DATA 220,252,208,192",
+      "840 DATA 16,8,15,63",
+      "845 DATA 127,103,195,219",
+      "850 DATA 8,16,240,252",
+      "855 DATA 254,230,195,219",
+      "860 DATA 219,231,255,126",
+      "865 DATA 63,54,99,192",
+      "870 DATA 219,231,255,126",
+      "875 DATA 252,108,198,3",
+      "880 DATA 7,15,24,19",
+      "885 DATA 150,216,111,63",
+      "890 DATA 224,240,24,8",
+      "895 DATA 9,27,246,252",
+      "900 DATA 14,13,14,15",
+      "905 DATA 14,12,28,60",
+      "910 DATA 112,176,112,240",
+      "915 DATA 112,48,56,60",
+      "920 DATA 1,1,3,3",
+      "925 DATA 6,4,6,15",
+      "930 DATA 128,128,192,192",
+      "935 DATA 96,32,96,240",
+      "940 DATA 143,159,191,254",
+      "945 DATA 253,238,198,130",
+      "950 DATA 241,249,253,127",
+      "955 DATA 191,119,99,65"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-6-quiz-and-project",
+   "title": "Section 6 Quiz and Project",
+   "summary": "Check what you know about arrays, then put your ship and your laser under the falling things.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "What is an array?",
+     "options": [
+      "A set of variables with one name",
+      "A list of line numbers",
+      "A loop that never ends",
+      "A picture with four squares"
+     ],
+     "answer": 0,
+     "pos": 1,
+     "explain": "All the values share one name, and each one has its own number, such as y(1) and y(2)."
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this program show?",
+     "options": [
+      "9",
+      "4",
+      "5",
+      "0"
+     ],
+     "answer": 0,
+     "pos": 3,
+     "explain": "a(1) is 4, and a(2) is a(1)+5, which is 9.",
+     "predict": true,
+     "code": [
+      "10 DIM a(2)",
+      "20 LET a(1)=4",
+      "30 LET a(2)=a(1)+5",
+      "40 PRINT a(2)"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "After DIM y(6), which one gives an error?",
+     "options": [
+      "PRINT y(0)",
+      "PRINT y(1)",
+      "PRINT y(3)",
+      "PRINT y(6)"
+     ],
+     "answer": 0,
+     "pos": 0,
+     "explain": "The boxes go from 1 to 6. There is no box 0."
+    },
+    {
+     "type": "quiz",
+     "ask": "Every number in a new array starts at 1.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Every number starts at 0."
+    },
+    {
+     "type": "quiz",
+     "ask": "What will this program show?",
+     "options": [
+      "6",
+      "3",
+      "2",
+      "1"
+     ],
+     "answer": 0,
+     "pos": 2,
+     "explain": "The first loop fills the boxes with 1, 2 and 3. The second loop adds them: 1+2+3 is 6.",
+     "predict": true,
+     "code": [
+      "10 DIM b(3)",
+      "20 LET s=0",
+      "30 FOR i=1 TO 3",
+      "40 LET b(i)=i",
+      "50 NEXT i",
+      "60 FOR i=1 TO 3",
+      "70 LET s=s+b(i)",
+      "80 NEXT i",
+      "90 PRINT s"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You add 0.5 to y in each turn. How many turns does it take to fall one row?",
+     "options": [
+      "2",
+      "1",
+      "4",
+      "5"
+     ],
+     "answer": 0,
+     "pos": 1,
+     "explain": "0.5 is half a row, so two turns make one whole row."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is PAUSE after NEXT i, not inside the loop?",
+     "options": [
+      "So the game waits once, not six times",
+      "So the things fall in one line",
+      "So BASIC can read the keys",
+      "So the array is not cleared"
+     ],
+     "answer": 0,
+     "pos": 0,
+     "explain": "Inside the loop, the program would wait after each thing. That makes the game six times slower."
+    },
+    {
+     "type": "quiz",
+     "ask": "DIM n$(3,5) makes 3 texts with 5 characters each.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. The last number is how many characters each text has."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the loop. It gives each of six things a random kind: 1, 2 or 3.",
+     "code": [
+      "10 [[DIM]] t(6)",
+      "20 FOR i=1 TO 6",
+      "30 LET [[t(i)]]=INT (RND*[[3]])+[[1]]",
+      "40 NEXT i"
+     ],
+     "extra": [
+      "t(6)",
+      "6"
+     ],
+     "explain": "INT (RND*3) gives 0, 1 or 2. Add 1 to get 1, 2 or 3. The index i chooses the box."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the lines. They rub out thing i at its old row, r.",
+     "code": [
+      "10 PRINT AT [[r]],[[c(i)]];\"  \"",
+      "20 PRINT AT [[r+1]],c(i);\"  \""
+     ],
+     "extra": [
+      "n",
+      "f(i)"
+     ],
+     "explain": "r is the old row, and c(i) is the column. Each picture has two rows, so the second line uses r+1."
+    },
+    {
+     "type": "code",
+     "project": true,
+     "title": "Project: Falling sky",
+     "html": "<p>Put everything together: your ship, your laser and the falling things. Nothing is hit yet. That comes in Section 7.</p><p>The falling things work already, and some lines of the laser and the ship are ready. You write ten lines and change one.</p><p><strong>Get ready</strong></p><ul><li>Line 210 puts the ship at column <strong>15</strong>. Its column is <code>x</code>.</li><li>Line 220 sets <code>l</code> to <strong>0</strong>, so there is no laser yet.</li></ul><p><strong>Move the ship</strong></p><ul><li>Line 300 saves <code>x</code> in <code>old</code>.</li><li>Line 310: the key <strong>o</strong> takes 1 from <code>x</code>.</li><li>Line 320: the key <strong>p</strong> adds 1 to <code>x</code>.</li><li>Line 330: if <code>x</code> is less than <strong>0</strong> or more than <strong>30</strong>, put it back at <code>old</code>.</li></ul><p><strong>Fire</strong></p><ul><li>Line 350: if <strong>space</strong> is pressed, set <code>l</code> to <strong>20</strong>.</li><li>Line 380 takes <strong>2</strong> from <code>l</code>, so the laser goes up.</li></ul><p><strong>Draw the ship</strong> (picture 4)</p><ul><li>Line 670 draws <code>u$(4)</code> at row <strong>20</strong>, column <code>x</code>.</li><li>Line 680 draws <code>d$(4)</code> at row <strong>21</strong>, column <code>x</code>.</li></ul><p><strong>Join it all</strong></p><ul><li>Change line 710 to <code>GO TO 300</code>, so that the keys are read in every turn.</li></ul><p>Then press Run and play: hold <strong>o</strong> or <strong>p</strong> to move, and press <strong>space</strong> to fire. On a phone or tablet, use the buttons under the screen.</p>",
+     "image": {
+      "src": "basic-course/falling-sky-plan.svg",
+      "alt": "The plan for Falling sky. The loop has four parts: 1, read the keys and move the ship. 2, move the laser. 3, move the falling things. 4, draw the ship, wait and go back to part 1. The screen shows a red meteor, a green alien and a yellow astronaut above a white ship with a laser.",
+      "width": 640,
+      "height": 480
+     },
+     "starter": [
+      "10 BORDER 0",
+      "20 PAPER 0",
+      "30 CLS",
+      "40 FOR n=0 TO 127",
+      "50 READ b",
+      "60 POKE USR \"a\"+n,b",
+      "70 NEXT n",
+      "80 DIM u$(4,2)",
+      "90 DIM d$(4,2)",
+      "100 FOR k=1 TO 4",
+      "110 LET a=140+k*4",
+      "120 LET u$(k)=CHR$ a+CHR$ (a+1)",
+      "130 LET a=a+2",
+      "140 LET d$(k)=CHR$ a+CHR$ (a+1)",
+      "150 NEXT k",
+      "160 DIM t(6)",
+      "170 DIM c(6)",
+      "180 DIM y(6)",
+      "190 DIM f(6)",
+      "200 LET gap=0",
+      "340 IF l>0 THEN GO TO 370",
+      "345 LET lx=x",
+      "360 GO TO 400",
+      "370 PRINT AT l,lx;\"  \"",
+      "385 IF l=0 THEN GO TO 400",
+      "390 INK 5",
+      "395 PRINT AT l,lx;\"||\"",
+      "400 LET gap=gap-1",
+      "410 FOR i=1 TO 6",
+      "420 LET k=t(i)",
+      "430 IF k>0 THEN GO TO 500",
+      "440 IF gap>0 THEN GO TO 620",
+      "450 LET t(i)=INT (RND*3)+1",
+      "460 LET c(i)=INT (RND*31)",
+      "470 LET y(i)=0",
+      "480 LET f(i)=0.1+RND*0.2",
+      "490 LET gap=14",
+      "495 GO TO 620",
+      "500 LET r=INT y(i)",
+      "510 LET y(i)=y(i)+f(i)",
+      "520 LET n=INT y(i)",
+      "530 IF n=r THEN GO TO 590",
+      "540 PRINT AT r,c(i);\"  \"",
+      "550 PRINT AT r+1,c(i);\"  \"",
+      "560 IF n<21 THEN GO TO 590",
+      "570 LET t(i)=0",
+      "580 GO TO 620",
+      "590 INK 2*k",
+      "600 PRINT AT n,c(i);u$(k)",
+      "610 PRINT AT n+1,c(i);d$(k)",
+      "620 NEXT i",
+      "630 INK 7",
+      "640 IF x=old THEN GO TO 670",
+      "650 PRINT AT 20,old;\"  \"",
+      "660 PRINT AT 21,old;\"  \"",
+      "700 PAUSE 3",
+      "710 GO TO 400",
+      "800 DATA 7,27,47,110",
+      "805 DATA 126,254,223,143",
+      "810 DATA 192,240,88,60",
+      "815 DATA 190,54,254,253",
+      "820 DATA 222,252,126,119",
+      "825 DATA 61,63,15,3",
+      "830 DATA 253,127,254,246",
+      "835 DATA 220,252,208,192",
+      "840 DATA 16,8,15,63",
+      "845 DATA 127,103,195,219",
+      "850 DATA 8,16,240,252",
+      "855 DATA 254,230,195,219",
+      "860 DATA 219,231,255,126",
+      "865 DATA 63,54,99,192",
+      "870 DATA 219,231,255,126",
+      "875 DATA 252,108,198,3",
+      "880 DATA 7,15,24,19",
+      "885 DATA 150,216,111,63",
+      "890 DATA 224,240,24,8",
+      "895 DATA 9,27,246,252",
+      "900 DATA 14,13,14,15",
+      "905 DATA 14,12,28,60",
+      "910 DATA 112,176,112,240",
+      "915 DATA 112,48,56,60",
+      "920 DATA 1,1,3,3",
+      "925 DATA 6,4,6,15",
+      "930 DATA 128,128,192,192",
+      "935 DATA 96,32,96,240",
+      "940 DATA 143,159,191,254",
+      "945 DATA 253,238,198,130",
+      "950 DATA 241,249,253,127",
+      "955 DATA 191,119,99,65"
+     ],
+     "hint": "Lines 300 to 330 are the same as in Section 5, with new line numbers. Line 350 is IF INKEY$=\" \" THEN LET l=20. Line 670 is PRINT AT 20,x;u$(4).",
+     "checks": [
+      {
+       "type": "line",
+       "n": 210,
+       "pattern": "^LET\\s+x\\s*=\\s*15\\s*$",
+       "label": "Line 210 sets the ship's column",
+       "fail": "Line 210 should be LET x=15."
+      },
+      {
+       "type": "line",
+       "n": 220,
+       "pattern": "^LET\\s+l\\s*=\\s*0\\s*$",
+       "label": "Line 220 sets no laser",
+       "fail": "Line 220 should be LET l=0."
+      },
+      {
+       "type": "line",
+       "n": 300,
+       "pattern": "^LET\\s+old\\s*=\\s*x\\s*$",
+       "label": "Line 300 saves the old column",
+       "fail": "Line 300 should be LET old=x."
+      },
+      {
+       "type": "line",
+       "n": 310,
+       "pattern": "^IF\\s+INKEY\\$\\s*=\\s*\"o\"\\s+THEN\\s+LET\\s+x\\s*=\\s*x\\s*-\\s*1\\s*$",
+       "label": "Line 310 moves left",
+       "fail": "Line 310 should be IF INKEY$=\"o\" THEN LET x=x-1."
+      },
+      {
+       "type": "line",
+       "n": 320,
+       "pattern": "^IF\\s+INKEY\\$\\s*=\\s*\"p\"\\s+THEN\\s+LET\\s+x\\s*=\\s*x\\s*\\+\\s*1\\s*$",
+       "label": "Line 320 moves right",
+       "fail": "Line 320 should be IF INKEY$=\"p\" THEN LET x=x+1."
+      },
+      {
+       "type": "line",
+       "n": 330,
+       "pattern": "^IF\\s+(x\\s*<\\s*0\\s+OR\\s+x\\s*>\\s*30|x\\s*>\\s*30\\s+OR\\s+x\\s*<\\s*0)\\s+THEN\\s+LET\\s+x\\s*=\\s*old\\s*$",
+       "label": "Line 330 keeps the ship on the screen",
+       "fail": "Line 330 should be IF x<0 OR x>30 THEN LET x=old."
+      },
+      {
+       "type": "line",
+       "n": 350,
+       "pattern": "^IF\\s+INKEY\\$\\s*=\\s*\" \"\\s+THEN\\s+LET\\s+l\\s*=\\s*20\\s*$",
+       "label": "Line 350 fires the laser",
+       "fail": "Line 350 should be IF INKEY$=\" \" THEN LET l=20."
+      },
+      {
+       "type": "line",
+       "n": 380,
+       "pattern": "^LET\\s+l\\s*=\\s*l\\s*-\\s*2\\s*$",
+       "label": "Line 380 moves the laser up",
+       "fail": "Line 380 should be LET l=l-2."
+      },
+      {
+       "type": "drawn",
+       "rows": [
+        1,
+        1,
+        3,
+        3,
+        6,
+        4,
+        6,
+        15,
+        128,
+        128,
+        192,
+        192,
+        96,
+        32,
+        96,
+        240
+       ],
+       "label": "The top of a white ship is at row 20",
+       "fail": "Line 670 should be PRINT AT 20,x;u$(4).",
+       "row": 20,
+       "col": 15,
+       "ink": 7
+      },
+      {
+       "type": "drawn",
+       "rows": [
+        143,
+        159,
+        191,
+        254,
+        253,
+        238,
+        198,
+        130,
+        241,
+        249,
+        253,
+        127,
+        191,
+        119,
+        99,
+        65
+       ],
+       "label": "The bottom of a white ship is at row 21",
+       "fail": "Line 680 should be PRINT AT 21,x;d$(4).",
+       "row": 21,
+       "col": 15,
+       "ink": 7
+      },
+      {
+       "type": "line",
+       "n": 710,
+       "pattern": "^GO\\s*TO\\s+300\\s*$",
+       "label": "Line 710 goes back to the keys",
+       "fail": "Line 710 should be GO TO 300."
+      },
+      {
+       "type": "endless",
+       "yes": true,
+       "label": "The program keeps running",
+       "fail": "Line 710 should be GO TO 300."
+      },
+      {
+       "type": "valid",
+       "label": "Runs with no mistakes",
+       "fail": "BASIC found a mistake. Read the yellow Fix this box."
+      }
+     ],
+     "solution": [
+      "10 BORDER 0",
+      "20 PAPER 0",
+      "30 CLS",
+      "40 FOR n=0 TO 127",
+      "50 READ b",
+      "60 POKE USR \"a\"+n,b",
+      "70 NEXT n",
+      "80 DIM u$(4,2)",
+      "90 DIM d$(4,2)",
+      "100 FOR k=1 TO 4",
+      "110 LET a=140+k*4",
+      "120 LET u$(k)=CHR$ a+CHR$ (a+1)",
+      "130 LET a=a+2",
+      "140 LET d$(k)=CHR$ a+CHR$ (a+1)",
+      "150 NEXT k",
+      "160 DIM t(6)",
+      "170 DIM c(6)",
+      "180 DIM y(6)",
+      "190 DIM f(6)",
+      "200 LET gap=0",
+      "210 LET x=15",
+      "220 LET l=0",
+      "300 LET old=x",
+      "310 IF INKEY$=\"o\" THEN LET x=x-1",
+      "320 IF INKEY$=\"p\" THEN LET x=x+1",
+      "330 IF x<0 OR x>30 THEN LET x=old",
+      "340 IF l>0 THEN GO TO 370",
+      "345 LET lx=x",
+      "350 IF INKEY$=\" \" THEN LET l=20",
+      "360 GO TO 400",
+      "370 PRINT AT l,lx;\"  \"",
+      "380 LET l=l-2",
+      "385 IF l=0 THEN GO TO 400",
+      "390 INK 5",
+      "395 PRINT AT l,lx;\"||\"",
+      "400 LET gap=gap-1",
+      "410 FOR i=1 TO 6",
+      "420 LET k=t(i)",
+      "430 IF k>0 THEN GO TO 500",
+      "440 IF gap>0 THEN GO TO 620",
+      "450 LET t(i)=INT (RND*3)+1",
+      "460 LET c(i)=INT (RND*31)",
+      "470 LET y(i)=0",
+      "480 LET f(i)=0.1+RND*0.2",
+      "490 LET gap=14",
+      "495 GO TO 620",
+      "500 LET r=INT y(i)",
+      "510 LET y(i)=y(i)+f(i)",
+      "520 LET n=INT y(i)",
+      "530 IF n=r THEN GO TO 590",
+      "540 PRINT AT r,c(i);\"  \"",
+      "550 PRINT AT r+1,c(i);\"  \"",
+      "560 IF n<21 THEN GO TO 590",
+      "570 LET t(i)=0",
+      "580 GO TO 620",
+      "590 INK 2*k",
+      "600 PRINT AT n,c(i);u$(k)",
+      "610 PRINT AT n+1,c(i);d$(k)",
+      "620 NEXT i",
+      "630 INK 7",
+      "640 IF x=old THEN GO TO 670",
+      "650 PRINT AT 20,old;\"  \"",
+      "660 PRINT AT 21,old;\"  \"",
+      "670 PRINT AT 20,x;u$(4)",
+      "680 PRINT AT 21,x;d$(4)",
+      "700 PAUSE 3",
+      "710 GO TO 300",
+      "800 DATA 7,27,47,110",
+      "805 DATA 126,254,223,143",
+      "810 DATA 192,240,88,60",
+      "815 DATA 190,54,254,253",
+      "820 DATA 222,252,126,119",
+      "825 DATA 61,63,15,3",
+      "830 DATA 253,127,254,246",
+      "835 DATA 220,252,208,192",
+      "840 DATA 16,8,15,63",
+      "845 DATA 127,103,195,219",
+      "850 DATA 8,16,240,252",
+      "855 DATA 254,230,195,219",
+      "860 DATA 219,231,255,126",
+      "865 DATA 63,54,99,192",
+      "870 DATA 219,231,255,126",
+      "875 DATA 252,108,198,3",
+      "880 DATA 7,15,24,19",
+      "885 DATA 150,216,111,63",
+      "890 DATA 224,240,24,8",
+      "895 DATA 9,27,246,252",
+      "900 DATA 14,13,14,15",
+      "905 DATA 14,12,28,60",
+      "910 DATA 112,176,112,240",
+      "915 DATA 112,48,56,60",
+      "920 DATA 1,1,3,3",
+      "925 DATA 6,4,6,15",
+      "930 DATA 128,128,192,192",
+      "935 DATA 96,32,96,240",
+      "940 DATA 143,159,191,254",
+      "945 DATA 253,238,198,130",
+      "950 DATA 241,249,253,127",
+      "955 DATA 191,119,99,65"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -5142,6 +5142,7 @@
   function makeEditor(mount, opts, kit) {
     var task = opts.task || {};
     var isTask = !!opts.task;
+    if (task.vba && window.ExcelVba) { return window.ExcelVba.editor(mount, opts, kit); }   // Excel Expert, Section 9: a box for VBA code (js/excel-vba.js)
     var box = mount.closest ? mount.closest("[data-pc-task]") : null;
     var sh = buildSheet(mount, {
       sheet: task.sheet, edits: readEdits(opts.code), task: isTask, kit: kit,

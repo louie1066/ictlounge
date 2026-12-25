@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>In each repeat, $k holds the key and $v holds the value</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Key and value together</text>
+  <rect x="40" y="62" width="560" height="54" rx="8" fill="#0b1220"/>
+  <text x="93.0 108.7 124.4 140.0 155.7 171.3 187.0 202.6 218.3 233.9 249.6 265.2 280.9 296.5 312.2 327.8 343.5 359.1 374.8 390.4 406.1 421.7 437.4 453.0 468.7 484.3 500.0 515.6 531.3" y="97.84" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">foreach </tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#fcd34d">$cart</tspan><tspan fill="#f0abfc"> as </tspan><tspan fill="#fcd34d">$k</tspan><tspan fill="#e2e8f0"> =&gt; </tspan><tspan fill="#fcd34d">$v</tspan><tspan fill="#e2e8f0">) {</tspan></text>
+  <rect x="20" y="136" width="600" height="120" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="38" y="202" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Repeat 1</text>
+  <text x="270" y="170" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$k</text>
+  <rect x="180" y="182" width="180" height="58" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="270" y="221" font-size="29" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Maze</text>
+  <path d="M368 211H410" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="500" y="170" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$v</text>
+  <rect x="420" y="182" width="160" height="58" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="500" y="221" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <rect x="20" y="270" width="600" height="120" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="38" y="336" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Repeat 2</text>
+  <text x="270" y="304" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$k</text>
+  <rect x="180" y="316" width="180" height="58" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="270" y="355" font-size="29" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Race</text>
+  <path d="M368 345H410" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="500" y="304" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">$v</text>
+  <rect x="420" y="316" width="160" height="58" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="500" y="355" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="320" y="436" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">k is for key, v is for value.</text>
+</svg>

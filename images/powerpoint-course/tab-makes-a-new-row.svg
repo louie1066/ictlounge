@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The cursor is in the last cell of a table. The Tab key makes a new empty row below. Tab goes to the next cell, and Shift and Tab goes to the cell before</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tab goes from cell to cell</text>
+  <rect x="30" y="74" width="130" height="56" fill="#156082" stroke="#ffffff" stroke-width="2"/>
+  <text x="39" y="109.92" font-size="22" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Name</text>
+  <rect x="160" y="74" width="130" height="56" fill="#156082" stroke="#ffffff" stroke-width="2"/>
+  <text x="169" y="109.92" font-size="22" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Snack</text>
+  <rect x="30" y="130" width="130" height="56" fill="#c7d8df" stroke="#ffffff" stroke-width="2"/>
+  <text x="39" y="165.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Ivo</text>
+  <rect x="160" y="130" width="130" height="56" fill="#c7d8df" stroke="#ffffff" stroke-width="2"/>
+  <text x="169" y="165.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Apple</text>
+  <rect x="30" y="186" width="130" height="56" fill="#e8eff3" stroke="#ffffff" stroke-width="2"/>
+  <text x="39" y="221.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Sana</text>
+  <rect x="160" y="186" width="130" height="56" fill="#e8eff3" stroke="#ffffff" stroke-width="2"/>
+  <text x="169" y="221.92" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Nuts</text>
+  <rect x="352" y="130" width="90" height="48" rx="8" fill="#b7472a"/>
+  <rect x="352" y="126" width="90" height="48" rx="8" fill="#fde8e1" stroke="#b7472a" stroke-width="2"/>
+  <text x="397.0" y="157.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tab</text>
+  <path d="M306 214H458" fill="none" stroke="#b7472a" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="476" y="74" width="72" height="56" fill="#156082" stroke="#ffffff" stroke-width="2"/>
+  <text x="485" y="108.48" font-size="18" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Name</text>
+  <rect x="548" y="74" width="72" height="56" fill="#156082" stroke="#ffffff" stroke-width="2"/>
+  <text x="557" y="108.48" font-size="18" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Snack</text>
+  <rect x="476" y="130" width="72" height="56" fill="#c7d8df" stroke="#ffffff" stroke-width="2"/>
+  <text x="485" y="164.48" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Ivo</text>
+  <rect x="548" y="130" width="72" height="56" fill="#c7d8df" stroke="#ffffff" stroke-width="2"/>
+  <text x="557" y="164.48" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Apple</text>
+  <rect x="476" y="186" width="72" height="56" fill="#e8eff3" stroke="#ffffff" stroke-width="2"/>
+  <text x="485" y="220.48" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Sana</text>
+  <rect x="548" y="186" width="72" height="56" fill="#e8eff3" stroke="#ffffff" stroke-width="2"/>
+  <text x="557" y="220.48" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Nuts</text>
+  <rect x="476" y="242" width="72" height="56" fill="#c7d8df" stroke="#ffffff" stroke-width="2"/>
+  <rect x="548" y="242" width="72" height="56" fill="#c7d8df" stroke="#ffffff" stroke-width="2"/>
+  <rect x="162" y="188" width="126" height="52" fill="none" stroke="#b7472a" stroke-width="5"/>
+  <rect x="477" y="243" width="70" height="54" fill="#ffffff" stroke="#b7472a" stroke-width="5"/>
+  <path d="M488 256v28" stroke="#1e293b" stroke-width="3"/>
+  <text x="160" y="276" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the last cell</text>
+  <text x="548" y="330" font-size="21" text-anchor="middle" fill="#b7472a" font-weight="700" xml:space="preserve">a new row</text>
+  <rect x="24" y="352" width="288" height="106" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="168" y="392" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tab</text>
+  <text x="168" y="426" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">the next cell</text>
+  <rect x="328" y="352" width="288" height="106" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="472" y="392" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Shift + Tab</text>
+  <text x="472" y="426" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">the cell before</text>
+</svg>

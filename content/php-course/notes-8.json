@@ -1,0 +1,1107 @@
+{
+ "title": "Section 8 notes: Forms",
+ "summary": "Step-by-step notes for Section 8: how forms send data, GET, POST, checking the input, safe output and sticky forms, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "how-a-form-sends-data",
+   "lesson": "how-a-form-sends-data",
+   "title": "How a form sends data",
+   "intro": "<p>A <strong>form</strong> lets a visitor send values to your page. Each box has a <strong>name</strong>. PHP finds the value in the array <strong>$_GET</strong>, with this name as the key.</p>",
+   "terms": [
+    {
+     "term": "Form",
+     "say": "A part of a page that visitors fill in and send.",
+     "eg": "<form> </form>",
+     "mark": [
+      "<form>",
+      "</form>"
+     ]
+    },
+    {
+     "term": "&lt;input&gt;",
+     "say": "A box to type in.",
+     "eg": "<input name=\"game\">",
+     "mark": "<input"
+    },
+    {
+     "term": "name",
+     "say": "The key that PHP uses to find the value.",
+     "eg": "name=\"game\"",
+     "mark": "\"game\""
+    },
+    {
+     "term": "Submit button",
+     "say": "Sends the form.",
+     "eg": "<button>Send</button>",
+     "mark": [
+      "<button>",
+      "</button>"
+     ]
+    },
+    {
+     "term": "action",
+     "say": "The page that gets the values.",
+     "eg": "action=\"search.php\"",
+     "mark": "\"search.php\""
+    },
+    {
+     "term": "$_GET",
+     "say": "An array with the values from the form.",
+     "eg": "$_GET[\"game\"]",
+     "mark": "$_GET"
+    }
+   ],
+   "steps": [
+    "Write a <code>&lt;form&gt;</code> element. Its <code>action</code> is the page that gets the values.",
+    "Add an <code>&lt;input&gt;</code> for each value, and give it a <code>name</code>.",
+    "Put each box and its words in a <code>&lt;label&gt;</code>.",
+    "Add a <code>&lt;button&gt;</code> to send the form.",
+    "On the other page, read each value: <code>$_GET[\"game\"]</code>"
+   ],
+   "images": [
+    {
+     "src": "php-course/php-form-journey.svg",
+     "alt": "Three steps. 1: a visitor types Maze in a box called game and presses Search. 2: the browser sends game=Maze to search.php. 3: PHP reads $_GET with the key game, gets Maze, and sends back a page that says: You want Maze."
+    },
+    {
+     "src": "php-course/php-form-parts.svg",
+     "alt": "The code of a form with its parts named. The form tag has the action search.php: where the values go. The input tag has the name game: the key for PHP. The button tag sends the form."
+    }
+   ],
+   "example": {
+    "title": "a greeting on a second page",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Type a name in the preview and press Send.</p>",
+    "code": [
+     "<form action=\"hello.php\">",
+     "<p><label>Name:",
+     "<input name=\"who\">",
+     "</label></p>",
+     "<button>Send</button>",
+     "</form>"
+    ],
+    "files": {
+     "hello.php": [
+      "<?php",
+      "$who = $_GET[\"who\"];",
+      "echo \"Hello, $who!\";"
+     ]
+    },
+    "explain": [
+     "The browser sends <code>who=Ana</code> to <code>hello.php</code>.",
+     "The name of the box and the key in <code>$_GET</code> are the same word."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<input>",
+     "why": "The box has no name, so its value is not sent.",
+     "right": "<input name=\"game\">"
+    },
+    {
+     "wrong": "<input name=\"game\">\n$_GET[\"Game\"]",
+     "why": "The key must match the name exactly. Capital letters matter.",
+     "right": "<input name=\"game\">\n$_GET[\"game\"]"
+    },
+    {
+     "wrong": "</form>\n<button>Send</button>",
+     "why": "The button is outside the form, so it sends nothing.",
+     "right": "<button>Send</button>\n</form>"
+    }
+   ],
+   "remember": [
+    "Every box needs a <code>name</code>. Without it, PHP does not get the value.",
+    "The key in <code>$_GET</code> must match the <code>name</code> exactly. Capital letters matter.",
+    "With no <code>action</code>, the form sends its values to the same page."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Give the box a name",
+     "task": "<p>The page <code>city.php</code> shows a city, but it gets nothing. Repair the form.</p>",
+     "starter": [
+      "<form action=\"city.php\">",
+      "<p><input></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "solution": [
+      "<form action=\"city.php\">",
+      "<p><input name=\"city\"></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Look in <code>city.php</code> to find the key.</li></ul>",
+     "files": {
+      "city.php": [
+       "<?php",
+       "$city = $_GET[\"city\"];",
+       "echo \"You live in $city\";"
+      ]
+     }
+    },
+    {
+     "level": "Medium",
+     "title": "First name and last name",
+     "task": "<p>Make a form with the boxes <code>first</code> and <code>last</code>. The page <code>name.php</code> shows the full name with a space in it.</p>",
+     "starter": [
+      "<h1>Your name</h1>"
+     ],
+     "solution": [
+      "<h1>Your name</h1>",
+      "<form action=\"name.php\">",
+      "<p><input name=\"first\"></p>",
+      "<p><input name=\"last\"></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each box has its own name, and each name is a key in <code>$_GET</code>.</li></ul>",
+     "files": {
+      "name.php": [
+       "<?php",
+       ""
+      ]
+     },
+     "solution_files": {
+      "name.php": [
+       "<?php",
+       "$a = $_GET[\"first\"];",
+       "$b = $_GET[\"last\"];",
+       "echo \"$a $b\";"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "A tiny story",
+     "task": "<p>Ask for an animal and a food. The page <code>story.php</code> uses each word two times in a short story.</p>",
+     "starter": [
+      "<h1>Story maker</h1>"
+     ],
+     "solution": [
+      "<h1>Story maker</h1>",
+      "<form action=\"story.php\">",
+      "<p><label>Animal:",
+      "<input name=\"pet\">",
+      "</label></p>",
+      "<p><label>Food:",
+      "<input name=\"food\">",
+      "</label></p>",
+      "<button>Tell me</button>",
+      "</form>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Store each value in a variable. Then you can use it as often as you like.</li></ul>",
+     "files": {
+      "story.php": [
+       "<?php",
+       ""
+      ]
+     },
+     "solution_files": {
+      "story.php": [
+       "<?php",
+       "$pet = $_GET[\"pet\"];",
+       "$food = $_GET[\"food\"];",
+       "echo \"<p>A $pet had $food.\";",
+       "echo \" No more $food!\";",
+       "echo \" Poor $pet.</p>\";"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "get-and-the-address-bar",
+   "lesson": "get-and-the-address-bar",
+   "title": "GET and the address bar",
+   "intro": "<p>A GET form puts its values in the address, after a question mark. This is the <strong>query string</strong>. On the first visit there are no values, so your page must work without them.</p>",
+   "terms": [
+    {
+     "term": "Query string",
+     "say": "The values after the question mark in an address.",
+     "eg": "?game=Maze",
+     "mark": "game=Maze"
+    },
+    {
+     "term": "??",
+     "say": "Gives a second value if the first one is missing.",
+     "eg": "$_GET[\"game\"] ?? \"\"",
+     "mark": "??"
+    },
+    {
+     "term": "isset",
+     "say": "Asks if a value is there.",
+     "eg": "isset($_GET[\"game\"])",
+     "mark": "isset"
+    }
+   ],
+   "steps": [
+    "Get the value with a second value for the first visit: <code>$_GET[\"game\"] ?? \"\"</code>",
+    "Ask if it is empty: <code>if ($game === \"\")</code>",
+    "Or ask if the form was sent: <code>if (isset($_GET[\"game\"]))</code>",
+    "Test the page three times: with no value, with an empty value and with a real value."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-query-string.svg",
+     "alt": "The address search.php?game=Maze&qty=2 in three parts. search.php is the page. After the question mark come two pairs, with an and sign between them: game=Maze and qty=2. PHP puts them in $_GET: the key game holds Maze, and the key qty holds 2."
+    },
+    {
+     "src": "php-course/php-missing-or-empty.svg",
+     "alt": "Three visits to the same page. With index.php, nothing was sent: isset is false. With ?game= the box was empty: isset is true, and the value is an empty text. With ?game=Maze, isset is true and the value is Maze."
+    }
+   ],
+   "example": {
+    "title": "a page with two values",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change the values in the address bar and press Go.</p>",
+    "code": [
+     "<?php",
+     "$game = $_GET[\"game\"] ?? \"?\";",
+     "$level = $_GET[\"lv\"] ?? \"1\";",
+     "echo \"$game, level $level\";"
+    ],
+    "address": "index.php?game=Maze&lv=4",
+    "explain": [
+     "The <code>&amp;</code> sign stands between two values.",
+     "Delete <code>&amp;lv=4</code> from the address. The page shows level 1, the second value."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "$g = $_GET[\"game\"];",
+     "why": "On the first visit the key is missing, and PHP shows a warning.",
+     "right": "$g = $_GET[\"game\"] ?? \"\";"
+    },
+    {
+     "wrong": "$_get[\"game\"]",
+     "why": "The name has capital letters.",
+     "right": "$_GET[\"game\"]"
+    },
+    {
+     "wrong": "index.php?game=Maze?qty=2",
+     "why": "Only the first value has a question mark in front.",
+     "right": "index.php?game=Maze&qty=2"
+    }
+   ],
+   "remember": [
+    "On the first visit, nothing has been sent, so <code>$_GET</code> is empty.",
+    "Use <code>??</code> to stop the warning about a missing key.",
+    "An empty box is still sent. <code>isset</code> is true, and the value is <code>\"\"</code>.",
+    "Anyone can change the values in the address bar."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "No more warning",
+     "task": "<p>The first visit shows a warning. Use <code>??</code>, so that the page says <code>Hi, you!</code> if no name was sent.</p>",
+     "starter": [
+      "<?php",
+      "$n = $_GET[\"name\"];",
+      "echo \"Hi, $n!\";"
+     ],
+     "solution": [
+      "<?php",
+      "$n = $_GET[\"name\"] ?? \"you\";",
+      "echo \"Hi, $n!\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The second value can be any text.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Links for three levels",
+     "task": "<p>Make three links on the page: Easy, Normal and Hard. Each one sends another value for <code>lv</code>. The page shows the level, or <code>Choose a level</code> on the first visit.</p>",
+     "starter": [
+      "<?php"
+     ],
+     "solution": [
+      "<a href=\"?lv=Easy\">Easy</a>",
+      "<a href=\"?lv=Normal\">",
+      "Normal</a>",
+      "<a href=\"?lv=Hard\">Hard</a>",
+      "<?php",
+      "$lv = $_GET[\"lv\"] ?? \"\";",
+      "if ($lv === \"\") {",
+      "  echo \"Choose a level\";",
+      "} else {",
+      "  echo \"<p>Level: $lv</p>\";",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>A link with <code>?lv=Easy</code> opens the same page with this value.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Price search",
+     "task": "<p>Make a form with a box called <code>max</code>. The page lists every game that costs this price or less.</p>",
+     "starter": [
+      "<?php",
+      "$all = [",
+      "  \"Maze\" => 20,",
+      "  \"Race\" => 35,",
+      "  \"Golf\" => 15,",
+      "];",
+      "?>"
+     ],
+     "solution": [
+      "<?php",
+      "$all = [",
+      "  \"Maze\" => 20,",
+      "  \"Race\" => 35,",
+      "  \"Golf\" => 15,",
+      "];",
+      "?>",
+      "<form>",
+      "<p><input name=\"max\"></p>",
+      "<button>Search</button>",
+      "</form>",
+      "<?php",
+      "$max = $_GET[\"max\"] ?? 0;",
+      "foreach ($all as $g => $p) {",
+      "  if ($p <= $max) {",
+      "    echo \"<p>$g: $p</p>\";",
+      "  }",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The second value is 0, so the first visit lists no games.</li><li>What happens if somebody types <code>cheap</code>? The next lessons show how to check this.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "post",
+   "lesson": "post",
+   "title": "POST",
+   "intro": "<p>With <code>method=\"post\"</code>, the browser sends the values inside the request and not in the address. PHP puts them in <strong>$_POST</strong>. Use it for everything that does something, such as an order or a message.</p>",
+   "terms": [
+    {
+     "term": "method",
+     "say": "Says how the form sends its values.",
+     "eg": "method=\"post\"",
+     "mark": "\"post\""
+    },
+    {
+     "term": "$_POST",
+     "say": "An array with the values from a POST form.",
+     "eg": "$_POST[\"name\"]",
+     "mark": "$_POST"
+    },
+    {
+     "term": "&lt;textarea&gt;",
+     "say": "A big box for longer text.",
+     "eg": "<textarea name=\"msg\">",
+     "mark": "<textarea"
+    }
+   ],
+   "steps": [
+    "Does the form only look something up? Use GET.",
+    "Does it do something? Write <code>method=\"post\"</code> in the form tag.",
+    "Read the values from <code>$_POST</code>.",
+    "For a long text, use a <code>&lt;textarea&gt;</code> with a name and a closing tag."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-get-or-post.svg",
+     "alt": "GET and POST side by side. GET puts the values in the address, fills $_GET, and is good for a search. POST sends the values inside the request, fills $_POST, and is good for a message or an order."
+    }
+   ],
+   "example": {
+    "title": "a message with its length",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Send a message, and read the line under the page.</p>",
+    "code": [
+     "<form method=\"post\">",
+     "<p><textarea name=\"msg\">",
+     "</textarea></p>",
+     "<button>Send</button>",
+     "</form>",
+     "<?php",
+     "if (isset($_POST[\"msg\"])) {",
+     "  echo strlen($_POST[\"msg\"]);",
+     "  echo \" letters\";",
+     "}"
+    ],
+    "explain": [
+     "The address does not change when you press Send.",
+     "Only the pretend browser shows the POST values. They are not a secret for the server, or for anybody on the way without https."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<form method=\"post\">\n$_GET[\"msg\"]",
+     "why": "A POST form fills another array.",
+     "right": "<form method=\"post\">\n$_POST[\"msg\"]"
+    },
+    {
+     "wrong": "<textarea name=\"msg\">",
+     "why": "A textarea needs a closing tag. Without it, the rest of the page is in the box.",
+     "right": "<textarea name=\"msg\">\n</textarea>"
+    },
+    {
+     "wrong": "<form action=\"post\">",
+     "why": "This sends the values to a page with the name post.",
+     "right": "<form method=\"post\">"
+    }
+   ],
+   "remember": [
+    "Use GET for a search. Use POST to send a message or an order.",
+    "A form with <code>method=\"post\"</code> fills <code>$_POST</code>, not <code>$_GET</code>.",
+    "POST values are not in the address bar, but they are not secret. Real sites also need https.",
+    "If you reload the page after a POST, the browser can send the form again."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Hide it from the address",
+     "task": "<p>Change this form and the PHP code, so that the word is sent with POST.</p>",
+     "starter": [
+      "<form>",
+      "<p><input name=\"word\"></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<?php",
+      "echo $_GET[\"word\"] ?? \"\";"
+     ],
+     "solution": [
+      "<form method=\"post\">",
+      "<p><input name=\"word\"></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<?php",
+      "echo $_POST[\"word\"] ?? \"\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>You need to change two places: the form tag and the array.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Guess the number",
+     "task": "<p>The secret number is 7. Make a POST form with a box called <code>n</code>. The page answers <code>Right!</code>, <code>Too low</code> or <code>Too high</code>.</p>",
+     "starter": [
+      "<?php"
+     ],
+     "solution": [
+      "<form method=\"post\">",
+      "<p><input name=\"n\"></p>",
+      "<button>Guess</button>",
+      "</form>",
+      "<?php",
+      "$n = $_POST[\"n\"] ?? \"\";",
+      "if ($n === \"\") {",
+      "  echo \"Guess!\";",
+      "} elseif ($n === \"7\") {",
+      "  echo \"Right!\";",
+      "} elseif ($n < 7) {",
+      "  echo \"Too low\";",
+      "} else {",
+      "  echo \"Too high\";",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The value is text, so compare it with <code>\"7\"</code>. The signs <code>&lt;</code> and <code>&gt;</code> work with a number in quote marks too.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A secret word",
+     "task": "<p>Make a form with a <code>password</code> box. If the visitor types <code>pixel</code>, the page shows <code>Welcome!</code>. If not, it shows <code>Wrong word</code>. The first visit shows only the form.</p>",
+     "starter": [
+      "<?php"
+     ],
+     "solution": [
+      "<form method=\"post\">",
+      "<p><input type=\"password\"",
+      " name=\"word\"></p>",
+      "<button>Enter</button>",
+      "</form>",
+      "<?php",
+      "if (isset($_POST[\"word\"])) {",
+      "  $w = $_POST[\"word\"];",
+      "  if ($w === \"pixel\") {",
+      "    echo \"Welcome!\";",
+      "  } else {",
+      "    echo \"Wrong word\";",
+      "  }",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>This is only for practice. A real site never writes a password in its code.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "check-the-input",
+   "lesson": "check-the-input",
+   "title": "Check the input",
+   "intro": "<p>Visitors leave boxes empty and make mistakes. <strong>Validate</strong> every value before you use it. The value is always text, so ask what kind of text it is.</p>",
+   "terms": [
+    {
+     "term": "Validate",
+     "say": "Check that a value is correct before you use it.",
+     "eg": "if ($name === \"\")",
+     "mark": "$name === \"\""
+    },
+    {
+     "term": "is_numeric",
+     "say": "Asks if a value is a number.",
+     "eg": "is_numeric(\"2.5\")",
+     "mark": "is_numeric"
+    },
+    {
+     "term": "ctype_digit",
+     "say": "Asks if a text has only the digits 0 to 9.",
+     "eg": "ctype_digit(\"3\")",
+     "mark": "ctype_digit"
+    },
+    {
+     "term": "filter_var",
+     "say": "Checks a value, such as an email address.",
+     "eg": "filter_var($mail, ...)",
+     "mark": "filter_var"
+    }
+   ],
+   "steps": [
+    "Get the value, and use <code>trim</code> to take away the spaces.",
+    "Is it empty? Compare it with <code>\"\"</code>.",
+    "Is it the right kind? Use <code>ctype_digit</code>, <code>is_numeric</code> or <code>filter_var</code>.",
+    "Is it in the right range, such as 1 to 10?",
+    "Add a message to <code>$errors</code> for each mistake.",
+    "Show all the messages with a loop."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-which-check.svg",
+     "alt": "Which check do you need? For any text, trim and compare with an empty text. For a number such as 2.5, use is_numeric. For a whole number such as 3, use ctype_digit. For an email address, use filter_var."
+    },
+    {
+     "src": "php-course/php-check-ladder.svg",
+     "alt": "A value goes through checks from top to bottom. First trim the spaces. Is it empty? Then show: Type a number. Is it not only digits? Then show the same message. Is it less than 1? Then show: Order 1 or more. If it passes every check, use it."
+    }
+   ],
+   "example": {
+    "title": "a check of an age",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then test it with <code>200</code>, <code>-1</code> and <code>ten</code> in the address bar.</p>",
+    "code": [
+     "<?php",
+     "$age = $_GET[\"age\"] ?? \"\";",
+     "if (!ctype_digit($age)) {",
+     "  echo \"Type a number.\";",
+     "} elseif ($age > 120) {",
+     "  echo \"Is that right?\";",
+     "} else {",
+     "  echo \"Thank you!\";",
+     "}"
+    ],
+    "address": "index.php?age=14",
+    "explain": [
+     "<code>ctype_digit</code> stops an empty text, words, minus signs and dots.",
+     "After that, PHP can compare the value with a number."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "if ($_GET[\"qty\"] === 3)",
+     "why": "The value is text, so this is never true.",
+     "right": "if ($_GET[\"qty\"] === \"3\")"
+    },
+    {
+     "wrong": "filter_var($m, EMAIL)",
+     "why": "This is not the name of the check.",
+     "right": "filter_var(\n  $m,\n  FILTER_VALIDATE_EMAIL\n)"
+    },
+    {
+     "wrong": "<input name=\"n\" required>",
+     "why": "Without a check in PHP too, a visitor can still send an empty value.",
+     "right": "<input name=\"n\" required>\nif (trim($n) === \"\")"
+    }
+   ],
+   "remember": [
+    "A value from a form is always text, even <code>\"3\"</code>.",
+    "Use <code>trim</code> first, so a name made of spaces counts as empty.",
+    "<code>ctype_digit</code> accepts <code>\"0\"</code>, so also check that the number is 1 or more.",
+    "<code>required</code> helps the visitor, but it can be skipped. Always check in PHP too."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Price or no price",
+     "task": "<p>Show <code>Price is fine</code> if the price is a number. If not, show <code>Not a price</code>. Prices such as 24.50 are fine.</p>",
+     "starter": [
+      "<?php",
+      "$p = $_GET[\"price\"] ?? \"\";"
+     ],
+     "solution": [
+      "<?php",
+      "$p = $_GET[\"price\"] ?? \"\";",
+      "if (is_numeric($p)) {",
+      "  echo \"Price is fine\";",
+      "} else {",
+      "  echo \"Not a price\";",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>ctype_digit</code> does not accept the dot, so use <code>is_numeric</code>.</li></ul>",
+     "address": "index.php?price=24.50"
+    },
+    {
+     "level": "Medium",
+     "title": "Five stars",
+     "task": "<p>A review has 1 to 5 stars. Check the value <code>stars</code>. If it is right, show that many stars. If not, show <code>Give 1 to 5 stars</code>.</p>",
+     "starter": [
+      "<?php",
+      "$n = $_GET[\"stars\"] ?? \"\";"
+     ],
+     "solution": [
+      "<?php",
+      "$n = $_GET[\"stars\"] ?? \"\";",
+      "if (!ctype_digit($n)",
+      "  || $n < 1 || $n > 5) {",
+      "  echo \"Give 1 to 5 stars\";",
+      "} else {",
+      "  echo str_repeat(\"*\", $n);",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>PHP looks at the first question first. If it is true, it does not ask the others.</li></ul>",
+     "address": "index.php?stars=4"
+    },
+    {
+     "level": "Challenge",
+     "title": "Three checks, three messages",
+     "task": "<p>Check a name, an email address and an age of 12 or more. Collect the messages in <code>$errors</code> and show them in a list. If there are none, show <code>All good!</code></p>",
+     "starter": [
+      "<?php",
+      "$name = $_GET[\"name\"] ?? \"\";",
+      "$mail = $_GET[\"mail\"] ?? \"\";",
+      "$age = $_GET[\"age\"] ?? \"\";",
+      "$errors = [];"
+     ],
+     "solution": [
+      "<?php",
+      "$name = $_GET[\"name\"] ?? \"\";",
+      "$mail = $_GET[\"mail\"] ?? \"\";",
+      "$age = $_GET[\"age\"] ?? \"\";",
+      "$errors = [];",
+      "if (trim($name) === \"\") {",
+      "  $errors[] = \"No name\";",
+      "}",
+      "$ok = filter_var(",
+      "  $mail,",
+      "  FILTER_VALIDATE_EMAIL",
+      ");",
+      "if (!$ok) {",
+      "  $errors[] = \"Wrong email\";",
+      "}",
+      "if (!ctype_digit($age)",
+      "  || $age < 12) {",
+      "  $errors[] = \"Wrong age\";",
+      "}",
+      "echo \"<ul>\";",
+      "foreach ($errors as $err) {",
+      "  echo \"<li>$err</li>\";",
+      "}",
+      "echo \"</ul>\";",
+      "if (count($errors) === 0) {",
+      "  echo \"All good!\";",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Each check has its own <code>if</code>, so the visitor sees all the messages at once.</li></ul>",
+     "address": "index.php?name=&mail=ana@&age=9"
+    }
+   ]
+  },
+  {
+   "id": "show-input-safely",
+   "lesson": "show-input-safely",
+   "title": "Show input safely",
+   "intro": "<p>A visitor can type HTML or a script. If you show it as it is, it becomes a part of your page. <strong>htmlspecialchars</strong> turns the signs into <strong>entities</strong>, so the browser shows them as text.</p>",
+   "terms": [
+    {
+     "term": "htmlspecialchars",
+     "say": "Changes HTML signs, so the browser shows them as text.",
+     "eg": "htmlspecialchars($msg)",
+     "mark": "htmlspecialchars"
+    },
+    {
+     "term": "Entity",
+     "say": "A code that shows a sign.",
+     "eg": "&lt; shows <",
+     "mark": "&lt;"
+    },
+    {
+     "term": "Cross-site scripting (XSS)",
+     "say": "An attack that puts code into a page through its input.",
+     "eg": "<script> in a message",
+     "mark": "<script>"
+    }
+   ],
+   "steps": [
+    "Make a short function <code>e</code> in <code>tools.php</code>. It returns <code>htmlspecialchars($text)</code>.",
+    "Load the file with <code>require</code>.",
+    "Show each value from a visitor with <code>&lt;?= e($name) ?&gt;</code>",
+    "For a text with more lines, write <code>nl2br(e($msg))</code>.",
+    "Test the page: type <code>&lt;b&gt;Hi&lt;/b&gt;</code> in every box."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-html-danger.svg",
+     "alt": "A visitor types h1, Ha ha, end of h1 as a name. Without htmlspecialchars, the browser reads the tags, and the page shows Ha ha as a giant heading. With htmlspecialchars, the page shows the tags as plain text."
+    },
+    {
+     "src": "php-course/php-entities.svg",
+     "alt": "Four signs and their entities. The less-than sign becomes &lt; and the greater-than sign becomes &gt; The and sign becomes &amp; and the double quote mark becomes &quot;"
+    }
+   ],
+   "example": {
+    "title": "a safe comment",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Look at <strong>Page</strong>, and then at <strong>HTML sent</strong>.</p>",
+    "code": [
+     "<?php",
+     "require \"tools.php\";",
+     "$c = $_GET[\"c\"] ?? \"\";",
+     "?>",
+     "<p>Comment:",
+     "<?= e($c) ?></p>"
+    ],
+    "files": {
+     "tools.php": [
+      "<?php",
+      "function e($text) {",
+      "  return",
+      "    htmlspecialchars($text);",
+      "}"
+     ]
+    },
+    "address": "index.php?c=I <3 games",
+    "explain": [
+     "The browser shows the heart just as it was typed.",
+     "In HTML sent, the less-than sign is an entity."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "<p><?= $name ?></p>",
+     "why": "The text of a visitor goes into the page as HTML.",
+     "right": "<p><?= e($name) ?></p>"
+    },
+    {
+     "wrong": "e(nl2br($msg))",
+     "why": "Your own br tags become text too.",
+     "right": "nl2br(e($msg))"
+    },
+    {
+     "wrong": "$n = e($n);\necho e($n);",
+     "why": "The function runs two times, so the visitor sees entities.",
+     "right": "echo e($n);"
+    }
+   ],
+   "remember": [
+    "Never show a visitor's text without <code>htmlspecialchars</code>.",
+    "Use it when you show the value, not when you store it.",
+    "Use it only once. Two times shows <code>&amp;amp;</code> on the page.",
+    "A short function <code>e()</code> saves typing."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Repair the heading",
+     "task": "<p>Make the title safe. The function <code>e</code> is in <code>tools.php</code>.</p>",
+     "starter": [
+      "<?php",
+      "require \"tools.php\";",
+      "$t = $_GET[\"t\"] ?? \"\";",
+      "?>",
+      "<h1><?= $t ?></h1>"
+     ],
+     "solution": [
+      "<?php",
+      "require \"tools.php\";",
+      "$t = $_GET[\"t\"] ?? \"\";",
+      "?>",
+      "<h1><?= e($t) ?></h1>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Only the line that shows the value changes.</li></ul>",
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ]
+     },
+     "address": "index.php?t=<i>Sale</i>"
+    },
+    {
+     "level": "Medium",
+     "title": "A list of comments",
+     "task": "<p>Show every comment in a list, and make each one safe.</p>",
+     "starter": [
+      "<?php",
+      "require \"tools.php\";",
+      "$all = [",
+      "  \"Nice!\",",
+      "  \"I <3 <b>Maze</b>\",",
+      "  \"5 > 4 stars\",",
+      "];"
+     ],
+     "solution": [
+      "<?php",
+      "require \"tools.php\";",
+      "$all = [",
+      "  \"Nice!\",",
+      "  \"I <3 <b>Maze</b>\",",
+      "  \"5 > 4 stars\",",
+      "];",
+      "echo \"<ul>\";",
+      "foreach ($all as $c) {",
+      "  $safe = e($c);",
+      "  echo \"<li>$safe</li>\";",
+      "}",
+      "echo \"</ul>\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The tags in your own echo lines are not changed. Only the comments go through <code>e</code>.</li></ul>",
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "A poem with lines",
+     "task": "<p>Make a POST form with a <code>textarea</code> called <code>poem</code>. Show the poem under the form. It must be safe, and it must keep its lines.</p>",
+     "starter": [
+      "<?php",
+      "require \"tools.php\";",
+      "?>"
+     ],
+     "solution": [
+      "<?php",
+      "require \"tools.php\";",
+      "?>",
+      "<form method=\"post\">",
+      "<p><textarea name=\"poem\">",
+      "</textarea></p>",
+      "<button>Show</button>",
+      "</form>",
+      "<?php",
+      "$poem = $_POST[\"poem\"] ?? \"\";",
+      "echo nl2br(e($poem));"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>First <code>e</code>, and then <code>nl2br</code>.</li></ul>",
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "keep-what-was-typed",
+   "lesson": "keep-what-was-typed",
+   "title": "Keep what was typed",
+   "intro": "<p>After a mistake, a good form comes back with the visitor's text still in it. This is a <strong>sticky form</strong>. It shows the errors above the boxes, and it goes away when everything is right.</p>",
+   "terms": [
+    {
+     "term": "value",
+     "say": "The text that is in the box at the start.",
+     "eg": "value=\"Ana\"",
+     "mark": "\"Ana\""
+    },
+    {
+     "term": "Sticky form",
+     "say": "A form that keeps what the visitor typed.",
+     "eg": "value=\"<?= e($name) ?>\"",
+     "mark": "<?= e($name) ?>"
+    }
+   ],
+   "steps": [
+    "Get every value with <code>??</code>, so the boxes are empty on the first visit.",
+    "Write the value back: <code>value=\"&lt;?= e($name) ?&gt;\"</code>",
+    "In a <code>textarea</code>, put the text between the tags.",
+    "Check the values, and collect the errors.",
+    "Work out <code>$ok</code>: the form was sent, and there are no errors.",
+    "Use <code>if ($ok)</code> for the thank-you message, and <code>else</code> for the errors and the form."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-sticky-form.svg",
+     "alt": "A form with a mistake, sent two times. In the first form the page comes back empty, and the visitor must type everything again. In the sticky form the name Ana is still in the box, and only the email needs a change."
+    },
+    {
+     "src": "php-course/php-form-or-thanks.svg",
+     "alt": "The form was sent. Are there errors? If yes, the page shows the errors and the form, with the text still in it. If no, the page shows a thank-you message and no form."
+    },
+    {
+     "src": "php-course/php-contact-plan.svg",
+     "alt": "The plan of the contact form. Step 1: get the name, the email and the message. Step 2: check them and collect the errors. Step 3: with errors, show the errors and the form again. With no errors, show the email preview."
+    }
+   ],
+   "example": {
+    "title": "a form that remembers",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Send a name, and look at the box.</p>",
+    "code": [
+     "<?php",
+     "require \"tools.php\";",
+     "$n = $_POST[\"n\"] ?? \"\";",
+     "?>",
+     "<form method=\"post\">",
+     "<p><input name=\"n\"",
+     " value=\"<?= e($n) ?>\"></p>",
+     "<button>Send</button>",
+     "</form>"
+    ],
+    "files": {
+     "tools.php": [
+      "<?php",
+      "function e($text) {",
+      "  return",
+      "    htmlspecialchars($text);",
+      "}"
+     ]
+    },
+    "explain": [
+     "On the first visit, <code>$n</code> is an empty text, so the box is empty.",
+     "After Send, PHP writes the name into the new page."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "value=<?= e($n) ?>",
+     "why": "Without quote marks, the value ends at the first space.",
+     "right": "value=\"<?= e($n) ?>\""
+    },
+    {
+     "wrong": "<textarea name=\"m\"\n value=\"<?= e($m) ?>\">",
+     "why": "A textarea does not use value.",
+     "right": "<textarea name=\"m\"><?=\n  e($m) ?></textarea>"
+    },
+    {
+     "wrong": "$ok = !$errors;",
+     "why": "The first visit is not a sent form. Ask for both.",
+     "right": "$ok = $sent && !$errors;"
+    }
+   ],
+   "remember": [
+    "Always put quote marks around <code>value</code>, and use <code>e()</code> inside.",
+    "A <code>&lt;textarea&gt;</code> has no <code>value</code>. Put the text between its tags.",
+    "Show the errors and the form together, so the visitor can fix them.",
+    "Show the form again only if there are errors. If not, show a thank-you message."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Remember the search",
+     "task": "<p>The search box is empty after each search. Keep the word in the box.</p>",
+     "starter": [
+      "<?php",
+      "require \"tools.php\";",
+      "$q = $_GET[\"q\"] ?? \"\";",
+      "?>",
+      "<form>",
+      "<p><input name=\"q\"></p>",
+      "<button>Search</button>",
+      "</form>"
+     ],
+     "solution": [
+      "<?php",
+      "require \"tools.php\";",
+      "$q = $_GET[\"q\"] ?? \"\";",
+      "?>",
+      "<form>",
+      "<p><input name=\"q\"",
+      " value=\"<?= e($q) ?>\"></p>",
+      "<button>Search</button>",
+      "</form>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>This works for GET forms too.</li></ul>",
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ]
+     },
+     "address": "index.php?q=maze"
+    },
+    {
+     "level": "Medium",
+     "title": "Thank you, and no form",
+     "task": "<p>After the visitor sends an answer, show <code>Thank you!</code> in place of the form. An empty answer does not count.</p>",
+     "starter": [
+      "<?php",
+      "$a = $_POST[\"a\"] ?? \"\";",
+      "?>",
+      "<form method=\"post\">",
+      "<p>Your favourite game?</p>",
+      "<p><input name=\"a\"></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "solution": [
+      "<?php",
+      "$a = $_POST[\"a\"] ?? \"\";",
+      "$done = trim($a) !== \"\";",
+      "?>",
+      "<?php if ($done) { ?>",
+      "<p>Thank you!</p>",
+      "<?php } else { ?>",
+      "<form method=\"post\">",
+      "<p>Your favourite game?</p>",
+      "<p><input name=\"a\"></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<?php } ?>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Do not forget the last curly brace, in its own PHP tags.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "An order with an error",
+     "task": "<p>Finish the order form. The number must be 1 or more. After a mistake, show <code>How many?</code> above the form and keep the text in the box. After a right order, show <code>Order: 3</code> in place of the form.</p>",
+     "starter": [
+      "<?php",
+      "require \"tools.php\";",
+      "?>",
+      "<form method=\"post\">",
+      "<p><input name=\"qty\"></p>",
+      "<button>Order</button>",
+      "</form>"
+     ],
+     "solution": [
+      "<?php",
+      "require \"tools.php\";",
+      "$q = $_POST[\"qty\"] ?? \"\";",
+      "$sent = $_POST !== [];",
+      "$fine = ctype_digit($q)",
+      "  && $q >= 1;",
+      "?>",
+      "<?php if ($fine) { ?>",
+      "<p>Order: <?= e($q) ?></p>",
+      "<?php } else { ?>",
+      "<?php if ($sent) { ?>",
+      "<p>How many?</p>",
+      "<?php } ?>",
+      "<form method=\"post\">",
+      "<p><input name=\"qty\"",
+      " value=\"<?= e($q) ?>\"></p>",
+      "<button>Order</button>",
+      "</form>",
+      "<?php } ?>"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>There are two questions: is the order fine, and was anything sent?</li></ul>",
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,758 @@
+{
+ "title": "Section 4 notes: Decisions",
+ "summary": "Step-by-step notes for Section 4: comparing values, if and else, elseif, and, or and not, and match, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "comparing-values",
+   "lesson": "comparing-values",
+   "title": "Comparing values",
+   "intro": "<p>A <strong>comparison</strong> is a question. The answer is a <strong>Boolean</strong>: <code>true</code> or <code>false</code>. Use <code>===</code> to ask if two values are the same, and <code>!==</code> to ask if they are different. For numbers, use <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code> and <code>&lt;=</code>. <strong>var_dump</strong> shows you the answer.</p>",
+   "terms": [
+    {
+     "term": "Comparison",
+     "say": "A question with the answer true or false.",
+     "eg": "$price > 20",
+     "mark": ">"
+    },
+    {
+     "term": "Boolean",
+     "say": "A value that is only true or false.",
+     "eg": "$open = true;",
+     "mark": "true"
+    },
+    {
+     "term": "===",
+     "say": "Asks if two values are the same, and the same type.",
+     "eg": "$age === 12",
+     "mark": "==="
+    },
+    {
+     "term": "!==",
+     "say": "Asks if two values are different.",
+     "eg": "$game !== \"Maze\"",
+     "mark": "!=="
+    },
+    {
+     "term": ">= and <=",
+     "say": "The number itself counts too.",
+     "eg": "$age >= 12",
+     "mark": ">="
+    },
+    {
+     "term": "var_dump",
+     "say": "Shows a value and its type.",
+     "eg": "var_dump(5 > 3); shows bool(true)",
+     "mark": "var_dump"
+    }
+   ],
+   "steps": [
+    "Say your question in words: is the player 12 or older?",
+    "Choose the sign. Does the number itself count? Then use <code>&gt;=</code> or <code>&lt;=</code>.",
+    "Write the comparison: <code>$age &gt;= 12</code>.",
+    "Show the answer with <code>var_dump</code>.",
+    "Change the value and run the page again. The answer must change at the right number."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-comparison-signs.svg",
+     "alt": "Six signs that compare, with $age holding 12. $age > 12, more than, is false. $age < 12, less than, is false. $age >= 12, 12 or more, is true. $age <= 12, 12 or less, is true. $age === 12, the same, is true. $age !== 12, different, is false."
+    },
+    {
+     "src": "php-course/php-same-and-type.svg",
+     "alt": "Four pairs compared with three equals signs. 5 and 5 are the same number: true. 5 in quote marks and 5 are text and a number: false. Maze and Maze are the same text: true. Maze and maze have different capital letters: false."
+    }
+   ],
+   "example": {
+    "title": "is the bag full?",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change 5 to 4.</p>",
+    "code": [
+     "<?php",
+     "$games = 5;",
+     "$full = $games === 5;",
+     "var_dump($full);",
+     "var_dump($games < 5);"
+    ],
+    "explain": [
+     "Line 3 has two jobs. PHP compares first, with <code>===</code>. Then <code>=</code> stores the answer in <code>$full</code>.",
+     "Line 5 is false, because 5 is not less than 5."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "var_dump($age = 12);",
+     "why": "One = stores 12 in $age. It does not ask a question.",
+     "right": "var_dump($age === 12);"
+    },
+    {
+     "wrong": "$ok = $age => 12;",
+     "why": "The equals sign must come last.",
+     "right": "$ok = $age >= 12;"
+    },
+    {
+     "wrong": "$open = \"false\";",
+     "why": "With quote marks this is text, and PHP counts it as true.",
+     "right": "$open = false;"
+    }
+   ],
+   "remember": [
+    "One <code>=</code> stores a value. Three <code>===</code> compare two values.",
+    "<code>\"5\" === 5</code> is false: one is text, the other is a number.",
+    "Capital letters matter: <code>\"Maze\" === \"maze\"</code> is false.",
+    "Do not put quote marks around true and false."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Old enough?",
+     "task": "<p>Use <code>var_dump</code> to show if <code>$age</code> is 18 or more.</p>",
+     "starter": [
+      "<?php",
+      "$age = 18;"
+     ],
+     "solution": [
+      "<?php",
+      "$age = 18;",
+      "var_dump($age >= 18);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>18 must count too, so use <code>&gt;=</code>. The page shows <code>bool(true)</code>.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Is it a new game?",
+     "task": "<p>Put the answer to this question into <code>$new</code>: is <code>$game</code> different from <code>\"Maze\"</code>? Then show <code>$new</code>.</p>",
+     "starter": [
+      "<?php",
+      "$game = \"Frost\";"
+     ],
+     "solution": [
+      "<?php",
+      "$game = \"Frost\";",
+      "$new = $game !== \"Maze\";",
+      "var_dump($new);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>!==</code> asks if two values are different. Frost is not Maze, so the page shows <code>bool(true)</code>.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Is it even?",
+     "task": "<p>An even number divides by 2 with nothing left. Use <code>%</code> and <code>===</code> to show if <code>$n</code> is even.</p>",
+     "starter": [
+      "<?php",
+      "$n = 14;"
+     ],
+     "solution": [
+      "<?php",
+      "$n = 14;",
+      "var_dump($n % 2 === 0);"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>PHP does the sum first: 14 % 2 is 0. Then it compares 0 with 0.</li><li>Try 15 too. The page then shows <code>bool(false)</code>.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "if-and-else",
+   "lesson": "if-and-else",
+   "title": "if and else",
+   "intro": "<p><strong>if</strong> runs a <strong>block</strong> of code only when its <strong>condition</strong> is true. <strong>else</strong> has a second block, for when the condition is false. PHP runs one of the two blocks, and never both.</p>",
+   "terms": [
+    {
+     "term": "if",
+     "say": "Runs code only when the answer is true.",
+     "eg": "if ($stock > 0) { }",
+     "mark": "if"
+    },
+    {
+     "term": "Condition",
+     "say": "The question in the brackets after if.",
+     "eg": "$stock > 0"
+    },
+    {
+     "term": "Block",
+     "say": "The code between { and }.",
+     "eg": "{ echo \"In stock\"; }",
+     "mark": [
+      "{",
+      "}"
+     ]
+    },
+    {
+     "term": "else",
+     "say": "Runs when the condition is false.",
+     "eg": "else { echo \"Sold out\"; }",
+     "mark": "else"
+    }
+   ],
+   "steps": [
+    "Write <code>if</code> and put the condition in round brackets.",
+    "Open a curly brace. Write the code for true, with two spaces before each line.",
+    "Close the curly brace and write <code>else</code>.",
+    "Open a new curly brace, write the code for false, and close it.",
+    "Test the page two times: once for true and once for false."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-if-else-path.svg",
+     "alt": "A path that splits in two. The question is: $stock > 0? If the answer is true, PHP goes to the if block and sends In stock. If it is false, PHP goes to the else block and sends Sold out. Then both paths join, and the page carries on."
+    },
+    {
+     "src": "php-course/php-if-else-parts.svg",
+     "alt": "The parts of if and else. The condition, $stock > 0, is in round brackets after if. The first pair of curly braces holds the if block, which runs when the condition is true. The second pair holds the else block, which runs when the condition is false."
+    }
+   ],
+   "example": {
+    "title": "member price",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change <code>true</code> to <code>false</code>.</p>",
+    "code": [
+     "<?php",
+     "$member = true;",
+     "if ($member) {",
+     "  $price = 15;",
+     "} else {",
+     "  $price = 20;",
+     "}",
+     "?>",
+     "<p>You pay $<?= $price ?></p>"
+    ],
+    "explain": [
+     "<code>$member</code> holds true, so it can be the condition on its own.",
+     "Both blocks give <code>$price</code> a value, so the paragraph always has something to show."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "if ($n > 5); {\n  echo \"Big\";\n}",
+     "why": "The semicolon ends the if. The block always runs.",
+     "right": "if ($n > 5) {\n  echo \"Big\";\n}"
+    },
+    {
+     "wrong": "if $n > 5 {\n  echo \"Big\";\n}",
+     "why": "The condition needs round brackets.",
+     "right": "if ($n > 5) {\n  echo \"Big\";\n}"
+    },
+    {
+     "wrong": "} else ($n <= 5) {",
+     "why": "else has no condition.",
+     "right": "} else {"
+    }
+   ],
+   "remember": [
+    "Put the condition in round brackets and the code in curly braces.",
+    "Do not put a semicolon after <code>if (...)</code>. The block would always run.",
+    "<code>else</code> has no condition.",
+    "Only one of the two blocks runs."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "New high score",
+     "task": "<p>If <code>$score</code> is more than <code>$best</code>, send <code>New record!</code></p>",
+     "starter": [
+      "<?php",
+      "$score = 90;",
+      "$best = 75;"
+     ],
+     "solution": [
+      "<?php",
+      "$score = 90;",
+      "$best = 75;",
+      "if ($score > $best) {",
+      "  echo \"New record!\";",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>You can compare two variables. You do not need <code>else</code> here.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "One game or more",
+     "task": "<p>The page says <code>1 games</code>, which is not good English. If <code>$n</code> is 1, put <code>\"game\"</code> into <code>$word</code>. If not, put <code>\"games\"</code> into it. Then send <code>1 game</code>.</p>",
+     "starter": [
+      "<?php",
+      "$n = 1;",
+      "echo \"$n games\";"
+     ],
+     "solution": [
+      "<?php",
+      "$n = 1;",
+      "if ($n === 1) {",
+      "  $word = \"game\";",
+      "} else {",
+      "  $word = \"games\";",
+      "}",
+      "echo \"$n $word\";"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The word changes, and the last line stays the same for every number.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Even or odd",
+     "task": "<p>Send <code>7 is odd</code>. For an even number, the page must say <code>even</code>. Hint: use <code>% 2</code>.</p>",
+     "starter": [
+      "<?php",
+      "$n = 7;"
+     ],
+     "solution": [
+      "<?php",
+      "$n = 7;",
+      "if ($n % 2 === 0) {",
+      "  echo \"$n is even\";",
+      "} else {",
+      "  echo \"$n is odd\";",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>An even number leaves 0 when you divide it by 2.</li><li>Test 8 and 0 too. Both are even.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "more-choices-with-elseif",
+   "lesson": "more-choices-with-elseif",
+   "title": "More choices with elseif",
+   "intro": "<p><strong>elseif</strong> adds another question between <code>if</code> and <code>else</code>. PHP reads from top to bottom, runs the first block with a true condition, and skips the rest. The number where the answer changes is a <strong>boundary</strong>.</p>",
+   "terms": [
+    {
+     "term": "elseif",
+     "say": "Asks another question when the ones above are false.",
+     "eg": "elseif ($t >= 50) { }",
+     "mark": "elseif"
+    },
+    {
+     "term": "Boundary",
+     "say": "The number where the answer changes.",
+     "eg": "50 in $t >= 50",
+     "mark": "50"
+    }
+   ],
+   "steps": [
+    "Write down the groups, such as 100 or more, 50 to 99, and below 50.",
+    "Start with the biggest number: <code>if ($t &gt;= 100)</code>.",
+    "Add an <code>elseif</code> for each group in the middle.",
+    "Let <code>else</code> catch everything that is left.",
+    "Test each boundary: just below it, on it and just above it."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-elseif-ladder.svg",
+     "alt": "PHP reads three choices from top to bottom, with $t holding 60. First, $t >= 100 is false, so PHP goes on. Next, $t >= 50 is true, so PHP sends 10% off and stops. PHP does not read the last part, else."
+    },
+    {
+     "src": "php-course/php-boundary-line.svg",
+     "alt": "A number line for the total. Below 50 there is no discount. From 50 to 99 it is 10% off. From 100 it is 20% off. 50 and 100 are the boundaries. 49 gives no discount, and 50 gives 10% off."
+    }
+   ],
+   "example": {
+    "title": "good morning",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then test 11, 12, 17 and 18.</p>",
+    "code": [
+     "<?php",
+     "$hour = 14;",
+     "if ($hour < 12) {",
+     "  echo \"Good morning\";",
+     "} elseif ($hour < 18) {",
+     "  echo \"Good afternoon\";",
+     "} else {",
+     "  echo \"Good evening\";",
+     "}"
+    ],
+    "explain": [
+     "With <code>&lt;</code> it is the other way round: start with the smallest number.",
+     "PHP gets to line 5 only when the hour is 12 or more. So line 5 means from 12 to 17."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "if ($t >= 50) {\n  $off = 10;\n} elseif ($t >= 100) {\n  $off = 20;\n}",
+     "why": "120 is also 50 or more, so nobody gets 20.",
+     "right": "if ($t >= 100) {\n  $off = 20;\n} elseif ($t >= 50) {\n  $off = 10;\n}"
+    },
+    {
+     "wrong": "} elif ($t >= 50) {",
+     "why": "This is Python. PHP uses the whole word.",
+     "right": "} elseif ($t >= 50) {"
+    },
+    {
+     "wrong": "if ($t >= 100) {\n  $off = 20;\n}\nif ($t >= 50) {\n  $off = 10;\n}",
+     "why": "These are two separate questions. For 120, the second one changes 20 back to 10.",
+     "right": "if ($t >= 100) {\n  $off = 20;\n} elseif ($t >= 50) {\n  $off = 10;\n}"
+    }
+   ],
+   "remember": [
+    "PHP checks from top to bottom and stops at the first true one.",
+    "With <code>&gt;=</code>, put the biggest number first.",
+    "<code>else</code> comes last and catches everything that is left.",
+    "Test the boundary: try 49, 50 and 51."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Traffic light",
+     "task": "<p>Finish the code. For any other colour, send <code>Get ready</code>.</p>",
+     "starter": [
+      "<?php",
+      "$c = \"yellow\";",
+      "if ($c === \"red\") {",
+      "  echo \"Stop\";",
+      "} elseif ($c === \"green\") {",
+      "  echo \"Go\";",
+      "}"
+     ],
+     "solution": [
+      "<?php",
+      "$c = \"yellow\";",
+      "if ($c === \"red\") {",
+      "  echo \"Stop\";",
+      "} elseif ($c === \"green\") {",
+      "  echo \"Go\";",
+      "} else {",
+      "  echo \"Get ready\";",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>else</code> catches every colour that is not red or green.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Test result",
+     "task": "<p>80 or more is <code>Excellent</code>, 50 or more is <code>Pass</code>, and less is <code>Try again</code>. Send the right words for <code>$mark</code>.</p>",
+     "starter": [
+      "<?php",
+      "$mark = 80;"
+     ],
+     "solution": [
+      "<?php",
+      "$mark = 80;",
+      "if ($mark >= 80) {",
+      "  echo \"Excellent\";",
+      "} elseif ($mark >= 50) {",
+      "  echo \"Pass\";",
+      "} else {",
+      "  echo \"Try again\";",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Start with 80, the biggest number.</li><li>Test 79, 80, 49 and 50.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Who wins?",
+     "task": "<p>Compare two scores. Send <code>Ana wins</code>, <code>Ben wins</code> or <code>A draw</code>. A draw means that the scores are the same.</p>",
+     "starter": [
+      "<?php",
+      "$ana = 12;",
+      "$ben = 12;"
+     ],
+     "solution": [
+      "<?php",
+      "$ana = 12;",
+      "$ben = 12;",
+      "if ($ana > $ben) {",
+      "  echo \"Ana wins\";",
+      "} elseif ($ben > $ana) {",
+      "  echo \"Ben wins\";",
+      "} else {",
+      "  echo \"A draw\";",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>If nobody has more points, the scores must be the same. So <code>else</code> is the draw.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "and-or-not",
+   "lesson": "and-or-not",
+   "title": "And, or, not",
+   "intro": "<p>Join two comparisons with <code>&amp;&amp;</code> (and) or <code>||</code> (or). With <code>&amp;&amp;</code>, both sides must be true. With <code>||</code>, one true side is enough. The sign <code>!</code> (not) turns an answer around.</p>",
+   "terms": [
+    {
+     "term": "&&",
+     "say": "And: both sides must be true.",
+     "eg": "$age >= 12 && $age <= 17",
+     "mark": "&&"
+    },
+    {
+     "term": "||",
+     "say": "Or: one true side is enough.",
+     "eg": "$day === \"Sat\" || $vip",
+     "mark": "||"
+    },
+    {
+     "term": "!",
+     "say": "Not: turns true into false, and false into true.",
+     "eg": "!$open",
+     "mark": "!"
+    }
+   ],
+   "steps": [
+    "Say the rule in words. Do you say and, or do you say or?",
+    "Write a full comparison for the first part.",
+    "Add <code>&amp;&amp;</code> or <code>||</code>.",
+    "Write a full comparison for the second part, with the variable again.",
+    "Do you mix the two signs? Put brackets around the parts that go together."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-and-or-tables.svg",
+     "alt": "Two tables. With and, true and true gives true. True and false, false and true, and false and false all give false. With or, true or true, true or false, and false or true all give true. Only false or false gives false."
+    },
+    {
+     "src": "php-course/php-full-comparison.svg",
+     "alt": "The game is Quiz, and two conditions are tested. In the wrong one, the second side is only the text Race. PHP counts text as true, so the whole condition is always true. In the right one, each side is a full comparison with $g. Both are false, so the condition is false."
+    }
+   ],
+   "example": {
+    "title": "can we deliver?",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change <code>$paid</code> to false.</p>",
+    "code": [
+     "<?php",
+     "$paid = true;",
+     "$stock = 3;",
+     "if ($paid && $stock > 0) {",
+     "  echo \"On its way\";",
+     "}",
+     "if (!$paid || $stock === 0) {",
+     "  echo \"Please wait\";",
+     "}"
+    ],
+    "explain": [
+     "Line 4 needs both: the order is paid, and there is a game to send.",
+     "Line 7 asks the opposite question: not paid, or no games left."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "if ($a === 1 || 2) {",
+     "why": "2 on its own is not a question. The condition is always true.",
+     "right": "if ($a === 1 || $a === 2) {"
+    },
+    {
+     "wrong": "if ($a > 3 && < 9) {",
+     "why": "The second side has no value to compare.",
+     "right": "if ($a > 3 && $a < 9) {"
+    },
+    {
+     "wrong": "if (3 < $a < 9) {",
+     "why": "PHP cannot compare three values at once.",
+     "right": "if ($a > 3 && $a < 9) {"
+    }
+   ],
+   "remember": [
+    "Write a full comparison on each side: <code>$a &gt; 3 &amp;&amp; $a &lt; 9</code>.",
+    "<code>$g === \"Maze\" || \"Race\"</code> is always true. Write <code>$g ===</code> again.",
+    "When you mix <code>&amp;&amp;</code> and <code>||</code>, use brackets to show what goes together."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Teen club",
+     "task": "<p>Send <code>Teen</code> if <code>$age</code> is from 13 to 19.</p>",
+     "starter": [
+      "<?php",
+      "$age = 19;"
+     ],
+     "solution": [
+      "<?php",
+      "$age = 19;",
+      "if ($age > 12 && $age < 20) {",
+      "  echo \"Teen\";",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>You can also write <code>$age &gt;= 13 &amp;&amp; $age &lt;= 19</code>. Both ways count 13 and 19.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Free postage",
+     "task": "<p>Postage is free for a VIP, or for a total of 50 or more. Send <code>Free</code> or <code>Pay 5</code>.</p>",
+     "starter": [
+      "<?php",
+      "$vip = false;",
+      "$total = 60;"
+     ],
+     "solution": [
+      "<?php",
+      "$vip = false;",
+      "$total = 60;",
+      "if ($vip || $total >= 50) {",
+      "  echo \"Free\";",
+      "} else {",
+      "  echo \"Pay 5\";",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>One true side is enough, so use <code>||</code>.</li><li>Test all four cases: VIP or not, 60 or 40.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Safe to play",
+     "task": "<p>The game starts when the player is ready, is <strong>not</strong> banned, and has 1 life or more. Send <code>Start</code> or <code>Stop</code>.</p>",
+     "starter": [
+      "<?php",
+      "$ready = true;",
+      "$ban = false;",
+      "$lives = 3;"
+     ],
+     "solution": [
+      "<?php",
+      "$ready = true;",
+      "$ban = false;",
+      "$lives = 3;",
+      "$ok = $ready && !$ban;",
+      "if ($ok && $lives >= 1) {",
+      "  echo \"Start\";",
+      "} else {",
+      "  echo \"Stop\";",
+      "}"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>You can store the first part in a variable. That keeps the lines short.</li><li>Change one value at a time and check that the page says <code>Stop</code>.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "choosing-with-match",
+   "lesson": "choosing-with-match",
+   "title": "Choosing with match",
+   "intro": "<p><strong>match</strong> compares one value with a list of exact values. The arrow <code>=&gt;</code> points from each value to its result. The line that starts with <strong>default</strong> is for all other values. You keep the result in a variable.</p>",
+   "terms": [
+    {
+     "term": "match",
+     "say": "Compares one value with a list and gives back a result.",
+     "eg": "match ($area) { }",
+     "mark": "match"
+    },
+    {
+     "term": "=>",
+     "say": "Points from a value to its result.",
+     "eg": "\"city\" => 3,",
+     "mark": "=>"
+    },
+    {
+     "term": "default",
+     "say": "The result when nothing in the list fits.",
+     "eg": "default => 5,",
+     "mark": "default"
+    }
+   ],
+   "steps": [
+    "Write the variable for the result, then <code>= match</code>.",
+    "Put the value you want to look up in round brackets, and open a curly brace.",
+    "Write one line for each value: the value, <code>=&gt;</code>, the result and a comma.",
+    "Add a <code>default</code> line at the end.",
+    "Close with <code>};</code>. Do not forget the semicolon."
+   ],
+   "images": [
+    {
+     "src": "php-course/php-match-parts.svg",
+     "alt": "The parts of match. match looks at the value in $area, which is island. The list has three lines: city points to 3, island points to 8, and default points to 5. The line for island fits, so $post gets 8."
+    },
+    {
+     "src": "php-course/php-if-or-match.svg",
+     "alt": "Which one do you need? Use if for questions such as 50 or more, or for two questions at once. Use match for a list of exact values, such as city, island and farm."
+    }
+   ],
+   "example": {
+    "title": "say hello",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then try <code>\"es\"</code> and <code>\"xx\"</code>.</p>",
+    "code": [
+     "<?php",
+     "$lang = \"fr\";",
+     "$hello = match ($lang) {",
+     "  \"fr\" => \"Bonjour\",",
+     "  \"es\" => \"Hola\",",
+     "  default => \"Hello\",",
+     "};",
+     "?>",
+     "<h1><?= $hello ?></h1>"
+    ],
+    "explain": [
+     "<code>$lang</code> holds <code>\"fr\"</code>, so the first line fits.",
+     "For every other language, the page says Hello."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "$n = match ($a) {\n  1 => 5,\n  default => 0,\n}",
+     "why": "match gives back a value, so the statement needs a semicolon.",
+     "right": "$n = match ($a) {\n  1 => 5,\n  default => 0,\n};"
+    },
+    {
+     "wrong": "$n = match ($a) {\n  1 => 5;\n  default => 0;\n};",
+     "why": "The lines in the list end with a comma.",
+     "right": "$n = match ($a) {\n  1 => 5,\n  default => 0,\n};"
+    },
+    {
+     "wrong": "$n = match ($a) {\n  1 => 5,\n  else => 0,\n};",
+     "why": "else belongs to if. In a match, use default.",
+     "right": "$n = match ($a) {\n  1 => 5,\n  default => 0,\n};"
+    }
+   ],
+   "remember": [
+    "Put a comma after each line in the list.",
+    "Put a semicolon after the last <code>}</code>, because match gives back a value.",
+    "<code>match</code> compares like <code>===</code>, so <code>\"5\"</code> does not fit <code>5</code>.",
+    "Add a <code>default</code>. Without it, a value that is not in the list gives an error."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One more line",
+     "task": "<p>Add a line to the list: the size <code>\"M\"</code> costs 12.</p>",
+     "starter": [
+      "<?php",
+      "$size = \"M\";",
+      "$cost = match ($size) {",
+      "  \"S\" => 10,",
+      "  default => 15,",
+      "};",
+      "echo $cost;"
+     ],
+     "solution": [
+      "<?php",
+      "$size = \"M\";",
+      "$cost = match ($size) {",
+      "  \"S\" => 10,",
+      "  \"M\" => 12,",
+      "  default => 15,",
+      "};",
+      "echo $cost;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>The page shows <code>12</code>. Before your change, it showed 15.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Medals",
+     "task": "<p>Place 1 is Gold, 2 is Silver, 3 is Bronze. Every other place gets <code>No medal</code>. Send the right words for <code>$place</code>.</p>",
+     "starter": [
+      "<?php",
+      "$place = 3;"
+     ],
+     "solution": [
+      "<?php",
+      "$place = 3;",
+      "$medal = match ($place) {",
+      "  1 => \"Gold\",",
+      "  2 => \"Silver\",",
+      "  3 => \"Bronze\",",
+      "  default => \"No medal\",",
+      "};",
+      "echo $medal;"
+     ],
+     "explain": "<ul class=\"pc-points\"><li><code>$place</code> holds a number, so the values in the list have no quote marks.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "School or weekend",
+     "task": "<p>Send <code>Weekend</code> for Sat and Sun, <code>Half day</code> for Wed, and <code>School</code> for every other day. Use one line for Sat and Sun.</p>",
+     "starter": [
+      "<?php",
+      "$day = \"Sat\";"
+     ],
+     "solution": [
+      "<?php",
+      "$day = \"Sat\";",
+      "echo match ($day) {",
+      "  \"Sat\", \"Sun\" => \"Weekend\",",
+      "  \"Wed\" => \"Half day\",",
+      "  default => \"School\",",
+      "};"
+     ],
+     "explain": "<ul class=\"pc-points\"><li>Two values with the same result can share a line, with a comma between them.</li><li>You can send the result with <code>echo</code>, without a variable.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

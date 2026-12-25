@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The ul tags are outside the loop, and the li line is inside it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What goes inside the loop?</text>
+  <rect x="16" y="66" width="608" height="76" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="32" y="80" width="322" height="48" rx="8" fill="#0b1220"/>
+  <text x="48.0 62.4 76.9 91.3" y="112" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;ul&gt;</tspan></text>
+  <text x="376" y="100" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Before</text>
+  <text x="376" y="127" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">sent once</text>
+  <rect x="16" y="156" width="608" height="170" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="32" y="170" width="322" height="48" rx="8" fill="#0b1220"/>
+  <text x="48.0 63.0 78.1 93.2 108.2 123.2 138.3 153.3 168.4 183.5 198.5 213.6 228.6 243.6 258.7 273.8 288.8" y="202" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;li&gt;</tspan><tspan fill="#f8fafc">Level $i</tspan><tspan fill="#7dd3fc">&lt;/li&gt;</tspan></text>
+  <text x="376" y="190" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Inside</text>
+  <text x="376" y="217" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">sent 3 times</text>
+  <rect x="16" y="340" width="608" height="76" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="32" y="354" width="322" height="48" rx="8" fill="#0b1220"/>
+  <text x="48.0 62.4 76.9 91.3 105.8" y="386" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">&lt;/ul&gt;</tspan></text>
+  <text x="376" y="374" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">After</text>
+  <text x="376" y="401" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">sent once</text>
+  <rect x="32" y="250" width="184" height="58" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="124" y="286" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">• Level 1</text>
+  <rect x="226" y="250" width="184" height="58" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="318" y="286" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">• Level 2</text>
+  <rect x="420" y="250" width="184" height="58" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="512" y="286" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">• Level 3</text>
+  <text x="320" y="454" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Things you need once stay outside.</text>
+</svg>

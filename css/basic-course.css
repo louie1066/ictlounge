@@ -12,7 +12,8 @@
   display: inline-flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 28px;
   border: 2px solid #ffffff; border-radius: 999px; background: #1b5e20; color: #ffffff; font: inherit; font-size: 1.25rem; font-weight: 700; cursor: pointer;
 }
-.bs--poster .bs-start { top: 86.5%; min-height: 50px; min-width: 40%; justify-content: center; }                                                          /* below the big title */
+.bs-view { container-type: inline-size; }                                                    /* lets the poster button size itself in cqw */
+.bs--poster .bs-start { top: 84.6%; transform: translate(-50%, 0); height: 8.8cqw; min-height: 24px; min-width: 40%; padding: 0 2cqw; font-size: clamp(1rem, 4cqw, 1.6rem); justify-content: center; }   /* rows 21 to 23 of the 32 x 24 screen (8 px rows, 8 px border), below BEST SCORE on row 19 */
 .bs-start:hover { background: #2e7d32; }
 .bs svg { width: 22px; height: 22px; fill: currentColor; flex: none; }
 .bs svg .line { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
@@ -34,6 +35,8 @@
 .bs-field { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 2px solid var(--link); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
 .bs-hint { flex-basis: 100%; margin: 0; }
 .bs-hint:empty { display: none; }
+/* Phones: the round Cheat sheet button would cover Enter, so it steps aside while a program waits for an answer */
+@media (max-width: 767px) { body:has(.bs-ask:not([hidden])) .pc-cheat-fab { visibility: hidden; } }
 
 /* Left, right and fire: only on touch screens */
 .bs-pad { display: none; }
@@ -83,3 +86,28 @@
   .bs--full.bs--pad .bs-key { min-height: 0; }
   .bs--full.bs--pad .bs-status { grid-column: 2; grid-row: 2; align-self: end; background: #000000; }
 }
+
+/* ---------- Lessons: the editor (js/basic-course.js). The layout is the HTML course's (.pc-editor--html in styles.css) ---------- */
+.bs--embed .bs-view { max-width: 544px; }                                                     /* 2 screen dots for each picture dot */
+.bs--embed .bs-canvas { border: 2px solid var(--border); box-sizing: border-box; border-radius: 6px; }
+.bs--embed .bs-status { min-height: 0; } .bs--embed .bs-status:empty, .bs--embed .bs-status.is-error { display: none; }
+.bs--embed .bs-bar { justify-content: flex-start; max-width: 544px; width: 100%; margin: 0 auto; }
+.bs--embed .bs-pad { max-width: 544px; width: 100%; margin: 0 auto; }
+@media (any-pointer: coarse) { body:has(.bs--embed.bs--pad.is-busy) .pc-cheat-fab { visibility: hidden; } }   /* the round Cheat sheet button would cover Fire */
+.lesson .bsc-cover { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84%; margin: 0; text-align: center; font-weight: 700; color: #1e293b; }
+.lesson .bsc-cover[hidden] { display: none; }
+.pc-editor--basic .ce-panel { grid-template-columns: minmax(0, 1fr); }                    /* no column of row numbers */
+.bsc-typein .ce-area { cursor: default; }
+.bsc-typein .bs-status { display: none; }                                                     /* after a typed command, "the program has finished" is wrong */
+.bsc-type { max-width: 544px; margin: 10px auto 0; padding: 10px 12px; background: var(--py-help-bg); border-left: 5px solid var(--py-help-line); border-radius: 0 6px 6px 0; }
+.bsc-type-label { display: block; margin: 0 0 6px; font-weight: 700; }
+.bsc-type-row { display: flex; gap: 8px; }
+.bsc-type-row .quiz-button { flex: none; margin: 0; }
+.bsc-type-box { font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; }
+.lesson .bsc-type-note { min-height: 1.5em; margin: 6px 0 0; }
+.hc-full .bs--embed .bs-view { max-width: min(100%, calc((100dvh - var(--hc-chrome)) * 272 / 208)); }
+
+/* The finished game on the course start page */
+.bsc-game { margin: 0 0 24px; }
+.bsc-game .bs-view { max-width: 544px; }
+.bsc-game .bs--full .bs-view { max-width: min(100%, calc((100dvh - 110px) * 272 / 208)); }

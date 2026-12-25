@@ -62,6 +62,11 @@ def code_panel(x, y, w, h, lines, size=21, pad=14):
     return out
 
 
+def char_xs(x, pieces, size):
+    """The x of every letter of a line of code, so pointers and rings meet the right letter in every font (Consolas is narrower than DejaVu Sans Mono)."""
+    return " ".join(f"{x + i * 0.602 * size:.1f}" for i in range(sum(len(t) for t, _ in pieces)))
+
+
 def browser(x, y, w, h, tab="My page", url="my-page.html"):
     """A simple browser window: a tab with the page title, an address bar and a white page area. Returns (parts, top of page area)."""
     out = [box(x, y, w, h, ("#f1f5f9", "#475569"), rx=10),
@@ -440,7 +445,7 @@ def section_3():
     def mono(x, y, pieces, size):
         """One line of code in one <text>, so the letters sit exactly where col() says."""
         spans = "".join(f'<tspan fill="{c}">{escape(t)}</tspan>' for t, c in pieces)
-        return f'<text x="{x}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
+        return f'<text x="{char_xs(x, pieces, size)}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
 
     def col(x, size, start, length=1):   # the middle of characters start .. start+length-1
         return round(x + (start + length / 2) * CW * size)
@@ -504,8 +509,8 @@ def section_3():
         text(320, 44, "Two properties? Add a semicolon", size=26, bold=True),
         f'<rect x="14" y="80" width="612" height="72" rx="10" fill="{CODE_BG}"/>',
         mono(X, 124, code, SZ),
-        f'<circle cx="{col(X, SZ, 20) + 3}" cy="117" r="17" fill="none" stroke="{AMBER[1]}" stroke-width="4"/>',
-        arrow(f"M{col(X, SZ, 20) + 3} 162V194", color=AMBER[1]),
+        f'<rect x="{col(X, SZ, 20) - 8}" y="99" width="16" height="36" rx="4" fill="none" stroke="#fbbf24" stroke-width="3"/>',
+        arrow(f"M{col(X, SZ, 20)} 162V194", color=AMBER[1]),
         text(320, 226, "the semicolon goes between them", size=21, bold=True, fill=AMBER[1]),
         *b,
         text(320, top + 50, "Half price today!", size=30, fill="#dc2626"),
@@ -609,7 +614,7 @@ def notes_3():
 
     def mono(x, y, pieces, size):
         spans = "".join(f'<tspan fill="{c}">{escape(t)}</tspan>' for t, c in pieces)
-        return f'<text x="{x}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
+        return f'<text x="{char_xs(x, pieces, size)}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
 
     def col(x, size, start, length=1):   # the middle of characters start .. start+length-1
         return round(x + (start + length / 2) * CW * size)
@@ -884,7 +889,7 @@ def section_5():
 
     def mono(x, y, pieces, size):
         spans = "".join(f'<tspan fill="{c}">{escape(t)}</tspan>' for t, c in pieces)
-        return f'<text x="{x}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
+        return f'<text x="{char_xs(x, pieces, size)}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
 
     def col(x, size, start, length=1):
         return round(x + (start + length / 2) * CW * size)
@@ -1217,7 +1222,7 @@ def section_6():
 
     def mono(x, y, pieces, size):
         spans = "".join(f'<tspan fill="{c}">{escape(t)}</tspan>' for t, c in pieces)
-        return f'<text x="{x}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
+        return f'<text x="{char_xs(x, pieces, size)}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
 
     def col(x, size, start, length=1):
         return round(x + (start + length / 2) * CW * size)
@@ -1407,13 +1412,13 @@ def section_6():
 
     # 14. Alt text on a picture link
     parts = [text(320, 36, "Alt text on a picture link", size=26, bold=True)]
-    for y, colr, ok, alt, said, note in [(58, RED, False, "A red rocket", "link, A red rocket", "✗ It describes the picture, not where the link goes"),
-                                         (262, GREEN, True, "Visit the NASA website", "link, Visit the NASA website", "✓ It says where the link goes")]:
+    for y, colr, ok, alt, said, note in [(48, RED, False, "A red rocket", "link, A red rocket", "✗ It describes the picture, not where the link goes"),
+                                         (252, GREEN, True, "Visit the NASA website", "link, Visit the NASA website", "✓ It says where the link goes")]:
         parts += [box(24, y, 592, 192, colr, rx=12), f'<rect x="40" y="{y + 14}" width="560" height="44" rx="8" fill="{CODE_BG}"/>',
                   mono(54, y + 43, [("<img", C_TAG), (" src", Y), ("=", C_TEXT), ('"rocket.png"', S), (" alt", Y), ("=", C_TEXT), (f'"{alt}"', S), (">", C_TAG)], 17),
                   text(54, y + 92, "A screen reader says:", size=19, anchor="start", fill=LINE), f'<rect x="54" y="{y + 102}" width="500" height="40" rx="20" fill="#ffffff" stroke="{colr[1]}" stroke-width="3"/>',
                   text(304, y + 130, "\u201c" + said + "\u201d", size=22, bold=True, italic=True, fill=colr[1]), text(320, y + 172, note, size=20, bold=True, fill=colr[1])]
-    parts += [text(320, 470, "For a picture link, alt tells the visitor where it goes.", size=19, bold=True, fill=PURPLE[1])]
+    parts += [text(320, 474, "For a picture link, alt tells the visitor where it goes.", size=19, bold=True, fill=PURPLE[1])]
     write("html-link-alt.svg", svg("Alt text on a picture link. With alt=\"A red rocket\" a screen reader says link, A red rocket, which describes the picture but not where the link goes. With alt=\"Visit the NASA website\" a screen reader says link, Visit the NASA website, which says where the link goes", parts))
 
 
@@ -1425,7 +1430,7 @@ def notes_6():
 
     def mono(x, y, pieces, size):
         spans = "".join(f'<tspan fill="{c}">{escape(t)}</tspan>' for t, c in pieces)
-        return f'<text x="{x}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
+        return f'<text x="{char_xs(x, pieces, size)}" y="{y}" font-size="{size}" font-family="{MONO}" xml:space="preserve">{spans}</text>'
 
     def link_text(x, y, s, size=22, anchor="start", fill=LINK):
         return f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}" fill="{fill}" text-decoration="underline" xml:space="preserve">{escape(s)}</text>'

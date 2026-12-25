@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two time lines in seconds. A transition of 1 second is short, and people keep listening to you. A transition of 5 seconds is long: everyone waits, and you stop talking</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Duration: how long the movement takes</text>
+  <rect x="16" y="64" width="608" height="180" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="48" cy="98" r="17" fill="#15803d"/>
+  <path d="M40 98l6 7 10-14" fill="none" stroke="#ffffff" stroke-width="4"/>
+  <text x="80" y="106" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1 second</text>
+  <path d="M60 162H580" stroke="#475569" stroke-width="3"/>
+  <rect x="60" y="146" width="104" height="32" fill="#b7472a"/>
+  <path d="M60 138V186" stroke="#475569" stroke-width="3"/>
+  <text x="60" y="134" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <path d="M164 138V186" stroke="#475569" stroke-width="3"/>
+  <text x="164" y="134" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <path d="M268 138V186" stroke="#475569" stroke-width="3"/>
+  <text x="268" y="134" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">2</text>
+  <path d="M372 138V186" stroke="#475569" stroke-width="3"/>
+  <text x="372" y="134" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">3</text>
+  <path d="M476 138V186" stroke="#475569" stroke-width="3"/>
+  <text x="476" y="134" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">4</text>
+  <path d="M580 138V186" stroke="#475569" stroke-width="3"/>
+  <text x="580" y="134" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">5</text>
+  <text x="320" y="222" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">People keep listening to you.</text>
+  <rect x="16" y="260" width="608" height="180" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <circle cx="48" cy="294" r="17" fill="#b91c1c"/>
+  <path d="M41 287l14 14m0-14l-14 14" stroke="#ffffff" stroke-width="4"/>
+  <text x="80" y="302" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">5 seconds</text>
+  <path d="M60 358H580" stroke="#475569" stroke-width="3"/>
+  <rect x="60" y="342" width="520" height="32" fill="#b7472a"/>
+  <path d="M60 334V382" stroke="#475569" stroke-width="3"/>
+  <text x="60" y="330" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <path d="M164 334V382" stroke="#475569" stroke-width="3"/>
+  <text x="164" y="330" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
+  <path d="M268 334V382" stroke="#475569" stroke-width="3"/>
+  <text x="268" y="330" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">2</text>
+  <path d="M372 334V382" stroke="#475569" stroke-width="3"/>
+  <text x="372" y="330" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">3</text>
+  <path d="M476 334V382" stroke="#475569" stroke-width="3"/>
+  <text x="476" y="330" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">4</text>
+  <path d="M580 334V382" stroke="#475569" stroke-width="3"/>
+  <text x="580" y="330" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">5</text>
+  <text x="320" y="418" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Everyone waits, and you stop talking.</text>
+</svg>

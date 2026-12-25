@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The plan for Guess my number. The computer picks a number, then asks for a guess. If the guess is right, it shows Yes! and stops. If not, it shows Too low or Too high and asks again. After three wrong guesses, it shows the number.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Plan: Guess my number</text>
+  <rect x="170" y="60" width="300" height="50" rx="25" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="320" y="93" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Pick a number: 1 to 10</text>
+  <path d="M320 112V138" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="190" y="148" width="260" height="50" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="181" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Ask for a guess</text>
+  <path d="M320 200V226" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M320 232L430 286L320 340L210 286Z" fill="#fef3c7" stroke="#b45309" stroke-width="4"/>
+  <text x="320" y="294" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is it right?</text>
+  <path d="M432 286H484" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="456" y="272" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">yes</text>
+  <rect x="494" y="252" width="132" height="68" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="560" y="280" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Yes!</text>
+  <text x="560" y="307" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">and stop</text>
+  <path d="M208 286H166" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="190" y="272" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
+  <rect x="14" y="252" width="142" height="68" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="85" y="280" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Too low or</text>
+  <text x="85" y="307" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Too high</text>
+  <path d="M85 250V173H180" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="84" y="160" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">guess again</text>
+  <path d="M85 322V404H180" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="96" y="440" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">after guess 3</text>
+  <rect x="190" y="376" width="300" height="56" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="340" y="412" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Show the number</text>
+</svg>

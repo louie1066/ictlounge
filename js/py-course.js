@@ -15,7 +15,7 @@
 
   // The HTML course (data-course="html-course") uses this same lesson player. js/html-course.js (window.HtmlCourse) gives it the
   // colours for HTML code and its own editor: a live preview of the web page, page checks for Submit and "Check your code" help.
-  var HTML_COURSE = document.currentScript && /^(html|css|js|sql|markdown)-course(-[23])?$/.test(document.currentScript.getAttribute("data-course") || "");
+  var HTML_COURSE = document.currentScript && /^(html|css|js|sql|markdown|php)-course(-[23])?$/.test(document.currentScript.getAttribute("data-course") || "");
   var HTML2 = HTML_COURSE && document.currentScript.getAttribute("data-course") === "html-course-2";   // HTML Course 2: own progress and file name
   var CSSC = HTML_COURSE && document.currentScript.getAttribute("data-course") === "css-course";       // CSS Basic: own progress and file name
   var JSC = HTML_COURSE && document.currentScript.getAttribute("data-course") === "js-course";         // JavaScript Basic: the same editor, running script.js (js/js-run.js)
@@ -23,6 +23,8 @@
   var SQL3 = HTML_COURSE && document.currentScript.getAttribute("data-course") === "sql-course-3";     // SQL Advanced: own progress and file name
   var SQLC = SQL2 || SQL3 || (HTML_COURSE && document.currentScript.getAttribute("data-course") === "sql-course");   // SQL Basic, Intermediate and Advanced: the same editor, running SQL (js/sql-run.js)
   var MDC = HTML_COURSE && document.currentScript.getAttribute("data-course") === "markdown-course";   // Markdown Basic: the same editor, reading Markdown (js/md-run.js)
+  var PHPC = HTML_COURSE && document.currentScript.getAttribute("data-course") === "php-course" || HTML_COURSE && document.currentScript.getAttribute("data-course") === "php-course-2";        // PHP Basic, and PHP and SQL: the same editor, running PHP (js/php-run.js)
+  var PHP2 = PHPC && document.currentScript.getAttribute("data-course") === "php-course-2";            // PHP and SQL: own progress and file name
   // The Logo Courses (data-course="logo-course" and "logo-course-2") work the same way: js/logo-course.js (window.LogoCourse) gives
   // them Logo colours and an editor where a turtle draws the code. EDITOR_COURSE is true for all of these, as they bring their own editor.
   var LOGO_COURSE = document.currentScript && /^logo-course(-2)?$/.test(document.currentScript.getAttribute("data-course") || "");
@@ -36,15 +38,23 @@
   // Word Basic (data-course="word-course"): js/word-course.js (window.WordCourse) gives it a page to type on in place of a code editor.
   var WORD = document.currentScript && document.currentScript.getAttribute("data-course") === "word-course";
   // PowerPoint Basic (data-course="powerpoint-course"): js/powerpoint-course.js (window.PowerPointCourse) gives it slides to work on.
-  var PPT = document.currentScript && document.currentScript.getAttribute("data-course") === "powerpoint-course";
+  // PowerPoint for IGCSE ICT ("powerpoint-igcse") is the same, with its own progress and file name (it also loads js/powerpoint-igcse.js).
+  var PPT2 = document.currentScript && document.currentScript.getAttribute("data-course") === "powerpoint-igcse";
+  var PPT = PPT2 || document.currentScript && document.currentScript.getAttribute("data-course") === "powerpoint-course";
   // Logic Gates Basic (data-course="logic-course"): js/logic-course.js (window.LogicCourse) gives it a board to build circuits on, and truth tables.
   // Logic Gates Advanced (data-course="logic-course-2") is the same, with its own progress.
+  // Flowcharts Basic (data-course="flowchart-course"): js/flowchart-course.js (window.FlowchartCourse) gives it a board to draw flowcharts on, and marks them.
+  // Flowcharts Advanced (data-course="flowchart-course-2") is the same, with its own progress.
+  var FLOW2 = document.currentScript && document.currentScript.getAttribute("data-course") === "flowchart-course-2";
+  var FLOW = FLOW2 || document.currentScript && document.currentScript.getAttribute("data-course") === "flowchart-course";
   var LOGIC2 = document.currentScript && document.currentScript.getAttribute("data-course") === "logic-course-2";
   var LOGIC = LOGIC2 || document.currentScript && document.currentScript.getAttribute("data-course") === "logic-course";
   // Access Basic (data-course="access-course"): js/access-course.js (window.AccessCourse) gives it a database to work in.
   var ACC = document.currentScript && document.currentScript.getAttribute("data-course") === "access-course";
-  var EDITOR_COURSE = HTML_COURSE || LOGO_COURSE || EXCEL || WORD || PPT || ACC || LOGIC;
-  var H = LOGIC ? window.LogicCourse : ACC ? window.AccessCourse : PPT ? window.PowerPointCourse : WORD ? window.WordCourse : EXCEL ? window.ExcelCourse : LOGO_COURSE ? window.LogoCourse : HTML_COURSE ? window.HtmlCourse : window.PyHelp;
+  // Code Like It's 1982 (data-course="basic-course"): js/basic-course.js (window.BasicCourse) gives it a BASIC program box and a screen.
+  var BASIC = document.currentScript && document.currentScript.getAttribute("data-course") === "basic-course";
+  var EDITOR_COURSE = HTML_COURSE || LOGO_COURSE || EXCEL || WORD || PPT || ACC || LOGIC || FLOW || BASIC;
+  var H = BASIC ? window.BasicCourse : FLOW ? window.FlowchartCourse : LOGIC ? window.LogicCourse : ACC ? window.AccessCourse : PPT ? window.PowerPointCourse : WORD ? window.WordCourse : EXCEL ? window.ExcelCourse : LOGO_COURSE ? window.LogoCourse : HTML_COURSE ? window.HtmlCourse : window.PyHelp;
   if (!H) { return; }
 
   var SCRIPT_BASE = (function () {
@@ -58,7 +68,7 @@
   // nothing for Course 1. Each course keeps its own progress in its own localStorage key and its own Save progress file type.
   var COURSE = (document.currentScript && document.currentScript.getAttribute("data-course")) || "";
   var COURSE2 = COURSE === "python-course-2";
-  var STORE = LOGIC2 ? "computelounge-logicgates-v2" : LOGIC ? "computelounge-logicgates-v1" : ACC ? "computelounge-accesscourse-v1" : PPT ? "computelounge-powerpointcourse-v1" : WORD ? "computelounge-wordcourse-v1" : EXCEL4 ? "computelounge-excelcourse4-v1" : EXCEL3 ? "computelounge-excelcourse3-v1" : EXCEL2 ? "computelounge-excelcourse2-v1" : EXCEL ? "computelounge-excelcourse-v1" : LOGO2 ? "computelounge-logocourse2-v1" : LOGO_COURSE ? "computelounge-logocourse-v1" : HTML2 ? "computelounge-htmlcourse2-v1" : CSSC ? "computelounge-csscourse-v1" : JSC ? "computelounge-jscourse-v1" : MDC ? "computelounge-mdcourse-v1" : SQL3 ? "computelounge-sqlcourse3-v1" : SQL2 ? "computelounge-sqlcourse2-v1" : SQLC ? "computelounge-sqlcourse-v1" : HTML_COURSE ? "computelounge-htmlcourse-v1" : COURSE2 ? "computelounge-pycourse2-v1" : "computelounge-pycourse-v1";
+  var STORE = BASIC ? "computelounge-basiccourse-v1" : FLOW2 ? "computelounge-flowcharts-v2" : FLOW ? "computelounge-flowcharts-v1" : LOGIC2 ? "computelounge-logicgates-v2" : LOGIC ? "computelounge-logicgates-v1" : ACC ? "computelounge-accesscourse-v1" : PPT2 ? "computelounge-powerpointcourse2-v1" : PPT ? "computelounge-powerpointcourse-v1" : WORD ? "computelounge-wordcourse-v1" : EXCEL4 ? "computelounge-excelcourse4-v1" : EXCEL3 ? "computelounge-excelcourse3-v1" : EXCEL2 ? "computelounge-excelcourse2-v1" : EXCEL ? "computelounge-excelcourse-v1" : LOGO2 ? "computelounge-logocourse2-v1" : LOGO_COURSE ? "computelounge-logocourse-v1" : HTML2 ? "computelounge-htmlcourse2-v1" : CSSC ? "computelounge-csscourse-v1" : JSC ? "computelounge-jscourse-v1" : PHP2 ? "computelounge-phpcourse2-v1" : PHPC ? "computelounge-phpcourse-v1" : MDC ? "computelounge-mdcourse-v1" : SQL3 ? "computelounge-sqlcourse3-v1" : SQL2 ? "computelounge-sqlcourse2-v1" : SQLC ? "computelounge-sqlcourse-v1" : HTML_COURSE ? "computelounge-htmlcourse-v1" : COURSE2 ? "computelounge-pycourse2-v1" : "computelounge-pycourse-v1";
   var progress = (function () {
     var p = null;
     try { p = JSON.parse(localStorage.getItem(STORE)); } catch (e) { p = null; }
@@ -1324,7 +1334,10 @@
         : kind === "trace" ? "Complete the trace table correctly to continue."
         : kind === "table" ? "Fill in the truth table correctly to continue."
         : kind === "write" ? "Write an expression that gives the right output to continue."
-        : kind === "code" && LOGIC ? "Submit a circuit that passes every check to continue." : kind === "code" && ACC ? "Submit a database that passes every check to continue." : kind === "code" && PPT ? "Submit slides that pass every check to continue." : kind === "code" && WORD ? "Submit a page that passes every check to continue." : kind === "code" ? "Submit a program that passes every check to continue." : "";
+        : kind === "tree" ? "Finish the structure diagram to continue."
+        : kind === "sort" ? "Put every part in the right group to continue."
+        : kind === "stages" ? "Write every stage to continue."
+        : kind === "code" && FLOW ? "Submit a flowchart that passes every check to continue." : kind === "code" && LOGIC ? "Submit a circuit that passes every check to continue." : kind === "code" && ACC ? "Submit a database that passes every check to continue." : kind === "code" && PPT ? "Submit slides that pass every check to continue." : kind === "code" && WORD ? "Submit a page that passes every check to continue." : kind === "code" ? "Submit a program that passes every check to continue." : "";
     }
 
     function show(i, focus) {
@@ -1415,6 +1428,7 @@
       if (kind === "trace") { initTrace(step, function () { complete(i); }); }
       if (kind === "table" && H.initTable) { H.initTable(step, function () { complete(i); }, { el: el, reveal: reveal }); }   // Logic Gates: a truth table to tap in
       if (kind === "write" && H.initWrite) { H.initWrite(step, function () { complete(i); }, { el: el, reveal: reveal }); }   // Logic Gates: an expression to type or tap
+      if ((kind === "tree" || kind === "sort" || kind === "stages") && H.initParts) { H.initParts(step, function () { complete(i); }, { el: el, reveal: reveal }); }   // Flowcharts Advanced: a structure diagram to finish, parts to sort, or stages to write
       if (kind === "code") { initTask(step, id, function () { complete(i); }); }
       step.querySelectorAll("[data-pc-try]").forEach(initTry);
     });
@@ -1441,7 +1455,7 @@
       if (pair) { pair.classList.add("has-editor"); }
       var vfiles = box.getAttribute("data-vfiles") ? JSON.parse(box.getAttribute("data-vfiles")) : null;   // Python: the example's starting files
       if (vfiles) { box.querySelectorAll(".pc-vfile").forEach(function (b) { b.hidden = true; }); }   // the editor's Files panel shows them instead
-      var editor = new Editor(box, files ? { code: code, files: files, unlock: box.hasAttribute("data-unlock") } : vfiles ? { code: code, vfiles: vfiles } : { code: code, db: box.getAttribute("data-db") || "" });
+      var editor = new Editor(box, Object.assign(files ? { code: code, files: files, unlock: box.hasAttribute("data-unlock") } : vfiles ? { code: code, vfiles: vfiles } : { code: code, db: box.getAttribute("data-db") || "" }, box.getAttribute("data-address") ? { address: box.getAttribute("data-address") } : {}));
       // The screen glides (smooth scroll) until the Run button is in view, then the cursor goes in the code box without a jump.
       var runBtn = box.querySelector(".py-run");
       Promise.resolve(reveal(runBtn, false)).then(function () { editor.focus(true); });
@@ -1683,7 +1697,7 @@
     var shown = solution;   // HTML Course 2: a solution of several files is shown file by file, each under its name
     var skipMain = (CSSC || JSC) && task.solutionFiles && solution === String(task.starter || "").replace(/\s+$/, "");   // CSS and JavaScript Basic: the given HTML is not shown
     if (solution && task.solutionFiles) {
-      shown = (skipMain ? "" : "<!-- index.html -->\n" + solution) + Object.keys(task.solutionFiles).filter(function (k) {
+      shown = (skipMain ? "" : "<!-- index." + (PHPC ? "php" : "html") + " -->\n" + solution) + Object.keys(task.solutionFiles).filter(function (k) {
         return !(JSC && task.files && String(task.files[k]).replace(/\s+$/, "") === task.solutionFiles[k].replace(/\s+$/, ""));   // JavaScript Basic: given files left out
       }).map(function (k) {
         return "\n\n" + (/\.css$/i.test(k) ? "/* " + k + " */" : /\.js$/i.test(k) ? "// " + k : "<!-- " + k + " -->") + "\n" + task.solutionFiles[k].replace(/\s+$/, "");
@@ -1745,7 +1759,7 @@
           : "Read the hint above, then try again. You can also skip this task and come back to it later."));
         var all = h.lines >= lines.length;
         if (canShow && h.lines > 0 && !folded) {
-          panel.appendChild(el("p", "pc-ladder-cap", all ? "The full solution:" : "The solution so far (line " + h.lines + " of " + lines.length + "):"));
+          panel.appendChild(el("p", "pc-ladder-cap", all ? "The full solution:" : "The solution so far (" + (FLOW ? "symbol " : "line ") + h.lines + " of " + lines.length + "):"));
           var pre = el("pre", "pc-code pc-ladder-code");
           pre.tabIndex = 0;
           pre.setAttribute("aria-label", "Solution");
@@ -1759,11 +1773,11 @@
           bar.appendChild(button("No, keep trying", "skip-no", function () { askSkip = false; render("skip"); }));
         } else {
           if (canShow && !all) {
-            bar.appendChild(button("Show the next line", "next", function () { folded = false; h.lines += 1; message = "Line " + h.lines + " of " + lines.length + " is shown."; save(); render("next"); }));
+            bar.appendChild(button(FLOW ? "Show the next symbol" : "Show the next line", "next", function () { folded = false; h.lines += 1; message = (FLOW ? "Symbol " : "Line ") + h.lines + " of " + lines.length + " is shown."; save(); render("next"); }));
             bar.appendChild(button("Show the full solution", "full", function () { folded = false; h.lines = lines.length; message = "The full solution is shown."; save(); render("copy"); }));
           }
           if (canShow && all) {
-            bar.appendChild(button(LOGIC ? "Put it on my board" : "Copy it into my editor", "copy", copyIn));
+            bar.appendChild(button(LOGIC || FLOW ? "Put it on my board" : "Copy it into my editor", "copy", copyIn));
             bar.appendChild(button(folded ? "Show the solution again" : "Try it yourself first", "fold", function () { folded = !folded; message = folded ? "The solution is hidden." : ""; render("fold"); }));
           }
           if (undoText !== null) { bar.appendChild(button("Undo copy", "undo", undoCopy)); }
@@ -1783,14 +1797,14 @@
       if (box.wdPage) {   // Word Basic: the finished page takes the place of the learner's page
         undoText = box.wdPage.get();
         box.wdPage.solve(solution);
-        message = (LOGIC ? "The solution is on your board." : ACC ? "The solution is in your database." : PPT ? "The solution is in your slides." : "The solution is on your page.") + " Click Submit to check it. Undo copy brings your own work back.";
+        message = (LOGIC || FLOW ? "The solution is on your board." : ACC ? "The solution is in your database." : PPT ? "The solution is in your slides." : "The solution is on your page.") + " Click Submit to check it. Undo copy brings your own work back.";
         render("undo");
         return;
       }
       if (box.xlSheet) {   // Excel Basic: the solution's cells go into the spreadsheet
         undoText = box.xlSheet.get();
         box.xlSheet.set(solution);
-        message = "The solution is in your spreadsheet. Click Submit to check it. Undo copy brings your own cells back.";
+        message = "The solution is in your " + (box.xlSheet.what || "spreadsheet") + ". Click Submit to check it. Undo copy brings your own " + (box.xlSheet.mine || "cells") + " back.";
         render("undo");
         return;
       }
@@ -1823,7 +1837,7 @@
       if (box.xlSheet && undoText !== null) {
         box.xlSheet.set(undoText);
         undoText = null;
-        message = "Your own cells are back.";
+        message = "Your own " + (box.xlSheet.mine ? box.xlSheet.mine + " is" : "cells are") + " back.";
         render("copy");
         return;
       }
@@ -1875,7 +1889,7 @@
     var task = JSON.parse(box.getAttribute("data-task"));
     var saved = progress.code[taskId];
     var title = step.querySelector(".pc-step-title").textContent.replace(/^(Your turn|Project):\s*/i, "");
-    var fileName = task.save_as || (title.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || lessonId) + (LOGO_COURSE ? ".txt" : JSC ? ".js" : MDC ? ".md" : SQLC ? ".sql" : HTML_COURSE ? ".html" : ".py");   // save_as: a fixed name, such as README.md
+    var fileName = task.save_as || (title.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "") || lessonId) + (BASIC ? ".bas" : LOGO_COURSE ? ".txt" : JSC ? ".js" : PHPC ? ".php" : MDC ? ".md" : SQLC ? ".sql" : HTML_COURSE ? ".html" : ".py");   // save_as: a fixed name, such as README.md
     var files = null;   // HTML Course 2: the task's other files, each saved under taskId|name
     if (task.files) {
       files = {};
@@ -1892,8 +1906,8 @@
      small .json file; Load progress reads that file back and adds it to this browser (finished lessons are kept,
      the furthest step wins, and code from the file replaces code here). */
 
-  var PROGRESS_APP = LOGIC2 ? "computelounge-logic-course-2" : LOGIC ? "computelounge-logic-course" : ACC ? "computelounge-access-course" : PPT ? "computelounge-powerpoint-course" : WORD ? "computelounge-word-course" : EXCEL4 ? "computelounge-excel-expert" : EXCEL3 ? "computelounge-excel-advanced" : EXCEL2 ? "computelounge-excel-igcse" : EXCEL ? "computelounge-excel-course" : LOGO2 ? "computelounge-logo-course-2" : LOGO_COURSE ? "computelounge-logo-course" : HTML2 ? "computelounge-html-course-2" : CSSC ? "computelounge-css-course" : JSC ? "computelounge-js-course" : MDC ? "computelounge-markdown-course" : SQL3 ? "computelounge-sql-course-3" : SQL2 ? "computelounge-sql-course-2" : SQLC ? "computelounge-sql-course" : HTML_COURSE ? "computelounge-html-course" : COURSE2 ? "computelounge-python-course-2" : "computelounge-python-course";
-  var COURSE_NAME = LOGIC2 ? "Logic Gates Advanced" : LOGIC ? "Logic Gates Basic" : ACC ? "Access Basic" : PPT ? "PowerPoint Basic" : WORD ? "Word Basic" : EXCEL4 ? "Excel Expert" : EXCEL3 ? "Excel Advanced" : EXCEL2 ? "Excel for IGCSE ICT" : EXCEL ? "Excel Basic" : LOGO2 ? "Logo Intermediate" : LOGO_COURSE ? "Logo Basic" : HTML2 ? "HTML and CSS Advanced" : CSSC ? "CSS Basic" : JSC ? "JavaScript Basic" : MDC ? "Markdown Basic" : SQL3 ? "SQL Advanced" : SQL2 ? "SQL Intermediate" : SQLC ? "SQL Basic" : HTML_COURSE ? "HTML Basic" : COURSE2 ? "Python Intermediate" : "Python Basic";
+  var PROGRESS_APP = BASIC ? "computelounge-basic-course" : FLOW2 ? "computelounge-flowchart-course-2" : FLOW ? "computelounge-flowchart-course" : LOGIC2 ? "computelounge-logic-course-2" : LOGIC ? "computelounge-logic-course" : ACC ? "computelounge-access-course" : PPT2 ? "computelounge-powerpoint-igcse" : PPT ? "computelounge-powerpoint-course" : WORD ? "computelounge-word-course" : EXCEL4 ? "computelounge-excel-expert" : EXCEL3 ? "computelounge-excel-advanced" : EXCEL2 ? "computelounge-excel-igcse" : EXCEL ? "computelounge-excel-course" : LOGO2 ? "computelounge-logo-course-2" : LOGO_COURSE ? "computelounge-logo-course" : HTML2 ? "computelounge-html-course-2" : CSSC ? "computelounge-css-course" : JSC ? "computelounge-js-course" : PHP2 ? "computelounge-php-course-2" : PHPC ? "computelounge-php-course" : MDC ? "computelounge-markdown-course" : SQL3 ? "computelounge-sql-course-3" : SQL2 ? "computelounge-sql-course-2" : SQLC ? "computelounge-sql-course" : HTML_COURSE ? "computelounge-html-course" : COURSE2 ? "computelounge-python-course-2" : "computelounge-python-course";
+  var COURSE_NAME = BASIC ? "Code Like It's 1982" : FLOW2 ? "Flowcharts Advanced" : FLOW ? "Flowcharts Basic" : LOGIC2 ? "Logic Gates Advanced" : LOGIC ? "Logic Gates Basic" : ACC ? "Access Basic" : PPT2 ? "PowerPoint for IGCSE ICT" : PPT ? "PowerPoint Basic" : WORD ? "Word Basic" : EXCEL4 ? "Excel Expert" : EXCEL3 ? "Excel Advanced" : EXCEL2 ? "Excel for IGCSE ICT" : EXCEL ? "Excel Basic" : LOGO2 ? "Logo Intermediate" : LOGO_COURSE ? "Logo Basic" : HTML2 ? "HTML and CSS Advanced" : CSSC ? "CSS Basic" : JSC ? "JavaScript Basic" : PHP2 ? "PHP and SQL" : PHPC ? "PHP Basic" : MDC ? "Markdown Basic" : SQL3 ? "SQL Advanced" : SQL2 ? "SQL Intermediate" : SQLC ? "SQL Basic" : HTML_COURSE ? "HTML Basic" : COURSE2 ? "Python Intermediate" : "Python Basic";
 
   function initProgressTools(box) {
     var saveBtn = box.querySelector("[data-pc-save-progress]");
@@ -1917,7 +1931,7 @@
       var blob = new Blob([JSON.stringify(data, null, 1)], { type: "application/json" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = (LOGIC2 ? "logic-gates-advanced-progress-" : LOGIC ? "logic-gates-basic-progress-" : ACC ? "access-course-progress-" : PPT ? "powerpoint-course-progress-" : WORD ? "word-course-progress-" : EXCEL4 ? "excel-expert-progress-" : EXCEL3 ? "excel-advanced-progress-" : EXCEL2 ? "excel-igcse-progress-" : EXCEL ? "excel-course-progress-" : LOGO2 ? "logo-course-2-progress-" : LOGO_COURSE ? "logo-course-progress-" : HTML2 ? "html-course-2-progress-" : CSSC ? "css-course-progress-" : JSC ? "js-course-progress-" : MDC ? "markdown-course-progress-" : SQL3 ? "sql-course-3-progress-" : SQL2 ? "sql-course-2-progress-" : SQLC ? "sql-course-progress-" : HTML_COURSE ? "html-course-progress-" : COURSE2 ? "python-course-2-progress-" : "python-course-progress-") + new Date().toISOString().slice(0, 10) + ".json";
+      a.download = (BASIC ? "basic-course-progress-" : FLOW2 ? "flowcharts-advanced-progress-" : FLOW ? "flowcharts-basic-progress-" : LOGIC2 ? "logic-gates-advanced-progress-" : LOGIC ? "logic-gates-basic-progress-" : ACC ? "access-course-progress-" : PPT2 ? "powerpoint-igcse-progress-" : PPT ? "powerpoint-course-progress-" : WORD ? "word-course-progress-" : EXCEL4 ? "excel-expert-progress-" : EXCEL3 ? "excel-advanced-progress-" : EXCEL2 ? "excel-igcse-progress-" : EXCEL ? "excel-course-progress-" : LOGO2 ? "logo-course-2-progress-" : LOGO_COURSE ? "logo-course-progress-" : HTML2 ? "html-course-2-progress-" : CSSC ? "css-course-progress-" : JSC ? "js-course-progress-" : PHP2 ? "php-course-2-progress-" : PHPC ? "php-course-progress-" : MDC ? "markdown-course-progress-" : SQL3 ? "sql-course-3-progress-" : SQL2 ? "sql-course-2-progress-" : SQLC ? "sql-course-progress-" : HTML_COURSE ? "html-course-progress-" : COURSE2 ? "python-course-2-progress-" : "python-course-progress-") + new Date().toISOString().slice(0, 10) + ".json";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1937,7 +1951,7 @@
         try { data = JSON.parse(reader.result); } catch (e) { data = null; }
         var p = data && data.app === PROGRESS_APP && data.progress;
         if (!p || typeof p !== "object") {
-          say("This is not a " + COURSE_NAME + " progress file. Choose the .json file that Save progress made" + (LOGIC2 ? " on the Logic Gates Advanced pages." : LOGIC ? " on the Logic Gates Basic pages." : ACC ? " on the Access Basic pages." : PPT ? " on the PowerPoint Basic pages." : WORD ? " on the Word Basic pages." : COURSE2 ? " on the Python Intermediate pages." : EXCEL2 ? " on the Excel for IGCSE ICT pages." : EXCEL ? " on the Excel Basic pages." : HTML2 ? " on the HTML and CSS Advanced pages." : CSSC ? " on the CSS Basic pages." : JSC ? " on the JavaScript Basic pages." : MDC ? " on the Markdown Basic pages." : SQL3 ? " on the SQL Advanced pages." : SQL2 ? " on the SQL Intermediate pages." : SQLC ? " on the SQL Basic pages." : HTML_COURSE ? " on the HTML Basic pages." : LOGO2 ? " on the Logo Intermediate pages." : LOGO_COURSE ? " on the Logo Basic pages." : " on the Python Basic pages."), true);
+          say("This is not a " + COURSE_NAME + " progress file. Choose the .json file that Save progress made" + (BASIC ? " on the Code Like It's 1982 pages." : FLOW2 ? " on the Flowcharts Advanced pages." : FLOW ? " on the Flowcharts Basic pages." : LOGIC2 ? " on the Logic Gates Advanced pages." : LOGIC ? " on the Logic Gates Basic pages." : ACC ? " on the Access Basic pages." : PPT2 ? " on the PowerPoint for IGCSE ICT pages." : PPT ? " on the PowerPoint Basic pages." : WORD ? " on the Word Basic pages." : COURSE2 ? " on the Python Intermediate pages." : EXCEL2 ? " on the Excel for IGCSE ICT pages." : EXCEL ? " on the Excel Basic pages." : HTML2 ? " on the HTML and CSS Advanced pages." : CSSC ? " on the CSS Basic pages." : JSC ? " on the JavaScript Basic pages." : PHP2 ? " on the PHP and SQL pages." : PHPC ? " on the PHP Basic pages." : MDC ? " on the Markdown Basic pages." : SQL3 ? " on the SQL Advanced pages." : SQL2 ? " on the SQL Intermediate pages." : SQLC ? " on the SQL Basic pages." : HTML_COURSE ? " on the HTML Basic pages." : LOGO2 ? " on the Logo Intermediate pages." : LOGO_COURSE ? " on the Logo Basic pages." : " on the Python Basic pages."), true);
           return;
         }
         Object.keys(p.done || {}).forEach(function (k) { if (p.done[k] === true) { progress.done[k] = true; } });
@@ -2093,6 +2107,7 @@
   document.querySelectorAll(".pc-code code, .pc-cheat-code").forEach(function (c) {
     if (c.hasAttribute("data-css") && H.colourCss) { c.innerHTML = H.colourCss(c.textContent); return; }   // a .css file (HTML Course 2)
     if (MDC && window.MdRun && !c.closest(".pc-fillcode")) { c.innerHTML = window.MdRun.colour(c.textContent); return; }   // Markdown Basic: code is Markdown
+    if (PHPC && window.PhpRun && !c.closest(".pc-fillcode")) { c.innerHTML = window.PhpRun.colour(c.textContent, H.colour); return; }   // PHP Basic: PHP and HTML in one file
     if (SQLC && window.SqlRun && !c.closest(".pc-fillcode, .pc-pseudocode")) { c.innerHTML = window.SqlRun.colour(c.textContent); return; }   // SQL Basic: code is SQL
     if (JSC && !c.hasAttribute("data-html") && H.colourJs && !c.closest(".pc-fillcode, .pc-pseudocode")) { c.innerHTML = H.colourJs(c.textContent); return; }   // JavaScript Basic: code is JavaScript unless marked as HTML
     if (!c.closest(".pc-fillcode, .pc-pseudocode, .pc-vfile-text")) { c.innerHTML = H.colour(c.textContent); }   // pseudocode is not Python: its colours are added by generate.py

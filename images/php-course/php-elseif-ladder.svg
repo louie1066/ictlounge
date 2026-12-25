@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>PHP stops at the first question that is true</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">$t holds 60. PHP reads from the top</text>
+  <rect x="20" y="72" width="600" height="92" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="36" y="90" width="330" height="56" rx="8" fill="#0b1220"/>
+  <text x="95.7 110.7 125.8 140.8 155.8 170.9 185.9 201.0 216.1 231.1 246.2 261.2 276.2 291.3" y="126.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">if </tspan><tspan fill="#e2e8f0">($t &gt;= 100)</tspan></text>
+  <text x="500" y="114" font-size="25" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">false</text>
+  <text x="500" y="143" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">go on</text>
+  <path d="M201 166V190" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="194" width="600" height="92" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="36" y="212" width="330" height="56" rx="8" fill="#0b1220"/>
+  <text x="73.1 88.1 103.2 118.2 133.3 148.3 163.4 178.4 193.5 208.5 223.6 238.6 253.7 268.7 283.8 298.8 313.9" y="248.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">elseif </tspan><tspan fill="#e2e8f0">($t &gt;= 50)</tspan></text>
+  <text x="500" y="236" font-size="25" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">true</text>
+  <text x="500" y="265" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">run it and stop</text>
+  <rect x="20" y="316" width="600" height="92" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <rect x="36" y="334" width="330" height="56" rx="8" fill="#0b1220"/>
+  <text x="170.9 186.0 201.0 216.1" y="370.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">else</tspan></text>
+  <text x="500" y="358" font-size="25" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">not read</text>
+  <text x="500" y="387" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">PHP is done</text>
+  <path d="M181 296L221 308M181 308L221 296" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+  <text x="320" y="446" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The page shows: 10% off</text>
+</svg>

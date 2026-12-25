@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>A flowchart that draws a square: start, set Count to 0, forward 100 and right 90, add 1 to Count, then ask Count = 4? No goes back to the forward step, Yes goes to stop</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s406" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.06" markerHeight="4.06" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b91c1c"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <rect x="150" y="10" width="170" height="46" rx="23.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
   <text x="235.0" y="40.56" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">START</text>
-  <path d="M235 56V74" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M235 56V74" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a-s406)"/>
   <rect x="140" y="78" width="190" height="48" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
   <text x="235.0" y="109.56" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Count ← 0</text>
-  <path d="M235 126V144" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M235 126V144" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a-s406)"/>
   <rect x="140" y="148" width="190" height="48" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
   <text x="235.0" y="179.2" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FD 100  RT 90</text>
-  <path d="M235 196V214" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M235 196V214" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a-s406)"/>
   <rect x="120" y="218" width="230" height="48" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
   <text x="235.0" y="249.56" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Count ← Count + 1</text>
-  <path d="M235 266V284" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M235 266V284" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a-s406)"/>
   <polygon points="235,286.0 345.0,336 235,386.0 125.0,336" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
   <text x="235" y="343.56" font-size="21" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Count = 4?</text>
   <text x="108" y="326" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">No</text>

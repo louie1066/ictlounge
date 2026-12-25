@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>An arrow goes from the end balance of month 1, 1,003.72, to the start of month 2</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s438" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.38" markerHeight="4.38" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The end is the next start</text>
   <rect x="32" y="76" width="84" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
@@ -33,7 +33,7 @@
   <text x="477" y="294.4" font-size="24" text-anchor="end" fill="#1e293b" xml:space="preserve">197.75</text>
   <rect x="486" y="258" width="122" height="56" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
   <text x="599" y="294.4" font-size="24" text-anchor="end" fill="#1e293b" xml:space="preserve">805.96</text>
-  <path d="M546 192V224H180V250" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <path d="M546 192V224H180V250" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a-s438)"/>
   <text x="364" y="214" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">B3: =E2</text>
   <text x="320" y="362" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">Then every row works in the same way</text>
   <rect x="20" y="404" width="600" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>

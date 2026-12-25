@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A TV screen with three labels. BORDER is the edge round the screen, here red. PAPER is the colour behind the text, here blue. INK is the colour of the text, here yellow.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three parts, three colours</text>
+  <rect x="190" y="80" width="420" height="320" rx="10" fill="#1e293b"/>
+  <rect x="198" y="88" width="404" height="304" fill="#cd0000"/>
+  <rect x="240" y="130" width="320" height="220" fill="#0000cd"/>
+  <text x="400" y="254" font-size="60" text-anchor="middle" fill="#cdcd00" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">HELLO</text>
+  <text x="14" y="110" font-size="24" text-anchor="start" fill="#b91c1c" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">BORDER 2</text>
+  <text x="14" y="136" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">the edge</text>
+  <text x="14" y="190" font-size="24" text-anchor="start" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">PAPER 1</text>
+  <text x="14" y="216" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">behind the text</text>
+  <text x="14" y="300" font-size="24" text-anchor="start" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">INK 6</text>
+  <text x="14" y="326" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">the text</text>
+  <path d="M134 102H204" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M116 182H262" fill="none" stroke="#ffffff" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M116 182H190" fill="none" stroke="#475569" stroke-width="5"/>
+  <path d="M92 292H190" fill="none" stroke="#475569" stroke-width="5"/>
+  <path d="M190 292H322V262" fill="none" stroke="#ffffff" stroke-width="5" marker-end="url(#a)"/>
+  <text x="320" y="446" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">You can change each one by itself.</text>
+</svg>

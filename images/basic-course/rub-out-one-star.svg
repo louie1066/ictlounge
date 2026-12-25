@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three steps with a star. 1, the star is at column 15, and old is 15. 2, a space is printed at old, so the star disappears. 3, the star is drawn at x, which is now 16.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Save, rub out, draw</text>
+  <text x="20" y="100" font-size="24" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">1. Save the place</text>
+  <rect x="20" y="114" width="292" height="54" rx="8" fill="#0b1220"/>
+  <text x="31" y="147.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">LET</tspan><tspan fill="#f8fafc"> old=x</tspan></text>
+  <rect x="342" y="92" width="272" height="62" fill="#000000"/>
+  <rect x="342" y="92" width="68" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="376.0" y="83" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">14</text>
+  <rect x="410" y="92" width="68" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="444.0" y="83" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">15</text>
+  <rect x="478" y="92" width="68" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="512.0" y="83" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">16</text>
+  <rect x="546" y="92" width="68" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="580.0" y="83" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">17</text>
+  <rect x="410" y="92" width="68" height="62" fill="none" stroke="#1d4ed8" stroke-width="5"/>
+  <text x="444.0" y="145" font-size="54" text-anchor="middle" fill="#ffffff" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">*</text>
+  <text x="20" y="226" font-size="24" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">2. Rub it out</text>
+  <rect x="20" y="240" width="292" height="54" rx="8" fill="#0b1220"/>
+  <text x="31" y="273.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">PRINT AT</tspan><tspan fill="#f8fafc"> 20,old;</tspan><tspan fill="#86efac">" "</tspan></text>
+  <rect x="342" y="218" width="272" height="62" fill="#000000"/>
+  <rect x="342" y="218" width="68" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="376.0" y="209" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">14</text>
+  <rect x="410" y="218" width="68" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="444.0" y="209" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">15</text>
+  <rect x="478" y="218" width="68" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="512.0" y="209" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">16</text>
+  <rect x="546" y="218" width="68" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="580.0" y="209" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">17</text>
+  <rect x="410" y="218" width="68" height="62" fill="none" stroke="#b91c1c" stroke-width="5"/>
+  <text x="20" y="352" font-size="24" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">3. Draw it at x</text>
+  <rect x="20" y="366" width="292" height="54" rx="8" fill="#0b1220"/>
+  <text x="31" y="399.0" font-size="22" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">PRINT AT</tspan><tspan fill="#f8fafc"> 20,x;</tspan><tspan fill="#86efac">"*"</tspan></text>
+  <rect x="342" y="344" width="272" height="62" fill="#000000"/>
+  <rect x="342" y="344" width="68" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="376.0" y="335" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">14</text>
+  <rect x="410" y="344" width="68" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="444.0" y="335" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">15</text>
+  <rect x="478" y="344" width="68" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="512.0" y="335" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">16</text>
+  <rect x="546" y="344" width="68" height="62" fill="none" stroke="#64748b" stroke-width="1.5"/><text x="580.0" y="335" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">17</text>
+  <rect x="478" y="344" width="68" height="62" fill="none" stroke="#15803d" stroke-width="5"/>
+  <text x="512.0" y="397" font-size="54" text-anchor="middle" fill="#ffffff" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">*</text>
+  <text x="320" y="456" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">old is 15. After you press p, x is 16.</text>
+</svg>

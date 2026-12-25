@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The steps of the loop. Remember the old row. Add 0.25. Work out the new row. If the row is the same, go straight to drawing. If not, rub out the old meteor first. If the new row is below the screen, go back and start a new meteor at the top.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s361" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.61" markerHeight="3.61" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s375" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.75" markerHeight="3.75" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The loop for one meteor</text>
+  <rect x="40" y="62" width="300" height="56" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="190.0" y="98.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">New column, row 0</text>
+  <rect x="40" y="142" width="300" height="82" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="190.0" y="176" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Old row in r. Add 0.25.</text>
+  <text x="190.0" y="206" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">New row in n.</text>
+  <rect x="40" y="248" width="300" height="56" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="190.0" y="284.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is n the same as r?</text>
+  <rect x="40" y="328" width="300" height="56" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="190.0" y="364.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Rub out the old one</text>
+  <rect x="40" y="408" width="300" height="56" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="190.0" y="444.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is n more than 20?</text>
+  <rect x="420" y="248" width="180" height="82" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="510.0" y="282" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Draw at row n,</text>
+  <text x="510.0" y="312" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">then PAUSE 3</text>
+  <path d="M190 118V138" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a-s375)"/>
+  <path d="M190 224V244" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a-s375)"/>
+  <path d="M190 304V324" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a-s375)"/>
+  <path d="M190 384V404" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a-s375)"/>
+  <path d="M340 276H414" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="376" y="264" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">yes</text>
+  <text x="216" y="322" font-size="19" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
+  <path d="M340 436H510V336" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="420" y="426" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
+  <path d="M510 248V183H346" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="560" y="214" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">next turn</text>
+  <path d="M40 436H16V90H34" fill="none" stroke="#475569" stroke-width="4.5" marker-end="url(#a-s361)"/>
+  <text x="44" y="402" font-size="19" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">yes</text>
+</svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>A drawing of the Excel window with labels: the ribbon with tabs across the top, the Name Box showing B3, the formula bar next to it, the grid of cells, and the sheet tab called Sheet1 at the bottom</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s357" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.57" markerHeight="3.57" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="32" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The Excel window</text>
   <rect x="16" y="48" width="420" height="420" rx="8" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
@@ -72,5 +72,5 @@
   <path d="M454 428H156" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
   <rect x="24" y="158" width="120" height="30" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
   <text x="84" y="179" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Name Box</text>
-  <path d="M60 188V194" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M60 188V194" fill="none" stroke="#475569" stroke-width="2.1" marker-end="url(#a-s357)"/>
 </svg>

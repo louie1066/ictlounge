@@ -138,7 +138,7 @@ def section_2():
                  cells={"A1": t("Tax rate"), "B1": t("0.2", "right", True), "A2": t("Price"), "B2": t("50", "right"), "A3": t("Tax", bold=True), "B3": t("10", "right", True)}, sel="B1")
     parts = [text(240, 38, "Give a cell a name", size=24, bold=True), *g,
              box(344, 84, 110, 60, GREEN, rx=10, sw=2), text(399, 108, "Name Box", size=18, bold=True), text(399, 132, "Rate", size=22, bold=True),
-             arrow("M342 114H300", color=XL, width=4),
+             arrow("M344 114H322", color=XL, width=4),
              box(30, 262, 424, 58, BLUE, rx=10, sw=2), text(242, 288, "=B2*Rate", size=26, bold=True, mono=True), text(242, 312, "Easy to read", size=18)]
     write("section-2-named-cells-and-ranges.svg", svg("A small sheet with a tax rate of 0.2 in B1. The Name Box shows the name Rate, and the formula =B2*Rate is easy to read", parts, h=340, w=480))
 

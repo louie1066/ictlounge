@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A number line from 0 to 1 with four examples of RND: 0.08, 0.35, 0.61 and 0.97. RND can be 0, but it is always less than 1.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">RND is between 0 and 1</text>
+  <path d="M60 250H580" stroke="#1e293b" stroke-width="6"/>
+  <path d="M60 228V272" stroke="#1e293b" stroke-width="6"/>
+  <text x="60" y="312" font-size="34" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">0</text>
+  <path d="M580 228V272" stroke="#1e293b" stroke-width="6"/>
+  <text x="580" y="312" font-size="34" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">1</text>
+  <path d="M102 172V238" stroke="#1d4ed8" stroke-width="4"/>
+  <circle cx="102" cy="250" r="11" fill="#1d4ed8"/>
+  <rect x="55.599999999999994" y="126" width="92" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="101.6" y="158" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0.08</text>
+  <path d="M242 172V238" stroke="#1d4ed8" stroke-width="4"/>
+  <circle cx="242" cy="250" r="11" fill="#1d4ed8"/>
+  <rect x="196.0" y="126" width="92" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="242.0" y="158" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0.35</text>
+  <path d="M377 172V238" stroke="#1d4ed8" stroke-width="4"/>
+  <circle cx="377" cy="250" r="11" fill="#1d4ed8"/>
+  <rect x="331.2" y="126" width="92" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="377.2" y="158" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0.61</text>
+  <path d="M564 172V238" stroke="#1d4ed8" stroke-width="4"/>
+  <circle cx="564" cy="250" r="11" fill="#1d4ed8"/>
+  <rect x="518.4" y="126" width="92" height="46" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="564.4" y="158" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0.97</text>
+  <text x="60" y="344" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">can be 0</text>
+  <text x="566" y="344" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">never 1</text>
+  <text x="320" y="410" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">You get a different number each time.</text>
+</svg>

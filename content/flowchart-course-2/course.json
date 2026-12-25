@@ -1,0 +1,125 @@
+{
+ "title": "Flowcharts Advanced: IGCSE Computer Science",
+ "page_title": "Flowcharts and Algorithms for IGCSE Computer Science",
+ "intro": "Learn to plan a program before you write it. You break a problem into parts, draw structure diagrams and flowcharts, and write pseudocode. Then you run your flowcharts to test them. This course follows topic 7 of Cambridge IGCSE Computer Science (0478), and it is just as useful for GCSE students and curious adults.",
+ "description": "A free course on flowcharts and algorithms for IGCSE and GCSE Computer Science. Draw structure diagrams and flowcharts, write pseudocode and run your designs.",
+ "level": "GCSE and IGCSE",
+ "teaches": "Algorithm design for GCSE and IGCSE Computer Science: program development life cycle, decomposition, structure diagrams, flowcharts, subroutines, pseudocode, trace tables, correcting errors, validation, verification, test data, binary search, insertion sort and merge sort",
+ "before": "Best after Flowcharts Basic. You should know the symbols, variables, decisions and loops. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea with a story, a picture and a worked example.",
+  "<strong>Watch:</strong> press Play. A dot follows the arrows, and you see how the data changes.",
+  "<strong>Check:</strong> answer quick quiz questions, sort the parts of a problem and finish structure diagrams.",
+  "<strong>Draw:</strong> tap a symbol to add it. Then tap its words. <strong>Run</strong> shows you what your flowchart does. <strong>Submit</strong> tests it with different data.",
+  "<strong>Stuck?</strong> Open the hint, or ask for more help under the board.",
+  "<strong>Save:</strong> your progress and your flowcharts are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below).",
+  "<strong>Links to your exam:</strong> the lessons follow <a href=\"../igcse-cs/algorithm-design-and-problem-solving.html\">Unit 7 Algorithm Design and Problem-solving</a> of Cambridge IGCSE Computer Science. You can also draw freely in the <a href=\"../tools/flowchart-creator.html\">Flowchart Creator</a>."
+ ],
+ "should_know": {
+  "intro": "This course builds on Flowcharts Basic. You should be able to:",
+  "items": [
+   {"text": "name the symbols, and follow the arrows of a flowchart;", "link": "Flowcharts Basic, Section 1", "href": "../flowchart-course/index.html#section-1"},
+   {"text": "use inputs, outputs and variables;", "link": "Flowcharts Basic, Section 2", "href": "../flowchart-course/index.html#section-2"},
+   {"text": "write a condition such as Age &gt;= 12, and use AND;", "link": "Flowcharts Basic, Section 3", "href": "../flowchart-course/index.html#section-3"},
+   {"text": "count and add up in a loop.", "link": "Flowcharts Basic, Section 4", "href": "../flowchart-course/index.html#section-4"}
+  ]
+ },
+ "selfcheck": {
+  "intro": "Eight quick questions about flowcharts. Answer them all, then click the button. Each wrong answer links to the Flowcharts Basic lesson that teaches it.",
+  "questions": [
+   {"ask": "Which symbol asks a question?", "options": ["Diamond", "Rectangle", "Parallelogram", "Rounded box"], "skill": "Decisions: Yes or No", "href": "../flowchart-course/decisions.html"},
+   {"ask": "Which symbol do you use for INPUT Age?", "options": ["Parallelogram", "Rectangle", "Diamond", "Rounded box"], "skill": "Input and Output", "href": "../flowchart-course/input-and-output.html"},
+   {"ask": "A program does Score ← 10. Then it does Score ← Score + 5. What is in Score?", "options": ["15", "10", "5", "105"], "skill": "Variables: Boxes for Values", "href": "../flowchart-course/variables.html"},
+   {"ask": "You type 6. What does this flowchart show?", "options": ["36", "12", "6", "66"], "skill": "Work It Out", "href": "../flowchart-course/work-it-out.html", "chart": {"name": "A square", "code": "INPUT Side\nArea ← Side * Side\nOUTPUT Area"}},
+   {"ask": "You type 12. What does this flowchart show?", "options": ["Big slide", "Small slide", "Both messages", "Nothing"], "skill": "Edge Values", "href": "../flowchart-course/edge-values.html", "chart": {"name": "Which slide?", "code": "INPUT Age\nIF Age >= 12 THEN\nOUTPUT \"Big slide\"\nELSE\nOUTPUT \"Small slide\"\nENDIF"}},
+   {"ask": "The condition is Age >= 8 AND Age <= 12. Which age gives Yes?", "options": ["12", "7", "13", "5"], "skill": "AND, OR", "href": "../flowchart-course/and-or.html"},
+   {"ask": "What does this flowchart show?", "options": ["3, 2, 1", "3, 2, 1, 0", "1, 2, 3", "Only 3"], "skill": "Count with a Loop", "href": "../flowchart-course/count-with-a-loop.html", "chart": {"name": "Count down", "code": "Count ← 3\nREPEAT\nOUTPUT Count\nCount ← Count - 1\nUNTIL Count = 0?"}},
+   {"ask": "A loop adds up prices. Where does Total ← 0 go?", "options": ["Before the loop", "Inside the loop", "After the loop", "Nowhere"], "skill": "Keep a Total", "href": "../flowchart-course/keep-a-total.html"}
+  ]
+ },
+ "sections": [
+  {
+   "number": 1,
+     "picture": {"src": "flowchart-course-2/section-1-plan-the-solution.svg", "width": 480, "height": 340,
+                 "alt": "A structure diagram: School trip at the top, with Get the data, Do the sums and Show the results under it. Below, a small flowchart with a loop, and the same steps as pseudocode with REPEAT and UNTIL"},
+   "title": "Plan the Solution",
+   "summary": "Follow the life cycle of a program. Break a problem into parts, draw a structure diagram and a flowchart, and write it as pseudocode.",
+   "file": "section-1.json",
+   "notes": "notes-1.json",
+   "worksheet": {
+    "online": "worksheet-1.json",
+    "file": "flowchart-course-2/section-1-worksheet.pdf",
+    "answer": "flowchart-course-2/section-1-answers.pdf"
+   }
+  },
+  {
+   "number": 2,
+     "picture": {"src": "flowchart-course-2/section-2-read-trace-and-fix.svg", "width": 480, "height": 340,
+                 "alt": "A flowchart with a loop: Goes ← 0, then Coins > 3? and Goes + 1. A red bug sits on the question. Beside it, a trace table for Coins and Goes, with one wrong value in red, and a magnifying glass"},
+   "title": "Read, Trace and Fix",
+   "summary": "Say what an algorithm is for, follow it with a trace table, and find and correct its errors.",
+   "file": "section-2.json",
+   "notes": "notes-2.json",
+   "worksheet": {
+    "online": "worksheet-2.json",
+    "file": "flowchart-course-2/section-2-worksheet.pdf",
+    "answer": "flowchart-course-2/section-2-answers.pdf"
+   }
+  },
+  {
+   "number": 3,
+     "picture": {"src": "flowchart-course-2/section-3-standard-methods.svg", "width": 480, "height": 340,
+                 "alt": "Five bars with the values 5, 9, 2, 8 and 6, and the indexes 1 to 5 under them. The bar 9 has a crown and the word Highest. The bar 2 has the word Lowest. Below: Total 30, Count 5 and Average 6"},
+   "title": "Standard Methods",
+   "summary": "Find a total, an average, the largest and the smallest value. Store many values in an array, search it and sort it.",
+   "file": "section-3.json",
+   "notes": "notes-3.json",
+   "worksheet": {
+    "online": "worksheet-3.json",
+    "file": "flowchart-course-2/section-3-worksheet.pdf",
+    "answer": "flowchart-course-2/section-3-answers.pdf"
+   }
+  },
+  {
+   "number": 4,
+     "picture": {"src": "flowchart-course-2/section-4-check-the-data.svg", "width": 480, "height": 340,
+                 "alt": "The values 3 and 6 go to a diamond with the question 1 to 5? Yes leads to Use the data. No goes back to the 6, with the words ask again. Below, the card number 527 with the check digit 6 in its own box"},
+   "title": "Check the Data",
+   "summary": "Stop wrong data with validation and verification, and choose good test data.",
+   "file": "section-4.json",
+   "notes": "notes-4.json",
+   "worksheet": {
+    "online": "worksheet-4.json",
+    "file": "flowchart-course-2/section-4-worksheet.pdf",
+    "answer": "flowchart-course-2/section-4-answers.pdf"
+   }
+  },
+  {
+   "number": 5,
+     "picture": {"src": "flowchart-course-2/section-5-exam-skills.svg", "width": 480, "height": 340,
+                 "alt": "An exam paper with a small flowchart: Total ← 0, INPUT Age and the decision Age < 12? with Yes and No. Each part has a green tick. Beside it, a certificate with a gold star, and a mark scheme with 6 marks"},
+   "title": "Exam Skills",
+   "summary": "Write, complete and correct algorithms. Answer two sets of exam-style questions, with mark schemes. Then take the final quiz and get your certificate.",
+   "file": "section-5.json",
+   "notes": "notes-5.json",
+   "worksheet": {
+    "online": "worksheet-5.json",
+    "file": "flowchart-course-2/section-5-worksheet.pdf",
+    "answer": "flowchart-course-2/section-5-answers.pdf"
+   }
+  },
+  {
+   "number": 6,
+     "picture": {"src": "flowchart-course-2/section-6-faster-methods.svg", "width": 480, "height": 340,
+                 "alt": "Above, a binary search: seven boxes with 12, 19, 25, 34, 41, 56 and 63. The first four are grey and crossed out, and a magnifying glass is on 56, the new middle. Below, the sorted pairs 2, 5 and 1, 8 merge into 1, 2, 5, 8"},
+   "title": "Faster Methods (Extra)",
+   "summary": "Extra. For IGCSE exams from 2029, for GCSE, and for anyone who is curious. Exams in 2026 to 2028 do not need it.",
+   "file": "section-6.json",
+   "notes": "notes-6.json"
+  }
+ ],
+ "next_course": {
+  "href": "../python-course-2/index.html",
+  "label": "Next: Python Intermediate"
+ }
+}
