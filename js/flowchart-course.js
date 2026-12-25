@@ -32,7 +32,8 @@
               same steps in the same order as the answer. Programs: [{ "in": [139], "out": ["Too short"] }], at least 3 of them
      most     the most symbols it may have
      sub      { name, code }: a subroutine with its own flowchart on the board (also in watch and chart). On a phone it goes under the main flowchart }
-   Flowcharts Advanced: a step of type "tree" has a structure diagram to finish, and a step of type "sort" has parts to put in groups (part 5b)
+   Flowcharts Advanced: a step of type "tree" has a structure diagram to finish, and a step of type "sort" has parts to put in groups (part 5b).
+   "stages" shows the stages of a binary search, an insertion sort or a merge sort with number cards. In a step of type "stages" the learner writes them (part 5c)
    Checks, each with "label": complete, symbols, path (everyday), output (programs), decision, loop, no_loop, most. mark(chart, flow, checks) works in Node too.
 
    Parts: 1. The run as a list of steps   2. The player: drawing, moving, buttons   3. Marking   4. The draw task   5. The worksheet of a section (notes pages)   6. Lesson and notes pages */
@@ -916,8 +917,357 @@
     }, function () { rows.forEach(function (r) { r.inputs.forEach(function (i) { i.checked = i.value === r.want; }); r.box.classList.remove("is-wrong"); r.box.classList.add("is-right"); }); });
     return {};
   }
-  // js/py-course.js: a "tree" or "sort" step is done when every answer is right
-  function initParts(step, onPass, kit) { const host = step.querySelector("[data-fa-tree], [data-fa-sort]"); host.faPass = onPass; host.faKit = kit; }
+  /* ---------- 5c. The stages of a search or a sort, with number cards (Flowcharts Advanced, Section 6) ---------- */
+
+  // stages: { method, list, name, ... }
+  //   method  "binary" (binary search: needs find), "insertion" (insertion sort) or "merge" (merge sort)
+  //   down    true: the list is in descending order, or must be sorted into descending order
+  //   tries   [{ label: "41", find: 41 }] or [{ label: "6, 3, 8", list: [6, 3, 8] }]    one button each. A try can change any option. pick: the words before the buttons
+  //   own     true: a box to type any number to find
+  //   look    "lockers": the cards look like lockers
+  //   quick   true: merge sort shows one step for each merge, not one step for each number (for 8 numbers)
+  //   task    true: the learner writes the stages. No answers are needed here: they are worked out from the method and the list
+  // The stages are worked out by stageFrames(), which also runs in Node, so the animation, the task and the tests all use the same answers.
+
+  function commas(list) { return list.join(", "); }
+
+  // Binary search: every check, with the part of the list that is still possible. Positions begin at 0 here. The same middle as (Low + High) DIV 2
+  function halves(o) {
+    const list = o.list, all = [];
+    let low = 0, high = list.length - 1;
+    while (low <= high) {
+      const mid = Math.floor((low + high) / 2), found = list[mid] === o.find, right = o.down ? o.find < list[mid] : o.find > list[mid];
+      all.push({ low: low, high: high, mid: mid, found: found, right: right });
+      if (found) { break; }
+      if (right) { low = mid + 1; } else { high = mid - 1; }
+    }
+    return all;
+  }
+
+  // Every step as data: { cards: [{ x, y, s }], groups: [{ x, n, y, t }], tag: { x, t } or null, rows, sum, text }. cards keep the order of the list.
+  // s: "" , "now" (in use), "done" (sorted or found), "gone" (thrown away), "oops". rows: what a learner writes, one row for each stage. Each row is a list of groups
+  function stageFrames(given, t) {
+    const o = Object.assign({}, given, t || {}), list = o.list, n = list.length, out = [], rows = [];
+    function add(cards, text, more) { out.push(Object.assign({ cards: cards.map(function (c) { return Object.assign({}, c); }), groups: [], tag: null, sum: [], text: text, rows: rows.map(function (r) { return r.map(function (g) { return g.slice(); }); }) }, more)); }
+    const before = o.down ? function (a, b) { return a > b; } : function (a, b) { return a < b; }, word = o.down ? "larger" : "smaller";
+
+    if (o.method === "binary") {
+      const cards = list.map(function (v, i) { return { x: i, y: 0, s: "" }; }), checks = halves(o), seen = [], first = checks[0];
+      rows.push([seen]);
+      add(cards, "Find " + o.find + ". It can be in any of these " + n + " places.");
+      checks.forEach(function (c, k) {
+        const v = list[c.mid], left = c.high - c.low + 1;
+        seen.push(v);
+        cards[c.mid].s = "now";
+        add(cards, left === 1 ? "Only one item is left: " + v + ". Compare it with " + o.find + "." : left % 2 ? (c === first ? "There are " : "Now there are ") + left + " items. The middle one is " + v + ". Compare it with " + o.find + "."
+          : (c === first ? "There are " : "Now there are ") + left + " items, so two are in the middle: " + v + " and " + list[c.mid + 1] + ". Take the left one, " + v + ".", { tag: { x: c.mid, t: left === 1 ? "last one" : "middle" } });
+        if (c.found) {
+          cards[c.mid].s = "done";
+          add(cards, "This is the value that you want. It is in place " + (c.mid + 1) + ". You needed " + (k + 1) + (k ? " checks." : " check."), { sum: [o.find + " = " + v, "Found"], tag: { x: c.mid, t: "found" } });
+          return;
+        }
+        const from = c.right ? c.low : c.mid, to = c.right ? c.mid : c.high;
+        for (let i = from; i <= to; i++) { cards[i].s = "gone"; }
+        add(cards, o.find + " is " + (o.find > v ? "larger" : "smaller") + " than " + v + ", so it must come " + (c.right ? "after " : "before ") + v + ". Throw away " + v + (from === to ? "." : " and everything " + (c.right ? "before" : "after") + " it."), { sum: [o.find + (o.find > v ? " > " : " < ") + v, "Look " + (c.right ? "right" : "left")] });
+      });
+      if (!checks.length || !checks[checks.length - 1].found) {
+        const at = list.indexOf(o.find);
+        if (at >= 0) { cards[at].s = "oops"; }
+        add(cards, at >= 0 ? "No items are left, so the search says: Not here. But " + o.find + " is in place " + (at + 1) + "! The list is not sorted." : "No items are left, so stop. " + o.find + " is not in the list. You needed " + checks.length + " checks.", { sum: ["Not here"], tag: at >= 0 ? { x: at, t: "here!" } : null });
+      }
+      return out;
+    }
+
+    if (o.method === "insertion") {      // the card in your hand is in the row on top (y 0). The list is under it (y 1)
+      const cards = list.map(function (v, i) { return { x: i, y: 1, s: i ? "" : "done" }; }), hand = [0];      // hand: the sorted cards, from left to right
+      const group = function (k) { return { groups: [{ x: 0, n: k, y: 1, t: "sorted" }] }; }, write = function () { rows.push([hand.map(function (i) { return list[i]; }).concat(list.slice(hand.length))]); };
+      write();
+      add(cards, "The first item, " + list[0] + ", is already sorted. Begin with the second item.", group(1));
+      for (let k = 1; k < n; k++) {
+        const v = list[k];
+        let at = k;
+        cards[k].y = 0; cards[k].s = "now";
+        add(cards, "Take the next item: " + v + ".", group(k));
+        while (at > 0 && before(v, list[hand[at - 1]])) {
+          const c = hand[at - 1];
+          cards[c].x++; cards[k].x--; at--;
+          add(cards, v + " is " + word + " than " + list[c] + ", so " + list[c] + " moves one place to the right.", Object.assign(group(k + 1), { sum: [v + (o.down ? " > " : " < ") + list[c], "Move " + list[c]] }));
+        }
+        const stop = at ? list[hand[at - 1]] : null;
+        hand.splice(at, 0, k);
+        cards[k].y = 1; cards[k].s = "done";
+        write();
+        add(cards, at === k ? v + " is not " + word + " than " + stop + ". It is already in place, but still write the stage." : at ? v + " is not " + word + " than " + stop + ", so put it after " + stop + "." : "There are no more items before it, so " + v + " goes first.", Object.assign(group(k + 1), at ? { sum: [v + (v === stop ? " = " : o.down ? " < " : " > ") + stop, "Stop"] } : {}));
+      }
+      return out;
+    }
+
+    // Merge sort: the lists to merge are on top (y 0). The new list grows under them (y 1)
+    const cards = list.map(function (v, i) { return { x: i, y: 0, s: "" }; }), val = function (i) { return list[i]; };
+    let groups = [list.map(function (v, i) { return i; })], size = 1;
+    const boxes = function (y) { let x = 0; return groups.map(function (g) { const b = { x: x, n: g.length, y: y }; x += g.length; return b; }); };
+    add(cards, "Here are " + n + " numbers. First, split the list.", { groups: boxes(0) });
+    while (size * 2 < n) { size *= 2; }
+    for (; size >= 1; size /= 2) {
+      const cut = [];
+      groups.forEach(function (g) { for (let i = 0; i < g.length; i += size) { cut.push(g.slice(i, i + size)); } });
+      groups = cut;
+      if (size === 1) { rows.push(groups.map(function (g) { return g.map(val); })); }
+      add(cards, size > 1 ? groups.length > 2 ? "Split each list again." : "Split the list into two lists." : "Now every number is alone. A list with one number is always sorted.", { groups: boxes(0) });
+    }
+    while (groups.length > 1) {
+      const next = [];
+      let start = 0;
+      for (let g = 0; g < groups.length; g += 2) {
+        const a = groups[g].slice(), b = (groups[g + 1] || []).slice(), made = [], long = a.length + b.length, names = [commas(a.map(val)), commas(b.map(val))], over = boxes(0).concat({ x: start, n: long, y: 1, t: "" });
+        const move = function (i) { cards[i].x = start + made.length; cards[i].y = 1; cards[i].s = "now"; made.push(i); };
+        const step = function (text, sum) { add(cards, text, { groups: over, sum: sum || [] }); made.forEach(function (i) { cards[i].s = "done"; }); };
+        if (!b.length) { a.splice(0).forEach(move); step(names[0] + " has no partner, so it waits for the next stage."); }
+        while (a.length && b.length) {
+          const p = a[0], q = b[0], i = before(list[q], list[p]) ? b.shift() : a.shift(), other = i === p ? q : p;
+          move(i);
+          if (o.quick) { continue; }
+          cards[other].s = "now";
+          step((made.length === 1 ? "Merge " + names[0] + " and " + names[1] + ". " : "") + "Compare " + list[p] + " and " + list[q] + ". " + (list[p] === list[q] ? "They are equal, so take the first one." : list[i] + " is " + word + ", so it goes " + (made.length === 1 ? "first." : "next.")), [list[i] + (list[p] === list[q] ? " = " : o.down ? " > " : " < ") + list[other], "Take " + list[i]]);
+          cards[other].s = "";
+        }
+        const rest = a.concat(b);
+        if (rest.length) {
+          rest.forEach(move);
+          step(o.quick ? "Merge " + names[0] + " and " + names[1] + ". The new list is " + commas(made.map(val)) + "." : "One list is empty. So " + commas(rest.map(val)) + (rest.length > 1 ? " go" : " goes") + " to the end.");
+        }
+        next.push(made);
+        start += long;
+      }
+      groups = next;
+      rows.push(groups.map(function (g) { return g.map(val); }));
+      cards.forEach(function (c) { c.y = 0; c.s = groups.length > 1 ? "" : "done"; });
+      add(cards, groups.length > 1 ? "Now there are " + groups.length + " sorted lists. Merge them in pairs again." : "There is only one list now, so the sort is finished.", { groups: boxes(0) });
+    }
+    return out;
+  }
+  function stageRows(o) { const f = stageFrames(o); return f[f.length - 1].rows; }
+  function mostChecks(n) { return Math.floor(Math.log2(n)) + 1; }
+
+  // The first mistake in a learner's stages, or null. rows: what the learner wrote, one list of texts for each stage ("" is an empty box). { row, at, text }
+  function stageFault(o, rows) {
+    const right = stageRows(o), same = function (a, b) { return String(a).trim() === String(b); };
+    if (o.method === "binary") {
+      const checks = halves(o), mine = rows[0];
+      for (let k = 0; k < mine.length; k++) {
+        const c = checks[k], last = checks[k - 1];
+        if (!c) {
+          if (mine[k].trim() === "") { continue; }
+          return { row: 0, at: k, text: "You do not need check " + (k + 1) + ". " + (last.found ? "You found " + o.find + " at check " + k + "." : "No items are left after check " + k + ".") };
+        }
+        if (same(mine[k], o.list[c.mid])) { continue; }
+        const left = commas(o.list.slice(c.low, c.high + 1)), two = (c.high - c.low) % 2 === 1 && same(mine[k], o.list[c.mid + 1]);
+        return { row: 0, at: k, text: "Check " + (k + 1) + (mine[k].trim() === "" ? " is empty. " : " is not right. ") + (two ? "Two items are in the middle. Take the left one." : !k ? "Begin with the middle of the whole list." : c.low === c.high ? "Only one item is left: " + left + "." : "These items are left: " + left + ". Check the middle one.") };
+      }
+      return null;
+    }
+    const sorted = function (l, down) { return l.every(function (v, i) { return !i || (down ? Number(l[i - 1]) >= Number(v) : Number(l[i - 1]) <= Number(v)); }); };
+    for (let r = 0; r < rows.length; r++) {
+      const want = [].concat.apply([], right[r + 1]), mine = rows[r], name = "Stage " + (r + 1), at = mine.findIndex(function (v, i) { return !same(v, want[i]); });
+      if (at < 0) { continue; }
+      const no = function (text) { return { row: r, at: at, text: name + " is not right yet. " + text }; };
+      if (mine.some(function (v) { return String(v).trim() === ""; })) { return { row: r, at: at, text: name + " still has an empty box." }; }
+      if (mine.slice().map(function (v) { return String(v).trim(); }).sort().join() !== o.list.map(String).sort().join()) { return no("Use every number of the list once."); }
+      const way = "The order must be " + (o.down ? "descending: from the largest to the smallest." : "ascending: from the smallest to the largest.");
+      if (o.method === "insertion") {
+        const part = mine.slice(0, r + 2);
+        return no(sorted(part, !o.down) && !sorted(part, o.down) ? way : "Take " + o.list[r + 1] + ". Put it in the right place beside " + commas(right[r][0].slice(0, r + 1)) + ". The other items stay as they are.");
+      }
+      let from = 0, g = 0;
+      while (from + right[r + 1][g].length <= at) { from += right[r + 1][g].length; g++; }
+      const part = mine.slice(from, from + right[r + 1][g].length), pair = right[r].slice(2 * g, 2 * g + 2).map(commas);
+      return no(sorted(part, !o.down) && !sorted(part, o.down) ? way : "Look at list " + (g + 1) + ". " + (pair[1] ? "Merge " + pair[0] + " and " + pair[1] + "." : pair[0] + " has no partner, so it stays the same."));
+    }
+    return null;
+  }
+
+  const WRITTEN = { binary: "Values that you checked", insertion: "What you write down", merge: "What you write down" };
+  function stages(host, o) {
+    if (o.task) { return stageTask(host, o); }
+    const id = "fst" + (++count), calm = window.matchMedia("(prefers-reduced-motion: reduce)"), tries = o.tries || [{}];
+    let list = [], at = 0, playing = false, timer = 0, pic = null, cards = [], tag = null;
+    host.textContent = "";
+    host.classList.add("fa", "fs", "fs--" + o.method);
+    if (o.look) { host.classList.add("fs--" + o.look); }
+
+    const picks = el("div", "fa-picks", null, host), group = el("div", "fa-tries", null, picks), title = el("span", "fa-pick", o.pick || "Try", group);
+    title.id = id;
+    group.setAttribute("role", "group");
+    group.setAttribute("aria-labelledby", id);
+    const buttons = tries.map(function (t, k) { const b = el("button", "fa-try", t.label || "", group); b.type = "button"; b.addEventListener("click", function () { choose(t, k); play(); }); return b; });
+    if (o.own) {
+      const form = el("form", "fa-own", null, picks), label = el("label", "", "or", form), box = el("input", "", null, form);
+      box.id = label.htmlFor = id + "-own"; box.type = "text"; box.inputMode = "numeric"; box.maxLength = 4; box.autocomplete = "off";
+      box.setAttribute("aria-label", "Type any number to find");
+      el("button", "fa-try", "Go", form).type = "submit";
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const v = box.value.trim();
+        if (v === "" || !isFinite(Number(v))) { words.textContent = "Type a number first, such as " + o.list[1] + "."; return; }
+        box.blur();
+        choose({ find: Number(v) }, -1);
+        play();
+      });
+    }
+    picks.hidden = tries.length < 2 && !o.own;
+
+    const place = el("div", "fs-place", null, host), now = el("div", "fa-now", null, host), sum = el("p", "fa-sum", null, now), words = el("p", "fa-words", null, now);
+    words.setAttribute("role", "status");
+    el("p", "fa-label", WRITTEN[o.method], host);
+    const paper = el("div", "fs-paper", null, host), bar = el("div", "fa-bar", null, host);
+    function control(text, cls, fn) { const b = el("button", cls, text, bar); b.type = "button"; b.addEventListener("click", fn); return b; }
+    const back = control("Back", "fa-step", function () { stop(); go(at - 1); }), playButton = control("Play", "fa-go", function () { if (playing) { stop(); } else { play(); } }), next = control("Next", "fa-step", function () { stop(); go(at + 1); });
+
+    function choose(t, k) {
+      stop();
+      const now2 = Object.assign({}, o, t);
+      list = stageFrames(now2);
+      place.textContent = "";
+      pic = el("div", "fs-pic", null, place);
+      pic.style.setProperty("--n", now2.list.length);
+      pic.setAttribute("role", "img");
+      cards = now2.list.map(function (v, i) {
+        if (o.method === "binary") { el("span", "fs-index", i + 1, pic).style.setProperty("--x", i); }
+        const c = el("span", "fs-card", null, pic);
+        el("span", "fs-face", v, c);
+        return c;
+      });
+      tag = el("span", "fs-tag", "", pic);
+      buttons.forEach(function (b, i) { b.setAttribute("aria-pressed", String(i === k)); });
+      go(0);
+    }
+    function go(n) {
+      window.clearTimeout(timer);
+      at = Math.max(0, Math.min(list.length - 1, n));
+      const f = list[at], last = list[list.length - 1].rows;
+      pic.querySelectorAll(".fs-group").forEach(function (g) { g.remove(); });
+      f.groups.forEach(function (g) {
+        const b = el("span", "fs-group", null, null);
+        b.style.setProperty("--x", g.x); b.style.setProperty("--y", g.y); b.style.setProperty("--w", g.n);
+        if (g.t) { el("span", "fs-name", g.t, b); }
+        pic.insertBefore(b, pic.firstChild);
+      });
+      cards.forEach(function (c, i) { const s = f.cards[i]; c.style.setProperty("--x", s.x); c.style.setProperty("--y", s.y); c.className = "fs-card" + (s.s ? " fs-" + s.s : ""); });
+      tag.hidden = !f.tag;
+      if (f.tag) { tag.textContent = f.tag.t; tag.style.setProperty("--x", f.tag.x); }
+      pic.setAttribute("aria-label", (o.name || "Number cards") + ": " + f.cards.map(function (c, i) { return { x: c.x + 100 * c.y, t: cards[i].textContent + ({ now: " (in use)", gone: " (thrown away)", done: o.method === "binary" ? " (found)" : " (sorted)" }[c.s] || "") }; }).sort(function (a, b) { return a.x - b.x; }).map(function (c) { return c.t; }).join(", "));
+      sum.textContent = "";
+      f.sum.forEach(function (t, i, all) { const step = el("span", "fa-then", null, sum); if (i) { el("span", "", "\u2192 ", step).setAttribute("aria-hidden", "true"); } el("span", i === all.length - 1 ? "fa-chip fa-last" : "fa-chip", t, step); });
+      words.textContent = f.text;
+      // Every line of the paper is there from the start, so nothing on the page moves while it fills
+      paper.textContent = "";
+      last.forEach(function (r, i) { const line = el("p", i === f.rows.length - 1 && (!at || list[at - 1].rows.length < f.rows.length) ? "fs-fresh" : "", null, paper); (f.rows[i] || []).forEach(function (g, k) { if (k) { el("span", "fs-bar", "|", line); } el("span", "", g.join(o.method === "binary" ? ", " : "  "), line); }); if (!line.textContent) { line.textContent = "\u00a0"; } });
+      back.disabled = !at;
+      next.disabled = at === list.length - 1;
+      buttonWords();
+    }
+    function buttonWords() { playButton.textContent = playing ? "Pause" : at === list.length - 1 ? "Play again" : "Play"; }
+    function stop() { playing = false; window.clearTimeout(timer); if (list.length) { buttonWords(); } }
+    function play() {
+      if (at === list.length - 1) { go(0); }
+      const r = host.getBoundingClientRect(), under = parseFloat(window.getComputedStyle(host).scrollMarginTop) || 0;
+      if (r.top < under - 8 || r.bottom > window.innerHeight) { host.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" }); }
+      playing = true;
+      buttonWords();
+      (function more() { timer = window.setTimeout(function () { go(at + 1); if (at === list.length - 1) { stop(); } else { more(); } }, 900 + 32 * list[at].text.length + 400 * list[at].sum.length); })();
+    }
+    choose(tries[0], 0);
+    return { go: go, choose: function (k) { choose(tries[k], k); }, play: play, stop: stop, frames: function () { return list; }, at: function () { return at; } };
+  }
+
+  // The task: one row of boxes for each stage. Tap the numbers, or type them
+  function stageTask(host, o) {
+    const binary = o.method === "binary", right = stageRows(o), want = binary ? [right[0][0].slice()] : right.slice(1).map(function (r) { return [].concat.apply([], r); }), lines = [];
+    if (binary) { while (want[0].length < (o.boxes || mostChecks(o.list.length))) { want[0].push(""); } }
+    host.textContent = "";
+    host.classList.add("fa", "fs", "fs--task");
+    let picked = null;
+    function row(name, groups, parent) {      // groups: how many boxes in each group
+      const line = el("div", "fs-line", null, parent);
+      el("p", "fs-title", name, line);
+      const box = el("div", "fs-boxes", null, line);
+      box.style.setProperty("--n", o.list.length);
+      return { line: line, sets: groups.map(function (n) { const s = el("div", "fs-set", null, box); s.style.setProperty("--k", n); return s; }) };
+    }
+    if (!binary) { const first = row("Start", right[0].map(function (g) { return g.length; }), host); right[0].forEach(function (g, i) { g.forEach(function (v) { el("span", "fs-given", v, first.sets[i]); }); }); }
+    want.forEach(function (w, r) {
+      const made = row(binary ? "Your checks, in order" : "Stage " + (r + 1), binary ? [w.length] : right[r + 1].map(function (g) { return g.length; }), host), boxes = [];
+      made.sets.forEach(function (s) {
+        for (let k = Number(s.style.getPropertyValue("--k")); k > 0; k--) {
+          const b = el("input", "fs-box", null, s), i = boxes.length;
+          b.type = "text"; b.inputMode = "none"; b.maxLength = 4; b.autocomplete = "off";      // "none": the numbers under the boxes take the place of the phone keyboard
+          b.setAttribute("aria-label", binary ? "Check " + (i + 1) : "Stage " + (r + 1) + ", place " + (i + 1));
+          b.addEventListener("focus", function () { pick(b); });
+          b.addEventListener("input", function () { changed(); });
+          b.addEventListener("keydown", function (e) { const by = { Enter: 1, ArrowRight: 1, ArrowLeft: -1 }[e.key], all = every(), to = all[all.indexOf(b) + by]; if (by) { e.preventDefault(); if (to) { to.focus(); to.select(); } } });
+          boxes.push(b);
+        }
+      });
+      lines.push({ line: made.line, boxes: boxes });
+    });
+    function every() { return [].concat.apply([], lines.map(function (l) { return l.boxes; })); }
+    function lineOf(b) { return lines.find(function (l) { return l.boxes.indexOf(b) >= 0; }); }
+
+    el("p", "pc-tiles-label", binary ? "The list. Tap the values that you check, in order:" : "Tap the numbers in order, or type them:", host);
+    const tray = el("ul", "pc-tiles fs-tiles", null, host);
+    tray.style.setProperty("--n", o.list.length);
+    const tiles = o.list.map(function (v) {
+      const b = el("button", "pc-tile", v, el("li", null, null, tray));
+      b.type = "button";
+      b.addEventListener("click", function () {
+        if (!picked) { return; }
+        const other = b.classList.contains("ft-used") && lineOf(picked).boxes.find(function (x) { return x !== picked && x.value.trim() === String(v); });
+        if (other) { other.value = picked.value; }      // it is in this row already: the two boxes change places
+        picked.value = v;
+        said.textContent = v + " is in " + picked.getAttribute("aria-label") + ".";
+        changed();
+        const all = every(), from = all.indexOf(picked);
+        pick(all.slice(from).concat(all.slice(0, from)).find(function (x) { return !x.value; }) || picked);
+      });
+      return b;
+    });
+    const wipe = el("button", "fa-step fs-wipe", "Delete", host), said = el("p", "visually-hidden", null, host);
+    wipe.type = "button";
+    said.setAttribute("role", "status");
+    wipe.addEventListener("click", function () {
+      const all = every(), end = picked ? all.indexOf(picked) : all.length - 1;
+      const b = picked && picked.value ? picked : all.slice(0, end + 1).reverse().find(function (x) { return x.value; });
+      if (b) { b.value = ""; said.textContent = b.getAttribute("aria-label") + " is empty."; changed(); pick(b); }
+    });
+
+    function pick(b) {
+      picked = b;
+      every().forEach(function (x) { x.classList.toggle("fs-picked", x === b); });
+      used();
+    }
+    function used() {      // a number that is in this row already is pale, once for each time it is there
+      const has = picked ? lineOf(picked).boxes.filter(function (x) { return x !== picked; }).map(function (x) { return x.value.trim(); }) : [];
+      tiles.forEach(function (t) { const k = has.indexOf(t.textContent); t.classList.toggle("ft-used", k >= 0); if (k >= 0) { has.splice(k, 1); } });
+    }
+    function clean() { lines.forEach(function (l) { l.line.classList.remove("is-right", "is-wrong"); l.boxes.forEach(function (b) { b.removeAttribute("aria-invalid"); }); }); }
+    function changed() { clean(); used(); marks.clear(); }
+    function values() { return lines.map(function (l) { return l.boxes.map(function (b) { return b.value; }); }); }
+    const marks = checker(host, function () {
+      const bad = stageFault(o, values());
+      clean();
+      lines.forEach(function (l, r) { if (!bad || r < bad.row) { l.line.classList.add("is-right"); } });
+      if (!bad) { return { ok: true, text: binary ? "Every check is right." : "Every stage is right." }; }
+      lines[bad.row].line.classList.add("is-wrong");
+      lines[bad.row].boxes[bad.at].setAttribute("aria-invalid", "true");
+      pick(lines[bad.row].boxes[bad.at]);
+      return { ok: false, text: bad.text };
+    }, function () { lines.forEach(function (l, r) { l.boxes.forEach(function (b, i) { b.value = want[r][i]; }); l.line.classList.add("is-right"); }); pick(null); });
+    pick(every()[0]);
+    return { boxes: every };
+  }
+
+  // js/py-course.js: a "tree", "sort" or "stages" step is done when every answer is right
+  function initParts(step, onPass, kit) { const host = step.querySelector("[data-fa-tree], [data-fa-sort], [data-fa-stages]"); host.faPass = onPass; host.faKit = kit; }
 
   /* ---------- 6. Lesson and notes pages ---------- */
 
@@ -949,6 +1299,7 @@
     all("grow", grow);
     all("tree", tree);
     all("sort", sorter);
+    all("stages", stages);
     document.querySelectorAll("[data-fa-sheet]").forEach(worksheet);
     document.querySelectorAll("[data-lc-cert-box]").forEach(certificate);
     const kit = { progress: { code: {} }, saveProgress: function () { /* notes pages: nothing is saved */ }, reveal: function (e) { e.scrollIntoView({ block: "nearest" }); } };
@@ -968,5 +1319,5 @@
   if (typeof document !== "undefined") { if (document.readyState === "loading") { document.addEventListener("DOMContentLoaded", begin); } else { begin(); } }
 
 
-  return { frames: frames, traceRows: traceRows, watch: watch, grow: grow, still: still, mark: mark, walk: walk, chartOf: chartOf, under: under, initParts: initParts, editor: editor, colour: colour };
+  return { frames: frames, traceRows: traceRows, watch: watch, grow: grow, still: still, mark: mark, walk: walk, chartOf: chartOf, under: under, initParts: initParts, stages: stages, stageFrames: stageFrames, stageRows: stageRows, stageFault: stageFault, editor: editor, colour: colour };
 });

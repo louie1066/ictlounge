@@ -1335,6 +1335,7 @@
         : kind === "write" ? "Write an expression that gives the right output to continue."
         : kind === "tree" ? "Finish the structure diagram to continue."
         : kind === "sort" ? "Put every part in the right group to continue."
+        : kind === "stages" ? "Write every stage to continue."
         : kind === "code" && FLOW ? "Submit a flowchart that passes every check to continue." : kind === "code" && LOGIC ? "Submit a circuit that passes every check to continue." : kind === "code" && ACC ? "Submit a database that passes every check to continue." : kind === "code" && PPT ? "Submit slides that pass every check to continue." : kind === "code" && WORD ? "Submit a page that passes every check to continue." : kind === "code" ? "Submit a program that passes every check to continue." : "";
     }
 
@@ -1426,7 +1427,7 @@
       if (kind === "trace") { initTrace(step, function () { complete(i); }); }
       if (kind === "table" && H.initTable) { H.initTable(step, function () { complete(i); }, { el: el, reveal: reveal }); }   // Logic Gates: a truth table to tap in
       if (kind === "write" && H.initWrite) { H.initWrite(step, function () { complete(i); }, { el: el, reveal: reveal }); }   // Logic Gates: an expression to type or tap
-      if ((kind === "tree" || kind === "sort") && H.initParts) { H.initParts(step, function () { complete(i); }, { el: el, reveal: reveal }); }   // Flowcharts Advanced: a structure diagram to finish, or parts to sort
+      if ((kind === "tree" || kind === "sort" || kind === "stages") && H.initParts) { H.initParts(step, function () { complete(i); }, { el: el, reveal: reveal }); }   // Flowcharts Advanced: a structure diagram to finish, parts to sort, or stages to write
       if (kind === "code") { initTask(step, id, function () { complete(i); }); }
       step.querySelectorAll("[data-pc-try]").forEach(initTry);
     });

@@ -116,5 +116,29 @@ fs.readdirSync(dir).filter((f) => /^worksheet-\d+\.json$/.test(f)).forEach((f) =
   ok(!F.check(draw(q.follow.code)).some((x) => !x.tip), f + ": the flowchart to follow has no mistakes");
 });
 });
+// The stages of a search and of a sort (part 5c): the approved examples of Section 6, then every small list against a plain sort and a plain search
+const written = (o) => C.stageRows(o).map((r) => r.map((g) => g.join(" ")).join(" | ")).join(" > "), LOCKERS = [12, 19, 25, 34, 41, 56, 63], EIGHT = [38, 12, 50, 7, 21, 44, 3, 16];
+[[{ method: "binary", list: LOCKERS, find: 41 }, "34 56 41"], [{ method: "binary", list: LOCKERS, find: 12 }, "34 19 12"], [{ method: "binary", list: LOCKERS, find: 34 }, "34"], [{ method: "binary", list: LOCKERS, find: 30 }, "34 19 25"],
+  [{ method: "binary", list: [90, 77, 64, 50, 38, 21, 9], find: 38, down: true }, "50 21 38"], [{ method: "binary", list: [3, 7, 11, 18, 24, 30, 42, 55], find: 42 }, "18 30 42"],
+  [{ method: "insertion", list: [6, 3, 8, 2, 5] }, "6 3 8 2 5 > 3 6 8 2 5 > 3 6 8 2 5 > 2 3 6 8 5 > 2 3 5 6 8"], [{ method: "insertion", list: [4, 9, 1, 7], down: true }, "4 9 1 7 > 9 4 1 7 > 9 4 1 7 > 9 7 4 1"],
+  [{ method: "merge", list: [5, 2, 8, 1] }, "5 | 2 | 8 | 1 > 2 5 | 1 8 > 1 2 5 8"], [{ method: "merge", list: EIGHT }, "38 | 12 | 50 | 7 | 21 | 44 | 3 | 16 > 12 38 | 7 50 | 21 44 | 3 16 > 7 12 38 50 | 3 16 21 44 > 3 7 12 16 21 38 44 50"],
+  [{ method: "merge", list: EIGHT, down: true, quick: true }, "38 | 12 | 50 | 7 | 21 | 44 | 3 | 16 > 38 12 | 50 7 | 44 21 | 16 3 > 50 38 12 7 | 44 21 16 3 > 50 44 38 21 16 12 7 3"]].forEach(([o, want]) => ok(written(o) === want, "stages: " + want, written(o)));
+ok(/Not here\. But 19 is in place 6!/.test(C.stageFrames({ method: "binary", list: [34, 12, 63, 25, 56, 19, 41], find: 19 }).pop().text), "stages: a list that is not sorted");
+for (let size = 2; size <= 6; size++) {
+  for (let code = 0; code < 4 ** size; code += size < 6 ? 1 : 7) {
+    const list = Array.from({ length: size }, (_, i) => Math.floor(code / 4 ** i) % 4);
+    [false, true].forEach((down) => {
+      const end = list.slice().sort((a, b) => down ? b - a : a - b);
+      ["insertion", "merge"].forEach((method) => {
+        const o = { method, list, down }, rows = C.stageRows(o).map((r) => r.flat()), mine = rows.slice(1).map((r) => r.map(String)), last = C.stageFrames(o).pop().cards;
+        ok(rows[rows.length - 1].join() === end.join() && list.map((v, i) => [last[i].x, v]).sort((a, b) => a[0] - b[0]).map((x) => x[1]).join() === end.join(), "stages: " + method + " sorts " + list);
+        ok(C.stageFault(o, mine) === null, "stages: the right stages of " + method + " pass " + list);
+        mine[mine.length - 1][0] = "9";
+        ok(C.stageFault(o, mine).row === mine.length - 1, "stages: the wrong stage is named " + list);
+      });
+      for (let find = 0; find < 4; find++) { ok(/^This is the value/.test(C.stageFrames({ method: "binary", list: end, find, down }).pop().text) === end.includes(find), "stages: binary search for " + find + " in " + end); }
+    });
+  }
+}
 console.log(n + " checks, " + tasks + " draw tasks, " + bad + " failed");
 process.exit(bad ? 1 : 0);
