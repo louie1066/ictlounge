@@ -688,18 +688,13 @@
       item.answer = right.join("|");
     }
 
-    let place;      // Section 6 of Flowcharts Advanced has no flowcharts: a part that is not in the file is left out
-    if (q.symbols) {
-      place = part("Name each symbol", "lb-q-list--three");
-      const LOOKS = { terminator: "A shape with round ends", process: "A rectangle", subroutine: "A rectangle with a double line on the left and right", decision: "A diamond", io: "A parallelogram" };
-      q.symbols.forEach(function (type, k) {
-        const item = add(place, ABC[k]);
-        still(el("div", null, null, item.body), { chart: { words: ["Yes", "No"], shapes: [{ id: 1, type: type, text: "", x: 200, y: 26 }], lines: [] }, name: LOOKS[type] });
-        choices(item, [type].concat(q.symbols.filter(function (t) { return t !== type; })).map(function (t) { return F.NAMES[t]; }));
-      });
-
-      
-    }
+    let place = part("Name each symbol", "lb-q-list--three");
+    const LOOKS = { terminator: "A shape with round ends", process: "A rectangle", subroutine: "A rectangle with a double line on the left and right", decision: "A diamond", io: "A parallelogram" };
+    q.symbols.forEach(function (type, k) {
+      const item = add(place, ABC[k]);
+      still(el("div", null, null, item.body), { chart: { words: ["Yes", "No"], shapes: [{ id: 1, type: type, text: "", x: 200, y: 26 }], lines: [] }, name: LOOKS[type] });
+      choices(item, [type].concat(q.symbols.filter(function (t) { return t !== type; })).map(function (t) { return F.NAMES[t]; }));
+    });
 
     place = part("Put the steps in order");
     const sort = add(place, ""), numbers = q.order.steps.map(function (t, k) { return String(k + 1); });
@@ -708,37 +703,23 @@
     selects(sort, q.order.shown.map(function (t) { const row = el("p", null, null, table), s = list(row, numbers, "Number for: " + t, sort.changed); el("span", null, t, row); return s; }),
       q.order.shown.map(function (t) { return String(q.order.steps.indexOf(t) + 1); }));
 
-    if (q.follow) {
-      place = part("Follow the flowchart");
-      still(el("div", null, null, place), q.follow);
-      q.follow.asks.forEach(function (a, k) { const item = add(place, ABC[k]); el("p", "lb-story", a[0], item.body); choices(item, a[1], true); });
-
-      
-    }
-
-    if (q.choose) {      // the best method for a job
-      place = part("Choose the method");
-      q.choose.forEach(function (a, k) { const item = add(place, ABC[k]); el("p", "lb-story", a[0], item.body); choices(item, a[1], true); });
-    }
+    place = part("Follow the flowchart");
+    still(el("div", null, null, place), q.follow);
+    q.follow.asks.forEach(function (a, k) { const item = add(place, ABC[k]); el("p", "lb-story", a[0], item.body); choices(item, a[1], true); });
 
     place = part("Finish the sentences");
-    if (q.wordsText) { el("p", "lb-story", q.wordsText, place); }
     q.words.forEach(function (w, k) {
       const item = add(place, ABC[k]), p = el("p", "lb-sum", w[0] + " ", item.body), end = el("span", "fa-keep", null, p);
       selects(item, [list(end, w[2].slice().sort(), "Choose the missing word", item.changed)], [w[2][0]]);
       (/^\w/.test(w[1]) ? p : end).appendChild(document.createTextNode((/^\w/.test(w[1]) ? " " : "") + w[1]));      // a full stop stays beside its list
     });
 
-    if (q.gaps) {
-      place = part("Finish the flowchart");
-      const gaps = add(place, ""), pairs = q.gaps.right.map(function (t, k) { return "(" + (k + 1) + ")"; });
-      el("p", "lb-story", q.gaps.text, gaps.body);
-      still(el("div", null, null, gaps.body), q.gaps);
-      const fills = el("div", "fa-order", null, gaps.body);
-      selects(gaps, pairs.map(function (t) { const row = el("p", null, null, fills); el("strong", null, t, row); return list(row, q.gaps.right.concat(q.gaps.extra || []).sort(), "Words for symbol " + t, gaps.changed); }), q.gaps.right);
-
-      
-    }
+    place = part("Finish the flowchart");
+    const gaps = add(place, ""), pairs = q.gaps.right.map(function (t, k) { return "(" + (k + 1) + ")"; });
+    el("p", "lb-story", q.gaps.text, gaps.body);
+    still(el("div", null, null, gaps.body), q.gaps);
+    const fills = el("div", "fa-order", null, gaps.body);
+    selects(gaps, pairs.map(function (t) { const row = el("p", null, null, fills); el("strong", null, t, row); return list(row, q.gaps.right.concat(q.gaps.extra || []).sort(), "Words for symbol " + t, gaps.changed); }), q.gaps.right);
 
     if (q.tree) {      // Flowcharts Advanced: a structure diagram with numbers in place of some words
       place = part("Finish the structure diagram");
@@ -749,34 +730,17 @@
       selects(item, count2.map(function (t) { const row = el("p", null, null, box); el("strong", null, t, row); return list(row, right.concat(q.tree.extra || []).sort(), "Words for box " + t, item.changed); }), right);
     }
 
-    if (q.draw) {
-      place = part("Read the story. Draw the flowchart");
-      q.draw.forEach(function (d, k) {
-        const item = add(place, ABC[k]);
-        el("p", "lb-story", d.text, item.body);
-        const mount = el("div", null, null, item.body), b = board(mount, d.flow, startOf(d.flow), item.changed), checks = d.checks.map(function (t) { return { type: t }; });
-        tidy(mount);
-        item.get = function () { const c = b.get(); return c.shapes.length ? JSON.stringify(c) : ""; };
-        item.set = function (v) { let c = startOf(d.flow); try { if (v) { c = F.clean(JSON.parse(v)); } } catch (e) { /* begin again */ } b.set(c); };
-        item.right = function () { const bad = mark(b.get(), d.flow, checks).find(function (r) { return !r.ok; }); item.why = bad ? bad.message : ""; return !bad; };
-        item.show = function () { b.set(solved(d.flow)); };
-      });
-
-      
-    }
-
-    if (q.stages) {      // the stages of a search or a sort to write, with the boxes of a lesson
-      place = part("Write the stages");
-      q.stages.forEach(function (d, k) {
-        const item = add(place, ABC[k]);
-        el("p", "lb-story", d.text, item.body);
-        const task = stageTask(el("div", null, null, item.body), d.stages, item.changed);
-        item.get = function () { const v = task.boxes().map(function (b) { return b.value.trim(); }); return v.some(Boolean) ? v.join("|") : ""; };
-        item.set = function (v) { const w = String(v).split("|"); task.boxes().forEach(function (b, i) { b.value = w[i] || ""; }); };
-        item.right = function () { const bad = task.fault(); item.why = bad ? bad.text : ""; return !bad; };
-        item.show = task.show;
-      });
-    }
+    place = part("Read the story. Draw the flowchart");
+    q.draw.forEach(function (d, k) {
+      const item = add(place, ABC[k]);
+      el("p", "lb-story", d.text, item.body);
+      const mount = el("div", null, null, item.body), b = board(mount, d.flow, startOf(d.flow), item.changed), checks = d.checks.map(function (t) { return { type: t }; });
+      tidy(mount);
+      item.get = function () { const c = b.get(); return c.shapes.length ? JSON.stringify(c) : ""; };
+      item.set = function (v) { let c = startOf(d.flow); try { if (v) { c = F.clean(JSON.parse(v)); } } catch (e) { /* begin again */ } b.set(c); };
+      item.right = function () { const bad = mark(b.get(), d.flow, checks).find(function (r) { return !r.ok; }); item.why = bad ? bad.message : ""; return !bad; };
+      item.show = function () { b.set(solved(d.flow)); };
+    });
 
     place = part("Find the mistake");
     const last = add(place, "");
@@ -1218,8 +1182,7 @@
   }
 
   // The task: one row of boxes for each stage. Tap the numbers, or type them
-  // edited: only on a worksheet, which has its own Check button. It is called after every change
-  function stageTask(host, o, edited) {
+  function stageTask(host, o) {
     const binary = o.method === "binary", right = stageRows(o), want = binary ? [right[0][0].slice()] : right.slice(1).map(function (r) { return [].concat.apply([], r); }), lines = [];
     if (binary) { while (want[0].length < (o.boxes || mostChecks(o.list.length))) { want[0].push(""); } }
     host.textContent = "";
@@ -1290,8 +1253,7 @@
     function clean() { lines.forEach(function (l) { l.line.classList.remove("is-right", "is-wrong"); l.boxes.forEach(function (b) { b.removeAttribute("aria-invalid"); }); }); }
     function changed() { clean(); used(); marks.clear(); }
     function values() { return lines.map(function (l) { return l.boxes.map(function (b) { return b.value; }); }); }
-    function show() { lines.forEach(function (l, r) { l.boxes.forEach(function (b, i) { b.value = want[r][i]; }); }); pick(null); }
-    const marks = edited ? { clear: edited } : checker(host, function () {
+    const marks = checker(host, function () {
       const bad = stageFault(o, values());
       clean();
       lines.forEach(function (l, r) { if (!bad || r < bad.row) { l.line.classList.add("is-right"); } });
@@ -1300,9 +1262,9 @@
       lines[bad.row].boxes[bad.at].setAttribute("aria-invalid", "true");
       pick(lines[bad.row].boxes[bad.at]);
       return { ok: false, text: bad.text };
-    }, function () { show(); lines.forEach(function (l) { l.line.classList.add("is-right"); }); });
+    }, function () { lines.forEach(function (l, r) { l.boxes.forEach(function (b, i) { b.value = want[r][i]; }); l.line.classList.add("is-right"); }); pick(null); });
     pick(every()[0]);
-    return { boxes: every, show: show, fault: function () { return stageFault(o, values()); } };
+    return { boxes: every };
   }
 
   // js/py-course.js: a "tree", "sort" or "stages" step is done when every answer is right

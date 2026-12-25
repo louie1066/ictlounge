@@ -1,16 +1,15 @@
 """Makes the worksheets of Flowcharts Advanced: the PDF files (files/flowchart-course-2/) and the online ones (content/flowchart-course-2/worksheet-N.json), from one list.
-The pages and the helpers are in make_flowchart_worksheets.py. New: "tree", a structure diagram to finish. Section 6 has no flowcharts: "choose" (the best method) and "stages" (write the stages) take their place, see methods_html(). Run: python3 scripts/make_flowchart2_worksheets.py [section numbers]"""
+The pages and the helpers are in make_flowchart_worksheets.py. New: "tree", a structure diagram to finish. Run: python3 scripts/make_flowchart2_worksheets.py [section numbers]"""
 import json
 import sys
 
 from make_flowchart2_section1 import ASK, FC2, ROOT, chart, choose, diagram, out, until
 from make_flowchart2_section3 import count
-from make_flowchart2_section6 import show, written
-from make_flowchart_worksheets import line, numbered, options, page, repeats, sheet_html, sums
+from make_flowchart_worksheets import numbered, page, repeats, sheet_html, sums
 from playwright.sync_api import sync_playwright
 
 FILES = ROOT / "files" / "flowchart-course-2"
-TITLES = {1: "Plan the Solution", 2: "Read, Trace and Fix", 3: "Standard Methods", 4: "Check the Data", 5: "Exam Skills", 6: "Faster Methods"}
+TITLES = {1: "Plan the Solution", 2: "Read, Trace and Fix", 3: "Standard Methods", 4: "Check the Data", 5: "Exam Skills"}
 SHEETS = {1: {
     "symbols": ["subroutine", "decision", "io"],
     "order": {"text": "A school wants a program for its canteen. Which job is first? Write a number for each job.",
@@ -107,49 +106,7 @@ SHEETS = {1: {
     "draw": [sums("A guide takes at least 10 people. Type the number of people. Show: Go, or: Wait.", ["INPUT People", *choose("People >= 10?", out("Go"), out("Wait"))], [([10], ["Go"]), ([9], ["Wait"]), ([25], ["Go"])], "People > 10?", symbols=ASK, checks=["decision"]),
              repeats("Type the kilometres of each run. Type 0 to stop. Show the number of runs.", ["Runs ← 0", "INPUT Km", "WHILE Km <> 0? DO", "Runs ← Runs + 1", "INPUT Km", "ENDWHILE", "OUTPUT Runs"], [([5, 3, 8, 0], [3]), ([12, 0], [1]), ([0], [0])], "Runs ← Runs + Km")],
     "mistake": {"text": "The question says: \u201cShow Pass for 40 marks or more.\u201d Ella writes this in her decision: \u201cMarks is more than 40?\u201d She gets no mark for it. What is wrong?",
-                "options": ["She must use signs, and 40 must be a Yes: Marks >= 40?", "She must use a rectangle, because Marks is a number.", "She must write the word Pass in the decision, not the number 40.", "Nothing is wrong. The words are easy to understand."]}},
- 6: {
-    "order": {"text": "This is a merge sort. Which step is first? Write a number for each step.",
-              "steps": ["Split the list until every item is alone", "Merge the single items in pairs", "Merge the new lists in pairs", "Stop when there is one list"],
-              "shown": ["Merge the new lists in pairs", "Stop when there is one list", "Split the list until every item is alone", "Merge the single items in pairs"]},
-    "choose": [["A school has 1200 student numbers in order. You want to find one number.", ["Binary search", "Linear search", "Merge sort"]],
-               ["Socks lie in a messy pile. You look for a green one, one time only.", ["Linear search", "Binary search", "Bubble sort"]],
-               ["A museum has 90,000 mixed records and a computer with a lot of memory. Put them in order.", ["Merge sort", "Bubble sort", "Binary search"]]],
-    "wordsText": "Describe a binary search for 40 in this list: 8, 15, 21, 33, 40, 52, 60.",
-    "words": [["The first middle value is", ".", ["33", "8", "40"]],
-              ["40 is larger, so throw away 33 and everything", "it.", ["before", "after", "around"]],
-              ["The new middle value is", ".", ["52", "40", "60"]],
-              ["40 is smaller, so only", "is left. It is the value.", ["one item", "two items", "no item"]]],
-    "stages": [{"text": "Use an insertion sort. Put 16, 5, 11, 2 in ascending order. Write the whole list after each item is put in place.", "stages": show("insertion", "Numbers", [16, 5, 11, 2], task=True)},
-               {"text": "Use a merge sort. Put these 8 numbers in descending order. Write each stage.", "stages": show("merge", "Numbers", [24, 51, 6, 13, 70, 35, 48, 19], down=True, task=True)},
-               {"text": "Use a binary search. The list has 8 items, so take the left one of the two in the middle. Find 44. Which values do you check?", "stages": show("binary", "Numbers", [3, 10, 19, 26, 37, 44, 58, 65], find=44, task=True)}],
-    "mistake": {"text": "Ravi uses a binary search to find 9 in this list: 14, 3, 27, 20, 9, 31, 6. He checks 20, 3 and 27. Then he says that 9 is not in the list. What is wrong?",
-                "options": ["The list is not sorted. He must sort it first, or use a linear search.", "He must begin with the first item. Then he checks 14 before 20.", "He must check the last item too. Then he can stop.", "Nothing is wrong. 9 is not in the list."]}}}
-
-
-def methods_html(q, done):
-    """The printed sheet of Section 6, with boxes to write in."""
-    def boxes(groups, full):
-        return '<div class="bx">' + "".join("<div>" + "".join(f"<span>{v if full else ''}</span>" for v in g) + "</div>" for g in groups) + "</div>"
-
-    def task(d):
-        got, items, binary = written(d["stages"])[0], d["stages"]["list"], d["stages"]["method"] == "binary"
-        if binary:
-            most = len(items).bit_length()      # as many boxes as on the page
-            checks = got[0][0] + [""] * (most - len(got[0][0]))
-            return f'<p>The list: <b>{", ".join(map(str, items))}</b></p><div class="st"><b>Your checks</b>{boxes([checks], done)}</div><p><small>You may not need every box.</small></p>'
-        return "".join(f'<div class="st"><b>{f"Stage {k}" if k else "Start"}</b>{boxes(r, done or not k)}</div>' for k, r in enumerate(got))
-    order = "".join(f'<div class="row">{line(str(q["order"]["steps"].index(s) + 1), done, "2.6rem")} {s}</div>' for s in q["order"]["shown"])
-    asks = "".join(f'<div class="ask"><p><b>{"abc"[k]}</b> {a}</p>{options(o, done)}</div>' for k, (a, o) in enumerate(q["choose"]))
-    words = "".join(f'<li>{a} {line(o[0], done, "8rem")}{" " if b[0].isalpha() else ""}{b}</li>' for a, b, o in q["words"])
-    todo = "".join(f'<div class="keep"><p><b>{"abc"[k]}</b> {d["text"]}</p>{task(d)}</div>' for k, d in enumerate(q["stages"]))
-    css = "<style>.st{display:grid;grid-template-columns:7rem 1fr;align-items:center;margin:0 0 9px}.bx{display:flex;gap:12px}.bx>div{display:flex}.bx span{border:1.5px solid #475569;min-width:44px;height:34px;line-height:34px;text-align:center;margin-left:-1.5px}.keep{break-inside:avoid;margin:0 0 20px}</style>"
-    return f'''{css}<h2>1. Put the steps in order</h2><p>{q["order"]["text"]}</p><div class="pair">{order}</div>
-<h2>2. Choose the method. Circle the right answer</h2>{asks}
-<h2>3. Finish the sentences</h2><p>{q["wordsText"]}</p><p>Words to use: {", ".join(sorted(w[2][0] for w in q["words"]))}</p><ol type="a">{words}</ol>
-<h2 class="new">4. Write the stages</h2>{todo}
-<div class="keep"><h2>5. Find the mistake</h2><p>{q["mistake"]["text"]}</p>{line(q["mistake"]["options"][0] if done else "", done)}{"" if done else line("", False)}</div>'''
-
+                "options": ["She must use signs, and 40 must be a Yes: Marks >= 40?", "She must use a rectangle, because Marks is a number.", "She must write the word Pass in the decision, not the number 40.", "Nothing is wrong. The words are easy to understand."]}}}
 
 if __name__ == "__main__":
     FILES.mkdir(parents=True, exist_ok=True)
@@ -160,7 +117,7 @@ if __name__ == "__main__":
         for number in todo:
             (FC2 / f"worksheet-{number}.json").write_text(json.dumps(SHEETS[number], ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             for done, end in ((False, "worksheet"), (True, "answers")):
-                g.set_content(page(number, TITLES[number], (methods_html if "stages" in SHEETS[number] else sheet_html)(SHEETS[number], done), done, "Flowcharts Advanced"))
+                g.set_content(page(number, TITLES[number], sheet_html(SHEETS[number], done), done, "Flowcharts Advanced"))
                 g.pdf(path=str(FILES / f"section-{number}-{end}.pdf"), prefer_css_page_size=True, print_background=True, tagged=True)
                 print("wrote", f"section-{number}-{end}.pdf")
         b.close()
