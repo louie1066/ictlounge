@@ -6990,7 +6990,7 @@ LOGIC_EXPR = re.compile(r"[A-Z()\s]+")
 BASE_CHECK_TYPES = {"records", "record", "unchanged", "complete", "current", "sorted", "filtered", "open", "saved", "object_saved", "enabled", "field", "fields", "primary_key",
                     "query_fields", "query_records", "query_sorted", "query_saved", "query_view",
                     "form_fields", "form_saved", "form_title", "form_labels", "form_layout", "form_size", "form_view",
-                    "report_of", "report_fields", "report_saved", "report_title", "report_labels", "report_group", "report_sorted", "report_total", "report_size", "report_fits", "report_page", "report_view", "report_pdf"}
+                    "report_of", "report_fields", "report_saved", "report_title", "report_labels", "report_group", "report_sorted", "report_total", "report_size", "report_fits", "report_page", "report_view", "report_pdf", "relationship", "query_tables"}
 BASE_TYPES = {"text": "Short Text", "long": "Long Text", "number": "Number", "money": "Currency", "date": "Date/Time", "yesno": "Yes/No", "auto": "AutoNumber"}
 BASE_FORMATS = {"number": ["", "Fixed", "Standard"], "money": ["", "Currency", "Fixed", "Standard"], "date": ["", "Long Date", "Medium Date"]}   # the same as FORMATS in js/access-course.js
 BASIC_CHECK_TYPES = {"valid", "output_has", "output_lacks", "order", "output_lines", "line", "no_line", "typed", "code_has", "code_lacks", "again",
@@ -7030,21 +7030,24 @@ def acc_base_problem(base):
             return f'every row of {t["name"]} needs {len(fields)} values'
     for x in [x for kind in ("queries", "forms", "reports") for x in base.get(kind, [])]:
         of = next((q["of"] for q in base.get("queries", []) if base.get("query") and base.get("report") and x in base.get("reports", []) and q["name"] == x.get("of")), x.get("of"))   # a report can have a query as its record source
-        if of not in [t["name"] for t in tables]:
+        ofs = of if isinstance(of, list) and base.get("relate") else [of]   # a query on two tables has a list of tables
+        if any(o not in [t["name"] for t in tables] for o in ofs):
             return f'{x["name"]} needs "of": the name of a table'
-        names_of = [f[0] for t in tables if t["name"] == of for f in t["fields"]]
+        names_of = [f[0] for t in tables if t["name"] in ofs for f in t["fields"]]
         cols = [c if isinstance(c, list) else [c] for c in x.get("columns", [])]   # a report that can be changed ("report": true)
         if x in base.get("reports", []) and (set(x) - ({"name", "of", "title", "columns", "group", "sort", "totals", "landscape", "view", "unsaved"} if base.get("report") else {"name", "of", "title", "fields", "where"}) or any(c[0] not in names_of or set(c[1] if len(c) > 1 else {}) - {"label", "width"} for c in cols)
                                              or any(n not in names_of for n in [s[0] for s in x.get("sort", []) + x.get("totals", [])] + [x.get("group")] * ("group" in x)) or any(s[1] not in ("Sum", "Count Records") for s in x.get("totals", []))):
             return f'the report {x["name"]} has a setting that js/access-course.js does not know, or a field that {x["of"]} does not have'
-        if x in base.get("queries", []) and (bool(base.get("query")) != ("grid" in x) or any(c[0] not in names_of or set(c[1] if len(c) > 1 else {}) - {"sort", "show", "criteria", "or"} for c in x.get("grid", []))):
+        if x in base.get("queries", []) and (bool(base.get("query")) != ("grid" in x) or any(c[0] not in names_of or set(c[1] if len(c) > 1 else {}) - {"sort", "show", "criteria", "or", "table"} for c in x.get("grid", []))):
             return f'the query {x["name"]} needs "grid" (with "query": true) or "fields", and only fields of {x["of"]}'
         boxes = [b if isinstance(b, list) else [b] for b in x.get("boxes", [])]   # a form that can be changed ("form": true)
         if x in base.get("forms", []) and (set(x) - ({"name", "of", "title", "layout", "boxes", "view", "unsaved"} if base.get("form") else {"name", "of", "title", "fields", "where"}) or x.get("layout", "columnar") not in ("columnar", "tabular") or any(b[0] not in names_of or set(b[1] if len(b) > 1 else {}) - {"label", "width"} for b in boxes)):
             return f'the form {x["name"]} has a setting that js/access-course.js does not know, or a field that {x["of"]} does not have'
     if any(set(x) != {"name", "text"} for x in base.get("import", [])):
         return 'each file in "import" needs a "name" and its "text"'
-    if any(n not in names for n in ([base["open"]] if isinstance(base.get("open"), str) else base.get("open", [])) if n):
+    if any(len(x) not in (4, 5) or any(f not in [y[0] for t in tables if t["name"] == n for y in t["fields"]] for n, f in (x[:2], x[2:4])) for x in base.get("relations", [])):
+        return 'each of "relations" needs a table, its field, the other table and its field, such as ["Animals", "AnimalID", "Visits", "AnimalID", true]'
+    if any(n not in names + ["Relationships"] * bool(base.get("relate")) for n in ([base["open"]] if isinstance(base.get("open"), str) else base.get("open", [])) if n):
         return f'"open" names an object that is not there: {base["open"]}'
     return ""
 
@@ -7154,7 +7157,7 @@ def load_pycourse(slug):
                     if not 0 < int(step["practice"]) <= len(sets):
                         sys.exit(f"{slug} {lesson['id']}: a step has \"practice\": {json.dumps(step['practice'])} but section {section['number']} has {len(sets)} sets of \"practice\" files")
                     one = {k: v for k, v in sets[int(step["practice"]) - 1].items() if k != "more"}
-                    for name in (one["file"], one["answer"], *pc_data_files(one)):
+                    for name in (one["file"], one["answer"], *pc_data_files(one), *([one["answer2"]] if one.get("answer2") else [])):
                         if not (ROOT / "files" / name).exists():
                             sys.exit(f"{slug} section {section['number']}: files/{name} does not exist")
                     step["practice"] = one
@@ -7232,8 +7235,13 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a sorted check needs \"by\", and a filtered check needs \"where\" or \"none\"")
                         if check["type"] == "saved" and not (step.get("base") or {}).get("save"):
                             sys.exit(f"{where}: a saved check needs a base with \"save\"")
+                        if check["type"] == "relationship":
+                            has = {(t["name"], f[0]) for t in step["base"]["tables"] for f in t["fields"]}
+                            if not (step["base"].get("relate") and len(check.get("by", [])) == 2 and {(check.get("one"), check["by"][0]), (check.get("many"), check["by"][1])} <= has):
+                                sys.exit(f"{where}: a relationship check needs a base with \"relate\", and \"one\", \"many\" and \"by\" with fields of these tables")
+                            continue
                         if check["type"].startswith("query_"):
-                            if not (step["base"].get("query") and {"query_fields": check.get("is"), "query_records": "where" in check, "query_sorted": check.get("by"), "query_saved": check.get("name"), "query_view": check.get("is") in ("result", "design")}[check["type"]]):
+                            if not (step["base"].get("query") and {"query_tables": check.get("is"), "query_fields": check.get("is"), "query_records": "where" in check, "query_sorted": check.get("by"), "query_saved": check.get("name"), "query_view": check.get("is") in ("result", "design")}[check["type"]]):
                                 sys.exit(f"{where}: a {check['type']} check needs a base with \"query\", and its own settings (see js/access-course.js)")
                             used = [n for w in ([check["where"]] if isinstance(check.get("where"), dict) else check.get("where", [])) for n in w] + [x[0] for x in check.get("by", [])] + (check["is"] if check["type"] == "query_fields" else [])
                             if any(n not in [f[0] for t in step["base"]["tables"] for f in t["fields"]] for n in used):
@@ -8444,10 +8452,12 @@ def pc_base_static(base):
         out += f'<p class="acc-staticname">{esc(t["name"])}</p><div class="acc-staticbox"><table class="acc-static" aria-label="{esc(t["name"])} table"><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>\n'
     for q in [q for q in base.get("queries", []) if q.get("grid")]:   # a query: its design grid, one column for each field
         grid = [(c[0], c[1] if len(c) > 1 else {}) for c in q["grid"]]
-        lines = [("Field", [f for f, x in grid]), ("Table", [q["of"]] * len(grid)), ("Sort", [x.get("sort", "") for f, x in grid]), ("Show", ["Yes" if x.get("show", True) else "No" for f, x in grid]), ("Criteria", [x.get("criteria", "") for f, x in grid])]
+        lines = [("Field", [f for f, x in grid]), ("Table", [x.get("table", q["of"] if isinstance(q["of"], str) else q["of"][0]) for f, x in grid]), ("Sort", [x.get("sort", "") for f, x in grid]), ("Show", ["Yes" if x.get("show", True) else "No" for f, x in grid]), ("Criteria", [x.get("criteria", "") for f, x in grid])]
         lines += [("or", [x.get("or", "") for f, x in grid])] if any(x.get("or") for f, x in grid) else []
         rows = "".join(f'<tr><th scope="row">{h}:</th>' + "".join(f"<td>{esc(v)}</td>" for v in vals) + "</tr>" for h, vals in lines)
         out += f'<p class="acc-staticname">{esc(q["name"])} in Design View</p><div class="acc-staticbox"><table class="acc-static" aria-label="Design grid of the query {esc(q["name"])}"><tbody>{rows}</tbody></table></div>\n'
+    if base.get("relate") and base.get("relations"):   # the relationships in words
+        out += '<p class="acc-staticname">Relationships</p><ul>' + "".join(f'<li>{esc(x[0])}.{esc(x[1])} to {esc(x[2])}.{esc(x[3])}, one to many, referential integrity {"on" if x[4:] == [True] else "off"}</li>' for x in base["relations"]) + "</ul>\n"
     for f in base.get("forms", []) if base.get("form") else []:   # a form: its title, and its labels with the first record (columnar) or the first five (tabular)
         t = next(t for t in base["tables"] if t["name"] == f["of"])
         names = [x[0] for x in t["fields"]]
@@ -8555,7 +8565,8 @@ def pc_practice_set(pr, intro):
     name = f'<p class="xl-files-name"><strong>{esc(pr["name"])}</strong></p>' if pr.get("name") else ""
     return (f'<div class="xl-files">{name}{text}<p class="quiz-buttons xl-files-buttons">'
             f'<a class="quiz-button" href="../files/{esc(pr["file"])}" download>Practice file (.{ext})</a>{more}'
-            f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["answer"])}" download>Model answer (.{pr["answer"].rsplit(".", 1)[-1]})</a></p>{extra}</div>\n')
+            f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["answer"])}" download>Model answer (.{pr["answer"].rsplit(".", 1)[-1]})</a>'
+            + (f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["answer2"])}" download>Model answer (.{pr["answer2"].rsplit(".", 1)[-1]})</a>' if pr.get("answer2") else "") + f"</p>{extra}</div>\n")
 
 
 def pc_device_note(course):

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>An AutoNumber links to a Number field with the size Long Integer, also when the field names are different. An AutoNumber does not link to a Short Text field</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Can you link these two fields?</text>
+  <text x="150" y="82" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Primary key</text>
+  <text x="414" y="82" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Foreign key</text>
+  <rect x="16" y="98" width="238" height="80" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="135" y="131" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AnimalID</text>
+  <text x="135" y="160" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">AutoNumber</text>
+  <path d="M258 138H294" stroke="#1e293b" stroke-width="4"/>
+  <rect x="298" y="98" width="244" height="80" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="420" y="131" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AnimalID</text>
+  <text x="420" y="160" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Number, Long Integer</text>
+  <path transform="translate(588 138) scale(1.5)" d="M-11 1L-3 9L12 -9" fill="none" stroke="#15803d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="194" width="238" height="80" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="135" y="227" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AnimalID</text>
+  <text x="135" y="256" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">AutoNumber</text>
+  <path d="M258 234H294" stroke="#1e293b" stroke-width="4"/>
+  <rect x="298" y="194" width="244" height="80" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="420" y="227" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">PetNumber</text>
+  <text x="420" y="256" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Number, Long Integer</text>
+  <path transform="translate(588 234) scale(1.5)" d="M-11 1L-3 9L12 -9" fill="none" stroke="#15803d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="290" width="238" height="80" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="135" y="323" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AnimalID</text>
+  <text x="135" y="352" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">AutoNumber</text>
+  <path d="M258 330H294" stroke="#1e293b" stroke-width="4"/>
+  <rect x="298" y="290" width="244" height="80" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="420" y="323" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AnimalID</text>
+  <text x="420" y="352" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Short Text</text>
+  <path transform="translate(588 330) scale(1.5)" d="M-9 -9L9 9M9 -9L-9 9" fill="none" stroke="#b91c1c" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="16" y="392" width="608" height="72" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
+  <text x="320" y="422" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The names can be different.</text>
+  <text x="320" y="450" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The kind of data must be the same.</text>
+</svg>

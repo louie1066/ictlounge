@@ -4,7 +4,7 @@
 const fs = require("fs"), path = require("path"), A = require("../js/access-course.js");
 let n = 0, bad = 0;
 function ok(good, label, extra) { n++; if (!good) { bad++; console.log("FAIL", label, extra === undefined ? "" : JSON.stringify(extra)); } }
-const rows = (st) => st.tabs.map((t) => [t.name, t.key, t.fields.map((f) => [f.n, f.t, f.s, f.f, f.d, !!f.q, f.dv, f.vr, f.vt, f.li, !!f.lo]), t.rows.map((r) => r.v)]).concat(st.qs.map((q) => ["query", q.name, q.tb, q.cols]), st.fs.map((f) => ["form", f.name, f.of, f.title, f.lay, f.box]), st.rs.map((r) => ["report", r.name, r.of, r.title, r.box, r.grp, r.sort, r.tot, r.land]));
+const rows = (st) => st.tabs.map((t) => [t.name, t.key, t.fields.map((f) => [f.n, f.t, f.s, f.f, f.d, !!f.q, f.dv, f.vr, f.vt, f.li, !!f.lo]), t.rows.map((r) => r.v)]).concat(st.qs.map((q) => ["query", q.name, q.tb, q.cols]), st.fs.map((f) => ["form", f.name, f.of, f.title, f.lay, f.box]), st.rs.map((r) => ["report", r.name, r.of, r.title, r.box, r.grp, r.sort, r.tot, r.land])).concat(st.rel.map((r) => ["relationship", r.a, r.af, r.b, r.bf, r.e]));
 process.argv.slice(2).forEach((file) => {
   const data = JSON.parse(fs.readFileSync(file, "utf8")), here = path.basename(file);
   (data.lessons || []).forEach((les) => {

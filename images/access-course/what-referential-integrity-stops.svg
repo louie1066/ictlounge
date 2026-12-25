@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Access stops a visit for animal 12, because there is no animal 12. It stops you when you delete Rolo, because he still has 3 visits. A visit for animal 4 is fine, because that is Rolo. Deleting Hazel is fine, because she has no visits</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What does referential integrity stop?</text>
+  <rect x="16" y="62" width="608" height="70" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <path transform="translate(52 97) scale(1.3)" d="M-9 -9L9 9M9 -9L-9 9" fill="none" stroke="#b91c1c" stroke-width="4.5" stroke-linecap="round"/>
+  <text x="88" y="105" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Add a visit for animal 12</text>
+  <text x="372" y="105" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">There is no animal 12.</text>
+  <rect x="16" y="144" width="608" height="70" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <path transform="translate(52 179) scale(1.3)" d="M-9 -9L9 9M9 -9L-9 9" fill="none" stroke="#b91c1c" stroke-width="4.5" stroke-linecap="round"/>
+  <text x="88" y="187" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Delete Rolo</text>
+  <text x="372" y="187" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">He still has 3 visits.</text>
+  <rect x="16" y="226" width="608" height="70" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <path transform="translate(52 261) scale(1.3)" d="M-11 1L-3 9L12 -9" fill="none" stroke="#15803d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="88" y="269" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Add a visit for animal 4</text>
+  <text x="372" y="269" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Animal 4 is Rolo.</text>
+  <rect x="16" y="308" width="608" height="70" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <path transform="translate(52 343) scale(1.3)" d="M-11 1L-3 9L12 -9" fill="none" stroke="#15803d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="88" y="351" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Delete Hazel</text>
+  <text x="372" y="351" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">She has no visits.</text>
+  <rect x="16" y="396" width="608" height="68" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="438" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">First the animal, then its visits.</text>
+</svg>

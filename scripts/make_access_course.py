@@ -7,15 +7,17 @@ from pathlib import Path
 from make_access_diagrams import ALT
 
 PC = Path(__file__).resolve().parent.parent / "content" / "access-course"
-BUILT = {1: "section-1-meet-access", 2: "section-2-build-a-table", 3: "section-3-keep-data-correct", 4: "section-4-find-sort-and-filter", 5: "section-5-your-first-queries", 6: "section-6-better-questions", 7: "section-7-forms", 8: "section-8-reports"}   # section number -> its picture
+BUILT = {1: "section-1-meet-access", 2: "section-2-build-a-table", 3: "section-3-keep-data-correct", 4: "section-4-find-sort-and-filter", 5: "section-5-your-first-queries", 6: "section-6-better-questions", 7: "section-7-forms", 8: "section-8-reports", 9: "section-9-two-tables"}   # section number -> its picture
 PRACTICE_TEXT = {2: "First mend the table Friends, then build the table Games.",
                  3: "Add rules, a list and messages to the table Members, then import the text file.",
                  4: "Sort, find and filter the table Plants, then type what you found in the table Answers.",
                  5: "Make three queries on the table Bikes. The model answer is a PDF with the design grid and the result of each query.",
                  6: "Make four queries on the table Volunteers. The model answer is a PDF with the design grid and the result of each query.",
                  7: "Make a form for the table Bookings, change its layout, and use it to add and change bookings. The model answer is a PDF with the finished form.",
-                 8: "Make a report from the table Sales with groups, a count and a sum, fit it on one page, and save it as a PDF. The model answer is a PDF with the finished report."}   # when the practice file is not the project
+                 8: "Make a report from the table Sales with groups, a count and a sum, fit it on one page, and save it as a PDF. The model answer is a PDF with the finished report.",
+                 9: "Mend one wrong number, link the tables Cottages and Bookings, and make a query on both. There are two model answers: the linked tables as an Access file, and the finished query as a PDF."}   # when the practice file is not the project
 ANSWER_PDF = {5, 6, 7, 8}   # queries, forms and reports cannot be put in an .accdb here, so the model answer is a PDF
+ANSWER_2 = {9}   # linked tables in an .accdb, and a PDF for the query
 PRACTICE_DATA = {3: "new-members.csv"}   # a file to import, in files/access-course
 SECTIONS = [
     ("Meet Access", "Find out what a database is, find your way around the Access window, move around a table, and add, change, delete and save records."),
@@ -63,6 +65,8 @@ for n, (title, summary) in enumerate(SECTIONS, 1):
                     "practice": {"file": f"access-course/section-{n}-practice.accdb", "answer": f"access-course/section-{n}-model-answer.{'pdf' if n in ANSWER_PDF else 'accdb'}"}})
     if n in PRACTICE_TEXT:
         sec["practice"]["text"] = PRACTICE_TEXT[n]
+    if n in ANSWER_2:
+        sec["practice"]["answer2"] = f"access-course/section-{n}-model-answer.pdf"
     if n in PRACTICE_DATA:
         sec["practice"]["data"] = f"access-course/{PRACTICE_DATA[n]}"
     course["sections"].append(sec)

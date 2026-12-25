@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Animals has Misty 2, Rolo 4 and Hazel 7. Visits has two visits for animal 2 and one for animal 4. The result has Misty twice and Rolo once. Hazel has no visits, so she is not in the result</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Only the records that match</text>
+  <text x="126" y="80" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Animals</text>
+  <rect x="16" y="92" width="106" height="40" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="25" y="118.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">AnimalID</text>
+  <rect x="122" y="92" width="124" height="40" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="131" y="118.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <rect x="16" y="132" width="106" height="40" rx="0" fill="#fef3c7" stroke="#64748b" stroke-width="2"/>
+  <text x="113" y="158.84" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="122" y="132" width="124" height="40" rx="0" fill="#fef3c7" stroke="#64748b" stroke-width="2"/>
+  <text x="131" y="158.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Misty</text>
+  <rect x="16" y="172" width="106" height="40" rx="0" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+  <text x="113" y="198.84" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="122" y="172" width="124" height="40" rx="0" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+  <text x="131" y="198.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Rolo</text>
+  <rect x="16" y="212" width="106" height="40" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="113" y="238.84" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">7</text>
+  <rect x="122" y="212" width="124" height="40" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="131" y="238.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Hazel</text>
+  <text x="490" y="80" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Visits</text>
+  <rect x="348" y="92" width="106" height="40" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="357" y="118.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">AnimalID</text>
+  <rect x="454" y="92" width="170" height="40" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="463" y="118.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Reason</text>
+  <rect x="348" y="132" width="106" height="40" rx="0" fill="#fef3c7" stroke="#64748b" stroke-width="2"/>
+  <text x="445" y="158.84" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="454" y="132" width="170" height="40" rx="0" fill="#fef3c7" stroke="#64748b" stroke-width="2"/>
+  <text x="463" y="158.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Check-up</text>
+  <rect x="348" y="172" width="106" height="40" rx="0" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+  <text x="445" y="198.84" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="454" y="172" width="170" height="40" rx="0" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+  <text x="463" y="198.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Sore paw</text>
+  <rect x="348" y="212" width="106" height="40" rx="0" fill="#fef3c7" stroke="#64748b" stroke-width="2"/>
+  <text x="445" y="238.84" font-size="19" text-anchor="end" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="454" y="212" width="170" height="40" rx="0" fill="#fef3c7" stroke="#64748b" stroke-width="2"/>
+  <text x="463" y="238.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Vaccination</text>
+  <path d="M150 258L214 296" fill="none" stroke="#a4373a" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M490 258L426 296" fill="none" stroke="#a4373a" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="292" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Result</text>
+  <rect x="172" y="304" width="130" height="40" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="181" y="330.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <rect x="302" y="304" width="170" height="40" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="311" y="330.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Reason</text>
+  <rect x="172" y="344" width="130" height="40" rx="0" fill="#fef3c7" stroke="#64748b" stroke-width="2"/>
+  <text x="181" y="370.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Misty</text>
+  <rect x="302" y="344" width="170" height="40" rx="0" fill="#fef3c7" stroke="#64748b" stroke-width="2"/>
+  <text x="311" y="370.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Check-up</text>
+  <rect x="172" y="384" width="130" height="40" rx="0" fill="#fef3c7" stroke="#64748b" stroke-width="2"/>
+  <text x="181" y="410.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Misty</text>
+  <rect x="302" y="384" width="170" height="40" rx="0" fill="#fef3c7" stroke="#64748b" stroke-width="2"/>
+  <text x="311" y="410.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Vaccination</text>
+  <rect x="172" y="424" width="130" height="40" rx="0" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+  <text x="181" y="450.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Rolo</text>
+  <rect x="302" y="424" width="170" height="40" rx="0" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+  <text x="311" y="450.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Sore paw</text>
+  <rect x="490" y="304" width="134" height="160" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="557" y="344" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Hazel</text>
+  <text x="557" y="376" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">has no</text>
+  <text x="557" y="402" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">visits, so</text>
+  <text x="557" y="428" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">she is not</text>
+  <text x="557" y="453" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">there.</text>
+</svg>
