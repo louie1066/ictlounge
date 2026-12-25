@@ -1,4 +1,4 @@
-/* PHP Basic course: runs real PHP 8.5 (js/vendor/php, WebAssembly) in this Web Worker, so slow code never freezes the page.
+/* PHP Basic, and PHP and SQL: runs real PHP 8.5 (js/vendor/php, WebAssembly) in this Web Worker, so slow code never freezes the page.
    The page (js/php-run.js) ends this worker with terminate() on Stop or at its time limit: PHP code cannot block that.
 
    Why this is safe:
@@ -8,18 +8,23 @@
      list says what stays, not what goes.
    - PHP's own way into JavaScript (the Vrzno extension) is given an empty object in js/vendor/php/php8.5.js, and its functions
      are switched off in php.ini below.
-   - PHP's files (/www) exist only in this worker's memory.
+   - PHP's files (/www) exist only in this worker's memory. That includes the database: each Run starts with a fresh copy.
+   - PHP cannot load a library that learner code has made: js/vendor/php/php8.5.js takes only the ones in LIBS.
 
-   Messages in:  { op: "load", module }  module: compiled PHP from an earlier worker on this page (then nothing is downloaded)
-                 { op: "run", id, files: { "index.php": "..." }, main, query, body, method, keep }  query and body: the raw text of a form
-                 ("game=Maze&qty=2"), read by PHP itself. keep: leave files made by the last run
+   Messages in:  { op: "load", module, db }  module: compiled files from an earlier worker on this page (then nothing is downloaded). db: true to
+                 load the database part (SQLite, used from PHP with PDO) too
+                 { op: "run", id, files: { "index.php": "..." }, main, query, body, method, keep, data }  query and body: the raw text of a form
+                 ("game=Maze&qty=2"), read by PHP itself. keep: leave files made by the last run.
+                 data: { "shop.db": Uint8Array }  database files. With keep, only the ones that are missing are written
    Messages out: { type: "progress", loaded, total }, { type: "starting" }, { type: "module", module }, { type: "ready", ms, version },
-                 { type: "failed", message }, { type: "flood", id, html }, { type: "done", id, html, log, ms, memory, broken } */
+                 { type: "failed", message }, { type: "flood", id, html }, { type: "done", id, html, log, ms, memory, broken, db }
+                 db (only when the database part is loaded): what is in the database files after the run, see READ below */
 importScripts("vendor/php/php8.5.js" + self.location.search);
 (function () {
   "use strict";
-  // SIZE: from scripts/make_php_engine.py. V: change it whenever that script makes a new file, so browsers fetch the new one.
-  var SIZE = 4061132, V = "8.5.2-1", CACHE = "computelounge-php";
+  // size: from scripts/make_php_engine.py. v: change it whenever that script makes a new file, so browsers fetch the new one.
+  var PHP_FILE = { name: "php8.5.wasm", size: 4061132, v: "8.5.2-1" }, CACHE = "computelounge-php";
+  var LIBS = [{ name: "libsqlite3.so", size: 940825, v: "3.46.1-1" }, { name: "php8.5-pdo-sqlite.so", size: 16826, v: "8.5.2-1" }];
   var MAX_OUT = 500000;   // characters of HTML from one run, then the run is stopped (an endless loop with echo)
   var INI = [
     "display_errors=1", "log_errors=1", "error_reporting=32767", "fatal_error_backtraces=0",
@@ -27,21 +32,23 @@ importScripts("vendor/php/php8.5.js" + self.location.search);
     "disable_functions=vrzno_eval,vrzno_run,vrzno_timeout,vrzno_await,vrzno_env,vrzno_shared,vrzno_import,vrzno_target,vrzno_zval,dl"
   ].join("\n") + "\n";
   var post = self.postMessage.bind(self), now = performance.now.bind(performance), decoder = new TextDecoder();
-  var php = null, out = [], log = [], flood = 0, current = 0, used = false;
+  var php = null, out = [], log = [], flood = 0, current = 0, used = false, hasDb = false;
 
   function fail(message) { post({ type: "failed", message: message }); }
 
   /* ---------- Getting PHP: from the browser's cache, or a download with progress ---------- */
 
-  function url() { return new URL("vendor/php/php8.5.wasm.gz?v=" + V, self.location.href).href; }
+  function url(file) { return new URL("vendor/php/" + file.name + ".gz?v=" + file.v, self.location.href).href; }
   function openCache() {   // missing on an http page, refused in some private windows: then PHP downloads again next time
     try { return typeof caches === "undefined" ? Promise.resolve(null) : caches.open(CACHE).catch(function () { return null; }); }
     catch (e) { return Promise.resolve(null); }
   }
-  function download() {
-    return fetch(url()).then(function (r) {
+  var loaded = 0, total = 0, shown = 0;   // bytes of every file that is downloading, for one progress bar
+  function download(file) {
+    total += file.size;
+    return fetch(url(file)).then(function (r) {
       if (!r.ok || !r.body) { throw new Error("status " + r.status); }
-      var reader = r.body.getReader(), parts = [], got = 0, shown = 0;
+      var reader = r.body.getReader(), parts = [], got = 0;
       return (function pump() {
         return reader.read().then(function (step) {
           if (step.done) {
@@ -51,20 +58,22 @@ importScripts("vendor/php/php8.5.js" + self.location.search);
           }
           parts.push(step.value);
           got += step.value.length;
-          if (got - shown > 65536) { shown = got; post({ type: "progress", loaded: Math.min(got, SIZE), total: SIZE }); }
+          loaded += step.value.length;
+          if (loaded - shown > 65536) { shown = loaded; post({ type: "progress", loaded: Math.min(loaded, total), total: total }); }
           return pump();
         });
       }());
     });
   }
-  function bytes() {
+  function bytes(file) {
+    var at = url(file);
     return openCache().then(function (cache) {
-      return (cache ? cache.match(url()).catch(function () { return null; }) : Promise.resolve(null)).then(function (hit) {
+      return (cache ? cache.match(at).catch(function () { return null; }) : Promise.resolve(null)).then(function (hit) {
         if (hit) { return hit.arrayBuffer().then(function (b) { return new Uint8Array(b); }); }
-        return download().then(function (all) {
+        return download(file).then(function (all) {
           if (cache) {   // drop copies of older versions, then keep this one
-            cache.keys().then(function (keys) { return Promise.all(keys.map(function (k) { return cache.delete(k); })); })
-              .then(function () { return cache.put(url(), new Response(all, { headers: { "Content-Type": "application/octet-stream" } })); })
+            cache.keys().then(function (keys) { return Promise.all(keys.filter(function (k) { return k.url.split("?")[0] === at.split("?")[0]; }).map(function (k) { return cache.delete(k); })); })
+              .then(function () { return cache.put(at, new Response(all, { headers: { "Content-Type": "application/octet-stream" } })); })
               .catch(function () { /* not saved: it downloads again next visit */ });
           }
           return all;
@@ -82,6 +91,18 @@ importScripts("vendor/php/php8.5.js" + self.location.search);
     }
     return WebAssembly.compileStreaming(unzipped()).catch(function () {
       return unzipped().arrayBuffer().then(function (b) { return WebAssembly.compile(b); });
+    });
+  }
+
+  // The files this page needs, compiled: { php, libs: { "libsqlite3.so": module, ... } }
+  function getAll(db) {
+    return Promise.all([PHP_FILE].concat(db ? LIBS : []).map(bytes)).then(function (all) {
+      post({ type: "starting" });
+      return Promise.all(all.map(compile));
+    }).then(function (modules) {
+      var libs = {};
+      modules.slice(1).forEach(function (m, k) { libs[LIBS[k].name] = m; });
+      return { php: modules[0], libs: libs };
     });
   }
 
@@ -135,9 +156,11 @@ importScripts("vendor/php/php8.5.js" + self.location.search);
   }
   function text(list) { return decoder.decode(new Uint8Array(list)); }
 
-  function start(module) {
-    var t0 = now();
+  function start(compiled, db) {
+    var t0 = now(), module = compiled.php;
+    hasDb = !!db;
     return self.PHP({
+      clLibs: compiled.libs,
       stdin: function () { return null; },
       stdout: byteTo(out, true),
       stderr: byteTo(log, false),
@@ -150,7 +173,7 @@ importScripts("vendor/php/php8.5.js" + self.location.search);
       php = m;
       return php.ccall("pib_storage_init", "number", [], [], { async: true });
     }).then(function () {
-      php.FS.writeFile("/php.ini", INI);
+      php.FS.writeFile("/php.ini", INI + (hasDb ? "extension=php8.5-pdo-sqlite.so\n" : ""));
       return php.ccall("pib_init", "number", ["string"], ["embed"], { async: true });
     }).then(function () {
       var left = lock();
@@ -176,6 +199,27 @@ importScripts("vendor/php/php8.5.js" + self.location.search);
     parts.slice(0, -1).forEach(function (p) { dir += "/" + p; if (!php.FS.analyzePath(dir).exists) { php.FS.mkdir(dir); } });
     php.FS.writeFile("/www/" + name, String(code));
   }
+  // Reads the database files after a run, in a PHP run of its own: [{ file, tables: [{ name, columns, rows, count }] }]. rows: 300 at most.
+  // tables is [] for a file with no tables, which is what a wrong file name makes. error: the file is not a database, or it is damaged
+  var READ = "?><?php (function () { $out = []; foreach (glob('/www/*') as $f) { if (!is_file($f)) { continue; } " +
+    "if (filesize($f) && file_get_contents($f, false, null, 0, 15) !== 'SQLite format 3' || !filesize($f) && !preg_match('/\\.(db|sqlite3?)$|\\/[^.]*$/', $f)) { continue; } " +
+    "$one = ['file' => basename($f), 'tables' => []]; try { $db = new PDO('sqlite:' . $f); " +
+    "foreach ($db->query(\"SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite~_%' ESCAPE '~' ORDER BY rootpage LIMIT 20\")->fetchAll(PDO::FETCH_COLUMN) as $t) { " +
+    "$q = '\"' . str_replace('\"', '\"\"', $t) . '\"'; " +
+    "$one['tables'][] = ['name' => $t, 'columns' => array_column($db->query(\"PRAGMA table_info($q)\")->fetchAll(PDO::FETCH_ASSOC), 'name'), " +
+    "'count' => $db->query(\"SELECT COUNT(*) FROM $q\")->fetchColumn(), " +
+    "'rows' => array_map(fn($r) => array_map(fn($v) => is_string($v) ? substr($v, 0, 500) : $v, $r), $db->query(\"SELECT * FROM $q LIMIT 300\")->fetchAll(PDO::FETCH_NUM))]; } " +
+    "} catch (Throwable $e) { $one['error'] = $e->getMessage(); } $out[] = $one; } " +
+    "file_put_contents('/cl/db.json', json_encode($out, JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR)); })();";
+  function pib(code) {   // one PHP request: run the code, then end the request. That sends the last output, and clears every variable and function
+    return php.ccall("pib_run", "number", ["string"], [code], { async: true }).then(function () {
+      php.FS.chdir("/");   // PHP looks for its settings (php.ini) in the folder it is in
+      return php.ccall("pib_refresh", "number", [], [], { async: true });
+    });
+  }
+  function readDb() {
+    return pib(READ).then(function () { return JSON.parse(php.FS.readFile("/cl/db.json", { encoding: "utf8" })); });
+  }
   function run(d) {
     var t0 = now(), broken = false, main = String(d.main || "index.php");
     current = d.id;
@@ -185,6 +229,7 @@ importScripts("vendor/php/php8.5.js" + self.location.search);
     try {
       if (!d.keep || !php.FS.analyzePath("/www").exists) { wipe("/www"); }
       wipe("/cl");
+      Object.keys(d.data || {}).forEach(function (name) { if (/^\w+\.db$/.test(name) && !php.FS.analyzePath("/www/" + name).exists) { php.FS.writeFile("/www/" + name, d.data[name]); } });
       Object.keys(d.files || {}).forEach(function (name) { write(name, d.files[name]); });
       php.FS.writeFile("/cl/in.json", JSON.stringify({ query: String(d.query || ""), body: String(d.body || ""), method: d.method === "POST" ? "POST" : "GET", main: main }));
     } catch (e) {
@@ -197,14 +242,13 @@ importScripts("vendor/php/php8.5.js" + self.location.search);
       "$_SERVER['PHP_SELF'] = $_SERVER['SCRIPT_NAME'] = '/' . $_SERVER['cl']['main']; $_SERVER['QUERY_STRING'] = $_SERVER['cl']['query']; " +
       "$_SERVER['cl'] = '/www/' . $_SERVER['cl']['main']; require (function () { $f = $_SERVER['cl']; unset($_SERVER['cl']); return $f; })();";
     // When memory runs out PHP ends with an exception here, so the call is made inside a promise
-    Promise.resolve().then(function () { return php.ccall("pib_run", "number", ["string"], [code], { async: true }); }).catch(function () { broken = true; }).then(function () {
-      // The refresh ends the PHP request: it sends the last output, and clears every variable and function for the next run
-      if (broken) { return null; }
-      php.FS.chdir("/");   // PHP looks for its settings (php.ini) in the folder it is in
-      return php.ccall("pib_refresh", "number", [], [], { async: true });
-    }).catch(function () { broken = true; }).then(function () {
+    Promise.resolve().then(function () { return pib(code); }).catch(function () { broken = true; }).then(function () {
       if (flood) { return; }
-      post({ type: "done", id: d.id, html: text(out), log: text(log), ms: Math.round(now() - t0), memory: php.HEAPU8 ? php.HEAPU8.length : 0, broken: broken });
+      var done = { type: "done", id: d.id, html: text(out), log: text(log), ms: Math.round(now() - t0), memory: 0, broken: broken };
+      return (hasDb && !broken ? readDb().then(function (db) { done.db = db; }).catch(function () { done.db = null; }) : Promise.resolve()).then(function () {
+        done.memory = php.HEAPU8 ? php.HEAPU8.length : 0;
+        post(done);
+      });
     });
   }
 
@@ -213,13 +257,10 @@ importScripts("vendor/php/php8.5.js" + self.location.search);
     if (d.op === "run") { if (php) { run(d); } return; }
     if (d.op !== "load" || used) { return; }
     used = true;
-    (d.module ? Promise.resolve(d.module) : bytes().then(function (data) {
-      post({ type: "starting" });
-      return compile(data);
-    }).then(function (module) {
-      try { post({ type: "module", module: module }); } catch (err) { /* this browser cannot share it: the next worker compiles again */ }
-      return module;
-    })).then(start).catch(function (err) {
+    (d.module ? Promise.resolve(d.module) : getAll(d.db).then(function (compiled) {
+      try { post({ type: "module", module: compiled }); } catch (err) { /* this browser cannot share it: the next worker compiles again */ }
+      return compiled;
+    })).then(function (compiled) { return start(compiled, d.db); }).catch(function (err) {
       fail(err && err.message === "old browser" ? "old" : /status|fetch|network|load failed/i.test(String(err && err.message)) ? "network" : /memory/i.test(String(err && err.message)) ? "memory" : "start " + (err && err.message));
     });
   };

@@ -1005,8 +1005,10 @@
     // PHP Basic (data-course="php-course", run by js/php-run.js and js/php-worker.js): the code is index.php. Run sends it through real PHP in
     // a Web Worker. The preview has two views: Page (how it looks) and HTML sent (what the server sends). A Stop button ends a run, and PHP
     // (4 MB) downloads once, when the first editor of the page comes into view.
-    var PHPC = kit.course === "php-course" && !!window.PhpRun, PR = window.PhpRun;
-    var root = el("div", "ce py pc-editor pc-editor--html" + (MDC ? " hc-md ce--wrap" : "") + (PHPC ? " hc-php" : "") + (isTask ? " pc-editor--task" : "") + (C2 ? " hc-c2" : "") + (JSC ? " hc-js" + (PAGEJS ? " hc-js-page" : " hc-js-console") : "") + (SQLC ? " hc-sql" : ""));
+    // PHP and SQL ("php-course-2") is the same, with a shop database for the code to open and a third view, Database: the tables after the run.
+    var PHPC = /^php-course(-2)?$/.test(kit.course) && !!window.PhpRun, PR = window.PhpRun, DBC = PHPC && kit.course === "php-course-2";
+    if (DBC && !PR.hasShop) { PR.hasShop = true; PR.database({ "shop.db": "../files/sql-course/shop-small.db" + ((/\?.*$/.exec((document.querySelector("script[src*='php-run.js']") || {}).src || "") || [""])[0]) }); }
+    var root = el("div", "ce py pc-editor pc-editor--html" + (MDC ? " hc-md ce--wrap" : "") + (PHPC ? " hc-php" : "") + (DBC ? " hc-db" : "") + (isTask ? " pc-editor--task" : "") + (C2 ? " hc-c2" : "") + (JSC ? " hc-js" + (PAGEJS ? " hc-js-page" : " hc-js-console") : "") + (SQLC ? " hc-sql" : ""));
     // File tabs: opts.files holds the other files of the website ({ "styles.css": "...", "about.html": "..." }); opts.code is the
     // main page. files is null for a page on its own (every HTML Course 1 editor).
     var mainName = opts.main || (MDC ? "page.md" : PHPC ? "index.php" : SQLC ? "query.sql" : JSC && !PAGEJS ? "script.js" : "index.html");
@@ -1314,7 +1316,7 @@
     }
     var frameWrap = el("div", "hc-framewrap");
     frameWrap.appendChild(frame);
-    var mdHtml = null;
+    var mdHtml = null, dbBox = null;
     if (MDC || PHPC) {   // Page | HTML: the finished page, or the HTML that the Markdown or the PHP made
       mdHtml = el("pre", "hc-mdhtml");
       mdHtml.id = "hc-mdhtml-" + n;
@@ -1325,7 +1327,16 @@
       var viewBar = el("div", "hc-filetabs hc-mdviews");
       viewBar.setAttribute("role", "tablist");
       viewBar.setAttribute("aria-label", "What the preview shows");
-      var views = [["Page", frame], [PHPC ? "HTML sent" : "See the HTML", mdHtml]].map(function (v, k) {
+      if (DBC) {
+        dbBox = el("div", "hc-mdhtml hc-dbbox");
+        dbBox.id = "hc-dbbox-" + n;
+        dbBox.hidden = true;
+        dbBox.setAttribute("role", "tabpanel");
+        dbBox.setAttribute("aria-labelledby", "hc-mdview-" + n + "-2");
+        dbBox.appendChild(el("p", "hc-sqlnote", "Press Run. Then this shows the tables in the database."));
+        frameWrap.appendChild(dbBox);
+      }
+      var views = [["Page", frame], [PHPC ? "HTML sent" : "See the HTML", mdHtml]].concat(DBC ? [["Database", dbBox]] : []).map(function (v, k) {
         var b = el("button", "hc-filetab", v[0]);
         b.type = "button";
         b.id = "hc-mdview-" + n + "-" + k;
@@ -1546,7 +1557,7 @@
       }
     }
     if (!JSC || PAGEJS) {
-      previewBox.appendChild(el("p", "hc-preview-note", PHPC ? "Page is how it looks in a browser. HTML sent is what the server sends." + (webOn ? " You can fill in the form and send it: nothing leaves this device." : "")
+      previewBox.appendChild(el("p", "hc-preview-note", PHPC ? "Page is how it looks in a browser. HTML sent is what the server sends." + (DBC ? " Database shows the tables after your code has run." : "") + (webOn ? " You can fill in the form and send it: nothing leaves this device." : "")
         : MDC ? "This is your Markdown as a finished page. Press ▶ Run to see your latest changes."
         : "This is how a browser shows your page. Press ▶ Run to see your latest code."));
       if (conBlock) { previewBox.appendChild(conBlock); }
@@ -1989,6 +2000,7 @@
           runNext(false);
           PR.show(frame, r.html, webOn ? heard : null);
           if (r.html) { mdHtml.innerHTML = colourHtml(r.html); } else { mdHtml.textContent = "(nothing was sent)"; }
+          if (dbBox && !r.ended && !r.missing) { PR.showDb(dbBox, r.db); }
         }
         done(r);
       }
@@ -2003,8 +2015,8 @@
       var r = phpLast || { errors: [] }, site = getSite(), list = [], tips = false, open = webOn && webAt ? webAt.file : mainName;   // open: the page that ran
       if (r.ended) { if (r.ended !== "stopped" && r.ended !== "engine") { list = [{ line: 0, html: PR.ENDED[r.ended] }].concat(PR.tips(site[open], undefined, true, site).slice(0, 2)).map(inOpen); } }
       else if (r.missing) { list = [{ line: 0, html: "This site has no file with the name <code>" + escapeHtml(r.missing) + "</code>. Check the address, or the <code>action</code> of the form." }]; }
-      else if (r.errors.length) { list = PR.help(r.errors, site); }
-      else { list = PR.tips(site[open], r.html, false, site, webOn && webAt).slice(0, 3).map(inOpen); tips = true; }
+      else if (r.errors.length) { list = PR.help(r.errors, site, r.db); }
+      else { list = PR.tips(site[open], r.html, false, site, webOn && webAt, r.db).slice(0, 3).map(inOpen); tips = true; }
       function inOpen(p) { p.file = p.file || open; return p; }
       helpList.textContent = "";
       errorLines = tips ? [] : list.filter(function (p) { return (p.file || mainName) === cur; }).map(function (p) { return p.line; }).filter(Boolean);

@@ -12,10 +12,14 @@ ComputeLounge changed php8.5.js (scripts/make_php_engine.py):
 - may use 128 MB of memory, not 4 GB, so an endless loop cannot fill a phone
 - PHP's JavaScript bridge gets an empty object, not the worker
 - the bridge cannot call functions by name
+- PHP can load only the database files that js/php-worker.js gives it, never a file that learner code has made
 - import() is switched off
 - eval is switched off
 
 php8.5.wasm.gz is the package's own file, zipped and not changed.
+
+The files libsqlite3.so.gz and php8.5-pdo-sqlite.so.gz come from the npm package php-wasm-sqlite 0.2.0
+(the same project and the same licence). They are zipped and not changed. SQLite itself is in the public domain (<https://www.sqlite.org/copyright.html>).
 
 ## NOTICE (from the package)
 

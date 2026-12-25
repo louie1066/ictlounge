@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>new makes an object from the class DateTime. The object has methods</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">From a plan to an object</text>
+  <rect x="16" y="84" width="220" height="200" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="126" y="120" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Class</text>
+  <text x="126" y="152" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">the plan</text>
+  <rect x="34" y="172" width="184" height="92" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="3" stroke-dasharray="9 8"/>
+  <text x="126" y="226" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">DateTime</text>
+  <text x="294" y="166" font-size="26" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">new</text>
+  <path d="M246 184H342" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="354" y="84" width="270" height="300" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="489" y="120" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Object</text>
+  <text x="489" y="152" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">in the variable $now</text>
+  <text x="372" y="192" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">It holds data:</text>
+  <rect x="372" y="202" width="234" height="48" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="489" y="234" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">25 Dec 2026, 18:43</text>
+  <text x="372" y="286" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">It can do jobs:</text>
+  <rect x="372" y="296" width="112" height="48" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="428" y="327" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">format()</text>
+  <rect x="494" y="296" width="112" height="48" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="550" y="327" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">modify()</text>
+  <text x="489" y="372" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">These are its methods</text>
+  <rect x="16" y="306" width="322" height="66" rx="8" fill="#0b1220"/>
+  <text x="44.6 56.6 68.6 80.7 92.7 104.8 116.8 128.8 140.9 152.9 165.0 177.0 189.0 201.1 213.1 225.2 237.2 249.2 261.3 273.3 285.4 297.4" y="345.8" font-size="20" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#7dd3fc">$now</tspan><tspan fill="#e2e8f0"> = </tspan><tspan fill="#f0abfc">new </tspan><tspan fill="#e2e8f0">DateTime();</tspan></text>
+  <text x="320" y="436" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One plan can make many objects.</text>
+</svg>

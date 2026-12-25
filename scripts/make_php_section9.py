@@ -462,7 +462,7 @@ lessons.append({"id": "final-quiz-and-certificate", "title": "Final Quiz and Cer
        files={"tools.php": E_ONLY}, optional=True),
   learn("What next?",
         "<p>Well done! You finished PHP Basic. You can now write pages that build themselves, check what a visitor sends, and answer.</p><ul>"
-        "<li>Go on to <a href=\"../sql-course/index.html\">SQL Basic</a> to work with databases. Real shops keep their games and orders in a database.</li>"
+        "<li>Go on to <a href=\"../sql-course/index.html\">SQL Basic</a> to work with databases. Then take <a href=\"../php-course-2/index.html\">PHP and SQL</a> and join the two. Real shops keep their games and orders in a database.</li>"
         "<li>Try <a href=\"../js-course/index.html\">JavaScript Basic</a>. JavaScript changes a page in the browser, after PHP has sent it.</li>"
         "<li>Make your pages look good with <a href=\"../css-course/index.html\">CSS Basic</a>.</li>"
         "<li>Use the <a href=\"section-9-notes.html\">Section 9 notes</a> for more practice.</li></ul>"
