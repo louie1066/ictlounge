@@ -46,7 +46,7 @@ REM = {
     3: ["On the master, click the line for the level you want.", "Then choose its bullet, font and size."],
     4: ["Set the background on the top slide, so that every slide gets it.", "Then check that the words are easy to read."],
     5: ["Put a logo or a line on the master once.", "Type its size and position, and check that it does not cover any words."],
-    6: ["Put your name, centre number and candidate number on the master, so that they are in the same place on every slide."],
+    6: ["Choose Insert, then Header & Footer. Type your name, centre number and candidate number in the footer.", "Click Apply to All, so that they are in the same place on every slide."],
     7: ["The master sets where the number goes.", "To show it, choose Insert, then Slide Number, and click Apply to All."],
 }
 
