@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Brackets change which part of a sum PHP works out first</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which part comes first?</text>
+  <rect x="20" y="66" width="290" height="338" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="165" y="100" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">No brackets</text>
+  <rect x="40" y="114" width="250" height="58" rx="8" fill="#0b1220"/>
+  <text x="86.7 102.4 118.0 133.7 149.3 165.0 180.7 196.3 212.0 227.6" y="151.84" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">10 + </tspan><tspan fill="#fcd34d">5 * 2</tspan><tspan fill="#e2e8f0"></tspan></text>
+  <text x="165" y="204" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">PHP multiplies first</text>
+  <path d="M165 216V244" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="80" y="252" width="170" height="52" rx="8" fill="#0b1220"/>
+  <text x="110.2 125.9 141.5 157.2 172.8 188.5 204.1" y="286.84" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">10 + 10</tspan></text>
+  <path d="M165 310V338" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="165" y="384" font-size="42" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">20</text>
+  <rect x="330" y="66" width="290" height="338" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="475" y="100" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Brackets</text>
+  <rect x="350" y="114" width="250" height="58" rx="8" fill="#0b1220"/>
+  <text x="381.1 396.7 412.4 428.0 443.7 459.3 475.0 490.7 506.3 522.0 537.6 553.3" y="151.84" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0"></tspan><tspan fill="#fcd34d">(10 + 5)</tspan><tspan fill="#e2e8f0"> * 2</tspan></text>
+  <text x="475" y="204" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">PHP starts in the brackets</text>
+  <path d="M475 216V244" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="390" y="252" width="170" height="52" rx="8" fill="#0b1220"/>
+  <text x="428.0 443.7 459.3 475.0 490.7 506.3" y="286.84" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">15 * 2</tspan></text>
+  <path d="M475 310V338" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="475" y="384" font-size="42" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">30</text>
+  <text x="320" y="450" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The yellow part is worked out first.</text>
+</svg>

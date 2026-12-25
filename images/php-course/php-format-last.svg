@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>First do the sums, then format the price, then show it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sums first, format last</text>
+  <rect x="20" y="68" width="600" height="100" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="54" cy="118" r="20" fill="#1d4ed8"/>
+  <text x="54" y="126" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="88" y="126" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Do the sums</text>
+  <rect x="242" y="90" width="204" height="56" rx="8" fill="#0b1220"/>
+  <text x="286.2 300.7 315.1 329.6 344.0 358.4 372.9 387.3" y="126.16" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">24.9 * 3</tspan></text>
+  <text x="536" y="130" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">74.7</text>
+  <rect x="20" y="190" width="600" height="100" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <circle cx="54" cy="240" r="20" fill="#6d28d9"/>
+  <text x="54" y="248" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <text x="88" y="248" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Format</text>
+  <rect x="242" y="212" width="204" height="56" rx="8" fill="#0b1220"/>
+  <text x="250.1 264.5 279.0 293.4 307.9 322.3 336.8 351.2 365.7 380.1 394.6 409.0 423.5" y="248.16" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">number_format</tspan></text>
+  <text x="536" y="252" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">74.70</text>
+  <path d="M536 168V210" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="312" width="600" height="100" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="54" cy="362" r="20" fill="#15803d"/>
+  <text x="54" y="370" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <text x="88" y="370" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Show</text>
+  <rect x="242" y="334" width="204" height="56" rx="8" fill="#0b1220"/>
+  <text x="264.5 279.0 293.4 307.9 322.3 336.8 351.2 365.7 380.1 394.6 409.0" y="370.16" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">"$"</tspan><tspan fill="#e2e8f0"> . </tspan><tspan fill="#fcd34d">$show</tspan></text>
+  <text x="536" y="374" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">$74.70</text>
+  <path d="M536 290V332" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="456" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A formatted price is for people, not for sums.</text>
+</svg>

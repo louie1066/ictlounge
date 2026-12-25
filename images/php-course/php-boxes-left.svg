@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>17 games fill three boxes of 5, and 2 games are left over</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">17 games, 5 in each box</text>
+  <rect x="20" y="84" width="136" height="130" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="39" y="106" width="26" height="26" rx="5" fill="#15803d"/>
+  <rect x="111" y="106" width="26" height="26" rx="5" fill="#15803d"/>
+  <rect x="75" y="136" width="26" height="26" rx="5" fill="#15803d"/>
+  <rect x="39" y="166" width="26" height="26" rx="5" fill="#15803d"/>
+  <rect x="111" y="166" width="26" height="26" rx="5" fill="#15803d"/>
+  <text x="88" y="242" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">box 1</text>
+  <rect x="170" y="84" width="136" height="130" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="189" y="106" width="26" height="26" rx="5" fill="#15803d"/>
+  <rect x="261" y="106" width="26" height="26" rx="5" fill="#15803d"/>
+  <rect x="225" y="136" width="26" height="26" rx="5" fill="#15803d"/>
+  <rect x="189" y="166" width="26" height="26" rx="5" fill="#15803d"/>
+  <rect x="261" y="166" width="26" height="26" rx="5" fill="#15803d"/>
+  <text x="238" y="242" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">box 2</text>
+  <rect x="320" y="84" width="136" height="130" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="339" y="106" width="26" height="26" rx="5" fill="#15803d"/>
+  <rect x="411" y="106" width="26" height="26" rx="5" fill="#15803d"/>
+  <rect x="375" y="136" width="26" height="26" rx="5" fill="#15803d"/>
+  <rect x="339" y="166" width="26" height="26" rx="5" fill="#15803d"/>
+  <rect x="411" y="166" width="26" height="26" rx="5" fill="#15803d"/>
+  <text x="388" y="242" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">box 3</text>
+  <rect x="478" y="84" width="142" height="130" rx="10" fill="none" stroke="#b45309" stroke-width="3" stroke-dasharray="9 7"/>
+  <rect x="512" y="136" width="26" height="26" rx="5" fill="#b45309"/>
+  <rect x="560" y="136" width="26" height="26" rx="5" fill="#b45309"/>
+  <text x="549" y="242" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">left over</text>
+  <rect x="20" y="280" width="436" height="132" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="40" y="298" width="396" height="56" rx="8" fill="#0b1220"/>
+  <text x="132.3 148.6 164.9 181.1 197.4 213.6 229.9 246.1 262.4 278.6 294.9 311.1 327.4" y="335.18" font-size="27" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">intdiv</tspan><tspan fill="#e2e8f0">(17, 5)</tspan></text>
+  <text x="238" y="394" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3 full boxes</text>
+  <rect x="478" y="280" width="142" height="132" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="488" y="298" width="122" height="56" rx="8" fill="#0b1220"/>
+  <text x="505.7 520.1 534.6 549.0 563.4 577.9" y="334.16" font-size="24" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">17 % 5</tspan></text>
+  <text x="549" y="394" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2 left</text>
+  <text x="320" y="456" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3 boxes of 5 is 15, and 2 more is 17.</text>
+</svg>
