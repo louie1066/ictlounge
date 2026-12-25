@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>The plan for Meet the crew. 1, set the colours. 2, load 128 numbers into pictures a to p. 3, in a loop, show each picture in its own colour with its name. The screen shows a red meteor, a green alien, a yellow astronaut and a white ship.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s425" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.25" markerHeight="4.25" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Plan: Meet the crew</text>
   <rect x="16" y="84" width="276" height="78" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
@@ -9,11 +9,11 @@
   <rect x="16" y="196" width="276" height="78" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
   <text x="154" y="229" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2. Load 128 numbers</text>
   <text x="154" y="258" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">lines 50 to 80</text>
-  <path d="M154 166V188" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M154 166V188" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a-s425)"/>
   <rect x="16" y="308" width="276" height="78" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
   <text x="154" y="341" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3. Show each picture</text>
   <text x="154" y="370" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">lines 90 to 210</text>
-  <path d="M154 278V300" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M154 278V300" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a-s425)"/>
   <rect x="312" y="70" width="316" height="334" rx="12" fill="#1e293b"/><rect x="322" y="80" width="296" height="314" fill="#000000"/>
   <rect x="346" y="96" width="56.0" height="56.0" fill="#000000"/>
   <path d="M363.5 96h3.5v3.5h-3.5zM367 96h3.5v3.5h-3.5zM370.5 96h3.5v3.5h-3.5zM356.5 99.5h3.5v3.5h-3.5zM360 99.5h3.5v3.5h-3.5zM367 99.5h3.5v3.5h-3.5zM370.5 99.5h3.5v3.5h-3.5zM353 103h3.5v3.5h-3.5zM360 103h3.5v3.5h-3.5zM363.5 103h3.5v3.5h-3.5zM367 103h3.5v3.5h-3.5zM370.5 103h3.5v3.5h-3.5zM349.5 106.5h3.5v3.5h-3.5zM353 106.5h3.5v3.5h-3.5zM360 106.5h3.5v3.5h-3.5zM363.5 106.5h3.5v3.5h-3.5zM367 106.5h3.5v3.5h-3.5zM349.5 110h3.5v3.5h-3.5zM353 110h3.5v3.5h-3.5zM356.5 110h3.5v3.5h-3.5zM360 110h3.5v3.5h-3.5zM363.5 110h3.5v3.5h-3.5zM367 110h3.5v3.5h-3.5zM346 113.5h3.5v3.5h-3.5zM349.5 113.5h3.5v3.5h-3.5zM353 113.5h3.5v3.5h-3.5zM356.5 113.5h3.5v3.5h-3.5zM360 113.5h3.5v3.5h-3.5zM363.5 113.5h3.5v3.5h-3.5zM367 113.5h3.5v3.5h-3.5zM346 117h3.5v3.5h-3.5zM349.5 117h3.5v3.5h-3.5zM356.5 117h3.5v3.5h-3.5zM360 117h3.5v3.5h-3.5zM363.5 117h3.5v3.5h-3.5zM367 117h3.5v3.5h-3.5zM370.5 117h3.5v3.5h-3.5zM346 120.5h3.5v3.5h-3.5zM360 120.5h3.5v3.5h-3.5zM363.5 120.5h3.5v3.5h-3.5zM367 120.5h3.5v3.5h-3.5zM370.5 120.5h3.5v3.5h-3.5z" fill="#cd0000"/>

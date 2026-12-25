@@ -3,6 +3,8 @@
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#EF5D15"/>
+    </marker><marker id="arr-s583" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.83" markerHeight="5.83" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#EF5D15"/>
     </marker>
   </defs>
   <rect x="1" y="1" width="398" height="298" rx="12" fill="#ffffff"/>
@@ -30,7 +32,7 @@
   <!-- read/write head above the surface -->
   <rect x="150" y="60" width="60" height="30" rx="4" fill="#1f2937"/>
   <rect x="174" y="90" width="12" height="20" fill="#1f2937"/>
-  <path d="M 180 124 L 180 150" stroke="#EF5D15" stroke-width="4" fill="none" marker-end="url(#arr)"/>
+  <path d="M 180 124 L 180 150" stroke="#EF5D15" stroke-width="4" fill="none" marker-end="url(#arr-s583)"/>
   <text x="222" y="78" font-size="18" font-weight="bold" fill="#1f2937">Read/write head</text>
   <text x="200" y="36" text-anchor="middle" font-size="17" fill="#475569">Head moves across the spinning platter</text>
   <!-- legend -->

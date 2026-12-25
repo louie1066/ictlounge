@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>The steps of a test. 1: choose the data, 10 parcels. 2: work out the expected result, 40 dollars. 3: run the model and read the actual result, 40 dollars. 4: compare them. They are the same, so the test passes. If they are different, look for a logic error</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s361" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.61" markerHeight="3.61" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="29" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">How to test a model</text>
   <rect x="20" y="70" width="288" height="126" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
@@ -23,9 +23,9 @@
   <text x="52" y="274" font-size="24" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">4</text>
   <text x="82" y="275" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Compare them</text>
   <text x="164" y="330" font-size="27" text-anchor="middle" fill="#1e293b" xml:space="preserve">The same: pass</text>
-  <path d="M310 133H328" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M310 133H328" fill="none" stroke="#475569" stroke-width="4.5" marker-end="url(#a-s361)"/>
   <path d="M476 198V228" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
-  <path d="M330 297H312" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M330 297H312" fill="none" stroke="#475569" stroke-width="4.5" marker-end="url(#a-s361)"/>
   <rect x="20" y="384" width="600" height="72" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
   <text x="320" y="414" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Different? Check your own answer first,</text>
   <text x="320" y="443" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">then look for a logic error</text>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>FOR i=1 TO 6 at the top, NEXT i at the bottom, and an arrow back. In the first turn, meteor 1 moves. In the second turn, meteor 2 moves, and so on up to meteor 6. Then the program pauses and starts the loop again.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s425" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.25" markerHeight="4.25" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One loop moves all six</text>
   <rect x="30" y="66" width="270" height="64" rx="8" fill="#0b1220"/>
@@ -11,7 +11,7 @@
   <text x="165" y="242" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">its speed, draw it</text>
   <rect x="30" y="286" width="270" height="64" rx="8" fill="#0b1220"/>
   <text x="44" y="325.0" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">NEXT</tspan><tspan fill="#f8fafc"> i</tspan></text>
-  <path d="M300 318H330V98H308" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M300 318H330V98H308" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a-s425)"/>
   <rect x="30" y="384" width="270" height="60" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
   <text x="165" y="422" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">PAUSE 3, then again</text>
   <path d="M165 352V378" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>

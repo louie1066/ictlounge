@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>The plan for the title screen. 1, set the colours. 2, draw 40 stars in random places. 3, slide in the name with rising notes. 4, change the colour of GET READY again and again.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s362" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.62" markerHeight="3.62" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Plan: the title screen</text>
   <rect x="44" y="70" width="256" height="74" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
@@ -15,7 +15,7 @@
   <rect x="44" y="340" width="256" height="74" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
   <text x="172" y="372" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4. Change GET READY</text>
   <text x="172" y="400" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">lines 160 to 200</text>
-  <path d="M44 396H18V362H34" fill="none" stroke="#b45309" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M44 396H18V362H34" fill="none" stroke="#b45309" stroke-width="3.8" marker-end="url(#a-s362)"/>
   <text x="172" y="450" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Line 210 repeats part 4.</text>
   <rect x="322" y="100" width="304" height="244" rx="10" fill="#1e293b"/>
   <rect x="330" y="108" width="288" height="228" fill="#0000cd"/>

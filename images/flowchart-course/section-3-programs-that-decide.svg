@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
   <title>A program asks: Height &lt; 120? The Yes arrow goes down to Too short, and the No arrow goes right to Ride alone. Below it, the gate of a big wheel opens for a rider</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
-  <path d="M128 2V16" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s375" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.75" markerHeight="3.75" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <path d="M128 2V16" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a-s375)"/>
   <polygon points="128,18 246,66 128,114 10,66" fill="#f3e8ff" stroke="#7e22ce" stroke-width="3"/>
   <text x="128" y="72" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700">Height &lt; 120?</text>
   <path d="M128 114V142" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
