@@ -40,15 +40,17 @@ def devices():
         b += ar(x + dx*a/d, y + dy*a/d, x + dx*e/d, y + dy*e/d, "#b91c1c", 6, 17) + G(x, y, 1, tile(A[n])) + mid(max(74, min(918, x)), y + 80, n, 24, INK, True)
     save("devices", 1000, 690, b + G(500, 330, 1, computer()), BG)
 def motion():
-    scene = G(-24, 6, .86, burglar()) + G(86, -74, .7, sensor(False)) + P("M70 -66 L18 -52 M70 -62 L24 -30 M74 -56 L30 -8", s="#dc2626", sw=6)
-    b = G(150, 130, 1, scene) + mid(150, 276, "The burglar breaks", 28, INK, True) + mid(150, 308, "the infrared beam", 28, INK, True) + block(410, 130, 200, 90, "#38bdf8", "Sensor data", 25) + G(640, 130, 1.12, chip()) + ar(596, 226, 330, 336, INK, 8, 22) + ar(664, 226, 632, 328, INK, 8, 22)
+    # two types of sensor: a beam that the burglar breaks, and one that only picks up body heat (it sends nothing out)
+    beam = G(-24, 6, .86, burglar()) + G(86, -74, .7, sensor(False)) + P("M70 -66 L18 -52 M70 -62 L24 -30 M74 -56 L30 -8", s="#dc2626", sw=6)
+    heat = G(-24, 6, .86, burglar()) + G(100, -88, .7, sensor(False)) + "".join(P(f"M{42 + i*15} {-22 - i*10} q10 -8 4 -18 t4 -18", s="#ea580c", sw=6) for i in range(3))
+    b = G(95, 122, .7, beam) + G(256, 122, .7, heat) + mid(84, 246, "Breaks", 26, INK, True) + mid(84, 276, "a beam", 26, INK, True) + mid(168, 262, "or", 26) + mid(254, 246, "Gives off", 26, INK, True) + mid(254, 276, "body heat", 26, INK, True) + block(440, 130, 180, 90, "#38bdf8", "Sensor data", 23) + G(650, 130, 1.12, chip()) + ar(596, 226, 330, 336, INK, 8, 22) + ar(664, 226, 632, 328, INK, 8, 22)
     for x, ls, a, col in ((210, ("Intruder present", "sound the alarm"), siren(), "#fee2e2"), (590, ("Nobody present", "keep the alarm off"), siren(False), "#dcfce7")): b += R(x - 182, 344, 364, 244, col, 16, INK, 3) + mid(x, 386, ls[0], 33, INK, True) + mid(x, 422, f"({ls[1]})", 29) + G(x, 518, 1, a)
     save("motion", 800, 600, b, BG)
 def burglar_steps():
     w = P("M-44 0 q11 -28 22 0 t22 0 t22 0", s=INK, sw=4)
     b = G(130, 280, 1.12, burglar()) + G(270, 110, 1, sensor(False)) + P("M250 118 L186 150 M250 124 L190 186 M256 134 L206 220", s="#dc2626", sw=8)
     b += block(300, 262, 124, 84) + G(286, 262, 1, w) + box(416, 262, 92, 76, "ADC", 36) + block(530, 262, 124, 84, text="1000 0010", size=17) + G(684, 262, 1.15, chip()) + block(836, 262, 124, 84, text="1000 0010", size=17) + box(950, 262, 92, 76, "DAC", 36) + block(1060, 262, 112, 84) + G(1048, 262, .9, w) + G(1212, 270, 1.02, bell(True))
-    b += step(26, 26, 204, 1, ["The burglar", "breaks the beam."], 22) + step(236, 392, 366, 2, ["The broken beam data is made", "digital and sent to the", "computer in the alarm."], 24) + step(520, 26, 340, 3, ["The computer processes the", "data and sends a signal to", "turn on the alarm."], 24) + step(790, 392, 330, 4, ["The digital signal from the", "computer is converted", "to analogue."], 24) + step(1070, 26, 230, 5, ["The alarm", "is sounded."], 24)
+    b += step(26, 26, 204, 1, ["Breaks a beam or", "gives off heat."], 22) + step(236, 392, 366, 2, ["The motion sensor data is", "made digital and sent to the", "computer in the alarm."], 24) + step(520, 26, 340, 3, ["The computer processes the", "data and sends a signal to", "turn on the alarm."], 24) + step(790, 392, 330, 4, ["The digital signal from the", "computer is converted", "to analogue."], 24) + step(1070, 26, 230, 5, ["The alarm", "is sounded."], 24)
     save("burglar-alarm-steps", 1318, 520, b, BG)
 def robot(hit=False):
     return E(0, 12, 84, 42, "#94a3b8", INK, 4) + E(0, 0, 84, 42, "#e5e7eb", INK, 4) + E(0, -4, 34, 15, "#1f2933") + C(0, -4, 5, "#22c55e", "none", 0) + (P("M94 -20 L112 -34 M100 0 H122 M94 22 L112 36", s="#dc2626", sw=7) if hit else "")
