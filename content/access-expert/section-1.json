@@ -1,0 +1,4657 @@
+{
+ "lessons": [
+  {
+   "id": "the-expert-level",
+   "title": "The Expert Level and the MO-500 Exam",
+   "summary": "See what the course teaches, what the exam asks, and the database that you will build.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two reasons to learn this",
+     "html": "<p>This is the last level of the Access courses. It is for people who build or look after a database <strong>at work</strong>. It also covers what is left of Microsoft's exam for Access.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Microsoft Office Specialist (MOS)",
+       "say": "Microsoft's own exams for Office programs. MO-500 is the one for Access."
+      },
+      {
+       "word": "Exam objective",
+       "say": "One skill that the exam can test, such as \"set default values\"."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Microsoft Office Specialist (MOS)",
+       "say": "Microsoft's own exams for Office programs. MO-500 is the one for Access"
+      },
+      {
+       "code": "Exam objective",
+       "say": "One skill that the exam can test, such as \"set default values\""
+      }
+     ],
+     "image": {
+      "src": "access-expert/exam-areas.svg",
+      "alt": "Five bars show the parts of the MO-500 exam. Tables and queries are the biggest parts, with 25 to 30 percent each",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>The exam takes 50 minutes. You work in real Access and do small tasks. You can take this course and never take the exam.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "What is new here",
+     "html": "<p>You know tables, queries, forms and reports. This course adds what a workplace needs:</p><ul><li><strong>Sections 1 and 2:</strong> the last skills for the exam.</li><li><strong>Sections 3 and 4:</strong> SQL, the language behind every query.</li><li><strong>Sections 5 to 7:</strong> macros and VBA, which do the work for you.</li><li><strong>Sections 8 to 10:</strong> a database that many people share, safe and fast.</li><li><strong>Section 11:</strong> two practice exams and your certificate.</li></ul><p>From Section 2 on, a lesson with a star (*) goes <strong>beyond the exam</strong>.</p>",
+     "remember": [
+      "The exam tests tables, queries, forms and reports. Macros, code and security are not in it, but you need them at work."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part has the most weight in MO-500?",
+     "options": [
+      "Tables and queries",
+      "Forms and reports",
+      "Macros and VBA",
+      "Passwords and sharing"
+     ],
+     "answer": 0,
+     "explain": "Tables and queries have 25 to 30% each. Macros, VBA and security are not in the exam.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Meet the company",
+     "html": "<p><strong>Quarry Road Boiler Care</strong> repairs boilers. Its database has the tables Customers, Boilers, Engineers, Jobs and Parts_Used. You will use it in the whole course.</p><ul><li>Click an object in the list on the left to open it.</li><li>Click the « sign to make more room.</li><li><strong>Undo</strong> takes back your last change.</li></ul>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Engineers",
+        "fields": [
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Engineer",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Mobile",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Hour_Rate",
+          "money"
+         ]
+        ],
+        "key": "EngineerID",
+        "rows": [
+         [
+          "E1",
+          "Ros Kelly",
+          "555 0201",
+          48
+         ],
+         [
+          "E2",
+          "Dan Ferro",
+          "555 0202",
+          52
+         ],
+         [
+          "E3",
+          "Amy Tran",
+          "555 0203",
+          48
+         ],
+         [
+          "E4",
+          "Joel Banks",
+          "555 0204",
+          45
+         ]
+        ]
+       },
+       {
+        "name": "Boilers",
+        "fields": [
+         [
+          "BoilerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Maker",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Fuel",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Fitted",
+          "date"
+         ]
+        ],
+        "key": "BoilerID",
+        "rows": [
+         [
+          "B201",
+          "C101",
+          "Hearthline",
+          "Gas",
+          "2016-10-04"
+         ],
+         [
+          "B202",
+          "C102",
+          "Calder",
+          "Oil",
+          "2009-03-18"
+         ],
+         [
+          "B203",
+          "C103",
+          "Hearthline",
+          "Gas",
+          "2019-11-22"
+         ],
+         [
+          "B204",
+          "C104",
+          "Emberly",
+          "Gas",
+          "2021-05-06"
+         ],
+         [
+          "B205",
+          "C105",
+          "Calder",
+          "Oil",
+          "2012-09-14"
+         ],
+         [
+          "B206",
+          "C106",
+          "Emberly",
+          "Gas",
+          "2023-01-30"
+         ],
+         [
+          "B207",
+          "C107",
+          "Hearthline",
+          "Gas",
+          "2015-06-11"
+         ],
+         [
+          "B208",
+          "C108",
+          "Calder",
+          "Gas",
+          "2018-02-27"
+         ]
+        ]
+       },
+       {
+        "name": "Parts_Used",
+        "fields": [
+         [
+          "PartUseID",
+          "auto"
+         ],
+         [
+          "JobID",
+          "number"
+         ],
+         [
+          "Part_Name",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Quantity",
+          "number"
+         ],
+         [
+          "Price",
+          "money"
+         ]
+        ],
+        "key": "PartUseID",
+        "rows": [
+         [
+          1,
+          2,
+          "Pump",
+          1,
+          74
+         ],
+         [
+          2,
+          3,
+          "Seal",
+          2,
+          6
+         ],
+         [
+          3,
+          5,
+          "Control board",
+          1,
+          128
+         ],
+         [
+          4,
+          5,
+          "Seal",
+          3,
+          6
+         ],
+         [
+          5,
+          6,
+          "Valve",
+          1,
+          31
+         ],
+         [
+          6,
+          8,
+          "Fan",
+          1,
+          58
+         ],
+         [
+          7,
+          9,
+          "Valve",
+          2,
+          31
+         ],
+         [
+          8,
+          11,
+          "Heat exchanger",
+          1,
+          160
+         ],
+         [
+          9,
+          11,
+          "Seal",
+          4,
+          6
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ],
+       [
+        "Customers",
+        "CustomerID",
+        "Boilers",
+        "CustomerID",
+        true
+       ],
+       [
+        "Engineers",
+        "EngineerID",
+        "Jobs",
+        "EngineerID",
+        true
+       ],
+       [
+        "Jobs",
+        "JobID",
+        "Parts_Used",
+        "JobID",
+        true
+       ]
+      ],
+      "open": "Customers",
+      "lab": {
+       "tools": []
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Look around",
+     "html": "<p>Open the tables and find three answers. Type them in the boxes under the database.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Engineers",
+        "fields": [
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Engineer",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Mobile",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Hour_Rate",
+          "money"
+         ]
+        ],
+        "key": "EngineerID",
+        "rows": [
+         [
+          "E1",
+          "Ros Kelly",
+          "555 0201",
+          48
+         ],
+         [
+          "E2",
+          "Dan Ferro",
+          "555 0202",
+          52
+         ],
+         [
+          "E3",
+          "Amy Tran",
+          "555 0203",
+          48
+         ],
+         [
+          "E4",
+          "Joel Banks",
+          "555 0204",
+          45
+         ]
+        ]
+       },
+       {
+        "name": "Boilers",
+        "fields": [
+         [
+          "BoilerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Maker",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Fuel",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Fitted",
+          "date"
+         ]
+        ],
+        "key": "BoilerID",
+        "rows": [
+         [
+          "B201",
+          "C101",
+          "Hearthline",
+          "Gas",
+          "2016-10-04"
+         ],
+         [
+          "B202",
+          "C102",
+          "Calder",
+          "Oil",
+          "2009-03-18"
+         ],
+         [
+          "B203",
+          "C103",
+          "Hearthline",
+          "Gas",
+          "2019-11-22"
+         ],
+         [
+          "B204",
+          "C104",
+          "Emberly",
+          "Gas",
+          "2021-05-06"
+         ],
+         [
+          "B205",
+          "C105",
+          "Calder",
+          "Oil",
+          "2012-09-14"
+         ],
+         [
+          "B206",
+          "C106",
+          "Emberly",
+          "Gas",
+          "2023-01-30"
+         ],
+         [
+          "B207",
+          "C107",
+          "Hearthline",
+          "Gas",
+          "2015-06-11"
+         ],
+         [
+          "B208",
+          "C108",
+          "Calder",
+          "Gas",
+          "2018-02-27"
+         ]
+        ]
+       },
+       {
+        "name": "Parts_Used",
+        "fields": [
+         [
+          "PartUseID",
+          "auto"
+         ],
+         [
+          "JobID",
+          "number"
+         ],
+         [
+          "Part_Name",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Quantity",
+          "number"
+         ],
+         [
+          "Price",
+          "money"
+         ]
+        ],
+        "key": "PartUseID",
+        "rows": [
+         [
+          1,
+          2,
+          "Pump",
+          1,
+          74
+         ],
+         [
+          2,
+          3,
+          "Seal",
+          2,
+          6
+         ],
+         [
+          3,
+          5,
+          "Control board",
+          1,
+          128
+         ],
+         [
+          4,
+          5,
+          "Seal",
+          3,
+          6
+         ],
+         [
+          5,
+          6,
+          "Valve",
+          1,
+          31
+         ],
+         [
+          6,
+          8,
+          "Fan",
+          1,
+          58
+         ],
+         [
+          7,
+          9,
+          "Valve",
+          2,
+          31
+         ],
+         [
+          8,
+          11,
+          "Heat exchanger",
+          1,
+          160
+         ],
+         [
+          9,
+          11,
+          "Seal",
+          4,
+          6
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ],
+       [
+        "Customers",
+        "CustomerID",
+        "Boilers",
+        "CustomerID",
+        true
+       ],
+       [
+        "Engineers",
+        "EngineerID",
+        "Jobs",
+        "EngineerID",
+        true
+       ],
+       [
+        "Jobs",
+        "JobID",
+        "Parts_Used",
+        "JobID",
+        true
+       ]
+      ],
+      "open": "Customers",
+      "lab": {
+       "tools": [
+        "filter",
+        "nofilter"
+       ],
+       "ask": [
+        [
+         "town",
+         "In which town does Yuki Mori live?"
+        ],
+        [
+         "rate",
+         "What is the hour rate of Dan Ferro?"
+        ],
+        [
+         "job",
+         "Which JobID has the highest Cost?"
+        ]
+       ]
+      }
+     },
+     "hint": "Yuki is in Customers, and Dan is in Engineers. For the last one, look down the column Cost in Jobs.",
+     "checks": [
+      {
+       "type": "x_ans",
+       "label": "The town of Yuki Mori",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "town",
+       "is": "Carr End"
+      },
+      {
+       "type": "x_ans",
+       "label": "The hour rate of Dan Ferro",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "rate",
+       "is": [
+        "52",
+        "52.00"
+       ]
+      },
+      {
+       "type": "x_ans",
+       "label": "The job with the highest cost",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "job",
+       "is": "11"
+      }
+     ],
+     "solution": [
+      "Answer: town = Carr End",
+      "[Open Engineers]",
+      "Answer: rate = 52",
+      "[Open Jobs]",
+      "Answer: job = 11"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "link-to-data-in-another-file",
+   "title": "Link to Data in Another File",
+   "summary": "Use an Excel sheet in your database, and leave the data where it is.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Copy it, or link to it?",
+     "html": "<!--term--><!--term--><p>The store room keeps its stock in Excel, and the people there want to keep Excel. You need the numbers in Access. With a link, both can work.</p>",
+     "terms": [
+      {
+       "word": "Linked table",
+       "say": "A table that you can use in your database while its data stays in another file."
+      },
+      {
+       "word": "Data source",
+       "say": "The file that a linked table gets its data from."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Linked table",
+       "say": "A table that you can use in your database while its data stays in another file"
+      },
+      {
+       "code": "Data source",
+       "say": "The file that a linked table gets its data from"
+      }
+     ],
+     "remember": [
+      "Import makes a copy. A link shows the data in the other file. You cannot change data in a linked Excel sheet from Access."
+     ],
+     "image": {
+      "src": "access-expert/import-or-link.svg",
+      "alt": "Importing copies the sheet into the database. Linking leaves the data in the Excel file, and the database only shows it",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "External Data > New Data Source > From File > Excel",
+      "note": "Choose <strong>Link to the data source by creating a linked table</strong>. A linked Excel table has a blue arrow and an X in the list."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A colleague adds a row in Excel. You imported the sheet last week. What does your table show?",
+     "options": [
+      "The data of last week",
+      "The new row too",
+      "Nothing",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "An imported table is a copy. It does not know about the file any more.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You delete a linked table in Access. What happens to the Excel file?",
+     "options": [
+      "Nothing. Only the link is gone",
+      "The file is deleted too",
+      "The file is empty",
+      "Excel asks for a password"
+     ],
+     "answer": 0,
+     "explain": "Access removes only the link. The data is safe in its own file.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Watch the link work",
+     "html": "<p>Bring the file <strong>stock.xlsx</strong> into the database <strong>twice</strong>:</p><ol><li>Import it as a new table with the name <strong>Stock_Copy</strong>.</li><li>Link to it, with the name <strong>Stock</strong>.</li><li>Click <strong>A colleague edits the Excel file</strong>. Then open both tables and count the records.</li></ol><p>Type the two numbers under the database.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Jobs",
+      "lab": {
+       "tools": [
+        "excel",
+        "later",
+        "delobj"
+       ],
+       "files": [
+        {
+         "name": "stock.xlsx",
+         "kind": "excel",
+         "table": {
+          "name": "Stock",
+          "fields": [
+           [
+            "Part_Name",
+            "text"
+           ],
+           [
+            "Shelf",
+            "text"
+           ],
+           [
+            "In_Stock",
+            "number"
+           ],
+           [
+            "Unit_Price",
+            "money"
+           ]
+          ],
+          "rows": [
+           [
+            "Pump",
+            "A1",
+            14,
+            74
+           ],
+           [
+            "Seal",
+            "A2",
+            120,
+            6
+           ],
+           [
+            "Valve",
+            "A4",
+            9,
+            31
+           ],
+           [
+            "Fan",
+            "B1",
+            5,
+            58
+           ],
+           [
+            "Control board",
+            "B3",
+            3,
+            128
+           ]
+          ]
+         },
+         "later": [
+          [
+           "Heat exchanger",
+           "C1",
+           2,
+           160
+          ],
+          [
+           "Thermostat",
+           "A5",
+           11,
+           42
+          ]
+         ]
+        }
+       ],
+       "ask": [
+        [
+         "copy",
+         "Records in Stock_Copy"
+        ],
+        [
+         "link",
+         "Records in Stock"
+        ]
+       ]
+      }
+     },
+     "hint": "Click From Excel. The box How has both choices. Do steps 1 and 2 before the colleague edits the file.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "Stock is a linked table",
+       "fail": "Stock is not a linked table. I found: {got}.",
+       "at": "T:Stock.link",
+       "is": "excel"
+      },
+      {
+       "type": "x_at",
+       "label": "Stock_Copy is an imported copy",
+       "fail": "Stock_Copy is linked, and it must be a copy.",
+       "at": "T:Stock_Copy.link",
+       "is": ""
+      },
+      {
+       "type": "x_at",
+       "label": "Stock_Copy was made before the file changed",
+       "fail": "Stock_Copy has {got} records. Use Undo, and import it before the colleague edits the file.",
+       "at": "T:Stock_Copy.r.length",
+       "is": 5
+      },
+      {
+       "type": "x_ans",
+       "label": "The records in the copy",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "copy",
+       "is": "5"
+      },
+      {
+       "type": "x_ans",
+       "label": "The records in the linked table",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "link",
+       "is": "7"
+      }
+     ],
+     "solution": [
+      "[From Excel: File = stock.xlsx; How = Import the source data into a new table; Table name = Stock_Copy]",
+      "[From Excel: File = stock.xlsx; How = Link to the data source by creating a linked table; Table name = Stock]",
+      "[A colleague edits the Excel file]",
+      "Answer: copy = 5",
+      "Answer: link = 7"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "import-objects",
+   "title": "Import Objects from Another Database",
+   "summary": "Copy tables and queries from another Access file.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Do not build it twice",
+     "html": "<!--term--><p>An old database often has a table or a query that you need again. Access can copy it. The old file does not change.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Import objects",
+       "say": "To copy tables, queries, forms or reports from another Access database into yours."
+      },
+      {
+       "word": "Definition Only",
+       "say": "A choice that copies the design of a table without its records."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Import objects",
+       "say": "To copy tables, queries, forms or reports from another Access database into yours"
+      },
+      {
+       "code": "Definition Only",
+       "say": "A choice that copies the design of a table without its records"
+      }
+     ],
+     "remember": [
+      "Use a copy of the design when you need an empty table. Check the links between tables after an import."
+     ],
+     "image": {
+      "src": "access-expert/definition-only.svg",
+      "alt": "Definition and Data copies the fields and the records. Definition Only copies only the fields, so the new table is empty",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "External Data > New Data Source > From Database > Access",
+      "note": "Choose <strong>Import tables, queries, forms, reports, macros, and modules into the current database</strong>. In the box Import Objects, click <strong>Options</strong> for Relationships and Definition Only."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "It is a new year. You want the same table Orders, but with no old orders. What do you choose?",
+     "options": [
+      "Definition Only",
+      "Definition and Data",
+      "A linked table",
+      "A query with all the fields"
+     ],
+     "answer": 0,
+     "explain": "You get the fields and their settings, and no records.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You choose “Link to the data source” for another Access database. Which objects can you link to?",
+     "options": [
+      "Only tables",
+      "Tables and queries",
+      "Forms and reports",
+      "All objects"
+     ],
+     "answer": 0,
+     "explain": "Queries, forms and reports can be imported, but you cannot link to them.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You import the query Big orders, but not its table Orders. What happens when you open it?",
+     "options": [
+      "Access cannot find the table",
+      "Access imports the table too",
+      "The query shows no records",
+      "The query becomes a table"
+     ],
+     "answer": 0,
+     "explain": "A query has no data of its own. Import the tables that it uses.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Bring back the orders",
+     "html": "<p>Import from <strong>boiler-care-2026.accdb</strong>:</p><ul><li>the table <strong>Suppliers</strong> with its records;</li><li>the table <strong>Orders</strong> with its records;</li><li>the query <strong>Big orders</strong>.</li></ul><p>Keep the relationship between the tables. Then open <strong>Big orders</strong> to see that it works.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Jobs",
+      "lab": {
+       "tools": [
+        "access",
+        "delobj"
+       ],
+       "files": [
+        {
+         "name": "boiler-care-2026.accdb",
+         "kind": "access",
+         "tables": [
+          {
+           "name": "Suppliers",
+           "fields": [
+            [
+             "SupplierID",
+             "text",
+             {
+              "size": 3
+             }
+            ],
+            [
+             "Supplier",
+             "text"
+            ],
+            [
+             "Town",
+             "text"
+            ]
+           ],
+           "key": "SupplierID",
+           "rows": [
+            [
+             "S1",
+             "Pipe and Valve Co",
+             "Thornby"
+            ],
+            [
+             "S2",
+             "North Parts",
+             "Eastmoor"
+            ]
+           ]
+          },
+          {
+           "name": "Orders",
+           "fields": [
+            [
+             "OrderID",
+             "auto"
+            ],
+            [
+             "SupplierID",
+             "text",
+             {
+              "size": 3
+             }
+            ],
+            [
+             "Order_Date",
+             "date"
+            ],
+            [
+             "Amount",
+             "money"
+            ]
+           ],
+           "key": "OrderID",
+           "rows": [
+            [
+             1,
+             "S1",
+             "2026-03-02",
+             240
+            ],
+            [
+             2,
+             "S2",
+             "2026-04-19",
+             96.5
+            ],
+            [
+             3,
+             "S1",
+             "2026-09-08",
+             410
+            ]
+           ]
+          }
+         ],
+         "queries": [
+          {
+           "name": "Big orders",
+           "sql": "SELECT * FROM Orders WHERE Amount>200;"
+          }
+         ],
+         "relations": [
+          [
+           "Suppliers",
+           "SupplierID",
+           "Orders",
+           "SupplierID",
+           true
+          ]
+         ]
+        }
+       ]
+      }
+     },
+     "hint": "Tick all three in one go, and leave Relationships ticked.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "Suppliers is there with its records",
+       "fail": "I found {got}.",
+       "at": "T:Suppliers.r.length",
+       "is": 2
+      },
+      {
+       "type": "x_at",
+       "label": "Orders is there with its records",
+       "fail": "I found {got}.",
+       "at": "T:Orders.r.length",
+       "is": 3
+      },
+      {
+       "type": "x_at",
+       "label": "The query Big orders is there",
+       "fail": "It is not there yet.",
+       "at": "Q:Big orders"
+      },
+      {
+       "type": "x_at",
+       "label": "The two tables are still linked",
+       "fail": "I found {got} relationships. Tick Relationships.",
+       "at": "L.length",
+       "is": 1
+      },
+      {
+       "type": "x_did",
+       "label": "You opened Big orders",
+       "fail": "You have not opened it yet.",
+       "what": "open",
+       "is": {
+        "n": "Big orders"
+       }
+      }
+     ],
+     "solution": [
+      "[From Access: How = Import tables, queries, forms, reports, macros, and modules; Objects = Suppliers, Orders, Big orders; Import Tables = Definition and Data; Relationships = Yes]",
+      "[Open Big orders]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "An empty table for the new year",
+     "html": "<p>Now import only the <strong>design</strong> of <strong>Orders</strong>. The new table must be empty. Then rename it to <strong>Orders_2027</strong>.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Jobs",
+      "lab": {
+       "tools": [
+        "access",
+        "rename",
+        "delobj"
+       ],
+       "files": [
+        {
+         "name": "boiler-care-2026.accdb",
+         "kind": "access",
+         "tables": [
+          {
+           "name": "Suppliers",
+           "fields": [
+            [
+             "SupplierID",
+             "text",
+             {
+              "size": 3
+             }
+            ],
+            [
+             "Supplier",
+             "text"
+            ],
+            [
+             "Town",
+             "text"
+            ]
+           ],
+           "key": "SupplierID",
+           "rows": [
+            [
+             "S1",
+             "Pipe and Valve Co",
+             "Thornby"
+            ],
+            [
+             "S2",
+             "North Parts",
+             "Eastmoor"
+            ]
+           ]
+          },
+          {
+           "name": "Orders",
+           "fields": [
+            [
+             "OrderID",
+             "auto"
+            ],
+            [
+             "SupplierID",
+             "text",
+             {
+              "size": 3
+             }
+            ],
+            [
+             "Order_Date",
+             "date"
+            ],
+            [
+             "Amount",
+             "money"
+            ]
+           ],
+           "key": "OrderID",
+           "rows": [
+            [
+             1,
+             "S1",
+             "2026-03-02",
+             240
+            ],
+            [
+             2,
+             "S2",
+             "2026-04-19",
+             96.5
+            ],
+            [
+             3,
+             "S1",
+             "2026-09-08",
+             410
+            ]
+           ]
+          }
+         ],
+         "queries": [
+          {
+           "name": "Big orders",
+           "sql": "SELECT * FROM Orders WHERE Amount>200;"
+          }
+         ],
+         "relations": [
+          [
+           "Suppliers",
+           "SupplierID",
+           "Orders",
+           "SupplierID",
+           true
+          ]
+         ]
+        }
+       ]
+      }
+     },
+     "hint": "Choose Definition Only in the box Import Tables.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "There is a table Orders_2027",
+       "fail": "It is not there yet.",
+       "at": "T:Orders_2027"
+      },
+      {
+       "type": "x_at",
+       "label": "It has the four fields",
+       "fail": "I found {got} fields.",
+       "at": "T:Orders_2027.f.length",
+       "is": 4
+      },
+      {
+       "type": "x_at",
+       "label": "It has no records",
+       "fail": "It has {got} records.",
+       "at": "T:Orders_2027.r.length",
+       "is": 0
+      }
+     ],
+     "solution": [
+      "[From Access: Objects = Orders; Import Tables = Definition Only]",
+      "[Rename: Object = Orders; New name = Orders_2027]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tidy-the-navigation-pane",
+   "title": "Tidy the Navigation Pane",
+   "summary": "Hide objects that people do not need, and find them again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Less to look at",
+     "html": "<!--term--><p>In a work database, the list on the left grows. Old tables and helper queries are in the way, but you must keep them. Hide them.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Hidden object",
+       "say": "An object that is still in the database but does not show in the Navigation Pane."
+      },
+      {
+       "word": "Navigation Options",
+       "say": "The box where you choose what the Navigation Pane shows."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Hidden object",
+       "say": "An object that is still in the database but does not show in the Navigation Pane"
+      },
+      {
+       "code": "Navigation Options",
+       "say": "The box where you choose what the Navigation Pane shows"
+      }
+     ],
+     "remember": [
+      "Hide an object when people do not need it. Hiding keeps the list tidy, but it does not protect the data."
+     ],
+     "image": {
+      "src": "access-expert/hide-an-object.svg",
+      "alt": "The Navigation Pane with four tables. After Hide in this Group, three show. With Show Hidden Objects, the hidden one is back in grey",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "mouse": "Right-click the object and choose <strong>Hide in this Group</strong>. Right-click the top of the pane for <strong>Navigation Options</strong> > <strong>Show Hidden Objects</strong>.",
+      "note": "To show an object again: turn on Show Hidden Objects, right-click the grey object, and choose <strong>Unhide in this Group</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You hide the table Wages, because nobody may see it. Is it safe now?",
+     "options": [
+      "No, anybody can make it show",
+      "Yes, it is locked",
+      "Yes, it is out of the file",
+      "Yes, but only for one day"
+     ],
+     "answer": 0,
+     "explain": "Hiding is for a tidy list. Section 9 shows what really protects data.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A query uses a hidden table. Does the query still work?",
+     "options": [
+      "Yes, as before",
+      "No, it shows an error",
+      "Only if you unhide it first",
+      "Only for one user"
+     ],
+     "answer": 0,
+     "explain": "Hiding changes only what the list shows.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "One out, one back",
+     "html": "<p>The office needs a tidy list.</p><ul><li>Hide the table <strong>Old_Jobs_2019</strong>.</li><li>The table <strong>Engineers</strong> is hidden, but the office needs it. Make it show again.</li><li>At the end, hidden objects must <strong>not</strong> show in the list.</li></ul>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Engineers",
+        "fields": [
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Engineer",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Mobile",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Hour_Rate",
+          "money"
+         ]
+        ],
+        "key": "EngineerID",
+        "hidden": true,
+        "rows": [
+         [
+          "E1",
+          "Ros Kelly",
+          "555 0201",
+          48
+         ],
+         [
+          "E2",
+          "Dan Ferro",
+          "555 0202",
+          52
+         ],
+         [
+          "E3",
+          "Amy Tran",
+          "555 0203",
+          48
+         ],
+         [
+          "E4",
+          "Joel Banks",
+          "555 0204",
+          45
+         ]
+        ]
+       },
+       {
+        "name": "Old_Jobs_2019",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Cost",
+          "money"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "Repair",
+          90
+         ],
+         [
+          2,
+          "Service",
+          60
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ],
+       [
+        "Engineers",
+        "EngineerID",
+        "Jobs",
+        "EngineerID",
+        true
+       ]
+      ],
+      "open": "Customers",
+      "lab": {
+       "tools": [
+        "hide",
+        "navopt"
+       ]
+      }
+     },
+     "hint": "First click Navigation Options and turn on Show Hidden Objects. Then you can choose Engineers.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "Old_Jobs_2019 is hidden",
+       "fail": "It is not hidden.",
+       "at": "T:Old_Jobs_2019.hid",
+       "is": true
+      },
+      {
+       "type": "x_at",
+       "label": "Engineers is not hidden",
+       "fail": "Engineers is still hidden.",
+       "at": "T:Engineers.hid",
+       "is": ""
+      },
+      {
+       "type": "x_at",
+       "label": "Hidden objects do not show",
+       "fail": "Hidden objects still show. Use Navigation Options.",
+       "at": "nav.show",
+       "is": false
+      }
+     ],
+     "solution": [
+      "[Navigation Options: Show Hidden Objects = Yes]",
+      "[Hide or Unhide: Object = Engineers; Do = Unhide in this Group]",
+      "[Hide or Unhide: Object = Old_Jobs_2019; Do = Hide in this Group]",
+      "[Navigation Options: Show Hidden Objects = No]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "descriptions-captions-masks",
+   "title": "Descriptions, Captions and Ready-made Masks",
+   "summary": "Say what a table is for, show friendly words, and use a mask from the wizard.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Names for code, words for people",
+     "html": "<!--term--><!--term--><p>A name such as <strong>Fitted_Dt</strong> is good for queries. For people, it is hard to read. Give the field a caption.</p>",
+     "terms": [
+      {
+       "word": "Table description",
+       "say": "A short note that says what a whole table is for."
+      },
+      {
+       "word": "Field caption",
+       "say": "The words that people see in place of the field name. The real name does not change."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Table description",
+       "say": "A short note that says what a whole table is for"
+      },
+      {
+       "code": "Field caption",
+       "say": "The words that people see in place of the field name. The real name does not change"
+      }
+     ],
+     "remember": [
+      "Keep field names short and with no spaces. Use captions for the words that people read."
+     ],
+     "image": {
+      "src": "access-expert/name-and-caption.svg",
+      "alt": "The field name Fitted_Dt stays in the design. People see the caption Date fitted in the table, in forms and in reports",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Table Design > Property Sheet",
+      "note": "The property <strong>Description</strong> in the Property Sheet is for the whole table. The property <strong>Caption</strong> is in the Field Properties of each field."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "A mask that is ready",
+     "html": "<!--term--><p>You can write a mask yourself, as in Access Advanced. For phone numbers, dates and times, the wizard has one.</p>",
+     "terms": [
+      {
+       "word": "Input Mask Wizard",
+       "say": "A wizard with ready-made input masks, such as one for dates."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Input Mask Wizard",
+       "say": "A wizard with ready-made input masks, such as one for dates"
+      }
+     ],
+     "access": {
+      "mouse": "Click in the property <strong>Input Mask</strong>, and then the button with three dots at its end.",
+      "note": "Save the table first. The list depends on the language and country settings of your computer."
+     },
+     "after": "<p><strong>Watch out:</strong> a Format on the same field can hide what the mask shows. Use one of the two.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "The caption of Fitted_Dt is “Date fitted”. What do you write in a query?",
+     "options": [
+      "[Fitted_Dt]",
+      "[Date fitted]",
+      "\"Date fitted\"",
+      "[Caption]"
+     ],
+     "answer": 0,
+     "explain": "The name of the field did not change.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does a table description help most?",
+     "options": [
+      "When a new person must understand the database",
+      "When the table has no key",
+      "When you print a report",
+      "When Excel opens the table"
+     ],
+     "answer": 0,
+     "explain": "It says in one line what the table is for.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Make Boilers easy to read",
+     "html": "<p>Open <strong>Boilers</strong> in Design View and make these changes:</p><ul><li>the caption of <strong>Fitted</strong>: <strong>Date fitted</strong>;</li><li>the caption of <strong>BoilerID</strong>: <strong>Boiler number</strong>;</li><li>the description of the <strong>table</strong>: <strong>One record for each boiler that we look after</strong>;</li><li>the ready-made mask <strong>Short Date</strong> for Fitted.</li></ul>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Boilers",
+        "fields": [
+         [
+          "BoilerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Maker",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Fuel",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Fitted",
+          "date"
+         ]
+        ],
+        "key": "BoilerID",
+        "rows": [
+         [
+          "B201",
+          "C101",
+          "Hearthline",
+          "Gas",
+          "2016-10-04"
+         ],
+         [
+          "B202",
+          "C102",
+          "Calder",
+          "Oil",
+          "2009-03-18"
+         ],
+         [
+          "B203",
+          "C103",
+          "Hearthline",
+          "Gas",
+          "2019-11-22"
+         ],
+         [
+          "B204",
+          "C104",
+          "Emberly",
+          "Gas",
+          "2021-05-06"
+         ],
+         [
+          "B205",
+          "C105",
+          "Calder",
+          "Oil",
+          "2012-09-14"
+         ],
+         [
+          "B206",
+          "C106",
+          "Emberly",
+          "Gas",
+          "2023-01-30"
+         ],
+         [
+          "B207",
+          "C107",
+          "Hearthline",
+          "Gas",
+          "2015-06-11"
+         ],
+         [
+          "B208",
+          "C108",
+          "Calder",
+          "Gas",
+          "2018-02-27"
+         ]
+        ]
+       }
+      ],
+      "open": "Boilers",
+      "lab": {
+       "tools": [
+        "mask"
+       ]
+      }
+     },
+     "hint": "In the box Selection, choose the field, or Table for the description of the whole table.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "The caption of Fitted",
+       "fail": "The caption is {got}.",
+       "at": "T:Boilers.f.Fitted.c",
+       "is": "Date fitted"
+      },
+      {
+       "type": "x_at",
+       "label": "The caption of BoilerID",
+       "fail": "The caption is {got}.",
+       "at": "T:Boilers.f.BoilerID.c",
+       "is": "Boiler number"
+      },
+      {
+       "type": "x_at",
+       "label": "The description of the table",
+       "fail": "The description is {got}.",
+       "at": "T:Boilers.d",
+       "is": [
+        "One record for each boiler that we look after",
+        "One record for each boiler that we look after."
+       ],
+       "any": true
+      },
+      {
+       "type": "x_at",
+       "label": "Fitted has the mask Short Date",
+       "fail": "The mask is {got}.",
+       "at": "T:Boilers.f.Fitted.im",
+       "is": "99/99/0000;0;_"
+      },
+      {
+       "type": "x_at",
+       "label": "The field name is still Fitted",
+       "fail": "I found {got}.",
+       "at": "T:Boilers.f.Fitted.n",
+       "is": "Fitted"
+      }
+     ],
+     "solution": [
+      "[Design View]",
+      "Field Fitted: Caption = Date fitted",
+      "Field BoilerID: Caption = Boiler number",
+      "Table: Description = One record for each boiler that we look after",
+      "[Input Mask Wizard: Field = Fitted; Mask = Short Date]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hide-fields-total-row",
+   "title": "Hide Fields and Add a Total Row",
+   "summary": "Show only the columns you need, and add up a column with no query.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A quick answer in the table",
+     "html": "<!--term--><!--term--><p>For a fast question, such as “what did the repairs cost?”, you do not need a query. Filter the table and read the Total Row.</p>",
+     "terms": [
+      {
+       "word": "Hide Fields",
+       "say": "Takes a column out of view in a datasheet. Its data stays in the table."
+      },
+      {
+       "word": "Total Row",
+       "say": "A row at the end of a datasheet that adds up, counts or averages a column."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Hide Fields",
+       "say": "Takes a column out of view in a datasheet. Its data stays in the table"
+      },
+      {
+       "code": "Total Row",
+       "say": "A row at the end of a datasheet that adds up, counts or averages a column"
+      }
+     ],
+     "remember": [
+      "Hidden fields are not deleted. The Total Row counts only the records that you can see."
+     ],
+     "image": {
+      "src": "access-expert/total-row.svg",
+      "alt": "A datasheet with a Total Row. The filter shows three jobs of one engineer, and the total adds only these three",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Home > Records > Totals",
+      "mouse": "To hide a column, right-click its header and choose <strong>Hide Fields</strong>. <strong>Unhide Fields</strong> is in the same menu.",
+      "note": "Click in the Total Row under a column, and then the arrow, to choose Sum, Average or Count."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You hide the column Phone and save. Where are the phone numbers?",
+     "options": [
+      "In the table, as before",
+      "In the bin",
+      "In a new table",
+      "They are gone"
+     ],
+     "answer": 0,
+     "explain": "Only the view of the datasheet changes.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which total can you choose for a text field, such as Town?",
+     "options": [
+      "Count",
+      "Sum",
+      "Average",
+      "Maximum"
+     ],
+     "answer": 0,
+     "explain": "You can count text, but you cannot add it.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "The Total Row of Cost shows $1,920.00. Then you filter Kind = Service. What happens to the total?",
+     "options": [
+      "It adds only the service jobs",
+      "It stays the same",
+      "It shows an error",
+      "It goes away"
+     ],
+     "answer": 0,
+     "explain": "The Total Row works with the records that you can see.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "What did the repairs cost?",
+     "html": "<p>In the table <strong>Jobs</strong>:</p><ol><li>hide the fields <strong>EngineerID</strong> and <strong>Hours</strong>;</li><li>turn on the <strong>Total Row</strong>, with the <strong>Sum</strong> of Cost and the <strong>Count</strong> of Kind;</li><li>filter the table to <strong>Repair</strong> jobs;</li><li>type the total cost of the repairs under the database.</li></ol><p>Leave the filter on.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Jobs",
+      "lab": {
+       "tools": [
+        "hidef",
+        "unhidef",
+        "totals",
+        "filter",
+        "nofilter"
+       ],
+       "ask": [
+        [
+         "sum",
+         "Total cost of the repairs"
+        ]
+       ]
+      }
+     },
+     "hint": "Each cell of the Total Row has a list.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "EngineerID is hidden",
+       "fail": "It is not hidden.",
+       "at": "T:Jobs.f.EngineerID.h",
+       "is": true
+      },
+      {
+       "type": "x_at",
+       "label": "Hours is hidden",
+       "fail": "It is not hidden.",
+       "at": "T:Jobs.f.Hours.h",
+       "is": true
+      },
+      {
+       "type": "x_at",
+       "label": "No field is deleted",
+       "fail": "I found {got}.",
+       "at": "T:Jobs.f.length",
+       "is": 8
+      },
+      {
+       "type": "x_at",
+       "label": "The Total Row is on",
+       "fail": "It is off.",
+       "at": "T:Jobs.to",
+       "is": true
+      },
+      {
+       "type": "x_at",
+       "label": "Cost has a Sum",
+       "fail": "Under Cost, I found {got}.",
+       "at": "T:Jobs.tot.Cost",
+       "is": "Sum"
+      },
+      {
+       "type": "x_at",
+       "label": "Kind has a Count",
+       "fail": "Under Kind, I found {got}.",
+       "at": "T:Jobs.tot.Kind",
+       "is": "Count"
+      },
+      {
+       "type": "x_at",
+       "label": "The table shows only repairs",
+       "fail": "The filter is not right yet.",
+       "at": "T:Jobs.flt",
+       "is": [
+        [
+         "Kind",
+         "Repair"
+        ]
+       ]
+      },
+      {
+       "type": "x_ans",
+       "label": "The total cost of the repairs",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "sum",
+       "is": [
+        "1495",
+        "1495.00"
+       ]
+      }
+     ],
+     "solution": [
+      "[Hide Fields: Field = EngineerID]",
+      "[Hide Fields: Field = Hours]",
+      "[Totals]",
+      "Total Cost: How = Sum",
+      "Total Kind: How = Count",
+      "[Filter: Field = Kind; Equals = Repair]",
+      "Answer: sum = 1495"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find-and-replace",
+   "title": "Find and Replace",
+   "summary": "Correct the same mistake in many records.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Fix it once",
+     "html": "<!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Replace",
+       "say": "Finds a value and puts a new value in its place."
+      },
+      {
+       "word": "Look In",
+       "say": "The setting that says where to search, such as only in the field you are in."
+      },
+      {
+       "word": "Match",
+       "say": "The setting that says how much of the field must be the same: the whole field, any part or the start."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Replace",
+       "say": "Finds a value and puts a new value in its place"
+      },
+      {
+       "code": "Look In",
+       "say": "The setting that says where to search, such as only in the field you are in"
+      },
+      {
+       "code": "Match",
+       "say": "The setting that says how much of the field must be the same: the whole field, any part or the start"
+      }
+     ],
+     "remember": [
+      "Back up first. Check Look In and Match before you click Replace All."
+     ],
+     "image": {
+      "src": "access-expert/match-settings.svg",
+      "alt": "Three settings of Match for the word Carr. Whole Field finds only Carr. Start of Field finds Carr End too. Any Part of Field also finds Old Carr",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "win": "Ctrl+H",
+      "path": "Home > Find > Replace",
+      "note": "<strong>Replace All</strong> asks before it starts, because you cannot undo it. The button Undo on this page is only for practice."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You replace “st” with “Street”, with Any Part of Field. What happens to “Easton St”?",
+     "options": [
+      "EaStreeton Street",
+      "Easton Street",
+      "Easton St",
+      "Street"
+     ],
+     "answer": 0,
+     "explain": "The letters st are in Easton too. Whole Field, or a longer text, is safer.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to correct a town, and nothing in other columns. What do you check first?",
+     "options": [
+      "Look In",
+      "Match Case",
+      "The Total Row",
+      "The caption"
+     ],
+     "answer": 0,
+     "explain": "Look In says which field Access looks in.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you do before you click Replace All in a work database?",
+     "options": [
+      "Back up the file",
+      "Hide the table",
+      "Delete the filter",
+      "Close Access"
+     ],
+     "answer": 0,
+     "explain": "You cannot undo it, so a copy is your only way back.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "One town, two spellings",
+     "html": "<p>Somebody typed the town <strong>Eastmoor</strong> as <strong>Eastmore</strong>. Correct it in the table <strong>Customers</strong>. Look only in the field <strong>Town</strong>, and match the <strong>whole field</strong>.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmore",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmore",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Customers",
+      "lab": {
+       "tools": [
+        "replace"
+       ]
+      }
+     },
+     "hint": "Click Replace, and choose Town in Look In.",
+     "checks": [
+      {
+       "type": "x_data",
+       "label": "No town is spelled Eastmore",
+       "fail": "There are still {got}.",
+       "sql": "SELECT Count(*) FROM Customers WHERE Town='Eastmore'",
+       "is": "0"
+      },
+      {
+       "type": "x_data",
+       "label": "Two customers live in Eastmoor",
+       "fail": "I found {got}.",
+       "sql": "SELECT Count(*) FROM Customers WHERE Town='Eastmoor'",
+       "is": "2"
+      },
+      {
+       "type": "x_did",
+       "label": "You looked only in Town, with Whole Field",
+       "fail": "I found {got}. Click Undo and try again.",
+       "what": "replace",
+       "is": {
+        "look": "Town",
+        "match": "Whole Field"
+       }
+      }
+     ],
+     "solution": [
+      "[Replace: Find What = Eastmore; Replace With = Eastmoor; Look In = Town; Match = Whole Field]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Part of a field",
+     "html": "<p>The phone company changed the numbers. Every phone number that starts with <strong>555</strong> now starts with <strong>556</strong>. Change them in the field <strong>Phone</strong> of <strong>Customers</strong>, and in no other place.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Customers",
+      "lab": {
+       "tools": [
+        "replace"
+       ]
+      }
+     },
+     "hint": "Whole Field does not work here. Which setting looks only at the start?",
+     "checks": [
+      {
+       "type": "x_data",
+       "label": "All eight numbers start with 556",
+       "fail": "I found {got}.",
+       "sql": "SELECT Count(*) FROM Customers WHERE Phone Like '556 *'",
+       "is": "8"
+      },
+      {
+       "type": "x_data",
+       "label": "No number starts with 555",
+       "fail": "There are still {got}.",
+       "sql": "SELECT Count(*) FROM Customers WHERE Phone Like '555*'",
+       "is": "0"
+      },
+      {
+       "type": "x_did",
+       "label": "You used Phone and Start of Field",
+       "fail": "I found {got}. A 555 in the middle of a number would change too.",
+       "what": "replace",
+       "is": {
+        "look": "Phone",
+        "match": "Start of Field"
+       }
+      }
+     ],
+     "solution": [
+      "[Replace: Find What = 555; Replace With = 556; Look In = Phone; Match = Start of Field]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "harvest-street-food-bank",
+   "title": "Quiz and Project: Harvest Street Food Bank",
+   "summary": "Answer the section quiz, then put a small database in order.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "The data must stay in Excel, and Access must always show the newest rows. What do you make?",
+     "options": [
+      "A linked table",
+      "An imported table",
+      "A Total Row",
+      "A caption"
+     ],
+     "answer": 0,
+     "explain": "A link shows the file as it is now.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake: “I hid the table, so I saved space in the file.”",
+     "options": [
+      "A hidden table is still in the file",
+      "Hidden tables are copied twice",
+      "Hidden tables cannot be saved",
+      "There is no mistake"
+     ],
+     "answer": 0,
+     "explain": "Hiding changes only the list.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which setting changes what people see, but not the name in queries?",
+     "options": [
+      "Caption",
+      "Field Size",
+      "Rename",
+      "Description"
+     ],
+     "answer": 0,
+     "explain": "The caption is only for people.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You need last year's table with its fields, but with no records. What do you choose?",
+     "options": [
+      "Definition Only",
+      "Definition and Data",
+      "Hide Fields",
+      "Link"
+     ],
+     "answer": 0,
+     "explain": "The word definition means the design.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: bring the data together",
+     "html": "<p>The food bank keeps its donations in Excel. Two objects are still in last year's database.</p><ol><li><strong>Link</strong> to <strong>donations.xlsx</strong>. Call the table <strong>Donations</strong>.</li><li>Import from <strong>food-bank-2026.accdb</strong>: the <strong>design only</strong> of the table <strong>Parcels</strong>, and the query <strong>Heavy parcels</strong>.</li><li><strong>Hide</strong> the old table <strong>Families_2024</strong>.</li></ol>",
+     "base": {
+      "file": "food-bank",
+      "tables": [
+       {
+        "name": "Families",
+        "fields": [
+         [
+          "FamilyID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Fam_Name",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ],
+         [
+          "People",
+          "number"
+         ]
+        ],
+        "key": "FamilyID",
+        "rows": [
+         [
+          "F01",
+          "Archer",
+          "Wharf Bridge",
+          4
+         ],
+         [
+          "F02",
+          "Bose",
+          "Warf Bridge",
+          2
+         ],
+         [
+          "F03",
+          "Cruz",
+          "Holm Green",
+          5
+         ],
+         [
+          "F04",
+          "Dean",
+          "Warf Bridge",
+          3
+         ],
+         [
+          "F05",
+          "Eze",
+          "Holm Green",
+          6
+         ],
+         [
+          "F06",
+          "Fox",
+          "Warf Bridge",
+          1
+         ],
+         [
+          "F07",
+          "Grey",
+          "Wharf Bridge",
+          2
+         ]
+        ]
+       },
+       {
+        "name": "Families_2024",
+        "fields": [
+         [
+          "FamilyID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Fam_Name",
+          "text"
+         ]
+        ],
+        "key": "FamilyID",
+        "rows": [
+         [
+          "F01",
+          "Archer"
+         ],
+         [
+          "F09",
+          "Old"
+         ]
+        ]
+       }
+      ],
+      "open": "Families",
+      "lab": {
+       "tools": [
+        "excel",
+        "access",
+        "hide",
+        "navopt",
+        "totals",
+        "replace",
+        "hidef",
+        "unhidef",
+        "mask"
+       ],
+       "files": [
+        {
+         "name": "donations.xlsx",
+         "kind": "excel",
+         "table": {
+          "name": "Donations",
+          "fields": [
+           [
+            "Don_Date",
+            "date"
+           ],
+           [
+            "Giver",
+            "text"
+           ],
+           [
+            "Kilos",
+            "number"
+           ]
+          ],
+          "rows": [
+           [
+            "2027-03-01",
+            "Corner Bakery",
+            18
+           ],
+           [
+            "2027-03-02",
+            "Green Lane School",
+            64
+           ],
+           [
+            "2027-03-03",
+            "Market Hall",
+            120
+           ],
+           [
+            "2027-03-05",
+            "Corner Bakery",
+            22
+           ]
+          ]
+         }
+        },
+        {
+         "name": "food-bank-2026.accdb",
+         "kind": "access",
+         "tables": [
+          {
+           "name": "Parcels",
+           "fields": [
+            [
+             "ParcelID",
+             "auto"
+            ],
+            [
+             "FamilyID",
+             "text",
+             {
+              "size": 4
+             }
+            ],
+            [
+             "Given_On",
+             "date"
+            ],
+            [
+             "Kilos",
+             "number"
+            ]
+           ],
+           "key": "ParcelID",
+           "rows": [
+            [
+             1,
+             "F01",
+             "2026-11-02",
+             9
+            ],
+            [
+             2,
+             "F03",
+             "2026-11-04",
+             12
+            ],
+            [
+             3,
+             "F02",
+             "2026-12-10",
+             11
+            ]
+           ]
+          },
+          {
+           "name": "Drivers",
+           "fields": [
+            [
+             "DriverID",
+             "text",
+             {
+              "size": 3
+             }
+            ],
+            [
+             "Driver",
+             "text"
+            ]
+           ],
+           "key": "DriverID",
+           "rows": [
+            [
+             "D1",
+             "Mo"
+            ],
+            [
+             "D2",
+             "Elsie"
+            ]
+           ]
+          }
+         ],
+         "queries": [
+          {
+           "name": "Heavy parcels",
+           "sql": "SELECT * FROM Parcels WHERE Kilos>10;"
+          }
+         ],
+         "relations": []
+        }
+       ]
+      }
+     },
+     "hint": "You can import the table and the query in one go, with Definition Only.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "Donations is linked to the Excel file",
+       "fail": "It is not a linked table.",
+       "at": "T:Donations.link",
+       "is": "excel"
+      },
+      {
+       "type": "x_at",
+       "label": "Parcels has its four fields",
+       "fail": "I found {got}.",
+       "at": "T:Parcels.f.length",
+       "is": 4
+      },
+      {
+       "type": "x_at",
+       "label": "Parcels is empty",
+       "fail": "It has {got} records.",
+       "at": "T:Parcels.r.length",
+       "is": 0
+      },
+      {
+       "type": "x_at",
+       "label": "The query Heavy parcels is there",
+       "fail": "It is not there yet.",
+       "at": "Q:Heavy parcels"
+      },
+      {
+       "type": "x_at",
+       "label": "Families_2024 is hidden",
+       "fail": "It is not hidden.",
+       "at": "T:Families_2024.hid",
+       "is": true
+      }
+     ],
+     "solution": [
+      "[From Excel: How = Link to the data source by creating a linked table; Table name = Donations]",
+      "[From Access: Objects = Parcels, Heavy parcels; Import Tables = Definition Only]",
+      "[Hide or Unhide: Object = Families_2024; Do = Hide in this Group]"
+     ],
+     "practice": true,
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: make it clear and correct",
+     "html": "<p>Now work on the table <strong>Families</strong>:</p><ol><li>the caption of <strong>Fam_Name</strong> is <strong>Family name</strong>;</li><li>the description of the table is <strong>Families who get a food parcel</strong>;</li><li>three families have the town <strong>Warf Bridge</strong>. The right name is <strong>Wharf Bridge</strong>. Correct all three in one go;</li><li>add a <strong>Total Row</strong> with the <strong>sum</strong> of People.</li></ol>",
+     "base": {
+      "file": "food-bank",
+      "tables": [
+       {
+        "name": "Families",
+        "fields": [
+         [
+          "FamilyID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Fam_Name",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ],
+         [
+          "People",
+          "number"
+         ]
+        ],
+        "key": "FamilyID",
+        "rows": [
+         [
+          "F01",
+          "Archer",
+          "Wharf Bridge",
+          4
+         ],
+         [
+          "F02",
+          "Bose",
+          "Warf Bridge",
+          2
+         ],
+         [
+          "F03",
+          "Cruz",
+          "Holm Green",
+          5
+         ],
+         [
+          "F04",
+          "Dean",
+          "Warf Bridge",
+          3
+         ],
+         [
+          "F05",
+          "Eze",
+          "Holm Green",
+          6
+         ],
+         [
+          "F06",
+          "Fox",
+          "Warf Bridge",
+          1
+         ],
+         [
+          "F07",
+          "Grey",
+          "Wharf Bridge",
+          2
+         ]
+        ]
+       },
+       {
+        "name": "Families_2024",
+        "fields": [
+         [
+          "FamilyID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Fam_Name",
+          "text"
+         ]
+        ],
+        "key": "FamilyID",
+        "rows": [
+         [
+          "F01",
+          "Archer"
+         ],
+         [
+          "F09",
+          "Old"
+         ]
+        ]
+       }
+      ],
+      "open": "Families",
+      "lab": {
+       "tools": [
+        "excel",
+        "access",
+        "hide",
+        "navopt",
+        "totals",
+        "replace",
+        "hidef",
+        "unhidef",
+        "mask"
+       ],
+       "files": [
+        {
+         "name": "donations.xlsx",
+         "kind": "excel",
+         "table": {
+          "name": "Donations",
+          "fields": [
+           [
+            "Don_Date",
+            "date"
+           ],
+           [
+            "Giver",
+            "text"
+           ],
+           [
+            "Kilos",
+            "number"
+           ]
+          ],
+          "rows": [
+           [
+            "2027-03-01",
+            "Corner Bakery",
+            18
+           ],
+           [
+            "2027-03-02",
+            "Green Lane School",
+            64
+           ],
+           [
+            "2027-03-03",
+            "Market Hall",
+            120
+           ],
+           [
+            "2027-03-05",
+            "Corner Bakery",
+            22
+           ]
+          ]
+         }
+        },
+        {
+         "name": "food-bank-2026.accdb",
+         "kind": "access",
+         "tables": [
+          {
+           "name": "Parcels",
+           "fields": [
+            [
+             "ParcelID",
+             "auto"
+            ],
+            [
+             "FamilyID",
+             "text",
+             {
+              "size": 4
+             }
+            ],
+            [
+             "Given_On",
+             "date"
+            ],
+            [
+             "Kilos",
+             "number"
+            ]
+           ],
+           "key": "ParcelID",
+           "rows": [
+            [
+             1,
+             "F01",
+             "2026-11-02",
+             9
+            ],
+            [
+             2,
+             "F03",
+             "2026-11-04",
+             12
+            ],
+            [
+             3,
+             "F02",
+             "2026-12-10",
+             11
+            ]
+           ]
+          },
+          {
+           "name": "Drivers",
+           "fields": [
+            [
+             "DriverID",
+             "text",
+             {
+              "size": 3
+             }
+            ],
+            [
+             "Driver",
+             "text"
+            ]
+           ],
+           "key": "DriverID",
+           "rows": [
+            [
+             "D1",
+             "Mo"
+            ],
+            [
+             "D2",
+             "Elsie"
+            ]
+           ]
+          }
+         ],
+         "queries": [
+          {
+           "name": "Heavy parcels",
+           "sql": "SELECT * FROM Parcels WHERE Kilos>10;"
+          }
+         ],
+         "relations": []
+        }
+       ]
+      }
+     },
+     "hint": "Captions and the description are in Design View. Replace and Totals are in Datasheet View.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "The caption of Fam_Name",
+       "fail": "The caption is {got}.",
+       "at": "T:Families.f.Fam_Name.c",
+       "is": "Family name"
+      },
+      {
+       "type": "x_at",
+       "label": "The description of the table",
+       "fail": "The description is {got}.",
+       "at": "T:Families.d",
+       "is": [
+        "Families who get a food parcel",
+        "Families who get a food parcel."
+       ],
+       "any": true
+      },
+      {
+       "type": "x_data",
+       "label": "Five families live in Wharf Bridge",
+       "fail": "I found {got}.",
+       "sql": "SELECT Count(*) FROM Families WHERE Town='Wharf Bridge'",
+       "is": "5"
+      },
+      {
+       "type": "x_did",
+       "label": "You corrected the three towns in one go",
+       "fail": "I found {got}.",
+       "what": "replace",
+       "is": {
+        "n": 3
+       }
+      },
+      {
+       "type": "x_at",
+       "label": "The Total Row adds up People",
+       "fail": "Under People, I found {got}.",
+       "at": "T:Families.tot.People",
+       "is": "Sum"
+      },
+      {
+       "type": "x_at",
+       "label": "The Total Row shows",
+       "fail": "It is off.",
+       "at": "T:Families.to",
+       "is": true
+      }
+     ],
+     "solution": [
+      "[Design View]",
+      "Field Fam_Name: Caption = Family name",
+      "Table: Description = Families who get a food parcel",
+      "[Datasheet View]",
+      "[Replace: Find What = Warf Bridge; Replace With = Wharf Bridge; Look In = Town; Match = Whole Field]",
+      "[Totals]",
+      "Total People: How = Sum"
+     ],
+     "practice": true,
+     "project": true
+    }
+   ]
+  }
+ ]
+}

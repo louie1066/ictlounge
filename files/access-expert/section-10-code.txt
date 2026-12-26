@@ -1,0 +1,5 @@
+Project, part 1: a fast query
+SELECT HireID, Start_Date, Price
+FROM Hires
+WHERE Start_Date Between
+#1-Feb-2027# And #28-Feb-2027#;
