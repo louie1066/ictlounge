@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two column charts of 96 and 100. The left one starts at 94, so the second column is three times as high. The right one starts at 0, and the columns are almost the same</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The same numbers: 96 and 100</text>
+  <rect x="24" y="62" width="288" height="330" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="168" y="98" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The axis starts at 94</text>
+  <path d="M80 120V330H280" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="96.0" y="269.8" width="68.0" height="60.2" fill="#1d4ed8"/>
+  <text x="130.0" y="263.8" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">96</text>
+  <text x="130.0" y="351" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Shop A</text>
+  <rect x="196.0" y="149.4" width="68.0" height="180.6" fill="#1d4ed8"/>
+  <text x="230.0" y="143.4" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">100</text>
+  <text x="230.0" y="351" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Shop B</text>
+  <text x="60" y="336" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">94</text>
+  <text x="168" y="382" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B looks 3 times as big</text>
+  <rect x="328" y="62" width="288" height="330" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="472" y="98" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The axis starts at 0</text>
+  <path d="M384 120V330H584" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="400.0" y="156.6" width="68.0" height="173.4" fill="#1d4ed8"/>
+  <text x="434.0" y="150.6" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">96</text>
+  <text x="434.0" y="351" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Shop A</text>
+  <rect x="500.0" y="149.4" width="68.0" height="180.6" fill="#1d4ed8"/>
+  <text x="534.0" y="143.4" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">100</text>
+  <text x="534.0" y="351" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Shop B</text>
+  <text x="368" y="336" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <text x="472" y="382" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Almost the same</text>
+  <rect x="24" y="412" width="592" height="46" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="320" y="442" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Look at the axis first</text>
+</svg>
