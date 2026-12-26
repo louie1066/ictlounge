@@ -1463,16 +1463,17 @@
   // Form controls
   KINDS.CC = 1;
   var CC = { text: ["Plain Text", "Click or tap here to enter text."], date: ["Date Picker", "Click or tap to enter a date."], drop: ["Drop-Down List", "Choose an item."], check: ["Check Box", ""] };
-  function ccOf(code) { var m = /^CC (text|date|drop|check) "([^"]*)"(?: "([^"]*)")?$/.exec(squash(code)); return m ? { k: m[1], title: m[2], more: m[3] || "" } : null; }
-  function ccCode(q) { return "CC " + q.k + ' "' + q.title.replace(/"/g, "\u2019\u2019") + '"' + (q.more ? ' "' + q.more.replace(/"/g, "\u2019\u2019") + '"' : ""); }
-  function ccLook(q, val, l) { var t = q.k === "check" ? "X" : val || CC[q.k][1]; return val ? rlook(ccCode(q), val, l, Math.max(0.5, Math.min(12, Math.round(t.length * 2.1) / 10))) : W.changeLook(l || "", { pic: ["fd", Math.max(0.5, Math.min(12, Math.round(t.length * 2.1) / 10)), 0.1, "line", "0,0,0,0", encodeURIComponent(ccCode(q))].join(";") }); }
+  function ccOf(code) { var m = /^CC (\w+) "([^"]*)"(?: "([^"]*)")?(?: "([^"]*)")?$/.exec(squash(code)); return m && CC[m[1]] ? { k: m[1], title: m[2], more: m[3] || "", set: m[4] || "" } : null; }   // set: js/word-expert.js
+  function ccCode(q) { return "CC " + q.k + ' "' + q.title.replace(/"/g, "\u2019\u2019") + '"' + (q.more || q.set ? ' "' + (q.more || "").replace(/"/g, "\u2019\u2019") + '"' : "") + (q.set ? ' "' + q.set + '"' : ""); }
+  function ccHint(q) { return MORE.ccPrompt && MORE.ccPrompt(q) || CC[q.k][1]; }
+  function ccLook(q, val, l) { var t = q.k === "check" ? "X" : val || ccHint(q); return val ? rlook(ccCode(q), val, l, Math.max(0.5, Math.min(12, Math.round(t.length * 2.1) / 10))) : W.changeLook(l || "", { pic: ["fd", Math.max(0.5, Math.min(12, Math.round(t.length * 2.1) / 10)), 0.1, "line", "0,0,0,0", encodeURIComponent(ccCode(q))].join(";") }); }
   function ccsOf(paras) { return fieldsIn(paras).map(function (x) { var q = ccOf(x.pic.alt); if (!q) { return null; } q.i = x.i; q.pos = x.pos; q.o = x.o; q.val = resultOf(x.pic) || ""; return q; }).filter(Boolean); }
   MORE.ccLook = ccLook; MORE.ccsOf = ccsOf;
   var ccPic = MORE.picHtml;
   MORE.picHtml = function (o) {
     var q = o.name === "fd" && ccOf(o.alt), v = q && (resultOf(o) || ""), t;
     if (!q) { return ccPic(o); }
-    t = q.k === "check" ? v ? "\u2612" : "\u2610" : v || CC[q.k][1];
+    t = q.k === "check" ? v ? "\u2612" : "\u2610"   : v || ccHint(q);
     return '<span class="wd-fd wd-cc' + (v || q.k === "check" ? "" : " is-empty") + (q.k === "check" ? " is-check" : "") + '" data-pic="fd" contenteditable="false" role="img" title="' + esc(q.title || CC[q.k][0]) + '" aria-label="' + esc((q.title || CC[q.k][0]) + ": " + (q.k === "check" ? v ? "ticked" : "not ticked" : t)) + '" data-t="' + esc(t) + '"></span>';
   };
   function ccSet(env, q, now, val, said) {   // changes the control at q.pos
@@ -1485,6 +1486,7 @@
     env.say(said);
   }
   var PROT = { forms: "Filling in forms", tracked: "Tracked changes", comments: "Comments", read: "No changes (Read only)" };
+  MORE.CC = CC; MORE.ccSet = ccSet; MORE.PROT = PROT;
   MORE.guard = function (env) { var p = env.jobs.prot; return !p || !env.has("protect") && !env.has("cc") ? "" : p.k === "forms" ? "The form is protected. Only the answers can change: click one to fill it in." : "This document is protected: " + PROT[p.k] + "."; };
   var ccClick = MORE.fieldClick;
   MORE.fieldClick = function (env, me, x, ui) {
@@ -1493,6 +1495,7 @@
     q = ccsOf(env.paras).filter(function (y) { return y.pos === x.pos; })[0];
     if (p && p.k !== "forms") { env.say(MORE.guard(env), true); return true; }
     var name = q.title || CC[q.k][0];
+    if (MORE.ccMore && MORE.ccMore(env, q, name, ui, ccSet)) { return true; }
     if (q.k === "check") { ccSet(env, q, q, q.val ? "" : "1", name + (q.val ? ": not ticked." : ": ticked.")); return true; }
     if (q.k === "text") { ui.form(name, [{ k: "v", label: "Your answer", type: "text", v: q.val, wide: true }], function (v) { ccSet(env, q, q, v.v.trim(), v.v.trim() ? name + ": " + v.v.trim() : name + " is empty."); }); }
     if (q.k === "drop") { ui.form(name, [{ k: "v", label: "Choose an item", type: "pick", v: q.val, opts: [["", "Choose an item."]].concat(q.more.split("|").filter(Boolean).map(function (w) { return [w, w]; })) }], function (v) { ccSet(env, q, q, v.v, v.v ? name + ": " + v.v : name + " is empty."); }); }

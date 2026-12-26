@@ -290,7 +290,8 @@
       if (!d || typeof d !== "object") { return; }
       d = { l: tidy(String(d.l || "")), f: changePara(String(d.f || ""), { st: "" }), base: d.base };
       if (!d.base) { delete d.base; }
-      if (d.l !== STYLES[k].l || d.f !== STYLES[k].f || STYLES[k].own) { keep[k] = d; }
+      if (MORE && MORE.keepStyle) { MORE.keepStyle(d, styles[k]); }   // js/word-expert.js: the style of the next paragraph
+      if (d.l !== STYLES[k].l || d.f !== STYLES[k].f || STYLES[k].own || d.nx) { keep[k] = d; }
     });
     if (styles && styles.page) { var g = readSetup(styles.page); if (JSON.stringify(g) !== JSON.stringify(readSetup({}))) { keep.page = g; } }   // paper, margins, header and footer: part 1g
     if (Object.keys(keep).length) { list.styles = keep; } else { delete list.styles; }
@@ -1557,7 +1558,7 @@
       return k < 0 ? lineHtml(t, null) : '<span class="wd-toc-t">' + escHtml(t.slice(0, k)) + '</span><span class="wd-toc-dots">\t</span><span>' + escHtml(t.slice(k + 1)) + "</span>";
     }
     function bitHtml(bit) { if (bit.indexOf(BRK) >= 0) { return bit.split(BRK).map(bitHtml).join('<span class="wd-brk" data-brk="" contenteditable="false"></span>'); } return picTools.bar ? wordHtml(bit).replace(/\ufffc/g, function () { var o = picQueue.shift(); return o ? picHtml(o) : ""; }) : wordHtml(bit); }
-    function wordHtml(bit) { return MORE ? (marks ? escHtml(bit).replace(/ /g, '<span class="wd-sp"> </span>') : escHtml(bit)).replace(/\t/g, '<span class="wd-tabx' + (marks ? " wd-tab" : "") + '">\t</span>') : marks ? escHtml(bit).replace(/ /g, '<span class="wd-sp"> </span>').replace(/\t/g, '<span class="wd-tab">\t</span>') : escHtml(bit); }
+    function wordHtml(bit) { return MORE ? (MORE.hyphens && env ? MORE.hyphens(env, marks ? escHtml(bit).replace(/ /g, '<span class="wd-sp"> </span>') : escHtml(bit)) : marks ? escHtml(bit).replace(/ /g, '<span class="wd-sp"> </span>') : escHtml(bit)).replace(/\t/g, '<span class="wd-tabx' + (marks ? " wd-tab" : "") + '">\t</span>') : marks ? escHtml(bit).replace(/ /g, '<span class="wd-sp"> </span>').replace(/\t/g, '<span class="wd-tab">\t</span>') : escHtml(bit); }
     function paint() {   // the classes for each paragraph: looks, spelling marks and found words. null where there are none
       var all = paras.map(function (p) { return p.m ? unpack(p).map(lookClass) : null; });
       var add = function (h, cls) {
@@ -1565,6 +1566,7 @@
         for (var k = f.o; k < f.o + h.b - h.a; k++) { list[k] = (list[k] ? list[k] + " " : "") + cls; }
       };
       if (spells) { slips().forEach(function (h) { add(h, h.grammar ? "wd-err wd-err-g" : "wd-err"); }); }
+      if (env && MORE.marksOn) { MORE.marksOn(env, paras, add); }   // js/word-expert.js: words in the wrong language
       hits.forEach(function (h) { add(h, hit && h.a === hit.a ? "wd-hit is-now" : "wd-hit"); });
       return all;
     }
@@ -1590,7 +1592,7 @@
       var grid = tableStyles(paras);
       picQueue = pictures(paras).map(function (x) { return x.pic; });
       paras.forEach(function (p, i) {
-        var node = page.childNodes[i], want = MORE && MORE.isBreak(p) ? MORE.breakHtml(p) : isToc(p) && p.t.indexOf("\t") >= 0 ? tocHtml(p.t) : lineHtml(p.t, cl[i]), cls = "wd-p" + (isBrk(p) ? " wd-brkline" : "") + (p.k ? " is-locked" : "") + (p.t === "" ? " is-empty" : "") + paraClass(p.f) + (list[i] && list[i + 1] ? " wd-tight" : "") + (p.c ? cellClass(p) : "");
+        var node = page.childNodes[i], want = MORE && MORE.isBreak(p) ? MORE.breakHtml(p) : (isToc(p) || MORE && MORE.dotted && MORE.dotted(p)) && p.t.indexOf("\t") >= 0 ? tocHtml(p.t) : lineHtml(p.t, cl[i]), cls = "wd-p" + (isBrk(p) ? " wd-brkline" : "") + (p.k ? " is-locked" : "") + (p.t === "" ? " is-empty" : "") + paraClass(p.f) + (list[i] && list[i + 1] ? " wd-tight" : "") + (p.c ? cellClass(p) : "");
         if (!node || node.nodeName !== "P") {
           var fresh = elx("p");
           if (node) { page.replaceChild(fresh, node); } else { page.appendChild(fresh); }
@@ -1661,6 +1663,7 @@
       var next = tr ? tr.paras : replace(paras, a, b, put, looks, fs), at0 = find(paras, a), head = paras[at0.i];
       if (next && put === "\n" && a === b && styleOf(head) !== "normal" && !head.c && at0.o === head.t.length) {   // Enter at the end of a heading: Normal text comes next, as in Word
         next[at0.i + 1] = withPara({ t: "", k: false }, styleDef(paras, "normal").f);
+        if (MORE && MORE.nextStyle) { MORE.nextStyle(paras, head, next[at0.i + 1]); }
       }
       if (next) { withStyles(next, paras.styles); }
       if (next && put.indexOf(BRK) >= 0) { next.forEach(function (p) { if (p.t === BRK) { delete p.f; delete p.m; } }); }   // a page break has no style of its own
@@ -3112,7 +3115,7 @@
         paras.forEach(function (p, i) {
           if (of[i] !== k || isBrk(p) && !words(p.t)) { return; }
           picQueue = pictures([p]).map(function (x) { return x.pic; });
-          out += '<p class="wd-p' + paraClass(p.f) + (list[i] && list[i + 1] ? " wd-tight" : "") + (p.c ? cellClass(p) : "") + '"' + (list[i] ? ' data-mark="' + list[i] + '"' : "") + (grid.css[i] ? ' style="' + grid.css[i] + '"' : "") + ">" + (isToc(p) && p.t.indexOf("\t") >= 0 ? tocHtml(p.t) : lineHtml(p.t, p.m ? unpack(p).map(lookClass) : null)) + "</p>";
+          out += '<p class="wd-p' + paraClass(p.f) + (list[i] && list[i + 1] ? " wd-tight" : "") + (p.c ? cellClass(p) : "") + '"' + (list[i] ? ' data-mark="' + list[i] + '"' : "") + (grid.css[i] ? ' style="' + grid.css[i] + '"' : "") + ">" + ((isToc(p) || MORE && MORE.dotted && MORE.dotted(p)) && p.t.indexOf("\t") >= 0 ? tocHtml(p.t) : lineHtml(p.t, p.m ? unpack(p).map(lookClass) : null)) + "</p>";
         });
         marks = was;
         return '<div class="wd-mini-hf" style="top:' + Math.min(1.25, g.m[0] / 2) + 'cm">' + hfHtml(g, "h", k) + '</div><div class="wd-mini-text wd-static-page' + (grid.any ? " has-table" : "") + '">' + out + '</div><div class="wd-mini-hf" style="bottom:' + Math.min(1.25, g.m[1] / 2) + 'cm">' + hfHtml(g, "f", k) + "</div>";

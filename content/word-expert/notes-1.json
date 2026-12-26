@@ -1,0 +1,713 @@
+{
+ "title": "Section 1 Notes: Set Up Word for Work",
+ "summary": "Notes for Word Expert Section 1: the MO-111 exam, the Quick Access Toolbar, hidden tabs, the default font and three language settings, with practice tasks.",
+ "concepts": [
+  {
+   "id": "the-expert-level-and-the-exam",
+   "lesson": "the-expert-level-and-the-exam",
+   "title": "The exam MO-111",
+   "intro": "<p>The Expert exam for Word has four parts and takes 50 minutes.</p>",
+   "terms": [
+    {
+     "term": "Microsoft Office Specialist (MOS)",
+     "say": "Microsoft's own exams for Office programs. MO-111 is the Expert exam for Word."
+    },
+    {
+     "term": "Exam objective",
+     "say": "One skill that the exam can test, such as \"create an index\"."
+    }
+   ],
+   "steps": [
+    "Read the list of objectives on Microsoft's page.",
+    "Do the lessons in order.",
+    "At the end, do both practice exams."
+   ],
+   "word": null,
+   "images": [
+    {
+     "src": "word-expert/exam-four-parts.svg",
+     "alt": "The MO-111 exam has four parts: options and settings, editing and formatting, custom elements, and advanced features. The last part is the largest",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Warm up",
+    "intro": "<p>Give the second line the style <strong>Heading 1</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Gannet Row Homes",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "The office is open every day."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "style"
+     ]
+    },
+    "explain": [
+     "One click changes the whole paragraph."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Learning only the exam list",
+     "why": "At work you need more.",
+     "right": "Do the lessons with a * too"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Warm up",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The office is open every day."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "style"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "m": [
+         [
+          16,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The office is open every day.",
+        "m": [
+         [
+          29,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       }
+      ]
+     },
+     "explain": "<ol><li>Click in the line. Click Heading 1.</li></ol>"
+    }
+   ],
+   "remember": [
+    "The exam has four parts: settings, editing, your own design elements, and advanced tools.",
+    "Lessons with a * are not in the exam, but they help you at work."
+   ]
+  },
+  {
+   "id": "your-own-quick-access-toolbar",
+   "lesson": "your-own-quick-access-toolbar",
+   "title": "Quick Access Toolbar",
+   "intro": "<p>Your best buttons, always in one place.</p>",
+   "terms": [
+    {
+     "term": "Quick Access Toolbar",
+     "say": "A small row of your favourite buttons. It stays the same on every tab."
+    },
+    {
+     "term": "More Commands",
+     "say": "Opens the box where you can add any command, even one that is not on the ribbon."
+    }
+   ],
+   "steps": [
+    "Click the arrow beside the toolbar.",
+    "Choose a command, or <strong>More Commands</strong>.",
+    "Choose it, click <strong>Add</strong>, click <strong>OK</strong>."
+   ],
+   "word": {
+    "path": "Customize Quick Access Toolbar (the small arrow beside the toolbar) > More Commands",
+    "note": "The toolbar can be above or below the ribbon. If you do not see it, right-click the ribbon and choose <strong>Show Quick Access Toolbar</strong>. On a Mac: <strong>Word &gt; Preferences &gt; Ribbon &amp; Toolbar</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/quick-access-toolbar.svg",
+     "alt": "The tab changes from Home to Insert, but the Quick Access Toolbar with Save, Undo and Speak stays the same",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Speak",
+    "intro": "<p>Add the command <strong>Speak</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Gannet Row Homes",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "The office is open every day."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "qat"
+     ]
+    },
+    "explain": [
+     "It is in the list Commands Not in the Ribbon."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Twenty buttons on the toolbar",
+     "why": "You cannot find anything.",
+     "right": "Keep five or six"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add a button",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The office is open every day."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "qat"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The office is open every day."
+      ],
+      "jobs": {
+       "qat": [
+        "Save",
+        "Undo",
+        "Redo",
+        "Speak"
+       ]
+      }
+     },
+     "explain": "<ol><li>More Commands > Commands Not in the Ribbon > Speak > Add >> > OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Add only the buttons that you use every day.",
+    "Right-click a button on the ribbon and choose Add to Quick Access Toolbar."
+   ]
+  },
+  {
+   "id": "show-hidden-tabs",
+   "lesson": "show-hidden-tabs",
+   "title": "Hidden tabs",
+   "intro": "<p>A tab without a tick is hidden.</p>",
+   "terms": [
+    {
+     "term": "Customize the Ribbon",
+     "say": "The page in Word Options where you choose which tabs you see."
+    },
+    {
+     "term": "Main Tabs",
+     "say": "The list of tabs that belong to Word. A tab without a tick is hidden."
+    }
+   ],
+   "steps": [
+    "Open <strong>File &gt; Options &gt; Customize Ribbon</strong>.",
+    "Tick the tab.",
+    "Click <strong>OK</strong>."
+   ],
+   "word": {
+    "path": "File > Options > Customize Ribbon",
+    "note": "On a Mac: <strong>Word &gt; Preferences &gt; Ribbon &amp; Toolbar</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/customize-the-ribbon.svg",
+     "alt": "In Word Options, Customize Ribbon, a list of Main Tabs has tick boxes. A tick beside Developer shows the Developer tab on the ribbon",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Developer",
+    "intro": "<p>Show the tab <strong>Developer</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Gannet Row Homes",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "The office is open every day."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "opttabs"
+     ]
+    },
+    "explain": [
+     "The tab is after View."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Looking for Developer in the menus",
+     "why": "It is hidden.",
+     "right": "Tick it in Word Options"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Show a tab",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The office is open every day."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "opttabs"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The office is open every day."
+      ],
+      "jobs": {
+       "tabs": [
+        "Home",
+        "Insert",
+        "Draw",
+        "Design",
+        "Layout",
+        "References",
+        "Mailings",
+        "Review",
+        "View",
+        "Developer"
+       ]
+      }
+     },
+     "explain": "<ol><li>Customize Ribbon > tick Developer > OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "If a tab is missing, look in File > Options > Customize Ribbon.",
+    "Put a tick next to the tab. You can take it away again at any time."
+   ]
+  },
+  {
+   "id": "the-normal-template-and-your-default-font",
+   "lesson": "the-normal-template-and-your-default-font",
+   "title": "Default font",
+   "intro": "<p>Every new document starts from Normal.dotm.</p>",
+   "terms": [
+    {
+     "term": "Normal template",
+     "say": "The file that every new blank document starts from. Its name is Normal.dotm."
+    },
+    {
+     "term": "Default font",
+     "say": "The font that Word uses until you choose another one."
+    },
+    {
+     "term": "Set As Default",
+     "say": "The button that makes your font the default for this document or for all new ones."
+    }
+   ],
+   "steps": [
+    "Open the Font box.",
+    "Choose the font and the size.",
+    "Click <strong>Set As Default</strong> and choose who gets it."
+   ],
+   "word": {
+    "path": "Home > Font > the small arrow in the corner > Set As Default",
+    "win": "Ctrl + D",
+    "mac": "Command + D",
+    "note": "On a Mac the button is called <strong>Default</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/normal-template.svg",
+     "alt": "The Normal template gives its font to every new blank document. Old documents keep their own font",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Arial for all",
+    "intro": "<p>Set <strong>Arial, 11</strong> for all new documents.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Gannet Row Homes",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "The office is open every day."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "normfont"
+     ]
+    },
+    "explain": [
+     "Old documents do not change."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Clicking OK",
+     "why": "Only the selected text changes.",
+     "right": "Click Set As Default"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Set a font",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The office is open every day."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "normfont"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The office is open every day."
+      ],
+      "jobs": {
+       "norm": {
+        "l": "f:arial s:11",
+        "to": "all"
+       }
+      }
+     },
+     "explain": "<ol><li>Font box > Arial, 11 > Set As Default > All documents > OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Choose \"All documents based on the Normal template\" for all new documents.",
+    "Documents that you made before do not change."
+   ]
+  },
+  {
+   "id": "three-language-settings",
+   "lesson": "three-language-settings",
+   "title": "Three languages",
+   "intro": "<p>Display, authoring and proofing are three settings.</p>",
+   "terms": [
+    {
+     "term": "Display language",
+     "say": "The language of the buttons and menus."
+    },
+    {
+     "term": "Authoring language",
+     "say": "A language that you write in. Word also calls it the editing language."
+    },
+    {
+     "term": "Proofing language",
+     "say": "The language that Word uses to check the spelling and grammar of a text."
+    },
+    {
+     "term": "Proofing tools",
+     "say": "The spelling and grammar checkers for one language. Some languages need a download."
+    }
+   ],
+   "steps": [
+    "Menus: <strong>File &gt; Options &gt; Language</strong>.",
+    "Text: select it and use <strong>Set Proofing Language</strong>."
+   ],
+   "word": {
+    "path": "Review > Language > Set Proofing Language",
+    "note": "The box also has <strong>Detect language automatically</strong>. For short texts and names, choose the language yourself."
+   },
+   "images": [
+    {
+     "src": "word-expert/three-language-settings.svg",
+     "alt": "Three language settings: the display language for menus, the authoring language for typing, and the proofing language for checking the text",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Water",
+    "intro": "<p>Set the right language for the Spanish line.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Notice",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "The water is off today.",
+      "El agua no funciona hoy."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "proof"
+     ],
+     "words": {
+      "es": "la puerta abre a las ocho bienvenidos vecinos el agua no funciona hoy gracias por su paciencia reunión lunes en jardín llame oficina teléfono",
+      "fr": "bonjour à tous merci"
+     }
+    },
+    "explain": [
+     "The red lines are gone."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Changing the menus to repair red lines",
+     "why": "The menus have nothing to do with it.",
+     "right": "Set the proofing language"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Repair the lines",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Notice",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The water is off today.",
+       "El agua no funciona hoy."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "proof"
+      ],
+      "words": {
+       "es": "la puerta abre a las ocho bienvenidos vecinos el agua no funciona hoy gracias por su paciencia reunión lunes en jardín llame oficina teléfono",
+       "fr": "bonjour à tous merci"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Notice",
+        "m": [
+         [
+          6,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The water is off today."
+       },
+       {
+        "t": "El agua no funciona hoy.",
+        "m": [
+         [
+          24,
+          "la:es"
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<ol><li>Select the line. Set Proofing Language > Spanish > OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Menus, typing and checking can each have their own language.",
+    "If good words have red lines, check the proofing language first."
+   ]
+  },
+  {
+   "id": "language-tools",
+   "lesson": "language-tools",
+   "title": "Codes, translations, direction",
+   "intro": "<p>Three tools for text in more than one language.</p>",
+   "terms": [
+    {
+     "term": "Do not check spelling or grammar",
+     "say": "The tick box that tells Word to leave some words alone, such as names or codes."
+    },
+    {
+     "term": "Translate",
+     "say": "The button that puts words, or a whole document, into another language. A computer does it, so there can be mistakes."
+    },
+    {
+     "term": "Machine translation",
+     "say": "A translation made by a computer, not by a person."
+    },
+    {
+     "term": "Right-to-left text",
+     "say": "Text that starts at the right side of the page, as in Arabic and Hebrew."
+    }
+   ],
+   "steps": [
+    "Codes: tick <strong>Do not check spelling or grammar</strong>.",
+    "Another language: <strong>Translate</strong>, then ask a person.",
+    "Arabic or Hebrew: <strong>Right-to-Left Text Direction</strong>."
+   ],
+   "word": {
+    "path": "Review > Language > Translate > Translate Selection or Translate Document",
+    "note": "Word sends the text to a Microsoft service on the internet. Do not translate secret papers in this way without asking your company. <strong>Translate Document</strong> makes a new file, and the old one stays the same."
+   },
+   "images": [
+    {
+     "src": "word-expert/red-lines-and-languages.svg",
+     "alt": "Good Spanish words have red lines when Word checks them in English. With the proofing language Spanish the red lines are gone",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A code",
+    "intro": "<p>Word must not check <strong>GR-204</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Keys",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "The key GR-204 is new."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "proof"
+     ],
+     "words": {
+      "none": "gr-204"
+     }
+    },
+    "explain": [
+     "Only the code loses its red line."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Ticking the box for the whole page",
+     "why": "Word finds no mistakes any more.",
+     "right": "Select only the code"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Skip a code",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Keys",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The key GR-204 is new."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "proof"
+      ],
+      "words": {
+       "none": "gr-204"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Keys",
+        "m": [
+         [
+          4,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The key GR-204 is new.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          6,
+          "np"
+         ],
+         [
+          8,
+          ""
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<ol><li>Select GR-204. Set Proofing Language > tick the box > OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Select the words first, and then set their language.",
+    "Ask a person who speaks the language to read a translation before you send it."
+   ]
+  }
+ ]
+}

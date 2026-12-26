@@ -1,0 +1,11 @@
+/* Word Expert (js/word-expert.js, js/word-vba.js). Only its pages load this file. The page itself is always white paper, so its colors are fixed. */
+.wd-qat, .wd-tabs { display: flex; flex-wrap: wrap; gap: 4px 6px; padding: 6px 10px; background: var(--surface); border-bottom: 1px solid var(--wd-line); }
+.wd-tabs { gap: 2px 14px; }
+.wd-tabname { padding: 2px 0; color: var(--text); font-size: 0.95rem; }
+.wd-qatb { min-height: 32px; padding: 2px 9px; color: var(--text); background: transparent; border: 1px solid var(--wd-line); border-radius: 6px; font: inherit; font-size: 0.92rem; cursor: pointer; }
+.wd-qatb:hover { border-color: var(--wd-blue); }
+.wd-qatb:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.wd-page .wd-p.wd-rl { direction: rtl; text-align: right; }
+.wd-transout { flex-basis: 100%; margin: 0; padding: 8px 10px; color: var(--text); border-left: 4px solid var(--wd-blue); background: var(--bg); }
+.wd-toolbox select[size] { height: auto; min-width: min(17rem, 100%); }
+.wd-toolbox select option { padding: 3px 4px; }

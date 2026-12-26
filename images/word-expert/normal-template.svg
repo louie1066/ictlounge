@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The Normal template gives its font to every new blank document. Old documents keep their own font</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Normal.dotm: the start of every document</text>
+  <rect x="220" y="66" width="200" height="96" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="320" y="100" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Normal.dotm</text>
+  <text x="320" y="130" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Calibri, 11 pt</text>
+  <path d="M262 172L150 224" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M320 172L320 224" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="70" y="236" width="140" height="110" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <text x="140" y="270" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">new</text>
+  <text x="140" y="298" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Calibri</text>
+  <text x="140" y="324" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">11 pt</text>
+  <rect x="240" y="236" width="140" height="110" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <text x="310" y="270" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">new</text>
+  <text x="310" y="298" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Calibri</text>
+  <text x="310" y="324" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">11 pt</text>
+  <rect x="440" y="236" width="150" height="110" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="515" y="270" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">made before</text>
+  <text x="515" y="298" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Aptos</text>
+  <text x="515" y="324" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">12 pt</text>
+  <path d="M430 152L480 222" stroke="#b91c1c" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="8 6"/>
+  <path d="M456 186l16 16m0 -16l-16 16" fill="none" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+  <rect x="24" y="374" width="592" height="90" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="42" y="406" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Set As Default</text>
+  <text x="42" y="434" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Choose “All documents based on the Normal template”.</text>
+</svg>

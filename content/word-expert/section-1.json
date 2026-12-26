@@ -1,0 +1,1991 @@
+{
+ "lessons": [
+  {
+   "id": "the-expert-level-and-the-exam",
+   "title": "The Expert Level and the MO-111 Exam",
+   "summary": "What an expert can do, and how this course follows the exam.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From “I can use it” to “I can build it”",
+     "html": "<p>In the first three courses you made good documents. An expert makes tools for other people: templates, styles, forms and macros. Then a whole office works faster.</p><p>You work for <strong>Gannet Row Homes</strong>, a small office that rents out 60 flats. The company is made up, and its agreements are practice texts, not legal advice.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Microsoft Office Specialist (MOS)",
+       "say": "Microsoft's own exams for Office programs. MO-111 is the Expert exam for Word."
+      },
+      {
+       "word": "Exam objective",
+       "say": "One skill that the exam can test, such as \"create an index\"."
+      }
+     ],
+     "image": {
+      "src": "word-expert/exam-four-parts.svg",
+      "alt": "The MO-111 exam has four parts: options and settings, editing and formatting, custom elements, and advanced features. The last part is the largest",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part of the exam counts the most?",
+     "options": [
+      "Advanced Word features",
+      "Options and settings",
+      "Editing and formatting",
+      "All parts count the same"
+     ],
+     "answer": 0,
+     "explain": "The advanced features count for 25 to 30 percent. The other parts count for 20 to 25 percent each."
+    },
+    {
+     "type": "learn",
+     "title": "How to use this course",
+     "html": "<ul><li>Every objective of the exam list has a lesson.</li><li>A lesson with a <strong>*</strong> goes beyond the exam.</li><li>You can do every lesson here, without Word.</li><li>A few lessons have a part to try in the real program. It is optional.</li><li>At the end there are two practice exams with 50 minutes each, as in the real exam.</li></ul><p>You do not have to take the exam. Our certificate is from ComputeLounge, not from Microsoft.</p>",
+     "cheat": [
+      {
+       "code": "MO-111",
+       "say": "Microsoft's Expert exam for Word"
+      },
+      {
+       "code": "*",
+       "say": "Beyond the exam"
+      }
+     ],
+     "remember": [
+      "The exam has four parts: settings, editing, your own design elements, and advanced tools.",
+      "Lessons with a * are not in the exam, but they help you at work."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A colleague asks: “Please make a form that nobody can break.” Is this an expert task?",
+     "options": [
+      "Yes: you build something for others",
+      "No: it is the same as typing",
+      "No: only programmers can do it",
+      "Yes, but Word cannot do it"
+     ],
+     "answer": 0,
+     "explain": "Forms, templates and macros are tools that other people use."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The exam has [[four]] parts.",
+      "The real exam takes [[50]] minutes.",
+      "One skill in the list is an exam [[objective]]."
+     ],
+     "extra": [
+      "three",
+      "90"
+     ],
+     "explain": "The list of objectives is on Microsoft's exam page."
+    },
+    {
+     "type": "quiz",
+     "ask": "The certificate of this course is a Microsoft certificate.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It is a ComputeLounge certificate. For the Microsoft one you take the exam MO-111 at a test center or online."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a first page",
+     "html": "<p>Warm up with things that you know already. Our notice needs a better look.</p><ol><li>Give the line <strong>Office hours</strong> the style <strong>Heading 1</strong>.</li><li>Change <strong>9:00</strong> to <strong>8:30</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "We look after 60 flats near the harbor.",
+       "Our office writes letters, rules, forms and notices.",
+       "Office hours",
+       "We are here from 9:00 to 17:00."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "style"
+      ]
+     },
+     "hint": "Click in the line Office hours, then click Heading 1.",
+     "checks": [
+      {
+       "type": "outline",
+       "label": "Office hours is a Heading 1",
+       "fail": "Your document {got}. Click in the line and choose Heading 1.",
+       "is": [
+        [
+         1,
+         "Office hours"
+        ]
+       ]
+      },
+      {
+       "type": "reads",
+       "label": "The new time is there",
+       "fail": "Your document {got}. Change only the time.",
+       "has": [
+        "We are here from 8:30 to 17:00."
+       ]
+      }
+     ],
+     "solution": [
+      "Click in the line Office hours. Click Heading 1.",
+      "Change 9:00 to 8:30."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "m": [
+         [
+          16,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "We look after 60 flats near the harbor."
+       },
+       {
+        "t": "Our office writes letters, rules, forms and notices."
+       },
+       {
+        "t": "Office hours",
+        "m": [
+         [
+          12,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "We are here from 8:30 to 17:00."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "your-own-quick-access-toolbar",
+   "title": "Your Own Quick Access Toolbar",
+   "summary": "Keep your best buttons in one place, on every tab.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Too many tabs for one button?",
+     "html": "<p>You print twenty times a day, and each time you look for the button. Put it on your own toolbar. Then it is always there, on every tab.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Quick Access Toolbar",
+       "say": "A small row of your favourite buttons. It stays the same on every tab."
+      },
+      {
+       "word": "More Commands",
+       "say": "Opens the box where you can add any command, even one that is not on the ribbon."
+      }
+     ],
+     "image": {
+      "src": "word-expert/quick-access-toolbar.svg",
+      "alt": "The tab changes from Home to Insert, but the Quick Access Toolbar with Save, Undo and Speak stays the same",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Customize Quick Access Toolbar (the small arrow beside the toolbar) > More Commands",
+      "note": "The toolbar can be above or below the ribbon. If you do not see it, right-click the ribbon and choose <strong>Show Quick Access Toolbar</strong>. On a Mac: <strong>Word &gt; Preferences &gt; Ribbon &amp; Toolbar</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You go from the tab Home to the tab Layout. What happens to the Quick Access Toolbar?",
+     "options": [
+      "It stays the same",
+      "It is hidden",
+      "It gets new buttons",
+      "It moves to the page"
+     ],
+     "answer": 0,
+     "explain": "Its buttons do not belong to a tab."
+    },
+    {
+     "type": "learn",
+     "title": "Build your toolbar",
+     "html": "<ol><li>Click <strong>Customize Quick Access Toolbar</strong> and choose <strong>Quick Print</strong>. A tick means that it is on the toolbar.</li><li>Open the menu again and choose <strong>More Commands</strong>.</li><li>Under <strong>Choose commands from</strong>, take <strong>Commands Not in the Ribbon</strong>.</li><li>Choose <strong>Speak</strong>, click <strong>Add &gt;&gt;</strong>, and click <strong>OK</strong>.</li><li>Click Speak on your toolbar. What would Word do?</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "We look after 60 flats near the harbor.",
+       "Our office writes letters, rules, forms and notices."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "qat"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "More Commands",
+       "say": "Add any command"
+      },
+      {
+       "code": "Add >>",
+       "say": "Put it on the toolbar"
+      },
+      {
+       "code": "<< Remove",
+       "say": "Take it away"
+      }
+     ],
+     "remember": [
+      "Add only the buttons that you use every day.",
+      "Right-click a button on the ribbon and choose Add to Quick Access Toolbar."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You add a button “For this document”, not “For all documents”. You open another document. Is the button there?",
+     "options": [
+      "No",
+      "Yes",
+      "Only on the tab Home",
+      "Only after a restart"
+     ],
+     "answer": 0,
+     "explain": "The button is saved in that one document."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "Click the arrow and choose More [[Commands]].",
+      "Choose a command and click [[Add]].",
+      "Click [[OK]]."
+     ],
+     "extra": [
+      "Remove",
+      "Save As"
+     ],
+     "explain": "Nothing changes until you click OK."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a toolbar for nothing",
+     "html": "<p>Somebody put eight buttons on the toolbar. Nobody can find anything! We only need Save, Undo, Redo and Quick Print.</p><ol><li>Take away <strong>Email</strong>, <strong>New</strong>, <strong>Open</strong> and <strong>Format Painter</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "We look after 60 flats near the harbor.",
+       "Our office writes letters, rules, forms and notices."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "qat"
+      ],
+      "jobs": {
+       "qat": [
+        "Save",
+        "Undo",
+        "Redo",
+        "Email",
+        "New",
+        "Open",
+        "Quick Print",
+        "Format Painter"
+       ]
+      }
+     },
+     "hint": "Open More Commands. Choose a button in the second list and click Remove.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "The four buttons are gone",
+       "fail": "Your page {got}. Remove Email, New, Open and Format Painter.",
+       "k": "qat",
+       "lacks": [
+        "Email",
+        "New",
+        "Open",
+        "Format Painter"
+       ]
+      },
+      {
+       "type": "state",
+       "label": "The useful buttons are still there",
+       "fail": "Your page {got}. Save, Undo, Redo and Quick Print must stay.",
+       "k": "qat",
+       "has": [
+        "Save",
+        "Undo",
+        "Redo",
+        "Quick Print"
+       ]
+      }
+     ],
+     "solution": [
+      "Click Customize Quick Access Toolbar > More Commands.",
+      "Choose Email in the second list and click << Remove. Do the same with New, Open and Format Painter. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "We look after 60 flats near the harbor.",
+       "Our office writes letters, rules, forms and notices."
+      ],
+      "jobs": {
+       "qat": [
+        "Save",
+        "Undo",
+        "Redo",
+        "Quick Print"
+       ]
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: listen to a letter",
+     "html": "<p>Mr Haddad cannot see small letters well. He wants Word to read letters aloud, and he prints a lot.</p><ol><li>Add <strong>Quick Print</strong>.</li><li>Add <strong>Speak</strong>. It is not on the ribbon.</li><li>Take away <strong>Redo</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "We look after 60 flats near the harbor.",
+       "Our office writes letters, rules, forms and notices."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "qat"
+      ]
+     },
+     "hint": "Speak is in the list Commands Not in the Ribbon.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "Quick Print and Speak are on the toolbar",
+       "fail": "Your page {got}. Use More Commands.",
+       "k": "qat",
+       "has": [
+        "Quick Print",
+        "Speak"
+       ]
+      },
+      {
+       "type": "state",
+       "label": "Redo is not on the toolbar",
+       "fail": "Your page {got}. Remove it.",
+       "k": "qat",
+       "lacks": [
+        "Redo"
+       ]
+      }
+     ],
+     "solution": [
+      "Click Customize Quick Access Toolbar and choose Quick Print.",
+      "Open the menu again > More Commands. Choose commands from: Commands Not in the Ribbon. Choose Speak and click Add >>.",
+      "Choose Redo in the second list and click << Remove. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "We look after 60 flats near the harbor.",
+       "Our office writes letters, rules, forms and notices."
+      ],
+      "jobs": {
+       "qat": [
+        "Save",
+        "Undo",
+        "Quick Print",
+        "Speak"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "show-hidden-tabs",
+   "title": "Show Hidden Tabs on the Ribbon",
+   "summary": "Find a tab that is not there, and hide one that you never use.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Where is Developer?",
+     "html": "<p>Forms and macros are on a tab with the name <strong>Developer</strong>. Many people think that they do not have it. They do. Word hides it at first.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Customize the Ribbon",
+       "say": "The page in Word Options where you choose which tabs you see."
+      },
+      {
+       "word": "Main Tabs",
+       "say": "The list of tabs that belong to Word. A tab without a tick is hidden."
+      }
+     ],
+     "image": {
+      "src": "word-expert/customize-the-ribbon.svg",
+      "alt": "In Word Options, Customize Ribbon, a list of Main Tabs has tick boxes. A tick beside Developer shows the Developer tab on the ribbon",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "File > Options > Customize Ribbon",
+      "note": "On a Mac: <strong>Word &gt; Preferences &gt; Ribbon &amp; Toolbar</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The tab Developer is not on your ribbon. What do you do?",
+     "options": [
+      "Put a tick beside it in Word Options",
+      "Buy a new Word",
+      "Restart the computer",
+      "Open a template"
+     ],
+     "answer": 0,
+     "explain": "The tab is there. It only needs a tick."
+    },
+    {
+     "type": "learn",
+     "title": "Show and hide",
+     "html": "<ol><li>Click <strong>Customize Ribbon</strong>. You see the list of Main Tabs.</li><li>Put a tick beside <strong>Developer</strong> and click <strong>OK</strong>. Look at the tabs above the page.</li><li>Open the box again. Take the tick away from <strong>Draw</strong>. What happens?</li><li>Put the tick back.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "We look after 60 flats near the harbor.",
+       "Our office writes letters, rules, forms and notices."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "opttabs"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "Customize Ribbon",
+       "say": "Choose which tabs you see"
+      },
+      {
+       "code": "Developer",
+       "say": "Forms and macros"
+      }
+     ],
+     "remember": [
+      "If a tab is missing, look in File > Options > Customize Ribbon.",
+      "Put a tick next to the tab. You can take it away again at any time."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You hide the tab Draw. Are the drawings in your documents gone?",
+     "options": [
+      "No, only the tab is hidden",
+      "Yes, all of them",
+      "Only in new documents",
+      "Only the colored ones"
+     ],
+     "answer": 0,
+     "explain": "The ribbon is only the place of the buttons."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the path.",
+     "code": [
+      "File > [[Options]]",
+      "> Customize [[Ribbon]]",
+      "> a tick beside [[Developer]]"
+     ],
+     "extra": [
+      "Print",
+      "Font"
+     ],
+     "explain": "The box also changes keyboard shortcuts."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: “my Word is broken”",
+     "html": "<p>Lena wants to add a footnote and a comment. Two tabs are missing from her ribbon. Which ones?</p><ol><li>Show the two missing tabs.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "We look after 60 flats near the harbor.",
+       "Our office writes letters, rules, forms and notices."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "opttabs"
+      ],
+      "jobs": {
+       "tabs": [
+        "Home",
+        "Insert",
+        "Draw",
+        "Design",
+        "Layout",
+        "Mailings",
+        "View"
+       ]
+      }
+     },
+     "hint": "Footnotes are on References. Comments are on Review.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "References is on the ribbon",
+       "fail": "Your page {got}. Put a tick beside References.",
+       "k": "tabs",
+       "has": [
+        "References"
+       ]
+      },
+      {
+       "type": "state",
+       "label": "Review is on the ribbon",
+       "fail": "Your page {got}. Put a tick beside Review.",
+       "k": "tabs",
+       "has": [
+        "Review"
+       ]
+      }
+     ],
+     "solution": [
+      "Click Customize Ribbon. Put a tick beside References and Review. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "We look after 60 flats near the harbor.",
+       "Our office writes letters, rules, forms and notices."
+      ],
+      "jobs": {
+       "tabs": [
+        "Home",
+        "Insert",
+        "Draw",
+        "Design",
+        "Layout",
+        "References",
+        "Mailings",
+        "Review",
+        "View"
+       ]
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a ribbon for a form maker",
+     "html": "<ol><li>Show the tab <strong>Developer</strong>.</li><li>Hide the tab <strong>Draw</strong>. Nobody in the office draws in Word.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "We look after 60 flats near the harbor.",
+       "Our office writes letters, rules, forms and notices."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "opttabs"
+      ]
+     },
+     "hint": "One box, one new tick, one tick less.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "Developer is on the ribbon",
+       "fail": "Your page {got}. Put a tick beside Developer.",
+       "k": "tabs",
+       "has": [
+        "Developer",
+        "Home",
+        "Review",
+        "View"
+       ]
+      },
+      {
+       "type": "state",
+       "label": "Draw is hidden",
+       "fail": "Your page {got}. Take the tick away from Draw.",
+       "k": "tabs",
+       "lacks": [
+        "Draw"
+       ]
+      }
+     ],
+     "solution": [
+      "Click Customize Ribbon. Put a tick beside Developer and take the tick away from Draw. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "We look after 60 flats near the harbor.",
+       "Our office writes letters, rules, forms and notices."
+      ],
+      "jobs": {
+       "tabs": [
+        "Home",
+        "Insert",
+        "Design",
+        "Layout",
+        "References",
+        "Mailings",
+        "Review",
+        "View",
+        "Developer"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-normal-template-and-your-default-font",
+   "title": "The Normal Template and Your Default Font",
+   "summary": "Let every new document start with the right font.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The same three clicks every morning",
+     "html": "<p>Our company writes in Calibri 11. Word starts with another font. So everybody changes the font in every new document, or forgets it. Change it once, in the file where all documents start.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Normal template",
+       "say": "The file that every new blank document starts from. Its name is Normal.dotm."
+      },
+      {
+       "word": "Default font",
+       "say": "The font that Word uses until you choose another one."
+      },
+      {
+       "word": "Set As Default",
+       "say": "The button that makes your font the default for this document or for all new ones."
+      }
+     ],
+     "image": {
+      "src": "word-expert/normal-template.svg",
+      "alt": "The Normal template gives its font to every new blank document. Old documents keep their own font",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Home > Font > the small arrow in the corner > Set As Default",
+      "win": "Ctrl + D",
+      "mac": "Command + D",
+      "note": "On a Mac the button is called <strong>Default</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which file does a new blank document start from?",
+     "options": [
+      "Normal.dotm",
+      "Document1.docx",
+      "Your last document",
+      "Fonts.dotx"
+     ],
+     "answer": 0,
+     "explain": "Normal.dotm is a template. Word opens it by itself."
+    },
+    {
+     "type": "learn",
+     "title": "Set the default font",
+     "html": "<ol><li>Click <strong>Font box</strong>. Choose <strong>Calibri</strong> and <strong>11</strong>.</li><li>Click <strong>Set As Default</strong>, not OK.</li><li>Word asks a question. Choose <strong>All documents based on the Normal template?</strong> and click <strong>OK</strong>.</li><li>Click <strong>New blank document</strong> and type your name. Which font is it?</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "We look after 60 flats near the harbor.",
+       "Our office writes letters, rules, forms and notices."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "normfont"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "Set As Default",
+       "say": "Keep this font for new text"
+      },
+      {
+       "code": "This document only?",
+       "say": "Only here"
+      },
+      {
+       "code": "All documents ...",
+       "say": "Every new document"
+      }
+     ],
+     "remember": [
+      "Choose \"All documents based on the Normal template\" for all new documents.",
+      "Documents that you made before do not change."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You set Calibri for all documents. Then you open a letter from last year in Times New Roman. Which font does it have?",
+     "options": [
+      "Times New Roman",
+      "Calibri",
+      "Both fonts",
+      "No font"
+     ],
+     "answer": 0,
+     "explain": "The template is only for new documents. An old one keeps its own font."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "Open the [[Font]] box.",
+      "Click Set As [[Default]].",
+      "Choose All documents based on the [[Normal]] template."
+     ],
+     "extra": [
+      "OK",
+      "Blank"
+     ],
+     "explain": "The button OK changes only the text that you selected."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: it works only once",
+     "html": "<p>Tom set Georgia 14 as his default font. But every new document has the old font again. He chose the wrong answer to the question.</p><ol><li>Set <strong>Georgia</strong>, <strong>14</strong>, as the default for <strong>all</strong> documents.</li><li>Then make a new blank document.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "We look after 60 flats near the harbor.",
+       "Our office writes letters, rules, forms and notices."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "normfont"
+      ],
+      "styles": {
+       "normal": {
+        "l": "f:georgia s:14",
+        "f": ""
+       }
+      },
+      "jobs": {
+       "norm": {
+        "l": "f:georgia s:14",
+        "to": "doc"
+       }
+      }
+     },
+     "hint": "Look at the two answers in the small box after Set As Default.",
+     "checks": [
+      {
+       "type": "default_font",
+       "label": "New documents start with Georgia, 14 pt",
+       "fail": "Your document {got}. Use Font box > Set As Default. Then click New blank document.",
+       "font": "Georgia",
+       "size": 14,
+       "to": "all",
+       "fresh": true
+      }
+     ],
+     "solution": [
+      "Click Font box. Choose Georgia and 14. Click Set As Default.",
+      "Choose All documents based on the Normal template? and click OK.",
+      "Click New blank document."
+     ],
+     "finish": {
+      "paras": [
+       ""
+      ],
+      "styles": {
+       "normal": {
+        "l": "f:georgia s:14",
+        "f": ""
+       }
+      },
+      "jobs": {
+       "norm": {
+        "l": "f:georgia s:14",
+        "to": "all"
+       },
+       "fresh": true
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the font of the company",
+     "html": "<ol><li>Set <strong>Calibri</strong>, <strong>11</strong>, as the default font for all new documents.</li><li>Make a new blank document.</li><li>Type: <strong>Notice for all residents</strong></li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "We look after 60 flats near the harbor.",
+       "Our office writes letters, rules, forms and notices."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "normfont"
+      ]
+     },
+     "hint": "First the font, then the new document.",
+     "checks": [
+      {
+       "type": "default_font",
+       "label": "New documents start with Calibri, 11 pt",
+       "fail": "Your document {got}. Use Font box > Set As Default. Then click New blank document.",
+       "font": "Calibri",
+       "size": 11,
+       "to": "all",
+       "fresh": true
+      },
+      {
+       "type": "reads",
+       "label": "Your text is in the new document",
+       "fail": "Your document {got}. Type it on the new page.",
+       "has": [
+        "Notice for all residents"
+       ]
+      }
+     ],
+     "solution": [
+      "Click Font box. Choose Calibri and 11. Click Set As Default.",
+      "Choose All documents based on the Normal template? and click OK.",
+      "Click New blank document.",
+      "Type: Notice for all residents"
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Notice for all residents",
+        "m": [
+         [
+          24,
+          "f:calibri s:11"
+         ]
+        ]
+       }
+      ],
+      "styles": {
+       "normal": {
+        "l": "f:calibri s:11",
+        "f": ""
+       }
+      },
+      "jobs": {
+       "norm": {
+        "l": "f:calibri s:11",
+        "to": "all"
+       },
+       "fresh": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "three-language-settings",
+   "title": "Three Language Settings",
+   "summary": "Menus, typing and checking can each have their own language.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Half of the page is red",
+     "html": "<p>Many residents of Gannet Row speak Spanish. Our notices have two languages. But Word puts red lines under good Spanish words, because it checks them in English.</p><p>Word has three different language settings. If you know which is which, you find the right one at once.</p><!--term--><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Display language",
+       "say": "The language of the buttons and menus."
+      },
+      {
+       "word": "Authoring language",
+       "say": "A language that you write in. Word also calls it the editing language."
+      },
+      {
+       "word": "Proofing language",
+       "say": "The language that Word uses to check the spelling and grammar of a text."
+      },
+      {
+       "word": "Proofing tools",
+       "say": "The spelling and grammar checkers for one language. Some languages need a download."
+      }
+     ],
+     "image": {
+      "src": "word-expert/three-language-settings.svg",
+      "alt": "Three language settings: the display language for menus, the authoring language for typing, and the proofing language for checking the text",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "File > Options > Language",
+      "note": "Our page shows a small choice of languages. On a Mac, the display language comes from the settings of the Mac."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The words are right, but all of them have red lines. Which setting is wrong?",
+     "options": [
+      "The proofing language",
+      "The display language",
+      "The default font",
+      "The Quick Access Toolbar"
+     ],
+     "answer": 0,
+     "explain": "The proofing language decides how Word checks the text."
+    },
+    {
+     "type": "learn",
+     "title": "Try all three",
+     "html": "<ol><li>Click <strong>Language Preferences</strong>. Under Office display language, choose <strong>Spanish</strong> and click <strong>OK</strong>. Look at the tabs.</li><li>Open the box again and go back to English. Then add <strong>Spanish</strong> and <strong>French</strong> to the authoring languages.</li><li>Select the Spanish sentence. Click <strong>Set Proofing Language</strong> and choose <strong>Spanish</strong>. The red lines are gone.</li><li>Do the same with the French sentence.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Notice",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The door opens at eight.",
+       "La puerta abre a las ocho.",
+       "Bonjour à tous."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "langopt",
+       "proof"
+      ],
+      "words": {
+       "es": "la puerta abre a las ocho bienvenidos vecinos el agua no funciona hoy gracias por su paciencia reunión lunes en jardín llame oficina teléfono",
+       "fr": "bonjour à tous merci"
+      }
+     },
+     "word": {
+      "path": "Review > Language > Set Proofing Language",
+      "note": "The box also has <strong>Detect language automatically</strong>. For short texts and names, choose the language yourself."
+     },
+     "cheat": [
+      {
+       "code": "Display language",
+       "say": "Menus and buttons"
+      },
+      {
+       "code": "Authoring language",
+       "say": "What you write in"
+      },
+      {
+       "code": "Proofing language",
+       "say": "How Word checks"
+      }
+     ],
+     "remember": [
+      "Menus, typing and checking can each have their own language.",
+      "If good words have red lines, check the proofing language first."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You change the display language to French. What happens to the text of your letter?",
+     "options": [
+      "Nothing",
+      "It is in French now",
+      "It has red lines",
+      "It is deleted"
+     ],
+     "answer": 0,
+     "explain": "The display language changes only the menus. It does not translate."
+    },
+    {
+     "type": "fill",
+     "ask": "Which language setting is it?",
+     "code": [
+      "The buttons are in Spanish: [[display]]",
+      "Red lines under good words: [[proofing]]",
+      "You add German to write letters: [[authoring]]"
+     ],
+     "extra": [
+      "printing",
+      "screen"
+     ],
+     "explain": "Each one is separate from the others."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: English with red lines",
+     "html": "<p>Which sentences have the wrong proofing language? Look at the red lines. Repair <strong>both</strong> of them.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Notice",
+        "m": [
+         [
+          6,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The water is off today.",
+        "m": [
+         [
+          23,
+          "la:es"
+         ]
+        ]
+       },
+       {
+        "t": "El agua no funciona hoy."
+       },
+       {
+        "t": "Thank you for your patience."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "proof"
+      ],
+      "words": {
+       "es": "la puerta abre a las ocho bienvenidos vecinos el agua no funciona hoy gracias por su paciencia reunión lunes en jardín llame oficina teléfono",
+       "fr": "bonjour à tous merci"
+      }
+     },
+     "hint": "An English sentence is marked as Spanish, and a Spanish one is marked as English.",
+     "checks": [
+      {
+       "type": "proofing",
+       "label": "The first sentence is checked in English",
+       "fail": "Your document {got}. Select it and use Set Proofing Language.",
+       "words": "The water is off today",
+       "is": "en"
+      },
+      {
+       "type": "proofing",
+       "label": "The second sentence is checked in Spanish",
+       "fail": "Your document {got}. Select it and use Set Proofing Language.",
+       "words": "El agua no funciona hoy",
+       "is": "es"
+      },
+      {
+       "type": "no_slips",
+       "label": "There are no red lines any more",
+       "fail": "Your document {got}. Find the last red line.",
+       "words": {
+        "es": "la puerta abre a las ocho bienvenidos vecinos el agua no funciona hoy gracias por su paciencia reunión lunes en jardín llame oficina teléfono",
+        "fr": "bonjour à tous merci"
+       }
+      }
+     ],
+     "solution": [
+      "Select The water is off today. Click Set Proofing Language, choose English and click OK.",
+      "Select El agua no funciona hoy. Click Set Proofing Language, choose Spanish and click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Notice",
+        "m": [
+         [
+          6,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The water is off today."
+       },
+       {
+        "t": "El agua no funciona hoy.",
+        "m": [
+         [
+          24,
+          "la:es"
+         ]
+        ]
+       },
+       {
+        "t": "Thank you for your patience."
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three languages, one notice",
+     "html": "<ol><li>Add <strong>Spanish</strong> and <strong>French</strong> to the authoring languages. The menus stay in English.</li><li>Give the Spanish line and the French line the right proofing language.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Welcome",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Welcome, neighbors!",
+       "Bienvenidos, vecinos!",
+       "Bonjour à tous!"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "langopt",
+       "proof"
+      ],
+      "words": {
+       "es": "la puerta abre a las ocho bienvenidos vecinos el agua no funciona hoy gracias por su paciencia reunión lunes en jardín llame oficina teléfono",
+       "fr": "bonjour à tous merci"
+      }
+     },
+     "hint": "Language Preferences is for Word. Set Proofing Language is for the text.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "You can write in Spanish and French",
+       "fail": "Your page {got}. Open Language Preferences and tick both.",
+       "k": "lang.auth",
+       "has": [
+        "en",
+        "es",
+        "fr"
+       ],
+       "says": {
+        "en": "English",
+        "es": "Spanish",
+        "fr": "French"
+       }
+      },
+      {
+       "type": "state",
+       "label": "The menus are in English",
+       "fail": "Your page {got}. Choose English as the display language.",
+       "k": "lang.ui",
+       "is": "en",
+       "says": {
+        "en": "English",
+        "es": "Spanish",
+        "fr": "French"
+       }
+      },
+      {
+       "type": "proofing",
+       "label": "The Spanish line is checked in Spanish",
+       "fail": "Your document {got}. Select it and use Set Proofing Language.",
+       "words": "Bienvenidos, vecinos",
+       "is": "es"
+      },
+      {
+       "type": "proofing",
+       "label": "The French line is checked in French",
+       "fail": "Your document {got}. Select it and use Set Proofing Language.",
+       "words": "Bonjour à tous",
+       "is": "fr"
+      }
+     ],
+     "solution": [
+      "Click Language Preferences. Tick Spanish and French under the authoring languages. Click OK.",
+      "Select the Spanish line. Click Set Proofing Language > Spanish > OK.",
+      "Select the French line. Click Set Proofing Language > French > OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Welcome",
+        "m": [
+         [
+          7,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Welcome, neighbors!"
+       },
+       {
+        "t": "Bienvenidos, vecinos!",
+        "m": [
+         [
+          21,
+          "la:es"
+         ]
+        ]
+       },
+       {
+        "t": "Bonjour à tous!",
+        "m": [
+         [
+          15,
+          "la:fr"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "lang": {
+        "ui": "en",
+        "auth": [
+         "en",
+         "es",
+         "fr"
+        ],
+        "pref": "en"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "language-tools",
+   "title": "Language Tools: Skip the Check, Translate, Right to Left",
+   "summary": "Leave codes alone, translate a sentence, and turn the text around.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three small tools for a big mix",
+     "html": "<p>Codes such as GR-204 are not spelling mistakes. A Spanish neighbor needs one more sentence. And an Arabic greeting must start on the right.</p><!--term--><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Do not check spelling or grammar",
+       "say": "The tick box that tells Word to leave some words alone, such as names or codes."
+      },
+      {
+       "word": "Translate",
+       "say": "The button that puts words, or a whole document, into another language. A computer does it, so there can be mistakes."
+      },
+      {
+       "word": "Machine translation",
+       "say": "A translation made by a computer, not by a person."
+      },
+      {
+       "word": "Right-to-left text",
+       "say": "Text that starts at the right side of the page, as in Arabic and Hebrew."
+      }
+     ],
+     "image": {
+      "src": "word-expert/red-lines-and-languages.svg",
+      "alt": "Good Spanish words have red lines when Word checks them in English. With the proofing language Spanish the red lines are gone",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Review > Language > Translate > Translate Selection or Translate Document",
+      "note": "Word sends the text to a Microsoft service on the internet. Do not translate secret papers in this way without asking your company. <strong>Translate Document</strong> makes a new file, and the old one stays the same."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A computer translated your notice. What do you do before you print it?",
+     "options": [
+      "Ask a person who speaks the language",
+      "Nothing",
+      "Set the default font",
+      "Hide the tab Review"
+     ],
+     "answer": 0,
+     "explain": "A computer can choose a wrong word. A person sees it."
+    },
+    {
+     "type": "learn",
+     "title": "Use the three tools",
+     "html": "<ol><li>Select <strong>GR-204</strong>. Click <strong>Set Proofing Language</strong> and tick <strong>Do not check spelling or grammar</strong>.</li><li>Select <strong>The office is closed on Monday.</strong> Click <strong>Translate</strong>, read the result, and click <strong>Insert</strong>. Now set the proofing language of the new sentence.</li><li>Click in the last line. It says “hello” in Arabic. Click <strong>Right-to-Left Text Direction</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Office news",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The office is closed on Monday.",
+       "Flat GR-204 is free.",
+       "مرحبا"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "translate",
+       "proof",
+       "rtl"
+      ],
+      "trans": {
+       "The office is closed on Monday.": "La oficina está cerrada el lunes.",
+       "Please call us before you visit.": "Por favor, llámenos antes de su visita."
+      },
+      "transto": "es",
+      "words": {
+       "none": "gr-204 b7x kestrelhaus",
+       "es": "la oficina está cerrada el lunes"
+      }
+     },
+     "word": {
+      "path": "Home > Paragraph > Right-to-Left Text Direction",
+      "note": "You see this button only when a right-to-left language, such as Arabic or Hebrew, is in your list of authoring languages."
+     },
+     "cheat": [
+      {
+       "code": "Do not check ...",
+       "say": "No red lines under names and codes"
+      },
+      {
+       "code": "Translate",
+       "say": "A computer translates the selection"
+      },
+      {
+       "code": "Right-to-Left",
+       "say": "The line starts on the right"
+      }
+     ],
+     "remember": [
+      "Select the words first, and then set their language.",
+      "Ask a person who speaks the language to read a translation before you send it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You tick Do not check spelling or grammar for a whole page. Then you type “roooom”. What does Word do?",
+     "options": [
+      "Nothing, there is no red line",
+      "It puts a red line under it",
+      "It repairs the word",
+      "It asks you"
+     ],
+     "answer": 0,
+     "explain": "Word leaves the page alone, mistakes too. Use this only for codes and names."
+    },
+    {
+     "type": "fill",
+     "ask": "Which tool helps?",
+     "code": [
+      "A code with red lines: [[Do not check]]",
+      "A greeting in Hebrew: [[Right-to-Left]]",
+      "A sentence in another language: [[Translate]]"
+     ],
+     "extra": [
+      "Default font",
+      "Developer"
+     ],
+     "explain": "Select the text first."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: codes are not mistakes",
+     "html": "<p>There are three red lines on this page, but nothing is wrong. Tell Word to leave these three words alone, and <strong>only</strong> these three.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Keys",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The key GR-204 is for flat B7X.",
+       "The key maker is Kestrelhaus."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "proof"
+      ],
+      "words": {
+       "none": "gr-204 b7x kestrelhaus"
+      }
+     },
+     "hint": "Select one code at a time, or tick the box for each of them.",
+     "checks": [
+      {
+       "type": "proofing",
+       "label": "Word does not check GR-204",
+       "fail": "Your document {got}. Select it and tick Do not check spelling or grammar.",
+       "words": "GR-204",
+       "skip": true
+      },
+      {
+       "type": "proofing",
+       "label": "Word does not check B7X",
+       "fail": "Your document {got}. Select it and tick Do not check spelling or grammar.",
+       "words": "B7X",
+       "skip": true
+      },
+      {
+       "type": "proofing",
+       "label": "Word does not check Kestrelhaus",
+       "fail": "Your document {got}. Select it and tick Do not check spelling or grammar.",
+       "words": "Kestrelhaus",
+       "skip": true
+      },
+      {
+       "type": "proofing",
+       "label": "The other words are still checked",
+       "fail": "Your document {got}. Take the tick away from the normal words.",
+       "words": "The key maker is",
+       "is": "en"
+      }
+     ],
+     "solution": [
+      "Select GR-204. Click Set Proofing Language, tick Do not check spelling or grammar and click OK.",
+      "Do the same with B7X and with Kestrelhaus."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Keys",
+        "m": [
+         [
+          4,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The key GR-204 is for flat B7X.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          6,
+          "np"
+         ],
+         [
+          13,
+          ""
+         ],
+         [
+          3,
+          "np"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The key maker is Kestrelhaus.",
+        "m": [
+         [
+          17,
+          ""
+         ],
+         [
+          11,
+          "np"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: one notice, three languages",
+     "html": "<ol><li>Translate the <strong>second</strong> English sentence into Spanish and insert it.</li><li>Set the proofing language of the Spanish sentence.</li><li>The last line says “thank you” in Arabic. Let it start on the right.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Visit us",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Please call us before you visit.",
+       "Please call us before you visit.",
+       "شكرا"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "translate",
+       "proof",
+       "rtl"
+      ],
+      "trans": {
+       "The office is closed on Monday.": "La oficina está cerrada el lunes.",
+       "Please call us before you visit.": "Por favor, llámenos antes de su visita."
+      },
+      "transto": "es",
+      "words": {
+       "es": "por favor llámenos antes de su visita"
+      }
+     },
+     "hint": "Select the whole sentence, from Please to the full stop.",
+     "checks": [
+      {
+       "type": "reads",
+       "label": "There is one English and one Spanish sentence",
+       "fail": "Your document {got}. Select the second sentence and use Translate > Insert.",
+       "has": [
+        "Please call us before you visit.",
+        "Por favor, llámenos antes de su visita."
+       ]
+      },
+      {
+       "type": "proofing",
+       "label": "The Spanish sentence is checked in Spanish",
+       "fail": "Your document {got}. Select it and use Set Proofing Language.",
+       "words": "Por favor, llámenos",
+       "is": "es"
+      },
+      {
+       "type": "direction",
+       "label": "The Arabic line starts on the right",
+       "fail": "Your document {got}. Click in it and use Right-to-Left Text Direction.",
+       "on": [
+        "ش"
+       ],
+       "is": true
+      }
+     ],
+     "solution": [
+      "Select the second English sentence. Click Translate, then Insert.",
+      "Select the Spanish sentence. Click Set Proofing Language > Spanish > OK.",
+      "Click in the last line. Click Right-to-Left Text Direction."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Visit us",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Please call us before you visit."
+       },
+       {
+        "t": "Por favor, llámenos antes de su visita.",
+        "m": [
+         [
+          39,
+          "la:es"
+         ]
+        ]
+       },
+       {
+        "t": "شكرا",
+        "f": "rl"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-1-quiz-and-project",
+   "title": "Quiz and Project: Compass Point Translations",
+   "summary": "Six quick questions, then you set up a new computer.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Where do you show the tab Developer?",
+     "options": [
+      "File > Options > Customize Ribbon",
+      "Home > Font",
+      "Review > Language",
+      "Insert > Table"
+     ],
+     "answer": 0,
+     "explain": "The list of Main Tabs is there."
+    },
+    {
+     "type": "quiz",
+     "ask": "A new default font changes all your old documents.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Only new documents start with it."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which language setting changes the names of the tabs?",
+     "options": [
+      "Display language",
+      "Proofing language",
+      "Authoring language",
+      "Right-to-left"
+     ],
+     "answer": 0,
+     "explain": "The display language is for buttons and menus."
+    },
+    {
+     "type": "quiz",
+     "ask": "You can put a command on the Quick Access Toolbar that is not on the ribbon.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "Choose Commands Not in the Ribbon."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which words should Word not check?",
+     "options": [
+      "Order codes",
+      "The title",
+      "All Spanish words",
+      "Long words"
+     ],
+     "answer": 0,
+     "explain": "For Spanish, set the proofing language. Codes have no language."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Word do with a text when you translate it?",
+     "options": [
+      "It sends it to a service on the internet",
+      "It keeps it on your computer only",
+      "It prints it",
+      "It deletes it"
+     ],
+     "answer": 0,
+     "explain": "So do not translate secret papers without asking."
+    },
+    {
+     "type": "code",
+     "title": "Project: a new computer in the translation office",
+     "html": "<p><strong>12 marks.</strong> Compass Point Translations has a new computer. Set up Word, then repair the notice in two languages.</p><ol><li>Add two buttons to the Quick Access Toolbar: <strong>Spelling &amp; Grammar</strong> and <strong>Speak</strong>. (2)</li><li>Show the tab <strong>Developer</strong>. (1)</li><li>Set the default font for all new documents: <strong>Calibri, 12</strong>. (2)</li><li>Give the three Spanish lines their proofing language. (3)</li><li>Word must not check the codes <strong>CP-77</strong> and <strong>CP-78</strong>. (2)</li><li>A computer translated the last line. It says that the hall is <strong>open</strong> (abierto). Correct it: <strong>cerrado</strong>. (1)</li><li>Save as <strong>NEW HOURS</strong> in <strong>Shared</strong>. (1)</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "New hours",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "We open at nine.",
+       "The hall is closed on Friday.",
+       "The order codes are CP-77 and CP-78.",
+       "Horario nuevo",
+       "Abrimos a las nueve.",
+       "El salón está abierto el viernes."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "qat",
+       "opttabs",
+       "normfont",
+       "proof",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Shared"
+       ],
+       "name": "Notice"
+      },
+      "words": {
+       "es": "horario nuevo abrimos a las nueve el salón de actos está cerrado viernes gracias abierto",
+       "none": "cp-77 cp-78"
+      }
+     },
+     "hint": "Settings first, then the text, and Save As last.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "Both buttons are on the toolbar",
+       "fail": "Your page {got}. Speak is in Commands Not in the Ribbon.",
+       "k": "qat",
+       "has": [
+        "Spelling & Grammar",
+        "Speak"
+       ]
+      },
+      {
+       "type": "state",
+       "label": "The tab Developer is there",
+       "fail": "Your page {got}. Use Customize Ribbon.",
+       "k": "tabs",
+       "has": [
+        "Developer",
+        "Home",
+        "Review"
+       ]
+      },
+      {
+       "type": "default_font",
+       "label": "New documents start with Calibri, 12 pt",
+       "fail": "Your document {got}. Use Font box > Set As Default.",
+       "font": "Calibri",
+       "size": 12,
+       "to": "all"
+      },
+      {
+       "type": "proofing",
+       "label": "“Horario nuevo” is checked in Spanish",
+       "fail": "Your document {got}. Select the line and use Set Proofing Language.",
+       "words": "Horario nuevo",
+       "is": "es"
+      },
+      {
+       "type": "proofing",
+       "label": "“Abrimos a las nueve” is checked in Spanish",
+       "fail": "Your document {got}. Select the line and use Set Proofing Language.",
+       "words": "Abrimos a las nueve",
+       "is": "es"
+      },
+      {
+       "type": "proofing",
+       "label": "The last line is checked in Spanish",
+       "fail": "Your document {got}. Select the line and use Set Proofing Language.",
+       "words": "el viernes",
+       "is": "es"
+      },
+      {
+       "type": "proofing",
+       "label": "CP-77 is not checked",
+       "fail": "Your document {got}. Tick Do not check spelling or grammar.",
+       "words": "CP-77",
+       "skip": true
+      },
+      {
+       "type": "proofing",
+       "label": "CP-78 is not checked",
+       "fail": "Your document {got}. Tick Do not check spelling or grammar.",
+       "words": "CP-78",
+       "skip": true
+      },
+      {
+       "type": "reads",
+       "label": "The wrong word is corrected",
+       "fail": "Your document {got}. Change abierto to cerrado.",
+       "has": [
+        "El salón está cerrado el viernes."
+       ]
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as NEW HOURS.docx in Shared",
+       "fail": "Your file {got}. Click Save As, type NEW HOURS exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "NEW HOURS",
+       "file_type": "docx",
+       "folder": "Shared"
+      }
+     ],
+     "solution": [
+      "Click Customize Quick Access Toolbar and choose Spelling & Grammar. Open the menu again > More Commands > Commands Not in the Ribbon. Choose Speak, click Add >> and OK.",
+      "Click Customize Ribbon. Put a tick beside Developer. Click OK.",
+      "Click Font box. Choose Calibri and 12. Click Set As Default, choose All documents based on the Normal template? and click OK.",
+      "Select the last three lines. Click Set Proofing Language > Spanish > OK.",
+      "Select CP-77. Click Set Proofing Language and tick Do not check spelling or grammar. Do the same with CP-78.",
+      "In the last line, change abierto to cerrado.",
+      "Click Save As. File name: NEW HOURS. Save as type: Word Document (*.docx). Folder: Shared. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "New hours",
+        "m": [
+         [
+          9,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "We open at nine.",
+        "m": [
+         [
+          16,
+          "f:calibri"
+         ]
+        ]
+       },
+       {
+        "t": "The hall is closed on Friday.",
+        "m": [
+         [
+          29,
+          "f:calibri"
+         ]
+        ]
+       },
+       {
+        "t": "The order codes are CP-77 and CP-78.",
+        "m": [
+         [
+          20,
+          "f:calibri"
+         ],
+         [
+          5,
+          "f:calibri np"
+         ],
+         [
+          5,
+          "f:calibri"
+         ],
+         [
+          5,
+          "f:calibri np"
+         ],
+         [
+          1,
+          "f:calibri"
+         ]
+        ]
+       },
+       {
+        "t": "Horario nuevo",
+        "m": [
+         [
+          13,
+          "f:calibri la:es"
+         ]
+        ]
+       },
+       {
+        "t": "Abrimos a las nueve.",
+        "m": [
+         [
+          20,
+          "f:calibri la:es"
+         ]
+        ]
+       },
+       {
+        "t": "El salón está cerrado el viernes.",
+        "m": [
+         [
+          33,
+          "f:calibri la:es"
+         ]
+        ]
+       }
+      ],
+      "styles": {
+       "normal": {
+        "l": "f:calibri",
+        "f": ""
+       }
+      },
+      "saved": {
+       "name": "NEW HOURS",
+       "folder": "Shared",
+       "type": "docx"
+      },
+      "jobs": {
+       "qat": [
+        "Save",
+        "Undo",
+        "Redo",
+        "Spelling & Grammar",
+        "Speak"
+       ],
+       "tabs": [
+        "Home",
+        "Insert",
+        "Draw",
+        "Design",
+        "Layout",
+        "References",
+        "Mailings",
+        "Review",
+        "View",
+        "Developer"
+       ],
+       "norm": {
+        "l": "f:calibri",
+        "to": "all"
+       }
+      }
+     }
+    },
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>Word works for you now: your buttons, your tabs, your font, your languages.</p><p>Next: versions and protection. You find out what changed between two files, and you decide who can change what.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: settings come first",
+      "note": "In a timed exam, read which document a task is about and whether the setting is for one document or for all of them. That small word decides the mark."
+     }
+    }
+   ]
+  }
+ ]
+}

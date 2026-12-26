@@ -216,7 +216,7 @@
         var up = t.cells.some(function (x) { return x.r < row && x.r + x.rs > row; }), next = row + 1 < t.rows;
         out.push({ cells: list, h: h, sb: 0, sa: 0, kn: next && list.some(function (k) { return W.readPara(paras[k].f).kn; }) || up && false, at: t.at });
       } else if (b) { out.push({ i: i, brk: b, h: 0, sb: 0, sa: 0 }); }
-      else { out.push({ i: i, lines: linesOf(p, width, paras), sb: o.sb * PT, sa: (tight(paras, i, o) ? 0 : o.sa) * PT, kn: o.kn || !!K.words(p.t) && /^h[1-3]$/.test(o.st), kl: o.kl, nw: o.nw }); }
+      else { out.push({ i: i, lines: linesOf(p, width, paras), sb: o.sb * PT, sa: (tight(paras, i, o) ? 0 : o.sa) * PT, kn: o.kn || !!K.words(p.t) && /^h[1-3]$/.test(o.st), kl: o.kl, nw: o.nw, pb: o.pb }); }
     }
     return out;
   }
@@ -228,6 +228,7 @@
     var add = function (f, h) { f.page = page; f.col = col; f.sec = sec; f.y = y; frags.push(f); y += h; };
     units.forEach(function (u) {
       if (u.brk) { add({ i: u.i, a: 0, b: 1, brk: true }, 0); if (u.brk === "col") { next(); } else if (u.brk === "page") { next(true); } return; }
+      if (u.pb && (y > 0.001 || top)) { next(true); }   // Page break before (js/word-expert.js)
       var gap = y > 0.001 || !frags.length ? after + u.sb : 0, h, k, a = 0, left;
       if (u.cells) {
         h = u.h;
@@ -348,7 +349,8 @@
 
   function two(n) { return (n < 10 ? "0" : "") + n; }
   function fieldText(code, c) {   // {PAGE} -> what the field shows. c: {name, folder, k, n}
-    var d = new Date();
+    var d = new Date(), more = MORE.hfField && MORE.hfField(code, c);   // js/word-expert.js: StyleRef and properties
+    if (more) { return more; }
     if (/^FILENAME/.test(code)) { return (/\\p/.test(code) ? "C:\\Users\\Sam\\" + (c.folder || "Documents") + "\\" : "") + c.name; }
     if (/^DATE/.test(code)) { return two(d.getDate()) + "/" + two(d.getMonth() + 1) + "/" + d.getFullYear(); }
     if (/^TIME/.test(code)) { return two(d.getHours()) + ":" + two(d.getMinutes()); }
@@ -356,7 +358,7 @@
   }
   function hfParts(t) { var x = String(t || "").split("\t"); return [x[0] || "", x[1] || "", x.slice(2).join(" ") || ""]; }
   function hfHtml(g, on, c) {
-    return hfParts(g[on][0]).map(function (t, k) { return '<span class="wd-hf3-' + "lcr".charAt(k) + '">' + K.escHtml(t).replace(/\{ *([A-Z]+(?: \\p)?) *\}/g, function (m, code) { return '<span class="wd-field-in">' + K.escHtml(fieldText(code, c)) + "</span>"; }) + "</span>"; }).join("");
+    return hfParts(g[on][0]).map(function (t, k) { return '<span class="wd-hf3-' + "lcr".charAt(k) + '">' + K.escHtml(t).replace(/\{ *([A-Z]+(?: \\p| [\w &;]+)?) *\}/g, function (m, code) { return '<span class="wd-field-in">' + K.escHtml(fieldText(code, c)) + "</span>"; }) + "</span>"; }).join("");
   }
   function docName(env) { var s = env.saved; return s ? s.name + "." + (s.type || "docx") : env.jobs.opened || (env.cfg.save && env.cfg.save.name || "Document1") + (env.cfg.save && env.cfg.save.name ? ".docx" : ""); }
 
@@ -581,7 +583,7 @@
         var d = sheets.children[n], m = s.geo.m, gp = MORE.hfFor ? MORE.hfFor(env.paras, l, g, n) : g, side = { left: s.geo.left * S + "px", right: m[3] * S + "px" };
         d.style.cssText = "top:" + s.top + "px;height:" + (s.bottom - s.top) + "px;left:" + s.left + "px;width:" + s.w + "px";
         ["h", "f"].forEach(function (on, q) {
-          var e = d.children[q], html = hf && hf.on === on && hf.k === n ? "" : codes ? hfParts(gp[on][0]).map(function (t, z) { return '<span class="wd-hf3-' + "lcr".charAt(z) + '">' + K.escHtml(t.replace(/\{ */g, "{ ").replace(/ *\}/g, " }")) + "</span>"; }).join("") : hfHtml(gp, on, { k: n, label: gp.label, n: spots.length, name: name, folder: env.saved && env.saved.folder });
+          var e = d.children[q], html = hf && hf.on === on && hf.k === n ? "" : codes ? hfParts(gp[on][0]).map(function (t, z) { return '<span class="wd-hf3-' + "lcr".charAt(z) + '">' + K.escHtml(t.replace(/\{ */g, "{ ").replace(/ *\}/g, " }")) + "</span>"; }).join("") : hfHtml(gp, on, { k: n, label: gp.label, n: spots.length, name: name, folder: env.saved && env.saved.folder, env: env });
           if (e.innerHTML !== html) { e.innerHTML = html; }
           e.style.left = side.left; e.style.right = side.right;
           e.style[on === "h" ? "top" : "bottom"] = Math.min(1.25, m[on === "h" ? 0 : 1] / 2) * S + "px";
@@ -1785,5 +1787,6 @@
   };
 
   MORE.layout = layout; MORE.sections = sections; MORE.setSection = setSection; MORE.linesOf = linesOf; MORE.styleKey = styleKey; MORE.BREAKS = BREAKS; MORE.kit = kit; MORE.trim = trim; MORE.docName = docName; MORE.PAGE_TOOLS = PAGE_TOOLS; MORE.hfParts = hfParts;   // for js/word-advanced.js
+  MORE.styleKit = { fields: styleFields, from: styleFrom, change: changeStyle, own: own, key: keyByName, bad: badLook, list: styleList };   // for js/word-expert.js
   if (typeof window !== "undefined") { window.WordMore = MORE; } else if (typeof globalThis !== "undefined") { globalThis.WordMore = MORE; }
 }());
