@@ -1,0 +1,846 @@
+{
+ "title": "Section 7 Notes: Kinds of Data and Analysis",
+ "summary": "Notes for Data Analysis Basic Section 7: structured and unstructured data, the four kinds of analysis, sources of data, and privacy, consent and bias.",
+ "concepts": [
+  {
+   "id": "structured-and-unstructured-data",
+   "lesson": "structured-and-unstructured-data",
+   "title": "Two kinds of data",
+   "intro": "<p>Can you put it in a table without losing anything? Then it is structured.</p>",
+   "terms": [
+    {
+     "term": "Structured data",
+     "say": "Data that fits in a table, with a field for each fact.",
+     "eg": "Date, station, minutes"
+    },
+    {
+     "term": "Unstructured data",
+     "say": "Data without a fixed form, such as text, photos and sound.",
+     "eg": "A customer's message"
+    }
+   ],
+   "steps": [
+    "Look at the data.",
+    "Is there a field for each fact? It is structured.",
+    "Is it text, sound or a picture? It is unstructured.",
+    "To count it, write topics in a new column."
+   ],
+   "images": [
+    {
+     "src": "data-course/structured-and-unstructured.svg",
+     "alt": "Two groups. Structured data: a table of trips, a price list, a list of members. Unstructured data: messages, photos, videos and phone calls",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Shop comments",
+    "intro": "<p>Type <strong>Food</strong> in <strong>B3</strong> and look at the count.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Comment",
+      "B1": "Topic",
+      "A2": "The soup was cold.",
+      "B2": "Food",
+      "A3": "Too much salt!",
+      "A4": "Friendly people.",
+      "B4": "Staff",
+      "D1": "Food",
+      "E1": "=COUNTIF(B2:B4,\"Food\")"
+     },
+     "cols": 5,
+     "rows": 5,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "D1": {
+       "b": true
+      },
+      "E1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 176,
+      "B": 68,
+      "C": 20,
+      "D": 60,
+      "E": 52
+     },
+     "open": [
+      "B3"
+     ]
+    },
+    "explain": [
+     "There are two comments about food."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“Unstructured data is useless”",
+     "why": "It holds a lot of information.",
+     "right": "Read it and write topics"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count the topics",
+     "task": "<p>In <strong>E1</strong>, count the comments about <strong>Staff</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Comment",
+       "B1": "Topic",
+       "A2": "Fast help!",
+       "B2": "Staff",
+       "A3": "Cold tea.",
+       "B3": "Food",
+       "A4": "She was kind.",
+       "B4": "Staff",
+       "D1": "Staff"
+      },
+      "cols": 5,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 152,
+       "B": 68,
+       "C": 20,
+       "D": 60,
+       "E": 52
+      },
+      "target": [
+       "E1"
+      ]
+     },
+     "solution": {
+      "cols": 5,
+      "rows": 5,
+      "widths": {
+       "A": 152,
+       "B": 68,
+       "C": 20,
+       "D": 60,
+       "E": 52
+      },
+      "cells": {
+       "A1": "Comment",
+       "B1": "Topic",
+       "A2": "Fast help!",
+       "B2": "Staff",
+       "A3": "Cold tea.",
+       "B3": "Food",
+       "A4": "She was kind.",
+       "B4": "Staff",
+       "D1": "Staff",
+       "E1": "=COUNTIF(B2:B4,D1)"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>Two comments are about the staff.</p>"
+    }
+   ],
+   "remember": [
+    "A spreadsheet needs structured data.",
+    "You can turn text into structured data: read it and write one fact in each column."
+   ]
+  },
+  {
+   "id": "what-happened-and-why",
+   "lesson": "what-happened-and-why",
+   "title": "Describe, then diagnose",
+   "intro": "<p>First the fact, then the reason.</p>",
+   "terms": [
+    {
+     "term": "Descriptive analysis",
+     "say": "Answers: what happened?",
+     "eg": "Trips fell by 20% in June"
+    },
+    {
+     "term": "Diagnostic analysis",
+     "say": "Answers: why did it happen?",
+     "eg": "12 bikes were broken"
+    }
+   ],
+   "steps": [
+    "Say what changed, when and by how much.",
+    "Write a list of possible reasons.",
+    "Look for data about each one.",
+    "Cross out the reasons that do not fit."
+   ],
+   "images": [
+    {
+     "src": "data-course/describe-then-diagnose.svg",
+     "alt": "First what happened: trips fell from 205 to 160. Then three ideas: rain, no; price, no; broken bikes, yes, from 2 to 12",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The empty pool",
+    "intro": "<p>Which column explains Tuesday?</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Day",
+      "B1": "Visitors",
+      "C1": "Water °C",
+      "D1": "Price",
+      "A2": "Mon",
+      "B2": "80",
+      "C2": "26",
+      "D2": "4",
+      "A3": "Tue",
+      "B3": "22",
+      "C3": "17",
+      "D3": "4",
+      "A4": "Wed",
+      "B4": "78",
+      "C4": "26",
+      "D4": "4"
+     },
+     "cols": 4,
+     "rows": 5,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      },
+      "D1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 60,
+      "B": 80,
+      "C": 84,
+      "D": 60
+     }
+    },
+    "explain": [
+     "The price is the same every day. The water was cold on Tuesday."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Giving a reason before you look at the numbers",
+     "why": "It is only a guess.",
+     "right": "First the numbers, then the reason"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "How big is the change?",
+     "task": "<p>In <strong>B4</strong>, work out how many visitors fewer came on Tuesday than on Monday.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Visitors",
+       "A2": "Mon",
+       "B2": "80",
+       "A3": "Tue",
+       "B3": "22",
+       "A4": "Fewer"
+      },
+      "cols": 3,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 68,
+       "B": 80,
+       "C": 60
+      },
+      "target": [
+       "B4"
+      ]
+     },
+     "solution": {
+      "cols": 3,
+      "rows": 5,
+      "widths": {
+       "A": 68,
+       "B": 80,
+       "C": 60
+      },
+      "cells": {
+       "A1": "Day",
+       "B1": "Visitors",
+       "A2": "Mon",
+       "B2": "80",
+       "A3": "Tue",
+       "B3": "22",
+       "A4": "Fewer",
+       "B4": "=B2-B3"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>58 visitors fewer.</p>"
+    }
+   ],
+   "remember": [
+    "First say what happened. Only then ask why.",
+    "A reason is a guess until the data supports it."
+   ]
+  },
+  {
+   "id": "what-next-and-what-should-we-do",
+   "lesson": "what-next-and-what-should-we-do",
+   "title": "Predict and advise",
+   "intro": "<p>Use a pattern to look ahead, then compare what you can do.</p>",
+   "terms": [
+    {
+     "term": "Predictive analysis",
+     "say": "Answers: what will probably happen next?",
+     "eg": "About 140 trips next week"
+    },
+    {
+     "term": "Prescriptive analysis",
+     "say": "Answers: what should we do?",
+     "eg": "Repair the bikes first"
+    }
+   ],
+   "steps": [
+    "Find the average step.",
+    "Add it to the last number.",
+    "Say how sure you are.",
+    "Compare the plans: what comes in, minus what goes out."
+   ],
+   "images": [
+    {
+     "src": "data-course/four-kinds-of-analysis.svg",
+     "alt": "Four steps going up. Descriptive: what happened? Diagnostic: why? Predictive: what next? Prescriptive: what should we do?",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The growing club",
+    "intro": "<p>Look at the formula in <strong>B5</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Year",
+      "B1": "Members",
+      "A2": "Year 1",
+      "B2": "40",
+      "A3": "Year 2",
+      "B3": "46",
+      "A4": "Year 3",
+      "B4": "52",
+      "A5": "Year 4",
+      "B5": "=B4+(B4-B2)/2"
+     },
+     "cols": 3,
+     "rows": 6,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 72,
+      "B": 80,
+      "C": 60
+     }
+    },
+    "explain": [
+     "Two steps bring 12 more members, so one step is 6.",
+     "Year 4 will have about 58 members."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“We will have exactly 58 members”",
+     "why": "Nobody knows the future.",
+     "right": "“We will probably have about 58”"
+    },
+    {
+     "wrong": "Predicting ten years from three numbers",
+     "why": "Too far away.",
+     "right": "Predict only the next step or two"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Which stall?",
+     "task": "<p>In <strong>D2</strong> and <strong>D3</strong>, work out what is left over for each plan.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Stall",
+       "B1": "Brings in",
+       "C1": "Costs",
+       "D1": "Left over",
+       "A2": "Cakes",
+       "B2": "90",
+       "C2": "35",
+       "A3": "Games",
+       "B3": "120",
+       "C3": "80"
+      },
+      "cols": 4,
+      "rows": 4,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 72,
+       "B": 84,
+       "C": 64,
+       "D": 84
+      },
+      "fill": true,
+      "target": [
+       "D2",
+       "D3"
+      ]
+     },
+     "solution": {
+      "cols": 4,
+      "rows": 4,
+      "widths": {
+       "A": 72,
+       "B": 84,
+       "C": 64,
+       "D": 84
+      },
+      "fill": true,
+      "cells": {
+       "A1": "Stall",
+       "B1": "Brings in",
+       "C1": "Costs",
+       "D1": "Left over",
+       "A2": "Cakes",
+       "B2": "90",
+       "C2": "35",
+       "A3": "Games",
+       "B3": "120",
+       "C3": "80",
+       "D2": "=B2-C2",
+       "D3": "=B3-C3"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>Cakes leave 55 and games leave 40. Games bring in more, but cakes are the better plan.</p>"
+    }
+   ],
+   "remember": [
+    "A prediction is never certain. Say “about” and “probably”.",
+    "Data gives advice. People make the decision."
+   ]
+  },
+  {
+   "id": "where-data-comes-from",
+   "lesson": "where-data-comes-from",
+   "title": "Sources of data",
+   "intro": "<p>Every number comes from somewhere.</p>",
+   "terms": [
+    {
+     "term": "Primary data",
+     "say": "Data that you collect yourself for your question.",
+     "eg": "Your own survey"
+    },
+    {
+     "term": "Secondary data",
+     "say": "Data that somebody else collected before.",
+     "eg": "Weather records"
+    }
+   ],
+   "steps": [
+    "Do you need an opinion? Use a survey.",
+    "Do you need a measurement? Use a sensor.",
+    "Did you write it down already? Use your records.",
+    "Did somebody else share it? Check who, when, how and why."
+   ],
+   "images": [
+    {
+     "src": "data-course/four-sources.svg",
+     "alt": "Four sources of data. A survey asks people. A sensor measures, such as a counter on a bike path. A record is made when something happens, such as a sale. Open data is shared by others for everyone to use",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "data-course/fair-question.svg",
+     "alt": "A pushing question, Do you love our great new bikes, has a cross. A fair question, How comfortable was your bike, 1 to 5, has a tick",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A five-point question",
+    "intro": "<p>Look at <strong>D2</strong>: a scale lets you work out an average.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Rider",
+      "B1": "Comfort 1-5",
+      "A2": "R1",
+      "B2": "4",
+      "A3": "R2",
+      "B3": "5",
+      "A4": "R3",
+      "B4": "3",
+      "D1": "Average",
+      "D2": "=AVERAGE(B2:B4)"
+     },
+     "cols": 4,
+     "rows": 5,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "D1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 64,
+      "B": 108,
+      "C": 20,
+      "D": 76
+     }
+    },
+    "explain": [
+     "The average is 4 of 5."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“Don't you think our bikes are great?”",
+     "why": "It pushes people to say yes.",
+     "right": "“How do you like our bikes? 1 to 5”"
+    },
+    {
+     "wrong": "A table without a source",
+     "why": "Nobody can check it.",
+     "right": "Write the source under it"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Work out the average answer",
+     "task": "<p>In <strong>D2</strong>, work out the average of the answers.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Rider",
+       "B1": "Price 1-5",
+       "A2": "R1",
+       "B2": "2",
+       "A3": "R2",
+       "B3": "3",
+       "A4": "R3",
+       "B4": "1",
+       "A5": "R4",
+       "B5": "2",
+       "D1": "Average"
+      },
+      "cols": 4,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 64,
+       "B": 96,
+       "C": 20,
+       "D": 76
+      },
+      "target": [
+       "D2"
+      ]
+     },
+     "solution": {
+      "cols": 4,
+      "rows": 6,
+      "widths": {
+       "A": 64,
+       "B": 96,
+       "C": 20,
+       "D": 76
+      },
+      "cells": {
+       "A1": "Rider",
+       "B1": "Price 1-5",
+       "A2": "R1",
+       "B2": "2",
+       "A3": "R2",
+       "B3": "3",
+       "A4": "R3",
+       "B4": "1",
+       "A5": "R4",
+       "B5": "2",
+       "D1": "Average",
+       "D2": "=AVERAGE(B2:B5)"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>The average is 2 of 5: people are not happy with the price.</p>"
+    }
+   ],
+   "remember": [
+    "Ask four questions about every data set: who made it, when, how and why?",
+    "Write the source under your chart."
+   ]
+  },
+  {
+   "id": "data-ethics",
+   "lesson": "data-ethics",
+   "title": "Privacy, consent and bias",
+   "intro": "<p>Be fair to the people in your data and to the people who are missing from it.</p>",
+   "terms": [
+    {
+     "term": "Personal data",
+     "say": "Data about a person who can be recognised.",
+     "eg": "Name, phone number, photo"
+    },
+    {
+     "term": "Consent",
+     "say": "A person says yes after you explain what you collect and why.",
+     "eg": "“Yes, you may use my answers”"
+    },
+    {
+     "term": "Bias",
+     "say": "When the data does not show everybody fairly, so the answer leans to one side.",
+     "eg": "Asking only members"
+    }
+   ],
+   "steps": [
+    "Collect only what you need.",
+    "Tell people what you collect and why. Let them say no.",
+    "Keep the list in a safe place, and delete it when you are finished.",
+    "Ask who is missing."
+   ],
+   "images": [
+    {
+     "src": "data-course/only-what-you-need.svg",
+     "alt": "A form with six fields. Date, station and minutes have a tick: the question needs them. Name, phone number and home address have a cross: the question does not need them",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "data-course/who-is-missing.svg",
+     "alt": "Ten people. Seven who use the app are inside the survey circle and say that it is easy. Three who could not open the app are outside, and nobody asked them",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A safer list",
+    "intro": "<p>Column B has age groups and not exact ages.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Pupil",
+      "B1": "Age group",
+      "C1": "Books",
+      "A2": "P1",
+      "B2": "11 to 12",
+      "C2": "4",
+      "A3": "P2",
+      "B3": "13 to 14",
+      "C3": "7",
+      "A4": "P3",
+      "B4": "11 to 12",
+      "C4": "2"
+     },
+     "cols": 3,
+     "rows": 5,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 64,
+      "B": 96,
+      "C": 68
+     }
+    },
+    "explain": [
+     "You can still compare the groups, and nobody is named."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“It may be useful one day”",
+     "why": "That is not a reason to collect personal data.",
+     "right": "Collect what your question needs"
+    },
+    {
+     "wrong": "A survey among your friends",
+     "why": "Friends often think like you.",
+     "right": "Choose people by chance"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Is the group too small?",
+     "task": "<p>Half of the pupils are in Year 7. In <strong>C2</strong>, work out the share of Year 7 in the survey.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Group",
+       "B1": "Answers",
+       "C1": "Share",
+       "A2": "Year 7",
+       "B2": "12",
+       "A3": "Year 8",
+       "B3": "48"
+      },
+      "cols": 3,
+      "rows": 4,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 68
+      },
+      "target": [
+       "C2"
+      ]
+     },
+     "solution": {
+      "cols": 3,
+      "rows": 4,
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 68
+      },
+      "cells": {
+       "A1": "Group",
+       "B1": "Answers",
+       "C1": "Share",
+       "A2": "Year 7",
+       "B2": "12",
+       "A3": "Year 8",
+       "B3": "48",
+       "C2": "=B2/SUM(B2:B3)"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>0.2 is 20%. It should be about 50%, so too few pupils of Year 7 answered.</p>"
+    }
+   ],
+   "remember": [
+    "Collect only what your question needs.",
+    "Before you trust an answer, ask: who is missing from this data?"
+   ]
+  }
+ ]
+}

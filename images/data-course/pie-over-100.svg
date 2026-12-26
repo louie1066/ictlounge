@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A pie chart with 60%, 45% and 40% has a red cross: together it is 145%. A column chart with the same numbers has a green tick</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Favourite sports: choose one or more</text>
+  <rect x="24" y="62" width="288" height="330" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="168" y="98" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Not a whole</text>
+  <path d="M168 214L168.0 126.0A88 88 0 0 1 213.4 289.4Z" fill="#1d4ed8" stroke="#ffffff" stroke-width="3"/>
+  <text x="218.9" y="206.9" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">60%</text>
+  <path d="M168 214L213.4 289.4A88 88 0 0 1 81.2 228.2Z" fill="#c2410c" stroke="#ffffff" stroke-width="3"/>
+  <text x="145.8" y="268.9" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">45%</text>
+  <path d="M168 214L81.2 228.2A88 88 0 0 1 168.0 126.0Z" fill="#15803d" stroke="#ffffff" stroke-width="3"/>
+  <text x="127.8" y="186.8" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">40%</text>
+  <text x="168" y="338" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Together: 145%</text>
+  <path d="M158 365.0l18.0 18.0m0 -18.0l-18.0 18.0" fill="none" stroke="#b91c1c" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="328" y="62" width="288" height="330" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="472" y="98" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Use columns</text>
+  <path d="M348 120V310H598" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="361.3" y="146.6" width="56.7" height="163.4" fill="#1d4ed8"/>
+  <text x="389.7" y="140.6" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">60</text>
+  <text x="389.66666666666663" y="331" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Football</text>
+  <rect x="444.7" y="187.4" width="56.7" height="122.5" fill="#1d4ed8"/>
+  <text x="473.0" y="181.4" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">45</text>
+  <text x="472.99999999999994" y="331" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Swim</text>
+  <rect x="528.0" y="201.1" width="56.7" height="108.9" fill="#1d4ed8"/>
+  <text x="556.3" y="195.1" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">40</text>
+  <text x="556.3333333333334" y="331" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Cycle</text>
+  <path d="M462 372l8.0 9.0l16.0 -20.0" fill="none" stroke="#15803d" stroke-width="5.0" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="24" y="412" width="592" height="46" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="320" y="442" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A pie must make 100%</text>
+</svg>

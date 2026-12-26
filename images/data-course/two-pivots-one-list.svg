@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>One list of trips has two arrows. One goes to a PivotTable by station with a chart, and one goes to a PivotTable by day with a chart</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One list, two questions</text>
+  <rect x="210" y="58" width="220" height="62" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="98" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The list of trips</text>
+  <path d="M260 122V130H168V160" fill="none" stroke="#c2410c" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M380 122V130H472V160" fill="none" stroke="#c2410c" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="24" y="164" width="288" height="230" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="168" y="196" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Where?</text>
+  <path d="M48 206V356H288" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="57.6" y="227.0" width="40.8" height="129.0" fill="#c2410c"/>
+  <text x="78.0" y="221.0" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">200</text>
+  <text x="78.0" y="377" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Harbour</text>
+  <rect x="117.6" y="297.9" width="40.8" height="58.0" fill="#cbd5e1"/>
+  <text x="138.0" y="291.9" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">90</text>
+  <text x="138.0" y="377" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Castle</text>
+  <rect x="177.6" y="272.1" width="40.8" height="83.8" fill="#cbd5e1"/>
+  <text x="198.0" y="266.1" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">130</text>
+  <text x="198.0" y="377" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Market</text>
+  <rect x="237.6" y="304.4" width="40.8" height="51.6" fill="#cbd5e1"/>
+  <text x="258.0" y="298.4" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">80</text>
+  <text x="258.0" y="377" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Park</text>
+  <rect x="328" y="164" width="288" height="230" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="472" y="196" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">When?</text>
+  <path d="M352 206V356H592" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="364.8" y="265.7" width="54.4" height="90.3" fill="#cbd5e1"/>
+  <text x="392.0" y="259.7" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">140</text>
+  <text x="392.0" y="377" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Fri</text>
+  <rect x="444.8" y="227.0" width="54.4" height="129.0" fill="#c2410c"/>
+  <text x="472.0" y="221.0" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">200</text>
+  <text x="472.0" y="377" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Sat</text>
+  <rect x="524.8" y="252.8" width="54.4" height="103.2" fill="#cbd5e1"/>
+  <text x="552.0" y="246.8" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">160</text>
+  <text x="552.0" y="377" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Sun</text>
+  <rect x="24" y="412" width="592" height="46" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="320" y="442" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A PivotTable and a chart for each question</text>
+</svg>

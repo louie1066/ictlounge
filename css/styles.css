@@ -7035,7 +7035,7 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
 @media (max-width: 767.98px) { .pc-progress { scroll-margin-top: 16px; } }
 /* On lessons the section list is the only card in the column, so it is the sticky one (the site rule makes a first card scroll away).
    2026-12-19: .pc-side covers the course home page and every lesson and Section notes page (HTML, Python, Logo). */
-@media (min-width: 1024px) { .page-side.pc-side:not(.pc-side--home) > .unit-box:first-child { position: sticky; } }
+@media (min-width: 1024px) { .page-side.pc-side:not(.pc-side--home) > .unit-box:first-of-type { position: sticky; } }
 @media (max-width: 767.98px) {
   .pc-section[id] { scroll-margin-top: 16px; }
   .pc-side--home > .news-box--sticky { display: none; }
@@ -11993,3 +11993,22 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
   /* A wide labelled diagram (class lesson-figure--clear) starts below a floated picture and keeps the full width. */
   .figure-group:has(> .lesson-figure--clear) { clear: both; }
 }
+
+/* Numbered lists in the courses (lesson steps, section notes, practice solutions, Tobbo activities): the number sits in
+   a filled orange circle, the site's bullet colour made dark enough for white numbers (Mark, 26 Dec 2026). Only lists directly inside these boxes, so lists drawn by the practice apps,
+   quizzes and menus keep their own style. counter(list-item) is the browser's own list number, so start="4" still works. */
+.lesson :is(.pc-step, .pc-solution, .pc-practice, .pc-notes-card) > ol:is(:not([class]), .pc-notes-steps),
+.bc-activity > ol { list-style: none; margin: 14px 0; padding: 0; }
+:is(.pc-step, .pc-solution, .pc-practice, .pc-notes-card) > ol:is(:not([class]), .pc-notes-steps) > li,
+.bc-activity > ol > li { position: relative; min-height: 22px; margin: 0; padding: 0 0 0 32px; }
+:is(.pc-step, .pc-solution, .pc-practice, .pc-notes-card) > ol:is(:not([class]), .pc-notes-steps) > li + li,
+.bc-activity > ol > li + li { margin-top: 10px; }
+:is(.pc-step, .pc-solution, .pc-practice, .pc-notes-card) > ol:is(:not([class]), .pc-notes-steps) > li::before,
+.bc-activity > ol > li::before {
+  content: counter(list-item); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%;
+  font-size: 0.8rem; font-weight: 700; font-style: normal; line-height: 22px; text-align: center;
+  background: var(--list-num-bg); color: var(--list-num-text);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;   /* keep the circle when the page is printed */
+}
+:root { --list-num-bg: #c74a0b; --list-num-text: #ffffff; }
+:root[data-theme="dark"] { --list-num-bg: #ffa66b; --list-num-text: #0f172a; }

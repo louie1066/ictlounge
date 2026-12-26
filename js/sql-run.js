@@ -1077,10 +1077,14 @@
     /* ---------- 5. The big data set ---------- */
 
     // v: change it whenever scripts/make_shop_db.py --large makes a new file, so browsers fetch the new one (and drop the old copy)
-    var DATA = { "shop-large": { file: "shop-large.db.gz", v: "1", size: 2825938, label: "about 3 MB" } };
+    var DATA = { "shop-large": { file: "shop-large.db.gz", v: "1", size: 2825938, label: "about 3 MB",
+                 about: "this lesson searches the shop's big data: 1,000 games, 20,000 customers and 100,000 orders." },
+                 // Data Analysis Intermediate: scripts/make_bikes_db.py makes this file (change v when it changes)
+                 "bikes": { folder: "data-course-2", file: "bikes.db.gz", v: "1", size: 1188875, label: "about 1 MB",
+                 about: "this lesson uses the Saltmarsh Bikes database, with 100,000 trips." } };
     var CACHE = "computelounge-sql-data", big = {};
     Object.keys(DATA).forEach(function (k) { big[k] = { state: "none", loaded: 0, total: DATA[k].size, bytes: null, message: "", fns: [] }; });
-    function dataUrl(name) { return new URL("../files/sql-course/" + DATA[name].file + "?v=" + DATA[name].v, base).href; }
+    function dataUrl(name) { return new URL("../files/" + (DATA[name].folder || "sql-course") + "/" + DATA[name].file + "?v=" + DATA[name].v, base).href; }
     function tell(name) { big[name].fns.slice().forEach(function (fn) { fn(api.dataState(name)); }); }
     function setState(name, state, message) { big[name].state = state; big[name].message = message || ""; tell(name); }
     function ready(name, bytes) {
@@ -1146,6 +1150,7 @@
     }
     api.needsData = function (db) { return !!DATA[db]; };
     api.dataLabel = function (db) { return DATA[db] ? DATA[db].label : ""; };
+    api.dataAbout = function (db) { return DATA[db] ? DATA[db].about : ""; };   // the sentence beside the download button
     // { state: "none" | "loading" | "ready" | "error", loaded, total (bytes), message }
     api.dataState = function (db) {
       var b = big[db];

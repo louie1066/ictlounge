@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>SELECT chooses columns and WHERE chooses rows. In a small trips table, the columns trip_id and minutes are blue, and the rows with more than 60 minutes are green. The result has only the two chosen columns and the two chosen rows: trip 12 with 75 minutes and trip 14 with 90.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Choose columns, choose rows</text>
+  <rect x="16" y="62" width="338" height="210" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="17" y="63" width="336" height="41" fill="#f1f5f9"/>
+  <rect x="18" y="64" width="96" height="38" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="24" y="90.56" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">trip_id</text>
+  <text x="124" y="90.56" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">station_id</text>
+  <rect x="252" y="64" width="100" height="38" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="258" y="90.56" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">minutes</text>
+  <text x="24" y="132.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">11</text>
+  <text x="124" y="132.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">5</text>
+  <text x="258" y="132.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">20</text>
+  <rect x="18" y="148" width="96" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="24" y="174.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">12</text>
+  <rect x="118" y="148" width="130" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="124" y="174.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="252" y="148" width="100" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="258" y="174.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">75</text>
+  <text x="24" y="216.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">13</text>
+  <text x="124" y="216.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <text x="258" y="216.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">41</text>
+  <rect x="18" y="232" width="96" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="24" y="258.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">14</text>
+  <rect x="118" y="232" width="130" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="124" y="258.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="252" y="232" width="100" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="258" y="258.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">90</text>
+  <path d="M116 62V272" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M250 62V272" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 104H354" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 146H354" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 188H354" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 230H354" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="374" y="62" width="250" height="120" rx="10" fill="#0b1220"/>
+  <text x="388.0 399.4 410.8 422.2 433.6 445.0 456.4 467.8 479.2 490.6 502.0 513.4 524.8 536.2 547.6" y="96" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">SELECT </tspan><tspan fill="#e2e8f0">trip_id,</tspan></text>
+  <text x="388.0 399.4 410.8 422.2 433.6 445.0 456.4 467.8 479.2" y="124" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#e2e8f0">  minutes</tspan></text>
+  <text x="388.0 399.4 410.8 422.2 433.6 445.0 456.4 467.8 479.2 490.6" y="152" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">FROM </tspan><tspan fill="#e2e8f0">trips</tspan></text>
+  <rect x="374" y="190" width="250" height="82" rx="10" fill="#0b1220"/>
+  <text x="388.0 399.4 410.8 422.2 433.6 445.0 456.4 467.8 479.2 490.6 502.0 513.4 524.8 536.2 547.6 559.0 570.4 581.8 593.2" y="224.0" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">WHERE </tspan><tspan fill="#e2e8f0">minutes </tspan><tspan fill="#e2e8f0">&gt; </tspan><tspan fill="#fca5a5">60</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="499" y="256" font-size="18" text-anchor="middle" fill="#ffffff" xml:space="preserve">keeps the green rows</text>
+  <path d="M185 278V312" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="83" y="320" width="204" height="126" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="84" y="321" width="202" height="41" fill="#f1f5f9"/>
+  <text x="91" y="348.56" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">trip_id</text>
+  <text x="191" y="348.56" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">minutes</text>
+  <rect x="85" y="364" width="96" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="91" y="390.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">12</text>
+  <rect x="185" y="364" width="100" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="191" y="390.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">75</text>
+  <rect x="85" y="406" width="96" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="91" y="432.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">14</text>
+  <rect x="185" y="406" width="100" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="191" y="432.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">90</text>
+  <path d="M183 320V446" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M83 362H287" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M83 404H287" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="324" y="320" width="300" height="58" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="474" y="356" font-size="21" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">SELECT: which columns</text>
+  <rect x="324" y="390" width="300" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="474" y="426" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">WHERE: which rows</text>
+</svg>
