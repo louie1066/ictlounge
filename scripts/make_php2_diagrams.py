@@ -418,8 +418,87 @@ def section_4():
     write("php2-stock-manager-plan.svg", "index.php links to add.php, edit.php and delete.php, and they all go back to it", parts)
 
 
+def section_5():
+    # 1. A cookie
+    write("php2-cookie.svg", "PHP sends a cookie, the browser keeps it and sends it back", [
+        head("A cookie goes out and comes back"), box(16, 70, 170, 300, BLUE, rx=12), text(101, 112, "Browser", size=24, bold=True), box(36, 180, 130, 80, AMBER, rx=10), text(101, 212, "cookie", size=20, bold=True), text(101, 242, "visits=1", size=20, mono=True), box(454, 70, 170, 300, GREEN, rx=12), text(539, 112, "PHP", size=26, bold=True),
+        text(320, 118, "1  Page, please", size=21, bold=True), arrow("M192 132H446"), text(320, 206, "2  Keep visits=1", size=21, bold=True), arrow("M448 220H194"), text(320, 300, "3  Page, please", size=21, bold=True), text(320, 328, "I have visits=1", size=21, bold=True), arrow("M192 342H446"),
+        note(420, "The browser keeps the cookie."), note(452, "So the visitor can change it.")])
+
+    # 2. A session
+    write("php2-session.svg", "The browser has only the session ID, the data is on the server", [
+        head("The data stays on the server"), box(16, 74, 230, 240, BLUE, rx=12), text(131, 112, "Browser", size=24, bold=True), box(36, 150, 190, 90, AMBER, rx=10), text(131, 184, "cookie", size=20, bold=True), text(131, 218, "number 7f3a...", size=20, mono=True), text(131, 284, "only the number", size=20),
+        arrow("M252 196H344"), box(352, 74, 272, 240, GREEN, rx=12), text(488, 112, "Server", size=24, bold=True), box(376, 130, 224, 160, WHITE, rx=8), text(488, 162, "box 7f3a...", size=20, bold=True, mono=True), text(488, 206, "n = 3", size=22, mono=True), text(488, 246, "me = ana", size=22, mono=True),
+        box(40, 344, 560, 112, GREY, rx=12), text(320, 382, "Like a ticket for a coat:", size=22, bold=True), text(320, 414, "you have the number,", size=21), text(320, 442, "the coat stays behind the desk.", size=21)])
+
+    # 3. The bag
+    parts = [head("Out, change, back")]
+    for k, (col, words, code) in enumerate(((BLUE, "Take it out", '$b = $_SESSION["bag"] ?? [];'), (AMBER, "Change it", "$b[] = $game;"), (GREEN, "Put it back", '$_SESSION["bag"] = $b;'))):
+        y = 62 + k * 92
+        parts += [box(16, y, 608, 78, col, rx=12), text(34, y + 48, words, size=22, bold=True, anchor="start"), *dark(190, y + 13, 420, 52, [(code, STR)], 21)]
+    for k, games in enumerate((("Golf",), ("Golf", "Chess"), ("Golf", "Chess", "Maze"))):
+        x = 16 + k * 208
+        parts += [box(x, 346, 192, 116, PURPLE, rx=12), text(x + 96, 374, f"Visit {k + 1}", size=20, bold=True, fill=PURPLE[1]), *[text(x + 96, 400 + n * 24, g, size=20) for n, g in enumerate(games)]]
+    write("php2-session-bag.svg", "Take the bag out of the session, change it and put it back", parts)
+
+    # 4. A hash
+    write("php2-password-hash.svg", "password_hash makes a hash from a password. There is no way back", [
+        head("One way only"), box(120, 66, 400, 70, AMBER, rx=10), text(320, 110, "maple-river-42", size=26, bold=True, mono=True), arrow("M250 140V214"), text(236, 184, "password_hash()", size=21, bold=True, anchor="end"),
+        arrow("M390 214V142", color="#94a3b8"), '<path d="M366 158L414 200M414 158L366 200" stroke="#b91c1c" stroke-width="8" stroke-linecap="round"/>', text(432, 186, "no way back", size=21, bold=True, anchor="start", fill=RED[1]),
+        box(20, 222, 600, 70, GREEN, rx=10), text(320, 266, "$2y$08$XZ.M0uZYn6iuYOj...", size=25, bold=True, mono=True), box(60, 326, 520, 126, GREY, rx=12), text(320, 364, "Save the hash in the table.", size=23, bold=True), text(320, 400, "Nobody can read the password,", size=21), text(320, 430, "not even you.", size=21)])
+
+    # 5. A stolen table
+    write("php2-stolen-table.svg", "A thief can use plain passwords, but not hashes", [
+        head("A thief steals the table"), box(16, 66, 296, 380, RED, rx=12), text(164, 104, "Plain passwords", size=23, bold=True, fill=RED[1]), *table(32, 124, [70, 194], [["name", "password"], ["ana", "maple-river-42"], ["ben", "sunny-desk-17"]], size=20, lh=44, col=RED), text(164, 306, "The thief logs in", size=22, bold=True), text(164, 336, "as Ana today.", size=22, bold=True), text(164, 384, "Also on other sites", size=20), text(164, 410, "with this password.", size=20),
+        box(328, 66, 296, 380, GREEN, rx=12), text(476, 104, "Hashes", size=23, bold=True, fill=GREEN[1]), *table(344, 124, [70, 194], [["name", "hash"], ["ana", "$2y$08$XZ.M0..."], ["ben", "$2y$08$QnB.g..."]], size=20, lh=44, col=GREEN), text(476, 306, "The thief has only", size=22, bold=True), text(476, 336, "long texts.", size=22, bold=True), text(476, 384, "To guess a good password", size=20), text(476, 410, "takes a very long time.", size=20)])
+
+    # 6. password_verify
+    write("php2-password-verify.svg", "password_verify takes the typed password and the hash and answers true or false", [
+        head("Does the password fit the hash?"), box(16, 70, 290, 96, AMBER, rx=12), text(161, 104, "The visitor types", size=20), text(161, 142, "maple-river-42", size=23, bold=True, mono=True), box(334, 70, 290, 96, GREEN, rx=12), text(479, 104, "The table has", size=20), text(479, 142, "$2y$08$XZ.M0...", size=23, bold=True, mono=True),
+        arrow("M161 170L250 232"), arrow("M479 170L390 232"), *dark(130, 238, 380, 60, [("password_verify()", STR)], 27), arrow("M250 302L170 352"), arrow("M390 302L470 352"), box(50, 358, 230, 90, GREEN, rx=12), text(165, 394, "true", size=24, bold=True, mono=True), text(165, 426, "Come in!", size=21), box(360, 358, 230, 90, RED, rx=12), text(475, 394, "false", size=24, bold=True, mono=True), text(475, 426, "Try again.", size=21)])
+
+    # 7. One message
+    write("php2-one-message.svg", "Two different messages help an attacker. One message gives nothing away", [
+        head("What does an attacker learn?"), box(16, 66, 608, 180, RED, rx=12), text(34, 102, "Two messages", size=22, bold=True, anchor="start", fill=RED[1]), box(34, 118, 270, 50, WHITE, rx=8), text(169, 151, "zoe: No such name.", size=20), box(324, 118, 284, 50, WHITE, rx=8), text(466, 151, "ben: Wrong password.", size=20), text(320, 216, "Now I know that ben works here!", size=22, bold=True),
+        box(16, 266, 608, 180, GREEN, rx=12), text(34, 302, "One message", size=22, bold=True, anchor="start", fill=GREEN[1]), box(34, 318, 574, 50, WHITE, rx=8), text(320, 351, "zoe or ben: Wrong name or password.", size=21), text(320, 416, "I know nothing.", size=22, bold=True)])
+
+    # 8. The login
+    write("php2-login-flow.svg", "login.php checks the password, index.php is the staff room, logout.php ends the session", [
+        head("The way in and the way out"), box(16, 70, 270, 130, AMBER, rx=12), text(151, 108, "login.php", size=24, bold=True, mono=True), text(151, 142, "Is the password right?", size=20), text(151, 172, "Write the name down.", size=20), arrow("M292 134H346"), box(354, 70, 270, 130, GREEN, rx=12), text(489, 108, "index.php", size=24, bold=True, mono=True), text(489, 142, "Is there a name", size=20), text(489, 172, "in the session?", size=20),
+        arrow("M489 204V252"), box(354, 260, 270, 110, RED, rx=12), text(489, 300, "logout.php", size=24, bold=True, mono=True), text(489, 338, "Delete the session.", size=20), arrow("M348 316H151V206"), text(190, 346, "back to the login", size=20, bold=True),
+        box(40, 396, 560, 62, PURPLE, rx=12), text(320, 434, '$_SESSION["me"] = "ana";', size=23, bold=True, mono=True)])
+
+    # 9. The login check
+    parts = [head("Every staff page has a guard")]
+    for k, name in enumerate(("index.php", "edit.php", "delete.php")):
+        y = 70 + k * 88
+        parts += [box(330, y, 294, 72, GREEN, rx=10), text(477, y + 46, name, size=23, bold=True, mono=True), box(262, y, 60, 72, RED, rx=8), text(292, y + 48, "?", size=32, bold=True, fill=RED[1])]
+    parts += [box(16, 120, 170, 132, BLUE, rx=12), text(101, 160, "A visitor", size=22, bold=True), text(101, 192, "types an", size=20), text(101, 220, "address", size=20), arrow("M192 160L254 112"), arrow("M192 188H254"), arrow("M192 216L254 270"),
+              *dark(120, 350, 400, 50, [("staff_only();", STR)], 25), note(434, "No name in the session?"), note(462, "Go to login.php.")]
+    write("php2-login-check.svg", "Each staff page checks if the visitor is logged in", parts)
+
+    # 10. A forged form
+    write("php2-forged-form.svg", "A button on another site sends a hidden form to the shop with Ana's cookie", [
+        head("A trick from another site"), box(16, 70, 250, 190, RED, rx=12), text(141, 106, "Another site", size=22, bold=True, fill=RED[1]), text(141, 144, "You win!", size=24, bold=True), box(46, 162, 190, 44, WHITE, rx=8), text(141, 191, "Get my prize", size=21, bold=True), text(141, 240, "hidden: add = 5", size=20, mono=True),
+        arrow("M272 166H372"), text(322, 124, "with Ana's", size=19, bold=True), text(322, 148, "cookie", size=19, bold=True), box(380, 70, 244, 190, GREEN, rx=12), text(502, 106, "Your shop", size=22, bold=True, fill=GREEN[1]), text(502, 150, "This is Ana.", size=21), text(502, 182, "She wants", size=21), text(502, 212, "5 more copies.", size=21),
+        box(40, 292, 560, 160, AMBER, rx=12), text(320, 332, "Ana only wanted a prize.", size=23, bold=True), text(320, 372, "She did not see the hidden form,", size=21), text(320, 402, "and your page did not ask", size=21), text(320, 432, "where the form came from.", size=21)])
+
+    # 11. The token
+    write("php2-token.svg", "The shop's form has the same token as the session. The other form has none", [
+        head("The token shows whose form it is"), box(16, 66, 380, 120, GREEN, rx=12), text(34, 102, "Your form", size=22, bold=True, anchor="start", fill=GREEN[1]), text(34, 146, "add = 5, token = 9c1e...", size=21, anchor="start", mono=True), arrow("M402 126H456"), box(464, 86, 160, 80, GREEN, rx=10), text(544, 120, "The same:", size=20, bold=True), text(544, 148, "save", size=21, bold=True),
+        box(16, 206, 380, 120, RED, rx=12), text(34, 242, "The form of the other site", size=22, bold=True, anchor="start", fill=RED[1]), text(34, 286, "add = 5", size=21, anchor="start", mono=True), arrow("M402 266H456"), box(464, 226, 160, 80, RED, rx=10), text(544, 260, "No token:", size=20, bold=True), text(544, 288, "do nothing", size=21, bold=True),
+        box(120, 350, 400, 100, PURPLE, rx=12), text(320, 388, "In the session", size=22, bold=True, fill=PURPLE[1]), text(320, 424, "token = 9c1e...", size=23, mono=True)])
+
+    # 12. The project
+    write("php2-staff-room-plan.svg", "login.php opens index.php, and logout.php ends the session", [
+        head("Staff room: three pages"), box(16, 70, 180, 150, AMBER, rx=12), text(106, 110, "login.php", size=22, bold=True, mono=True), text(106, 148, "name", size=20), text(106, 178, "password", size=20), arrow("M202 144H222"),
+        box(230, 70, 210, 210, GREEN, rx=12), text(335, 110, "index.php", size=22, bold=True, mono=True), text(335, 148, "only for the staff", size=20), text(335, 182, "notes", size=20), text(335, 216, "a form", size=20), text(335, 250, "with a token", size=20), arrow("M446 144H466"), box(474, 70, 150, 150, RED, rx=12), text(549, 110, "logout.php", size=21, bold=True, mono=True), text(549, 148, "ends the", size=20), text(549, 178, "session", size=20),
+        arrow("M549 224V316H106V226"), text(320, 344, "back to the login", size=20, bold=True), box(40, 366, 560, 92, GREY, rx=12), text(320, 402, "Hash, session, check, token:", size=22, bold=True), text(320, 436, "you need all four.", size=22, bold=True)])
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
     section_4()
+    section_5()

@@ -1404,12 +1404,14 @@
     }
     // Shows where the pretend browser is: the address, Back, and the values that were sent with POST
     // sent: the visit that the browser started with. went: the redirects after it, from header("Location: ...")
-    function drawWeb(sent0, went) {
+    // jar: the cookies that the browser keeps, { name: value }
+    function drawWeb(sent0, went, jar) {
       var from = sent0 || webAt;
       went = went || [];
+      var kept = Object.keys(jar || {});
       webAddr.value = webAt.file + (webAt.query ? "?" + webAt.query : "");
       webBack.disabled = !webPast.length;
-      webPost.hidden = from.method !== "POST" && !went.length;
+      webPost.hidden = from.method !== "POST" && !went.length && !kept.length;
       webPost.textContent = "";
       if (webPost.hidden) { return; }
       var sent = Array.from(new URLSearchParams(from.body));
@@ -1420,7 +1422,7 @@
       sent.forEach(function (f, k) {
         var v = f[1].replace(/\s+/g, " ");
         webPost.appendChild(document.createTextNode(k ? ", " : ""));
-        webPost.appendChild(el("code", null, f[0] + "=" + (/^(password|pass|pin|token)$/i.test(f[0]) ? "•••" : v.length > 30 ? v.slice(0, 28) + "…" : v)));
+        webPost.appendChild(el("code", null, f[0] + "=" + (/^(password|pass|pw|pin|token)$/i.test(f[0]) ? "•••" : v.length > 30 ? v.slice(0, 28) + "…" : v)));
       });
       went.forEach(function (w, k) {
         if (k || from.method === "POST") { webPost.appendChild(el("br")); }
@@ -1429,6 +1431,14 @@
         webPost.appendChild(document.createTextNode(" told the browser to open "));
         webPost.appendChild(el("code", null, w.to));
       });
+      if (kept.length) {
+        if (webPost.firstChild) { webPost.appendChild(el("br")); }
+        webPost.appendChild(el("strong", null, kept.length === 1 ? "Cookie in the browser: " : "Cookies in the browser: "));
+        kept.forEach(function (n, k) {
+          webPost.appendChild(document.createTextNode(k ? ", " : ""));
+          webPost.appendChild(el("code", null, n + "=" + (jar[n].length > 12 ? jar[n].slice(0, 8) + "…" : jar[n])));
+        });
+      }
     }
     // Opens a page of the pretend website, as a link or a form does. stay: Back and Reload do not add to the list of visited pages
     function openPage(to, stay) {
@@ -2010,7 +2020,7 @@
         if (r.ended !== "engine") {
           hasRun = true;
           runNext(false);
-          if (webOn && r.at) { var began = webAt; webAt = r.at; drawWeb(began, r.went); }   // where the browser is after any redirects
+          if (webOn && r.at) { var began = webAt; webAt = r.at; drawWeb(began, r.went, r.cookies); }   // where the browser is after any redirects
           PR.show(frame, r.html, webOn ? heard : null);
           if (r.html) { mdHtml.innerHTML = colourHtml(r.html); } else { mdHtml.textContent = "(nothing was sent)"; }
           if (dbBox && !r.ended && !r.missing) {
