@@ -184,7 +184,7 @@ def buzzer():
 
 # ---------- Whole pictures used by more than one lesson ----------
 def io_flow(on):             # input, processor, storage, output; `on` is the highlighted box
-    b = lambda x, y, t, k: R(x - 150, y - 56, 300, 112, "#fde047" if k == on else "#ffffff", 4, INK, 6) + mid(x, y + 14, t[0], 38, INK, k == on) if len(t) == 1 else R(x - 150, y - 56, 300, 112, "#ffffff", 4, INK, 6) + mid(x, y - 6, t[0], 38) + mid(x, y + 38, t[1], 38)
+    b = lambda x, y, t, k: R(x - 150, y - 56, 300, 112, "#fde047" if k == on else "#ffffff", 4, INK, 6) + mid(x, y + 14, t[0], 38, INK, k == on) if len(t) == 1 else R(x - 150, y - 56, 300, 112, "#fde047" if k == on else "#ffffff", 4, INK, 6) + mid(x, y - 6, t[0], 38, INK, k == on) + mid(x, y + 38, t[1], 38, INK, k == on)
     a = lambda x, y, r: block(x, y, 100, 76, "#b91c1c", a=r)
     return b(166, 74, ["Input device"], "in") + b(600, 74, ["Processor"], "cpu") + b(1034, 74, ["Output device"], "out") + b(600, 326, ["Storage", "device"], "st") + a(383, 74, 0) + a(817, 74, 0) + a(540, 200, -90) + a(660, 200, 90)
 def spokes(items, w=1000, h=640, inward=True, cx=500, cy=330):   # devices round a computer: (art, scale, x, y, label lines, label x, label y, line start, line end)
