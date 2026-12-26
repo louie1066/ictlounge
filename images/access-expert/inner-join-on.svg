@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Customers and Jobs with a line between the two CustomerID fields. The ON part of the SQL names both ends of the line</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="20" y="30" width="150" height="44" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="29" y="59.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">CustomerID</text>
+  <rect x="170" y="30" width="120" height="44" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="179" y="59.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Last_Name</text>
+  <rect x="20" y="74" width="150" height="44" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="29" y="103.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">C101</text>
+  <rect x="170" y="74" width="120" height="44" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="179" y="103.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Weiss</text>
+  <rect x="20" y="118" width="150" height="44" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="29" y="147.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">C102</text>
+  <rect x="170" y="118" width="120" height="44" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="179" y="147.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Marsh</text>
+  <rect x="20" y="162" width="150" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="29" y="191.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">C109</text>
+  <rect x="170" y="162" width="120" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="179" y="191.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Mori</text>
+  <rect x="370" y="30" width="100" height="44" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="379" y="59.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">JobID</text>
+  <rect x="470" y="30" width="150" height="44" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="479" y="59.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">CustomerID</text>
+  <rect x="370" y="74" width="100" height="44" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="379" y="103.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="470" y="74" width="150" height="44" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="479" y="103.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">C101</text>
+  <rect x="370" y="118" width="100" height="44" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="379" y="147.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="470" y="118" width="150" height="44" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="479" y="147.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">C102</text>
+  <rect x="370" y="162" width="100" height="44" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="379" y="191.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">6</text>
+  <rect x="470" y="162" width="150" height="44" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="479" y="191.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">C101</text>
+  <path d="M290 96H370M290 140H370M290 96L370 184" stroke="#a4373a" stroke-width="3.5" fill="none"/>
+  <text x="155" y="238" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Mori has no job: not in the result</text>
+  <rect x="60" y="270" width="520" height="120" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <rect x="66" y="313" width="508" height="34" rx="3" fill="#fff1b8" stroke="#fff1b8" stroke-width="0"/>
+  <rect x="66" y="347" width="508" height="34" rx="3" fill="#fff1b8" stroke="#fff1b8" stroke-width="0"/>
+  <text x="76" y="302.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FROM Customers INNER JOIN Jobs</text>
+  <text x="76" y="336.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ON Customers.CustomerID</text>
+  <text x="76" y="370.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">   = Jobs.CustomerID</text>
+  <text x="320" y="428" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">ON names both ends of the line</text>
+</svg>

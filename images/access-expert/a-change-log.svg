@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The cost of job 5 changes from 320 to 230. The table Change_Log gets a new row with the job, the old cost, the new cost, the person and the time</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="20" y="20" width="260" height="100" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="150.0" y="64.55" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Job 5: Cost</text>
+  <text x="150.0" y="93.55" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">320  is now  230</text>
+  <path d="M286 70H340" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="350" y="20" width="270" height="100" rx="10" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="485.0" y="64.55" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">BeforeUpdate</text>
+  <text x="485.0" y="93.55" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">writes one row</text>
+  <path d="M485 126V176" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="20" y="190" width="80" height="50" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="29" y="222.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">JobID</text>
+  <rect x="100" y="190" width="110" height="50" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="109" y="222.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Old_Cost</text>
+  <rect x="210" y="190" width="128" height="50" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="219" y="222.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">New_Cost</text>
+  <rect x="338" y="190" width="90" height="50" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="347" y="222.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Who</text>
+  <rect x="428" y="190" width="192" height="50" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="437" y="222.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Changed_At</text>
+  <rect x="20" y="240" width="80" height="50" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="29" y="272.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">5</text>
+  <rect x="100" y="240" width="110" height="50" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="109" y="272.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">320</text>
+  <rect x="210" y="240" width="128" height="50" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="219" y="272.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">230</text>
+  <rect x="338" y="240" width="90" height="50" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="347" y="272.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Ben</text>
+  <rect x="428" y="240" width="192" height="50" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="437" y="272.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">1 Mar, 14:05</text>
+  <text x="320" y="350" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A mistake? Ask Ben, and type 320 again</text>
+  <text x="320" y="390" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Old values make it easy to go back</text>
+</svg>

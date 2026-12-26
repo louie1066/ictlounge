@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A finger points at the first record. MoveNext moves it down one record at a time. After the last record comes EOF, and the loop ends</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="150" y="24" width="90" height="48" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="159" y="56.28" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">JobID</text>
+  <rect x="240" y="24" width="170" height="48" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="249" y="56.28" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Cost</text>
+  <rect x="150" y="72" width="90" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="159" y="104.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="240" y="72" width="170" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="249" y="104.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">146</text>
+  <rect x="150" y="120" width="90" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="159" y="152.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">5</text>
+  <rect x="240" y="120" width="170" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="249" y="152.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">320</text>
+  <rect x="150" y="168" width="90" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="159" y="200.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">8</text>
+  <rect x="240" y="168" width="170" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="249" y="200.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">184</text>
+  <path d="M70 96H140" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M70 144H140" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M70 192H140" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="60" y="104" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="60" y="152" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="60" y="200" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="150" y="222" width="260" height="46" rx="5" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="280" y="253" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">EOF: no more records</text>
+  <text x="520" y="120" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">MoveNext</text>
+  <path d="M520 134V206" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="120" y="296" width="400" height="154" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <rect x="126" y="373" width="388" height="34" rx="3" fill="#fff1b8" stroke="#fff1b8" stroke-width="0"/>
+  <text x="136" y="328.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Do Until rs.EOF</text>
+  <text x="136" y="362.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  Total = Total + rs!Cost</text>
+  <text x="136" y="396.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  rs.MoveNext</text>
+  <text x="136" y="430.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Loop</text>
+</svg>

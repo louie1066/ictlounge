@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Twelve jobs. WHERE keeps the repairs, GROUP BY makes one line for each customer, HAVING keeps only the sums over 300</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="20" y="30" width="180" height="90" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="110.0" y="69.55" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">12 jobs</text>
+  <text x="110.0" y="98.55" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">all records</text>
+  <path d="M206 75H236" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="244" y="30" width="180" height="90" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="334.0" y="69.55" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">7 repairs</text>
+  <text x="334.0" y="98.55" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">after WHERE</text>
+  <path d="M430 75H460" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="468" y="30" width="156" height="90" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="546.0" y="69.55" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">6 groups</text>
+  <text x="546.0" y="98.55" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">GROUP BY</text>
+  <path d="M546 126V162" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="330" y="172" width="294" height="90" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="477.0" y="212.05" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2 groups</text>
+  <text x="477.0" y="240.05" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">after HAVING Sum(Cost)&gt;300</text>
+  <rect x="20" y="290" width="604" height="146" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <rect x="26" y="331" width="592" height="32" rx="3" fill="#fff1b8" stroke="#fff1b8" stroke-width="0"/>
+  <rect x="26" y="395" width="592" height="32" rx="3" fill="#fff1b8" stroke="#fff1b8" stroke-width="0"/>
+  <text x="36" y="321.4" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SELECT CustomerID, Sum(Cost) FROM Jobs</text>
+  <text x="36" y="353.4" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WHERE Kind="Repair"</text>
+  <text x="36" y="385.4" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">GROUP BY CustomerID</text>
+  <text x="36" y="417.4" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">HAVING Sum(Cost)&gt;300;</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A macro with two actions. OpenForm has the arguments Form Name and View. MessageBox has the argument Message</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="60" y="20" width="520" height="330" rx="8" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M60 58V28q0-8 8-8H572q8 0 8 8V58z" fill="#a4373a"/>
+  <text x="74" y="47" font-size="20" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Macro1</text>
+  <rect x="84" y="76" width="472" height="124" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+  <text x="102" y="108" font-size="24" text-anchor="start" fill="#a4373a" font-weight="700" xml:space="preserve">OpenForm</text>
+  <text x="126" y="142" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Form Name: Job form</text>
+  <text x="126" y="174" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">View: Form</text>
+  <rect x="84" y="222" width="472" height="98" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+  <text x="102" y="254" font-size="24" text-anchor="start" fill="#a4373a" font-weight="700" xml:space="preserve">MessageBox</text>
+  <text x="126" y="288" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Message: Check the date first</text>
+  <text x="320" y="396" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Action = what to do</text>
+  <text x="320" y="430" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Argument = with what, and how</text>
+</svg>
