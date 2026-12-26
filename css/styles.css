@@ -11966,3 +11966,25 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .wd-app.is-prot .wd-page { background: #f8fafc; } .wd-app.is-prot .wd-cc { background: #fef9c3; }
 .lesson .wd-codehelp, .wd-codehelp { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .wd-codehelp select { min-height: 40px; max-width: 100%; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 4px; }
+
+/* Even picture rows (class lesson-figure--even, Unit 1 lessons). Tablet and desktop: every picture in a row has the
+   same 4:3 frame, whatever its shape and however long its caption is. Photos fill the frame (cover); drawings and
+   photos marked lesson-figure--whole are shown complete (contain). Phones keep one picture per row at its own shape. */
+@media (min-width: 768px) {
+  .figure-group > .lesson-figure.lesson-figure--even:not(:only-child) { display: block; }
+  .figure-group > .lesson-figure.lesson-figure--even:not(:only-child) img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    padding: 0;
+    background: #ffffff;
+  }
+  .figure-group > .lesson-figure.lesson-figure--even:not(:only-child) img[src$=".svg"],
+  .figure-group > .lesson-figure.lesson-figure--even.lesson-figure--whole:not(:only-child) img { object-fit: contain; }
+  /* Which part of a photo stays in the frame, and a wider frame for a row of wide drawings. */
+  .figure-group > .lesson-figure.lesson-figure--even.lesson-figure--top:not(:only-child) img { object-position: 50% 0; }
+  .figure-group > .lesson-figure.lesson-figure--even.lesson-figure--upper:not(:only-child) img { object-position: 50% 30%; }
+  .figure-group > .lesson-figure.lesson-figure--even.lesson-figure--even-wide:not(:only-child) img { aspect-ratio: 12 / 7; }
+}

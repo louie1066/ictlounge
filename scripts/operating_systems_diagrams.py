@@ -124,7 +124,7 @@ def examples():
     for i, (art, name, kind, fill) in enumerate(cards):
         x, y = (200 + i*400, 10) if i < 3 else (400 + (i - 3)*400, 330)
         body += B(x - 190, y, 380, 310, fill, 16) + G(x, y + 114, 1.1, art) + mid(x, y + 248, name, 40, INK, True) + mid(x, y + 290, kind, 34)
-    save("os-examples", 1200, 650, body)
+    save("os-examples-2", 1200, 650, body)
 
 # ---------- 10. Touch screen gestures ----------
 def hand():   # hand with one finger pointing up; the fingertip is at 0,0
