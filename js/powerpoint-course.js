@@ -94,7 +94,7 @@
 
   var DOC = typeof document !== "undefined" ? document : null;
   var W = typeof window !== "undefined" && window.WordCourse ? window.WordCourse : typeof require === "function" ? require("./word-course.js") : null;
-  var MORE = (typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}).PowerPointMore || null;   // js/powerpoint-igcse.js, on the pages of PowerPoint for IGCSE ICT only
+  var MORE = (typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}).PowerPointMore || null;   // js/powerpoint-igcse.js, on the pages of PowerPoint for IGCSE ICT, and js/powerpoint-advanced.js on those of PowerPoint Advanced
 
   /* ---------- 1. The presentation as data ---------- */
 
@@ -123,6 +123,7 @@
     pics.forEach(function (p) { held[p.box] = true; });
     own.forEach(function (b) { if (!held[b]) { t[b] = text[b] || ""; } });
     Object.keys(text).forEach(function (b) { if (!held[b]) { t[b] = text[b]; } });
+    if (MORE && MORE.tidyPics) { pics = MORE.tidyPics(pics); }   // js/powerpoint-advanced.js: connectors follow their shapes
     return tidyMoves({ id: id || nextId++, lay: lay, text: t, locks: locks || [], from: from === undefined ? -1 : from, fmt: fmt || {}, skin: skin || "", pics: pics, mov: mov || {}, ex: ex || {} });
   }
   function withPics(s, pics) { return makeSlide(s.lay, s.text, s.locks, s.from, s.id, s.fmt, s.skin, pics, s.mov, s.ex); }
@@ -133,7 +134,7 @@
       text[b] = rows.map(function (r) { return r.t; }).join("\n");
       fmt[b] = rows.map(function (r) { return [r.look ? [[r.t.length, r.look]] : r.m || 0, r.f || ""]; });
     });
-    return makeSlide(lay, text, x.lock === true ? LAYOUTS[lay][1].slice() : x.lock || [], i, 0, tidyFmt(lay, text, fmt, x.skin), changeSkin(x.skin, {}), readPics(x.pics), readMov(x.mov), readExtra({ no: x.notes, nu: x.number, ft: x.footer, hd: x.hidden }));
+    return makeSlide(lay, text, x.lock === true ? LAYOUTS[lay][1].slice() : x.lock || [], i, 0, tidyFmt(lay, text, fmt, x.skin), changeSkin(x.skin, {}), readPics(x.pics), readMov(x.mov), readExtra({ no: x.notes, nu: x.number, ft: x.footer, hd: x.hidden, ad: x.ad }));
   }
   function startSlides(deck) { var l = ((deck && deck.slides) || []).map(deck && deck.master ? function (x, i) { return readSlide(Object.assign({}, x, { skin: ((x.skin || "") + " ma:" + deck.master).trim() }), i); } : readSlide); return l.length ? l : [readSlide({ layout: "title" }, 0)]; }
   function newSlide(like, lay, ex) { lay = lay || (like && like.lay !== "title" ? like.lay : "content"); return makeSlide(lay, blank(lay), [], -1, 0, null, like ? changeSkin(like.skin, { bg: "" }) : "", null, null, ex); }   // after a Title Slide comes Title and Content. It has the same theme
@@ -862,6 +863,7 @@
     if (typeof x.no === "string" && x.no.trim()) { o.no = clean(x.no).slice(0, NOTES_MAX); }
     if (x.nu === true) { o.nu = true; }
     if (x.hd === true && MORE) { o.hd = true; }   // a hidden slide
+    if (MORE && MORE.keepSlide) { MORE.keepSlide(o, x); }   // js/powerpoint-advanced.js: more settings of a slide
     if (typeof x.ft === "string" && x.ft.trim()) { o.ft = clean(x.ft).replace(/\s+/g, " ").trim().slice(0, 60); }
     return o;
   }
@@ -1416,7 +1418,7 @@
     return boxesOf(s).map(function (b) {
       var empty = s.text[b].trim() === "";
       return '<span class="ppt-box ppt-box-' + b + " ppt-in-" + placeOf(s, b) + (empty ? " is-empty" : "") + '">' + (empty ? prompts ? '<span class="ppt-prompt">' + PROMPTS[b] + "</span>" : "" : '<span class="ppt-text">' + linesHtml(s, b) + "</span>") + "</span>";
-    }).join("") + s.pics.map(picHtml).join("") + footHtml(s, n);
+    }).join("") + s.pics.map(picHtml).join("") + footHtml(s, n) + (MORE && MORE.slideMark ? MORE.slideMark(s) : "");
   }
   function slideName(s, i) { return "Slide " + (i + 1) + (s.text.title.trim() ? ": " + short(s.text.title) : ", no title yet"); }
 
@@ -1524,6 +1526,11 @@
     if (MORE && hasEnd("setup")) { ribbonButton("ppt-rb-setup wd-rb-menu", "Set Up Slide Show", "", "Set Up Slide Show: choose how the show runs", function () { openSetup(); }).setAttribute("aria-expanded", "false"); }
     if (hasEnd("print")) { ribbonButton("ppt-rb-print", "Print", ICON.print, "Print: choose a layout and look at the pages (Ctrl + P)", function () { E.toggle("print"); }).setAttribute("aria-pressed", "false"); }
     if (hasEnd("pdf")) { ribbonButton("ppt-rb-pdf", "Create PDF", ICON.pdf, "Create a PDF of the slides", function () { openSave(true); }); }
+    // js/powerpoint-advanced.js: more boxes with settings
+    if (MORE && MORE.advanced) {
+      MORE.advanced({ elx: elx, button: button, ribbonButton: ribbonButton, cfg: cfg, root: root, st: function () { return st; }, full: function () { return Object.assign({ adv: cfg.ad }, st); }, here: function () { return here(); }, at: function () { return P && P.at(); }, leave: function () { P.leave(); }, get box() { return textBox; }, openBox: openBox, closeText: closeText, say: say,
+        did: did, redraw: function () { onShow = ""; draw(); }, setSlides: function (l) { setSlides(l, Math.min(st.at, l.length - 1)); }, goTo: function (i) { goTo(i, false); }, after: function (f) { f(); }, phone: function () { return small; }, runShow: runShow });
+    }
     // The slide row: buttons for what a right-click or dragging does, for phones, tablets and keyboards. Then the two views
     var topRow = ribbon, slideRow = elx("div", "wd-ribbon ppt-sliderow"), upBtn, downBtn, delBtn, normalBtn, sorterBtn;
     slideRow.setAttribute("role", "group");
@@ -3733,6 +3740,7 @@
         }
         if (b._html !== html) { b.innerHTML = b._html = html; }
         b.classList.toggle("is-hiddenslide", !!s.ex.hd);
+        if (MORE && MORE.secOf) { b.setAttribute("data-sec", MORE.secOf(s, i, st.slides)); }   // js/powerpoint-advanced.js: the name of the section that starts here
         b.setAttribute("aria-label", slideName(s, i) + (s.ex.hd ? ". Hidden slide" : "") + (moves ? ". It has a transition or an animation." : ""));
         if (i === st.at) { b.setAttribute("aria-current", "true"); } else { b.removeAttribute("aria-current"); }
       });
@@ -3975,7 +3983,7 @@
     if (window.ResizeObserver) { new ResizeObserver(resize).observe(app); } else { window.addEventListener("resize", resize); }
 
     return {
-      root: root, tools: tools, say: say, finish: settle, state: function () { return MORE ? Object.assign({ setup: cfg.setup }, st) : st; },
+      root: root, tools: tools, say: say, finish: settle, state: function () { return MORE ? Object.assign({ setup: cfg.setup, adv: cfg.ad }, st) : st; },
       edits: function () { return writeEdits(st, start, first, at0); }, setEdits: setAll,
       apply: function (solution) {   // the help ladder's "Copy it into my editor"
         var s = parseSolution(solution, start);

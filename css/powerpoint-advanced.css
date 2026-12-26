@@ -1,0 +1,17 @@
+/* PowerPoint Advanced only (powerpoint-advanced/ pages): the boxes and the looks of js/powerpoint-advanced.js. Classes: ppa-<setting>-<value> */
+.ppa-pane { display: grid; gap: 0.6rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); align-items: end; }
+.ppa-pane > .ppa-hint, .ppa-pane > .ppa-row, .ppa-pane > .ppa-list, .ppa-pane > .wd-savebox-buttons, .ppa-pane > .ppa-wide { grid-column: 1 / -1; margin: 0; }
+.ppa-hint { font-size: 0.95rem; }
+.ppa-field { margin: 0; min-width: 0; }
+.ppa-field input, .ppa-field select, .ppa-field textarea { width: 100%; box-sizing: border-box; min-height: 2.5rem; font-size: 1rem; }
+.ppa-tick { display: flex; gap: 0.5rem; align-items: center; min-height: 2.5rem; }
+.ppa-tick input { width: 1.25rem; height: 1.25rem; flex: none; }
+.ppa-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ppa-btn.quiz-button { margin: 0; padding: 0.4rem 0.8rem; min-height: 2.5rem; }
+.ppa-list { padding-left: 1.5rem; display: grid; gap: 0.35rem; }
+.ppa-list li > span { margin-right: 0.5rem; }
+.ppa-list .ppa-btn { padding: 0.2rem 0.6rem; margin-left: 0.25rem; }
+
+/* 1. Sections: the name of a section over its first slide */
+.ppt-thumb[data-sec]:not([data-sec=""]) { padding-top: 1.5rem; position: relative; }
+.ppt-thumb[data-sec]:not([data-sec=""])::before { content: attr(data-sec); position: absolute; left: 0; right: 0; top: 0.15rem; font-size: 0.8rem; line-height: 1.2rem; font-weight: 700; text-align: left; padding: 0 0.35rem; color: var(--text, #0f172a); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: 4px solid #b7472a; }

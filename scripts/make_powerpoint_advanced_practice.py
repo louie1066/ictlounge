@@ -1,0 +1,224 @@
+"""Makes the practice files and model answers of PowerPoint Advanced in files/powerpoint-advanced/. Run: python3 scripts/make_powerpoint_advanced_practice.py 1
+The practice file is the start of the section's project and the model answer is its solution: scripts/dump_powerpoint_advanced.js gives both as data, and this script writes them with real PowerPoint
+features. A feature that python-pptx does not have is written as XML in one of the functions under "Features". Needs python-pptx, lxml and rsvg-convert."""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import make_powerpoint_practice as basic
+from lxml import etree
+from make_powerpoint_practice import CONTENT, ONLY, SECTION, TITLE, TWO, add, new_deck, picture, transition
+from pptx.chart.data import CategoryChartData
+from pptx.dml.color import RGBColor
+from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_LEGEND_POSITION
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
+from pptx.enum.text import PP_ALIGN
+from pptx.oxml.ns import qn
+from pptx.util import Cm, Pt
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "files" / "powerpoint-advanced"
+OUT.mkdir(parents=True, exist_ok=True)
+basic.OUT = OUT
+PNS = 'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'
+LAYS = {"title": TITLE, "content": CONTENT, "section": SECTION, "two": TWO, "only": ONLY}
+INKS = {"white": "FFFFFF", "darkred": "C00000", "red": "FF0000", "orange": "FFC000", "yellow": "FFFF00", "lightgreen": "92D050", "green": "00B050", "lightblue": "00B0F0", "blue": "0070C0", "darkblue": "002060", "purple": "7030A0", "lightgrey": "BFBFBF"}
+PAINTS = {"teal": "156082", "deep": "0A3041", "white": "FFFFFF", "paleyellow": "FFF6CC", "paleblue": "DBEAFE", "palegreen": "DCFCE7", "grey": "A6A6A6", "yellow": "FFFF00", "red": "FF0000", "darkred": "7F1D1D", "darkgreen": "14532D", "darkblue": "002060", "purple": "7030A0", "black": "000000", "orange": "FFC000", "blue": "0070C0", "green": "00B050"}
+SHAPES = {"rect": "RECTANGLE", "round": "ROUNDED_RECTANGLE", "oval": "OVAL", "tri": "ISOSCELES_TRIANGLE", "right": "RIGHT_ARROW", "down": "DOWN_ARROW", "star": "STAR_5_POINT", "bubble": "ROUNDED_RECTANGULAR_CALLOUT", "crect": "RECTANGULAR_CALLOUT", "cround": "ROUNDED_RECTANGULAR_CALLOUT", "coval": "OVAL_CALLOUT", "sunny": "SUN"}
+OBJECT, SLIDE, DECK, OWN = [], [], [], {}   # features: f(shape, p, slide, d, all) for an object, f(slide, s, n, d) for a slide, f(d, data) for the file. OWN[pic name]: f(slide, p) -> shape
+
+
+def ink(run, look):
+    for w in look.split():
+        k, _, v = w.partition(":")
+        if k in "biu":
+            setattr(run.font, {"b": "bold", "i": "italic", "u": "underline"}[k], True)
+        elif k == "s":
+            run.font.size = Pt(int(v))
+        elif k == "c" and v in INKS:
+            run.font.color.rgb = RGBColor.from_string(INKS[v])
+        elif k == "f":
+            run.font.name = {"comic": "Comic Sans MS", "times": "Times New Roman"}.get(v, v.capitalize())
+
+
+def write(box, rows):
+    box.text_frame.text = "\n".join(r["t"] for r in rows)
+    for para, r in zip(box.text_frame.paragraphs, rows):
+        m = re.search(r"lv:(\d)", r["f"])
+        if m:
+            para.level = int(m[1])
+        parts, at = [x for x in r["m"] if x[1]] and r["m"] or [], 0
+        if parts:
+            for x in list(para.runs):
+                x._r.getparent().remove(x._r)
+            for size, look in parts:
+                run = para.add_run()
+                run.text = r["t"][at:at + size]
+                at += size
+                ink(run, look)
+        for run in para.runs:
+            run._r.get_or_add_rPr().set("lang", "en-GB")
+
+
+def name_it(shape, name, alt=""):
+    c = shape._element.xpath(".//p:cNvPr")[0]
+    c.set("name", name)
+    if alt:
+        c.set("descr", alt)
+
+
+def draw(s, p):
+    if p.get("pic") in OWN:
+        return OWN[p["pic"]](s, p)
+    if p.get("pic"):
+        left, top, right, bottom = p["crop"]
+        picture(s, p["pic"], p["x"], p["y"], p["w"], p["h"], left, p["alt"])
+        o = s.shapes[-1]
+        o.crop_top, o.crop_right, o.crop_bottom = top / 100, right / 100, bottom / 100
+        return o
+    if p.get("table"):
+        f = s.shapes.add_table(len(p["table"]), len(p["table"][0]), Cm(p["x"]), Cm(p["y"]), Cm(p["w"]), Cm(p["h"]))
+        f.table.first_row = p["hr"]
+        for r, row in enumerate(p["table"]):
+            for c, words in enumerate(row):
+                cell = f.table.cell(r, c)
+                para = cell.text_frame.paragraphs[0]
+                para.text = words
+                para.alignment = {"r": PP_ALIGN.RIGHT, "c": PP_ALIGN.CENTER}.get(p["al"][c], PP_ALIGN.LEFT)
+                for run in para.runs:
+                    run.font.size = Pt(p["ts"])
+                if p.get("sh") and p["sh"][r][c]:
+                    cell.fill.solid()
+                    cell.fill.fore_color.rgb = RGBColor.from_string(PAINTS[p["sh"][r][c]])
+        return f
+    if p.get("chart"):
+        rows, data = p["data"], CategoryChartData()
+        data.categories = [r[0] for r in rows[1:]]
+        for k, name in enumerate(rows[0][1:], 1):
+            data.add_series(name, [float(r[k] or 0) for r in rows[1:]])
+        kind = {"column": "COLUMN_CLUSTERED", "bar": "BAR_CLUSTERED", "stack": "COLUMN_STACKED", "sbar": "BAR_STACKED", "pie": "PIE"}[p["chart"]]
+        f = s.shapes.add_chart(XL_CHART_TYPE[kind], Cm(p["x"]), Cm(p["y"]), Cm(p["w"]), Cm(p["h"]), data)
+        c = f.chart
+        c.font.size = Pt(18)
+        c.has_legend = p["leg"]
+        if p["leg"]:
+            c.legend.position, c.legend.include_in_layout = XL_LEGEND_POSITION.BOTTOM, False
+        c.has_title = p.get("title") != ""
+        if p.get("title"):
+            c.chart_title.text_frame.text = p["title"]
+        if p["lab"]:
+            c.plots[0].has_data_labels = True
+            c.plots[0].data_labels.show_value = p["lab"] == "value"
+            c.plots[0].data_labels.show_percentage = p["lab"] == "percent"
+            if p["chart"] in ("column", "bar"):
+                c.plots[0].data_labels.position = XL_LABEL_POSITION.OUTSIDE_END
+        for key, axis in (("ct", "category_axis"), ("vt", "value_axis")):
+            if p.get(key):
+                getattr(c, axis).axis_title.text_frame.text = p[key]
+        return f
+    if p["shape"] in ("line", "arrow"):
+        x0, x1 = (p["x"] + p["w"], p["x"]) if p.get("fx") else (p["x"], p["x"] + p["w"])
+        y0, y1 = (p["y"] + p["h"], p["y"]) if p.get("fy") else (p["y"], p["y"] + p["h"])
+        o = s.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, Cm(x0), Cm(y0), Cm(x1), Cm(y1))
+        o.line.color.rgb, o.line.width = RGBColor.from_string(PAINTS[p["line"] or "deep"]), Pt(p["wt"])
+        if p["shape"] == "arrow":
+            etree.SubElement(o.line._get_or_add_ln(), qn("a:tailEnd"), type="triangle")
+        return o
+    o = s.shapes.add_textbox(Cm(p["x"]), Cm(p["y"]), Cm(p["w"]), Cm(p["h"])) if p["shape"] == "text" else s.shapes.add_shape(MSO_SHAPE[SHAPES[p["shape"]]], Cm(p["x"]), Cm(p["y"]), Cm(p["w"]), Cm(p["h"]))
+    if p["shape"] != "text":
+        o._element.find(qn("p:style")).find(qn("a:effectRef")).set("idx", "0")
+    if p["fill"]:
+        o.fill.solid()
+        o.fill.fore_color.rgb = RGBColor.from_string(PAINTS[p["fill"]])
+    else:
+        o.fill.background()
+    if p["line"]:
+        o.line.color.rgb, o.line.width = RGBColor.from_string(PAINTS[p["line"]]), Pt(p["wt"])
+    elif p["shape"] != "text":
+        o.line.fill.background()
+    o.text_frame.word_wrap = True
+    o.text_frame.text = p["text"]
+    for para in o.text_frame.paragraphs:
+        para.alignment = PP_ALIGN.LEFT if p["shape"] == "text" else PP_ALIGN.CENTER
+        for run in para.runs:
+            run.font.size, run.font.bold = Pt(p["ts"]), p["b"] or None
+            run.font.color.rgb = RGBColor.from_string(PAINTS[p["tc"]] if p["tc"] else "000000" if p["shape"] == "text" else "FFFFFF")
+            run._r.get_or_add_rPr().set("lang", "en-GB")
+    return o
+
+
+def build(data, title, name):
+    d = new_deck(title)
+    slides = []
+    for s in data["slides"]:
+        held = {p.get("box") for p in s["pics"]}
+        t = s["looks"]
+        one = add(d, LAYS[s["lay"]], "", [], [])
+        for ph, key in zip(list(one.placeholders), ["title", *(["subtitle"] if s["lay"] == "title" else ["body", "body2"])]):
+            if key in t and any(r["t"] for r in t[key]):
+                write(ph, t[key])
+            elif key in held:
+                ph._element.getparent().remove(ph._element)
+        slides.append(one)
+    for n, (one, s) in enumerate(zip(slides, data["slides"])):
+        shapes = {}
+        for p, nm in zip(s["pics"], s["names"]):
+            o = draw(one, p)
+            if o is not None:
+                name_it(o, nm, p.get("alt", ""))
+                shapes[nm] = o
+                for f in OBJECT:
+                    f(o, p, one, d, s)
+        if s["ex"].get("no"):
+            one.notes_slide.notes_text_frame.text = s["ex"]["no"]
+        if s["ex"].get("hd"):
+            one._element.set("show", "0")
+        if s["mov"].get("tr") in ("fade", "push", "wipe", "checker"):
+            transition(one, s["mov"]["tr"], s["mov"]["du"], s["mov"].get("to", ""))
+        for f in SLIDE:
+            f(one, s, shapes, n, d)
+    for f in DECK:
+        f(d, data, slides)
+    if name.endswith(".pptx"):
+        basic.save(d, name)
+    return d
+
+
+# ---------- Features ----------
+
+def sections(d, data, slides):   # p14:sectionLst in presentation.xml, as PowerPoint writes it
+    starts = [(n, s["ex"].get("ad", {}).get("sec")) for n, s in enumerate(data["slides"])]
+    starts = [x for x in starts if x[1]]
+    if not starts:
+        return
+    if starts[0][0]:
+        starts.insert(0, (0, "Default Section"))
+    ids = [x.get("id") for x in d.part._element.find(qn("p:sldIdLst"))]
+    ends = [x[0] for x in starts[1:]] + [len(ids)]
+    lst = "".join(f'<p14:section name="{name}" id="{{0F5C2A10-0000-4000-8000-{k:012X}}}"><p14:sldIdLst>' + "".join(f'<p14:sldId id="{i}"/>' for i in ids[at:end]) + "</p14:sldIdLst></p14:section>" for k, ((at, name), end) in enumerate(zip(starts, ends), 1))
+    extension(d.part._element, "{521415D9-36F7-43E2-AB2F-B90AF26B5E84}", f'<p14:sectionLst xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main">{lst}</p14:sectionLst>')
+
+
+def extension(el, uri, xml):
+    lst = el.find(qn("p:extLst"))
+    if lst is None:
+        lst = etree.SubElement(el, qn("p:extLst"))
+    etree.SubElement(lst, qn("p:ext"), uri=uri).append(etree.fromstring(xml))
+
+
+DECK.append(sections)
+NAMES = {1: ("Skylark Glider Club", "")}
+
+
+def main(n):
+    data = json.loads(subprocess.run(["node", "scripts/dump_powerpoint_advanced.js", str(n)], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
+    title = data["title"].replace("Project: ", "")
+    build(data["start"], f"{title} (practice)", f"section-{n}-practice.pptx")
+    build(data["end"], f"{title} (model answer)", f"section-{n}-model-answer.pptx")
+
+
+if __name__ == "__main__":
+    for a in sys.argv[1:]:
+        main(int(a))
