@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>The half adder, drawn in two steps. Step 1: an AND gate takes A and B, and goes to C. Step 2: A and B split at a dot. An XOR gate takes them too, and goes to S.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>The half adder, drawn in two steps. Step 1: an AND gate takes A and B, and goes to C. Step 2: A and B split at a dot. An XOR gate takes them too, and goes to S.</title><defs><filter id="frhalftocircuit-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="frhalftocircuit-cardfef3c7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffaea"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient><linearGradient id="frhalftocircuit-badge1d4ed8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#416ade"/><stop offset="60%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1a46c2"/></linearGradient><linearGradient id="frhalftocircuit-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient><radialGradient id="frhalftocircuit-ball1e293b" cx=".5" cy=".5" r=".62" fx=".34" fy=".28"><stop offset="0%" stop-color="#545c6a"/><stop offset="45%" stop-color="#1e293b"/><stop offset="100%" stop-color="#192230"/></radialGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
-  <rect x="8" y="6" width="624" height="230" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="8" y="6" width="624" height="230" rx="12" fill="url(#frhalftocircuit-cardfef3c7)" stroke="#b45309" stroke-width="3" filter="url(#frhalftocircuit-s)"/>
   <text x="24" y="52" font-size="27" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1. Lamp C</text>
   <text x="24" y="94" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Join A and B to AND.</text>
   <text x="24" y="126" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Join AND to C.</text>
@@ -16,9 +16,9 @@
   <path d="M345.0 103.3H354.8" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M433.2 87.0H446.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(335.2 46.2) scale(1.6320000000000001)" fill="#ffffff" stroke="#1e293b" stroke-width="2.14" stroke-linejoin="round"/>
-  <circle cx="387" cy="87" r="15" fill="#1d4ed8"/>
+  <circle cx="387" cy="87" r="15" fill="url(#frhalftocircuit-badge1d4ed8)"/>
   <text x="387" y="94" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
-  <rect x="8" y="242" width="624" height="230" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="8" y="242" width="624" height="230" rx="12" fill="url(#frhalftocircuit-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#frhalftocircuit-s)"/>
   <text x="24" y="288" font-size="27" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2. Lamp S</text>
   <text x="24" y="330" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">A and B split.</text>
   <text x="24" y="362" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Join them to XOR too.</text>
@@ -29,8 +29,8 @@
   <path d="M308.3 372.0H320.6V434.5H345.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M445.7 323.0H475.6" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M445.7 420.9H475.6" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
-  <circle cx="332.8" cy="309.4" r="7" fill="#1e293b"/>
-  <circle cx="320.6" cy="372.0" r="7" fill="#1e293b"/>
+  <circle cx="332.8" cy="309.4" r="7" fill="url(#frhalftocircuit-ball1e293b)"/>
+  <circle cx="320.6" cy="372.0" r="7" fill="url(#frhalftocircuit-ball1e293b)"/>
   <text x="282" y="286" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
   <text x="282" y="383" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
   <text x="495" y="335" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
@@ -39,12 +39,12 @@
   <path d="M345.0 339.3H354.8" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M433.2 323.0H446.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(335.2 282.2) scale(1.6320000000000001)" fill="#ffffff" stroke="#1e293b" stroke-width="2.14" stroke-linejoin="round"/>
-  <circle cx="387" cy="323" r="15" fill="#1d4ed8"/>
+  <circle cx="387" cy="323" r="15" fill="url(#frhalftocircuit-badge1d4ed8)"/>
   <text x="387" y="330" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
   <path d="M345.0 404.6H358.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M345.0 437.2H358.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M439.7 420.9H446.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(335.2 380.1) scale(1.6320000000000001)" fill="#ffffff" stroke="#1e293b" stroke-width="2.14" stroke-linejoin="round"/>
-  <circle cx="401" cy="421" r="15" fill="#1d4ed8"/>
+  <circle cx="401" cy="421" r="15" fill="url(#frhalftocircuit-badge1d4ed8)"/>
   <text x="401" y="428" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
-</svg>
+<!-- finished --></svg>

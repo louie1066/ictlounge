@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Racing gives two quote marks and works. Kid's gives three and breaks the query</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Count the quote marks</text>
+  <rect x="16" y="64" width="608" height="170" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="32" y="80" width="576" height="58" rx="8" fill="#0b1220"/>
+  <text x="190.0 206.2 222.5 238.7 255.0 271.2 287.5 303.7 320.0 336.3 352.5 368.8 385.0 401.3 417.5 433.8" y="118.18" font-size="27" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">genre = </tspan><tspan fill="#e2e8f0">'</tspan><tspan fill="#86efac">Racing</tspan><tspan fill="#e2e8f0">'</tspan></text>
+  <text x="320" y="174" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2 quote marks: start and end</text>
+  <text x="320" y="208" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The query works.</text>
+  <rect x="16" y="252" width="608" height="206" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="32" y="268" width="576" height="58" rx="8" fill="#0b1220"/>
+  <text x="198.1 214.3 230.6 246.9 263.1 279.4 295.6 311.9 328.1 344.4 360.6 376.9 393.1 409.4 425.7" y="306.18" font-size="27" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">genre = </tspan><tspan fill="#e2e8f0">'</tspan><tspan fill="#86efac">Kid</tspan><tspan fill="#e2e8f0">'</tspan><tspan fill="#fca5a5">s'</tspan></text>
+  <text x="320" y="362" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3 quote marks: the text ends after Kid</text>
+  <text x="320" y="396" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The letter s and the last mark are left over.</text>
+  <text x="320" y="430" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The query breaks.</text>
+</svg>

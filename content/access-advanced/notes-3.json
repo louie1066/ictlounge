@@ -1,0 +1,290 @@
+{
+ "title": "Section 3 Notes: Data Dictionary and Build",
+ "summary": "Notes for Access Advanced Section 3: data dictionaries, data types, input masks, validation, composite keys, one to one links and testing.",
+ "concepts": [
+  {
+   "id": "what-a-data-dictionary-is",
+   "lesson": "what-a-data-dictionary-is",
+   "title": "The data dictionary",
+   "intro": "<p>A data dictionary has one line for each field of the database.</p>",
+   "terms": [
+    {
+     "term": "Data dictionary",
+     "say": "A table that describes every field of a database: its name, data type, size, key and validation."
+    },
+    {
+     "term": "Alphanumeric",
+     "say": "Text made of letters, digits and signs, such as M101. In Access the data type is Short Text."
+    },
+    {
+     "term": "Boolean",
+     "say": "Data with only two values, such as Yes and No. In Access, the data type is Yes/No."
+    }
+   ],
+   "steps": [
+    "Write the name of the table.",
+    "Write a line for each field: name, data type, size, key, validation.",
+    "Check each line with real data."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/a-data-dictionary.svg",
+     "alt": "A data dictionary of the table Members with the columns Field name, Data type, Size, Key and Validation",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Records in the dictionary",
+     "why": "It describes fields, not data.",
+     "right": "Only names, types, sizes, keys and checks"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Write the data dictionary first. Then building the tables is only copying."
+   ]
+  },
+  {
+   "id": "choose-data-types-and-sizes",
+   "lesson": "choose-data-types-and-sizes",
+   "title": "Data types and sizes",
+   "intro": "<p>The data type decides what you can store and what you can do with it.</p>",
+   "terms": [],
+   "steps": [
+    "Look at some values.",
+    "Ask: will I calculate with this?",
+    "For text, find the longest value and add a little."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/choose-the-data-type.svg",
+     "alt": "Questions that lead to a data type: money, Currency; a count, Integer; parts after the point, Decimal; a day or time, Date/Time; two values, Boolean; everything else, Text",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "A phone number as Integer",
+     "why": "The 0 at the start is lost.",
+     "right": "Text"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Will you calculate with it? Use a number type. If not, use text, also for phone numbers and codes."
+   ]
+  },
+  {
+   "id": "input-masks",
+   "lesson": "input-masks",
+   "title": "Input masks",
+   "intro": "<p>A mask forces the same pattern for every code.</p>",
+   "terms": [
+    {
+     "term": "Input mask",
+     "say": "A pattern that controls what you can type in a field, one character at a time."
+    }
+   ],
+   "steps": [
+    "Write the code as letters and digits: M101 is one letter and three digits.",
+    "Change each letter to L and each digit to 0.",
+    "Put > in front for capital letters.",
+    "Add ;0;_ at the end."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/parts-of-an-input-mask.svg",
+     "alt": "The mask greater than, L, 0 0 0, semicolon 0, semicolon underscore. You type m101 and Access stores M101. L0a1 does not fit",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "L0 for the code M101",
+     "why": "It has room for one digit only.",
+     "right": ">L000;0;_"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "0 is a digit you must type, L is a letter you must type, and > makes the letters after it capital."
+   ]
+  },
+  {
+   "id": "validation-rules-and-lookup-lists",
+   "lesson": "validation-rules-and-lookup-lists",
+   "title": "Validation",
+   "intro": "<p>Each check stops a different kind of mistake.</p>",
+   "terms": [
+    {
+     "term": "Range check",
+     "say": "Validation that lets in only values between a lowest and a highest value."
+    },
+    {
+     "term": "Lookup check",
+     "say": "Validation that lets in only values from a list."
+    },
+    {
+     "term": "Presence check",
+     "say": "Validation that stops an empty field. In Access, set Required to Yes."
+    }
+   ],
+   "steps": [
+    "Choose the check for the field.",
+    "Type the rule, or make the list.",
+    "Write a message that says what to type."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Fee: >5 And <60 for 5 to 60",
+     "why": "It stops 5 and 60 themselves.",
+     "right": "Between 5 And 60"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Choose the check that fits the field: range for numbers and dates, lookup for a short list, format for codes."
+   ]
+  },
+  {
+   "id": "build-from-the-dictionary",
+   "lesson": "build-from-the-dictionary",
+   "title": "Build the tables",
+   "intro": "<p>Import the file once for each table, and skip the columns that the table does not need.</p>",
+   "terms": [],
+   "steps": [
+    "Build the tables without foreign keys first.",
+    "Skip the columns of the other tables.",
+    "Take away records that come twice.",
+    "Set the primary key and the sizes."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/build-order.svg",
+     "alt": "Build Members and Workshops first, then Sessions, then Bookings, because Bookings needs the keys of the other tables",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Bookings first",
+     "why": "Its foreign keys have no match yet.",
+     "right": "Members, Workshops, Sessions, Bookings"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Build the “one” tables first and the “many” tables last. Then every foreign key finds its match."
+   ]
+  },
+  {
+   "id": "set-a-composite-key",
+   "lesson": "set-a-composite-key",
+   "title": "Composite keys in Access",
+   "intro": "<p>Select both rows, and then click Primary Key.</p>",
+   "terms": [],
+   "steps": [
+    "Open the table in Design View.",
+    "Click the box beside the first field, hold Ctrl, and click the second one.",
+    "Click Primary Key and check that both rows have a key."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Primary Key clicked twice, once for each field",
+     "why": "The first field loses its key.",
+     "right": "Select both, and then click once"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "For a composite key, select both fields before you click Primary Key."
+   ]
+  },
+  {
+   "id": "one-to-one-and-one-to-many-links",
+   "lesson": "one-to-one-and-one-to-many-links",
+   "title": "Links",
+   "intro": "<p>Access finds the kind of link from the keys.</p>",
+   "terms": [
+    {
+     "term": "One to one relationship",
+     "say": "A link between two fields that are both unique, so each record has at most one partner."
+    }
+   ],
+   "steps": [
+    "Set the primary keys first.",
+    "Drag the key onto the matching field.",
+    "Read the Relationship Type.",
+    "Tick or leave Enforce Referential Integrity, as the task says."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/one-to-one-and-one-to-many.svg",
+     "alt": "Members and Lockers have MemberID as the primary key in both, so the line has a 1 at both ends. Workshops and Sessions have a 1 and the sign for many",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Linking before the keys are set",
+     "why": "Access says Indeterminate.",
+     "right": "Keys first, links second"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Two unique fields give one to one. One unique field gives one to many."
+   ]
+  },
+  {
+   "id": "test-the-validation",
+   "lesson": "test-the-validation",
+   "title": "Testing",
+   "intro": "<p>Test data shows that a rule lets the right values in and stops the wrong ones.</p>",
+   "terms": [
+    {
+     "term": "Normal test data",
+     "say": "A value that the rule must let in."
+    },
+    {
+     "term": "Extreme test data",
+     "say": "A value at the very edge of the range that the rule must still let in."
+    },
+    {
+     "term": "Abnormal test data",
+     "say": "A value that the rule must stop."
+    },
+    {
+     "term": "Verification",
+     "say": "Checking that data was copied correctly, for example by typing it twice or by comparing it with the source."
+    }
+   ],
+   "steps": [
+    "Write a test plan: the value, what you expect, what happens.",
+    "Test normal, extreme and abnormal data.",
+    "Correct the rule and test again.",
+    "Compare the data with the source (verification)."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Testing only normal data",
+     "why": "You do not know if the rule stops anything.",
+     "right": "All three kinds"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Test each rule with normal, extreme and abnormal data. Validation cannot tell you that data is true."
+   ]
+  }
+ ]
+}

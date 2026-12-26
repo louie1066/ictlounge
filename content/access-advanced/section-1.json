@@ -1,0 +1,1557 @@
+{
+ "lessons": [
+  {
+   "id": "the-database-task-at-a-level",
+   "title": "The Database Task at A Level",
+   "summary": "See what the 9626 exam asks for, and why the design comes first.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What comes up in Paper 2",
+     "html": "<p>Databases are part of the <strong>AS Level</strong>.</p><!--term--><p>In Paper 2 you work on a computer for 2 hours 30 minutes. Some papers have a very big database task, and some have a small one or none, so practise your spreadsheets too.</p><!--term-->",
+     "terms": [
+      {
+       "word": "AS Level",
+       "say": "The first half of the A Level course. In 9626, its exams are Papers 1 and 2."
+      },
+      {
+       "word": "Task brief",
+       "say": "The text that tells you what the database must do."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "AS Level",
+       "say": "The first half of the A Level course. In 9626, its exams are Papers 1 and 2"
+      },
+      {
+       "code": "Task brief",
+       "say": "The text that tells you what the database must do"
+      }
+     ],
+     "remember": [
+      "Design first, then build. A mistake in the design goes into every table, query and report."
+     ],
+     "image": {
+      "src": "access-advanced/four-stages-of-the-database-task.svg",
+      "alt": "Four stages with arrows: design with an ERD and a data dictionary, build the tables and links, ask with queries, and report",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part of the database task comes first?",
+     "options": [
+      "Design the tables on paper",
+      "Make the report",
+      "Type the records",
+      "Write the queries"
+     ],
+     "answer": 0,
+     "explain": "The tables, keys and links must be right before you build anything.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You find out at the end that two tables are not linked. What must you check again?",
+     "options": [
+      "Everything that uses these tables",
+      "Only the name of the file",
+      "Only the title of the report",
+      "Nothing, because links are not important"
+     ],
+     "answer": 0,
+     "explain": "Queries, forms and reports all use the links between the tables.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A task brief says: “Each member can book many workshops.” What does this help you to decide?",
+     "options": [
+      "How the tables are linked",
+      "The colour of the form",
+      "The size of the paper",
+      "The name of the file"
+     ],
+     "answer": 0,
+     "explain": "Words such as each, many and only one tell you about the links.",
+     "pos": 0
+    }
+   ]
+  },
+  {
+   "id": "quick-recap-keys-and-links",
+   "title": "Quick Recap: Keys and Links",
+   "summary": "Go over primary keys, foreign keys and referential integrity.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The ideas you need from Access Intermediate",
+     "html": "<p>Every table needs a primary key: a value that is different in every record. A second table can use this value to point to the record.</p><!--term--><p>Access can guard the link for you.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Foreign key",
+       "say": "A field that holds the primary key of a record in another table."
+      },
+      {
+       "word": "Referential integrity",
+       "say": "A rule that stops a foreign key with no match in the other table."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Foreign key",
+       "say": "A field that holds the primary key of a record in another table"
+      },
+      {
+       "code": "Referential integrity",
+       "say": "A rule that stops a foreign key with no match in the other table"
+      }
+     ],
+     "remember": [
+      "The primary key is different in every record. The foreign key links to it and can repeat."
+     ],
+     "after": "<div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Table</th><th scope=\"col\">Primary key</th><th scope=\"col\">Foreign key</th></tr></thead><tbody><tr><td>Workshops</td><td>WorkshopID</td><td>none</td></tr><tr><td>Sessions</td><td>SessionID</td><td>WorkshopID</td></tr></tbody></table></div>"
+    },
+    {
+     "type": "quiz",
+     "ask": "In Sessions, the WorkshopID WK4 comes twice. Is this a mistake?",
+     "options": [
+      "No, a foreign key can repeat",
+      "Yes, a key can never repeat",
+      "Yes, because WK4 is text",
+      "No, because Sessions has no key"
+     ],
+     "answer": 0,
+     "explain": "The workshop First robot runs on two dates.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Someone types WorkshopID WK9 in Sessions, and there is no such workshop. What stops this?",
+     "options": [
+      "Referential integrity",
+      "The field size",
+      "A sort",
+      "The primary key of Sessions"
+     ],
+     "answer": 0,
+     "explain": "The rule looks for WK9 in the table Workshops.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which field is the best primary key for Members?",
+     "options": [
+      "MemberID",
+      "Last_Name",
+      "Town",
+      "Joined"
+     ],
+     "answer": 0,
+     "explain": "Two members can have the same name, live in the same town and join on the same day.",
+     "pos": 3
+    }
+   ]
+  },
+  {
+   "id": "entities-and-attributes",
+   "title": "Entities and Attributes",
+   "summary": "Find the things and the facts in a task brief.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Things and facts",
+     "html": "<p>Read the brief and look for nouns, the names of things.</p><!--term--><!--term--><p>Is it a thing with facts of its own? Then it is an entity. Is it only one fact? Then it is an attribute.</p>",
+     "terms": [
+      {
+       "word": "Entity",
+       "say": "A thing that you store data about, such as a member. It becomes a table."
+      },
+      {
+       "word": "Attribute",
+       "say": "One fact about an entity, such as a phone number. It becomes a field."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Entity",
+       "say": "A thing that you store data about, such as a member. It becomes a table"
+      },
+      {
+       "code": "Attribute",
+       "say": "One fact about an entity, such as a phone number. It becomes a field"
+      }
+     ],
+     "remember": [
+      "An entity is a thing. An attribute is a fact about it."
+     ],
+     "image": {
+      "src": "access-advanced/entities-and-attributes.svg",
+      "alt": "The entity Members has the attributes MemberID, First_Name, Last_Name, Town and Joined. An arrow shows that it becomes a table with these fields",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is an entity for the maker space?",
+     "options": [
+      "Workshop",
+      "Fee",
+      "Start time",
+      "Last name"
+     ],
+     "answer": 0,
+     "explain": "A workshop has facts of its own: a name, a category and a fee.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is an attribute?",
+     "options": [
+      "Town",
+      "Member",
+      "Workshop",
+      "Booking"
+     ],
+     "answer": 0,
+     "explain": "A town is one fact about a member.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake: the entity Members has the attribute Workshop_Fee.",
+     "options": [
+      "The fee is a fact about a workshop",
+      "A fee must be text",
+      "Members cannot have attributes",
+      "The name is too long"
+     ],
+     "answer": 0,
+     "explain": "Put each fact with the thing that it describes.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Put the facts in the right place",
+     "html": "<p>The board is almost right, but two attributes are in the wrong entity, and one is missing. Change the board, so that:</p><ul><li><strong>Workshops</strong> has WorkshopID, Workshop_Name, Category and <strong>Fee</strong>;</li><li><strong>Members</strong> has MemberID, First_Name, Last_Name and <strong>Town</strong>;</li><li><strong>Joined</strong> is added to Members.</li></ul>",
+     "base": {
+      "tables": [],
+      "board": {
+       "mode": "erd",
+       "level": "conceptual",
+       "tables": [
+        {
+         "name": "Members",
+         "fields": [
+          "MemberID",
+          "First_Name",
+          "Last_Name",
+          "Fee"
+         ]
+        },
+        {
+         "name": "Workshops",
+         "fields": [
+          "WorkshopID",
+          "Workshop_Name",
+          "Category",
+          "Town"
+         ]
+        }
+       ]
+      }
+     },
+     "hint": "Click an attribute to change its name or to delete it. Click the name of an entity, and then Add attribute.",
+     "checks": [
+      {
+       "type": "design_tables",
+       "label": "The board has Members, Workshops, and nothing else",
+       "fail": "The board has {got}.",
+       "is": [
+        "Members",
+        "Workshops"
+       ]
+      },
+      {
+       "type": "design_fields",
+       "label": "Members has the right fields, and no others",
+       "fail": "In Members I found {got}.",
+       "table": "Members",
+       "is": [
+        "MemberID",
+        "First_Name",
+        "Last_Name",
+        "Town",
+        "Joined"
+       ]
+      },
+      {
+       "type": "design_fields",
+       "label": "Workshops has the right fields, and no others",
+       "fail": "In Workshops I found {got}.",
+       "table": "Workshops",
+       "is": [
+        "WorkshopID",
+        "Workshop_Name",
+        "Category",
+        "Fee"
+       ]
+      }
+     ],
+     "solution": [
+      "Delete field Fee from Members",
+      "Delete field Town from Workshops",
+      "Fields of Members: Town, Joined",
+      "Fields of Workshops: Fee"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "three-kinds-of-link",
+   "title": "One to One, One to Many, Many to Many",
+   "summary": "Choose the right kind of link between two entities.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Ask from both sides",
+     "html": "<p>Take two entities and ask two questions. How many lockers can one member have? How many members can use one locker?</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "One to one",
+       "say": "One record in the first table matches only one record in the second table."
+      },
+      {
+       "word": "One to many",
+       "say": "One record in the first table can match many records in the second table."
+      },
+      {
+       "word": "Many to many",
+       "say": "Many records in the first table can match many records in the second table."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "One to one",
+       "say": "One record in the first table matches only one record in the second table"
+      },
+      {
+       "code": "One to many",
+       "say": "One record in the first table can match many records in the second table"
+      },
+      {
+       "code": "Many to many",
+       "say": "Many records in the first table can match many records in the second table"
+      }
+     ],
+     "remember": [
+      "Ask the question from both sides: how many can one of these have?"
+     ],
+     "image": {
+      "src": "access-advanced/three-kinds-of-link.svg",
+      "alt": "Three pairs of boxes. Member and Locker: one to one, a bar at both ends. Workshop and Session: one to many, a crow's foot at Session. Member and Session: many to many, a crow's foot at both ends",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "One workshop runs on many dates. Each date is for one workshop. What kind of link is this?",
+     "options": [
+      "One to many",
+      "One to one",
+      "Many to many",
+      "No link"
+     ],
+     "answer": 0,
+     "explain": "One side has the one (Workshops), and the other side has the many (Sessions).",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A member can book many sessions, and a session has many members. What kind of link is this?",
+     "options": [
+      "Many to many",
+      "One to many",
+      "One to one",
+      "Two to two"
+     ],
+     "answer": 0,
+     "explain": "Both answers are “many”.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which pair is one to one?",
+     "options": [
+      "A car and its number plate",
+      "A teacher and her students",
+      "An author and his books",
+      "A town and its streets"
+     ],
+     "answer": 0,
+     "explain": "A car has one number plate, and each number plate is for one car.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Three lines",
+     "html": "<p>Draw the three lines:</p><ul><li>each <strong>member</strong> can have one <strong>locker</strong>, and each locker is for one member;</li><li>each <strong>workshop</strong> has many <strong>sessions</strong>, and each session is for one workshop;</li><li>a <strong>tutor</strong> can teach many <strong>workshops</strong>, and a workshop can have many tutors.</li></ul>",
+     "base": {
+      "tables": [],
+      "board": {
+       "mode": "erd",
+       "level": "conceptual",
+       "tables": [
+        {
+         "name": "Lockers",
+         "fields": []
+        },
+        {
+         "name": "Members",
+         "fields": []
+        },
+        {
+         "name": "Tutors",
+         "fields": []
+        },
+        {
+         "name": "Workshops",
+         "fields": []
+        },
+        {
+         "name": "Sessions",
+         "fields": []
+        }
+       ]
+      }
+     },
+     "hint": "Click Link. In one to many, choose the entity with the one in From.",
+     "checks": [
+      {
+       "type": "design_link",
+       "label": "Members to Lockers is one to one",
+       "fail": "I found {got}.",
+       "a": "Members",
+       "b": "Lockers",
+       "is": "1:1"
+      },
+      {
+       "type": "design_link",
+       "label": "Workshops to Sessions is one to many",
+       "fail": "I found {got}. The one belongs at Workshops.",
+       "a": "Workshops",
+       "b": "Sessions",
+       "is": "1:M"
+      },
+      {
+       "type": "design_link",
+       "label": "Tutors to Workshops is many to many",
+       "fail": "I found {got}.",
+       "a": "Tutors",
+       "b": "Workshops",
+       "is": "M:M"
+      },
+      {
+       "type": "design_links",
+       "label": "There are three lines",
+       "fail": "There are {got} lines.",
+       "is": 3
+      }
+     ],
+     "solution": [
+      "Link Members 1:1 Lockers",
+      "Link Workshops 1:M Sessions",
+      "Link Tutors M:M Workshops"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "split-a-many-to-many",
+   "title": "Split a Many to Many with a Linking Table",
+   "summary": "Turn one many to many link into two one to many links.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A table in the middle",
+     "html": "<p>Access cannot build a many to many link. Where would you keep the MemberIDs of a session? One field has room for only one value.</p><!--term--><p>The linking table can have facts of its own, such as the date of the booking.</p>",
+     "terms": [
+      {
+       "word": "Linking table",
+       "say": "A table with a foreign key for each of the tables that it joins, such as Bookings."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Linking table",
+       "say": "A table with a foreign key for each of the tables that it joins, such as Bookings"
+      }
+     ],
+     "remember": [
+      "Do not link the two tables directly. Put a linking table between them, with the “many” ends at the linking table."
+     ],
+     "image": {
+      "src": "access-advanced/split-a-many-to-many.svg",
+      "alt": "Members and Sessions are many to many. With the linking table Bookings between them there are two one to many links, and both crow's feet are at Bookings",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Students and Clubs are many to many. Which linking table is right?",
+     "options": [
+      "Memberships, with StudentID and ClubID",
+      "Students2, with the names again",
+      "Clubs, with ten student fields",
+      "Ages, with StudentID and Age"
+     ],
+     "answer": 0,
+     "explain": "The linking table holds the key of both tables.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do the two crow's feet go?",
+     "options": [
+      "Both at the linking table",
+      "Both at the first table",
+      "One at each outside table",
+      "Nowhere"
+     ],
+     "answer": 0,
+     "explain": "One member has many bookings, and one session has many bookings.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does the date of a booking belong?",
+     "options": [
+      "In the linking table",
+      "In Members",
+      "In Sessions",
+      "In a report only"
+     ],
+     "answer": 0,
+     "explain": "The date is a fact about this member with this session.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Members and Sessions",
+     "html": "<p>Members and Sessions are many to many. Split the link:</p><ol><li>delete the line between Members and Sessions;</li><li>add an entity <strong>Bookings</strong> with the attributes <strong>MemberID</strong>, <strong>SessionID</strong> and <strong>Booked_On</strong>;</li><li>draw two one to many lines, with the many at Bookings.</li></ol>",
+     "base": {
+      "tables": [],
+      "board": {
+       "mode": "erd",
+       "level": "conceptual",
+       "tables": [
+        {
+         "name": "Members",
+         "fields": [
+          "MemberID",
+          "First_Name",
+          "Last_Name"
+         ]
+        },
+        {
+         "name": "Sessions",
+         "fields": [
+          "SessionID",
+          "Session_Date",
+          "Room"
+         ]
+        }
+       ],
+       "links": [
+        [
+         "Members",
+         "M:M",
+         "Sessions"
+        ]
+       ]
+      }
+     },
+     "hint": "Click the line in the list under the board, and then Delete.",
+     "checks": [
+      {
+       "type": "design_link",
+       "label": "There is no direct line between Members and Sessions",
+       "fail": "I found {got}.",
+       "a": "Members",
+       "b": "Sessions",
+       "is": "",
+       "gone": true
+      },
+      {
+       "type": "design_tables",
+       "label": "The board has Members, Sessions, Bookings, and nothing else",
+       "fail": "The board has {got}.",
+       "is": [
+        "Members",
+        "Sessions",
+        "Bookings"
+       ]
+      },
+      {
+       "type": "design_fields",
+       "label": "Bookings has the right fields, and no others",
+       "fail": "In Bookings I found {got}.",
+       "table": "Bookings",
+       "is": [
+        "MemberID",
+        "SessionID",
+        "Booked_On"
+       ]
+      },
+      {
+       "type": "design_link",
+       "label": "Members to Bookings is one to many",
+       "fail": "I found {got}. The one belongs at Members.",
+       "a": "Members",
+       "b": "Bookings",
+       "is": "1:M"
+      },
+      {
+       "type": "design_link",
+       "label": "Sessions to Bookings is one to many",
+       "fail": "I found {got}. The one belongs at Sessions.",
+       "a": "Sessions",
+       "b": "Bookings",
+       "is": "1:M"
+      }
+     ],
+     "solution": [
+      "Delete link Members to Sessions",
+      "Table Bookings: MemberID, SessionID, Booked_On",
+      "Link Members 1:M Bookings",
+      "Link Sessions 1:M Bookings"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "composite-and-compound-keys",
+   "title": "Composite and Compound Keys",
+   "summary": "Use two fields together as the primary key.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two fields, one key",
+     "html": "<p>What is the primary key of Bookings? Not MemberID, because a member books many sessions. Not SessionID, because a session has many members.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Composite key",
+       "say": "A primary key made of two or more fields."
+      },
+      {
+       "word": "Compound key",
+       "say": "A composite key in which every field is also a foreign key."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Composite key",
+       "say": "A primary key made of two or more fields"
+      },
+      {
+       "code": "Compound key",
+       "say": "A composite key in which every field is also a foreign key"
+      }
+     ],
+     "remember": [
+      "Use two fields as the key when one field is not enough to find one record."
+     ],
+     "image": {
+      "src": "access-advanced/a-composite-key.svg",
+      "alt": "In Bookings, MemberID M101 comes twice and SessionID S201 comes twice, but the pair M101 and S201 comes only once",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>In Bookings, both parts of the key are foreign keys, so it is a compound key too. Some books use the two words for the same thing. In your answer, say what the fields are.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Can the same member book the same session twice with this key?",
+     "options": [
+      "No, the pair must be different",
+      "Yes, a key can repeat",
+      "Yes, if the date is different",
+      "No, a member can book only once ever"
+     ],
+     "answer": 0,
+     "explain": "The two values together are the key, so each pair comes once.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A table Seats has the key Row and Seat_Number. Neither is a foreign key. What is this key?",
+     "options": [
+      "A composite key, but not a compound key",
+      "A compound key and a foreign key",
+      "A foreign key",
+      "Not a key"
+     ],
+     "answer": 0,
+     "explain": "It has two fields, so it is composite. They do not come from other tables.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What else could be the key of Bookings?",
+     "options": [
+      "A new field BookingID",
+      "The field Paid",
+      "The field Booked_On",
+      "The first name"
+     ],
+     "answer": 0,
+     "explain": "An extra ID field is another good way. Then the two foreign keys stay in the table.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Choose the keys",
+     "html": "<p>Set the keys on the board:</p><ul><li><strong>MemberID</strong> is the primary key of Members, and <strong>SessionID</strong> is the primary key of Sessions;</li><li>in <strong>Bookings</strong>, MemberID and SessionID are the primary key together, and both are foreign keys.</li></ul>",
+     "base": {
+      "tables": [],
+      "board": {
+       "mode": "erd",
+       "level": "logical",
+       "tables": [
+        {
+         "name": "Members",
+         "fields": [
+          "MemberID",
+          "Last_Name",
+          "Town"
+         ]
+        },
+        {
+         "name": "Bookings",
+         "fields": [
+          "MemberID",
+          "SessionID",
+          "Booked_On"
+         ]
+        },
+        {
+         "name": "Sessions",
+         "fields": [
+          "SessionID",
+          "Session_Date",
+          "Room"
+         ]
+        }
+       ],
+       "links": [
+        [
+         "Members",
+         "1:M",
+         "Bookings"
+        ],
+        [
+         "Sessions",
+         "1:M",
+         "Bookings"
+        ]
+       ]
+      }
+     },
+     "hint": "Click an attribute. Then choose its key in the list Key.",
+     "checks": [
+      {
+       "type": "design_key",
+       "label": "The keys of Members are right",
+       "fail": "In Members, {got}.",
+       "table": "Members",
+       "primary": [
+        "MemberID"
+       ],
+       "foreign": []
+      },
+      {
+       "type": "design_key",
+       "label": "The keys of Sessions are right",
+       "fail": "In Sessions, {got}.",
+       "table": "Sessions",
+       "primary": [
+        "SessionID"
+       ],
+       "foreign": []
+      },
+      {
+       "type": "design_key",
+       "label": "The keys of Bookings are right",
+       "fail": "In Bookings, {got}.",
+       "table": "Bookings",
+       "primary": [
+        "MemberID",
+        "SessionID"
+       ],
+       "foreign": [
+        "MemberID",
+        "SessionID"
+       ]
+      }
+     ],
+     "solution": [
+      "Field Members.MemberID: Key = P",
+      "Field Sessions.SessionID: Key = P",
+      "Field Bookings.MemberID: Key = PF",
+      "Field Bookings.SessionID: Key = PF"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "draw-a-conceptual-erd",
+   "title": "Draw a Conceptual ERD",
+   "summary": "Draw the entities, their attributes and the links for a task brief.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The first drawing",
+     "html": "<!--term--><p>There are three kinds. Start with the simplest one.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Entity Relationship Diagram (ERD)",
+       "say": "A drawing that shows the entities in a database and how they are linked."
+      },
+      {
+       "word": "Conceptual ERD",
+       "say": "The simplest ERD. It shows entities, attributes and links, but no keys, data types or field sizes."
+      },
+      {
+       "word": "Crow's foot",
+       "say": "The three-pronged end of a line in an ERD. It means “many”."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Entity Relationship Diagram (ERD)",
+       "say": "A drawing that shows the entities in a database and how they are linked"
+      },
+      {
+       "code": "Conceptual ERD",
+       "say": "The simplest ERD. It shows entities, attributes and links, but no keys, data types or field sizes"
+      },
+      {
+       "code": "Crow's foot",
+       "say": "The three-pronged end of a line in an ERD. It means “many”"
+      }
+     ],
+     "remember": [
+      "Draw each entity as a box with round corners. Leave out keys, data types and field sizes."
+     ],
+     "image": {
+      "src": "access-advanced/a-conceptual-erd.svg",
+      "alt": "A conceptual ERD with round boxes: Members to Bookings one to many, Sessions to Bookings one to many, Workshops to Sessions one to many. There are attribute names but no keys and no data types",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p><strong>Exam tip:</strong> give every entity and every attribute a clear name with no spaces. Mark schemes have a mark for this.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is NOT in a conceptual ERD?",
+     "options": [
+      "Data types",
+      "Entities",
+      "Lines",
+      "Attributes"
+     ],
+     "answer": 0,
+     "explain": "Data types come in the physical ERD.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What shape has an entity?",
+     "options": [
+      "A box with round corners",
+      "A circle with a line",
+      "A triangle",
+      "An arrow"
+     ],
+     "answer": 0,
+     "explain": "Draw it with round corners. The mark scheme for June 2024 asks for this.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake: the crow's foot is at Workshops, in the line between Workshops and Sessions.",
+     "options": [
+      "It must be at Sessions",
+      "It must be in the middle",
+      "There must be no line",
+      "It must be at both ends"
+     ],
+     "answer": 0,
+     "explain": "One workshop has many sessions, so the many is at Sessions.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "The maker space",
+     "html": "<p>Draw the conceptual ERD for this brief. Marsh Lane Maker Space has <strong>workshops</strong>. Each workshop runs in many <strong>sessions</strong>. A <strong>tutor</strong> leads many sessions, and each session has one tutor.</p><p>Use these names:</p><ul><li><strong>Workshops</strong>: WorkshopID, Workshop_Name, Fee</li><li><strong>Sessions</strong>: SessionID, WorkshopID, TutorID, Session_Date</li><li><strong>Tutors</strong>: TutorID, Tutor_Name, Phone</li></ul>",
+     "base": {
+      "tables": [],
+      "board": {
+       "mode": "erd",
+       "level": "conceptual"
+      }
+     },
+     "hint": "Start with Add entity. Sessions is in the middle: put it on the board as the second one.",
+     "checks": [
+      {
+       "type": "design_tables",
+       "label": "The board has Workshops, Sessions, Tutors, and nothing else",
+       "fail": "The board has {got}.",
+       "is": [
+        "Workshops",
+        "Sessions",
+        "Tutors"
+       ]
+      },
+      {
+       "type": "design_fields",
+       "label": "Workshops has the right fields, and no others",
+       "fail": "In Workshops I found {got}.",
+       "table": "Workshops",
+       "is": [
+        "WorkshopID",
+        "Workshop_Name",
+        "Fee"
+       ]
+      },
+      {
+       "type": "design_fields",
+       "label": "Sessions has the right fields, and no others",
+       "fail": "In Sessions I found {got}.",
+       "table": "Sessions",
+       "is": [
+        "SessionID",
+        "WorkshopID",
+        "TutorID",
+        "Session_Date"
+       ]
+      },
+      {
+       "type": "design_fields",
+       "label": "Tutors has the right fields, and no others",
+       "fail": "In Tutors I found {got}.",
+       "table": "Tutors",
+       "is": [
+        "TutorID",
+        "Tutor_Name",
+        "Phone"
+       ]
+      },
+      {
+       "type": "design_link",
+       "label": "Workshops to Sessions is one to many",
+       "fail": "I found {got}. The one belongs at Workshops.",
+       "a": "Workshops",
+       "b": "Sessions",
+       "is": "1:M"
+      },
+      {
+       "type": "design_link",
+       "label": "Tutors to Sessions is one to many",
+       "fail": "I found {got}. The one belongs at Tutors.",
+       "a": "Tutors",
+       "b": "Sessions",
+       "is": "1:M"
+      },
+      {
+       "type": "design_links",
+       "label": "There are two lines",
+       "fail": "There are {got} lines.",
+       "is": 2
+      }
+     ],
+     "solution": [
+      "Table Workshops: WorkshopID, Workshop_Name, Fee",
+      "Table Sessions: SessionID, WorkshopID, TutorID, Session_Date",
+      "Table Tutors: TutorID, Tutor_Name, Phone",
+      "Link Workshops 1:M Sessions",
+      "Link Tutors 1:M Sessions"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "logical-and-physical-erds",
+   "title": "Logical and Physical ERDs",
+   "summary": "Add the keys first, and then the data types and field sizes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "More detail each time",
+     "html": "<p>The boxes and the lines stay the same. You only add detail.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Logical ERD",
+       "say": "An ERD that also shows the primary keys and foreign keys."
+      },
+      {
+       "word": "Physical ERD",
+       "say": "An ERD with every detail you need to build the tables: keys, data types and field sizes."
+      },
+      {
+       "word": "Field length",
+       "say": "The most characters a text field can hold."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Logical ERD",
+       "say": "An ERD that also shows the primary keys and foreign keys"
+      },
+      {
+       "code": "Physical ERD",
+       "say": "An ERD with every detail you need to build the tables: keys, data types and field sizes"
+      },
+      {
+       "code": "Field length",
+       "say": "The most characters a text field can hold"
+      }
+     ],
+     "remember": [
+      "Logical adds the keys. Physical adds the data types and field sizes too."
+     ],
+     "image": {
+      "src": "access-advanced/three-levels-of-erd.svg",
+      "alt": "The entity Members three times. Conceptual: only names. Logical: MemberID is marked PK. Physical: each attribute also has a data type and a size",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p><strong>Exam tip:</strong> follow the details in the task, not only the name of the ERD. If the task says “include data types and key fields”, put them in.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which ERD shows primary keys but no data types?",
+     "options": [
+      "Logical",
+      "Conceptual",
+      "Physical",
+      "None of the three"
+     ],
+     "answer": 0,
+     "explain": "Logical is the middle one: names, links and keys.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which field length suits a MemberID such as M101?",
+     "options": [
+      "5",
+      "255",
+      "1",
+      "50"
+     ],
+     "answer": 0,
+     "explain": "It has 4 characters, and 5 leaves room for M1000.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which data type suits Fee?",
+     "options": [
+      "Currency",
+      "Text",
+      "Boolean",
+      "Date/Time"
+     ],
+     "answer": 0,
+     "explain": "Fee is money.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "From logical to physical",
+     "html": "<p>Make this a physical ERD. Set the data types, and the sizes of the text fields:</p><ul><li><strong>WorkshopID</strong> (in both entities): Text, size <strong>4</strong></li><li><strong>Workshop_Name</strong>: Text, a size from <strong>20 to 50</strong></li><li><strong>Fee</strong>: Currency</li><li><strong>SessionID</strong>: Text, size <strong>4</strong></li><li><strong>Session_Date</strong>: Date/Time</li></ul><p>Set the keys too. WorkshopID in Sessions is a foreign key.</p>",
+     "base": {
+      "tables": [],
+      "board": {
+       "mode": "erd",
+       "level": "physical",
+       "tables": [
+        {
+         "name": "Workshops",
+         "fields": [
+          "WorkshopID",
+          "Workshop_Name",
+          "Fee"
+         ]
+        },
+        {
+         "name": "Sessions",
+         "fields": [
+          "SessionID",
+          "WorkshopID",
+          "Session_Date"
+         ]
+        }
+       ],
+       "links": [
+        [
+         "Workshops",
+         "1:M",
+         "Sessions"
+        ]
+       ]
+      }
+     },
+     "hint": "Click an attribute and use the lists Key and Data type. Size is for text only.",
+     "checks": [
+      {
+       "type": "design_key",
+       "label": "The keys of Workshops are right",
+       "fail": "In Workshops, {got}.",
+       "table": "Workshops",
+       "primary": [
+        "WorkshopID"
+       ],
+       "foreign": []
+      },
+      {
+       "type": "design_key",
+       "label": "The keys of Sessions are right",
+       "fail": "In Sessions, {got}.",
+       "table": "Sessions",
+       "primary": [
+        "SessionID"
+       ],
+       "foreign": [
+        "WorkshopID"
+       ]
+      },
+      {
+       "type": "design_type",
+       "label": "The data types of Workshops are right",
+       "fail": "In Workshops, {got}.",
+       "table": "Workshops",
+       "is": {
+        "WorkshopID": "Text",
+        "Workshop_Name": "Text",
+        "Fee": "Currency"
+       }
+      },
+      {
+       "type": "design_type",
+       "label": "The data types of Sessions are right",
+       "fail": "In Sessions, {got}.",
+       "table": "Sessions",
+       "is": {
+        "SessionID": "Text",
+        "WorkshopID": "Text",
+        "Session_Date": "Date/Time"
+       }
+      },
+      {
+       "type": "design_size",
+       "label": "The sizes in Workshops are right",
+       "fail": "In Workshops, {got}.",
+       "table": "Workshops",
+       "is": {
+        "WorkshopID": [
+         4,
+         4
+        ],
+        "Workshop_Name": [
+         20,
+         50
+        ]
+       }
+      },
+      {
+       "type": "design_size",
+       "label": "The sizes in Sessions are right",
+       "fail": "In Sessions, {got}. A foreign key has the same size as the primary key.",
+       "table": "Sessions",
+       "is": {
+        "SessionID": [
+         4,
+         4
+        ],
+        "WorkshopID": [
+         4,
+         4
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Field Workshops.WorkshopID: Key = P, Type = Text, Size = 4",
+      "Field Workshops.Workshop_Name: Type = Text, Size = 30",
+      "Field Workshops.Fee: Type = Currency",
+      "Field Sessions.SessionID: Key = P, Type = Text, Size = 4",
+      "Field Sessions.WorkshopID: Key = F, Type = Text, Size = 4",
+      "Field Sessions.Session_Date: Type = Date/Time"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "midnight-radio-station",
+   "title": "Quiz and Exam Task: Midnight Radio Station",
+   "summary": "Answer the section quiz, then draw a conceptual and a physical ERD for a new brief.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "A driver has one licence, and a licence belongs to one driver. What kind of link is this?",
+     "options": [
+      "One to one",
+      "One to many",
+      "Many to many",
+      "Many to one"
+     ],
+     "answer": 0,
+     "explain": "Both answers are “one”.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a crow's foot mean?",
+     "options": [
+      "Many",
+      "One",
+      "Primary key",
+      "No link"
+     ],
+     "answer": 0,
+     "explain": "The three lines show many records.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a physical ERD have that a logical ERD does not have?",
+     "options": [
+      "Data types and field sizes",
+      "Entities and lines",
+      "Primary keys",
+      "Foreign keys"
+     ],
+     "answer": 0,
+     "explain": "A logical ERD has the keys already.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Exam tip",
+     "html": "<p><strong>Exam tip:</strong> before you draw, underline the things in the brief. Then write “one” or “many” beside each sentence. If you find a many to many, you need one more entity.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Exam task, part 1: the conceptual ERD",
+     "html": "<p>Midnight Radio Station has a small team. This is the brief:</p><ul><li>A <strong>presenter</strong> makes many shows. Each show has one presenter.</li><li>A <strong>show</strong> plays many songs, and a <strong>song</strong> can be played in many shows.</li><li>For each time that a song is played, the station keeps the minute when it starts.</li></ul><p>Draw the conceptual ERD with four entities:</p><ul><li><strong>Presenters</strong>: PresenterID, Presenter_Name</li><li><strong>Shows</strong>: ShowID, PresenterID, Show_Name, Show_Date</li><li><strong>Plays</strong>: ShowID, SongID, Start_Minute</li><li><strong>Songs</strong>: SongID, Song_Title, Artist</li></ul><p>Then draw the lines. There is no many to many in the finished ERD.</p>",
+     "base": {
+      "tables": [],
+      "board": {
+       "mode": "erd",
+       "level": "conceptual"
+      }
+     },
+     "hint": "Plays is the linking table. One show has many plays, and one song has many plays.",
+     "checks": [
+      {
+       "type": "design_tables",
+       "label": "The board has Presenters, Shows, Plays, Songs, and nothing else",
+       "fail": "The board has {got}.",
+       "is": [
+        "Presenters",
+        "Shows",
+        "Plays",
+        "Songs"
+       ]
+      },
+      {
+       "type": "design_fields",
+       "label": "Presenters has the right fields, and no others",
+       "fail": "In Presenters I found {got}.",
+       "table": "Presenters",
+       "is": [
+        "PresenterID",
+        "Presenter_Name"
+       ]
+      },
+      {
+       "type": "design_fields",
+       "label": "Shows has the right fields, and no others",
+       "fail": "In Shows I found {got}.",
+       "table": "Shows",
+       "is": [
+        "ShowID",
+        "PresenterID",
+        "Show_Name",
+        "Show_Date"
+       ]
+      },
+      {
+       "type": "design_fields",
+       "label": "Plays has the right fields, and no others",
+       "fail": "In Plays I found {got}.",
+       "table": "Plays",
+       "is": [
+        "ShowID",
+        "SongID",
+        "Start_Minute"
+       ]
+      },
+      {
+       "type": "design_fields",
+       "label": "Songs has the right fields, and no others",
+       "fail": "In Songs I found {got}.",
+       "table": "Songs",
+       "is": [
+        "SongID",
+        "Song_Title",
+        "Artist"
+       ]
+      },
+      {
+       "type": "design_link",
+       "label": "Presenters to Shows is one to many",
+       "fail": "I found {got}. The one belongs at Presenters.",
+       "a": "Presenters",
+       "b": "Shows",
+       "is": "1:M"
+      },
+      {
+       "type": "design_link",
+       "label": "Shows to Plays is one to many",
+       "fail": "I found {got}. The one belongs at Shows.",
+       "a": "Shows",
+       "b": "Plays",
+       "is": "1:M"
+      },
+      {
+       "type": "design_link",
+       "label": "Songs to Plays is one to many",
+       "fail": "I found {got}. The one belongs at Songs.",
+       "a": "Songs",
+       "b": "Plays",
+       "is": "1:M"
+      },
+      {
+       "type": "design_links",
+       "label": "There are three lines",
+       "fail": "There are {got} lines.",
+       "is": 3
+      }
+     ],
+     "solution": [
+      "Table Presenters: PresenterID, Presenter_Name",
+      "Table Shows: ShowID, PresenterID, Show_Name, Show_Date",
+      "Table Plays: ShowID, SongID, Start_Minute",
+      "Table Songs: SongID, Song_Title, Artist",
+      "Link Presenters 1:M Shows",
+      "Link Shows 1:M Plays",
+      "Link Songs 1:M Plays"
+     ],
+     "practice": true
+    },
+    {
+     "type": "code",
+     "title": "Exam task, part 2: the physical ERD",
+     "html": "<p>Finish the physical ERD for <strong>Shows</strong>, <strong>Plays</strong> and <strong>Songs</strong>:</p><ul><li>set all primary and foreign keys. The primary key of Plays is ShowID, SongID and Start_Minute together, because a show can play a song twice;</li><li><strong>ShowID</strong>, <strong>SongID</strong> and <strong>PresenterID</strong>: Text, size <strong>5</strong>;</li><li><strong>Start_Minute</strong>: Integer. <strong>Show_Date</strong>: Date/Time;</li><li><strong>Show_Name</strong>, <strong>Song_Title</strong> and <strong>Artist</strong>: Text, a size from <strong>20 to 60</strong>.</li></ul>",
+     "base": {
+      "tables": [],
+      "board": {
+       "mode": "erd",
+       "level": "physical",
+       "tables": [
+        {
+         "name": "Shows",
+         "fields": [
+          "ShowID",
+          "PresenterID",
+          "Show_Name",
+          "Show_Date"
+         ]
+        },
+        {
+         "name": "Plays",
+         "fields": [
+          "ShowID",
+          "SongID",
+          "Start_Minute"
+         ]
+        },
+        {
+         "name": "Songs",
+         "fields": [
+          "SongID",
+          "Song_Title",
+          "Artist"
+         ]
+        }
+       ],
+       "links": [
+        [
+         "Shows",
+         "1:M",
+         "Plays"
+        ],
+        [
+         "Songs",
+         "1:M",
+         "Plays"
+        ]
+       ]
+      }
+     },
+     "hint": "In Plays, ShowID and SongID are primary and foreign key at the same time.",
+     "checks": [
+      {
+       "type": "design_key",
+       "label": "The keys of Shows are right",
+       "fail": "In Shows, {got}.",
+       "table": "Shows",
+       "primary": [
+        "ShowID"
+       ],
+       "foreign": [
+        "PresenterID"
+       ]
+      },
+      {
+       "type": "design_key",
+       "label": "The keys of Plays are right",
+       "fail": "In Plays, {got}.",
+       "table": "Plays",
+       "primary": [
+        "ShowID",
+        "SongID",
+        "Start_Minute"
+       ],
+       "foreign": [
+        "ShowID",
+        "SongID"
+       ]
+      },
+      {
+       "type": "design_key",
+       "label": "The keys of Songs are right",
+       "fail": "In Songs, {got}.",
+       "table": "Songs",
+       "primary": [
+        "SongID"
+       ],
+       "foreign": []
+      },
+      {
+       "type": "design_type",
+       "label": "The data types of Shows are right",
+       "fail": "In Shows, {got}.",
+       "table": "Shows",
+       "is": {
+        "ShowID": "Text",
+        "PresenterID": "Text",
+        "Show_Name": "Text",
+        "Show_Date": "Date/Time"
+       }
+      },
+      {
+       "type": "design_type",
+       "label": "The data types of Plays are right",
+       "fail": "In Plays, {got}.",
+       "table": "Plays",
+       "is": {
+        "ShowID": "Text",
+        "SongID": "Text",
+        "Start_Minute": "Integer"
+       }
+      },
+      {
+       "type": "design_type",
+       "label": "The data types of Songs are right",
+       "fail": "In Songs, {got}.",
+       "table": "Songs",
+       "is": {
+        "SongID": "Text",
+        "Song_Title": "Text",
+        "Artist": "Text"
+       }
+      },
+      {
+       "type": "design_size",
+       "label": "The sizes in Shows are right",
+       "fail": "In Shows, {got}.",
+       "table": "Shows",
+       "is": {
+        "ShowID": [
+         5,
+         5
+        ],
+        "PresenterID": [
+         5,
+         5
+        ],
+        "Show_Name": [
+         20,
+         60
+        ]
+       }
+      },
+      {
+       "type": "design_size",
+       "label": "The sizes in Plays are right",
+       "fail": "In Plays, {got}.",
+       "table": "Plays",
+       "is": {
+        "ShowID": [
+         5,
+         5
+        ],
+        "SongID": [
+         5,
+         5
+        ]
+       }
+      },
+      {
+       "type": "design_size",
+       "label": "The sizes in Songs are right",
+       "fail": "In Songs, {got}.",
+       "table": "Songs",
+       "is": {
+        "SongID": [
+         5,
+         5
+        ],
+        "Song_Title": [
+         20,
+         60
+        ],
+        "Artist": [
+         20,
+         60
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Field Shows.ShowID: Key = P, Type = Text, Size = 5",
+      "Field Shows.PresenterID: Key = F, Type = Text, Size = 5",
+      "Field Shows.Show_Name: Type = Text, Size = 40",
+      "Field Shows.Show_Date: Type = Date/Time",
+      "Field Plays.ShowID: Key = PF, Type = Text, Size = 5",
+      "Field Plays.SongID: Key = PF, Type = Text, Size = 5",
+      "Field Plays.Start_Minute: Key = P, Type = Integer",
+      "Field Songs.SongID: Key = P, Type = Text, Size = 5",
+      "Field Songs.Song_Title: Type = Text, Size = 50",
+      "Field Songs.Artist: Type = Text, Size = 40"
+     ],
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

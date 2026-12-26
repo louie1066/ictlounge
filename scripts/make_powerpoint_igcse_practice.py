@@ -7,6 +7,7 @@ import make_powerpoint_practice as basic
 from lxml import etree
 from make_powerpoint_practice import CONTENT, TITLE, add, new_deck
 from pptx.dml.color import RGBColor
+from pptx.opc import serialized
 from pptx.oxml.ns import qn
 from pptx.util import Cm, Emu
 
@@ -57,6 +58,20 @@ def section_1():
         if done:
             sub(s, 1)
         basic.save(d, name)
+
+
+def svg_png(svg, w, h, scale=2):
+    """A drawing as a .png file in a temporary folder. Drawn by Chrome (needs playwright)."""
+    import tempfile
+    from playwright.sync_api import sync_playwright
+    out = Path(tempfile.mkdtemp()) / "drawing.png"
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
+        pg = b.new_page(viewport={"width": w, "height": h}, device_scale_factor=scale)
+        pg.set_content(f'<body style="margin:0;background:transparent">{svg}</body>')
+        pg.screenshot(path=str(out), omit_background=True)
+        b.close()
+    return out
 
 
 def logo_png(name):
@@ -252,6 +267,236 @@ def section_4():
             if n == 3 and done:
                 exam_chart(s, 2, 17.14, "pie", WAY, "How visitors came on Saturday", out=0, colour=MSO_THEME_COLOR.ACCENT_1, alt="Pie chart: 40% of the visitors came by car, and this sector is pulled out")
         basic.save(d, name)
+
+
+def clip(s, file, x, y, w, h, start, alt, poster, box=None):
+    """A real video or sound on a slide, as Insert > Video and Insert > Audio make it. start: "auto" (Automatically) or "click" (When Clicked On). box: the number of the empty content box that it takes the place of.
+    A click on the clip always plays and pauses it (the interactive sequence). With "auto", its turn in the main sequence starts it too. The shapes of the timing are the ones that PowerPoint writes."""
+    sound = file.endswith(".mp3")
+    m = s.shapes.add_movie(str(OUT / file), Cm(x), Cm(y), Cm(w), Cm(h), str(poster), "audio/mpeg" if sound else "video/mp4")
+    m.name = file.rsplit(".", 1)[0]
+    m._element.nvPicPr.cNvPr.set("descr", alt)
+    if sound:   # python-pptx writes every clip as a video
+        v = m._element.find(".//" + qn("a:videoFile"))
+        v.tag = qn("a:audioFile")
+        part = s.part.rels[v.get(qn("r:link"))].target_part
+        s.part.rels.pop(v.get(qn("r:link")))
+        v.set(qn("r:link"), s.part.relate_to(part, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/audio"))
+        serialized.default_content_types += (("mp3", "audio/mpeg"),)
+    if box is not None:
+        old = next(q for q in s.placeholders if q.placeholder_format.idx == box)._element
+        old.getparent().remove(old)
+    old = s._element.find(qn("p:timing"))   # the simple timing of python-pptx
+    if old is not None:
+        s._element.remove(old)
+    sid, length = m.shape_id, 2000 if sound else 6000
+    par = lambda inside, attrs='fill="hold"', when='<p:cond delay="0"/>': f'<p:par><p:cTn id="@" {attrs}><p:stCondLst>{when}</p:stCondLst><p:childTnLst>{inside}</p:childTnLst></p:cTn></p:par>'   # noqa: E731
+    target = f'<p:tgtEl><p:spTgt spid="{sid}"/></p:tgtEl>'
+    call = lambda cmd, dur: f'<p:cmd type="call" cmd="{cmd}"><p:cBhvr><p:cTn id="@" dur="{dur}" fill="hold"/>{target}</p:cBhvr></p:cmd>'   # noqa: E731
+    main = ""
+    if start == "auto":
+        main = ('<p:seq concurrent="1" nextAc="seek"><p:cTn id="@" dur="indefinite" nodeType="mainSeq"><p:childTnLst>'
+                + par(par(par(call("playFrom(0.0)", length), 'presetID="1" presetClass="mediacall" presetSubtype="0" fill="hold" nodeType="afterEffect"')), when='<p:cond delay="indefinite"/><p:cond evt="onBegin" delay="0"><p:tn val="2"/></p:cond>')
+                + '</p:childTnLst></p:cTn><p:prevCondLst><p:cond evt="onPrev" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:prevCondLst><p:nextCondLst><p:cond evt="onNext" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:nextCondLst></p:seq>')
+    media = "audio" if sound else "video"
+    stop = '<p:endCondLst><p:cond evt="onStopAudio" delay="0"><p:tgtEl><p:sldTgt/></p:tgtEl></p:cond></p:endCondLst>' if sound else ""
+    node = f'<p:{media}><p:cMediaNode vol="80000"><p:cTn id="@" fill="hold" display="0"><p:stCondLst><p:cond delay="indefinite"/></p:stCondLst>{stop}</p:cTn>{target}</p:cMediaNode></p:{media}>'
+    touch = (f'<p:seq concurrent="1" nextAc="seek"><p:cTn id="@" restart="whenNotActive" fill="hold" evtFilter="cancelBubble" nodeType="interactiveSeq"><p:stCondLst><p:cond evt="onClick" delay="0">{target}</p:cond></p:stCondLst><p:endSync evt="end" delay="0"><p:rtn val="all"/></p:endSync><p:childTnLst>'
+             + par(par(par(call("togglePause", 1), 'presetID="2" presetClass="mediacall" presetSubtype="0" fill="hold" nodeType="clickEffect"'))) + f'</p:childTnLst></p:cTn><p:nextCondLst><p:cond evt="onClick" delay="0">{target}</p:cond></p:nextCondLst></p:seq>')
+    x = f'<p:timing {NSP}><p:tnLst><p:par><p:cTn id="@" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>{main}{touch}{node}</p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>'
+    k = 0
+    while 'id="@"' in x:   # the numbers go up in the order of the file
+        k += 1
+        x = x.replace('id="@"', f'id="{k}"', 1)
+    s._element.append(etree.fromstring(x))
+    return m
+
+
+def section_5():
+    """The exam task Clatter Lane Marble Run Museum: the six slides, and the same slides with real video, sound, transitions and animations. The three media files come from scripts/make_powerpoint_igcse_media.py."""
+    from make_powerpoint_igcse_media import SPEAKER, marble_run
+    from make_powerpoint_igcse_section5 import MARBLE
+    icon, poster = svg_png(SPEAKER, 100, 100), svg_png(marble_run(0), 640, 360, 1)
+    for name, title, done in (("section-5-practice.pptx", "Clatter Lane Marble Run Museum (practice)", False), ("section-5-model-answer.pptx", "Clatter Lane Marble Run Museum (model answer)", True)):
+        d = new_deck(title)
+        for n, g in enumerate(MARBLE, 1):
+            s = add(d, {"title": TITLE, "content": CONTENT, "two": basic.TWO}[g["layout"]], g["title"], [g["subtitle"]] if n == 1 else g.get("body", []))
+            if not done:
+                continue
+            if n == 5:
+                s._element.set("show", "0")   # hidden
+            basic.transition(s, "fade", 1)
+            if n == 2:
+                clip(s, "marble-run.mp4", 17.14, 7.07, 14.39, 8.09, "auto", "A marble rolls down three ramps into a cup", poster, 2)
+            if n == 3:
+                clip(s, "finish-bell.mp3", 30.5, 15.8, 2.2, 2.2, "click", "The sound of the finish bell", icon)
+            if n == 6:
+                old = next(q for q in s.placeholders if q.placeholder_format.idx == 2)._element
+                old.getparent().remove(old)
+                p = s.shapes.add_picture(str(OUT / "spinning-wheel.gif"), Cm(22.25), Cm(8.6), height=Cm(5))
+                p._element.nvPicPr.cNvPr.set("descr", "A wheel with marbles spinning")
+            if n in (4, 6):
+                basic.animate(s, (s.placeholders[1], "appear", True))
+        basic.save(d, name)
+
+
+REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
+
+
+def go_to(part, where, tip=""):
+    """What a link needs: (r:id, action). where: a slide, "first" or an address (a file name, mailto: ...)."""
+    x = {} if not tip else {"tooltip": tip}
+    if where == "first":
+        return {"rid": "", "action": "ppaction://hlinkshowjump?jump=firstslide", **x}
+    if isinstance(where, str):
+        return {"rid": part.relate_to(where, REL + "hyperlink", is_external=True), **x}
+    return {"rid": part.relate_to(where.part, REL + "slide"), "action": "ppaction://hlinksldjump", **x}
+
+
+def hlink(el, g):
+    h = etree.SubElement(el, qn("a:hlinkClick"))
+    h.set(qn("r:id"), g["rid"])
+    for k in ("action", "tooltip"):
+        if k in g:
+            h.set(k, g[k])
+
+
+def link_words(s, words, where):
+    """These words of the slide become a link, as Insert > Link makes it: they get a run of their own."""
+    for p in (p for q in s.placeholders for p in q.text_frame.paragraphs):
+        if words not in "".join(r.text for r in p.runs):
+            continue
+        r = p.runs[0]
+        before, after = r.text.split(words, 1)
+        for t in (before, words, after):
+            if not t:
+                continue
+            n = p.add_run()
+            n.text = t
+            n._r.get_or_add_rPr().set("lang", "en-GB")
+            if t == words:
+                hlink(n._r.get_or_add_rPr(), go_to(s.part, where))
+        r._r.getparent().remove(r._r)
+        return
+    raise SystemExit("these words are not on the slide: " + words)
+
+
+def price_list():
+    """price-list.pdf: one page with made-up prices, printed by Chrome (needs playwright)."""
+    from playwright.sync_api import sync_playwright
+    rows = "".join(f"<tr><td>{a}<td>{b}<td>{c}" for a, b, c in (("Bread course", "4 evenings", "48.00"), ("Soups and stews", "2 evenings", "26.00"), ("Cakes", "1 evening", "15.00"), ("Groups of six or more", "any course", "10% less")))
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
+        pg = b.new_page()
+        pg.set_content('<html lang="en"><title>Copper Kettle Cooking School: price list</title><style>body{font:16pt Arial,sans-serif;margin:2cm}h1{font-size:26pt;color:#7c2d12}td,th{padding:10px 24px 10px 0;border-bottom:1px solid #999;text-align:left}</style>'
+                       f'<h1>Copper Kettle Cooking School</h1><h2>Full price list</h2><table><tr><th>Course<th>How long<th>Price{rows}</table><p>This is a made-up price list for a practice task.</p>')
+        pg.pdf(path=str(OUT / "price-list.pdf"), format="A4", tagged=True)
+        b.close()
+
+
+def section_6():
+    """The exam task Copper Kettle Cooking School: the six slides, and the same slides with real links and a sun that is an action button."""
+    from make_powerpoint_igcse_section6 import APPLE, KETTLE
+    from pptx.enum.shapes import MSO_SHAPE
+    price_list()
+    for name, title, done in (("section-6-practice.pptx", "Copper Kettle Cooking School (practice)", False), ("section-6-model-answer.pptx", "Copper Kettle Cooking School (model answer)", True)):
+        d = new_deck(title)
+        l = [add(d, TITLE if n == 0 else CONTENT, g["title"], [g["subtitle"]] if n == 0 else g["body"]) for n, g in enumerate(KETTLE)]
+        basic.picture(l[0], "apple", APPLE["x"], APPLE["y"], APPLE["w"], alt=APPLE["alt"])
+        if done:
+            link_words(l[1], "bread course", l[2])
+            link_words(l[3], "full price list", "price-list.pdf")
+            link_words(l[4], "Email the school", "mailto:hello@copperkettle.example?subject=Course%20question")
+            hlink(l[0].shapes[-1]._element.nvPicPr.cNvPr, go_to(l[0].part, l[1], "See our courses"))
+            o = l[5].shapes.add_shape(MSO_SHAPE.SUN, Cm(28.5), Cm(14), Cm(4), Cm(4))
+            o._element.find(qn("p:style")).find(qn("a:effectRef")).set("idx", "0")
+            hlink(o._element.nvSpPr.cNvPr, go_to(l[5].part, "first"))
+        basic.save(d, name)
+
+
+def loop(d):
+    """Set Up Slide Show with Loop continuously until 'Esc', as PowerPoint writes it in presProps.xml."""
+    from pptx.opc.package import Part
+    part = next(r.target_part for r in d.part.rels.values() if r.reltype.endswith("/presProps"))
+    x = etree.fromstring(part.blob)
+    P = "http://schemas.openxmlformats.org/presentationml/2006/main"
+    for old in x.findall(f"{{{P}}}showPr"):
+        x.remove(old)
+    show = etree.Element(f"{{{P}}}showPr", loop="1", showNarration="1", useTimings="1")
+    etree.SubElement(show, f"{{{P}}}present")
+    x.insert(0, show)
+    assert isinstance(part, Part)
+    part._blob = etree.tostring(x, xml_declaration=True, encoding="UTF-8", standalone=True)
+
+
+def section_7():
+    """The exam task Blue Door Pottery Studio: the seven slides, and the same slides with a hidden slide, notes, timings and a loop."""
+    from make_powerpoint_igcse_section7 import POTTERY, SAY
+    for name, title, done in (("section-7-practice.pptx", "Blue Door Pottery Studio (practice)", False), ("section-7-model-answer.pptx", "Blue Door Pottery Studio (model answer)", True)):
+        d = new_deck(title)
+        l = [add(d, TITLE if n == 0 else CONTENT, g["title"], [g["subtitle"]] if n == 0 else g["body"]) for n, g in enumerate(POTTERY)]
+        if done:
+            l[4]._element.set("show", "0")   # hidden
+            l[3].notes_slide.notes_text_frame.text = SAY
+            for s in l:
+                s._element.append(etree.fromstring('<p:transition xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" advClick="0" advTm="8000"/>'))   # After 00:08, not On Mouse Click
+            loop(d)
+        basic.save(d, name)
+
+
+def master_line(d, x, y, w, colour, pt):
+    """A straight line on the slide master, behind the words of every layout."""
+    n = max(s.shape_id for s in d.slide_master.shapes) + 1
+    d.slide_master.shapes._spTree.append(etree.fromstring(
+        f'<p:cxnSp {NSP}><p:nvCxnSpPr><p:cNvPr id="{n}" name="Line"/><p:cNvCxnSpPr/><p:nvPr userDrawn="1"/></p:nvCxnSpPr><p:spPr><a:xfrm><a:off x="{Cm(x)}" y="{Cm(y)}"/><a:ext cx="{Cm(w)}" cy="0"/></a:xfrm><a:prstGeom prst="line"><a:avLst/></a:prstGeom>'
+        f'<a:ln w="{round(pt * 12700)}"><a:solidFill><a:srgbClr val="{colour}"/></a:solidFill></a:ln></p:spPr></p:cxnSp>'))
+
+
+def section_8():
+    """The empty start of both practice papers, their text and data files, and the two finished presentations."""
+    from make_powerpoint_igcse_section1 import bare
+    from make_powerpoint_igcse_section8 import CAR, CAVE, COLD, HILL, ICE, KIDS, RIDE, RIDES, VISITS
+    from pptx.enum.dml import MSO_THEME_COLOR
+    from pptx.enum.shapes import MSO_SHAPE
+    txt(ICE)
+    rtf(HILL["name"], [(int(p[0][-1]), p[1]) for p in HILL["paras"]])
+    for name, data in (("ice-visitors.csv", VISITS), ("cable-rides.csv", RIDES)):
+        (OUT / name).write_text("".join(",".join(r) + "\n" for r in data), encoding="ascii", newline="\r\n")
+    d = new_deck("Practice papers (start)")
+    d.slides.add_slide(d.slide_layouts[TITLE])
+    basic.save(d, "section-8-practice.pptx")
+
+    def start(title, slides):
+        d = new_deck(title)
+        footer_places(d)
+        out = []
+        for n, g in enumerate(slides):
+            points = [g["subtitle"]] if n == 0 else g["body"]
+            s = add(d, {"title": TITLE, "content": CONTENT, "two": basic.TWO}[g["layout"]], bare(g["title"][0]) if isinstance(g["title"], list) else g["title"], [bare(p) for p in points])
+            sub(s, *[k for k, p in enumerate(points) if isinstance(p, dict) and p.get("f")])
+            out.append(s)
+        return d, out
+    d, s = start("Frost Hollow Ice Cave (model answer)", CAVE)
+    master_line(d, 2.33, 17.4, 29.21, "002060", 3)
+    exam_chart(s[2], 2, 17.14, "pie", KIDS, "Children in the cave", out=0, colour=MSO_THEME_COLOR.ACCENT_1, alt="Pie chart: 55% of the children come in winter, and this sector is pulled out")
+    s[1].notes_slide.notes_text_frame.text = COLD
+    s[4]._element.set("show", "0")   # hidden
+    link_words(s[5], "safety rules", s[3])
+    for x in s:
+        basic.foot9(x, "Sam Lee ZZ999 9999")
+    basic.save(d, "section-8-model-answer.pptx")
+    d, s = start("Kite Hill Cable Car (model answer)", CAR)
+    r = d.slide_master._element.find(qn("p:txStyles")).find(qn("p:titleStyle")).find(qn("a:lvl1pPr")).find(qn("a:defRPr")).find(qn("a:solidFill"))
+    for c in list(r):
+        r.remove(c)
+    etree.SubElement(r, qn("a:srgbClr"), val="002060")
+    exam_chart(s[2], 2, 17.14, "column", RIDE, "Passengers at the weekend", legend=True, scale=(0, 350, 50), ct="Day", vt="Number of Passengers", alt="Column chart: most passengers ride on Saturday, and on each day more people go up than down")
+    o = s[5].shapes.add_shape(MSO_SHAPE.STAR_5_POINT, Cm(29), Cm(14), Cm(3), Cm(3))
+    o._element.find(qn("p:style")).find(qn("a:effectRef")).set("idx", "0")
+    hlink(o._element.nvSpPr.cNvPr, go_to(s[5].part, s[4]))
+    for x in s:
+        basic.foot9(x)
+    basic.save(d, "section-8-model-answer-2.pptx")
 
 
 if __name__ == "__main__":

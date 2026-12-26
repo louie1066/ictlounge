@@ -2,6 +2,7 @@
 Same look and helpers as the other courses: white background, Arial, 640 x 480, text 18px or larger. The alt text and the <title> come from
 ALT in the section script. Add a function for each new section. New file names only (browser cache). gate(), switch() and lamp() are also
 used by the section pictures and the worksheets."""
+import atexit
 import json
 import re
 import subprocess
@@ -38,7 +39,8 @@ def gate(kind, x, y, s=2.4, name=True, sw=3, fill="#ffffff", ink=INK, lead=14):
     if bub:
         parts.append(f'<circle cx="{ox + bub * s:.1f}" cy="{y}" r="{4 * s:.1f}" fill="{fill}" stroke="{ink}" stroke-width="{sw}"/>')
     if name:
-        parts.append(text(ox + {"AND": 34, "OR": 35, "NOT": 27, "NAND": 31, "NOR": 32, "XOR": 40}[kind] * s, y + 3.4 * s, kind, size=round(9.5 * s), bold=True))
+        mid, big = {"AND": (35, 12.5), "OR": (36, 13), "NOT": (27, 9.8), "NAND": (32, 11.5), "NOR": (34, 11.5), "XOR": (40, 11.5)}[kind]
+        parts.append(text(f"{ox + mid * s:.1f}", f"{y + big * .36 * s:.1f}", kind, size=round(big * s, 1), bold=True))
     return parts, ox + (74 + lead - 12) * s, [ty + k * s for k in ys]
 
 
@@ -48,7 +50,7 @@ def wire(d, on=False, w=5):
 
 def switch(x, y, on, w=74, h=110):
     """A wall switch: the top half pressed for on, the bottom half for off."""
-    return [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#f8fafc" stroke="{INK}" stroke-width="3"/>',
+    return [f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#e2e8f0" stroke="{INK}" stroke-width="3"/><circle cx="{x + w / 2}" cy="{y + h * .08:.1f}" r="2.6" fill="#64748b"/><circle cx="{x + w / 2}" cy="{y + h * .92:.1f}" r="2.6" fill="#64748b"/><rect x="{x + w * .24:.0f}" y="{y + h * .16:.0f}" width="{w * .52:.0f}" height="{h * .68:.0f}" rx="5" fill="#ffffff"/>',
             f'<rect x="{x + w * .24:.0f}" y="{y + h * (.16 if on else .5):.0f}" width="{w * .52:.0f}" height="{h * .34:.0f}" rx="5" fill="{ON if on else "#64748b"}"/>',
             f'<rect x="{x + w * .24:.0f}" y="{y + h * .16:.0f}" width="{w * .52:.0f}" height="{h * .68:.0f}" rx="5" fill="none" stroke="{INK}" stroke-width="2.5"/>']
 
@@ -58,14 +60,24 @@ def lamp(x, y, on, r=36):
     c = LAMP if on else ("#e5e7eb", "#6b7280")
     rays = "".join(f'<path d="M{x + (r + 8) * a:.1f} {y + (r + 8) * b:.1f}L{x + (r + 21) * a:.1f} {y + (r + 21) * b:.1f}" stroke="#ca8a04" stroke-width="5" stroke-linecap="round"/>'
                    for a, b in ((0, -1), (.71, -.71), (-.71, -.71), (1, 0))) if on else ""   # no ray on the left, where the wire comes in
-    return [rays, f'<rect x="{x - r * .36:.1f}" y="{y + r * .82:.1f}" width="{r * .72:.1f}" height="{r * .62:.1f}" rx="4" fill="#94a3b8" stroke="{INK}" stroke-width="2.5"/>',
-            f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c[0]}" stroke="{c[1]}" stroke-width="3.5"/>',
+    glow = f'<circle cx="{x}" cy="{y}" r="{r + 9}" fill="#fde047" opacity=".35"/>' if on else ""
+    k = r * .62   # where the glass meets the cap
+    return [glow, rays, f'<rect x="{x - r * .38:.1f}" y="{y + r * .95:.1f}" width="{r * .76:.1f}" height="{r * .5:.1f}" rx="{r * .1:.1f}" fill="#94a3b8" stroke="{INK}" stroke-width="2.5"/><path d="M{x - r * .38:.1f} {y + r * 1.12:.1f}h{r * .76:.1f}M{x - r * .38:.1f} {y + r * 1.28:.1f}h{r * .76:.1f}" stroke="{INK}" stroke-width="1.8"/>',
+            f'<path d="M{x - r * .4:.1f} {y + r:.1f}Q{x - r * .42:.1f} {y + r * .84:.1f} {x - k:.1f} {y + r * .66:.1f}A{r * .92:.1f} {r * .92:.1f} 0 1 1 {x + k:.1f} {y + r * .66:.1f}Q{x + r * .42:.1f} {y + r * .84:.1f} {x + r * .4:.1f} {y + r:.1f}Z" fill="{c[0]}" stroke="{c[1]}" stroke-width="3" stroke-linejoin="round"/><path d="M{x - r * .6:.1f} {y - r * .1:.1f}A{r * .6:.1f} {r * .6:.1f} 0 0 1 {x - r * .15:.1f} {y - r * .6:.1f}" fill="none" stroke="#ffffff" stroke-width="{max(2, r * .11):.1f}" stroke-linecap="round" opacity=".8"/>',
             f'<path d="M{x - r * .3:.1f} {y + r * .5:.1f}L{x - r * .3:.1f} {y}L{x} {y + r * .25:.1f}L{x + r * .3:.1f} {y}L{x + r * .3:.1f} {y + r * .5:.1f}" fill="none" stroke="{c[1]}" stroke-width="3" stroke-linejoin="round"/>']
 
 
 def bit(x, y, v, r=20):
     c = GREEN[1] if v else "#475569"
     return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>' + text(x, y + r * .38, v, size=round(r * 1.15), bold=True, fill="#ffffff")
+
+
+GRID = 'stroke="#94a3b8" stroke-width="1.5"'   # the lines between the cells of a table
+
+
+def frame(x, y, w, h, top):
+    """The edge of a table, and a stronger line under its headings."""
+    return (f'<path d="M{x} {y + top}H{x + w}" stroke="{LINE}" stroke-width="2.5"/><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="none" stroke="{LINE}" stroke-width="3"/>')
 
 
 def tt(expr, x, y, cw=62, rh=44, size=24, marks=(), blank=False, work=(), outs=("X",)):
@@ -88,7 +100,11 @@ def tt(expr, x, y, cw=62, rh=44, size=24, marks=(), blank=False, work=(), outs=(
             out.append(f'<rect x="{x + k * cw}" y="{y + (r + 1) * rh}" width="{cw}" height="{rh}" fill="{fill}" stroke="{LINE}" stroke-width="2"/>')
             if not (blank and (last or is_work(k))):
                 out.append(text(x + (k + .5) * cw, y + (r + 1.68) * rh, val, size=size, bold=last or is_work(k)))
-    return out
+    out = [c.replace(f'stroke="{LINE}" stroke-width="2"', GRID) for c in out]
+    return out[:-1] + [out[-1] + frame(x, y, len(names) * cw, (len(rows) + 1) * rh, rh)]   # still two shapes for each cell, for table_stages()
+
+
+HALO = '<text stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke"'   # a white edge, so a letter on a wire is easy to read
 
 
 def circuit(expr, x, y, s=1.5, row=None, gap=34, name=True, sw=3, tags=(), size=None, ins=None, ink=INK, out="X"):
@@ -109,8 +125,14 @@ def circuit(expr, x, y, s=1.5, row=None, gap=34, name=True, sw=3, tags=(), size=
             py = y + letters.index(t) * row
             parts.append(text(x, py + size * .36, t, size=size, bold=True))
             return x + size * .7, py
-        kids = [place(k) for k in t[1:]]
-        gy = sum(k[1] for k in kids) / len(kids)
+        pair = len(t) == 3 and all(isinstance(k, str) for k in t[1:]) and abs(letters.index(t[1]) - letters.index(t[2])) == 1
+        if pair:   # two letters of one gate stand in front of its two pins, so the wires are straight
+            gy = y + (letters.index(t[1]) + letters.index(t[2])) / 2 * row
+            kids = [(x + size * .7, gy + (10 if letters.index(k) > letters.index(o) else -10) * s) for k, o in ((t[1], t[2]), (t[2], t[1]))]
+            parts.extend(text(x, round(ky + size * .36, 1), k, size=min(size, round(19 * s)), bold=True) for (_, ky), k in zip(kids, t[1:]))
+        else:
+            kids = [place(k) for k in t[1:]]
+            gy = sum(k[1] for k in kids) / len(kids)
         g, ox, pins = gate(t[0], col(depth(t)), gy, s, name=name, sw=sw, ink=ink)
         for (kx, ky), py in zip(kids, pins):
             mid = col(depth(t)) - gap * .5
@@ -122,7 +144,7 @@ def circuit(expr, x, y, s=1.5, row=None, gap=34, name=True, sw=3, tags=(), size=
     parts.append(text(ox + size * .65, gy + size * .36, out, size=size, bold=True))
     for letter, expr2 in zip("PQR", tags):
         px, py = where[expr2]
-        parts.append(text(px + gap * .2, py - size * .4, letter, size=size, bold=True, fill=PURPLE[1]))
+        parts.append(text(px + gap * .2, py - size * .4, letter, size=size, bold=True, fill=PURPLE[1]).replace("<text", HALO))
     return parts, ox + size * 1.1, where
 
 
@@ -154,7 +176,11 @@ def split_circuit(expr, x, y, s=1.0, ins=None, room=0, name=True, sw=3, size=Non
             where[p["says"]] = (px + 74 * s, py)
     for letter, part in zip("PQR", tags):
         px, py = where[part]
-        parts.append(text(round(px - 2 * s, 1), round(py + size * 1.05, 1), letter, size=size, bold=True, fill=PURPLE[1]))
+        turn = next((float(v[1]) for w in parts if (v := re.match(rf'<path d="M{px:.1f} {py:.1f}H[\d.]+V([\d.]+)', w))), py - 1)
+        if turn > py + 1:   # the wire goes down here, so the letter stands above it
+            parts.append(text(round(px + size * .1, 1), round(py - size * .36, 1), letter, size=size, bold=True, fill=PURPLE[1]).replace("<text", HALO))
+            continue
+        parts.append(text(round(px + size * .1, 1), round(py + size * 1.02, 1), letter, size=size, bold=True, fill=PURPLE[1]).replace("<text", HALO))
     return parts, right, where, Y(max(edges)), dots, letters
 
 
@@ -166,17 +192,100 @@ def write(name, title, parts, folder=OUT):
     folder.mkdir(parents=True, exist_ok=True)
     (folder / f"{name}.svg").write_text(svg(title, [p for p in parts if p]), encoding="utf-8")
     print("wrote", name)
+    WRITTEN.append(str(folder / f"{name}.svg"))
+
+
+FINISH = Path(__file__).resolve().with_name("finish_diagrams.js")
+WRITTEN = []   # light, shade and arrow heads are added to all of them at the end (scripts/finish_diagrams.js)
+atexit.register(lambda: WRITTEN and subprocess.run(["node", str(FINISH), *WRITTEN], check=True))
+
+
+def panel(x, y, w, h, sky, floor=None, level=0, more=""):
+    """A picture with round corners: a sky or a wall, and a floor whose top is at height level. more: what stands behind."""
+    n = f"p{x}-{y}"
+    return [f'<defs><clipPath id="{n}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12"/></clipPath><linearGradient id="{n}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{sky[0]}"/><stop offset="1" stop-color="{sky[1]}"/></linearGradient></defs>'
+            f'<g clip-path="url(#{n})"><path d="M{x} {y}h{w}v{h}h-{w}z" fill="url(#{n}s)"/>{more}' + (f'<path d="M{x} {level}h{w}V{y + h}h-{w}z" fill="{floor}"/>' if floor else "") + "</g>"]
+
+
+def cloud(x, y, s=1.0):
+    return f'<path transform="translate({x} {y}) scale({s})" d="M0 0a17 17 0 0 1 6 -33a25 25 0 0 1 46 -5a19 19 0 0 1 17 38z" fill="#ffffff" opacity=".85"/>'
+
+
+def hills(x, w, y, a="#86efac", b="#4ade80"):
+    return f'<path d="M{x} {y}V{y - 26}Q{x + w * .16:.0f} {y - 62} {x + w * .36:.0f} {y - 20}Q{x + w * .6:.0f} {y - 70} {x + w * .8:.0f} {y - 22}Q{x + w * .92:.0f} {y - 48} {x + w} {y - 30}V{y}Z" fill="{a}" opacity=".7"/><path d="M{x} {y}V{y - 8}Q{x + w * .3:.0f} {y - 34} {x + w * .55:.0f} {y - 8}Q{x + w * .78:.0f} {y - 36} {x + w} {y - 8}V{y}Z" fill="{b}" opacity=".7"/>'
+
+
+def sun(x, y, r=26):
+    rays = "".join(f'<path d="M{x + (r + 6) * a:.1f} {y + (r + 6) * b:.1f}L{x + (r + 15) * a:.1f} {y + (r + 15) * b:.1f}" stroke="#eab308" stroke-width="4" stroke-linecap="round"/>' for a, b in ((1, 0), (.71, .71), (0, 1), (-.71, .71), (-1, 0), (-.71, -.71), (0, -1), (.71, -.71)))
+    return rays + f'<circle cx="{x}" cy="{y}" r="{r}" fill="#facc15" stroke="#a16207" stroke-width="3"/>'
+
+
+def face(x, y, r=16, hair="#7c2d12", happy=True):
+    """A head with its middle at x, y."""
+    ear = lambda k: f'<circle cx="{x + k * (r - .5):.1f}" cy="{y + 2}" r="{r * .23:.1f}" fill="#fcd9b6" stroke="#8a5a3a" stroke-width="2"/>'
+    mouth = f'M{x - r * .32:.1f} {y + r * .45:.1f}' + (f'q{r * .32:.1f} {r * .34:.1f} {r * .64:.1f} 0' if happy else f'h{r * .64:.1f}')
+    return (ear(-1) + ear(1) + f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fcd9b6" stroke="{INK}" stroke-width="2.5"/><g fill="#f87171" opacity=".35"><circle cx="{x - r * .56:.1f}" cy="{y + r * .4:.1f}" r="{r * .2:.1f}"/><circle cx="{x + r * .56:.1f}" cy="{y + r * .4:.1f}" r="{r * .2:.1f}"/></g>'
+            f'<path d="M{x - r} {y + 1}A{r} {r} 0 0 1 {x + r} {y + 1}Q{x + r * .62:.1f} {y - r * .2:.1f} {x + r * .3:.1f} {y - r * .52:.1f}Q{x - r * .3:.1f} {y - r * .1:.1f} {x - r} {y + 1}Z" fill="{hair}" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>'
+            f'<circle cx="{x - r * .36:.1f}" cy="{y + r * .12:.1f}" r="{r * .12:.1f}" fill="{INK}"/><circle cx="{x + r * .36:.1f}" cy="{y + r * .12:.1f}" r="{r * .12:.1f}" fill="{INK}"/><path d="{mouth}" fill="none" stroke="{INK}" stroke-width="2" stroke-linecap="round"/>')
+
+
+def car_top(x, y, colour, w=70, h=112):
+    """A car from above with its top left corner at x, y: tyres, mirrors, glass and lights."""
+    X, Y = lambda k: f"{x + w * k:.1f}", lambda k: f"{y + h * k:.1f}"
+    tyre = "".join(f'<rect x="{x + dx:.1f}" y="{Y(k)}" width="{w * .09:.1f}" height="{h * .17:.1f}" rx="3" fill="#0f172a"/>' for dx in (-w * .045, w * .955) for k in (.13, .7))
+    return (tyre + f'<path d="M{X(0)} {Y(.36)}l-{w * .1:.1f} -{h * .035:.1f}v-{h * .05:.1f}l{w * .1:.1f} {h * .02:.1f}zM{X(1)} {Y(.36)}l{w * .1:.1f} -{h * .035:.1f}v-{h * .05:.1f}l-{w * .1:.1f} {h * .02:.1f}z" fill="{colour}" stroke="{INK}" stroke-width="2"/>'
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{w * .28:.1f}" fill="{colour}" stroke="{INK}" stroke-width="3"/>'
+            f'<path d="M{X(.22)} {Y(.05)}Q{X(.26)} {Y(.18)} {X(.2)} {Y(.27)}M{X(.78)} {Y(.05)}Q{X(.74)} {Y(.18)} {X(.8)} {Y(.27)}" fill="none" stroke="{INK}" stroke-width="1.5" opacity=".35"/>'
+            f'<path d="M{X(.14)} {Y(.31)}Q{X(.5)} {Y(.2)} {X(.86)} {Y(.31)}L{X(.77)} {Y(.44)}Q{X(.5)} {Y(.39)} {X(.23)} {Y(.44)}ZM{X(.23)} {Y(.78)}Q{X(.5)} {Y(.82)} {X(.77)} {Y(.78)}L{X(.84)} {Y(.88)}Q{X(.5)} {Y(.95)} {X(.16)} {Y(.88)}Z" fill="#334155" stroke="{INK}" stroke-width="1.5"/>'
+            f'<path d="M{X(.12)} {Y(.37)}L{X(.19)} {Y(.47)}V{Y(.58)}L{X(.12)} {Y(.58)}ZM{X(.88)} {Y(.37)}L{X(.81)} {Y(.47)}V{Y(.58)}L{X(.88)} {Y(.58)}ZM{X(.12)} {Y(.61)}H{X(.19)}V{Y(.74)}L{X(.12)} {Y(.82)}ZM{X(.88)} {Y(.61)}H{X(.81)}V{Y(.74)}L{X(.88)} {Y(.82)}Z" fill="#475569"/>'
+            f'<path d="M{X(.3)} {Y(.3)}l{w * .1:.1f} -{h * .015:.1f}l-{w * .07:.1f} {h * .12:.1f}l-{w * .06:.1f} {h * .01:.1f}z" fill="#ffffff" opacity=".45"/>'
+            f'<ellipse cx="{X(.2)}" cy="{Y(.055)}" rx="{w * .1:.1f}" ry="{h * .03:.1f}" fill="#fef08a" stroke="{INK}" stroke-width="1.5"/><ellipse cx="{X(.8)}" cy="{Y(.055)}" rx="{w * .1:.1f}" ry="{h * .03:.1f}" fill="#fef08a" stroke="{INK}" stroke-width="1.5"/>'
+            f'<rect x="{X(.12)}" y="{Y(.955)}" width="{w * .18:.1f}" height="{h * .03:.1f}" rx="2" fill="#dc2626"/><rect x="{X(.7)}" y="{Y(.955)}" width="{w * .18:.1f}" height="{h * .03:.1f}" rx="2" fill="#dc2626"/>')
+
+
+def siren(x, y, on, s=1.0):
+    """An alarm light: x, y is the left end of its base."""
+    ray = '<path d="M-8 -34l-13 -8M34 -50v-16M76 -34l13 -8" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>' if on else ""
+    return (f'<g transform="translate({x} {y}) scale({s})">{ray}<path d="M8 0V-6a26 26 0 0 1 52 0V0z" fill="{"#ef4444" if on else "#94a3b8"}" stroke="{INK}" stroke-width="3"/><path d="M19 -8a16 16 0 0 1 10 -14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".7"/>'
+            f'<path d="M22 0V-10q12 -8 24 0V0z" fill="{"#fde047" if on else "#cbd5e1"}" opacity=".8"/><rect x="0" y="0" width="68" height="13" rx="4" fill="#334155" stroke="{INK}" stroke-width="2.5"/></g>')
+
+
+def lever(x, y, w=66, h=100):
+    """A lever that is pulled down, on its box with the top left corner at x, y."""
+    a, b, tx, ty = x + w / 2, y + h * .4, x + w * 1.5, y + h * .94
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" fill="#64748b" stroke="{INK}" stroke-width="3"/><rect x="{x + w * .36:.1f}" y="{y + h * .12:.1f}" width="{w * .28:.1f}" height="{h * .76:.1f}" rx="7" fill="#1e293b"/>'
+            + "".join(f'<circle cx="{x + dx}" cy="{y + dy}" r="2.6" fill="#cbd5e1"/>' for dx in (8, w - 8) for dy in (8, h - 8)) +
+            f'<path d="M{a} {b}L{tx} {ty}" stroke="{INK}" stroke-width="13" stroke-linecap="round"/><path d="M{a} {b}L{tx} {ty}" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/><circle cx="{a}" cy="{b}" r="9" fill="#94a3b8" stroke="{INK}" stroke-width="2.5"/><circle cx="{tx}" cy="{ty}" r="{w * .22:.1f}" fill="#ef4444" stroke="{INK}" stroke-width="3"/>')
+
+
+def chest(x, y, w=180):
+    """An open treasure chest full of gold, w wide. x, y: the left end of the edge of the box."""
+    s = w / 180
+    coins = "".join(f'<circle cx="{a}" cy="{b}" r="13" fill="#facc15" stroke="#a16207" stroke-width="2.5"/><circle cx="{a}" cy="{b}" r="8" fill="none" stroke="#ca8a04" stroke-width="1.6"/>' for a, b in ((36, -8), (64, -16), (92, -22), (120, -16), (146, -8), (50, -4), (78, -5), (108, -5), (132, -3)))
+    planks = '<path d="M20 24H160M20 48H160" stroke="#7c2d12" stroke-width="2" opacity=".7"/>'
+    band = lambda a: f'<rect x="{a}" y="0" width="18" height="72" rx="2" fill="#facc15" stroke="{INK}" stroke-width="3"/><circle cx="{a + 9}" cy="12" r="2.6" fill="#854d0e"/><circle cx="{a + 9}" cy="60" r="2.6" fill="#854d0e"/>'
+    return (f'<g transform="translate({x} {y}) scale({s:.3f})"><ellipse cx="90" cy="74" rx="104" ry="8" fill="#0f172a" opacity=".16"/><path d="M0 0L22 -64Q90 -76 158 -64L180 0Z" fill="#a16207" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><path d="M16 0L34 -48Q90 -58 146 -48L164 0Z" fill="#5b2a0c" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+            f'<path d="M22 -64L0 0M158 -64L180 0" stroke="#facc15" stroke-width="7"/><path d="M90 -4L40 -92H140Z" fill="#fde047" opacity=".28"/>{coins}<path d="M66 -30l5 -9l5 9l9 5l-9 5l-5 9l-5 -9l-9 -5z" fill="#ffffff"/>'
+            f'<rect x="0" y="0" width="180" height="72" rx="6" fill="#b45309" stroke="{INK}" stroke-width="3"/>{planks}{band(6)}{band(156)}<rect x="72" y="-3" width="36" height="40" rx="6" fill="#facc15" stroke="{INK}" stroke-width="3"/><circle cx="90" cy="13" r="6" fill="{INK}"/><path d="M90 14V27" stroke="{INK}" stroke-width="5" stroke-linecap="round"/></g>')
 
 
 def fridge(x, y, is_open):
-    p = [f'<rect x="{x}" y="{y}" width="130" height="210" rx="10" fill="{"#fef9c3" if is_open else "#e2e8f0"}" stroke="{INK}" stroke-width="3"/>']
+    p = [f'<path d="M{x + 14} {y + 208}v9h14v-9M{x + 102} {y + 208}v9h14v-9" fill="#475569"/><rect x="{x}" y="{y}" width="130" height="210" rx="12" fill="#cbd5e1" stroke="{INK}" stroke-width="3"/>']
     if is_open:
-        p += [f'<path d="M{x + 8} {y + k}H{x + 122}" stroke="#94a3b8" stroke-width="4"/>' for k in (80, 140)]
-        p += [f'<rect x="{x + 22}" y="{y + 52}" width="18" height="26" rx="3" fill="#60a5fa"/><circle cx="{x + 84}" cy="{y + 126}" r="12" fill="#ef4444"/><rect x="{x + 28}" y="{y + 170}" width="60" height="28" rx="4" fill="#86efac"/>',
-              f'<circle cx="{x + 65}" cy="{y + 22}" r="13" fill="#facc15" stroke="#a16207" stroke-width="3"/>',
-              f'<path d="M{x + 130} {y}L{x + 184} {y + 24}V{y + 234}L{x + 130} {y + 210}Z" fill="#cbd5e1" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>']
+        shelf = lambda k: f'<path d="M{x + 10} {y + k}H{x + 120}" stroke="#94a3b8" stroke-width="5"/><path d="M{x + 10} {y + k - 1.5}H{x + 120}" stroke="#ffffff" stroke-width="1.5"/>'
+        p += [f'<rect x="{x + 9}" y="{y + 9}" width="112" height="192" rx="7" fill="#fef9c3" stroke="#94a3b8" stroke-width="2.5"/>', f'<path d="M{x + 65} {y + 18}L{x + 12} {y + 150}H{x + 118}Z" fill="#fde047" opacity=".4"/>', shelf(80), shelf(140),
+              f'<path d="M{x + 22} {y + 78}V{y + 52}l9 -9l9 9V{y + 78}Z" fill="#60a5fa" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/><path d="M{x + 22} {y + 60}h18v10h-18z" fill="#ffffff"/>',
+              f'<path d="M{x + 60} {y + 78}V{y + 58}h22v20z" fill="#fb923c" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/><path d="M{x + 58} {y + 58}h26v-6h-26z" fill="#ffffff" stroke="{INK}" stroke-width="2"/>',
+              f'<path d="M{x + 92} {y + 78}V{y + 58}q0 -4 4 -6v-8h6v8q4 2 4 6V{y + 78}Z" fill="#4ade80" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>',
+              f'<circle cx="{x + 84}" cy="{y + 125}" r="12" fill="#ef4444" stroke="{INK}" stroke-width="2"/><path d="M{x + 84} {y + 114}q1 -6 6 -8" fill="none" stroke="#15803d" stroke-width="3" stroke-linecap="round"/><path d="M{x + 24} {y + 137}q2 -20 22 -20t22 20z" fill="#facc15" stroke="{INK}" stroke-width="2"/><circle cx="{x + 40}" cy="{y + 128}" r="3" fill="#ca8a04"/><circle cx="{x + 52}" cy="{y + 126}" r="2.6" fill="#ca8a04"/>',
+              f'<rect x="{x + 18}" y="{y + 158}" width="94" height="38" rx="5" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/><circle cx="{x + 40}" cy="{y + 180}" r="9" fill="#22c55e"/><circle cx="{x + 58}" cy="{y + 182}" r="8" fill="#16a34a"/><path d="M{x + 72} {y + 188}l26 -12" stroke="#f97316" stroke-width="7" stroke-linecap="round"/><path d="M{x + 50} {y + 164}h30" stroke="#15803d" stroke-width="3" stroke-linecap="round"/>',
+              f'<circle cx="{x + 65}" cy="{y + 24}" r="21" fill="#fde047" opacity=".5"/><circle cx="{x + 65}" cy="{y + 22}" r="12" fill="#facc15" stroke="#a16207" stroke-width="2.5"/>',
+              f'<path d="M{x + 130} {y + 2}L{x + 184} {y + 24}V{y + 234}L{x + 130} {y + 210}Z" fill="#e2e8f0" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>',
+              *(f'<path d="M{x + 137} {y + k}l38 15v22l-38 -15z" fill="#bae6fd" stroke="#64748b" stroke-width="2" stroke-linejoin="round"/>' for k in (58, 112, 166)), f'<path d="M{x + 144} {y + 61}v-14l7 -4v21zM{x + 158} {y + 67}v-18l8 3v18z" fill="#f87171" stroke="{INK}" stroke-width="1.5"/>']
     else:
-        p += [f'<path d="M{x} {y + 70}H{x + 130}" stroke="{INK}" stroke-width="3"/><path d="M{x + 16} {y + 26}V{y + 54}M{x + 16} {y + 88}V{y + 136}" stroke="{INK}" stroke-width="7" stroke-linecap="round"/>']
+        p += [f'<path d="M{x + 2} {y + 70}H{x + 128}" stroke="{INK}" stroke-width="3"/><path d="M{x + 10} {y + 12}V{y + 62}M{x + 10} {y + 80}V{y + 196}" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".7"/>',
+              *(f'<path d="M{x + 24} {y + a}V{y + b}" stroke="{INK}" stroke-width="9" stroke-linecap="round"/><path d="M{x + 24} {y + a}V{y + b}" stroke="#94a3b8" stroke-width="4.5" stroke-linecap="round"/>' for a, b in ((26, 54), (88, 136))),
+              f'<path d="M{x + 76} {y + 96}h30v26h-30z" fill="#fef08a" stroke="#a16207" stroke-width="1.5" transform="rotate(5 {x + 90} {y + 108})"/><path d="M{x + 82} {y + 106}h18M{x + 82} {y + 113}h12" stroke="#a16207" stroke-width="2" transform="rotate(5 {x + 90} {y + 108})"/><circle cx="{x + 92}" cy="{y + 96}" r="4" fill="#ef4444"/>']
     return p
 
 
@@ -185,12 +294,15 @@ def expression_parts(name, key, title, words, foot, size=52, folder=OUT):
     foot: [(text, colour)] lines under it."""
     cw, gap = size * .6, size * .34
     total = sum(len(w[0]) * cw for w in words) + gap * (len(words) - 1)
-    x, y, parts = 320 - total / 2, 236, [head(title)]
+    ups, downs = (max([len(w[2]) for w in words if w[1] and w[3] == side] or [0]) for side in ("up", "down"))
+    above, below = size + (56 + 25 * ups if ups else 0), size * .4 + (52 + 25 * downs if downs else 0)
+    pad = min(6, gap * .36)
+    x, y, parts = 320 - total / 2, round((58 + 474 - len(foot) * 66 + above - below) / 2), [head(title)]
     for t, col, label, side in words:
         w = len(t) * cw
         if col:
             up, mid = side == "up", x + w / 2
-            parts.append(f'<rect x="{x - 6:.0f}" y="{y - size:.0f}" width="{w + 12:.0f}" height="{size * 1.4:.0f}" rx="8" fill="{col[0]}" stroke="{col[1]}" stroke-width="3"/>')
+            parts.append(f'<rect x="{x - pad:.1f}" y="{y - size:.0f}" width="{w + 2 * pad:.1f}" height="{size * 1.4:.0f}" rx="8" fill="{col[0]}" stroke="{col[1]}" stroke-width="3"/>')
             parts.append(arrow(f"M{mid:.0f} {y - size - 46 if up else y + size * .4 + 46:.0f}V{y - size - 8 if up else y + size * .4 + 8:.0f}", color=col[1], width=3))
             for k, line in enumerate(label):
                 parts.append(text(round(mid), round((y - size - 56 - (len(label) - 1 - k) * 25) if up else y + size * .4 + 70 + k * 25), line, size=22, bold=k == 0, fill=col[1] if k == 0 else INK))
@@ -231,7 +343,8 @@ def table_stages(name, key, title, expr, work=(), rows_first="", cols=None):
                     cell = re.sub(r'fill="[^"]+"', 'fill="#fef3c7"', cell, count=1)
                 elif r and not shown:
                     cell = re.sub(r'fill="[^"]+"', 'fill="#ffffff"', cell, count=1)
-                parts += [cell, value if shown else ""]
+                parts += [cell, re.sub("<path.*", "", value) if shown else ""]
+        parts.append(frame(x, y, cw * across, rh * (rows + 1), rh))
     low = 128 + rh * (rows + 1)
     return parts, low
 
@@ -355,14 +468,16 @@ def section_1():
     # 7. The microwave
     write("and-microwave", ALT["and-story"], [
         head("Both checks must be true"),
-        f'<rect x="150" y="68" width="340" height="180" rx="14" fill="#334155" stroke="{INK}" stroke-width="3"/><rect x="170" y="88" width="216" height="140" rx="8" fill="#fef3c7" stroke="#94a3b8" stroke-width="3"/>'
-        '<ellipse cx="278" cy="200" rx="66" ry="10" fill="#cbd5e1"/><path d="M238 196a40 34 0 0 0 80 0z" fill="#fb923c" stroke="#9a3412" stroke-width="3"/><path d="M262 178q-9 -13 0 -26t0 -26M292 178q-9 -13 0 -26t0 -26" fill="none" stroke="#b45309" stroke-width="4"/>'
-        f'<rect x="404" y="90" width="68" height="34" rx="4" fill="#0f172a"/>' + text(438, 114, "1:30", size=20, bold=True, mono=True, fill="#86efac") +
-        f'<rect x="404" y="182" width="68" height="42" rx="6" fill="{ON}"/>' + text(438, 210, "Start", size=21, bold=True, fill="#ffffff"),
+        f'<path d="M176 246v10h34v-10M430 246v10h34v-10" fill="#0f172a"/><rect x="150" y="68" width="340" height="180" rx="14" fill="#475569" stroke="{INK}" stroke-width="3"/><rect x="162" y="80" width="232" height="156" rx="10" fill="#1e293b"/><rect x="172" y="90" width="206" height="136" rx="8" fill="#fef3c7" stroke="#0f172a" stroke-width="3"/><path d="M174 206H376V218q0 6 -6 6H180q-6 0 -6 -6z" fill="#e7c98f"/>'
+        '<path d="M275 92L196 206H354Z" fill="#fde047" opacity=".35"/><circle cx="275" cy="98" r="7" fill="#facc15"/>'
+        '<ellipse cx="275" cy="208" rx="72" ry="10" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="2.5"/><path d="M233 172q4 36 30 36h24q26 0 30 -36z" fill="#fb923c" stroke="#9a3412" stroke-width="3" stroke-linejoin="round"/><ellipse cx="275" cy="172" rx="42" ry="9" fill="#b45309" stroke="#9a3412" stroke-width="3"/><path d="M243 190q30 9 64 0" fill="none" stroke="#ffffff" stroke-width="4" opacity=".6"/><circle cx="262" cy="171" r="4" fill="#4ade80"/><circle cx="284" cy="173" r="5" fill="#fde047"/>'
+        '<path d="M260 154q-8 -11 0 -22t0 -22M290 154q-8 -11 0 -22t0 -22" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round"/><path d="M186 104l26 -10M186 122l52 -22" stroke="#ffffff" stroke-width="6" opacity=".5" stroke-linecap="round"/><path d="M386 100V216" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>'
+        f'<rect x="404" y="86" width="74" height="36" rx="5" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>' + text(441, 111, "1:30", size=20, bold=True, mono=True, fill="#86efac") + "".join(f'<circle cx="{417 + a * 24}" cy="{140 + b * 20}" r="7" fill="#cbd5e1"/>' for a in range(3) for b in range(2)) +
+        f'<rect x="404" y="184" width="74" height="42" rx="7" fill="{ON}" stroke="#14532d" stroke-width="2.5"/>' + text(441, 212, "Start", size=21, bold=True, fill="#ffffff"),
         box(20, 272, 290, 74, BLUE), text(36, 318, "Door closed?", size=22, bold=True, anchor="start"), text(224, 318, "D =", size=22, bold=True, mono=True), bit(276, 310, 1),
         box(330, 272, 290, 74, BLUE), text(346, 318, "Start pressed?", size=22, bold=True, anchor="start"), text(540, 318, "S =", size=22, bold=True, mono=True), bit(590, 310, 1),
         arrow("M165 350V374H270V392", width=4), arrow("M475 350V374H370V392", width=4),
-        box(150, 398, 340, 66, GREEN), text(170, 439, "The microwave starts", size=21, bold=True, anchor="start"), text(424, 439, "X =", size=22, bold=True, mono=True), bit(471, 431, 1, 16)])
+        box(140, 398, 366, 66, GREEN), text(170, 439, "The microwave starts", size=21, bold=True, anchor="start"), text(424, 439, "X =", size=22, bold=True, mono=True), bit(471, 431, 1, 16)])
 
     # 8. Four rows
     parts = [head("Two inputs, four rows")]
@@ -379,18 +494,19 @@ def section_1():
     write("four-rows", ALT["four-rows"], parts)
 
     # 9. The doorbells
-    hand = lambda x, y: f'<path d="M{x} {y}l-26 -9a7 7 0 0 0 -4 13l22 9M{x} {y}v34h40v-40q-14 -14 -40 6z" fill="#fcd9b6" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+    hand = lambda x, y: f'<path d="M{x + 40} {y - 14}l34 6v36l-34 4z" fill="#3b82f6" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><path d="M{x} {y - 6}h-26a6.5 6.5 0 0 0 0 13h22v14q0 10 10 10h24q10 0 12 -10v-26q-2 -10 -12 -10h-18q-10 0 -12 9z" fill="#fcd9b6" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><path d="M{x + 2} {y + 14}h14M{x + 3} {y + 22}h13" stroke="#8a5a3a" stroke-width="2.5" stroke-linecap="round"/>'
+    bell = lambda x, on: f'<rect x="{x}" y="146" width="50" height="84" rx="9" fill="#cbd5e1" stroke="{INK}" stroke-width="3"/>' + "".join(f'<circle cx="{x + 25}" cy="{k}" r="3" fill="#475569"/>' for k in (155, 221)) + (f'<circle cx="{x + 25}" cy="188" r="21" fill="#4ade80" opacity=".45"/>' if on else "") + f'<circle cx="{x + 25}" cy="188" r="15" fill="{ON if on else "#94a3b8"}" stroke="{INK}" stroke-width="3"/>'
     write("or-doorbell", ALT["or-story"], [
         head("One press is enough"),
-        f'<path d="M210 142L320 70L430 142" fill="#fca5a5" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><rect x="228" y="142" width="184" height="128" fill="#fef3c7" stroke="{INK}" stroke-width="3"/>',
+        f'<rect x="366" y="76" width="26" height="46" fill="#b45309" stroke="{INK}" stroke-width="3"/><rect x="228" y="138" width="184" height="132" fill="#fef3c7" stroke="{INK}" stroke-width="3" data-solid=""/><path d="M228 262h184v8H228z" fill="#a8a29e"/><path d="M204 146L320 66L436 146L424 154L320 84L216 154Z" fill="#b91c1c" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><path d="M228 142L320 80L412 142Z" fill="#f87171" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><path d="M262 128h116M284 112h72M306 97h28" stroke="#b91c1c" stroke-width="2.5" opacity=".6"/>',
+        '<circle cx="320" cy="200" r="46" fill="#fde047" opacity=".35"/>',
         f'<path d="M320 160a28 28 0 0 1 28 28v22l9 13H283l9 -13v-22a28 28 0 0 1 28 -28z" fill="#facc15" stroke="#a16207" stroke-width="3.5" stroke-linejoin="round"/><circle cx="320" cy="231" r="7" fill="#a16207"/>'
         '<path d="M268 168q-11 20 0 40M372 168q11 20 0 40" fill="none" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>',
-        f'<rect x="74" y="150" width="50" height="76" rx="8" fill="#e2e8f0" stroke="{INK}" stroke-width="3"/><circle cx="99" cy="188" r="14" fill="{ON}" stroke="{INK}" stroke-width="3"/>', hand(146, 190), wire("M124 164H226", True, 4),
-        f'<rect x="516" y="150" width="50" height="76" rx="8" fill="#e2e8f0" stroke="{INK}" stroke-width="3"/><circle cx="541" cy="188" r="14" fill="#94a3b8" stroke="{INK}" stroke-width="3"/>', wire("M514 164H414", False, 4),
+        bell(74, 1), wire("M124 164H226", True, 4), hand(134, 188), bell(516, 0), wire("M514 164H414", False, 4),
         box(20, 290, 290, 70, BLUE), text(36, 333, "Front pressed?", size=21, bold=True, anchor="start"), text(226, 333, "F =", size=22, bold=True, mono=True), bit(278, 325, 1),
         box(330, 290, 290, 70, GREY), text(346, 333, "Back pressed?", size=21, bold=True, anchor="start"), text(536, 333, "B =", size=22, bold=True, mono=True), bit(588, 325, 0),
         arrow("M165 364V384H280V400", width=4), arrow("M475 364V384H360V400", width=4),
-        box(180, 406, 280, 62, GREEN), text(200, 445, "The bell rings", size=22, bold=True, anchor="start"), text(388, 445, "X =", size=22, bold=True, mono=True), bit(438, 437, 1, 17)])
+        box(174, 406, 298, 62, GREEN), text(200, 445, "The bell rings", size=22, bold=True, anchor="start"), text(388, 445, "X =", size=22, bold=True, mono=True), bit(438, 437, 1, 17)])
 
     # 10. AND and OR tables
     parts = [head("AND and OR: two rows are different")]
@@ -427,16 +543,14 @@ def section_2():
     def car(x, y):
         door = lambda dx, is_open: (f'<path d="M{x + dx} {y + 74}l{"-46 34" if dx < 60 else "46 34"}" stroke="{RED[1]}" stroke-width="9" stroke-linecap="round"/>' if is_open else
                                     f'<path d="M{x + dx} {y + 74}v56" stroke="{ON}" stroke-width="9" stroke-linecap="round"/>')
-        return [f'<rect x="{x}" y="{y}" width="120" height="206" rx="34" fill="#bfdbfe" stroke="{INK}" stroke-width="3.5"/>',
-                f'<path d="M{x + 18} {y + 62}q42 -20 84 0l-9 26h-66zM{x + 26} {y + 160}h68l6 20q-40 12 -80 0z" fill="#475569"/><rect x="{x + 28}" y="{y + 92}" width="64" height="64" rx="8" fill="#93c5fd" stroke="{INK}" stroke-width="2.5"/>',
-                f'<circle cx="{x + 24}" cy="{y + 14}" r="8" fill="#facc15"/><circle cx="{x + 96}" cy="{y + 14}" r="8" fill="#facc15"/>', door(2, False), door(118, True)]
+        return [car_top(x, y, "#60a5fa", 120, 206), door(2, False), door(118, True)]
     g1, o1, y1 = gate("AND", 250, 372, 2.0, sw=3.5)
     g2, o2, _ = gate("NOT", o1 + 10, 372, 2.0, sw=3.5)
     write("car-door-beep", ALT["car-doors"], [
         head("Not both closed, so the car beeps"), *car(260, 70),
         box(20, 110, 190, 96, GREEN), text(115, 146, "Left door closed", size=21, bold=True), mono(88, 186, "L ="), bit(144, 177, 1),
         box(430, 110, 190, 96, RED), text(525, 146, "Right door open", size=21, bold=True), mono(498, 186, "R ="), bit(554, 177, 0),
-        mono(170, y1[0] - 2, "L"), bit(208, y1[0] - 10, 1, 17), wire(f"M225 {y1[0] - 10:.0f}H238V{y1[0]:.0f}H252", True, 3), mono(170, y1[1] + 20, "R"), bit(208, y1[1] + 11, 0, 17), wire(f"M225 {y1[1] + 11:.0f}H238V{y1[1]:.0f}H252", False, 3),
+        mono(170, y1[0] + 9, "L"), bit(208, y1[0], 1, 17), wire(f"M225 {y1[0]:.0f}H252", True, 3), mono(170, y1[1] + 9, "R"), bit(208, y1[1], 0, 17), wire(f"M225 {y1[1]:.0f}H252", False, 3),
         *g1, f'<path d="M{o1 - 1:.0f} 372H{o1 + 12:.0f}" stroke="{INK}" stroke-width="3.5"/>', bit(o1 + 5, 346, 0, 14), *g2, bit(o2 + 20, 372, 1), text(o2 + 20, 418, "Beep!", size=22, bold=True, fill=RED[1]),
         text(320, 460, "AND gives 0. NOT changes it to 1.", size=23, bold=True, fill=PURPLE[1])])
 
@@ -476,10 +590,10 @@ def section_2():
     parts = [head("Nobody inside, so the sign is on")]
     for x, g, col in ((20, 0, GREEN), (330, 1, GREY)):
         x_on = 1 - g
-        parts += [box(x, 62, 290, 398, col), f'<rect x="{x + 90}" y="128" width="110" height="170" rx="4" fill="#d6b48a" stroke="{INK}" stroke-width="3.5"/><circle cx="{x + 182}" cy="216" r="7" fill="#a16207" stroke="{INK}" stroke-width="2"/>',
+        parts += [box(x, 62, 290, 398, col), f'<path d="M{x + 62} 298H{x + 228}" stroke="{LINE}" stroke-width="4" stroke-linecap="round"/><rect x="{x + 82}" y="122" width="126" height="176" rx="4" fill="#92400e" stroke="{INK}" stroke-width="3"/><rect x="{x + 92}" y="132" width="106" height="166" fill="{"#fde68a" if g else "#d6a46a"}" stroke="{INK}" stroke-width="2.5" data-solid=""/>' + ("" if g else "".join(f'<rect x="{x + 104}" y="{k}" width="82" height="{h}" rx="3" fill="#c08a4e" stroke="#8a5a2b" stroke-width="2.5"/>' for k, h in ((144, 56), (232, 54))) + f'<circle cx="{x + 184}" cy="216" r="8" fill="#facc15" stroke="{INK}" stroke-width="2.5"/>'),
                   f'<rect x="{x + 85}" y="76" width="120" height="42" rx="6" fill="{ON if x_on else "#475569"}" stroke="{INK}" stroke-width="3"/>', text(x + 145, 106, "Free", size=26, bold=True, fill="#ffffff" if x_on else "#cbd5e1")]
         if g:
-            parts.append(f'<circle cx="{x + 138}" cy="174" r="17" fill="#fcd9b6" stroke="{INK}" stroke-width="3"/><path d="M{x + 106} 298v-60q0 -42 32 -42t32 42v60z" fill="#60a5fa" stroke="{INK}" stroke-width="3"/>')
+            parts += [f'<path d="M{x + 118} 298v-54q0 -30 27 -30t27 30v54z" fill="#60a5fa" stroke="{INK}" stroke-width="3"/><path d="M{x + 132} 298v-46M{x + 158} 298v-46" stroke="#1e40af" stroke-width="2.5" opacity=".6"/><path d="M{x + 137} 214l8 12l8 -12" fill="#ffffff" stroke="{INK}" stroke-width="2"/>', face(x + 145, 190, 23), f'<path d="M{x + 92} 132L{x + 74} 142V306L{x + 92} 298Z" fill="#c08a4e" stroke="{INK}" stroke-width="2.5" stroke-linejoin="round"/>']
         for k, (label, v) in enumerate((("Guest inside?  G", g), ("Cleaner inside?  C", 0), ("Sign on?  X", x_on))):
             parts += [text(x + 226, 340 + k * 46, label, size=22, bold=k == 2, anchor="end"), bit(x + 256, 332 + k * 46, v, 18)]
     write("hotel-free-sign", ALT["hotel-sign"], parts)
@@ -493,12 +607,14 @@ def section_2():
         box(20, 384, 290, 62, PURPLE), mono(165, 424, "P = NOT B"), box(330, 384, 290, 62, BLUE), mono(475, 424, "X = A OR P")])
 
     # 8. The roller coaster
-    cart = "".join(f'<g transform="translate({x} {y}) rotate({r})"><rect x="-34" y="-34" width="68" height="28" rx="9" fill="{c}" stroke="{INK}" stroke-width="3"/><circle cx="-16" cy="-46" r="11" fill="#fcd9b6" stroke="{INK}" stroke-width="2.5"/><circle cx="16" cy="-46" r="11" fill="#fcd9b6" stroke="{INK}" stroke-width="2.5"/><circle cx="-20" cy="-3" r="6" fill="{INK}"/><circle cx="20" cy="-3" r="6" fill="{INK}"/></g>' for x, y, r, c in ((92, 232, 0, "#ef4444"), (168, 232, 0, "#f59e0b")))
-    parts = [head("All three checks must be true"), f'<path d="M30 236H210C290 236 300 92 372 92S450 236 520 236S580 160 612 150" fill="none" stroke="{RED[1]}" stroke-width="8"/>',
-             "".join(f'<path d="M{x} {y}V262" stroke="{LINE}" stroke-width="5"/>' for x, y in ((60, 240), (130, 240), (200, 240), (310, 154), (372, 98), (430, 156), (520, 240), (590, 166))), cart]
+    cart = "".join(f'<g transform="translate({x} {y})">' + face(-15, -44, 11, h1) + face(15, -44, 11, h2) + f'<path d="M-36 -36q18 9 36 0q18 9 36 0V-14q0 8 -8 8H-28q-8 0 -8 -8z" fill="{c}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/><path d="M-30 -20H30" stroke="#ffffff" stroke-width="4" opacity=".7"/><path d="M-24 -31H-6M6 -31H24" stroke="{INK}" stroke-width="4" stroke-linecap="round"/><circle cx="-20" cy="-3" r="7" fill="#334155" stroke="{INK}" stroke-width="2"/><circle cx="20" cy="-3" r="7" fill="#334155" stroke="{INK}" stroke-width="2"/></g>' for x, y, c, h1, h2 in ((92, 228, "#ef4444", "#7c2d12", "#111827"), (170, 228, "#f59e0b", "#b45309", "#4a2c17"))) + f'<path d="M127 212h8" stroke="{INK}" stroke-width="5"/>'
+    track = "M30 236H210C290 236 300 92 372 92S450 236 520 236S580 160 612 150"
+    parts = [head("All three checks must be true"), *panel(20, 60, 600, 208, ("#bae6fd", "#f0f9ff"), "#4ade80", 250, cloud(60, 130) + cloud(470, 118, .8) + hills(20, 600, 250)),
+             "".join(f'<path d="M{x} {y}V262" stroke="{LINE}" stroke-width="6"/><path d="M{x - 9} 262h18" stroke="{LINE}" stroke-width="5" stroke-linecap="round"/>' for x, y in ((60, 240), (130, 240), (200, 240), (310, 154), (372, 98), (430, 156), (520, 240), (590, 166))), '<path d="M310 200L372 150L430 200M310 240L372 190L430 240" fill="none" stroke="#94a3b8" stroke-width="3.5"/>',
+             f'<path d="{track}" fill="none" stroke="#7f1d1d" stroke-width="11"/><path d="{track}" fill="none" stroke="#ef4444" stroke-width="7"/><path d="{track}" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-dasharray="2 9" opacity=".8"/>', cart]
     for k, (t, n) in enumerate((("Belt closed", "B"), ("Bar down", "D"), ("Start pressed", "S"))):
         parts += [box(20 + k * 204, 276, 192, 92, BLUE), text(116 + k * 204, 310, t, size=22, bold=True), mono(92 + k * 204, 350, n + " ="), bit(144 + k * 204, 342, 1, 18)]
-    parts += [arrow("M320 372V392", width=5), box(170, 400, 300, 64, GREEN), text(188, 441, "The ride starts", size=24, bold=True, anchor="start"), mono(396, 441, "X ="), bit(444, 432, 1, 18)]
+    parts += [arrow("M320 372V392", width=5), box(166, 400, 314, 64, GREEN), text(188, 441, "The ride starts", size=24, bold=True, anchor="start"), mono(396, 441, "X ="), bit(444, 432, 1, 18)]
     write("coaster-three-checks", ALT["coaster"], parts)
 
     # 9. Eight rows
@@ -616,14 +732,16 @@ def section_3():
     write("same-output-two-ways", ALT["same-output"], parts)
 
     # 7. The sprinkler
-    drops = "".join(f'<circle cx="{x}" cy="{y}" r="5" fill="#0ea5e9"/>' for x, y in ((252, 128), (232, 146), (216, 170), (276, 112), (388, 128), (408, 146), (424, 170), (364, 112), (300, 104), (340, 104)))
-    parts = [head("Dry soil and no rain, so it is on"), '<rect x="20" y="222" width="600" height="38" rx="4" fill="#b45309"/><path d="M60 230l14 12M130 238l18 -8M206 232l12 12M430 236l18 -6M506 230l10 14M570 240l18 -8" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>',
-             f'<circle cx="546" cy="112" r="34" fill="#facc15" stroke="#a16207" stroke-width="3.5"/>', f'<path d="M314 222V150H326V222Z" fill="#475569" stroke="{INK}" stroke-width="3"/><rect x="296" y="134" width="48" height="20" rx="6" fill="#64748b" stroke="{INK}" stroke-width="3"/>', drops]
-    for x, h in ((84, 40), (112, 54), (140, 36)):
-        parts.append(f'<path d="M{x} 222V{222 - h}" stroke="#4d7c0f" stroke-width="4"/><ellipse cx="{x - 9}" cy="{222 - h * .45:.0f}" rx="10" ry="5" transform="rotate(25 {x - 9} {222 - h * .45:.0f})" fill="#65a30d"/><ellipse cx="{x + 9}" cy="{222 - h * .6:.0f}" rx="10" ry="5" transform="rotate(-25 {x + 9} {222 - h * .6:.0f})" fill="#65a30d"/><circle cx="{x}" cy="{222 - h}" r="8" fill="#f472b6" stroke="#9d174d" stroke-width="2.5"/>')
+    drop = lambda x, y, r: f'<path transform="translate({x} {y}) rotate({r}) scale(1.25)" d="M0 -8Q6 0 5 3a5 5 0 0 1 -10 0Q-6 0 0 -8Z" fill="#0ea5e9" stroke="#0369a1" stroke-width="1.2"/>'
+    drops = "".join(drop(*d) for d in ((300, 106, -55), (274, 110, -75), (250, 124, -110), (231, 145, -135), (217, 171, -155), (210, 199, -170), (340, 106, 55), (366, 110, 75), (390, 124, 110), (409, 145, 135), (423, 171, 155), (430, 199, 170))) + '<path d="M306 132Q262 100 226 150M334 132Q378 100 414 150M310 130Q280 76 200 128M330 130Q360 76 440 128" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-dasharray="3 8" stroke-linecap="round"/>'
+    parts = [head("Dry soil and no rain, so it is on"), *panel(20, 58, 600, 206, ("#bae6fd", "#f0f9ff"), "#b45309", 222, cloud(460, 190, .7) + hills(20, 600, 222)), '<path d="M20 222h600v6H20z" fill="#d97706"/><path d="M52 234l10 7l-4 9M128 240l16 -6l10 6M206 236l10 9l12 -3M428 240l16 -5l8 7M502 234l8 11l12 2M566 243l16 -7" fill="none" stroke="#78350f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>',
+             sun(556, 108, 27), f'<path d="M313 224V150H327V224Z" fill="#64748b" stroke="{INK}" stroke-width="3"/><path d="M302 224h36v9h-36z" fill="#475569" stroke="{INK}" stroke-width="2.5"/><rect x="294" y="134" width="52" height="19" rx="8" fill="#94a3b8" stroke="{INK}" stroke-width="3"/><circle cx="320" cy="133" r="7" fill="#64748b" stroke="{INK}" stroke-width="2.5"/>', drops]
+    for x, h, c in ((74, 50, "#f472b6"), (112, 66, "#fb7185"), (150, 46, "#c084fc")):
+        petals = "".join(f'<ellipse cx="{x}" cy="{222 - h - 8}" rx="5.5" ry="8" transform="rotate({k * 60} {x} {222 - h})" fill="{c}" stroke="#9d174d" stroke-width="1.6"/>' for k in range(6))
+        parts.append(f'<path d="M{x} 224V{222 - h}" stroke="#3f6212" stroke-width="4.5"/><path d="M{x} {214 - h * .2:.0f}q-20 -2 -22 -18q18 0 22 18zM{x} {206 - h * .25:.0f}q20 -2 22 -18q-18 0 -22 18z" fill="#65a30d" stroke="#3f6212" stroke-width="1.8"/>{petals}<circle cx="{x}" cy="{222 - h}" r="6" fill="#facc15" stroke="#a16207" stroke-width="1.8"/>')
     for k, (t, n, v) in enumerate((("Button pressed?", "B", 0), ("Soil dry?", "D", 1), ("Raining?", "W", 0))):
         parts += [box(20 + k * 204, 276, 192, 92, BLUE if v else GREY), text(116 + k * 204, 310, t, size=22, bold=True), mono(92 + k * 204, 350, n + " ="), bit(144 + k * 204, 342, v, 18)]
-    write("garden-sprinkler", ALT["sprinkler"], parts + [arrow("M320 372V392", width=5), box(130, 400, 380, 64, GREEN), text(150, 441, "The sprinkler is on", size=24, bold=True, anchor="start"), mono(436, 441, "X ="), bit(484, 432, 1, 18)])
+    write("garden-sprinkler", ALT["sprinkler"], parts + [arrow("M320 372V392", width=5), box(126, 400, 392, 64, GREEN), text(150, 441, "The sprinkler is on", size=24, bold=True, anchor="start"), mono(436, 441, "X ="), bit(484, 432, 1, 18)])
 
     # 8. Hidden gate words
     parts = [head("Words that can hide a gate"), text(140, 88, "In the story", size=23, bold=True, fill=AMBER[1]), text(330, 88, "It can mean", size=23, bold=True, fill=PURPLE[1]), text(520, 88, "Example", size=23, bold=True, fill=GREEN[1])]
@@ -654,15 +772,15 @@ def section_3():
         parts += [box(16, y, 608, 130, WHITE), text(34, y + 42, t, size=24, bold=True, fill=RED[1], anchor="start"), text(34, y + 74, a, size=20, anchor="start"), text(34, y + 100, b, size=20, anchor="start"), *c]
         if k == 0: parts.append(ring(at["A OR B"][0] - 46, at["A OR B"][1], 54, 30))
         if k == 1: parts.append(ring(at["A AND B"][0] - 46, y + 98, 50, 16))
-        if k == 2: parts += [ring(262, y + 60, 18, 18), ring(262, y + 98, 18, 18)]
+        if k == 2: parts += [ring(262, y + 54, 16, 11), ring(262, y + 98, 18, 18)]
     write("three-common-mistakes", ALT["three-mistakes"], parts)
 
     # 11. The rocket
-    parts = [head("All three checks are right"), *rocket(320, 62, .96), f'<path d="M190 262H450" stroke="{INK}" stroke-width="7" stroke-linecap="round"/>',
-             '<path d="M66 118a24 24 0 0 1 30 -32a32 32 0 0 1 60 4a22 22 0 0 1 6 44H78a20 20 0 0 1 -12 -16z" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>', '<circle cx="540" cy="112" r="32" fill="#facc15" stroke="#a16207" stroke-width="3.5"/>']
+    parts = [head("All three checks are right"), *panel(20, 58, 600, 212, ("#7dd3fc", "#f0f9ff"), "#94a3b8", 254, cloud(84, 132, 1.1) + cloud(430, 176, .8) + hills(20, 600, 254, "#a7f3d0", "#6ee7b7")), sun(540, 108, 28),
+             "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>' for x, y, r in ((262, 250, 15), (285, 256, 14), (378, 250, 15), (355, 256, 14), (240, 258, 10), (400, 258, 10))), *rocket(320, 62, .96), f'<path d="M190 264H450" stroke="{INK}" stroke-width="7" stroke-linecap="round"/>']
     for k, (t, n, v) in enumerate((("Crew ready?", "C", 1), ("Fuel leak?", "L", 0), ("Good weather?", "W", 1))):
         parts += [box(20 + k * 204, 280, 192, 92, BLUE if v else GREY), text(116 + k * 204, 314, t, size=22, bold=True), mono(92 + k * 204, 354, n + " ="), bit(144 + k * 204, 346, v, 18)]
-    write("rocket-three-checks", ALT["rocket"], parts + [arrow("M320 376V396", width=5), box(130, 402, 380, 64, GREEN), text(150, 443, "The rocket launches", size=24, bold=True, anchor="start"), mono(436, 443, "X ="), bit(484, 434, 1, 18)])
+    write("rocket-three-checks", ALT["rocket"], parts + [arrow("M320 376V396", width=5), box(126, 402, 392, 64, GREEN), text(150, 443, "The rocket launches", size=24, bold=True, anchor="start"), mono(436, 443, "X ="), bit(484, 434, 1, 18)])
 
 
 def section_4():
@@ -746,7 +864,7 @@ def section_4():
         parts += [box(20, y, 600, 90, GREEN if yes else GREY)]
         for j in range(3):
             x, v = 66 + j * 84, j < k
-            parts += [f'<circle cx="{x}" cy="{y + 30}" r="16" fill="#fcd9b6" stroke="{INK}" stroke-width="3"/><path d="M{x - 26} {y + 80}q0 -30 26 -30q26 0 26 30z" fill="{"#16a34a" if v else "#64748b"}" stroke="{INK}" stroke-width="3"/>', text(x, y + 74, v and 1 or 0, size=22, bold=True, fill="#ffffff")]
+            parts += [f'<path d="M{x - 27} {y + 82}q0 -33 27 -33q27 0 27 33z" fill="{"#16a34a" if v else "#64748b"}" stroke="{INK}" stroke-width="3"/>' + face(x, y + 30, 17, ("#7c2d12", "#111827", "#b45309")[j], bool(v)), text(x, y + 74, v and 1 or 0, size=22, bold=True, fill="#ffffff")]
         parts += [text(300, y + 40, f"{k} of 3 say yes", size=25, bold=True, anchor="start"), text(300, y + 72, "Majority" if yes else "Not a majority", size=23, anchor="start", bold=yes, fill=GREEN[1] if yes else INK), mono(534, y + 55, "X =", 25), bit(588, y + 46, int(yes), 21)]
     write("majority-of-three", ALT["majority"], parts)
 
@@ -761,11 +879,11 @@ def section_4():
     for x, on, t, a, b in ((20, 0, "Alarm off", "Pull the lever.", "L = 1 opens the door."), (330, 1, "Alarm on", "Use the code.", "C = 1 opens the door.")):
         col = RED if on else BLUE
         parts += [box(x, 62, 290, 398, col), text(x + 172, 112, t, size=29, bold=True, fill=col[1]), mono(x + 172, 146, f"A = {on}", 26),
-                  f'<path d="M{x + 36} 134a26 26 0 0 1 52 0z" fill="{"#dc2626" if on else "#94a3b8"}" stroke="{INK}" stroke-width="3"/><rect x="{x + 28}" y="134" width="68" height="12" rx="3" fill="{INK}"/>', arrow(f"M{x + 145} 156V194", color=col[1], width=6)]
+                  siren(x + 30, 138, on, .8), arrow(f"M{x + 145} 156V194", color=col[1], width=6)]
         if on:
             parts += [f'<rect x="{x + 85}" y="206" width="120" height="116" rx="10" fill="#1e293b" stroke="{INK}" stroke-width="3"/>', mono(x + 145, 252, "4 2 7", 28, fill="#86efac"), text(x + 145, 298, "OK", size=30, bold=True, fill="#86efac")]
         else:
-            parts += [f'<rect x="{x + 112}" y="222" width="66" height="100" rx="10" fill="#475569" stroke="{INK}" stroke-width="3"/><path d="M{x + 145} 262L{x + 208} 312" stroke="{INK}" stroke-width="12" stroke-linecap="round"/><circle cx="{x + 212}" cy="315" r="14" fill="#ef4444" stroke="{INK}" stroke-width="3"/>']
+            parts += [lever(x + 112, 222)]
         parts += [text(x + 145, 372, a, size=27, bold=True), text(x + 145, 416, b, size=24)]
     write("escape-room-plan", ALT["escape-plan"], parts)
     glitch_pictures()
@@ -788,9 +906,9 @@ def glitch_pictures():
 
 def rocket(x, y, s=1.0):
     """A rocket with its tip at x, y, 200 * s high, with flames."""
-    return [f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="3.5" stroke-linejoin="round"><path d="M-22 160Q-26 186 0 206Q26 186 22 160Z" fill="#f97316"/><path d="M-10 160Q-12 178 0 190Q12 178 10 160Z" fill="#facc15" stroke="none"/>'
-            '<path d="M-34 96L-62 150V168L-28 150Z" fill="#dc2626"/><path d="M34 96L62 150V168L28 150Z" fill="#dc2626"/><path d="M0 0Q38 44 36 104Q34 140 24 160H-24Q-34 140 -36 104Q-38 44 0 0Z" fill="#f1f5f9"/>'
-            '<path d="M0 0Q20 22 29 50H-29Q-20 22 0 0Z" fill="#dc2626"/><circle cx="0" cy="84" r="16" fill="#60a5fa"/><path d="M-32 130H32" fill="none"/></g>']
+    return [f'<g transform="translate({x} {y}) scale({s})" stroke="{INK}" stroke-width="3" stroke-linejoin="round"><path d="M-24 164Q-30 188 -8 206Q-4 196 0 210Q4 196 8 206Q30 188 24 164Z" fill="#f97316" stroke="#9a3412"/><path d="M-12 164Q-14 184 0 196Q14 184 12 164Z" fill="#fde047" stroke="none"/><path d="M-18 156H18L22 168H-22Z" fill="#475569"/>'
+            '<path d="M-34 96Q-60 116 -62 150V170L-26 150Z" fill="#dc2626"/><path d="M34 96Q60 116 62 150V170L26 150Z" fill="#dc2626"/><path d="M0 0Q38 44 36 104Q34 140 24 158H-24Q-34 140 -36 104Q-38 44 0 0Z" fill="#e2e8f0" data-solid=""/><path d="M-22 60Q-29 100 -16 148" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".9"/>'
+            '<path d="M0 0Q20 22 29 50H-29Q-20 22 0 0Z" fill="#dc2626"/><path d="M-35 116H35L33 128H-33Z" fill="#dc2626"/><circle cx="0" cy="84" r="19" fill="#94a3b8"/><circle cx="0" cy="84" r="13" fill="#38bdf8" stroke-width="2.5"/><path d="M-8 82a9 9 0 0 1 7 -8" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><path d="M0 122V166" stroke="#7f1d1d" stroke-width="8" stroke-linecap="round"/><path d="M-26 140h52" fill="none" stroke-width="1.5" opacity=".5"/></g>']
 
 
 if __name__ == "__main__":

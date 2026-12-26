@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two lists of tanks. On the left only a red or a green dot shows if a tank is open, so some people cannot tell. On the right each tank also has a word, Open or Closed, and a tick or a cross</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Never use colour alone</text>
+  <rect x="20" y="58" width="292" height="404" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="166" y="92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Colour only</text>
+  <rect x="36" y="108" width="260" height="160" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2" />
+  <text x="56" y="152" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Reef</text>
+  <circle cx="258" cy="144" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="3" />
+  <text x="56" y="196" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Shark tank</text>
+  <circle cx="258" cy="188" r="12" fill="#dc2626" stroke="#dc2626" stroke-width="3" />
+  <text x="56" y="240" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Touch pool</text>
+  <circle cx="258" cy="232" r="12" fill="#16a34a" stroke="#16a34a" stroke-width="3" />
+  <text x="166" y="310" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Some people see</text>
+  <text x="166" y="337" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">two dots that look</text>
+  <text x="166" y="364" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">the same</text>
+  <rect x="328" y="58" width="292" height="404" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="474" y="92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Colour and a word</text>
+  <rect x="344" y="108" width="260" height="160" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2" />
+  <text x="358" y="152" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Reef</text>
+  <text x="486" y="152" font-size="21" text-anchor="start" fill="#166534" font-weight="700" xml:space="preserve">✓ Open</text>
+  <text x="358" y="196" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Shark tank</text>
+  <text x="486" y="196" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">✗ Closed</text>
+  <text x="358" y="240" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Touch pool</text>
+  <text x="486" y="240" font-size="21" text-anchor="start" fill="#166534" font-weight="700" xml:space="preserve">✓ Open</text>
+  <text x="474" y="310" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">The word and the sign</text>
+  <text x="474" y="337" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">say it too</text>
+  <text x="474" y="364" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Everyone can tell</text>
+</svg>

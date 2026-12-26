@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The entity Members three times. Conceptual: only names. Logical: MemberID is marked PK. Physical: each attribute also has a data type and a size</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="94.0" y="70" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Conceptual</text>
+  <rect x="14" y="90" width="160" height="156" rx="14" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M14 128V104q0 -14 14 -14H160q14 0 14 14V128z" fill="#a4373a"/>
+  <text x="94.0" y="116" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Members</text>
+  <text x="26" y="152" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">MemberID</text>
+  <text x="26" y="188" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Last_Name</text>
+  <text x="26" y="224" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Joined</text>
+  <text x="290.0" y="70" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Logical</text>
+  <rect x="200" y="90" width="180" height="156" rx="14" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M200 128V104q0 -14 14 -14H366q14 0 14 14V128z" fill="#a4373a"/>
+  <text x="290.0" y="116" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Members</text>
+  <text x="212" y="152" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">MemberID</text>
+  <text x="370" y="152" font-size="18" text-anchor="end" fill="#a4373a" font-weight="700" xml:space="preserve">PK</text>
+  <text x="212" y="188" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Last_Name</text>
+  <text x="212" y="224" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Joined</text>
+  <text x="516" y="70" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Physical</text>
+  <rect x="406" y="90" width="220" height="216" rx="14" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M406 128V104q0 -14 14 -14H612q14 0 14 14V128z" fill="#a4373a"/>
+  <text x="516.0" y="116" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Members</text>
+  <text x="418" y="152" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">MemberID</text>
+  <text x="616" y="152" font-size="18" text-anchor="end" fill="#a4373a" font-weight="700" xml:space="preserve">PK</text>
+  <text x="418" y="180" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+  <text x="418" y="208" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Last_Name</text>
+  <text x="418" y="236" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+  <text x="418" y="264" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Joined</text>
+  <text x="418" y="292" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+  <text x="424" y="180" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Text (5)</text>
+  <text x="424" y="236" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Text (25)</text>
+  <text x="424" y="292" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Date/Time</text>
+  <text x="94" y="290" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">names</text>
+  <text x="94" y="318" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">and links</text>
+  <text x="290" y="290" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+ keys</text>
+  <text x="516" y="360" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">+ data types</text>
+  <text x="516" y="390" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">and sizes</text>
+</svg>

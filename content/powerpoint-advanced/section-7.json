@@ -1,0 +1,2587 @@
+{
+ "lessons": [
+  {
+   "id": "four-kinds-of-animation",
+   "title": "Four Kinds of Animation",
+   "summary": "Bring something in, show it, move it, or take it away.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What should it do?",
+     "html": "<p>An animation is not decoration. It tells people where to look. First decide what the object does. Then the kind is clear.</p><!--term--><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Entrance",
+       "say": "An animation that brings something onto the slide."
+      },
+      {
+       "word": "Emphasis",
+       "say": "An animation for something that is on the slide already."
+      },
+      {
+       "word": "Exit",
+       "say": "An animation that takes something away."
+      },
+      {
+       "word": "Motion path",
+       "say": "An animation that moves something along a line."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/four-kinds-of-animation.svg",
+      "alt": "Four kinds of animation. Entrance, green star: something comes onto the slide. Emphasis, yellow star: it is there, and you want people to look. Exit, red star: it leaves the slide. Motion path: it goes from one place to another",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Animations > Add Animation",
+      "note": "Green stars are entrances, yellow ones are emphasis, and red ones are exits. <strong>Motion Paths</strong> are at the bottom of the list. Use <strong>Add Animation</strong> for a second effect on the same object. The other button changes the first one."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The old price is on the slide. It should disappear before the new one comes. What does the old price need?",
+     "options": [
+      "An exit",
+      "An entrance",
+      "An emphasis",
+      "A motion path"
+     ],
+     "answer": 0,
+     "explain": "It is there, and it leaves. That is an exit.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "One of each kind",
+     "html": "<p>Try it: click <strong>Animation Pane</strong>. Add <strong>Fade</strong> for the penguin, <strong>Spin</strong> for the fish and <strong>Fade Out</strong> for the sign. Then click <strong>Play This Slide</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Feeding time",
+        "pics": [
+         {
+          "pic": "penguin",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 11,
+          "alt": "A penguin"
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 14,
+          "y": 7,
+          "w": 7,
+          "h": 7,
+          "text": "Fish",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 23,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "11 o'clock",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "after": "<p>The small numbers on the slide show the clicks. Is your device set to less movement? Then things change at once, and the words under the slide say what happened.</p>",
+     "remember": [
+      "Ask first: does it come, stay, move or leave?",
+      "One idea needs one animation."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You give the penguin an emphasis and no entrance. Is it on the slide before the first click?",
+     "options": [
+      "Yes",
+      "No",
+      "Only its shadow",
+      "Only in the notes"
+     ],
+     "answer": 0,
+     "explain": "Only an entrance hides an object at the start. Emphasis is for things that are there already.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Which kind?",
+     "code": [
+      "It comes: [[entrance]]",
+      "Look at it: [[emphasis]]",
+      "It goes away: [[exit]]",
+      "It travels: [[motion path]]"
+     ],
+     "extra": [
+      "transition",
+      "theme"
+     ],
+     "explain": "A transition is for the whole slide. An animation is for one object."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the penguin leaves",
+     "html": "<p>The penguin should come onto the slide, but it has an exit.</p><ol><li>Remove its animation.</li><li>Give it the entrance <strong>Fade</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Feeding time",
+        "pics": [
+         {
+          "pic": "penguin",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 11,
+          "alt": "A penguin"
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 14,
+          "y": 7,
+          "w": 7,
+          "h": 7,
+          "text": "Fish",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 23,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "11 o'clock",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Penguin",
+           "t": "out",
+           "s": "click"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "hint": "First Remove Animation. Then choose the object Penguin and the effect Fade.",
+     "checks": [
+      {
+       "type": "timeline",
+       "label": "The penguin has one animation: Fade",
+       "fail": "{got}.",
+       "slide": 1,
+       "is": [
+        {
+         "w": "Penguin",
+         "t": "fade",
+         "s": "click"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Feeding time",
+      "[Animation, slide 1: Remove 1]",
+      "[Animation, slide 1: Add Penguin Fade]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three animations",
+     "html": "<ol><li>Penguin: entrance <strong>Fly In</strong>.</li><li>Oval 2 (the fish): emphasis <strong>Pulse</strong>.</li><li>Rounded Rectangle 3 (the time): entrance <strong>Zoom</strong>.</li><li>Save as <strong>feeding-time</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Feeding time",
+        "pics": [
+         {
+          "pic": "penguin",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 11,
+          "alt": "A penguin"
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 14,
+          "y": 7,
+          "w": 7,
+          "h": 7,
+          "text": "Fish",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 23,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "11 o'clock",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Choose the object, choose the effect, click Add Animation. Three times.",
+     "checks": [
+      {
+       "type": "timeline",
+       "label": "Three animations in this order",
+       "fail": "{got}.",
+       "slide": 1,
+       "is": [
+        {
+         "w": "Penguin",
+         "t": "fly",
+         "s": "click"
+        },
+        {
+         "w": "Oval 2",
+         "t": "pulse",
+         "s": "click"
+        },
+        {
+         "w": "Rounded Rectangle 3",
+         "t": "zoom",
+         "s": "click"
+        }
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as feeding-time in the Level 3 folder",
+       "fail": "Save the presentation as feeding-time in the Level 3 folder. Now the file {got}.",
+       "name": "feeding-time",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Feeding time",
+      "[Animation, slide 1: Add Penguin Fly In]",
+      "[Animation, slide 1: Add Oval 2 Pulse]",
+      "[Animation, slide 1: Add Rounded Rectangle 3 Zoom]",
+      "[Save as feeding-time in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: add or change?",
+      "note": "In PowerPoint, the big list <strong>changes</strong> the animation. The button <strong>Add Animation</strong> adds one more."
+     }
+    }
+   ]
+  },
+  {
+   "id": "time-your-animations",
+   "title": "Time Your Animations",
+   "summary": "Start animations together, one after the other, or a little later.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Fewer clicks",
+     "html": "<p>Three things, three clicks? Often one click is enough. The first animation waits for you. The others follow by themselves.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "With Previous",
+       "say": "It starts together with the animation before it."
+      },
+      {
+       "word": "After Previous",
+       "say": "It starts when the animation before it has finished."
+      },
+      {
+       "word": "Delay",
+       "say": "The time to wait before an animation starts."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/start-of-animations.svg",
+      "alt": "A time line in seconds after one click. The On Click animation runs from 0 to 1. With Previous runs at the same time, from 0 to 1. After Previous runs from 1 to 2. With Previous and a delay of 1 second waits one more second, and runs from 2 to 3 and a half",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Animations > Animation Pane",
+      "note": "Choose <strong>Start</strong>, <strong>Duration</strong> and <strong>Delay</strong> on the ribbon. Drag an animation up or down in the pane to change the order.",
+      "win": "Alt, A, C"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The fish and the time should appear at the same moment. What do you choose for the second one?",
+     "options": [
+      "With Previous",
+      "After Previous",
+      "On Click",
+      "Delay 5"
+     ],
+     "answer": 0,
+     "explain": "With means together.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Play with the time",
+     "html": "<p>Try it: click <strong>Animation Pane</strong>. Choose the second animation and set Start to <strong>With Previous</strong>. Choose the third one, set <strong>After Previous</strong> and a delay of 1 second. Play the slide.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Feeding time",
+        "pics": [
+         {
+          "pic": "penguin",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 11,
+          "alt": "A penguin"
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 14,
+          "y": 7,
+          "w": 7,
+          "h": 7,
+          "text": "Fish",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 23,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "11 o'clock",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Penguin",
+           "t": "fade",
+           "s": "click"
+          },
+          {
+           "w": "Oval 2",
+           "t": "zoom",
+           "s": "click"
+          },
+          {
+           "w": "Rounded Rectangle 3",
+           "t": "wipe",
+           "s": "click"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "after": "<p>Look at the numbers on the slide. They show the click. Two objects with the same number come with the same click.</p>",
+     "remember": [
+      "With Previous: together. After Previous: one after the other.",
+      "The Animation Pane shows the order from top to bottom."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The very first animation of a slide has the start After Previous. When does it start?",
+     "options": [
+      "By itself, when the slide opens",
+      "After the first click",
+      "Never",
+      "After the last animation"
+     ],
+     "answer": 0,
+     "explain": "There is nothing before it, so it starts at once.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Together: [[With]] Previous",
+      "One after the other: [[After]]",
+      "Wait a moment: [[Delay]]",
+      "You decide: On [[Click]]"
+     ],
+     "extra": [
+      "Loop",
+      "Exit"
+     ],
+     "explain": "Three starts and one delay are enough for almost every slide."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: too many clicks",
+     "html": "<p>The speaker clicks three times for one idea.</p><ol><li>The fish must come <strong>with</strong> the penguin.</li><li>The time must come <strong>after</strong> them.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Feeding time",
+        "pics": [
+         {
+          "pic": "penguin",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 11,
+          "alt": "A penguin"
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 14,
+          "y": 7,
+          "w": 7,
+          "h": 7,
+          "text": "Fish",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 23,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "11 o'clock",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Penguin",
+           "t": "fade",
+           "s": "click"
+          },
+          {
+           "w": "Oval 2",
+           "t": "fade",
+           "s": "click"
+          },
+          {
+           "w": "Rounded Rectangle 3",
+           "t": "fade",
+           "s": "click"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "hint": "Choose the animation in the list first. Then change Start.",
+     "checks": [
+      {
+       "type": "timeline",
+       "label": "On Click, With Previous, After Previous",
+       "fail": "{got}.",
+       "slide": 1,
+       "is": [
+        {
+         "w": "Penguin",
+         "t": "fade",
+         "s": "click"
+        },
+        {
+         "w": "Oval 2",
+         "t": "fade",
+         "s": "with"
+        },
+        {
+         "w": "Rounded Rectangle 3",
+         "t": "fade",
+         "s": "after"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Feeding time",
+      "[Animation, slide 1: Change 2 With Previous]",
+      "[Animation, slide 1: Change 3 After Previous]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a small film",
+     "html": "<ol><li>Move the penguin to the first place in the Animation Pane.</li><li>Penguin: start <strong>After Previous</strong>, duration <strong>2</strong> seconds.</li><li>Oval 2: start <strong>After Previous</strong>.</li><li>Rounded Rectangle 3: start <strong>With Previous</strong>, delay <strong>1</strong> second.</li><li>Save as <strong>small-film</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Feeding time",
+        "pics": [
+         {
+          "pic": "penguin",
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 11,
+          "alt": "A penguin"
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 14,
+          "y": 7,
+          "w": 7,
+          "h": 7,
+          "text": "Fish",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 23,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "11 o'clock",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Oval 2",
+           "t": "zoom",
+           "s": "click"
+          },
+          {
+           "w": "Rounded Rectangle 3",
+           "t": "zoom",
+           "s": "click"
+          },
+          {
+           "w": "Penguin",
+           "t": "fly",
+           "s": "click"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Use Move Earlier for the penguin. Then set the times from top to bottom.",
+     "checks": [
+      {
+       "type": "timeline",
+       "label": "The order and the times are right",
+       "fail": "{got}.",
+       "slide": 1,
+       "is": [
+        {
+         "w": "Penguin",
+         "t": "fly",
+         "s": "after",
+         "u": 2
+        },
+        {
+         "w": "Oval 2",
+         "t": "zoom",
+         "s": "after"
+        },
+        {
+         "w": "Rounded Rectangle 3",
+         "t": "zoom",
+         "s": "with",
+         "d": 1
+        }
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as small-film in the Level 3 folder",
+       "fail": "Save the presentation as small-film in the Level 3 folder. Now the file {got}.",
+       "name": "small-film",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Feeding time",
+      "[Animation, slide 1: Move 3 to 1]",
+      "[Animation, slide 1: Change 1 After Previous, Duration 2]",
+      "[Animation, slide 1: Change 2 After Previous]",
+      "[Animation, slide 1: Change 3 With Previous, Delay 1]",
+      "[Save as small-film in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: duration or delay",
+      "note": "Duration is how long it moves. Delay is how long it waits. Tasks often ask for both, so check which number goes where."
+     }
+    }
+   ]
+  },
+  {
+   "id": "emphasis-and-exit",
+   "title": "Emphasis and Exit",
+   "summary": "Make people look at one thing, and take old things away.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Look here, goodbye there",
+     "html": "<p>You talk about the new price. Make it bigger at that moment. Then the old price can go. People see the change, not only the result.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Grow/Shrink",
+       "say": "An emphasis that changes the size."
+      },
+      {
+       "word": "Duration",
+       "say": "How long an animation takes."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/emphasis-and-exit.svg",
+      "alt": "On the left an emphasis: the ticket price grows to one and a half times its size. On the right an exit: the old price fades out",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Animations > Add Animation > Emphasis or Exit",
+      "note": "For <strong>Grow/Shrink</strong>, the size is in <strong>Effect Options</strong>. The usual size is 150%."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "All the words are on the slide. You want people to look at one number for a moment. Which kind?",
+     "options": [
+      "Emphasis",
+      "Entrance",
+      "Exit",
+      "Transition"
+     ],
+     "answer": 0,
+     "explain": "The number is there already. Emphasis makes people look at it.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "A new price",
+     "html": "<p>Try it: open the <strong>Animation Pane</strong>. Add <strong>Grow/Shrink</strong> for the new price and <strong>Fade Out</strong> for the old one. Play it. Then change the order.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Family tickets",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 4,
+          "y": 8,
+          "w": 10,
+          "h": 5,
+          "text": "Old: 12 euros",
+          "fill": "grey",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 19,
+          "y": 8,
+          "w": 11,
+          "h": 5,
+          "text": "Now: 9 euros",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "remember": [
+      "Emphasis says: look here now.",
+      "Exit makes space for something new."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "An object has an exit on click 1. You go back to this slide later in the show. Is the object there?",
+     "options": [
+      "Yes, until you click again",
+      "No, it is gone for ever",
+      "Only half of it",
+      "Only in Presenter view"
+     ],
+     "answer": 0,
+     "explain": "An animation does not delete anything. When you open the slide again, it starts from the beginning.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Bigger: [[Grow/Shrink]]",
+      "It turns: [[Spin]]",
+      "It leaves softly: [[Fade Out]]",
+      "How long it takes: [[Duration]]"
+     ],
+     "extra": [
+      "Crop",
+      "Wipe"
+     ],
+     "explain": "Soft effects look calm. Use fast ones only for a surprise."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong price grows",
+     "html": "<p>The <strong>old</strong> price gets bigger, so everybody looks at 12 euros.</p><ol><li>Remove this animation.</li><li>Give <strong>Grow/Shrink</strong> to the new price.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Family tickets",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 4,
+          "y": 8,
+          "w": 10,
+          "h": 5,
+          "text": "Old: 12 euros",
+          "fill": "grey",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 19,
+          "y": 8,
+          "w": 11,
+          "h": 5,
+          "text": "Now: 9 euros",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Rounded Rectangle 2",
+           "t": "grow",
+           "s": "click"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "hint": "The new price is Rounded Rectangle 3.",
+     "checks": [
+      {
+       "type": "timeline",
+       "label": "Only the new price grows",
+       "fail": "{got}.",
+       "slide": 1,
+       "is": [
+        {
+         "w": "Rounded Rectangle 3",
+         "t": "grow",
+         "s": "click"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Family tickets",
+      "[Animation, slide 1: Remove 1]",
+      "[Animation, slide 1: Add Rounded Rectangle 3 Grow/Shrink]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: out with the old",
+     "html": "<ol><li>Old price: exit <strong>Fade Out</strong>, on click, duration <strong>1</strong> second.</li><li>New price: emphasis <strong>Grow/Shrink</strong>, <strong>After Previous</strong>.</li><li>Save as <strong>new-price</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Family tickets",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 4,
+          "y": 8,
+          "w": 10,
+          "h": 5,
+          "text": "Old: 12 euros",
+          "fill": "grey",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 19,
+          "y": 8,
+          "w": 11,
+          "h": 5,
+          "text": "Now: 9 euros",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Add the exit first. New animations go to the end of the list.",
+     "checks": [
+      {
+       "type": "timeline",
+       "label": "The old price fades out, then the new one grows",
+       "fail": "{got}.",
+       "slide": 1,
+       "is": [
+        {
+         "w": "Rounded Rectangle 2",
+         "t": "out",
+         "s": "click",
+         "u": 1
+        },
+        {
+         "w": "Rounded Rectangle 3",
+         "t": "grow",
+         "s": "after"
+        }
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as new-price in the Level 3 folder",
+       "fail": "Save the presentation as new-price in the Level 3 folder. Now the file {got}.",
+       "name": "new-price",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Family tickets",
+      "[Animation, slide 1: Add Rounded Rectangle 2 Fade Out, Duration 1]",
+      "[Animation, slide 1: Add Rounded Rectangle 3 Grow/Shrink, After Previous]",
+      "[Save as new-price in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: the same name twice",
+      "note": "Fade is in the list of entrances and in the list of exits. Look at the colour of the star: green comes, red goes."
+     }
+    }
+   ]
+  },
+  {
+   "id": "move-objects-along-a-path",
+   "title": "Move Objects Along a Path",
+   "summary": "Let a boat sail over the slide.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From here to there",
+     "html": "<p>A map with a boat that sails from the beach to the island says more than two sentences. A motion path moves the object. The dotted line shows the way in the editor. Nobody sees it in the show.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Start point",
+       "say": "The green end of a motion path."
+      },
+      {
+       "word": "End point",
+       "say": "The red end of a motion path."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/motion-paths.svg",
+      "alt": "Three motion paths: a line, an arc and a loop. The green point is the start and the red point is the end. A loop comes back to its start",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Animations > Add Animation > Motion Paths",
+      "note": "Choose <strong>Lines</strong>, <strong>Arcs</strong>, <strong>Loops</strong> or <strong>Custom Path</strong> to draw your own. Click the path and drag the red point. <strong>Effect Options</strong> has the direction."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The boat stops in the middle of the sea. What do you change?",
+     "options": [
+      "The red point",
+      "The green point",
+      "The size of the boat",
+      "The theme"
+     ],
+     "answer": 0,
+     "explain": "The red point is the end. In PowerPoint, drag it to the island. Here, change the length.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Set sail",
+     "html": "<p>Try it: open the <strong>Animation Pane</strong>. Add <strong>Line Right</strong> for the sailing boat. Change the <strong>length</strong> until the red point is near the island. Then try <strong>Arc</strong> and <strong>Loop</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Where does the turtle ferry go?",
+        "pics": [
+         {
+          "pic": "sailboat",
+          "x": 2,
+          "y": 9,
+          "w": 7,
+          "h": 6,
+          "alt": "A small boat"
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 27,
+          "y": 9.5,
+          "w": 5,
+          "h": 5,
+          "text": "Island",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "remember": [
+      "Green is the start, and red is the end.",
+      "Check the path in the slide show, not only in the editor."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "After the motion path, where is the boat until the end of the slide?",
+     "options": [
+      "At the end of the path",
+      "Back at the start",
+      "It is gone",
+      "In the middle"
+     ],
+     "answer": 0,
+     "explain": "It stays at the red point. Only a loop brings it back to the start.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Green: the [[start]]",
+      "Red: the [[end]]",
+      "There and round: a [[loop]]",
+      "Draw your own: [[Custom]] Path"
+     ],
+     "extra": [
+      "theme",
+      "exit"
+     ],
+     "explain": "The path starts in the middle of the object, not at its edge."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong way",
+     "html": "<p>The boat sails to the left and leaves the slide.</p><ol><li>Remove this animation.</li><li>Add <strong>Line Right</strong> with a length between <strong>15</strong> and <strong>19</strong> cm.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Where does the turtle ferry go?",
+        "pics": [
+         {
+          "pic": "sailboat",
+          "x": 2,
+          "y": 9,
+          "w": 7,
+          "h": 6,
+          "alt": "A small boat"
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 27,
+          "y": 9.5,
+          "w": 5,
+          "h": 5,
+          "text": "Island",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Sailing boat",
+           "t": "left",
+           "s": "click",
+           "x": 12
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "hint": "Add the new path first with its usual length. Then type 17.",
+     "checks": [
+      {
+       "type": "timeline",
+       "label": "The boat goes to the right and stops near the island",
+       "fail": "{got}.",
+       "slide": 1,
+       "is": [
+        {
+         "w": "Sailing boat",
+         "t": "right",
+         "s": "click",
+         "x": [
+          15,
+          16,
+          17,
+          18,
+          19
+         ]
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Where does the turtle ferry go?",
+      "[Animation, slide 1: Remove 1]",
+      "[Animation, slide 1: Add Sailing boat Line Right, Length 17]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: sail and arrive",
+     "html": "<ol><li>Boat: <strong>Arc</strong>, length <strong>18</strong> cm, duration <strong>4</strong> seconds, on click.</li><li>Island: emphasis <strong>Pulse</strong>, <strong>After Previous</strong>.</li><li>Save as <strong>turtle-ferry</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Where does the turtle ferry go?",
+        "pics": [
+         {
+          "pic": "sailboat",
+          "x": 2,
+          "y": 9,
+          "w": 7,
+          "h": 6,
+          "alt": "A small boat"
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 27,
+          "y": 9.5,
+          "w": 5,
+          "h": 5,
+          "text": "Island",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "The island is Rectangle 2.",
+     "checks": [
+      {
+       "type": "timeline",
+       "label": "The boat sails for 4 seconds, then the island pulses",
+       "fail": "{got}.",
+       "slide": 1,
+       "is": [
+        {
+         "w": "Sailing boat",
+         "t": "arc",
+         "s": "click",
+         "x": 18,
+         "u": 4
+        },
+        {
+         "w": "Rectangle 2",
+         "t": "pulse",
+         "s": "after"
+        }
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as turtle-ferry in the Level 3 folder",
+       "fail": "Save the presentation as turtle-ferry in the Level 3 folder. Now the file {got}.",
+       "name": "turtle-ferry",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Where does the turtle ferry go?",
+      "[Animation, slide 1: Add Sailing boat Arc, Length 18, Duration 4]",
+      "[Animation, slide 1: Add Rectangle 2 Pulse, After Previous]",
+      "[Save as turtle-ferry in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: reverse and direction",
+      "note": "Effect Options has the direction of the path and also <strong>Reverse Path Direction</strong>. It changes green and red."
+     }
+    }
+   ]
+  },
+  {
+   "id": "dim-a-point-after-you-explain-it",
+   "title": "Dim a Point After You Explain It",
+   "summary": "Turn old points grey, so that everybody looks at the new one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Where are we now?",
+     "html": "<p>You show three points, one by one. At point 3, some people still read point 1. If the old points turn grey, everybody knows where you are.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "After animation",
+       "say": "What happens to an object when its animation is over."
+      },
+      {
+       "word": "Dim",
+       "say": "To make an old point pale, so that people look at the new one."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/dim-old-points.svg",
+      "alt": "On the left three points are all black, so people read ahead or read the old ones. On the right the first two points are grey and only the third one is black",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Animation Pane > Effect Options",
+      "note": "Click the small arrow next to the animation and choose <strong>Effect Options</strong>. On the tab <strong>Effect</strong>, open the list <strong>After animation</strong> and choose a colour or <strong>Hide on Next Mouse Click</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "When does a point turn grey?",
+     "options": [
+      "With the next click",
+      "Before it comes",
+      "After the show",
+      "When you print"
+     ],
+     "answer": 0,
+     "explain": "While you talk about it, it is strong. The next click brings the new point and dims the old one.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Bright and grey",
+     "html": "<p>Try it: open the <strong>Animation Pane</strong>. Add <strong>Fade</strong> for <strong>Content</strong>. Set Effect Options to <strong>By Paragraph</strong> and After animation to <strong>Grey</strong>. Play the slide and click three times.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "How to hold a crab",
+        "body": [
+         "Wet your hands",
+         "Hold it from behind",
+         "Put it back softly"
+        ]
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "remember": [
+      "Dim old points to grey.",
+      "Use By Paragraph, so that one click brings one point."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You choose Grey, but you leave the effect As One Object. What happens?",
+     "options": [
+      "All the points come together and turn grey together",
+      "Only the first point turns grey",
+      "Nothing comes",
+      "The title turns grey"
+     ],
+     "answer": 0,
+     "explain": "Dimming one point after the other needs By Paragraph.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "One by one: By [[Paragraph]]",
+      "Old points turn [[grey]].",
+      "Or they go: [[Hide]] on Next Click",
+      "The list: After [[animation]]"
+     ],
+     "extra": [
+      "Series",
+      "title"
+     ],
+     "explain": "Hide makes more space. Grey lets people look back."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: all at once",
+     "html": "<p>All three points come with one click.</p><ol><li>Set Effect Options to <strong>By Paragraph</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "How to hold a crab",
+        "body": [
+         "Wet your hands",
+         "Hold it from behind",
+         "Put it back softly"
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Content",
+           "t": "fade",
+           "s": "click",
+           "a": "dim"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "hint": "The list Effect Options is near the end of the box.",
+     "checks": [
+      {
+       "type": "timeline",
+       "label": "One point for each click, and the old ones turn grey",
+       "fail": "{got}.",
+       "slide": 1,
+       "is": [
+        {
+         "w": "Content",
+         "t": "fade",
+         "s": "click",
+         "g": "para",
+         "a": "dim"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: How to hold a crab",
+      "- Wet your hands",
+      "- Hold it from behind",
+      "- Put it back softly",
+      "[Animation, slide 1: Change 1 By Paragraph]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: step by step",
+     "html": "<ol><li>Content: entrance <strong>Wipe</strong>, <strong>By Paragraph</strong>.</li><li>After animation: <strong>Grey</strong>.</li><li>Save as <strong>crab-rules</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "How to hold a crab",
+        "body": [
+         "Wet your hands",
+         "Hold it from behind",
+         "Put it back softly"
+        ]
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Add the effect first. Then the other lists appear.",
+     "checks": [
+      {
+       "type": "timeline",
+       "label": "Wipe, By Paragraph, then Grey",
+       "fail": "{got}.",
+       "slide": 1,
+       "is": [
+        {
+         "w": "Content",
+         "t": "wipe",
+         "s": "click",
+         "g": "para",
+         "a": "dim"
+        }
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as crab-rules in the Level 3 folder",
+       "fail": "Save the presentation as crab-rules in the Level 3 folder. Now the file {got}.",
+       "name": "crab-rules",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: How to hold a crab",
+      "- Wet your hands",
+      "- Hold it from behind",
+      "- Put it back softly",
+      "[Animation, slide 1: Add Content Wipe, By Paragraph, After animation Grey]",
+      "[Save as crab-rules in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: any colour",
+      "note": "The task may ask for another colour. In PowerPoint, <strong>More Colors</strong> is in the same list. A pale grey is still easy to read."
+     }
+    }
+   ]
+  },
+  {
+   "id": "animate-a-chart-step-by-step",
+   "title": "Animate a Chart Step by Step",
+   "summary": "Show a chart in parts and explain each part.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Too much at once",
+     "html": "<p>Six columns appear, and people look everywhere. Show the children first. Talk about them. Then show the adults.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "By Series",
+       "say": "Builds a chart colour by colour."
+      },
+      {
+       "word": "By Category",
+       "say": "Builds a chart group by group."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/chart-by-series-or-category.svg",
+      "alt": "Two ways to build a chart. By Series: first all the blue columns, then all the orange ones. By Category: first the two columns of the first month, then those of the second month",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Animations > Effect Options > By Series",
+      "note": "First give the chart an entrance, such as <strong>Wipe</strong>. The sequence choices come from the kind of chart. The axes come first."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to show May first, then June, then July. What do you choose?",
+     "options": [
+      "By Category",
+      "By Series",
+      "As One Object",
+      "By Paragraph"
+     ],
+     "answer": 0,
+     "explain": "Each month is a category. May comes with both of its columns.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Build it both ways",
+     "html": "<p>Try it: open the <strong>Animation Pane</strong> and add <strong>Wipe</strong> for the chart. Set Effect Options to <strong>By Series</strong> and play. Then try <strong>By Category</strong>. How many clicks do you need each time?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Who visits us?",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Month",
+            "Children",
+            "Adults"
+           ],
+           [
+            "May",
+            "120",
+            "190"
+           ],
+           [
+            "June",
+            "210",
+            "250"
+           ],
+           [
+            "July",
+            "460",
+            "360"
+           ]
+          ],
+          "title": "Visitors",
+          "leg": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "remember": [
+      "By Series compares the colours.",
+      "By Category tells a story in time."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The chart has 2 series and 3 months. How many clicks does By Series need?",
+     "options": [
+      "2",
+      "3",
+      "6",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "One click for each series. By Category needs three.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Colour by colour: By [[Series]]",
+      "Month by month: By [[Category]]",
+      "All together: As One [[Object]]",
+      "A good effect: [[Wipe]]"
+     ],
+     "extra": [
+      "Slide",
+      "Paragraph"
+     ],
+     "explain": "Choose the way that fits your story."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong story",
+     "html": "<p>The speaker wants to compare children and adults. But the chart comes month by month.</p><ol><li>Change it to <strong>By Series</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Who visits us?",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Month",
+            "Children",
+            "Adults"
+           ],
+           [
+            "May",
+            "120",
+            "190"
+           ],
+           [
+            "June",
+            "210",
+            "250"
+           ],
+           [
+            "July",
+            "460",
+            "360"
+           ]
+          ],
+          "title": "Visitors",
+          "leg": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Chart 1",
+           "t": "wipe",
+           "s": "click",
+           "g": "cat"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "hint": "Change the list Effect Options.",
+     "checks": [
+      {
+       "type": "timeline",
+       "label": "The chart comes By Series",
+       "fail": "{got}.",
+       "slide": 1,
+       "is": [
+        {
+         "w": "Chart 1",
+         "t": "wipe",
+         "s": "click",
+         "g": "series"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Who visits us?",
+      "[Animation, slide 1: Change 1 By Series]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a chart in three clicks",
+     "html": "<ol><li>Chart: entrance <strong>Fade</strong>, <strong>By Category</strong>, duration <strong>1</strong> second.</li><li>Save as <strong>chart-story</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Who visits us?",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Month",
+            "Children",
+            "Adults"
+           ],
+           [
+            "May",
+            "120",
+            "190"
+           ],
+           [
+            "June",
+            "210",
+            "250"
+           ],
+           [
+            "July",
+            "460",
+            "360"
+           ]
+          ],
+          "title": "Visitors",
+          "leg": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Add Fade first. Then set the group and the time.",
+     "checks": [
+      {
+       "type": "timeline",
+       "label": "Fade, By Category, 1 second",
+       "fail": "{got}.",
+       "slide": 1,
+       "is": [
+        {
+         "w": "Chart 1",
+         "t": "fade",
+         "s": "click",
+         "g": "cat",
+         "u": 1
+        }
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as chart-story in the Level 3 folder",
+       "fail": "Save the presentation as chart-story in the Level 3 folder. Now the file {got}.",
+       "name": "chart-story",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Who visits us?",
+      "[Animation, slide 1: Add Chart 1 Fade, By Category, Duration 1]",
+      "[Save as chart-story in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: the background",
+      "note": "In Effect Options, the tab <strong>Chart Animation</strong> has the tick <strong>Start animation by drawing the chart background</strong>. Without it, the axes are there from the start."
+     }
+    }
+   ]
+  },
+  {
+   "id": "move-things-with-morph",
+   "title": "Move Things with Morph",
+   "summary": "Change a copy of the slide, and let PowerPoint do the movement.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two slides, one movement",
+     "html": "<p>You do not draw a path. You show PowerPoint the start on one slide and the end on the next slide. Morph makes everything in between.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Morph",
+       "say": "A transition that moves the same objects from one slide to the next."
+      },
+      {
+       "word": "Duplicate Slide",
+       "say": "The command that makes a copy of a slide."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/how-morph-works.svg",
+      "alt": "Slide 1 has a small orange ball on the left. Slide 2 has the same ball, big and on the right. With Morph, people see one smooth move between the two",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Transitions > Morph",
+      "note": "Then choose <strong>Effect Options</strong>: Objects, Words or Characters. To help PowerPoint find a pair, give both objects the same name in the <strong>Selection Pane</strong>, with two exclamation marks in front, such as <strong>!!ball</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Morph need?",
+     "options": [
+      "The same object on two slides",
+      "Three animations",
+      "A video",
+      "A motion path"
+     ],
+     "answer": 0,
+     "explain": "It looks for the same object on both slides. So make the second slide with Duplicate.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Watch the pearl",
+     "html": "<p>Try it: open slide 2 and click <strong>Morph</strong>. Tick it and play from the slide before. Then move or resize the pearl on slide 2, and play again.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A pearl grows",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 3,
+          "y": 12,
+          "w": 4,
+          "h": 4,
+          "text": "Pearl",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "After five years",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 21,
+          "y": 6,
+          "w": 11,
+          "h": 11,
+          "text": "Pearl",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "morph"
+      ],
+      "tools": [
+       "size",
+       "place",
+       "duplicate",
+       "show"
+      ],
+      "at": 2
+     },
+     "remember": [
+      "Duplicate the slide first, then change the copy.",
+      "Put Morph on the second slide."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A new star is only on slide 2, not on slide 1. What does Morph do with it?",
+     "options": [
+      "It fades in",
+      "It flies in from the left",
+      "It is deleted",
+      "The show stops"
+     ],
+     "answer": 0,
+     "explain": "There is no star to start from. New objects fade in, and lost ones fade out.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "1. [[Duplicate]] the slide.",
+      "2. [[Change]] the copy.",
+      "3. Morph on the [[second]] slide",
+      "4. Pairs: names with [[!!]]"
+     ],
+     "extra": [
+      "first",
+      "Delete"
+     ],
+     "explain": "The two exclamation marks are only for objects that PowerPoint does not match by itself."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: Morph on the wrong slide",
+     "html": "<p>Morph is on slide 1, so nothing moves between the two slides.</p><ol><li>Take it away from slide 1.</li><li>Turn it on for slide <strong>2</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A pearl grows",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 3,
+          "y": 12,
+          "w": 4,
+          "h": 4,
+          "text": "Pearl",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         }
+        ],
+        "ad": {
+         "mo": true
+        }
+       },
+       {
+        "layout": "only",
+        "title": "After five years",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 21,
+          "y": 6,
+          "w": 11,
+          "h": 11,
+          "text": "Pearl",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "morph"
+      ],
+      "tools": [
+       "size",
+       "place",
+       "show"
+      ]
+     },
+     "hint": "A transition belongs to the slide that comes.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "Slide 1 has no Morph",
+       "fail": "{got}.",
+       "slide": 1,
+       "key": "mo",
+       "is": false
+      },
+      {
+       "type": "adv",
+       "label": "Slide 2 has Morph",
+       "fail": "{got}.",
+       "slide": 2,
+       "key": "mo",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: A pearl grows",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: After five years",
+      "[Set slide 1: Morph off]",
+      "[Set slide 2: Morph on]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: from small to big",
+     "html": "<ol><li>On slide 2, make the pearl <strong>10 cm</strong> wide and high. Place: <strong>20 cm</strong> from the left, <strong>6 cm</strong> from the top.</li><li>Give slide 2 the transition <strong>Morph</strong> with a duration of <strong>3</strong> seconds.</li><li>Save as <strong>big-pearl</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A pearl grows",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 3,
+          "y": 12,
+          "w": 4,
+          "h": 4,
+          "text": "Pearl",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "After five years",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 3,
+          "y": 12,
+          "w": 4,
+          "h": 4,
+          "text": "Pearl",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "tc": "black"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "morph"
+      ],
+      "tools": [
+       "exact",
+       "size",
+       "place",
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      },
+      "at": 2
+     },
+     "hint": "Click the pearl, then use Size and Position.",
+     "checks": [
+      {
+       "type": "exact",
+       "label": "The pearl on slide 2 is 10 cm, in the right place",
+       "fail": "The oval {got}.",
+       "slide": 2,
+       "of": {
+        "kind": "oval"
+       },
+       "w": 10,
+       "h": 10,
+       "x": 20,
+       "y": 6
+      },
+      {
+       "type": "adv",
+       "label": "Slide 2 has Morph for 3 seconds",
+       "fail": "{got}.",
+       "slide": 2,
+       "want": {
+        "mo": true,
+        "md": 3
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as big-pearl in the Level 3 folder",
+       "fail": "Save the presentation as big-pearl in the Level 3 folder. Now the file {got}.",
+       "name": "big-pearl",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: A pearl grows",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: After five years",
+      "[Shape Oval 2, slide 2: 10 cm high, 10 cm wide, 20 cm from the left, 6 cm from the top]",
+      "[Set slide 2: Morph on; Morph duration 3 s]",
+      "[Save as big-pearl in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: older versions",
+      "note": "PowerPoint 2016 and older show a simple fade instead of Morph. Test your show on the computer that you will use."
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-7-quiz-and-project",
+   "title": "Section 7 Quiz and Project",
+   "summary": "Test yourself, then make a toy museum move.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>Now you can:</p><ul><li>choose between entrance, emphasis, exit and path</li><li>start animations together or one after the other</li><li>move things along a path</li><li>dim old points</li><li>build a chart in parts</li><li>use Morph</li></ul><p>This lesson has a short quiz and a project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which kind of animation hides an object at the start of the slide?",
+     "options": [
+      "Entrance",
+      "Emphasis",
+      "Exit",
+      "Motion path"
+     ],
+     "answer": 0,
+     "explain": "It must come onto the slide, so it is not there before.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does With Previous mean?",
+     "options": [
+      "Together with the one before",
+      "After the one before",
+      "With the next click",
+      "Never"
+     ],
+     "answer": 0,
+     "explain": "Both start at the same moment.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "The red point of a motion path is the start.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Green is the start. Red is the end."
+    },
+    {
+     "type": "quiz",
+     "ask": "How do old points turn grey?",
+     "options": [
+      "After animation",
+      "Fill Color",
+      "Washout",
+      "Transition"
+     ],
+     "answer": 0,
+     "explain": "You find it in the Effect Options of the Animation Pane.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do you put the transition Morph?",
+     "options": [
+      "On the second slide",
+      "On the first slide",
+      "On both slides",
+      "On the title"
+     ],
+     "answer": 0,
+     "explain": "A transition belongs to the slide that comes.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "By Series shows one colour of the chart after the other.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. A series has one colour."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the words.",
+     "code": [
+      "Wait first: [[Delay]]",
+      "How long: [[Duration]]",
+      "It leaves: [[Exit]]",
+      "Month by month: By [[Category]]"
+     ],
+     "extra": [
+      "Theme",
+      "Print"
+     ],
+     "explain": "These words are on the cards of this section."
+    },
+    {
+     "type": "code",
+     "title": "Project: Clockwork Toy Museum",
+     "html": "<p>The toys move, so the slides move too. But each movement has a reason.</p><ol><li>Slide 2: Content comes with <strong>Wipe</strong>, <strong>By Paragraph</strong> [2], and old points turn <strong>Grey</strong> [1].</li><li>Slide 3: the bicycle has the path <strong>Line Right</strong>, length <strong>14</strong> cm, duration <strong>3</strong> seconds [2]. Then the station has the emphasis <strong>Pulse</strong>, <strong>After Previous</strong> [1].</li><li>Slide 4: the chart comes with <strong>Wipe</strong>, <strong>By Series</strong> [2].</li><li>Slide 6: give this slide the transition <strong>Morph</strong> [1] with a duration of <strong>3</strong> seconds [1].</li><li>Save as <strong>toy-museum</strong> in the <strong>Level 3</strong> folder. [1]</li></ol><p>11 marks.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Clockwork Toy Museum",
+        "subtitle": "Every toy has a key"
+       },
+       {
+        "layout": "content",
+        "title": "How to start a tin robot",
+        "body": [
+         "Turn the key ten times",
+         "Put it on the table",
+         "Let it walk"
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "The first toy bicycle",
+        "pics": [
+         {
+          "pic": "bicycle",
+          "x": 3,
+          "y": 9,
+          "w": 8,
+          "h": 6,
+          "alt": "A toy bicycle"
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 26,
+          "y": 9.5,
+          "w": 5.5,
+          "h": 5,
+          "text": "Station",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Our toys",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Year",
+            "Robots",
+            "Trains"
+           ],
+           [
+            "2024",
+            "14",
+            "22"
+           ],
+           [
+            "2025",
+            "19",
+            "31"
+           ],
+           [
+            "2026",
+            "33",
+            "36"
+           ]
+          ],
+          "title": "Toys in the museum",
+          "leg": true
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "The golden key",
+        "pics": [
+         {
+          "shape": "star",
+          "id": 2,
+          "x": 3,
+          "y": 6.5,
+          "w": 5,
+          "h": 5,
+          "text": "",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "It opens every box",
+        "pics": [
+         {
+          "shape": "star",
+          "id": 2,
+          "x": 20,
+          "y": 6.5,
+          "w": 10,
+          "h": 10,
+          "text": "",
+          "fill": "orange",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "anpane",
+       "morph"
+      ],
+      "tools": [
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Open the slide, then the Animation Pane. For slide 6, use the button Morph.",
+     "checks": [
+      {
+       "type": "timeline",
+       "label": "Slide 2: Wipe, By Paragraph, then Grey",
+       "fail": "{got}.",
+       "slide": 2,
+       "is": [
+        {
+         "w": "Content",
+         "t": "wipe",
+         "s": "click",
+         "g": "para",
+         "a": "dim"
+        }
+       ]
+      },
+      {
+       "type": "timeline",
+       "label": "Slide 3: the bicycle rides, then the station pulses",
+       "fail": "{got}.",
+       "slide": 3,
+       "is": [
+        {
+         "w": "Bicycle",
+         "t": "right",
+         "s": "click",
+         "x": 14,
+         "u": 3
+        },
+        {
+         "w": "Rectangle 2",
+         "t": "pulse",
+         "s": "after"
+        }
+       ]
+      },
+      {
+       "type": "timeline",
+       "label": "Slide 4: the chart comes By Series",
+       "fail": "{got}.",
+       "slide": 4,
+       "is": [
+        {
+         "w": "Chart 1",
+         "t": "wipe",
+         "s": "click",
+         "g": "series"
+        }
+       ]
+      },
+      {
+       "type": "adv",
+       "label": "Slide 6: Morph",
+       "fail": "{got}.",
+       "slide": 6,
+       "key": "mo",
+       "is": true
+      },
+      {
+       "type": "adv",
+       "label": "Slide 6: 3 seconds",
+       "fail": "{got}.",
+       "slide": 6,
+       "key": "md",
+       "is": 3
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as toy-museum in the Level 3 folder",
+       "fail": "Save the presentation as toy-museum in the Level 3 folder. Now the file {got}.",
+       "name": "toy-museum",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Clockwork Toy Museum",
+      "Subtitle: Every toy has a key",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: How to start a tin robot",
+      "- Turn the key ten times",
+      "- Put it on the table",
+      "- Let it walk",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: The first toy bicycle",
+      "Slide 4",
+      "Layout: Title Only",
+      "Title: Our toys",
+      "Slide 5",
+      "Layout: Title Only",
+      "Title: The golden key",
+      "Slide 6",
+      "Layout: Title Only",
+      "Title: It opens every box",
+      "[Animation, slide 2: Add Content Wipe, By Paragraph, After animation Grey]",
+      "[Animation, slide 3: Add Bicycle Line Right, Length 14, Duration 3]",
+      "[Animation, slide 3: Add Rectangle 2 Pulse, After Previous]",
+      "[Animation, slide 4: Add Chart 1 Wipe, By Series]",
+      "[Set slide 6: Morph on; Morph duration 3 s]",
+      "[Save as toy-museum in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: play it",
+      "note": "At the end, play the show from the beginning and count your clicks. A wrong start is easy to hear and see."
+     },
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "html": "<p>Do the same project in the real program.</p><ol><li>Download the practice file and open it.</li><li>Open the <strong>Animation Pane</strong> and keep it open.</li><li>Slide 3: drag the red point of the path to the station.</li><li>Slide 4: use <strong>Effect Options</strong> &gt; <strong>By Series</strong>.</li><li>Play the show with <kbd>F5</kbd>.</li></ol>",
+     "after": "<p>Compare your work with the model answer. Play it, and look at the times in its Animation Pane.</p>",
+     "practice": true
+    }
+   ]
+  }
+ ]
+}
