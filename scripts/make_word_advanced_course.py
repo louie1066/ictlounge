@@ -8,13 +8,15 @@ from make_word_advanced_diagrams import ALT
 
 WC = Path(__file__).resolve().parent.parent / "content" / "word-advanced"
 B, I = "../word-course/", "../word-igcse/"
-BUILT = {1: "section-1-your-first-mail-merge", 2: "section-2-fields-that-look-right", 3: "section-3-choose-who-gets-a-letter", 4: "section-4-text-that-changes", 5: "section-5-sums-labels-and-lists"}   # section number -> its picture
+BUILT = {1: "section-1-your-first-mail-merge", 2: "section-2-fields-that-look-right", 3: "section-3-choose-who-gets-a-letter", 4: "section-4-text-that-changes", 5: "section-5-sums-labels-and-lists",
+         6: "section-6-long-documents"}   # section number -> its picture
 PRACTICE = {   # section number -> (practice file, other files, text)
     1: ("stars-letter.docx", ["stargazers.xlsx", "section-1-finished-letters.docx"], "It is the letter of the exam task in this section, without fields. The list is stargazers.xlsx. The model answer is the letter with its fields; the other .docx file has the finished letters."),
     2: ("archers-letter.docx", ["archers.xlsx", "section-2-finished-letters.docx"], "It is the letter of the exam task in this section, without fields. The list is archers.xlsx. The model answer is the letter with its fields; the other .docx file has the finished letters."),
     3: ("birds-letter.docx", ["volunteers.xlsx", "section-3-finished-letters.docx"], "It is the letter of the exam task in this section, without fields. The list is volunteers.xlsx. The model answer is the letter with its fields; the other .docx file has the finished letters."),
     4: ("shoes-letter.docx", ["repairs.xlsx", "section-4-finished-letters.docx"], "It is the letter of the exam task in this section, without fields. The list is repairs.xlsx. The model answer is the letter with its fields; the other .docx file has the finished letters."),
     5: ("swappers.xlsx", ["section-5-list-model-answer.docx", "section-5-finished-labels.docx", "section-5-finished-list.docx"], "It is the list for the two exam tasks in this section. Start with an empty document in Word. The model answer is the sheet of labels with its fields; the other files are the list with its fields, and the two finished documents."),
+    6: ("footpaths-report.docx", [], "It is the report of the project in this section, with no styles and no numbers yet. The model answer is the finished report. If Word asks to update the fields, click Yes."),
 }
 SECTIONS = [
     ("Your First Mail Merge", "Link a letter to a list, insert merge fields, and make a finished letter for everybody."),

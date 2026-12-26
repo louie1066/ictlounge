@@ -1,9 +1,9 @@
 """Word for A-Level IT in Chrome: every step at 390, 768, 1024 and 1280 px, light and dark (nothing too wide, no errors); every task: the start fails, the copied solution passes, and the work is
 there after a reload. Needs playwright. Run: python3 generate.py, python3 -m http.server 8765 in build/, then python3 scripts/test_word_advanced_pages.py [section numbers]"""
-import asyncio, json, sys
+import asyncio, json, os, sys
 from pathlib import Path
 from playwright.async_api import async_playwright
-KEY = "computelounge-wordcourse3-v1"; B = "http://localhost:8765/word-advanced/"; CUR = ".pc-step.is-current "
+KEY = "computelounge-wordcourse3-v1"; B = f"http://localhost:{os.environ.get('WD_PORT', 8765)}/word-advanced/"; CUR = ".pc-step.is-current "
 N = [int(x) for x in sys.argv[1:]] or [n for n in range(1, 10) if Path(f"content/word-advanced/section-{n}.json").exists()]
 D = {n: json.load(open(f"content/word-advanced/section-{n}.json"))["lessons"] for n in N}
 bad = seen = 0

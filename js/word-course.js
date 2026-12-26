@@ -324,7 +324,7 @@
   }
   function headings(paras) {   // what the Navigation pane lists: [{i: paragraph, level, t}]
     var out = [];
-    paras.forEach(function (p, i) { var s = styleOf(p); if ((s === "h1" || s === "h2") && words(p.t)) { out.push({ i: i, level: s === "h1" ? 1 : 2, t: p.t.replace(/\ufffc/g, "").replace(/[\t\u000b]+/g, " ").trim() }); } });
+    paras.forEach(function (p, i) { var s = styleOf(p); if (/^h[1-3]$/.test(s) && words(p.t)) { out.push({ i: i, level: Number(s.charAt(1)), t: (MORE && MORE.headNo ? MORE.headNo(paras, i) : "") + p.t.replace(/\ufffc/g, "").replace(/[\t\u000b]+/g, " ").trim() }); } });
     return out;
   }
   /* ---------- 1e. Pictures as data ---------- */
@@ -783,16 +783,17 @@
   // The contents list: a heading, then a line for each Heading 1 and Heading 2: "Safety", a tab and the page number
   function tocAt(paras) { var at = -1, n = 0; paras.forEach(function (p, i) { if (isToc(p) && (at < 0 || i === at + n)) { if (at < 0) { at = i; } n++; } }); return at < 0 ? null : { at: at, n: n }; }
   function tocLine(level, t, page) { return para({ t: t + (page ? "\t" + page : ""), f: "st:toc" + level + " " + STYLES["toc" + level].f }); }
-  function tocHeads(paras) { var o = pagesOf(paras); return headings(paras).map(function (h) { return { i: h.i, level: h.level, t: h.t, page: o.of[h.i] + 1 }; }); }
+  function tocHeads(paras) { var o = pagesOf(paras); return tocWant(paras).map(function (h) { return { i: h.i, level: h.level, t: h.t, page: MORE && MORE.pageLabel ? MORE.pageLabel(paras, o.of[h.i]) : o.of[h.i] + 1 }; }); }
+  function tocWant(paras) { return MORE && MORE.tocWant ? MORE.tocWant(paras, headings(paras)) : headings(paras); }   // js/word-advanced.js: a list with fewer levels
   function buildToc(paras, at, n) {   // a new list in place of n paragraphs. The page numbers are filled in when the list has its full length
-    var out = copy(paras), list = headings(out);
-    out.splice.apply(out, [at, n, para({ t: "Contents", look: STYLES.toct.l, f: "st:toct " + STYLES.toct.f })].concat(list.length ? list.map(function (h) { return tocLine(h.level, h.t, 1); }) : [tocLine(1, "No table of contents entries found.")]));
+    var out = copy(paras), list = tocWant(out);
+    out.splice.apply(out, [at, n, para({ t: "Contents", look: STYLES.toct.l, f: "st:toct " + STYLES.toct.f + (MORE && MORE.tocKeep && n ? MORE.tocKeep(out[at]) : "") })].concat(list.length ? list.map(function (h) { return tocLine(h.level, h.t, 1); }) : [tocLine(1, "No table of contents entries found.")]));
     if (!out[at + 1 + Math.max(1, list.length)]) { out.push(para("")); }
     tocHeads(out).forEach(function (h, k) { out[at + 1 + k].t = h.t + "\t" + h.page; });
     return out;
   }
   function tocLines(paras) {   // the lines of the list: [{i, t, page}]
-    return paras.map(function (p, i) { var m = isToc(p) && styleOf(p) !== "toct" && /^([^]*)\t(\d+)\s*$/.exec(p.t); return m ? { i: i, t: m[1], page: Number(m[2]) } : null; }).filter(Boolean);
+    return paras.map(function (p, i) { var m = isToc(p) && styleOf(p) !== "toct" && /^([^]*)\t(\d+|[ivxlc]+)\s*$/i.exec(p.t); return m ? { i: i, t: m[1], page: Number(m[2]) || m[2] } : null; }).filter(Boolean);
   }
   function tocNumbers(paras) {   // Update page numbers only: the words of the list stay as they are
     var out = copy(paras), heads = tocHeads(out);
@@ -3667,7 +3668,7 @@
         get paras() { return paras; }, set paras(v) { paras = v; }, get sel() { return sel; }, set sel(v) { sel = v; }, get saved() { return saved; }, set saved(v) { saved = v; }, get jobs() { return jobs; },
         get marks() { return marks; }, get composing() { return composing; }, get pics() { return picTools; }, get tabs() { return tabTools; }, get start() { return start; }, set lastKind(v) { lastKind = v; }, elx: elx, ribbonButton: ribbonButton, toolStart: toolStart, toolButton: toolButton, shutTool: shutTool, say: say, ready: ready, touched: touched, applyPara: applyPara,
         applyLook: applyLook, reach: reach, lookHere: lookHere, herePara: herePara, swapKeep: swapKeep, change: change, edit: edit, changed: changed, draw: draw, showSel: showSel, follow: follow, move: move, pick: pick, block: block,
-        text: text, finish: finish, focused: focused, readSel: readSel, touchy: touchy, lineHtml: lineHtml, paint: paint, goTo: goTo, setHits: function (l, h) { hits = l; hit = h; } };
+        text: text, finish: finish, focused: focused, readSel: readSel, touchy: touchy, lineHtml: function (t, looks, pics) { if (pics) { picQueue = pics; } return lineHtml(t, looks); }, paint: paint, goTo: goTo, setHits: function (l, h) { hits = l; hit = h; } };
     }
 
     // --- Starting, saved work and Reset

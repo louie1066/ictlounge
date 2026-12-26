@@ -6942,7 +6942,7 @@ WORD_CHECK_TYPES = {"text", "paragraphs", "words", "no_blank_lines", "no_space_p
                     "format", "only", "contrast", "fonts", "paragraph", "style_look", "heading_order", "picture", "pictures", "caption", "table", "tables",
                     "page", "page_break", "page_breaks", "contents", "printed", "pdf"}
 WORD_MORE_CHECKS = {"header_part", "file", "opened", "margins_are", "evidence", "previewed", "style_def", "style_used", "section", "break_before", "breaks", "para", "order", "table_is", "pic_is", "bookmark", "link", "tried", "flows"}   # only for Word for IGCSE ICT and Word for A-Level IT: MORE.checks in js/word-igcse.js
-WORD_MERGE_CHECKS = {"linked", "who", "letter", "neat", "code", "list_is", "merged", "kind", "recip", "seen", "label", "result"}   # only for Word for A-Level IT: MORE.checks in js/word-advanced.js
+WORD_MERGE_CHECKS = {"linked", "who", "letter", "neat", "code", "list_is", "merged", "kind", "recip", "seen", "label", "result", "outline", "numbers", "xref", "refs_fresh", "note", "toc_is", "hf_page", "page_label"}   # only for Word for A-Level IT: MORE.checks in js/word-advanced.js
 WORD_PAGE_KEYS = {"size", "orient", "margins", "header", "header_align", "footer", "footer_align", "number", "pages"}
 WORD_PARA_KEYS = {"align", "line", "before", "after", "indent", "first", "tab", "tabs", "list", "level", "style"}
 WORD_STYLES = {"Normal", "Heading 1", "Heading 2", "Title", "Caption"}

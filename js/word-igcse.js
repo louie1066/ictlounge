@@ -161,16 +161,17 @@
   function linesOf(p, width, paras) {   // the lines of a paragraph in a column of this width: [{a, b, h}], and extra: height of pictures above and below
     var size = K.readLook(W.k.styleDef(paras, W.styleOf(p)).l).s || 12, key = width.toFixed(2) + "|" + size + "|" + (p.f || "") + "|" + JSON.stringify(p.m || 0) + "|" + p.t, out = LINES[key];
     if (out) { return out; }
-    var o = W.readPara(p.f), g = place(o), looks = W.unpack(p).map(K.readLook), t = p.t, floats = [], y = 0, a = 0, x = 0, last = -1, big = 0, tall = 0, i, c, l, w, unit = 1.22 * o.ls * PT;
+    var o = W.readPara(p.f), g = place(o), looks = W.unpack(p).map(K.readLook), t = p.t, floats = [], y = 0, a = 0, x = 0, last = -1, big = 0, tall = 0, foot = 0, i, c, l, w, unit = 1.22 * o.ls * PT;
     out = [];
     var stops = (o.tb ? o.tb.split("|").filter(Boolean) : o.ts ? ["l" + o.ts] : []).map(function (s) { return { k: s.charAt(0), at: Number(s.slice(1)) }; });
     var avail = function () { var f = floats.filter(function (q) { return q.y + q.h > y + 0.05; }).reduce(function (m, q) { return m + q.w; }, 0); return Math.max(1.2, width - g.left - g.right - (out.length ? 0 : g.first) - f - (o.dc && out.length < o.dc ? 0.75 * o.dc * PT * 14 : 0)); };
-    var end = function (b) { var h = Math.max((big || size) * unit, tall); out.push({ a: a, b: b, h: h }); y += h; a = b; x = 0; last = -1; big = 0; tall = 0; };
+    var end = function (b) { var h = Math.max((big || size) * unit, tall) + foot; out.push({ a: a, b: b, h: h }); y += h; a = b; x = 0; last = -1; big = 0; tall = 0; foot = 0; };   // foot: the footnotes of this line, at the foot of the page (js/word-advanced.js)
     for (i = 0; i < t.length; i++) {
       c = t.charAt(i); l = looks[i];
       if (c === "\u000b") { end(i + 1); continue; }
       if (c === W.PIC && l.pic) {
         var pic = W.readPic(l.pic), at = MORE.picPlace(pic);
+        if (MORE.noteCm) { foot += MORE.noteCm(pic, width); }
         var box = boxOf(pic), px = readX(pic);
         if (at === "float") { floats.push({ y: y, h: box.h + 0.2 + (px.vp || 0), w: box.w + 0.32 + (px.hp || 0) }); } else if (at === "block") { if (i > a) { end(i); } tall = box.h + 0.25; end(i + 1); } else if (at === "line") { x += box.w; tall = Math.max(tall, box.h); }
         continue;
@@ -215,7 +216,7 @@
         var up = t.cells.some(function (x) { return x.r < row && x.r + x.rs > row; }), next = row + 1 < t.rows;
         out.push({ cells: list, h: h, sb: 0, sa: 0, kn: next && list.some(function (k) { return W.readPara(paras[k].f).kn; }) || up && false, at: t.at });
       } else if (b) { out.push({ i: i, brk: b, h: 0, sb: 0, sa: 0 }); }
-      else { out.push({ i: i, lines: linesOf(p, width, paras), sb: o.sb * PT, sa: (tight(paras, i, o) ? 0 : o.sa) * PT, kn: o.kn || !!K.words(p.t) && /^h[12]$/.test(o.st), kl: o.kl, nw: o.nw }); }
+      else { out.push({ i: i, lines: linesOf(p, width, paras), sb: o.sb * PT, sa: (tight(paras, i, o) ? 0 : o.sa) * PT, kn: o.kn || !!K.words(p.t) && /^h[1-3]$/.test(o.st), kl: o.kl, nw: o.nw }); }
     }
     return out;
   }
@@ -351,7 +352,7 @@
     if (/^FILENAME/.test(code)) { return (/\\p/.test(code) ? "C:\\Users\\Sam\\" + (c.folder || "Documents") + "\\" : "") + c.name; }
     if (/^DATE/.test(code)) { return two(d.getDate()) + "/" + two(d.getMonth() + 1) + "/" + d.getFullYear(); }
     if (/^TIME/.test(code)) { return two(d.getHours()) + ":" + two(d.getMinutes()); }
-    return code === "PAGE" ? String(c.k + 1) : code === "NUMPAGES" ? String(c.n) : "{" + code + "}";
+    return code === "PAGE" ? String(c.label || c.k + 1) : code === "NUMPAGES" ? String(c.n) : "{" + code + "}";
   }
   function hfParts(t) { var x = String(t || "").split("\t"); return [x[0] || "", x[1] || "", x.slice(2).join(" ") || ""]; }
   function hfHtml(g, on, c) {
@@ -383,19 +384,20 @@
     function set(fn, done) { var next = W.setPage(K.copy(env.paras), fn); next.styled = true; if (env.swapKeep(next)) { env.say(done); } else { env.say("It was like that already."); } env.showSel(); }
     function typed() {   // all the typing in one visit is one step for Undo
       if (!hf) { return; }
-      var t = boxes.map(function (b) { return b.value.replace(/\t/g, " "); }).join("\t").replace(/\t+$/, ""), next = W.setPage(K.copy(env.paras), function (g) { g[hf.on][0] = t; });
+      var t = boxes.map(function (b) { return b.value.replace(/\t/g, " "); }).join("\t").replace(/\t+$/, ""), at = slot(hf.on), next = W.setPage(K.copy(env.paras), function (g) { g[at][0] = t; });
       if (hf.step) { env.paras = next; env.changed(); return; }
       next.styled = true;
       if (env.swapKeep(next)) { hf.step = true; }
     }
     function putField(code) { var b = boxes[hf.at], a = b.selectionStart, z = b.selectionEnd; b.value = b.value.slice(0, a) + code + b.value.slice(z); typed(); b.focus({ preventScroll: true }); b.setSelectionRange(a + code.length, a + code.length); }
     function word(on) { return on === "h" ? "header" : "footer"; }
+    function slot(on) { return MORE.hfSlot ? MORE.hfSlot(env.paras, hf ? hf.k : 0, on) : on; }   // js/word-advanced.js: a different first page, odd and even pages
     function edithf(on, k) {
       if (env.composing) { env.finish(); }
       env.shutTool(false);
       hf = { on: on, k: k === undefined ? layout(env.paras).of[K.find(env.paras, env.sel.a).i] || 0 : k, at: 0, step: false };
       hfRow.hidden = false;
-      boxes.forEach(function (b, n) { b.hidden = false; b.value = hfParts(W.setupOf(env.paras)[on][0])[n]; b.setAttribute("aria-label", (on === "h" ? "Header, " : "Footer, ") + ["left", "center", "right"][n]); });
+      boxes.forEach(function (b, n) { b.hidden = false; b.value = hfParts(W.setupOf(env.paras)[slot(on)][0])[n]; b.setAttribute("aria-label", (on === "h" ? "Header, " : "Footer, ") + ["left", "center", "right"][n]); });
       env.page.classList.add("is-dim");
       show();
       var s = spots[hf.k];
@@ -403,7 +405,7 @@
       boxes[0].focus({ preventScroll: true });
       var r = boxes[0].getBoundingClientRect(), low = window.visualViewport ? window.visualViewport.height : window.innerHeight;
       if (r.bottom > low - 20 || r.top < 90) { window.scrollBy({ top: r.top - low / 2, behavior: "instant" }); }
-      env.say("The " + word(on) + " has three places: left, center and right. A field shows its code here, such as {PAGE}. Click Close to see the result.");
+      env.say((MORE.hfName ? MORE.hfName(env, hf) : "The " + word(on)) + " has three places: left, center and right. A field shows its code here, such as {PAGE}. Click Close to see the result.");
     }
     function leave() { if (!hf) { return; } hf = null; hfRow.hidden = true; boxes.forEach(function (b) { b.hidden = true; }); env.page.classList.remove("is-dim"); show(); }
     var ui = kit(env, B);
@@ -426,14 +428,14 @@
       ui.menu(hfRow, "num", "Page Number", "Page Number", function () {
         var all = function (t, w) { return { label: w, stay: true, go: function () { boxes.forEach(function (b, k) { b.value = k === 1 ? t : ""; }); typed(); boxes[1].focus({ preventScroll: true }); env.say("Word put a new " + word(hf.on) + " here. Any other text in it has gone. Undo brings it back."); } }; };
         return [{ label: "Current Position: Plain Number", stay: true, go: function () { putField("{PAGE}"); env.say("The page number is where your cursor was."); } }, { label: "Current Position: Page X of Y", stay: true, go: function () { putField("Page {PAGE} of {NUMPAGES}"); env.say("The page number and the number of pages are where your cursor was."); } },
-          all("{PAGE}", (hf.on === "h" ? "Top" : "Bottom") + " of Page: Plain Number 2"), all("Page {PAGE} of {NUMPAGES}", (hf.on === "h" ? "Top" : "Bottom") + " of Page: Page X of Y")];
+          all("{PAGE}", (hf.on === "h" ? "Top" : "Bottom") + " of Page: Plain Number 2"), all("Page {PAGE} of {NUMPAGES}", (hf.on === "h" ? "Top" : "Bottom") + " of Page: Page X of Y")].concat(MORE.numMore ? MORE.numMore(env, hf, ui, edithf) : []);
       });
       ui.button(hfRow, "codes", "Field codes", "Show or hide field codes (Alt + F9)", function () { codes = !codes; B.codes.setAttribute("aria-pressed", codes ? "true" : "false"); show(); env.say(codes ? "Every page shows the codes of the fields." : "Every page shows the results of the fields."); });
       B.codes.setAttribute("aria-pressed", "false");
       ui.button(hfRow, "go", "Go to Footer", "", function () { edithf(hf.on === "h" ? "f" : "h", hf.k); });
       ui.button(hfRow, "shut", "Close Header and Footer", "Close Header and Footer (Esc)", function () { codes = false; B.codes.setAttribute("aria-pressed", "false"); leave(); env.shutTool(!env.touchy()); env.say("You are back in the main text."); });
     }
-    PAGE_TOOLS.forEach(function (f) { f(env, ui, bar, { set: set }); });
+    PAGE_TOOLS.forEach(function (f) { f(env, ui, bar, { set: set, hfRow: hfRow, edithf: edithf, get hf() { return hf; } }); });
     if (has("print")) {
       var file = ui.group("File");
       ui.button(file, "print", "Print", "Print and preview", function () {
@@ -522,7 +524,7 @@
           n.classList.toggle("is-split", !!x && x.length > 1);
           if (!x || x.length < 2) { return; }
           cl = cl || env.paint();
-          var lines = linesOf(p, l.geos[x[0].sec].cols[0].w, env.paras), h = x.map(function (f) { var a = lines[f.a].a, b = lines[f.b - 1].b; return '<span class="wd-frag" data-k="' + f.page + '">' + env.lineHtml(p.t.slice(a, b), cl[i] ? cl[i].slice(a, b).concat([""]) : null) + "</span>"; }).join("");
+          var lines = linesOf(p, l.geos[x[0].sec].cols[0].w, env.paras), q = p.t.indexOf(W.PIC) >= 0 && W.k.pack(W.unpack(p)) ? W.pictures([p]).map(function (o) { return o.pic; }) : null, h = x.map(function (f) { var a = lines[f.a].a, b = lines[f.b - 1].b; return '<span class="wd-frag" data-k="' + f.page + '">' + env.lineHtml(p.t.slice(a, b), cl[i] ? cl[i].slice(a, b).concat([""]) : null, q) + "</span>"; }).join("");
           if (n.innerHTML !== h) { n.innerHTML = h; }
         });
       }
@@ -576,16 +578,17 @@
       var name = docName(env);
       lined.forEach(function (x) { if (spots[x.k]) { spots[x.k].lines = (spots[x.k].lines || []).concat([x]); } });
       spots.forEach(function (s, n) {
-        var d = sheets.children[n], m = s.geo.m, side = { left: s.geo.left * S + "px", right: m[3] * S + "px" };
+        var d = sheets.children[n], m = s.geo.m, gp = MORE.hfFor ? MORE.hfFor(env.paras, l, g, n) : g, side = { left: s.geo.left * S + "px", right: m[3] * S + "px" };
         d.style.cssText = "top:" + s.top + "px;height:" + (s.bottom - s.top) + "px;left:" + s.left + "px;width:" + s.w + "px";
         ["h", "f"].forEach(function (on, q) {
-          var e = d.children[q], html = hf && hf.on === on && hf.k === n ? "" : codes ? hfParts(g[on][0]).map(function (t, z) { return '<span class="wd-hf3-' + "lcr".charAt(z) + '">' + K.escHtml(t.replace(/\{ */g, "{ ").replace(/ *\}/g, " }")) + "</span>"; }).join("") : hfHtml(g, on, { k: n, n: spots.length, name: name, folder: env.saved && env.saved.folder });
+          var e = d.children[q], html = hf && hf.on === on && hf.k === n ? "" : codes ? hfParts(gp[on][0]).map(function (t, z) { return '<span class="wd-hf3-' + "lcr".charAt(z) + '">' + K.escHtml(t.replace(/\{ */g, "{ ").replace(/ *\}/g, " }")) + "</span>"; }).join("") : hfHtml(gp, on, { k: n, label: gp.label, n: spots.length, name: name, folder: env.saved && env.saved.folder });
           if (e.innerHTML !== html) { e.innerHTML = html; }
           e.style.left = side.left; e.style.right = side.right;
           e.style[on === "h" ? "top" : "bottom"] = Math.min(1.25, m[on === "h" ? 0 : 1] / 2) * S + "px";
         });
         while (d.children.length > 2) { d.removeChild(d.lastChild); }
         (s.lines || []).forEach(function (x) { x.geo.cols.slice(1).forEach(function (c, q) { var e = el("div", "wd-colline"); e.style.cssText = "left:" + (x.geo.left + (x.geo.cols[q].x + x.geo.cols[q].w + c.x) / 2) * S + "px;top:" + (x.a - s.top) + "px;height:" + (x.b - x.a) + "px"; d.appendChild(e); }); });
+        if (MORE.sheetMore) { MORE.sheetMore(env, d, n, { l: l, S: S, s: s, page: page, last: n === spots.length - 1 }); }
       });
       if (hf) {
         hf.k = Math.min(hf.k, spots.length - 1);
@@ -597,7 +600,7 @@
       var l = layout(env.paras);
       put();
       env.pageEl.textContent = "Page " + (here() + 1) + " of " + l.n;
-      if (hf) { B.go.firstChild.textContent = hf.on === "h" ? "Go to Footer" : "Go to Header"; B.go.setAttribute("aria-label", B.go.textContent); hfParts(W.setupOf(env.paras)[hf.on][0]).forEach(function (t, n) { if (boxes[n].value !== t && boxes[n].value.replace(/\t/g, " ") !== t) { boxes[n].value = t; } }); }
+      if (hf) { B.go.firstChild.textContent = hf.on === "h" ? "Go to Footer" : "Go to Header"; B.go.setAttribute("aria-label", B.go.textContent); hfParts(W.setupOf(env.paras)[slot(hf.on)][0]).forEach(function (t, n) { if (boxes[n].value !== t && boxes[n].value.replace(/\t/g, " ") !== t) { boxes[n].value = t; } }); }
       clearTimeout(timer);
       timer = setTimeout(function () { if (env.desk.clientWidth) { drawStrip(); if (view && ui.open() === "print") { preview(); } } }, 150);
     }
@@ -888,7 +891,7 @@
 
   /* ---------- 6. Styles with your own names (Section 2) ---------- */
 
-  function styleList(paras) { return ["normal", "h1", "h2", "title"].concat(Object.keys(paras.styles || {}).filter(function (k) { return /^x-/.test(k); }).sort(function (a, b) { return STYLES[a].name < STYLES[b].name ? -1 : 1; })); }
+  function styleList(paras) { return ["normal", "h1", "h2"].concat(STYLES.h3 ? ["h3"] : [], ["title"],Object.keys(paras.styles || {}).filter(function (k) { return /^x-/.test(k); }).sort(function (a, b) { return STYLES[a].name < STYLES[b].name ? -1 : 1; })); }
   function styleFields(paras, look, para, base, name) {   // the fields of the New Style and Modify Style boxes
     var f = W.formatOf(look), l = K.readLook(look), o = W.readPara(para), pick = function (list, fn) { return Object.keys(list).map(function (k) { return [k, fn(list[k])]; }); };
     return [{ k: "name", label: "Name", type: "text", v: name }, { k: "base", label: "Style based on", type: "pick", v: base || "normal", opts: styleList(paras).filter(function (k) { return STYLES[k].name !== name; }).map(function (k) { return [k, STYLES[k].name]; }) },
@@ -1780,6 +1783,6 @@
     return bad;
   };
 
-  MORE.layout = layout; MORE.sections = sections; MORE.setSection = setSection; MORE.linesOf = linesOf; MORE.styleKey = styleKey; MORE.BREAKS = BREAKS; MORE.kit = kit; MORE.trim = trim; MORE.docName = docName;   // for js/word-advanced.js
+  MORE.layout = layout; MORE.sections = sections; MORE.setSection = setSection; MORE.linesOf = linesOf; MORE.styleKey = styleKey; MORE.BREAKS = BREAKS; MORE.kit = kit; MORE.trim = trim; MORE.docName = docName; MORE.PAGE_TOOLS = PAGE_TOOLS; MORE.hfParts = hfParts;   // for js/word-advanced.js
   if (typeof window !== "undefined") { window.WordMore = MORE; } else if (typeof globalThis !== "undefined") { globalThis.WordMore = MORE; }
 }());

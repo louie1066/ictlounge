@@ -11,6 +11,7 @@ from urllib.parse import unquote
 
 import make_word_igcse_practice as P
 from make_word_igcse_practice import Cm, Pt, RGBColor, element, font, qn, words   # noqa: F401
+import word_advanced_docx as X
 from openpyxl import Workbook
 from openpyxl.styles import Font
 
@@ -124,6 +125,7 @@ def put_field(p, t, look, own):
 
 
 P.EXTRA_RUNS.insert(0, put_field)
+P.EXTRA_RUNS.insert(0, X.put_long)
 
 
 def workbook(name, l, sheet="Sheet1"):
@@ -208,6 +210,12 @@ def section_5():
     P.build(page_of(two["finish"]), "Fernside Seed Swap: list (master document)", "section-5-list-model-answer.docx")
     finished_letters(one["finish"], "Fernside Seed Swap: finished labels", "section-5-finished-labels.docx")
     finished_letters(two["finish"], "Fernside Seed Swap: finished list", "section-5-finished-list.docx")
+
+
+def section_6():
+    d, f = step(6, "section-6-quiz-and-project")
+    X.build(page_of(d), "Rowan Valley Footpath Report", "footpaths-report.docx")
+    X.build(page_of(f), "Rowan Valley Footpath Report (model answer)", "section-6-model-answer.docx")
 
 
 if __name__ == "__main__":

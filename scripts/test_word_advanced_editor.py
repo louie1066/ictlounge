@@ -1,7 +1,7 @@
 """Word for A-Level IT: tasks done by hand in Chrome, with the buttons and boxes of js/word-advanced.js, at 1280 px and on a phone. Needs playwright.
 Run: python3 generate.py, python3 -m http.server 8765 in build/, then python3 scripts/test_word_advanced_editor.py [section numbers] [=lesson]
 The actions are those of scripts/test_word_igcse_editor.py, and "cell:r,c=words" fills a cell of the list ("h,2" is a field name), "tb:words" clicks a document tab, "code:words" types a field code, "nx:" goes to the next letter and "bk:" is Backspace (the button on a phone)."""
-import asyncio, sys
+import asyncio, json, sys
 from playwright.async_api import async_playwright
 argv = sys.argv; sys.argv = argv[:1]
 import test_word_advanced_pages as T
@@ -74,6 +74,22 @@ JOBS[5] = [("calculate-in-a-letter", 5, code(1, "= ({ MERGEFIELD Price } + 4) * 
            ("check-the-finished-merge", 5, ["sel:,", "k:ArrowLeft", "k:Backspace", *code(2, 'MERGEFIELD Start_Date \\@ "d MMMM yyyy"'), *code(3, "MERGEFIELD Owed" + POUND), "sel:pay", "k:ArrowRight", "k:ArrowRight", "k:Delete", *flt(("Owed", ">", 0)), *srt("Last_Name", 0)]), ("check-the-finished-merge", 6, [*flt(("Level", "<>", "Expert")), *save("START MASTER"), *MERGE, *save("START LETTERS")]),
            ("section-5-quiz-and-exam-task", 6, [*link("swappers"), *newlab("Seed Label", 4.5, 6, 3, 6), *fld("First_Name"), "t: ", *fld("Last_Name"), "k:Enter", *fld("Address"), "k:Enter", *fld("Town"), *UP, *save("SEEDS MASTER"), *MERGE, *save("SEEDS LABELS")]),
            ("section-5-quiz-and-exam-task", 7, ["c:startmm", "b:Directory", *ins("LAST", "Last_Name"), *ins("FIRST", "First_Name"), *ins("NUMBER", "Packets"), *form("MONEY", "= { MERGEFIELD Packets } * { MERGEFIELD Price }" + POUND), *srt("Last_Name", 0), *MERGE, *save("SEEDS LIST")])]
+def sty(word, n): return [f"sel:{word}", "c:stylelist", f"B:Heading {n}"]
+MULTI = ["c:multi", "b:1 Heading 1"]
+def xref(word, how, name, t="head"): return [f"sel:{word}", "c:xref", f"f:t={t}", f"f:h={how}", f'js:{{const s=document.querySelector(".pc-step.is-current .wd-toolbox [data-k=i]");s.value=[...s.options].find(o=>o.textContent.includes({json.dumps(name)})).value}}', "B:Insert"]
+def note(after, kind, t): return [f"sel:{after}", "k:ArrowRight", f"c:note{kind}", f"f:t={t}", "B:OK"]
+def custom(n, l): return ["c:tocm", "b:Custom", f"f:l={l}", f"f:n={n}", "B:OK"]
+def numf(f, start=None): return ["c:num", "b:Format Page", f"f:f={f}", *([] if start is None else ["f:w=at", f"f:n={start}"]), "B:OK"]
+NEXTB = ["c:breaks", "b:Section Breaks: Next"]
+JOBS[6] = [("plan-with-headings", 5, [*sty("Weather", 2), *sty("Signals", 2)]), ("plan-with-headings", 6, [x for w, n in (("On the land", 1), ("What to wear", 2), ("Moving the boats", 2), ("With a trolley", 3), ("By hand", 3), ("On the water", 1)) for x in sty(w, n)]),
+           ("numbered-headings", 5, [*[x for w in ("1 Welcome", "2 On", "2.1 What", "2.3 The") for x in (f"sel:{w.split()[0]} {w.split()[1]}", "k:ArrowLeft", *["k:Delete"] * (len(w.split()[0]) + 1))], *MULTI]), ("numbered-headings", 6, [*MULTI, "sel:first lesson.", "k:ArrowRight", "k:Enter", "t:Parking", "c:stylelist", "B:Heading 1", "k:End", "k:Enter", "t:Leave your car behind the club house."]),
+           ("cross-references", 5, ["c:refall", "pic:1", "bk:", *xref("read ", "num", "Weather")[1:]]), ("cross-references", 6, [*xref("NUMBER", "num", "Signals"), *xref("TITLE", "text", "Signals"), *xref("PLACE", "page", "Signals")]),
+           ("footnotes-and-endnotes", 5, ["sel:(1)", "k:Delete", "sel:(1) Force 5 is a fresh breeze: small trees begin to move.", "k:Delete", *note("force 5.", "foot", "Force 5 is a fresh breeze: small trees begin to move.")]), ("footnotes-and-endnotes", 6, [*note("jetty.", "foot", "A jetty is a long platform where boats stop."), *note("four boats.", "end", "The first club house was an old fishing hut.")]),
+           ("contents-list-your-way", 5, ["c:tocup2", "f:w=all", "B:OK", *custom(2, "d")]), ("contents-list-your-way", 6, ["s:1", *custom(1, "n")]),
+           ("first-odd-and-even-pages", 5, ["c:hfh", "b:Edit", "c:dfirst", "c:shut"]), ("first-odd-and-even-pages", 6, ["c:hff", "b:Edit", "c:doddeven", "at:2", "c:num", "b:Current Position: Plain", "c:nexthf", "at:0", "c:num", "b:Current Position: Plain", "c:shut"]),
+           ("page-numbers-in-parts", 5, ["sel:On the land", "c:hff", "b:Edit", *numf("1", 1), "c:shut"]), ("page-numbers-in-parts", 6, ["sel:On the land", "k:ArrowLeft", *NEXTB, "sel:Before you start", "c:hff", "b:Edit", *numf("i"), "c:shut", "sel:On the land", "c:hff", "b:Edit", *numf("1", 1), "c:shut"]),
+           ("section-6-quiz-and-project", 6, [*[x for w, n in (("Introduction", 1), ("The paths", 1), ("The Mill Path", 2), ("The Ridge Path", 2), ("What to do next", 1), ("The gates", 2), ("The signs@1", 2)) for x in sty(w, n)], *MULTI, *xref("REFERENCE", "num", "The gates"), *note("is missing.", "foot", "A stile is a step that helps people over a fence."), "sel:Introduction", "k:ArrowLeft", *NEXTB,
+             "sel:By the Rowan", "c:hff", "b:Edit", *numf("i"), "c:shut", "sel:Introduction", "c:hff", "b:Edit", *numf("1", 1), "c:shut", "s:2", *custom(2, "d"), "c:refall", "c:saveas", "f:name=FOOTPATHS", "f:folder=Reports", "B:Save"])]
 ONLY = next((x[1:] for x in argv if x.startswith("=")), "")
 async def main():
     bad = n = 0
@@ -82,7 +98,7 @@ async def main():
         for s in [int(x) for x in argv[1:] if x.isdigit()] or JOBS:
             for les, step, acts in [j for j in JOBS[s] if not ONLY or j[0][:len(ONLY)] == ONLY]:
                 for w in (1280, 390):
-                    n += 1; c, pg = await T.page_(b, w, les, step); await run(pg, acts, w == 390)
+                    n += 1; c, pg = await T.page_(b, w, les, step); pg.set_default_timeout(4000); await run(pg, acts, w == 390)
                     if not await T.submit(pg): bad += 1; print("FAIL", les, step + 1, w, await pg.locator(CUR + ".pc-check-msg").all_inner_texts()); await pg.screenshot(path=f"/tmp/fail-{les[:20]}-{step}-{w}.png")
                     if pg.errs: bad += 1; print("ERR", les, w, pg.errs[:2])
                     await c.close()

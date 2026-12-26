@@ -192,6 +192,39 @@ def section_5():
         p += [box(24, y, 592, 70, GREEN if k % 2 else BLUE, rx=9), tick(52, y + 36), left(84, y + 31, a, 22, bold=True), left(84, y + 58, b, 20)]
     write("merge-checklist", "A checklist: who, fields, dates and money, text, files", p)
 
+TEAL = "#0f4761"
+
+
+def section_6():
+    pic("section-6-long-documents", "A long document with numbered headings 1, 1.1 and 1.2, a small note at the foot of the page and the page number 3", [
+        sheet(110, 14, 260, 312, True), left(132, 54, "1  On the land", 23, bold=True, fill=TEAL), *rows(132, 72, 214, 2), left(132, 122, "1.1  What to wear", 19, bold=True, fill=TEAL), *rows(132, 138, 214, 2), left(132, 186, "1.2  The jetty", 19, bold=True, fill=TEAL), *rows(132, 202, 190, 2), left(330, 212, "1", 17, bold=True, fill=RED[1]),
+        line(132, 252, 214, 252, INK, 2), left(132, 276, "1 A place for boats.", 17), text(240, 314, "3", 19, bold=True), arrow(30, 48, 100, 48), arrow(450, 206, 380, 206), arrow(450, 270, 380, 270)])
+    write("heading-levels", "A plan of a handbook. Level 1 is On the land. Level 2 is What to wear and Moving the boats. Level 3 is With a trolley and By hand", [
+        head("Plan first: three levels of headings"), *[q for k, (lv, t, c) in enumerate(((1, "On the land", BLUE), (2, "What to wear", GREEN), (2, "Moving the boats", GREEN), (3, "With a trolley", AMBER), (3, "By hand", AMBER), (1, "On the water", BLUE))) for q in (box(24 + (lv - 1) * 56, 62 + k * 46, 330, 40, c, rx=7), left(40 + (lv - 1) * 56, 89 + k * 46, t, 25 - lv * 2, bold=True))],
+        text(550, 90, "Heading 1", 21, bold=True), text(550, 158, "Heading 2", 21, bold=True), text(550, 228, "Heading 3", 21, bold=True),
+        *card(24, 350, 592, 108, PURPLE, "Do not miss a level", "Heading 3 always comes under a Heading 2.", "Heading 2 always comes under a Heading 1.", size=21)])
+    write("numbered-headings", "Before: typed numbers are wrong when a new chapter is added. After: Word counts the headings again by itself", [
+        head("Let Word count the headings"), *card(24, 60, 284, 250, RED, "Typed numbers"), *[left(44, 126 + k * 34, t, 21, fill=TEAL if b else INK, bold=b) for k, (t, b) in enumerate((("1 Welcome", True), ("Parking (new)", True), ("2 On the land", True), ("2.1 What to wear", True), ("2.2 The jetty", True)))], cross(280, 152),
+        *card(332, 60, 284, 250, GREEN, "Multilevel List"), *[left(352, 126 + k * 34, t, 21, fill=TEAL, bold=True) for k, t in enumerate(("1 Welcome", "2 Parking (new)", "3 On the land", "3.1 What to wear", "3.2 The jetty"))], tick(584, 154),
+        *card(24, 330, 592, 128, BLUE, "The number belongs to the style", "Heading 1 gets 1, 2, 3. Heading 2 gets 1.1, 1.2.", "Add, move or delete a heading: Word counts again.", "", size=21)])
+    write("cross-reference", "The words see 3.2 on page 5 are two fields. They look at the heading. After a change, they are old until you press F9", [
+        head("A cross-reference looks at its target"), sheet(24, 62, 270, 150, True), *rows(44, 84, 220, 2), left(44, 146, "See", 21), *field(82, 146, "3.2", 21, 44), left(132, 146, "on page", 21), *field(214, 146, "5", 21, 26), *rows(44, 168, 220, 2),
+        arrow(304, 138, 352, 138), sheet(362, 62, 254, 150, True), left(380, 100, "3.2 Signals", 24, bold=True, fill=TEAL), *rows(380, 118, 214, 4), text(489, 202, "page 5", 18),
+        *[q for k, (a, b, c) in enumerate((("1  The heading moves", "It is 4.2 on page 6 now.", BLUE), ("2  The field is old", "It still says 3.2 on page 5.", RED), ("3  Ctrl + A, then F9", "Now it says 4.2 on page 6.", GREEN))) for q in (box(24, 234 + k * 76, 592, 66, c, rx=9), left(44, 275 + k * 76, a, 22, bold=True), left(316, 275 + k * 76, b, 21))]])
+    write("footnotes-endnotes", "On the left, a footnote: the text is at the foot of the same page. On the right, an endnote: the text is at the end of the document", [
+        head("Footnote or endnote?"), *card(24, 60, 284, 300, BLUE, "Footnote"), sheet(80, 106, 170, 214), *rows(96, 126, 138, 4), left(186, 180, "1", 17, bold=True, fill=RED[1]), line(96, 270, 150, 270, INK, 2), left(96, 292, "1 The text", 17), text(166, 346, "same page", 20, bold=True),
+        *card(332, 60, 284, 300, GREEN, "Endnote"), sheet(352, 106, 110, 150), *rows(364, 124, 84, 3), left(432, 160, "i", 17, bold=True, fill=RED[1]), arrow(468, 190, 494, 190), sheet(500, 106, 104, 150), *rows(512, 124, 78, 3), line(512, 206, 550, 206, INK, 2), left(512, 228, "i The text", 17), text(474, 316, "end of the", 20, bold=True), text(474, 342, "document", 20, bold=True),
+        *card(24, 376, 592, 84, AMBER, "Word counts the notes", "Footnotes: 1, 2, 3. Endnotes: i, ii, iii.", size=21)])
+    write("contents-list-settings", "The same contents list with two levels and dots, and with one level and no dots", [
+        head("Choose levels and dots"), *[q for x, name, L, dots in ((24, "2 levels, dots", (("1 Welcome", "2", 0), ("2 On the land", "3", 0), ("2.1 What to wear", "3", 1), ("2.2 The jetty", "4", 1), ("3 On the water", "5", 0)), True), (332, "1 level, no dots", (("1 Welcome", "2", 0), ("2 On the land", "3", 0), ("3 On the water", "5", 0)), False)) for q in (sheet(x, 62, 284, 244, True), left(x + 18, 96, "Contents", 22, bold=True, fill=TEAL), *[z for k, (t, n, d) in enumerate(L) for z in (left(x + 18 + d * 22, 132 + k * 34, t, 19), right(x + 266, 132 + k * 34, n, 19), *([line(x + 30 + d * 22 + len(t) * 10, 130 + k * 34, x + 246, 130 + k * 34, INK, 2.5, "2 6")] if dots else []))], text(x + 142, 334, name, 21, bold=True))],
+        *card(24, 352, 592, 106, AMBER, "Update Table", "Page numbers only: the words in the list stay.", "Entire table: new headings and new words too.", size=21)])
+    write("first-odd-even", "Four pages: the first has no header, page 2 has its number on the left, page 3 on the right, page 4 on the left", [
+        head("Not every page needs the same header"), *[q for k, (a, b, c) in enumerate((("first page", "", ""), ("even page", "2", ""), ("odd page", "", "3"), ("even page", "4", ""))) for q in (sheet(24 + k * 151, 66, 138, 190, True), *([line(36 + k * 151, 104, 150 + k * 151, 104, LINE, 2)] if k else [text(93, 150, "Safety", 21, bold=True), text(93, 176, "Handbook", 21, bold=True)]), left(38 + k * 151, 96, b, 21, bold=True, fill=RED[1]), right(148 + k * 151, 96, c, 21, bold=True, fill=RED[1]), *(rows(38 + k * 151, 128, 110, 6) if k else []), text(93 + k * 151, 284, a, 19, bold=True))],
+        *card(24, 310, 288, 148, BLUE, "Different First Page", "The title page has its", "own header and footer.", "Often it is empty."), *card(328, 310, 288, 148, GREEN, "Odd & Even Pages", "For paper printed on both", "sides: the numbers are on", "the outside edge.")])
+    write("page-numbers-in-parts", "Section 1 with the contents list has the pages i and ii. After a next page section break, section 2 starts again at 1", [
+        head("Two sections, two kinds of numbers"), *[q for k, n in enumerate(("i", "ii", "1", "2", "3")) for q in (sheet(24 + k * 104 + (72 if k > 1 else 0), 90, 94, 134, True), *rows(36 + k * 104 + (72 if k > 1 else 0), 112, 70, 4), text(71 + k * 104 + (72 if k > 1 else 0), 212, n, 21, bold=True, fill=RED[1]))], line(268, 76, 268, 240, AMBER[1], 5, "10 7"), text(122, 262, "section 1: contents", 20, bold=True), text(268, 290, "section break (next page)", 20, bold=True, fill=AMBER[1]), text(456, 262, "section 2: the report", 20, bold=True),
+        *card(24, 312, 288, 146, BLUE, "Section 1", "Number format: i, ii, iii"), *card(328, 312, 288, 146, GREEN, "Section 2", "Number format: 1, 2, 3", "Start at: 1", "Not: Continue from ...")])
+
 
 if __name__ != "__never__":
     for f in [v for k, v in sorted(globals().items(), key=lambda x: int(x[0].split("_")[1]) if x[0].startswith("section_") else 0) if k.startswith("section_") and v.__module__ == __name__]:
