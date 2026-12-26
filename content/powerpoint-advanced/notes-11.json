@@ -1,0 +1,547 @@
+{
+ "title": "Section 11 Notes: Practice Tests",
+ "summary": "Detailed notes for PowerPoint Advanced Section 11: how a practical test works, a time plan, and four questions to judge a presentation.",
+ "concepts": [
+  {
+   "id": "n-how-the-test-works",
+   "lesson": "how-the-test-works",
+   "title": "How the Test Works",
+   "intro": "<p>A practical test checks results. Read exactly, plan your time, and save often.</p>",
+   "terms": [
+    {
+     "term": "Practice test",
+     "say": "A test for training. You can do it as often as you like."
+    },
+    {
+     "term": "Time plan",
+     "say": "How many minutes you give to each part of a test."
+    }
+   ],
+   "steps": [
+    "Read all the tasks once.",
+    "Do the easy tasks first.",
+    "For each task: where, what, setting, value.",
+    "Mark the tasks that you skip.",
+    "Check, save and close."
+   ],
+   "powerpoint": {
+    "path": "File > Options > Save",
+    "note": "In a test, save often with <kbd>Ctrl</kbd> + <kbd>S</kbd>. AutoRecover helps after a crash, but it is not a copy with the right name.",
+    "win": "Ctrl + S"
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/plan-the-test.svg",
+     "alt": "A plan for 40 minutes and 20 tasks. 3 minutes to read, 32 minutes to work, about 1 minute 30 for each task, and 5 minutes to check. Read all the tasks once. Do the easy tasks first. At the end, play the show, look at each slide and save",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Where, what, setting, value",
+    "intro": "<p>Task: On slide 1, give the second box a transparency of 30%. Is it done?</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Two boxes",
+       "pics": [
+        {
+         "shape": "rect",
+         "id": 2,
+         "x": 5,
+         "y": 8,
+         "w": 10,
+         "h": 6,
+         "text": "First",
+         "fill": "teal",
+         "line": "black",
+         "ts": 20,
+         "b": true
+        },
+        {
+         "shape": "rect",
+         "id": 3,
+         "x": 19,
+         "y": 8,
+         "w": 10,
+         "h": 6,
+         "text": "Second",
+         "fill": "teal",
+         "line": "black",
+         "ts": 20,
+         "b": true,
+         "ad": {
+          "tr": 30
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "effects"
+     ]
+    },
+    "explain": [
+     "Where: slide 1.",
+     "What: the second box.",
+     "Setting and value: transparency, 30%."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Ten minutes for one hard task",
+     "why": "You have no time for five easy ones.",
+     "right": "Go on, and come back later"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The exact word",
+     "task": "<p>The task says: type the title <strong>Opening Times</strong>. Correct the title. Capital letters count.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "opening times",
+        "body": [
+         "From 9 to 6"
+        ]
+       }
+      ],
+      "tools": [
+       "text"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Opening Times",
+        "body": [
+         "From 9 to 6"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Copy words from the task exactly.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Only what it says",
+     "task": "<p>The task says: delete slide 2. Do nothing else.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "One",
+        "body": [
+         "Stay"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Two",
+        "body": [
+         "Go"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Three",
+        "body": [
+         "Stay"
+        ]
+       }
+      ],
+      "tools": [
+       "delete"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "One",
+        "body": [
+         "Stay"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Three",
+        "body": [
+         "Stay"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The other slides must stay as they are.</p>"
+    }
+   ],
+   "remember": [
+    "Read the whole task before you click.",
+    "Stuck for two minutes? Go on, and come back later."
+   ]
+  },
+  {
+   "id": "n-judge-a-presentation",
+   "lesson": "judge-a-presentation",
+   "title": "Judge a Presentation",
+   "intro": "<p>Four questions help you to judge every presentation, also your own.</p>",
+   "terms": [
+    {
+     "term": "Feedback",
+     "say": "What you tell somebody about their work, so that they can make it better."
+    },
+    {
+     "term": "Checklist",
+     "say": "A list of questions that you check one by one."
+    }
+   ],
+   "steps": [
+    "Watch the whole show once.",
+    "Ask: message, people, slides, movement.",
+    "Write down one good thing.",
+    "Write down one thing to change, where it is, and how.",
+    "Put your feedback in comments."
+   ],
+   "powerpoint": {
+    "path": "Slide Show > From Beginning",
+    "note": "Watch the whole show once without stopping. Then look at each slide. <strong>Review</strong> &gt; <strong>New Comment</strong> is the best place for your feedback.",
+    "win": "F5"
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/four-questions.svg",
+     "alt": "Four questions to judge a presentation. Message: can you say it in one sentence? People: is it right for this audience? Slides: can everybody read them from the back? Movement: does each animation have a reason?",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Four slides, four questions",
+    "intro": "<p>Play it and ask the questions.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Bees in the city",
+       "subtitle": "For the people of Mill Street"
+      },
+      {
+       "layout": "content",
+       "title": "Why bees are important for everybody in this street and in the whole city",
+       "body": [
+        "Bees fly from flower to flower and without them we would have no apples, no cherries and no honey"
+       ]
+      },
+      {
+       "layout": "only",
+       "title": "Bees near our street",
+       "pics": [
+        {
+         "chart": "column",
+         "id": 1,
+         "x": 2.33,
+         "y": 5.07,
+         "w": 29.21,
+         "h": 12.6,
+         "data": [
+          [
+           "Year",
+           "Hives"
+          ],
+          [
+           "2023",
+           "4"
+          ],
+          [
+           "2024",
+           "7"
+          ],
+          [
+           "2025",
+           "19"
+          ]
+         ],
+         "title": "Chart Title",
+         "leg": false
+        }
+       ]
+      },
+      {
+       "layout": "only",
+       "title": "What can you do?",
+       "pics": [
+        {
+         "shape": "rect",
+         "id": 2,
+         "x": 2,
+         "y": 8,
+         "w": 8,
+         "h": 5,
+         "text": "Plant",
+         "fill": "purple",
+         "line": "black",
+         "ts": 24,
+         "b": true
+        },
+        {
+         "shape": "rect",
+         "id": 3,
+         "x": 13,
+         "y": 8,
+         "w": 8,
+         "h": 5,
+         "text": "Water",
+         "fill": "purple",
+         "line": "black",
+         "ts": 24,
+         "b": true
+        },
+        {
+         "shape": "rect",
+         "id": 4,
+         "x": 24,
+         "y": 8,
+         "w": 8,
+         "h": 5,
+         "text": "Share",
+         "fill": "purple",
+         "line": "black",
+         "ts": 24,
+         "b": true
+        }
+       ],
+       "ad": {
+        "tl": [
+         {
+          "w": "Rectangle 2",
+          "t": "spin",
+          "s": "click"
+         },
+         {
+          "w": "Rectangle 3",
+          "t": "loop",
+          "s": "click"
+         },
+         {
+          "w": "Rectangle 4",
+          "t": "flyout",
+          "s": "click"
+         }
+        ]
+       }
+      }
+     ],
+     "adv": [
+      "comments"
+     ],
+     "tools": [
+      "show"
+     ]
+    },
+    "explain": [
+     "The first slide says who it is for.",
+     "Slide 2 has too many words.",
+     "Slide 4 moves without a reason."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Your slides are bad",
+     "why": "The person feels bad and does not know what to change.",
+     "right": "Say what, where and how"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A message as a title",
+     "task": "<p>Change the title <strong>Information</strong> to <strong>Bees need water</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Information",
+        "body": [
+         "A flat dish and some stones"
+        ]
+       }
+      ],
+      "tools": [
+       "text"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Bees need water",
+        "body": [
+         "A flat dish and some stones"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Now the title says it.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Calm movement",
+     "task": "<p>The three boxes should come one by one with <strong>Fade</strong>. Only the first one is right. Change the other two.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "What can you do?",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 2,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "Plant",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 13,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "Water",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 24,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "Share",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Rectangle 2",
+           "t": "fade",
+           "s": "click"
+          },
+          {
+           "w": "Rectangle 3",
+           "t": "spin",
+           "s": "click"
+          },
+          {
+           "w": "Rectangle 4",
+           "t": "loop",
+           "s": "click"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "What can you do?",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 2,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "Plant",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 13,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "Water",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 24,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "Share",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Rectangle 2",
+           "t": "fade",
+           "s": "click"
+          },
+          {
+           "w": "Rectangle 3",
+           "t": "fade",
+           "s": "click"
+          },
+          {
+           "w": "Rectangle 4",
+           "t": "fade",
+           "s": "click"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "explain": "<p>Remove the wrong ones and add Fade. Three clicks, three ideas.</p>"
+    }
+   ],
+   "remember": [
+    "Say first what is good.",
+    "Then say one thing that can be better, and how."
+   ]
+  }
+ ]
+}

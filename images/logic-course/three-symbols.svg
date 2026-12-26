@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>The three gate symbols with their names. AND has a flat back and a round front. OR has a curved back and a pointed front. NOT is a triangle with a small circle at its tip.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>The three gate symbols with their names. AND has a flat back and a round front. OR has a curved back and a pointed front. NOT is a triangle with a small circle at its tip.</title><defs><filter id="fthreesymbols-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="fthreesymbols-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient><linearGradient id="fthreesymbols-carddcfce7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2fef6"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient><linearGradient id="fthreesymbols-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three gates, three shapes</text>
-  <rect x="20" y="66" width="600" height="120" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="20" y="66" width="600" height="120" rx="12" fill="url(#fthreesymbols-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#fthreesymbols-s)"/>
   <path d="M60.0 103.0H92.2" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M60.0 149.0H92.2" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M202.6 126.0H239.4" stroke="#1e293b" stroke-width="4" fill="none"/>
@@ -11,7 +11,7 @@
   <text x="290" y="140" font-size="36" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">AND</text>
   <text x="390" y="118" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Flat back</text>
   <text x="390" y="154" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Round front</text>
-  <rect x="20" y="200" width="600" height="120" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="20" y="200" width="600" height="120" rx="12" fill="url(#fthreesymbols-carddcfce7)" stroke="#15803d" stroke-width="3" filter="url(#fthreesymbols-s)"/>
   <path d="M60.0 237.0H97.9" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M60.0 283.0H97.9" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M207.2 260.0H239.4" stroke="#1e293b" stroke-width="4" fill="none"/>
@@ -19,7 +19,7 @@
   <text x="290" y="274" font-size="36" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">OR</text>
   <text x="390" y="252" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Curved back</text>
   <text x="390" y="288" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Pointed front</text>
-  <rect x="20" y="334" width="600" height="120" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="20" y="334" width="600" height="120" rx="12" fill="url(#fthreesymbols-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#fthreesymbols-s)"/>
   <path d="M60.0 394.0H96.8" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M202.6 394.0H239.4" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(64.6 336.5) scale(2.3)" fill="#ffffff" stroke="#1e293b" stroke-width="1.74" stroke-linejoin="round"/>
@@ -27,4 +27,4 @@
   <text x="290" y="408" font-size="36" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">NOT</text>
   <text x="390" y="386" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Triangle</text>
   <text x="390" y="422" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Small circle</text>
-</svg>
+<!-- finished --></svg>

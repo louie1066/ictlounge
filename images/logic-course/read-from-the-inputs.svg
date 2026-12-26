@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>The circuit for X = (NOT A) AND (NOT B). The wire after the first NOT gate is labelled NOT A. The wire after the second NOT gate is labelled NOT B. The AND gate joins the two parts.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>The circuit for X = (NOT A) AND (NOT B). The wire after the first NOT gate is labelled NOT A. The wire after the second NOT gate is labelled NOT B. The AND gate joins the two parts.</title><defs><filter id="fdfromtheinputs-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="fdfromtheinputs-box475569" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#737e8d"/><stop offset="40%" stop-color="#475569"/><stop offset="100%" stop-color="#3c4758"/></linearGradient><linearGradient id="fdfromtheinputs-carddcfce7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2fef6"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient></defs><defs><marker id="h475569-21-5" viewBox="0 0 10 10" refX="7.62" refY="5" markerWidth="21" markerHeight="21" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#fdfromtheinputs-box475569)" stroke="#475569" stroke-width=".8" stroke-linejoin="round"/></marker></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Write each part on its wire</text>
   <text x="56" y="134.96" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
@@ -9,27 +9,27 @@
   <path d="M289.8 122.0H326.6" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(151.8 64.5) scale(2.3)" fill="#ffffff" stroke="#1e293b" stroke-width="1.74" stroke-linejoin="round"/>
   <circle cx="280.6" cy="122.0" r="9.2" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
-  <text x="213.89999999999998" y="129.82" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <text x="213.9" y="130.1" font-size="22.5" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
   <text x="56" y="270.96" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
   <path d="M80.7 258.0H148.2" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
   <path d="M147.2 258.0H184.0" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M289.8 258.0H326.6" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(151.8 200.5) scale(2.3)" fill="#ffffff" stroke="#1e293b" stroke-width="1.74" stroke-linejoin="round"/>
   <circle cx="280.6" cy="258.0" r="9.2" fill="#ffffff" stroke="#1e293b" stroke-width="4"/>
-  <text x="213.89999999999998" y="265.82" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <text x="213.9" y="266.1" font-size="22.5" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
   <path d="M326.1 122.0H355.0V167.0H389.0" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
   <path d="M326.1 258.0H355.0V213.0H389.0" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
   <path d="M388.0 167.0H420.2" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M388.0 213.0H420.2" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M530.6 190.0H567.4" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(392.6 132.5) scale(2.3)" fill="#ffffff" stroke="#1e293b" stroke-width="1.74" stroke-linejoin="round"/>
-  <text x="470.8" y="197.82" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <text x="473.1" y="200.3" font-size="28.7" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
   <text x="590.8" y="202.96" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
   <text x="354.59999999999997" y="100.0" font-size="25" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">NOT A</text>
   <text x="354.59999999999997" y="298.0" font-size="25" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">NOT B</text>
   <text x="150" y="350" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">1. Start here</text>
-  <path d="M250 342H400" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M250 342H400" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#h475569-21-5)"/>
   <text x="500" y="350" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">2. End here</text>
-  <rect x="60" y="384" width="520" height="74" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="60" y="384" width="520" height="74" rx="12" fill="url(#fdfromtheinputs-carddcfce7)" stroke="#15803d" stroke-width="3" filter="url(#fdfromtheinputs-s)"/>
   <text x="320" y="431" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X = (NOT A) AND (NOT B)</text>
-</svg>
+<!-- finished --></svg>

@@ -1,0 +1,3041 @@
+{
+ "lessons": [
+  {
+   "id": "design-a-form",
+   "title": "Design a Form",
+   "summary": "Plan a form that new users can fill in without help.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Four parts of a good form",
+     "html": "<!--term--><!--term--><!--term--><p>The colours, the fonts and the order of the fields are the same on every form of the database.</p>",
+     "terms": [
+      {
+       "word": "Key field",
+       "say": "The field that finds the record, such as MemberID. Make it stand out on the form."
+      },
+      {
+       "word": "White space",
+       "say": "The empty space on a form. It keeps the parts apart, so the form is easy to read."
+      },
+      {
+       "word": "Instructions",
+       "say": "Short words on a form that tell the user what to do."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Key field",
+       "say": "The field that finds the record, such as MemberID. Make it stand out on the form"
+      },
+      {
+       "code": "White space",
+       "say": "The empty space on a form. It keeps the parts apart, so the form is easy to read"
+      },
+      {
+       "code": "Instructions",
+       "say": "Short words on a form that tell the user what to do"
+      }
+     ],
+     "remember": [
+      "Key field first, clear labels, space between the parts, and short instructions."
+     ],
+     "image": {
+      "src": "access-advanced/a-well-designed-form.svg",
+      "alt": "A form for members. The title is at the top, under it are short instructions. The key field Member ID stands out in a yellow box. The other fields have equal space between them, and there are three buttons at the bottom",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Create > Form Wizard",
+      "note": "Then use <strong>Layout View</strong>: <strong>Label</strong> for the instructions, and <strong>Format > Shape Fill</strong> for the box of the key field."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which field is the key field of a form for members?",
+     "options": [
+      "MemberID",
+      "Town",
+      "Last_Name",
+      "Joined"
+     ],
+     "answer": 0,
+     "explain": "It finds exactly one member.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which instruction helps the most?",
+     "options": [
+      "Type the date as 14-Mar-27",
+      "This is a form",
+      "Please be careful",
+      "Welcome to the database"
+     ],
+     "answer": 0,
+     "explain": "It tells the user exactly what to type.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Help the user",
+     "html": "<p>Open <strong>Member form</strong> in Layout View.</p><ol><li>Add the instructions <strong>Type the Member ID first</strong>.</li><li>Make the box of the key field stand out.</li><li>Leave a <strong>medium</strong> or <strong>wide</strong> space between the fields.</li></ol><p>Save the form.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Joined",
+          "date"
+         ],
+         [
+          "Born",
+          "date"
+         ],
+         [
+          "Full_Member",
+          "yesno"
+         ]
+        ],
+        "key": "MemberID",
+        "rows": [
+         [
+          "M101",
+          "Asha",
+          "Bell",
+          "Fenwick",
+          "2025-03-14",
+          "1988-06-02",
+          true
+         ],
+         [
+          "M102",
+          "Tom",
+          "Reyes",
+          "Ottery",
+          "2026-01-20",
+          "2009-11-15",
+          false
+         ],
+         [
+          "M103",
+          "Mei",
+          "Lin",
+          "Fenwick",
+          "2024-09-05",
+          "1975-02-27",
+          true
+         ],
+         [
+          "M104",
+          "Omar",
+          "Said",
+          "Marshgate",
+          "2026-02-11",
+          "1999-08-19",
+          true
+         ],
+         [
+          "M105",
+          "Ruth",
+          "Cole",
+          "Ottery",
+          "2025-07-01",
+          "1962-12-08",
+          false
+         ],
+         [
+          "M106",
+          "Jan",
+          "Novak",
+          "Fenwick",
+          "2026-03-30",
+          "2010-04-21",
+          false
+         ],
+         [
+          "M107",
+          "Lena",
+          "Ortiz",
+          "Marshgate",
+          "2024-11-18",
+          "1991-10-03",
+          true
+         ],
+         [
+          "M108",
+          "Sam",
+          "Hart",
+          "Ottery",
+          "2026-05-06",
+          "2001-01-12",
+          false
+         ]
+        ]
+       }
+      ],
+      "open": "Member form",
+      "form": true,
+      "formMore": true,
+      "forms": [
+       {
+        "name": "Member form",
+        "of": "Members",
+        "title": "Members",
+        "boxes": [
+         [
+          "MemberID",
+          {
+           "label": "Member ID",
+           "width": 10
+          }
+         ],
+         [
+          "First_Name",
+          {
+           "label": "First name",
+           "width": 16
+          }
+         ],
+         [
+          "Last_Name",
+          {
+           "label": "Last name",
+           "width": 16
+          }
+         ],
+         [
+          "Town",
+          {
+           "width": 14
+          }
+         ]
+        ],
+        "view": "layout",
+        "style": {
+         "gap": 0,
+         "title": 20
+        }
+       }
+      ]
+     },
+     "hint": "Click Label in the ribbon for the instructions and for the box that stands out.",
+     "checks": [
+      {
+       "type": "form_note",
+       "label": "The instructions are there",
+       "fail": "I found: {got}.",
+       "name": "Member form",
+       "has": [
+        "type the member id first"
+       ]
+      },
+      {
+       "type": "form_mark",
+       "label": "The box of MemberID stands out",
+       "fail": "This stands out: {got}.",
+       "name": "Member form",
+       "field": "MemberID"
+      },
+      {
+       "type": "form_gap",
+       "label": "There is space between the fields",
+       "fail": "There is {got}.",
+       "name": "Member form",
+       "min": 8
+      },
+      {
+       "type": "form_saved",
+       "label": "The form is saved as Member form",
+       "fail": "The form is {got}. Save it with the name in the task.",
+       "name": "Member form"
+      }
+     ],
+     "solution": [
+      "[Form note: Type the Member ID first]",
+      "[Highlight box MemberID]",
+      "[Form spacing: 8]",
+      "[Save Member form]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "controls-and-record-buttons",
+   "title": "Controls and Record Buttons",
+   "summary": "Choose the right control, and add buttons for the records.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Make it easy",
+     "html": "<p>You know drop-down lists, check boxes and radio buttons from Access Intermediate. At A Level, a form often needs buttons too.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Record button",
+       "say": "A button that does one job with the records, such as Add Record or Next Record."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Record button",
+       "say": "A button that does one job with the records, such as Add Record or Next Record"
+      }
+     ],
+     "remember": [
+      "A record button saves the user from looking for the small arrows at the bottom."
+     ],
+     "access": {
+      "path": "Form Layout Design > Controls > Button",
+      "note": "The Command Button Wizard starts. Choose <strong>Record Navigation</strong> or <strong>Record Operations</strong>, the action, and then text or a picture."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which control fits the town, when there are only three towns?",
+     "options": [
+      "A drop-down list",
+      "A check box",
+      "A record button",
+      "A calculated control"
+     ],
+     "answer": 0,
+     "explain": "The user chooses, so there are no spelling mistakes.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the button Add Record do?",
+     "options": [
+      "It opens an empty record",
+      "It copies the record",
+      "It deletes the record",
+      "It opens a new table"
+     ],
+     "answer": 0,
+     "explain": "Now the user can type a new member.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Three buttons and a list",
+     "html": "<p>On <strong>Member form</strong>:</p><ol><li>Make <strong>Town</strong> a drop-down list with <strong>Fenwick</strong>, <strong>Marshgate</strong> and <strong>Ottery</strong>.</li><li>Add three buttons: <strong>Next Record</strong>, <strong>Add Record</strong> and <strong>Close Form</strong>.</li></ol><p>Save the form.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Joined",
+          "date"
+         ],
+         [
+          "Born",
+          "date"
+         ],
+         [
+          "Full_Member",
+          "yesno"
+         ]
+        ],
+        "key": "MemberID",
+        "rows": [
+         [
+          "M101",
+          "Asha",
+          "Bell",
+          "Fenwick",
+          "2025-03-14",
+          "1988-06-02",
+          true
+         ],
+         [
+          "M102",
+          "Tom",
+          "Reyes",
+          "Ottery",
+          "2026-01-20",
+          "2009-11-15",
+          false
+         ],
+         [
+          "M103",
+          "Mei",
+          "Lin",
+          "Fenwick",
+          "2024-09-05",
+          "1975-02-27",
+          true
+         ],
+         [
+          "M104",
+          "Omar",
+          "Said",
+          "Marshgate",
+          "2026-02-11",
+          "1999-08-19",
+          true
+         ],
+         [
+          "M105",
+          "Ruth",
+          "Cole",
+          "Ottery",
+          "2025-07-01",
+          "1962-12-08",
+          false
+         ],
+         [
+          "M106",
+          "Jan",
+          "Novak",
+          "Fenwick",
+          "2026-03-30",
+          "2010-04-21",
+          false
+         ],
+         [
+          "M107",
+          "Lena",
+          "Ortiz",
+          "Marshgate",
+          "2024-11-18",
+          "1991-10-03",
+          true
+         ],
+         [
+          "M108",
+          "Sam",
+          "Hart",
+          "Ottery",
+          "2026-05-06",
+          "2001-01-12",
+          false
+         ]
+        ]
+       }
+      ],
+      "open": "Member form",
+      "form": true,
+      "formMore": true,
+      "forms": [
+       {
+        "name": "Member form",
+        "of": "Members",
+        "title": "Members",
+        "boxes": [
+         [
+          "MemberID",
+          {
+           "label": "Member ID",
+           "width": 10
+          }
+         ],
+         [
+          "First_Name",
+          {
+           "label": "First name",
+           "width": 16
+          }
+         ],
+         [
+          "Last_Name",
+          {
+           "label": "Last name",
+           "width": 16
+          }
+         ],
+         [
+          "Town",
+          {
+           "width": 14
+          }
+         ]
+        ],
+        "view": "layout",
+        "style": {
+         "gap": 8,
+         "title": 20
+        }
+       }
+      ]
+     },
+     "hint": "Click Button in the ribbon three times.",
+     "checks": [
+      {
+       "type": "form_control",
+       "label": "Town is a drop-down list with the three towns",
+       "fail": "Town has {got}.",
+       "name": "Member form",
+       "field": "Town",
+       "is": "combo",
+       "list": [
+        "Fenwick",
+        "Marshgate",
+        "Ottery"
+       ]
+      },
+      {
+       "type": "form_button",
+       "label": "The three buttons are there",
+       "fail": "I found: {got}.",
+       "name": "Member form",
+       "is": [
+        "Next Record",
+        "Add Record",
+        "Close Form"
+       ]
+      },
+      {
+       "type": "form_saved",
+       "label": "The form is saved as Member form",
+       "fail": "The form is {got}. Save it with the name in the task.",
+       "name": "Member form"
+      }
+     ],
+     "solution": [
+      "Box Town: Control = Combo Box, List = Fenwick; Marshgate; Ottery",
+      "[Button: Next Record]",
+      "[Button: Add Record]",
+      "[Button: Close Form]",
+      "[Save Member form]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "calculated-controls",
+   "title": "Calculated Controls on a Form",
+   "summary": "Show an answer on the form that no table has.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "An answer for each record",
+     "html": "<!--term--><p>For example, <strong>=[Fee]*[Places]</strong> shows the money from a full workshop. When you go to the next record, the answer changes.</p>",
+     "terms": [
+      {
+       "word": "Calculated control",
+       "say": "A text box that works out an answer. The answer is not saved in a table."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Calculated control",
+       "say": "A text box that works out an answer. The answer is not saved in a table"
+      }
+     ],
+     "remember": [
+      "A calculated control starts with =. It shows an answer, but it does not save it."
+     ],
+     "access": {
+      "path": "Form Design > Controls > Text Box",
+      "note": "In Design View, draw the box and type the formula in <strong>Control Source</strong> in the Property Sheet. Set <strong>Format</strong> to Currency for money."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you not store the answer in the table?",
+     "options": [
+      "It can be wrong when the fee changes",
+      "Tables cannot hold numbers",
+      "Forms cannot save anything",
+      "It is too long"
+     ],
+     "answer": 0,
+     "explain": "A formula always uses the values of now.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Can the user type in a calculated control?",
+     "options": [
+      "No, the formula fills it",
+      "Yes, always",
+      "Yes, but only numbers",
+      "Only in a new record"
+     ],
+     "answer": 0,
+     "explain": "The control shows the answer of the formula.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Money from a full workshop",
+     "html": "<p>On <strong>Workshop form</strong>, add a calculated control with the label <strong>Full workshop</strong>. It multiplies <strong>Fee</strong> by <strong>Places</strong>, with the format <strong>Currency</strong>. Save the form.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Workshops",
+        "fields": [
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Workshop_Name",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Category",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Places",
+          "number"
+         ]
+        ],
+        "key": "WorkshopID",
+        "rows": [
+         [
+          "WK1",
+          "Make a stool",
+          "Wood",
+          24,
+          6
+         ],
+         [
+          "WK2",
+          "Spoon carving",
+          "Wood",
+          12,
+          8
+         ],
+         [
+          "WK3",
+          "Metal badges",
+          "Metal",
+          15,
+          8
+         ],
+         [
+          "WK4",
+          "First robot",
+          "Electronics",
+          30,
+          5
+         ],
+         [
+          "WK5",
+          "Light box",
+          "Electronics",
+          18,
+          6
+         ],
+         [
+          "WK6",
+          "Tote bag",
+          "Textiles",
+          10,
+          10
+         ]
+        ]
+       }
+      ],
+      "open": "Workshop form",
+      "form": true,
+      "formMore": true,
+      "forms": [
+       {
+        "name": "Workshop form",
+        "of": "Workshops",
+        "title": "Workshops",
+        "boxes": [
+         [
+          "WorkshopID",
+          {
+           "label": "Workshop ID",
+           "width": 10
+          }
+         ],
+         [
+          "Workshop_Name",
+          {
+           "label": "Workshop",
+           "width": 20
+          }
+         ],
+         [
+          "Fee",
+          {
+           "width": 10
+          }
+         ],
+         [
+          "Places",
+          {
+           "width": 10
+          }
+         ]
+        ],
+        "style": {
+         "gap": 8,
+         "title": 20
+        },
+        "view": "layout"
+       }
+      ]
+     },
+     "hint": "=[Fee]*[Places]",
+     "checks": [
+      {
+       "type": "form_calc",
+       "label": "The control shows Fee times Places, with the label Full workshop",
+       "fail": "I found: {got}.",
+       "name": "Workshop form",
+       "same": "=[Fee]*[Places]",
+       "words": [
+        "Full workshop"
+       ]
+      },
+      {
+       "type": "form_saved",
+       "label": "The form is saved as Workshop form",
+       "fail": "The form is {got}. Save it with the name in the task.",
+       "name": "Workshop form"
+      }
+     ],
+     "solution": [
+      "[Calculated box Full workshop: =[Fee]*[Places]; Currency]",
+      "[Save Workshop form]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "what-a-subform-is",
+   "title": "What a Subform Is",
+   "summary": "See one record and all its matching records together.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two tables on one form",
+     "html": "<!--term--><!--term--><p>When you go to another member, the subform shows the bookings of that member.</p>",
+     "terms": [
+      {
+       "word": "Main form",
+       "say": "The form that holds the subform. It shows one record from the “one” side."
+      },
+      {
+       "word": "Subform",
+       "say": "A form inside another form. It shows the matching records from the “many” side."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Main form",
+       "say": "The form that holds the subform. It shows one record from the “one” side"
+      },
+      {
+       "code": "Subform",
+       "say": "A form inside another form. It shows the matching records from the “many” side"
+      }
+     ],
+     "remember": [
+      "The main form is the “one” side. The subform is the “many” side."
+     ],
+     "image": {
+      "src": "access-advanced/main-form-and-subform.svg",
+      "alt": "The main form shows the member M101 Asha Bell from the table Members, the one side. The subform in it shows her three bookings from the table Bookings, the many side",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Try it",
+     "html": "<p>Use the arrows at the bottom to go from member to member. Watch the subform change.</p><p>You can also add a booking in the subform. You do not type the MemberID: Access takes it from the main form.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Joined",
+          "date"
+         ],
+         [
+          "Born",
+          "date"
+         ],
+         [
+          "Full_Member",
+          "yesno"
+         ]
+        ],
+        "key": "MemberID",
+        "rows": [
+         [
+          "M101",
+          "Asha",
+          "Bell",
+          "Fenwick",
+          "2025-03-14",
+          "1988-06-02",
+          true
+         ],
+         [
+          "M102",
+          "Tom",
+          "Reyes",
+          "Ottery",
+          "2026-01-20",
+          "2009-11-15",
+          false
+         ],
+         [
+          "M103",
+          "Mei",
+          "Lin",
+          "Fenwick",
+          "2024-09-05",
+          "1975-02-27",
+          true
+         ],
+         [
+          "M104",
+          "Omar",
+          "Said",
+          "Marshgate",
+          "2026-02-11",
+          "1999-08-19",
+          true
+         ],
+         [
+          "M105",
+          "Ruth",
+          "Cole",
+          "Ottery",
+          "2025-07-01",
+          "1962-12-08",
+          false
+         ],
+         [
+          "M106",
+          "Jan",
+          "Novak",
+          "Fenwick",
+          "2026-03-30",
+          "2010-04-21",
+          false
+         ],
+         [
+          "M107",
+          "Lena",
+          "Ortiz",
+          "Marshgate",
+          "2024-11-18",
+          "1991-10-03",
+          true
+         ],
+         [
+          "M108",
+          "Sam",
+          "Hart",
+          "Ottery",
+          "2026-05-06",
+          "2001-01-12",
+          false
+         ]
+        ]
+       },
+       {
+        "name": "Bookings",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Booked_On",
+          "date"
+         ],
+         [
+          "People",
+          "number"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": [
+         "MemberID",
+         "SessionID"
+        ],
+        "rows": [
+         [
+          "M101",
+          "S201",
+          "2026-12-20",
+          1,
+          true
+         ],
+         [
+          "M103",
+          "S201",
+          "2026-12-21",
+          2,
+          true
+         ],
+         [
+          "M105",
+          "S202",
+          "2027-01-04",
+          1,
+          false
+         ],
+         [
+          "M101",
+          "S203",
+          "2027-01-05",
+          1,
+          true
+         ],
+         [
+          "M104",
+          "S203",
+          "2027-01-08",
+          2,
+          true
+         ],
+         [
+          "M106",
+          "S203",
+          "2027-01-11",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S204",
+          "2027-01-19",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S204",
+          "2027-01-22",
+          3,
+          true
+         ],
+         [
+          "M102",
+          "S205",
+          "2027-01-30",
+          1,
+          false
+         ],
+         [
+          "M104",
+          "S205",
+          "2027-02-01",
+          1,
+          true
+         ],
+         [
+          "M101",
+          "S206",
+          "2027-02-03",
+          2,
+          true
+         ],
+         [
+          "M108",
+          "S206",
+          "2027-02-08",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S207",
+          "2027-02-15",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S207",
+          "2027-02-17",
+          1,
+          false
+         ],
+         [
+          "M106",
+          "S208",
+          "2027-02-24",
+          2,
+          false
+         ],
+         [
+          "M104",
+          "S208",
+          "2027-02-26",
+          1,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Members",
+        "MemberID",
+        "Bookings",
+        "MemberID",
+        true
+       ]
+      ],
+      "open": "Member form",
+      "form": true,
+      "formMore": true,
+      "forms": [
+       {
+        "name": "Member form",
+        "of": "Members",
+        "title": "Members",
+        "boxes": [
+         [
+          "MemberID",
+          {
+           "label": "Member ID",
+           "width": 10
+          }
+         ],
+         [
+          "First_Name",
+          {
+           "label": "First name",
+           "width": 16
+          }
+         ],
+         [
+          "Last_Name",
+          {
+           "label": "Last name",
+           "width": 16
+          }
+         ],
+         [
+          "Town",
+          {
+           "width": 14
+          }
+         ]
+        ],
+        "view": "form",
+        "style": {
+         "gap": 8,
+         "title": 20,
+         "sub": {
+          "of": "Bookings",
+          "link": "MemberID",
+          "fields": [
+           "SessionID",
+           "Booked_On",
+           "People",
+           "Paid"
+          ]
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The main form shows Members, and the subform shows Bookings. Which table is on the “many” side?",
+     "options": [
+      "Bookings",
+      "Members",
+      "Both",
+      "None"
+     ],
+     "answer": 0,
+     "explain": "One member can have many bookings.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "The subform is empty for the member M108. What does this mean?",
+     "options": [
+      "This member has no bookings",
+      "The form is broken",
+      "The member does not exist",
+      "The link is one to one"
+     ],
+     "answer": 0,
+     "explain": "There are no matching records.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which pair is good for a form with a subform?",
+     "options": [
+      "One author and all her books",
+      "One town and one country",
+      "Two tables with no link",
+      "One table shown twice"
+     ],
+     "answer": 0,
+     "explain": "It is a one to many relationship.",
+     "pos": 0
+    }
+   ]
+  },
+  {
+   "id": "make-a-form-with-a-subform",
+   "title": "Make a Form with a Subform",
+   "summary": "Put linked records in a form, add a total, and type a new record.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The link",
+     "html": "<p>The two tables need a relationship first. Then Access finds the link by itself.</p><ol><li>Open the main form in Design View.</li><li>Click <strong>Subform/Subreport</strong> and draw a box.</li><li>Choose the table and the fields for the subform.</li><li>Check the link: MemberID to MemberID.</li></ol><p>A total of the subform can go on the main form, such as the number of bookings.</p>",
+     "remember": [
+      "The primary key of the main form and the foreign key of the subform make the link."
+     ],
+     "access": {
+      "path": "Form Design > Controls > Subform/Subreport",
+      "note": "The Form Wizard can do it too: choose fields from two tables, and then <strong>Form with subform(s)</strong>."
+     },
+     "after": "<p>In real Access, a total of a subform needs two steps: a text box in the form footer of the subform, and a text box on the main form that reads it. Here you type one formula.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which fields do not belong in the subform?",
+     "options": [
+      "The name and town of the member",
+      "The session",
+      "The number of people",
+      "Paid"
+     ],
+     "answer": 0,
+     "explain": "The main form shows them already.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What links the main form to the subform?",
+     "options": [
+      "The primary key and the foreign key",
+      "The titles of the two forms",
+      "The order of the records",
+      "The two field sizes"
+     ],
+     "answer": 0,
+     "explain": "MemberID is in both tables.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Members and their bookings",
+     "html": "<ol><li>Add a <strong>subform</strong> to <strong>Member form</strong>. It shows <strong>SessionID</strong>, <strong>Booked_On</strong>, <strong>People</strong> and <strong>Paid</strong> from <strong>Bookings</strong>, linked by <strong>MemberID</strong>.</li><li>Add a calculated control with the label <strong>Number of bookings</strong> that counts the records of the subform.</li><li>Save the form.</li><li>In Form View, stay on the member <strong>M101</strong>. In the subform, add a booking: SessionID <strong>S207</strong>, Booked_On <strong>20-Feb-2027</strong>, People <strong>1</strong>, not paid.</li></ol>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Joined",
+          "date"
+         ],
+         [
+          "Born",
+          "date"
+         ],
+         [
+          "Full_Member",
+          "yesno"
+         ]
+        ],
+        "key": "MemberID",
+        "rows": [
+         [
+          "M101",
+          "Asha",
+          "Bell",
+          "Fenwick",
+          "2025-03-14",
+          "1988-06-02",
+          true
+         ],
+         [
+          "M102",
+          "Tom",
+          "Reyes",
+          "Ottery",
+          "2026-01-20",
+          "2009-11-15",
+          false
+         ],
+         [
+          "M103",
+          "Mei",
+          "Lin",
+          "Fenwick",
+          "2024-09-05",
+          "1975-02-27",
+          true
+         ],
+         [
+          "M104",
+          "Omar",
+          "Said",
+          "Marshgate",
+          "2026-02-11",
+          "1999-08-19",
+          true
+         ],
+         [
+          "M105",
+          "Ruth",
+          "Cole",
+          "Ottery",
+          "2025-07-01",
+          "1962-12-08",
+          false
+         ],
+         [
+          "M106",
+          "Jan",
+          "Novak",
+          "Fenwick",
+          "2026-03-30",
+          "2010-04-21",
+          false
+         ],
+         [
+          "M107",
+          "Lena",
+          "Ortiz",
+          "Marshgate",
+          "2024-11-18",
+          "1991-10-03",
+          true
+         ],
+         [
+          "M108",
+          "Sam",
+          "Hart",
+          "Ottery",
+          "2026-05-06",
+          "2001-01-12",
+          false
+         ]
+        ]
+       },
+       {
+        "name": "Sessions",
+        "fields": [
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Session_Date",
+          "date"
+         ],
+         [
+          "Start_Time",
+          "date"
+         ],
+         [
+          "Room",
+          "text",
+          {
+           "size": 10
+          }
+         ]
+        ],
+        "key": "SessionID",
+        "rows": [
+         [
+          "S201",
+          "WK1",
+          "2027-01-09",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S202",
+          "WK6",
+          "2027-01-16",
+          "13:30:00",
+          "Loft"
+         ],
+         [
+          "S203",
+          "WK4",
+          "2027-01-23",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S204",
+          "WK2",
+          "2027-02-06",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S205",
+          "WK3",
+          "2027-02-13",
+          "14:00:00",
+          "Forge"
+         ],
+         [
+          "S206",
+          "WK4",
+          "2027-02-20",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S207",
+          "WK5",
+          "2027-03-06",
+          "13:30:00",
+          "Lab"
+         ],
+         [
+          "S208",
+          "WK1",
+          "2027-03-13",
+          "10:00:00",
+          "Bench"
+         ]
+        ]
+       },
+       {
+        "name": "Bookings",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Booked_On",
+          "date"
+         ],
+         [
+          "People",
+          "number"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": [
+         "MemberID",
+         "SessionID"
+        ],
+        "rows": [
+         [
+          "M101",
+          "S201",
+          "2026-12-20",
+          1,
+          true
+         ],
+         [
+          "M103",
+          "S201",
+          "2026-12-21",
+          2,
+          true
+         ],
+         [
+          "M105",
+          "S202",
+          "2027-01-04",
+          1,
+          false
+         ],
+         [
+          "M101",
+          "S203",
+          "2027-01-05",
+          1,
+          true
+         ],
+         [
+          "M104",
+          "S203",
+          "2027-01-08",
+          2,
+          true
+         ],
+         [
+          "M106",
+          "S203",
+          "2027-01-11",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S204",
+          "2027-01-19",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S204",
+          "2027-01-22",
+          3,
+          true
+         ],
+         [
+          "M102",
+          "S205",
+          "2027-01-30",
+          1,
+          false
+         ],
+         [
+          "M104",
+          "S205",
+          "2027-02-01",
+          1,
+          true
+         ],
+         [
+          "M101",
+          "S206",
+          "2027-02-03",
+          2,
+          true
+         ],
+         [
+          "M108",
+          "S206",
+          "2027-02-08",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S207",
+          "2027-02-15",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S207",
+          "2027-02-17",
+          1,
+          false
+         ],
+         [
+          "M106",
+          "S208",
+          "2027-02-24",
+          2,
+          false
+         ],
+         [
+          "M104",
+          "S208",
+          "2027-02-26",
+          1,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Members",
+        "MemberID",
+        "Bookings",
+        "MemberID",
+        true
+       ],
+       [
+        "Sessions",
+        "SessionID",
+        "Bookings",
+        "SessionID",
+        true
+       ]
+      ],
+      "open": "Member form",
+      "form": true,
+      "formMore": true,
+      "forms": [
+       {
+        "name": "Member form",
+        "of": "Members",
+        "title": "Members",
+        "boxes": [
+         [
+          "MemberID",
+          {
+           "label": "Member ID",
+           "width": 10
+          }
+         ],
+         [
+          "First_Name",
+          {
+           "label": "First name",
+           "width": 16
+          }
+         ],
+         [
+          "Last_Name",
+          {
+           "label": "Last name",
+           "width": 16
+          }
+         ],
+         [
+          "Town",
+          {
+           "width": 14
+          }
+         ]
+        ],
+        "view": "layout",
+        "style": {
+         "gap": 8,
+         "title": 20
+        }
+       }
+      ],
+      "relate": true
+     },
+     "hint": "Click Subform in the ribbon. The formula is =Count(*).",
+     "checks": [
+      {
+       "type": "form_sub",
+       "label": "The subform shows the four fields of Bookings, linked by MemberID",
+       "fail": "I found {got}.",
+       "name": "Member form",
+       "of": "Bookings",
+       "link": "MemberID",
+       "fields": [
+        "SessionID",
+        "Booked_On",
+        "People",
+        "Paid"
+       ]
+      },
+      {
+       "type": "form_calc",
+       "label": "The number of bookings is on the form",
+       "fail": "I found: {got}.",
+       "name": "Member form",
+       "same": "=Count(*)",
+       "words": [
+        "Number of bookings"
+       ]
+      },
+      {
+       "type": "form_saved",
+       "label": "The form is saved as Member form",
+       "fail": "The form is {got}. Save it with the name in the task.",
+       "name": "Member form"
+      },
+      {
+       "type": "record",
+       "label": "The new booking is in the table, with the right member",
+       "fail": "Not right yet: {got}.",
+       "table": "Bookings",
+       "find": {
+        "MemberID": "M101",
+        "SessionID": "S207"
+       },
+       "is": {
+        "People": 1,
+        "Booked_On": "2027-02-20",
+        "Paid": false
+       }
+      }
+     ],
+     "solution": [
+      "[Subform: Bookings; SessionID, Booked_On, People, Paid; Link = MemberID]",
+      "[Calculated box Number of bookings: =Count(*)]",
+      "[Save Member form]",
+      "[Go to Form View]",
+      "[Subform record: SessionID = S207, Booked_On = 20-Feb-2027, People = 1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-switchboard",
+   "title": "A Menu with Switchboard Manager",
+   "summary": "Make a page of buttons that opens the forms and reports.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A front door for the database",
+     "html": "<!--term--><p>Users do not need the Navigation Pane. They click a line, and Access opens the right thing.</p>",
+     "terms": [
+      {
+       "word": "Switchboard",
+       "say": "A menu with buttons that open the forms and reports of a database."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Switchboard",
+       "say": "A menu with buttons that open the forms and reports of a database"
+      }
+     ],
+     "remember": [
+      "Give each line of the menu clear words, a job and the form or report that it opens. Do not forget the exit."
+     ],
+     "image": {
+      "src": "access-advanced/two-kinds-of-menu.svg",
+      "alt": "On the left a switchboard: a page with a button for each line, Members, Bookings, Town report and Exit. On the right a Navigation Form: tabs across the top and the form under them",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "File > Options > Quick Access Toolbar > All Commands > Switchboard Manager",
+      "note": "It is not on the ribbon, so add it to the Quick Access Toolbar first. One page has up to <strong>8</strong> lines."
+     },
+     "after": "<p>To open the menu when the database starts: <strong>File > Options > Current Database > Display Form</strong>.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a line of a switchboard need?",
+     "options": [
+      "Words, an action and an object",
+      "A primary key and a size",
+      "A query with a prompt",
+      "A picture and a sound"
+     ],
+     "answer": 0,
+     "explain": "For example: Members, Open Form, Member form.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which words are best for a line?",
+     "options": [
+      "Add or change a member",
+      "Form number one",
+      "frmMembers_v2",
+      "Click here now"
+     ],
+     "answer": 0,
+     "explain": "Everyone knows what happens after the click.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "The main menu",
+     "html": "<p>Make a switchboard called <strong>Main Menu</strong> with four lines:</p><ul><li><strong>Members</strong> opens the form <strong>Member form</strong>;</li><li><strong>Workshops</strong> opens the form <strong>Workshop form</strong>;</li><li><strong>Print the member list</strong> opens the report <strong>Member list</strong>;</li><li><strong>Exit</strong> closes the database.</li></ul>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Joined",
+          "date"
+         ],
+         [
+          "Born",
+          "date"
+         ],
+         [
+          "Full_Member",
+          "yesno"
+         ]
+        ],
+        "key": "MemberID",
+        "rows": [
+         [
+          "M101",
+          "Asha",
+          "Bell",
+          "Fenwick",
+          "2025-03-14",
+          "1988-06-02",
+          true
+         ],
+         [
+          "M102",
+          "Tom",
+          "Reyes",
+          "Ottery",
+          "2026-01-20",
+          "2009-11-15",
+          false
+         ],
+         [
+          "M103",
+          "Mei",
+          "Lin",
+          "Fenwick",
+          "2024-09-05",
+          "1975-02-27",
+          true
+         ],
+         [
+          "M104",
+          "Omar",
+          "Said",
+          "Marshgate",
+          "2026-02-11",
+          "1999-08-19",
+          true
+         ],
+         [
+          "M105",
+          "Ruth",
+          "Cole",
+          "Ottery",
+          "2025-07-01",
+          "1962-12-08",
+          false
+         ],
+         [
+          "M106",
+          "Jan",
+          "Novak",
+          "Fenwick",
+          "2026-03-30",
+          "2010-04-21",
+          false
+         ],
+         [
+          "M107",
+          "Lena",
+          "Ortiz",
+          "Marshgate",
+          "2024-11-18",
+          "1991-10-03",
+          true
+         ],
+         [
+          "M108",
+          "Sam",
+          "Hart",
+          "Ottery",
+          "2026-05-06",
+          "2001-01-12",
+          false
+         ]
+        ]
+       },
+       {
+        "name": "Workshops",
+        "fields": [
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Workshop_Name",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Category",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Places",
+          "number"
+         ]
+        ],
+        "key": "WorkshopID",
+        "rows": [
+         [
+          "WK1",
+          "Make a stool",
+          "Wood",
+          24,
+          6
+         ],
+         [
+          "WK2",
+          "Spoon carving",
+          "Wood",
+          12,
+          8
+         ],
+         [
+          "WK3",
+          "Metal badges",
+          "Metal",
+          15,
+          8
+         ],
+         [
+          "WK4",
+          "First robot",
+          "Electronics",
+          30,
+          5
+         ],
+         [
+          "WK5",
+          "Light box",
+          "Electronics",
+          18,
+          6
+         ],
+         [
+          "WK6",
+          "Tote bag",
+          "Textiles",
+          10,
+          10
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "form": true,
+      "formMore": true,
+      "menu": true,
+      "report": true,
+      "reportMore": true,
+      "forms": [
+       {
+        "name": "Member form",
+        "of": "Members",
+        "title": "Members",
+        "boxes": [
+         [
+          "MemberID",
+          {
+           "label": "Member ID",
+           "width": 10
+          }
+         ],
+         [
+          "First_Name",
+          {
+           "label": "First name",
+           "width": 16
+          }
+         ],
+         [
+          "Last_Name",
+          {
+           "label": "Last name",
+           "width": 16
+          }
+         ],
+         [
+          "Town",
+          {
+           "width": 14
+          }
+         ]
+        ],
+        "view": "form",
+        "style": {
+         "gap": 8,
+         "title": 20
+        }
+       },
+       {
+        "name": "Workshop form",
+        "of": "Workshops",
+        "title": "Workshops",
+        "boxes": [
+         [
+          "WorkshopID",
+          {
+           "label": "Workshop ID",
+           "width": 10
+          }
+         ],
+         [
+          "Workshop_Name",
+          {
+           "label": "Workshop",
+           "width": 20
+          }
+         ],
+         [
+          "Fee",
+          {
+           "width": 10
+          }
+         ],
+         [
+          "Places",
+          {
+           "width": 10
+          }
+         ]
+        ],
+        "style": {
+         "gap": 8,
+         "title": 20
+        }
+       }
+      ],
+      "reports": [
+       {
+        "name": "Member list",
+        "of": "Members",
+        "title": "Members",
+        "columns": [
+         "MemberID",
+         "Last_Name",
+         "Town"
+        ]
+       }
+      ]
+     },
+     "hint": "Click Switchboard Manager in the ribbon.",
+     "checks": [
+      {
+       "type": "menu",
+       "label": "Main Menu is a switchboard that opens the two forms and the report",
+       "fail": "I found {got}.",
+       "name": "Main Menu",
+       "kind": "switch",
+       "items": [
+        "Member form",
+        "Workshop form",
+        "Member list"
+       ]
+      },
+      {
+       "type": "menu",
+       "label": "It has a line that closes the database",
+       "fail": "I found {got}.",
+       "name": "Main Menu",
+       "kind": "switch",
+       "exit": true
+      }
+     ],
+     "solution": [
+      "[Switchboard: Main Menu]",
+      "[Menu line: Members; Open Form; Member form]",
+      "[Menu line: Workshops; Open Form; Workshop form]",
+      "[Menu line: Print the member list; Open Report; Member list]",
+      "[Menu line: Exit; Exit]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-navigation-form",
+   "title": "A Navigation Form, and Which Menu to Choose",
+   "summary": "Make a menu with tabs, and compare the two kinds.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Tabs that stay",
+     "html": "<!--term--><p>The Navigation Form is newer and quicker to make. You drag forms and reports to the tabs.</p><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Switchboard</th><th scope=\"col\">Navigation Form</th></tr></thead><tbody><tr><td>buttons on a page</td><td>tabs beside the form</td></tr><tr><td>up to 8 lines on a page</td><td>as many tabs as fit</td></tr><tr><td>can have an Exit line</td><td>needs a button for Exit</td></tr><tr><td>opens each form in its own window</td><td>shows each form in the same place</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "Navigation Form",
+       "say": "A form with tabs. Each tab shows another form or report."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Navigation Form",
+       "say": "A form with tabs. Each tab shows another form or report"
+      }
+     ],
+     "remember": [
+      "A switchboard has buttons on its own page. A Navigation Form has tabs that stay on the screen."
+     ],
+     "access": {
+      "path": "Create > Forms > Navigation",
+      "note": "Choose <strong>Horizontal Tabs</strong>. Then drag each form from the Navigation Pane to <strong>[Add New]</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The task says: create a menu with buttons for each form, and one to exit. What fits best?",
+     "options": [
+      "A switchboard",
+      "A subform",
+      "A Navigation Pane",
+      "A crosstab"
+     ],
+     "answer": 0,
+     "explain": "It has a line for each form and one for Exit.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Users go from form to form all day. What is quickest for them?",
+     "options": [
+      "A Navigation Form",
+      "A switchboard with eight pages",
+      "The table view",
+      "A printed list"
+     ],
+     "answer": 0,
+     "explain": "The tabs are always on the screen.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "A menu with tabs",
+     "html": "<p>Make a Navigation Form called <strong>Start here</strong> with three tabs: <strong>Member form</strong>, <strong>Workshop form</strong> and <strong>Member list</strong>.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Joined",
+          "date"
+         ],
+         [
+          "Born",
+          "date"
+         ],
+         [
+          "Full_Member",
+          "yesno"
+         ]
+        ],
+        "key": "MemberID",
+        "rows": [
+         [
+          "M101",
+          "Asha",
+          "Bell",
+          "Fenwick",
+          "2025-03-14",
+          "1988-06-02",
+          true
+         ],
+         [
+          "M102",
+          "Tom",
+          "Reyes",
+          "Ottery",
+          "2026-01-20",
+          "2009-11-15",
+          false
+         ],
+         [
+          "M103",
+          "Mei",
+          "Lin",
+          "Fenwick",
+          "2024-09-05",
+          "1975-02-27",
+          true
+         ],
+         [
+          "M104",
+          "Omar",
+          "Said",
+          "Marshgate",
+          "2026-02-11",
+          "1999-08-19",
+          true
+         ],
+         [
+          "M105",
+          "Ruth",
+          "Cole",
+          "Ottery",
+          "2025-07-01",
+          "1962-12-08",
+          false
+         ],
+         [
+          "M106",
+          "Jan",
+          "Novak",
+          "Fenwick",
+          "2026-03-30",
+          "2010-04-21",
+          false
+         ],
+         [
+          "M107",
+          "Lena",
+          "Ortiz",
+          "Marshgate",
+          "2024-11-18",
+          "1991-10-03",
+          true
+         ],
+         [
+          "M108",
+          "Sam",
+          "Hart",
+          "Ottery",
+          "2026-05-06",
+          "2001-01-12",
+          false
+         ]
+        ]
+       },
+       {
+        "name": "Workshops",
+        "fields": [
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Workshop_Name",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Category",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Places",
+          "number"
+         ]
+        ],
+        "key": "WorkshopID",
+        "rows": [
+         [
+          "WK1",
+          "Make a stool",
+          "Wood",
+          24,
+          6
+         ],
+         [
+          "WK2",
+          "Spoon carving",
+          "Wood",
+          12,
+          8
+         ],
+         [
+          "WK3",
+          "Metal badges",
+          "Metal",
+          15,
+          8
+         ],
+         [
+          "WK4",
+          "First robot",
+          "Electronics",
+          30,
+          5
+         ],
+         [
+          "WK5",
+          "Light box",
+          "Electronics",
+          18,
+          6
+         ],
+         [
+          "WK6",
+          "Tote bag",
+          "Textiles",
+          10,
+          10
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "form": true,
+      "formMore": true,
+      "menu": true,
+      "report": true,
+      "reportMore": true,
+      "forms": [
+       {
+        "name": "Member form",
+        "of": "Members",
+        "title": "Members",
+        "boxes": [
+         [
+          "MemberID",
+          {
+           "label": "Member ID",
+           "width": 10
+          }
+         ],
+         [
+          "First_Name",
+          {
+           "label": "First name",
+           "width": 16
+          }
+         ],
+         [
+          "Last_Name",
+          {
+           "label": "Last name",
+           "width": 16
+          }
+         ],
+         [
+          "Town",
+          {
+           "width": 14
+          }
+         ]
+        ],
+        "view": "form",
+        "style": {
+         "gap": 8,
+         "title": 20
+        }
+       },
+       {
+        "name": "Workshop form",
+        "of": "Workshops",
+        "title": "Workshops",
+        "boxes": [
+         [
+          "WorkshopID",
+          {
+           "label": "Workshop ID",
+           "width": 10
+          }
+         ],
+         [
+          "Workshop_Name",
+          {
+           "label": "Workshop",
+           "width": 20
+          }
+         ],
+         [
+          "Fee",
+          {
+           "width": 10
+          }
+         ],
+         [
+          "Places",
+          {
+           "width": 10
+          }
+         ]
+        ],
+        "style": {
+         "gap": 8,
+         "title": 20
+        }
+       }
+      ],
+      "reports": [
+       {
+        "name": "Member list",
+        "of": "Members",
+        "title": "Members",
+        "columns": [
+         "MemberID",
+         "Last_Name",
+         "Town"
+        ]
+       }
+      ]
+     },
+     "hint": "Click Navigation in the ribbon.",
+     "checks": [
+      {
+       "type": "menu",
+       "label": "Start here is a Navigation Form with the three tabs",
+       "fail": "I found {got}.",
+       "name": "Start here",
+       "kind": "nav",
+       "items": [
+        "Member form",
+        "Workshop form",
+        "Member list"
+       ]
+      }
+     ],
+     "solution": [
+      "[Navigation Form: Start here; Member form, Workshop form, Member list]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tall-tales-puppet-theatre",
+   "title": "Quiz and Exam Task: Tall Tales Puppet Theatre",
+   "summary": "Answer the section quiz, then make a form with a subform and a menu.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which text box is a calculated control?",
+     "options": [
+      "=[Seats]*[Ticket]",
+      "Seats",
+      "Ticket price",
+      "[Seats]"
+     ],
+     "answer": 0,
+     "explain": "It starts with = and works out an answer.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is NOT a job for a switchboard?",
+     "options": [
+      "Checking the data that you type",
+      "Opening a form",
+      "Opening a report",
+      "Closing the database"
+     ],
+     "answer": 0,
+     "explain": "Validation rules check the data.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A form shows one play, and under it all its shows. What is the list of shows?",
+     "options": [
+      "A subform",
+      "A main form",
+      "A group footer",
+      "A lookup list"
+     ],
+     "answer": 0,
+     "explain": "It shows the matching records.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Exam tip",
+     "html": "<p><strong>Exam tip:</strong> take the screenshot of your form in <strong>Form View</strong>, on a record that has records in the subform. Show the whole form, with the title and the buttons.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Exam task, part 1: a form with a subform",
+     "html": "<p>The theatre wants to see each play with its shows.</p><ol><li>With the Form Wizard, make a <strong>columnar</strong> form for <strong>Plays</strong> with all its fields. Call it <strong>Play form</strong>.</li><li>Change the title to <strong>Plays and Their Shows</strong>.</li><li>Add a subform for <strong>Shows</strong> with <strong>ShowID</strong>, <strong>Show_Date</strong>, <strong>Seats</strong> and <strong>Ticket</strong>.</li><li>Add a calculated control <strong>All seats</strong> that adds the <strong>Seats</strong> of the subform.</li><li>Add the buttons <strong>Next Record</strong> and <strong>Add Record</strong>. Save the form.</li></ol>",
+     "base": {
+      "file": "tall-tales",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Plays",
+        "fields": [
+         [
+          "PlayID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "Play_Name",
+          "text"
+         ],
+         [
+          "Puppeteer",
+          "text"
+         ],
+         [
+          "Minutes",
+          "number"
+         ]
+        ],
+        "key": "PlayID",
+        "rows": [
+         [
+          "PT1",
+          "The Moon Thief",
+          "Olga Winn",
+          45
+         ],
+         [
+          "PT2",
+          "Three Clever Mice",
+          "Dev Rao",
+          35
+         ],
+         [
+          "PT3",
+          "The Paper Dragon",
+          "Olga Winn",
+          60
+         ],
+         [
+          "PT4",
+          "Lost in the Attic",
+          "Sami Lund",
+          50
+         ]
+        ]
+       },
+       {
+        "name": "Shows",
+        "fields": [
+         [
+          "ShowID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "PlayID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "Show_Date",
+          "date"
+         ],
+         [
+          "Seats",
+          "number"
+         ],
+         [
+          "Ticket",
+          "money"
+         ]
+        ],
+        "key": "ShowID",
+        "rows": [
+         [
+          "H01",
+          "PT1",
+          "2027-07-03",
+          60,
+          6
+         ],
+         [
+          "H02",
+          "PT2",
+          "2027-07-04",
+          45,
+          5
+         ],
+         [
+          "H03",
+          "PT1",
+          "2027-07-10",
+          72,
+          6
+         ],
+         [
+          "H04",
+          "PT3",
+          "2027-07-11",
+          50,
+          7.5
+         ],
+         [
+          "H05",
+          "PT2",
+          "2027-07-17",
+          38,
+          5
+         ],
+         [
+          "H06",
+          "PT4",
+          "2027-07-18",
+          55,
+          6.5
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Plays",
+        "PlayID",
+        "Shows",
+        "PlayID",
+        true
+       ]
+      ],
+      "open": "",
+      "form": true,
+      "formMore": true,
+      "menu": true,
+      "relate": true,
+      "report": true,
+      "reportMore": true
+     },
+     "hint": "The formula is =Sum([Seats]).",
+     "checks": [
+      {
+       "type": "form_fields",
+       "label": "The four fields are on the form",
+       "fail": "The form has: {got}.",
+       "name": "Play form",
+       "is": [
+        "PlayID",
+        "Play_Name",
+        "Puppeteer",
+        "Minutes"
+       ]
+      },
+      {
+       "type": "form_title",
+       "label": "The title is exact",
+       "fail": "The title is {got}.",
+       "name": "Play form",
+       "is": "Plays and Their Shows"
+      },
+      {
+       "type": "form_sub",
+       "label": "The subform shows the four fields of Shows, linked by PlayID",
+       "fail": "I found {got}.",
+       "name": "Play form",
+       "of": "Shows",
+       "link": "PlayID",
+       "fields": [
+        "ShowID",
+        "Show_Date",
+        "Seats",
+        "Ticket"
+       ]
+      },
+      {
+       "type": "form_calc",
+       "label": "All seats adds the seats of the subform",
+       "fail": "I found: {got}.",
+       "name": "Play form",
+       "same": "=Sum([Seats])",
+       "words": [
+        "All seats"
+       ]
+      },
+      {
+       "type": "form_button",
+       "label": "The two buttons are there",
+       "fail": "I found: {got}.",
+       "name": "Play form",
+       "is": [
+        "Next Record",
+        "Add Record"
+       ]
+      },
+      {
+       "type": "form_saved",
+       "label": "The form is saved as Play form",
+       "fail": "The form is {got}. Save it with the name in the task.",
+       "name": "Play form"
+      }
+     ],
+     "solution": [
+      "[Form Wizard: Plays; PlayID, Play_Name, Puppeteer, Minutes; Columnar; Play form]",
+      "[Go to Layout View]",
+      "Form title: Plays and Their Shows",
+      "[Subform: Shows; ShowID, Show_Date, Seats, Ticket; Link = PlayID]",
+      "[Calculated box All seats: =Sum([Seats])]",
+      "[Button: Next Record]",
+      "[Button: Add Record]",
+      "[Save Play form]"
+     ],
+     "practice": true
+    },
+    {
+     "type": "code",
+     "title": "Exam task, part 2: the menu",
+     "html": "<p>Make a <strong>switchboard</strong> called <strong>Tall Tales Menu</strong>. Its lines open <strong>Play form</strong> and the report <strong>Show list</strong>, and one line closes the database. Choose clear words for each line.</p>",
+     "base": {
+      "file": "tall-tales",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Plays",
+        "fields": [
+         [
+          "PlayID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "Play_Name",
+          "text"
+         ],
+         [
+          "Puppeteer",
+          "text"
+         ],
+         [
+          "Minutes",
+          "number"
+         ]
+        ],
+        "key": "PlayID",
+        "rows": [
+         [
+          "PT1",
+          "The Moon Thief",
+          "Olga Winn",
+          45
+         ],
+         [
+          "PT2",
+          "Three Clever Mice",
+          "Dev Rao",
+          35
+         ],
+         [
+          "PT3",
+          "The Paper Dragon",
+          "Olga Winn",
+          60
+         ],
+         [
+          "PT4",
+          "Lost in the Attic",
+          "Sami Lund",
+          50
+         ]
+        ]
+       },
+       {
+        "name": "Shows",
+        "fields": [
+         [
+          "ShowID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "PlayID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "Show_Date",
+          "date"
+         ],
+         [
+          "Seats",
+          "number"
+         ],
+         [
+          "Ticket",
+          "money"
+         ]
+        ],
+        "key": "ShowID",
+        "rows": [
+         [
+          "H01",
+          "PT1",
+          "2027-07-03",
+          60,
+          6
+         ],
+         [
+          "H02",
+          "PT2",
+          "2027-07-04",
+          45,
+          5
+         ],
+         [
+          "H03",
+          "PT1",
+          "2027-07-10",
+          72,
+          6
+         ],
+         [
+          "H04",
+          "PT3",
+          "2027-07-11",
+          50,
+          7.5
+         ],
+         [
+          "H05",
+          "PT2",
+          "2027-07-17",
+          38,
+          5
+         ],
+         [
+          "H06",
+          "PT4",
+          "2027-07-18",
+          55,
+          6.5
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Plays",
+        "PlayID",
+        "Shows",
+        "PlayID",
+        true
+       ]
+      ],
+      "open": "",
+      "form": true,
+      "formMore": true,
+      "menu": true,
+      "relate": true,
+      "report": true,
+      "reportMore": true,
+      "forms": [
+       {
+        "name": "Play form",
+        "of": "Plays",
+        "title": "Plays and Their Shows",
+        "boxes": [
+         [
+          "PlayID",
+          {
+           "width": 10
+          }
+         ],
+         [
+          "Play_Name",
+          {
+           "width": 22
+          }
+         ],
+         [
+          "Puppeteer",
+          {
+           "width": 16
+          }
+         ],
+         [
+          "Minutes",
+          {
+           "width": 10
+          }
+         ]
+        ],
+        "style": {
+         "gap": 8,
+         "title": 20,
+         "sub": {
+          "of": "Shows",
+          "link": "PlayID",
+          "fields": [
+           "ShowID",
+           "Show_Date",
+           "Seats",
+           "Ticket"
+          ]
+         }
+        }
+       }
+      ],
+      "reports": [
+       {
+        "name": "Show list",
+        "of": "Shows",
+        "title": "Shows",
+        "columns": [
+         "ShowID",
+         "PlayID",
+         "Show_Date",
+         "Seats"
+        ]
+       }
+      ]
+     },
+     "hint": "You need three lines.",
+     "checks": [
+      {
+       "type": "menu",
+       "label": "The switchboard opens the form and the report",
+       "fail": "I found {got}.",
+       "name": "Tall Tales Menu",
+       "kind": "switch",
+       "items": [
+        "Play form",
+        "Show list"
+       ]
+      },
+      {
+       "type": "menu",
+       "label": "One line closes the database",
+       "fail": "I found {got}.",
+       "name": "Tall Tales Menu",
+       "kind": "switch",
+       "exit": true
+      }
+     ],
+     "solution": [
+      "[Switchboard: Tall Tales Menu]",
+      "[Menu line: Plays and shows; Open Form; Play form]",
+      "[Menu line: Print the list of shows; Open Report; Show list]",
+      "[Menu line: Exit; Exit]"
+     ],
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

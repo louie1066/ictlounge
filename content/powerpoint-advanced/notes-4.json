@@ -1,0 +1,2547 @@
+{
+ "title": "Section 4 Notes: SmartArt and Flowcharts",
+ "summary": "Detailed notes for PowerPoint Advanced Section 4: which diagram to choose, the Text Pane, lists to SmartArt, promote and demote, flowcharts and connectors.",
+ "concepts": [
+  {
+   "id": "n-choose-the-right-diagram",
+   "lesson": "choose-the-right-diagram",
+   "title": "Choose the Right Diagram",
+   "intro": "<p>Decide what the words mean together. Then take the diagram that shows it.</p>",
+   "terms": [
+    {
+     "term": "SmartArt",
+     "say": "A ready-made diagram. You type the words, and PowerPoint draws it."
+    },
+    {
+     "term": "Process",
+     "say": "A diagram for steps in an order."
+    },
+    {
+     "term": "Cycle",
+     "say": "A diagram for steps that start again after the last one."
+    },
+    {
+     "term": "Hierarchy",
+     "say": "A diagram that shows who or what is above and below."
+    },
+    {
+     "term": "Pyramid",
+     "say": "A diagram with the biggest part at the bottom."
+    }
+   ],
+   "steps": [
+    "Say your idea in one sentence.",
+    "An order: process. Again and again: cycle.",
+    "Above and below: hierarchy. A base: pyramid.",
+    "Choose <strong>Insert</strong> &gt; <strong>SmartArt</strong>."
+   ],
+   "powerpoint": {
+    "path": "Insert > SmartArt",
+    "note": "Choose a group on the left, click a diagram and then <strong>OK</strong>. The name shows when you hold the mouse over it. The picture you see on the page has the most important ones.",
+    "win": "Alt, N, M, 1"
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/which-smartart.svg",
+     "alt": "Which diagram do you need? Process: steps in an order. Cycle: the last step leads to the first. Hierarchy: who is above whom. Pyramid: the base is the biggest part",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Change the message",
+    "intro": "<p>Try another layout for the same words.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "The four seasons",
+       "pics": [
+        {
+         "pic": "smart",
+         "x": 2.33,
+         "y": 5.07,
+         "w": 29.21,
+         "h": 12.09,
+         "alt": "",
+         "ad": {
+          "sk": "cycle",
+          "si": [
+           [
+            "Spring",
+            0
+           ],
+           [
+            "Summer",
+            0
+           ],
+           [
+            "Autumn",
+            0
+           ],
+           [
+            "Winter",
+            0
+           ]
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "smartart"
+     ]
+    },
+    "explain": [
+     "A cycle shows that spring comes back.",
+     "A process would end in winter.",
+     "A pyramid would make winter the most important."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Choosing the diagram that looks nicest",
+     "why": "It can say something that is not true.",
+     "right": "Choose the one with the right meaning"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Again and again",
+     "task": "<p>Change the diagram to a <strong>Basic Cycle</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The seasons",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "list",
+           "si": [
+            [
+             "Spring",
+             0
+            ],
+            [
+             "Summer",
+             0
+            ],
+            [
+             "Autumn",
+             0
+            ],
+            [
+             "Winter",
+             0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "smartart"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The seasons",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "cycle",
+           "si": [
+            [
+             "Spring",
+             0
+            ],
+            [
+             "Summer",
+             0
+            ],
+            [
+             "Autumn",
+             0
+            ],
+            [
+             "Winter",
+             0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>After winter comes spring.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "One after the other",
+     "task": "<p>These are steps. Choose the right layout.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Make tea",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "pyramid",
+           "si": [
+            [
+             "Boil water",
+             0
+            ],
+            [
+             "Wait",
+             0
+            ],
+            [
+             "Pour",
+             0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "smartart"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Make tea",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "process",
+           "si": [
+            [
+             "Boil water",
+             0
+            ],
+            [
+             "Wait",
+             0
+            ],
+            [
+             "Pour",
+             0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The arrows show the order.</p>"
+    }
+   ],
+   "remember": [
+    "First ask: is it an order, a circle, a team or a base?",
+    "Then choose the diagram."
+   ]
+  },
+  {
+   "id": "n-insert-smartart-and-use-the-text-pane",
+   "lesson": "insert-smartart-and-use-the-text-pane",
+   "title": "Insert SmartArt and Use the Text Pane",
+   "intro": "<p>The Text Pane is the list behind the diagram. Type there, and the shapes follow.</p>",
+   "terms": [
+    {
+     "term": "Text Pane",
+     "say": "The list next to a SmartArt diagram. You type the words there."
+    }
+   ],
+   "steps": [
+    "Choose <strong>Insert</strong> &gt; <strong>SmartArt</strong>.",
+    "Choose the diagram and click <strong>OK</strong>.",
+    "Type one line for each shape.",
+    "Delete the lines you do not need."
+   ],
+   "powerpoint": {
+    "path": "SmartArt Design > Text Pane",
+    "note": "The small arrow at the left side of the diagram opens it too. In the pane, <kbd>Enter</kbd> makes a new shape, <kbd>Tab</kbd> goes one level down and <kbd>Shift</kbd> + <kbd>Tab</kbd> one level up."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/text-pane.svg",
+     "alt": "The Text Pane on the left has the lines Hear it, Play it and Share it. On the right the diagram has the same three words in three boxes with arrows. Enter makes a new shape, Tab goes one level down, Shift and Tab goes one level up",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "List and diagram",
+    "intro": "<p>Open SmartArt and change a word in the Text Pane.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "A good photo",
+       "pics": [
+        {
+         "pic": "smart",
+         "x": 2.33,
+         "y": 5.07,
+         "w": 29.21,
+         "h": 12.09,
+         "alt": "",
+         "ad": {
+          "sk": "process",
+          "si": [
+           [
+            "Look",
+            0
+           ],
+           [
+            "Wait",
+            0
+           ],
+           [
+            "Click",
+            0
+           ]
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "smartart"
+     ]
+    },
+    "explain": [
+     "Three lines make three boxes.",
+     "Short words make big letters.",
+     "The arrows come by themselves."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing whole sentences in the boxes",
+     "why": "The text gets very small in every box.",
+     "right": "Two or three words, and say the rest"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One more step",
+     "task": "<p>Add the line <strong>Print</strong> at the end.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A good photo",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "process",
+           "si": [
+            [
+             "Look",
+             0
+            ],
+            [
+             "Wait",
+             0
+            ],
+            [
+             "Click",
+             0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "smartart"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A good photo",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "process",
+           "si": [
+            [
+             "Look",
+             0
+            ],
+            [
+             "Wait",
+             0
+            ],
+            [
+             "Click",
+             0
+            ],
+            [
+             "Print",
+             0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Press Enter after Click.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Too many",
+     "task": "<p>Delete the two empty lines.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A good sleep",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "process",
+           "si": [
+            [
+             "No phone",
+             0
+            ],
+            [
+             "",
+             0
+            ],
+            [
+             "Dark room",
+             0
+            ],
+            [
+             "",
+             0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "smartart"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A good sleep",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "process",
+           "si": [
+            [
+             "No phone",
+             0
+            ],
+            [
+             "Dark room",
+             0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Two boxes are enough.</p>"
+    }
+   ],
+   "remember": [
+    "Type in the Text Pane, not in the shapes.",
+    "Enter makes a new shape."
+   ]
+  },
+  {
+   "id": "n-turn-a-list-into-smartart",
+   "lesson": "turn-a-list-into-smartart",
+   "title": "Turn a List into SmartArt",
+   "intro": "<p>Home &gt; Convert to SmartArt changes a list into a diagram. The levels of the list stay.</p>",
+   "terms": [
+    {
+     "term": "Convert to SmartArt",
+     "say": "Turns a list on a slide into a diagram."
+    },
+    {
+     "term": "Convert to Text",
+     "say": "Turns a diagram back into a list."
+    }
+   ],
+   "steps": [
+    "Click in the list.",
+    "Choose <strong>Home</strong> &gt; <strong>Convert to SmartArt</strong>.",
+    "Choose a layout.",
+    "For the way back: <strong>SmartArt Design</strong> &gt; <strong>Convert</strong> &gt; <strong>Convert to Text</strong>."
+   ],
+   "powerpoint": {
+    "path": "Home > Convert to SmartArt",
+    "note": "Click in the list first. The way back is on the tab <strong>SmartArt Design</strong>: choose <strong>Convert</strong>, then <strong>Convert to Text</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/list-to-smartart.svg",
+     "alt": "Before: a slide with three bullets, Come, Listen, Dance. After Convert to SmartArt: the same three words in three boxes with arrows",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Try both ways",
+    "intro": "<p>Convert the list, and then convert it back.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Clean paint brushes",
+       "body": [
+        "Wash",
+        "Dry",
+        "Store"
+       ]
+      }
+     ],
+     "adv": [
+      "smartart"
+     ]
+    },
+    "explain": [
+     "These are steps, so a process fits.",
+     "The words do not change.",
+     "Nothing is lost on the way back."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Deleting the list and typing it again in SmartArt",
+     "why": "It takes longer, and you can make new mistakes.",
+     "right": "Use Convert to SmartArt"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make it a process",
+     "task": "<p>Convert the list to a <strong>Basic Process</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Clean paint brushes",
+        "body": [
+         "Wash",
+         "Dry",
+         "Store"
+        ]
+       }
+      ],
+      "adv": [
+       "smartart"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Clean paint brushes",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "process",
+           "si": [
+            [
+             "Wash",
+             0
+            ],
+            [
+             "Dry",
+             0
+            ],
+            [
+             "Store",
+             0
+            ]
+           ]
+          },
+          "box": "body"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Three bullets become three boxes.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Back to a list",
+     "task": "<p>These colours have no order. Convert the diagram to text.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Paint for the fence",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "process",
+           "si": [
+            [
+             "Blue",
+             0
+            ],
+            [
+             "White",
+             0
+            ],
+            [
+             "Green",
+             0
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "smartart"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Paint for the fence",
+        "body": [
+         "Blue",
+         "White",
+         "Green"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Now nobody thinks that blue comes first.</p>"
+    }
+   ],
+   "remember": [
+    "Convert a list only when the words have an order or levels.",
+    "You can always convert it back."
+   ]
+  },
+  {
+   "id": "n-change-a-smartart-diagram",
+   "lesson": "change-a-smartart-diagram",
+   "title": "Change a SmartArt Diagram",
+   "intro": "<p>All the changes are on the tab SmartArt Design. The Text Pane shows the levels.</p>",
+   "terms": [
+    {
+     "term": "Promote",
+     "say": "Moves a shape one level up."
+    },
+    {
+     "term": "Demote",
+     "say": "Moves a shape one level down."
+    },
+    {
+     "term": "Change Colors",
+     "say": "Gives a diagram other colours from the theme."
+    }
+   ],
+   "steps": [
+    "Click the shape, or its line in the Text Pane.",
+    "Choose <strong>Add Shape</strong>, <strong>Promote</strong>, <strong>Demote</strong>, <strong>Move Up</strong> or <strong>Move Down</strong>.",
+    "Choose <strong>Change Colors</strong> and a style.",
+    "Check the text size."
+   ],
+   "powerpoint": {
+    "path": "SmartArt Design > Add Shape",
+    "note": "<strong>Promote</strong>, <strong>Demote</strong>, <strong>Move Up</strong> and <strong>Move Down</strong> are next to it. <strong>Change Colors</strong> and the styles are on the same tab. Press <kbd>Delete</kbd> to delete the selected shape."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/promote-demote.svg",
+     "alt": "An organization chart. Leader is at the top. Under it are Music, Food and Tickets. Whistle class is one level lower, under Music. Demote moves a shape one level down, under the shape before it. Promote moves it one level up",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A team of four",
+    "intro": "<p>Move the people and look at the lines.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Theatre team",
+       "pics": [
+        {
+         "pic": "smart",
+         "x": 2.33,
+         "y": 5.07,
+         "w": 29.21,
+         "h": 12.09,
+         "alt": "",
+         "ad": {
+          "sk": "hier",
+          "si": [
+           [
+            "Ada, director",
+            0
+           ],
+           [
+            "Finn, actors",
+            1
+           ],
+           [
+            "Noor, music",
+            1
+           ],
+           [
+            "Leo, violin",
+            2
+           ]
+          ],
+          "sc": "colorful"
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "smartart"
+     ]
+    },
+    "explain": [
+     "Leo is under Noor.",
+     "Each level has its own colour.",
+     "Demote for Noor puts her under Finn."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Drawing an extra box on top of a SmartArt",
+     "why": "It does not move with the diagram, and it has no line.",
+     "right": "Use Add Shape"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One more",
+     "task": "<p>Add <strong>Kim, lights</strong> at the end, on the level of Finn and Noor.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Theatre team",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "hier",
+           "si": [
+            [
+             "Ada, director",
+             0
+            ],
+            [
+             "Finn, actors",
+             1
+            ],
+            [
+             "Noor, music",
+             1
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "smartart"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Theatre team",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "hier",
+           "si": [
+            [
+             "Ada, director",
+             0
+            ],
+            [
+             "Finn, actors",
+             1
+            ],
+            [
+             "Noor, music",
+             1
+            ],
+            [
+             "Kim, lights",
+             1
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Click Noor, then Add Shape After.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Under Noor",
+     "task": "<p>Leo plays in the group of Noor. Move him one level down.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Theatre team",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "hier",
+           "si": [
+            [
+             "Ada, director",
+             0
+            ],
+            [
+             "Noor, music",
+             1
+            ],
+            [
+             "Leo, violin",
+             1
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "smartart"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Theatre team",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "hier",
+           "si": [
+            [
+             "Ada, director",
+             0
+            ],
+            [
+             "Noor, music",
+             1
+            ],
+            [
+             "Leo, violin",
+             2
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Demote puts him under the shape before him.</p>"
+    }
+   ],
+   "remember": [
+    "Add Shape gives you a new shape on the same level.",
+    "Demote puts a shape under the one before it."
+   ]
+  },
+  {
+   "id": "n-draw-a-flowchart-with-connectors",
+   "lesson": "draw-a-flowchart-with-connectors",
+   "title": "Draw a Flowchart with Connectors",
+   "intro": "<p>A flowchart has a start, steps, questions and an end. Connectors join the shapes.</p>",
+   "terms": [
+    {
+     "term": "Flowchart",
+     "say": "A diagram of steps and decisions."
+    },
+    {
+     "term": "Terminator",
+     "say": "The round shape for the start and the end."
+    },
+    {
+     "term": "Decision",
+     "say": "The diamond. It asks a question, such as yes or no."
+    },
+    {
+     "term": "Connector",
+     "say": "A line that stays joined to two shapes."
+    }
+   ],
+   "steps": [
+    "Insert the shapes from the group <strong>Flowchart</strong>.",
+    "Type short words in them.",
+    "Choose a connector under <strong>Lines</strong>.",
+    "Drag from a point to a point.",
+    "Write <strong>Yes</strong> and <strong>No</strong> next to the lines of a decision."
+   ],
+   "powerpoint": {
+    "path": "Insert > Shapes > Flowchart",
+    "note": "The connectors are under <strong>Lines</strong>. Drag from a point on the first shape to a point on the second one. When the points turn <strong>green</strong>, the line is joined."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/flowchart-shapes.svg",
+     "alt": "Three shapes are enough for a flowchart. Terminator: start and end. Process, a rectangle: one step, do something. Decision, a diamond: a question with yes or no",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Move a shape",
+    "intro": "<p>Drag Come in to another place.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "At the gate",
+       "pics": [
+        {
+         "shape": "term",
+         "id": 2,
+         "x": 3,
+         "y": 5.6,
+         "w": 7,
+         "h": 2.4,
+         "text": "Start",
+         "fill": "darkgreen",
+         "line": "black",
+         "ts": 20,
+         "b": true
+        },
+        {
+         "shape": "diamond",
+         "id": 3,
+         "x": 12.5,
+         "y": 4.6,
+         "w": 8,
+         "h": 4.4,
+         "text": "Ticket?",
+         "fill": "darkred",
+         "line": "black",
+         "ts": 20,
+         "b": true
+        },
+        {
+         "shape": "rect",
+         "id": 4,
+         "x": 24,
+         "y": 5.6,
+         "w": 7,
+         "h": 2.4,
+         "text": "Come in",
+         "fill": "teal",
+         "line": "black",
+         "ts": 20,
+         "b": true
+        },
+        {
+         "shape": "rect",
+         "id": 5,
+         "x": 13,
+         "y": 12.5,
+         "w": 7,
+         "h": 2.4,
+         "text": "Buy a ticket",
+         "fill": "teal",
+         "line": "black",
+         "ts": 20,
+         "b": true
+        },
+        {
+         "shape": "text",
+         "id": 20,
+         "x": 20.8,
+         "y": 5.1,
+         "w": 2.6,
+         "text": "Yes",
+         "ts": 20,
+         "b": true
+        },
+        {
+         "shape": "text",
+         "id": 21,
+         "x": 17,
+         "y": 9.8,
+         "w": 2.6,
+         "text": "No",
+         "ts": 20,
+         "b": true
+        },
+        {
+         "shape": "arrow",
+         "id": 6,
+         "x": 1,
+         "y": 1,
+         "w": 2,
+         "h": 2,
+         "text": "",
+         "fill": "",
+         "line": "deep",
+         "wt": 2.25,
+         "ad": {
+          "cn": {
+           "a": [
+            2,
+            "r"
+           ],
+           "b": [
+            3,
+            "l"
+           ]
+          }
+         }
+        },
+        {
+         "shape": "arrow",
+         "id": 7,
+         "x": 1,
+         "y": 1,
+         "w": 2,
+         "h": 2,
+         "text": "",
+         "fill": "",
+         "line": "deep",
+         "wt": 2.25,
+         "ad": {
+          "cn": {
+           "a": [
+            3,
+            "r"
+           ],
+           "b": [
+            4,
+            "l"
+           ]
+          }
+         }
+        },
+        {
+         "shape": "arrow",
+         "id": 8,
+         "x": 1,
+         "y": 1,
+         "w": 2,
+         "h": 2,
+         "text": "",
+         "fill": "",
+         "line": "deep",
+         "wt": 2.25,
+         "ad": {
+          "cn": {
+           "a": [
+            3,
+            "b"
+           ],
+           "b": [
+            5,
+            "t"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "connect"
+     ],
+     "tools": [
+      "place",
+      "size",
+      "textbox",
+      "look"
+     ]
+    },
+    "explain": [
+     "The question is a diamond.",
+     "Two lines leave it: yes and no.",
+     "The lines follow the shapes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Using a normal line that ends near the shape",
+     "why": "It stays behind when you move the shape.",
+     "right": "Join both ends to the points"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The first line",
+     "task": "<p>Join <strong>Start</strong> (right) to <strong>Ticket?</strong> (left).</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "At the gate",
+        "pics": [
+         {
+          "shape": "term",
+          "id": 2,
+          "x": 3,
+          "y": 5.6,
+          "w": 7,
+          "h": 2.4,
+          "text": "Start",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "diamond",
+          "id": 3,
+          "x": 12.5,
+          "y": 4.6,
+          "w": 8,
+          "h": 4.4,
+          "text": "Ticket?",
+          "fill": "darkred",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 24,
+          "y": 5.6,
+          "w": 7,
+          "h": 2.4,
+          "text": "Come in",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 13,
+          "y": 12.5,
+          "w": 7,
+          "h": 2.4,
+          "text": "Buy a ticket",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 20,
+          "x": 20.8,
+          "y": 5.1,
+          "w": 2.6,
+          "text": "Yes",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 21,
+          "x": 17,
+          "y": 9.8,
+          "w": 2.6,
+          "text": "No",
+          "ts": 20,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "connect"
+      ],
+      "tools": [
+       "place",
+       "size",
+       "textbox",
+       "look"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "At the gate",
+        "pics": [
+         {
+          "shape": "term",
+          "id": 2,
+          "x": 3,
+          "y": 5.6,
+          "w": 7,
+          "h": 2.4,
+          "text": "Start",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "diamond",
+          "id": 3,
+          "x": 12.5,
+          "y": 4.6,
+          "w": 8,
+          "h": 4.4,
+          "text": "Ticket?",
+          "fill": "darkred",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 24,
+          "y": 5.6,
+          "w": 7,
+          "h": 2.4,
+          "text": "Come in",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 13,
+          "y": 12.5,
+          "w": 7,
+          "h": 2.4,
+          "text": "Buy a ticket",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 20,
+          "x": 20.8,
+          "y": 5.1,
+          "w": 2.6,
+          "text": "Yes",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 21,
+          "x": 17,
+          "y": 9.8,
+          "w": 2.6,
+          "text": "No",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "arrow",
+          "id": 22,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             2,
+             "r"
+            ],
+            "b": [
+             3,
+             "l"
+            ]
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>From Terminator 2 to Decision 3.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The other shape",
+     "task": "<p>The answer No goes to the wrong shape. Change <strong>Arrow 8</strong>: it must end at <strong>Buy a ticket</strong> (top).</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "At the gate",
+        "pics": [
+         {
+          "shape": "term",
+          "id": 2,
+          "x": 3,
+          "y": 5.6,
+          "w": 7,
+          "h": 2.4,
+          "text": "Start",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "diamond",
+          "id": 3,
+          "x": 12.5,
+          "y": 4.6,
+          "w": 8,
+          "h": 4.4,
+          "text": "Ticket?",
+          "fill": "darkred",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 24,
+          "y": 5.6,
+          "w": 7,
+          "h": 2.4,
+          "text": "Come in",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 13,
+          "y": 12.5,
+          "w": 7,
+          "h": 2.4,
+          "text": "Buy a ticket",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 20,
+          "x": 20.8,
+          "y": 5.1,
+          "w": 2.6,
+          "text": "Yes",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 21,
+          "x": 17,
+          "y": 9.8,
+          "w": 2.6,
+          "text": "No",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "arrow",
+          "id": 6,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             2,
+             "r"
+            ],
+            "b": [
+             3,
+             "l"
+            ]
+           }
+          }
+         },
+         {
+          "shape": "arrow",
+          "id": 8,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             3,
+             "b"
+            ],
+            "b": [
+             4,
+             "b"
+            ]
+           }
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "connect"
+      ],
+      "tools": [
+       "place",
+       "size",
+       "textbox",
+       "look"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "At the gate",
+        "pics": [
+         {
+          "shape": "term",
+          "id": 2,
+          "x": 3,
+          "y": 5.6,
+          "w": 7,
+          "h": 2.4,
+          "text": "Start",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "diamond",
+          "id": 3,
+          "x": 12.5,
+          "y": 4.6,
+          "w": 8,
+          "h": 4.4,
+          "text": "Ticket?",
+          "fill": "darkred",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 24,
+          "y": 5.6,
+          "w": 7,
+          "h": 2.4,
+          "text": "Come in",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 13,
+          "y": 12.5,
+          "w": 7,
+          "h": 2.4,
+          "text": "Buy a ticket",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 20,
+          "x": 20.8,
+          "y": 5.1,
+          "w": 2.6,
+          "text": "Yes",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 21,
+          "x": 17,
+          "y": 9.8,
+          "w": 2.6,
+          "text": "No",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "arrow",
+          "id": 6,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             2,
+             "r"
+            ],
+            "b": [
+             3,
+             "l"
+            ]
+           }
+          }
+         },
+         {
+          "shape": "arrow",
+          "id": 8,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             3,
+             "b"
+            ],
+            "b": [
+             5,
+             "t"
+            ]
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Choose Arrow 8 in the list Connector first.</p>"
+    }
+   ],
+   "remember": [
+    "Look for the green points: the line is joined.",
+    "Every arrow from a decision needs yes or no."
+   ]
+  },
+  {
+   "id": "n-change-a-connector",
+   "lesson": "change-a-connector",
+   "title": "Change a Connector",
+   "intro": "<p>A connector can have three kinds, and each end can join another point.</p>",
+   "terms": [
+    {
+     "term": "Elbow connector",
+     "say": "A connector with square corners."
+    },
+    {
+     "term": "Connection point",
+     "say": "A place on a shape where a connector can join."
+    }
+   ],
+   "steps": [
+    "Click the connector.",
+    "Right-click and choose <strong>Connector Types</strong>.",
+    "Drag an end to another shape.",
+    "Look for the green points."
+   ],
+   "powerpoint": {
+    "path": "Shape Format > Edit Shape > Reroute Connectors",
+    "note": "Right-click a connector and choose <strong>Connector Types</strong> for Straight, Elbow or Curved. To join another shape, drag the end of the line to it."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/three-connectors.svg",
+     "alt": "Three kinds of connector between the same two boxes. Straight: the shortest way. Elbow: tidy corners. Curved: a soft bend. Use one kind in the whole flowchart",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Yes and no",
+    "intro": "<p>Change the kind of all three arrows.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Where do we dance?",
+       "pics": [
+        {
+         "shape": "term",
+         "id": 2,
+         "x": 13.4,
+         "y": 4.8,
+         "w": 7,
+         "h": 2.4,
+         "text": "Start",
+         "fill": "darkgreen",
+         "line": "black",
+         "ts": 20,
+         "b": true
+        },
+        {
+         "shape": "diamond",
+         "id": 3,
+         "x": 12.9,
+         "y": 8.2,
+         "w": 8,
+         "h": 4,
+         "text": "Rain?",
+         "fill": "darkred",
+         "line": "black",
+         "ts": 20,
+         "b": true
+        },
+        {
+         "shape": "rect",
+         "id": 4,
+         "x": 3,
+         "y": 13.8,
+         "w": 7,
+         "h": 2.4,
+         "text": "In the tent",
+         "fill": "teal",
+         "line": "black",
+         "ts": 20,
+         "b": true
+        },
+        {
+         "shape": "rect",
+         "id": 5,
+         "x": 23.9,
+         "y": 13.8,
+         "w": 7,
+         "h": 2.4,
+         "text": "On the grass",
+         "fill": "teal",
+         "line": "black",
+         "ts": 20,
+         "b": true
+        },
+        {
+         "shape": "text",
+         "id": 20,
+         "x": 9,
+         "y": 8.6,
+         "w": 2.6,
+         "text": "Yes",
+         "ts": 20,
+         "b": true
+        },
+        {
+         "shape": "text",
+         "id": 21,
+         "x": 22.4,
+         "y": 8.6,
+         "w": 2.6,
+         "text": "No",
+         "ts": 20,
+         "b": true
+        },
+        {
+         "shape": "arrow",
+         "id": 6,
+         "x": 1,
+         "y": 1,
+         "w": 2,
+         "h": 2,
+         "text": "",
+         "fill": "",
+         "line": "deep",
+         "wt": 2.25,
+         "ad": {
+          "cn": {
+           "a": [
+            2,
+            "b"
+           ],
+           "b": [
+            3,
+            "t"
+           ]
+          }
+         }
+        },
+        {
+         "shape": "arrow",
+         "id": 7,
+         "x": 1,
+         "y": 1,
+         "w": 2,
+         "h": 2,
+         "text": "",
+         "fill": "",
+         "line": "deep",
+         "wt": 2.25,
+         "ad": {
+          "cn": {
+           "a": [
+            3,
+            "l"
+           ],
+           "b": [
+            4,
+            "t"
+           ]
+          },
+          "cs": "elbow"
+         }
+        },
+        {
+         "shape": "arrow",
+         "id": 8,
+         "x": 1,
+         "y": 1,
+         "w": 2,
+         "h": 2,
+         "text": "",
+         "fill": "",
+         "line": "deep",
+         "wt": 2.25,
+         "ad": {
+          "cn": {
+           "a": [
+            3,
+            "r"
+           ],
+           "b": [
+            5,
+            "t"
+           ]
+          },
+          "cs": "elbow"
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "connect"
+     ],
+     "tools": [
+      "place",
+      "size",
+      "textbox",
+      "look"
+     ]
+    },
+    "explain": [
+     "Elbows turn at right angles.",
+     "The words Yes and No have space.",
+     "All the arrows have the same look."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Using three kinds in one flowchart",
+     "why": "People think that the kinds have a meaning.",
+     "right": "Choose one kind"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Square it",
+     "task": "<p>Make <strong>Arrow 8</strong> an <strong>Elbow</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Where do we dance?",
+        "pics": [
+         {
+          "shape": "term",
+          "id": 2,
+          "x": 13.4,
+          "y": 4.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "Start",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "diamond",
+          "id": 3,
+          "x": 12.9,
+          "y": 8.2,
+          "w": 8,
+          "h": 4,
+          "text": "Rain?",
+          "fill": "darkred",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 3,
+          "y": 13.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "In the tent",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 23.9,
+          "y": 13.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "On the grass",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 20,
+          "x": 9,
+          "y": 8.6,
+          "w": 2.6,
+          "text": "Yes",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 21,
+          "x": 22.4,
+          "y": 8.6,
+          "w": 2.6,
+          "text": "No",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "arrow",
+          "id": 6,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             2,
+             "b"
+            ],
+            "b": [
+             3,
+             "t"
+            ]
+           }
+          }
+         },
+         {
+          "shape": "arrow",
+          "id": 7,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             3,
+             "l"
+            ],
+            "b": [
+             4,
+             "t"
+            ]
+           },
+           "cs": "elbow"
+          }
+         },
+         {
+          "shape": "arrow",
+          "id": 8,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             3,
+             "r"
+            ],
+            "b": [
+             5,
+             "t"
+            ]
+           }
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "connect"
+      ],
+      "tools": [
+       "place",
+       "size",
+       "textbox",
+       "look"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Where do we dance?",
+        "pics": [
+         {
+          "shape": "term",
+          "id": 2,
+          "x": 13.4,
+          "y": 4.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "Start",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "diamond",
+          "id": 3,
+          "x": 12.9,
+          "y": 8.2,
+          "w": 8,
+          "h": 4,
+          "text": "Rain?",
+          "fill": "darkred",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 3,
+          "y": 13.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "In the tent",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 23.9,
+          "y": 13.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "On the grass",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 20,
+          "x": 9,
+          "y": 8.6,
+          "w": 2.6,
+          "text": "Yes",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 21,
+          "x": 22.4,
+          "y": 8.6,
+          "w": 2.6,
+          "text": "No",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "arrow",
+          "id": 6,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             2,
+             "b"
+            ],
+            "b": [
+             3,
+             "t"
+            ]
+           }
+          }
+         },
+         {
+          "shape": "arrow",
+          "id": 7,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             3,
+             "l"
+            ],
+            "b": [
+             4,
+             "t"
+            ]
+           },
+           "cs": "elbow"
+          }
+         },
+         {
+          "shape": "arrow",
+          "id": 8,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             3,
+             "r"
+            ],
+            "b": [
+             5,
+             "t"
+            ]
+           },
+           "cs": "elbow"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Now both sides match.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Another side",
+     "task": "<p>Arrow 7 must end at the <strong>right</strong> side of In the tent.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Where do we dance?",
+        "pics": [
+         {
+          "shape": "term",
+          "id": 2,
+          "x": 13.4,
+          "y": 4.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "Start",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "diamond",
+          "id": 3,
+          "x": 12.9,
+          "y": 8.2,
+          "w": 8,
+          "h": 4,
+          "text": "Rain?",
+          "fill": "darkred",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 3,
+          "y": 13.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "In the tent",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 23.9,
+          "y": 13.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "On the grass",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 21,
+          "x": 22.4,
+          "y": 8.6,
+          "w": 2.6,
+          "text": "No",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "arrow",
+          "id": 6,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             2,
+             "b"
+            ],
+            "b": [
+             3,
+             "t"
+            ]
+           }
+          }
+         },
+         {
+          "shape": "arrow",
+          "id": 7,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             3,
+             "l"
+            ],
+            "b": [
+             4,
+             "t"
+            ]
+           },
+           "cs": "elbow"
+          }
+         },
+         {
+          "shape": "arrow",
+          "id": 8,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             3,
+             "r"
+            ],
+            "b": [
+             5,
+             "t"
+            ]
+           },
+           "cs": "elbow"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "connect"
+      ],
+      "tools": [
+       "place",
+       "size",
+       "textbox",
+       "look"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Where do we dance?",
+        "pics": [
+         {
+          "shape": "term",
+          "id": 2,
+          "x": 13.4,
+          "y": 4.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "Start",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "diamond",
+          "id": 3,
+          "x": 12.9,
+          "y": 8.2,
+          "w": 8,
+          "h": 4,
+          "text": "Rain?",
+          "fill": "darkred",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 3,
+          "y": 13.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "In the tent",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 23.9,
+          "y": 13.8,
+          "w": 7,
+          "h": 2.4,
+          "text": "On the grass",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 21,
+          "x": 22.4,
+          "y": 8.6,
+          "w": 2.6,
+          "text": "No",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "arrow",
+          "id": 6,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             2,
+             "b"
+            ],
+            "b": [
+             3,
+             "t"
+            ]
+           }
+          }
+         },
+         {
+          "shape": "arrow",
+          "id": 7,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             3,
+             "l"
+            ],
+            "b": [
+             4,
+             "r"
+            ]
+           },
+           "cs": "elbow"
+          }
+         },
+         {
+          "shape": "arrow",
+          "id": 8,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             3,
+             "r"
+            ],
+            "b": [
+             5,
+             "t"
+            ]
+           },
+           "cs": "elbow"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Change the side of the second shape.</p>"
+    }
+   ],
+   "remember": [
+    "Use one kind of connector in the whole flowchart.",
+    "Move the shape, not the line."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1816 @@
+{
+ "title": "Section 2 Notes: Layouts, Masters and Templates",
+ "summary": "Detailed notes for PowerPoint Advanced Section 2: your own layouts, placeholders, theme colours, two slide masters, handout and notes masters, templates and themes.",
+ "concepts": [
+  {
+   "id": "n-make-your-own-layout",
+   "lesson": "make-your-own-layout",
+   "title": "Make Your Own Layout",
+   "intro": "<p>A custom layout puts the boxes where you need them, on every slide that uses it.</p>",
+   "terms": [
+    {
+     "term": "Custom layout",
+     "say": "A slide layout that you make yourself."
+    },
+    {
+     "term": "Insert Layout",
+     "say": "The button in Slide Master view that adds a new layout."
+    }
+   ],
+   "steps": [
+    "Open <strong>View</strong> &gt; <strong>Slide Master</strong>.",
+    "Click <strong>Insert Layout</strong>.",
+    "Rename it.",
+    "Add placeholders.",
+    "Close Master View and use it from <strong>Home</strong> &gt; <strong>Layout</strong>."
+   ],
+   "powerpoint": {
+    "path": "View > Slide Master",
+    "note": "On the <strong>Slide Master</strong> tab, click <strong>Insert Layout</strong>. Right-click the new layout and choose <strong>Rename Layout</strong>. At the end, click <strong>Close Master View</strong>. Now the layout is in <strong>Home</strong> &gt; <strong>Layout</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/your-own-layout.svg",
+     "alt": "Slide Master view. On the left are the slide master and three layouts: Title Slide, Two Content and a new one called Photo Left. On the right is the new layout: a title, a picture placeholder on the left and a text placeholder on the right",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A layout in use",
+    "intro": "<p>Slides 2 and 3 have the layout Photo Left. Open them and look at the picture box.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Tidewater Aquarium",
+       "subtitle": "Meet our animals",
+       "skin": "th:harbour"
+      },
+      {
+       "layout": "content",
+       "title": "The octopus",
+       "body": [
+        "It has three hearts",
+        "It can open a jar"
+       ],
+       "skin": "th:harbour",
+       "ad": {
+        "lay": "Photo Left",
+        "lt": "r",
+        "lp": "l"
+       }
+      },
+      {
+       "layout": "content",
+       "title": "The penguins",
+       "body": [
+        "They eat at eleven",
+        "Each one has a name"
+       ],
+       "skin": "th:harbour",
+       "ad": {
+        "lay": "Photo Left",
+        "lt": "r",
+        "lp": "l"
+       }
+      }
+     ],
+     "tools": [
+      "new",
+      "delete",
+      "move",
+      "show"
+     ],
+     "adv": [
+      "layouts"
+     ],
+     "ad": {
+      "lays": [
+       {
+        "n": "Photo Left",
+        "ph": [
+         [
+          "Picture",
+          "Left"
+         ],
+         [
+          "Text",
+          "Right"
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    "explain": [
+     "The words are on the right.",
+     "The left box waits for a picture.",
+     "Both slides look the same."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Moving the boxes on every slide by hand",
+     "why": "It takes long, and each slide is a little different.",
+     "right": "Make one layout and use it"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Use a layout",
+     "task": "<p>The layout <strong>Photo Left</strong> is ready. Use it on slide 2.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Meet our animals",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It has three hearts",
+         "It can open a jar"
+        ],
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The penguins",
+        "body": [
+         "They eat at eleven",
+         "Each one has a name"
+        ],
+        "skin": "th:harbour"
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "show"
+      ],
+      "adv": [
+       "layouts"
+      ],
+      "ad": {
+       "lays": [
+        {
+         "n": "Photo Left",
+         "ph": [
+          [
+           "Picture",
+           "Left"
+          ],
+          [
+           "Text",
+           "Right"
+          ]
+         ]
+        }
+       ]
+      },
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Meet our animals",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It has three hearts",
+         "It can open a jar"
+        ],
+        "skin": "th:harbour",
+        "ad": {
+         "lay": "Photo Left",
+         "lt": "r",
+         "lp": "l"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "The penguins",
+        "body": [
+         "They eat at eleven",
+         "Each one has a name"
+        ],
+        "skin": "th:harbour"
+       }
+      ]
+     },
+     "explain": "<p>Open slide 2 first.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Back again",
+     "task": "<p>Slide 3 should not have the layout Photo Left. Give it its usual layout.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Meet our animals",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It has three hearts",
+         "It can open a jar"
+        ],
+        "skin": "th:harbour",
+        "ad": {
+         "lay": "Photo Left",
+         "lt": "r",
+         "lp": "l"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "The penguins",
+        "body": [
+         "They eat at eleven",
+         "Each one has a name"
+        ],
+        "skin": "th:harbour",
+        "ad": {
+         "lay": "Photo Left",
+         "lt": "r",
+         "lp": "l"
+        }
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "show"
+      ],
+      "adv": [
+       "layouts"
+      ],
+      "ad": {
+       "lays": [
+        {
+         "n": "Photo Left",
+         "ph": [
+          [
+           "Picture",
+           "Left"
+          ],
+          [
+           "Text",
+           "Right"
+          ]
+         ]
+        }
+       ]
+      },
+      "at": 3
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Meet our animals",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It has three hearts",
+         "It can open a jar"
+        ],
+        "skin": "th:harbour",
+        "ad": {
+         "lay": "Photo Left",
+         "lt": "r",
+         "lp": "l"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "The penguins",
+        "body": [
+         "They eat at eleven",
+         "Each one has a name"
+        ],
+        "skin": "th:harbour"
+       }
+      ]
+     },
+     "explain": "<p>The button Back to the usual layout is in the Layouts box.</p>"
+    }
+   ],
+   "remember": [
+    "Choose View > Slide Master, then Insert Layout.",
+    "Give the layout a name that says what it is for."
+   ]
+  },
+  {
+   "id": "n-placeholders-on-a-layout",
+   "lesson": "placeholders-on-a-layout",
+   "title": "Placeholders on a Layout",
+   "intro": "<p>Placeholders guide the people who use your layout. Choose the kind that fits the content.</p>",
+   "terms": [
+    {
+     "term": "Insert Placeholder",
+     "say": "The button that puts an empty box on a layout, ready for words or a picture."
+    },
+    {
+     "term": "Content placeholder",
+     "say": "A box that can take words, a picture, a chart or a table."
+    }
+   ],
+   "steps": [
+    "Select the layout in Slide Master view.",
+    "Click the arrow under <strong>Insert Placeholder</strong> and choose the kind.",
+    "Drag to draw the box.",
+    "Click the edge of a box you do not need and press Delete."
+   ],
+   "powerpoint": {
+    "path": "Slide Master > Insert Placeholder",
+    "note": "Click the arrow under the button and choose the kind. Then <strong>drag</strong> on the layout to draw the box. To delete a placeholder, click its edge and press <kbd>Delete</kbd>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/kinds-of-placeholders.svg",
+     "alt": "Four kinds of placeholders. Text: only words. Picture: only a picture, cropped to fit. Chart or Table: opens the chart or table box. Content: words, picture, chart or table",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two kinds of box",
+    "intro": "<p>Click <strong>Layouts</strong> to see the boxes of this layout.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Tidewater Aquarium",
+       "subtitle": "Meet our animals",
+       "skin": "th:harbour"
+      },
+      {
+       "layout": "content",
+       "title": "The octopus",
+       "body": [
+        "It has three hearts",
+        "It can open a jar"
+       ],
+       "skin": "th:harbour",
+       "ad": {
+        "lay": "Photo Left",
+        "lt": "r",
+        "lp": "l"
+       }
+      }
+     ],
+     "tools": [
+      "new",
+      "delete",
+      "move",
+      "show"
+     ],
+     "adv": [
+      "layouts"
+     ],
+     "ad": {
+      "lays": [
+       {
+        "n": "Photo Left",
+        "ph": [
+         [
+          "Picture",
+          "Left"
+         ],
+         [
+          "Text",
+          "Right"
+         ]
+        ]
+       }
+      ]
+     },
+     "at": 2
+    },
+    "explain": [
+     "The picture box is on the left.",
+     "The text box is on the right.",
+     "An empty box does not show in the slide show."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Using a text box on a layout",
+     "why": "A text box shows the same words on every slide. Nobody can type in it.",
+     "right": "Use Insert Placeholder"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Only on slide 3",
+     "task": "<p>Use the layout <strong>Photo Left</strong> on slide 3.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Meet our animals",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It has three hearts",
+         "It can open a jar"
+        ],
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The penguins",
+        "body": [
+         "They eat at eleven",
+         "Each one has a name"
+        ],
+        "skin": "th:harbour"
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "show"
+      ],
+      "adv": [
+       "layouts"
+      ],
+      "ad": {
+       "lays": [
+        {
+         "n": "Photo Left",
+         "ph": [
+          [
+           "Picture",
+           "Left"
+          ],
+          [
+           "Text",
+           "Right"
+          ]
+         ]
+        }
+       ]
+      },
+      "at": 3
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Meet our animals",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It has three hearts",
+         "It can open a jar"
+        ],
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The penguins",
+        "body": [
+         "They eat at eleven",
+         "Each one has a name"
+        ],
+        "skin": "th:harbour",
+        "ad": {
+         "lay": "Photo Left",
+         "lt": "r",
+         "lp": "l"
+        }
+       }
+      ]
+     },
+     "explain": "<p>Open slide 3 before you open the box.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "On both",
+     "task": "<p>Use the layout <strong>Photo Left</strong> on slides 2 and 3.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Meet our animals",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It has three hearts",
+         "It can open a jar"
+        ],
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The penguins",
+        "body": [
+         "They eat at eleven",
+         "Each one has a name"
+        ],
+        "skin": "th:harbour"
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "show"
+      ],
+      "adv": [
+       "layouts"
+      ],
+      "ad": {
+       "lays": [
+        {
+         "n": "Photo Left",
+         "ph": [
+          [
+           "Picture",
+           "Left"
+          ],
+          [
+           "Text",
+           "Right"
+          ]
+         ]
+        }
+       ]
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Meet our animals",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It has three hearts",
+         "It can open a jar"
+        ],
+        "skin": "th:harbour",
+        "ad": {
+         "lay": "Photo Left",
+         "lt": "r",
+         "lp": "l"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "The penguins",
+        "body": [
+         "They eat at eleven",
+         "Each one has a name"
+        ],
+        "skin": "th:harbour",
+        "ad": {
+         "lay": "Photo Left",
+         "lt": "r",
+         "lp": "l"
+        }
+       }
+      ]
+     },
+     "explain": "<p>Do it one slide at a time.</p>"
+    }
+   ],
+   "remember": [
+    "Choose a Picture placeholder for photos: it crops them to fit.",
+    "Delete the placeholders that nobody needs."
+   ]
+  },
+  {
+   "id": "n-hide-background-graphics",
+   "lesson": "hide-background-graphics",
+   "title": "Hide the Background Graphics",
+   "intro": "<p>Hide Background Graphics takes away what comes from the master: lines, shapes and logos. Your own words and pictures stay.</p>",
+   "terms": [
+    {
+     "term": "Background graphics",
+     "say": "The lines, shapes and logos that come from the slide master."
+    },
+    {
+     "term": "Hide Background Graphics",
+     "say": "The setting that takes them away from one slide or one layout."
+    }
+   ],
+   "steps": [
+    "Is it for one slide? Right-click it and choose <strong>Format Background</strong>.",
+    "Is it for a layout? Use the tick on the <strong>Slide Master</strong> tab.",
+    "Check the other slides."
+   ],
+   "powerpoint": {
+    "path": "Slide Master > Hide Background Graphics",
+    "note": "This is for the layout that is selected. For one slide only, right-click the slide, choose <strong>Format Background</strong> and tick <strong>Hide background graphics</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/hide-background-graphics.svg",
+     "alt": "The same slide twice. On the left the logo and the side line of the master cover a big photo. On the right Hide Background Graphics is on, so only the photo shows",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "With and without",
+    "intro": "<p>Slide 3 has no blue line.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Tidewater Aquarium",
+       "subtitle": "Meet our animals",
+       "skin": "th:harbour"
+      },
+      {
+       "layout": "content",
+       "title": "The octopus",
+       "body": [
+        "It has three hearts",
+        "It can open a jar"
+       ],
+       "skin": "th:harbour"
+      },
+      {
+       "layout": "content",
+       "title": "The penguins",
+       "body": [
+        "They eat at eleven",
+        "Each one has a name"
+       ],
+       "skin": "th:harbour",
+       "ad": {
+        "hb": true
+       }
+      }
+     ],
+     "tools": [
+      "new",
+      "delete",
+      "move",
+      "show"
+     ],
+     "adv": [
+      "hidebg"
+     ],
+     "at": 3
+    },
+    "explain": [
+     "Slides 1 and 2 have the line.",
+     "On slide 3 it is hidden.",
+     "The colours and fonts stay the same."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Covering the logo with a white box",
+     "why": "The box can move, and it hides other things.",
+     "right": "Use Hide Background Graphics"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A clean slide",
+     "task": "<p>Hide the background graphics of slide 2.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Meet our animals",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It has three hearts",
+         "It can open a jar"
+        ],
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The penguins",
+        "body": [
+         "They eat at eleven",
+         "Each one has a name"
+        ],
+        "skin": "th:harbour"
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "show"
+      ],
+      "adv": [
+       "hidebg"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Meet our animals",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It has three hearts",
+         "It can open a jar"
+        ],
+        "skin": "th:harbour",
+        "ad": {
+         "hb": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "The penguins",
+        "body": [
+         "They eat at eleven",
+         "Each one has a name"
+        ],
+        "skin": "th:harbour"
+       }
+      ]
+     },
+     "explain": "<p>Only this slide changes.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Bring them back",
+     "task": "<p>Slides 1 and 2 lost their blue line. Bring it back on both.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Meet our animals",
+        "skin": "th:harbour",
+        "ad": {
+         "hb": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It has three hearts",
+         "It can open a jar"
+        ],
+        "skin": "th:harbour",
+        "ad": {
+         "hb": true
+        }
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "show"
+      ],
+      "adv": [
+       "hidebg"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Meet our animals",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It has three hearts",
+         "It can open a jar"
+        ],
+        "skin": "th:harbour"
+       }
+      ]
+     },
+     "explain": "<p>Take the tick away on each slide.</p>"
+    }
+   ],
+   "remember": [
+    "Hide the graphics when they cover something important.",
+    "On a layout, it works for every slide with that layout."
+   ]
+  },
+  {
+   "id": "n-your-own-theme-colours",
+   "lesson": "your-own-theme-colours",
+   "title": "Your Own Theme Colours and Fonts",
+   "intro": "<p>Theme colours have a job, not only a look. Set them once for the whole file. Fonts work in the same way: one for headings and one for the text.</p>",
+   "terms": [
+    {
+     "term": "Theme colours",
+     "say": "The set of colours that a presentation uses. Titles, shapes and charts follow it."
+    },
+    {
+     "term": "Accent 1",
+     "say": "The first of six colours for shapes and charts in a theme."
+    },
+    {
+     "term": "Standard colour",
+     "say": "A fixed colour, such as Dark Red. It does not change with the theme."
+    }
+   ],
+   "steps": [
+    "Open <strong>Design</strong> &gt; <strong>Variants</strong> &gt; <strong>More</strong> &gt; <strong>Colors</strong> &gt; <strong>Customize Colors</strong>.",
+    "Choose the colours.",
+    "Type a name and save.",
+    "Give your shapes theme colours, not standard colours."
+   ],
+   "powerpoint": {
+    "path": "Design > Variants > More > Colors > Customize Colors",
+    "note": "Choose the colours in the box <strong>Create New Theme Colors</strong>, type a name and click <strong>Save</strong>. <strong>Fonts</strong> &gt; <strong>Customize Fonts</strong> works in the same way."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Test tip: theme colours are at the top",
+    "note": "In the colour list, the theme colours are at the top and the standard colours are in one row at the bottom."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/theme-colours.svg",
+     "alt": "Two slides with a title, shapes and a chart. Before, Accent 1 is teal and all of them are teal. After, Accent 1 is orange and all of them are orange. Objects with a standard colour stay the same",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two follow, one does not",
+    "intro": "<p>Change Accent 1 and look at the three shapes.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Our helpers",
+       "pics": [
+        {
+         "shape": "rect",
+         "id": 2,
+         "x": 3,
+         "y": 6,
+         "w": 8,
+         "h": 4,
+         "text": "Guides",
+         "fill": "teal",
+         "line": "deep"
+        },
+        {
+         "shape": "oval",
+         "id": 3,
+         "x": 13,
+         "y": 6,
+         "w": 8,
+         "h": 4,
+         "text": "Divers",
+         "fill": "teal",
+         "line": "deep"
+        },
+        {
+         "shape": "round",
+         "id": 4,
+         "x": 23,
+         "y": 6,
+         "w": 8,
+         "h": 4,
+         "text": "Cooks",
+         "fill": "darkgreen",
+         "line": "deep"
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "show"
+     ],
+     "adv": [
+      "colours"
+     ]
+    },
+    "explain": [
+     "Guides and Divers follow Accent 1.",
+     "Cooks has a standard colour.",
+     "It stays green."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Colouring each shape by hand",
+     "why": "With a new design you must do it all again.",
+     "right": "Use theme colours"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Back to the theme",
+     "task": "<p>Give <strong>Cooks</strong> the fill <strong>Dark Teal</strong>, like the other two.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our helpers",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 4,
+          "text": "Guides",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "oval",
+          "id": 3,
+          "x": 13,
+          "y": 6,
+          "w": 8,
+          "h": 4,
+          "text": "Divers",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "round",
+          "id": 4,
+          "x": 23,
+          "y": 6,
+          "w": 8,
+          "h": 4,
+          "text": "Cooks",
+          "fill": "purple",
+          "line": "deep"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "fill"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our helpers",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 4,
+          "text": "Guides",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "oval",
+          "id": 3,
+          "x": 13,
+          "y": 6,
+          "w": 8,
+          "h": 4,
+          "text": "Divers",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "round",
+          "id": 4,
+          "x": 23,
+          "y": 6,
+          "w": 8,
+          "h": 4,
+          "text": "Cooks",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Now all three follow Accent 1.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Other fonts",
+     "task": "<p>Give all the slides the theme fonts <strong>Georgia and Arial</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our Team",
+        "subtitle": "Tidewater Aquarium"
+       },
+       {
+        "layout": "content",
+        "title": "Guides",
+        "body": [
+         "They show you around"
+        ]
+       }
+      ],
+      "tools": [
+       "fonts"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our Team",
+        "subtitle": "Tidewater Aquarium",
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "content",
+        "title": "Guides",
+        "body": [
+         "They show you around"
+        ],
+        "skin": "fo:georgia"
+       }
+      ]
+     },
+     "explain": "<p>The titles are in Georgia and the text is in Arial.</p>"
+    }
+   ],
+   "remember": [
+    "Use theme colours, not standard colours.",
+    "Then one change recolours the whole presentation."
+   ]
+  },
+  {
+   "id": "n-two-slide-masters",
+   "lesson": "two-slide-masters",
+   "title": "Two Slide Masters in One File",
+   "intro": "<p>A second slide master gives some slides another look, in the same file.</p>",
+   "terms": [
+    {
+     "term": "Insert Slide Master",
+     "say": "The button that adds a second slide master to the same file."
+    },
+    {
+     "term": "Preserve",
+     "say": "The setting that keeps a master in the file, even when no slide uses it."
+    }
+   ],
+   "steps": [
+    "In Slide Master view, click <strong>Insert Slide Master</strong>.",
+    "Give it a theme and a name.",
+    "Go back to Normal view and select the slides.",
+    "Choose a layout of the new master."
+   ],
+   "powerpoint": {
+    "path": "Slide Master > Insert Slide Master",
+    "note": "The new master gets its own layouts. Choose a theme for it with <strong>Themes</strong>. Then select slides in Normal view and pick a layout of the new master in <strong>Home</strong> &gt; <strong>Layout</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/two-masters.svg",
+     "alt": "One file with two slide masters. Slides 1 and 2, Welcome and Prices, follow Master 1. Slides 3 and 4, Games and Quiz, follow Master 2, called Kids, with other colours",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Parents and children",
+    "intro": "<p>Look at the slide list: which slides follow Kids?</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Tidewater Aquarium",
+       "subtitle": "For the whole family",
+       "skin": "th:harbour"
+      },
+      {
+       "layout": "content",
+       "title": "Tickets",
+       "body": [
+        "Adults pay 9.50",
+        "Children pay 5.00"
+       ],
+       "skin": "th:harbour"
+      },
+      {
+       "layout": "content",
+       "title": "Colour a fish",
+       "body": [
+        "Take a pencil at the desk"
+       ],
+       "skin": "th:meadow",
+       "ad": {
+        "mst": "Kids"
+       }
+      },
+      {
+       "layout": "content",
+       "title": "Find the crab",
+       "body": [
+        "It hides near the rocks"
+       ],
+       "skin": "th:meadow",
+       "ad": {
+        "mst": "Kids"
+       }
+      }
+     ],
+     "tools": [
+      "new",
+      "delete",
+      "move",
+      "show"
+     ],
+     "adv": [
+      "masters"
+     ],
+     "ad": {
+      "ms": [
+       [
+        "Kids",
+        "meadow"
+       ]
+      ]
+     }
+    },
+    "explain": [
+     "Slides 1 and 2 follow the first master.",
+     "Slides 3 and 4 follow Kids.",
+     "Each master has its own colours and fonts."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Changing colours by hand on each slide for children",
+     "why": "Those slides follow no design at all.",
+     "right": "Insert a second master"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One more",
+     "task": "<p>Slide 4 should follow <strong>Kids</strong> too.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "For the whole family",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Tickets",
+        "body": [
+         "Adults pay 9.50",
+         "Children pay 5.00"
+        ],
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Colour a fish",
+        "body": [
+         "Take a pencil at the desk"
+        ],
+        "skin": "th:meadow",
+        "ad": {
+         "mst": "Kids"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Find the crab",
+        "body": [
+         "It hides near the rocks"
+        ],
+        "skin": "th:harbour"
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "show"
+      ],
+      "adv": [
+       "masters"
+      ],
+      "ad": {
+       "ms": [
+        [
+         "Kids",
+         "meadow"
+        ]
+       ]
+      },
+      "at": 4
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "For the whole family",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Tickets",
+        "body": [
+         "Adults pay 9.50",
+         "Children pay 5.00"
+        ],
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Colour a fish",
+        "body": [
+         "Take a pencil at the desk"
+        ],
+        "skin": "th:meadow",
+        "ad": {
+         "mst": "Kids"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Find the crab",
+        "body": [
+         "It hides near the rocks"
+        ],
+        "skin": "th:meadow",
+        "ad": {
+         "mst": "Kids"
+        }
+       }
+      ]
+     },
+     "explain": "<p>Open slide 4 and choose Kids.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Back to blue",
+     "task": "<p>Slide 3 should follow the first master again.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "For the whole family",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Tickets",
+        "body": [
+         "Adults pay 9.50",
+         "Children pay 5.00"
+        ],
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Colour a fish",
+        "body": [
+         "Take a pencil at the desk"
+        ],
+        "skin": "th:meadow",
+        "ad": {
+         "mst": "Kids"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Find the crab",
+        "body": [
+         "It hides near the rocks"
+        ],
+        "skin": "th:meadow",
+        "ad": {
+         "mst": "Kids"
+        }
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "show"
+      ],
+      "adv": [
+       "masters"
+      ],
+      "ad": {
+       "ms": [
+        [
+         "Kids",
+         "meadow"
+        ]
+       ]
+      },
+      "at": 3
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "For the whole family",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Tickets",
+        "body": [
+         "Adults pay 9.50",
+         "Children pay 5.00"
+        ],
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Colour a fish",
+        "body": [
+         "Take a pencil at the desk"
+        ],
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Find the crab",
+        "body": [
+         "It hides near the rocks"
+        ],
+        "skin": "th:meadow",
+        "ad": {
+         "mst": "Kids"
+        }
+       }
+      ]
+     },
+     "explain": "<p>The words stay. Only the look changes.</p>"
+    }
+   ],
+   "remember": [
+    "Each slide follows one master.",
+    "Look under the thumbnails in Slide Master view: which master is it?"
+   ]
+  },
+  {
+   "id": "n-handout-master-and-notes-master",
+   "lesson": "handout-master-and-notes-master",
+   "title": "The Handout Master and the Notes Master",
+   "intro": "<p>Use the handout master for pages that the audience takes home, and the notes master for the pages of the speaker.</p>",
+   "terms": [
+    {
+     "term": "Handout master",
+     "say": "The page that controls the header, footer, date and page number of all handouts."
+    },
+    {
+     "term": "Notes master",
+     "say": "The page that controls how printed notes pages look."
+    }
+   ],
+   "steps": [
+    "Open <strong>View</strong> &gt; <strong>Handout Master</strong>.",
+    "Type the header and the footer.",
+    "Choose if the date and the page number are on.",
+    "Close the view and look at the print preview."
+   ],
+   "powerpoint": {
+    "path": "View > Handout Master",
+    "note": "Type the header and the footer, and tick what you want on each page. <strong>Notes Master</strong> is beside it on the View tab. Both close with <strong>Close Master View</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/handout-and-notes-master.svg",
+     "alt": "Two printed pages. The handout page has a header, a date, three slides, a footer and a page number that come from the handout master. The notes page has one slide and big notes that come from the notes master",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A handout page",
+    "intro": "<p>Click <strong>Handout Master</strong> and look at the small page.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Tidewater Aquarium",
+       "subtitle": "Meet our animals",
+       "skin": "th:harbour"
+      },
+      {
+       "layout": "content",
+       "title": "The octopus",
+       "body": [
+        "It has three hearts",
+        "It can open a jar"
+       ],
+       "skin": "th:harbour"
+      },
+      {
+       "layout": "content",
+       "title": "The penguins",
+       "body": [
+        "They eat at eleven",
+        "Each one has a name"
+       ],
+       "skin": "th:harbour"
+      },
+      {
+       "layout": "content",
+       "title": "The otters",
+       "body": [
+        "They sleep on their backs"
+       ],
+       "skin": "th:harbour"
+      }
+     ],
+     "tools": [
+      "show"
+     ],
+     "adv": [
+      "handout"
+     ],
+     "ad": {
+      "hh": "Tidewater Aquarium",
+      "hf": "Room 2"
+     }
+    },
+    "explain": [
+     "The header is at the top.",
+     "The footer is at the bottom.",
+     "The slides are not changed."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing the date on every slide",
+     "why": "It is also on the screen, and it gets old.",
+     "right": "Use the handout master"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Notes first",
+     "task": "<p>Bigger notes help only when there are notes. Add these notes to slide 2: <strong>Show the jar.</strong></p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Meet our animals",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It has three hearts",
+         "It can open a jar"
+        ],
+        "skin": "th:harbour"
+       }
+      ],
+      "tools": [
+       "notes"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Meet our animals",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It has three hearts",
+         "It can open a jar"
+        ],
+        "skin": "th:harbour",
+        "notes": "Show the jar."
+       }
+      ]
+     },
+     "explain": "<p>The notes master decides how they look on paper.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Not on the slides",
+     "task": "<p>Somebody typed the date on the slides. Take the point <strong>26 March</strong> away from slide 2.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Meet our animals",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It has three hearts",
+         "26 March"
+        ],
+        "skin": "th:harbour"
+       }
+      ],
+      "tools": []
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Meet our animals",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It has three hearts"
+        ],
+        "skin": "th:harbour"
+       }
+      ]
+     },
+     "explain": "<p>On handouts, the date comes from the handout master.</p>"
+    }
+   ],
+   "remember": [
+    "The slide master is for the screen.",
+    "The handout master and the notes master are for paper."
+   ]
+  },
+  {
+   "id": "n-save-and-use-a-template",
+   "lesson": "save-and-use-a-template",
+   "title": "Save and Use a Template",
+   "intro": "<p>A template keeps layouts, colours, fonts and slides with instructions. A theme keeps only the colours, fonts and effects.</p>",
+   "terms": [
+    {
+     "term": "Template",
+     "say": "A file with a ready design and layouts. You start new presentations from it."
+    },
+    {
+     "term": ".potx",
+     "say": "The ending of a PowerPoint template file."
+    },
+    {
+     "term": ".thmx",
+     "say": "The ending of a theme file. It has only colours, fonts and effects."
+    }
+   ],
+   "steps": [
+    "Delete old content. Leave short instructions.",
+    "Choose <strong>File</strong> &gt; <strong>Save As</strong> and the type <strong>PowerPoint Template</strong>.",
+    "Leave it in Custom Office Templates.",
+    "Start from it with <strong>File</strong> &gt; <strong>New</strong> &gt; <strong>Personal</strong>.",
+    "To change the template, open the .potx file itself."
+   ],
+   "powerpoint": {
+    "path": "File > Save As > PowerPoint Template (*.potx)",
+    "note": "PowerPoint opens the folder <strong>Custom Office Templates</strong>. Leave it there. To use the template: <strong>File</strong> &gt; <strong>New</strong> &gt; <strong>Personal</strong>. For a theme: <strong>Design</strong> &gt; <strong>Themes</strong> &gt; <strong>Save Current Theme</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/template-or-theme.svg",
+     "alt": "A template, .potx, has the design and also slides with instructions. A theme, .thmx, has only colours, fonts and effects",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A good template",
+    "intro": "<p>Each slide says what to write.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Your title here",
+       "subtitle": "Your name",
+       "skin": "th:harbour"
+      },
+      {
+       "layout": "content",
+       "title": "Write your question here",
+       "body": [
+        "Add three short points",
+        "Use easy words"
+       ],
+       "skin": "th:harbour"
+      },
+      {
+       "layout": "content",
+       "title": "Say thank you",
+       "body": [
+        "Ask for questions"
+       ],
+       "skin": "th:harbour"
+      }
+     ],
+     "tools": [
+      "show"
+     ],
+     "adv": [
+      "saveas"
+     ]
+    },
+    "explain": [
+     "The design is ready.",
+     "The words are instructions.",
+     "Nothing from an old talk is left."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Copying last year's talk and changing the words",
+     "why": "Old facts and names stay in it.",
+     "right": "Start from a clean template"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "An instruction",
+     "task": "<p>Make slide 2 an instruction: change the title to <strong>Write the answer here</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Your title here",
+        "subtitle": "Your name",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Flamingos eat shrimps",
+        "body": [
+         "Use easy words"
+        ],
+        "skin": "th:harbour"
+       }
+      ],
+      "tools": []
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Your title here",
+        "subtitle": "Your name",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Write the answer here",
+        "body": [
+         "Use easy words"
+        ],
+        "skin": "th:harbour"
+       }
+      ]
+     },
+     "explain": "<p>Now everyone can use it.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Clean it",
+     "task": "<p>Delete the slide about the party, so that only instructions are left.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Your title here",
+        "subtitle": "Your name",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Our party in June",
+        "body": [
+         "Bring a hat"
+        ],
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Write your question here",
+        "body": [
+         "Add three short points",
+         "Use easy words"
+        ],
+        "skin": "th:harbour"
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Your title here",
+        "subtitle": "Your name",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Write your question here",
+        "body": [
+         "Add three short points",
+         "Use easy words"
+        ],
+        "skin": "th:harbour"
+       }
+      ]
+     },
+     "explain": "<p>A template has no old content.</p>"
+    }
+   ],
+   "remember": [
+    "Save the design as .potx to use it again.",
+    "File > New makes a copy, so your template stays clean."
+   ]
+  }
+ ]
+}

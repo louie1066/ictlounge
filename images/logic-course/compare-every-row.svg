@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
   <title>Two lists of outputs side by side, for the eight rows from 000 to 111. The expected output is 1, 0, 1, 0, 1, 0, 1, 1. The circuit gives 1, 0, 1, 1, 1, 1, 1, 1. Rows 011 and 101 are different, and they have a cross.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Compare every row</text>
   <text x="320" y="76" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">This circuit must do (A AND B) OR (NOT C)</text>
@@ -67,4 +67,4 @@
   <text x="455.0" y="406" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
   <path d="M548 398l8 9l15 -18" fill="none" stroke="#16a34a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="320" y="452" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Two rows are different, so there is a mistake.</text>
-</svg>
+<!-- finished --></svg>

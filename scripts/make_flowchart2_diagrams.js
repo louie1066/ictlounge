@@ -3,6 +3,7 @@
    and check the alt text in scripts/make_flowchart2_section1.py. */
 "use strict";
 const fs = require("fs"), path = require("path"), F = require("../js/flowchart-core.js");
+const { finish } = require("./finish_diagrams.js");      // light, shade and shadows
 const OUT = path.join(__dirname, "..", "images", "flowchart-course-2"), INK = "#1e293b", ARROW = "#1f2937", ORANGE = "#c2410c", GREEN = "#15803d", RED = "#b91c1c", MONO = "Consolas, Menlo, 'DejaVu Sans Mono', monospace";
 const COLOURS = { terminator: ["#dcfce7", "#15803d"], io: ["#dbeafe", "#1d4ed8"], process: ["#fef9c3", "#a16207"], decision: ["#f3e8ff", "#7e22ce"], subroutine: ["#ccfbf1", "#0f766e"] };      // as COLOURS in js/flowchart-core.js
 
@@ -25,7 +26,7 @@ function symbol(type, words, x, y, k) {
 const high = (type, words, k) => F.size({ type, text: words }).h * k, wide = (type, words, k) => F.size({ type, text: words }).w * k;
 function save(name, body, tall = 480) {
   fs.mkdirSync(OUT, { recursive: true });
-  fs.writeFileSync(path.join(OUT, name + ".svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 ${tall}" width="640" height="${tall}" font-family="Arial, Helvetica, sans-serif"><rect width="640" height="${tall}" rx="10" fill="#ffffff"/>${body}</svg>\n`);
+  fs.writeFileSync(path.join(OUT, name + ".svg"), finish(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 ${tall}" width="640" height="${tall}" font-family="Arial, Helvetica, sans-serif"><rect width="640" height="${tall}" rx="10" fill="#ffffff"/>${body}</svg>\n`, name));
 }
 
 // Lesson 1: the life cycle, abstraction, iterative testing

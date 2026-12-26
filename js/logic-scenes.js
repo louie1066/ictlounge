@@ -13,7 +13,10 @@
 (function () {
   "use strict";
 
-  var INK = "#1e293b";
+  var INK = "#1e293b", finisher = typeof module !== "undefined" && module.exports ? require("./art-finish.js") : window.ArtFinish;
+  function shaded(art, o) { return finisher ? finisher.finish(art, o) : art; }   // light and shade (js/art-finish.js)
+  // Where a scene takes place, when its colours do not say so (backdrop in js/art-finish.js)
+  var PLACE = { astronaut: "in", bats: "off", bell: "bare", canoe: "off", chest: "bare", dragon: "bare", egg: "bare", fan: "in", game: "in", mummy: "bare", safe: "in", safedoor: "in", show: "bare", submarine: "sand", timemachine: "bare", toucan: "deck", volcano: "out", yeti: "off" };
   function when(rule, art) { return '<g data-when="' + rule + '">' + art + "</g>"; }
   function either(name, off, on) { return when("!" + name, off) + when(name, on); }
   function rect(x, y, w, h, fill, more) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + fill + '" ' + (more || 'stroke="' + INK + '" stroke-width="2"') + "/>"; }
@@ -21,6 +24,8 @@
   function line(d, colour, w, fill) { return '<path d="' + d + '" fill="' + (fill || "none") + '" stroke="' + (colour || INK) + '" stroke-width="' + (w || 2) + '" stroke-linecap="round" stroke-linejoin="round"/>'; }
   function word(x, y, t, size, fill) { return '<text x="' + x + '" y="' + y + '" font-size="' + (size || 12) + '" font-weight="700" text-anchor="middle" fill="' + (fill || INK) + '">' + t + "</text>"; }
   function sky(top, floor) { return rect(0, 0, 320, 140, top, "") + (floor ? rect(0, 116, 320, 24, floor, "") : ""); }
+  function shadow(x, y, rx) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + (rx * 0.16).toFixed(1) + '" fill="#0f172a" opacity=".18"/>'; }   // under something that stands on the floor
+  function moon(x, y, r, flip) { return '<path d="M' + (x + 0.35 * r) + " " + (y - 0.94 * r) + "A" + r + " " + r + " 0 1 0 " + (x + 0.94 * r) + " " + (y + 0.35 * r) + "A" + 0.86 * r + " " + 0.86 * r + " 0 0 1 " + (x + 0.35 * r) + " " + (y - 0.94 * r) + 'Z" fill="#fef3c7"' + (flip ? ' transform="rotate(-90 ' + x + " " + y + ')"' : "") + "/>"; }
   function star(x, y, r) {
     var p = [];
     for (var k = 0; k < 10; k++) { var a = Math.PI * k / 5 - Math.PI / 2, q = k % 2 ? r * 0.45 : r; p.push((x + q * Math.cos(a)).toFixed(1) + " " + (y + q * Math.sin(a)).toFixed(1)); }
@@ -34,12 +39,12 @@
   // The quick-press game: two big buttons and a scoreboard
   function press(x, name, colour, dark) {
     return rect(x - 34, 96, 68, 22, "#475569") + either(name, rect(x - 24, 74, 48, 24, colour, 'rx="8" stroke="' + INK + '" stroke-width="2"'),
-      rect(x - 24, 88, 48, 10, dark, 'rx="4" stroke="' + INK + '" stroke-width="2"') + line("M" + (x - 8) + " 84V58a7 7 0 0 1 14 0V84", "#92400e", 2, "#fcd9b6")) + word(x, 113, name, 15, "#ffffff");
+      rect(x - 24, 88, 48, 10, dark, 'rx="4" stroke="' + INK + '" stroke-width="2"') + line("M" + x + " 82V56", "#8a5a3a", 12) + line("M" + x + " 82V56", "#fcd9b6", 9) + line("M" + (x - 2.5) + " 84h5", "#f8b4a0", 3) + rect(x - 14, 37, 28, 25, "#fcd9b6", 'rx="8" stroke="' + INK + '" stroke-width="2"') + line("M" + (x - 6) + " 61v-9M" + (x + 6) + " 61v-9", "#8a5a3a", 1.6) + line("M" + (x - 17) + " 41V-4h33V41Z", INK, 2, dark) + line("M" + (x - 17) + " 34h33", "#ffffff", 2.5)) + word(x, 113, name, 15, "#ffffff");
   }
 
   // One judge with a card
   function judge(x, name, hair) {
-    return dot(x, 66, 15, "#fcd9b6") + line("M" + (x - 15) + " 64a15 15 0 0 1 30 0q-15 -10 -30 0z", INK, 2, hair) + dot(x - 5, 67, 1.8, INK, "") + dot(x + 5, 67, 1.8, INK, "") +
+    return face(x, 66, 15, hair) + eyes(x, 67, 5) +
       either(name, line("M" + (x - 5) + " 76q5 -4 10 0", INK, 2), line("M" + (x - 6) + " 73q6 6 12 0", INK, 2)) +
       rect(x - 22, 84, 44, 34, "#7c3aed") + either(name, rect(x + 6, 88, 28, 26, "#fee2e2") + line("M" + (x + 14) + " 95l12 12m0 -12l-12 12", "#b91c1c", 4), rect(x + 6, 44, 28, 26, "#dcfce7") + line("M" + (x + 13) + " 57l5 6l9 -12", "#15803d", 4)) +
       word(x - 9, 107, name, 15, "#ffffff");
@@ -64,9 +69,9 @@
       art: either("L", sky("#312e81", "#1e1b4b"), sky("#fde68a", "#b45309")) + rect(20, 18, 46, 46, "#0f172a", 'stroke="#78350f" stroke-width="4"') + dot(48, 34, 8, "#fef9c3", "") + line("M43 18V64M20 41H66", "#78350f", 3) +
         line("M100 0V14", "#78350f", 2) + either("L", dot(100, 21, 8, "#64748b"), dot(100, 21, 8, "#facc15") + line("M100 34v7M88 30l-5 5M112 30l5 5", "#ca8a04", 3)) +
         '<g class="lbs-go" style="--go:translateY(-82px)"><g transform="translate(0 20)"><g class="lbs-wobble">' + line("M138 134V92a22 22 0 0 1 44 0V134l-7 -7l-8 7l-7 -7l-8 7l-7 -7z", INK, 2, "#f8fafc") + dot(152, 92, 3.5, INK, "") + dot(168, 92, 3.5, INK, "") + '<ellipse cx="160" cy="104" rx="5" ry="7" fill="' + INK + '"/>' + line("M138 104l-13 -9M182 104l13 -9", INK, 7) + line("M138 104l-13 -9M182 104l13 -9", "#f8fafc", 4) + "</g></g></g>" +
-        rect(118, 94, 84, 46, "#92400e") + rect(114, 88, 92, 12, "#b45309") + rect(154, 98, 12, 12, "#facc15") +
+        rect(118, 94, 84, 46, "#92400e") + line("M121 108H199M121 122H199", "#6b2c08", 1.5) + rect(126, 94, 7, 46, "#facc15") + rect(187, 94, 7, 46, "#facc15") + rect(114, 86, 92, 13, "#b45309", 'rx="4" stroke="' + INK + '" stroke-width="2"') + rect(153, 95, 14, 14, "#facc15", 'rx="2" stroke="' + INK + '" stroke-width="2"') + dot(160, 101, 2, INK, "") + line("M160 102v4", INK, 2) +
         rect(224, 96, 34, 24, "#475569") + dot(241, 108, 8, "#cbd5e1") + when("M", '<g class="lbs-note">' + line("M228 84V66l16 -4V80", "#ec4899", 3) + '<ellipse cx="224" cy="84" rx="5" ry="4" fill="#ec4899"/><ellipse cx="240" cy="80" rx="5" ry="4" fill="#ec4899"/></g>') +
-        when("V", line("M286 132V96", "#2563eb", 18) + dot(286, 72, 13, "#fcd9b6") + line("M273 70a13 13 0 0 1 26 0z", INK, 2, "#7c2d12") + dot(281, 73, 1.8, INK, "") + dot(290, 73, 1.8, INK, "")) + when("V !X", line("M281 79q5 3 9 0", INK, 2)) + when("V X", dot(285, 80, 3.5, INK, "") + line("M276 98l-10 -18M296 98l10 -18", "#2563eb", 6))
+        when("V", shadow(286, 134, 19) + line("M281 118V131M291 118V131", "#0f172a", 9) + line("M281 118V131M291 118V131", "#334155", 6.5) + line("M274 122V96q0 -10 12 -10t12 10V122Z", INK, 2, "#2563eb") + face(286, 72, 13, "#7c2d12") + eyes(286, 74, 4.6)) + when("V !X", line("M281 79q5 3 9 0", INK, 2)) + when("V X", oval(286, 81, 3, 3.8, INK) + line("M276 98l-10 -18M296 98l10 -18", INK, 9) + line("M276 98l-10 -18M296 98l10 -18", "#2563eb", 6) + dot(265, 77, 3.6, "#fcd9b6", 'stroke="#8a5a3a" stroke-width="1.5"') + dot(307, 77, 3.6, "#fcd9b6", 'stroke="#8a5a3a" stroke-width="1.5"'))
     },
     snack: {
       say: { C: ["No coin.", "Coin in."], M: ["Milkshake button up.", "Milkshake button pressed."], T: ["Toffee button up.", "Toffee button pressed."], X: ["The robot waits.", "Beep! Here is your snack."] },
@@ -108,13 +113,20 @@
   var NONE = 'stroke="none"';
   function tag(x, y, name) { return either(name, dot(x, y, 11, "#ffffff") + word(x, y + 5, name, 14), dot(x, y, 11, "#bbf7d0", 'stroke="#15803d" stroke-width="3"') + word(x, y + 5, name, 14, "#14532d")); }   // the letter of an input: white for 0, green for 1
   function oval(x, y, rx, ry, fill, more) { return '<ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + ry + '" fill="' + fill + '" ' + (more || 'stroke="' + INK + '" stroke-width="2"') + "/>"; }
-  function eyes(x, y, gap) { return dot(x - gap, y, 1.6, INK, NONE) + dot(x + gap, y, 1.6, INK, NONE); }
+  function eyes(x, y, gap) { return dot(x - gap, y, 1.9, INK, NONE) + dot(x + gap, y, 1.9, INK, NONE) + dot(x - gap + 0.6, y - 0.7, 0.6, "#ffffff", NONE) + dot(x + gap + 0.6, y - 0.7, 0.6, "#ffffff", NONE); }
   function go(move, art) { return '<g class="lbs-go" style="--go:translate(' + move + ')">' + art + "</g>"; }
   function moves(kind, art) { return '<g class="lbs-' + kind + '">' + art + "</g>"; }
   function glow(d, more) { return '<path d="' + d + '" fill="#fde047" opacity="' + (more || ".45") + '"/>'; }
+  function face(x, y, r, hair) {   // ears, head and hair, looking at you. The mouth is drawn by each picture
+    return dot(x - r + 0.5, y + 2, r * 0.22, "#fcd9b6", 'stroke="#8a5a3a" stroke-width="1.5"') + dot(x + r - 0.5, y + 2, r * 0.22, "#fcd9b6", 'stroke="#8a5a3a" stroke-width="1.5"') + dot(x, y, r, "#fcd9b6") +
+      '<g fill="#f87171" opacity=".35"><circle cx="' + (x - r * 0.56) + '" cy="' + (y + r * 0.42) + '" r="' + r * 0.2 + '"/><circle cx="' + (x + r * 0.56) + '" cy="' + (y + r * 0.42) + '" r="' + r * 0.2 + '"/></g>' +
+      line("M" + (x - r) + " " + (y + 1) + "A" + r + " " + r + " 0 0 1 " + (x + r) + " " + (y + 1) + "Q" + (x + r * 0.62) + " " + (y - r * 0.2) + " " + (x + r * 0.3) + " " + (y - r * 0.52) + "Q" + (x - r * 0.3) + " " + (y - r * 0.1) + " " + (x - r) + " " + (y + 1) + "Z", INK, 1.8, hair);
+  }
   function person(x, y, shirt, hair) {   // no arm on the right when the scene draws its own
-    return line("M" + (x - 5) + " " + (y + 40) + "V126M" + (x + 5) + " " + (y + 40) + "V126", INK, 9) + line("M" + (x - 5) + " " + (y + 40) + "V126M" + (x + 5) + " " + (y + 40) + "V126", "#334155", 6) + line("M" + (x - 11) + " " + (y + 24) + "l-6 20", INK, 9) + line("M" + (x - 11) + " " + (y + 24) + "l-6 20", shirt, 6) +
-      line("M" + (x - 10) + " " + (y + 48) + "V" + (y + 24) + "q0 -9 10 -9t10 9V" + (y + 48) + "Z", INK, 2, shirt) + dot(x, y, 14, "#fcd9b6") + line("M" + (x - 14) + " " + (y - 1) + "a14 14 0 0 1 28 0q-14 -9 -28 0z", INK, 2, hair) + eyes(x, y + 2, 5);
+    var legs = "M" + (x - 5) + " " + (y + 40) + "V123M" + (x + 5) + " " + (y + 40) + "V123";
+    return shadow(x, 128, 19) + line(legs, "#0f172a", 9) + line(legs, "#334155", 6.5) + line("M" + (x - 4) + " 128h-9q0 -6 6 -6h3zM" + (x + 4) + " 128h9q0 -6 -6 -6h-3z", INK, 1.5, "#475569") +
+      dot(x - 17.5, y + 46, 3.4, "#fcd9b6", 'stroke="#8a5a3a" stroke-width="1.5"') + line("M" + (x - 11) + " " + (y + 24) + "l-6 19", INK, 9.5) + line("M" + (x - 11) + " " + (y + 24) + "l-6 19", shirt, 6.5) +
+      line("M" + (x - 11) + " " + (y + 50) + "V" + (y + 24) + "q0 -9 11 -9t11 9V" + (y + 50) + "Z", INK, 2, shirt) + line("M" + (x - 4) + " " + (y + 15) + "q4 5 8 0", "#8a5a3a", 1.5, "#fcd9b6") + face(x, y, 14, hair) + eyes(x, y + 2, 5);
   }
   function arm(x, y, move, shirt) { return line("M" + x + " " + y + move, INK, 9) + line("M" + x + " " + y + move, shirt, 6); }
   function button(x, y, name) { return rect(x - 17, y - 17, 34, 34, "#475569", 'rx="6" stroke="' + INK + '" stroke-width="2"') + either(name, dot(x, y, 11, "#ef4444"), dot(x, y, 9, "#22c55e", 'stroke="#ffffff" stroke-width="3"')); }
@@ -133,7 +145,7 @@
 
   SCENES.garden = {
     say: { S: ["The sun is down.", "The sun is up."], X: ["The lamp is off. The hedgehog sleeps.", "The lamp is on. The hedgehog can read!"] },
-    art: either("S", sky("#1e293b", "#14532d") + dot(272, 28, 15, "#fef9c3", NONE) + dot(279, 23, 13, "#1e293b", NONE) + [[30, 20], [150, 16], [200, 40], [232, 18]].map(function (p) { return dot(p[0], p[1], 1.8, "#fef9c3", NONE); }).join(""),
+    art: either("S", sky("#1e293b", "#14532d") + moon(272, 28, 15) + [[30, 20], [150, 16], [200, 40], [232, 18]].map(function (p) { return dot(p[0], p[1], 1.8, "#fef9c3", NONE); }).join(""),
       sky("#bae6fd", "#22c55e") + dot(272, 28, 15, "#facc15") + line("M272 6V2M294 28h5M250 28h-5M288 12l4 -4M256 12l-4 -4", "#ca8a04", 3)) + tag(272, 64, "S") +
       when("X", glow("M82 34L24 124H216Z")) + line("M82 122V48", "#64748b", 6) + line("M66 48L73 24H91L98 48Z", INK, 2, "#64748b") + when("X", line("M66 48L73 24H91L98 48Z", INK, 2, "#fde047")) + line("M64 22H100", INK, 5) +
       line("M150 122" + Array.from({ length: 15 }, function (_, k) { var a = Math.PI * (1 + (k + 1) / 16), r = k % 2 ? 26 : 34; return "L" + (182 + r * Math.cos(a)).toFixed(1) + " " + (120 + r * Math.sin(a)).toFixed(1); }).join("") + "L214 122Z", INK, 2, "#92400e") +
@@ -392,7 +404,7 @@
 
   // The canoe from the side. Each person has a paddle
   function paddler(x, name, shirt, hair, side) {
-    return line("M" + (x - 10) + " 92V70q0 -9 10 -9t10 9V92Z", INK, 2, shirt) + dot(x, 47, 13, "#fcd9b6") + line("M" + (x - 13) + " 46a13 13 0 0 1 26 0q-13 -8 -26 0z", INK, 2, hair) + eyes(x, 49, 5) + either("X", oval(x, 56, 3, 3.5, INK), line("M" + (x - 5) + " 55q5 4 10 0", INK, 2)) +
+    return line("M" + (x - 10) + " 92V70q0 -9 10 -9t10 9V92Z", INK, 2, shirt) + face(x, 47, 13, hair) + eyes(x, 49, 5) + either("X", oval(x, 56, 3, 3.5, INK), line("M" + (x - 5) + " 55q5 4 10 0", INK, 2)) +
       either(name, line("M" + (x - 14) + " 78H" + (x + 20), "#92400e", 5), line("M" + (x + 4 * side) + " 62L" + (x + 26 * side) + " 116", "#92400e", 5) + oval(x + 28 * side, 119, 6, 11, "#facc15"));
   }
   function waves(y, big, c) { var d = "M0 " + y; for (var k = 0; k < 8; k++) { d += "q10 " + -big + " 20 0t20 0"; } return '<path d="' + d + 'V140H0Z" fill="' + c + '" fill-opacity=".9"/>'; }
@@ -484,7 +496,7 @@
   // The tightrope walker carries two buckets on a yoke. S is a long stick for balance
   function bucket(x, y, name) { return line("M" + (x - 9) + " " + (y + 2) + "L" + x + " " + (y - 14) + "L" + (x + 9) + " " + (y + 2), INK, 2) + line("M" + (x - 11) + " " + y + "h22l-3 20h-16z", INK, 2.5, "#94a3b8") + when(name, oval(x, y, 11, 4, "#38bdf8") + line("M" + (x - 5) + " " + (y - 8) + "l-3 4M" + (x + 6) + " " + (y - 8) + "l3 4", "#0284c7", 2.5)); }
   function walker() {
-    return line("M156 80L150 100M164 80L170 100", INK, 9) + line("M156 80L150 100M164 80L170 100", "#1d4ed8", 5) + line("M148 82V58q0 -8 12 -8t12 8V82Z", INK, 2.5, "#ef4444") + dot(160, 36, 13, "#fcd9b6") + line("M147 34a13 13 0 0 1 26 0q-13 -8 -26 0z", INK, 2, "#111827") + eyes(160, 38, 5) + either("X", oval(160, 45, 3, 3.5, INK), line("M155 43q5 4 10 0", INK, 2)) +
+    return line("M156 80L150 100M164 80L170 100", INK, 9) + line("M156 80L150 100M164 80L170 100", "#1d4ed8", 5) + line("M148 82V58q0 -8 12 -8t12 8V82Z", INK, 2.5, "#ef4444") + face(160, 36, 13, "#111827") + eyes(160, 38, 5) + either("X", oval(160, 45, 3, 3.5, INK), line("M155 43q5 4 10 0", INK, 2)) +
       line("M118 56H202", INK, 7) + line("M118 56H202", "#d97706", 3.5) + bucket(120, 72, "L") + bucket(200, 72, "R") + when("S", line("M82 68L238 68", INK, 6) + line("M82 68L238 68", "#fde68a", 3));
   }
   SCENES.tightrope = {
@@ -578,7 +590,7 @@
   function umbrella(x, y) { return line("M" + x + " " + y + "v-44", INK, 3) + line("M" + (x - 34) + " " + (y - 42) + "q34 -40 68 0q-8 -7 -17 0q-8 -7 -17 0q-8 -7 -17 0q-9 -7 -17 0z", INK, 2, "#f43f5e"); }
   SCENES.broom = {
     say: { C: ["The cat waits.", "The cat is on the broom."], R: ["It is not raining.", "It is raining."], W: ["The witch waits.", "The witch is on the broom."], X: ["The broom stays on the ground.", "Whoosh! The broom flies."] },
-    art: either("R", sky("#1e1b4b", "#3f6212") + dot(288, 26, 14, "#fef9c3", NONE) + dot(281, 22, 12, "#1e1b4b", NONE) + star(36, 24, 6) + star(236, 16, 5) + star(92, 14, 4), sky("#475569", "#3f6212") + oval(60, 10, 46, 14, "#94a3b8", NONE) + oval(200, 8, 60, 14, "#94a3b8", NONE) + oval(288, 12, 40, 13, "#94a3b8", NONE)) +
+    art: either("R", sky("#1e1b4b", "#3f6212") + moon(288, 26, 14, true) + star(36, 24, 6) + star(236, 16, 5) + star(92, 14, 4), sky("#475569", "#3f6212") + oval(60, 10, 46, 14, "#94a3b8", NONE) + oval(200, 8, 60, 14, "#94a3b8", NONE) + oval(288, 12, 40, 13, "#94a3b8", NONE)) +
       go("0,-20px", when("W R", umbrella(196, 92)) + line("M92 106L244 100", INK, 8) + line("M92 106L244 100", "#d97706", 4.5) + line("M96 98L58 92L50 108L60 120L98 113Z", INK, 2.5, "#fbbf24") + line("M92 102L60 98M92 106H56M92 110L62 114", "#a16207", 2) + line("M98 97V114", "#dc2626", 4) + when("C", blackCat(134, 88)) + when("W", witch(188, 86)) + when("X", line("M44 92H14M42 106H4M46 118H18", "#e0f2fe", 4))) +
       when("!C", blackCat(26, 108)) + when("!W", witch(288, 104)) + when("R", line("M20 30l-5 13M52 50l-5 13M84 28l-5 13M112 56l-5 13M140 24l-5 13M262 34l-5 13M284 56l-5 13M306 30l-5 13M246 66l-5 13M30 72l-5 13", "#bae6fd", 3)) + tag(98, 128, "C") + tag(160, 128, "R") + tag(222, 128, "W")
   };
@@ -624,7 +636,7 @@
   }
   // A round, furry monster, 52 wide, that stands on y. face: the art of its mouth
   function monster(x, y, colour, face) {
-    return '<g transform="translate(' + x + " " + y + ')">' + line("M-12 -48l-7 -13M12 -48l7 -13", INK, 5) + dot(-20, -62, 4, "#facc15") + dot(20, -62, 4, "#facc15") + line("M-24 0Q-30 -26 -22 -40L-16 -46L-9 -45L-3 -52L4 -46L12 -49L17 -42L23 -38Q30 -24 24 0L15 -5L8 0L0 -5L-8 0L-15 -5Z", INK, 2.5, colour) +
+    return '<g transform="translate(' + x + " " + y + ')">' + shadow(0, 1, 25) + line("M-12 -48l-7 -13M12 -48l7 -13", INK, 5) + dot(-20, -62, 4, "#facc15") + dot(20, -62, 4, "#facc15") + line("M-24 0Q-30 -26 -22 -40L-16 -46L-9 -45L-3 -52L4 -46L12 -49L17 -42L23 -38Q30 -24 24 0L15 -5L8 0L0 -5L-8 0L-15 -5Z", INK, 2.5, colour) + line("M-18 -20l-3 4M-17 -12l-3 4M18 -20l3 4M17 -12l3 4M-3 -46l1 4M5 -43l2 3", INK, 1.4) + '<g fill="#ffffff" opacity=".28"><ellipse cx="0" cy="-9" rx="11" ry="6"/></g>' +
       dot(-8, -32, 7, "#ffffff") + dot(8, -32, 7, "#ffffff") + eyes(0, -31, 7) + face + "</g>";
   }
   function smile() { return line("M-9 -20q9 10 18 0z", INK, 2, "#7f1d1d"); }
@@ -736,7 +748,7 @@
     var s = SCENES[name], box = document.createElement("div"), text = document.createElement("p");
     if (!s) { return null; }
     box.className = "lbs";
-    box.innerHTML = '<svg viewBox="0 0 320 140" aria-hidden="true" focusable="false">' + s.art + '<g class="lbs-stars">' + star(24, 118, 12) + star(160, 124, 12) + star(296, 118, 12) + "</g></svg>";
+    box.innerHTML = '<svg viewBox="0 0 320 140" aria-hidden="true" focusable="false">' + shaded(s.art, { backdrop: PLACE[name] || true }) + '<g class="lbs-stars">' + star(24, 118, 12) + star(160, 124, 12) + star(296, 118, 12) + "</g></svg>";
     text.className = "lbs-text";
     text.setAttribute("aria-live", "polite");
     box.appendChild(text);
@@ -763,7 +775,7 @@
     };
   }
 
-  var api = { make: make, scenes: SCENES };
+  var api = { make: make, scenes: SCENES, place: PLACE };
   window.LogicScenes = api;
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

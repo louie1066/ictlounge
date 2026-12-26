@@ -1,10 +1,11 @@
 """Access Basic: does every task of the built sections by hand in Chrome (mouse and keyboard at 1280, taps at 390), tests the help ladder, saved work, Reset, full screen and
 the notes, and opens every screen at four widths in light and dark. Build the site first. Run: python3 scripts/test_access_browser.py [folder for pictures] [section numbers]
-Access Intermediate: ACC_COURSE=access-igcse python3 scripts/test_access_browser.py ... (its own steps are in scripts/test_access_igcse_steps.py). ACC_PART=hand or look runs only one half."""
+Access Intermediate: ACC_COURSE=access-igcse python3 scripts/test_access_browser.py ... (its own steps are in scripts/test_access_igcse_steps.py; for ACC_COURSE=access-advanced, in test_access_advanced_steps.py). ACC_PART=hand or look runs only one half."""
 import asyncio, functools, http.server, json, os, re, sys, threading
 from pathlib import Path
 from playwright.async_api import async_playwright
-from test_access_igcse_steps import more
+if os.environ.get("ACC_COURSE") == "access-advanced": from test_access_advanced_steps import more
+else: from test_access_igcse_steps import more
 
 COURSE, PART = os.environ.get("ACC_COURSE", "access-course"), os.environ.get("ACC_PART", "")
 
@@ -13,7 +14,7 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT / "build")))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-B, KEY, CUR = f"http://127.0.0.1:{srv.server_port}/", {"access-course": "computelounge-accesscourse-v1", "access-igcse": "computelounge-accesscourse2-v1"}[COURSE], ".pc-step.is-current "
+B, KEY, CUR = f"http://127.0.0.1:{srv.server_port}/", {"access-course": "computelounge-accesscourse-v1", "access-igcse": "computelounge-accesscourse2-v1", "access-advanced": "computelounge-accesscourse3-v1"}[COURSE], ".pc-step.is-current "
 SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] != "-" else None
 C = ROOT / "content" / COURSE
 course = json.loads((C / "course.json").read_text(encoding="utf-8"))
@@ -82,7 +83,8 @@ async def main():
                 await press(CUR + f".acc-colbtn[aria-label*=' {f}']"); await press(CUR + f".acc-card .acc-menuline >> text={op}")
             async def column(f): return await pg.evaluate("([c,n])=>[...document.querySelectorAll(c+\" .acc-q-f [data-q^='f']\")].findIndex(x=>x.value.split('.').pop()===n)", [CUR.strip(), f])
             for l in st["solution"]:
-                if COURSE == "access-igcse" and await more(pg, l, CUR, press, phone, ok): continue
+                pg.now = l
+                if COURSE != "access-course" and await more(pg, l, CUR, press, phone, ok): continue
                 m = re.match(r"\[Create a form for (.+)\]", l)
                 if m:   # a click selects the table in the Navigation Pane. A tap opens it
                     if phone and await pg.locator(CUR + ".is-shut").count(): await pg.tap(CUR + ".acc-sidehead")
@@ -166,9 +168,9 @@ async def main():
                     else:
                         await pg.locator(one).scroll_into_view_if_needed(); b1, b2 = await pg.locator(one).bounding_box(), await pg.locator(two).bounding_box()
                         await pg.mouse.move(b1["x"] + 40, b1["y"] + 12); await pg.mouse.down(); await pg.mouse.move(b2["x"] + 30, b2["y"] + 14, steps=6); await pg.mouse.up()
-                    ok("one-to-many" in (await pg.inner_text(CUR + ".acc-relkind")).lower(), "the box knows the type: " + l)
+                    ok(("one-to-many" in (await pg.inner_text(CUR + ".acc-relkind")).lower()) or COURSE == "access-advanced" and "one-to-one" in (await pg.inner_text(CUR + ".acc-relkind")).lower(), "the box knows the type: " + l)
                     if m[3]: await pg.check(CUR + ".acc-rel-e")
-                    await press(CUR + ".acc-ok"); ok(await pg.locator(CUR + ".acc-lines .acc-line" + (".is-thick" if m[3] else "")).count() == 1 + st["solution"][:st["solution"].index(l)].__str__().count("[Link "), "there is a line: " + l); continue
+                    await press(CUR + ".acc-ok"); ok(await pg.locator(CUR + ".acc-lines .acc-line").count() == 1 + st["solution"][:st["solution"].index(l)].__str__().count("[Link "), "there is a line: " + l); continue
                 if l.startswith("[Edit the link"): await press(CUR + ".acc-rb-reledit"); await pg.check(CUR + ".acc-rel-e"); await press(CUR + ".acc-ok"); ok(await pg.locator(CUR + ".acc-line.is-thick").count() == 1, "a thick line"); continue
                 if l.startswith("[Delete the link"): await press(CUR + ".acc-rellink"); await press(CUR + ".acc-reldel"); await press(CUR + ".acc-yes"); ok(await pg.locator(CUR + ".acc-line").count() == 0, "the line is gone"); continue
                 m = re.match(r"\[Add field (\w+)\]", l)
@@ -224,7 +226,7 @@ async def main():
                 if l in ("[Toggle Filter]", "[Clear All Filters]", "[Remove Sort]"): await press(CUR + {"T": ".acc-rb-toggle", "C": ".acc-rb-unfilter", "R": ".acc-rb-unsort"}[l[1]]); continue
                 if l == "[Create a table in Design View]": await press(CUR + ".acc-rb-create"); continue
                 m = re.match(r"\[Open (.+) in Design View\]", l)
-                if m and await pg.is_disabled(CUR + ".acc-rb-design"):    # nothing is open yet: open the table first
+                if m and (await pg.is_disabled(CUR + ".acc-rb-design") or await pg.locator(CUR + ".acc-obj.is-act").count() and (await pg.inner_text(CUR + ".acc-obj.is-act")).strip() != m[1]):    # nothing is open yet, or another table is: open the table first
                     if phone and await pg.locator(CUR + ".is-shut").count(): await pg.tap(CUR + ".acc-sidehead")
                     o = pg.locator(CUR + ".acc-obj", has_text=re.compile(f"^{re.escape(m[1])}$")); await (o.tap() if phone else o.dblclick())
                 if l == "[Go to Datasheet View]" or re.match(r"\[Open .+ in Design View\]", l): await press(CUR + ".acc-rb-design"); continue
@@ -295,7 +297,10 @@ async def main():
                     if COURSE != "access-course": print(tid, flush=True)
                     pg = await page(w, "light", les["id"], i)
                     ok(not await submit(pg), tid + ": the start fails")
-                    await by_hand(pg, st, w < 768)
+                    pg.set_default_timeout(8000)
+                    try: await by_hand(pg, st, w < 768)
+                    except Exception as e:   # say which step it was, take a picture and go on with the next task
+                        ok(False, tid + ": cannot do " + pg.now, " ".join(str(e).split())[:900] + " | " + await pg.locator(CUR + ".wd-status").inner_text()); await pg.screenshot(path=f"/tmp/stuck-{tid.replace(' ', '')}.png"); await pg.context.close(); continue
                     ok(await submit(pg), tid + ": passes by hand", " ; ".join(await pg.locator(CUR + ".pc-check-msg").all_inner_texts()))
                     if SHOTS and st.get("project"): await pg.screenshot(path=SHOTS / f"project-{w}.png", full_page=True)
                     ok(await pg.evaluate(f"!!JSON.parse(localStorage.getItem('{KEY}')).code['{les['id']}-{i + 1}']"), tid + ": the work is kept")

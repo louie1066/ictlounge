@@ -1,0 +1,320 @@
+{
+ "title": "Access for A-Level IT: Design and Build Databases",
+ "page_title": "Access for A-Level IT 9626: Free Database Course",
+ "intro": "Learn the database topic of Cambridge International AS & A Level IT (9626). Design, build and search databases right here in your browser, with instant checks, then try each section in Access with a practice file.",
+ "description": "A free course for the A-Level IT 9626 database topic: ERDs, normalisation, data dictionaries, parameter, crosstab and action queries, subforms and menus.",
+ "level": "Advanced",
+ "teaches": "Microsoft Access for A-Level IT: ERDs, normalisation to 3NF, data dictionaries, input masks, parameter queries, totals and crosstab queries, action queries, grouped reports, subforms and switchboards",
+ "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
+ "trademark": "Microsoft and Access are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft or by any exam board.",
+ "before": "You should know linked tables, queries, calculated fields and reports, as taught in <a href=\"../access-igcse/index.html\">Access Intermediate</a>. The lessons use Microsoft 365 Access for Windows, but you can do them without it. For pivot tables, which the exam can ask for too, see <a href=\"../excel-advanced/index.html#section-7\">Excel Advanced, Section 7</a>.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps.",
+  "<strong>Practise:</strong> each task gives you a design board or a database to work in. <strong>Submit</strong> checks your work and tells you what to fix.",
+  "<strong>In Access:</strong> red <strong>In Access</strong> boxes show where to click. Most sections have practice files to try in Access.",
+  "<strong>Save:</strong> your progress is kept in this browser (see <a href=\"#your-progress\">Your progress</a> below)."
+ ],
+ "should_know": {
+  "intro": "This course builds on Access Intermediate. You should be able to:",
+  "items": [
+   {
+    "text": "import a file, and set data types and a primary key;",
+    "link": "Access Intermediate, Sections 1 and 2",
+    "href": "../access-igcse/index.html#section-1"
+   },
+   {
+    "text": "link tables, and search with AND, OR and wildcards;",
+    "link": "Access Intermediate, Sections 3 and 4",
+    "href": "../access-igcse/index.html#section-3"
+   },
+   {
+    "text": "make a calculated field, a report and a form.",
+    "link": "Access Intermediate, Sections 5 to 8",
+    "href": "../access-igcse/index.html#section-5"
+   }
+  ]
+ },
+ "selfcheck": {
+  "intro": "Eight quick questions. Answer them all, then click the button. Each wrong answer links to the Access Intermediate lessons that teach it.",
+  "questions": [
+   {
+    "ask": "What does a foreign key hold?",
+    "options": [
+     "The primary key of a record in another table",
+     "The password of the database",
+     "The name of the table",
+     "The number of records"
+    ],
+    "skill": "Foreign keys",
+    "href": "../access-igcse/index.html#section-3"
+   },
+   {
+    "ask": "Which setting stops a foreign key that has no match?",
+    "options": [
+     "Enforce Referential Integrity",
+     "Limit to List",
+     "Decimal Places",
+     "First Row Contains Field Names"
+    ],
+    "skill": "Referential integrity",
+    "href": "../access-igcse/index.html#section-3"
+   },
+   {
+    "ask": "Which criterion finds names that start with B?",
+    "options": [
+     "Like \"B*\"",
+     "Like \"*B\"",
+     "=\"B\"",
+     ">\"B\""
+    ],
+    "skill": "Wildcards",
+    "href": "../access-igcse/index.html#section-4"
+   },
+   {
+    "ask": "You need Town Fenwick OR Town Ottery, and in both cases Paid Yes. Where does Yes go?",
+    "options": [
+     "On both rows, Criteria and or",
+     "On the first row only",
+     "In the row Sort",
+     "In the name of the field"
+    ],
+    "skill": "AND with OR",
+    "href": "../access-igcse/index.html#section-4"
+   },
+   {
+    "ask": "Which one is a correct calculated field?",
+    "options": [
+     "Total: [Fee]*[People]",
+     "Total = Fee * People",
+     "[Fee]*[People]: Total",
+     "=[Fee]x[People]"
+    ],
+    "skill": "Calculated fields",
+    "href": "../access-igcse/index.html#section-5"
+   },
+   {
+    "ask": "Where does a total for the whole report go?",
+    "options": [
+     "In the report footer",
+     "In the page header",
+     "In the title",
+     "In the detail"
+    ],
+    "skill": "Report sections",
+    "href": "../access-igcse/index.html#section-6"
+   },
+   {
+    "ask": "Which formula gives an average?",
+    "options": [
+     "=Avg([Fee])",
+     "=Average([Fee])",
+     "=Mean([Fee])",
+     "=Sum([Fee])/2"
+    ],
+    "skill": "Calculated controls",
+    "href": "../access-igcse/index.html#section-6"
+   },
+   {
+    "ask": "Which control suits a choice of one from three?",
+    "options": [
+     "Radio buttons",
+     "A check box",
+     "A text box",
+     "A title"
+    ],
+    "skill": "Form controls",
+    "href": "../access-igcse/index.html#section-8"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "number": 1,
+   "title": "Design with ERDs",
+   "summary": "Find the entities, choose the links and draw conceptual, logical and physical ERDs.",
+   "picture": {
+    "src": "access-advanced/section-1-erd.svg",
+    "alt": "Three round boxes. Members and Sessions each have a line with a crow's foot at Bookings",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-1.json",
+   "notes": "notes-1.json",
+   "practice": {
+    "answer": "access-advanced/section-1-model-answer.pdf",
+    "text": "Draw both ERDs of the exam task on paper or in Word, and compare them with the model answer."
+   }
+  },
+  {
+   "number": 2,
+   "title": "Normalisation",
+   "summary": "Take one big table to first, second and third normal form.",
+   "picture": {
+    "src": "access-advanced/section-2-normalisation.svg",
+    "alt": "One big table is split into three small tables, with the steps 1NF, 2NF and 3NF",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-2.json",
+   "notes": "notes-2.json",
+   "practice": {
+    "file": "access-advanced/section-2-practice.csv",
+    "answer": "access-advanced/section-2-model-answer.accdb",
+    "text": "Open the file, find the four tables of the exam task, and build them in Access. The model answer has the finished tables."
+   }
+  },
+  {
+   "number": 3,
+   "title": "Data Dictionary and Build",
+   "summary": "Plan every field, then build tables with input masks, validation, keys and links.",
+   "picture": {
+    "src": "access-advanced/section-3-dictionary.svg",
+    "alt": "A data dictionary with field names, data types and sizes, and a tick for a table that is built from it",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-3.json",
+   "notes": "notes-3.json",
+   "practice": {
+    "file": "access-advanced/section-3-practice.accdb",
+    "data": "access-advanced/section-3-practice.csv",
+    "answer": "access-advanced/section-3-model-answer.accdb",
+    "text": "The database has the table Potters, and the text file has the pots. Build the table Pots from its data dictionary, and link the two. Compare your Design View with the model answer."
+   }
+  },
+  {
+   "number": 4,
+   "title": "Queries That Ask, and Smarter Calculations",
+   "summary": "Ask for a value when the query runs, and calculate with text, dates and decisions.",
+   "picture": {
+    "src": "access-advanced/section-4-parameters.svg",
+    "alt": "A box Enter Parameter Value asks for the town. Under it is the criteria with a question in square brackets",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-4.json",
+   "notes": "notes-4.json",
+   "practice": {
+    "file": "access-advanced/section-4-practice.accdb",
+    "answer": "access-advanced/section-4-model-answer.pdf",
+    "text": "Make the queries of the exam task."
+   }
+  },
+  {
+   "number": 5,
+   "title": "Summary, Crosstab and Nested Queries",
+   "summary": "Total groups, make a crosstab, use a query in a query and find duplicates.",
+   "picture": {
+    "src": "access-advanced/section-5-crosstab.svg",
+    "alt": "A crosstab: categories down the side, months across the top and the number of people where they meet",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-5.json",
+   "notes": "notes-5.json",
+   "practice": {
+    "file": "access-advanced/section-5-practice.accdb",
+    "answer": "access-advanced/section-5-model-answer.pdf",
+    "text": "Make the queries of the exam task. For part 3, first make the query Average by scale: Scale with Group By, and Average_Worth: [Worth] with Avg."
+   }
+  },
+  {
+   "number": 6,
+   "title": "Queries That Change Data",
+   "summary": "Make tables, append, update and delete, and keep the data safe.",
+   "picture": {
+    "src": "access-advanced/section-6-action-queries.svg",
+    "alt": "Four boxes: make table, append, update and delete, with a warning sign",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-6.json",
+   "notes": "notes-6.json",
+   "practice": {
+    "file": "access-advanced/section-6-practice.accdb",
+    "answer": "access-advanced/section-6-model-answer.accdb",
+    "text": "Make a copy of the file first. Then make and run the queries of the exam task. The model answer shows the tables after all four."
+   }
+  },
+  {
+   "number": 7,
+   "title": "Grouped Reports and Exports",
+   "summary": "Group headers, totals for each group, titles that change, and files to export.",
+   "picture": {
+    "src": "access-advanced/section-7-grouped-reports.svg",
+    "alt": "A report with a heading for each category, its records and a total under each group",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-7.json",
+   "notes": "notes-7.json",
+   "practice": {
+    "file": "access-advanced/section-7-practice.accdb",
+    "answer": "access-advanced/section-7-model-answer.pdf",
+    "text": "First make the query Works for sale. Its design is in the model answer. Then make the report of the exam task and export it as an .rtf file."
+   }
+  },
+  {
+   "number": 8,
+   "title": "Forms, Subforms and Menus",
+   "summary": "Forms with calculations, buttons and a subform, and a menu to open them.",
+   "picture": {
+    "src": "access-advanced/section-8-subform.svg",
+    "alt": "A form for one member with a small table of bookings in it, and a menu with three buttons beside it",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-8.json",
+   "notes": "notes-8.json",
+   "practice": {
+    "file": "access-advanced/section-8-practice.accdb",
+    "answer": "access-advanced/section-8-model-answer.pdf",
+    "text": "Make the form with its subform, a simple report called Show list, and the switchboard."
+   }
+  },
+  {
+   "number": 9,
+   "title": "Files and Database Systems",
+   "summary": "The theory for Paper 1: file formats, file access, kinds of database and MIS.",
+   "picture": {
+    "src": "access-advanced/section-9-files.svg",
+    "alt": "Files and database kinds: a page with an index beside a list of records",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-9.json",
+   "notes": "notes-9.json"
+  },
+  {
+   "number": 10,
+   "title": "Practice Papers",
+   "summary": "Two exam-style papers, a final quiz and a certificate.",
+   "picture": {
+    "src": "access-advanced/section-10-practice-papers.svg",
+    "alt": "An exam paper with ticks beside the stages, a clock and a certificate",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-10.json",
+   "notes": "notes-10.json",
+   "practice": {
+    "name": "Paper 1: Foxglove Flower Farm",
+    "file": "access-advanced/section-10-paper-1-practice.accdb",
+    "data": "access-advanced/section-10-flowers.csv",
+    "answer": "access-advanced/section-10-paper-1-model-answer.accdb",
+    "answer2": "access-advanced/section-10-model-answer.pdf",
+    "text": "Do all the parts of Paper 1 in this file, and import the text file in part 3. The PDF has the answers for both papers.",
+    "more": [
+     {
+      "name": "Paper 2: Snow Globe Workshop",
+      "file": "access-advanced/section-10-paper-2-practice.accdb",
+      "data": "access-advanced/section-10-jobs.csv",
+      "answer": "access-advanced/section-10-paper-2-model-answer.accdb",
+      "answer2": "access-advanced/section-10-model-answer.pdf",
+      "text": "Do all the parts of Paper 2 in this file. Import the text file in part 2, and link all four tables before part 3."
+     }
+    ]
+   }
+  }
+ ]
+}

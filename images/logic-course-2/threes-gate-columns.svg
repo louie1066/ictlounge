@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>A circuit with three gates. The NAND gate has the letter P at its output, and the NOT gate has the letter Q. Both go into an XOR gate, which gives X. Below, the headings of the truth table: A, B, C, P for NAND, Q for NOT and X for XOR.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>A circuit with three gates. The NAND gate has the letter P at its output, and the NOT gate has the letter Q. Both go into an XOR gate, which gives X. Below, the headings of the truth table: A, B, C, P for NAND, Q for NOT and X for XOR.</title><defs><filter id="feesgatecolumns-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Each gate gets a column</text>
-  <rect x="16" y="58" width="608" height="250" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="16" y="58" width="608" height="250" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3" filter="url(#feesgatecolumns-s)"/>
   <path d="M104.4 86.0H115.2V117.2H136.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M104.4 172.4H126.0V141.2H136.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M104.4 258.8H136.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
@@ -19,19 +19,19 @@
   <path d="M220.3 129.2H226.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(128.2 93.2) scale(1.44)" fill="#ffffff" stroke="#1e293b" stroke-width="2.43" stroke-linejoin="round"/>
   <circle cx="214.6" cy="129.2" r="5.8" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
-  <text x="172.8" y="134.09599999999998" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
+  <text x="174.2" y="135.2" font-size="16.6" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
   <text x="232" y="117" font-size="28" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">P</text>
   <path d="M136.8 258.8H148.3" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M214.6 258.8H226.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(128.2 222.8) scale(1.44)" fill="#ffffff" stroke="#1e293b" stroke-width="2.43" stroke-linejoin="round"/>
   <circle cx="208.8" cy="258.79999999999995" r="5.8" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
-  <text x="167.04000000000002" y="263.69599999999997" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <text x="167.0" y="263.9" font-size="14.1" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
   <text x="232" y="247" font-size="28" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Q</text>
   <path d="M258.0 201.2H270.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M258.0 230.0H270.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M341.5 215.6H347.3" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(249.4 179.6) scale(1.44)" fill="#ffffff" stroke="#1e293b" stroke-width="2.43" stroke-linejoin="round"/>
-  <text x="306.96000000000004" y="220.49599999999998" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">XOR</text>
+  <text x="307.0" y="221.6" font-size="16.6" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">XOR</text>
   <rect x="44" y="326" width="92" height="56" fill="#e2e8f0" stroke="#475569" stroke-width="2.5"/>
   <text x="90.0" y="364" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
   <text x="90.0" y="408" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">input</text>
@@ -51,4 +51,4 @@
   <text x="550.0" y="364" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
   <text x="550.0" y="408" font-size="17" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">XOR gate</text>
   <text x="320" y="454" font-size="25" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">First gates: P and Q. Last gate: X.</text>
-</svg>
+<!-- finished --></svg>
