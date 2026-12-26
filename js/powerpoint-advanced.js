@@ -25,7 +25,9 @@
    6. Data from other files (Section 6). The files of the lesson are in "ad" of the deck: "fl": {"prices.xlsx": [[cells]]}, "wf": ["plan.docx"], "op": {"old.pptx": [slides]}, "wo": {"plan.docx": [[words, heading level]]}, "pf": ["kite"]. Object {"pic": "sheet", "ad": {"xd": cells, "xf": file, "xm": "link", "xi": icon, "xu": "man"}}; a picture has "pl".
       Lines: "[Paste Special, slide 2: prices.xlsx as Worksheet Object]" (Table, Link; ", Icon"), "[Insert Object, slide 2: plan.docx, Icon]", "[Worksheet, slide 2: B3 = 12]", "[Update Links]", "[Change Source, slide 2: prices.xlsx]", "[Break Link, slide 2]", "[Insert kite.png, slide 2: Link to File]", "[Reuse Slides after slide 2: old.pptx, slides 1, 3; Keep source formatting]", "[Slides from Outline after slide 1: plan.docx]". Check "sheet".
    7. Animation (Section 7). Slide: "tl" the list of the Animation Pane (see part 7), "mo" Morph, "md" its duration, "me" Objects, Words or Characters. The show in js/powerpoint-course.js asks timeline(), tlWait(), tlBring() and showDrawn() for a slide with "tl" or Morph.
-      Lines: "[Animation, slide 2: Add Oval 3 Fly In, With Previous, Delay 0.5, Duration 2, After animation Grey]", "[Animation, slide 2: Change 1 After Previous]", "[Animation, slide 2: Remove 2]", "[Animation, slide 2: Move 3 to 1]". Check "timeline": "is": [{"w": "Oval 3", "t": "fly", "s": "with"}]. */
+      Lines: "[Animation, slide 2: Add Oval 3 Fly In, With Previous, Delay 0.5, Duration 2, After animation Grey]", "[Animation, slide 2: Change 1 After Previous]", "[Animation, slide 2: Remove 2]", "[Animation, slide 2: Move 3 to 1]". Check "timeline": "is": [{"w": "Oval 3", "t": "fly", "s": "with"}].
+   8. Video, voice and 3D (Section 8). A clip: "t1" and "t2" Trim, "f1" and "f2" Fade, "vo" Volume; a sound also "ac" Play Across Slides, "sa" Stop after slides, "lo" Loop. Presentation: "wv": {address: title} online videos, "wi": ["Mail"] windows of the practice screen. Slide: "na" seconds of voice.
+      Objects "web", "screenrec", "bottle3" and "boat3" ("my" turn, "mx" tilt, "zo" zoom, "a3" animation). Lines: "[Online video, slide 2: https://...]", "[Screen Recording, slide 2: only Shop]" or "the whole screen without Mail, Bank" ("; no sound", "; no pointer"), "[Insert 3D Boat, slide 2]". Checks: "voice", "screenrec". */
 (function () {
   "use strict";
   var ROOT = typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}, NODE = typeof module !== "undefined" && typeof require === "function";
@@ -1231,6 +1233,178 @@
     return bad || (l.length > c.is.length ? "Slide " + c.slide + " has " + l.length + " animations. " + c.is.length + " are enough" : "");
   };
 
-  M.adv = { own: own, OWN: OWN, COLS: COLS, SET: SET, PANES: PANES, set: set, pane: pane, sectionsOf: sectionsOf, setObj: setObj, setSlide: setSlide, get: get, smartLay: smartLay, routeOf: routeOf };
+  /* ---------- 8. Video, voice and 3D ---------- */
+  var LEN = { marblerun: 6, puppetshow: 5, windturbine: 5, drumbeat: 3.2, finishbell: 2, trainwhistle: 2.4 };
+  function isMedia(k) { return function (p) { return !!p.pic && !!M.MEDIA[p.pic] && (k ? M.MEDIA[p.pic][3] === k : /video|audio/.test(M.MEDIA[p.pic][3])); }; }
+  set("object", "t1", "Start Time", { fits: isMedia("video"), num: [0, 6, 0.5, " s"], d: 0 });
+  set("object", "t2", "End Time", { fits: isMedia("video"), num: [0, 6, 0.5, " s"] });
+  set("object", "f1", "Fade In", { fits: isMedia(), num: [0, 5, 0.25, " s"], d: 0 });
+  set("object", "f2", "Fade Out", { fits: isMedia(), num: [0, 5, 0.25, " s"], d: 0 });
+  set("object", "vo", "Volume", { fits: isMedia(), v: { low: "Low", mid: "Medium", high: "High", mute: "Mute" }, d: "high" });
+  set("object", "ac", "Play Across Slides", { fits: isMedia("audio"), tick: true });
+  set("object", "sa", "Stop after slides", { fits: function (p) { return isMedia("audio")(p) && p.ad && p.ad.ac; }, num: [1, 99, 1, ""], d: 99 });
+  set("object", "lo", "Loop until Stopped", { fits: isMedia(), tick: true });
+  var BG = null;   // the background music: {el, left: slides, 0: the slide where it started is still open}
+  function quiet() { if (BG) { BG.el.pause(); BG = null; } }
+  M.clipPlays = function (v, p) {   // js/powerpoint-igcse.js starts a clip in the show
+    var a = p.ad || {}, vol = { low: 0.25, mid: 0.55, high: 1, mute: 0 }[get(a, "vo")], from = a.t1 || 0, to = a.t2 || 0, sound = isMedia("audio")(p), over = false;
+    if (sound && a.ac) { quiet(); BG = { el: new ROOT.Audio(v.src), left: get(a, "sa"), p: p }; BG.el.loop = !!a.lo; BG.el.volume = vol; BG.el.play().catch(function () { /* the learner has not clicked yet */ }); v.muted = true; return; }
+    v.loop = !!a.lo && !to; if (sound) { v.volume = vol; }
+    if (from) { v.addEventListener("loadedmetadata", function () { v.currentTime = from; }); }
+    v.addEventListener("timeupdate", function () {
+      var end = to || v.duration || 99, t = v.currentTime, k = Math.min(a.f1 ? (t - from) / a.f1 : 1, a.f2 ? (end - t) / a.f2 : 1);
+      k = Math.max(0, Math.min(1, k));
+      if (sound) { v.volume = vol * k; } else if (a.f1 || a.f2) { v.style.opacity = k; }
+      if (to && t >= to && !over) { if (a.lo) { v.currentTime = from; } else { over = true; v.pause(); v.dispatchEvent(new Event("ended")); } }
+    });
+  };
+  old.showDrawn8 = M.showDrawn; old.showDone8 = M.showDone;
+  M.showDrawn = function (root, s, was, over, calm, note) {
+    if (BG && was && !(s && !over && s.pics.indexOf(BG.p) >= 0)) { BG.left--; if (over || BG.left <= 0) { quiet(); } }
+    old.showDrawn8(root, s, was, over, calm, note);
+    turn3(root, s, over, calm, note);
+  };
+  M.showDone = function () { quiet(); cancelTurn(); old.showDone8(); };
+  if (typeof document !== "undefined") { document.addEventListener("click", function (e) { if (BG && e.target.closest && e.target.closest(".ppt-show-sound")) { if (/on/.test(e.target.textContent)) { BG.el.pause(); } else { BG.el.play(); } } }); }
+  pane("trim", "Trim Video", "Trim Video and Fade", { on: "object", fits: isMedia("video"), none: "There is no video on this slide.", keys: ["t1", "t2", "f1", "f2", "vo"], draw: function (a, body, i) {
+    var p = a.here().pics[i], x, w;
+    if (!p || !LEN[p.pic]) { return; }
+    x = LEN[p.pic]; w = p.ad || {};
+    var bar = a.elx("div", "ppa-trim ppa-wide"), keep = a.elx("span"); keep.style.left = (w.t1 || 0) / x * 100 + "%"; keep.style.width = Math.max(2, ((w.t2 || x) - (w.t1 || 0)) / x * 100) + "%"; bar.appendChild(keep); body.appendChild(bar);
+    body.appendChild(a.elx("p", "ppa-hint", "The whole clip is " + x + " seconds long. The dark part of the bar plays."));
+    a.btn(a.row(body), "Play This Slide", function () { a.kit.runShow(a.st().at); }, "trimplay");
+  } });
+  pane("audio", "Playback", "Audio: Playback", { on: "object", fits: isMedia("audio"), none: "There is no sound on this slide.", keys: ["ac", "sa", "lo", "vo", "f1", "f2"], draw: function (a, body, i) { if (a.here().pics[i] && isMedia("audio")(a.here().pics[i])) { a.btn(a.row(body), "Play From This Slide", function () { a.kit.runShow(a.st().at); }, "audioplay"); } } });
+
+  /* An online video. This page never opens one: it shows a picture */
+  set("deck", "wv", "Videos on the internet", { free: true });
+  set("object", "wa", "Address", { fits: function () { return false; }, text: 80 });
+  set("object", "wt", "Title of the video", { fits: function () { return false; }, text: 60 });
+  own("web", "Online video", 16, 9, function (p) {
+    var a = p.ad || {};
+    return '<svg viewBox="0 0 160 90"><rect width="160" height="90" fill="#0c4a6e"/><path d="M0 66Q20 58 40 66T80 66T120 66T160 66V90H0Z" fill="#0ea5e9"/><circle cx="80" cy="42" r="15" fill="#ffffff"/><path d="M75 33L90 42L75 51Z" fill="#b91c1c"/><rect width="160" height="15" fill="#082f49"/><text x="5" y="10.5" font-size="8" fill="#ffffff">' + esc(a.wt || "Online video") + "</text></svg>";
+  });
+  SAY.web = function (p) { return "Online video: " + ((p.ad || {}).wt || ""); };
+  function webVideo(s, url, ad) { var t = ppt().insertPic(s, "web"); return changePic(t, t.pics.length - 1, { wa: url, wt: get(ad, "wv")[url] }); }
+  pane("online", "Online Videos", "Insert Video: Online Videos", { on: "slide", hint: "Copy the address of the video and paste it here. On this page you see only a picture of the video.", draw: function (a, body) {
+    var wv = get(a.deck(), "wv") || {}, f = a.field(body, "Address of the video", a.input("text", a.kit.cfg._url || "", { maxLength: 80, inputMode: "url", spellcheck: false })), ul;
+    f.setAttribute("data-set", "weburl"); f.parentNode.classList.add("ppa-wide"); f.oninput = function () { a.kit.cfg._url = f.value; };
+    a.btn(a.row(body), "Insert", function () { var u = f.value.trim(); if (!wv[u]) { a.say("There is no video at this address. Check every letter, or copy it again.", true); return; } a.kit.cfg._url = ""; onSlide(a, function (s) { return webVideo(s, u, a.deck()); }, wv[u] + " is on the slide."); }, "webok");
+    ul = a.elx("ul", "ppa-list"); Object.keys(wv).forEach(function (u) { var li = a.elx("li"); li.appendChild(a.elx("span", null, wv[u] + ": " + u)); a.btn(li, "Copy", function () { a.kit.cfg._url = u; a.again(); a.say("The address is copied and pasted into the box."); }, "copy" + u).setAttribute("aria-label", "Copy the address of " + wv[u]); ul.appendChild(li); }); body.appendChild(ul);
+  } });
+
+  /* Recording: a practice version. It never uses the microphone, the camera or the screen */
+  set("slide", "na", "Voice recording", { num: [0, 600, 1, " s"], look: false });
+  MARKS.push(function (s) { return s.ex.ad && s.ex.ad.na ? VOICE : ""; });
+  var VOICE = '<span class="ppa-voice" role="img" aria-label="A voice recording"><svg viewBox="0 0 24 24"><path d="M4 9H9L14 4V20L9 15H4Z" fill="#334155"/><path d="M17 8Q20 12 17 16" fill="none" stroke="#334155" stroke-width="2"/></svg></span>';
+  old.deckLook8 = M.deckLook;
+  M.deckLook = function (root, st, slideEl, s) { old.deckLook8(root, st, slideEl, s); var g = slideEl.querySelector(":scope > .ppa-voice"); if (g) { g.remove(); } if (s.ex.ad && s.ex.ad.na) { slideEl.insertAdjacentHTML("beforeend", VOICE); } };
+  pane("record", "Record", "Record your voice", { on: "slide", hint: "This is a practice version. Your microphone stays off, and nothing is recorded or sent. In PowerPoint, your voice is recorded.", draw: function (a, body) {
+    var cfg = a.kit.cfg, n = a.st().at, now = get(a.here().ex.ad, "na"), row, t = a.elx("p", "ppa-hint"), text = a.here().ex.no;
+    if (text) { body.appendChild(a.elx("p", "ppa-hint ppa-notes", "Your notes: " + text)); }
+    t.setAttribute("role", "status"); body.appendChild(t); row = a.row(body);
+    if (cfg._rec) {
+      var show = function () { t.textContent = "Recording slide " + (n + 1) + ": " + Math.round((Date.now() - cfg._rec) / 1000) + " seconds"; };
+      show(); clearInterval(cfg._tick); cfg._tick = setInterval(function () { if (!t.isConnected) { clearInterval(cfg._tick); return; } show(); }, 500);
+      a.btn(row, "Stop", function () { var s = Math.max(1, Math.round((Date.now() - cfg._rec) / 1000)); clearInterval(cfg._tick); cfg._rec = 0; a.slide(n, { na: s }, "Slide " + (n + 1) + " has a recording of " + s + (s === 1 ? " second." : " seconds.")); }, "recstop");
+      return;
+    }
+    t.textContent = now ? "Slide " + (n + 1) + " has a recording of " + now + " seconds." : "Slide " + (n + 1) + " has no recording.";
+    a.btn(row, now ? "Record Again" : "Start Recording", function () { cfg._rec = Date.now(); a.again(); }, "recstart");
+    if (now) { a.btn(row, "Clear Recording on Current Slide", function () { a.slide(n, { na: null }, "The recording of this slide is gone."); }, "recclear"); }
+    if (a.st().slides.some(function (s) { return s.ex.ad && s.ex.ad.na; })) { a.btn(row, "Clear Recordings on All Slides", function () { a.putSlides(a.st().slides.map(function (s) { return setSlide(s, { na: null }); }), "All the recordings are gone."); }, "recall"); }
+  } });
+  M.checks.voice = function (c, st) {   // "slides": they have a recording of at least "min" seconds. "none": they have none
+    var bad = "";
+    (c.none || []).some(function (n) { var v = get((st.slides[n - 1] || { ex: {} }).ex.ad, "na"); bad = v ? "Slide " + n + " still has a recording" : ""; return !!bad; });
+    if (!bad) { (c.slides || []).some(function (n) { var v = get((st.slides[n - 1] || { ex: {} }).ex.ad, "na"); bad = !v ? "Slide " + n + " has no recording yet" : v < (c.min || 1) ? "The recording on slide " + n + " is only " + v + (v === 1 ? " second" : " seconds") + " long" : ""; return !!bad; }); }
+    return bad;
+  };
+  set("deck", "wi", "Windows on the screen", { free: true });
+  set("object", "sr", "Recording", { fits: function () { return false; }, free: true });
+  own("screenrec", "Screen recording", 16, 9, function (p) {
+    var a = (p.ad || {}).sr || { see: [] }, n = a.see.length || 1;
+    return '<svg viewBox="0 0 160 90"><rect width="160" height="90" fill="#475569"/>' + a.see.map(function (w, i) { var x = 6 + i * 10, y = 6 + i * 9; return '<rect x="' + x + '" y="' + y + '" width="' + (n === 1 ? 148 : 112) + '" height="' + (n === 1 ? 78 : 58) + '" fill="#ffffff" stroke="#0f172a"/><rect x="' + x + '" y="' + y + '" width="' + (n === 1 ? 148 : 112) + '" height="10" fill="#1e3a8a"/><text x="' + (x + 3) + '" y="' + (y + 7.5) + '" font-size="6.5" fill="#ffffff">' + esc(w) + "</text>"; }).join("") + '<circle cx="80" cy="48" r="12" fill="#ffffff" stroke="#0f172a"/><path d="M76 41L88 48L76 55Z" fill="#b91c1c"/></svg>';
+  });
+  SAY.screenrec = function (p) { return "Screen recording. It shows: " + ((p.ad || {}).sr || { see: [] }).see.join(", "); };
+  function screenRec(s, area, closed, ad, mic, ptr) { var see = area ? [area] : (get(ad, "wi") || []).filter(function (w) { return closed.indexOf(w) < 0; }), t = ppt().insertPic(s, "screenrec"); return changePic(t, t.pics.length - 1, { sr: { see: see, area: area ? 1 : 0, mic: mic ? 1 : 0, ptr: ptr ? 1 : 0 } }); }
+  pane("screen", "Screen Recording", "Screen Recording", { on: "slide", hint: "This is a practice version: these windows are not on your real screen, and nothing is recorded.", draw: function (a, body) {
+    var wi = get(a.deck(), "wi") || [], cfg = a.kit.cfg, c = cfg._closed || (cfg._closed = []), area, mic, ptr, list = a.elx("div", "ppa-wide ppa-row"), open;
+    list.setAttribute("role", "group"); list.setAttribute("aria-label", "Open windows");
+    wi.forEach(function (w) { a.btn(list, (c.indexOf(w) >= 0 ? "Open " : "Close ") + w, function () { var k = c.indexOf(w); if (k >= 0) { c.splice(k, 1); } else { c.push(w); } a.again(); a.say(w + (k >= 0 ? " is open." : " is closed.")); }, "win" + w); });
+    body.appendChild(list); open = wi.filter(function (w) { return c.indexOf(w) < 0; });
+    area = a.field(body, "Select Area", a.select([["", "The whole screen"]].concat(open.map(function (w) { return [w, "Only the window " + w]; })), open.indexOf(cfg._area) >= 0 ? cfg._area : "")); area.setAttribute("data-set", "scarea"); area.onchange = function () { cfg._area = area.value; };
+    [["Audio", "_mic"], ["Record Pointer", "_ptr"]].forEach(function (x, i) { var l = a.elx("label", "ppa-tick"), e = a.input("checkbox", cfg[x[1]] === undefined ? true : cfg[x[1]]); e.setAttribute("data-set", "sc" + i); e.onchange = function () { cfg[x[1]] = e.checked; }; l.appendChild(e); l.appendChild(a.elx("span", null, x[0])); body.appendChild(l); if (i) { ptr = e; } else { mic = e; } });
+    a.btn(a.row(body), "Record", function () { if (!open.length) { a.say("All the windows are closed. There is nothing to record.", true); return; } onSlide(a, function (s) { return screenRec(s, area.value, c, a.deck(), mic.checked, ptr.checked); }, "The recording is on the slide. It shows: " + (area.value || open.join(", ")) + "."); }, "screc");
+  } });
+  M.checks.screenrec = function (c, st) {   // "sees": it shows this window, "not": it does not show these, "mic": true or false, "ptr"
+    var s = st.slides[c.slide - 1], l = s ? s.pics.filter(function (p) { return p.pic === "screenrec" && p.ad && p.ad.sr; }) : [], r = l.length && l[l.length - 1].ad.sr, bad;
+    if (!r) { return "There is no screen recording on slide " + c.slide + " yet"; }
+    if (l.length > 1) { return "There are " + l.length + " recordings on slide " + c.slide + ". Delete the old one"; }
+    if (r.see.indexOf(c.sees) < 0) { return "The recording does not show " + c.sees; }
+    bad = (c.not || []).filter(function (w) { return r.see.indexOf(w) >= 0; })[0];
+    if (bad) { return "People can see " + bad + " in the recording"; }
+    return "mic" in c && !!r.mic !== c.mic ? "The recording has " + (r.mic ? "sound" : "no sound") : "ptr" in c && !!r.ptr !== c.ptr ? "The recording " + (r.ptr ? "shows" : "does not show") + " the pointer" : "";
+  };
+
+  /* 3D models: turned and drawn here. A model is a list of faces: [colour, [x, y, z], ...], y goes up, the front looks at the viewer (z) */
+  var VIEWS = { front: ["Front", 0, 0], left: ["Left", 90, 0], right: ["Right", -90, 0], back: ["Back", 180, 0], top: ["Top", 0, 90], above: ["Above Front Right", -45, 30] };
+  function lathe(rings, n) { var f = []; rings.slice(1).forEach(function (r, i) { var q = rings[i]; for (var k = 0; k < n; k++) { var a = k / n * 2 * Math.PI, b = (k + 1) / n * 2 * Math.PI, p = function (y) { return function (t) { return [y[1] * Math.sin(t), y[0], y[1] * Math.cos(t)]; }; }; f.push([typeof r[2] === "function" ? r[2](k, n) : r[2], p(q)(a), p(q)(b), p(r)(b), p(r)(a)]); } }); return f; }
+  function boxOf(c, x0, x1, y0, y1, z0, z1) { return [[c, [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], [c, [x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], [c, [x0, y0, z0], [x0, y0, z1], [x0, y1, z1], [x0, y1, z0]], [c, [x1, y0, z0], [x1, y0, z1], [x1, y1, z1], [x1, y1, z0]], [c, [x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], [c, [x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1]]]; }
+  var BODY3 = { bottle: lathe([[-1, 0, ""], [-1, 0.42, "#0e7490"], [-0.35, 0.42, "#0e7490"], [0.25, 0.42, function (k, n) { return k < n / 4 || k >= n * 3 / 4 ? "#fde047" : "#ffffff"; }], [0.5, 0.36, "#0e7490"], [0.72, 0.15, "#0e7490"], [0.84, 0.15, "#0e7490"], [0.84, 0.19, "#b91c1c"], [1, 0.19, "#b91c1c"], [1, 0, "#dc2626"]], 20),
+    boat: boxOf("#b91c1c", -0.95, 0.75, -0.5, -0.15, -0.35, 0.35).concat([["#b91c1c", [0.75, -0.5, -0.35], [0.75, -0.5, 0.35], [1.15, -0.15, 0]], ["#b91c1c", [0.75, -0.5, 0.35], [0.75, -0.15, 0.35], [1.15, -0.15, 0]], ["#b91c1c", [0.75, -0.5, -0.35], [0.75, -0.15, -0.35], [1.15, -0.15, 0]], ["#f59e0b", [0.75, -0.15, -0.35], [0.75, -0.15, 0.35], [1.15, -0.15, 0]]], boxOf("#f8fafc", -0.55, 0.25, -0.15, 0.3, -0.22, 0.22), boxOf("#1d4ed8", -0.4, -0.15, 0.3, 0.7, -0.1, 0.1)) };
+  function is3(p) { return p.pic === "bottle3" || p.pic === "boat3"; }
+  function mix3(c, k) { return "#" + [1, 3, 5].map(function (i) { return ("0" + Math.round(Math.max(0, Math.min(255, parseInt(c.slice(i, i + 2), 16) * k))).toString(16)).slice(-2); }).join(""); }
+  function draw3(name, my, mx, zo) {
+    var a = my * Math.PI / 180, b = mx * Math.PI / 180, f = BODY3[name].map(function (x) {
+      var q = x.slice(1).map(function (v) { var X = v[0] * Math.cos(a) + v[2] * Math.sin(a), Z = -v[0] * Math.sin(a) + v[2] * Math.cos(a); return [X, v[1] * Math.cos(b) - Z * Math.sin(b), v[1] * Math.sin(b) + Z * Math.cos(b)]; }), u = q[1].map(function (n, i) { return n - q[0][i]; }), w = q[2].map(function (n, i) { return n - q[0][i]; }), m = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.sqrt(m[0] * m[0] + m[1] * m[1] + m[2] * m[2]) || 1, s = m[2] < 0 ? -1 : 1;
+      return { c: x[0] || "#334155", q: q, z: q.reduce(function (n, v) { return n + v[2]; }, 0) / q.length, k: 0.62 + 0.42 * Math.max(0, (m[0] * -0.35 + m[1] * 0.55 + m[2] * 0.75) * s / l) };
+    }).sort(function (x, y) { return x.z - y.z; }), size = 38 * zo / 100;
+    return '<svg viewBox="0 0 100 100">' + f.map(function (x) { var c = mix3(x.c, x.k); return '<path d="M' + x.q.map(function (v) { return N(50 + v[0] * size) + " " + N(50 - v[1] * size); }).join("L") + 'Z" fill="' + c + '" stroke="' + c + '" stroke-width="0.4" stroke-linejoin="round"/>'; }).join("") + "</svg>";
+  }
+  set("deck", "md3", "3D models", { free: true });
+  set("object", "my", "Turn left or right", { fits: is3, num: [-180, 180, 15, "\u00b0"], d: 0 });
+  set("object", "mx", "Tilt up or down", { fits: is3, num: [-90, 90, 15, "\u00b0"], d: 0 });
+  set("object", "zo", "Zoom", { fits: is3, num: [50, 200, 10, "%"], d: 100 });
+  set("object", "a3", "3D animation", { fits: is3, v: { turn: "Turntable", swing: "Swing", arrive: "Arrive" } });
+  [["bottle3", "3D Bottle", "bottle"], ["boat3", "3D Boat", "boat"]].forEach(function (x) { own(x[0], x[1], 10, 10, function (p) { return draw3(x[2], get(p.ad, "my"), get(p.ad, "mx"), get(p.ad, "zo")); }); SAY[x[0]] = function (p) { return x[1] + ", turned " + get(p.ad, "my") + " degrees, tilted " + get(p.ad, "mx") + " degrees"; }; });
+  pane("model", "3D Model", "3D Model", { on: "slide", draw: function (a, body) {
+    var s = a.here(), i = s.pics.map(is3).lastIndexOf(true), row = a.row(body), p = s.pics[i];
+    if (!p) { [["bottle3", "Insert Bottle"], ["boat3", "Insert Boat"]].forEach(function (x) { a.btn(row, x[1], function () { onSlide(a, function (q) { return ppt().insertPic(q, x[0]); }, "The model is on the slide. Turn it."); }); }); return; }
+    function go(c, w) { a.obj(i, c, w); }
+    [["\u2190 Turn", { my: -15 }], ["Turn \u2192", { my: 15 }], ["\u2191 Tilt", { mx: -15 }], ["\u2193 Tilt", { mx: 15 }]].forEach(function (x) { a.btn(row, x[0], function () { var k = Object.keys(x[1])[0], v = get(p.ad, k) + x[1][k], c = {}; if (k === "my") { v = v > 180 ? v - 360 : v < -180 ? v + 360 : v; } c[k] = v; go(c, wordOf("my", get(k === "my" ? c : p.ad, "my")) + " and " + wordOf("mx", get(k === "mx" ? c : p.ad, "mx")) + "."); }); });
+    var v = a.field(body, "3D Model Views", a.select([["", "Choose a view"]].concat(Object.keys(VIEWS).map(function (k) { return [k, VIEWS[k][0]]; })), Object.keys(VIEWS).filter(function (k) { return VIEWS[k][1] === get(p.ad, "my") && VIEWS[k][2] === get(p.ad, "mx"); })[0] || ""));
+    v.setAttribute("data-set", "view3"); v.onchange = function () { if (v.value) { go({ my: VIEWS[v.value][1], mx: VIEWS[v.value][2] }, "View: " + VIEWS[v.value][0] + "."); } };
+    ["my", "mx", "zo", "a3"].forEach(function (k) { a.control(body, k, get(p.ad, k), function (n) { var c = {}; c[k] = n; go(c, SET[k].n + ": " + wordOf(k, tidyOne(k, n)) + "."); }); });
+    row = a.row(body);
+    a.btn(row, "Reset 3D Model", function () { go({ my: null, mx: null, zo: null }, "The model looks to the front again."); });
+    a.btn(row, "Play This Slide", function () { a.kit.runShow(a.st().at); }, "play3");
+    a.btn(row, "Delete Model", function () { onSlide(a, function (q) { return ppt().withPics(q, q.pics.filter(function (o, k) { return k !== i; })); }, "The model is gone."); });
+  } });
+  var turning = 0;
+  function cancelTurn() { if (turning) { cancelAnimationFrame(turning); turning = 0; } }
+  function turn3(root, s, over, calm, note) {   // the 3D animations start by themselves when the slide opens
+    cancelTurn();
+    var l = over || !s ? [] : s.pics.filter(function (p) { return is3(p) && p.ad && p.ad.a3; }), t0;
+    if (!l.length) { return; }
+    if (calm) { note.textContent = "The model has the animation " + wordOf("a3", l[0].ad.a3) + ". Your device asks for less movement, so it stands still."; return; }
+    var pics = Array.prototype.filter.call(root.children, function (x) { return x.classList.contains("ppt-pic"); });
+    function step(t) {
+      t0 = t0 || t; var k = Math.min(1, (t - t0) / 4000), e = k * k * (3 - 2 * k);
+      l.forEach(function (p) { var el = pics[s.pics.indexOf(p)], art = el && el.querySelector(".ppa-art"), kind = p.ad.a3, my = get(p.ad, "my"), zo = get(p.ad, "zo"); if (art) { art.innerHTML = draw3(p.pic === "boat3" ? "boat" : "bottle", kind === "turn" ? my + 360 * e : kind === "swing" ? my + 40 * Math.sin(k * 4 * Math.PI) * (1 - k) : my - 180 * (1 - e), get(p.ad, "mx"), kind === "arrive" ? Math.max(5, zo * e) : zo); } });
+      turning = k < 1 && root.isConnected ? requestAnimationFrame(step) : 0;
+    }
+    turning = requestAnimationFrame(step);
+  }
+  STEPS.push(function (l) {
+    var one = function (n, f) { return function (slides, ad) { return slides.map(function (s, i) { return i === n - 1 ? f(s, ad) : s; }); }; }, m;
+    if ((m = /^\[Online video, slide (\d+): (\S+)\]$/.exec(l))) { return one(m[1], function (s, ad) { return webVideo(s, m[2], ad); }); }
+    if ((m = /^\[Delete the (online video|recording), slide (\d+)\]$/.exec(l))) { return one(m[2], function (s) { return ppt().withPics(s, s.pics.filter(function (p) { return p.pic !== (m[1] === "recording" ? "screenrec" : "web"); })); }); }
+    if ((m = /^\[Insert 3D (Bottle|Boat), slide (\d+)\]$/.exec(l))) { return one(m[2], function (s) { return ppt().insertPic(s, m[1].toLowerCase() + "3"); }); }
+    if ((m = /^\[Screen Recording, slide (\d+): (?:only (.+?)|the whole screen without (.+?))(; no sound)?(; no pointer)?\]$/.exec(l))) { return one(m[1], function (s, ad) { return screenRec(s, m[2] || "", (m[3] || "").split(", "), ad, !m[4], !m[5]); }); }
+    return null;
+  });
+
+  M.adv = { own: own, OWN: OWN, COLS: COLS, SET: SET, PANES: PANES, set: set, pane: pane, sectionsOf: sectionsOf, setObj: setObj, setSlide: setSlide, get: get, smartLay: smartLay, routeOf: routeOf, draw3: draw3 };
   if (NODE) { module.exports = M; }
 }());

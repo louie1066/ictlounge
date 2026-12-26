@@ -865,6 +865,45 @@ def one_effect(nid, e, spid, part, how, grp):
 SLIDE.append(timeline)
 
 
+# Section 8: clips with Trim, Fade and Play Across Slides. A 3D model, an online video and a screen recording are pictures: the page says so
+MEDIA = {"marblerun": "marble-run.mp4", "windturbine": "wind-turbine.mp4", "puppetshow": "puppet-show.mp4", "finishbell": "finish-bell.mp3", "trainwhistle": "train-whistle.mp3", "drumbeat": "drum-beat.mp3"}
+LEN = {"marblerun": 6000, "puppetshow": 5000, "windturbine": 5000}
+
+
+def media(s, p):
+    import make_powerpoint_igcse_practice as igcse
+    basic.OUT = OUT   # the import above changed it
+    igcse.OUT = ROOT / "images" / "powerpoint-media"
+    file, a = MEDIA[p["pic"]], p.get("ad") or {}
+    sound = file.endswith(".mp3")
+    poster = png((ROOT / "images/powerpoint-media" / ("speaker.svg" if sound else file.replace(".mp4", ".svg"))).read_text(encoding="utf-8"), 100 if sound else 960)
+    look = Path("/tmp/ppa-poster.png")
+    look.write_bytes(poster.getvalue())
+    m = igcse.clip(s, file, p["x"], p["y"], p["w"], p["h"], "auto" if p.get("st") == "auto" or a.get("ac") else "click", p.get("alt", ""), look)
+    t = s._element.find(qn("p:timing"))
+    node = t.find(".//" + qn("p:cMediaNode"))
+    node.set("vol", {"low": "25000", "mid": "50000", "mute": "0"}.get(a.get("vo"), "80000"))
+    if a.get("vo") == "mute":
+        node.set("mute", "1")
+    if a.get("ac"):
+        node.set("numSld", str(int(a.get("sa", 999))))
+    if a.get("lo"):
+        node.find(qn("p:cTn")).set("repeatCount", "indefinite")
+    if a.get("t1") or a.get("t2") or a.get("f1") or a.get("f2"):
+        el = m._element.find(".//{http://schemas.microsoft.com/office/powerpoint/2010/main}media")
+        P14 = 'xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main"'
+        if a.get("t1") or a.get("t2"):
+            end = LEN[p["pic"]] - round((a.get("t2") or LEN[p["pic"]] / 1000) * 1000)
+            el.append(etree.fromstring(f'<p14:trim {P14} st="{round(a.get("t1", 0) * 1000)}" end="{end}"/>'))
+        if a.get("f1") or a.get("f2"):
+            el.append(etree.fromstring(f'<p14:fade {P14} in="{round(a.get("f1", 0) * 1000)}" out="{round(a.get("f2", 0) * 1000)}"/>'))
+    return m
+
+
+OWN.update({k: media for k in MEDIA})
+OWN.update({k: lambda s, p: s.shapes.add_picture(png(p["art"].replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" font-family="Arial" ', 1), 1000), *[Cm(p[k]) for k in "xywh"]) for k in ("web", "screenrec", "bottle3", "boat3")})
+
+
 def main(n):
     data = json.loads(subprocess.run(["node", "scripts/dump_powerpoint_advanced.js", str(n)], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
     title = data["title"].replace("Project: ", "")

@@ -76,3 +76,8 @@
 /* 7. Animation: the numbers and the paths in the editor */
 .ppa-anmarks, .ppa-anmarks svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
 .ppa-num { position: absolute; min-width: 1.4em; padding: 0 0.2em; box-sizing: border-box; font-size: max(0.7rem, 1.5cqw); line-height: 1.35; font-weight: 700; text-align: center; background: #ffffff; color: #1f2937; border: 1px solid #1f2937; }
+
+/* 8. Video, voice and 3D */
+.ppa-trim { position: relative; height: 1.25rem; background: #cbd5e1; border: 1px solid #475569; } .ppa-trim span { position: absolute; top: 0; bottom: 0; background: #156082; border: solid #14532d; border-width: 0 4px; box-sizing: border-box; }
+.ppa-voice { position: absolute; right: 1.5%; bottom: 2.5%; width: 4.5%; aspect-ratio: 1; background: #ffffff; border: 0.1cqw solid #334155; z-index: 2; } .ppa-voice svg { display: block; width: 100%; height: 100%; } .ppt-show .ppa-voice { display: none; }
+.ppa-notes { border-left: 4px solid #b7472a; padding-left: 0.6rem; }

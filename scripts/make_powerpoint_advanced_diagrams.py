@@ -385,6 +385,37 @@ def section_7():
     write("how-morph-works", "Slide 1 has a small orange ball on the left. Slide 2 has the same ball, big and on the right. With Morph, people see one smooth move between the two", p)
 
 
+def play(x, y, r=26, col="#b91c1c"):
+    return [circle(x, y, r, "#ffffff", INK, 2), path(f"M{x - r * 0.35} {y - r * 0.5}L{x + r * 0.55} {y}L{x - r * 0.35} {y + r * 0.5}Z", col, col, 1)]
+
+
+def bottle(x, y, s=1, turn=0):   # turn: 0 front with the label, 1 the back
+    return f'<g transform="translate({x} {y}) scale({s})">' + rect(14, 0, 22, 12, "#b91c1c", INK, 2, 2) + path("M17 12H33V24L48 42V130H2V42L17 24Z", "#0e7490", INK, 2) + rect(2, 62, 46, 36, "#fde047" if not turn else "#ffffff", INK, 2, 0) + "</g>"
+
+
+def section_8():
+    cover("section-8-video-voice-and-3d", "A video with a play button, a microphone and a 3D bottle with a turning arrow", [
+        rect(20, 40, 260, 170, "#0c4a6e", INK, 4, 8), path("M22 150Q60 130 100 150T180 150T278 150V206H22Z", "#0ea5e9", "none", 0), *play(150, 118, 34), rect(116, 232, 40, 56, "#64748b", INK, 3, 20), path("M100 262C100 312 172 312 172 262M136 300V322M112 322H160", "none", INK, 5),
+        bottle(330, 60, 1.6), path("M306 296A66 18 0 0 0 440 290", "none", PP, 5), path("M446 276L442 298L424 286Z", PP, PP, 1)])
+    p = [head("The video stays on the internet"), *slide(30, 80, 250, 170, "Our beach", True, 20), rect(76, 122, 158, 104, "#0c4a6e", INK), *play(155, 174, 22), path("M290 166H410", "none", LINE, 6, 'stroke-dasharray="12 9"'), text(350, 146, "internet", size=20, bold=True),
+         path("M440 220C410 220 408 180 440 178C444 140 500 136 512 164C546 156 566 196 540 220Z", "#dbeafe", BLUE[1], 4), text(490, 204, "video", size=20, bold=True)]
+    write("online-video", "A slide with an online video. A dotted line goes to the internet, where the video is. Good: the presentation stays small. Not so good: without internet, nobody sees the video", p + [box(30, 286, 580, 66, GREEN), text(320, 327, "Good: the presentation stays small.", size=21), box(30, 368, 580, 66, RED), text(320, 409, "Careful: without internet, there is no video.", size=21)])
+    p = [head("Trim cuts the ends"), rect(40, 80, 560, 70, "#cbd5e1", INK, 2, 0), rect(180, 80, 280, 70, "#156082", INK, 2, 0), rect(172, 72, 14, 86, "#16a34a", INK, 2, 3), rect(454, 72, 14, 86, "#dc2626", INK, 2, 3), text(110, 122, "cut", size=20), text(320, 123, "This part plays", size=22, bold=True, fill="#ffffff"), text(530, 122, "cut", size=20),
+         text(180, 186, "Start Time", size=20, bold=True), text(460, 186, "End Time", size=20, bold=True), path("M40 340L160 240H480L600 340Z", "#fef3c7", AMBER[1], 4), text(320, 300, "The picture is clear", size=21, bold=True), text(92, 372, "Fade In", size=20, bold=True), text(548, 372, "Fade Out", size=20, bold=True)]
+    write("trim-and-fade", "A long bar is a video. The green mark is the Start Time and the red mark is the End Time. Only the part between them plays. Under it, Fade In makes the picture come slowly at the start, and Fade Out makes it go slowly at the end", p + [text(320, 424, "Trim does not delete anything from the file.", size=20), text(320, 454, "You can move the marks again later.", size=20)])
+    p = [head("Music over some slides")] + [n for i in range(5) for n in slide(24 + i * 120, 130, 108, 74, str(i + 1), i in (1, 2, 3), 24)] + [rect(144, 230, 348, 48, "#7e22ce", INK, 3, 8), text(318, 262, "Music", size=23, bold=True, fill="#ffffff"), arrow("M144 330V284", width=4), text(150, 356, "Start: Automatically", size=20, anchor="start"), arrow("M492 330V284", width=4), text(616, 356, "Stop after 3 slides", size=20, anchor="end")]
+    write("music-across-slides", "Five slides. The sound is on slide 2 and starts automatically. With stop after 3 slides, the music plays on slides 2, 3 and 4 and is quiet on slide 5", p + [text(320, 426, "Count the slide with the sound too: 2, 3, 4.", size=21, bold=True)])
+    pair("one-slide-one-recording", "On the left slide 1 has a voice of 12 seconds, slide 2 has a voice with a mistake, slide 3 has a voice of 9 seconds. On the right only slide 2 is recorded again", "Each slide has its own recording",
+         ("A mistake", ["Slide 2 is wrong.", "Slides 1 and 3", "are fine."], lambda x, y: [n for i, (s, c) in enumerate([("1", "#16a34a"), ("2", RED[1]), ("3", "#16a34a")]) for n in (*slide(x + i * 88, y + 20, 80, 56, s, False, 20), rect(x + 6 + i * 88, y + 92, 68, 26, c, INK, 2, 6))]),
+         ("Record again", ["Only slide 2.", "The others stay."], lambda x, y: [n for i, s in enumerate("123") for n in (*slide(x + i * 88, y + 20, 80, 56, s, i == 1, 20), rect(x + 6 + i * 88, y + 92, 68, 26, "#16a34a", INK, 2, 6))]))
+    pair("record-one-window", "On the left the whole screen is recorded, with a mail window and a password list. On the right only the window Shop is recorded", "Record only what people need",
+         ("The whole screen", ["Mail and passwords", "are in the video"], lambda x, y: [rect(x, y, 260, 170, "#475569", RED[1], 5), rect(x + 14, y + 14, 130, 80), text(x + 79, y + 60, "Shop", size=20, bold=True), rect(x + 120, y + 60, 126, 46), text(x + 183, y + 90, "Mail", size=20, bold=True, fill=RED[1]), rect(x + 60, y + 112, 160, 46), text(x + 140, y + 142, "Passwords", size=20, bold=True, fill=RED[1])]),
+         ("One window", ["Close everything else", "Select Area: Shop"], lambda x, y: [rect(x, y, 260, 170, "#475569"), rect(x + 40, y + 24, 180, 116, "#ffffff", "#16a34a", 6), text(x + 130, y + 90, "Shop", size=26, bold=True)]))
+    p = [head("Turn it and tilt it"), bottle(110, 90, 1.6), bottle(290, 90, 1.6, 1), path("M96 330A56 16 0 0 0 206 326", "none", PP, 5), path("M212 312L208 336L190 322Z", PP, PP, 1), text(150, 384, "Front", size=21, bold=True), text(330, 384, "Back", size=21, bold=True), arrow("M212 196H272", width=5)]
+    p += [f'<g transform="translate(486 206)"><ellipse cx="38" cy="0" rx="62" ry="58" fill="#0e7490" stroke="{INK}" stroke-width="3"/><ellipse cx="38" cy="0" rx="22" ry="20" fill="#dc2626" stroke="{INK}" stroke-width="3"/></g>', text(524, 384, "Top", size=21, bold=True)]
+    write("three-d-views", "The same 3D bottle from three sides: from the front with a yellow label, from the back without the label, and from the top, where you see a round shape with a red cap", p + [text(320, 440, "One model, every side. You need no new picture.", size=21)])
+
+
 for _n in range(1, 12):
     if f"section_{_n}" in globals():
         globals()[f"section_{_n}"]()
