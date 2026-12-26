@@ -1,0 +1,254 @@
+{
+ "title": "Section 2 Notes: Forms and Reports for Work",
+ "summary": "Notes for Access Expert Section 2: control properties, tab order, logos, colour rules, columns and print settings.",
+ "concepts": [
+  {
+   "id": "properties-of-a-control",
+   "lesson": "properties-of-a-control",
+   "title": "Properties of a control",
+   "intro": "<p>The Property Sheet has all the settings of a control.</p>",
+   "terms": [
+    {
+     "term": "Property Sheet",
+     "say": "The panel with all the settings of a form, a report or a control. Press F4 to open it."
+    },
+    {
+     "term": "Enabled",
+     "say": "Says if people can click in a control. With No, the control is grey."
+    },
+    {
+     "term": "Locked",
+     "say": "With Yes, people can click in a box and copy its text, but they cannot change it."
+    },
+    {
+     "term": "ControlTip Text",
+     "say": "A short help text that shows when the mouse stops on a control."
+    }
+   ],
+   "steps": [
+    "Open the form in Layout View.",
+    "Press F4 and click the control.",
+    "Change the setting, and test the form in Form View."
+   ],
+   "images": [
+    {
+     "src": "access-expert/enabled-and-locked.svg",
+     "alt": "A table with three boxes. A normal box can be clicked and changed. A locked box can be clicked and copied. A box with Enabled No cannot be clicked",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Enabled = No for a number that people must copy",
+     "why": "They cannot click in the box.",
+     "right": "Locked = Yes"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Locked = Yes: you can read and copy. Enabled = No: you cannot even click."
+   ]
+  },
+  {
+   "id": "tab-order-and-sort-order",
+   "lesson": "tab-order-and-sort-order",
+   "title": "Tab order and sort order",
+   "intro": "<p>The Tab key and the records follow the way people work.</p>",
+   "terms": [
+    {
+     "term": "Tab order",
+     "say": "The order in which the Tab key goes from one control to the next."
+    },
+    {
+     "term": "Order By",
+     "say": "The setting of a form or report that says how its records are sorted."
+    }
+   ],
+   "steps": [
+    "Form Design > Tab Order.",
+    "Drag the lines, or click Auto Order.",
+    "For the records, set Order By in the Property Sheet of the form."
+   ],
+   "images": [
+    {
+     "src": "access-expert/tab-order.svg",
+     "alt": "Two forms with numbers on the boxes. In the first, the Tab key jumps up and down. In the second, it goes from top to bottom",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Moving a box, and not looking at the tab order",
+     "why": "The Tab key keeps the old order.",
+     "right": "Press Tab through the whole form to test it"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "The Tab key must go through a form in the order in which people work."
+   ]
+  },
+  {
+   "id": "logos-headers-and-footers",
+   "lesson": "logos-headers-and-footers",
+   "title": "Logos, headers and footers",
+   "intro": "<p>Give all forms and reports the same look.</p>",
+   "terms": [
+    {
+     "term": "Form header",
+     "say": "The top part of a form. It stays the same for every record."
+    },
+    {
+     "term": "Form footer",
+     "say": "The bottom part of a form. It is a good place for a note or a phone number."
+    }
+   ],
+   "steps": [
+    "Form Layout Design > Logo.",
+    "Choose a small picture.",
+    "Click Title, and type the title.",
+    "Put contact details in the footer."
+   ],
+   "images": [
+    {
+     "src": "access-expert/form-sections.svg",
+     "alt": "A form with three parts: the header with a logo and title, the detail with the record, and the footer with a phone number",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "The name of one customer as text in the header",
+     "why": "It shows for every customer.",
+     "right": "A box in the detail"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Put the logo and title in the header. Put help and contact details in the footer."
+   ]
+  },
+  {
+   "id": "conditional-formatting",
+   "lesson": "conditional-formatting",
+   "title": "Conditional formatting",
+   "intro": "<p>Rules give a colour to values that need attention.</p>",
+   "terms": [
+    {
+     "term": "Conditional formatting",
+     "say": "Rules that give a value a colour when something is true."
+    }
+   ],
+   "steps": [
+    "Click the control in Layout View.",
+    "Format > Conditional Formatting > New Rule.",
+    "Choose Field Value Is, or Expression Is for another field.",
+    "Put the most important rule at the top."
+   ],
+   "images": [
+    {
+     "src": "access-expert/first-true-rule.svg",
+     "alt": "The cost 365 is tested by two rules. Rule 1, greater than 300, is true, so the box is red and rule 2 is not used",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Greater than 150 above greater than 300",
+     "why": "The first rule is true for both.",
+     "right": "The rule for 300 first"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Access uses the first rule that is true. Put the most important rule at the top."
+   ]
+  },
+  {
+   "id": "reports-in-two-columns",
+   "lesson": "reports-in-two-columns",
+   "title": "Reports in columns",
+   "intro": "<p>Print short records beside each other.</p>",
+   "terms": [
+    {
+     "term": "Multi-column report",
+     "say": "A report that prints its records in two or more columns on each page."
+    },
+    {
+     "term": "Page Setup",
+     "say": "The box where you set the margins, the direction of the page and the columns."
+    }
+   ],
+   "steps": [
+    "Make the report narrow.",
+    "Print Preview > Columns.",
+    "Type the number of columns and the space between them.",
+    "Choose the direction, and look at the preview."
+   ],
+   "images": [
+    {
+     "src": "access-expert/two-columns.svg",
+     "alt": "A page of 19.8 cm inside its margins. Two columns of 9 cm and a space of 0.5 cm need 18.5 cm, so they fit",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Two columns of 10 cm on a portrait page",
+     "why": "20.5 cm is wider than the paper has.",
+     "right": "Two columns of 9 cm"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Columns fit when all the widths and the spaces together are not wider than the paper without its margins."
+   ]
+  },
+  {
+   "id": "print-only-what-you-need",
+   "lesson": "print-only-what-you-need",
+   "title": "Printing",
+   "intro": "<p>Choose what comes out of the printer.</p>",
+   "terms": [
+    {
+     "term": "Print Range",
+     "say": "The setting that says what to print: all, some pages or the selected records."
+    },
+    {
+     "term": "Print Data Only",
+     "say": "Prints the values without labels, lines and titles."
+    }
+   ],
+   "steps": [
+    "Look at the Print Preview.",
+    "Press Ctrl + P.",
+    "Choose Pages or Selected Record(s).",
+    "Check the number of copies."
+   ],
+   "images": [
+    {
+     "src": "access-expert/print-range.svg",
+     "alt": "Three print ranges: All prints every page, Pages 3 to 4 prints two pages, and Selected Records prints one record",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Clicking Print for a table with 4,000 records",
+     "why": "It uses a lot of paper, and people can read private data.",
+     "right": "A filter, or some pages"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Look at the Print Preview first. Then print only the pages or records that you need."
+   ]
+  }
+ ]
+}

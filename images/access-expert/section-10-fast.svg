@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A clock and an index: the index finds a job after 3 records, without it Access reads 4,000</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <circle cx="90" cy="100" r="66" fill="#ffffff" stroke="#a4373a" stroke-width="6"/><path d="M90 58V100L118 116" fill="none" stroke="#a4373a" stroke-width="7" stroke-linecap="round"/>
+  <text x="318" y="62" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">no index: 4,000 read</text>
+  <rect x="182" y="76" width="276" height="26" rx="4" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+  <text x="318" y="144" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">index: 3 read</text>
+  <rect x="182" y="158" width="16" height="26" rx="4" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
+  <rect x="60" y="214" width="360" height="96" rx="10" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="240.0" y="256.55" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Compact, back up, test</text>
+  <text x="240.0" y="285.55" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">a check for every month</text>
+</svg>

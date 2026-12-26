@@ -1,0 +1,4280 @@
+{
+ "lessons": [
+  {
+   "id": "outer-joins",
+   "title": "Outer Joins: Keep Every Customer *",
+   "summary": "Show all the records of one table, also those with no match.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Who is not in the list?",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><p>The boss asks for all the customers with their jobs. You join the tables, and three customers are not there. They have no jobs, so an inner join leaves them out.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Outer join",
+       "say": "A join that keeps all the records of one table, also those with no match."
+      },
+      {
+       "word": "LEFT JOIN",
+       "say": "An outer join that keeps every record of the table on the left, the one before the word JOIN."
+      },
+      {
+       "word": "RIGHT JOIN",
+       "say": "An outer join that keeps every record of the table on the right."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Outer join",
+       "say": "A join that keeps all the records of one table, also those with no match"
+      },
+      {
+       "code": "LEFT JOIN",
+       "say": "An outer join that keeps every record of the table on the left, the one before the word JOIN"
+      },
+      {
+       "code": "RIGHT JOIN",
+       "say": "An outer join that keeps every record of the table on the right"
+      }
+     ],
+     "remember": [
+      "Ask yourself: which table must be complete? The outer join keeps every record of this table."
+     ],
+     "image": {
+      "src": "access-expert/three-joins.svg",
+      "alt": "Three pairs of circles for customers and jobs. An inner join colours only the middle. A left join colours all customers. A right join colours all jobs",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Three choices for one line",
+     "html": "<!--term--><ol><li>Only rows where both tables match (inner join).</li><li>All records of the first table, and the matching ones of the second (left join).</li><li>All records of the second table, and the matching ones of the first (right join).</li></ol><p>In Design View, the line of an outer join has an arrow. It points to the table that can have empty rows.</p>",
+     "terms": [
+      {
+       "word": "Join Properties",
+       "say": "The box where you choose one of three kinds of join. Double-click the line to open it."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Join Properties",
+       "say": "The box where you choose one of three kinds of join. Double-click the line to open it"
+      }
+     ],
+     "access": {
+      "mouse": "In the Design View of a query, double-click the line between the tables.",
+      "note": "The name of the table that must be complete is in the sentence that starts with <strong>Include ALL records from</strong>."
+     },
+     "after": "<p>With three tables, Access can say that the SQL has <strong>ambiguous outer joins</strong>. Then make one join in a first query, and use this query in a second one.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Customers LEFT JOIN Jobs. Yuki Mori has no jobs. What do you see?",
+     "options": [
+      "Her name, and an empty job",
+      "Nothing about her",
+      "Her name with JobID 0",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "The left table is complete. The fields of Jobs are Null.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You want every engineer, also one with no jobs. FROM Jobs ... JOIN Engineers. Which word is missing?",
+     "options": [
+      "RIGHT",
+      "LEFT",
+      "INNER",
+      "FULL"
+     ],
+     "answer": 0,
+     "explain": "Engineers is after the word JOIN, so it is the right table.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Join Properties",
+     "html": "<p>The query <strong>All customers</strong> has 12 rows, and three customers are missing.</p><ol><li>Open <strong>Join Properties</strong> and choose the option that includes <strong>all records from Customers</strong>.</li><li>Run the query. How many rows are there now?</li><li>Look at the SQL.</li></ol><p>Type the number of rows under the database.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ]
+      ],
+      "open": "All customers",
+      "queries": [
+       {
+        "name": "All customers",
+        "sql": "SELECT Customers.Last_Name, Jobs.JobID, Jobs.Cost\nFROM Customers INNER JOIN Jobs ON Customers.CustomerID = Jobs.CustomerID;"
+       }
+      ],
+      "lab": {
+       "tools": [
+        "jprop",
+        "run"
+       ],
+       "view": "design",
+       "ask": [
+        [
+         "rows",
+         "Rows in the result"
+        ]
+       ]
+      }
+     },
+     "hint": "Option 2 keeps all the records of the first table, Customers.",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "The query keeps every customer",
+       "fail": "I found {got}.",
+       "name": "All customers",
+       "sql": "SELECT Last_Name, JobID, Cost FROM Customers LEFT JOIN Jobs ON Customers.CustomerID=Jobs.CustomerID"
+      },
+      {
+       "type": "x_text",
+       "label": "The SQL has a LEFT JOIN",
+       "fail": "I do not see a LEFT JOIN.",
+       "at": "Q:All customers",
+       "has": [
+        "left\\s+(outer\\s+)?join"
+       ]
+      },
+      {
+       "type": "x_ans",
+       "label": "The number of rows",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "rows",
+       "is": "15"
+      }
+     ],
+     "solution": [
+      "[Join Properties: Join = Customers to Jobs; Include = 2]",
+      "[Run]",
+      "Answer: rows = 15"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Write it yourself",
+     "html": "<p>In SQL View, make a query that shows <strong>every engineer</strong> and the <strong>JobID</strong> of each job, also for engineers with no jobs. Show <strong>Engineer</strong> and <strong>JobID</strong>, sorted by <strong>Engineer</strong>. Save it as <strong>Engineer jobs</strong>.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Engineers",
+        "fields": [
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Engineer",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Mobile",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Hour_Rate",
+          "money"
+         ]
+        ],
+        "key": "EngineerID",
+        "rows": [
+         [
+          "E1",
+          "Ros Kelly",
+          "555 0201",
+          48
+         ],
+         [
+          "E2",
+          "Dan Ferro",
+          "555 0202",
+          52
+         ],
+         [
+          "E3",
+          "Amy Tran",
+          "555 0203",
+          48
+         ],
+         [
+          "E4",
+          "Joel Banks",
+          "555 0204",
+          45
+         ]
+        ]
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Engineers",
+        "EngineerID",
+        "Jobs",
+        "EngineerID",
+        true
+       ]
+      ],
+      "open": "Engineers",
+      "lab": {
+       "tools": [
+        "run",
+        "saveq",
+        "newq"
+       ]
+      }
+     },
+     "hint": "Engineers LEFT JOIN Jobs, or Jobs RIGHT JOIN Engineers. Both are right.",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "It shows every engineer, also Joel Banks",
+       "fail": "I found {got}.",
+       "name": "Engineer jobs",
+       "sql": "SELECT Engineer, JobID FROM Engineers LEFT JOIN Jobs ON Engineers.EngineerID=Jobs.EngineerID ORDER BY Engineer"
+      },
+      {
+       "type": "x_text",
+       "label": "It is sorted by Engineer",
+       "fail": "There is no ORDER BY Engineer.",
+       "at": "Q:Engineer jobs",
+       "has": [
+        "order\\s+by[\\s\\S]*engineer"
+       ]
+      }
+     ],
+     "solution": [
+      "[New Query in SQL View]",
+      "SQL:\nSELECT e.Engineer, j.JobID\nFROM Engineers AS e\nLEFT JOIN Jobs AS j\nON e.EngineerID = j.EngineerID\nORDER BY e.Engineer;",
+      "[Run]",
+      "[Save As: Name = Engineer jobs]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "find-unmatched-records",
+   "title": "Find Unmatched Records *",
+   "summary": "Find what is not there: customers with no jobs, boilers with no service.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The empty side tells you",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><p>After an outer join, the records with no partner have Null on the other side. Test for Null, and only they stay.</p>",
+     "terms": [
+      {
+       "word": "Unmatched record",
+       "say": "A record with no partner in the other table, such as a customer with no jobs."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Unmatched record",
+       "say": "A record with no partner in the other table, such as a customer with no jobs"
+      }
+     ],
+     "remember": [
+      "An outer join and Is Null on the other side find the records with no match."
+     ],
+     "image": {
+      "src": "access-expert/is-null-finds-them.svg",
+      "alt": "A left join of customers and jobs. Dvorak, Mori and Quinn have an empty JobID. The condition Is Null keeps only these three rows",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Create > Query Wizard > Find Unmatched Query Wizard",
+      "note": "The first table is the one with the records that you want to see. The second table is the one where the partner is missing."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You look for customers with no boiler. Which table is complete in the outer join?",
+     "options": [
+      "Customers",
+      "Boilers",
+      "Both",
+      "None of them"
+     ],
+     "answer": 0,
+     "explain": "You want to see customers, so Customers must be complete.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake: ... Customers INNER JOIN Jobs ON ... WHERE Jobs.JobID Is Null",
+     "options": [
+      "It must be a LEFT JOIN",
+      "It must be = Null",
+      "It must be Is Not Null",
+      "JobID must be a text"
+     ],
+     "answer": 0,
+     "explain": "An inner join has no rows with an empty JobID, so the result is always empty.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "The wizard",
+     "html": "<p>Use the <strong>Find Unmatched Query Wizard</strong> to find <strong>customers with no boiler</strong> in the table Boilers. The matching field is <strong>CustomerID</strong>. Show <strong>Last_Name</strong> and <strong>Phone</strong>. Call it <strong>No boiler</strong>. Then look at its SQL.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Boilers",
+        "fields": [
+         [
+          "BoilerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Maker",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Fuel",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Fitted",
+          "date"
+         ]
+        ],
+        "key": "BoilerID",
+        "rows": [
+         [
+          "B201",
+          "C101",
+          "Hearthline",
+          "Gas",
+          "2016-10-04"
+         ],
+         [
+          "B202",
+          "C102",
+          "Calder",
+          "Oil",
+          "2009-03-18"
+         ],
+         [
+          "B203",
+          "C103",
+          "Hearthline",
+          "Gas",
+          "2019-11-22"
+         ],
+         [
+          "B204",
+          "C104",
+          "Emberly",
+          "Gas",
+          "2021-05-06"
+         ],
+         [
+          "B205",
+          "C105",
+          "Calder",
+          "Oil",
+          "2012-09-14"
+         ],
+         [
+          "B206",
+          "C106",
+          "Emberly",
+          "Gas",
+          "2023-01-30"
+         ],
+         [
+          "B207",
+          "C107",
+          "Hearthline",
+          "Gas",
+          "2015-06-11"
+         ],
+         [
+          "B208",
+          "C108",
+          "Calder",
+          "Gas",
+          "2018-02-27"
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Boilers",
+        "CustomerID",
+        true
+       ]
+      ],
+      "open": "Customers",
+      "lab": {
+       "tools": [
+        "unmatched",
+        "run"
+       ]
+      }
+     },
+     "hint": "The first table is Customers. The second one is Boilers.",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "It shows the customers with no boiler",
+       "fail": "I found {got}.",
+       "name": "No boiler",
+       "sql": "SELECT Last_Name, Phone FROM Customers LEFT JOIN Boilers ON Customers.CustomerID=Boilers.CustomerID WHERE Boilers.CustomerID Is Null",
+       "names": true
+      },
+      {
+       "type": "x_at",
+       "label": "You looked at the SQL",
+       "fail": "The query is in the view {got}.",
+       "at": "view",
+       "is": "sql"
+      }
+     ],
+     "solution": [
+      "[Find Unmatched Query Wizard: Table with the records you want = Customers; Table with the related records = Boilers; Matching field = CustomerID; Fields to show = Last_Name, Phone; Name = No boiler]",
+      "[SQL View]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Jobs with no parts",
+     "html": "<p>Write it yourself: show <strong>JobID</strong>, <strong>Kind</strong> and <strong>Cost</strong> of the jobs that have <strong>no record</strong> in <strong>Parts_Used</strong>. Save it as <strong>No parts</strong>.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Parts_Used",
+        "fields": [
+         [
+          "PartUseID",
+          "auto"
+         ],
+         [
+          "JobID",
+          "number"
+         ],
+         [
+          "Part_Name",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Quantity",
+          "number"
+         ],
+         [
+          "Price",
+          "money"
+         ]
+        ],
+        "key": "PartUseID",
+        "rows": [
+         [
+          1,
+          2,
+          "Pump",
+          1,
+          74
+         ],
+         [
+          2,
+          3,
+          "Seal",
+          2,
+          6
+         ],
+         [
+          3,
+          5,
+          "Control board",
+          1,
+          128
+         ],
+         [
+          4,
+          5,
+          "Seal",
+          3,
+          6
+         ],
+         [
+          5,
+          6,
+          "Valve",
+          1,
+          31
+         ],
+         [
+          6,
+          8,
+          "Fan",
+          1,
+          58
+         ],
+         [
+          7,
+          9,
+          "Valve",
+          2,
+          31
+         ],
+         [
+          8,
+          11,
+          "Heat exchanger",
+          1,
+          160
+         ],
+         [
+          9,
+          11,
+          "Seal",
+          4,
+          6
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Jobs",
+        "JobID",
+        "Parts_Used",
+        "JobID",
+        true
+       ]
+      ],
+      "open": "Jobs",
+      "lab": {
+       "tools": [
+        "run",
+        "saveq",
+        "newq"
+       ]
+      }
+     },
+     "hint": "Jobs LEFT JOIN Parts_Used, and then WHERE Parts_Used.JobID Is Null. Write Jobs.JobID in SELECT.",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "It shows the jobs with no parts",
+       "fail": "I found {got}.",
+       "name": "No parts",
+       "sql": "SELECT Jobs.JobID, Kind, Cost FROM Jobs LEFT JOIN Parts_Used ON Jobs.JobID=Parts_Used.JobID WHERE Parts_Used.JobID Is Null"
+      }
+     ],
+     "solution": [
+      "[New Query in SQL View]",
+      "SQL:\nSELECT j.JobID, j.Kind, j.Cost\nFROM Jobs AS j\nLEFT JOIN Parts_Used AS p\nON j.JobID = p.JobID\nWHERE p.JobID Is Null;",
+      "[Run]",
+      "[Save As: Name = No parts]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "totals-that-show-zero",
+   "title": "Totals That Show Zero: Nz *",
+   "summary": "Show 0 for a customer with no jobs, and not an empty box.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Empty is not zero",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Nz",
+       "say": "A function that puts another value, such as 0, in place of Null."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Nz",
+       "say": "A function that puts another value, such as 0, in place of Null"
+      }
+     ],
+     "remember": [
+      "Nz goes around the total: Nz(Sum(Cost), 0)."
+     ],
+     "image": {
+      "src": "access-expert/nz-shows-zero.svg",
+      "alt": "Without Nz, the total of Mori is empty. With Nz, it is zero",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Count is different. <strong>Count(JobID)</strong> counts only values, so it gives 0 by itself. <strong>Count(*)</strong> counts rows, so it gives 1 for a customer with no jobs.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict the result: Cost is Null. What is Cost + 10?",
+     "options": [
+      "Null",
+      "10",
+      "0",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "A sum with an unknown value is unknown.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You want the number of jobs of each customer, with 0 for no jobs. What do you write after a LEFT JOIN?",
+     "options": [
+      "Count(Jobs.JobID)",
+      "Count(*)",
+      "Sum(Jobs.JobID)",
+      "Count(Customers.CustomerID)"
+     ],
+     "answer": 0,
+     "explain": "Count(*) would show 1 for a customer with no jobs, because there is one row.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "What did each customer pay?",
+     "html": "<p>Show <strong>every</strong> customer with:</p><ul><li><strong>Last_Name</strong>;</li><li><strong>Jobs_Count</strong>: the number of jobs, 0 for no jobs;</li><li><strong>Total_Cost</strong>: the sum of Cost, 0 for no jobs.</li></ul><p>The biggest total comes first. Save it as <strong>Customer totals</strong>.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ]
+      ],
+      "open": "Customers",
+      "lab": {
+       "tools": [
+        "run",
+        "saveq",
+        "newq"
+       ]
+      }
+     },
+     "hint": "Count(j.JobID) AS Jobs_Count, and Nz(Sum(j.Cost), 0) AS Total_Cost. Group by Last_Name.",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "It shows ten customers with the right numbers",
+       "fail": "I found {got}.",
+       "name": "Customer totals",
+       "sql": "SELECT Last_Name, Count(JobID) AS Jobs_Count, Nz(Sum(Cost),0) AS Total_Cost FROM Customers LEFT JOIN Jobs ON Customers.CustomerID=Jobs.CustomerID GROUP BY Last_Name ORDER BY Nz(Sum(Cost),0) DESC",
+       "names": true
+      },
+      {
+       "type": "x_text",
+       "label": "It uses Nz, and sorts with the biggest first",
+       "fail": "Use Nz around the sum, and ORDER BY ... DESC.",
+       "at": "Q:Customer totals",
+       "has": [
+        "nz\\s*\\(\\s*sum",
+        "order\\s+by[\\s\\S]*desc"
+       ]
+      }
+     ],
+     "solution": [
+      "[New Query in SQL View]",
+      "SQL:\nSELECT c.Last_Name,\nCount(j.JobID) AS Jobs_Count,\nNz(Sum(j.Cost), 0)\nAS Total_Cost\nFROM Customers AS c\nLEFT JOIN Jobs AS j\nON c.CustomerID = j.CustomerID\nGROUP BY c.Last_Name\nORDER BY Nz(Sum(j.Cost), 0) DESC;",
+      "[Run]",
+      "[Save As: Name = Customer totals]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "too-many-rows",
+   "title": "When a Join Gives Too Many Rows *",
+   "summary": "See why a total is too big, and repair it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One job, two rows",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><p>This is the most common mistake in reports with several tables. The numbers look normal, and they are wrong.</p>",
+     "terms": [
+      {
+       "word": "Row multiplication",
+       "say": "When one record shows many times, because it has many partners. Totals are then too big."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Row multiplication",
+       "say": "When one record shows many times, because it has many partners. Totals are then too big"
+      }
+     ],
+     "remember": [
+      "Before you trust a sum, check the number of rows. One job must be one row."
+     ],
+     "image": {
+      "src": "access-expert/too-many-rows.svg",
+      "alt": "Job 5 costs 320 and has two parts. After the join with Parts_Used it is there twice, so the sum is 640",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Jobs has 12 records. After a join with Parts_Used, the query has 9 rows, and some JobIDs are there twice. Can you trust Sum(Cost)?",
+     "options": [
+      "No, some jobs are added twice",
+      "Yes, 9 is fewer than 12",
+      "Yes, Access removes the doubles",
+      "Only if the jobs are paid"
+     ],
+     "answer": 0,
+     "explain": "A job with two parts is there two times, and jobs with no parts are not there at all.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the best repair?",
+     "options": [
+      "Add the parts in a query of their own, then join",
+      "Use DISTINCT in the sum",
+      "Divide the sum by 2",
+      "Delete the doubles by hand"
+     ],
+     "answer": 0,
+     "explain": "Then each job has one row for its parts.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "The right profit",
+     "html": "<p>The boss wants the cost of each job, the cost of its parts, and what is left. The query <strong>Parts per job</strong> already adds the parts of each job.</p><p>Use <strong>Jobs</strong> and <strong>this query</strong>. Show <strong>every job</strong> with:</p><ul><li><strong>JobID</strong> and <strong>Cost</strong>;</li><li><strong>Parts</strong>: Parts_Cost, with 0 when the job has no parts;</li><li><strong>Left_Over</strong>: Cost minus Parts_Cost (count no parts as 0).</li></ul><p>Save it as <strong>Profit</strong>. It must have 12 rows.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Parts_Used",
+        "fields": [
+         [
+          "PartUseID",
+          "auto"
+         ],
+         [
+          "JobID",
+          "number"
+         ],
+         [
+          "Part_Name",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Quantity",
+          "number"
+         ],
+         [
+          "Price",
+          "money"
+         ]
+        ],
+        "key": "PartUseID",
+        "rows": [
+         [
+          1,
+          2,
+          "Pump",
+          1,
+          74
+         ],
+         [
+          2,
+          3,
+          "Seal",
+          2,
+          6
+         ],
+         [
+          3,
+          5,
+          "Control board",
+          1,
+          128
+         ],
+         [
+          4,
+          5,
+          "Seal",
+          3,
+          6
+         ],
+         [
+          5,
+          6,
+          "Valve",
+          1,
+          31
+         ],
+         [
+          6,
+          8,
+          "Fan",
+          1,
+          58
+         ],
+         [
+          7,
+          9,
+          "Valve",
+          2,
+          31
+         ],
+         [
+          8,
+          11,
+          "Heat exchanger",
+          1,
+          160
+         ],
+         [
+          9,
+          11,
+          "Seal",
+          4,
+          6
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Jobs",
+        "JobID",
+        "Parts_Used",
+        "JobID",
+        true
+       ]
+      ],
+      "open": "Jobs",
+      "queries": [
+       {
+        "name": "Parts per job",
+        "sql": "SELECT JobID,\nSum(Quantity*Price) AS Parts_Cost\nFROM Parts_Used\nGROUP BY JobID;"
+       }
+      ],
+      "lab": {
+       "tools": [
+        "run",
+        "saveq",
+        "newq"
+       ]
+      }
+     },
+     "hint": "Jobs AS j LEFT JOIN [Parts per job] AS p ON j.JobID = p.JobID. Then use Nz(p.Parts_Cost, 0) two times.",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "It shows 12 jobs with the right numbers",
+       "fail": "I found {got}.",
+       "name": "Profit",
+       "sql": "SELECT Jobs.JobID, Cost, Nz(Parts_Cost,0) AS Parts, Cost-Nz(Parts_Cost,0) AS Left_Over FROM Jobs LEFT JOIN [Parts per job] ON Jobs.JobID=[Parts per job].JobID",
+       "names": true
+      }
+     ],
+     "solution": [
+      "[New Query in SQL View]",
+      "SQL:\nSELECT j.JobID, j.Cost,\nNz(p.Parts_Cost, 0) AS Parts,\nj.Cost - Nz(p.Parts_Cost, 0)\nAS Left_Over\nFROM Jobs AS j\nLEFT JOIN [Parts per job] AS p\nON j.JobID = p.JobID;",
+      "[Run]",
+      "[Save As: Name = Profit]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "union",
+   "title": "UNION: Two Lists in One *",
+   "summary": "Put two results under each other.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Under, not beside",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><p>A join puts fields <strong>beside</strong> each other. A union puts records <strong>under</strong> each other.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "UNION",
+       "say": "Puts the results of two queries under each other, as one list."
+      },
+      {
+       "word": "UNION ALL",
+       "say": "The same as UNION, but it keeps records that are there twice."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "UNION",
+       "say": "Puts the results of two queries under each other, as one list"
+      },
+      {
+       "code": "UNION ALL",
+       "say": "The same as UNION, but it keeps records that are there twice"
+      }
+     ],
+     "remember": [
+      "Both parts of a UNION need the same number of columns, in the same order."
+     ],
+     "image": {
+      "src": "access-expert/union-two-lists.svg",
+      "alt": "The phone list of customers and the phone list of engineers become one list under each other",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Query Design > Query Type > Union",
+      "note": "A union query has only SQL View. ORDER BY goes once, at the very end."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Both lists have the row “Kelly, 555 0201”. How often does UNION show it?",
+     "options": [
+      "Once",
+      "Twice",
+      "Never",
+      "It asks you"
+     ],
+     "answer": 0,
+     "explain": "UNION removes doubles. UNION ALL keeps both.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "The first part has 3 columns, and the second part has 2. What happens?",
+     "options": [
+      "Access shows an error",
+      "The third column is empty",
+      "Access adds a column",
+      "Only the first part shows"
+     ],
+     "answer": 0,
+     "explain": "Both parts need the same number. You can add an empty one: \"\" AS Town.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You add the sales of two shops with UNION. Two sales are the same: 20.00 on the same day. What goes wrong?",
+     "options": [
+      "One of the two sales is lost",
+      "The sum is too big",
+      "The dates are mixed",
+      "Nothing goes wrong"
+     ],
+     "answer": 0,
+     "explain": "UNION thinks that they are doubles. For sums, use UNION ALL.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "One phone list",
+     "html": "<p>The office wants one phone list of customers and engineers, with three columns:</p><ul><li><strong>Person</strong>: Last_Name of a customer, or Engineer;</li><li><strong>Number</strong>: Phone or Mobile;</li><li><strong>Who</strong>: the word <strong>Customer</strong> or the word <strong>Engineer</strong>.</li></ul><p>Leave out customers with no phone. Sort by <strong>Person</strong>. Save it as <strong>Phone list</strong>.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Engineers",
+        "fields": [
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Engineer",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Mobile",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Hour_Rate",
+          "money"
+         ]
+        ],
+        "key": "EngineerID",
+        "rows": [
+         [
+          "E1",
+          "Ros Kelly",
+          "555 0201",
+          48
+         ],
+         [
+          "E2",
+          "Dan Ferro",
+          "555 0202",
+          52
+         ],
+         [
+          "E3",
+          "Amy Tran",
+          "555 0203",
+          48
+         ],
+         [
+          "E4",
+          "Joel Banks",
+          "555 0204",
+          45
+         ]
+        ]
+       }
+      ],
+      "open": "Customers",
+      "lab": {
+       "tools": [
+        "run",
+        "saveq",
+        "newq"
+       ]
+      }
+     },
+     "hint": "Give the new names in the first SELECT: Last_Name AS Person, Phone AS [Number], \"Customer\" AS Who. ORDER BY Person goes at the end.",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "It shows 12 people in the right order",
+       "fail": "I found {got}.",
+       "name": "Phone list",
+       "sql": "SELECT Last_Name AS Person, Phone AS [Number], 'Customer' AS Who FROM Customers WHERE Phone Is Not Null UNION SELECT Engineer, Mobile, 'Engineer' FROM Engineers ORDER BY Person",
+       "order": true,
+       "names": true
+      }
+     ],
+     "solution": [
+      "[New Query in SQL View]",
+      "SQL:\nSELECT Last_Name AS Person,\nPhone AS [Number],\n\"Customer\" AS Who\nFROM Customers\nWHERE Phone Is Not Null\nUNION\nSELECT Engineer, Mobile,\n\"Engineer\"\nFROM Engineers\nORDER BY Person;",
+      "[Run]",
+      "[Save As: Name = Phone list]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subqueries",
+   "title": "A Query inside a Query *",
+   "summary": "Use the answer of one query as a value in another one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The brackets run first",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Subquery",
+       "say": "A query in round brackets inside another query."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Subquery",
+       "say": "A query in round brackets inside another query"
+      }
+     ],
+     "remember": [
+      "Test the query in the brackets alone first. Then put it into the big query."
+     ],
+     "image": {
+      "src": "access-expert/subquery-in-brackets.svg",
+      "alt": "The inner query works out the average cost, 160. The outer query then shows the jobs above it",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">You want</th><th scope=\"col\">Condition</th></tr></thead><tbody><tr><td>more than the average</td><td>Cost > (SELECT Avg(Cost) FROM Jobs)</td></tr><tr><td>customers who have a job</td><td>CustomerID In (SELECT CustomerID FROM Jobs)</td></tr><tr><td>the newest job</td><td>Job_Date = (SELECT Max(Job_Date) FROM Jobs)</td></tr></tbody></table></div><p>You can type a subquery in the row Criteria of Design View too.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is WHERE Cost > Avg(Cost) wrong?",
+     "options": [
+      "WHERE cannot use a total",
+      "Avg needs a date",
+      "Cost must be in brackets",
+      "It is not wrong"
+     ],
+     "answer": 0,
+     "explain": "WHERE looks at one record. The average needs all of them, so it goes in a query of its own.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A subquery after the = sign gives 5 rows. What does Access say?",
+     "options": [
+      "At most one record can be returned",
+      "Data type mismatch",
+      "Enter Parameter Value",
+      "Nothing, it uses the first row"
+     ],
+     "answer": 0,
+     "explain": "One value is needed there. For a list, use In.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Above the average",
+     "html": "<p>Show <strong>JobID</strong>, <strong>Kind</strong> and <strong>Cost</strong> of the jobs that cost <strong>more than the average</strong> job. Do not type the average as a number. Save it as <strong>Dear jobs</strong>.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Jobs",
+      "lab": {
+       "tools": [
+        "run",
+        "saveq",
+        "newq"
+       ]
+      }
+     },
+     "hint": "WHERE Cost > (SELECT Avg(Cost) FROM Jobs)",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "It shows the right jobs",
+       "fail": "I found {got}.",
+       "name": "Dear jobs",
+       "sql": "SELECT JobID, Kind, Cost FROM Jobs WHERE Cost>(SELECT Avg(Cost) FROM Jobs)"
+      },
+      {
+       "type": "x_text",
+       "label": "It works out the average with a subquery",
+       "fail": "There is no subquery with Avg.",
+       "at": "Q:Dear jobs",
+       "has": [
+        "\\(\\s*select[\\s\\S]*avg"
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "It is still right when a cost changes",
+       "fail": "When I try it: {got}.",
+       "do": [
+        "[Open Jobs]",
+        "Record 1: Cost = 2000"
+       ],
+       "then": [
+        {
+         "type": "x_same",
+         "label": "",
+         "fail": "I found {got}.",
+         "name": "Dear jobs",
+         "sql": "SELECT JobID, Kind, Cost FROM Jobs WHERE Cost>(SELECT Avg(Cost) FROM Jobs)"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[New Query in SQL View]",
+      "SQL:\nSELECT JobID, Kind, Cost\nFROM Jobs\nWHERE Cost >\n(SELECT Avg(Cost) FROM Jobs);",
+      "[Run]",
+      "[Save As: Name = Dear jobs]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Customers with an open bill",
+     "html": "<p>Show <strong>First_Name</strong>, <strong>Last_Name</strong> and <strong>Phone</strong> of the customers who have a job that is <strong>not paid</strong>. Each customer must show only <strong>once</strong>. Use <strong>In</strong> and a subquery. Save it as <strong>Please call</strong>.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ]
+      ],
+      "open": "Customers",
+      "lab": {
+       "tools": [
+        "run",
+        "saveq",
+        "newq"
+       ]
+      }
+     },
+     "hint": "WHERE CustomerID In (SELECT CustomerID FROM Jobs WHERE Paid = False)",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "It shows each of the right customers once",
+       "fail": "I found {got}.",
+       "name": "Please call",
+       "sql": "SELECT First_Name, Last_Name, Phone FROM Customers WHERE CustomerID In (SELECT CustomerID FROM Jobs WHERE Not Paid)"
+      },
+      {
+       "type": "x_text",
+       "label": "It uses In with a subquery",
+       "fail": "I do not see In (SELECT ...).",
+       "at": "Q:Please call",
+       "has": [
+        "\\bin\\s*\\(\\s*select"
+       ]
+      }
+     ],
+     "solution": [
+      "[New Query in SQL View]",
+      "SQL:\nSELECT First_Name,\nLast_Name, Phone\nFROM Customers\nWHERE CustomerID In\n(SELECT CustomerID FROM Jobs\nWHERE Paid = False);",
+      "[Run]",
+      "[Save As: Name = Please call]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "change-data-with-sql",
+   "title": "Change Data with SQL: UPDATE, INSERT, DELETE *",
+   "summary": "Change, add and delete many records with one query, and stay safe.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Strong tools",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term--><!--term--><p><strong>Always back up first.</strong> Access asks “You are about to update 3 row(s)”. After Yes, there is no way back.</p>",
+     "terms": [
+      {
+       "word": "UPDATE",
+       "say": "Changes values in many records at once."
+      },
+      {
+       "word": "INSERT INTO",
+       "say": "Adds new records to a table."
+      },
+      {
+       "word": "DELETE",
+       "say": "Takes whole records out of a table."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "UPDATE",
+       "say": "Changes values in many records at once"
+      },
+      {
+       "code": "INSERT INTO",
+       "say": "Adds new records to a table"
+      },
+      {
+       "code": "DELETE",
+       "say": "Takes whole records out of a table"
+      }
+     ],
+     "remember": [
+      "Back up first. Write the WHERE as a SELECT, look at the records, and only then change the first line."
+     ],
+     "image": {
+      "src": "access-expert/safe-change.svg",
+      "alt": "Four steps to change data safely: back up, look with SELECT, change the first line, check the number of rows",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">SQL</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>UPDATE Jobs SET Paid = True WHERE JobID = 3;</td><td>changes one job</td></tr><tr><td>INSERT INTO Engineers (EngineerID, Engineer) VALUES (\"E5\", \"Mia Frost\");</td><td>adds one engineer</td></tr><tr><td>DELETE FROM Jobs WHERE Job_Date < #1-Jan-2020#;</td><td>deletes old jobs</td></tr></tbody></table></div>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You run UPDATE Jobs SET Paid = True; with no WHERE. What happens?",
+     "options": [
+      "Every job is paid now",
+      "Nothing",
+      "Access asks which job",
+      "Only the first job changes"
+     ],
+     "answer": 0,
+     "explain": "Without WHERE, the change is for all the records.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Your task says: 2 records. Access says: you are about to delete 9 row(s). What do you do?",
+     "options": [
+      "Click No, and check the WHERE",
+      "Click Yes, and check later",
+      "Click Yes two times",
+      "Close the computer"
+     ],
+     "answer": 0,
+     "explain": "The number is your last warning.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Access does not delete a customer, “because table Jobs includes related records”. Why is this good?",
+     "options": [
+      "Jobs with no customer would stay",
+      "The customer is still owed money",
+      "The table Jobs is full",
+      "The query has a spelling mistake"
+     ],
+     "answer": 0,
+     "explain": "Referential integrity protects the jobs.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "New prices, new engineer",
+     "html": "<p>First <strong>back up</strong> the database. Then write and run two queries:</p><ol><li>Every <strong>Service</strong> job with a date <strong>from 1 February 2027 on</strong> now costs <strong>95</strong>. Save the query as <strong>New price</strong>.</li><li>Add the engineer <strong>E5</strong>, <strong>Mia Frost</strong>, mobile <strong>555 0205</strong>, hour rate <strong>46</strong>. Save it as <strong>Add Mia</strong>.</li></ol><p>Run each query only once.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Engineers",
+        "fields": [
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Engineer",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Mobile",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Hour_Rate",
+          "money"
+         ]
+        ],
+        "key": "EngineerID",
+        "rows": [
+         [
+          "E1",
+          "Ros Kelly",
+          "555 0201",
+          48
+         ],
+         [
+          "E2",
+          "Dan Ferro",
+          "555 0202",
+          52
+         ],
+         [
+          "E3",
+          "Amy Tran",
+          "555 0203",
+          48
+         ],
+         [
+          "E4",
+          "Joel Banks",
+          "555 0204",
+          45
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Engineers",
+        "EngineerID",
+        "Jobs",
+        "EngineerID",
+        true
+       ]
+      ],
+      "open": "Jobs",
+      "lab": {
+       "tools": [
+        "run",
+        "saveq",
+        "newq",
+        "backup"
+       ]
+      }
+     },
+     "hint": "Click Back Up Database first. UPDATE Jobs SET Cost = 95 WHERE two conditions.",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "You made a backup before the first change",
+       "fail": "Back up {got}. Use Reset database, and begin with the backup.",
+       "what": "backup",
+       "is": {},
+       "before": "action"
+      },
+      {
+       "type": "x_data",
+       "label": "Three service jobs cost 95 now",
+       "fail": "I found {got}.",
+       "sql": "SELECT Count(*) FROM Jobs WHERE Kind='Service' AND Job_Date>=#1-Feb-2027# AND Cost=95",
+       "is": "3"
+      },
+      {
+       "type": "x_data",
+       "label": "The other jobs did not change",
+       "fail": "The sum of all jobs is {got}, and it must be $1,950.00.",
+       "sql": "SELECT Sum(Cost) FROM Jobs",
+       "is": "$1,950.00"
+      },
+      {
+       "type": "x_data",
+       "label": "Mia Frost is in Engineers, once",
+       "fail": "I found {got}.",
+       "sql": "SELECT Engineer, Mobile, Hour_Rate FROM Engineers WHERE EngineerID='E5'",
+       "is": "Mia Frost|555 0205|$46.00"
+      },
+      {
+       "type": "x_at",
+       "label": "The query New price is saved",
+       "fail": "It is not there yet.",
+       "at": "Q:New price"
+      },
+      {
+       "type": "x_at",
+       "label": "The query Add Mia is saved",
+       "fail": "It is not there yet.",
+       "at": "Q:Add Mia"
+      }
+     ],
+     "solution": [
+      "[Back Up Database]",
+      "[New Query in SQL View]",
+      "SQL:\nUPDATE Jobs\nSET Cost = 95\nWHERE Kind = \"Service\"\nAnd Job_Date >= #1-Feb-2027#;",
+      "[Run]",
+      "[Save As: Name = New price]",
+      "[New Query in SQL View]",
+      "SQL:\nINSERT INTO Engineers\n(EngineerID, Engineer,\nMobile, Hour_Rate)\nVALUES (\"E5\", \"Mia Frost\",\n\"555 0205\", 46);",
+      "[Run]",
+      "[Save As: Name = Add Mia]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "silver-key-locksmiths",
+   "title": "Quiz and Project: Silver Key Locksmiths",
+   "summary": "Answer the section quiz, then answer hard questions about a small firm.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "You need every area, also areas with no calls. What do you use?",
+     "options": [
+      "An outer join",
+      "An inner join",
+      "UNION",
+      "DISTINCT"
+     ],
+     "answer": 0,
+     "explain": "The table Areas must be complete.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What does WHERE Calls.CallID Is Null find after a LEFT JOIN?",
+     "options": [
+      "Areas with no calls",
+      "Calls with no fee",
+      "All the calls",
+      "Deleted calls"
+     ],
+     "answer": 0,
+     "explain": "The empty side shows where the partner is missing.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A sum is too big after you add a third table. What is the usual reason?",
+     "options": [
+      "Some records are in the result twice",
+      "The numbers are text",
+      "ORDER BY is missing",
+      "The table has no key"
+     ],
+     "answer": 0,
+     "explain": "One record with two partners gives two rows.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the last thing to look at before you click Yes?",
+     "options": [
+      "The number of rows in the message",
+      "The name of the query",
+      "The colours of the SQL",
+      "The size of the file"
+     ],
+     "answer": 0,
+     "explain": "If it is not the number that you expect, click No.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: all the areas",
+     "html": "<p>Show <strong>every area</strong> with:</p><ul><li><strong>Area_Name</strong>;</li><li><strong>Calls_Count</strong>: the number of calls, 0 for no calls;</li><li><strong>Total_Fee</strong>: the sum of Fee, 0 for no calls.</li></ul><p>Sort by <strong>Area_Name</strong>. Save it as <strong>Area report</strong>.</p>",
+     "base": {
+      "file": "silver-key",
+      "tables": [
+       {
+        "name": "Areas",
+        "fields": [
+         [
+          "AreaID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Area_Name",
+          "text"
+         ],
+         [
+          "Van",
+          "text"
+         ]
+        ],
+        "key": "AreaID",
+        "rows": [
+         [
+          "A1",
+          "Old Town",
+          "Van 1"
+         ],
+         [
+          "A2",
+          "Riverside",
+          "Van 2"
+         ],
+         [
+          "A3",
+          "Hill Top",
+          "Van 1"
+         ],
+         [
+          "A4",
+          "Docks",
+          "Van 2"
+         ],
+         [
+          "A5",
+          "Airport",
+          "Van 3"
+         ]
+        ]
+       },
+       {
+        "name": "Calls",
+        "fields": [
+         [
+          "CallID",
+          "auto"
+         ],
+         [
+          "AreaID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Call_Date",
+          "date"
+         ],
+         [
+          "Work",
+          "text"
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Night",
+          "yesno"
+         ],
+         [
+          "Done",
+          "yesno"
+         ]
+        ],
+        "key": "CallID",
+        "rows": [
+         [
+          1,
+          "A1",
+          "2027-01-04",
+          "New lock",
+          140,
+          false,
+          true
+         ],
+         [
+          2,
+          "A2",
+          "2027-01-06",
+          "Locked out",
+          95,
+          true,
+          true
+         ],
+         [
+          3,
+          "A1",
+          "2027-01-11",
+          "Locked out",
+          95,
+          true,
+          true
+         ],
+         [
+          4,
+          "A4",
+          "2027-01-15",
+          "Safe",
+          260,
+          false,
+          true
+         ],
+         [
+          5,
+          "A1",
+          "2027-02-02",
+          "New lock",
+          155,
+          false,
+          true
+         ],
+         [
+          6,
+          "A2",
+          "2027-02-09",
+          "Keys",
+          24,
+          false,
+          true
+         ],
+         [
+          7,
+          "A4",
+          "2027-02-17",
+          "Locked out",
+          110,
+          true,
+          false
+         ],
+         [
+          8,
+          "A2",
+          "2027-02-20",
+          "New lock",
+          150,
+          false,
+          false
+         ],
+         [
+          9,
+          "A1",
+          "2027-02-26",
+          "Keys",
+          18,
+          false,
+          false
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Areas",
+        "AreaID",
+        "Calls",
+        "AreaID",
+        true
+       ]
+      ],
+      "open": "Areas",
+      "lab": {
+       "tools": [
+        "run",
+        "saveq",
+        "newq"
+       ],
+       "today": "2027-03-01"
+      }
+     },
+     "hint": "LEFT JOIN, Count(CallID) and Nz(Sum(Fee), 0).",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "It shows five areas with the right numbers",
+       "fail": "I found {got}.",
+       "name": "Area report",
+       "sql": "SELECT Area_Name, Count(CallID) AS Calls_Count, Nz(Sum(Fee),0) AS Total_Fee FROM Areas LEFT JOIN Calls ON Areas.AreaID=Calls.AreaID GROUP BY Area_Name ORDER BY Area_Name",
+       "order": true,
+       "names": true
+      }
+     ],
+     "solution": [
+      "[New Query in SQL View]",
+      "SQL:\nSELECT a.Area_Name,\nCount(c.CallID) AS Calls_Count,\nNz(Sum(c.Fee), 0) AS Total_Fee\nFROM Areas AS a\nLEFT JOIN Calls AS c\nON a.AreaID = c.AreaID\nGROUP BY a.Area_Name\nORDER BY a.Area_Name;",
+      "[Run]",
+      "[Save As: Name = Area report]"
+     ],
+     "practice": true,
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: quiet areas and dear calls",
+     "html": "<p>Make two queries:</p><ol><li><strong>Quiet areas</strong>: the <strong>Area_Name</strong> and <strong>Van</strong> of areas with <strong>no calls</strong>.</li><li><strong>Dear calls</strong>: <strong>CallID</strong>, <strong>Work</strong> and <strong>Fee</strong> of the calls with a fee <strong>above the average</strong>. Use a subquery.</li></ol>",
+     "base": {
+      "file": "silver-key",
+      "tables": [
+       {
+        "name": "Areas",
+        "fields": [
+         [
+          "AreaID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Area_Name",
+          "text"
+         ],
+         [
+          "Van",
+          "text"
+         ]
+        ],
+        "key": "AreaID",
+        "rows": [
+         [
+          "A1",
+          "Old Town",
+          "Van 1"
+         ],
+         [
+          "A2",
+          "Riverside",
+          "Van 2"
+         ],
+         [
+          "A3",
+          "Hill Top",
+          "Van 1"
+         ],
+         [
+          "A4",
+          "Docks",
+          "Van 2"
+         ],
+         [
+          "A5",
+          "Airport",
+          "Van 3"
+         ]
+        ]
+       },
+       {
+        "name": "Calls",
+        "fields": [
+         [
+          "CallID",
+          "auto"
+         ],
+         [
+          "AreaID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Call_Date",
+          "date"
+         ],
+         [
+          "Work",
+          "text"
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Night",
+          "yesno"
+         ],
+         [
+          "Done",
+          "yesno"
+         ]
+        ],
+        "key": "CallID",
+        "rows": [
+         [
+          1,
+          "A1",
+          "2027-01-04",
+          "New lock",
+          140,
+          false,
+          true
+         ],
+         [
+          2,
+          "A2",
+          "2027-01-06",
+          "Locked out",
+          95,
+          true,
+          true
+         ],
+         [
+          3,
+          "A1",
+          "2027-01-11",
+          "Locked out",
+          95,
+          true,
+          true
+         ],
+         [
+          4,
+          "A4",
+          "2027-01-15",
+          "Safe",
+          260,
+          false,
+          true
+         ],
+         [
+          5,
+          "A1",
+          "2027-02-02",
+          "New lock",
+          155,
+          false,
+          true
+         ],
+         [
+          6,
+          "A2",
+          "2027-02-09",
+          "Keys",
+          24,
+          false,
+          true
+         ],
+         [
+          7,
+          "A4",
+          "2027-02-17",
+          "Locked out",
+          110,
+          true,
+          false
+         ],
+         [
+          8,
+          "A2",
+          "2027-02-20",
+          "New lock",
+          150,
+          false,
+          false
+         ],
+         [
+          9,
+          "A1",
+          "2027-02-26",
+          "Keys",
+          18,
+          false,
+          false
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Areas",
+        "AreaID",
+        "Calls",
+        "AreaID",
+        true
+       ]
+      ],
+      "open": "Areas",
+      "lab": {
+       "tools": [
+        "run",
+        "saveq",
+        "newq"
+       ],
+       "today": "2027-03-01"
+      }
+     },
+     "hint": "The first is a LEFT JOIN with Is Null, or Not In with a subquery.",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "Quiet areas is right",
+       "fail": "I found {got}.",
+       "name": "Quiet areas",
+       "sql": "SELECT Area_Name, Van FROM Areas WHERE AreaID Not In (SELECT AreaID FROM Calls)"
+      },
+      {
+       "type": "x_same",
+       "label": "Dear calls is right",
+       "fail": "I found {got}.",
+       "name": "Dear calls",
+       "sql": "SELECT CallID, Work, Fee FROM Calls WHERE Fee>(SELECT Avg(Fee) FROM Calls)"
+      },
+      {
+       "type": "x_text",
+       "label": "Dear calls uses a subquery",
+       "fail": "There is no subquery with Avg.",
+       "at": "Q:Dear calls",
+       "has": [
+        "\\(\\s*select[\\s\\S]*avg"
+       ]
+      }
+     ],
+     "solution": [
+      "[New Query in SQL View]",
+      "SQL:\nSELECT a.Area_Name, a.Van\nFROM Areas AS a\nLEFT JOIN Calls AS c\nON a.AreaID = c.AreaID\nWHERE c.CallID Is Null;",
+      "[Run]",
+      "[Save As: Name = Quiet areas]",
+      "[New Query in SQL View]",
+      "SQL:\nSELECT CallID, Work, Fee\nFROM Calls\nWHERE Fee >\n(SELECT Avg(Fee) FROM Calls);",
+      "[Run]",
+      "[Save As: Name = Dear calls]"
+     ],
+     "practice": true,
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 3: finish February",
+     "html": "<p>All the calls of <strong>February 2027</strong> are done now. <strong>Back up</strong> first. Then set <strong>Done</strong> to True for all calls <strong>of February</strong> that are not done yet. Save the query as <strong>Finish February</strong>, and run it once.</p>",
+     "base": {
+      "file": "silver-key",
+      "tables": [
+       {
+        "name": "Areas",
+        "fields": [
+         [
+          "AreaID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Area_Name",
+          "text"
+         ],
+         [
+          "Van",
+          "text"
+         ]
+        ],
+        "key": "AreaID",
+        "rows": [
+         [
+          "A1",
+          "Old Town",
+          "Van 1"
+         ],
+         [
+          "A2",
+          "Riverside",
+          "Van 2"
+         ],
+         [
+          "A3",
+          "Hill Top",
+          "Van 1"
+         ],
+         [
+          "A4",
+          "Docks",
+          "Van 2"
+         ],
+         [
+          "A5",
+          "Airport",
+          "Van 3"
+         ]
+        ]
+       },
+       {
+        "name": "Calls",
+        "fields": [
+         [
+          "CallID",
+          "auto"
+         ],
+         [
+          "AreaID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Call_Date",
+          "date"
+         ],
+         [
+          "Work",
+          "text"
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Night",
+          "yesno"
+         ],
+         [
+          "Done",
+          "yesno"
+         ]
+        ],
+        "key": "CallID",
+        "rows": [
+         [
+          1,
+          "A1",
+          "2027-01-04",
+          "New lock",
+          140,
+          false,
+          true
+         ],
+         [
+          2,
+          "A2",
+          "2027-01-06",
+          "Locked out",
+          95,
+          true,
+          true
+         ],
+         [
+          3,
+          "A1",
+          "2027-01-11",
+          "Locked out",
+          95,
+          true,
+          true
+         ],
+         [
+          4,
+          "A4",
+          "2027-01-15",
+          "Safe",
+          260,
+          false,
+          true
+         ],
+         [
+          5,
+          "A1",
+          "2027-02-02",
+          "New lock",
+          155,
+          false,
+          true
+         ],
+         [
+          6,
+          "A2",
+          "2027-02-09",
+          "Keys",
+          24,
+          false,
+          true
+         ],
+         [
+          7,
+          "A4",
+          "2027-02-17",
+          "Locked out",
+          110,
+          true,
+          false
+         ],
+         [
+          8,
+          "A2",
+          "2027-02-20",
+          "New lock",
+          150,
+          false,
+          false
+         ],
+         [
+          9,
+          "A1",
+          "2027-02-26",
+          "Keys",
+          18,
+          false,
+          false
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Areas",
+        "AreaID",
+        "Calls",
+        "AreaID",
+        true
+       ]
+      ],
+      "open": "Calls",
+      "lab": {
+       "tools": [
+        "run",
+        "saveq",
+        "newq",
+        "backup"
+       ],
+       "today": "2027-03-01"
+      }
+     },
+     "hint": "UPDATE Calls SET Done = True WHERE Call_Date Between ... And Done = False. Access must say: 3 rows.",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "You made a backup first",
+       "fail": "Back up {got}.",
+       "what": "backup",
+       "is": {},
+       "before": "action"
+      },
+      {
+       "type": "x_did",
+       "label": "The query changed 3 rows",
+       "fail": "It changed {got}. Look at the WHERE.",
+       "what": "action",
+       "is": {
+        "act": "update",
+        "rows": 3
+       }
+      },
+      {
+       "type": "x_data",
+       "label": "Every call is done",
+       "fail": "{got} calls are not done.",
+       "sql": "SELECT Count(*) FROM Calls WHERE Not Done",
+       "is": "0"
+      },
+      {
+       "type": "x_at",
+       "label": "The query is saved",
+       "fail": "It is not there yet.",
+       "at": "Q:Finish February"
+      }
+     ],
+     "solution": [
+      "[Back Up Database]",
+      "[New Query in SQL View]",
+      "SQL:\nUPDATE Calls\nSET Done = True\nWHERE Call_Date Between\n#1-Feb-2027# And #28-Feb-2027#\nAnd Done = False;",
+      "[Run]",
+      "[Save As: Name = Finish February]"
+     ],
+     "practice": true,
+     "project": true
+    }
+   ]
+  }
+ ]
+}

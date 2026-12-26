@@ -1,0 +1,4219 @@
+{
+ "lessons": [
+  {
+   "id": "front-end-and-back-end",
+   "title": "Front End and Back End *",
+   "summary": "Why two people need three files.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One home for the data",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><p>Ana works with boiler-care.accdb. Ben needs it too. If you give him a copy, you have two lists of jobs, and both are wrong by the evening. If both open the same file, it can break, and nobody can change a form while the other one works.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Split database",
+       "say": "A database in two files: one with the tables, and one with all the rest."
+      },
+      {
+       "word": "Front end",
+       "say": "The file with the queries, forms, reports and code. Each person has a copy."
+      },
+      {
+       "word": "Back end",
+       "say": "The file with only the tables. There is one, and everybody shares it."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Split database",
+       "say": "A database in two files: one with the tables, and one with all the rest"
+      },
+      {
+       "code": "Front end",
+       "say": "The file with the queries, forms, reports and code. Each person has a copy"
+      },
+      {
+       "code": "Back end",
+       "say": "The file with only the tables. There is one, and everybody shares it"
+      }
+     ],
+     "remember": [
+      "The data has one home, the back end. Each person has their own front end."
+     ],
+     "image": {
+      "src": "access-expert/front-end-back-end.svg",
+      "alt": "Ana's computer and Ben's computer each have the file boiler-care with forms and queries. Both are linked to one file on the office server, boiler-care_be, with the tables",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Ben adds a job in his front end. Where is the new record?",
+     "options": [
+      "In the back end, for everybody",
+      "Only in Ben's front end",
+      "In both front ends",
+      "In a file on Ben's desktop"
+     ],
+     "answer": 0,
+     "explain": "The front end has only links. The record goes to the table in the back end.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You change a form in your own front end. What do your colleagues see?",
+     "options": [
+      "Nothing new, until they get your new file",
+      "The new form, at once",
+      "The new form, after a restart",
+      "An error message in their form"
+     ],
+     "answer": 0,
+     "explain": "Forms live in the front end. Lesson 6 shows how you give everybody a new version.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which object belongs in the back end?",
+     "options": [
+      "The table Jobs",
+      "The form Job form",
+      "The query Open jobs",
+      "The report Job list"
+     ],
+     "answer": 0,
+     "explain": "The back end has only tables, and the relationships between them.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Look at a split database",
+     "html": "<p>Access and Windows cannot run on this page. So the window shows you the <strong>files and folders as a picture</strong>. The buttons have the names that you see in Access, and the links, copies and problems work as in real life.</p><p>This database is split already. Look at the folders. Then open the table <strong>Jobs</strong> and read the grey line over it. Answer the two questions.</p><p>At the end, go back to the <strong>File Explorer</strong> and click <strong>Let Both Work</strong>.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       },
+       {
+        "name": "Engineers",
+        "fields": [
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Engineer",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Mobile",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Hour_Rate",
+          "money"
+         ]
+        ],
+        "key": "EngineerID",
+        "rows": [
+         [
+          "E1",
+          "Ros Kelly",
+          "555 0201",
+          48
+         ],
+         [
+          "E2",
+          "Dan Ferro",
+          "555 0202",
+          52
+         ],
+         [
+          "E3",
+          "Amy Tran",
+          "555 0203",
+          48
+         ],
+         [
+          "E4",
+          "Joel Banks",
+          "555 0204",
+          45
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ],
+       [
+        "Engineers",
+        "EngineerID",
+        "Jobs",
+        "EngineerID",
+        true
+       ]
+      ],
+      "open": "",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       },
+       {
+        "name": "Customer form",
+        "of": "Customers",
+        "title": "Customers",
+        "controls": [
+         "CustomerID",
+         "First_Name",
+         "Last_Name",
+         "Town"
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "disk",
+        "both"
+       ],
+       "disk": {
+        "me": "boiler-care.accdb",
+        "at": "Ana's PC",
+        "places": [
+         "Ana's PC",
+         "Ben's PC",
+         "Office server",
+         "Backup disk"
+        ],
+        "files": [
+         {
+          "n": "boiler-care.accdb",
+          "at": "Ben's PC",
+          "v": 1
+         },
+         {
+          "n": "boiler-care_be.accdb",
+          "at": "Office server",
+          "v": 0
+         }
+        ],
+        "v": 1
+       },
+       "ask": [
+        [
+         "be",
+         "The file with the data of Jobs"
+        ],
+        [
+         "n",
+         "How many linked tables do you see?"
+        ]
+       ]
+      }
+     },
+     "hint": "A linked table has an arrow in front of its name.",
+     "checks": [
+      {
+       "type": "x_ans",
+       "label": "The data of Jobs is in the back end",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "be",
+       "is": [
+        "boiler-care_be.accdb",
+        "boiler-care_be"
+       ]
+      },
+      {
+       "type": "x_ans",
+       "label": "You counted the linked tables",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "n",
+       "is": [
+        "3",
+        "three"
+       ]
+      },
+      {
+       "type": "x_did",
+       "label": "Ana and Ben worked at the same time",
+       "fail": "Click Let Both Work in the File Explorer.",
+       "what": "both",
+       "is": {
+        "r": "ok"
+       }
+      }
+     ],
+     "solution": [
+      "[Open Jobs]",
+      "Answer: be = boiler-care_be.accdb",
+      "Answer: n = 3",
+      "[File Explorer]",
+      "[Let Both Work]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "split-a-database",
+   "title": "Split a Database *",
+   "summary": "Four steps, and a backup is the first one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The wizard does the hard part",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Database Splitter",
+       "say": "The wizard that moves the tables to a new file and makes the links."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Database Splitter",
+       "say": "The wizard that moves the tables to a new file and makes the links"
+      }
+     ],
+     "remember": [
+      "Back up first. After the split, check the links and give each person a copy of the front end."
+     ],
+     "image": {
+      "src": "access-expert/split-in-four-steps.svg",
+      "alt": "Four steps: back up, split, check the links, copy the front end to each computer",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Database Tools > Move Data > Access Database > Split Database",
+      "note": "Access suggests the name of your file with <strong>_be</strong> at the end. Keep it. Choose the shared folder for the back end."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you do before you click Split Database?",
+     "options": [
+      "Make a backup",
+      "Delete the forms",
+      "Make an ACCDE file",
+      "Compact the backup disk"
+     ],
+     "answer": 0,
+     "explain": "The splitter moves all your tables. When something goes wrong in the middle, you need the copy.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What stays in the front end after the split?",
+     "options": [
+      "Links to the tables, and all other objects",
+      "Only the forms and the reports",
+      "A second copy of the tables",
+      "Nothing, the file is empty"
+     ],
+     "answer": 0,
+     "explain": "In the Navigation Pane, each table has an arrow now.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Split boiler-care",
+     "html": "<p>Ben starts on Monday. Get the database ready:</p><ol><li><strong>Back up</strong> the database. Save the copy on the <strong>Backup disk</strong>.</li><li><strong>Split</strong> the database. Keep the name that Access suggests. Save the back end on the <strong>Office server</strong>.</li><li><strong>Copy</strong> the front end to <strong>Ben's PC</strong>.</li><li>Click <strong>Let Both Work</strong> to test it.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Engineers",
+        "fields": [
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Engineer",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Mobile",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Hour_Rate",
+          "money"
+         ]
+        ],
+        "key": "EngineerID",
+        "rows": [
+         [
+          "E1",
+          "Ros Kelly",
+          "555 0201",
+          48
+         ],
+         [
+          "E2",
+          "Dan Ferro",
+          "555 0202",
+          52
+         ],
+         [
+          "E3",
+          "Amy Tran",
+          "555 0203",
+          48
+         ],
+         [
+          "E4",
+          "Joel Banks",
+          "555 0204",
+          45
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ],
+       [
+        "Engineers",
+        "EngineerID",
+        "Jobs",
+        "EngineerID",
+        true
+       ]
+      ],
+      "open": "",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       },
+       {
+        "name": "Customer form",
+        "of": "Customers",
+        "title": "Customers",
+        "controls": [
+         "CustomerID",
+         "First_Name",
+         "Last_Name",
+         "Town"
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "disk",
+        "backup",
+        "split",
+        "ltm",
+        "movefile",
+        "copyfile",
+        "both"
+       ],
+       "disk": {
+        "me": "boiler-care.accdb",
+        "at": "Ana's PC",
+        "places": [
+         "Ana's PC",
+         "Ben's PC",
+         "Office server",
+         "Backup disk"
+        ],
+        "files": [],
+        "v": 1
+       }
+      }
+     },
+     "hint": "The front end is the file with the name boiler-care.accdb. The name of the back end ends in _be.",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "You made a backup first",
+       "fail": "Back up {got}. Use Reset database, and begin with the backup.",
+       "what": "backup",
+       "is": {},
+       "before": "split"
+      },
+      {
+       "type": "x_file",
+       "label": "The back end is on the Office server",
+       "fail": "I looked for the file: {got}.",
+       "n": "boiler-care_be\\.accdb",
+       "at": "Office server"
+      },
+      {
+       "type": "x_at",
+       "label": "The tables are linked now",
+       "fail": "Jobs is not a linked table.",
+       "at": "T:Jobs.link",
+       "is": "access"
+      },
+      {
+       "type": "x_file",
+       "label": "Ben has his own front end",
+       "fail": "I looked for the file: {got}.",
+       "n": "boiler-care\\.accdb",
+       "at": "Ben's PC"
+      },
+      {
+       "type": "x_file",
+       "label": "Ana still has her front end",
+       "fail": "I looked for the file: {got}.",
+       "n": "boiler-care\\.accdb",
+       "at": "Ana's PC"
+      },
+      {
+       "type": "x_did",
+       "label": "You tested it with both people",
+       "fail": "Click Let Both Work after the split.",
+       "what": "both",
+       "is": {
+        "r": "ok"
+       }
+      }
+     ],
+     "solution": [
+      "[Back Up Database: Save in = Backup disk]",
+      "[Split Database: File name = boiler-care_be.accdb; Save in = Office server]",
+      "[Copy File: File = boiler-care.accdb (Ana's PC); To = Ben's PC]",
+      "[Let Both Work]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "In real Access (optional)",
+     "html": "<p>Do you have Access? Then split a practice file. If not, click Continue.</p><ol><li>Download the practice file of Section 1 or 2, and make a copy of it.</li><li>Open the copy, and split it. Save the back end in the same folder.</li><li>Click a table with the right mouse button, and choose <strong>Design View</strong>. Access shows a warning.</li><li>The warning says that the design of a linked table can't be ... Type the missing word.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [],
+      "open": "",
+      "lab": {
+       "tools": [],
+       "ask": [
+        [
+         "w",
+         "The design of a linked table can't be ..."
+        ]
+       ]
+      }
+     },
+     "hint": "You can read the design here, but you change it in the back end.",
+     "checks": [
+      {
+       "type": "x_ans",
+       "label": "The word in the warning",
+       "fail": "I expected another word than {got}.",
+       "id": "w",
+       "is": [
+        "modified",
+        "changed"
+       ]
+      }
+     ],
+     "solution": [
+      "Answer: w = modified"
+     ],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "when-the-links-break",
+   "title": "When the Links Break: Linked Table Manager *",
+   "summary": "The office gets a new server, and nothing opens. Do not panic.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The address is old",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Linked Table Manager",
+       "say": "The box that shows where each linked table finds its data, and that repairs the links."
+      },
+      {
+       "word": "Relink",
+       "say": "To give a linked table the new place of its file."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Linked Table Manager",
+       "say": "The box that shows where each linked table finds its data, and that repairs the links"
+      },
+      {
+       "code": "Relink",
+       "say": "To give a linked table the new place of its file"
+      }
+     ],
+     "remember": [
+      "The tables are not lost when a link breaks. Find the file, and link the tables again."
+     ],
+     "image": {
+      "src": "access-expert/a-broken-link.svg",
+      "alt": "The link of the front end points at the old server, where the file is gone. The file is on the new server. Relink gives the link its new place",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "External Data > Import & Link > Linked Table Manager",
+      "note": "Click <strong>Refresh</strong> to test the links. Tick the back end and click <strong>Relink</strong> to give it the new place."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A colleague says: \"All our customers are gone!\" The message is: Could not find file. What do you check first?",
+     "options": [
+      "If the back end was moved or renamed",
+      "If somebody deleted all the records",
+      "If the front end has a virus",
+      "If the forms have the right colours"
+     ],
+     "answer": 0,
+     "explain": "The link looks for the file in one place. Somebody moved it, or the network is off.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You delete a linked table in the front end by mistake. What is lost?",
+     "options": [
+      "Only the link",
+      "The table and its data",
+      "The back end",
+      "The last ten records"
+     ],
+     "answer": 0,
+     "explain": "Link the table again with New Data Source.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "The new server",
+     "html": "<p>Tonight, the office gets a new server.</p><ol><li>Click <strong>Next Day</strong>, and read what happened.</li><li>Try to open <strong>Jobs</strong>. You see the message.</li><li>Relink <strong>all</strong> tables to the place where the back end is now.</li><li>Open <strong>Jobs</strong> to test it.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       },
+       {
+        "name": "Engineers",
+        "fields": [
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Engineer",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Mobile",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Hour_Rate",
+          "money"
+         ]
+        ],
+        "key": "EngineerID",
+        "rows": [
+         [
+          "E1",
+          "Ros Kelly",
+          "555 0201",
+          48
+         ],
+         [
+          "E2",
+          "Dan Ferro",
+          "555 0202",
+          52
+         ],
+         [
+          "E3",
+          "Amy Tran",
+          "555 0203",
+          48
+         ],
+         [
+          "E4",
+          "Joel Banks",
+          "555 0204",
+          45
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ],
+       [
+        "Engineers",
+        "EngineerID",
+        "Jobs",
+        "EngineerID",
+        true
+       ]
+      ],
+      "open": "",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       },
+       {
+        "name": "Customer form",
+        "of": "Customers",
+        "title": "Customers",
+        "controls": [
+         "CustomerID",
+         "First_Name",
+         "Last_Name",
+         "Town"
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "disk",
+        "ltm",
+        "next"
+       ],
+       "disk": {
+        "me": "boiler-care.accdb",
+        "at": "Ana's PC",
+        "places": [
+         "Ana's PC",
+         "Office server",
+         "New server"
+        ],
+        "files": [
+         {
+          "n": "boiler-care_be.accdb",
+          "at": "Office server",
+          "v": 0
+         }
+        ],
+        "v": 1
+       },
+       "next": [
+        {
+         "say": "Good morning. The technicians moved all the files to the new server. The old server is switched off.",
+         "drop": {
+          "n": "boiler-care_be.accdb",
+          "at": "Office server"
+         },
+         "to": "New server"
+        }
+       ]
+      }
+     },
+     "hint": "In the Linked Table Manager: Do = Relink, tick all three tables, New place = New server.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "The new server is there",
+       "fail": "Click Next Day first.",
+       "at": "day",
+       "is": 1
+      },
+      {
+       "type": "x_at",
+       "label": "Jobs looks in the new place",
+       "fail": "Jobs looks in: {got}.",
+       "at": "T:Jobs.place",
+       "is": "New server"
+      },
+      {
+       "type": "x_at",
+       "label": "Customers looks in the new place",
+       "fail": "Customers looks in: {got}.",
+       "at": "T:Customers.place",
+       "is": "New server"
+      },
+      {
+       "type": "x_at",
+       "label": "Engineers looks in the new place",
+       "fail": "Engineers looks in: {got}.",
+       "at": "T:Engineers.place",
+       "is": "New server"
+      },
+      {
+       "type": "x_did",
+       "label": "You opened Jobs to test the link",
+       "fail": "Open the table Jobs.",
+       "what": "open",
+       "is": {
+        "n": "Jobs"
+       }
+      }
+     ],
+     "solution": [
+      "[Next Day]",
+      "[Linked Table Manager: Do = Relink; Tables = Customers, Jobs, Engineers; New place = New server]",
+      "[Open Jobs]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "In real Access (optional)",
+     "html": "<p>Use the file that you split in Lesson 2. If you do not have Access, click Continue.</p><ol><li>Close Access. Rename the back end in the File Explorer: write <strong>x</strong> at the end of its name.</li><li>Open the front end, and open a table. Read the message.</li><li>Repair the links with the Linked Table Manager.</li><li>How many tables did you relink? Type the number.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [],
+      "open": "",
+      "lab": {
+       "tools": [],
+       "ask": [
+        [
+         "n",
+         "Tables that you relinked"
+        ]
+       ]
+      }
+     },
+     "hint": "Every number from 1 on is right here.",
+     "checks": [
+      {
+       "type": "x_ans",
+       "label": "You relinked the tables",
+       "fail": "Type a number.",
+       "id": "n",
+       "is": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20"
+       ]
+      }
+     ],
+     "solution": [
+      "Answer: n = 2"
+     ],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "two-people-one-record",
+   "title": "Two People, One Record: Locks and Write Conflicts *",
+   "summary": "See what happens when Ana and Ben edit the same job.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Who comes first?",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Write conflict",
+       "say": "Two people changed the same record at the same time, and one of them already saved."
+      },
+      {
+       "word": "Record Locks",
+       "say": "The form setting that says if others can change the record that you are editing."
+      },
+      {
+       "word": "Lock file",
+       "say": "A small file (.laccdb) next to the database. It shows who has records open."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Write conflict",
+       "say": "Two people changed the same record at the same time, and one of them already saved"
+      },
+      {
+       "code": "Record Locks",
+       "say": "The form setting that says if others can change the record that you are editing"
+      },
+      {
+       "code": "Lock file",
+       "say": "A small file (.laccdb) next to the database. It shows who has records open"
+      }
+     ],
+     "remember": [
+      "No Locks lets two people edit the same record. Edited Record lets only one do it."
+     ],
+     "image": {
+      "src": "access-expert/two-people-one-record.svg",
+      "alt": "Two rows. With No Locks, Ana and Ben both edit job 1, Ben saves first, and Ana sees Write Conflict. With Edited Record, Ana edits job 1 and Ben must wait",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Property Sheet of the form > Data > Record Locks",
+      "note": "In the box <strong>Write Conflict</strong> you have three choices. <strong>Save Record:</strong> your version replaces the other one. <strong>Copy to Clipboard:</strong> keeps your version to paste, and shows the other one. <strong>Drop Changes:</strong> your version is gone."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Ana changed the hours. Ben changed the cost of the same job and saved. Ana clicks Save Record in the box Write Conflict. What is lost?",
+     "options": [
+      "Ben's new cost",
+      "Ana's new hours",
+      "Both changes",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "Her whole record goes over his. She never saw his change.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Ana goes to lunch with a changed record on her screen. The form has Edited Record. What happens to Ben?",
+     "options": [
+      "He cannot edit this record until she is back",
+      "He cannot open the database",
+      "He can edit it, and nobody knows",
+      "His changes go to a new record"
+     ],
+     "answer": 0,
+     "explain": "That is the price of locks. Save or undo before you leave your desk.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Make a write conflict",
+     "html": "<p>You play both people. The buttons <strong>Ana's Computer</strong> and <strong>Ben's Computer</strong> take you from one to the other.</p><ol><li><strong>Ana:</strong> open <strong>Job form</strong>, and type <strong>2</strong> in Hours of job 1. Do not save.</li><li><strong>Ben:</strong> open <strong>Job form</strong>, type <strong>95</strong> in Cost of job 1, and save the record.</li><li><strong>Ana:</strong> save the record. Read the box. Ben is right, so choose <strong>Drop Changes</strong>.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       }
+      ],
+      "open": "",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "pcAna",
+        "pcBen"
+       ],
+       "people": true
+      }
+     },
+     "hint": "Save with the button Save Record under the form.",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "You saw the write conflict, and dropped Ana's changes",
+       "fail": "Not yet: {got}.",
+       "what": "conflict",
+       "is": {
+        "a": "Drop Changes"
+       }
+      },
+      {
+       "type": "x_data",
+       "label": "Ben's cost of 95 is saved",
+       "fail": "I found {got}.",
+       "sql": "SELECT Cost FROM Jobs WHERE JobID=1",
+       "is": "$95.00"
+      },
+      {
+       "type": "x_data",
+       "label": "The hours are still 1",
+       "fail": "I found {got}.",
+       "sql": "SELECT Hours FROM Jobs WHERE JobID=1",
+       "is": "1"
+      }
+     ],
+     "solution": [
+      "[Open Job form]",
+      "Box Hours: Value = 2",
+      "[Ben's Computer]",
+      "[Open Job form]",
+      "Box Cost: Value = 95",
+      "[Save Record]",
+      "[Ana's Computer]",
+      "[Save Record] and answer: Drop Changes"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Lock the record",
+     "html": "<p>Now stop the conflict before it begins. Set <strong>Record Locks</strong> of <strong>Job form</strong> to <strong>Edited Record</strong>. Then try it: Ana types in job 1, and Ben tries to type in the same job.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       }
+      ],
+      "open": "Job form",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "pcAna",
+        "pcBen",
+        "locks"
+       ],
+       "people": true
+      }
+     },
+     "hint": "Layout View. In the Property Sheet, choose the selection Form.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "Record Locks is Edited Record",
+       "fail": "Record Locks is not right yet.",
+       "at": "F:Job form.lock",
+       "is": "Edited Record"
+      },
+      {
+       "type": "x_try",
+       "label": "Ben cannot change the job that Ana edits",
+       "fail": "Ben can still change it: {got}.",
+       "do": [
+        "[Close Job form]",
+        "[Open Job form]",
+        "Box Hours: Value = 3",
+        "[Ben's Computer]",
+        "[Open Job form]",
+        "Box Cost: Value = 10",
+        "[Save Record]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Cost FROM Jobs WHERE JobID=1",
+         "is": "$85.00"
+        }
+       ],
+       "stop": true
+      },
+      {
+       "type": "x_try",
+       "label": "Ben can change another job",
+       "fail": "Ben cannot change job 2: {got}.",
+       "do": [
+        "[Close Job form]",
+        "[Open Job form]",
+        "Box Hours: Value = 3",
+        "[Ben's Computer]",
+        "[Open Job form]",
+        "[Next Record]",
+        "Box Cost: Value = 200",
+        "[Save Record]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Cost FROM Jobs WHERE JobID=2",
+         "is": "$200.00"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "Form: Record Locks = Edited Record"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "where-to-keep-the-file",
+   "title": "Where to Keep the Shared File: an Office Network, not OneDrive *",
+   "summary": "Four places, and only one is right.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The right folder",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Shared folder",
+       "say": "A folder on the office network that all the users can open."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Shared folder",
+       "say": "A folder on the office network that all the users can open"
+      }
+     ],
+     "remember": [
+      "Keep the back end in a folder on the office network. Do not open it from OneDrive, SharePoint or a USB stick."
+     ],
+     "image": {
+      "src": "access-expert/where-to-keep-it.svg",
+      "alt": "Four places. The office network is right. OneDrive makes two copies, a USB stick is with only one person, and a computer of one person is off in the evening",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>OneDrive and SharePoint are good for documents. But an Access file changes all the time, in small pieces. OneDrive copies the whole file, and two people get two different files.</p><p>All users need the right to <strong>read, write and delete</strong> files in the shared folder, because Access makes and deletes the lock file there. Wi-Fi is risky: when it stops for a moment, the file can break. Use a cable.</p><p>People at home? Or more than about 20 people? Then the data belongs on a database server. See Section 10.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Two people opened the back end from OneDrive. Now there are two files. Which one is right?",
+     "options": [
+      "None of them: each has a part of the work",
+      "The one with the newer date",
+      "The bigger one",
+      "The one with the longer name"
+     ],
+     "answer": 0,
+     "explain": "Somebody must put the two together by hand.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Ben can read the shared folder, but he cannot write there. What does he see?",
+     "options": [
+      "The database opens only to read, or not at all",
+      "Everything works as before",
+      "Only his forms are slow",
+      "Access asks for a new password"
+     ],
+     "answer": 0,
+     "explain": "Access cannot make the lock file for him.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Move it to the right place",
+     "html": "<p>Somebody put the back end on <strong>OneDrive</strong>. Click <strong>Let Both Work</strong> to see what happens. Then click <strong>Undo</strong>, and make it right:</p><ol><li><strong>Move</strong> the back end to the <strong>Office server</strong>.</li><li><strong>Relink</strong> both tables.</li><li>Click <strong>Let Both Work</strong> again.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "OneDrive"
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "OneDrive"
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ]
+      ],
+      "open": "",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       },
+       {
+        "name": "Customer form",
+        "of": "Customers",
+        "title": "Customers",
+        "controls": [
+         "CustomerID",
+         "First_Name",
+         "Last_Name",
+         "Town"
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "disk",
+        "ltm",
+        "movefile",
+        "both"
+       ],
+       "disk": {
+        "me": "boiler-care.accdb",
+        "at": "Ana's PC",
+        "places": [
+         "Ana's PC",
+         "Ben's PC",
+         "OneDrive",
+         "USB stick",
+         "Office server"
+        ],
+        "files": [
+         {
+          "n": "boiler-care.accdb",
+          "at": "Ben's PC",
+          "v": 1
+         },
+         {
+          "n": "boiler-care_be.accdb",
+          "at": "OneDrive",
+          "v": 0
+         }
+        ],
+        "v": 1
+       }
+      }
+     },
+     "hint": "The back end is boiler-care_be.accdb. After you move it, the links are broken: use the Linked Table Manager.",
+     "checks": [
+      {
+       "type": "x_file",
+       "label": "The back end is on the Office server",
+       "fail": "I looked for the file: {got}.",
+       "n": "boiler-care_be\\.accdb",
+       "at": "Office server"
+      },
+      {
+       "type": "x_file",
+       "label": "No back end is left on OneDrive",
+       "fail": "There is still a file on OneDrive. Click Undo, or Reset database.",
+       "n": "boiler-care_be\\.*",
+       "at": "OneDrive",
+       "gone": true
+      },
+      {
+       "type": "x_at",
+       "label": "Jobs is linked to the new place",
+       "fail": "Jobs looks in: {got}.",
+       "at": "T:Jobs.place",
+       "is": "Office server"
+      },
+      {
+       "type": "x_at",
+       "label": "Customers is linked to the new place",
+       "fail": "Customers looks in: {got}.",
+       "at": "T:Customers.place",
+       "is": "Office server"
+      },
+      {
+       "type": "x_did",
+       "label": "Both can work now",
+       "fail": "Click Let Both Work.",
+       "what": "both",
+       "is": {
+        "r": "ok"
+       },
+       "last": true
+      }
+     ],
+     "solution": [
+      "[Move File: File = boiler-care_be.accdb (OneDrive); To = Office server]",
+      "[Linked Table Manager: Do = Relink; Tables = Customers, Jobs; New place = Office server]",
+      "[Let Both Work]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "send-out-a-new-version",
+   "title": "Send Out a New Version: ACCDE *",
+   "summary": "Improve the front end, and give it to everybody.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two files with almost the same name",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "ACCDE file",
+       "say": "A copy of the database in which nobody can change or see the design of forms, reports and code."
+      },
+      {
+       "word": "Version number",
+       "say": "A number that tells you which copy of the front end somebody has."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "ACCDE file",
+       "say": "A copy of the database in which nobody can change or see the design of forms, reports and code"
+      },
+      {
+       "code": "Version number",
+       "say": "A number that tells you which copy of the front end somebody has"
+      }
+     ],
+     "remember": [
+      "Change the .accdb, and give your colleagues the .accde. Never lose the .accdb."
+     ],
+     "image": {
+      "src": "access-expert/make-and-give.svg",
+      "alt": "You change boiler-care.accdb, version 2. Make ACCDE writes boiler-care.accde. Ana and Ben get a copy of the .accde",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "File > Save As > Make ACCDE > Save As",
+      "note": "Put a label with the version number on your start form. When a colleague calls you, ask for this number first."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You lost the .accdb. You still have the .accde. What can you do?",
+     "options": [
+      "Use it, but never change its forms or code",
+      "Turn it back into an .accdb",
+      "Open its code with a password",
+      "Nothing, it does not open"
+     ],
+     "answer": 0,
+     "explain": "There is no way back. So keep the .accdb, with a backup.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A colleague needs a new query. In an ACCDE file, can she make one?",
+     "options": [
+      "Yes, only forms, reports and code are closed",
+      "No, everything is closed",
+      "Only with the password",
+      "Only on the server"
+     ],
+     "answer": 0,
+     "explain": "The ACCDE locks the design of forms, reports and VBA. Tables and queries stay open.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Version 2",
+     "html": "<p>You made <strong>Job form</strong> better. Now give version 2 to your colleagues:</p><ol><li><strong>Save a New Version</strong>, so that the number is 2.</li><li><strong>Make</strong> the file <strong>boiler-care.accde</strong> on <strong>Office PC</strong>.</li><li><strong>Copy</strong> it to <strong>Ana's PC</strong> and to <strong>Ben's PC</strong>. It takes the place of the old one.</li><li><strong>Open</strong> the .accde on <strong>Ana's PC</strong>, and open Job form. Try Layout View: it does not work.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       },
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ]
+      ],
+      "open": "",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       },
+       {
+        "name": "Customer form",
+        "of": "Customers",
+        "title": "Customers",
+        "controls": [
+         "CustomerID",
+         "First_Name",
+         "Last_Name",
+         "Town"
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "disk",
+        "newver",
+        "accde",
+        "copyfile",
+        "openfile"
+       ],
+       "disk": {
+        "me": "boiler-care.accdb",
+        "at": "Office PC",
+        "places": [
+         "Office PC",
+         "Ana's PC",
+         "Ben's PC",
+         "Office server"
+        ],
+        "files": [
+         {
+          "n": "boiler-care.accde",
+          "at": "Ana's PC",
+          "v": 1
+         },
+         {
+          "n": "boiler-care.accde",
+          "at": "Ben's PC",
+          "v": 1
+         },
+         {
+          "n": "boiler-care_be.accdb",
+          "at": "Office server",
+          "v": 0
+         }
+        ],
+        "v": 1
+       }
+      }
+     },
+     "hint": "First the version number, then Make ACCDE. If you copy too early, your colleagues get version 1.",
+     "checks": [
+      {
+       "type": "x_file",
+       "label": "Ana has version 2",
+       "fail": "Ana's file: {got}.",
+       "n": "boiler-care\\.accde",
+       "at": "Ana's PC",
+       "v": 2
+      },
+      {
+       "type": "x_file",
+       "label": "Ben has version 2",
+       "fail": "Ben's file: {got}.",
+       "n": "boiler-care\\.accde",
+       "at": "Ben's PC",
+       "v": 2
+      },
+      {
+       "type": "x_file",
+       "label": "You still have your .accdb",
+       "fail": "I looked for the file: {got}.",
+       "n": "boiler-care\\.accdb",
+       "at": "Office PC"
+      },
+      {
+       "type": "x_did",
+       "label": "You opened the ACCDE file of Ana",
+       "fail": "You opened: {got}.",
+       "what": "openfile",
+       "is": {
+        "n": "boiler-care.accde",
+        "at": "Ana's PC"
+       }
+      },
+      {
+       "type": "x_did",
+       "label": "You opened Job form in it",
+       "fail": "Open the form in the ACCDE file.",
+       "what": "openform",
+       "is": {
+        "n": "Job form"
+       }
+      }
+     ],
+     "solution": [
+      "[Save a New Version]",
+      "[Make ACCDE: File name = boiler-care.accde; Save in = Office PC]",
+      "[Copy File: File = boiler-care.accde (Office PC); To = Ana's PC]",
+      "[Copy File: File = boiler-care.accde (Office PC); To = Ben's PC]",
+      "[Open File: File = boiler-care.accde (Ana's PC)]",
+      "[Open Job form]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "In real Access (optional)",
+     "html": "<p>Make an ACCDE file from a practice file that has a form. If you do not have Access, click Continue.</p><ol><li>Click <strong>File &gt; Save As &gt; Make ACCDE &gt; Save As</strong>.</li><li>Open the .accde. Click the form with the right mouse button.</li><li>The command <strong>Layout View</strong> is grey. Which other command for the design of the form is grey? Type its name.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [],
+      "open": "",
+      "lab": {
+       "tools": [],
+       "ask": [
+        [
+         "w",
+         "The other grey command"
+        ]
+       ]
+      }
+     },
+     "hint": "It is the view where you see the grid and the sections.",
+     "checks": [
+      {
+       "type": "x_ans",
+       "label": "The other grey command",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "w",
+       "is": [
+        "design view",
+        "design"
+       ]
+      }
+     ],
+     "solution": [
+      "Answer: w = Design View"
+     ],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "loose-thread-tailors",
+   "title": "Quiz and Project: Loose Thread Tailors",
+   "summary": "Answer the section quiz, then get a tailor's database ready for two people.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which file does each person need on their own computer?",
+     "options": [
+      "The front end",
+      "The back end",
+      "The lock file",
+      "Both, with all tables"
+     ],
+     "answer": 0,
+     "explain": "The back end stays in the shared folder.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the file boiler-care_be.laccdb?",
+     "options": [
+      "A lock file that Access makes and deletes",
+      "A backup of the back end",
+      "A broken copy of the tables",
+      "A front end for one more person"
+     ],
+     "answer": 0,
+     "explain": "It is there while somebody has the database open.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which setting stops write conflicts on a form?",
+     "options": [
+      "Record Locks: Edited Record",
+      "Allow Edits: Yes",
+      "Record Locks: No Locks",
+      "Tab Stop: No"
+     ],
+     "answer": 0,
+     "explain": "Only one person at a time can edit a record.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you not give your colleagues the .accdb?",
+     "options": [
+      "They could change the forms and the code",
+      "It has no links to the tables",
+      "It is much slower than the .accde",
+      "It cannot print reports"
+     ],
+     "answer": 0,
+     "explain": "In the .accde, the design is closed.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: split it",
+     "html": "<p>The tailors Ana and Ben want to work at the same time.</p><ol><li><strong>Back up</strong> loose-thread.accdb to the <strong>Backup disk</strong>.</li><li><strong>Split</strong> it. The back end is <strong>loose-thread_be.accdb</strong> on the <strong>Office server</strong>.</li><li><strong>Copy</strong> the front end to <strong>Ben's PC</strong>, and test with <strong>Let Both Work</strong>.</li></ol>",
+     "base": {
+      "file": "loose-thread",
+      "tables": [
+       {
+        "name": "Clients",
+        "fields": [
+         [
+          "ClientID",
+          "auto"
+         ],
+         [
+          "Client",
+          "text"
+         ],
+         [
+          "Phone",
+          "text"
+         ]
+        ],
+        "key": "ClientID",
+        "rows": [
+         [
+          1,
+          "Mrs Bird",
+          "555 0410"
+         ],
+         [
+          2,
+          "Mr Lane",
+          "555 0422"
+         ],
+         [
+          3,
+          "Zoe Hart",
+          null
+         ],
+         [
+          4,
+          "Sam Oduya",
+          "555 0437"
+         ]
+        ]
+       },
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "ClientID",
+          "number"
+         ],
+         [
+          "Garment",
+          "text"
+         ],
+         [
+          "Work",
+          "text"
+         ],
+         [
+          "Ready_On",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Collected",
+          "yesno"
+         ]
+        ],
+        "key": "OrderID",
+        "rows": [
+         [
+          1,
+          1,
+          "Coat",
+          "New lining",
+          "2027-03-02",
+          48,
+          true
+         ],
+         [
+          2,
+          2,
+          "Trousers",
+          "Shorten",
+          "2027-03-03",
+          12,
+          true
+         ],
+         [
+          3,
+          4,
+          "Dress",
+          "Take in",
+          "2027-03-05",
+          26,
+          false
+         ],
+         [
+          4,
+          3,
+          "Jacket",
+          "New zip",
+          "2027-03-08",
+          22,
+          false
+         ],
+         [
+          5,
+          1,
+          "Skirt",
+          "Shorten",
+          "2027-03-09",
+          12,
+          false
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Clients",
+        "ClientID",
+        "Orders",
+        "ClientID",
+        true
+       ]
+      ],
+      "open": "",
+      "forms": [
+       {
+        "name": "Order form",
+        "of": "Orders",
+        "title": "Orders",
+        "controls": [
+         "OrderID",
+         "Garment",
+         "Work",
+         "Price",
+         [
+          "Collected",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "disk",
+        "backup",
+        "split",
+        "ltm",
+        "movefile",
+        "copyfile",
+        "both"
+       ],
+       "today": "2027-03-01",
+       "disk": {
+        "me": "loose-thread.accdb",
+        "at": "Ana's PC",
+        "places": [
+         "Ana's PC",
+         "Ben's PC",
+         "Office server",
+         "Backup disk"
+        ],
+        "files": [],
+        "v": 1
+       }
+      }
+     },
+     "hint": "Do the four steps in this order.",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "You made a backup first",
+       "fail": "Back up {got}. Use Reset database, and begin with the backup.",
+       "what": "backup",
+       "is": {},
+       "before": "split"
+      },
+      {
+       "type": "x_file",
+       "label": "The back end is on the Office server",
+       "fail": "I looked for the file: {got}.",
+       "n": "loose-thread_be\\.accdb",
+       "at": "Office server"
+      },
+      {
+       "type": "x_file",
+       "label": "Ben has a front end",
+       "fail": "I looked for the file: {got}.",
+       "n": "loose-thread\\.accdb",
+       "at": "Ben's PC"
+      },
+      {
+       "type": "x_did",
+       "label": "Both can work",
+       "fail": "Click Let Both Work after the split.",
+       "what": "both",
+       "is": {
+        "r": "ok"
+       }
+      }
+     ],
+     "solution": [
+      "[Back Up Database: Save in = Backup disk]",
+      "[Split Database: File name = loose-thread_be.accdb; Save in = Office server]",
+      "[Copy File: File = loose-thread.accdb (Ana's PC); To = Ben's PC]",
+      "[Let Both Work]"
+     ],
+     "practice": true,
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: no more conflicts",
+     "html": "<p>Yesterday, Ana and Ben changed the same order, and Ben's price was lost. Set the form <strong>Order form</strong> so that only <strong>one</strong> person can edit an order at a time.</p>",
+     "base": {
+      "file": "loose-thread",
+      "tables": [
+       {
+        "name": "Clients",
+        "fields": [
+         [
+          "ClientID",
+          "auto"
+         ],
+         [
+          "Client",
+          "text"
+         ],
+         [
+          "Phone",
+          "text"
+         ]
+        ],
+        "key": "ClientID",
+        "rows": [
+         [
+          1,
+          "Mrs Bird",
+          "555 0410"
+         ],
+         [
+          2,
+          "Mr Lane",
+          "555 0422"
+         ],
+         [
+          3,
+          "Zoe Hart",
+          null
+         ],
+         [
+          4,
+          "Sam Oduya",
+          "555 0437"
+         ]
+        ],
+        "link": "access",
+        "file": "loose-thread_be.accdb",
+        "place": "Office server"
+       },
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "ClientID",
+          "number"
+         ],
+         [
+          "Garment",
+          "text"
+         ],
+         [
+          "Work",
+          "text"
+         ],
+         [
+          "Ready_On",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Collected",
+          "yesno"
+         ]
+        ],
+        "key": "OrderID",
+        "rows": [
+         [
+          1,
+          1,
+          "Coat",
+          "New lining",
+          "2027-03-02",
+          48,
+          true
+         ],
+         [
+          2,
+          2,
+          "Trousers",
+          "Shorten",
+          "2027-03-03",
+          12,
+          true
+         ],
+         [
+          3,
+          4,
+          "Dress",
+          "Take in",
+          "2027-03-05",
+          26,
+          false
+         ],
+         [
+          4,
+          3,
+          "Jacket",
+          "New zip",
+          "2027-03-08",
+          22,
+          false
+         ],
+         [
+          5,
+          1,
+          "Skirt",
+          "Shorten",
+          "2027-03-09",
+          12,
+          false
+         ]
+        ],
+        "link": "access",
+        "file": "loose-thread_be.accdb",
+        "place": "Office server"
+       }
+      ],
+      "relations": [
+       [
+        "Clients",
+        "ClientID",
+        "Orders",
+        "ClientID",
+        true
+       ]
+      ],
+      "open": "Order form",
+      "forms": [
+       {
+        "name": "Order form",
+        "of": "Orders",
+        "title": "Orders",
+        "controls": [
+         "OrderID",
+         "Garment",
+         "Work",
+         "Price",
+         [
+          "Collected",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "pcAna",
+        "pcBen",
+        "locks"
+       ],
+       "today": "2027-03-01",
+       "people": true
+      }
+     },
+     "hint": "Record Locks is a setting of the form, and not of a control.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "Only one person can edit an order",
+       "fail": "Record Locks is not right yet.",
+       "at": "F:Order form.lock",
+       "is": "Edited Record"
+      },
+      {
+       "type": "x_try",
+       "label": "Ben must wait while Ana edits order 1",
+       "fail": "Ben can change it: {got}.",
+       "do": [
+        "[Close Order form]",
+        "[Open Order form]",
+        "Box Price: Value = 50",
+        "[Ben's Computer]",
+        "[Open Order form]",
+        "Box Price: Value = 10",
+        "[Save Record]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Price FROM Orders WHERE OrderID=1",
+         "is": "$48.00"
+        }
+       ],
+       "stop": true
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "Form: Record Locks = Edited Record"
+     ],
+     "practice": true,
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 3: new server, new version",
+     "html": "<p>It is Friday.</p><ol><li>Click <strong>Next Day</strong>, and read the news.</li><li><strong>Relink</strong> both tables to the <strong>New server</strong>.</li><li><strong>Save a New Version</strong>, and make <strong>loose-thread.accde</strong> on <strong>Office PC</strong>.</li><li><strong>Copy</strong> it to <strong>Ana's PC</strong> and <strong>Ben's PC</strong>.</li></ol>",
+     "base": {
+      "file": "loose-thread",
+      "tables": [
+       {
+        "name": "Clients",
+        "fields": [
+         [
+          "ClientID",
+          "auto"
+         ],
+         [
+          "Client",
+          "text"
+         ],
+         [
+          "Phone",
+          "text"
+         ]
+        ],
+        "key": "ClientID",
+        "rows": [
+         [
+          1,
+          "Mrs Bird",
+          "555 0410"
+         ],
+         [
+          2,
+          "Mr Lane",
+          "555 0422"
+         ],
+         [
+          3,
+          "Zoe Hart",
+          null
+         ],
+         [
+          4,
+          "Sam Oduya",
+          "555 0437"
+         ]
+        ],
+        "link": "access",
+        "file": "loose-thread_be.accdb",
+        "place": "Office server"
+       },
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "ClientID",
+          "number"
+         ],
+         [
+          "Garment",
+          "text"
+         ],
+         [
+          "Work",
+          "text"
+         ],
+         [
+          "Ready_On",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Collected",
+          "yesno"
+         ]
+        ],
+        "key": "OrderID",
+        "rows": [
+         [
+          1,
+          1,
+          "Coat",
+          "New lining",
+          "2027-03-02",
+          48,
+          true
+         ],
+         [
+          2,
+          2,
+          "Trousers",
+          "Shorten",
+          "2027-03-03",
+          12,
+          true
+         ],
+         [
+          3,
+          4,
+          "Dress",
+          "Take in",
+          "2027-03-05",
+          26,
+          false
+         ],
+         [
+          4,
+          3,
+          "Jacket",
+          "New zip",
+          "2027-03-08",
+          22,
+          false
+         ],
+         [
+          5,
+          1,
+          "Skirt",
+          "Shorten",
+          "2027-03-09",
+          12,
+          false
+         ]
+        ],
+        "link": "access",
+        "file": "loose-thread_be.accdb",
+        "place": "Office server"
+       }
+      ],
+      "relations": [
+       [
+        "Clients",
+        "ClientID",
+        "Orders",
+        "ClientID",
+        true
+       ]
+      ],
+      "open": "",
+      "forms": [
+       {
+        "name": "Order form",
+        "of": "Orders",
+        "title": "Orders",
+        "controls": [
+         "OrderID",
+         "Garment",
+         "Work",
+         "Price",
+         [
+          "Collected",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "disk",
+        "next",
+        "ltm",
+        "newver",
+        "accde",
+        "copyfile"
+       ],
+       "today": "2027-03-01",
+       "disk": {
+        "me": "loose-thread.accdb",
+        "at": "Office PC",
+        "places": [
+         "Office PC",
+         "Ana's PC",
+         "Ben's PC",
+         "Office server",
+         "New server"
+        ],
+        "files": [
+         {
+          "n": "loose-thread_be.accdb",
+          "at": "Office server",
+          "v": 0
+         }
+        ],
+        "v": 1
+       },
+       "next": [
+        {
+         "say": "The office has a new server, and the back end is there. Every front end needs the new link.",
+         "drop": {
+          "n": "loose-thread_be.accdb",
+          "at": "Office server"
+         },
+         "to": "New server"
+        }
+       ]
+      }
+     },
+     "hint": "Relink before you make the ACCDE file. The links are inside it.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "Orders is linked to the new server",
+       "fail": "Orders looks in: {got}.",
+       "at": "T:Orders.place",
+       "is": "New server"
+      },
+      {
+       "type": "x_at",
+       "label": "Clients is linked to the new server",
+       "fail": "Clients looks in: {got}.",
+       "at": "T:Clients.place",
+       "is": "New server"
+      },
+      {
+       "type": "x_did",
+       "label": "You relinked before you made the ACCDE file",
+       "fail": "{got}: relink first, and then make the ACCDE file.",
+       "what": "relink",
+       "is": {},
+       "before": "accde"
+      },
+      {
+       "type": "x_file",
+       "label": "Ana has version 2",
+       "fail": "Ana's file: {got}.",
+       "n": "loose-thread\\.accde",
+       "at": "Ana's PC",
+       "v": 2
+      },
+      {
+       "type": "x_file",
+       "label": "Ben has version 2",
+       "fail": "Ben's file: {got}.",
+       "n": "loose-thread\\.accde",
+       "at": "Ben's PC",
+       "v": 2
+      }
+     ],
+     "solution": [
+      "[Next Day]",
+      "[Linked Table Manager: Do = Relink; Tables = Clients, Orders; New place = New server]",
+      "[Save a New Version]",
+      "[Make ACCDE: File name = loose-thread.accde; Save in = Office PC]",
+      "[Copy File: File = loose-thread.accde (Office PC); To = Ana's PC]",
+      "[Copy File: File = loose-thread.accde (Office PC); To = Ben's PC]"
+     ],
+     "practice": true,
+     "project": true
+    }
+   ]
+  }
+ ]
+}
