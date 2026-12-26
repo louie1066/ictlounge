@@ -1,4 +1,4 @@
-"""Draws the Direct Input Devices lesson's pictures (our own artwork, no brand names or logos). The barcodes and QR codes are real and can be scanned.
+"""Draws the Direct Input Devices lesson's pictures (our own artwork, no brand names or logos). The barcodes and QR codes are real and can be scanned, except in direct-input-qr-parts.svg, where the coloured labels cover some of the squares.
 Needs: pip install segno python-barcode. Run: python3 scripts/direct_input_diagrams.py"""
 import barcode
 from unit_2_drawings import *
