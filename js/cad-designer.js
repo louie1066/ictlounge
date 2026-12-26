@@ -13,6 +13,7 @@
   const find = function (s) { return root.querySelector(s); };
   const stage = find("[data-stage]"), frame = find("[data-frame]"), panel = find("[data-panel]"), status = find("[data-status]"), loading = find("[data-loading]");
   const fileBox = find("[data-file]"), snapBox = find("[data-snap]");
+  const host = window.CadHost || null;    // 3D Design course (js/cad-course.js): hears about every change, and saves the design itself
   let core = null, view = null, shapes = [], chosen = new Set(), title = "my-design", plate = 200;
   let past = [], future = [], before = null, savedAt = "[]", clip = null, repeat = null, keepRatio = false, several = false;   // several: every press adds a shape to the selection or takes it out
   root.hidden = false;
@@ -68,6 +69,7 @@
     button("hole").querySelector("span").textContent = holes ? "Make solid" : "Make hole";
     button("hole").setAttribute("aria-pressed", String(holes));
     fillPanel(list);
+    if (host) { host.changed(); }
   }
 
   function setSeveral(on) {               // Select several: on until Done, Group or a new shape
@@ -203,6 +205,7 @@
       if (loose) { text += " " + (loose === 1 ? "1 hole is" : loose + " holes are") + " not in a group, so nothing was cut. Group each hole with a solid shape."; }
       if (Math.abs(low) > 0.01) { text += low > 0 ? " The design is above the base. Select it all and press Drop before you print." : " Part of the design is below the base."; }
       say(text, loose > 0);
+      if (host) { host.exported(); }
     },
     undo: function () { step(past, future); }, redo: function () { step(future, past); },
     full: function () { setFull(!stage.classList.contains("c3--full")); },
@@ -312,7 +315,7 @@
       return fetch(new URL("cad-fonts/" + name + ".json", VENDOR)).then(function (r) { if (!r.ok) { throw new Error("font"); } return r.json(); }).then(function (d) { core.fonts[name] = d; });
     }));
   }
-  window.addEventListener("beforeunload", function (e) { if (unsaved()) { e.preventDefault(); e.returnValue = ""; } });
+  window.addEventListener("beforeunload", function (e) { if (!host && unsaved()) { e.preventDefault(); e.returnValue = ""; } });
 
   // ---------- Example designs ----------
   function part(type, size, pos, more, params) {
@@ -665,6 +668,10 @@
       shapeButtons();
       load([], title, plate);
       say("Press a shape to begin.");
+      if (host) {
+        host.ready({ core: core, view: view, say: say, load: load, loadFonts: loadFonts, leave: function () { endDraw(false); if (stage.classList.contains("c3--full")) { setFull(false); } },
+          design: function () { return { name: title, plate: plate, shapes: shapes, meshes: core.saveMeshes(shapes) }; } });
+      }
     });
   }).catch(function (e) {
     window.console.error(e);

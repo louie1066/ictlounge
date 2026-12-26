@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>1D, 2D and 3D</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="14" y="10" width="302" height="224" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="165" y="188" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">Point</text>
+  <text x="165" y="216" font-size="19" text-anchor="middle" fill="#1e293b">no size</text>
+  <rect x="324" y="10" width="302" height="224" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="475" y="188" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">1D: line</text>
+  <text x="475" y="216" font-size="19" text-anchor="middle" fill="#1e293b">length</text>
+  <rect x="14" y="244" width="302" height="224" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="165" y="422" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">2D: square</text>
+  <text x="165" y="450" font-size="19" text-anchor="middle" fill="#1e293b">length, width</text>
+  <rect x="324" y="244" width="302" height="224" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <text x="475" y="422" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">3D: cube</text>
+  <text x="475" y="450" font-size="19" text-anchor="middle" fill="#1e293b">length, width, height</text>
+  <circle cx="165" cy="98" r="8" fill="#e03131" stroke="#7f1d1d" stroke-width="3"/>
+  <path d="M388 98H562" fill="none" stroke="#1864ab" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="388" cy="98" r="6" fill="#e03131" stroke="#7f1d1d" stroke-width="3"/>
+  <circle cx="562" cy="98" r="6" fill="#e03131" stroke="#7f1d1d" stroke-width="3"/>
+  <rect x="112" y="264" width="106" height="106" rx="0" fill="#74c0fc" stroke="#0b3a66" stroke-width="3"/>
+  <polygon points="475.0,392.0 416.1,358.0 416.1,290.0 475.0,324.0" fill="#1c7ed6" stroke="#0b3a66" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="475.0,392.0 533.9,358.0 533.9,290.0 475.0,324.0" fill="#4dabf7" stroke="#0b3a66" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="475.0,324.0 533.9,290.0 475.0,256.0 416.1,290.0" fill="#a5d8ff" stroke="#0b3a66" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

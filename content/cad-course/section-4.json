@@ -1,0 +1,832 @@
+{
+ "lessons": [
+  {
+   "id": "how-a-3d-printer-works",
+   "title": "How a 3D Printer Works",
+   "summary": "See how a printer builds a solid object from very thin layers.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A hot glue gun that a computer moves",
+     "html": "<p>Most home and school printers work like a glue gun. They melt plastic and draw with it.</p><ol><li><strong>Filament</strong> goes in. It is a long plastic string on a reel.</li><li>The hot <strong>nozzle</strong> melts it and draws one layer.</li><li>The plastic cools and becomes hard.</li><li>The nozzle moves up a little and draws the next layer on top.</li></ol><!--term-->",
+     "terms": [
+      {
+       "word": "Filament",
+       "say": "The plastic string that a 3D printer melts.",
+       "eg": "PLA, 1.75 mm thick"
+      },
+      {
+       "word": "Nozzle",
+       "say": "The hot tip that the melted plastic comes out of.",
+       "eg": "About 210 °C for PLA"
+      }
+     ],
+     "image": {
+      "src": "cad-course/printer-parts.svg",
+      "alt": "A 3D printer with labels. A reel of filament at the top feeds the nozzle. The nozzle draws layers of plastic on the bed, and a half-finished stand is on the bed.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Filament",
+       "say": "Plastic string on a reel"
+      },
+      {
+       "code": "Nozzle",
+       "say": "The hot tip that draws the layers"
+      },
+      {
+       "code": "Bed",
+       "say": "The plate that the object is printed on"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: print the phone stand",
+     "html": "<p>Press <strong>Print it</strong>, or move the slider. Look at the yellow layer: it always has something under it.</p>",
+     "demo": "layers"
+    },
+    {
+     "type": "quiz",
+     "ask": "Your phone stand is 80 mm high. Each layer is 0.2 mm thick. How many layers does it have?",
+     "options": [
+      "400",
+      "80",
+      "160",
+      "16"
+     ],
+     "answer": 0,
+     "explain": "80 ÷ 0.2 = 400. That is why a 3D print can take hours.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What is it made of?",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Material</th><th scope=\"col\">Good for</th><th scope=\"col\">Be careful</th></tr></thead><tbody><tr><td>PLA</td><td>Beginners. It is easy to print.</td><td>It goes soft at about 60 °C, so do not leave it in a hot car.</td></tr><tr><td>PETG</td><td>Stronger objects, and warmer places</td><td>It can leave thin strings.</td></tr><tr><td>TPU</td><td>Things that bend, such as phone cases</td><td>It is slow to print.</td></tr></tbody></table></div><p>Some printers do not use filament. A <strong>resin printer</strong> uses light to make a liquid hard. It can print very small details, but the liquid is harmful to touch, so it is not for beginners.</p>",
+     "cheat": [
+      {
+       "code": "PLA",
+       "say": "The easiest material for beginners"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which material should a beginner choose?",
+     "options": [
+      "PLA",
+      "Resin",
+      "TPU",
+      "Metal powder"
+     ],
+     "answer": 0,
+     "explain": "PLA is easy to print and does not cost much. That is why most schools use it.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Now you know how the printer builds. Next, check that your design is ready for it.</p>",
+     "remember": [
+      "A 3D printer builds from the bottom to the top, in thin layers.",
+      "Every layer needs something under it.",
+      "PLA is the easiest material for beginners."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ready-to-print",
+   "title": "Is It Ready to Print?",
+   "summary": "Check a design before you print it, and mend a robot that would go wrong.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Four checks before you print",
+     "html": "<ol><li><strong>Flat:</strong> does it sit flat on the plate?</li><li><strong>Joined:</strong> is it one piece, with no gaps?</li><li><strong>Thick:</strong> are the thin parts at least 1 mm thick? 2 mm is better.</li><li><strong>Supported:</strong> does every part have something under it?</li></ol>",
+     "image": {
+      "src": "cad-course/four-checks.svg",
+      "alt": "Four pairs of small drawings, each with a wrong and a right one. Flat: a block in the air, and a block on the plate. Joined: two blocks with a gap, and two blocks that overlap. Thick: a very thin pole, and a thick pole. Supported: a wide flat top over nothing, and a sloping top.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Flat, joined, thick, supported",
+       "say": "The four checks before you print"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Overhangs and supports",
+     "html": "<p>A part that sticks out over nothing is called an <strong>overhang</strong>.</p><!--term--><ul><li>Slopes of up to about <strong>45 degrees</strong> from straight up usually print well.</li><li>Flatter slopes need <strong>supports</strong>: thin towers that hold the plastic up. You break them off afterwards.</li></ul><p>Supports take time and plastic, and they leave marks. A good designer needs few of them. Your phone stand needs none: the back leans by only 20 degrees, and the window has sides of 45 degrees.</p>",
+     "terms": [
+      {
+       "word": "Overhang",
+       "say": "A part that sticks out with nothing under it.",
+       "eg": "The arms of a letter T"
+      },
+      {
+       "word": "Support",
+       "say": "Extra plastic that holds up an overhang while it prints.",
+       "eg": "Break it off at the end"
+      }
+     ],
+     "image": {
+      "src": "cad-course/overhangs.svg",
+      "alt": "Three shapes from the side. A Y shape with arms at 45 degrees prints without help. A T shape with flat arms droops. The same T shape with thin support towers under its arms prints well.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Overhang",
+       "say": "A part with nothing under it"
+      },
+      {
+       "code": "45 degrees",
+       "say": "Steeper than this usually prints without supports"
+      },
+      {
+       "code": "Support",
+       "say": "Extra plastic that you break off afterwards"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The letter T stands up on the plate. How can you print it with no supports?",
+     "options": [
+      "Lay it flat on its back",
+      "Print it upside down in the air",
+      "Make it taller",
+      "Use another colour"
+     ],
+     "answer": 0,
+     "explain": "When the T lies flat, every part touches the plate, so nothing hangs over. (Standing on its head also works!)",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Mend the robot",
+     "html": "<p>This robot would not print. It fails three of the four checks.</p><ol><li>Select the <strong>Antenna</strong>. (Use the list <strong>Shapes in your design</strong>.) It is only 0.4 mm thick. Type <strong>3</strong> in Width and <strong>3</strong> in Depth.</li><li>Select the <strong>Head</strong>. There is a gap under it. Type <strong>28</strong> in Above base, so it goes into the body.</li><li>The head moved down, so the antenna must move too. Type <strong>39</strong> in its Above base.</li><li>Press <strong>Select several</strong>, <strong>All</strong>, <strong>Group</strong>. Now the robot is one object.</li><li>The whole robot is still in the air. Press <strong>Drop</strong>.</li></ol>",
+     "cad": {
+      "name": "robot",
+      "start": [
+       {
+        "t": "box",
+        "size": [
+         24,
+         18,
+         24
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 5,
+        "color": "#0c8599",
+        "name": "Body"
+       },
+       {
+        "t": "box",
+        "size": [
+         16,
+         16,
+         12
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 31,
+        "color": "#f08c00",
+        "name": "Head"
+       },
+       {
+        "t": "cylinder",
+        "size": [
+         0.4,
+         0.4,
+         10
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 42.5,
+        "color": "#e03131",
+        "name": "Antenna"
+       }
+      ],
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "size": [
+           24,
+           18,
+           24
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#0c8599",
+          "name": "Body"
+         },
+         {
+          "t": "box",
+          "size": [
+           16,
+           16,
+           12
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 23,
+          "color": "#f08c00",
+          "name": "Head"
+         },
+         {
+          "t": "cylinder",
+          "size": [
+           3,
+           3,
+           10
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 34,
+          "color": "#e03131",
+          "name": "Antenna"
+         }
+        ],
+        "name": "Robot"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "shapes",
+       "label": "Still has its body, head and antenna",
+       "fail": "A part is missing. Press Undo.",
+       "min": 3
+      },
+      {
+       "type": "thick",
+       "label": "Every part is at least 2 mm thick",
+       "fail": "Make the antenna thicker.",
+       "min": 2
+      },
+      {
+       "type": "pieces",
+       "label": "Is all one piece",
+       "fail": "Put the head into the body, and the antenna into the head."
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Group the robot, then press Drop."
+      },
+      {
+       "type": "overall",
+       "label": "The robot is still standing up",
+       "fail": "It should be about 24 × 18 × 44 mm. Did the parts fall down? Press Undo. Group them first, then press Drop.",
+       "min": [
+        23,
+        17,
+        42
+       ]
+      }
+     ],
+     "solution": [
+      "Select the Antenna. Type 3 in Width and 3 in Depth.",
+      "Select the Head. Type 28 in Above base.",
+      "Select the Antenna. Type 39 in Above base.",
+      "Press Select several, then All, then Group.",
+      "Press Drop."
+     ],
+     "hint": "Drop moves each shape by itself. A group drops as one shape, so group the robot first.",
+     "done": "The robot is flat, joined and thick enough. It is ready to print.",
+     "image": {
+      "src": "cad-course/robot-bad.webp",
+      "alt": "A small robot in the 3D tool. Its body floats above the plate, its head floats above the body, and its antenna is as thin as a hair.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "A design must sit [[flat]] on the plate.",
+      "Its parts must be [[joined]].",
+      "Walls should be at least [[1 mm]] thick.",
+      "A flat overhang needs [[supports]]."
+     ],
+     "extra": [
+      "0.1 mm",
+      "holes"
+     ],
+     "explain": "Flat, joined, thick, supported. Check these four things every time."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>One minute of checking can save hours of printing.</p>",
+     "remember": [
+      "Check: flat, joined, thick, supported.",
+      "Slopes up to about 45 degrees from straight up usually need no supports.",
+      "Group a design before you press Drop."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "export-and-slice",
+   "title": "Export and Slice",
+   "summary": "Export your phone stand as an STL file, and learn what to do with it in a slicer.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What is an STL file?",
+     "html": "<p>An <strong>STL file</strong> holds the outside of your object as many small triangles. Nearly every 3D printer program can open it.</p><!--term--><ul><li>It holds only the shape. It has <strong>no colours</strong>. The colour comes from the filament.</li><li>It does not say which unit it uses. If the slicer asks, choose <strong>millimetres</strong>.</li></ul>",
+     "terms": [
+      {
+       "word": "STL file",
+       "say": "A file that holds a 3D shape as triangles.",
+       "eg": "phone-stand.stl"
+      }
+     ],
+     "image": {
+      "src": "cad-course/stl-triangles.svg",
+      "alt": "A smooth ball on the left. On the right, the same ball made of many small flat triangles.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "STL",
+       "say": "A 3D shape stored as triangles. No colours"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Export your phone stand",
+     "html": "<p>This is your own stand from Section 2.</p><ol><li>Turn the view and do the four checks: flat, joined, thick, supported.</li><li>Press <strong>Export STL</strong> at the top of the tool. The file goes to your Downloads folder.</li><li>Read the line under the 3D view. It tells you the size and the number of pieces.</li><li>Press <strong>Submit</strong>.</li></ol>",
+     "cad": {
+      "name": "phone-stand",
+      "stand": 7,
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "size": [
+           60,
+           80,
+           5
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#1c7ed6",
+          "name": "Box"
+         },
+         {
+          "group": [
+           {
+            "t": "box",
+            "size": [
+             60,
+             5,
+             80
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 3,
+            "color": "#f5c211",
+            "name": "Box 2"
+           },
+           {
+            "t": "box",
+            "size": [
+             28,
+             20,
+             28
+            ],
+            "turn": [
+             0,
+             45,
+             0
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 23,
+            "hole": true,
+            "name": "Box 3"
+           }
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "name": "Group",
+          "turn": [
+           -20,
+           0,
+           0
+          ]
+         },
+         {
+          "t": "box",
+          "size": [
+           60,
+           5,
+           15
+          ],
+          "at": [
+           0,
+           -37.5
+          ],
+          "above": 0,
+          "color": "#2f9e44",
+          "name": "Box 4"
+         },
+         {
+          "t": "text",
+          "letter": 8,
+          "thick": 2,
+          "width": 56,
+          "params": {
+           "text": "ALEX"
+          },
+          "turn": [
+           90,
+           0,
+           0
+          ],
+          "at": [
+           0,
+           -40.5
+          ],
+          "above": 3.5,
+          "color": "#f1f3f5"
+         }
+        ],
+        "name": "Phone stand"
+       }
+      ],
+      "start": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "size": [
+           60,
+           80,
+           5
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#1c7ed6",
+          "name": "Box"
+         },
+         {
+          "group": [
+           {
+            "t": "box",
+            "size": [
+             60,
+             5,
+             80
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 3,
+            "color": "#f5c211",
+            "name": "Box 2"
+           },
+           {
+            "t": "box",
+            "size": [
+             28,
+             20,
+             28
+            ],
+            "turn": [
+             0,
+             45,
+             0
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 23,
+            "hole": true,
+            "name": "Box 3"
+           }
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "name": "Group",
+          "turn": [
+           -20,
+           0,
+           0
+          ]
+         },
+         {
+          "t": "box",
+          "size": [
+           60,
+           5,
+           15
+          ],
+          "at": [
+           0,
+           -37.5
+          ],
+          "above": 0,
+          "color": "#2f9e44",
+          "name": "Box 4"
+         },
+         {
+          "t": "text",
+          "letter": 8,
+          "thick": 2,
+          "width": 56,
+          "params": {
+           "text": "ALEX"
+          },
+          "turn": [
+           90,
+           0,
+           0
+          ],
+          "at": [
+           0,
+           -40.5
+          ],
+          "above": 3.5,
+          "color": "#f1f3f5"
+         }
+        ],
+        "name": "Phone stand"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "pieces",
+       "label": "Is all one piece",
+       "fail": "Move the shapes so they overlap a little."
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything and press Drop."
+      },
+      {
+       "type": "overall",
+       "label": "The stand has the right size",
+       "fail": "It should be about 60 × 81.5 × 80 mm.",
+       "size": [
+        60,
+        81.5,
+        79.9
+       ],
+       "tol": 1.2
+      },
+      {
+       "type": "exported",
+       "label": "You exported the STL file",
+       "fail": "Press Export STL at the top of the tool."
+      }
+     ],
+     "solution": [
+      "Press Select several, then All, then Group, if it is not one group yet.",
+      "Press Export STL."
+     ],
+     "hint": "The Export STL button is at the top right of the tool.",
+     "done": "You have a file that a 3D printer program can use.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "What does a slicer do?",
+     "html": "<p>A printer cannot read an STL file. It needs a list of moves, such as: go here, push out plastic, go up. A <strong>slicer</strong> makes this list. It cuts your shape into layers and plans the path of the nozzle.</p><!--term--><p>These slicers are free: <strong>UltiMaker Cura</strong>, <strong>PrusaSlicer</strong>, <strong>OrcaSlicer</strong> and <strong>Bambu Studio</strong>. Use the one that the maker of your printer suggests. You install it on a computer.</p>",
+     "terms": [
+      {
+       "word": "Slicer",
+       "say": "A program that cuts a 3D shape into layers for a printer.",
+       "eg": "PrusaSlicer"
+      },
+      {
+       "word": "G-code",
+       "say": "The list of moves that the printer follows.",
+       "eg": "G1 X20 Y10"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Slicer",
+       "say": "Cuts the shape into layers and makes the G-code"
+      },
+      {
+       "code": "G-code",
+       "say": "The moves that the printer follows"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How to slice your design",
+     "html": "<ol><li>Open the slicer and choose <strong>your printer</strong> and <strong>your filament</strong>.</li><li>Open your STL file. It appears on a plate, as in our tool.</li><li>Check that it sits flat and has the right size.</li><li>Choose the settings. (See the table.)</li><li>Press <strong>Slice</strong>. The slicer tells you how long the print takes and how much plastic it needs.</li><li>Look at the <strong>preview</strong>. Move its slider to see each layer.</li><li>Send the print to the printer, or save the file on a memory card or USB stick.</li></ol><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Setting</th><th scope=\"col\">What it is</th><th scope=\"col\">Start with</th></tr></thead><tbody><tr><td>Layer height</td><td>How thick each layer is. Thin layers look smoother but take longer.</td><td>0.2 mm</td></tr><tr><td>Infill</td><td>How full the inside is. Objects do not need to be solid.</td><td>15%</td></tr><tr><td>Supports</td><td>Towers under overhangs</td><td>Off for the phone stand</td></tr><tr><td>Material</td><td>The filament in the printer</td><td>PLA</td></tr></tbody></table></div>",
+     "image": {
+      "src": "cad-course/infill.svg",
+      "alt": "A block cut open at three levels of infill. 0 percent is empty inside, 15 percent has a light grid inside, and 100 percent is solid.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Layer height",
+       "say": "Start with 0.2 mm"
+      },
+      {
+       "code": "Infill",
+       "say": "How full the inside is. Start with 15%"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You change the infill from 15% to 100%. What happens?",
+     "options": [
+      "The print takes longer and uses more plastic",
+      "The print is faster",
+      "The object gets bigger",
+      "The object gets more colours"
+     ],
+     "answer": 0,
+     "explain": "100% means that the inside is solid. The size stays the same, but the printer has much more to fill. 15% is strong enough for most objects.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "The CAD tool makes an [[STL file]].",
+      "The [[slicer]] cuts it into layers.",
+      "The printer follows the [[G-code]]."
+     ],
+     "extra": [
+      "photo",
+      "barcode"
+     ],
+     "explain": "Design, export, slice, print. The STL file holds the shape and the G-code holds the moves."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>You are one step away from holding your own design.</p>",
+     "remember": [
+      "Export STL makes the file for the slicer.",
+      "Start with 0.2 mm layers, 15% infill and PLA.",
+      "Always look at the preview before you print."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "print-it",
+   "title": "Print It",
+   "summary": "Print safely, watch the first layer, and find out what to do if you do not have a printer.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Stay safe",
+     "html": "<aside class=\"callout callout-red\"><p><strong>Warning:</strong> parts of a 3D printer get very hot. The nozzle can be over 200 °C and the bed about 60 °C. If you are under 18, print with an adult.</p></aside><ul><li>Do not touch the nozzle, the bed or the moving parts while it prints.</li><li>Open a window or use a room with good air. Hot plastic gives off tiny particles and fumes. Do not sit close to the printer for a long time.</li><li>Let the bed cool down before you take off the print.</li><li>Be careful with scrapers and with supports. They can be sharp.</li><li>Do not leave a printer running when nobody is there.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Print your design",
+     "html": "<ol><li>Check that the bed is clean and that there is enough filament.</li><li>Start the print.</li><li>Watch the <strong>first layer</strong>. The lines must stick to the bed and touch each other. If they do not, stop the print and start again.</li><li>Wait. The printer shows how much time is left.</li><li>Let it cool. Bend the bed plate a little, or use a scraper, and lift the object off.</li><li>Remove the supports, if there are any.</li></ol>",
+     "image": {
+      "src": "cad-course/first-layer.svg",
+      "alt": "Two first layers from above. Good: the lines lie side by side with no gaps. Bad: the lines are apart and one has come loose.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "First layer",
+       "say": "Watch it. It must stick to the bed"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The first layer does not stick to the bed. What should you do?",
+     "options": [
+      "Stop the print and start again",
+      "Wait and see if it gets better",
+      "Push it down with your finger",
+      "Make the room darker"
+     ],
+     "answer": 0,
+     "explain": "Every other layer stands on the first one. If it is loose, the print will fail. Never touch it: the nozzle and the bed are hot.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What went wrong?",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Problem</th><th scope=\"col\">What to try</th></tr></thead><tbody><tr><td>It came off the bed</td><td>Clean the bed. Add a brim in the slicer: a thin, flat edge round the first layer.</td></tr><tr><td>The bottom of an overhang looks messy</td><td>Turn supports on, or turn the object.</td></tr><tr><td>A part snapped off</td><td>Make it thicker, or make the overlap bigger.</td></tr><tr><td>It is too tight</td><td>Leave more space. Add 0.2 mm on each side and try again.</td></tr><tr><td>There are thin strings</td><td>Dry the filament, or print a little cooler.</td></tr></tbody></table></div><p>Then go back to your design, change it, export it and print it again. Every designer does this.</p>",
+     "cheat": [
+      {
+       "code": "Brim",
+       "say": "A thin edge that helps the first layer to stick"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "No printer? No problem",
+     "html": "<ul><li><strong>School:</strong> ask your computing or design teacher.</li><li><strong>Library or makerspace:</strong> many have a 3D printer that you can use. You take your STL file on a USB stick.</li><li><strong>Online printing service:</strong> you upload the STL file, choose a material and pay. They print it and post it to you. Ask an adult first.</li></ul><p>Before you pay for a print, do the four checks again.</p>"
+    },
+    {
+     "type": "fill",
+     "title": "The whole journey",
+     "ask": "One last look at the whole journey.",
+     "code": [
+      "You [[design]] the object in the CAD tool.",
+      "You [[export]] an STL file.",
+      "You [[slice]] it with 0.2 mm layers.",
+      "You [[print]] it and watch the first layer.",
+      "You [[improve]] the design and try again."
+     ],
+     "extra": [
+      "delete",
+      "scan"
+     ],
+     "explain": "That is the whole journey, from an idea to an object in your hand."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which stand will use the least plastic?",
+     "options": [
+      "One with a window and 15% infill",
+      "One with a window and 100% infill",
+      "One with no window and 100% infill",
+      "One with no window and 15% infill"
+     ],
+     "answer": 0,
+     "explain": "The window takes plastic away, and low infill leaves the inside mostly empty. You designed that!",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What next?",
+     "html": "<ul><li>Print your phone stand, or give the STL file to someone who can.</li><li>Use the full <a href=\"../tools/3d-designer.html\">3D CAD Designer</a> for your own ideas. It is free.</li><li>Write down one thing you would change in your stand. Then change it.</li></ul><p>Press <strong>Finish lesson</strong> to get your certificate.</p>",
+     "remember": [
+      "Hot parts, moving parts, fumes: print with care.",
+      "The first layer is the most important one.",
+      "Make it, test it, improve it."
+     ]
+    }
+   ],
+   "certificate": true,
+   "certificate_text": "and can design an object in 3D and get it ready to print."
+  }
+ ]
+}

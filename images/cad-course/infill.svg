@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Infill: how full the inside is</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><clipPath id="in"><rect x="254" y="126" width="132" height="132"/></clipPath></defs>
+  <rect x="8" y="70" width="200" height="320" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="36" y="120" width="144" height="144" rx="2" fill="#ffffff" stroke="#1864ab" stroke-width="11"/>
+  <text x="108" y="318" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">0%</text>
+  <text x="108" y="352" font-size="21" text-anchor="middle" fill="#1e293b">empty inside</text>
+  <rect x="220" y="70" width="200" height="320" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="248" y="120" width="144" height="144" rx="2" fill="#ffffff" stroke="#1864ab" stroke-width="11"/>
+  <g clip-path="url(#in)"><path d="M122 126l132 132M518 126l-132 132" stroke="#4dabf7" stroke-width="4"/><path d="M155 126l132 132M485 126l-132 132" stroke="#4dabf7" stroke-width="4"/><path d="M188 126l132 132M452 126l-132 132" stroke="#4dabf7" stroke-width="4"/><path d="M221 126l132 132M419 126l-132 132" stroke="#4dabf7" stroke-width="4"/><path d="M254 126l132 132M386 126l-132 132" stroke="#4dabf7" stroke-width="4"/><path d="M287 126l132 132M353 126l-132 132" stroke="#4dabf7" stroke-width="4"/><path d="M320 126l132 132M320 126l-132 132" stroke="#4dabf7" stroke-width="4"/><path d="M353 126l132 132M287 126l-132 132" stroke="#4dabf7" stroke-width="4"/><path d="M386 126l132 132M254 126l-132 132" stroke="#4dabf7" stroke-width="4"/></g>
+  <text x="320" y="318" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">15%</text>
+  <text x="320" y="352" font-size="21" text-anchor="middle" fill="#1e293b">a light grid</text>
+  <rect x="432" y="70" width="200" height="320" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="460" y="120" width="144" height="144" rx="2" fill="#4dabf7" stroke="#1864ab" stroke-width="11"/>
+  <text x="532" y="318" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700">100%</text>
+  <text x="532" y="352" font-size="21" text-anchor="middle" fill="#1e293b">solid</text>
+</svg>

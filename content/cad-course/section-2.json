@@ -1,0 +1,1461 @@
+{
+ "lessons": [
+  {
+   "id": "meet-the-designer",
+   "title": "Meet the 3D CAD Designer",
+   "summary": "Find your way round the tool, add your first shapes, then make the base of your phone stand.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The parts of the tool",
+     "html": "<p>This is our free 3D CAD Designer. It works in your browser.</p><ol><li><strong>Shapes:</strong> press one to add it.</li><li><strong>The base plate:</strong> your design stands here, as it will on a printer.</li><li><strong>Edit buttons:</strong> they appear when you select a shape.</li><li><strong>Settings:</strong> type exact sizes and places here. On a phone, they are under the picture.</li><li><strong>Undo:</strong> takes back your last change. Try things out. You cannot break it!</li></ol>",
+     "image": {
+      "src": "cad-course/tool-parts.webp",
+      "alt": "The 3D CAD Designer with five numbered parts. 1, the shape buttons on the left. 2, the base plate in the middle, with a red box on it. 3, the edit buttons above the view. 4, the settings on the right. 5, the Undo button at the top.",
+      "width": 1200,
+      "height": 780
+     },
+     "cheat": [
+      {
+       "code": "Base plate",
+       "say": "The flat grid that your design stands on"
+      },
+      {
+       "code": "Undo",
+       "say": "Takes back the last change"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How to look round",
+     "html": "<p>Looking round does not change your design. It only moves your view.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">To do this</th><th scope=\"col\">Mouse</th><th scope=\"col\">Touchscreen</th></tr></thead><tbody><tr><td>Turn the view</td><td>Hold the right button and drag</td><td>Drag an empty part with one finger</td></tr><tr><td>Zoom</td><td>Turn the wheel</td><td>Pinch with two fingers</td></tr><tr><td>Slide the view</td><td>Hold the left and right buttons and drag</td><td>Drag with two fingers</td></tr></tbody></table></div><p><strong>Lost?</strong> Press <strong>Fit to the view</strong>, in the corner of the picture. Or choose <strong>Corner</strong> in the View list.</p>",
+     "cheat": [
+      {
+       "code": "Right button + drag",
+       "say": "Turn the view (one finger on a touchscreen)"
+      },
+      {
+       "code": "Fit to the view",
+       "say": "Brings your design back to the middle"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: add two shapes",
+     "html": "<ol><li>Press <strong>Box</strong>.</li><li>Press <strong>Sphere</strong>.</li><li>Drag the sphere to a new place.</li><li>Turn the view and look at your shapes from behind.</li><li>Press the box. In the settings, make its <strong>Width</strong> 40.</li><li>Press <strong>Submit</strong>, under the tool.</li></ol>",
+     "cad": {
+      "name": "first-shapes",
+      "answer": [
+       {
+        "t": "box",
+        "size": [
+         40,
+         20,
+         20
+        ],
+        "at": [
+         0,
+         0
+        ]
+       },
+       {
+        "t": "sphere",
+        "at": [
+         35,
+         10
+        ],
+        "above": 0
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "part",
+       "label": "Has a box that is 40 mm wide",
+       "fail": "Press Box to add a box.",
+       "kind": "box",
+       "size": [
+        40,
+        null,
+        null
+       ]
+      },
+      {
+       "type": "part",
+       "label": "Has a sphere",
+       "fail": "Press Sphere to add a ball.",
+       "kind": "sphere"
+      }
+     ],
+     "solution": [
+      "Press Box.",
+      "Press Sphere.",
+      "Press the box. Type 40 in Width."
+     ],
+     "hint": "Press a shape once to select it. Its sizes are then in the settings.",
+     "done": "You can add shapes, move them and change their size."
+    },
+    {
+     "type": "quiz",
+     "ask": "You turn the view to see the back of your box. What has changed?",
+     "options": [
+      "Only your view",
+      "The size of the box",
+      "The place of the box on the plate",
+      "The colour of the box"
+     ],
+     "answer": 0,
+     "explain": "Turning the view is like walking round a table. The things on the table stay where they are.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Three directions in the tool",
+     "html": "<p>The tool needs three numbers for every place, because the space is 3D.</p><ul><li><strong>Left / right</strong> (X, red): 0 is the middle. A number below 0 is to the left.</li><li><strong>Front / back</strong> (Y, green): 0 is the middle. A number below 0 is nearer to you.</li><li><strong>Above base</strong> (Z, blue): 0 is on the plate.</li></ul><p>You can find these boxes under <strong>Position and turn</strong>. Press the words to open them.</p>",
+     "image": {
+      "src": "cad-course/axes.svg",
+      "alt": "A base plate with three arrows from its middle. The red X arrow goes left and right. The green Y arrow goes to the front and the back. The blue Z arrow goes up.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "X (red)",
+       "say": "Left and right"
+      },
+      {
+       "code": "Y (green)",
+       "say": "Front and back"
+      },
+      {
+       "code": "Z (blue)",
+       "say": "Up and down"
+      },
+      {
+       "code": "Position and turn",
+       "say": "Opens the boxes for exact places and angles"
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Phone stand 1: the base",
+     "html": "<p>A good stand must not fall over, so it needs a wide, flat base.</p><ol><li>Press <strong>Box</strong>.</li><li>In the settings, type: <strong>Width 60</strong>, <strong>Depth 80</strong>, <strong>Height 5</strong>.</li><li>Open <strong>Position and turn</strong>. Check that Left / right, Front / back and Above base are all <strong>0</strong>.</li><li>Pick a colour that you like.</li></ol>",
+     "cad": {
+      "name": "phone-stand",
+      "stand": 1,
+      "answer": [
+       {
+        "t": "box",
+        "size": [
+         60,
+         80,
+         5
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#1c7ed6",
+        "name": "Box"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "part",
+       "label": "Has a base: 60 mm wide, 80 mm deep and 5 mm high",
+       "fail": "Press Box to add the base.",
+       "kind": "box",
+       "size": [
+        60,
+        80,
+        5
+       ]
+      },
+      {
+       "type": "part",
+       "label": "The base is in the middle of the plate",
+       "fail": "Press Box to add the base.",
+       "kind": "box",
+       "size": [
+        60,
+        80,
+        5
+       ],
+       "at": [
+        0,
+        0
+       ],
+       "above": 0
+      }
+     ],
+     "solution": [
+      "Press Box.",
+      "Type Width 60, Depth 80 and Height 5.",
+      "Open Position and turn. Type 0 in all three Position boxes."
+     ],
+     "hint": "Width goes left and right, Depth goes to the back and Height goes up.",
+     "done": "The base is ready. You will use it again in the next lesson.",
+     "project": true,
+     "image": {
+      "src": "cad-course/stand-1.webp",
+      "alt": "A thin, flat blue box on the base plate: 60 mm wide, 80 mm deep and 5 mm high.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Your stand is saved in this browser. The next lesson carries on with it.</p>",
+     "remember": [
+      "Press a shape to select it. Then type its exact size.",
+      "Left / right 0 and Front / back 0 is the middle of the plate."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "build-the-back",
+   "title": "Build the Back",
+   "summary": "Put one shape on another, and learn why shapes must overlap.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Touching is not enough",
+     "html": "<p>Your stand must be <strong>one solid piece</strong>. If there is a gap between two parts, the printer makes two loose parts.</p><p>Always push one shape a little way <strong>into</strong> the other. This is called an <strong>overlap</strong>. The tool joins them when you export.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Overlap",
+       "say": "When two shapes share some space.",
+       "eg": "2 mm inside the base"
+      }
+     ],
+     "image": {
+      "src": "cad-course/overlap.svg",
+      "alt": "Two drawings from the side. On the left, a wall floats above a base with a gap: two pieces, marked with a cross. On the right, the wall goes 2 mm into the base: one piece, marked with a tick.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Overlap",
+       "say": "Push shapes 1 or 2 mm into each other to join them"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The base is 5 mm high. You want the back to go 2 mm into it. What is Above base for the back?",
+     "options": [
+      "3",
+      "5",
+      "7",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "5 - 2 = 3. The back starts 3 mm above the plate, so its lowest 2 mm are inside the base.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Phone stand 2: the back",
+     "html": "<p>The phone will lean on this part.</p><ol><li>Press <strong>Box</strong>. A new box appears beside the base.</li><li>Type: <strong>Width 60</strong>, <strong>Depth 5</strong>, <strong>Height 80</strong>.</li><li>In <strong>Position and turn</strong>, type: Left / right <strong>0</strong>, Front / back <strong>0</strong>, Above base <strong>3</strong>.</li><li>Give it a new colour, so you can tell the parts apart.</li></ol>",
+     "cad": {
+      "name": "phone-stand",
+      "stand": 2,
+      "answer": [
+       {
+        "t": "box",
+        "size": [
+         60,
+         80,
+         5
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#1c7ed6",
+        "name": "Box"
+       },
+       {
+        "t": "box",
+        "size": [
+         60,
+         5,
+         80
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 3,
+        "color": "#f5c211",
+        "name": "Box 2"
+       }
+      ],
+      "start": [
+       {
+        "t": "box",
+        "size": [
+         60,
+         80,
+         5
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#1c7ed6",
+        "name": "Box"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "part",
+       "label": "Has a back: 60 mm wide, 5 mm deep and 80 mm high",
+       "fail": "Press Box to add the back.",
+       "kind": "box",
+       "size": [
+        60,
+        5,
+        80
+       ]
+      },
+      {
+       "type": "part",
+       "label": "The back is in the middle, 3 mm above the plate",
+       "fail": "Press Box to add the back.",
+       "kind": "box",
+       "size": [
+        60,
+        5,
+        80
+       ],
+       "at": [
+        0,
+        0
+       ],
+       "above": 3
+      },
+      {
+       "type": "pieces",
+       "label": "Is all one piece",
+       "fail": "Move the shapes so they overlap a little."
+      }
+     ],
+     "solution": [
+      "Press Box.",
+      "Type Width 60, Depth 5 and Height 80.",
+      "Open Position and turn. Type 0, 0 and 3 in the Position boxes."
+     ],
+     "hint": "The back is thin from front to back, so its Depth is the small number.",
+     "done": "The back and the base are now one solid piece.",
+     "project": true,
+     "image": {
+      "src": "cad-course/stand-2.webp",
+      "alt": "The blue base with a tall, thin yellow wall standing across the middle of it.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Two ways to put a shape in place",
+     "html": "<p>You typed the position. You can also use <strong>Line up</strong>. It appears when you select two or more shapes.</p><ol><li>Press <strong>Select several</strong>.</li><li>Tap each shape.</li><li>Press <strong>Middle</strong> in the first row of Line up. The shapes now have the same middle from left to right.</li></ol><p>The three rows are: left to right, front to back, and bottom to top.</p>",
+     "cheat": [
+      {
+       "code": "Select several",
+       "say": "Choose more than one shape. Or hold Shift and click"
+      },
+      {
+       "code": "Line up",
+       "say": "Gives the selected shapes the same side or middle"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "Shapes must [[overlap]] to print as one piece.",
+      "Above base 0 means [[on the plate]].",
+      "Line up needs [[two or more]] shapes."
+     ],
+     "extra": [
+      "only one",
+      "in the air"
+     ],
+     "explain": "Shapes that overlap are joined when you export. A gap gives you loose parts."
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Small overlaps make strong objects.</p>",
+     "remember": [
+      "Push shapes 1 or 2 mm into each other.",
+      "A gap means that you get two loose parts."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cut-a-window",
+   "title": "Cut a Window",
+   "summary": "Use a hole shape to cut a diamond out of the back.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "How a hole works",
+     "html": "<p>In CAD you do not dig a hole. You use one shape to <strong>cut</strong> another, like a cookie cutter in dough.</p><ol><li>Add a shape that is the size of the hole.</li><li>Press <strong>Make hole</strong>. The shape turns grey and see-through.</li><li>Move it into the solid shape. It must stick out at the front and the back.</li><li>Select both shapes and press <strong>Group</strong>. The hole is cut.</li></ol><!--term-->",
+     "terms": [
+      {
+       "word": "Hole",
+       "say": "A shape that cuts other shapes in its group.",
+       "eg": "Make hole"
+      },
+      {
+       "word": "Group",
+       "say": "Shapes that are joined and act as one.",
+       "eg": "Group"
+      }
+     ],
+     "image": {
+      "src": "cad-course/hole-before-after.webp",
+      "alt": "Two pictures from the 3D tool. Before: a grey, see-through diamond shape goes through a yellow wall. After: the wall has a diamond window.",
+      "width": 1000,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Make hole",
+       "say": "Turns the shape into a cutter"
+      },
+      {
+       "code": "Group",
+       "say": "Joins the shapes and cuts the holes"
+      },
+      {
+       "code": "Ungroup",
+       "say": "Gives you the separate shapes again"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You pressed Make hole and put the shape in the wall, but there is still no hole. What did you forget?",
+     "options": [
+      "To group the two shapes",
+      "To delete the grey shape",
+      "To change its colour",
+      "To export the design"
+     ],
+     "answer": 0,
+     "explain": "A hole only cuts when it is in the same group as the solid shape.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Why a window? Why a diamond?",
+     "html": "<p>The window makes the stand lighter. It uses less plastic and prints faster.</p><p>A 3D printer builds from the bottom to the top, and it cannot print on air. The top of a square window is a flat bridge over nothing. The top of a diamond <strong>slopes</strong>, so each layer rests on the layer under it.</p>",
+     "image": {
+      "src": "cad-course/window-shapes.svg",
+      "alt": "Two walls with windows. The square window has a flat top, which can sag when it is printed. The diamond window has a sloping top, so each layer has something under it.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Phone stand 3: the window",
+     "html": "<ol><li>Press <strong>Box</strong>. Type: Width <strong>28</strong>, Depth <strong>20</strong>, Height <strong>28</strong>.</li><li>In <strong>Position and turn</strong>, type <strong>45</strong> in Turn <strong>Y (green)</strong>. The box is now a diamond.</li><li>Type the position: Left / right <strong>0</strong>, Front / back <strong>0</strong>, Above base <strong>23</strong>.</li><li>Press <strong>Make hole</strong>.</li><li>Press <strong>Select several</strong>. Select the <strong>back</strong> and the <strong>hole</strong>, but <strong>not</strong> the base.</li><li>Press <strong>Group</strong>.</li></ol><p><strong>Tip:</strong> is a shape hard to tap? Use the list <strong>Shapes in your design</strong> in the settings.</p>",
+     "cad": {
+      "name": "phone-stand",
+      "stand": 3,
+      "answer": [
+       {
+        "t": "box",
+        "size": [
+         60,
+         80,
+         5
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#1c7ed6",
+        "name": "Box"
+       },
+       {
+        "group": [
+         {
+          "t": "box",
+          "size": [
+           60,
+           5,
+           80
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "color": "#f5c211",
+          "name": "Box 2"
+         },
+         {
+          "t": "box",
+          "size": [
+           28,
+           20,
+           28
+          ],
+          "turn": [
+           0,
+           45,
+           0
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 23,
+          "hole": true,
+          "name": "Box 3"
+         }
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 3,
+        "name": "Group"
+       }
+      ],
+      "start": [
+       {
+        "t": "box",
+        "size": [
+         60,
+         80,
+         5
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#1c7ed6",
+        "name": "Box"
+       },
+       {
+        "t": "box",
+        "size": [
+         60,
+         5,
+         80
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 3,
+        "color": "#f5c211",
+        "name": "Box 2"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "part",
+       "label": "Has a hole: 28 × 20 × 28 mm, turned 45 degrees on Y",
+       "fail": "Add a box and press Make hole.",
+       "kind": "box",
+       "hole": true,
+       "size": [
+        28,
+        20,
+        28
+       ],
+       "turn": [
+        null,
+        45,
+        null
+       ]
+      },
+      {
+       "type": "cut",
+       "label": "The hole cuts a window in the back",
+       "fail": "Select the hole and the back, then press Group.",
+       "kind": "box",
+       "parts": 2
+      },
+      {
+       "type": "part",
+       "label": "The base is still a separate shape",
+       "fail": "The base is missing. Press Undo.",
+       "kind": "box",
+       "size": [
+        60,
+        80,
+        5
+       ],
+       "at": [
+        0,
+        0
+       ]
+      },
+      {
+       "type": "pieces",
+       "label": "Is all one piece",
+       "fail": "Move the shapes so they overlap a little."
+      }
+     ],
+     "solution": [
+      "Press Box. Type Width 28, Depth 20 and Height 28.",
+      "In Position and turn, type 45 in Turn Y. Type 0, 0 and 23 in the Position boxes.",
+      "Press Make hole.",
+      "Press Select several. Tap the back and the hole, but not the base.",
+      "Press Group."
+     ],
+     "hint": "Did you group the base too? Press Undo, then select only the back and the hole.",
+     "done": "The back now has a window. It is one group, so you can move it as one shape.",
+     "project": true,
+     "image": {
+      "src": "cad-course/stand-3.webp",
+      "alt": "The blue base with the yellow wall. The wall now has a big diamond window.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Holes are one of the most useful tools in CAD. You will cut more of them in Section 3.</p>",
+     "remember": [
+      "Make hole, move it in, select both, Group.",
+      "A hole only cuts the shapes in its own group.",
+      "The hole must stick out on both sides to go all the way through."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lean-it-back",
+   "title": "Lean It Back",
+   "summary": "Turn the back to a comfortable angle and add a lip, so the phone cannot slide off.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Turning a shape",
+     "html": "<p>Every shape can turn in three ways. Think of a door, a wheel and a rocking chair.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Turn</th><th scope=\"col\">It turns like</th><th scope=\"col\">In our stand</th></tr></thead><tbody><tr><td>X (red)</td><td>A rocking chair: forwards and backwards</td><td>Leans the back</td></tr><tr><td>Y (green)</td><td>A wheel that faces you</td><td>Made the diamond</td></tr><tr><td>Z (blue)</td><td>A door</td><td>Not used</td></tr></tbody></table></div><p>Angles are in <strong>degrees</strong>. A quarter turn is 90 degrees. A number below 0 turns the other way.</p>",
+     "cheat": [
+      {
+       "code": "Turn X",
+       "say": "Leans forwards or backwards"
+      },
+      {
+       "code": "Turn Y",
+       "say": "Turns like a wheel that faces you"
+      },
+      {
+       "code": "Turn Z",
+       "say": "Turns like a door"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Which angle is best?",
+     "html": "<p>If the back stands straight up, the phone tips forwards. If it leans too far, you cannot see the screen well. We will lean it back by <strong>20 degrees</strong>.</p><p>A shape turns round its own middle, so its bottom edge moves. After you turn a part, <strong>always check Above base again</strong>.</p>",
+     "image": {
+      "src": "cad-course/lean-side-view.svg",
+      "alt": "The phone stand from the side. The back leans away from the lip by 20 degrees. A phone rests on the base, against the lip, and leans on the back.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Phone stand 4: lean the back",
+     "html": "<ol><li>Select the back with the window (the <strong>Group</strong>).</li><li>In <strong>Position and turn</strong>, type <strong>-20</strong> in Turn <strong>X (red)</strong>.</li><li>Type <strong>3</strong> in <strong>Above base</strong>.</li><li>Choose <strong>Right</strong> in the View list to look from the side. Then go back to <strong>Corner</strong>.</li></ol>",
+     "cad": {
+      "name": "phone-stand",
+      "stand": 4,
+      "answer": [
+       {
+        "t": "box",
+        "size": [
+         60,
+         80,
+         5
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#1c7ed6",
+        "name": "Box"
+       },
+       {
+        "group": [
+         {
+          "t": "box",
+          "size": [
+           60,
+           5,
+           80
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "color": "#f5c211",
+          "name": "Box 2"
+         },
+         {
+          "t": "box",
+          "size": [
+           28,
+           20,
+           28
+          ],
+          "turn": [
+           0,
+           45,
+           0
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 23,
+          "hole": true,
+          "name": "Box 3"
+         }
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 3,
+        "name": "Group",
+        "turn": [
+         -20,
+         0,
+         0
+        ]
+       }
+      ],
+      "start": [
+       {
+        "t": "box",
+        "size": [
+         60,
+         80,
+         5
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#1c7ed6",
+        "name": "Box"
+       },
+       {
+        "group": [
+         {
+          "t": "box",
+          "size": [
+           60,
+           5,
+           80
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "color": "#f5c211",
+          "name": "Box 2"
+         },
+         {
+          "t": "box",
+          "size": [
+           28,
+           20,
+           28
+          ],
+          "turn": [
+           0,
+           45,
+           0
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 23,
+          "hole": true,
+          "name": "Box 3"
+         }
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 3,
+        "name": "Group"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "part",
+       "label": "The back leans by -20 degrees on X",
+       "fail": "The back is not a group. Go back to the last lesson, or press Start this task again.",
+       "kind": "group",
+       "turn": [
+        -20,
+        null,
+        null
+       ]
+      },
+      {
+       "type": "part",
+       "label": "The back starts 3 mm above the plate",
+       "fail": "The back is not a group.",
+       "kind": "group",
+       "turn": [
+        -20,
+        null,
+        null
+       ],
+       "above": 3
+      },
+      {
+       "type": "pieces",
+       "label": "Is all one piece",
+       "fail": "Move the shapes so they overlap a little."
+      }
+     ],
+     "solution": [
+      "Press the back to select the group.",
+      "Open Position and turn. Type -20 in Turn X.",
+      "Type 3 in Above base."
+     ],
+     "hint": "Does the back lean towards you? Then the minus sign is missing. Type -20.",
+     "done": "The back leans at a good angle and is still joined to the base.",
+     "project": true,
+     "image": {
+      "src": "cad-course/stand-4.webp",
+      "alt": "The phone stand. The yellow back with the diamond window now leans away from you.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You turned the back by 20 in place of -20. What happens?",
+     "options": [
+      "It leans to the front",
+      "It leans to the back",
+      "It turns like a door",
+      "Nothing happens"
+     ],
+     "answer": 0,
+     "explain": "The minus sign chooses the direction. Press Undo and type -20.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Phone stand 5: the lip",
+     "html": "<p>The lip is a low wall at the front. It stops the phone from sliding off.</p><p>The front edge of the base is at -40, because the base is 80 mm deep and 0 is its middle. The lip is 5 mm deep, so its own middle is at -37.5.</p><ol><li>Press <strong>Box</strong>. Type: Width <strong>60</strong>, Depth <strong>5</strong>, Height <strong>15</strong>.</li><li>Type the position: Left / right <strong>0</strong>, Front / back <strong>-37.5</strong>, Above base <strong>0</strong>.</li></ol>",
+     "cad": {
+      "name": "phone-stand",
+      "stand": 5,
+      "answer": [
+       {
+        "t": "box",
+        "size": [
+         60,
+         80,
+         5
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#1c7ed6",
+        "name": "Box"
+       },
+       {
+        "group": [
+         {
+          "t": "box",
+          "size": [
+           60,
+           5,
+           80
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "color": "#f5c211",
+          "name": "Box 2"
+         },
+         {
+          "t": "box",
+          "size": [
+           28,
+           20,
+           28
+          ],
+          "turn": [
+           0,
+           45,
+           0
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 23,
+          "hole": true,
+          "name": "Box 3"
+         }
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 3,
+        "name": "Group",
+        "turn": [
+         -20,
+         0,
+         0
+        ]
+       },
+       {
+        "t": "box",
+        "size": [
+         60,
+         5,
+         15
+        ],
+        "at": [
+         0,
+         -37.5
+        ],
+        "above": 0,
+        "color": "#2f9e44",
+        "name": "Box 4"
+       }
+      ],
+      "start": [
+       {
+        "t": "box",
+        "size": [
+         60,
+         80,
+         5
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#1c7ed6",
+        "name": "Box"
+       },
+       {
+        "group": [
+         {
+          "t": "box",
+          "size": [
+           60,
+           5,
+           80
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "color": "#f5c211",
+          "name": "Box 2"
+         },
+         {
+          "t": "box",
+          "size": [
+           28,
+           20,
+           28
+          ],
+          "turn": [
+           0,
+           45,
+           0
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 23,
+          "hole": true,
+          "name": "Box 3"
+         }
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 3,
+        "name": "Group",
+        "turn": [
+         -20,
+         0,
+         0
+        ]
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "part",
+       "label": "Has a lip: 60 mm wide, 5 mm deep and 15 mm high",
+       "fail": "Press Box to add the lip.",
+       "kind": "box",
+       "size": [
+        60,
+        5,
+        15
+       ]
+      },
+      {
+       "type": "part",
+       "label": "The lip is at the front edge",
+       "fail": "Press Box to add the lip.",
+       "kind": "box",
+       "size": [
+        60,
+        5,
+        15
+       ],
+       "at": [
+        0,
+        -37.5
+       ],
+       "above": 0
+      },
+      {
+       "type": "pieces",
+       "label": "Is all one piece",
+       "fail": "Move the shapes so they overlap a little."
+      },
+      {
+       "type": "overall",
+       "label": "The whole stand is about 60 × 80 × 80 mm",
+       "fail": "It should be about 60 × 80 × 80 mm. Check the size and the place of each part.",
+       "size": [
+        60,
+        80,
+        79.9
+       ],
+       "tol": 1
+      }
+     ],
+     "solution": [
+      "Press Box. Type Width 60, Depth 5 and Height 15.",
+      "Open Position and turn. Type 0, -37.5 and 0 in the Position boxes."
+     ],
+     "hint": "Front / back is a minus number, because the front is on the side near you.",
+     "done": "The stand can hold a phone. There is a gap of about 18 mm for it at the bottom.",
+     "project": true,
+     "image": {
+      "src": "cad-course/stand-5.webp",
+      "alt": "The phone stand with a low green wall along its front edge.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Remember",
+     "html": "<p>Only one thing is missing: your name.</p>",
+     "remember": [
+      "Turn X leans a shape forwards or backwards.",
+      "After you turn a shape, check Above base again.",
+      "A minus sign changes the direction."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "add-your-name",
+   "title": "Add Your Name",
+   "summary": "Put raised letters on the front, then join everything into one finished design.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Raised letters",
+     "html": "<p>Text in the tool is a solid shape, like a box. It has a thickness, so you can print it.</p><ul><li><strong>Raised letters</strong> stick out. Sink them a little way into the object, so they are joined.</li><li><strong>Cut letters</strong> go in. Make the text a hole and group it.</li></ul><p>We will use raised letters: 2 mm thick, with 0.5 mm sunk into the lip.</p>",
+     "image": {
+      "src": "cad-course/raised-letters.svg",
+      "alt": "Two blocks from the side. On the first, a letter sticks out and its bottom part is sunk into the block. On the second, a letter is cut into the block.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Text",
+       "say": "Adds letters as a solid shape"
+      },
+      {
+       "code": "Letter height",
+       "say": "How tall the letters are"
+      },
+      {
+       "code": "Thickness",
+       "say": "How far the letters go up"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Letters lie down at first",
+     "html": "<p>New text lies flat on the plate, like a sheet of paper on a table. The front of your stand is upright, so the text must stand up.</p><p>Turn it by <strong>90 degrees</strong> on X, like a rocking chair that tips up.</p>",
+     "image": {
+      "src": "cad-course/text-turn.webp",
+      "alt": "Two pictures from the 3D tool. On the left, the word ALEX lies flat on the plate. On the right, the same word stands up and faces the front.",
+      "width": 1000,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The front of the lip is at -40. The text is 2 mm thick and its middle is at -40.5. How much of it sticks out?",
+     "options": [
+      "1.5 mm",
+      "2 mm",
+      "0.5 mm",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "The text goes from -41.5 to -39.5. The part from -41.5 to -40 sticks out: that is 1.5 mm. The other 0.5 mm is inside the lip, so the letters are joined.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Phone stand 6: your name",
+     "html": "<ol><li>Press <strong>Text</strong>. (On a small screen, press <strong>Text and draw</strong> first.)</li><li>Type your name in <strong>Your words</strong>.</li><li>Type <strong>8</strong> in Letter height and <strong>2</strong> in Thickness.</li><li>In <strong>Position and turn</strong>, type <strong>90</strong> in Turn <strong>X (red)</strong>.</li><li>Type the position: Left / right <strong>0</strong>, Front / back <strong>-40.5</strong>, Above base <strong>3.5</strong>.</li><li>Is the name wider than the stand? Make the Letter height smaller.</li><li>Press <strong>Select several</strong>, then <strong>All</strong>, then <strong>Group</strong>.</li></ol>",
+     "cad": {
+      "name": "phone-stand",
+      "stand": 6,
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "size": [
+           60,
+           80,
+           5
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#1c7ed6",
+          "name": "Box"
+         },
+         {
+          "group": [
+           {
+            "t": "box",
+            "size": [
+             60,
+             5,
+             80
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 3,
+            "color": "#f5c211",
+            "name": "Box 2"
+           },
+           {
+            "t": "box",
+            "size": [
+             28,
+             20,
+             28
+            ],
+            "turn": [
+             0,
+             45,
+             0
+            ],
+            "at": [
+             0,
+             0
+            ],
+            "above": 23,
+            "hole": true,
+            "name": "Box 3"
+           }
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "name": "Group",
+          "turn": [
+           -20,
+           0,
+           0
+          ]
+         },
+         {
+          "t": "box",
+          "size": [
+           60,
+           5,
+           15
+          ],
+          "at": [
+           0,
+           -37.5
+          ],
+          "above": 0,
+          "color": "#2f9e44",
+          "name": "Box 4"
+         },
+         {
+          "t": "text",
+          "letter": 8,
+          "thick": 2,
+          "width": 56,
+          "params": {
+           "text": "ALEX"
+          },
+          "turn": [
+           90,
+           0,
+           0
+          ],
+          "at": [
+           0,
+           -40.5
+          ],
+          "above": 3.5,
+          "color": "#f1f3f5"
+         }
+        ],
+        "name": "Phone stand"
+       }
+      ],
+      "start": [
+       {
+        "t": "box",
+        "size": [
+         60,
+         80,
+         5
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 0,
+        "color": "#1c7ed6",
+        "name": "Box"
+       },
+       {
+        "group": [
+         {
+          "t": "box",
+          "size": [
+           60,
+           5,
+           80
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 3,
+          "color": "#f5c211",
+          "name": "Box 2"
+         },
+         {
+          "t": "box",
+          "size": [
+           28,
+           20,
+           28
+          ],
+          "turn": [
+           0,
+           45,
+           0
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 23,
+          "hole": true,
+          "name": "Box 3"
+         }
+        ],
+        "at": [
+         0,
+         0
+        ],
+        "above": 3,
+        "name": "Group",
+        "turn": [
+         -20,
+         0,
+         0
+        ]
+       },
+       {
+        "t": "box",
+        "size": [
+         60,
+         5,
+         15
+        ],
+        "at": [
+         0,
+         -37.5
+        ],
+        "above": 0,
+        "color": "#2f9e44",
+        "name": "Box 4"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "words",
+       "label": "Has your own words",
+       "fail": "Press Text to add your name."
+      },
+      {
+       "type": "part",
+       "label": "The text stands up: turned 90 degrees on X",
+       "fail": "Press Text to add your name.",
+       "kind": "text",
+       "turn": [
+        90,
+        null,
+        null
+       ]
+      },
+      {
+       "type": "part",
+       "label": "Everything is in one group",
+       "fail": "Press Select several, then All, then Group.",
+       "kind": "group"
+      },
+      {
+       "type": "pieces",
+       "label": "Is all one piece",
+       "fail": "Move the shapes so they overlap a little."
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything and press Drop."
+      },
+      {
+       "type": "overall",
+       "label": "The stand is no wider than 60 mm, and the name is on the front",
+       "fail": "It should be about 60 × 81.5 × 80 mm. Is the name on the front of the lip? Is it too wide?",
+       "size": [
+        60,
+        81.5,
+        79.9
+       ],
+       "tol": 1.2
+      }
+     ],
+     "solution": [
+      "Press Text. Type your name in Your words.",
+      "Type 8 in Letter height and 2 in Thickness.",
+      "Open Position and turn. Type 90 in Turn X.",
+      "Type 0, -40.5 and 3.5 in the Position boxes.",
+      "Press Select several, then All, then Group."
+     ],
+     "hint": "Do the letters lie flat? Type 90 in Turn X. Are the letters hidden? Check Front / back: it is -40.5.",
+     "done": "Your phone stand is finished! You will export it in Section 4.",
+     "project": true,
+     "image": {
+      "src": "cad-course/stand-6.webp",
+      "alt": "The finished phone stand. A blue base, a yellow back with a diamond window, and a green lip with the name ALEX in raised white letters.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Save your design as a file",
+     "html": "<p>This course keeps your stand in your browser. It is good to have a copy as a file too.</p><ul><li><strong>Save</strong> makes a design file. Open it later with <strong>File</strong>, then <strong>Open a design or STL file</strong>. You can still change every part.</li><li><strong>Export STL</strong> makes a file for a 3D printer. It holds only the finished shape.</li></ul><p>You can open the design file in the full <a href=\"../tools/3d-designer.html\">3D CAD Designer</a> on our Tools page.</p>",
+     "cheat": [
+      {
+       "code": "Save",
+       "say": "A design file that you can change later"
+      },
+      {
+       "code": "Export STL",
+       "say": "A shape file for a 3D printer"
+      }
+     ],
+     "remember": [
+      "Text is a solid shape. Sink it in a little so it is joined.",
+      "Save keeps the design. Export STL is for the printer.",
+      "Group everything when the design is finished."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to change the name on your stand next week. Which file do you need?",
+     "options": [
+      "The design file from Save",
+      "The STL file from Export STL",
+      "A photo of the stand",
+      "A screenshot"
+     ],
+     "answer": 0,
+     "explain": "The design file keeps the separate parts, so you can ungroup them and change the text. An STL file holds only the finished shape.",
+     "pos": 0
+    }
+   ]
+  }
+ ]
+}

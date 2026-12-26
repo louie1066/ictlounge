@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Overhangs and supports</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="8" y="50" width="200" height="370" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M22 302H194" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="94.0,300.0 122.0,300.0 122.0,214.0 184.0,152.0 184.0,124.0 32.0,124.0 32.0,152.0 94.0,214.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="36" cy="80" r="16" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M28.8 80.8L34.4 87.2L44.0 73.6" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="108" y="352" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Slopes: 45°</text>
+  <text x="108" y="384" font-size="21" text-anchor="middle" fill="#1e293b">prints well</text>
+  <rect x="220" y="50" width="200" height="370" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M234 302H406" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M306 300H334V166C360 168 382 196 398 200C402 160 394 128 386 124H254C246 128 238 160 242 200C258 196 280 168 306 166Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="248" cy="80" r="16" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <path d="M241.6 73.6L254.4 86.4M254.4 73.6L241.6 86.4" fill="none" stroke="#b91c1c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="320" y="352" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Flat arms</text>
+  <text x="320" y="384" font-size="21" text-anchor="middle" fill="#1e293b">they droop</text>
+  <rect x="432" y="50" width="200" height="370" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <path d="M446 302H618" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <polygon points="518.0,300.0 546.0,300.0 546.0,156.0 608.0,156.0 608.0,124.0 456.0,124.0 456.0,156.0 518.0,156.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M502 300V160M486 300V160M470 300V160M506 190H466M506 226H466M506 262H466" fill="none" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M562 300V160M578 300V160M594 300V160M558 190H598M558 226H598M558 262H598" fill="none" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="460" cy="80" r="16" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M452.8 80.8L458.4 87.2L468.0 73.6" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="532" y="352" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Flat arms</text>
+  <text x="532" y="384" font-size="21" text-anchor="middle" fill="#1e293b">with supports</text>
+</svg>

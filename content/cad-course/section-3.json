@@ -1,0 +1,701 @@
+{
+ "lessons": [
+  {
+   "id": "name-key-ring",
+   "title": "Project: Name Key Ring",
+   "summary": "A small, flat tag with a hole and your name. It is a good first object to print.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The plan",
+     "html": "<p>The key ring has three parts: a flat tag, a hole for the ring and a name.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Part</th><th scope=\"col\">Shape</th><th scope=\"col\">Size</th></tr></thead><tbody><tr><td>Tag</td><td>Box with rounded edges</td><td>60 × 22 × 3 mm</td></tr><tr><td>Hole</td><td>Cylinder, made a hole</td><td>5 mm wide</td></tr><tr><td>Name</td><td>Text</td><td>9 mm high, 2 mm thick</td></tr></tbody></table></div>",
+     "image": {
+      "src": "cad-course/keyring.webp",
+      "alt": "A flat blue tag with rounded edges. It has a small round hole on the left and the name SAM in raised white letters.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The tag is 3 mm thick. The hole must go all the way through. Which height is best for the hole?",
+     "options": [
+      "10 mm",
+      "3 mm",
+      "2 mm",
+      "1 mm"
+     ],
+     "answer": 0,
+     "explain": "The hole must stick out at the top and the bottom. If it is exactly 3 mm, the tool may leave a very thin skin.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Make the key ring",
+     "html": "<ol><li>Press <strong>Box</strong>. Type 60, 22 and 3. In <strong>Rounded edges</strong>, type <strong>1</strong>. Put it at 0, 0.</li><li>Press <strong>Cylinder</strong>. Type 5, 5 and 10. Position: Left / right <strong>-25</strong>, Front / back <strong>0</strong>, Above base <strong>-3</strong>. Press <strong>Make hole</strong>.</li><li>Press <strong>Text</strong>. Type your name. Letter height <strong>9</strong>, Thickness <strong>2</strong>. Position: Left / right <strong>4</strong>, Front / back <strong>0</strong>, Above base <strong>2.5</strong>.</li><li>Is the name too wide? Make the Letter height smaller.</li><li>Press <strong>Select several</strong>, <strong>All</strong>, <strong>Group</strong>.</li></ol>",
+     "cad": {
+      "name": "key-ring",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "size": [
+           60,
+           22,
+           3
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#1c7ed6",
+          "params": {
+           "round": 1
+          }
+         },
+         {
+          "t": "cylinder",
+          "size": [
+           5,
+           5,
+           10
+          ],
+          "at": [
+           -25,
+           0
+          ],
+          "above": -3,
+          "hole": true
+         },
+         {
+          "t": "text",
+          "letter": 9,
+          "thick": 2,
+          "width": 44,
+          "at": [
+           4,
+           0
+          ],
+          "above": 2.5,
+          "color": "#f1f3f5",
+          "params": {
+           "text": "SAM"
+          }
+         }
+        ],
+        "name": "Key ring"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "part",
+       "label": "Has a tag: 60 × 22 × 3 mm, with rounded edges",
+       "fail": "Press Box to add the tag.",
+       "kind": "box",
+       "size": [
+        60,
+        22,
+        3
+       ],
+       "round": 1
+      },
+      {
+       "type": "words",
+       "label": "Has your own words",
+       "fail": "Press Text to add your name."
+      },
+      {
+       "type": "cut",
+       "label": "The hole for the ring is cut",
+       "fail": "Add a cylinder, press Make hole, then group it with the tag.",
+       "kind": "cylinder"
+      },
+      {
+       "type": "pieces",
+       "label": "Is all one piece",
+       "fail": "Move the shapes so they overlap a little."
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything and press Drop."
+      },
+      {
+       "type": "overall",
+       "label": "The name fits on the tag",
+       "fail": "The name is wider or higher than the tag. Make the Letter height smaller, or check Above base.",
+       "max": [
+        61,
+        23,
+        6
+       ]
+      }
+     ],
+     "solution": [
+      "Press Box. Type 60, 22 and 3, and Rounded edges 1. Position 0, 0, 0.",
+      "Press Cylinder. Type 5, 5 and 10. Position -25, 0, -3. Press Make hole.",
+      "Press Text. Type your name. Letter height 9, Thickness 2. Position 4, 0, 2.5.",
+      "Press Select several, then All, then Group."
+     ],
+     "hint": "The letters must start inside the tag. The tag is 3 mm high, so Above base is 2.5 for the text.",
+     "done": "Your key ring is ready to export.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Make it your own",
+     "html": "<ul><li>Use a <strong>Heart</strong> or a <strong>Star</strong> for the tag. (They are under Flat shapes.)</li><li>Change the font to <strong>Rounded</strong> or <strong>Pixel</strong>.</li><li>Make labels for your school bag, your keys and your lunch box.</li></ul><p>Press <strong>Export STL</strong> in the tool when you want to print it. Section 4 shows you what to do next.</p>",
+     "remember": [
+      "A hole must stick out on both sides.",
+      "Small, flat objects are the best first prints."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pencil-pot",
+   "title": "Project: Pencil Pot",
+   "summary": "Make a hollow pot by cutting one cylinder out of another.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "How to make something hollow",
+     "html": "<p>A pot is a big cylinder with a smaller cylinder cut out of it. The smaller one starts a little higher, so the pot has a floor.</p><ul><li>Outside: 70 mm wide.</li><li>Inside: 62 mm wide.</li><li>The wall is (70 - 62) ÷ 2 = <strong>4 mm</strong> thick on each side.</li><li>The floor is <strong>4 mm</strong> thick, because the hole starts 4 mm above the plate.</li></ul>",
+     "image": {
+      "src": "cad-course/pot-cutaway.svg",
+      "alt": "A pencil pot cut in half. The outside is 70 mm wide, the inside is 62 mm wide, and the wall and the floor are 4 mm thick.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Hollow shape",
+       "say": "Cut a smaller shape out of a bigger one"
+      },
+      {
+       "code": "Wall thickness",
+       "say": "(outside width - inside width) ÷ 2"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A cup is 50 mm wide on the outside and 44 mm wide on the inside. How thick is its wall?",
+     "options": [
+      "3 mm",
+      "6 mm",
+      "44 mm",
+      "94 mm"
+     ],
+     "answer": 0,
+     "explain": "50 - 44 = 6. There is a wall on each side, so divide by 2: each wall is 3 mm thick.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Make the pencil pot",
+     "html": "<ol><li>Press <strong>Cylinder</strong>. Type 70, 70 and <strong>90</strong>. Position 0, 0, 0.</li><li>Press <strong>Cylinder</strong> again. Type 62, 62 and 90. Position: 0, 0 and Above base <strong>4</strong>.</li><li>Press <strong>Make hole</strong>.</li><li>Press <strong>Select several</strong>, <strong>All</strong>, <strong>Group</strong>.</li></ol><p>The hole is higher than the pot, so the top is open.</p>",
+     "cad": {
+      "name": "pencil-pot",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "cylinder",
+          "size": [
+           70,
+           70,
+           90
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#0c8599"
+         },
+         {
+          "t": "cylinder",
+          "size": [
+           62,
+           62,
+           90
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 4,
+          "hole": true
+         }
+        ],
+        "name": "Pencil pot"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "part",
+       "label": "Has a pot: 70 mm wide and 90 mm high",
+       "fail": "Press Cylinder to add the pot.",
+       "kind": "cylinder",
+       "hole": false,
+       "size": [
+        70,
+        70,
+        90
+       ]
+      },
+      {
+       "type": "part",
+       "label": "Has a hole that is 62 mm wide",
+       "fail": "Add another cylinder and press Make hole.",
+       "kind": "cylinder",
+       "hole": true,
+       "size": [
+        62,
+        62,
+        null
+       ]
+      },
+      {
+       "type": "cut",
+       "label": "The pot is hollow, with a floor and even walls",
+       "fail": "Group the hole and the pot.",
+       "kind": "cylinder",
+       "middle": true,
+       "floor": 4
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything and press Drop."
+      }
+     ],
+     "solution": [
+      "Press Cylinder. Type 70, 70 and 90. Position 0, 0, 0.",
+      "Press Cylinder. Type 62, 62 and 90. Position 0, 0, 4.",
+      "Press Make hole.",
+      "Press Select several, then All, then Group."
+     ],
+     "hint": "If the pot has no floor, press Undo and set Above base of the hole to 4.",
+     "done": "Your pot is hollow and has a floor.",
+     "project": true,
+     "image": {
+      "src": "cad-course/pot.webp",
+      "alt": "A round teal pencil pot, open at the top.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Make it your own",
+     "html": "<ul><li>Change <strong>Sides</strong> to 6 for both cylinders. Now it is a hexagon pot. Try 8 and 3 too.</li><li>Cut stars in the side. (Open <strong>File</strong>, then the <strong>Pen pot</strong> example, to see how.)</li><li>Put your name on it. Turn the text by 90 on X, as you did for the phone stand.</li></ul><p>The pot can hold pencils, but do not use a 3D print for food or drink. Food can stay in the tiny gaps between the layers, and it is hard to clean.</p>",
+     "remember": [
+      "To make something hollow, cut a smaller shape out of a bigger one.",
+      "Start the hole above the plate, so there is a floor."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "draw-a-medal",
+   "title": "Project: Draw a Medal",
+   "summary": "Use Free draw to turn your own drawing into a 3D shape.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From a 2D drawing to a 3D shape",
+     "html": "<p>In Lesson 1, a flat shape became solid when you gave it a height. The tool can do this with your own drawing!</p><ol><li>Press <strong>Free draw</strong>. You now look straight down at the plate.</li><li>Choose <strong>Filled shape</strong> to draw round the edge of a shape, or <strong>Line</strong> to draw with a thick pen.</li><li>Draw with the left mouse button or your finger.</li><li>Press <strong>Done</strong>. Your drawing is now 3D.</li></ol><!--term-->",
+     "terms": [
+      {
+       "word": "Extrude",
+       "say": "To give a flat shape a height, so it becomes solid.",
+       "eg": "A drawing, 3 mm high"
+      }
+     ],
+     "image": {
+      "src": "cad-course/extrude.svg",
+      "alt": "A flat drawing of a fish, then an arrow, then the same fish as a solid shape with a height of 3 mm.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Free draw",
+       "say": "Turns your drawing into a solid shape"
+      },
+      {
+       "code": "Extrude",
+       "say": "Give a flat shape a height"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does extrude mean?",
+     "options": [
+      "To give a flat shape a height",
+      "To cut a hole",
+      "To make a shape smaller",
+      "To print a file"
+     ],
+     "answer": 0,
+     "explain": "You extrude a 2D shape to make it 3D. Free draw does it for you when you press Done.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Make the medal",
+     "html": "<ol><li>Press <strong>Cylinder</strong>. Type 60, 60 and 3. Position 0, 0, 0. Pick yellow.</li><li>Press <strong>Free draw</strong>. Draw a picture <strong>inside</strong> the circle: a fish, a boat, a cat or the number 1.</li><li>Press <strong>Done</strong>. Type <strong>3</strong> in Height and <strong>2</strong> in Above base.</li><li>Press <strong>Cylinder</strong>. Type 6, 6 and 10. Position: 0, <strong>24</strong>, <strong>-3</strong>. Press <strong>Make hole</strong>. This is for the ribbon.</li><li>Press <strong>Select several</strong>, <strong>All</strong>, <strong>Group</strong>.</li></ol>",
+     "cad": {
+      "name": "medal",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "cylinder",
+          "size": [
+           60,
+           60,
+           3
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#f5c211"
+         },
+         {
+          "t": "sketch",
+          "color": "#1c7ed6",
+          "high": 3,
+          "above": 2,
+          "strokes": [
+           [
+            [
+             -17,
+             -2
+            ],
+            [
+             -12,
+             5
+            ],
+            [
+             -4,
+             9
+            ],
+            [
+             5,
+             8
+            ],
+            [
+             11,
+             3
+            ],
+            [
+             19,
+             10
+            ],
+            [
+             17,
+             -1
+            ],
+            [
+             20,
+             -11
+            ],
+            [
+             11,
+             -6
+            ],
+            [
+             4,
+             -11
+            ],
+            [
+             -5,
+             -12
+            ],
+            [
+             -12,
+             -9
+            ]
+           ]
+          ]
+         },
+         {
+          "t": "cylinder",
+          "size": [
+           6,
+           6,
+           10
+          ],
+          "at": [
+           0,
+           24
+          ],
+          "above": -3,
+          "hole": true
+         }
+        ],
+        "name": "Medal"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "part",
+       "label": "Has a disc: 60 mm wide and 3 mm high",
+       "fail": "Press Cylinder to add the disc.",
+       "kind": "cylinder",
+       "size": [
+        60,
+        60,
+        3
+       ]
+      },
+      {
+       "type": "part",
+       "label": "Has your own drawing",
+       "fail": "Press Free draw, draw a picture and press Done.",
+       "kind": "sketch"
+      },
+      {
+       "type": "cut",
+       "label": "The hole for the ribbon is cut",
+       "fail": "Add a small cylinder, press Make hole, then group it with the disc.",
+       "kind": "cylinder"
+      },
+      {
+       "type": "pieces",
+       "label": "Is all one piece",
+       "fail": "The drawing must sink into the disc. Its Above base is 2."
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything and press Drop."
+      },
+      {
+       "type": "overall",
+       "label": "The drawing fits on the disc",
+       "fail": "Part of your drawing is outside the disc, or too high. Make it smaller or move it.",
+       "max": [
+        61,
+        61,
+        6
+       ]
+      }
+     ],
+     "solution": [
+      "Press Cylinder. Type 60, 60 and 3. Position 0, 0, 0.",
+      "Press Free draw. Draw inside the circle. Press Done.",
+      "Type Height 3 and Above base 2 for the drawing.",
+      "Press Cylinder. Type 6, 6 and 10. Position 0, 24, -3. Press Make hole.",
+      "Press Select several, then All, then Group."
+     ],
+     "hint": "Is the drawing too big? Tick Keep the proportions, then type a smaller Width. Then set Height back to 3.",
+     "done": "You made a medal from your own drawing.",
+     "project": true,
+     "image": {
+      "src": "cad-course/medal.webp",
+      "alt": "A round yellow medal with a raised blue fish on it and a small hole at the top for a ribbon.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Make it your own",
+     "html": "<ul><li>Draw your team's animal or your school's initials.</li><li>Make a set of counters for a board game.</li><li>Use <strong>Line</strong> to sign your own name.</li></ul><p>Do not make the lines too thin. For most home printers, 1 mm is the least. 2 mm is better.</p>",
+     "remember": [
+      "Extrude means to give a flat shape a height.",
+      "Lines in a drawing should be at least 1 mm thick."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "design-your-own",
+   "title": "Project: Design Your Own",
+   "summary": "Plan, measure and build an object that solves a problem for you.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Start with a problem",
+     "html": "<p>Good designers do not start with a shape. They start with a problem.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Problem</th><th scope=\"col\">Idea</th></tr></thead><tbody><tr><td>My earphones are always in a knot</td><td>A flat card with two slots to wrap the cable round</td></tr><tr><td>I lose my dice</td><td>A small tray with low walls</td></tr><tr><td>My plants all look the same</td><td>A label on a stick for each pot</td></tr><tr><td>My door closes by itself</td><td>A wedge to hold it open</td></tr><tr><td>My little brother likes houses</td><td>A tiny house for his toy town</td></tr></tbody></table></div>"
+    },
+    {
+     "type": "learn",
+     "title": "Plan before you build",
+     "html": "<ol><li><strong>Sketch</strong> your idea on paper. Draw it from the front and from above.</li><li><strong>Measure</strong> the things that must fit. Add 0.5 mm of space on each side, so they are not too tight.</li><li><strong>List</strong> the shapes that you need.</li><li><strong>Build</strong> it from the bottom to the top.</li><li><strong>Check</strong> it from every side.</li></ol>",
+     "image": {
+      "src": "cad-course/plan-sketch.svg",
+      "alt": "A sketch on squared paper of a small house, from the front and from the side, with its sizes written on it: 40 mm wide, 30 mm deep, 30 mm to the roof and 50 mm in all.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Space to fit",
+       "say": "Leave about 0.5 mm on each side when one part goes into another"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A pencil is 7 mm thick. How wide should its hole be?",
+     "options": [
+      "8 mm",
+      "7 mm",
+      "6 mm",
+      "20 mm"
+     ],
+     "answer": 0,
+     "explain": "Leave about 0.5 mm of space on each side: 7 + 0.5 + 0.5 = 8 mm. A hole of exactly 7 mm would be too tight.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Build your own design",
+     "html": "<p>Use your plan. It can be anything, if it passes the checks below.</p><p><strong>No idea yet?</strong> Make a tiny house: a box, a <strong>Roof</strong> on top, and a door cut out of the front.</p>",
+     "cad": {
+      "name": "my-own-design",
+      "answer": [
+       {
+        "group": [
+         {
+          "t": "box",
+          "size": [
+           40,
+           30,
+           30
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 0,
+          "color": "#f08c00"
+         },
+         {
+          "t": "roof",
+          "size": [
+           40,
+           30,
+           21
+          ],
+          "at": [
+           0,
+           0
+          ],
+          "above": 29,
+          "color": "#e03131"
+         },
+         {
+          "t": "box",
+          "size": [
+           10,
+           20,
+           16
+          ],
+          "at": [
+           0,
+           -15
+          ],
+          "above": -1,
+          "hole": true
+         }
+        ],
+        "name": "Tiny house"
+       }
+      ]
+     },
+     "checks": [
+      {
+       "type": "shapes",
+       "label": "Uses at least 3 shapes",
+       "fail": "Add more shapes. You need at least 3.",
+       "min": 3
+      },
+      {
+       "type": "cut",
+       "label": "Has at least one hole that cuts",
+       "fail": "Add a shape, press Make hole, then group it with a solid shape."
+      },
+      {
+       "type": "pieces",
+       "label": "Is all one piece",
+       "fail": "Move the shapes so they overlap a little."
+      },
+      {
+       "type": "on_base",
+       "label": "Sits flat on the plate",
+       "fail": "Select everything and press Drop."
+      },
+      {
+       "type": "thick",
+       "label": "Every solid shape is at least 2 mm thick",
+       "fail": "Make the thin parts thicker.",
+       "min": 2
+      },
+      {
+       "type": "overall",
+       "label": "Is no bigger than 150 mm in any direction, so it fits most printers",
+       "fail": "Make it smaller. The most is 150 mm.",
+       "max": [
+        150,
+        150,
+        150
+       ]
+      }
+     ],
+     "solution": [
+      "Press Box. Type 40, 30 and 30. Position 0, 0, 0.",
+      "Press Roof. Type 40, 30 and 21. Position 0, 0, 29.",
+      "Press Box. Type 10, 20 and 16. Position 0, -15, -1. Press Make hole.",
+      "Press Select several, then All, then Group."
+     ],
+     "hint": "Build the big part first. Put it in the middle of the plate. Then add the small parts.",
+     "done": "You planned and built your own object. That is what designers do!",
+     "project": true,
+     "image": {
+      "src": "cad-course/house.webp",
+      "alt": "A tiny orange house with a red roof and a door cut out of the front.",
+      "width": 800,
+      "height": 600
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Test and improve",
+     "html": "<p>The first version of a design is almost never the best one. Designers make it, test it, change it and make it again. Each test version is called a <strong>prototype</strong>.</p><!--term--><p>Ask a friend: What would you change? Then try it.</p>",
+     "terms": [
+      {
+       "word": "Prototype",
+       "say": "A first version that you make to test an idea.",
+       "eg": "Version 1"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Prototype",
+       "say": "A first version, made to test an idea"
+      }
+     ],
+     "remember": [
+      "Start with a problem, then sketch and measure.",
+      "Leave about 0.5 mm of space on each side of a part that must fit.",
+      "Make it, test it, improve it."
+     ]
+    }
+   ]
+  }
+ ]
+}

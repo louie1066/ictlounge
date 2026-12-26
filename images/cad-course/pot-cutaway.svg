@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A pencil pot cut in half</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <path d="M190 110V390H450V110H426V366H214V110Z" fill="#3bc9db" stroke="#083344" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M214 110H426" fill="none" stroke="#083344" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 6"/>
+  <path d="M192 430L448 430" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="320" y="462" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">70 mm outside</text>
+  <path d="M218 196L422 196" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)" marker-start="url(#a)"/>
+  <text x="320" y="182" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">62 mm inside</text>
+  <path d="M540 236L444 236" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="546" y="230" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700">Wall</text>
+  <text x="546" y="256" font-size="22" text-anchor="start" fill="#1e293b">4 mm</text>
+  <path d="M540 380L444 379" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <text x="546" y="374" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700">Floor</text>
+  <text x="546" y="400" font-size="22" text-anchor="start" fill="#1e293b">4 mm</text>
+  <text x="320" y="76" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Open at the top</text>
+</svg>

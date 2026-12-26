@@ -1,0 +1,54 @@
+{
+ "title": "3D Design Basic: Make It Real",
+ "page_title": "3D Design and Printing for Beginners: Free CAD Course",
+ "intro": "Design real objects on your screen, then get them ready for a 3D printer. You start with the difference between 1D, 2D and 3D. Then you build a phone stand with your name on it in our free 3D CAD tool, one part in each lesson.",
+ "description": "A free 3D design course for beginners. Learn 1D, 2D and 3D, build a phone stand in our online CAD tool, then export an STL file and get it ready to 3D print.",
+ "level": "Beginner",
+ "workload": "PT3H",
+ "teaches": "3D design (CAD) for beginners: dimensions, solid shapes, holes, groups, text, STL files, slicing and 3D printing",
+ "before": "You do not need to know anything first, and you do not need a 3D printer. For ages 11 and up, and for adults.",
+ "device_note": "Best on a tablet or computer. It works on a phone too.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea with a picture.",
+  "<strong>Check:</strong> answer quick quiz questions and fill in the blanks.",
+  "<strong>Build:</strong> make the objects in the 3D CAD Designer, right on the lesson page. <strong>Submit</strong> measures your design and tells you what to change.",
+  "<strong>One big project:</strong> your phone stand grows from lesson to lesson in Section 2. In Section 4 you export it.",
+  "<strong>Stuck?</strong> Open the hint, or ask for more help under the tool. It can show you the steps, or the finished design.",
+  "<strong>Save:</strong> your progress and your designs are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below).",
+  "<strong>Design your own:</strong> the full <a href=\"../tools/3d-designer.html\">3D CAD Designer</a> is free to use at any time."
+ ],
+ "sections": [
+  {
+   "number": 1,
+     "picture": {"src": "cad-course/section-1-flat-or-solid.svg", "width": 480, "height": 340,
+                 "alt": "A line, a flat square and a solid cube, with arrows between them"},
+   "title": "Flat or Solid?",
+   "summary": "Learn what 1D, 2D and 3D mean, what CAD is, and how a design becomes a real object.",
+   "file": "section-1.json"
+  },
+  {
+   "number": 2,
+     "picture": {"src": "cad-course/section-2-phone-stand.svg", "width": 480, "height": 340,
+                 "alt": "A phone stand from the side: a blue base, a yellow back that leans, and a green lip. A phone rests on it"},
+   "title": "Build a Phone Stand",
+   "summary": "Learn the 3D CAD tool with one big project: shapes, sizes, holes, turning and text.",
+   "file": "section-2.json"
+  },
+  {
+   "number": 3,
+     "picture": {"src": "cad-course/section-3-small-projects.svg", "width": 480, "height": 340,
+                 "alt": "A key ring tag with the name SAM, a hexagon pencil pot and a yellow medal with a star"},
+   "title": "Four Small Projects",
+   "summary": "Make a key ring, a pencil pot, a medal and an object of your own.",
+   "file": "section-3.json"
+  },
+  {
+   "number": 4,
+     "picture": {"src": "cad-course/section-4-screen-to-printer.svg", "width": 480, "height": 340,
+                 "alt": "A 3D printer builds a blue object, one layer on top of another"},
+   "title": "From Screen to 3D Printer",
+   "summary": "See how a 3D printer works, check your design, export it, slice it and print it safely.",
+   "file": "section-4.json"
+  }
+ ]
+}
