@@ -729,6 +729,37 @@ def section_7():
     media("only-the-slide", "Only the first slide", [f'<rect x="0" y="0" width="640" height="400" fill="#e5e7eb"/>', f'<rect x="0" y="0" width="640" height="44" fill="{PP}"/>', left(20, 31, "PowerPoint", 24, bold=True).replace(f'fill="{INK}"', 'fill="#ffffff"'), rect(70, 76, 500, 282, sw=3), text(320, 200, "Welcome", size=52, bold=True), text(320, 256, "Our first slide", size=28)])
 
 
+def clock_face(cx, cy, r):
+    return f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="#ffffff" stroke="{PP}" stroke-width="{r * 0.12:.1f}"/><path d="M{cx} {cy}V{cy - r * 0.62:.1f}M{cx} {cy}L{cx + r * 0.42:.1f} {cy + r * 0.24:.1f}" stroke="{INK}" stroke-width="{r * 0.1:.1f}" stroke-linecap="round"/>'
+
+
+def section_8():
+    # Course page picture
+    p = [rect(24, 34, 180, 270, sw=4), text(114, 74, "Paper 1", size=25, bold=True)]
+    for k in range(5):
+        p += [tick(54, 108 + k * 38, True), f'<path d="M80 {108 + k * 38}h{96 if k % 2 else 78}" stroke="#94a3b8" stroke-width="6" stroke-linecap="round"/>']
+    p += [clock_face(338, 92, 58), rect(244, 178, 212, 126, "#fffbeb", AMBER[1], 4), text(350, 218, "Well done", 25, bold=True), '<path d="M274 240H426M292 260H408" stroke="#94a3b8" stroke-width="5" stroke-linecap="round"/><path d="M408 296l-8 26l16 -9l16 9l-6 -26z" fill="#1d4ed8"/><circle cx="416" cy="282" r="17" fill="#1d4ed8"/>']
+    write("section-8-practice-papers", "An exam paper with five ticks beside a clock, and a certificate with a ribbon that says Well done", p, h=340, w=480)
+
+    # 1. Time
+    p = [text(320, 34, "18 marks: about 35 minutes", size=26, bold=True)]
+    x = 24
+    for n, w, col, t in (("5", 84, AMBER, "read"), ("25 minutes", 424, BLUE, "do the steps in order"), ("5", 84, GREEN, "check")):
+        p += [box(x, 60, w, 84, col, rx=0), text(x + w / 2, 111, n, size=24, bold=True), text(x + w / 2, 174, t, size=20)]
+        x += w
+    for k, (a, b, c, col) in enumerate((("[1]", "about", "2 minutes", BLUE), ("[2]", "about", "4 minutes", BLUE), ("[3]", "about", "6 minutes", BLUE))):
+        p += [box(24 + k * 202, 200, 188, 116, col, rx=12), text(118 + k * 202, 242, a, size=30, bold=True), text(118 + k * 202, 274, b, size=19), text(118 + k * 202, 302, c, size=22, bold=True)]
+    p += [box(24, 336, 592, 128, AMBER, rx=12), clock_face(86, 400, 40), left(150, 378, "Stuck for three minutes?", 23, bold=True), left(150, 412, "Mark the step on the paper and go on.", 20), left(150, 442, "Come back when the rest is done.", 20)]
+    write("two-minutes-for-each-mark", "A time bar for 18 marks and about 35 minutes: 5 minutes to read, 25 minutes to do the steps in order and 5 minutes to check. A step with 1 mark takes about 2 minutes, with 2 marks about 4 and with 3 marks about 6. Stuck for three minutes? Mark the step and go on", p)
+
+    # 2. Command words
+    p = [text(320, 34, "What does the word ask for?", size=26, bold=True)]
+    for k, (a, b, c) in enumerate((("import", "Bring a file in.", "Do not type it."), ("create", "Make something new.", "A chart, a link, a button"), ("hide", "Keep it in the file.", "Do not delete it."), ("extract", "Pull a sector out.", "Only this one"), ("print", "Choose the settings.", "Take a screenshot."))):
+        y = 54 + k * 84
+        p += [box(24, y, 592, 74, (BLUE, GREEN)[k % 2], rx=10), left(48, y + 46, a, 26, bold=True), left(220, y + 32, b, 21, bold=True), left(220, y + 60, c, 20)]
+    write("command-words", "Five command words. Import: bring a file in, do not type it. Create: make something new, such as a chart, a link or a button. Hide: keep it in the file, do not delete it. Extract: pull one sector out. Print: choose the settings and take a screenshot", p)
+
+
 section_1()
 section_2()
 section_2b()
@@ -738,5 +769,6 @@ section_4b()
 section_5()
 section_6()
 section_7()
+section_8()
 if __name__ == "__main__":
     print("wrote", len(ALT), "diagrams to", OUT)

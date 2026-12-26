@@ -284,7 +284,27 @@
   {
    "number": 8,
    "title": "Practice Papers",
-   "summary": "Do two full exam-style tasks against the clock, and print your certificate."
+   "summary": "Do two full exam-style tasks against the clock, and print your certificate.",
+   "picture": {
+    "src": "powerpoint-igcse/section-8-practice-papers.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "An exam paper with five ticks beside a clock, and a certificate with a ribbon that says Well done"
+   },
+   "file": "section-8.json",
+   "notes": "notes-8.json",
+   "practice": {
+    "file": "powerpoint-igcse/section-8-practice.pptx",
+    "answer": "powerpoint-igcse/section-8-model-answer.pptx",
+    "data": [
+     "powerpoint-igcse/ice-cave.txt",
+     "powerpoint-igcse/ice-visitors.csv",
+     "powerpoint-igcse/cable-car.rtf",
+     "powerpoint-igcse/cable-rides.csv",
+     "powerpoint-igcse/section-8-model-answer-2.pptx"
+    ],
+    "text": "It is the empty presentation that both papers start from. For practice paper 1, use ice-cave.txt and ice-visitors.csv. For practice paper 2, use cable-car.rtf and cable-rides.csv. Each paper has its own model answer."
+   }
   }
  ]
 }
