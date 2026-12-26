@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The names in the SQL and the names in the array are the same</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The names join them</text>
+  <text x="34" y="88" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">In the SQL</text>
+  <rect x="16" y="100" width="608" height="110" rx="8" fill="#0b1220"/>
+  <text x="36.0 51.7 67.3 83.0 98.6 114.3 129.9 145.6 161.2 176.9 192.5 208.2 223.8 239.5 255.1 270.8 286.4 302.1 317.7 333.4" y="142" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">WHERE genre = </tspan><tspan fill="#fcd34d">:genre</tspan></text>
+  <text x="36.0 51.7 67.3 83.0 98.6 114.3 129.9 145.6 161.2 176.9 192.5 208.2 223.8 239.5 255.1 270.8" y="188" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">AND price &lt; </tspan><tspan fill="#86efac">:max</tspan></text>
+  <text x="34" y="268" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">In the array</text>
+  <rect x="16" y="280" width="608" height="110" rx="8" fill="#0b1220"/>
+  <text x="36.0 51.7 67.3 83.0 98.6 114.3 129.9 145.6 161.2 176.9 192.5 208.2" y="322" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#86efac">"max"</tspan><tspan fill="#e2e8f0"> =&gt; 20,</tspan></text>
+  <text x="36.0 51.7 67.3 83.0 98.6 114.3 129.9 145.6 161.2 176.9 192.5 208.2 223.8 239.5 255.1 270.8 286.4 302.1 317.7 333.4" y="368" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#fcd34d">"genre"</tspan><tspan fill="#e2e8f0"> =&gt; "Racing",</tspan></text>
+  <text x="320" y="432" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The same names. The order does not matter.</text>
+  <text x="320" y="462" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The colon is only in the SQL.</text>
+</svg>

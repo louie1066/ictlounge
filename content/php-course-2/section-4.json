@@ -1,0 +1,4913 @@
+{
+ "lessons": [
+  {
+   "id": "add-a-row",
+   "title": "Add a Row from a Form",
+   "summary": "Save what a visitor types in a form as a new row in the database.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Your page can remember",
+     "html": "<p>Until now, your pages only read data. Now they save it. This is how a shop takes orders, and how a message board keeps its messages.</p><p>Our shop wants to know which games people wish for. So there is a new table, <code>wishes</code>. The ready file <code>wishes.php</code> makes it.</p><p><strong><code>INSERT INTO</code></strong> adds a row. You name the table and the columns. Then <strong><code>VALUES</code></strong> holds one placeholder for each column.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "INSERT INTO",
+       "say": "Adds a new row to a table.",
+       "eg": "INSERT INTO wishes",
+       "mark": "INSERT INTO"
+      },
+      {
+       "word": "VALUES",
+       "say": "Comes before the values of the new row.",
+       "eg": "VALUES (:name, :game)",
+       "mark": "VALUES"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-insert-a-row.svg",
+      "alt": "A form with the name Ana and the game Star Farm. An arrow goes to a table of wishes. A new row appears at the end: 1, Ana, Star Farm. The database made the number 1 itself.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"wishes.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$game = $_POST[\"game\"] ?? \"\";",
+      "if ($_POST !== []) {",
+      "  $sql = \"INSERT INTO wishes",
+      "    (name, game)",
+      "    VALUES (:name, :game)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"name\" => $name,",
+      "    \"game\" => $game,",
+      "  ]);",
+      "  echo \"<p>Thank you!</p>\";",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Game:",
+      "<input name=\"game\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "wishes.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS wishes (",
+       "  wish_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  game TEXT NOT NULL)\";",
+       "$db->query($sql);"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. Type a name and a game, and press <strong>Send</strong>.</li><li>Open <strong>Database</strong> and the table <code>wishes</code>. Your row is there.</li><li>Go back to <strong>Page</strong> and send another wish. Now the table has two rows.</li></ul>",
+     "cheat": [
+      {
+       "code": "INSERT INTO wishes (name, game)",
+       "say": "SQL. Adds a row. Names the table and the columns."
+      },
+      {
+       "code": "VALUES (:name, :game)",
+       "say": "SQL. One placeholder for each column."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The SQL has (name, game, city) after the table name. How many placeholders are in VALUES?",
+     "options": [
+      "3",
+      "1",
+      "2",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "Each column needs one value, so there are three: VALUES (:name, :game, :city).",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "The row gets its own number",
+     "html": "<p>The table has a third column, <code>wish_id</code>. Your SQL does not name it. The database fills it in: 1, 2, 3 and so on. This is an <strong>automatic ID</strong>.</p><!--term--><p>Your new rows stay when you press Send, open a link or press Reload. <strong>Run</strong> starts again with a fresh database. So does the button <strong>Reset database</strong> in the Database view.</p>",
+     "terms": [
+      {
+       "word": "Automatic ID",
+       "say": "The database gives each new row its own number.",
+       "eg": "wish_id",
+       "mark": "wish_id"
+      }
+     ],
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"wishes.php\";",
+      "$sql = \"INSERT INTO wishes",
+      "  (name, game)",
+      "  VALUES (:name, :game)\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"name\" => \"Ana\",",
+      "  \"game\" => \"Star Farm\",",
+      "]);",
+      "$stmt->execute([",
+      "  \"name\" => \"Ben\",",
+      "  \"game\" => \"Moon Kart\",",
+      "]);",
+      "$sql = \"SELECT *",
+      "  FROM wishes\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "foreach ($rows as $row) {",
+      "  echo $row[\"wish_id\"];",
+      "  echo $row[\"name\"] . \" \";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "wishes.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS wishes (",
+       "  wish_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  game TEXT NOT NULL)\";",
+       "$db->query($sql);"
+      ]
+     },
+     "after": "<ul><li>Try it and press Run. The page saves two wishes and then reads them.</li><li>The query is prepared once and runs two times, with other values.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "GET or POST?",
+     "html": "<p>A search form uses GET. The visitor only looks, and the word is in the address. But a form that saves data uses <strong>POST</strong>.</p><!--term--><p>Why? An address can be opened again and again: by a bookmark, by a search engine, by the Back button. You do not want a new order each time.</p><p><code>if ($_POST !== [])</code> asks if a form was sent. On the first visit, the answer is no, and nothing is saved.</p>",
+     "terms": [
+      {
+       "word": "POST for changes",
+       "say": "Use GET to look at data, and POST to change it.",
+       "eg": "<form method=\"post\">",
+       "mark": "\"post\""
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-get-or-post.svg",
+      "alt": "GET is for looking: search, open a page, sort a list. It can be repeated with no harm. POST is for changing: add, change, delete. It must not happen by accident.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "<code>INSERT INTO</code> names the table and the columns. <code>VALUES</code> has one placeholder for each column.",
+      "Use POST when a form changes data. Use GET only to look at data.",
+      "Do not send an ID for a new row. The database makes one.",
+      "In this course, new rows stay while you use Send and links. Run starts with a fresh database."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which form should use POST?",
+     "options": [
+      "A form that adds a review",
+      "A search box",
+      "A menu that sorts a list",
+      "A box that filters by genre"
+     ],
+     "answer": 0,
+     "explain": "The review changes the data. The other three only show data in another way.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? You must think of a new wish_id for each wish.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The database gives each new row the next free number. Leave this column out of your SQL."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query.",
+     "code": [
+      "$sql = \"INSERT [[INTO]] wishes",
+      "  (name, [[game]])",
+      "  [[VALUES]] (:name, :game)\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"name\" => $name,",
+      "  \"game\" => [[$game]],",
+      "]);"
+     ],
+     "extra": [
+      "FROM",
+      "SET",
+      "wish_id"
+     ],
+     "explain": "INSERT INTO names the table and the columns. VALUES has a placeholder for each of them."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: mixed up",
+     "html": "<p>Press <strong>Run</strong>. Send the name <code>Ana</code> and the game <code>Star Farm</code>. Then look at the table <code>wishes</code> in <strong>Database</strong>. Something is in the wrong column. There is no error, so read the code.</p>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"wishes.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$game = $_POST[\"game\"] ?? \"\";",
+      "if ($_POST !== []) {",
+      "  $sql = \"INSERT INTO wishes",
+      "    (name, game)",
+      "    VALUES (:name, :game)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"name\" => $game,",
+      "    \"game\" => $name,",
+      "  ]);",
+      "  echo \"<p>Thank you!</p>\";",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Game:",
+      "<input name=\"game\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "hint": "Look at the array in execute(). The value for \"name\" must be $name.",
+     "checks": [
+      {
+       "type": "submit",
+       "fill": {
+        "name": "Ana",
+        "game": "Star Farm"
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "wishes",
+         "label": "The table wishes is right",
+         "fail": "",
+         "count": 1,
+         "row": {
+          "name": "Ana",
+          "game": "Star Farm"
+         }
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The name is in the column name, and the game is in the column game",
+       "fail": "Give each name its own value: <code>\"name\" => $name</code>"
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*prepare\\s*\\(",
+       "min": 1,
+       "label": "The query is sent with prepare()",
+       "fail": "Write <code>$stmt = $db->prepare($sql);</code>"
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b(WHERE|AND|OR|LIKE)\\b[^\\\";]*([=<>'%]\\s*['%]?\\{?\\$\\w|\\\"\\s*\\.\\s*\\$\\w)",
+       "label": "No variable is joined into the SQL",
+       "fail": "Take the variable out of the SQL. Write a placeholder there, and send the value with <code>execute()</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"wishes.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$game = $_POST[\"game\"] ?? \"\";",
+      "if ($_POST !== []) {",
+      "  $sql = \"INSERT INTO wishes",
+      "    (name, game)",
+      "    VALUES (:name, :game)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"name\" => $name,",
+      "    \"game\" => $game,",
+      "  ]);",
+      "  echo \"<p>Thank you!</p>\";",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Game:",
+      "<input name=\"game\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "wishes.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS wishes (",
+       "  wish_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  game TEXT NOT NULL)\";",
+       "$db->query($sql);"
+      ]
+     },
+     "address": "index.php"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a visitor book",
+     "html": "<p>The shop wants to know where its visitors come from. The table <code>visits</code> and the form are ready. The two values are in <code>$who</code> and <code>$city</code>.</p><ul><li>If the form was sent, add a row to <code>visits</code>. The columns are <code>who</code> and <code>city</code>.</li><li>Then show <code>Saved.</code> in a paragraph.</li><li>On the first visit, save nothing and show only the form.</li></ul>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"visits.php\";",
+      "$who = $_POST[\"who\"] ?? \"\";",
+      "$city = $_POST[\"city\"] ?? \"\";",
+      "",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>First name:",
+      "<input name=\"who\">",
+      "</label></p>",
+      "<p><label>City:",
+      "<input name=\"city\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "hint": "Start with if ($_POST !== []) { and look at the first example of this lesson.",
+     "checks": [
+      {
+       "type": "table",
+       "table": "visits",
+       "count": 0,
+       "label": "The first visit saves nothing",
+       "fail": "Put the query inside <code>if ($_POST !== []) { }</code>."
+      },
+      {
+       "type": "shows",
+       "lacks": "Saved",
+       "label": "The first visit does not say Saved",
+       "fail": "Put the message inside the <code>if</code> block too."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "Ana",
+        "city": "Lisbon"
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "visits",
+         "label": "The table visits is right",
+         "fail": "",
+         "count": 1,
+         "row": {
+          "who": "Ana",
+          "city": "Lisbon"
+         }
+        },
+        {
+         "type": "from_php",
+         "selector": "p",
+         "text": "Saved.",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Send adds a row with Ana and Lisbon",
+       "fail": "Use <code>INSERT INTO visits (who, city)</code> and send both values."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "D'Arcy",
+        "city": "Cork"
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "visits",
+         "label": "The table visits is right",
+         "fail": "",
+         "count": 1,
+         "row": {
+          "who": "D'Arcy",
+          "city": "Cork"
+         }
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A name with a quote mark is saved too",
+       "fail": "Use placeholders for both values."
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*prepare\\s*\\(",
+       "min": 1,
+       "label": "The query is sent with prepare()",
+       "fail": "Write <code>$stmt = $db->prepare($sql);</code>"
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b(WHERE|AND|OR|LIKE)\\b[^\\\";]*([=<>'%]\\s*['%]?\\{?\\$\\w|\\\"\\s*\\.\\s*\\$\\w)",
+       "label": "No variable is joined into the SQL",
+       "fail": "Take the variable out of the SQL. Write a placeholder there, and send the value with <code>execute()</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"visits.php\";",
+      "$who = $_POST[\"who\"] ?? \"\";",
+      "$city = $_POST[\"city\"] ?? \"\";",
+      "if ($_POST !== []) {",
+      "  $sql = \"INSERT INTO visits",
+      "    (who, city)",
+      "    VALUES (:who, :city)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"who\" => $who,",
+      "    \"city\" => $city,",
+      "  ]);",
+      "  echo \"<p>Saved.</p>\";",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>First name:",
+      "<input name=\"who\">",
+      "</label></p>",
+      "<p><label>City:",
+      "<input name=\"city\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "visits.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS visits (",
+       "  visit_id INTEGER",
+       "    PRIMARY KEY,",
+       "  who TEXT NOT NULL,",
+       "  city TEXT NOT NULL)\";",
+       "$db->query($sql);"
+      ]
+     },
+     "address": "index.php"
+    }
+   ]
+  },
+  {
+   "id": "check-then-save",
+   "title": "Check First, Then Save",
+   "summary": "Stop empty and wrong values before they reach the database, and keep what the visitor typed.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Bad rows stay",
+     "html": "<p>A wrong word on a page is gone after a reload. A wrong row in a database stays. Everybody sees it, until somebody deletes it.</p><p>So the rule is: <strong>check, then save</strong>. If one value is wrong, save nothing.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Check, then save",
+       "say": "Save a row only when there are no errors.",
+       "eg": "$ok = $sent && !$errors;",
+       "mark": "!$errors"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-check-then-save.svg",
+      "alt": "The way of a form. It was sent. Are there errors? Yes: show the messages and the form again, and save nothing. No: save the row.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"wishes.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$game = $_POST[\"game\"] ?? \"\";",
+      "if ($_POST !== []) {",
+      "  $sql = \"INSERT INTO wishes",
+      "    (name, game)",
+      "    VALUES (:name, :game)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"name\" => $name,",
+      "    \"game\" => $game,",
+      "  ]);",
+      "  echo \"<p>Thank you!</p>\";",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Game:",
+      "<input name=\"game\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "wishes.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS wishes (",
+       "  wish_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  game TEXT NOT NULL)\";",
+       "$db->query($sql);"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. This is the page from Lesson 1. Press <strong>Send</strong> with both boxes empty.</li><li>Open <strong>Database</strong>. The page has saved a wish with no name and no game.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Collect the messages",
+     "html": "<p>You know this from PHP Basic. Start with an empty list, <strong><code>$errors</code></strong>. Each problem adds a message.</p><!--term--><p><strong><code>strlen()</code></strong> counts the characters. With it, you can stop a text that is too long for your page.</p><!--term-->",
+     "terms": [
+      {
+       "word": "$errors",
+       "say": "A list of messages. If it is empty, everything is fine.",
+       "eg": "$errors[] = \"Type a name.\";",
+       "mark": "$errors[]"
+      },
+      {
+       "word": "strlen()",
+       "say": "Counts the characters of a text, so you can stop a text that is too long.",
+       "eg": "strlen($name) > 30",
+       "mark": "strlen"
+      }
+     ],
+     "code": [
+      "<?php",
+      "require \"tools.php\";",
+      "$name = $_GET[\"name\"] ?? \"\";",
+      "$name = trim($name);",
+      "$errors = [];",
+      "if ($name === \"\") {",
+      "  $errors[] = \"Type a name.\";",
+      "}",
+      "if (strlen($name) > 10) {",
+      "  $errors[] = \"Too long.\";",
+      "}",
+      "foreach ($errors as $err) {",
+      "  echo \"<p>$err</p>\";",
+      "}",
+      "$n = count($errors);",
+      "echo \"<p>Errors: $n</p>\";"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ]
+     },
+     "address": "index.php?name=Maximiliano",
+     "after": "<ul><li>Try it and press Run. Then try <code>name=Ana</code> and <code>name=</code> in the address.</li><li><code>trim()</code> comes first, so a name made of spaces counts as empty.</li></ul>",
+     "cheat": [
+      {
+       "code": "$errors[] = \"Type a name.\";",
+       "say": "Adds a message to the list."
+      },
+      {
+       "code": "if (strlen($name) > 30) { }",
+       "say": "Runs the block if the text is too long."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "When may the page save the row?",
+     "options": [
+      "When $errors is empty",
+      "When $errors has one message",
+      "Always, and it shows the errors later",
+      "When the first box is filled in"
+     ],
+     "answer": 0,
+     "explain": "An empty list means that no check found a problem. Only then is it safe to save.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "All together",
+     "html": "<p>Here is the full page. It has three parts:</p><ul><li>Read the values and trim them.</li><li>Do the checks. Save only if the form was sent <strong>and</strong> there are no errors: <code>$ok = $sent &amp;&amp; !$errors;</code></li><li>Show the messages, but not on the first visit. Then show the form with the typed text.</li></ul>",
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"wishes.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$game = $_POST[\"game\"] ?? \"\";",
+      "$name = trim($name);",
+      "$game = trim($game);",
+      "$errors = [];",
+      "if ($name === \"\") {",
+      "  $errors[] = \"Type a name.\";",
+      "}",
+      "if ($game === \"\") {",
+      "  $errors[] = \"Type a game.\";",
+      "}",
+      "$sent = $_POST !== [];",
+      "$ok = $sent && !$errors;",
+      "if ($ok) {",
+      "  $sql = \"INSERT INTO wishes",
+      "    (name, game)",
+      "    VALUES (:name, :game)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"name\" => $name,",
+      "    \"game\" => $game,",
+      "  ]);",
+      "  echo \"<p>Thank you!</p>\";",
+      "}",
+      "if (!$sent) {",
+      "  $errors = [];",
+      "}",
+      "foreach ($errors as $err) {",
+      "  echo \"<p>$err</p>\";",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\"",
+      " value=\"<?= e($name) ?>\">",
+      "</label></p>",
+      "<p><label>Game:",
+      "<input name=\"game\"",
+      " value=\"<?= e($game) ?>\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "wishes.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS wishes (",
+       "  wish_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  game TEXT NOT NULL)\";",
+       "$db->query($sql);"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. Send only a name. The page shows a message, and the name is still in its box.</li><li>Now fill in both boxes and press Send. Look at <strong>Database</strong>: there is only the good row.</li><li>The line with <code>$ok</code> decides. <code>!$errors</code> means: the list is empty.</li></ul>",
+     "remember": [
+      "Check every value on the server, before you save.",
+      "Save only if the form was sent and <code>$errors</code> is empty.",
+      "Show all the messages at once, and keep the typed text in the form.",
+      "Save the text as it was typed. Use <code>e()</code> later, when you show it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? The word required in the HTML form is enough. PHP does not have to check again.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "A visitor can change the HTML, or send values with no form at all. The browser helps the visitor, but only PHP protects your data."
+    },
+    {
+     "type": "quiz",
+     "ask": "A visitor types Tom & Jerry. What do you save in the database?",
+     "options": [
+      "Tom & Jerry",
+      "Tom &amp; Jerry",
+      "Tom Jerry",
+      "e(Tom & Jerry)"
+     ],
+     "answer": 0,
+     "explain": "Save the text as it was typed. Use e() later, when the text goes on a page.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the check.",
+     "code": [
+      "[[$errors]] = [];",
+      "if ([[trim]]($name) === \"\") {",
+      "  $errors[] = \"Type a name.\";",
+      "}",
+      "$ok = $sent && [[!]]$errors;"
+     ],
+     "extra": [
+      "strlen",
+      "$",
+      "$_POST"
+     ],
+     "explain": "The list starts empty. The sign ! means not: there are no errors."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: saved with errors",
+     "html": "<p>This page shows the messages, but it saves the row in any case. Press <strong>Run</strong>, send an empty form and look at <strong>Database</strong>. Then repair the line that decides.</p>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"wishes.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$game = $_POST[\"game\"] ?? \"\";",
+      "$name = trim($name);",
+      "$game = trim($game);",
+      "$errors = [];",
+      "if ($name === \"\") {",
+      "  $errors[] = \"Type a name.\";",
+      "}",
+      "if ($game === \"\") {",
+      "  $errors[] = \"Type a game.\";",
+      "}",
+      "$sent = $_POST !== [];",
+      "$ok = $sent;",
+      "if ($ok) {",
+      "  $sql = \"INSERT INTO wishes",
+      "    (name, game)",
+      "    VALUES (:name, :game)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"name\" => $name,",
+      "    \"game\" => $game,",
+      "  ]);",
+      "  echo \"<p>Thank you!</p>\";",
+      "}",
+      "if (!$sent) {",
+      "  $errors = [];",
+      "}",
+      "foreach ($errors as $err) {",
+      "  echo \"<p>$err</p>\";",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\"",
+      " value=\"<?= e($name) ?>\">",
+      "</label></p>",
+      "<p><label>Game:",
+      "<input name=\"game\"",
+      " value=\"<?= e($game) ?>\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "hint": "The line $ok = $sent; asks only if the form was sent. It must also ask if there are no errors: && !$errors",
+     "checks": [
+      {
+       "type": "submit",
+       "fill": {
+        "name": "",
+        "game": ""
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "wishes",
+         "label": "The table wishes is right",
+         "fail": "",
+         "count": 0
+        },
+        {
+         "type": "shows",
+         "text": "Type a name.",
+         "label": "The page shows: Type a name.",
+         "fail": "The page must show <code>Type a name.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Type a game.",
+         "label": "The page shows: Type a game.",
+         "fail": "The page must show <code>Type a game.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Thank you",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "An empty form saves nothing",
+       "fail": "Write <code>$ok = $sent && !$errors;</code>"
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "Ana",
+        "game": "  "
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "wishes",
+         "label": "The table wishes is right",
+         "fail": "",
+         "count": 0
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A form with no game saves nothing",
+       "fail": "Save only if there are no errors at all."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "Ana",
+        "game": "Star Farm"
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "wishes",
+         "label": "The table wishes is right",
+         "fail": "",
+         "count": 1,
+         "row": {
+          "name": "Ana"
+         }
+        },
+        {
+         "type": "shows",
+         "text": "Thank you!",
+         "label": "The page shows: Thank you!",
+         "fail": "The page must show <code>Thank you!</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A good form saves one row",
+       "fail": "Keep the query as it is."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"wishes.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$game = $_POST[\"game\"] ?? \"\";",
+      "$name = trim($name);",
+      "$game = trim($game);",
+      "$errors = [];",
+      "if ($name === \"\") {",
+      "  $errors[] = \"Type a name.\";",
+      "}",
+      "if ($game === \"\") {",
+      "  $errors[] = \"Type a game.\";",
+      "}",
+      "$sent = $_POST !== [];",
+      "$ok = $sent && !$errors;",
+      "if ($ok) {",
+      "  $sql = \"INSERT INTO wishes",
+      "    (name, game)",
+      "    VALUES (:name, :game)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"name\" => $name,",
+      "    \"game\" => $game,",
+      "  ]);",
+      "  echo \"<p>Thank you!</p>\";",
+      "}",
+      "if (!$sent) {",
+      "  $errors = [];",
+      "}",
+      "foreach ($errors as $err) {",
+      "  echo \"<p>$err</p>\";",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\"",
+      " value=\"<?= e($name) ?>\">",
+      "</label></p>",
+      "<p><label>Game:",
+      "<input name=\"game\"",
+      " value=\"<?= e($game) ?>\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "wishes.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS wishes (",
+       "  wish_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  game TEXT NOT NULL)\";",
+       "$db->query($sql);"
+      ]
+     },
+     "address": "index.php"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: check the visitor book",
+     "html": "<p>This is your visitor book from Lesson 1. It saves everything. Add two checks:</p><ul><li>If <code>$who</code> is empty, show <code>Type a name.</code></li><li>If <code>$city</code> has fewer than 2 characters, show <code>Type a city.</code></li><li>Save the row and show <code>Saved.</code> only if there are no errors.</li></ul><p>Show each message in a paragraph.</p>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"visits.php\";",
+      "$who = $_POST[\"who\"] ?? \"\";",
+      "$city = $_POST[\"city\"] ?? \"\";",
+      "$who = trim($who);",
+      "$city = trim($city);",
+      "$sent = $_POST !== [];",
+      "if ($sent) {",
+      "  $sql = \"INSERT INTO visits",
+      "    (who, city)",
+      "    VALUES (:who, :city)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"who\" => $who,",
+      "    \"city\" => $city,",
+      "  ]);",
+      "  echo \"<p>Saved.</p>\";",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>First name:",
+      "<input name=\"who\">",
+      "</label></p>",
+      "<p><label>City:",
+      "<input name=\"city\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "hint": "Do the two checks above the line with $sent. Then write $ok = $sent && !$errors; and change if ($sent) to if ($ok). Show the messages in a loop above the form, but only if the form was sent.",
+     "checks": [
+      {
+       "type": "submit",
+       "fill": {
+        "who": " ",
+        "city": ""
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "visits",
+         "label": "The table visits is right",
+         "fail": "",
+         "count": 0
+        },
+        {
+         "type": "shows",
+         "text": "Type a name.",
+         "label": "The page shows: Type a name.",
+         "fail": "The page must show <code>Type a name.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Type a city.",
+         "label": "The page shows: Type a city.",
+         "fail": "The page must show <code>Type a city.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Saved",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "An empty form shows both messages and saves nothing",
+       "fail": "Do both checks, and collect the messages in <code>$errors</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "Ana",
+        "city": "X"
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "visits",
+         "label": "The table visits is right",
+         "fail": "",
+         "count": 0
+        },
+        {
+         "type": "shows",
+         "text": "Type a city.",
+         "label": "The page shows: Type a city.",
+         "fail": "The page must show <code>Type a city.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Type a name",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A city with one letter is not saved",
+       "fail": "Use <code>strlen($city) < 2</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "Ana",
+        "city": "Lisbon"
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "visits",
+         "label": "The table visits is right",
+         "fail": "",
+         "count": 1,
+         "row": {
+          "who": "Ana",
+          "city": "Lisbon"
+         }
+        },
+        {
+         "type": "shows",
+         "text": "Saved.",
+         "label": "The page shows: Saved.",
+         "fail": "The page must show <code>Saved.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "Type a",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A good form saves one row",
+       "fail": "Save if <code>$ok</code> is true."
+      },
+      {
+       "type": "shows",
+       "lacks": "Type a",
+       "label": "The first visit shows no messages",
+       "fail": "Check only if the form was sent."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"visits.php\";",
+      "$who = $_POST[\"who\"] ?? \"\";",
+      "$city = $_POST[\"city\"] ?? \"\";",
+      "$who = trim($who);",
+      "$city = trim($city);",
+      "$errors = [];",
+      "if ($who === \"\") {",
+      "  $errors[] = \"Type a name.\";",
+      "}",
+      "if (strlen($city) < 2) {",
+      "  $errors[] = \"Type a city.\";",
+      "}",
+      "$sent = $_POST !== [];",
+      "$ok = $sent && !$errors;",
+      "if ($ok) {",
+      "  $sql = \"INSERT INTO visits",
+      "    (who, city)",
+      "    VALUES (:who, :city)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"who\" => $who,",
+      "    \"city\" => $city,",
+      "  ]);",
+      "  echo \"<p>Saved.</p>\";",
+      "}",
+      "if (!$sent) {",
+      "  $errors = [];",
+      "}",
+      "foreach ($errors as $err) {",
+      "  echo \"<p>$err</p>\";",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>First name:",
+      "<input name=\"who\">",
+      "</label></p>",
+      "<p><label>City:",
+      "<input name=\"city\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "visits.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS visits (",
+       "  visit_id INTEGER",
+       "    PRIMARY KEY,",
+       "  who TEXT NOT NULL,",
+       "  city TEXT NOT NULL)\";",
+       "$db->query($sql);"
+      ]
+     },
+     "address": "index.php"
+    }
+   ]
+  },
+  {
+   "id": "redirect-after-post",
+   "title": "Redirect After POST",
+   "summary": "Send the browser to another page after you save, so that Reload does not save the same row again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The double wish",
+     "html": "<p>The page works well. But there is a trap: the <strong>Reload</strong> button. After Send, the browser remembers the form. Reload sends it again, and the page saves the same row again.</p><p>In a real shop, that is a second order. So many shops say \"Do not press Reload\". There is a better way.</p>",
+     "image": {
+      "src": "php-course-2/php2-reload-problem.svg",
+      "alt": "Without a redirect, the visitor presses Send and then Reload. The browser sends the form again, and the table has the same wish two times. With a redirect, Reload only opens the list again, and the table has one wish.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"wishes.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$game = $_POST[\"game\"] ?? \"\";",
+      "if ($_POST !== []) {",
+      "  $sql = \"INSERT INTO wishes",
+      "    (name, game)",
+      "    VALUES (:name, :game)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"name\" => $name,",
+      "    \"game\" => $game,",
+      "  ]);",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Game:",
+      "<input name=\"game\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<ul>",
+      "<?php",
+      "$sql = \"SELECT * FROM wishes",
+      "  ORDER BY wish_id DESC\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "foreach ($rows as $row) {",
+      "  $n = e($row[\"name\"]);",
+      "  $g = e($row[\"game\"]);",
+      "  echo \"<li>$n: $g</li>\";",
+      "}",
+      "?>",
+      "</ul>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "wishes.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS wishes (",
+       "  wish_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  game TEXT NOT NULL)\";",
+       "$db->query($sql);"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. Send one wish. The list under the form shows it.</li><li>Now press <strong>↻</strong> (Reload) next to the address, three times. The list has the same wish four times.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Send the browser on",
+     "html": "<p>A <strong>redirect</strong> is an answer with no page in it. It only says: open this address now.</p><!--term--><p>In PHP, <strong><code>header()</code></strong> sends this order. The text starts with <strong><code>Location:</code></strong> and then has the file name.</p><!--term--><!--term--><p>PHP does not stop at this line. So write <strong><code>exit;</code></strong> under it.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Redirect",
+       "say": "The page tells the browser to open another page.",
+       "eg": "index.php"
+      },
+      {
+       "word": "header()",
+       "say": "Sends an order to the browser, before the page.",
+       "eg": "header($to);",
+       "mark": "header"
+      },
+      {
+       "word": "Location:",
+       "say": "Says which page to open next.",
+       "eg": "\"Location: index.php\"",
+       "mark": "Location:"
+      },
+      {
+       "word": "exit;",
+       "say": "Stops the page here. Write it after every redirect.",
+       "eg": "exit;",
+       "mark": "exit"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-redirect-steps.svg",
+      "alt": "Three steps between browser and PHP. 1: the browser sends the form with POST. 2: PHP saves the row and answers: open index.php. 3: the browser asks for index.php with GET and shows the page.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "$to = \"Location: hello.php\";",
+      "header($to);",
+      "exit;"
+     ],
+     "files": {
+      "hello.php": [
+       "<h1>Hello!</h1>",
+       "<p>This is hello.php.</p>"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. You opened <code>index.php</code>, but you see <code>hello.php</code>.</li><li>Look at the address bar. The browser has moved.</li><li>Under the page, <strong>Sent on</strong> shows what happened. A real browser does it without telling you.</li></ul>",
+     "cheat": [
+      {
+       "code": "header($to);",
+       "say": "Sends an order, such as Location: index.php, to the browser."
+      },
+      {
+       "code": "exit;",
+       "say": "Stops the page after a redirect."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the visitor see after header(\"Location: list.php\"); and exit;?",
+     "options": [
+      "The page list.php",
+      "The words Location: list.php",
+      "An empty page",
+      "A link to list.php"
+     ],
+     "answer": 0,
+     "explain": "The browser gets the order and opens list.php at once. The visitor sees only that page.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Save, then send on",
+     "html": "<p>Now put it together. The form is sent with POST. PHP saves the row and sends the browser to the same page. The browser opens it with GET.</p><p>The last thing that the browser did was GET. So Reload only shows the list again.</p>",
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"wishes.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$game = $_POST[\"game\"] ?? \"\";",
+      "$to = \"Location: index.php\";",
+      "if ($_POST !== []) {",
+      "  $sql = \"INSERT INTO wishes",
+      "    (name, game)",
+      "    VALUES (:name, :game)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"name\" => $name,",
+      "    \"game\" => $game,",
+      "  ]);",
+      "  header($to);",
+      "  exit;",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Game:",
+      "<input name=\"game\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<ul>",
+      "<?php",
+      "$sql = \"SELECT * FROM wishes",
+      "  ORDER BY wish_id DESC\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "foreach ($rows as $row) {",
+      "  $n = e($row[\"name\"]);",
+      "  $g = e($row[\"game\"]);",
+      "  echo \"<li>$n: $g</li>\";",
+      "}",
+      "?>",
+      "</ul>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "wishes.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS wishes (",
+       "  wish_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  game TEXT NOT NULL)\";",
+       "$db->query($sql);"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. Send one wish, and then press <strong>↻</strong> a few times. There is only one wish.</li><li>Three lines are new: <code>$to</code> above the <code>if</code>, and <code>header()</code> and <code>exit;</code> at the end of the block.</li><li>The new wish is at the top, because of <code>ORDER BY wish_id DESC</code>.</li></ul>",
+     "remember": [
+      "After you save, send the browser to another page. Then Reload does not save the row again.",
+      "Write <code>header()</code> before any HTML and before any <code>echo</code>.",
+      "Write <code>exit;</code> after every redirect. Our function <code>go()</code> does both."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Say thank you",
+     "html": "<p>Every page that saves needs these three lines. So there is now a short function for them in <code>tools.php</code>: <code>go(\"index.php\");</code>. It sends the browser on and stops the page. From now on, you can use it.</p><p>After a redirect, the page starts again. It does not know that a row was saved. So put a small sign in the address: <code>?ok=1</code>. The page looks for it and shows the message.</p>",
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"wishes.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$game = $_POST[\"game\"] ?? \"\";",
+      "if ($_POST !== []) {",
+      "  $sql = \"INSERT INTO wishes",
+      "    (name, game)",
+      "    VALUES (:name, :game)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"name\" => $name,",
+      "    \"game\" => $game,",
+      "  ]);",
+      "  go(\"index.php?ok=1\");",
+      "}",
+      "$ok = $_GET[\"ok\"] ?? \"\";",
+      "?>",
+      "<?php if ($ok === \"1\") { ?>",
+      "<p>Thank you!</p>",
+      "<?php } ?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Game:",
+      "<input name=\"game\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "wishes.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS wishes (",
+       "  wish_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  game TEXT NOT NULL)\";",
+       "$db->query($sql);"
+      ]
+     },
+     "address": "index.php",
+     "cheat": [
+      {
+       "code": "go(\"index.php\");",
+       "say": "Our function in tools.php: a redirect and exit in one."
+      }
+     ],
+     "after": "<ul><li>Try it and press Run. Send a wish, and look at the message and the address.</li><li>Open <code>tools.php</code> and read the function <code>go()</code>.</li><li>Anyone can type <code>?ok=1</code>. That is no problem, because it only shows a message.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? PHP stops by itself after header(\"Location: ...\").",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "PHP goes on with the next line. Without exit, it can still save, change or delete something."
+    },
+    {
+     "type": "quiz",
+     "ask": "The page gives the warning \"headers already sent\". What is wrong?",
+     "options": [
+      "Some HTML is above the header() line",
+      "The file name is wrong",
+      "The form uses POST",
+      "The word exit is missing"
+     ],
+     "answer": 0,
+     "explain": "The order to the browser must go first. Even one line of HTML, or an empty line above <?php, is too much.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the redirect.",
+     "code": [
+      "$to = \"[[Location:]] index.php\";",
+      "if ($ok) {",
+      "  // the row is saved here",
+      "  [[header]]($to);",
+      "  [[exit]];",
+      "}"
+     ],
+     "extra": [
+      "echo",
+      "href=",
+      "else"
+     ],
+     "explain": "header() sends the order, Location: names the page, and exit stops this page."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: too late",
+     "html": "<p>Press <strong>Run</strong> and send a wish. The yellow box shows a warning, and the browser does not move. Find the line that is in the wrong place, and move it under <code>?&gt;</code>.</p>",
+     "starter": [
+      "<h1>Wishes</h1>",
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"wishes.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$game = $_POST[\"game\"] ?? \"\";",
+      "$to = \"Location: index.php\";",
+      "if ($_POST !== []) {",
+      "  $sql = \"INSERT INTO wishes",
+      "    (name, game)",
+      "    VALUES (:name, :game)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"name\" => $name,",
+      "    \"game\" => $game,",
+      "  ]);",
+      "  header($to);",
+      "  exit;",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Game:",
+      "<input name=\"game\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<ul>",
+      "<?php",
+      "$sql = \"SELECT * FROM wishes",
+      "  ORDER BY wish_id DESC\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "foreach ($rows as $row) {",
+      "  $n = e($row[\"name\"]);",
+      "  $g = e($row[\"game\"]);",
+      "  echo \"<li>$n: $g</li>\";",
+      "}",
+      "?>",
+      "</ul>"
+     ],
+     "hint": "The heading in line 1 is sent before the header. Cut it, and put it above the form tag.",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "h1",
+       "text": "Wishes",
+       "label": "The page still has its heading",
+       "fail": "Do not delete the heading. Move it."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "Ana",
+        "game": "Star Farm"
+       },
+       "checks": [
+        {
+         "type": "goes",
+         "to": "index.php",
+         "label": "The page sends the browser to index.php",
+         "fail": ""
+        },
+        {
+         "type": "table",
+         "table": "wishes",
+         "label": "The table wishes is right",
+         "fail": "",
+         "count": 1
+        },
+        {
+         "type": "has",
+         "selector": "h1",
+         "text": "Wishes",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "After Send, the browser opens index.php again",
+       "fail": "The first line of the file must be <code><?php</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bheader\\s*\\([^;]*;\\s*(exit|die)\\b|\\bgo\\s*\\(",
+       "min": 1,
+       "label": "exit; comes straight after the redirect",
+       "fail": "Write <code>exit;</code> on the line under <code>header(...)</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"wishes.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$game = $_POST[\"game\"] ?? \"\";",
+      "$to = \"Location: index.php\";",
+      "if ($_POST !== []) {",
+      "  $sql = \"INSERT INTO wishes",
+      "    (name, game)",
+      "    VALUES (:name, :game)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"name\" => $name,",
+      "    \"game\" => $game,",
+      "  ]);",
+      "  header($to);",
+      "  exit;",
+      "}",
+      "?>",
+      "<h1>Wishes</h1>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Game:",
+      "<input name=\"game\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<ul>",
+      "<?php",
+      "$sql = \"SELECT * FROM wishes",
+      "  ORDER BY wish_id DESC\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "foreach ($rows as $row) {",
+      "  $n = e($row[\"name\"]);",
+      "  $g = e($row[\"game\"]);",
+      "  echo \"<li>$n: $g</li>\";",
+      "}",
+      "?>",
+      "</ul>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "wishes.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS wishes (",
+       "  wish_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  game TEXT NOT NULL)\";",
+       "$db->query($sql);"
+      ]
+     },
+     "address": "index.php"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: no double visits",
+     "html": "<p>Your visitor book now shows a list of cities. But Reload saves the last visitor again. Add a redirect to <code>index.php</code> after the row is saved. Do not forget the line that stops the page.</p>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"visits.php\";",
+      "$who = $_POST[\"who\"] ?? \"\";",
+      "$city = $_POST[\"city\"] ?? \"\";",
+      "if ($_POST !== []) {",
+      "  $sql = \"INSERT INTO visits",
+      "    (who, city)",
+      "    VALUES (:who, :city)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"who\" => $who,",
+      "    \"city\" => $city,",
+      "  ]);",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>First name:",
+      "<input name=\"who\">",
+      "</label></p>",
+      "<p><label>City:",
+      "<input name=\"city\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<ul>",
+      "<?php",
+      "$sql = \"SELECT *",
+      "  FROM visits\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "foreach ($rows as $row) {",
+      "  $c = e($row[\"city\"]);",
+      "  echo \"<li>$c</li>\";",
+      "}",
+      "?>",
+      "</ul>"
+     ],
+     "hint": "Write $to = \"Location: index.php\"; above the if. At the end of the if block, write header($to); and exit; You can also use go(\"index.php\");",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\bheader\\s*\\(|\\bgo\\s*\\(",
+       "min": 1,
+       "label": "The page has a redirect",
+       "fail": "Write <code>$to = \"Location: index.php\";</code> and then <code>header($to);</code>"
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bheader\\s*\\([^;]*;\\s*(exit|die)\\b|\\bgo\\s*\\(",
+       "min": 1,
+       "label": "exit; comes straight after the redirect",
+       "fail": "Write <code>exit;</code> on the line under <code>header(...)</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "who": "Ana",
+        "city": "Lisbon"
+       },
+       "checks": [
+        {
+         "type": "goes",
+         "to": "index.php",
+         "label": "The page sends the browser to index.php",
+         "fail": ""
+        },
+        {
+         "type": "table",
+         "table": "visits",
+         "label": "The table visits is right",
+         "fail": "",
+         "count": 1,
+         "row": {
+          "city": "Lisbon"
+         }
+        },
+        {
+         "type": "has",
+         "selector": "li",
+         "text": "Lisbon",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "After Send, the browser opens index.php",
+       "fail": "Write the redirect inside the <code>if</code> block, under <code>execute()</code>."
+      },
+      {
+       "type": "goes",
+       "never": true,
+       "label": "The first visit does not redirect",
+       "fail": "The redirect must be inside <code>if ($_POST !== []) { }</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"visits.php\";",
+      "$who = $_POST[\"who\"] ?? \"\";",
+      "$city = $_POST[\"city\"] ?? \"\";",
+      "$to = \"Location: index.php\";",
+      "if ($_POST !== []) {",
+      "  $sql = \"INSERT INTO visits",
+      "    (who, city)",
+      "    VALUES (:who, :city)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"who\" => $who,",
+      "    \"city\" => $city,",
+      "  ]);",
+      "  header($to);",
+      "  exit;",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>First name:",
+      "<input name=\"who\">",
+      "</label></p>",
+      "<p><label>City:",
+      "<input name=\"city\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>",
+      "<ul>",
+      "<?php",
+      "$sql = \"SELECT *",
+      "  FROM visits\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "foreach ($rows as $row) {",
+      "  $c = e($row[\"city\"]);",
+      "  echo \"<li>$c</li>\";",
+      "}",
+      "?>",
+      "</ul>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "visits.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS visits (",
+       "  visit_id INTEGER",
+       "    PRIMARY KEY,",
+       "  who TEXT NOT NULL,",
+       "  city TEXT NOT NULL)\";",
+       "$db->query($sql);"
+      ]
+     },
+     "address": "index.php"
+    }
+   ]
+  },
+  {
+   "id": "change-a-row",
+   "title": "Change a Row with an Edit Form",
+   "summary": "Show the old values in a form, and save the new ones with UPDATE.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "New value, same row",
+     "html": "<p>Two copies of Frost Dash come back to the shop. The game is already in the table, so you do not add a row. You change one.</p><p><strong><code>UPDATE</code></strong> names the table. <strong><code>SET</code></strong> gives a column its new value. And <strong><code>WHERE</code></strong> says which row.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "UPDATE",
+       "say": "Changes rows that are already in the table.",
+       "eg": "UPDATE games",
+       "mark": "UPDATE"
+      },
+      {
+       "word": "SET",
+       "say": "Says which column gets which new value.",
+       "eg": "SET stock = :stock",
+       "mark": "SET"
+      },
+      {
+       "word": "WHERE in a change",
+       "say": "Says which row to change. Without it, every row changes.",
+       "eg": "WHERE game_id = :id",
+       "mark": "WHERE"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-update-one-row.svg",
+      "alt": "The query UPDATE games SET stock = 40 WHERE game_id = 3. Before, Frost Dash has a stock of 38. After, it has 40. The rows of the other games do not change.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "$sql = \"UPDATE games",
+      "  SET stock = :stock",
+      "  WHERE game_id = :id\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"stock\" => 40,",
+      "  \"id\" => 3,",
+      "]);",
+      "$sql = \"SELECT * FROM games",
+      "  LIMIT 3\";",
+      "$rows = $db->query($sql);",
+      "foreach ($rows as $row) {",
+      "  $t = $row[\"title\"];",
+      "  $s = $row[\"stock\"];",
+      "  echo \"<p>$t: $s</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it and press Run. Frost Dash now has 40 copies. The other games have not changed.</li><li>To change two columns, use a comma: <code>SET stock = :stock, price = :price</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "UPDATE games SET stock = :stock",
+       "say": "SQL. Changes a column. Never use it without WHERE."
+      },
+      {
+       "code": "WHERE game_id = :id",
+       "say": "SQL. Changes only this row."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what happens when WHERE is missing. Choose your answer, then run the code to check.",
+     "options": [
+      "Every game has 40 copies",
+      "Only the first game has 40 copies",
+      "An error",
+      "Nothing changes"
+     ],
+     "answer": 0,
+     "explain": "There is no WHERE, so the change is for every row. There is no warning, and no way back. Always write WHERE first.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "$sql = \"UPDATE games",
+      "  SET stock = :stock\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"stock\" => 40,",
+      "]);",
+      "$sql = \"SELECT * FROM games",
+      "  LIMIT 3\";",
+      "$rows = $db->query($sql);",
+      "foreach ($rows as $row) {",
+      "  $t = $row[\"title\"];",
+      "  $s = $row[\"stock\"];",
+      "  echo \"<p>$t: $s</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ]
+     },
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "The edit form",
+     "html": "<p>An edit page has two jobs. When you <strong>open</strong> it, it reads the row and shows the old value in the box. When you <strong>send</strong> it, it saves the new value.</p><p>When the form comes back, PHP must know which game it is for. So the form has a <strong>hidden field</strong> with the ID. The visitor does not see it, but the browser sends it.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Hidden field",
+       "say": "A value in a form that the visitor does not see.",
+       "eg": "<input type=\"hidden\">",
+       "mark": "hidden"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-hidden-field.svg",
+      "alt": "An edit form for Frost Dash. The visitor sees a box for the stock and a Save button. A hidden field, which the visitor does not see, holds the ID 3. Send gives PHP both values.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$id = $_GET[\"id\"] ?? \"\";",
+      "if ($_POST !== []) {",
+      "  $id = $_POST[\"id\"] ?? \"\";",
+      "  $stock = $_POST[\"stock\"];",
+      "  $sql = \"UPDATE games",
+      "    SET stock = :stock",
+      "    WHERE game_id = :id\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"stock\" => $stock,",
+      "    \"id\" => $id,",
+      "  ]);",
+      "  go(\"index.php?id=$id\");",
+      "}",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = :id\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"id\" => $id,",
+      "]);",
+      "$game = $stmt->fetch();",
+      "$t = e($game[\"title\"]);",
+      "$s = $game[\"stock\"];",
+      "?>",
+      "<h1><?= $t ?></h1>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"id\"",
+      " value=\"<?= e($id) ?>\">",
+      "<p><label>Stock:",
+      "<input name=\"stock\"",
+      " value=\"<?= e($s) ?>\">",
+      "</label></p>",
+      "<button>Save</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ]
+     },
+     "address": "index.php?id=3",
+     "after": "<ul><li>Try it and press Run. The box shows 38. Type 40 and press <strong>Save</strong>.</li><li>Open <strong>Database</strong> and look at the row of Frost Dash.</li><li>Change the address to <code>id=14</code> and press Go. The same page changes another game.</li><li>Lines 5 to 21 save. The lines under them read the row for the form.</li></ul>",
+     "cheat": [
+      {
+       "code": "<input type=\"hidden\" name=\"id\">",
+       "say": "Sends a value that the visitor does not see."
+      }
+     ],
+     "remember": [
+      "<code>UPDATE</code> names the table, <code>SET</code> gives the new values and <code>WHERE</code> chooses the row.",
+      "Without <code>WHERE</code>, every row changes.",
+      "The form shows the old values first.",
+      "A hidden field is not a secret. A visitor can read it and change it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does the form need the hidden field?",
+     "options": [
+      "PHP must know which row to change",
+      "The visitor must see the ID",
+      "It makes the form safe from attacks",
+      "UPDATE works only with hidden fields"
+     ],
+     "answer": 0,
+     "explain": "Without the ID, the query does not know which game was open. A hidden field is not a secret: anyone can read it in the HTML.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Check before you change",
+     "html": "<p>The stock must be a whole number. If the visitor types <code>many</code>, show a message and keep the old row.</p><p><code>ctype_digit()</code> asks if a text has only the digits 0 to 9. The box keeps what the visitor typed.</p>",
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$id = $_GET[\"id\"] ?? \"\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = :id\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"id\" => $id,",
+      "]);",
+      "$game = $stmt->fetch();",
+      "$t = e($game[\"title\"]);",
+      "$s = $_POST[\"stock\"]",
+      "  ?? $game[\"stock\"];",
+      "$ok = ctype_digit(\"$s\");",
+      "if ($_POST !== [] && $ok) {",
+      "  $sql = \"UPDATE games",
+      "    SET stock = :stock",
+      "    WHERE game_id = :id\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"stock\" => $s,",
+      "    \"id\" => $id,",
+      "  ]);",
+      "  go(\"index.php?id=$id\");",
+      "}",
+      "?>",
+      "<h1><?= $t ?></h1>",
+      "<?php if (!$ok) { ?>",
+      "<p>Type a number.</p>",
+      "<?php } ?>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"id\"",
+      " value=\"<?= e($id) ?>\">",
+      "<p><label>Stock:",
+      "<input name=\"stock\"",
+      " value=\"<?= e($s) ?>\">",
+      "</label></p>",
+      "<button>Save</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ]
+     },
+     "address": "index.php?id=3",
+     "after": "<ul><li>Try it and press Run. Type <code>many</code> and press Save. Then type <code>41</code>.</li><li>Lines 13 and 14 use the typed text if there is one. If not, they use the value from the table.</li><li>The form has no <code>action</code>, so it is sent to the same address, with the same <code>?id=3</code>.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? UPDATE adds a new row if it finds no row with this ID.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It changes the rows that match. If no row matches, nothing happens, and there is no error."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query. It gives game 14 a new price.",
+     "code": [
+      "$sql = \"[[UPDATE]] games",
+      "  [[SET]] price = :price",
+      "  [[WHERE]] game_id = :id\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"price\" => 19.99,",
+      "  \"id\" => 14,",
+      "]);"
+     ],
+     "extra": [
+      "INSERT INTO",
+      "VALUES",
+      "FROM"
+     ],
+     "explain": "UPDATE names the table, SET gives the new value and WHERE chooses the row."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: all the games at once",
+     "html": "<p>Press <strong>Run</strong>. Change the stock of Frost Dash to 40, and press Save. Then look at the table <code>games</code> in <strong>Database</strong>. Repair the query.</p>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$id = $_GET[\"id\"] ?? \"\";",
+      "if ($_POST !== []) {",
+      "  $id = $_POST[\"id\"] ?? \"\";",
+      "  $stock = $_POST[\"stock\"];",
+      "  $sql = \"UPDATE games",
+      "    SET stock = :stock\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"stock\" => $stock,",
+      "  ]);",
+      "  go(\"index.php?id=$id\");",
+      "}",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = :id\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"id\" => $id,",
+      "]);",
+      "$game = $stmt->fetch();",
+      "$t = e($game[\"title\"]);",
+      "$s = $game[\"stock\"];",
+      "?>",
+      "<h1><?= $t ?></h1>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"id\"",
+      " value=\"<?= e($id) ?>\">",
+      "<p><label>Stock:",
+      "<input name=\"stock\"",
+      " value=\"<?= e($s) ?>\">",
+      "</label></p>",
+      "<button>Save</button>",
+      "</form>"
+     ],
+     "hint": "Add WHERE game_id = :id at the end of the SQL, and send the value for :id in the array.",
+     "checks": [
+      {
+       "type": "submit",
+       "fill": {
+        "stock": "40"
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "games",
+         "label": "The table games is right",
+         "fail": "",
+         "row": {
+          "title": "Frost Dash",
+          "stock": 40
+         }
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Frost Dash has 40 copies",
+       "fail": "Keep <code>SET stock = :stock</code>.",
+       "open": "index.php?id=3"
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "stock": "40"
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "games",
+         "label": "The table games is right",
+         "fail": "",
+         "row": {
+          "title": "Space Racer",
+          "stock": 12
+         }
+        },
+        {
+         "type": "table",
+         "table": "games",
+         "label": "The table games is right",
+         "fail": "",
+         "row": {
+          "title": "Lava Maze",
+          "stock": 27
+         }
+        }
+       ],
+       "label": "The other games have not changed",
+       "fail": "Add <code>WHERE game_id = :id</code>, and <code>\"id\" => $id</code> in the array.",
+       "open": "index.php?id=3"
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$id = $_GET[\"id\"] ?? \"\";",
+      "if ($_POST !== []) {",
+      "  $id = $_POST[\"id\"] ?? \"\";",
+      "  $stock = $_POST[\"stock\"];",
+      "  $sql = \"UPDATE games",
+      "    SET stock = :stock",
+      "    WHERE game_id = :id\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"stock\" => $stock,",
+      "    \"id\" => $id,",
+      "  ]);",
+      "  go(\"index.php?id=$id\");",
+      "}",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = :id\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"id\" => $id,",
+      "]);",
+      "$game = $stmt->fetch();",
+      "$t = e($game[\"title\"]);",
+      "$s = $game[\"stock\"];",
+      "?>",
+      "<h1><?= $t ?></h1>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"id\"",
+      " value=\"<?= e($id) ?>\">",
+      "<p><label>Stock:",
+      "<input name=\"stock\"",
+      " value=\"<?= e($s) ?>\">",
+      "</label></p>",
+      "<button>Save</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ]
+     },
+     "address": "index.php?id=3"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a new price",
+     "html": "<p>Make an edit page for the price. The page already shows the game and its old price. Two parts are missing:</p><ul><li>In the form: a hidden field with the name <code>id</code>.</li><li>At the top: if the form was sent, save the new price for this game. Then send the browser to the same page, <code>index.php?id=...</code>, and stop.</li></ul>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$id = $_GET[\"id\"] ?? \"\";",
+      "",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = :id\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"id\" => $id,",
+      "]);",
+      "$game = $stmt->fetch();",
+      "$t = e($game[\"title\"]);",
+      "$p = $game[\"price\"];",
+      "?>",
+      "<h1><?= $t ?></h1>",
+      "<form method=\"post\">",
+      "",
+      "<p><label>Price:",
+      "<input name=\"price\"",
+      " value=\"<?= e($p) ?>\">",
+      "</label></p>",
+      "<button>Save</button>",
+      "</form>"
+     ],
+     "hint": "Look at the example \"The edit form\". Change stock to price in the SQL, in the array and in $_POST.",
+     "checks": [
+      {
+       "type": "with",
+       "get": {
+        "id": "14"
+       },
+       "checks": [
+        {
+         "type": "attr",
+         "selector": "input[name=id]",
+         "name": "value",
+         "value": "14",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "attr",
+         "selector": "input[name=price]",
+         "name": "value",
+         "value": "24.99",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The form has a hidden field with the ID",
+       "fail": "Write <code><input type=\"hidden\" name=\"id\" value=\"<?= e($id) ?>\"></code> in the form."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "price": "19.5"
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "games",
+         "label": "The table games is right",
+         "fail": "",
+         "row": {
+          "title": "Lava Maze",
+          "price": 19.5
+         }
+        },
+        {
+         "type": "table",
+         "table": "games",
+         "label": "The table games is right",
+         "fail": "",
+         "row": {
+          "title": "Space Racer",
+          "price": 19.99
+         }
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Lava Maze gets the new price",
+       "fail": "Use <code>UPDATE games SET price = :price WHERE game_id = :id</code>.",
+       "open": "index.php?id=14"
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "price": "19.5"
+       },
+       "checks": [
+        {
+         "type": "goes",
+         "to": "index.php?id=14",
+         "label": "The page sends the browser to index.php?id=14",
+         "fail": ""
+        },
+        {
+         "type": "attr",
+         "selector": "input[name=price]",
+         "name": "value",
+         "value": "19.5",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "After Save, the browser opens the same page",
+       "fail": "Write <code>go(\"index.php?id=$id\");</code>",
+       "open": "index.php?id=14"
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bheader\\s*\\([^;]*;\\s*(exit|die)\\b|\\bgo\\s*\\(",
+       "min": 1,
+       "label": "exit; comes straight after the redirect",
+       "fail": "Write <code>exit;</code> on the line under <code>header(...)</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*prepare\\s*\\(",
+       "min": 1,
+       "label": "The query is sent with prepare()",
+       "fail": "Write <code>$stmt = $db->prepare($sql);</code>"
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b(WHERE|AND|OR|LIKE)\\b[^\\\";]*([=<>'%]\\s*['%]?\\{?\\$\\w|\\\"\\s*\\.\\s*\\$\\w)",
+       "label": "No variable is joined into the SQL",
+       "fail": "Take the variable out of the SQL. Write a placeholder there, and send the value with <code>execute()</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$id = $_GET[\"id\"] ?? \"\";",
+      "if ($_POST !== []) {",
+      "  $id = $_POST[\"id\"] ?? \"\";",
+      "  $price = $_POST[\"price\"];",
+      "  $sql = \"UPDATE games",
+      "    SET price = :price",
+      "    WHERE game_id = :id\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"price\" => $price,",
+      "    \"id\" => $id,",
+      "  ]);",
+      "  go(\"index.php?id=$id\");",
+      "}",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = :id\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"id\" => $id,",
+      "]);",
+      "$game = $stmt->fetch();",
+      "$t = e($game[\"title\"]);",
+      "$p = $game[\"price\"];",
+      "?>",
+      "<h1><?= $t ?></h1>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"id\"",
+      " value=\"<?= e($id) ?>\">",
+      "<p><label>Price:",
+      "<input name=\"price\"",
+      " value=\"<?= e($p) ?>\">",
+      "</label></p>",
+      "<button>Save</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ]
+     },
+     "address": "index.php?id=14"
+    }
+   ]
+  },
+  {
+   "id": "delete-a-row",
+   "title": "Delete a Row Safely",
+   "summary": "Delete with a form and POST, and ask the visitor first with a \"Sure?\" page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "No way back",
+     "html": "<p><strong><code>DELETE</code></strong> takes a row out of the table. There is no Undo in a database. So take more care here than anywhere else.</p><!--term--><p>As in <code>UPDATE</code>, the <code>WHERE</code> chooses the row. Without it, the whole table is empty.</p>",
+     "terms": [
+      {
+       "word": "DELETE",
+       "say": "Takes rows out of a table. There is no way back.",
+       "eg": "DELETE FROM games",
+       "mark": "DELETE"
+      }
+     ],
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "$id = 3;",
+      "$sql = \"DELETE FROM games",
+      "  WHERE game_id = :id\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"id\" => $id,",
+      "]);",
+      "$sql = \"SELECT * FROM games",
+      "  LIMIT 3\";",
+      "$result = $db->query($sql);",
+      "foreach ($result as $game) {",
+      "  echo $game[\"title\"] . \" \";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ]
+     },
+     "after": "<ul><li>Try it and press Run. Frost Dash was number 3. Now it is gone, and Garden Club is next.</li><li>The other games keep their numbers. The number 3 stays empty.</li></ul>",
+     "cheat": [
+      {
+       "code": "DELETE FROM games WHERE game_id = :id",
+       "say": "SQL. Takes one row out of the table."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does DELETE FROM games do, with no WHERE?",
+     "options": [
+      "It deletes every game",
+      "It deletes the first game",
+      "It gives an error",
+      "It deletes the last game"
+     ],
+     "answer": 0,
+     "explain": "With no WHERE, every row matches. The table is still there, but it is empty.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Never with a link",
+     "html": "<p>It looks easy: a link <code>delete.php?id=3</code> that deletes at once. Do not do it.</p><p>A link is opened with GET, and many things open links: a search engine that reads your site, a browser that loads pages early, a finger that slips. In one night, a search engine could press every Delete link in your shop.</p><p>So the link only opens a <strong>\"Sure?\" page</strong>. The button on that page sends a form with POST, and only then the row is deleted.</p><!--term-->",
+     "terms": [
+      {
+       "word": "\"Sure?\" page",
+       "say": "Asks the visitor again, before anything is deleted.",
+       "eg": "Delete Frost Dash?"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-sure-page.svg",
+      "alt": "Deleting in two steps. On the list, the link Delete only opens a question page: Delete Frost Dash? There, the button Yes sends a form with POST, and the row is deleted. The link No goes back, and nothing changes.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The question page",
+     "html": "<p>The page <code>delete.php</code> has two jobs. With GET, it asks. With POST, it deletes and goes back to the list.</p><p>Show the name of the thing in the question. Then the visitor can see a mistake.</p>",
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  LIMIT 4\";",
+      "$result = $db->query($sql);",
+      "foreach ($result as $game) {",
+      "  $id = $game[\"game_id\"];",
+      "  $t = e($game[\"title\"]);",
+      "  $a = \"delete.php?id=$id\";",
+      "  echo \"<p>$t \";",
+      "  echo \"<a href='$a'>\";",
+      "  echo \"Delete</a></p>\\n\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "delete.php": [
+       "<?php",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "$id = $_GET[\"id\"] ?? \"\";",
+       "if ($_POST !== []) {",
+       "  $id = $_POST[\"id\"] ?? \"\";",
+       "  $sql = \"DELETE FROM games",
+       "    WHERE game_id = :id\";",
+       "  $stmt = $db->prepare($sql);",
+       "  $stmt->execute([",
+       "    \"id\" => $id,",
+       "  ]);",
+       "  go(\"index.php\");",
+       "}",
+       "$sql = \"SELECT * FROM games",
+       "  WHERE game_id = :id\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"id\" => $id,",
+       "]);",
+       "$game = $stmt->fetch();",
+       "if ($game === false) {",
+       "  echo \"Game not found.\";",
+       "  exit;",
+       "}",
+       "$t = e($game[\"title\"]);",
+       "?>",
+       "<h1>Delete <?= $t ?>?</h1>",
+       "<form method=\"post\">",
+       "<input type=\"hidden\"",
+       " name=\"id\"",
+       " value=\"<?= e($id) ?>\">",
+       "<button>Yes, delete</button>",
+       "</form>",
+       "<p><a href=\"index.php\">No",
+       "</a></p>"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. Press <strong>Delete</strong> next to Frost Dash, and then <strong>No</strong>. Nothing has changed.</li><li>Press Delete again, and then <strong>Yes, delete</strong>. The game is not on the list now.</li><li>Open <code>delete.php</code> above the code, and find the two jobs.</li><li>Try <code>delete.php?id=99</code> in the address.</li></ul>",
+     "remember": [
+      "<code>DELETE</code> needs <code>WHERE</code> too. Without it, the table is empty.",
+      "Never delete with a link. Use a form with POST.",
+      "Ask before you delete, and show the name of the thing."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A Delete link is safe if only the staff can see the page.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "A browser or a program of the staff can still open links by itself. Things that change data always need POST."
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does the DELETE query go?",
+     "options": [
+      "Inside if ($_POST !== []) { }",
+      "At the top of the page, before every if",
+      "On the list page, in the loop",
+      "Under the form"
+     ],
+     "answer": 0,
+     "explain": "The query must run only when the visitor has pressed the button, and that sends a form with POST.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the page.",
+     "code": [
+      "if ([[$_POST]] !== []) {",
+      "  $sql = \"[[DELETE]] FROM games",
+      "    WHERE game_id = [[:id]]\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"id\" => $id,",
+      "  ]);",
+      "  [[go]](\"index.php\");",
+      "}"
+     ],
+     "extra": [
+      "$_GET",
+      "DROP",
+      "$id"
+     ],
+     "explain": "The form was sent with POST. DELETE takes out the row, and go() sends the browser back to the list."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: gone too soon",
+     "html": "<p>This is <code>delete.php</code> with a bad idea in it: it deletes the game as soon as the page opens. Open the file above the code. Change it, so that it asks first. The question and the form are ready under the query.</p><p>Put the first query and the redirect in <code>if ($_POST !== []) { }</code>, and read the ID from <code>$_POST</code> there.</p>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  LIMIT 4\";",
+      "$result = $db->query($sql);",
+      "foreach ($result as $game) {",
+      "  $id = $game[\"game_id\"];",
+      "  $t = e($game[\"title\"]);",
+      "  $a = \"delete.php?id=$id\";",
+      "  echo \"<p>$t \";",
+      "  echo \"<a href='$a'>\";",
+      "  echo \"Delete</a></p>\\n\";",
+      "}"
+     ],
+     "hint": "In delete.php, the first lines after require must be like in the example: if ($_POST !== []) { $id = $_POST[\"id\"] ?? \"\"; ... go(\"index.php\"); }",
+     "checks": [
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "delete.php?id=3"
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "games",
+         "label": "The table games is right",
+         "fail": "",
+         "count": 40,
+         "row": {
+          "title": "Frost Dash"
+         }
+        },
+        {
+         "type": "shows",
+         "text": "Delete Frost Dash?",
+         "label": "The page shows: Delete Frost Dash?",
+         "fail": "The page must show <code>Delete Frost Dash?</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Opening delete.php deletes nothing",
+       "fail": "The <code>DELETE</code> query must be inside <code>if ($_POST !== []) { }</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "delete.php?id=3",
+         "fill": {
+          "id": "3"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "games",
+         "label": "The table games is right",
+         "fail": "",
+         "count": 39,
+         "row": {
+          "title": "Frost Dash"
+         },
+         "lacks": true
+        },
+        {
+         "type": "goes",
+         "to": "index.php",
+         "label": "The page sends the browser to index.php",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "lacks": "Frost Dash",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The button deletes the game and goes back",
+       "fail": "After the query, write <code>go(\"index.php\");</code>"
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  LIMIT 4\";",
+      "$result = $db->query($sql);",
+      "foreach ($result as $game) {",
+      "  $id = $game[\"game_id\"];",
+      "  $t = e($game[\"title\"]);",
+      "  $a = \"delete.php?id=$id\";",
+      "  echo \"<p>$t \";",
+      "  echo \"<a href='$a'>\";",
+      "  echo \"Delete</a></p>\\n\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "delete.php": [
+       "<?php",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "$id = $_GET[\"id\"] ?? \"\";",
+       "$sql = \"DELETE FROM games",
+       "  WHERE game_id = :id\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"id\" => $id,",
+       "]);",
+       "go(\"index.php\");",
+       "$sql = \"SELECT * FROM games",
+       "  WHERE game_id = :id\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"id\" => $id,",
+       "]);",
+       "$game = $stmt->fetch();",
+       "$t = e($game[\"title\"]);",
+       "?>",
+       "<h1>Delete <?= $t ?>?</h1>",
+       "<form method=\"post\">",
+       "<input type=\"hidden\"",
+       " name=\"id\"",
+       " value=\"<?= e($id) ?>\">",
+       "<button>Yes, delete</button>",
+       "</form>",
+       "<p><a href=\"index.php\">No",
+       "</a></p>"
+      ]
+     },
+     "solution_files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "delete.php": [
+       "<?php",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "$id = $_GET[\"id\"] ?? \"\";",
+       "if ($_POST !== []) {",
+       "  $id = $_POST[\"id\"] ?? \"\";",
+       "  $sql = \"DELETE FROM games",
+       "    WHERE game_id = :id\";",
+       "  $stmt = $db->prepare($sql);",
+       "  $stmt->execute([",
+       "    \"id\" => $id,",
+       "  ]);",
+       "  go(\"index.php\");",
+       "}",
+       "$sql = \"SELECT * FROM games",
+       "  WHERE game_id = :id\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"id\" => $id,",
+       "]);",
+       "$game = $stmt->fetch();",
+       "if ($game === false) {",
+       "  echo \"Game not found.\";",
+       "  exit;",
+       "}",
+       "$t = e($game[\"title\"]);",
+       "?>",
+       "<h1>Delete <?= $t ?>?</h1>",
+       "<form method=\"post\">",
+       "<input type=\"hidden\"",
+       " name=\"id\"",
+       " value=\"<?= e($id) ?>\">",
+       "<button>Yes, delete</button>",
+       "</form>",
+       "<p><a href=\"index.php\">No",
+       "</a></p>"
+      ]
+     },
+     "address": "index.php"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: customers who leave",
+     "html": "<p>A customer wants to leave the shop. The list and the question page are ready. Open <code>delete.php</code> and write the missing part at the top:</p><ul><li>If the form was sent, read the ID from <code>$_POST</code>.</li><li>Delete the row in <code>customers</code> with this <code>customer_id</code>.</li><li>Send the browser to <code>index.php</code>, and stop.</li></ul>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$sql = \"SELECT *",
+      "  FROM customers",
+      "  LIMIT 4\";",
+      "$result = $db->query($sql);",
+      "foreach ($result as $row) {",
+      "  $id = $row[\"customer_id\"];",
+      "  $n = e($row[\"first_name\"]);",
+      "  $a = \"delete.php?id=$id\";",
+      "  echo \"<p>$n \";",
+      "  echo \"<a href='$a'>\";",
+      "  echo \"Delete</a></p>\\n\";",
+      "}"
+     ],
+     "hint": "Copy the pattern from the example. The table is customers, and the column is customer_id.",
+     "checks": [
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "delete.php?id=2"
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "customers",
+         "label": "The table customers is right",
+         "fail": "",
+         "count": 25
+        },
+        {
+         "type": "shows",
+         "text": "Delete Adam?",
+         "label": "The page shows: Delete Adam?",
+         "fail": "The page must show <code>Delete Adam?</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Opening the page deletes nobody",
+       "fail": "Delete only inside <code>if ($_POST !== []) { }</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "delete.php?id=2",
+         "fill": {
+          "id": "2"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "customers",
+         "label": "The table customers is right",
+         "fail": "",
+         "count": 24,
+         "row": {
+          "first_name": "Adam"
+         },
+         "lacks": true
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The button deletes only Adam",
+       "fail": "Use <code>DELETE FROM customers WHERE customer_id = :id</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "delete.php?id=2",
+         "fill": {
+          "id": "2"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "goes",
+         "to": "index.php",
+         "label": "The page sends the browser to index.php",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Quinn",
+         "label": "The page shows: Quinn",
+         "fail": "The page must show <code>Quinn</code>. Check the spelling."
+        }
+       ],
+       "label": "Then the browser opens the list",
+       "fail": "Write <code>go(\"index.php\");</code>"
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*prepare\\s*\\(",
+       "min": 1,
+       "label": "The query is sent with prepare()",
+       "fail": "Write <code>$stmt = $db->prepare($sql);</code>",
+       "file": "delete.php"
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b(WHERE|AND|OR|LIKE)\\b[^\\\";]*([=<>'%]\\s*['%]?\\{?\\$\\w|\\\"\\s*\\.\\s*\\$\\w)",
+       "label": "No variable is joined into the SQL",
+       "fail": "Take the variable out of the SQL. Write a placeholder there, and send the value with <code>execute()</code>.",
+       "file": "delete.php"
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$sql = \"SELECT *",
+      "  FROM customers",
+      "  LIMIT 4\";",
+      "$result = $db->query($sql);",
+      "foreach ($result as $row) {",
+      "  $id = $row[\"customer_id\"];",
+      "  $n = e($row[\"first_name\"]);",
+      "  $a = \"delete.php?id=$id\";",
+      "  echo \"<p>$n \";",
+      "  echo \"<a href='$a'>\";",
+      "  echo \"Delete</a></p>\\n\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "delete.php": [
+       "<?php",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "$id = $_GET[\"id\"] ?? \"\";",
+       "",
+       "$sql = \"SELECT *",
+       "  FROM customers",
+       "  WHERE customer_id = :id\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"id\" => $id,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$n = e($row[\"first_name\"]);",
+       "?>",
+       "<h1>Delete <?= $n ?>?</h1>",
+       "<form method=\"post\">",
+       "<input type=\"hidden\"",
+       " name=\"id\"",
+       " value=\"<?= e($id) ?>\">",
+       "<button>Yes, delete</button>",
+       "</form>",
+       "<p><a href=\"index.php\">No",
+       "</a></p>"
+      ]
+     },
+     "solution_files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "delete.php": [
+       "<?php",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "$id = $_GET[\"id\"] ?? \"\";",
+       "if ($_POST !== []) {",
+       "  $id = $_POST[\"id\"] ?? \"\";",
+       "  $sql = \"DELETE",
+       "    FROM customers",
+       "    WHERE customer_id = :id\";",
+       "  $stmt = $db->prepare($sql);",
+       "  $stmt->execute([",
+       "    \"id\" => $id,",
+       "  ]);",
+       "  go(\"index.php\");",
+       "}",
+       "$sql = \"SELECT *",
+       "  FROM customers",
+       "  WHERE customer_id = :id\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"id\" => $id,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$n = e($row[\"first_name\"]);",
+       "?>",
+       "<h1>Delete <?= $n ?>?</h1>",
+       "<form method=\"post\">",
+       "<input type=\"hidden\"",
+       " name=\"id\"",
+       " value=\"<?= e($id) ?>\">",
+       "<button>Yes, delete</button>",
+       "</form>",
+       "<p><a href=\"index.php\">No",
+       "</a></p>"
+      ]
+     },
+     "address": "index.php"
+    }
+   ]
+  },
+  {
+   "id": "what-changed",
+   "title": "What Changed? rowCount and lastInsertId",
+   "summary": "Find out how many rows a query changed, and which number a new row got.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Did it work?",
+     "html": "<p>A query can run with no error and still change nothing. Maybe there is no game with this number. How do you know?</p><p>Ask the prepared query. <strong><code>rowCount()</code></strong> tells you how many rows it changed.</p><!--term-->",
+     "terms": [
+      {
+       "word": "rowCount()",
+       "say": "Tells you how many rows the query changed.",
+       "eg": "$stmt->rowCount()",
+       "mark": "rowCount()"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-what-changed.svg",
+      "alt": "Two questions to ask after a query. rowCount(): how many rows did it change? 1 means that it worked, and 0 means that no row matched. lastInsertId(): which number did the new row get?",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$g = $_GET[\"genre\"] ?? \"\";",
+      "$sql = \"UPDATE games",
+      "  SET price = price / 2",
+      "  WHERE genre = :genre\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"genre\" => $g,",
+      "]);",
+      "$n = $stmt->rowCount();",
+      "echo \"<p>On sale: $n</p>\";"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ]
+     },
+     "address": "index.php?genre=Sport",
+     "after": "<ul><li>Try it and press Run. Five sport games now cost half the price. Look at them in <strong>Database</strong>.</li><li>Change the genre to <code>Chess</code> and press Go. The query works, but it changes 0 rows.</li><li>This page changes data with GET. That is only to keep the example short.</li></ul>",
+     "cheat": [
+      {
+       "code": "$stmt->rowCount()",
+       "say": "How many rows the last INSERT, UPDATE or DELETE changed."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Game not found.",
+      "Deleted.",
+      "0",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "No game has the number 99. The query runs, but it deletes 0 rows, so the first block runs.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$id = $_GET[\"id\"] ?? \"\";",
+      "$sql = \"DELETE FROM games",
+      "  WHERE game_id = :id\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"id\" => $id,",
+      "]);",
+      "$n = $stmt->rowCount();",
+      "if ($n === 0) {",
+      "  echo \"Game not found.\";",
+      "} else {",
+      "  echo \"Deleted.\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ]
+     },
+     "address": "index.php?id=99",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "The number of the new row",
+     "html": "<p>After <code>INSERT</code>, you may need the new number. For example, to say \"Your order is number 57\", or to open the page of the new game.</p><p>The database knows it. <strong><code>lastInsertId()</code></strong> belongs to <code>$db</code>, not to <code>$stmt</code>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "lastInsertId()",
+       "say": "Tells you the number of the new row.",
+       "eg": "$db->lastInsertId()",
+       "mark": "lastInsertId()"
+      }
+     ],
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"wishes.php\";",
+      "$name = $_POST[\"name\"] ?? \"\";",
+      "$game = $_POST[\"game\"] ?? \"\";",
+      "if ($_POST !== []) {",
+      "  $sql = \"INSERT INTO wishes",
+      "    (name, game)",
+      "    VALUES (:name, :game)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"name\" => $name,",
+      "    \"game\" => $game,",
+      "  ]);",
+      "  $id = $db->lastInsertId();",
+      "  echo \"<p>Wish no. $id</p>\";",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Name:",
+      "<input name=\"name\">",
+      "</label></p>",
+      "<p><label>Game:",
+      "<input name=\"game\">",
+      "</label></p>",
+      "<button>Send</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ],
+      "wishes.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS wishes (",
+       "  wish_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  game TEXT NOT NULL)\";",
+       "$db->query($sql);"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. Send two wishes, and read the numbers.</li><li>Ask for the number straight after <code>execute()</code>, before you send another <code>INSERT</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "$db->lastInsertId()",
+       "say": "The number that the new row got."
+      }
+     ],
+     "remember": [
+      "<code>rowCount()</code> belongs to <code>$stmt</code>. <code>lastInsertId()</code> belongs to <code>$db</code>.",
+      "If <code>rowCount()</code> is 0 after a change, no row matched.",
+      "Use <code>rowCount()</code> for changes only. To count rows that you read, use <code>count()</code> on the array."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "An UPDATE runs with no error, and rowCount() is 0. What does that mean?",
+     "options": [
+      "No row matched the WHERE",
+      "The SQL is wrong",
+      "The table is empty now",
+      "The database is closed"
+     ],
+     "answer": 0,
+     "explain": "Wrong SQL gives an error. Here, the query was fine, but there was no row to change.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You read rows with SELECT and fetchAll(). How do you count them?",
+     "options": [
+      "count($games)",
+      "$stmt->rowCount()",
+      "$db->lastInsertId()",
+      "strlen($games)"
+     ],
+     "answer": 0,
+     "explain": "rowCount() is for changes. After SELECT, it does not give the right number in SQLite. Count the array.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? lastInsertId() gives the number of the row that this page has just added.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "It looks at the last INSERT of this connection. Another visitor, who adds a row at the same moment, has another connection."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code.",
+     "code": [
+      "$stmt->execute([",
+      "  \"name\" => $name,",
+      "  \"game\" => $game,",
+      "]);",
+      "$n = [[$stmt]]->rowCount();",
+      "$id = [[$db]]->[[lastInsertId]]();"
+     ],
+     "extra": [
+      "$sql",
+      "fetch",
+      "$result"
+     ],
+     "explain": "The prepared query knows how many rows it changed. The database knows the number of the new row."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: ask the right one",
+     "html": "<p>Press <strong>Run</strong> and read the yellow box. Change one word.</p>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$g = $_GET[\"genre\"] ?? \"\";",
+      "$sql = \"UPDATE games",
+      "  SET price = price / 2",
+      "  WHERE genre = :genre\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"genre\" => $g,",
+      "]);",
+      "$n = $db->rowCount();",
+      "echo \"<p>On sale: $n</p>\";"
+     ],
+     "hint": "rowCount() belongs to the prepared query, not to the database.",
+     "checks": [
+      {
+       "type": "with",
+       "get": {
+        "genre": "Sport"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "On sale: 5",
+         "label": "The page shows: On sale: 5",
+         "fail": "The page must show <code>On sale: 5</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "genre=Sport shows 5 games",
+       "fail": "Write <code>$stmt->rowCount()</code>."
+      },
+      {
+       "type": "with",
+       "get": {
+        "genre": "Racing"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "On sale: 9",
+         "label": "The page shows: On sale: 9",
+         "fail": "The page must show <code>On sale: 9</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "genre=Racing shows 9 games",
+       "fail": "Let the query count. Do not type the number."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$g = $_GET[\"genre\"] ?? \"\";",
+      "$sql = \"UPDATE games",
+      "  SET price = price / 2",
+      "  WHERE genre = :genre\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"genre\" => $g,",
+      "]);",
+      "$n = $stmt->rowCount();",
+      "echo \"<p>On sale: $n</p>\";"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ]
+     },
+     "address": "index.php?genre=Sport"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: five more copies",
+     "html": "<p>A box with five copies of a game arrives. The staff type the number of the game, and the page adds 5 to its stock. But the page says nothing. Under <code>execute()</code>, add a message in a paragraph:</p><ul><li><code>Added.</code> if one row has changed.</li><li><code>No such game.</code> if no row has changed.</li></ul>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$id = $_POST[\"id\"] ?? \"\";",
+      "if ($_POST !== []) {",
+      "  $sql = \"UPDATE games",
+      "    SET stock = stock + 5",
+      "    WHERE game_id = :id\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"id\" => $id,",
+      "  ]);",
+      "",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Game number:",
+      "<input name=\"id\">",
+      "</label></p>",
+      "<button>Add 5 copies</button>",
+      "</form>"
+     ],
+     "hint": "Write $n = $stmt->rowCount(); and then ask if ($n === 1).",
+     "checks": [
+      {
+       "type": "submit",
+       "fill": {
+        "id": "3"
+       },
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "p",
+         "text": "Added.",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "table",
+         "table": "games",
+         "label": "The table games is right",
+         "fail": "",
+         "row": {
+          "title": "Frost Dash",
+          "stock": 43
+         }
+        },
+        {
+         "type": "shows",
+         "lacks": "No such",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Game 3 shows: Added.",
+       "fail": "Check <code>$stmt->rowCount()</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "id": "99"
+       },
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "p",
+         "text": "No such game.",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "lacks": "Added",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Game 99 shows: No such game.",
+       "fail": "With 0 rows, show the other message."
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*rowCount\\s*\\(",
+       "min": 1,
+       "label": "The code uses rowCount()",
+       "fail": "Write <code>$stmt->rowCount()</code>."
+      },
+      {
+       "type": "shows",
+       "lacks": "No such",
+       "label": "The first visit shows no message",
+       "fail": "Put the message inside <code>if ($_POST !== []) { }</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$id = $_POST[\"id\"] ?? \"\";",
+      "if ($_POST !== []) {",
+      "  $sql = \"UPDATE games",
+      "    SET stock = stock + 5",
+      "    WHERE game_id = :id\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"id\" => $id,",
+      "  ]);",
+      "  $n = $stmt->rowCount();",
+      "  $m = \"No such game.\";",
+      "  if ($n === 1) {",
+      "    $m = \"Added.\";",
+      "  }",
+      "  echo \"<p>$m</p>\";",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<p><label>Game number:",
+      "<input name=\"id\">",
+      "</label></p>",
+      "<button>Add 5 copies</button>",
+      "</form>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ]
+     },
+     "address": "index.php"
+    }
+   ]
+  },
+  {
+   "id": "section-4-quiz-and-project",
+   "title": "Section 4 Quiz and Project",
+   "summary": "Check what you know about adding, changing and deleting. Then build the page that the shop's staff use to manage the games.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 4 review",
+     "html": "<p>Four letters name everything that a page does with data: <strong>C</strong>reate, <strong>R</strong>ead, <strong>U</strong>pdate, <strong>D</strong>elete. In SQL, that is <code>INSERT</code>, <code>SELECT</code>, <code>UPDATE</code> and <code>DELETE</code>.</p><p>The three changes all follow the same pattern: read the values, check them, save, send the browser on, stop.</p>",
+     "image": {
+      "src": "php-course-2/php2-stock-manager-plan.svg",
+      "alt": "The plan of the Stock manager. index.php shows the list. It has a link to add.php and, for each game, links to edit.php and delete.php with the ID. Each of the three pages saves with POST and sends the browser back to index.php.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "The pattern for every change: read, check, save, redirect, exit.",
+      "GET shows a page. POST changes the data."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which SQL word changes a row that is already there?",
+     "options": [
+      "UPDATE",
+      "INSERT INTO",
+      "SELECT",
+      "SET INTO"
+     ],
+     "answer": 0,
+     "explain": "UPDATE changes rows, INSERT INTO adds a new one, and SELECT only reads.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the right order?",
+     "options": [
+      "check, save, redirect, exit",
+      "save, check, redirect, exit",
+      "redirect, exit, check, save",
+      "check, redirect, exit, save"
+     ],
+     "answer": 0,
+     "explain": "Check first, so that nothing wrong is saved. After exit, nothing runs, so it must come last.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict how many games are left. Choose your answer, then run the code to check.",
+     "options": [
+      "35",
+      "40",
+      "5",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "Five games have fewer than 5 copies. The query deletes them, so 35 are left.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "$sql = \"DELETE FROM games",
+      "  WHERE stock < :min\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"min\" => 5,",
+      "]);",
+      "$n = $stmt->rowCount();",
+      "echo 40 - $n;"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ]
+     },
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you redirect after you save?",
+     "options": [
+      "Reload does not save the row again",
+      "The page loads faster",
+      "The SQL is safer",
+      "The visitor cannot go back"
+     ],
+     "answer": 0,
+     "explain": "After the redirect, the last request was GET. Reload only shows the page again.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? It is fine to delete a row with a link, because a link is easier to write.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "A link uses GET, and programs open links by themselves. Use a form with POST, and ask first."
+    },
+    {
+     "type": "quiz",
+     "ask": "A visitor changes the hidden field from 3 to 14 and sends the form. What happens?",
+     "options": [
+      "The page changes game 14",
+      "The page changes game 3",
+      "PHP gives an error",
+      "Nothing changes"
+     ],
+     "answer": 0,
+     "explain": "A hidden field is not a secret and not a lock. PHP uses what it gets. In Section 5, only the staff can reach such a page.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the three queries.",
+     "code": [
+      "[[INSERT INTO]] games (title)",
+      "  VALUES (:title)",
+      "UPDATE games [[SET]] stock = 0",
+      "  WHERE game_id = :id",
+      "DELETE [[FROM]] games",
+      "  WHERE game_id = :id"
+     ],
+     "extra": [
+      "VALUES",
+      "INTO",
+      "SELECT"
+     ],
+     "explain": "INSERT INTO, UPDATE ... SET and DELETE FROM."
+    },
+    {
+     "type": "code",
+     "title": "Project: Stock manager",
+     "html": "<p>Build the pages that the staff use every day. The list, <code>index.php</code>, is ready. You write three pages. Press a name above the code to open the file.</p><p><strong><code>add.php</code></strong></p><ol><li>A form with the boxes <code>title</code>, <code>genre</code>, <code>price</code> and <code>stock</code>.</li><li>Show <code>Check title.</code> if the title is empty, <code>Check price.</code> if the price is not a number, and <code>Check stock.</code> if the stock is not a whole number. Then save nothing, and keep the typed text.</li><li>If all is fine, add the game. The platform is <code>'PC'</code>, and the <code>release_date</code> is <code>DATE('now')</code>: SQL for today.</li></ol><p><strong><code>edit.php?id=3</code></strong></p><ol><li>Show the title in an <code>h1</code>, and a form with the old <code>price</code> and <code>stock</code>.</li><li>Use the same two checks. Then change only this game.</li></ol><p><strong><code>delete.php?id=3</code></strong></p><ol><li>Ask, such as <code>Delete Frost Dash?</code>, with a button that uses POST and a link <code>No</code> to the list.</li><li>The button deletes the game.</li></ol><p>After every change, send the browser to <code>index.php</code>. For a number that does not exist, edit.php and delete.php show <code>Game not found.</code> Do one page at a time, and test it. <strong>Extra challenge:</strong> show <code>Saved.</code> on the list after a change, with <code>?ok=1</code>.</p>",
+     "starter": [
+      "<h1>Stock manager</h1>",
+      "<p><a href=\"add.php\">Add game",
+      "</a></p>",
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  ORDER BY title\";",
+      "$result = $db->query($sql);",
+      "foreach ($result as $game) {",
+      "  $id = $game[\"game_id\"];",
+      "  $t = e($game[\"title\"]);",
+      "  $p = money($game[\"price\"]);",
+      "  $s = $game[\"stock\"];",
+      "  $a = \"edit.php?id=$id\";",
+      "  $b = \"delete.php?id=$id\";",
+      "  echo \"<p>$t: $s, $p \";",
+      "  echo \"<a href='$a'>\";",
+      "  echo \"Edit</a> \";",
+      "  echo \"<a href='$b'>\";",
+      "  echo \"Delete</a></p>\\n\";",
+      "}"
+     ],
+     "hint": "add.php is Lesson 2 plus go(\"index.php\"); edit.php is Lesson 4 with two boxes. If the form has no action, it is sent to the same address, so $_GET[\"id\"] is still there. delete.php is Lesson 5.",
+     "checks": [
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "add.php",
+         "fill": {
+          "title": "Star Farm",
+          "genre": "Puzzle",
+          "price": "9.5",
+          "stock": "7"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "games",
+         "label": "The table games is right",
+         "fail": "",
+         "count": 41,
+         "row": {
+          "title": "Star Farm",
+          "genre": "Puzzle",
+          "platform": "PC",
+          "price": 9.5,
+          "stock": 7
+         }
+        },
+        {
+         "type": "goes",
+         "to": "index.php",
+         "label": "The page sends the browser to index.php",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Star Farm",
+         "label": "The page shows: Star Farm",
+         "fail": "The page must show <code>Star Farm</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "add.php adds a game and opens the list",
+       "fail": "Use <code>INSERT INTO games</code> with all six columns. Then redirect to <code>index.php</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "add.php",
+         "fill": {
+          "title": " ",
+          "genre": "",
+          "price": "cheap",
+          "stock": "-2"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "games",
+         "label": "The table games is right",
+         "fail": "",
+         "count": 40
+        },
+        {
+         "type": "shows",
+         "text": "Check title.",
+         "label": "The page shows: Check title.",
+         "fail": "The page must show <code>Check title.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Check price.",
+         "label": "The page shows: Check price.",
+         "fail": "The page must show <code>Check price.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Check stock.",
+         "label": "The page shows: Check stock.",
+         "fail": "The page must show <code>Check stock.</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "add.php saves nothing if the values are wrong",
+       "fail": "Check the three values, and save only if there are no errors."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "add.php",
+         "fill": {
+          "title": "Star & Farm",
+          "genre": "",
+          "price": "cheap",
+          "stock": "7"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "attr",
+         "selector": "input[name=title]",
+         "name": "value",
+         "value": "Star & Farm",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "add.php keeps the typed text",
+       "fail": "Write <code>value=\"<?= e($title) ?>\"</code> in the box."
+      },
+      {
+       "type": "with",
+       "open": "add.php",
+       "checks": [
+        {
+         "type": "shows",
+         "lacks": "Check",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The first visit to add.php shows no messages",
+       "fail": "Show the messages only after the form was sent."
+      },
+      {
+       "type": "with",
+       "open": "edit.php?id=3",
+       "checks": [
+        {
+         "type": "has",
+         "selector": "h1",
+         "text": "Frost Dash",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "attr",
+         "selector": "input[name=price]",
+         "name": "value",
+         "value": "12.99",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "attr",
+         "selector": "input[name=stock]",
+         "name": "value",
+         "value": "38",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "edit.php?id=3 shows Frost Dash with its price and stock",
+       "fail": "Read the row, and put the old values in the boxes."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "edit.php?id=3",
+         "fill": {
+          "price": "10",
+          "stock": "50"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "games",
+         "label": "The table games is right",
+         "fail": "",
+         "count": 40,
+         "row": {
+          "title": "Frost Dash",
+          "price": 10,
+          "stock": 50
+         }
+        },
+        {
+         "type": "table",
+         "table": "games",
+         "label": "The table games is right",
+         "fail": "",
+         "row": {
+          "title": "Space Racer",
+          "price": 19.99,
+          "stock": 12
+         }
+        },
+        {
+         "type": "goes",
+         "to": "index.php",
+         "label": "The page sends the browser to index.php",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "edit.php changes only this game",
+       "fail": "Use <code>UPDATE games SET ... WHERE game_id = :id</code>, and then redirect."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "edit.php?id=3",
+         "fill": {
+          "price": "10",
+          "stock": "many"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "games",
+         "label": "The table games is right",
+         "fail": "",
+         "row": {
+          "title": "Frost Dash",
+          "price": 12.99,
+          "stock": 38
+         }
+        },
+        {
+         "type": "shows",
+         "text": "Check stock.",
+         "label": "The page shows: Check stock.",
+         "fail": "The page must show <code>Check stock.</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "edit.php does not save a wrong value",
+       "fail": "Use the same checks as in add.php."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "delete.php?id=3"
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "games",
+         "label": "The table games is right",
+         "fail": "",
+         "count": 40
+        },
+        {
+         "type": "shows",
+         "text": "Delete Frost Dash?",
+         "label": "The page shows: Delete Frost Dash?",
+         "fail": "The page must show <code>Delete Frost Dash?</code>. Check the spelling."
+        },
+        {
+         "type": "has",
+         "selector": "a[href='index.php']",
+         "text": "No",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Opening delete.php asks, and deletes nothing",
+       "fail": "Delete only after POST. Show the title in the question."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "delete.php?id=3",
+         "fill": {
+          "id": "3"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "games",
+         "label": "The table games is right",
+         "fail": "",
+         "count": 39,
+         "row": {
+          "title": "Frost Dash"
+         },
+         "lacks": true
+        },
+        {
+         "type": "goes",
+         "to": "index.php",
+         "label": "The page sends the browser to index.php",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The button in delete.php deletes the game",
+       "fail": "Put the <code>DELETE</code> query in <code>if ($_POST !== []) { }</code>, and then redirect. If your form has no boxes, give it a hidden field, so that <code>$_POST</code> is not empty."
+      },
+      {
+       "type": "with",
+       "open": "edit.php?id=99",
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Game not found.",
+         "label": "The page shows: Game not found.",
+         "fail": "The page must show <code>Game not found.</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "edit.php?id=99 shows: Game not found.",
+       "fail": "Check <code>if ($game === false)</code> after <code>fetch()</code>."
+      },
+      {
+       "type": "with",
+       "open": "delete.php?id=99",
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Game not found.",
+         "label": "The page shows: Game not found.",
+         "fail": "The page must show <code>Game not found.</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "delete.php?id=99 shows: Game not found.",
+       "fail": "Check <code>if ($game === false)</code> after <code>fetch()</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*prepare\\s*\\(",
+       "min": 1,
+       "label": "add.php uses prepare()",
+       "fail": "Write <code>$stmt = $db->prepare($sql);</code>",
+       "file": "add.php"
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*prepare\\s*\\(",
+       "min": 1,
+       "label": "edit.php uses prepare()",
+       "fail": "Write <code>$stmt = $db->prepare($sql);</code>",
+       "file": "edit.php"
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*prepare\\s*\\(",
+       "min": 1,
+       "label": "delete.php uses prepare()",
+       "fail": "Write <code>$stmt = $db->prepare($sql);</code>",
+       "file": "delete.php"
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b(WHERE|AND|OR|LIKE)\\b[^\\\";]*([=<>'%]\\s*['%]?\\{?\\$\\w|\\\"\\s*\\.\\s*\\$\\w)",
+       "label": "add.php joins no variable into the SQL",
+       "fail": "Take the variable out of the SQL. Write a placeholder there, and send the value with <code>execute()</code>.",
+       "file": "add.php"
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b(WHERE|AND|OR|LIKE)\\b[^\\\";]*([=<>'%]\\s*['%]?\\{?\\$\\w|\\\"\\s*\\.\\s*\\$\\w)",
+       "label": "edit.php joins no variable into the SQL",
+       "fail": "Take the variable out of the SQL. Write a placeholder there, and send the value with <code>execute()</code>.",
+       "file": "edit.php"
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b(WHERE|AND|OR|LIKE)\\b[^\\\";]*([=<>'%]\\s*['%]?\\{?\\$\\w|\\\"\\s*\\.\\s*\\$\\w)",
+       "label": "delete.php joins no variable into the SQL",
+       "fail": "Take the variable out of the SQL. Write a placeholder there, and send the value with <code>execute()</code>.",
+       "file": "delete.php"
+      }
+     ],
+     "solution": [
+      "<h1>Stock manager</h1>",
+      "<p><a href=\"add.php\">Add game",
+      "</a></p>",
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  ORDER BY title\";",
+      "$result = $db->query($sql);",
+      "foreach ($result as $game) {",
+      "  $id = $game[\"game_id\"];",
+      "  $t = e($game[\"title\"]);",
+      "  $p = money($game[\"price\"]);",
+      "  $s = $game[\"stock\"];",
+      "  $a = \"edit.php?id=$id\";",
+      "  $b = \"delete.php?id=$id\";",
+      "  echo \"<p>$t: $s, $p \";",
+      "  echo \"<a href='$a'>\";",
+      "  echo \"Edit</a> \";",
+      "  echo \"<a href='$b'>\";",
+      "  echo \"Delete</a></p>\\n\";",
+      "}"
+     ],
+     "files": {
+      "add.php": [
+       "<?php",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "",
+       "?>"
+      ],
+      "edit.php": [
+       "<?php",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "",
+       "?>"
+      ],
+      "delete.php": [
+       "<?php",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "",
+       "?>"
+      ],
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ]
+     },
+     "solution_files": {
+      "add.php": [
+       "<?php",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "$t = $_POST[\"title\"] ?? \"\";",
+       "$g = $_POST[\"genre\"] ?? \"\";",
+       "$p = $_POST[\"price\"] ?? \"\";",
+       "$s = $_POST[\"stock\"] ?? \"\";",
+       "$t = trim($t);",
+       "$errors = [];",
+       "if ($t === \"\") {",
+       "  $errors[] = \"Check title.\";",
+       "}",
+       "if (!is_numeric($p)) {",
+       "  $errors[] = \"Check price.\";",
+       "}",
+       "if (!ctype_digit(\"$s\")) {",
+       "  $errors[] = \"Check stock.\";",
+       "}",
+       "$sent = $_POST !== [];",
+       "$ok = $sent && !$errors;",
+       "if ($ok) {",
+       "  $sql = \"INSERT INTO games",
+       "    (title, genre, platform,",
+       "    price, stock,",
+       "    release_date)",
+       "    VALUES (:title, :genre,",
+       "    'PC', :price, :stock,",
+       "    DATE('now'))\";",
+       "  $stmt = $db->prepare($sql);",
+       "  $stmt->execute([",
+       "    \"title\" => $t,",
+       "    \"genre\" => $g,",
+       "    \"price\" => $p,",
+       "    \"stock\" => $s,",
+       "  ]);",
+       "  go(\"index.php\");",
+       "}",
+       "?>",
+       "<h1>Add a game</h1>",
+       "<?php",
+       "if (!$sent) {",
+       "  $errors = [];",
+       "}",
+       "foreach ($errors as $err) {",
+       "  echo \"<p>$err</p>\";",
+       "}",
+       "?>",
+       "<form method=\"post\">",
+       "<p><label>Title:",
+       "<input name=\"title\"",
+       " value=\"<?= e($t) ?>\">",
+       "</label></p>",
+       "<p><label>Genre:",
+       "<input name=\"genre\"",
+       " value=\"<?= e($g) ?>\">",
+       "</label></p>",
+       "<p><label>Price:",
+       "<input name=\"price\"",
+       " value=\"<?= e($p) ?>\">",
+       "</label></p>",
+       "<p><label>Stock:",
+       "<input name=\"stock\"",
+       " value=\"<?= e($s) ?>\">",
+       "</label></p>",
+       "<button>Add</button>",
+       "</form>"
+      ],
+      "edit.php": [
+       "<?php",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "$id = $_GET[\"id\"] ?? \"\";",
+       "$sql = \"SELECT * FROM games",
+       "  WHERE game_id = :id\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"id\" => $id,",
+       "]);",
+       "$game = $stmt->fetch();",
+       "if ($game === false) {",
+       "  echo \"Game not found.\";",
+       "  exit;",
+       "}",
+       "$p = $_POST[\"price\"]",
+       "  ?? $game[\"price\"];",
+       "$s = $_POST[\"stock\"]",
+       "  ?? $game[\"stock\"];",
+       "$errors = [];",
+       "if (!is_numeric($p)) {",
+       "  $errors[] = \"Check price.\";",
+       "}",
+       "if (!ctype_digit(\"$s\")) {",
+       "  $errors[] = \"Check stock.\";",
+       "}",
+       "$sent = $_POST !== [];",
+       "$ok = $sent && !$errors;",
+       "if ($ok) {",
+       "  $sql = \"UPDATE games",
+       "    SET price = :price,",
+       "    stock = :stock",
+       "    WHERE game_id = :id\";",
+       "  $stmt = $db->prepare($sql);",
+       "  $stmt->execute([",
+       "    \"price\" => $p,",
+       "    \"stock\" => $s,",
+       "    \"id\" => $id,",
+       "  ]);",
+       "  go(\"index.php\");",
+       "}",
+       "$t = e($game[\"title\"]);",
+       "?>",
+       "<h1><?= $t ?></h1>",
+       "<?php",
+       "foreach ($errors as $err) {",
+       "  echo \"<p>$err</p>\";",
+       "}",
+       "?>",
+       "<form method=\"post\">",
+       "<p><label>Price:",
+       "<input name=\"price\"",
+       " value=\"<?= e($p) ?>\">",
+       "</label></p>",
+       "<p><label>Stock:",
+       "<input name=\"stock\"",
+       " value=\"<?= e($s) ?>\">",
+       "</label></p>",
+       "<button>Save</button>",
+       "</form>"
+      ],
+      "delete.php": [
+       "<?php",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "$id = $_GET[\"id\"] ?? \"\";",
+       "if ($_POST !== []) {",
+       "  $id = $_POST[\"id\"] ?? \"\";",
+       "  $sql = \"DELETE FROM games",
+       "    WHERE game_id = :id\";",
+       "  $stmt = $db->prepare($sql);",
+       "  $stmt->execute([",
+       "    \"id\" => $id,",
+       "  ]);",
+       "  go(\"index.php\");",
+       "}",
+       "$sql = \"SELECT * FROM games",
+       "  WHERE game_id = :id\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"id\" => $id,",
+       "]);",
+       "$game = $stmt->fetch();",
+       "if ($game === false) {",
+       "  echo \"Game not found.\";",
+       "  exit;",
+       "}",
+       "$t = e($game[\"title\"]);",
+       "?>",
+       "<h1>Delete <?= $t ?>?</h1>",
+       "<form method=\"post\">",
+       "<input type=\"hidden\"",
+       " name=\"id\"",
+       " value=\"<?= e($id) ?>\">",
+       "<button>Yes, delete</button>",
+       "</form>",
+       "<p><a href=\"index.php\">No",
+       "</a></p>"
+      ],
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}"
+      ]
+     },
+     "address": "index.php",
+     "project": true
+    }
+   ]
+  }
+ ]
+}

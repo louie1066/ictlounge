@@ -15,6 +15,7 @@ async def more(pg, l, CUR, press, phone, ok):
         if "DMY" in parts: await pg.select_option(CUR + ".acc-card select[aria-label='Advanced: Date Order']", "DMY")
         for x in parts:
             k = re.match(r"(.+?): (.+)", x)
+            if x.startswith("Skip = "): await pg.select_option(CUR + ".acc-card select[aria-label=Column]", label=x[7:]); await pg.check(CUR + ".acc-card input[type=checkbox]"); continue
             if k: await pg.select_option(CUR + ".acc-card select[aria-label=Column]", label=k[1]); await pg.select_option(CUR + ".acc-card select[aria-label='Data Type']", k[2])
         await press(nx)
         key = next((x[6:] for x in parts if x.startswith("Key = ")), "")

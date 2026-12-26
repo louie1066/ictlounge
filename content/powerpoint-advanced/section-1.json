@@ -1,0 +1,2663 @@
+{
+ "lessons": [
+  {
+   "id": "what-level-3-means",
+   "title": "What Level 3 Means",
+   "summary": "See what this course covers, and how it is different from the first two.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From making slides to choosing",
+     "html": "<p>You can already make good slides. At Level 3 you also decide: which slides, for whom, and how to show them.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Level 3",
+       "say": "The level of study of an A Level in the UK."
+      },
+      {
+       "word": "Certificate",
+       "say": "A paper or a file that shows you passed a test or finished a course."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/five-jobs.svg",
+      "alt": "The five jobs in this course, from top to bottom. 1 Plan: people, room and time. 2 Design: templates, shapes, diagrams. 3 Data: charts and linked files. 4 Show: animation, sound, custom shows. 5 Share: comments, checks, passwords",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "View > Notes",
+      "note": "Write who the talk is for in the notes of slide 1. It helps you to check every other slide."
+     },
+     "cheat": [
+      {
+       "code": "Plan",
+       "say": "People, room, time"
+      },
+      {
+       "code": "Design, data, show, share",
+       "say": "The other four jobs"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A school group and a group of sponsors visit on the same day. What does a Level 3 user do?",
+     "options": [
+      "Shows different slides to each group",
+      "Shows all the slides to both groups",
+      "Speaks faster to the sponsors",
+      "Adds more animations for both"
+     ],
+     "answer": 0,
+     "explain": "Two audiences need two talks. Later you will make both from one file.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Our place: Tidewater Aquarium",
+     "html": "<p>Most lessons use a made-up aquarium. It gives talks to school groups, visitors, staff and sponsors.</p><p>Try it: run the show. Which slides are for children? Which one is only for people who buy tickets?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Come and meet the sea"
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It can open a jar"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The penguins",
+        "body": [
+         "They eat at eleven"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The jellyfish",
+        "body": [
+         "They have no brain"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Tickets",
+        "body": [
+         "One ticket costs 9.50"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Opening times",
+        "body": [
+         "We open at ten"
+        ]
+       }
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "after": "<p>The course follows the topics of an advanced syllabus called ICDL Advanced Presentation. The certificate at the end is from ComputeLounge. It is not an ICDL or Microsoft certificate.</p>",
+     "remember": [
+      "At this level you do more than make slides.",
+      "You choose what is right for the people, the room and the time."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Every audience needs the same slides if the topic is the same.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. The topic can be the same, but the words, the facts and the time are different."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the five jobs of this course.",
+     "code": [
+      "1. [[Plan]] for the people.",
+      "2. [[Design]] the look.",
+      "3. Add [[data]].",
+      "4. [[Show]] it.",
+      "5. [[Share]] and protect it."
+     ],
+     "extra": [
+      "Print",
+      "Copy"
+     ],
+     "explain": "The sections of the course go in this order."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a slide for somebody else",
+     "html": "<p>This talk is for a <strong>school group</strong>. The teacher has already paid. One slide is not for them.</p><ol><li>Delete the slide that the children do not need.</li><li>Leave the other slides as they are.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Come and meet the sea"
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It can open a jar"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The penguins",
+        "body": [
+         "They eat at eleven"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The jellyfish",
+        "body": [
+         "They have no brain"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Tickets",
+        "body": [
+         "One ticket costs 9.50"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Opening times",
+        "body": [
+         "We open at ten"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ]
+     },
+     "hint": "Who buys the tickets? Not the children. Click that slide, then click Delete.",
+     "checks": [
+      {
+       "type": "order",
+       "label": "Only the slide about tickets is gone",
+       "fail": "The titles of the slides are not the ones the task asks for. Look at the list again.",
+       "is": [
+        "Tidewater Aquarium",
+        "The octopus",
+        "The penguins",
+        "The jellyfish",
+        "Opening times"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Tidewater Aquarium",
+      "Subtitle: Come and meet the sea",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: The octopus",
+      "- It can open a jar",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: The penguins",
+      "- They eat at eleven",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: The jellyfish",
+      "- They have no brain",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Opening times",
+      "- We open at ten"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: say who it is for",
+     "html": "<ol><li>In the notes of slide 1, write at least <strong>4 words</strong> that say who this talk is for. Use the word <strong>children</strong>.</li><li>Move the slide <strong>Opening times</strong>, so that it comes right after slide 1.</li><li>Save the file as <strong>school-tour</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Come and meet the sea"
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It can open a jar"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The penguins",
+        "body": [
+         "They eat at eleven"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The jellyfish",
+        "body": [
+         "They have no brain"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Opening times",
+        "body": [
+         "We open at ten"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show",
+       "notes"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "The notes go in the box under the slide. Use Move up to move a slide.",
+     "checks": [
+      {
+       "type": "notes",
+       "label": "The notes of slide 1 say who the talk is for",
+       "fail": "Slide 1 {got}.",
+       "slide": 1,
+       "min": 4,
+       "has": [
+        "children"
+       ]
+      },
+      {
+       "type": "order",
+       "label": "Opening times is slide 2",
+       "fail": "The titles of the slides are not the ones the task asks for. Look at the list again.",
+       "is": [
+        "Tidewater Aquarium",
+        "Opening times",
+        "The octopus",
+        "The penguins",
+        "The jellyfish"
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as school-tour in the Level 3 folder",
+       "fail": "Save the presentation as school-tour in the Level 3 folder. Now the file {got}.",
+       "name": "school-tour",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Tidewater Aquarium",
+      "Subtitle: Come and meet the sea",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Opening times",
+      "- We open at ten",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: The octopus",
+      "- It can open a jar",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: The penguins",
+      "- They eat at eleven",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: The jellyfish",
+      "- They have no brain",
+      "[Notes of slide 1: A tour for children aged 8]",
+      "[Save as school-tour in Level 3]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "think-about-your-audience",
+   "title": "Think About Your Audience",
+   "summary": "Choose words and facts for the people in front of you.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Four questions about people",
+     "html": "<p>Ask these questions before you write:</p><ul><li>How old are they, and what is their job?</li><li>Which language do they speak well?</li><li>What do they already know?</li><li>What do they want from you?</li></ul><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Audience",
+       "say": "The people who watch and listen to your presentation."
+      },
+      {
+       "word": "Prior knowledge",
+       "say": "What people already know about a topic before you start."
+      },
+      {
+       "word": "Jargon",
+       "say": "Special words that people in one job or hobby use. Other people may not understand them."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/one-topic-two-audiences.svg",
+      "alt": "The same topic for two audiences. Children aged 8 get easy words and pictures: An octopus has three hearts. Sponsors get facts and costs: The new tank costs 40,000",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "View > Notes",
+      "note": "Write who the talk is for in the notes of slide 1. It helps you to check every other slide."
+     },
+     "cheat": [
+      {
+       "code": "Prior knowledge",
+       "say": "What they know already"
+      },
+      {
+       "code": "Jargon",
+       "say": "Use an easy word, or explain it"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Doctors talk to doctors about medicine. Is special language a problem?",
+     "options": [
+      "No, these people know the words",
+      "Yes, it is always wrong",
+      "Yes, slides must have no long words",
+      "No, because slides are only pictures"
+     ],
+     "answer": 0,
+     "explain": "Jargon is fine when the whole audience knows it. It is a problem for everybody else.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "The same animal, two ways",
+     "html": "<p>Slide 1 is for children. Slide 2 says the same thing to scientists.</p><p>Try it: change slide 2 so that a child of 8 understands it.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It has three hearts",
+         "It is very clever"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Octopus vulgaris",
+        "body": [
+         "Three cardiac pumps",
+         "High cognitive capacity"
+        ]
+       }
+      ],
+      "tools": []
+     },
+     "after": "<p>Easy words are not childish. They save time for every audience.</p>",
+     "remember": [
+      "Before you make a slide, ask: who are they, and what do they already know?"
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Which fact is best for sponsors who may give money?",
+     "options": [
+      "The new pool will help 14 penguins",
+      "Penguins are funny",
+      "Penguins are black and white",
+      "The word penguin has seven letters"
+     ],
+     "answer": 0,
+     "explain": "Sponsors want to know what their money does.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the questions to ask first.",
+     "code": [
+      "How [[old]] are they?",
+      "What do they already [[know]]?",
+      "What do they [[want]]?",
+      "Which words are [[jargon]]?"
+     ],
+     "extra": [
+      "cost",
+      "colour"
+     ],
+     "explain": "The answers decide your words, your facts and your pictures."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a word for scientists",
+     "html": "<p>This talk is for children aged 8. One slide is full of jargon.</p><ol><li>Change its title to <strong>A clever animal</strong>.</li><li>Change its point to <strong>Its arms can think</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Come and meet the sea"
+       },
+       {
+        "layout": "content",
+        "title": "Meet the octopus",
+        "body": [
+         "It has eight arms",
+         "It has three hearts"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Cephalopod neurology",
+        "body": [
+         "Distributed ganglia in the brachial nerves"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Touch the starfish",
+        "body": [
+         "Wet your hands first",
+         "Be gentle"
+        ]
+       }
+      ],
+      "tools": []
+     },
+     "hint": "Click the title of slide 3 and type over it. Then do the same with the point.",
+     "checks": [
+      {
+       "type": "text",
+       "label": "The title of slide 3 is A clever animal",
+       "fail": "The title is {got}.",
+       "slide": 3,
+       "box": "title",
+       "is": "A clever animal"
+      },
+      {
+       "type": "text",
+       "label": "The point says: Its arms can think",
+       "fail": "The point is {got}.",
+       "slide": 3,
+       "box": "body",
+       "is": "Its arms can think"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Tidewater Aquarium",
+      "Subtitle: Come and meet the sea",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Meet the octopus",
+      "- It has eight arms",
+      "- It has three hearts",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: A clever animal",
+      "- Its arms can think",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Touch the starfish",
+      "- Wet your hands first",
+      "- Be gentle"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: slides for sponsors",
+     "html": "<p>These slides are for sponsors. Slide 2 is written for small children.</p><ol><li>Slide 2: change the title to <strong>Why penguins need us</strong>.</li><li>Change its two points to <strong>Their pool is 30 years old</strong> and <strong>It is too small for 14 birds</strong>.</li><li>Move <strong>How you can help</strong> to the end, if it is not there yet.</li><li>Save as <strong>sponsor-talk</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "A new home for our penguins"
+       },
+       {
+        "layout": "content",
+        "title": "Penguins are cute!!!",
+        "body": [
+         "They are so funny",
+         "They go waddle waddle"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "How you can help",
+        "body": [
+         "Give 500 and get your name on the wall"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What it costs",
+        "body": [
+         "The new pool costs 40,000",
+         "We have 15,000 already"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Type the words first. Then use Move down for the slide How you can help.",
+     "checks": [
+      {
+       "type": "text",
+       "label": "The title of slide 2 is right",
+       "fail": "The title is {got}.",
+       "slide": 2,
+       "box": "title",
+       "is": "Why penguins need us"
+      },
+      {
+       "type": "text",
+       "label": "The first point is right",
+       "fail": "The first point is {got}.",
+       "slide": 2,
+       "box": "body",
+       "line": 1,
+       "is": "Their pool is 30 years old"
+      },
+      {
+       "type": "text",
+       "label": "The second point is right",
+       "fail": "The second point is {got}.",
+       "slide": 2,
+       "box": "body",
+       "line": 2,
+       "is": "It is too small for 14 birds"
+      },
+      {
+       "type": "order",
+       "label": "How you can help is the last slide",
+       "fail": "The titles of the slides are not the ones the task asks for. Look at the list again.",
+       "is": [
+        "Tidewater Aquarium",
+        "Why penguins need us",
+        "What it costs",
+        "How you can help"
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as sponsor-talk in the Level 3 folder",
+       "fail": "Save the presentation as sponsor-talk in the Level 3 folder. Now the file {got}.",
+       "name": "sponsor-talk",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Tidewater Aquarium",
+      "Subtitle: A new home for our penguins",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Why penguins need us",
+      "- Their pool is 30 years old",
+      "- It is too small for 14 birds",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: What it costs",
+      "- The new pool costs 40,000",
+      "- We have 15,000 already",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: How you can help",
+      "- Give 500 and get your name on the wall",
+      "[Save as sponsor-talk in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: read who the audience is",
+      "note": "A task often says <strong>for new staff</strong> or <strong>for parents</strong>. Underline it. It tells you which words and facts are right."
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-room-and-the-equipment",
+   "title": "The Room and the Equipment",
+   "summary": "Find problems with light, size, sound and cables before the day.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Go and look at the room",
+     "html": "<p>Good slides can still fail in a bright room or with the wrong cable.</p><!--term--><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Venue",
+       "say": "The place where you give your talk."
+      },
+      {
+       "word": "Projector",
+       "say": "A machine that shows your slides on a big screen or a wall."
+      },
+      {
+       "word": "Adapter",
+       "say": "A small part that joins a laptop to a cable that does not fit it."
+      },
+      {
+       "word": "Backup",
+       "say": "A second copy of your file, kept in another place."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/check-the-room.svg",
+      "alt": "A room with a big screen and lamps, and six questions. Light: can you turn it off? Size: can the last row read it? Sound: are there speakers? Internet: is there Wi-Fi? Cable: does it fit your laptop? Backup: is a copy with you?",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Design > Slide Size",
+      "note": "<strong>Widescreen (16:9)</strong> fits most new screens. An old projector may be <strong>Standard (4:3)</strong>. Ask before you start, because changing the size later can move things."
+     },
+     "cheat": [
+      {
+       "code": "Bright room",
+       "say": "Dark text on a light slide, big letters"
+      },
+      {
+       "code": "No internet",
+       "say": "Keep every file on the laptop"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The hall has big windows and no curtains. Which slides are easier to read?",
+     "options": [
+      "Dark text on a light background",
+      "Light grey text on white",
+      "Thin yellow letters",
+      "Dark blue text on black"
+     ],
+     "answer": 0,
+     "explain": "In a bright room, dark slides look grey. Dark text on a light slide stays clear.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Look at it from the last row",
+     "html": "<p>Stand far away from your screen, or make this page smaller. Which slide can you still read?</p><p>Try it: make the text of slide 2 bigger. Click the box, then use <strong>Font Size</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Feeding time",
+        "body": [
+         "Penguins at eleven",
+         "Sharks at two"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Feeding time today",
+        "body": [
+         {
+          "t": "Penguins at eleven",
+          "look": "s:12"
+         },
+         {
+          "t": "Sharks at two",
+          "look": "s:12"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "font"
+      ]
+     },
+     "remember": [
+      "Test your slides in the room before the talk.",
+      "Bring an adapter and a backup."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The venue has no internet. Your talk has a video from a website. What happens?",
+     "options": [
+      "The video does not play",
+      "PowerPoint downloads it from the file",
+      "The video plays without sound",
+      "The slide is deleted"
+     ],
+     "answer": 0,
+     "explain": "An online video needs the internet each time. Keep the clip in the presentation, or show a picture.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the list for the day before.",
+     "code": [
+      "Test the [[projector]].",
+      "Pack an [[adapter]].",
+      "Keep a [[backup]].",
+      "Test the [[sound]]."
+     ],
+     "extra": [
+      "printer",
+      "garden"
+     ],
+     "explain": "Do this the day before, when you still have time to repair things."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: grey on white",
+     "html": "<p>The room is bright. Somebody chose a weak colour and small letters on slide 2.</p><ol><li>Give both points a colour with strong contrast, such as <strong>Black</strong> or <strong>Dark Blue</strong>.</li><li>Make them at least <strong>28 pt</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Come and meet the sea"
+       },
+       {
+        "layout": "content",
+        "title": "Rules at the pools",
+        "body": [
+         {
+          "t": "Do not run",
+          "look": "s:14 c:lightgrey"
+         },
+         {
+          "t": "Do not feed the animals",
+          "look": "s:14 c:lightgrey"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "font",
+       "colour"
+      ],
+      "at": 2
+     },
+     "hint": "Click in the box and select both lines with Ctrl + A. Then choose the size and the colour.",
+     "checks": [
+      {
+       "type": "contrast",
+       "label": "All the text is easy to read",
+       "fail": "The text {got} is too weak.",
+       "min": 4.5
+      },
+      {
+       "type": "min_size",
+       "label": "The text on slide 2 is at least 28 pt",
+       "fail": "{got}. Make it bigger.",
+       "slide": 2,
+       "min": 28
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Tidewater Aquarium",
+      "Subtitle: Come and meet the sea",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Rules at the pools",
+      "- Do not run",
+      "- Do not feed the animals",
+      "[Format slide 2, text: 28 pt, Dark Blue]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a checklist slide",
+     "html": "<ol><li>Add a slide after slide 1 with the title <strong>Before we start</strong>.</li><li>Give it three points: <strong>Lights off</strong>, <strong>Sound on</strong> and <strong>Phones away</strong>.</li><li>Save as <strong>hall-talk</strong> in the <strong>Level 3</strong> folder. Later, make a backup in another place.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Come and meet the sea"
+       },
+       {
+        "layout": "content",
+        "title": "The reef",
+        "body": [
+         "Home to 60 kinds of fish"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Click slide 1 first. The new slide comes after the slide that is open.",
+     "checks": [
+      {
+       "type": "order",
+       "label": "The new slide is slide 2",
+       "fail": "The titles of the slides are not the ones the task asks for. Look at the list again.",
+       "is": [
+        "Tidewater Aquarium",
+        "Before we start",
+        "The reef"
+       ]
+      },
+      {
+       "type": "lines",
+       "label": "It has three points",
+       "fail": "The slide has {got} points.",
+       "slide": 2,
+       "box": "body",
+       "is": 3
+      },
+      {
+       "type": "text",
+       "label": "Point 1 is Lights off",
+       "fail": "The point is {got}.",
+       "slide": 2,
+       "box": "body",
+       "line": 1,
+       "is": "Lights off"
+      },
+      {
+       "type": "text",
+       "label": "Point 2 is Sound on",
+       "fail": "The point is {got}.",
+       "slide": 2,
+       "box": "body",
+       "line": 2,
+       "is": "Sound on"
+      },
+      {
+       "type": "text",
+       "label": "Point 3 is Phones away",
+       "fail": "The point is {got}.",
+       "slide": 2,
+       "box": "body",
+       "line": 3,
+       "is": "Phones away"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as hall-talk in the Level 3 folder",
+       "fail": "Save the presentation as hall-talk in the Level 3 folder. Now the file {got}.",
+       "name": "hall-talk",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Tidewater Aquarium",
+      "Subtitle: Come and meet the sea",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Before we start",
+      "- Lights off",
+      "- Sound on",
+      "- Phones away",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: The reef",
+      "- Home to 60 kinds of fish",
+      "[Save as hall-talk in Level 3]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "time-and-message",
+   "title": "Time and Message",
+   "summary": "Fit your talk to the time, and make one thing clear.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One message, enough time",
+     "html": "<p>First write your key message in one sentence. Then count: about one or two minutes for each slide.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Key message",
+       "say": "The one thing that you want people to remember."
+      },
+      {
+       "word": "Agenda slide",
+       "say": "A slide near the start that lists the parts of the talk."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/time-and-slides.svg",
+      "alt": "Ten minutes shown as three bars. 5 slides: 2 minutes each, good for a talk with questions. 10 slides: 1 minute each, the most for a calm talk. 20 slides: 30 seconds each, you will rush",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Slide Show > Rehearse Timings",
+      "note": "PowerPoint starts the show with a clock. Speak aloud, as on the day. At the end it asks if you want to keep the times. Choose <strong>No</strong> if you will click yourself."
+     },
+     "cheat": [
+      {
+       "code": "1 to 2 minutes a slide",
+       "say": "A good start. Then practise with a clock"
+      },
+      {
+       "code": "Too long?",
+       "say": "Delete slides. Do not speak faster"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You have 10 minutes and 5 of them are for questions. About how many slides fit?",
+     "options": [
+      "3 to 5",
+      "10 to 15",
+      "20",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "Only 5 minutes are left for slides. That is 3 to 5 slides.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What can go?",
+     "html": "<p>This talk has 7 slides for 5 minutes. The key message is: <strong>come and see our animals</strong>.</p><p>Try it: which two slides do not help this message? Delete them. <strong>Undo</strong> brings them back.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Come and meet the sea"
+       },
+       {
+        "layout": "content",
+        "title": "Today",
+        "body": [
+         "The reef",
+         "The penguins",
+         "Your questions"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The reef",
+        "body": [
+         "Home to 60 kinds of fish"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The penguins",
+        "body": [
+         "We have 14 penguins"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The history of our car park",
+        "body": [
+         "It was built in 1994",
+         "It has 80 places"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The names of our 32 pumps",
+        "body": [
+         "Pump 1 is called Bubbles"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Your questions",
+        "body": [
+         "Ask us anything"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ]
+     },
+     "after": "<p>A slide can be interesting and still not help. Keep it for the questions.</p>",
+     "remember": [
+      "Practise with a clock.",
+      "If the talk is too long, take slides out. Do not speak faster."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Where does the agenda slide go?",
+     "options": [
+      "Near the start",
+      "At the very end",
+      "In the notes only",
+      "After every slide"
+     ],
+     "answer": 0,
+     "explain": "It tells people what will come, so they need it early.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the plan for a short talk.",
+     "code": [
+      "Write one key [[message]].",
+      "Allow 1 to 2 [[minutes]] a slide.",
+      "Practise with a [[clock]].",
+      "Too long? [[Delete]] slides."
+     ],
+     "extra": [
+      "faster",
+      "songs"
+     ],
+     "explain": "People remember one clear message better than ten small facts."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: too many slides",
+     "html": "<p>You have 5 minutes for this talk. The key message is: come and see our animals.</p><ol><li>Delete the <strong>two</strong> slides that do not help this message.</li><li>Keep all the others in this order.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Come and meet the sea"
+       },
+       {
+        "layout": "content",
+        "title": "Today",
+        "body": [
+         "The reef",
+         "The penguins",
+         "Your questions"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The reef",
+        "body": [
+         "Home to 60 kinds of fish"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The penguins",
+        "body": [
+         "We have 14 penguins"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The history of our car park",
+        "body": [
+         "It was built in 1994",
+         "It has 80 places"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The names of our 32 pumps",
+        "body": [
+         "Pump 1 is called Bubbles"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Your questions",
+        "body": [
+         "Ask us anything"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ]
+     },
+     "hint": "Do visitors come to see the car park or the pumps?",
+     "checks": [
+      {
+       "type": "order",
+       "label": "The two slides are gone and the rest is still there",
+       "fail": "The titles of the slides are not the ones the task asks for. Look at the list again.",
+       "is": [
+        "Tidewater Aquarium",
+        "Today",
+        "The reef",
+        "The penguins",
+        "Your questions"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Tidewater Aquarium",
+      "Subtitle: Come and meet the sea",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Today",
+      "- The reef",
+      "- The penguins",
+      "- Your questions",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: The reef",
+      "- Home to 60 kinds of fish",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: The penguins",
+      "- We have 14 penguins",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Your questions",
+      "- Ask us anything"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: add an agenda",
+     "html": "<ol><li>After slide 1, add a slide with the title <strong>Today</strong>.</li><li>Its points are the titles of the next three slides, in the same order.</li><li>In the notes of slide 1, write: <strong>12 minutes and 3 for questions</strong></li><li>Save as <strong>staff-talk</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Welcome, new staff",
+        "subtitle": "Tidewater Aquarium"
+       },
+       {
+        "layout": "content",
+        "title": "Your first day",
+        "body": [
+         "Come to the blue door at eight"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Your uniform",
+        "body": [
+         "Wear the green shirt"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Safety near water",
+        "body": [
+         "Never run beside the pools"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show",
+       "notes"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Copy the titles exactly. The agenda must match the slides.",
+     "checks": [
+      {
+       "type": "order",
+       "label": "Today is slide 2",
+       "fail": "The titles of the slides are not the ones the task asks for. Look at the list again.",
+       "is": [
+        "Welcome, new staff",
+        "Today",
+        "Your first day",
+        "Your uniform",
+        "Safety near water"
+       ]
+      },
+      {
+       "type": "text",
+       "label": "Point 1 is Your first day",
+       "fail": "The point is {got}.",
+       "slide": 2,
+       "box": "body",
+       "line": 1,
+       "is": "Your first day"
+      },
+      {
+       "type": "text",
+       "label": "Point 2 is Your uniform",
+       "fail": "The point is {got}.",
+       "slide": 2,
+       "box": "body",
+       "line": 2,
+       "is": "Your uniform"
+      },
+      {
+       "type": "text",
+       "label": "Point 3 is Safety near water",
+       "fail": "The point is {got}.",
+       "slide": 2,
+       "box": "body",
+       "line": 3,
+       "is": "Safety near water"
+      },
+      {
+       "type": "notes",
+       "label": "The notes of slide 1 have the time",
+       "fail": "Slide 1 {got}.",
+       "slide": 1,
+       "min": 5,
+       "has": [
+        "12 minutes"
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as staff-talk in the Level 3 folder",
+       "fail": "Save the presentation as staff-talk in the Level 3 folder. Now the file {got}.",
+       "name": "staff-talk",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Welcome, new staff",
+      "Subtitle: Tidewater Aquarium",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Today",
+      "- Your first day",
+      "- Your uniform",
+      "- Safety near water",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Your first day",
+      "- Come to the blue door at eight",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Your uniform",
+      "- Wear the green shirt",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Safety near water",
+      "- Never run beside the pools",
+      "[Notes of slide 1: 12 minutes and 3 for questions]",
+      "[Save as staff-talk in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: the agenda must match",
+      "note": "Check the words and the order of the agenda again at the end. If you moved a slide, change the agenda too."
+     }
+    }
+   ]
+  },
+  {
+   "id": "sections",
+   "title": "Sections",
+   "summary": "Split a long presentation into named parts.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Give each part a name",
+     "html": "<p>Thirty slides in one long list are hard to work with. Sections put them in named groups, like folders.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Section",
+       "say": "A named group of slides in one presentation."
+      },
+      {
+       "word": "Collapse",
+       "say": "To hide the slides of a section in the list, so that you see only its name."
+      },
+      {
+       "word": "Default Section",
+       "say": "The name PowerPoint gives to the slides before your first section."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/sections-in-a-presentation.svg",
+      "alt": "The slide list of a presentation with three named sections. Welcome has one slide, Tidewater Aquarium. Our animals has three slides: the octopus, the penguins, the jellyfish. Your visit has one slide, Opening times",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Home > Section > Add Section",
+      "note": "Click the first slide of the new part before you choose it. You can also right-click between two thumbnails. Then right-click the name to <strong>rename</strong>, <strong>remove</strong> or <strong>move</strong> the section. The small arrow beside the name collapses it."
+     },
+     "cheat": [
+      {
+       "code": "Home > Section > Add Section",
+       "say": "A new section starts at this slide"
+      },
+      {
+       "code": "Rename, Remove, Move Section",
+       "say": "Right-click the name"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Do people see the section names in the slide show?",
+     "options": [
+      "No, they are only for you",
+      "Yes, on every slide",
+      "Yes, on the first slide of each section",
+      "Only on the last slide"
+     ],
+     "answer": 0,
+     "explain": "Sections help the person who makes the presentation. A Section Header slide is for the audience.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Make two sections",
+     "html": "<p>Try it:</p><ol><li>Click slide <strong>2</strong>. Click <strong>Section</strong>, type <strong>Our animals</strong> and click <strong>Add Section</strong>.</li><li>Click slide <strong>5</strong> and add the section <strong>Your visit</strong>.</li><li>Look at the slide list. What is the name over slide 1?</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Come and meet the sea"
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It can open a jar"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The penguins",
+        "body": [
+         "They eat at eleven"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The jellyfish",
+        "body": [
+         "They have no brain"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Tickets",
+        "body": [
+         "One ticket costs 9.50"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Opening times",
+        "body": [
+         "We open at ten"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ],
+      "adv": [
+       "sections"
+      ]
+     },
+     "after": "<p>Slide 1 is in the <strong>Default Section</strong>. PowerPoint made it for you. You can rename it.</p>",
+     "remember": [
+      "Right-click between two slides and choose Add Section.",
+      "Give each section a clear name."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You add your first section at slide 4 of 9. How many sections are there now?",
+     "options": [
+      "2",
+      "1",
+      "4",
+      "9"
+     ],
+     "answer": 0,
+     "explain": "Slides 1 to 3 are in the Default Section. Slides 4 to 9 are in yours.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps for a new section.",
+     "code": [
+      "1. Click its [[first]] slide.",
+      "2. Home > [[Section]].",
+      "3. Choose [[Add Section]].",
+      "4. Type a clear [[name]]."
+     ],
+     "extra": [
+      "last",
+      "Delete"
+     ],
+     "explain": "The section goes on until the next section starts."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the section starts too early",
+     "html": "<p>The section <strong>Your visit</strong> should start at <strong>Tickets</strong>. It starts one slide too early.</p><ol><li>Remove the section at the wrong slide.</li><li>Add the section <strong>Your visit</strong> at the slide <strong>Tickets</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Come and meet the sea",
+        "ad": {
+         "sec": "Welcome"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It can open a jar"
+        ],
+        "ad": {
+         "sec": "Our animals"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "The penguins",
+        "body": [
+         "They eat at eleven"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The jellyfish",
+        "body": [
+         "They have no brain"
+        ],
+        "ad": {
+         "sec": "Your visit"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Tickets",
+        "body": [
+         "One ticket costs 9.50"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Opening times",
+        "body": [
+         "We open at ten"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ],
+      "adv": [
+       "sections"
+      ],
+      "at": 4
+     },
+     "hint": "Open slide 4, click Section, then Remove Section. The slide stays. Then open slide 5.",
+     "checks": [
+      {
+       "type": "sections",
+       "label": "The sections are Welcome (from slide 1), Our animals (from slide 2), Your visit (from slide 5)",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Welcome",
+         1
+        ],
+        [
+         "Our animals",
+         2
+        ],
+        [
+         "Your visit",
+         5
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Tidewater Aquarium",
+      "Subtitle: Come and meet the sea",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: The octopus",
+      "- It can open a jar",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: The penguins",
+      "- They eat at eleven",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: The jellyfish",
+      "- They have no brain",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Tickets",
+      "- One ticket costs 9.50",
+      "Slide 6",
+      "Layout: Title and Content",
+      "Title: Opening times",
+      "- We open at ten",
+      "[Set slide 4: Section none]",
+      "[Set slide 5: Section Your visit]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tidy the staff slides",
+     "html": "<ol><li>Make three sections: <strong>Welcome</strong> at slide 1, <strong>Rules</strong> at the slide <strong>Your uniform</strong>, and <strong>Help</strong> at the slide <strong>Who to ask</strong>.</li><li>Save as <strong>staff-sections</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Welcome, new staff",
+        "subtitle": "Tidewater Aquarium"
+       },
+       {
+        "layout": "content",
+        "title": "Your first day",
+        "body": [
+         "Come to the blue door at eight"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Your uniform",
+        "body": [
+         "Wear the green shirt"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Safety near water",
+        "body": [
+         "Never run beside the pools"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Feeding times",
+        "body": [
+         "Penguins eat at eleven"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Who to ask",
+        "body": [
+         "Dana is in the office"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ],
+      "adv": [
+       "sections"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Open the slide first, then click Section.",
+     "checks": [
+      {
+       "type": "sections",
+       "label": "The sections are Welcome (from slide 1), Rules (from slide 3), Help (from slide 6)",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Welcome",
+         1
+        ],
+        [
+         "Rules",
+         3
+        ],
+        [
+         "Help",
+         6
+        ]
+       ]
+      },
+      {
+       "type": "source",
+       "label": "The words are the same as before",
+       "fail": "Only the look should change. {got}.",
+       "want": [
+        [
+         "Welcome, new staff",
+         [
+          "Tidewater Aquarium"
+         ]
+        ],
+        [
+         "Your first day",
+         [
+          "Come to the blue door at eight"
+         ]
+        ],
+        [
+         "Your uniform",
+         [
+          "Wear the green shirt"
+         ]
+        ],
+        [
+         "Safety near water",
+         [
+          "Never run beside the pools"
+         ]
+        ],
+        [
+         "Feeding times",
+         [
+          "Penguins eat at eleven"
+         ]
+        ],
+        [
+         "Who to ask",
+         [
+          "Dana is in the office"
+         ]
+        ]
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as staff-sections in the Level 3 folder",
+       "fail": "Save the presentation as staff-sections in the Level 3 folder. Now the file {got}.",
+       "name": "staff-sections",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Welcome, new staff",
+      "Subtitle: Tidewater Aquarium",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Your first day",
+      "- Come to the blue door at eight",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Your uniform",
+      "- Wear the green shirt",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Safety near water",
+      "- Never run beside the pools",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Feeding times",
+      "- Penguins eat at eleven",
+      "Slide 6",
+      "Layout: Title and Content",
+      "Title: Who to ask",
+      "- Dana is in the office",
+      "[Set slide 1: Section Welcome]",
+      "[Set slide 3: Section Rules]",
+      "[Set slide 6: Section Help]",
+      "[Save as staff-sections in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: the right first slide",
+      "note": "A section starts at the slide that is selected. Look at the slide list: the name is over its first slide."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Move a whole section",
+     "html": "<p>With sections you can move many slides at once. Move the section <strong>Your visit</strong>, so that it comes before <strong>Our animals</strong>. Use the arrows in the Section box.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Come and meet the sea",
+        "ad": {
+         "sec": "Welcome"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "The octopus",
+        "body": [
+         "It can open a jar"
+        ],
+        "ad": {
+         "sec": "Our animals"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "The penguins",
+        "body": [
+         "They eat at eleven"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The jellyfish",
+        "body": [
+         "They have no brain"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Tickets",
+        "body": [
+         "One ticket costs 9.50"
+        ],
+        "ad": {
+         "sec": "Your visit"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Opening times",
+        "body": [
+         "We open at ten"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ],
+      "adv": [
+       "sections"
+      ]
+     },
+     "hint": "Click Section. Click the arrow up beside Your visit.",
+     "checks": [
+      {
+       "type": "sections",
+       "label": "The sections are Welcome (from slide 1), Your visit (from slide 2), Our animals (from slide 4)",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Welcome",
+         1
+        ],
+        [
+         "Your visit",
+         2
+        ],
+        [
+         "Our animals",
+         4
+        ]
+       ]
+      },
+      {
+       "type": "order",
+       "label": "The slides moved with their section",
+       "fail": "The titles of the slides are not the ones the task asks for. Look at the list again.",
+       "is": [
+        "Tidewater Aquarium",
+        "Tickets",
+        "Opening times",
+        "The octopus",
+        "The penguins",
+        "The jellyfish"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Tidewater Aquarium",
+      "Subtitle: Come and meet the sea",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: The octopus",
+      "- It can open a jar",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: The penguins",
+      "- They eat at eleven",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: The jellyfish",
+      "- They have no brain",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Tickets",
+      "- One ticket costs 9.50",
+      "Slide 6",
+      "Layout: Title and Content",
+      "Title: Opening times",
+      "- We open at ten",
+      "[Move section Your visit before Our animals]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "design-that-everyone-can-use",
+   "title": "Design That Everyone Can Use",
+   "summary": "Make slides that work for people who see or hear in a different way.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Slides without barriers",
+     "html": "<p>Some people in your audience cannot see small text, cannot tell red from green, or cannot hear a video.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Accessible",
+       "say": "Easy to use for everyone, including people who cannot see or hear well."
+      },
+      {
+       "word": "Colour blindness",
+       "say": "When a person cannot see the difference between some colours, such as red and green."
+      },
+      {
+       "word": "Captions",
+       "say": "Words on the screen that show what is said in a video."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/not-by-colour-alone.svg",
+      "alt": "Two lists of tanks. On the left only a red or a green dot shows if a tank is open, so some people cannot tell. On the right each tank also has a word, Open or Closed, and a tick or a cross",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Review > Check Accessibility",
+      "note": "The pane lists each problem and tells you how to repair it. It cannot find everything: it does not know that you used only colour to show meaning."
+     },
+     "cheat": [
+      {
+       "code": "Colour + word",
+       "say": "Never colour alone"
+      },
+      {
+       "code": "Review > Check Accessibility",
+       "say": "Finds missing titles and alt text"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A chart uses red for closed and green for open, with no words. Who has a problem?",
+     "options": [
+      "People with colour blindness",
+      "Only people without a computer",
+      "Only small children",
+      "Nobody"
+     ],
+     "answer": 0,
+     "explain": "Red and green can look almost the same to them. Add the words Open and Closed.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Add the words",
+     "html": "<p>This table shows open tanks with colour only.</p><p>Try it: click the table, then a cell. Type <strong>Open</strong> in the green cells and <strong>Closed</strong> in the red one.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Which tanks are open?",
+        "pics": [
+         {
+          "table": [
+           [
+            "Tank",
+            "Today"
+           ],
+           [
+            "Reef",
+            ""
+           ],
+           [
+            "Shark tank",
+            ""
+           ],
+           [
+            "Touch pool",
+            ""
+           ]
+          ],
+          "id": 1,
+          "x": 2.33,
+          "y": 5,
+          "w": 20,
+          "ts": 24,
+          "sh": [
+           [
+            "",
+            ""
+           ],
+           [
+            "",
+            "palegreen"
+           ],
+           [
+            "",
+            "red"
+           ],
+           [
+            "",
+            "palegreen"
+           ]
+          ]
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cells"
+      ]
+     },
+     "after": "<p>Too much movement can also be a barrier. Some people feel ill when big things fly around, so use calm effects.</p>",
+     "remember": [
+      "Never use colour alone to show meaning.",
+      "Add a word, a shape or a pattern too."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The Accessibility Checker finds no problems. So the slides are good for everyone.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. It cannot see everything. It does not know that a meaning is shown only by colour."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the list for slides that everyone can use.",
+     "code": [
+      "Text of [[18]] pt or more",
+      "Strong [[contrast]]",
+      "[[Alt text]] on pictures",
+      "[[Captions]] on videos",
+      "Little [[movement]]"
+     ],
+     "extra": [
+      "8",
+      "music"
+     ],
+     "explain": "These five points help everybody, not only people with a disability."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: red or green?",
+     "html": "<p>Make this table clear without colours.</p><ol><li>Type <strong>Open</strong> for the Reef and the Touch pool.</li><li>Type <strong>Closed</strong> for the Shark tank.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Which tanks are open?",
+        "pics": [
+         {
+          "table": [
+           [
+            "Tank",
+            "Today"
+           ],
+           [
+            "Reef",
+            ""
+           ],
+           [
+            "Shark tank",
+            ""
+           ],
+           [
+            "Touch pool",
+            ""
+           ]
+          ],
+          "id": 1,
+          "x": 2.33,
+          "y": 5,
+          "w": 20,
+          "ts": 24,
+          "sh": [
+           [
+            "",
+            ""
+           ],
+           [
+            "",
+            "palegreen"
+           ],
+           [
+            "",
+            "red"
+           ],
+           [
+            "",
+            "palegreen"
+           ]
+          ]
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cells"
+      ]
+     },
+     "hint": "Click the table first. Then click a cell and type.",
+     "checks": [
+      {
+       "type": "cells",
+       "label": "The three cells say Open, Closed and Open",
+       "fail": "The table {got}.",
+       "slide": 1,
+       "is": [
+        [
+         "Tank",
+         "Today"
+        ],
+        [
+         "Reef",
+         "Open"
+        ],
+        [
+         "Shark tank",
+         "Closed"
+        ],
+        [
+         "Touch pool",
+         "Open"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Which tanks are open?",
+      "[Fill in Table 1, slide 1: Tank | Today / Reef | Open / Shark tank | Closed / Touch pool | Open]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: repair the welcome slides",
+     "html": "<p>Run <strong>Check Accessibility</strong> and repair what it finds.</p><ol><li>Give slide 2 the title <strong>Our octopus</strong>.</li><li>Give the picture on slide 2 alt text with at least <strong>4 words</strong>.</li><li>Make all the text on slide 3 easy to read: a strong colour and at least <strong>24 pt</strong>.</li><li>Save as <strong>for-everyone</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tidewater Aquarium",
+        "subtitle": "Come and meet the sea"
+       },
+       {
+        "layout": "only",
+        "title": "",
+        "pics": [
+         {
+          "pic": "octopus",
+          "x": 10,
+          "y": 6,
+          "w": 13,
+          "h": 11,
+          "alt": ""
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Lifts and ramps",
+        "body": [
+         {
+          "t": "The lift is beside the shop",
+          "look": "s:14 c:yellow"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "access",
+       "alt",
+       "font",
+       "colour"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "The checker finds the missing title and the missing alt text. It does not find weak colours here, so look at slide 3 yourself.",
+     "checks": [
+      {
+       "type": "text",
+       "label": "Slide 2 has the title Our octopus",
+       "fail": "The title is {got}.",
+       "slide": 2,
+       "box": "title",
+       "is": "Our octopus"
+      },
+      {
+       "type": "alttext",
+       "label": "The octopus has alt text of 4 words or more",
+       "fail": "The picture {got}.",
+       "slide": 2,
+       "of": {
+        "pic": "octopus"
+       },
+       "min": 4
+      },
+      {
+       "type": "access",
+       "label": "The checker finds nothing more",
+       "fail": "The checker still finds: {got}."
+      },
+      {
+       "type": "contrast",
+       "label": "All the text has strong contrast",
+       "fail": "{got}: this is too weak.",
+       "min": 4.5
+      },
+      {
+       "type": "min_size",
+       "label": "The text on slide 3 is at least 24 pt",
+       "fail": "{got}.",
+       "slide": 3,
+       "min": 24
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as for-everyone in the Level 3 folder",
+       "fail": "Save the presentation as for-everyone in the Level 3 folder. Now the file {got}.",
+       "name": "for-everyone",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Tidewater Aquarium",
+      "Subtitle: Come and meet the sea",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: Our octopus",
+      "Slide 3",
+      "Title: Lifts and ramps",
+      "- The lift is beside the shop",
+      "[Format slide 3, text: 28 pt, Dark Blue]",
+      "[Alt text Octopus, slide 2: A red octopus on the sea floor]",
+      "[Save as for-everyone in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: do more than the checker",
+      "note": "Name things a checker cannot judge: meaning by colour alone, text that is too small for the room, and too much movement."
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-1-quiz-and-project",
+   "title": "Section 1 Quiz and Project",
+   "summary": "Test yourself, then make a talk for pilots work for young visitors.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>Now you can:</p><ul><li>choose slides for an audience</li><li>check a room and its equipment</li><li>fit a talk to the time</li><li>split a file into sections</li><li>design slides that everyone can use</li></ul><p>This lesson has a short quiz and a project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which question is about prior knowledge?",
+     "options": [
+      "Have they heard of coral before?",
+      "How big is the screen?",
+      "Is there a microphone?",
+      "When does the talk start?"
+     ],
+     "answer": 0,
+     "explain": "Prior knowledge is what people already know about the topic.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a backup?",
+     "options": [
+      "A second copy in another place",
+      "A bigger screen",
+      "The last slide",
+      "A person who speaks for you"
+     ],
+     "answer": 0,
+     "explain": "If your laptop breaks, you can still give the talk.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Your talk is 5 minutes too long. What do you do first?",
+     "options": [
+      "Take out slides that do not help the message",
+      "Speak faster",
+      "Make the text smaller",
+      "Skip the greeting and the end"
+     ],
+     "answer": 0,
+     "explain": "A shorter talk with one clear message is better.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Remove Section do?",
+     "options": [
+      "It takes the name away, and the slides stay",
+      "It deletes all the slides",
+      "It hides the slides in the show",
+      "It moves the slides to the end"
+     ],
+     "answer": 0,
+     "explain": "Remove Section & Slides is another command. That one deletes the slides too.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Jargon is fine when everybody in the audience knows it.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Pilots understand words for pilots. Visitors do not."
+    },
+    {
+     "type": "quiz",
+     "ask": "How do you show open and closed so that everyone understands?",
+     "options": [
+      "With a word and a colour",
+      "With red and green dots",
+      "With two kinds of green",
+      "With an animation only"
+     ],
+     "answer": 0,
+     "explain": "The word works for people who cannot tell the colours apart.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the checklist of a planner.",
+     "code": [
+      "Who is the [[audience]]?",
+      "How bright is the [[room]]?",
+      "How many [[minutes]]?",
+      "Is there [[internet]]?"
+     ],
+     "extra": [
+      "font",
+      "cat"
+     ],
+     "explain": "Four short questions save a lot of work later."
+    },
+    {
+     "type": "code",
+     "title": "Project: Skylark Glider Club",
+     "html": "<p>A pilot made these slides for other pilots. Now <strong>13-year-old visitors</strong> come to a bright hall. You have <strong>10 minutes</strong>, and there is no internet.</p><ol><li>Delete the <strong>two</strong> slides that these visitors do not need. [2]</li><li>In the table, type <strong>Yes</strong> for Red Kite and <strong>No</strong> for Blue Tit. [2]</li><li>Give the kite alt text with at least <strong>4 words</strong>. [1]</li><li>Last slide: make the text at least <strong>28 pt</strong> [1] with strong contrast [1].</li><li>Make three sections: <strong>Start</strong> at slide 1, <strong>Our gliders</strong> at <strong>Who can fly today?</strong>, and <strong>Visit</strong> at <strong>Come and watch</strong>. [3]</li><li>In the notes of slide 1, write a plan for a room without internet. Use the word <strong>backup</strong>, and at least 5 words. [1]</li><li>Save as <strong>skylark-visitors</strong> in the <strong>Level 3</strong> folder. [1]</li></ol><p>12 marks.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Skylark Glider Club",
+        "subtitle": "Flight without an engine"
+       },
+       {
+        "layout": "content",
+        "title": "What is a glider?",
+        "body": [
+         "A plane with no engine",
+         "It floats on warm air"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Thermal polar optimisation",
+        "body": [
+         "MacCready ring set to 2.5 kt",
+         "Best L/D at 52 KIAS"
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Who can fly today?",
+        "pics": [
+         {
+          "table": [
+           [
+            "Glider",
+            "Ready?"
+           ],
+           [
+            "Red Kite",
+            ""
+           ],
+           [
+            "Blue Tit",
+            ""
+           ]
+          ],
+          "id": 1,
+          "x": 2.33,
+          "y": 5,
+          "w": 20,
+          "ts": 24,
+          "sh": [
+           [
+            "",
+            ""
+           ],
+           [
+            "",
+            "palegreen"
+           ],
+           [
+            "",
+            "red"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Our youngest pilot",
+        "pics": [
+         {
+          "pic": "kite",
+          "x": 11,
+          "y": 6,
+          "w": 10,
+          "h": 11,
+          "alt": ""
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Come and watch",
+        "body": [
+         {
+          "t": "We fly on Sundays at ten",
+          "look": "s:14 c:lightgrey"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Minutes of the committee",
+        "body": [
+         "Item 7 was moved to March"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show",
+       "cells",
+       "alt",
+       "font",
+       "colour",
+       "notes",
+       "access"
+      ],
+      "adv": [
+       "sections"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "First delete the slide with the hard words and the slide about the committee. Then work from slide 1 to the end.",
+     "checks": [
+      {
+       "type": "order",
+       "label": "The two slides are gone",
+       "fail": "The titles of the slides are not the ones the task asks for. Look at the list again.",
+       "is": [
+        "Skylark Glider Club",
+        "What is a glider?",
+        "Who can fly today?",
+        "Our youngest pilot",
+        "Come and watch"
+       ]
+      },
+      {
+       "type": "cells",
+       "label": "The table says Yes and No",
+       "fail": "The table {got}.",
+       "slide": 3,
+       "is": [
+        [
+         "Glider",
+         "Ready?"
+        ],
+        [
+         "Red Kite",
+         "Yes"
+        ],
+        [
+         "Blue Tit",
+         "No"
+        ]
+       ]
+      },
+      {
+       "type": "alttext",
+       "label": "The kite has alt text",
+       "fail": "The picture {got}.",
+       "slide": 4,
+       "of": {
+        "pic": "kite"
+       },
+       "min": 4
+      },
+      {
+       "type": "min_size",
+       "label": "The last slide has text of 28 pt or more",
+       "fail": "{got}.",
+       "slide": 5,
+       "min": 28
+      },
+      {
+       "type": "contrast",
+       "label": "All the text has strong contrast",
+       "fail": "{got}: too weak.",
+       "min": 4.5
+      },
+      {
+       "type": "sections",
+       "label": "The sections are Start (from slide 1), Our gliders (from slide 3), Visit (from slide 5)",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Start",
+         1
+        ],
+        [
+         "Our gliders",
+         3
+        ],
+        [
+         "Visit",
+         5
+        ]
+       ]
+      },
+      {
+       "type": "notes",
+       "label": "The notes have a plan with a backup",
+       "fail": "Slide 1 {got}.",
+       "slide": 1,
+       "min": 5,
+       "has": [
+        "backup"
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as skylark-visitors in the Level 3 folder",
+       "fail": "Save the presentation as skylark-visitors in the Level 3 folder. Now the file {got}.",
+       "name": "skylark-visitors",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Skylark Glider Club",
+      "Subtitle: Flight without an engine",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What is a glider?",
+      "- A plane with no engine",
+      "- It floats on warm air",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: Who can fly today?",
+      "Slide 4",
+      "Layout: Title Only",
+      "Title: Our youngest pilot",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Come and watch",
+      "- We fly on Sundays at ten",
+      "[Fill in Table 1, slide 3: Glider | Ready? / Red Kite | Yes / Blue Tit | No]",
+      "[Alt text Kite, slide 4: A kite in the blue sky]",
+      "[Format slide 5, text: 28 pt, Dark Blue]",
+      "[Set slide 1: Section Start]",
+      "[Set slide 3: Section Our gliders]",
+      "[Set slide 5: Section Visit]",
+      "[Notes of slide 1: Bring a backup on a USB stick]",
+      "[Save as skylark-visitors in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: work in order",
+      "note": "Do the steps in the order of the task, and tick each one. Slide numbers change when you delete slides, so look at the titles."
+     },
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "html": "<p>Do the same project in the real program.</p><ol><li>Download the practice file and open it. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Do the seven steps. Sections are at <strong>Home</strong> &gt; <strong>Section</strong>.</li><li>Click the small arrow beside a section name. The section collapses.</li><li>Save the file as <strong>skylark-finished</strong>.</li></ol>",
+     "after": "<p>Compare your work with the model answer. Your alt text and notes can have other words.</p>",
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

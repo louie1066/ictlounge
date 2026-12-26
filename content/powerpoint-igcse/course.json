@@ -4,7 +4,7 @@
  "intro": "Ready to go further with PowerPoint? This course builds on PowerPoint Basic and gets you ready for the presentation task in the IGCSE ICT exam. You work on slides right on the page, with instant checks, and each section ends with an exam-style task, an exam tip and practice files to try in Microsoft PowerPoint.",
  "description": "A free PowerPoint course for IGCSE ICT students and anyone who knows the basics. Import slides from a text file, check them and fix them, with exam-style tasks and practice files.",
  "level": "IGCSE ICT",
- "teaches": "Microsoft PowerPoint for the IGCSE ICT presentation task: slides from a text file, checking an import, slide layouts, bullet levels, the slide master, exact size and position, lines and arrows, callouts, symbols, tables from given data, vertical bar charts, chart titles, axis titles and scale, data labels, legend, pie chart sectors",
+ "teaches": "Microsoft PowerPoint for the IGCSE ICT presentation task: slides from a text file, checking an import, slide layouts, bullet levels, the slide master, exact size and position, lines and arrows, callouts, symbols, tables from given data, vertical bar charts, chart titles, axis titles and scale, data labels, legend, pie chart sectors, video clips, audio clips, animated images, consistent transitions and animations, hidden slides, hyperlinks, ScreenTips, action buttons, slide timings, looped slide shows, handouts, notes pages",
  "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
  "trademark": "Microsoft and PowerPoint are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft or by any exam board.",
  "before": "Best after <a href=\"../powerpoint-course/index.html\">PowerPoint Basic</a>. The lessons use Microsoft 365 PowerPoint for Windows, with notes where a Mac is different. You can do every lesson on this page, even without PowerPoint. The course goes with <a href=\"../igcse-ict/presentations.html\">Unit 19 Presentations</a>. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
@@ -221,22 +221,90 @@
   {
    "number": 5,
    "title": "Sound, Video and Movement",
-   "summary": "Add video and sound clips, use the same transitions and animations, and hide a slide."
+   "summary": "Add video and sound clips, use the same transitions and animations, and hide a slide.",
+   "picture": {
+    "src": "powerpoint-igcse/section-5-sound-video-and-movement.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A slide with a video and a speaker icon, and beside it a slide list with a line through the number of slide 3"
+   },
+   "file": "section-5.json",
+   "notes": "notes-5.json",
+   "practice": {
+    "file": "powerpoint-igcse/section-5-practice.pptx",
+    "answer": "powerpoint-igcse/section-5-model-answer.pptx",
+    "data": [
+     "powerpoint-igcse/marble-run.mp4",
+     "powerpoint-igcse/finish-bell.mp3",
+     "powerpoint-igcse/spinning-wheel.gif"
+    ],
+    "text": "It has the six slides of the exam task in this section, before any change. The video, the sound and the animated image are the three files that you insert."
+   }
   },
   {
    "number": 6,
    "title": "Links and Buttons",
-   "summary": "Link to slides, files and email addresses, and add action buttons."
+   "summary": "Link to slides, files and email addresses, and add action buttons.",
+   "picture": {
+    "src": "powerpoint-igcse/section-6-links-and-buttons.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A slide with a blue link and a home button. An arrow goes from the link to another slide"
+   },
+   "file": "section-6.json",
+   "notes": "notes-6.json",
+   "practice": {
+    "file": "powerpoint-igcse/section-6-practice.pptx",
+    "answer": "powerpoint-igcse/section-6-model-answer.pptx",
+    "data": [
+     "powerpoint-igcse/price-list.pdf"
+    ],
+    "text": "It has the six slides of the exam task in this section, before any change. The apple is already in it. Keep price-list.pdf in the same folder, because one link goes to it."
+   }
   },
   {
    "number": 7,
    "title": "Showing and Printing",
-   "summary": "Set up a looping show, print handouts and notes, and save your evidence."
+   "summary": "Set up a looping show, print handouts and notes, and save your evidence.",
+   "picture": {
+    "src": "powerpoint-igcse/section-7-showing-and-printing.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A screen with slides that start again, and a printed handout with two slides on the page"
+   },
+   "file": "section-7.json",
+   "notes": "notes-7.json",
+   "practice": {
+    "file": "powerpoint-igcse/section-7-practice.pptx",
+    "answer": "powerpoint-igcse/section-7-model-answer.pptx",
+    "data": [],
+    "text": "It has the seven slides of the exam task in this section, before any change. Do you want a carousel for a real screen? Use your finished file."
+   }
   },
   {
    "number": 8,
    "title": "Practice Papers",
-   "summary": "Do two full exam-style tasks against the clock, and print your certificate."
+   "summary": "Do two full exam-style tasks against the clock, and print your certificate.",
+   "picture": {
+    "src": "powerpoint-igcse/section-8-practice-papers.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "An exam paper with five ticks beside a clock, and a certificate with a ribbon that says Well done"
+   },
+   "file": "section-8.json",
+   "notes": "notes-8.json",
+   "practice": {
+    "file": "powerpoint-igcse/section-8-practice.pptx",
+    "answer": "powerpoint-igcse/section-8-model-answer.pptx",
+    "data": [
+     "powerpoint-igcse/ice-cave.txt",
+     "powerpoint-igcse/ice-visitors.csv",
+     "powerpoint-igcse/cable-car.rtf",
+     "powerpoint-igcse/cable-rides.csv",
+     "powerpoint-igcse/section-8-model-answer-2.pptx"
+    ],
+    "text": "It is the empty presentation that both papers start from. For practice paper 1, use ice-cave.txt and ice-visitors.csv. For practice paper 2, use cable-car.rtf and cable-rides.csv. Each paper has its own model answer."
+   }
   }
  ]
 }

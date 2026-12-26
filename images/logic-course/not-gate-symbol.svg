@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>The NOT gate symbol with labels. Input A comes in on the left. The gate is a triangle with a small circle at its tip. The label says that the small circle means the opposite. Output X goes out on the right.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>The NOT gate symbol with labels. Input A comes in on the left. The gate is a triangle with a small circle at its tip. The label says that the small circle means the opposite. Output X goes out on the right.</title><defs><filter id="fnotgatesymbol-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="fnotgatesymbol-box1d4ed8" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#5378e1"/><stop offset="40%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1842b5"/></linearGradient><linearGradient id="fnotgatesymbol-boxb45309" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#c67c44"/><stop offset="40%" stop-color="#b45309"/><stop offset="100%" stop-color="#974608"/></linearGradient><linearGradient id="fnotgatesymbol-box6d28d9" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#905ce2"/><stop offset="40%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#5c22b6"/></linearGradient><linearGradient id="fnotgatesymbol-boxb91c1c" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#ca5252"/><stop offset="40%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#9b1818"/></linearGradient><linearGradient id="fnotgatesymbol-carde2e8f0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f4f6f9"/><stop offset="100%" stop-color="#e2e8f0"/></linearGradient></defs><defs><marker id="h1d4ed8-15_8-3" viewBox="0 0 10 10" refX="8.10" refY="5" markerWidth="15.8" markerHeight="15.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#fnotgatesymbol-box1d4ed8)" stroke="#1d4ed8" stroke-width=".8" stroke-linejoin="round"/></marker><marker id="hb45309-15_8-3" viewBox="0 0 10 10" refX="8.10" refY="5" markerWidth="15.8" markerHeight="15.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#fnotgatesymbol-boxb45309)" stroke="#b45309" stroke-width=".8" stroke-linejoin="round"/></marker><marker id="h6d28d9-15_8-3" viewBox="0 0 10 10" refX="8.10" refY="5" markerWidth="15.8" markerHeight="15.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#fnotgatesymbol-box6d28d9)" stroke="#6d28d9" stroke-width=".8" stroke-linejoin="round"/></marker><marker id="hb91c1c-15_8-3" viewBox="0 0 10 10" refX="8.10" refY="5" markerWidth="15.8" markerHeight="15.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#fnotgatesymbol-boxb91c1c)" stroke="#b91c1c" stroke-width=".8" stroke-linejoin="round"/></marker></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The NOT gate symbol</text>
   <path d="M130.0 210.0H203.6" stroke="#1e293b" stroke-width="5" fill="none"/>
   <path d="M415.2 210.0H488.8" stroke="#1e293b" stroke-width="5" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(139.2 95.0) scale(4.6)" fill="#ffffff" stroke="#1e293b" stroke-width="1.09" stroke-linejoin="round"/>
   <circle cx="396.8" cy="210" r="18.4" fill="#ffffff" stroke="#1e293b" stroke-width="5"/>
-  <text x="263.4" y="225.64" font-size="44" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <text x="263.4" y="226.2" font-size="45.1" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
   <text x="100" y="224" font-size="42" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
   <text x="518.8" y="224" font-size="42" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
   <text x="70" y="128" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Input</text>
-  <path d="M78 138L96 176" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M78 138L96 176" fill="none" stroke="#1d4ed8" stroke-width="3" marker-end="url(#h1d4ed8-15_8-3)"/>
   <text x="556" y="128" font-size="24" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Output</text>
-  <path d="M548 138L521 176" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M548 138L521 176" fill="none" stroke="#b45309" stroke-width="3" marker-end="url(#hb45309-15_8-3)"/>
   <text x="240" y="352" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">A triangle</text>
-  <path d="M250 326L262 288" fill="none" stroke="#6d28d9" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M250 326L262 288" fill="none" stroke="#6d28d9" stroke-width="3" marker-end="url(#h6d28d9-15_8-3)"/>
   <text x="470" y="330" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">A small circle:</text>
   <text x="470" y="358" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">“the opposite”</text>
-  <path d="M438 306L400 240" fill="none" stroke="#b91c1c" stroke-width="3" marker-end="url(#a)"/>
-  <rect x="180" y="392" width="280" height="62" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <path d="M438 306L400 240" fill="none" stroke="#b91c1c" stroke-width="3" marker-end="url(#hb91c1c-15_8-3)"/>
+  <rect x="180" y="392" width="280" height="62" rx="12" fill="url(#fnotgatesymbol-carde2e8f0)" stroke="#475569" stroke-width="3" filter="url(#fnotgatesymbol-s)"/>
   <text x="320" y="433" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X = NOT A</text>
-</svg>
+<!-- finished --></svg>

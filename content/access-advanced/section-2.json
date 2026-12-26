@@ -1,0 +1,943 @@
+{
+ "lessons": [
+  {
+   "id": "why-normalise",
+   "title": "Why Normalise? Three Problems",
+   "summary": "See what goes wrong when everything is in one table.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The trouble with one big table",
+     "html": "<!--term--><p>You start with data in one table, often from a spreadsheet.</p><!--term--><p>Repeated data gives three kinds of trouble.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Normalisation",
+       "say": "Splitting data into linked tables step by step, so that each fact is stored once."
+      },
+      {
+       "word": "Unnormalised form (UNF)",
+       "say": "Data in one table, with repeated groups or more than one value in a field."
+      },
+      {
+       "word": "Anomaly",
+       "say": "A problem that happens when you add, change or delete data in a badly designed table."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Normalisation",
+       "say": "Splitting data into linked tables step by step, so that each fact is stored once"
+      },
+      {
+       "code": "Unnormalised form (UNF)",
+       "say": "Data in one table, with repeated groups or more than one value in a field"
+      },
+      {
+       "code": "Anomaly",
+       "say": "A problem that happens when you add, change or delete data in a badly designed table"
+      }
+     ],
+     "remember": [
+      "When the same fact is stored many times, sooner or later one copy is wrong."
+     ],
+     "image": {
+      "src": "access-advanced/one-big-table.svg",
+      "alt": "One big table of bookings. Asha Bell and her town come twice, and the workshop First robot with its fee comes twice. These repeats are coloured",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Asha Bell moves to Ottery. In the big table, somebody changes only one of her two lines. What is the problem?",
+     "options": [
+      "The database now has two towns for her",
+      "The table has too few fields",
+      "Her name is deleted",
+      "The fee is wrong"
+     ],
+     "answer": 0,
+     "explain": "This is a change anomaly. Nobody knows which town is right.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "The maker space plans a new workshop, but nobody has booked it yet. Why is the big table a problem?",
+     "options": [
+      "There is no booking to put it in",
+      "The name is too long",
+      "The fee is not a number",
+      "Text cannot be stored"
+     ],
+     "answer": 0,
+     "explain": "This is an add anomaly.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Omar's booking was the only one for a workshop, and you delete it. What else do you lose?",
+     "options": [
+      "The facts about the workshop",
+      "The whole table",
+      "The primary key field",
+      "Nothing else"
+     ],
+     "answer": 0,
+     "explain": "This is a delete anomaly.",
+     "pos": 0
+    }
+   ]
+  },
+  {
+   "id": "first-normal-form",
+   "title": "First Normal Form (1NF)",
+   "summary": "Give each field one value and take away repeating groups.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One value in each field",
+     "html": "<!--term--><!--term--><!--term--><p>Fields such as Workshop1, Workshop2 and Workshop3 are a repeating group too.</p>",
+     "terms": [
+      {
+       "word": "First normal form (1NF)",
+       "say": "Each field holds one value, there are no repeating groups, and the table has a primary key."
+      },
+      {
+       "word": "Atomic",
+       "say": "A field is atomic when it holds only one item of data."
+      },
+      {
+       "word": "Repeating group",
+       "say": "The same kind of field, or the same set of fields, more than once for one record."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "First normal form (1NF)",
+       "say": "Each field holds one value, there are no repeating groups, and the table has a primary key"
+      },
+      {
+       "code": "Atomic",
+       "say": "A field is atomic when it holds only one item of data"
+      },
+      {
+       "code": "Repeating group",
+       "say": "The same kind of field, or the same set of fields, more than once for one record"
+      }
+     ],
+     "remember": [
+      "1NF: one value in each field, no repeating groups, and a primary key."
+     ],
+     "image": {
+      "src": "access-advanced/first-normal-form.svg",
+      "alt": "Before: Name holds two words and Workshops holds two values. After: First_Name and Last_Name are two fields, and each workshop has its own record",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which field is NOT atomic?",
+     "options": [
+      "Address: 12 Quay Street, Fenwick",
+      "Workshop_Name: Make a stool",
+      "Fee: 24.00",
+      "Paid: Yes"
+     ],
+     "answer": 0,
+     "explain": "It holds the street and the town together.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A table has the fields Child1, Child2 and Child3. What is wrong?",
+     "options": [
+      "It has a repeating group",
+      "It has no text",
+      "It has too few records",
+      "Nothing is wrong"
+     ],
+     "answer": 0,
+     "explain": "What happens with a fourth child?",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A table has one value in each field, but no field or pair of fields is different in every record. Is it in 1NF?",
+     "options": [
+      "No, it needs a primary key",
+      "Yes, one value is enough",
+      "No, it needs three tables",
+      "Yes, keys come in 3NF"
+     ],
+     "answer": 0,
+     "explain": "1NF needs a primary key too.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Make the fields atomic",
+     "html": "<p>This table is not in 1NF: <strong>Full_Name</strong> holds two names, and <strong>Workshop1</strong> and <strong>Workshop2</strong> are a repeating group. Change it, so that:</p><ul><li>Full_Name becomes <strong>First_Name</strong> and <strong>Last_Name</strong>;</li><li>there is one field <strong>WorkshopID</strong> and no Workshop1 or Workshop2;</li><li>the primary key is <strong>MemberID</strong> and <strong>WorkshopID</strong> together.</li></ul>",
+     "base": {
+      "tables": [],
+      "board": {
+       "mode": "normal",
+       "list": [
+        "MemberID",
+        "Full_Name",
+        "First_Name",
+        "Last_Name",
+        "Town",
+        "Workshop1",
+        "Workshop2",
+        "WorkshopID"
+       ],
+       "tables": [
+        {
+         "name": "Signups",
+         "fields": [
+          "MemberID",
+          "Full_Name",
+          "Town",
+          "Workshop1",
+          "Workshop2"
+         ]
+        }
+       ]
+      }
+     },
+     "hint": "Click a field and choose another name, delete it, or click Add field.",
+     "checks": [
+      {
+       "type": "design_normal",
+       "label": "The tables, their fields and their primary keys are right",
+       "fail": "Not yet: {got}.",
+       "is": [
+        {
+         "key": [
+          "MemberID",
+          "WorkshopID"
+         ],
+         "fields": [
+          "MemberID",
+          "First_Name",
+          "Last_Name",
+          "Town",
+          "WorkshopID"
+         ]
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "Delete field Full_Name from Signups",
+      "Delete field Workshop1 from Signups",
+      "Delete field Workshop2 from Signups",
+      "Fields of Signups: First_Name, Last_Name, WorkshopID",
+      "Field Signups.MemberID: Key = P",
+      "Field Signups.WorkshopID: Key = P"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "second-normal-form",
+   "title": "Second Normal Form (2NF)",
+   "summary": "Move fields that need only one part of the key.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The whole key",
+     "html": "<!--term--><p>Take each field that is not in the key and ask: what do I need to know to find this value?</p><!--term-->",
+     "terms": [
+      {
+       "word": "Second normal form (2NF)",
+       "say": "The table is in 1NF, and every other field depends on the whole primary key."
+      },
+      {
+       "word": "Partial dependency",
+       "say": "A field that depends on only one part of a composite key."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Second normal form (2NF)",
+       "say": "The table is in 1NF, and every other field depends on the whole primary key"
+      },
+      {
+       "code": "Partial dependency",
+       "say": "A field that depends on only one part of a composite key"
+      }
+     ],
+     "remember": [
+      "2NF: every field needs the whole key. Look for this only when the key has two or more fields."
+     ],
+     "image": {
+      "src": "access-advanced/second-normal-form.svg",
+      "alt": "Bookings has the key MemberID with SessionID. Last_Name depends on MemberID only and Session_Date depends on SessionID only, so they move to the tables Members and Sessions. Paid depends on both and stays",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Is the primary key only one field? Then a table in 1NF is in 2NF already.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "The key is OrderID with ProductID. Which field needs only a part of the key?",
+     "options": [
+      "Product_Name",
+      "Quantity",
+      "Neither of them",
+      "Both of them"
+     ],
+     "answer": 0,
+     "explain": "ProductID alone tells you the name. Quantity needs the order and the product.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A table in 1NF has the primary key MemberID, one field. Is it in 2NF?",
+     "options": [
+      "Yes, there is no part of a key",
+      "No, it needs two keys",
+      "No, it needs two tables",
+      "Yes, if it has ten fields"
+     ],
+     "answer": 0,
+     "explain": "A partial dependency needs a key with two or more fields.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does Workshop_Name go, if it depends only on WorkshopID?",
+     "options": [
+      "To a table with the key WorkshopID",
+      "To every table",
+      "Out of the database",
+      "To the end of the same table"
+     ],
+     "answer": 0,
+     "explain": "The field moves, and WorkshopID stays behind as a foreign key.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "From 1NF to 2NF",
+     "html": "<p>This table is in 1NF. Its key is MemberID with SessionID. Split it into three tables in 2NF:</p><ul><li>Last_Name and Town need only the member;</li><li>Session_Date and Room need only the session;</li><li>Paid needs both.</li></ul><p>Set the primary key of each table. The names of the tables are your choice.</p>",
+     "base": {
+      "tables": [],
+      "board": {
+       "mode": "normal",
+       "list": [
+        "MemberID",
+        "SessionID",
+        "Last_Name",
+        "Town",
+        "Session_Date",
+        "Room",
+        "Paid"
+       ],
+       "tables": [
+        {
+         "name": "Bookings",
+         "fields": [
+          [
+           "MemberID",
+           {
+            "key": "P"
+           }
+          ],
+          [
+           "SessionID",
+           {
+            "key": "P"
+           }
+          ],
+          "Last_Name",
+          "Town",
+          "Session_Date",
+          "Room",
+          "Paid"
+         ]
+        }
+       ]
+      }
+     },
+     "hint": "Add a table, and give it the key and the fields that need this key. Then delete these fields from Bookings.",
+     "checks": [
+      {
+       "type": "design_normal",
+       "label": "The tables, their fields and their primary keys are right",
+       "fail": "Not yet: {got}.",
+       "is": [
+        {
+         "key": [
+          "MemberID"
+         ],
+         "fields": [
+          "MemberID",
+          "Last_Name",
+          "Town"
+         ]
+        },
+        {
+         "key": [
+          "SessionID"
+         ],
+         "fields": [
+          "SessionID",
+          "Session_Date",
+          "Room"
+         ]
+        },
+        {
+         "key": [
+          "MemberID",
+          "SessionID"
+         ],
+         "fields": [
+          "MemberID",
+          "SessionID",
+          "Paid"
+         ]
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "Table Members: MemberID, Last_Name, Town",
+      "Field Members.MemberID: Key = P",
+      "Table Sessions: SessionID, Session_Date, Room",
+      "Field Sessions.SessionID: Key = P",
+      "Delete field Last_Name from Bookings",
+      "Delete field Town from Bookings",
+      "Delete field Session_Date from Bookings",
+      "Delete field Room from Bookings"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "third-normal-form",
+   "title": "Third Normal Form (3NF)",
+   "summary": "Move fields that depend on another field that is not the key.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Nothing but the key",
+     "html": "<!--term--><p>Now look at the fields that are not in the key. Does one of them tell you another one?</p><!--term-->",
+     "terms": [
+      {
+       "word": "Third normal form (3NF)",
+       "say": "The table is in 2NF, and no field depends on another field that is not a key."
+      },
+      {
+       "word": "Non-key dependency",
+       "say": "A field that depends on a field that is not the key, such as Room_Size on Room."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Third normal form (3NF)",
+       "say": "The table is in 2NF, and no field depends on another field that is not a key"
+      },
+      {
+       "code": "Non-key dependency",
+       "say": "A field that depends on a field that is not the key, such as Room_Size on Room"
+      }
+     ],
+     "remember": [
+      "3NF: every field needs the key, the whole key, and nothing but the key."
+     ],
+     "image": {
+      "src": "access-advanced/third-normal-form.svg",
+      "alt": "Sessions has Room and Room_Size. Room_Size depends on Room and not on the key SessionID, so Room and Room_Size go in a new table Rooms, and Room stays in Sessions as a foreign key",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Members has MemberID, Last_Name, Postcode and Town. The postcode tells you the town. Is this 3NF?",
+     "options": [
+      "No, Town depends on Postcode",
+      "Yes, it has one key",
+      "No, it has too few fields",
+      "Yes, all fields are text"
+     ],
+     "answer": 0,
+     "explain": "Town depends on a field that is not the key.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Room_Size goes to the new table Rooms. What stays in Sessions?",
+     "options": [
+      "Room, as a foreign key",
+      "Room_Size only",
+      "Neither of the two",
+      "Both fields"
+     ],
+     "answer": 0,
+     "explain": "Room links the two tables.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A table has the fields Fee, Places and Income, and Income is Fee times Places. What do you do with Income?",
+     "options": [
+      "Leave it out and work it out in a query",
+      "Make it the primary key",
+      "Give it its own table",
+      "Store it twice"
+     ],
+     "answer": 0,
+     "explain": "A value that you can work out does not need to be stored.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "From 2NF to 3NF",
+     "html": "<p>This table is in 2NF, with the key SessionID. But <strong>Tutor_Name</strong> and <strong>Tutor_Phone</strong> depend on TutorID, and <strong>Room_Size</strong> depends on Room. Make three tables in 3NF, and set the primary keys.</p>",
+     "base": {
+      "tables": [],
+      "board": {
+       "mode": "normal",
+       "list": [
+        "SessionID",
+        "Session_Date",
+        "TutorID",
+        "Tutor_Name",
+        "Tutor_Phone",
+        "Room",
+        "Room_Size"
+       ],
+       "tables": [
+        {
+         "name": "Sessions",
+         "fields": [
+          [
+           "SessionID",
+           {
+            "key": "P"
+           }
+          ],
+          "Session_Date",
+          "TutorID",
+          "Tutor_Name",
+          "Tutor_Phone",
+          "Room",
+          "Room_Size"
+         ]
+        }
+       ]
+      }
+     },
+     "hint": "TutorID and Room stay in Sessions as foreign keys.",
+     "checks": [
+      {
+       "type": "design_normal",
+       "label": "The tables, their fields and their primary keys are right",
+       "fail": "Not yet: {got}.",
+       "is": [
+        {
+         "key": [
+          "SessionID"
+         ],
+         "fields": [
+          "SessionID",
+          "Session_Date",
+          "TutorID",
+          "Room"
+         ]
+        },
+        {
+         "key": [
+          "TutorID"
+         ],
+         "fields": [
+          "TutorID",
+          "Tutor_Name",
+          "Tutor_Phone"
+         ]
+        },
+        {
+         "key": [
+          "Room"
+         ],
+         "fields": [
+          "Room",
+          "Room_Size"
+         ]
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "Table Tutors: TutorID, Tutor_Name, Tutor_Phone",
+      "Field Tutors.TutorID: Key = P",
+      "Table Rooms: Room, Room_Size",
+      "Field Rooms.Room: Key = P",
+      "Delete field Tutor_Name from Sessions",
+      "Delete field Tutor_Phone from Sessions",
+      "Delete field Room_Size from Sessions"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "from-one-file-to-3nf",
+   "title": "From One File to 3NF, Step by Step",
+   "summary": "Take a whole file through all three steps.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A plan that always works",
+     "html": "<p>In the exam you often get one CSV file and must build tables in 3NF. Do not guess. Work in order.</p><ol><li><strong>1NF:</strong> split fields with two values, and find the key.</li><li><strong>2NF:</strong> look at each part of the key. Move the fields that need only this part.</li><li><strong>3NF:</strong> look for a field that tells you another one. Move these to their own table.</li><li>Check the foreign keys: can you follow the links back to every fact?</li></ol>",
+     "remember": [
+      "Work in order: 1NF, then 2NF, then 3NF. Check the keys and the foreign keys at each step."
+     ],
+     "image": {
+      "src": "access-advanced/from-unf-to-3nf.svg",
+      "alt": "Four boxes with arrows: UNF, all in one table; 1NF, one value in each field; 2NF, needs the whole key; 3NF, needs nothing but the key",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You look at a CSV file, and the same customer name comes in 14 lines. What does this tell you?",
+     "options": [
+      "Customers need their own table",
+      "The file is broken",
+      "The name is the primary key",
+      "You must delete 13 lines"
+     ],
+     "answer": 0,
+     "explain": "Repeated data is the sign of a table that is still hidden in the file.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "After the split, Bookings has no MemberID. What went wrong?",
+     "options": [
+      "The foreign key was moved away",
+      "The table has too many records",
+      "The key is too short",
+      "Nothing, this is 3NF"
+     ],
+     "answer": 0,
+     "explain": "Without the foreign key, nobody knows who made the booking.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "One file, four tables",
+     "html": "<p>This file of the maker space has the key MemberID with SessionID. These are the facts:</p><ul><li>the <strong>member</strong> decides Last_Name;</li><li>the <strong>session</strong> decides Session_Date and WorkshopID;</li><li>the <strong>workshop</strong> decides Workshop_Name and Fee;</li><li>Paid needs the member and the session.</li></ul><p>Make four tables in 3NF. Set the primary keys.</p>",
+     "base": {
+      "tables": [],
+      "board": {
+       "mode": "normal",
+       "list": [
+        "MemberID",
+        "Last_Name",
+        "SessionID",
+        "Session_Date",
+        "WorkshopID",
+        "Workshop_Name",
+        "Fee",
+        "Paid"
+       ],
+       "tables": [
+        {
+         "name": "Bookings",
+         "fields": [
+          "MemberID",
+          "Last_Name",
+          "SessionID",
+          "Session_Date",
+          "WorkshopID",
+          "Workshop_Name",
+          "Fee",
+          "Paid"
+         ]
+        }
+       ]
+      }
+     },
+     "hint": "WorkshopID is in two tables: the primary key of one and a foreign key in the other.",
+     "checks": [
+      {
+       "type": "design_normal",
+       "label": "The tables, their fields and their primary keys are right",
+       "fail": "Not yet: {got}.",
+       "is": [
+        {
+         "key": [
+          "MemberID"
+         ],
+         "fields": [
+          "MemberID",
+          "Last_Name"
+         ]
+        },
+        {
+         "key": [
+          "SessionID"
+         ],
+         "fields": [
+          "SessionID",
+          "Session_Date",
+          "WorkshopID"
+         ]
+        },
+        {
+         "key": [
+          "WorkshopID"
+         ],
+         "fields": [
+          "WorkshopID",
+          "Workshop_Name",
+          "Fee"
+         ]
+        },
+        {
+         "key": [
+          "MemberID",
+          "SessionID"
+         ],
+         "fields": [
+          "MemberID",
+          "SessionID",
+          "Paid"
+         ]
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "Table Members: MemberID, Last_Name",
+      "Field Members.MemberID: Key = P",
+      "Table Sessions: SessionID, Session_Date, WorkshopID",
+      "Field Sessions.SessionID: Key = P",
+      "Table Workshops: WorkshopID, Workshop_Name, Fee",
+      "Field Workshops.WorkshopID: Key = P",
+      "Delete field Last_Name from Bookings",
+      "Delete field Session_Date from Bookings",
+      "Delete field WorkshopID from Bookings",
+      "Delete field Workshop_Name from Bookings",
+      "Delete field Fee from Bookings",
+      "Field Bookings.MemberID: Key = P",
+      "Field Bookings.SessionID: Key = P"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "advantages-and-disadvantages",
+   "title": "Advantages and Disadvantages",
+   "summary": "Say when normalisation helps, and what it costs.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two sides",
+     "html": "<p>Theory questions ask for both sides. Give a reason for each point.</p><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Advantages</th><th scope=\"col\">Disadvantages</th></tr></thead><tbody><tr><td>Each fact is stored once, so the file is smaller</td><td>There are more tables to design and to understand</td></tr><tr><td>A change is made in one place, so the data stays the same everywhere</td><td>A query must join tables, and this can be slower</td></tr><tr><td>You can add or delete one thing and lose nothing else</td><td>It takes more time and skill to set up</td></tr></tbody></table></div>",
+     "remember": [
+      "Normalised data is smaller and safer, but you need more tables and more joins to read it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is an advantage of normalisation?",
+     "options": [
+      "A new fee is changed in one place",
+      "There are fewer tables",
+      "Queries need no joins",
+      "It needs no planning"
+     ],
+     "answer": 0,
+     "explain": "The fee is stored once.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Why can a query on normalised data be slower?",
+     "options": [
+      "It must join several tables",
+      "The records are longer",
+      "The data is stored twice",
+      "Text is slower than numbers"
+     ],
+     "answer": 0,
+     "explain": "The computer has to match the keys of the tables.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "An exam question asks for a disadvantage. Which answer is the best?",
+     "options": [
+      "More tables, so queries need joins and are harder to write",
+      "It is bad and nobody uses it in any large company today",
+      "It takes time",
+      "It is hard"
+     ],
+     "answer": 0,
+     "explain": "It gives the point and the reason.",
+     "pos": 2
+    }
+   ]
+  },
+  {
+   "id": "frostbite-ice-cream-makers",
+   "title": "Quiz and Exam Task: Frostbite Ice Cream Makers",
+   "summary": "Answer the section quiz, then normalise a new file to 3NF.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "A table is in 1NF, and a field depends on one part of its composite key. Which form comes next?",
+     "options": [
+      "2NF",
+      "3NF",
+      "1NF again",
+      "UNF"
+     ],
+     "answer": 0,
+     "explain": "2NF takes away partial dependencies.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which field is atomic?",
+     "options": [
+      "Last_Name",
+      "Full_Address",
+      "Phone_Numbers",
+      "Name_and_Age"
+     ],
+     "answer": 0,
+     "explain": "It holds one item of data.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "In 3NF, on what does every other field depend?",
+     "options": [
+      "Only on the key",
+      "On the field beside it",
+      "On the first record",
+      "On two tables"
+     ],
+     "answer": 0,
+     "explain": "The key, the whole key, and nothing but the key.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Exam tip",
+     "html": "<p><strong>Exam tip:</strong> open the CSV file and sort it by one column at a time. Fields that always repeat together belong together in one table.</p><p>In theory questions, name the form and say what it takes away: 1NF repeating groups, 2NF partial dependencies, 3NF non-key dependencies.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Exam task: Frostbite Ice Cream Makers",
+     "html": "<p>A small factory writes everything in one file:</p><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">BatchID</th><th scope=\"col\">Made_On</th><th scope=\"col\">MakerID</th><th scope=\"col\">Maker_Name</th><th scope=\"col\">FlavourID</th><th scope=\"col\">Flavour_Name</th><th scope=\"col\">Price</th><th scope=\"col\">Litres</th></tr></thead><tbody><tr><td>B1</td><td>3-May-27</td><td>K2</td><td>Noor</td><td>F7</td><td>Mango</td><td>4.50</td><td>20</td></tr><tr><td>B1</td><td>3-May-27</td><td>K2</td><td>Noor</td><td>F3</td><td>Mint</td><td>4.00</td><td>12</td></tr><tr><td>B2</td><td>4-May-27</td><td>K5</td><td>Pavel</td><td>F7</td><td>Mango</td><td>4.50</td><td>30</td></tr></tbody></table></div><p>One <strong>batch</strong> is made on one day by one <strong>maker</strong>, and can have many <strong>flavours</strong>. <strong>Litres</strong> says how much of this flavour is in this batch. Price is the price of a litre of the flavour.</p><p>Make tables in <strong>3NF</strong> and set the primary keys.</p>",
+     "base": {
+      "tables": [],
+      "board": {
+       "mode": "normal",
+       "list": [
+        "BatchID",
+        "Made_On",
+        "MakerID",
+        "Maker_Name",
+        "FlavourID",
+        "Flavour_Name",
+        "Price",
+        "Litres"
+       ],
+       "tables": [
+        {
+         "name": "Batches",
+         "fields": [
+          "BatchID",
+          "Made_On",
+          "MakerID",
+          "Maker_Name",
+          "FlavourID",
+          "Flavour_Name",
+          "Price",
+          "Litres"
+         ]
+        }
+       ]
+      }
+     },
+     "hint": "You need four tables. The key of one table has two fields.",
+     "checks": [
+      {
+       "type": "design_normal",
+       "label": "The tables, their fields and their primary keys are right",
+       "fail": "Not yet: {got}.",
+       "is": [
+        {
+         "key": [
+          "BatchID"
+         ],
+         "fields": [
+          "BatchID",
+          "Made_On",
+          "MakerID"
+         ]
+        },
+        {
+         "key": [
+          "MakerID"
+         ],
+         "fields": [
+          "MakerID",
+          "Maker_Name"
+         ]
+        },
+        {
+         "key": [
+          "FlavourID"
+         ],
+         "fields": [
+          "FlavourID",
+          "Flavour_Name",
+          "Price"
+         ]
+        },
+        {
+         "key": [
+          "BatchID",
+          "FlavourID"
+         ],
+         "fields": [
+          "BatchID",
+          "FlavourID",
+          "Litres"
+         ]
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "Table Makers: MakerID, Maker_Name",
+      "Field Makers.MakerID: Key = P",
+      "Table Flavours: FlavourID, Flavour_Name, Price",
+      "Field Flavours.FlavourID: Key = P",
+      "Table Batch_Flavours: BatchID, FlavourID, Litres",
+      "Field Batch_Flavours.BatchID: Key = P",
+      "Field Batch_Flavours.FlavourID: Key = P",
+      "Delete field Maker_Name from Batches",
+      "Delete field FlavourID from Batches",
+      "Delete field Flavour_Name from Batches",
+      "Delete field Price from Batches",
+      "Delete field Litres from Batches",
+      "Field Batches.BatchID: Key = P"
+     ],
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

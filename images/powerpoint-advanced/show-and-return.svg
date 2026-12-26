@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A menu slide with two buttons, Kids and Staff. A click on Kids opens three slides. After the last one, the show returns to the menu</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Show and return</text>
+  <rect x="220" y="60" width="200" height="120" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="4" />
+  <text x="320.0" y="90" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Menu</text>
+  <rect x="240" y="112" width="72" height="44" rx="3" fill="#fcd34d" stroke="#1e293b" stroke-width="2" />
+  <text x="276" y="141" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Kids</text>
+  <rect x="328" y="112" width="72" height="44" rx="3" fill="#93c5fd" stroke="#1e293b" stroke-width="2" />
+  <text x="364" y="141" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Staff</text>
+  <rect x="70" y="270" width="140" height="84" rx="3" fill="#fef3c7" stroke="#475569" stroke-width="2" />
+  <text x="140.0" y="297" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Kids 1</text>
+  <rect x="250" y="270" width="140" height="84" rx="3" fill="#fef3c7" stroke="#475569" stroke-width="2" />
+  <text x="320.0" y="297" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Kids 2</text>
+  <rect x="430" y="270" width="140" height="84" rx="3" fill="#fef3c7" stroke="#475569" stroke-width="2" />
+  <text x="500.0" y="297" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Kids 3</text>
+  <path d="M212 312H246" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M392 312H426" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M250 160L160 264" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M500 266C540 200 500 130 432 120" fill="none" stroke="#b7472a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M448 108L430 119L446 132Z" fill="#b7472a" stroke="#b7472a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="556" y="180" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">return</text>
+  <text x="320" y="412" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">With return: back to the menu.</text>
+  <text x="320" y="446" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Without return: the show ends there.</text>
+</svg>

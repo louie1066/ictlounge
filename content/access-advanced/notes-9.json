@@ -1,0 +1,215 @@
+{
+ "title": "Section 9 Notes: Files and Database Systems",
+ "summary": "Notes for Access Advanced Section 9: file formats, sequential, indexed sequential and direct access, kinds of database and MIS.",
+ "concepts": [
+  {
+   "id": "file-types-and-generic-formats",
+   "lesson": "file-types-and-generic-formats",
+   "title": "File formats",
+   "intro": "<p>The format says how the data in a file is stored.</p>",
+   "terms": [
+    {
+     "term": "File format",
+     "say": "The way the data in a file is stored. The letters after the last point in the name show it, such as .csv."
+    },
+    {
+     "term": "Generic file format",
+     "say": "A file format that many different programs can open, such as .csv or .rtf."
+    }
+   ],
+   "steps": [
+    "Ask: which program does the other person have?",
+    "Ask: what must not get lost?",
+    "Choose a format, and name one advantage."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/one-file-many-programs.svg",
+     "alt": "One file in a generic format in the middle can be opened by a spreadsheet, a database, a word processor and a text editor",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "A report as .csv",
+     "why": "The layout is lost.",
+     "right": ".pdf or .rtf"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Use a generic format when you do not know which program the other person has."
+   ]
+  },
+  {
+   "id": "proprietary-and-open-source-formats",
+   "lesson": "proprietary-and-open-source-formats",
+   "title": "Proprietary and open-source",
+   "intro": "<p>One company owns a proprietary format. The rules of an open-source format are public.</p>",
+   "terms": [
+    {
+     "term": "Proprietary file format",
+     "say": "A file format that belongs to one company. It works best in the programs of this company."
+    },
+    {
+     "term": "Open-source file format",
+     "say": "A file format with public rules that everyone may use in their own programs, for free."
+    }
+   ],
+   "steps": [
+    "Name the owner or say that the rules are public.",
+    "Give an example.",
+    "Give a good point and a bad point."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "“Open-source means that it has no rules”",
+     "why": "It has rules, and everyone can read them.",
+     "right": "“Its rules are public”"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Proprietary: one company makes the rules. Open-source: the rules are public."
+   ]
+  },
+  {
+   "id": "indexed-sequential-and-direct-access",
+   "lesson": "indexed-sequential-and-direct-access",
+   "title": "File access",
+   "intro": "<p>There are three ways to find a record.</p>",
+   "terms": [
+    {
+     "term": "Sequential access",
+     "say": "Reading the records one after the other, from the start, until the right one is found."
+    },
+    {
+     "term": "Indexed sequential access",
+     "say": "The records are in order, and an index shows where to start reading."
+    },
+    {
+     "term": "Direct access",
+     "say": "The computer works out the place of a record from its key and goes straight there."
+    },
+    {
+     "term": "Hashing algorithm",
+     "say": "A calculation that turns a key into the place of the record in the file."
+    }
+   ],
+   "steps": [
+    "Are all records needed? Sequential.",
+    "All records, and sometimes one? Indexed sequential.",
+    "One record, very quickly? Direct."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/indexed-sequential-access.svg",
+     "alt": "Find member 43. The index says that numbers from 40 start at place 3. The computer goes to place 3 and reads 40, 41, 42 and then 43",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "“The index holds all the data”",
+     "why": "It holds only keys and places.",
+     "right": "“The index shows where to start”"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Indexed sequential: go near it and read on. Direct: go straight to it."
+   ]
+  },
+  {
+   "id": "kinds-of-database",
+   "lesson": "kinds-of-database",
+   "title": "Kinds of database",
+   "intro": "<p>The four models link their records in different ways.</p>",
+   "terms": [
+    {
+     "term": "Database management system (DBMS)",
+     "say": "Software to make, use and look after a database, such as Access."
+    },
+    {
+     "term": "Hierarchical database",
+     "say": "A database like a family tree. Each record has only one parent."
+    },
+    {
+     "term": "Network database",
+     "say": "A database in which a record can have many parents and many children."
+    },
+    {
+     "term": "Relational database",
+     "say": "A database with linked tables. A key in one table matches a key in another one."
+    },
+    {
+     "term": "Object-oriented database",
+     "say": "A database that stores objects. Each object keeps its data and its actions together."
+    }
+   ],
+   "steps": [
+    "Think of the picture: tree, net, tables or objects.",
+    "Say how the records are linked.",
+    "Add one good and one bad point."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/four-kinds-of-database.svg",
+     "alt": "Four small drawings. Hierarchical: a tree in which each box has one parent. Network: boxes in which one box has two parents. Relational: two tables linked by a key. Object-oriented: a box with data and actions together",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "“A network database is a database on the internet”",
+     "why": "Network is the shape of the links.",
+     "right": "“A record can have many parents”"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Tree: one parent. Network: many parents. Relational: tables and keys. Object-oriented: data and actions together."
+   ]
+  },
+  {
+   "id": "management-information-systems",
+   "lesson": "management-information-systems",
+   "title": "MIS",
+   "intro": "<p>An MIS turns data into information for managers.</p>",
+   "terms": [
+    {
+     "term": "Management information system (MIS)",
+     "say": "A system that takes data from a business and turns it into reports that help managers to decide."
+    }
+   ],
+   "steps": [
+    "Say where the data comes from.",
+    "Say what the MIS makes: summaries, charts, forecasts.",
+    "Say how the manager uses it."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/how-an-mis-works.svg",
+     "alt": "Data from sales, stock and staff goes into the MIS database. The MIS makes summaries, charts and forecasts. The manager uses them to decide",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "“The MIS decides”",
+     "why": "It only gives information.",
+     "right": "“It helps the manager to decide”"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Data goes in, information comes out, and a manager decides."
+   ]
+  }
+ ]
+}
