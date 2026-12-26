@@ -35,6 +35,14 @@ JOBS[2] = [("version-history", 5, ["c:versions", "b:Yesterday", "js:[...document
            ("passwords-to-open-and-to-change", 5, opts("river-stone-88")), ("passwords-to-open-and-to-change", 6, [*opts("", "copper-kite-31"), "c:reopen", "f:p=copper-kite-31", "B:OK"]),
            ("before-you-send-it", 5, ["c:inspect", "b:Remove All comments", "b:Remove All properties", "b:Remove All hidden text", "B:Close"]), ("before-you-send-it", 6, ["c:a11y", "b:Add a description", "f:a=A sailing boat", "B:OK", "b:Use first row", "b:Change the font", "B:Close"]),
            ("section-2-quiz-and-project", 6, [*cmp_("boat-rules-may", "boat-rules-june", "Ana"), "sel:18:00", *dec("reject", "reject"), *every("accept"), *open_("write a name here"), *RO, *opts("", "rope-and-oar-5"), *save("BOAT RULES")])]
+def fx(f, r="", w=False, ff="", rf=""): return ["c:findx", f"f:f={f}", f"f:r={r}", *([f"f:ff={ff}"] if ff else []), *([f"f:rf={rf}"] if rf else []), f"js:{{const t=document.querySelector('.pc-step.is-current .wd-toolbox [data-k=w]');if(t.checked!=={'true' if w else 'false'})t.click()}}", "B:Replace All", "B:Close"]
+NM = "(<[A-Za-z]@>), (<[A-Za-z]@>)"
+JOBS[3] = [("special-characters", 5, fx("^l", " ")), ("special-characters", 6, [*fx("^p^p", "^p"), *fx("^t", ": ")]), ("wildcards", 5, fx("<rent>", "price", True)), ("wildcards", 6, [*fx(" \\[*\\]", "", True), *fx("e?mail", "email", True)]),
+           ("sets-and-counts", 5, fx("page [0-9]{1,}", "", True, rf="b")), ("sets-and-counts", 6, [*fx(" {2,}", " ", True), *fx("^13{2,}", "^p", True), *fx("[A-C][0-9]{1,}", "", True, rf="b")]),
+           ("swap-the-parts", 5, fx(NM, "\\2 \\1", True)), ("swap-the-parts", 6, [*fx("([0-9]{2})/([0-9]{2})/([0-9]{4})", "\\3-\\2-\\1", True), *fx("([0-9]{1,})-([A-C])", "\\2\\1", True)]),
+           ("replace-formatting-and-styles", 5, fx("", "", ff="b", rf="st:h2")), ("replace-formatting-and-styles", 6, [*fx("", ff="st:h1", rf="st:h2"), *fx("", ff="u", rf="b"), *fx("", ff="u", rf="nu")]),
+           ("paste-options", 5, ["js:[...document.querySelectorAll('.pc-step.is-current .wd-rb-undo')].pop().click()", "p:4", "c:pastem", "b:Merge"]), ("paste-options", 6, ["p:4", "c:pastem", "b:Use Destination", "c:pastedef", "f:docs=merge", "B:OK"]),
+           ("section-3-quiz-and-project", 6, [*fx("^13{2,}", "^p", True), *fx(" {2,}", " ", True), *fx(" \\(*\\)", "", True), *fx(NM, "\\2 \\1", True), *fx("([0-9]{2})/([0-9]{2})/([0-9]{4})", "\\3-\\2-\\1", True), *fx("^t", ", since "), *fx("", ff="c:red", rf="st:h1"), *save("MEMBERS")])]
 # next section
 ONLY = next((x[1:] for x in argv if x.startswith("=")), "")
 async def main():

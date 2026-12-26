@@ -1,0 +1,2398 @@
+{
+ "lessons": [
+  {
+   "id": "special-characters",
+   "title": "Special Characters: ^p, ^t and Friends",
+   "summary": "Find what you cannot see: Enter, Tab and line breaks.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Press Delete two hundred times?",
+     "html": "<p>Lena copied a list of residents from an e-mail. There is an empty line after each name. She could delete them one by one. Or she asks Word to find two Enters and replace them with one.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Special character",
+       "say": "A code for a character that you cannot type in the box, such as ^p for Enter."
+      },
+      {
+       "word": "Paragraph mark",
+       "say": "The sign at the end of a paragraph. Its code is ^p."
+      }
+     ],
+     "image": {
+      "src": "word-expert/special-characters.svg",
+      "alt": "Codes for characters that you cannot see: caret p is the end of a paragraph, caret t is a tab, caret l is a line break",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Home > Editing > Replace > More > Special",
+      "win": "Ctrl + H",
+      "mac": "Control + H",
+      "note": "The menu <strong>Special</strong> has all the codes. Click <strong>Find In &gt; Main Document</strong> on the tab Find to see all the places at once."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the code ^p^p find?",
+     "options": [
+      "Two paragraph marks: an empty line",
+      "The letters pp",
+      "Two pages",
+      "Two tabs"
+     ],
+     "answer": 0,
+     "explain": "One ends the line with text, and the other one is the empty line."
+    },
+    {
+     "type": "learn",
+     "title": "Clean the list",
+     "html": "<ol><li>Click ¶ to see the marks.</li><li>Click <strong>Find and Replace</strong>. Find what: <code>^p^p</code>. Replace with: <code>^p</code>. Click <strong>Replace All</strong>.</li><li>There is still an empty line. Click <strong>Replace All</strong> again.</li><li>Now replace <code>^t</code> with <code>, flat </code> (with a space at the end).</li></ol>",
+     "doc": {
+      "paras": [
+       "Ana Silva\t12A",
+       "",
+       "Ben Cole\t14C",
+       "",
+       "",
+       "Dina Haddad\t9B"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "^p",
+       "say": "Enter"
+      },
+      {
+       "code": "^t",
+       "say": "Tab"
+      },
+      {
+       "code": "^l",
+       "say": "Line break"
+      },
+      {
+       "code": "^&",
+       "say": "What was found"
+      }
+     ],
+     "remember": [
+      "^p is Enter and ^t is Tab.",
+      "To delete empty lines, replace ^p^p with ^p. Do it again until nothing is found."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You replace ^p with nothing in the whole document. What happens?",
+     "options": [
+      "All the text is one long paragraph",
+      "The text is gone",
+      "Only the empty lines go",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "Without paragraph marks there are no paragraphs. Click Undo!"
+    },
+    {
+     "type": "fill",
+     "ask": "Which code is it?",
+     "code": [
+      "Enter: [[^p]]",
+      "Tab: [[^t]]",
+      "Any digit: [[^#]]"
+     ],
+     "extra": [
+      "^x",
+      "^2"
+     ],
+     "explain": "You can click the codes under Special."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: lines that are not lines",
+     "html": "<p>Somebody pressed Shift + Enter to make lines. In a wide letter, the text stops in the middle. Make one normal sentence: replace every <strong>line break</strong> with a <strong>space</strong>.</p>",
+     "doc": {
+      "paras": [
+       "Bring your key,\u000byour papers\u000band a pen.",
+       "The office is in house A."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "hint": "The code of a line break is ^l, with a small L.",
+     "checks": [
+      {
+       "type": "lines",
+       "label": "Every line is right",
+       "fail": "Your document {got}. Compare your page with the task, letter by letter.",
+       "is": [
+        "Bring your key, your papers and a pen.",
+        "The office is in house A."
+       ]
+      }
+     ],
+     "solution": [
+      "Click Find and Replace. Find what: ^l. Replace with:  . Click Replace All. Type one space in the box Replace with."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Bring your key, your papers and a pen."
+       },
+       {
+        "t": "The office is in house A."
+       }
+      ],
+      "jobs": {
+       "fx": [
+        {
+         "f": "^l",
+         "r": " ",
+         "w": false,
+         "n": 2
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a neat notice",
+     "html": "<ol><li>Delete the empty lines.</li><li>Replace each <strong>tab</strong> with a colon and a space: <code>: </code></li></ol>",
+     "doc": {
+      "paras": [
+       "Bins",
+       "",
+       "Put the blue bin out on Monday.",
+       "",
+       "Put the green bin out on Friday.",
+       "Glass\tMonday",
+       "Paper\tFriday"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "hint": "Two searches. The first one is ^p^p.",
+     "checks": [
+      {
+       "type": "lines",
+       "label": "Every line is right",
+       "fail": "Your document {got}. Compare your page with the task, letter by letter.",
+       "is": [
+        "Bins",
+        "Put the blue bin out on Monday.",
+        "Put the green bin out on Friday.",
+        "Glass: Monday",
+        "Paper: Friday"
+       ]
+      },
+      {
+       "type": "replaced",
+       "label": "You used Replace All",
+       "fail": "Your document {got}. Use Find and Replace, not the Delete key."
+      }
+     ],
+     "solution": [
+      "Click Find and Replace. Find what: ^p^p. Replace with: ^p. Click Replace All.",
+      "Click Find and Replace. Find what: ^t. Replace with: : . Click Replace All."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Bins"
+       },
+       {
+        "t": "Put the blue bin out on Monday."
+       },
+       {
+        "t": "Put the green bin out on Friday."
+       },
+       {
+        "t": "Glass: Monday"
+       },
+       {
+        "t": "Paper: Friday"
+       }
+      ],
+      "jobs": {
+       "fx": [
+        {
+         "f": "^p^p",
+         "r": "^p",
+         "w": false,
+         "n": 2
+        },
+        {
+         "f": "^t",
+         "r": ": ",
+         "w": false,
+         "n": 2
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "wildcards",
+   "title": "Wildcards: ? * @ < >",
+   "summary": "Find words that are almost the same.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "gray or grey?",
+     "html": "<p>Two people wrote the house rules. One writes gray, the other one grey. A wildcard finds both with one search: <code>gr?y</code>.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Wildcard",
+       "say": "A sign that stands for other characters, such as ? for one character."
+      },
+      {
+       "word": "Use wildcards",
+       "say": "The tick box that turns the wildcards on. Then Word also looks at capital letters."
+      }
+     ],
+     "image": {
+      "src": "word-expert/wildcards.svg",
+      "alt": "Four wildcards: question mark is one character, star is any number of characters, less than is the start of a word, greater than is the end of a word",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Home > Editing > Replace > More > Use wildcards",
+      "win": "Ctrl + H",
+      "mac": "Control + H",
+      "note": "Under the box Find what, you see “Options: Use Wildcards”. Word keeps this tick for the next search, so take it away when you are done."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which words does c?t find?",
+     "options": [
+      "cat and cut, but not coat",
+      "cat, cut and coat",
+      "only c?t",
+      "every word with c"
+     ],
+     "answer": 0,
+     "explain": "? is exactly one character."
+    },
+    {
+     "type": "learn",
+     "title": "Try four patterns",
+     "html": "<ol><li>Tick <strong>Use wildcards</strong>. Find what: <code>gr?y</code>. Click <strong>Find All</strong>. How many?</li><li>Find <code>\\(*\\) </code> with a space at the end. The \\ says: a real bracket, please. What is yellow now?</li><li>Leave Replace with empty and click <strong>Replace All</strong>.</li><li>Find <code>&lt;rent&gt;</code>. It finds only the whole word.</li></ol>",
+     "doc": {
+      "paras": [
+       "The gray door is for house A.",
+       "The grey door is for house B.",
+       "The rent (see page 4) is £450.",
+       "The deposit (see page 6) is £300.",
+       "You can rent a parking place."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "?",
+       "say": "One character"
+      },
+      {
+       "code": "*",
+       "say": "Any number of characters"
+      },
+      {
+       "code": "@",
+       "say": "One or more of the character before it"
+      },
+      {
+       "code": "<  >",
+       "say": "Start and end of a word"
+      },
+      {
+       "code": "\\",
+       "say": "The next sign is a normal character"
+      }
+     ],
+     "remember": [
+      "Tick Use wildcards first.",
+      "? is one character. * is any number of characters, so test it with Find All."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Your text has one ( and no ) in this paragraph. The next ) is on page 9. You search for \\(*\\). What is found?",
+     "options": [
+      "Everything up to page 9",
+      "Nothing",
+      "Only the bracket",
+      "One word"
+     ],
+     "answer": 0,
+     "explain": "A * goes on over paragraphs until it finds the next part. So click Find All first."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the patterns.",
+     "code": [
+      "organise and organize: organi[[?]]e",
+      "words that start with un: [[<]]un",
+      "words that end in ing: ing[[>]]"
+     ],
+     "extra": [
+      "#",
+      "&"
+     ],
+     "explain": "These signs work only with Use wildcards."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: parents and prices",
+     "html": "<p>Tom wanted to change the word <strong>rent</strong> to <strong>price</strong>. His first try gave “papricess” instead of parents! Do it right: only the whole word.</p>",
+     "doc": {
+      "paras": [
+       "Pay the rent on the first day.",
+       "Our parents live here too.",
+       "The rent is £450."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "hint": "Put < and > around the word, and tick Use wildcards.",
+     "checks": [
+      {
+       "type": "lines",
+       "label": "Every line is right",
+       "fail": "Your document {got}. Compare your page with the task, letter by letter.",
+       "is": [
+        "Pay the price on the first day.",
+        "Our parents live here too.",
+        "The price is £450."
+       ]
+      },
+      {
+       "type": "replaced",
+       "label": "You used wildcards",
+       "fail": "Your document {got}. Tick Use wildcards.",
+       "wild": true
+      }
+     ],
+     "solution": [
+      "Click Find and Replace. Find what: <rent>. Replace with: price. Tick Use wildcards. Click Replace All."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Pay the price on the first day."
+       },
+       {
+        "t": "Our parents live here too."
+       },
+       {
+        "t": "The price is £450."
+       }
+      ],
+      "jobs": {
+       "fx": [
+        {
+         "f": "<rent>",
+         "r": "price",
+         "w": true,
+         "n": 2
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tidy up the flat list",
+     "html": "<ol><li>Take away every note in square brackets, such as <strong>[free]</strong>, with the space before it. One Replace All is enough.</li><li>Write <strong>email</strong> in both places: <code>e?mail</code> finds only one of them.</li></ol>",
+     "doc": {
+      "paras": [
+       "Flat 1A [free] has two rooms.",
+       "Flat 2C [let] has one room.",
+       "Flat 3B [free] has three rooms.",
+       "Send an email or an e mail to us."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "hint": "In the first pattern, write \\[ and \\] for real brackets, and * between them. Start with a space.",
+     "checks": [
+      {
+       "type": "lines",
+       "label": "Every line is right",
+       "fail": "Your document {got}. Compare your page with the task, letter by letter.",
+       "is": [
+        "Flat 1A has two rooms.",
+        "Flat 2C has one room.",
+        "Flat 3B has three rooms.",
+        "Send an email or an email to us."
+       ]
+      },
+      {
+       "type": "replaced",
+       "label": "You used wildcards",
+       "fail": "Your document {got}. Tick Use wildcards.",
+       "wild": true
+      }
+     ],
+     "solution": [
+      "Click Find and Replace. Find what:  \\[*\\] (a space). Replace with: (empty). Tick Use wildcards. Click Replace All.",
+      "Click Find and Replace. Find what: e?mail. Replace with: email. Tick Use wildcards. Click Replace All."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Flat 1A has two rooms."
+       },
+       {
+        "t": "Flat 2C has one room."
+       },
+       {
+        "t": "Flat 3B has three rooms."
+       },
+       {
+        "t": "Send an email or an email to us."
+       }
+      ],
+      "jobs": {
+       "fx": [
+        {
+         "f": " \\[*\\]",
+         "r": "",
+         "w": true,
+         "n": 3
+        },
+        {
+         "f": "e?mail",
+         "r": "email",
+         "w": true,
+         "n": 1
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "sets-and-counts",
+   "title": "Sets and Counts: [0-9] and {2,4}",
+   "summary": "Say which characters you want, and how many.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Find a year, any year",
+     "html": "<p>How do you find all the years in a text? You do not know which years are there. But you know what a year looks like: four digits. <code>[0-9]{4}</code> finds each of them.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Set",
+       "say": "Characters in [ ]. Word finds one of them."
+      },
+      {
+       "word": "Range",
+       "say": "A set from one character to another, such as [0-9]."
+      },
+      {
+       "word": "Count",
+       "say": "A number in { }. It says how many times the character before it comes."
+      }
+     ],
+     "image": {
+      "src": "word-expert/sets-and-counts.svg",
+      "alt": "Square brackets give a set of characters: 0 to 9 is one digit. Curly brackets give how many: 2 comma 4 is two to four",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Home > Editing > Replace > More > Use wildcards",
+      "win": "Ctrl + H",
+      "mac": "Control + H",
+      "note": "Under the box Find what, you see “Options: Use Wildcards”. Word keeps this tick for the next search, so take it away when you are done."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does [A-C][0-9]{2} find?",
+     "options": [
+      "B12",
+      "D12",
+      "B1",
+      "b12"
+     ],
+     "answer": 0,
+     "explain": "One capital from A to C, and then two digits. With wildcards, capitals matter."
+    },
+    {
+     "type": "learn",
+     "title": "Sets and counts",
+     "html": "<ol><li>Tick <strong>Use wildcards</strong>. Find <code>[0-9]{4}</code> and click <strong>Find All</strong>. £1200 and 0134 have four digits too!</li><li>Find <code>&lt;20[0-9]{2}&gt;</code>. Now there are only the years.</li><li>Find <code>^p^p</code>. Read the message.</li><li>Find <code>^13{2,}</code> and replace it with <code>^p</code>. All the empty lines go at once.</li></ol>",
+     "doc": {
+      "paras": [
+       "Flat 7 costs £450 since 2026.",
+       "Flat 12 costs £1200 since 2027.",
+       "Phone: 555 0134",
+       "",
+       "",
+       "",
+       "Code: GR-204"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "[abc]",
+       "say": "a, b or c"
+      },
+      {
+       "code": "[0-9]",
+       "say": "One digit"
+      },
+      {
+       "code": "[!0-9]",
+       "say": "No digit"
+      },
+      {
+       "code": "{3}",
+       "say": "Exactly 3"
+      },
+      {
+       "code": "{2,}",
+       "say": "2 or more"
+      },
+      {
+       "code": "^13",
+       "say": "Enter, with wildcards"
+      }
+     ],
+     "remember": [
+      "[ ] says which characters. { } says how many.",
+      "With wildcards, write ^13 and not ^p in Find what."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The text says “flat 7, flat 12”. What does <[0-9]{1}> find?",
+     "options": [
+      "Only 7",
+      "7 and 12",
+      "7, 1 and 2",
+      "Only 12"
+     ],
+     "answer": 0,
+     "explain": "< and > say that the number starts and ends there. 12 has two digits."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the patterns.",
+     "code": [
+      "Two or more spaces: a space and [[{2,}]]",
+      "A small letter: [[[a-z]]]",
+      "Everything but a digit: [[[!0-9]]]"
+     ],
+     "extra": [
+      "{,2}",
+      "[9-0]"
+     ],
+     "explain": "A range goes up: [0-9], not [9-0]."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: only the page numbers",
+     "html": "<p>We want <strong>bold</strong> page numbers: page <strong>4</strong> and page <strong>12</strong>. Lena’s pattern was <code>[0-9]{1,}</code>. It also changed the year and the phone number! Make only the words <strong>page 4</strong> and <strong>page 12</strong> bold.</p>",
+     "doc": {
+      "paras": [
+       "Read page 4 and page 12.",
+       "The house was built in 1987.",
+       "Call 555 0134 after 9:00."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "hint": "Put the word page and a space in front of the digits. New format: Bold.",
+     "checks": [
+      {
+       "type": "looks",
+       "label": "page 4 and page 12 are bold",
+       "fail": "Your document {got}. Choose Bold under New format.",
+       "words": [
+        "page 4",
+        "page 12"
+       ],
+       "is": {
+        "b": true
+       }
+      },
+      {
+       "type": "looks",
+       "label": "The other numbers are not bold",
+       "fail": "Your document {got}. Click Undo and make the pattern stricter.",
+       "words": [
+        "1987",
+        "555 0134",
+        "9:00",
+        "Read",
+        "and"
+       ],
+       "is": {
+        "b": false
+       }
+      },
+      {
+       "type": "lines",
+       "label": "The words did not change",
+       "fail": "Your document {got}. Compare your page with the task, letter by letter.",
+       "is": [
+        "Read page 4 and page 12.",
+        "The house was built in 1987.",
+        "Call 555 0134 after 9:00."
+       ]
+      },
+      {
+       "type": "replaced",
+       "label": "You used wildcards",
+       "fail": "Your document {got}. Tick Use wildcards.",
+       "wild": true
+      }
+     ],
+     "solution": [
+      "Click Find and Replace. Find what: page [0-9]{1,}. Leave Replace with empty. New format: Bold. Tick Use wildcards. Click Replace All."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Read page 4 and page 12.",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          6,
+          "b"
+         ],
+         [
+          5,
+          ""
+         ],
+         [
+          7,
+          "b"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The house was built in 1987."
+       },
+       {
+        "t": "Call 555 0134 after 9:00."
+       }
+      ],
+      "jobs": {
+       "fx": [
+        {
+         "f": "page [0-9]{1,}",
+         "r": "",
+         "w": true,
+         "n": 2
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: spaces, lines and flats",
+     "html": "<p>Three jobs, three patterns:</p><ol><li>Two or more spaces become <strong>one</strong> space.</li><li>The empty lines go away.</li><li>Every flat number, such as A7 or B12, is <strong>bold</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       "The  keys   are in the office.",
+       "Ask    for   Lena.",
+       "",
+       "",
+       "",
+       "Flat A7 and flat B12 are free.",
+       "Flat C3 is not free."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "hint": "The flats: a set [A-C], then [0-9] with a count.",
+     "checks": [
+      {
+       "type": "lines",
+       "label": "Every line is right",
+       "fail": "Your document {got}. Compare your page with the task, letter by letter.",
+       "is": [
+        "The keys are in the office.",
+        "Ask for Lena.",
+        "Flat A7 and flat B12 are free.",
+        "Flat C3 is not free."
+       ]
+      },
+      {
+       "type": "looks",
+       "label": "The flat numbers are bold",
+       "fail": "Your document {got}. Find [A-C][0-9]{1,} and choose Bold.",
+       "words": [
+        "A7",
+        "B12",
+        "C3"
+       ],
+       "is": {
+        "b": true
+       }
+      },
+      {
+       "type": "looks",
+       "label": "The other words are not bold",
+       "fail": "Your document {got}. Click Undo.",
+       "words": [
+        "Flat",
+        "Lena",
+        "free"
+       ],
+       "is": {
+        "b": false
+       }
+      },
+      {
+       "type": "replaced",
+       "label": "You used wildcards",
+       "fail": "Your document {got}. Tick Use wildcards.",
+       "wild": true
+      }
+     ],
+     "solution": [
+      "Click Find and Replace. Find what:  {2,} (a space). Replace with:  . Tick Use wildcards. Click Replace All.",
+      "Click Find and Replace. Find what: ^13{2,}. Replace with: ^p. Tick Use wildcards. Click Replace All.",
+      "Click Find and Replace. Find what: [A-C][0-9]{1,}. Leave Replace with empty. New format: Bold. Tick Use wildcards. Click Replace All."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "The keys are in the office."
+       },
+       {
+        "t": "Ask for Lena."
+       },
+       {
+        "t": "Flat A7 and flat B12 are free.",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          2,
+          "b"
+         ],
+         [
+          10,
+          ""
+         ],
+         [
+          3,
+          "b"
+         ],
+         [
+          10,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Flat C3 is not free.",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          2,
+          "b"
+         ],
+         [
+          13,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "fx": [
+        {
+         "f": " {2,}",
+         "r": " ",
+         "w": true,
+         "n": 4
+        },
+        {
+         "f": "^13{2,}",
+         "r": "^p",
+         "w": true,
+         "n": 1
+        },
+        {
+         "f": "[A-C][0-9]{1,}",
+         "r": "",
+         "w": true,
+         "n": 3
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "swap-the-parts",
+   "title": "Swap the Parts: ( ) and \\1",
+   "summary": "Turn “Haddad, Dina” into “Dina Haddad”.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Sixty names the wrong way round",
+     "html": "<p>The bank sends a list: last name, comma, first name. Our labels need the first name first. With groups, Word remembers each part, and you put them back in a new order.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Group",
+       "say": "A part of the pattern in ( ). Word remembers it."
+      },
+      {
+       "word": "\\1 and \\2",
+       "say": "The first and the second group. You use them in Replace with."
+      }
+     ],
+     "image": {
+      "src": "word-expert/swap-the-parts.svg",
+      "alt": "Round brackets make parts. Part 1 is Haddad and part 2 is Dina. Backslash 2 space backslash 1 gives Dina Haddad",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Home > Editing > Replace > More > Use wildcards",
+      "win": "Ctrl + H",
+      "mac": "Control + H",
+      "note": "Word can keep up to nine groups: \\1 to \\9."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Find what: (a)(b)(c). Replace with: \\3\\1. What do you get from abc?",
+     "options": [
+      "ca",
+      "abc",
+      "31",
+      "cba"
+     ],
+     "answer": 0,
+     "explain": "\\3 is c and \\1 is a. The second group is not used, so b is gone."
+    },
+    {
+     "type": "learn",
+     "title": "Turn the names around",
+     "html": "<ol><li>Tick <strong>Use wildcards</strong>. Find what: <code>(&lt;[A-Za-z]@&gt;), (&lt;[A-Za-z]@&gt;)</code></li><li><code>&lt;[A-Za-z]@&gt;</code> is one whole word. The brackets make it a group.</li><li>Replace with: <code>\\2 \\1</code>, with a space between them. Click <strong>Replace All</strong>.</li><li>Click <strong>Undo</strong>. Now try <code>\\2 X \\1</code>.</li></ol>",
+     "doc": {
+      "paras": [
+       "Silva, Ana",
+       "Cole, Ben",
+       "Haddad, Dina"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ],
+      "jobs": {
+       "box": {
+        "f": "(<[A-Za-z]@>), (<[A-Za-z]@>)",
+        "r": "",
+        "w": true
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "( )",
+       "say": "Keep this part"
+      },
+      {
+       "code": "\\1",
+       "say": "The first part"
+      },
+      {
+       "code": "\\2 \\1",
+       "say": "Second, a space, first"
+      },
+      {
+       "code": "^&",
+       "say": "All that was found"
+      }
+     ],
+     "remember": [
+      "Put ( ) around each part that you want to keep.",
+      "Use \\1 and \\2 in Replace with. Text without brackets is gone."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Find what: ([0-9]{2}):([0-9]{2}). Replace with: \\1.\\2. The text is 14:30. What is the result?",
+     "options": [
+      "14.30",
+      "30.14",
+      "\\1.\\2",
+      "14:30"
+     ],
+     "answer": 0,
+     "explain": "The colon has no brackets. You type a full stop in its place."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the job.",
+     "code": [
+      "Find: [[(]]<*>), (<*>)",
+      "Replace with: \\2 [[\\1]]",
+      "Haddad, Dina becomes [[Dina]] Haddad"
+     ],
+     "extra": [
+      "[",
+      "Haddad,"
+     ],
+     "explain": "Each ( needs a )."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: no space between the names",
+     "html": "<p>Tom used <code>\\2\\1</code>. The result was “FayOkafor”. Turn the names around with <strong>one space</strong> between them.</p>",
+     "doc": {
+      "paras": [
+       "Okafor, Fay",
+       "Reuter, Hans",
+       "Costa, Ines"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "hint": "The pattern is ready in the lesson step before. Look at Replace with.",
+     "checks": [
+      {
+       "type": "lines",
+       "label": "Every line is right",
+       "fail": "Your document {got}. Compare your page with the task, letter by letter.",
+       "is": [
+        "Fay Okafor",
+        "Hans Reuter",
+        "Ines Costa"
+       ]
+      },
+      {
+       "type": "replaced",
+       "label": "You used wildcards",
+       "fail": "Your document {got}. Tick Use wildcards.",
+       "wild": true,
+       "max": 2
+      }
+     ],
+     "solution": [
+      "Click Find and Replace. Find what: (<[A-Za-z]@>), (<[A-Za-z]@>). Replace with: \\2 \\1. Tick Use wildcards. Click Replace All."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Fay Okafor"
+       },
+       {
+        "t": "Hans Reuter"
+       },
+       {
+        "t": "Ines Costa"
+       }
+      ],
+      "jobs": {
+       "fx": [
+        {
+         "f": "(<[A-Za-z]@>), (<[A-Za-z]@>)",
+         "r": "\\2 \\1",
+         "w": true,
+         "n": 3
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: dates and doors",
+     "html": "<ol><li>Our computer needs dates with the year first: 05/03/2027 becomes <strong>2027-03-05</strong>.</li><li>The doors have new signs: 12-A becomes <strong>A12</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       "Rent day: 05/03/2027",
+       "Repair: 17/04/2027",
+       "Flat 12-A",
+       "Flat 7-C"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "hint": "For the date you need three groups: two digits, two digits, four digits. The / has no brackets.",
+     "checks": [
+      {
+       "type": "lines",
+       "label": "Every line is right",
+       "fail": "Your document {got}. Compare your page with the task, letter by letter.",
+       "is": [
+        "Rent day: 2027-03-05",
+        "Repair: 2027-04-17",
+        "Flat A12",
+        "Flat C7"
+       ]
+      },
+      {
+       "type": "replaced",
+       "label": "You used wildcards",
+       "fail": "Your document {got}. Tick Use wildcards.",
+       "wild": true
+      }
+     ],
+     "solution": [
+      "Click Find and Replace. Find what: ([0-9]{2})/([0-9]{2})/([0-9]{4}). Replace with: \\3-\\2-\\1. Tick Use wildcards. Click Replace All.",
+      "Click Find and Replace. Find what: ([0-9]{1,})-([A-C]). Replace with: \\2\\1. Tick Use wildcards. Click Replace All."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Rent day: 2027-03-05"
+       },
+       {
+        "t": "Repair: 2027-04-17"
+       },
+       {
+        "t": "Flat A12"
+       },
+       {
+        "t": "Flat C7"
+       }
+      ],
+      "jobs": {
+       "fx": [
+        {
+         "f": "([0-9]{2})/([0-9]{2})/([0-9]{4})",
+         "r": "\\3-\\2-\\1",
+         "w": true,
+         "n": 2
+        },
+        {
+         "f": "([0-9]{1,})-([A-C])",
+         "r": "\\2\\1",
+         "w": true,
+         "n": 2
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "replace-formatting-and-styles",
+   "title": "Replace Formatting and Styles",
+   "summary": "Change every red heading in one click, without a single word in the box.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Headings without a style",
+     "html": "<p>An old handbook has red, bold headings. Nobody used a style, so there is no contents list and no way to change them all. Word can search for a <strong>look</strong>. Leave the box empty and choose the format.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Format to find",
+       "say": "Word looks for a look or a style, with or without words."
+      }
+     ],
+     "image": {
+      "src": "word-expert/replace-a-format.svg",
+      "alt": "Find a format without any words: every red text becomes the style Heading 2",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Home > Editing > Replace > More > Format > Font or Style",
+      "note": "First click in the box, then choose the format. It is under the box. <strong>No Formatting</strong> takes it away again."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Find what is empty, and the format is Bold. What does Word find?",
+     "options": [
+      "All bold text",
+      "Nothing",
+      "All text",
+      "The word bold"
+     ],
+     "answer": 0,
+     "explain": "The format alone is enough."
+    },
+    {
+     "type": "learn",
+     "title": "Red becomes Heading 2",
+     "html": "<ol><li>Click <strong>Find and Replace</strong>. Leave both boxes empty.</li><li>Format to find: <strong>Font color: Red</strong>. New format: <strong>Style: Heading 2</strong>.</li><li>Click <strong>Replace All</strong>. The three headings have a real style now.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Parking",
+        "look": "b c:red"
+       },
+       "Each flat has one place.",
+       {
+        "t": "Bicycles",
+        "look": "b c:red"
+       },
+       "Bikes stay in the yard.",
+       {
+        "t": "Bins",
+        "look": "b c:red"
+       },
+       "Put the bins out on Monday."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "Format to find",
+       "say": "Look for a format or a style"
+      },
+      {
+       "code": "New format",
+       "say": "Give what was found a new one"
+      },
+      {
+       "code": "No Formatting",
+       "say": "In Word: start again without a format"
+      }
+     ],
+     "remember": [
+      "You can find a format without any words.",
+      "Give text a style, not only a look. Then you can change it later in one place."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You replace the style Heading 2 with Heading 1. What happens to the words of the headings?",
+     "options": [
+      "They stay the same",
+      "They are deleted",
+      "They become bold only",
+      "They move up"
+     ],
+     "answer": 0,
+     "explain": "The boxes are empty, so the words stay. Only the style changes."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Leave the box Find what [[empty]].",
+      "Choose the [[format]] to find.",
+      "A [[style]] is better than a look."
+     ],
+     "extra": [
+      "full",
+      "page"
+     ],
+     "explain": "You can also find a word only where it is bold."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: too much bold",
+     "html": "<p>The two headings should be <strong>Heading 2</strong>. Lena changed all <em>italic</em> text by mistake and clicked Undo. Which format must she find? The words in italics stay as they are.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Office hours",
+        "m": [
+         [
+          12,
+          "b"
+         ]
+        ]
+       },
+       {
+        "t": "We are open on weekdays.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          8,
+          "i"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Emergency",
+        "m": [
+         [
+          9,
+          "b"
+         ]
+        ]
+       },
+       {
+        "t": "Call at any time.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          8,
+          "i"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "hint": "Look at the headings: what is special about them?",
+     "checks": [
+      {
+       "type": "outline",
+       "label": "The two headings are Heading 2",
+       "fail": "Your document {got}. Find the format Bold and choose Style: Heading 2.",
+       "is": [
+        [
+         2,
+         "Office hours"
+        ],
+        [
+         2,
+         "Emergency"
+        ]
+       ]
+      },
+      {
+       "type": "looks",
+       "label": "The italic words are still italic",
+       "fail": "Your document {got}. Click Undo and find Bold, not Italic.",
+       "words": [
+        "weekdays",
+        "any time"
+       ],
+       "is": {
+        "i": true
+       }
+      }
+     ],
+     "solution": [
+      "Click Find and Replace. Leave Find what empty. Format to find: Bold. Leave Replace with empty. New format: Style: Heading 2. Click Replace All."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Office hours",
+        "m": [
+         [
+          12,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4"
+       },
+       {
+        "t": "We are open on weekdays.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          8,
+          "i"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Emergency",
+        "m": [
+         [
+          9,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4"
+       },
+       {
+        "t": "Call at any time.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          8,
+          "i"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "fx": [
+        {
+         "f": "",
+         "r": "",
+         "w": false,
+         "n": 2
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: modern looks",
+     "html": "<ol><li>Change every <strong>Heading 1</strong> to <strong>Heading 2</strong>.</li><li>Underlined words look like links. Change <strong>Underline</strong> to <strong>Bold</strong>, then take the underline away.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Moving in",
+        "m": [
+         [
+          9,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Bring your papers.",
+        "m": [
+         [
+          11,
+          ""
+         ],
+         [
+          6,
+          "u"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Moving out",
+        "m": [
+         [
+          10,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Give all the keys back.",
+        "m": [
+         [
+          13,
+          ""
+         ],
+         [
+          4,
+          "u"
+         ],
+         [
+          6,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The deposit comes back in 14 days.",
+        "m": [
+         [
+          26,
+          ""
+         ],
+         [
+          7,
+          "u"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "hint": "Find Underline and choose Bold. Then find Underline again and choose No underline.",
+     "checks": [
+      {
+       "type": "outline",
+       "label": "Both headings are Heading 2",
+       "fail": "Your document {got}. Find Style: Heading 1.",
+       "is": [
+        [
+         2,
+         "Moving in"
+        ],
+        [
+         2,
+         "Moving out"
+        ]
+       ]
+      },
+      {
+       "type": "looks",
+       "label": "The three places are bold",
+       "fail": "Your document {got}. Find Underline, New format: Bold.",
+       "words": [
+        "papers",
+        "keys",
+        "14 days"
+       ],
+       "is": {
+        "b": true
+       }
+      },
+      {
+       "type": "looks",
+       "label": "Nothing is underlined",
+       "fail": "Your document {got}. Find Underline, New format: No underline.",
+       "words": "*",
+       "is": {
+        "u": false
+       }
+      }
+     ],
+     "solution": [
+      "Click Find and Replace. Leave Find what empty. Format to find: Style: Heading 1. Leave Replace with empty. New format: Style: Heading 2. Click Replace All.",
+      "Click Find and Replace. Leave Find what empty. Format to find: Underline. Leave Replace with empty. New format: Bold. Click Replace All.",
+      "Click Find and Replace. Leave Find what empty. Format to find: Underline. Leave Replace with empty. New format: nu. Click Replace All."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Moving in",
+        "m": [
+         [
+          9,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4"
+       },
+       {
+        "t": "Bring your papers.",
+        "m": [
+         [
+          11,
+          ""
+         ],
+         [
+          6,
+          "b"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Moving out",
+        "m": [
+         [
+          10,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4"
+       },
+       {
+        "t": "Give all the keys back.",
+        "m": [
+         [
+          13,
+          ""
+         ],
+         [
+          4,
+          "b"
+         ],
+         [
+          6,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The deposit comes back in 14 days.",
+        "m": [
+         [
+          26,
+          ""
+         ],
+         [
+          7,
+          "b"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "fx": [
+        {
+         "f": "",
+         "r": "",
+         "w": false,
+         "n": 2
+        },
+        {
+         "f": "",
+         "r": "",
+         "w": false,
+         "n": 3
+        },
+        {
+         "f": "",
+         "r": "",
+         "w": false,
+         "n": 3
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "paste-options",
+   "title": "Paste Options, and Your Default Paste",
+   "summary": "Four ways to paste, and one that is always right for you.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Blue letters in your letter",
+     "html": "<p>You copy two lines from a website. In your document they are big, blue and yellow. The text is right, but the look is wrong. Choose how to paste it.</p><!--term--><!--term--><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Keep Source Formatting",
+       "say": "The text keeps the look that it had where you copied it."
+      },
+      {
+       "word": "Merge Formatting",
+       "say": "The text gets the look of your document. Bold and italic words stay so."
+      },
+      {
+       "word": "Use Destination Styles",
+       "say": "The text keeps its style names, but they look as in your document."
+      },
+      {
+       "word": "Keep Text Only",
+       "say": "Only the letters come. All formats and pictures are gone."
+      },
+      {
+       "word": "Default paste",
+       "say": "What Ctrl + V does when you do not choose."
+      }
+     ],
+     "image": {
+      "src": "word-expert/paste-options.svg",
+      "alt": "Four ways to paste the same text: keep the source formatting, merge the formatting, use the destination styles, or keep the text only",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Home > Paste (the small arrow)",
+      "win": "Ctrl + V, then Ctrl",
+      "mac": "Command + V",
+      "note": "The defaults: <strong>File &gt; Options &gt; Advanced &gt; Cut, copy, and paste</strong>. On a Mac: <strong>Word &gt; Preferences &gt; Edit</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You want the look of your document, but the bold words must stay bold. Which one do you choose?",
+     "options": [
+      "Merge Formatting",
+      "Keep Source Formatting",
+      "Keep Text Only",
+      "Print Layout"
+     ],
+     "answer": 0,
+     "explain": "Keep Text Only takes the bold away too."
+    },
+    {
+     "type": "learn",
+     "title": "Four times the same text",
+     "html": "<ol><li>Look at the text from the website above the page.</li><li>Click in the empty line. Click <strong>Paste</strong> and choose <strong>Keep Source Formatting</strong>. Then click <strong>Undo</strong>.</li><li>Try <strong>Merge Formatting</strong>. Look at the bold words. Click <strong>Undo</strong>.</li><li>Try <strong>Keep Text Only</strong>. What is different?</li><li>Click <strong>Set Default Paste</strong>. For <strong>other programs</strong>, choose Merge Formatting. Now try <strong>Ctrl + V</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Tips for our tenants",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Here is a tip from the water company:",
+       ""
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "pasteopts"
+      ],
+      "clip": {
+       "from": "a website",
+       "paras": [
+        {
+         "t": "Save water at home",
+         "look": "web b"
+        },
+        {
+         "t": "A shower needs less water than a bath.",
+         "m": [
+          [
+           15,
+           "web"
+          ],
+          [
+           10,
+           "web b"
+          ],
+          [
+           13,
+           "web"
+          ]
+         ]
+        }
+       ]
+      }
+     },
+     "cheat": [
+      {
+       "code": "Keep Source",
+       "say": "The old look"
+      },
+      {
+       "code": "Merge",
+       "say": "Your look, bold stays"
+      },
+      {
+       "code": "Destination Styles",
+       "say": "Same style names, your look"
+      },
+      {
+       "code": "Text Only",
+       "say": "Just the letters"
+      }
+     ],
+     "remember": [
+      "For text from a website, Merge Formatting or Keep Text Only is best.",
+      "Set your default paste once, and Ctrl + V does it for you."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You set Keep Text Only as the default for other programs. Then you copy a picture and text from a website and press Ctrl + V. What do you get?",
+     "options": [
+      "Only the text",
+      "The text and the picture",
+      "Only the picture",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "Keep Text Only leaves pictures out."
+    },
+    {
+     "type": "fill",
+     "ask": "Which paste option?",
+     "code": [
+      "All formats go: Keep [[Text]] Only",
+      "It looks as before: Keep [[Source]] Formatting",
+      "Your look, bold stays: [[Merge]] Formatting"
+     ],
+     "extra": [
+      "Print",
+      "Link"
+     ],
+     "explain": "Press Ctrl after Ctrl + V to see the options."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a tip in the wrong colors",
+     "html": "<p>This tip was pasted with the look of the website.</p><ol><li>Click <strong>Undo</strong>, or delete the two lines from the website. Leave one empty line.</li><li>Paste the text with <strong>Merge Formatting</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Tips for our tenants",
+        "m": [
+         [
+          20,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Here is a tip from the water company:"
+       },
+       {
+        "t": "Save water at home",
+        "m": [
+         [
+          18,
+          "web b"
+         ]
+        ]
+       },
+       {
+        "t": "A shower needs less water than a bath.",
+        "m": [
+         [
+          15,
+          "web"
+         ],
+         [
+          10,
+          "web b"
+         ],
+         [
+          13,
+          "web"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "pasteopts"
+      ],
+      "clip": {
+       "from": "a website",
+       "paras": [
+        {
+         "t": "Save water at home",
+         "look": "web b"
+        },
+        {
+         "t": "A shower needs less water than a bath.",
+         "m": [
+          [
+           15,
+           "web"
+          ],
+          [
+           10,
+           "web b"
+          ],
+          [
+           13,
+           "web"
+          ]
+         ]
+        }
+       ]
+      },
+      "jobs": {
+       "pasted": "keep"
+      },
+      "history": [
+       [
+        {
+         "t": "Tips for our tenants",
+         "look": "s:28",
+         "f": "st:title ls:1 sa:4"
+        },
+        "Here is a tip from the water company:",
+        ""
+       ]
+      ]
+     },
+     "hint": "Undo takes the paste back. Then click in the empty line.",
+     "checks": [
+      {
+       "type": "pasted",
+       "label": "The text is pasted with Merge Formatting",
+       "fail": "Your document {got}. Click Paste > Merge Formatting.",
+       "is": "merge"
+      },
+      {
+       "type": "looks",
+       "label": "The words less water are still bold",
+       "fail": "Your document {got}. Merge Formatting keeps them bold.",
+       "words": [
+        "less water"
+       ],
+       "is": {
+        "b": true
+       }
+      },
+      {
+       "type": "lines",
+       "label": "The tip is there one time",
+       "fail": "Your document {got}. Delete the first try.",
+       "is": [
+        "Tips for our tenants",
+        "Here is a tip from the water company:",
+        "Save water at home",
+        "A shower needs less water than a bath."
+       ]
+      }
+     ],
+     "solution": [
+      "Click Undo. The two lines are gone.",
+      "Click in the empty line. Click Paste > Merge Formatting."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Tips for our tenants",
+        "m": [
+         [
+          20,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Here is a tip from the water company:"
+       },
+       {
+        "t": "Save water at home",
+        "m": [
+         [
+          18,
+          "b"
+         ]
+        ]
+       },
+       {
+        "t": "A shower needs less water than a bath.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          10,
+          "b"
+         ],
+         [
+          13,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "pasted": "merge"
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: one handbook, one look",
+     "html": "<p>A chapter comes from an old Word document. Its heading is purple. In our handbook, headings are dark teal.</p><ol><li>Paste it into the empty line, so that the heading keeps its style <strong>Heading 1</strong> but gets <strong>our</strong> look.</li><li>For the next chapters: set <strong>Pasting between documents</strong> to <strong>Merge Formatting</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Rubbish",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Put the bins out on Monday.",
+       ""
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "pasteopts"
+      ],
+      "clip": {
+       "from": "an old Word document",
+       "word": true,
+       "paras": [
+        {
+         "t": "Fire safety",
+         "look": "f:impact s:26 c:purple",
+         "f": "st:h1 sb:0 sa:0"
+        },
+        {
+         "t": "Do not use the lift in a fire.",
+         "look": "f:times s:14",
+         "f": "sa:0"
+        }
+       ],
+       "styles": {
+        "h1": {
+         "l": "f:impact s:26 c:purple",
+         "f": "sb:0 sa:0"
+        },
+        "normal": {
+         "l": "f:times s:14",
+         "f": "sa:0"
+        }
+       }
+      }
+     },
+     "hint": "Same style name, our look: this is Use Destination Styles.",
+     "checks": [
+      {
+       "type": "pasted",
+       "label": "The chapter is pasted with Use Destination Styles",
+       "fail": "Your document {got}. Click Undo, then Paste > Use Destination Styles.",
+       "is": "dest"
+      },
+      {
+       "type": "outline",
+       "label": "Fire safety is a Heading 1",
+       "fail": "Your document {got}. Use Destination Styles keeps the style names.",
+       "is": [
+        [
+         1,
+         "Rubbish"
+        ],
+        [
+         1,
+         "Fire safety"
+        ]
+       ]
+      },
+      {
+       "type": "looks",
+       "label": "The heading has the color of our headings",
+       "fail": "Your document {got}. Click Undo and choose another paste option.",
+       "words": [
+        "Fire safety"
+       ],
+       "is": {
+        "c": "teal",
+        "s": 20
+       }
+      },
+      {
+       "type": "state",
+       "label": "The default between documents is Merge Formatting",
+       "fail": "Your page {got}. Use Set Default Paste.",
+       "k": "pdef.docs",
+       "is": "merge",
+       "says": {
+        "keep": "Keep Source Formatting",
+        "text": "Keep Text Only"
+       }
+      }
+     ],
+     "solution": [
+      "Click in the empty line. Click Paste > Use Destination Styles.",
+      "Click Set Default Paste. Pasting between documents: Merge Formatting. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Rubbish",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Put the bins out on Monday."
+       },
+       {
+        "t": "Fire safety",
+        "m": [
+         [
+          11,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Do not use the lift in a fire."
+       }
+      ],
+      "jobs": {
+       "pasted": "dest",
+       "pdef": {
+        "same": "keep",
+        "docs": "merge",
+        "conf": "dest",
+        "prog": "keep"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-3-quiz-and-project",
+   "title": "Quiz and Project: Old Station Model Railway",
+   "summary": "Six quick questions, then you clean a very messy list.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which pattern finds 2026 and 2027, but not 1999?",
+     "options": [
+      "20[0-9]{2}",
+      "[0-9]{4}",
+      "2?",
+      "20*"
+     ],
+     "answer": 0,
+     "explain": "20* would go on to the end of the next match, and [0-9]{4} finds every number with four digits."
+    },
+    {
+     "type": "quiz",
+     "ask": "With wildcards, Word looks at capital letters.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "[a-z] finds only small letters."
+    },
+    {
+     "type": "quiz",
+     "ask": "How do you write a real bracket in a pattern?",
+     "options": [
+      "\\(",
+      "((",
+      "^(",
+      "[()"
+     ],
+     "answer": 0,
+     "explain": "The \\ makes the next sign a normal character."
+    },
+    {
+     "type": "quiz",
+     "ask": "You can use ^p in Find what when wildcards are on.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Use ^13 in Find what. In Replace with, use ^p."
+    },
+    {
+     "type": "quiz",
+     "ask": "The box Find what is empty and the format is Italic. What does Replace All change?",
+     "options": [
+      "All the italic text",
+      "Nothing",
+      "Only the first italic word",
+      "All the text"
+     ],
+     "answer": 0,
+     "explain": "A format alone is a search."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which paste option brings no bold, no color and no picture?",
+     "options": [
+      "Keep Text Only",
+      "Merge Formatting",
+      "Keep Source Formatting",
+      "Use Destination Styles"
+     ],
+     "answer": 0,
+     "explain": "Only the letters come."
+    },
+    {
+     "type": "code",
+     "title": "Project: the member list of a railway club",
+     "html": "<p><strong>14 marks.</strong> The list came from an old program. Clean it with Find and Replace. For real lists with 500 names, you cannot do it by hand.</p><ol><li>Delete all the empty lines. (2)</li><li>Two or more spaces become one space. (2)</li><li>Delete the notes in round brackets, with the space before them. (2)</li><li>Names: first name first, without a comma: <strong>Eli Brandt</strong>. (2)</li><li>Dates: year first: <strong>2025-01-12</strong>. (2)</li><li>Replace the tab with <code>, since </code> so that the line says: <strong>Eli Brandt, since 2025-01-12</strong>. (2)</li><li>The red line gets the style <strong>Heading 1</strong>. (1)</li><li>Save as <strong>MEMBERS</strong> in <strong>Shared</strong>. (1)</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Members of the Old Station Model Railway",
+        "m": [
+         [
+          40,
+          "b c:red"
+         ]
+        ]
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Brandt,  Eli\t12/01/2025"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Vuk,   Goran\t03/09/2024"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Sato, Hana\t27/11/2026"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "The  track is open on Saturday (see the plan)."
+       },
+       {
+        "t": "Bring your own trains   (no batteries)."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Shared"
+       ],
+       "name": "Members"
+      }
+     },
+     "hint": "Do the jobs in this order. The tab is not a wildcard job, but it works with ^t in both ways.",
+     "checks": [
+      {
+       "type": "lines",
+       "label": "Every line of the list is right",
+       "fail": "Your document {got}. Compare your page with the task, letter by letter.",
+       "is": [
+        "Members of the Old Station Model Railway",
+        "Eli Brandt, since 2025-01-12",
+        "Goran Vuk, since 2024-09-03",
+        "Hana Sato, since 2026-11-27",
+        "The track is open on Saturday.",
+        "Bring your own trains."
+       ]
+      },
+      {
+       "type": "replaced",
+       "label": "You used wildcards",
+       "fail": "Your document {got}. Tick Use wildcards.",
+       "wild": true
+      },
+      {
+       "type": "outline",
+       "label": "The title is a Heading 1",
+       "fail": "Your document {got}. Find Font color: Red and choose Style: Heading 1.",
+       "is": [
+        [
+         1,
+         "Members of the Old Station Model Railway"
+        ]
+       ]
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as MEMBERS.docx in Shared",
+       "fail": "Your file {got}. Click Save As, type MEMBERS exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "MEMBERS",
+       "file_type": "docx",
+       "folder": "Shared"
+      }
+     ],
+     "solution": [
+      "Click Find and Replace. Find what: ^13{2,}. Replace with: ^p. Tick Use wildcards. Click Replace All.",
+      "Click Find and Replace. Find what:  {2,} (a space). Replace with:  . Tick Use wildcards. Click Replace All.",
+      "Click Find and Replace. Find what:  \\(*\\) (a space). Replace with: (empty). Tick Use wildcards. Click Replace All. Start with a space.",
+      "Click Find and Replace. Find what: (<[A-Za-z]@>), (<[A-Za-z]@>). Replace with: \\2 \\1. Tick Use wildcards. Click Replace All.",
+      "Click Find and Replace. Find what: ([0-9]{2})/([0-9]{2})/([0-9]{4}). Replace with: \\3-\\2-\\1. Tick Use wildcards. Click Replace All.",
+      "Click Find and Replace. Find what: ^t. Replace with: , since . Click Replace All.",
+      "Click Find and Replace. Leave Find what empty. Format to find: Font color: Red. Leave Replace with empty. New format: Style: Heading 1. Click Replace All.",
+      "Click Save As. File name: MEMBERS. Save as type: Word Document (*.docx). Folder: Shared. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Members of the Old Station Model Railway",
+        "m": [
+         [
+          40,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Eli Brandt, since 2025-01-12"
+       },
+       {
+        "t": "Goran Vuk, since 2024-09-03"
+       },
+       {
+        "t": "Hana Sato, since 2026-11-27"
+       },
+       {
+        "t": "The track is open on Saturday."
+       },
+       {
+        "t": "Bring your own trains."
+       }
+      ],
+      "saved": {
+       "name": "MEMBERS",
+       "folder": "Shared",
+       "type": "docx"
+      },
+      "jobs": {
+       "fx": [
+        {
+         "f": "^13{2,}",
+         "r": "^p",
+         "w": true,
+         "n": 4
+        },
+        {
+         "f": " {2,}",
+         "r": " ",
+         "w": true,
+         "n": 4
+        },
+        {
+         "f": " \\(*\\)",
+         "r": "",
+         "w": true,
+         "n": 2
+        },
+        {
+         "f": "(<[A-Za-z]@>), (<[A-Za-z]@>)",
+         "r": "\\2 \\1",
+         "w": true,
+         "n": 3
+        },
+        {
+         "f": "([0-9]{2})/([0-9]{2})/([0-9]{4})",
+         "r": "\\3-\\2-\\1",
+         "w": true,
+         "n": 3
+        },
+        {
+         "f": "^t",
+         "r": ", since ",
+         "w": false,
+         "n": 3
+        },
+        {
+         "f": "",
+         "r": "",
+         "w": false,
+         "n": 1
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You describe what a text looks like, and Word finds it. This saves hours.</p><p>Next: styles. You build your own style family, a table style, and pages that break in the right places.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: wildcards",
+      "note": "Tasks often say exactly what to find and what to put in its place. Use Find All first and look at the number. After Replace All, look at one place in the middle of the document, not only at the first one."
+     }
+    }
+   ]
+  }
+ ]
+}

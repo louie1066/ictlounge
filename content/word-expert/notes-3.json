@@ -1,0 +1,729 @@
+{
+ "title": "Section 3 Notes: Find, Replace and Paste",
+ "summary": "Notes for Word Expert Section 3: special characters, wildcards, sets and counts, groups, replacing formats and styles, and paste options, with practice tasks.",
+ "concepts": [
+  {
+   "id": "special-characters",
+   "lesson": "special-characters",
+   "title": "Special characters",
+   "intro": "<p>Codes for Enter, Tab and other signs that you cannot type in the box.</p>",
+   "terms": [
+    {
+     "term": "Special character",
+     "say": "A code for a character that you cannot type in the box, such as ^p for Enter."
+    },
+    {
+     "term": "Paragraph mark",
+     "say": "The sign at the end of a paragraph. Its code is ^p."
+    }
+   ],
+   "steps": [
+    "Click ¶ to see what is there.",
+    "Press <kbd>Ctrl</kbd> + <kbd>H</kbd>.",
+    "Type the code, or choose it from <strong>Special</strong>."
+   ],
+   "word": {
+    "path": "Home > Editing > Replace > More > Special",
+    "win": "Ctrl + H",
+    "mac": "Control + H",
+    "note": "The menu <strong>Special</strong> has all the codes. Click <strong>Find In &gt; Main Document</strong> on the tab Find to see all the places at once."
+   },
+   "images": [
+    {
+     "src": "word-expert/special-characters.svg",
+     "alt": "Codes for characters that you cannot see: caret p is the end of a paragraph, caret t is a tab, caret l is a line break",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Empty lines",
+    "intro": "<p>Delete the empty lines.</p>",
+    "doc": {
+     "paras": [
+      "Ana",
+      "",
+      "Ben",
+      "",
+      "Dina"
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "findx"
+     ]
+    },
+    "explain": [
+     "Two marks become one."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Replacing ^p with nothing",
+     "why": "All paragraphs run together.",
+     "right": "Replace ^p^p with ^p"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Clean it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       "Ana",
+       "",
+       "Ben",
+       "",
+       "Dina"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Ana"
+       },
+       {
+        "t": "Ben"
+       },
+       {
+        "t": "Dina"
+       }
+      ],
+      "jobs": {
+       "fx": [
+        {
+         "f": "^p^p",
+         "r": "^p",
+         "w": false,
+         "n": 2
+        }
+       ]
+      }
+     },
+     "explain": "<ol><li>Click Find and Replace. Find what: ^p^p. Replace with: ^p. Click Replace All.</li></ol>"
+    }
+   ],
+   "remember": [
+    "^p is Enter and ^t is Tab.",
+    "To delete empty lines, replace ^p^p with ^p. Do it again until nothing is found."
+   ]
+  },
+  {
+   "id": "wildcards",
+   "lesson": "wildcards",
+   "title": "Wildcards",
+   "intro": "<p>One sign for many characters.</p>",
+   "terms": [
+    {
+     "term": "Wildcard",
+     "say": "A sign that stands for other characters, such as ? for one character."
+    },
+    {
+     "term": "Use wildcards",
+     "say": "The tick box that turns the wildcards on. Then Word also looks at capital letters."
+    }
+   ],
+   "steps": [
+    "Tick <strong>Use wildcards</strong>.",
+    "Type the pattern.",
+    "Click <strong>Find All</strong> before you replace."
+   ],
+   "word": {
+    "path": "Home > Editing > Replace > More > Use wildcards",
+    "win": "Ctrl + H",
+    "mac": "Control + H",
+    "note": "Under the box Find what, you see “Options: Use Wildcards”. Word keeps this tick for the next search, so take it away when you are done."
+   },
+   "images": [
+    {
+     "src": "word-expert/wildcards.svg",
+     "alt": "Four wildcards: question mark is one character, star is any number of characters, less than is the start of a word, greater than is the end of a word",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "gray and grey",
+    "intro": "<p>Write <strong>gray</strong> in both lines.</p>",
+    "doc": {
+     "paras": [
+      "The gray cat",
+      "The grey cat"
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "findx"
+     ]
+    },
+    "explain": [
+     "gr?y finds both words."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Forgetting < and >",
+     "why": "rent is also in parents.",
+     "right": "&lt;rent&gt;"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One spelling",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       "The gray cat",
+       "The grey cat"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The gray cat"
+       },
+       {
+        "t": "The gray cat"
+       }
+      ],
+      "jobs": {
+       "fx": [
+        {
+         "f": "gr?y",
+         "r": "gray",
+         "w": true,
+         "n": 2
+        }
+       ]
+      }
+     },
+     "explain": "<ol><li>Click Find and Replace. Find what: gr?y. Replace with: gray. Tick Use wildcards. Click Replace All.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Tick Use wildcards first.",
+    "? is one character. * is any number of characters, so test it with Find All."
+   ]
+  },
+  {
+   "id": "sets-and-counts",
+   "lesson": "sets-and-counts",
+   "title": "Sets and counts",
+   "intro": "<p>[ ] says which characters. { } says how many.</p>",
+   "terms": [
+    {
+     "term": "Set",
+     "say": "Characters in [ ]. Word finds one of them."
+    },
+    {
+     "term": "Range",
+     "say": "A set from one character to another, such as [0-9]."
+    },
+    {
+     "term": "Count",
+     "say": "A number in { }. It says how many times the character before it comes."
+    }
+   ],
+   "steps": [
+    "Choose the set: <code>[0-9]</code>.",
+    "Add the count: <code>{4}</code>.",
+    "Add &lt; and &gt; if it must be the whole number."
+   ],
+   "word": {
+    "path": "Home > Editing > Replace > More > Use wildcards",
+    "win": "Ctrl + H",
+    "mac": "Control + H",
+    "note": "Under the box Find what, you see “Options: Use Wildcards”. Word keeps this tick for the next search, so take it away when you are done."
+   },
+   "images": [
+    {
+     "src": "word-expert/sets-and-counts.svg",
+     "alt": "Square brackets give a set of characters: 0 to 9 is one digit. Curly brackets give how many: 2 comma 4 is two to four",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Bold years",
+    "intro": "<p>Make both years bold.</p>",
+    "doc": {
+     "paras": [
+      "Open in 2026 and 2027.",
+      "Call 555 0134."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "findx"
+     ]
+    },
+    "explain": [
+     "20[0-9]{2} does not find 0134."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "^p with wildcards",
+     "why": "Word shows an error.",
+     "right": "Use ^13"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Years",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       "Open in 2026 and 2027.",
+       "Call 555 0134."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Open in 2026 and 2027.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          4,
+          "b"
+         ],
+         [
+          5,
+          ""
+         ],
+         [
+          4,
+          "b"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Call 555 0134."
+       }
+      ],
+      "jobs": {
+       "fx": [
+        {
+         "f": "20[0-9]{2}",
+         "r": "",
+         "w": true,
+         "n": 2
+        }
+       ]
+      }
+     },
+     "explain": "<ol><li>Click Find and Replace. Find what: 20[0-9]{2}. Leave Replace with empty. New format: Bold. Tick Use wildcards. Click Replace All.</li></ol>"
+    }
+   ],
+   "remember": [
+    "[ ] says which characters. { } says how many.",
+    "With wildcards, write ^13 and not ^p in Find what."
+   ]
+  },
+  {
+   "id": "swap-the-parts",
+   "lesson": "swap-the-parts",
+   "title": "Groups",
+   "intro": "<p>( ) remembers a part. \\1 puts it back.</p>",
+   "terms": [
+    {
+     "term": "Group",
+     "say": "A part of the pattern in ( ). Word remembers it."
+    },
+    {
+     "term": "\\1 and \\2",
+     "say": "The first and the second group. You use them in Replace with."
+    }
+   ],
+   "steps": [
+    "Put ( ) around each part.",
+    "Leave out what you do not need.",
+    "Write the numbers in the new order."
+   ],
+   "word": {
+    "path": "Home > Editing > Replace > More > Use wildcards",
+    "win": "Ctrl + H",
+    "mac": "Control + H",
+    "note": "Under the box Find what, you see “Options: Use Wildcards”. Word keeps this tick for the next search, so take it away when you are done."
+   },
+   "images": [
+    {
+     "src": "word-expert/swap-the-parts.svg",
+     "alt": "Round brackets make parts. Part 1 is Haddad and part 2 is Dina. Backslash 2 space backslash 1 gives Dina Haddad",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Names",
+    "intro": "<p>First name first.</p>",
+    "doc": {
+     "paras": [
+      "Cole, Ben",
+      "Silva, Ana"
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "findx"
+     ]
+    },
+    "explain": [
+     "The comma has no brackets, so it goes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "\\2\\1 without a space",
+     "why": "The names touch.",
+     "right": "\\2 \\1"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Turn them around",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       "Cole, Ben",
+       "Silva, Ana"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Ben Cole"
+       },
+       {
+        "t": "Ana Silva"
+       }
+      ],
+      "jobs": {
+       "fx": [
+        {
+         "f": "(<[A-Za-z]@>), (<[A-Za-z]@>)",
+         "r": "\\2 \\1",
+         "w": true,
+         "n": 2
+        }
+       ]
+      }
+     },
+     "explain": "<ol><li>Click Find and Replace. Find what: (<[A-Za-z]@>), (<[A-Za-z]@>). Replace with: \\2 \\1. Tick Use wildcards. Click Replace All.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Put ( ) around each part that you want to keep.",
+    "Use \\1 and \\2 in Replace with. Text without brackets is gone."
+   ]
+  },
+  {
+   "id": "replace-formatting-and-styles",
+   "lesson": "replace-formatting-and-styles",
+   "title": "Formats and styles",
+   "intro": "<p>Search for a look, and give it a style.</p>",
+   "terms": [
+    {
+     "term": "Format to find",
+     "say": "Word looks for a look or a style, with or without words."
+    }
+   ],
+   "steps": [
+    "Leave the boxes empty.",
+    "Choose the format to find.",
+    "Choose the new format or style."
+   ],
+   "word": {
+    "path": "Home > Editing > Replace > More > Format > Font or Style",
+    "note": "First click in the box, then choose the format. It is under the box. <strong>No Formatting</strong> takes it away again."
+   },
+   "images": [
+    {
+     "src": "word-expert/replace-a-format.svg",
+     "alt": "Find a format without any words: every red text becomes the style Heading 2",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A real heading",
+    "intro": "<p>The bold line gets the style Heading 1.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Keys",
+       "look": "b"
+      },
+      "Ask in the office."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "findx"
+     ]
+    },
+    "explain": [
+     "Now it can be in a contents list."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Only changing the color",
+     "why": "The heading still has no style.",
+     "right": "Choose a style"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Bold to Heading 1",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Keys",
+        "look": "b"
+       },
+       "Ask in the office."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Keys",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Ask in the office."
+       }
+      ],
+      "jobs": {
+       "fx": [
+        {
+         "f": "",
+         "r": "",
+         "w": false,
+         "n": 1
+        }
+       ]
+      }
+     },
+     "explain": "<ol><li>Click Find and Replace. Leave Find what empty. Format to find: Bold. Leave Replace with empty. New format: Style: Heading 1. Click Replace All.</li></ol>"
+    }
+   ],
+   "remember": [
+    "You can find a format without any words.",
+    "Give text a style, not only a look. Then you can change it later in one place."
+   ]
+  },
+  {
+   "id": "paste-options",
+   "lesson": "paste-options",
+   "title": "Paste options",
+   "intro": "<p>The same text, four looks.</p>",
+   "terms": [
+    {
+     "term": "Keep Source Formatting",
+     "say": "The text keeps the look that it had where you copied it."
+    },
+    {
+     "term": "Merge Formatting",
+     "say": "The text gets the look of your document. Bold and italic words stay so."
+    },
+    {
+     "term": "Use Destination Styles",
+     "say": "The text keeps its style names, but they look as in your document."
+    },
+    {
+     "term": "Keep Text Only",
+     "say": "Only the letters come. All formats and pictures are gone."
+    },
+    {
+     "term": "Default paste",
+     "say": "What Ctrl + V does when you do not choose."
+    }
+   ],
+   "steps": [
+    "Click where the text goes.",
+    "Click the arrow under <strong>Paste</strong>.",
+    "Choose, or set your default."
+   ],
+   "word": {
+    "path": "Home > Paste (the small arrow)",
+    "win": "Ctrl + V, then Ctrl",
+    "mac": "Command + V",
+    "note": "The defaults: <strong>File &gt; Options &gt; Advanced &gt; Cut, copy, and paste</strong>. On a Mac: <strong>Word &gt; Preferences &gt; Edit</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/paste-options.svg",
+     "alt": "Four ways to paste the same text: keep the source formatting, merge the formatting, use the destination styles, or keep the text only",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "From a website",
+    "intro": "<p>Paste the text into the empty line with <strong>Merge Formatting</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Links",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      ""
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "pasteopts"
+     ],
+     "clip": {
+      "from": "a website",
+      "paras": [
+       {
+        "t": "Free tools for you",
+        "m": [
+         [
+          4,
+          "web b"
+         ],
+         [
+          14,
+          "web"
+         ]
+        ]
+       }
+      ]
+     }
+    },
+    "explain": [
+     "Free is still bold. The blue is gone."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Ctrl + V and then changing every format by hand",
+     "why": "It takes long, and you forget one.",
+     "right": "Choose a paste option"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Merge",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Links",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       ""
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "pasteopts"
+      ],
+      "clip": {
+       "from": "a website",
+       "paras": [
+        {
+         "t": "Free tools for you",
+         "m": [
+          [
+           4,
+           "web b"
+          ],
+          [
+           14,
+           "web"
+          ]
+         ]
+        }
+       ]
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Links",
+        "m": [
+         [
+          5,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Free tools for you",
+        "m": [
+         [
+          4,
+          "b"
+         ],
+         [
+          14,
+          ""
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<ol><li>Click in the empty line. Paste > Merge Formatting.</li></ol>"
+    }
+   ],
+   "remember": [
+    "For text from a website, Merge Formatting or Keep Text Only is best.",
+    "Set your default paste once, and Ctrl + V does it for you."
+   ]
+  }
+ ]
+}

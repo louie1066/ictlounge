@@ -33,6 +33,18 @@ class Exp(Long):
                 self.jobs[k] = v
         return self.say(line)
 
+    def fx(self, f, r="", w=False, ff="", rf="", m=False, note=""):
+        """Find and Replace > Replace All. The box remembers what was used (jobs.fx)."""
+        names = {"b": "Bold", "nb": "Not Bold", "i": "Italic", "ni": "Not Italic", "u": "Underline", "c:red": "Font color: Red", "c:darkblue": "Font color: Dark Blue", "h:yellow": "Highlight", "st:h1": "Style: Heading 1", "st:h2": "Style: Heading 2", "st:h3": "Style: Heading 3", "st:normal": "Style: Normal"}
+        o = json.dumps({"f": f, "r": r, "w": w, "ff": ff, "rf": rf, "m": m})
+        show = lambda t: t.replace(" ", "\u00a0") if t.strip() != t or "  " in t else t   # noqa: E731
+        parts = [f"Find what: {show(f)}" + (" (a space)" if f.startswith(" ") else "") if f else "Leave Find what empty", *([f"Format to find: {names.get(ff, ff)}"] if ff else []), f"Replace with: {show(r) if r else '(empty)'}" if r or not rf else "Leave Replace with empty", *([f"New format: {names.get(rf, rf)}"] if rf else []), *(["Tick Use wildcards"] if w else []), *(["Tick Match case"] if m else [])]
+        return self.js(f"{{const s=X.replaceX(p,{o});if(s.bad||!s.n)throw Error((s.bad||'nothing found')+' '+{json.dumps(f)});go(s.paras);j.fx=(j.fx||[]).concat([{{f:{json.dumps(f)},r:{json.dumps(r)},w:{json.dumps(w)},n:s.n}}]);}}", "Click Find and Replace. " + ". ".join(parts) + ". Click Replace All." + (" " + note if note else ""))
+
+
+def LINES(*l, label="Every line is right", fail="Compare your page with the task, letter by letter."):
+    return C("lines", label, fail, is_=list(l))
+
 
 def ST(k, label, fail, **kw):   # any setting in the jobs: is_, has, lacks, says
     return chk("state", label, f"Your page {{got}}. {fail}", k=k, **kw)

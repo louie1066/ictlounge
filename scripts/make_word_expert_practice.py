@@ -68,6 +68,12 @@ def section_2():
     X.build(page_of(f), "Boat rules (model answer)", "section-2-model-answer.docx", lambda doc, pairs: protect(doc, "readOnly"))
 
 
+def section_3():
+    d, f = step(3, "section-3-quiz-and-project")
+    X.build(page_of(d), "Railway list", "railway-list.docx")
+    X.build(page_of(f), "Railway list (model answer)", "section-3-model-answer.docx")
+
+
 def protect(doc, kind):
     """Restrict Editing with no password."""
     X.protect_forms(doc)

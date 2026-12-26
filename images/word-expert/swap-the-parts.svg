@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Round brackets make parts. Part 1 is Haddad and part 2 is Dina. Backslash 2 space backslash 1 gives Dina Haddad</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Brackets make parts, numbers put them back</text>
+  <text x="40" y="88" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Find what</text>
+  <rect x="40" y="100" width="150" height="56" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="115.0" y="137.1" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(&lt;*&gt;)</text>
+  <rect x="196" y="100" width="44" height="56" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="3"/>
+  <text x="218.0" y="137.1" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">, </text>
+  <rect x="246" y="100" width="150" height="56" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="321.0" y="137.1" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(&lt;*&gt;)</text>
+  <text x="420" y="136" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">3 pieces</text>
+  <text x="40" y="196" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">It finds</text>
+  <rect x="40" y="208" width="150" height="56" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="115.0" y="244.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Haddad</text>
+  <rect x="196" y="208" width="44" height="56" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="3"/>
+  <text x="218.0" y="244.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">, </text>
+  <rect x="246" y="208" width="150" height="56" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="321.0" y="244.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Dina</text>
+  <text x="115" y="288" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">\1</text>
+  <text x="315" y="288" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">\2</text>
+  <text x="40" y="330" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Replace with</text>
+  <rect x="40" y="342" width="80" height="56" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="80.0" y="379.1" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">\2</text>
+  <rect x="126" y="342" width="44" height="56" rx="6" fill="#f8fafc" stroke="#475569" stroke-width="3"/>
+  <text x="148.0" y="379.1" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"> </text>
+  <rect x="176" y="342" width="80" height="56" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="216.0" y="379.1" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">\1</text>
+  <path d="M268 370L330 370" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="346" y="342" width="100" height="56" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="396.0" y="378.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Dina</text>
+  <rect x="452" y="342" width="140" height="56" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="522.0" y="378.4" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Haddad</text>
+  <text x="320" y="444" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The comma has no brackets, so it is gone.</text>
+</svg>

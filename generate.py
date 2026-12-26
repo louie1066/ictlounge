@@ -7001,7 +7001,7 @@ WORD_CHECK_TYPES = {"text", "paragraphs", "words", "no_blank_lines", "no_space_p
 WORD_MORE_CHECKS = {"header_part", "file", "opened", "margins_are", "evidence", "previewed", "style_def", "style_used", "section", "break_before", "breaks", "para", "order", "table_is", "pic_is", "bookmark", "link", "tried", "flows"}   # only for Word for IGCSE ICT and Word for A-Level IT: MORE.checks in js/word-igcse.js
 WORD_MERGE_CHECKS = {"linked", "who", "letter", "neat", "code", "list_is", "merged", "kind", "recip", "seen", "label", "result", "outline", "numbers", "xref", "refs_fresh", "note", "toc_is", "hf_page", "page_label", "comment", "clean", "reads", "change", "tracking", "viewed", "cc", "protection", "template", "made_from"}   # only for Word for A-Level IT: MORE.checks in js/word-advanced.js
 WORD_EXPERT_CHECKS = {"state", "proofing", "no_slips", "direction", "default_font",
-                      "compared", "linked_text", "exceptions", "no_hidden", "accessible"}   # only for Word Expert: MORE.checks in js/word-expert.js and js/word-vba.js
+                      "compared", "linked_text", "exceptions", "no_hidden", "accessible", "replaced", "lines", "looks", "pasted"}   # only for Word Expert: MORE.checks in js/word-expert.js and js/word-vba.js
 WORD_PAGE_KEYS = {"size", "orient", "margins", "header", "header_align", "footer", "footer_align", "number", "pages"}
 WORD_PARA_KEYS = {"align", "line", "before", "after", "indent", "first", "tab", "tabs", "list", "level", "style"}
 WORD_STYLES = {"Normal", "Heading 1", "Heading 2", "Title", "Caption"}

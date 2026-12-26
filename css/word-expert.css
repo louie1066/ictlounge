@@ -15,3 +15,9 @@
 .wd-page.has-marks .wd-hid { display: inline; border-bottom: 2px dotted #475569; }
 .wd-find { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; flex-basis: 100%; padding: 5px 0; color: var(--text); }
 .wd-view .wd-app { margin: 0; }
+.wd-chips { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }
+.wd-chips .wd-opt, .wd-code1 { font-family: "DejaVu Sans Mono", Consolas, monospace; }
+.wd-clip { margin: 0 0 12px; }
+.wd-clip-name { margin: 0 0 4px; font-weight: 700; color: var(--title); }
+.wd-clip .wd-title, .wd-clip .wd-ribbon, .wd-clip .wd-statusbar, .wd-clip .wd-keys, .wd-clip .wd-status, .wd-clip .wd-tools { display: none; }
+.wd-clip .wd-page { min-height: 0; }

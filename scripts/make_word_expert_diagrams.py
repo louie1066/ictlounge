@@ -97,6 +97,39 @@ def section_2():
         *card(332, 66, 284, 300, GREEN, "Check Accessibility"), left(350, 134, "Can everybody read it?", 20, bold=True), *[q for k, t in enumerate(("pictures with alt text", "tables with a header row", "dark text on white", "headings with styles")) for q in (rect(352, 158 + k * 48, 26, 26, "#ffffff", INK), left(392, 178 + k * 48, t, 20))], *card(24, 384, 592, 82, AMBER, "Work on a copy", "What the Inspector removes, you cannot always get back.", tsize=21, size=19)])
 
 
+def cells(x, y, w, h, parts, size=24):
+    """A row of small boxes with one part of a pattern in each. parts: (text, width, color)"""
+    out = []
+    for t, k, c in parts:
+        out += [rect(x, y, k, h, c[0], c[1], 3, 6), text(x + k / 2, y + h / 2 + size * 0.35, t, size, bold=True, mono=True)]
+        x += k + 6
+    return out
+
+
+def section_3():
+    pic("section-3-find-replace-and-paste", "A messy list with extra spaces and empty lines becomes a neat list with one wildcard pattern", [
+        sheet(20, 20, 190, 180), left(34, 54, "Silva ,Ana", 21), left(34, 112, "Cole  , Ben", 21), left(34, 170, "Haddad,Dina", 21), arrow(222, 110, 262, 110), sheet(274, 20, 186, 180, True), left(290, 62, "Ana Silva", 22, bold=True), left(290, 108, "Ben Cole", 22, bold=True), left(290, 154, "Dina Haddad", 22, bold=True),
+        box(20, 226, 440, 92, PURPLE, rx=10), left(36, 262, "Find:    (<*>), (<*>)", 22, mono=True), left(36, 298, "Replace: \\2 \\1", 22, mono=True)])
+    write("special-characters", "Codes for characters that you cannot see: caret p is the end of a paragraph, caret t is a tab, caret l is a line break", [
+        head("A code for each character that you cannot see"), *[q for k, (a, b, c) in enumerate((("^p", "Enter: the end of a paragraph", "\u00b6"), ("^t", "the Tab key", "\u2192"), ("^l", "a line break (Shift + Enter)", "\u21b5"), ("^#", "any digit, 0 to 9", "7"), ("^&", "what was found (only in Replace with)", "..."))) for q in (
+            box(24, 62 + k * 68, 592, 58, COLS[k % 4], rx=8), text(74, 99 + k * 68, a, 27, bold=True, mono=True), left(134, 98 + k * 68, b, 21), text(578, 99 + k * 68, c, 25, bold=True))], *card(24, 408, 592, 58, AMBER, "Two times ^p = one empty line", tsize=22)])
+    write("wildcards", "Four wildcards: question mark is one character, star is any number of characters, less than is the start of a word, greater than is the end of a word", [
+        head("A sign that stands for other characters"), *[q for k, (a, b, c, d) in enumerate((("?", "one character", "b?t", "bat  bet  bit"), ("*", "any characters", "(*)", "(old)  (see page 4)"), ("<", "start of a word", "<rent", "rent  rental"), (">", "end of a word", "ing>", "parking  letting"))) for q in (
+            box(24, 64 + k * 84, 592, 72, COLS[k], rx=8), text(62, 110 + k * 84, a, 32, bold=True, mono=True), left(100, 107 + k * 84, b, 20), rect(290, 80 + k * 84, 90, 40, "#ffffff", LINE, 2, 5), text(335, 107 + k * 84, c, 21, bold=True, mono=True), left(396, 107 + k * 84, d, 20))], *card(24, 406, 592, 60, RED, "First tick: Use wildcards", tsize=22)])
+    write("sets-and-counts", "Square brackets give a set of characters: 0 to 9 is one digit. Curly brackets give how many: 2 comma 4 is two to four", [
+        head("Which characters, and how many?"), *cells(168, 74, 0, 64, [("[0-9]", 150, BLUE), ("{2,4}", 150, GREEN)], 30), arrow(243, 146, 160, 190), arrow(399, 146, 480, 190), *card(24, 200, 284, 150, BLUE, "[ ] = a set", "[0-9]   one digit", "[A-Z]   one capital", "[!a-z]  not a to z"), *card(332, 200, 284, 150, GREEN, "{ } = how many", "{3}     exactly 3", "{2,}    2 or more", "{2,4}   2, 3 or 4"),
+        *card(24, 370, 592, 92, AMBER, "[0-9]{2,4} finds", "12     450     2027     but not 7", tsize=22, size=22)])
+    write("swap-the-parts", "Round brackets make parts. Part 1 is Haddad and part 2 is Dina. Backslash 2 space backslash 1 gives Dina Haddad", [
+        head("Brackets make parts, numbers put them back"), left(40, 88, "Find what", 20, bold=True), *cells(40, 100, 0, 56, [("(<*>)", 150, BLUE), (", ", 44, ("#f8fafc", "#475569")), ("(<*>)", 150, GREEN)], 26), left(420, 136, "3 pieces", 20), left(40, 196, "It finds", 20, bold=True), *cells(40, 208, 0, 56, [("Haddad", 150, BLUE), (", ", 44, ("#f8fafc", "#475569")), ("Dina", 150, GREEN)], 24), text(115, 288, "\\1", 24, bold=True, fill=BLUE[1]), text(315, 288, "\\2", 24, bold=True, fill=GREEN[1]),
+        left(40, 330, "Replace with", 20, bold=True), *cells(40, 342, 0, 56, [("\\2", 80, GREEN), (" ", 44, ("#f8fafc", "#475569")), ("\\1", 80, BLUE)], 26), arrow(268, 370, 330, 370), *cells(346, 342, 0, 56, [("Dina", 100, GREEN), ("Haddad", 140, BLUE)], 24), text(320, 444, "The comma has no brackets, so it is gone.", 20, bold=True)])
+    write("replace-a-format", "Find a format without any words: every red text becomes the style Heading 2", [
+        head("Find a look, not a word"), sheet(24, 66, 250, 240), left(42, 106, "Parking", 24, bold=True, fill=RED[1]), *rows(42, 124, 210, 3), left(42, 206, "Bicycles", 24, bold=True, fill=RED[1]), *rows(42, 224, 210, 3), arrow(286, 186, 350, 186), sheet(364, 66, 252, 240, True), left(382, 106, "Parking", 24, bold=True, fill=WB), *rows(382, 124, 210, 3), left(382, 206, "Bicycles", 24, bold=True, fill=WB), *rows(382, 224, 210, 3),
+        *card(24, 326, 284, 136, RED, "Find what: (empty)", "Format: Bold, Red"), *card(332, 326, 284, 136, BLUE, "Replace with: (empty)", "Style: Heading 2")])
+    write("paste-options", "Four ways to paste the same text: keep the source formatting, merge the formatting, use the destination styles, or keep the text only", [
+        head("One text, four ways to paste it"), *[q for k, (a, b, c) in enumerate((("Keep Source Formatting", "It looks as it did before.", 0), ("Merge Formatting", "Your font. Bold and italic stay.", 1), ("Use Destination Styles", "Same style name, your look.", 2), ("Keep Text Only", "Only the letters.", 3))) for q in (box(24 + (k % 2) * 308, 64 + (k // 2) * 168, 284, 154, COLS[k], rx=10), left(42 + (k % 2) * 308, 96 + (k // 2) * 168, a, 20, bold=True), left(42 + (k % 2) * 308, 122 + (k // 2) * 168, b, 18), rect(42 + (k % 2) * 308, 138 + (k // 2) * 168, 248, 62, "#ffffff", LINE, 2, 4))],
+        text(74, 178, "Free", 25, bold=True, fill="#1d4ed8", anchor="start"), text(136, 178, "tools", 25, anchor="start", fill="#1d4ed8"), text(382, 178, "Free", 22, bold=True, anchor="start"), text(436, 178, "tools", 22, anchor="start"), text(74, 346, "Free tools", 24, bold=True, fill=WB, anchor="start"), text(382, 346, "Free tools", 22, anchor="start"), *card(24, 406, 592, 60, AMBER, "Click Paste Options (Ctrl) after you paste", tsize=21)])
+
+
 n = 1
 while f"section_{n}" in globals() and globals()[f"section_{n}"].__module__ == __name__:   # every import draws the pictures again: they are always the same
     globals()[f"section_{n}"]()

@@ -7,6 +7,7 @@
    Parts of this file, and the words for "tools":
    1. Settings and languages: "qat" (Quick Access Toolbar), "opttabs" (Customize Ribbon), "normfont" (Font box with Set As Default, New), "proof" (Set Proofing Language), "langopt" (Language options), "translate", "rtl"
    2. Versions and protection: "versions" (with "versions": [{"when", "by", "paras"}]), "compare" (with "docs": {"a.docx": {"paras", "by"}}), "textfile" (with "src": {"rules.docx": [lines]}), "except" (with "cc", "protect"), "encrypt", "inspect", "a11y"
+   3. Find, replace and paste: "findx" (Find and Replace with special characters, wildcards and formats), "pasteopts" (with "clip": {"from", "paras", "styles"}: what is on the clipboard)
       "words": {"es": "Hola casa", "none": "GR-204"}: words of the page that are not English. A word with the wrong proofing language has a red line. "trans": {sentence: translation} */
 (function () {
   "use strict";
@@ -459,5 +460,161 @@
   };
   MORE.checks.no_hidden = function (c, paras) { var t = hidden(paras).trim(); return t ? "still has hidden text: " + q2(t) : ""; };
   MORE.checks.accessible = function (c, paras) { var l = issues(paras); return l.length ? "still has this problem: " + l[0].t + " (" + K.short(l[0].on) + ")" : ""; };
+
+  /* ---------- 3. Find, replace and paste (Section 3) ----------
+     jobs: fx [{f, r, w, n}] (every Replace All that found something), pasted (keep, merge, dest or text), pdef {same, docs, conf, prog} */
+  var NOSUP = " is not a valid special character for the Find what box, or is not supported when the Use wildcards check box is selected.";
+  function lit(c, inSet) { return /[\^$\\.*+?()[\]{}|\/]/.test(c) || inSet && c === "-" ? "\\" + c : c; }
+  function pattern(f, wild) {   // the text of the box Find what -> {re} or {bad}
+    var out = "", i = 0, c, d, m, open = 0;
+    if (!wild) {
+      while (i < f.length) {
+        c = f.charAt(i++);
+        if (c !== "^") { out += lit(c); continue; }
+        d = f.charAt(i++);
+        m = { p: "\\n", t: "\\t", l: "\\u000b", "?": "[^\\n]", "#": "[0-9]", $: "\\p{L}", w: "[ \\t]+", "^": "\\^", "+": "\u2014", "=": "\u2013" }[d];
+        if (d === "1" && f.charAt(i) === "3") { i++; m = "\\n"; }
+        if (!m) { return { bad: "^" + d + " is not a code that this page knows." }; }
+        out += m;
+      }
+      return { re: out };
+    }
+    while (i < f.length) {
+      c = f.charAt(i++);
+      if (c === "\\") { if (/[0-9]/.test(f.charAt(i))) { return { bad: "\\" + f.charAt(i) + " belongs in the box Replace with." }; } out += lit(f.charAt(i++) || "\\"); }
+      else if (c === "^") {
+        m = /^(13|11|t|l)/.exec(f.slice(i));
+        if (!m) { return { bad: "^" + f.charAt(i) + NOSUP + (f.charAt(i) === "p" ? " Use ^13." : "") }; }
+        i += m[0].length; out += { 13: "\\n", 11: "\\u000b", t: "\\t", l: "\\u000b" }[m[0]];
+      }
+      else if (c === "?") { out += "[^]"; } else if (c === "*") { out += "[^]*?"; }
+      else if (c === "@") { if (!out) { return { bad: "Put a character before @." }; } out += "+?"; }
+      else if (c === "<") { out += "(?<![\\p{L}\\p{N}])(?=[\\p{L}\\p{N}])"; } else if (c === ">") { out += "(?<=[\\p{L}\\p{N}])(?![\\p{L}\\p{N}])"; }
+      else if (c === "(") { open++; out += "("; } else if (c === ")") { if (--open < 0) { break; } out += ")"; }
+      else if (c === "[") {
+        m = /^(!?)((?:\\.|\^13|\^t|[^\]\\])+)\]/.exec(f.slice(i));
+        if (!m) { return { bad: "The Find what text contains a Pattern Match expression which is not valid: a ] is missing." }; }
+        i += m[0].length;
+        d = m[2].replace(/\^13/g, "\n").replace(/\^t/g, "\t");
+        var set = "", k = 0, x, y;
+        while (k < d.length) { x = d.charAt(k); if (x === "\\") { set += lit(d.charAt(k + 1), true); k += 2; continue; } if (d.charAt(k + 1) === "-" && k + 2 < d.length) { y = d.charAt(k + 2); if (y < x) { return { bad: "The range " + x + "-" + y + " is not valid. The first character must come before the last one." }; } set += lit(x, true) + "-" + lit(y, true); k += 3; } else { set += x === "\n" ? "\\n" : x === "\t" ? "\\t" : lit(x, true); k++; } }
+        out += "[" + (m[1] ? "^" : "") + set + "]";
+      }
+      else if (c === "{") { m = /^(\d+)(,(\d*))?\}/.exec(f.slice(i)); if (!m || !out || m[3] && Number(m[3]) < Number(m[1])) { return { bad: "The Find what text contains a Pattern Match expression which is not valid: look at the { }." }; } i += m[0].length; out += "{" + m[1] + (m[2] || "") + "}"; }
+      else if (c === "]" || c === "}") { return { bad: "The Find what text contains a Pattern Match expression which is not valid: there is a " + c + " too many." }; }
+      else { out += lit(c); }
+    }
+    return open ? { bad: "The Find what text contains a Pattern Match expression which is not valid: look at the ( )." } : { re: out };
+  }
+  function putText(r, m, wild) {   // the text of the box Replace with, for one place that was found
+    return r.replace(/\\(\d)|\^(&|p|t|l|\^|\+|=|13)/g, function (all, g, c) { return g ? wild ? m[g] || "" : all : { "&": m[0], p: "\n", t: "\t", l: "\u000b", "^": "^", "+": "\u2014", "=": "\u2013", 13: "\u25af" }[c]; });
+  }
+  var LOOKF2 = { b: [{ b: true }, "Bold"], nb: [{ b: false }, "Not Bold"], i: [{ i: true }, "Italic"], ni: [{ i: false }, "Not Italic"], u: [{ u: true }, "Underline"], nu: [{ u: false }, "No underline"], "c:red": [{ c: "red" }, "Font color: Red"], "c:darkblue": [{ c: "darkblue" }, "Font color: Dark Blue"], "h:yellow": [{ h: "yellow" }, "Highlight"], "h:none": [{ h: "none" }, "No highlight"] };
+  function hasLook(l, q) { var o = K.readLook(l); return Object.keys(q).every(function (k) { return k === "c" || k === "h" ? (o[k] || (k === "c" ? "auto" : "none")) === q[k] : !!o[k] === q[k]; }); }
+  function search(paras, o) {   // o: {f, w, m, ff} -> {hits: [{a, b, m}]} or {bad}
+    var t = W.textOf(paras), P = pattern(o.f || "", o.w), out = [], m, re, looks = [], styles = [];
+    if (P.bad) { return P; }
+    if (!P.re && !o.ff) { return { bad: "Type something in the box Find what." }; }
+    paras.forEach(function (p, i) { looks = looks.concat(i ? [""] : [], W.unpack(p)); for (var n = 0; n <= p.t.length; n++) { styles.push(W.styleOf(p)); } });
+    var fits = function (a, b) {
+      if (!o.ff) { return true; }
+      for (var i = a; i < b; i++) { if (t.charAt(i) === "\n") { continue; } if (/^st:/.test(o.ff) ? styles[i] !== o.ff.slice(3) : /^cs:/.test(o.ff) ? K.readLook(looks[i]).cs !== o.ff.slice(3) : !hasLook(looks[i], LOOKF2[o.ff][0])) { return false; } }
+      return true;
+    };
+    if (!P.re) {   // only a format: every run of letters that has it
+      for (var i = 0; i < t.length; i++) { if (t.charAt(i) !== "\n" && fits(i, i + 1)) { var a = i; while (i < t.length && t.charAt(i) !== "\n" && fits(i, i + 1)) { i++; } out.push({ a: a, b: i, m: [t.slice(a, i)] }); } }
+      return { hits: out };
+    }
+    try { re = new RegExp(P.re, o.w || o.m ? "gu" : "giu"); } catch (e) { return { bad: "The Find what text contains a Pattern Match expression which is not valid." }; }
+    while ((m = re.exec(t))) { if (!m[0]) { re.lastIndex++; continue; } if (fits(m.index, m.index + m[0].length)) { out.push({ a: m.index, b: m.index + m[0].length, m: m }); } }
+    return { hits: out };
+  }
+  function replaceX(paras, o) {   // o: also r and rf -> {paras, n} or {bad}
+    var s = search(paras, o), next = paras, styles = paras.styles;
+    if (s.bad) { return s; }
+    for (var i = s.hits.length - 1; i >= 0; i--) {
+      var h = s.hits[i], keep = !o.r && o.rf, put = keep ? h.m[0] : putText(o.r || "", h.m, o.w), a = h.a, b = a + put.length;
+      if (!keep && put !== h.m[0]) { next = K.withStyles(W.replace(next, h.a, h.b, put) || next, styles); }
+      if (o.rf) { if (/^st:/.test(o.rf)) { next = W.giveStyle(next, next.filter(function (p) { var at = K.placeOfPara(next, next.indexOf(p)); return at <= Math.max(a, b - 1) && at + p.t.length >= a; }), o.rf.slice(3)); } else { next = K.withStyles(W.reshape(next, a, b, /^cs:/.test(o.rf) ? function (l) { return X.charStyle(next, l, o.rf.slice(3)); } : function (l) { return W.changeLook(l, LOOKF2[o.rf][0]); }), styles); } }
+    }
+    return { paras: next, n: s.hits.length };
+  }
+  X.search = search; X.replaceX = replaceX; X.pattern = pattern;
+
+  var PASTES = { keep: "Keep Source Formatting", merge: "Merge Formatting", dest: "Use Destination Styles", text: "Keep Text Only" };
+  function pasteAs(paras, at, clip, how) {   // puts the clipboard in place of the empty paragraph at, or under it
+    var out = K.copy(paras), from = W.startParas(clip), empty = out[at] && !out[at].t, near = !empty && out[at] ? out[at].f || "" : "", made = from.map(function (p) {
+      if (how === "keep") { return K.copy([p])[0]; }
+      var key = W.styleOf(p), q = { t: p.t, k: false };
+      if (how === "dest") { var d = K.styleDef(paras, key); return setP(K.withPara(q, (key === "normal" ? "" : "st:" + key + " ") + d.f), p.t, W.unpack(p).map(function (l) { var o = K.readLook(l), b = K.readLook(d.l); b.b = b.b || o.b && !K.readLook(K.styleDef(from, key).l).b; b.i = b.i || o.i; return K.writeLook(b); })); }
+      return setP(K.withPara(q, near), p.t, W.unpack(p).map(function (l) { var o = K.readLook(l); return how === "merge" ? K.writeLook({ b: o.b && !K.readLook(K.styleDef(from, key).l).b, i: o.i, u: o.u }) : ""; }));
+    });
+    out.splice.apply(out, [empty ? at : at + 1, empty ? 1 : 0].concat(made));
+    return K.withStyles(out, paras.styles);
+  }
+  X.pasteAs = pasteAs;
+
+  part(function (p) {
+    var env = p.env, jobs = p.jobs, sheet = null;
+    if (p.has("findx")) {
+      p.button(p.row("Editing"), "findx", "Find and Replace", function () {
+        var b = p.box("Find and Replace"), last, S = W.STYLES, sty = Object.keys(S).filter(function (k) { return /^(normal|h[1-3]|title)$/.test(k) || env.paras.styles && env.paras.styles[k] && /^x-/.test(k); }), chars = X.charStyles ? X.charStyles(env.paras) : [], fm = [["", "(no format)"]].concat(Object.keys(LOOKF2).map(function (k) { return [k, LOOKF2[k][1]]; }), sty.map(function (k) { return ["st:" + k, "Style: " + S[k].name]; }), chars.map(function (k) { return ["cs:" + k[0], "Style: " + k[1]]; })), old = jobs().box || {};
+        b.text("f", "Find what", old.f || ""); b.pick("ff", "Format to find", fm, ""); b.text("r", "Replace with", old.r || ""); b.pick("rf", "New format", fm, ""); b.tick("w", "Use wildcards", old.w); b.tick("m", "Match case", false);
+        last = b.get.f;
+        ["f", "r"].forEach(function (k) { b.get[k].classList.add("wd-code1"); b.get[k].setAttribute("autocapitalize", "off"); b.get[k].addEventListener("focus", function () { last = b.get[k]; }); });
+        var row = el("div", "wd-chips"); row.setAttribute("role", "group"); row.setAttribute("aria-label", "Special");
+        ["^p", "^t", "^13", "^&", "[0-9]", "{ }", "( )", "< >", "@", "\\1", "\\2"].forEach(function (c) { var i = el("button", "wd-opt", c); i.type = "button"; i.setAttribute("aria-label", "Special: insert " + c); i.addEventListener("click", function () { var a = last.selectionStart, z = last.selectionEnd, q = c.replace(" ", ""); last.value = last.value.slice(0, a) + q + last.value.slice(z); last.focus(); var n = a + (/ /.test(c) ? 1 : q.length); last.setSelectionRange(n, n); }); row.appendChild(i); });
+        b.head("Special"); b.add(row);
+        var v = function () { var o = { f: b.get.f.value, r: b.get.r.value, w: b.get.w.checked, m: b.get.m.checked, ff: b.get.ff.value, rf: b.get.rf.value }; jobs().box = { f: o.f, r: o.r, w: o.w }; return o; };
+        b.btn("Find All", false, function () { var s = search(env.paras, v()); if (s.bad) { b.msg(s.bad); return; } env.setHits(s.hits, null); env.draw(); b.msg(s.hits.length ? "Word found " + many(s.hits.length, "item") + "." : "The search item was not found."); });
+        b.btn("Replace All", true, function () {
+          var o = v(), s = replaceX(env.paras, o);
+          if (s.bad) { b.msg(s.bad); return; }
+          env.setHits([], null);
+          if (s.n) { jobs().fx = (jobs().fx || []).concat([{ f: o.f, r: o.r, w: o.w, n: s.n }]).slice(-20); }
+          s.paras.styled = true; env.swapKeep(s.paras); env.sel = { a: 0, b: 0 }; env.changed();
+          b.msg("All done. We made " + many(s.n, "replacement") + "." + (/\^13/.test(o.r) ? " Look at the page: ^13 in the box Replace with does not make a real paragraph mark. Use ^p there." : ""));
+        });
+        b.btn("Close", false, function () { env.setHits([], null); b.close(); env.draw(); });
+        b.get.f.focus({ preventScroll: true });
+      });
+    }
+    if (p.has("pasteopts")) {
+      var r = p.row("Clipboard"), clip = env.cfg.clip, go = function (how) { p.sel(); var at = K.find(env.paras, env.sel.a).i; jobs().pasted = how; p.keep(pasteAs(env.paras, at, clip, how), "Pasted: " + PASTES[how] + "."); };
+      p.menu(r, "pastem", "Paste", function () { return ["keep", "merge"].concat(clip.styles || clip.word ? ["dest"] : [], ["text"]).map(function (k) { return { label: PASTES[k], go: function () { go(k); } }; }); });
+      p.button(r, "pastev", "Ctrl + V", function () { go((jobs().pdef || {})[clip.word ? "docs" : "prog"] || "keep"); });
+      p.button(r, "pastedef", "Set Default Paste", function () {
+        var d = jobs().pdef || {}, o = function (k) { return ["keep", "merge", "text"].concat(k === "conf" ? ["dest"] : []).map(function (x) { return [x, PASTES[x]]; }); };
+        p.form("Word Options: Advanced", [["same", "Pasting within the same document"], ["docs", "Pasting between documents"], ["conf", "Pasting between documents when style definitions conflict"], ["prog", "Pasting from other programs"]].map(function (x, n) { return { k: x[0], label: x[1], type: "pick", v: d[x[0]] || (x[0] === "conf" ? "dest" : "keep"), opts: o(x[0]), sub: n ? "" : "Cut, copy, and paste" }; }), function (v) { jobs().pdef = v; p.did("From now on, Ctrl + V pastes in this way."); }, { name: "pastedef" });
+      });
+    }
+    return function () {
+      if (!p.has("pasteopts") || sheet || !env.app) { return; }
+      sheet = el("div", "wd-clip");
+      sheet.appendChild(el("p", "wd-clip-name", "On the clipboard, copied from " + clip.from + ":"));
+      var h = el("div", "wd-view is-view"); sheet.appendChild(h);
+      env.root.insertBefore(sheet, env.app);
+      W.buildPage(h, { doc: { paras: clip.paras, styles: clip.styles, tools: [] }, noHelp: true });
+      h.querySelector(".wd-page").setAttribute("contenteditable", "false");
+    };
+  });
+
+  // Replace All was used with wildcards ("wild") and at most so many times ("max")
+  MORE.checks.replaced = function (c, paras, ex) { var l = ex.jobs && ex.jobs.fx || [], w = l.filter(function (x) { return x.w; }); return !l.length ? "was not changed with Replace All yet" : c.wild && !w.length ? "was changed without wildcards" : c.max && l.length > c.max ? "needed " + l.length + " times Replace All" : ""; };
+  // The words of the page, letter by letter, one line for each paragraph
+  MORE.checks.lines = function (c, paras) {
+    var got = paras.map(function (p) { return p.t; }), want = c.is, k;
+    while (got.length > want.length && !got[got.length - 1]) { got.pop(); }
+    for (k = 0; k < Math.max(got.length, want.length); k++) { if (got[k] !== want[k]) { return got[k] === undefined ? "ends before " + q2(want[k]) : want[k] === undefined ? "has a line too many: " + q2(got[k]) : got[k] === "" ? "has an empty line before " + q2(want[k]) : "says " + q2(got[k].replace(/\t/g, "\u2192")) + " in line " + (k + 1); } }
+    return "";
+  };
+  // Every letter of the words has this look ("is": b, i, u, c), or none of it ("plain")
+  MORE.checks.looks = function (c, paras) {
+    var bad = "", at = 0, l = c.words === "*" ? [{ a: 0, b: 1e6 }] : c.words.reduce(function (m, w) { var h = W.findAll(paras, w, { match: true }); if (!h.length) { bad = "does not have " + q2(w); } return m.concat(c.every ? h : h.slice(0, 1)); }, []);
+    if (bad) { return bad; }
+    paras.forEach(function (p) { var ls = W.unpack(p); l.forEach(function (h) { for (var i = Math.max(h.a, at); i < Math.min(h.b, at + p.t.length) && !bad; i++) { if (!/[\p{L}\p{N}]/u.test(p.t.charAt(i - at))) { continue; } Object.keys(c.is).some(function (k) { var v = K.readLook(ls[i - at])[k], w = c.is[k]; if ((v || (k === "c" ? "auto" : k === "f" ? "aptos" : k === "s" ? 12 : k === "h" ? "none" : false)) === w) { return false; } bad = "has " + q2(p.t.slice(Math.max(0, i - at - 8), i - at + 12).trim()) + (k === "b" ? w ? " without bold" : " in bold" : k === "i" ? w ? " without italic" : " in italic" : k === "u" ? w ? " without a line under it" : " with a line under it" : " with another " + { c: "color", f: "font", s: "size", h: "highlight", cs: "character style" }[k]); return true; }); } }); at += p.t.length + 1; });
+    return bad;
+  };
+  MORE.checks.pasted = function (c, paras, ex) { var h = ex.jobs && ex.jobs.pasted; return !h ? "has nothing pasted on it yet" : h !== c.is ? "was pasted with " + PASTES[h] : ""; };
   /* next part */
 }());
