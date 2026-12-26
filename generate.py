@@ -57,7 +57,7 @@ HIDDEN_COURSES = {"igcse-cs",
                   # Tobbo parts 3 and 4, and every Excel course except Excel Basic (25 Dec 2026)
                   "blocks-course-3", "blocks-course-4", "excel-igcse", "excel-advanced", "excel-expert",
                   # PowerPoint, Word and Access Intermediate (26 Dec 2026)
-                  "powerpoint-igcse", "word-igcse", "access-igcse", "access-advanced", "powerpoint-advanced", "access-expert"}
+                  "powerpoint-igcse", "word-igcse", "access-igcse", "word-advanced", "access-advanced", "powerpoint-advanced", "access-expert"}
 HIDDEN_LIST_PAGE = "hidden-courses.html"   # Mark's private list of the hidden courses; nothing links to it
 SHOWN_COURSES = [key for key in CATEGORIES if key not in HIDDEN_COURSES]
 # The header and phone menu. Each course lists its sections and each section lists its topics (units).
@@ -995,6 +995,8 @@ SKILLS_CARDS = {
                     "M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 14.5h7M9 18h4"),
     "word-igcse": ("Word Intermediate (for IGCSE ICT)", "Exam-style documents (Unit 17)",
                    "M6 3h9l4 4v14H6zM15 3v4h4M9 10h3M9 13h3M9 16h3M13.5 14.5l1.5 1.5 2.5-3"),
+    "word-advanced": ("Word Advanced (for A-Level IT)", "Mail merge and long documents",
+                      "M6 3h9l4 4v14H6zM15 3v4h4M9 11h7v5H9zM9 11l3.5 3 3.5-3"),
     "powerpoint-course": ("PowerPoint Basic", "Presentations for beginners",
                           "M3 4h18v12H3zM12 16v4M8 20h8M7 8h6M7 11.5h9"),
     "powerpoint-igcse": ("PowerPoint Intermediate (for IGCSE ICT)", "Exam-style presentations (Unit 19)",
@@ -1012,7 +1014,7 @@ SKILLS_CARDS = {
 }
 SKILLS_GROUPS = [
     ("Spreadsheets", ("excel-course", "excel-igcse", "excel-advanced", "excel-expert"), "Excel"),
-    ("Word Processing", ("word-course", "word-igcse"), "Word"),
+    ("Word Processing", ("word-course", "word-igcse", "word-advanced"), "Word"),
     ("Presentations", ("powerpoint-course", "powerpoint-igcse", "powerpoint-advanced"), "PowerPoint"),
     ("Databases", ("access-course", "access-igcse", "access-advanced", "access-expert"), "Access"),
 ]
@@ -1021,7 +1023,7 @@ SOON_ICON = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2"
 
 def skills_groups():
     """[(heading, program, [(key, label, blurb, icon, built), ...]), ...]: a heading with no built course gets one "Coming soon" card."""
-    built = {"excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "powerpoint-advanced": PPTCOURSE3, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3, "access-expert": ACCESSCOURSE4}
+    built = {"excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "word-advanced": WORDCOURSE3, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "powerpoint-advanced": PPTCOURSE3, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3, "access-expert": ACCESSCOURSE4}
     out = []
     for heading, keys, program in SKILLS_GROUPS:
         cards = [(key,) + SKILLS_CARDS[key] + (bool(built.get(key)),) for key in keys if key not in HIDDEN_COURSES]
@@ -2550,6 +2552,7 @@ HOME_COURSE_LINES = {
     "excel-expert": "Excel Tables and expert tools for people who use Excel at work.",
     "word-course": "New to Word? Type on a page like Word's, with instant checks.",
     "word-igcse": "House styles, columns and tables, with tasks in the style of the exam.",
+    "word-advanced": "Mail merge, long documents, comments and forms, with tasks in the style of the exam.",
     "powerpoint-course": "New to PowerPoint? Make slides and run the show, with instant checks.",
     "powerpoint-igcse": "Text files, master slides and charts, with tasks in the style of the exam.",
     "powerpoint-advanced": "Templates, SmartArt, linked data, Morph and custom shows.",
@@ -2602,7 +2605,7 @@ def home_course_list(lesson_counts):
     built = {card[0]: (card[0], card[1], card[3]) for card in python_courses()}
     science = [(sub, [built[k] for k in keys if k in built]) for sub, keys in dict(COURSE_SUBGROUPS)["Computer Science"]]
     science = [(sub, items) for sub, items in science if items]
-    office = [(key, SKILLS_CARDS[key][0], SKILLS_CARDS[key][2]) for key, course in (("excel-course", EXCELCOURSE), ("excel-igcse", EXCELCOURSE2), ("excel-advanced", EXCELCOURSE3), ("excel-expert", EXCELCOURSE4), ("word-course", WORDCOURSE), ("word-igcse", WORDCOURSE2), ("powerpoint-course", PPTCOURSE), ("powerpoint-igcse", PPTCOURSE2), ("powerpoint-advanced", PPTCOURSE3), ("access-course", ACCESSCOURSE), ("access-igcse", ACCESSCOURSE2), ("access-advanced", ACCESSCOURSE3), ("access-expert", ACCESSCOURSE4)) if course and key not in HIDDEN_COURSES]
+    office = [(key, SKILLS_CARDS[key][0], SKILLS_CARDS[key][2]) for key, course in (("excel-course", EXCELCOURSE), ("excel-igcse", EXCELCOURSE2), ("excel-advanced", EXCELCOURSE3), ("excel-expert", EXCELCOURSE4), ("word-course", WORDCOURSE), ("word-igcse", WORDCOURSE2), ("word-advanced", WORDCOURSE3), ("powerpoint-course", PPTCOURSE), ("powerpoint-igcse", PPTCOURSE2), ("powerpoint-advanced", PPTCOURSE3), ("access-course", ACCESSCOURSE), ("access-igcse", ACCESSCOURSE2), ("access-advanced", ACCESSCOURSE3), ("access-expert", ACCESSCOURSE4)) if course and key not in HIDDEN_COURSES]
     by_key = {row[0]: row for row in office}
     skills = [(program, [by_key[k] for k in keys if k in by_key]) for _, keys, program in SKILLS_GROUPS]
     skills = [(program, items) for program, items in skills if items]
@@ -2629,7 +2632,7 @@ def home_content(lessons=(), news=()):
     summaries = sum(1 for i in lessons if i.get("migrated") and i.get("is_summary"))
     stepped = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE,
                "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "php-course": PHPCOURSE, "php-course-2": PHPCOURSE2, "logo-course": LOGOCOURSE,
-               "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "powerpoint-advanced": PPTCOURSE3, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3, "access-expert": ACCESSCOURSE4}
+               "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "word-advanced": WORDCOURSE3, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "powerpoint-advanced": PPTCOURSE3, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3, "access-expert": ACCESSCOURSE4}
     puzzles = {"blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4}
     count = {key: sum(len(s.get("lessons", [])) for s in course.get("sections", [])) for key, course in stepped.items() if course}
     labels = {key: plural(n, "lesson") if n else "Coming soon" for key, n in count.items()}
@@ -2953,6 +2956,7 @@ FOOTER_EXPLORE = [
         ("Excel Expert", "excel-expert/index.html"),
         ("Word Basic", "word-course/index.html"),
         ("Word for IGCSE ICT", "word-igcse/index.html"),
+        ("Word for A-Level IT", "word-advanced/index.html"),
         ("PowerPoint Basic", "powerpoint-course/index.html"),
         ("PowerPoint for IGCSE ICT", "powerpoint-igcse/index.html"),
         ("PowerPoint Advanced", "powerpoint-advanced/index.html"),
@@ -3203,7 +3207,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for course in PYCOURSES:
         if not course:
             continue
-        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "markdown-course": "Markdown Basic, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "logic-course": "Logic Gates Basic, ", "logic-course-2": "Logic Gates Advanced, ", "flowchart-course": "Flowcharts Basic, ", "flowchart-course-2": "Flowcharts Advanced, ", "basic-course": "Code Like It's 1982, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "excel-expert": "Excel Expert, ", "word-course": "Word Basic, ", "word-igcse": "Word for IGCSE ICT, ", "powerpoint-course": "PowerPoint Basic, ", "powerpoint-igcse": "PowerPoint for IGCSE ICT, ", "powerpoint-advanced": "PowerPoint Advanced, ", "access-course": "Access Basic, ", "access-igcse": "Access for IGCSE ICT, ", "access-advanced": "Access Advanced, ", "access-expert": "Access Expert, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, ", "php-course": "PHP Basic, ", "php-course-2": "PHP and SQL, "}.get(course["slug"], "")
+        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "markdown-course": "Markdown Basic, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "logic-course": "Logic Gates Basic, ", "logic-course-2": "Logic Gates Advanced, ", "flowchart-course": "Flowcharts Basic, ", "flowchart-course-2": "Flowcharts Advanced, ", "basic-course": "Code Like It's 1982, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "excel-expert": "Excel Expert, ", "word-course": "Word Basic, ", "word-igcse": "Word for IGCSE ICT, ", "word-advanced": "Word for A-Level IT, ", "powerpoint-course": "PowerPoint Basic, ", "powerpoint-igcse": "PowerPoint for IGCSE ICT, ", "powerpoint-advanced": "PowerPoint Advanced, ", "access-course": "Access Basic, ", "access-igcse": "Access for IGCSE ICT, ", "access-advanced": "Access Advanced, ", "access-expert": "Access Expert, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, ", "php-course": "PHP Basic, ", "php-course-2": "PHP and SQL, "}.get(course["slug"], "")
         records.append(record("Course", "python-course", course["crumb"], f"{folder}/index.html", course["intro"]))
         for section, lesson in pc_lessons(course):
             records.append(record("Course", "python-course", lesson["title"], f"{folder}/{lesson['id']}.html", lesson["summary"],
@@ -6749,6 +6753,10 @@ PPTCOURSE3 = {}
 # IGCSE ICT (0417) Paper 2. Its pages also load js/word-igcse.js (see the content format at its top). A task has "finish" (the finished page) and "solution" (the steps in words);
 # a quiz can show a page with "view". scripts/word_igcse_lib.py writes them, and scripts/test_word_igcse_tasks.js tests every task.
 WORDCOURSE2 = {}
+# Word for A-Level IT "Mail Merge and Long Documents" (/word-advanced/, 26 Dec 2026): the same player and page, for Cambridge 9626 (mail merge) and work. Its pages load js/word-igcse.js
+# and then js/word-advanced.js (fields, lists of data, the merge: see the content format at its top). scripts/word_advanced_lib.py writes its sections.
+WORDCOURSE3 = {}
+WORD_FLOW_COURSES = ("word-igcse", "word-advanced")   # their tasks have "finish", and js/word-igcse.js draws their pages
 # Access Basic "Databases for Beginners" (/access-course/, 24 Dec 2026): the same lesson player with "lang" "database". Code steps are databases to work in
 # (js/access-course.js): "base" gives the starting tables, "solution" is a list of steps, and checks are the BASE_CHECK_TYPES below. Learn steps can show a
 # "base" to try, questions show its tables, and any step can have an "access" box.
@@ -6799,7 +6807,7 @@ FLOWCOURSE2 = {}
 # js/basic-course.js the editor and the checks (BASIC_CHECK_TYPES below). "typein": true on a code step: the learner types one line at a time, as in 1982.
 # course.json "game" puts the finished game (content/basic-course/star-rescue.bas) on the start page.
 BASICCOURSE = {}
-PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PHPCOURSE, PHPCOURSE2, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, WORDCOURSE2, PPTCOURSE, PPTCOURSE2, PPTCOURSE3, ACCESSCOURSE, ACCESSCOURSE2, ACCESSCOURSE3, ACCESSCOURSE4, LOGICCOURSE, LOGICCOURSE2, FLOWCOURSE, FLOWCOURSE2, BASICCOURSE]
+PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PHPCOURSE, PHPCOURSE2, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, WORDCOURSE2, WORDCOURSE3, PPTCOURSE, PPTCOURSE2, PPTCOURSE3, ACCESSCOURSE, ACCESSCOURSE2, ACCESSCOURSE3, ACCESSCOURSE4, LOGICCOURSE, LOGICCOURSE2, FLOWCOURSE, FLOWCOURSE2, BASICCOURSE]
 PC_COURSE_SETUP = {
     "python-course": {"nav": "python-course", "crumb": "Python Basic", "store": "computelounge-pycourse-v1",
                       "app": "computelounge-python-course", "script_course": "", "lang": "python"},
@@ -6851,6 +6859,8 @@ PC_COURSE_SETUP = {
                     "app": "computelounge-word-course", "script_course": "word-course", "lang": "word"},
     "word-igcse": {"nav": "word-igcse", "crumb": "Word for IGCSE ICT", "store": "computelounge-wordcourse2-v1",
                    "app": "computelounge-word-igcse", "script_course": "word-igcse", "lang": "word"},
+    "word-advanced": {"nav": "word-advanced", "crumb": "Word for A-Level IT", "store": "computelounge-wordcourse3-v1",
+                      "app": "computelounge-word-advanced", "script_course": "word-advanced", "lang": "word"},
     "powerpoint-course": {"nav": "powerpoint-course", "crumb": "PowerPoint Basic", "store": "computelounge-powerpointcourse-v1",
                           "app": "computelounge-powerpoint-course", "script_course": "powerpoint-course", "lang": "slides"},
     "powerpoint-igcse": {"nav": "powerpoint-igcse", "crumb": "PowerPoint for IGCSE ICT", "store": "computelounge-powerpointcourse2-v1",
@@ -6971,7 +6981,8 @@ SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "
 WORD_CHECK_TYPES = {"text", "paragraphs", "words", "no_blank_lines", "no_space_padding", "saved", "no_extra_spaces", "plain_look", "selected",
                     "format", "only", "contrast", "fonts", "paragraph", "style_look", "heading_order", "picture", "pictures", "caption", "table", "tables",
                     "page", "page_break", "page_breaks", "contents", "printed", "pdf"}
-WORD_MORE_CHECKS = {"header_part", "file", "opened", "margins_are", "evidence", "previewed", "style_def", "style_used", "section", "break_before", "breaks", "para", "order", "table_is", "pic_is", "bookmark", "link", "tried", "flows"}   # only for Word for IGCSE ICT: MORE.checks in js/word-igcse.js
+WORD_MORE_CHECKS = {"header_part", "file", "opened", "margins_are", "evidence", "previewed", "style_def", "style_used", "section", "break_before", "breaks", "para", "order", "table_is", "pic_is", "bookmark", "link", "tried", "flows"}   # only for Word for IGCSE ICT and Word for A-Level IT: MORE.checks in js/word-igcse.js
+WORD_MERGE_CHECKS = {"linked", "who", "letter", "neat", "code", "list_is", "merged", "kind", "recip", "seen"}   # only for Word for A-Level IT: MORE.checks in js/word-advanced.js
 WORD_PAGE_KEYS = {"size", "orient", "margins", "header", "header_align", "footer", "footer_align", "number", "pages"}
 WORD_PARA_KEYS = {"align", "line", "before", "after", "indent", "first", "tab", "tabs", "list", "level", "style"}
 WORD_STYLES = {"Normal", "Heading 1", "Heading 2", "Title", "Caption"}
@@ -7096,7 +7107,7 @@ BASE_TYPES = {"text": "Short Text", "long": "Long Text", "number": "Number", "mo
 BASE_FORMATS = {"number": ["", "Fixed", "Standard"], "money": ["", "Currency", "Fixed", "Standard"], "date": ["", "Long Date", "Medium Date"]}   # the same as FORMATS in js/access-course.js
 BASIC_CHECK_TYPES = {"valid", "output_has", "output_lacks", "order", "output_lines", "line", "no_line", "typed", "code_has", "code_lacks", "again",
                      "at", "colour", "notes", "lasts", "picture", "drawn", "endless"}   # listed at the top of js/basic-course.js
-PC_CHECK_TYPES_BY_LANG = {"basic": BASIC_CHECK_TYPES, "database": BASE_CHECK_TYPES, "logic": LOGIC_CHECK_TYPES, "flow": FLOW_CHECK_TYPES, "md": MD_CHECK_TYPES, "html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "php": PHP_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES | WORD_MORE_CHECKS, "slides": SLIDE_CHECK_TYPES}
+PC_CHECK_TYPES_BY_LANG = {"basic": BASIC_CHECK_TYPES, "database": BASE_CHECK_TYPES, "logic": LOGIC_CHECK_TYPES, "flow": FLOW_CHECK_TYPES, "md": MD_CHECK_TYPES, "html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "php": PHP_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES | WORD_MORE_CHECKS | WORD_MERGE_CHECKS, "slides": SLIDE_CHECK_TYPES}
 PC_TASK_NOUN = {"html": "page", "md": "page", "php": "page", "logo": "drawing", "js": "code", "sheet": "sheet", "sql": "query", "word": "page", "slides": "slides", "database": "database", "logic": "circuit", "flow": "flowchart"}
 PC_LANG_LABEL = {"html": "HTML", "md": "Markdown", "logo": "Logo", "js": "JavaScript", "php": "PHP", "sql": "SQL", "basic": "BASIC"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
 PC_TEST_KINDS = ("normal", "abnormal", "extreme", "boundary")   # the four kinds of test data in the IGCSE syllabus
@@ -7327,7 +7338,7 @@ def load_pycourse(slug):
                     if check["type"] == "chart" and course["lang"] == "slides" and not (check.get("slide") and set(check) - {"type", "label", "fail", "slide"} <= PPT_CHART_KEYS):
                         sys.exit(f"{where}: a chart check needs \"slide\" and some of {', '.join(sorted(PPT_CHART_KEYS))}")
                     if course["lang"] == "word":
-                        if check["type"] in WORD_MORE_CHECKS and (slug != "word-igcse" or "{got}" not in check["fail"]):
+                        if check["type"] in WORD_MORE_CHECKS and slug not in WORD_FLOW_COURSES or check["type"] in WORD_MERGE_CHECKS and slug != "word-advanced" or check["type"] in WORD_MORE_CHECKS | WORD_MERGE_CHECKS and "{got}" not in check["fail"]:
                             sys.exit(f"{where}: a {check['type']} check needs {{got}} in its fail message, and only js/word-igcse.js knows it")
                         if check["type"] == "text" and sum(k in check for k in ("is", "has", "lacks")) != 1:
                             sys.exit(f"{where}: a text check needs one of \"is\", \"has\" or \"lacks\"")
@@ -7634,7 +7645,7 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: \"doc\" needs \"paras\": a list of paragraphs (text, or {{\"t\": text, \"lock\": true}})")
                     if step["type"] == "code" and not (step.get("doc") and step.get("checks") and step.get("solution")):
                         sys.exit(f"{where}: a Word task needs \"doc\", \"checks\" and \"solution\" (the finished page, one line for each paragraph)")
-                    if step["type"] == "code" and slug == "word-igcse" and not pc_doc_ok(step.get("finish")):
+                    if step["type"] == "code" and slug in WORD_FLOW_COURSES and not pc_doc_ok(step.get("finish")):
                         sys.exit(f"{where}: a task of Word for IGCSE ICT needs \"finish\": the finished page")
                     if step.get("word") and not (any(step["word"].get(k) for k in ("path", "win", "mouse")) or step["word"].get("exam") and step["word"].get("note")):
                         sys.exit(f"{where}: a \"word\" box needs a ribbon \"path\", a Windows shortcut \"win\" or a \"mouse\" line")
@@ -8084,6 +8095,9 @@ def word_list_marks(paras):
 def word_pic(look):
     """A picture on a Word Basic page, from its look ("p:frog;8;6;line;0,0,0,0;alt"): the same HTML as picHtml() in js/word-course.js."""
     name, w, h, wrap, crop, alt = look[2:].split(";")[:6]
+    if name == "fd":   # a field of Word for A-Level IT: «Town» for MERGEFIELD Town
+        code = unquote(alt).split()
+        return f'<span class="wd-fd">\u00ab{esc(code[1] if code[0] in ("MERGEFIELD", "REF") and len(code) > 1 else code[0].capitalize())}\u00bb</span>'
     if name not in WORD_PICS:   # Word for IGCSE ICT: its page draws the pictures itself. This is only for a browser with no JavaScript
         return f'<img src="../images/word-igcse/pic-{name}.svg" alt="{esc(unquote(alt))}" width="{round(float(w) * 38)}" height="{round(float(h) * 38)}">' if (ROOT / "images" / "word-igcse" / f"pic-{name}.svg").exists() else ""
     left, top, right, bottom = (float(x) for x in crop.split(","))
@@ -9519,7 +9533,7 @@ def pc_notes_concept(section, concept, number):
             f'<h4 class="pc-practice-title"><span class="pc-level">{esc(t["level"])}</span> {esc(t["title"])}</h4>{t["task"]}'
             f'<p class="pc-tiles-label">Try it here:</p>{pc_doc(t["starter"])}'
             f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
-            f'{(pc_doc_view if section["course"]["slug"] == "word-igcse" else pc_doc_static)(t["solution"], "Solution")}{t.get("explain", "")}</details></div>' for t in concept["practice"])
+            f'{(pc_doc_view if section["course"]["slug"] in WORD_FLOW_COURSES else pc_doc_static)(t["solution"], "Solution")}{t.get("explain", "")}</details></div>' for t in concept["practice"])
         out.append('<h3 class="section-divider">Practice tasks</h3><p class="pc-practice-intro">Each task has its own small page to type on. '
                    'Try it yourself before you look at the solution.</p>' + tasks)
     elif concept.get("practice") and section["course"]["lang"] == "slides":   # PowerPoint Basic: each task starts with slides; the solution is slides too
@@ -9700,7 +9714,7 @@ def pc_scripts(course, start=False):
               '<script src="../js/access-igcse.js" defer></script>\n  ' if course["slug"] == "access-igcse" else
               "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in ACC3_SCRIPTS) if course["slug"] == "access-advanced" else
               "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in ACC4_SCRIPTS + ("excel-exam.js",)) if course["slug"] == "access-expert" else
-              '<script src="../js/word-igcse.js" defer></script>\n  ' if course["slug"] == "word-igcse" else "")   # SQL Basic: SQLite in a worker
+              '<script src="../js/word-igcse.js" defer></script>\n  ' + ('<script src="../js/word-advanced.js" defer></script>\n  ' if course["slug"] == "word-advanced" else "") if course["slug"] in WORD_FLOW_COURSES else "")   # SQL Basic: SQLite in a worker
     quiz = '<script src="../js/self-check.js" defer></script>\n  ' if start and course.get("selfcheck") else ""
     return f'{runner}<script src="../js/{helper}" defer></script>\n  <script src="../js/py-course.js"{mark} defer></script>\n  {quiz}'
 
@@ -9816,6 +9830,7 @@ def main():
     EXCELCOURSE4.update(load_pycourse("excel-expert"))
     WORDCOURSE.update(load_pycourse("word-course"))
     WORDCOURSE2.update(load_pycourse("word-igcse"))
+    WORDCOURSE3.update(load_pycourse("word-advanced"))
     PPTCOURSE.update(load_pycourse("powerpoint-course"))
     PPTCOURSE2.update(load_pycourse("powerpoint-igcse"))
     PPTCOURSE3.update(load_pycourse("powerpoint-advanced"))

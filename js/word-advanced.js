@@ -1,0 +1,765 @@
+/* Word Advanced (word-advanced/ pages, built by generate.py from content/word-advanced).
+   Mail merge and fields for the Word-style page of js/word-course.js. It loads after js/word-igcse.js and before js/word-course.js. No other course loads this file.
+
+   Parts of this file:
+   1. Field codes as data: how a code is read, and what it gives
+   2. Lists of data: recipients, sort, filter
+   3. The merge: one letter for each recipient, a directory, or sheets of labels
+   4. How a field looks on the page
+   5. The Mailings buttons and boxes, the preview and the merged document
+   6. Checks for Submit
+
+   A field is one character of its paragraph, like a picture, and its look has the code: "p:fd;2;0.1;line;0,0,0,0;MERGEFIELD%20Town". So Undo, copy and saved work need nothing new.
+   The codes are those of Word: MERGEFIELD, IF, SKIPIF, NEXT, NEXTIF, FILLIN, ASK, REF, DATE, DOCPROPERTY, ADDRESSBLOCK, GREETINGLINE, MERGEREC and = (formula), with the switches \@ and \#.
+
+   Content format (content/word-advanced/section-N.json), more than in js/word-igcse.js:
+     "lists": {"members.xlsx": {"f": [field names], "r": [[values]]}}   the files of Select Recipients. A date is "2027-03-05", a number is a number
+     "jobs": {"src": "members.xlsx"}   the letter is linked to this list from the start
+     "tools": "mail" (Select Recipients, Insert Merge Field, Preview Results, Finish & Merge), "recip" (Edit Recipient List), "sortfilter", "editlist" (change the list itself), "blocks" (Address Block and
+              Greeting Line), "rules" (or "rules:if,skip,fillin,ask,next,nextif,rec"), "codes" (Field codes and Edit Field), "newlist", "props" (document properties and today's date)
+     jobs (what the learner did, kept with the page): {src, list, rec: {off, sort, filter}, kind, merged: {sign, answers, from, to, saved}} */
+(function () {
+  "use strict";
+  var G = typeof window !== "undefined" ? window : globalThis, MORE = G.WordMore, W = null, K = null, first = MORE.init;
+  if (!MORE) { return; }
+  function el(tag, cls, text) { return K.elx(tag, cls, text); }
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function squash(t) { return String(t).replace(/\s+/g, " ").trim(); }
+  MORE.init = function (api) { W = api; K = api.k; W.PICS.fd = ["Field", 2, 0.5]; first(api); };
+
+  /* ---------- 1. Field codes ---------- */
+
+  /* A code -> a list of parts: {w: word}, {q: [text or {n: code parts}]} for "text" and {n: parts} for a field inside. Gives {bad: "..."} if it cannot be read */
+  function read(code) {
+    var i = 0, s = String(code).replace(/[\u201c\u201d]/g, '"').replace(/[\u00a0\n]/g, " "), bad = "";
+    function parts(inside) {
+      var out = [], w = "";
+      function put() { if (w) { out.push({ w: w }); w = ""; } }
+      while (i < s.length && !bad) {
+        var c = s.charAt(i);
+        if (c === "}") { if (!inside) { bad = "There is a } too many."; break; } put(); i++; return out; }
+        if (c === "{") { put(); i++; out.push({ n: parts(true) }); continue; }
+        if (c === '"') { put(); i++; out.push({ q: text() }); continue; }
+        if (/\s/.test(c)) { put(); i++; continue; }
+        if (/[<>=]/.test(c) && !/\\/.test(w) && out.length) { put(); w = c; i++; while (/[<>=]/.test(s.charAt(i))) { w += s.charAt(i++); } put(); continue; }
+        w += c; i++;
+      }
+      put();
+      if (inside && !bad) { bad = "A } is missing."; }
+      return out;
+    }
+    function text() {   // up to the next ", with fields inside
+      var out = [], t = "";
+      while (i < s.length && !bad) {
+        var c = s.charAt(i);
+        if (c === '"') { i++; if (t || !out.length) { out.push(t); } return out; }
+        if (c === "{") { if (t) { out.push(t); t = ""; } i++; out.push({ n: parts(true) }); continue; }
+        t += c; i++;
+      }
+      bad = bad || 'A " is missing.';
+      return out;
+    }
+    var p = parts(false);
+    return bad ? { bad: bad } : { p: p };
+  }
+  function kindOf(code) { var m = /^\s*(=|[A-Za-z]+)/.exec(code); return m ? m[1].toUpperCase() : ""; }
+  var KINDS = { MERGEFIELD: 1, IF: 1, SKIPIF: 1, NEXT: 1, NEXTIF: 1, FILLIN: 1, ASK: 1, REF: 1, DATE: 1, DOCPROPERTY: 1, ADDRESSBLOCK: 1, GREETINGLINE: 1, MERGEREC: 1, "=": 1 };
+  function badCode(code) {   // what is wrong with a code, or ""
+    var r = read(code), k = kindOf(code);
+    if (!squash(code)) { return "Type the code first."; }
+    if (r.bad) { return r.bad; }
+    if (!KINDS[k] && !(MORE.fieldKinds || {})[k]) { return "The first word must be the name of a field, such as MERGEFIELD or IF."; }
+    if (k === "IF" || k === "SKIPIF" || k === "NEXTIF") {
+      var a = r.p.slice(1);
+      if (!a[1] || !/^(=|<>|<|>|<=|>=)$/.test(a[1].w || "")) { return "After " + k + " you need a field, a sign such as = or >, and a value."; }
+      if (a.length < 3) { return "The value to compare with is missing."; }
+      if (k === "IF" && a.length < 4) { return "The text for IF is missing. Put it between two \" signs."; }
+      if (k === "IF" && a.length > 5) { return "There is something after the second text. Look at the \" signs."; }
+    }
+    return r.p.reduce(function deep(m, x) {   // the fields inside
+      if (m) { return m; }
+      if (x.n) { var w = x.n[0] && x.n[0].w; return !w ? "There is an empty { }." : !KINDS[w.charAt(0) === "=" ? "=" : w.toUpperCase()] ? "\u201c" + w + "\u201d is not the name of a field." : x.n.reduce(deep, ""); }
+      return x.q ? x.q.filter(function (y) { return y.n; }).reduce(deep, "") : "";
+    }, "");
+  }
+
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  function isDate(v) { return typeof v === "string" && /^\d{4}-\d\d-\d\d$/.test(v); }
+  function dateOf(v) {   // a date of a list, or one that is typed as day/month/year -> a Date, or null
+    var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(v), n = /^(\d{1,2})[\/.](\d{1,2})[\/.](\d{4})$/.exec(String(v).trim());
+    return m ? new Date(+m[1], m[2] - 1, +m[3]) : n ? new Date(+n[3], n[2] - 1, +n[1]) : null;
+  }
+  function two(n) { return (n < 10 ? "0" : "") + n; }
+  function dateText(d, pic) {   // \@ "d MMMM yyyy"
+    return pic.replace(/'([^']*)'|d{1,4}|D{1,4}|M{1,4}|y{2,4}|Y{2,4}|h{1,2}|H{1,2}|m{1,2}/g, function (w, q) {
+      if (q !== undefined) { return q; }
+      switch (w) {
+        case "d": case "D": return d.getDate();
+        case "dd": case "DD": return two(d.getDate());
+        case "ddd": case "DDD": return DAYS[d.getDay()].slice(0, 3);
+        case "dddd": case "DDDD": return DAYS[d.getDay()];
+        case "M": return d.getMonth() + 1;
+        case "MM": return two(d.getMonth() + 1);
+        case "MMM": return MONTHS[d.getMonth()].slice(0, 3);
+        case "MMMM": return MONTHS[d.getMonth()];
+        case "yy": case "YY": return String(d.getFullYear()).slice(2);
+        case "m": return d.getMinutes();
+        case "mm": return two(d.getMinutes());
+      }
+      return /^y/i.test(w) ? d.getFullYear() : w === "HH" ? two(d.getHours()) : w === "H" ? d.getHours() : d.getHours() % 12 || 12;
+    });
+  }
+  function numText(v, pic) {   // \# "£#,##0.00"
+    var m = /[#0,.]*[#0][#0,.]*/.exec(pic), n = Number(v), neg = n < 0;
+    if (!m || isNaN(n)) { return String(v); }
+    var p = m[0].split("."), dec = (p[1] || "").replace(/[^#0]/g, "").length, least = p[0].replace(/[^0]/g, "").length, t = Math.abs(n).toFixed(dec).split(".");
+    while (t[0].length < least) { t[0] = "0" + t[0]; }
+    if (!least && t[0] === "0") { t[0] = ""; }
+    if (p[0].indexOf(",") >= 0) { t[0] = t[0].replace(/\B(?=(\d{3})+$)/g, ","); }
+    return (neg ? "-" : "") + pic.slice(0, m.index) + t[0] + (dec ? "." + t[1] : "") + pic.slice(m.index + m[0].length);
+  }
+  function plainValue(v) { if (v === null || v === undefined) { return ""; } if (isDate(v)) { var d = dateOf(v); return d.getMonth() + 1 + "/" + d.getDate() + "/" + d.getFullYear(); } return String(v); }   // without a switch, Word shows a date with the month first
+  function numberOf(v) { var t = String(v).trim().replace(/^[\u00a3$\u20ac]/, "").replace(/,(?=\d{3})/g, ""); return t !== "" && /^-?\d*\.?\d+$/.test(t) ? Number(t) : NaN; }
+  function compare(a, op, b) {   // the two values of a rule
+    var x = numberOf(a), y = numberOf(b), n;
+    if (isDate(a) && dateOf(b)) { x = +dateOf(a); y = +dateOf(b); }
+    if (!isNaN(x) && !isNaN(y)) { n = x < y ? -1 : x > y ? 1 : 0; } else {
+      a = plainValue(a); b = String(b);
+      if (/[*?]/.test(b) && (op === "=" || op === "<>")) { n = new RegExp("^" + b.replace(/[.+^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\?/g, ".") + "$").test(a) ? 0 : 1; } else { n = a < b ? -1 : a > b ? 1 : 0; }
+    }
+    return op === "=" ? n === 0 : op === "<>" ? n !== 0 : op === "<" ? n < 0 : op === ">" ? n > 0 : op === "<=" ? n <= 0 : n >= 0;
+  }
+
+  /* What a field gives. c: {list, rec (the row, or null after the last one), no, answers, marks (answers of Ask), props, go: {skip, next}} */
+  function valueOf(c, name) {
+    if (!c.list) { return undefined; }
+    var k = c.list.f.map(fieldKey).indexOf(fieldKey(name));
+    return k < 0 ? undefined : c.rec ? c.rec[k] : "";
+  }
+  function fieldKey(n) { return String(n).replace(/^"|"$/g, "").trim().replace(/[ \-]/g, "_").toLowerCase(); }   // in a merge field Word writes a space of a field name as _
+  function flat(x, c) {   // a part -> its text
+    return x.w !== undefined ? x.w : x.n ? run(x.n, c) : x.q.map(function (y) { return typeof y === "string" ? y : run(y.n, c); }).join("");
+  }
+  function switchOf(p, s, c) { for (var k = 1; k < p.length; k++) { if (p[k].w === s) { return p[k + 1] ? flat(p[k + 1], c) : ""; } if (p[k].w && p[k].w.indexOf(s) === 0 && p[k].w.length > 2) { return p[k].w.slice(2); } } return null; }
+  function shaped(v, p, c) {
+    var d = switchOf(p, "\\@", c), n = switchOf(p, "\\#", c), t;
+    if (d !== null && dateOf(v)) { return dateText(dateOf(v), d); }
+    if (n !== null && !isNaN(numberOf(v))) { return numText(numberOf(v), n); }
+    t = plainValue(v);
+    var f = switchOf(p, "\\*", c);
+    return f && /^upper$/i.test(f) ? t.toUpperCase() : t;
+  }
+  function sum(t) {   // + - * / and ( ) with numbers
+    var i = 0, s = t.replace(/\s+/g, "");
+    function add() { var v = mul(), o; while ((o = s.charAt(i)) === "+" || o === "-") { i++; var w = mul(); v = o === "+" ? v + w : v - w; } return v; }
+    function mul() { var v = one(), o; while ((o = s.charAt(i)) === "*" || o === "/") { i++; var w = one(); v = o === "*" ? v * w : v / w; } return v; }
+    function one() {
+      if (s.charAt(i) === "-") { i++; return -one(); }
+      if (s.charAt(i) === "(") { i++; var v = add(); if (s.charAt(i) !== ")") { return NaN; } i++; return v; }
+      var m = /^[\u00a3$\u20ac]?[\d,]*\.?\d+%?/.exec(s.slice(i));
+      if (!m) { return NaN; }
+      i += m[0].length;
+      return /%$/.test(m[0]) ? numberOf(m[0].slice(0, -1)) / 100 : numberOf(m[0]);
+    }
+    var v = add();
+    return i < s.length ? NaN : v;
+  }
+  function answer(kind, p, c) {   // Fill-in and Ask: the text that was typed, or the default
+    var at = kind === "ASK" ? 2 : 1, prompt = p[at] ? flat(p[at], c) : "", once = p.some(function (x) { return x.w === "\\o"; }), def = switchOf(p, "\\d", c), key = prompt + "|" + (once ? "*" : c.no);
+    if (c.asks) { if (!c.asks.some(function (x) { return x.key === key; })) { c.asks.push({ key: key, prompt: prompt, def: def || "", no: c.no, once: once }); } }
+    return c.answers && key in c.answers ? c.answers[key] : def || "";
+  }
+  function pickName(c, names) { for (var k = 0; k < names.length; k++) { var v = valueOf(c, names[k]); if (v !== undefined) { return plainValue(v); } } return ""; }
+  var NAME = { title: ["Title"], first: ["First_Name", "Forename", "FirstName", "First"], last: ["Last_Name", "Surname", "Family_Name", "LastName", "Last"], street: ["Address", "Address_1", "Street"], street2: ["Address_2"], town: ["Town", "City"], code: ["Postcode", "Postal_Code", "ZIP_Code", "Post_Code"] };
+  var GREET = { "Title Last": function (n) { return n.title && n.last ? n.title + " " + n.last : ""; }, First: function (n) { return n.first; }, "First Last": function (n) { return n.first && n.last ? n.first + " " + n.last : ""; } };
+  function run(p, c) {
+    var k = p[0] && p[0].w || "", kind = k.charAt(0) === "=" ? "=" : k.toUpperCase(), a, v, ok, n = {};
+    if (kind === "MERGEFIELD") { v = valueOf(c, p[1] ? flat(p[1], c) : ""); return v === undefined ? "Error! MergeField was not found in header record of data source." : v === "" || v === null ? "" : shaped(v, p, c); }
+    if (kind === "IF" || kind === "SKIPIF" || kind === "NEXTIF") {
+      a = p.slice(1);
+      ok = a.length > 2 && compare(raw(a[0], c), a[1].w, raw(a[2], c));
+      if (kind === "IF") { return ok ? flat(a[3], c) : a[4] ? flat(a[4], c) : ""; }
+      if (ok && kind === "SKIPIF") { c.go.skip = true; }
+      if (ok && kind === "NEXTIF") { c.next(); }
+      return "";
+    }
+    if (kind === "NEXT") { c.next(); return ""; }
+    if (kind === "MERGEREC") { return c.rec ? String(c.no + 1) : ""; }
+    if (kind === "FILLIN") { return answer(kind, p, c); }
+    if (kind === "ASK") { c.marks[fieldKey(flat(p[1] || { w: "" }, c))] = answer(kind, p, c); return ""; }
+    if (kind === "REF") { v = c.marks[fieldKey(flat(p[1] || { w: "" }, c))]; return v === undefined ? "Error! Reference source not found." : v; }
+    if (kind === "DATE") { v = switchOf(p, "\\@", c); a = new Date(); return dateText(a, v || "dd/MM/yyyy"); }
+    if (kind === "DOCPROPERTY") { v = (c.props || {})[flat(p[1] || { w: "" }, c)]; return v === undefined ? "Error! Unknown document property name." : v; }
+    if (kind === "ADDRESSBLOCK" || kind === "GREETINGLINE") {
+      Object.keys(NAME).forEach(function (w) { n[w] = pickName(c, NAME[w]); });
+      if (!c.rec) { return ""; }
+      if (kind === "ADDRESSBLOCK") { return [[n.title, n.first, n.last].filter(Boolean).join(" "), n.street, n.street2, n.town, n.code].filter(Boolean).join("\u000b"); }
+      v = /^(Dear|To|Hello)?\s*(Title Last|First Last|First)?\s*(.?)$/.exec(switchOf(p, "\\f", c) || "Dear Title Last,") || [];
+      a = (GREET[v[2]] || GREET["Title Last"])(n);
+      return a ? (v[1] ? v[1] + " " : "") + a + (v[3] || "") : switchOf(p, "\\e", c) || "Dear Sir or Madam,";
+    }
+    if (kind === "=") {
+      a = [k.slice(1)].concat(p.slice(1, p.reduce(function (m, x, at) { return m || (x.w === "\\#" ? at : 0); }, 0) || p.length).map(function (x) { var t = flat(x, c); return x.n && isNaN(numberOf(t)) ? "0" : t; })).join(" ");
+      v = sum(a);
+      return isNaN(v) ? "!Syntax Error" : switchOf(p, "\\#", c) !== null ? numText(v, switchOf(p, "\\#", c)) : String(Math.round(v * 100) / 100);
+    }
+    return (MORE.fieldKinds || {})[kind] ? MORE.fieldKinds[kind](p, c, flat, switchOf) : "";
+  }
+  function raw(x, c) {   // for a rule: the value itself, so a date is compared as a date
+    if (x.n && /^MERGEFIELD$/i.test(x.n[0] && x.n[0].w) && x.n.length === 2) { var v = valueOf(c, flat(x.n[1], c)); return v === undefined || v === null ? "" : v; }
+    return flat(x, c);
+  }
+
+  /* ---------- 2. Lists of data ---------- */
+
+  var OPS = [["=", "Equal to"], ["<>", "Not equal to"], ["<", "Less than"], [">", "Greater than"], ["<=", "Less than or equal"], [">=", "Greater than or equal"], ["blank", "Is blank"], ["full", "Is not blank"]];
+  function fits(row, list, rule) {   // rule: [field, sign, value]
+    var v = row[list.f.map(fieldKey).indexOf(fieldKey(rule[0]))];
+    return rule[1] === "blank" ? plainValue(v) === "" : rule[1] === "full" ? plainValue(v) !== "" : (plainValue(v) !== "" || rule[1] === "<>") && compare(typeof v === "string" && !isDate(v) ? v.toLowerCase() : v, rule[1], String(rule[2]).toLowerCase());
+  }
+  function people(jobs) {   // the rows of the list that get a letter, in order: [row number]
+    var list = jobs.list, rec = jobs.rec || {}, out = [];
+    if (!list) { return out; }
+    list.r.forEach(function (row, k) {
+      if ((rec.off || []).indexOf(k) >= 0) { return; }
+      var groups = [[]];
+      (rec.filter || []).forEach(function (x, n) { if (n && x[3] === "or") { groups.push([]); } groups[groups.length - 1].push(x); });   // And goes before Or
+      if ((rec.filter || []).length && !groups.some(function (g) { return g.every(function (x) { return fits(row, list, x); }); })) { return; }
+      out.push(k);
+    });
+    (rec.sort || []).slice().reverse().forEach(function (s) {
+      var c = list.f.map(fieldKey).indexOf(fieldKey(s[0]));
+      out = out.map(function (k, n) { return [k, n]; }).sort(function (x, y) {
+        var a = list.r[x[0]][c], b = list.r[y[0]][c], p = numberOf(a), q = numberOf(b), d = !isNaN(p) && !isNaN(q) ? p - q : String(a).toLowerCase() < String(b).toLowerCase() ? -1 : String(a).toLowerCase() > String(b).toLowerCase() ? 1 : 0;
+        return (s[1] ? -d : d) || x[1] - y[1];
+      }).map(function (x) { return x[0]; });
+    });
+    return out;
+  }
+
+  /* ---------- 3. The merge ---------- */
+
+  function isField(l) { var o = l && K.picIn(l); return o && o.name === "fd" ? o.alt : null; }
+  function look(code, l) { return W.changeLook(l || "", { pic: ["fd", Math.max(0.5, Math.min(16, Math.round(shown(code).length * 2.1) / 10)), 0.1, "line", "0,0,0,0", encodeURIComponent(code)].join(";") }); }
+  function filled(paras, c) {   // the paragraphs of one letter, with the results in place of the fields
+    var out = [];
+    paras.forEach(function (p) {
+      if (p.t.indexOf(W.PIC) < 0) { out.push(p); return; }
+      var ls = W.unpack(p), t = "", m = [], only = true, all = "", gone = false;
+      p.t.split("").forEach(function (ch, k) {
+        var code = ch === W.PIC ? isField(ls[k]) : null, v;
+        if (code === null) { t += ch; m.push(ls[k]); all += ch; if (/\S/.test(ch)) { only = false; } return; }
+        v = c.show ? c.show(code) : run(read(code).p || [], c);
+        if (kindOf(code) !== "MERGEFIELD") { only = false; } else if (v === "") { gone = true; }
+        t += v; all += v;
+        v.split("").forEach(function () { m.push(W.changeLook(ls[k], { pic: "" })); });
+      });
+      if (only && gone && !t.trim() && !p.c) { return; }   // as in Word: a line with nothing but an empty merge field is not printed
+      var q = { t: t, k: false }, pk = K.pack(m);
+      if (pk) { q.m = pk; }
+      if (p.f) { q.f = p.f; }
+      if (p.c) { q.c = p.c; }
+      out.push(q);
+    });
+    if (paras.styles) { out.styles = paras.styles; }
+    return out.length ? out : [{ t: "", k: false }];
+  }
+  /* -> {docs: [{no, row, paras}], asks}. all: Skip Record If does nothing (Preview Results shows every recipient) */
+  function merge(paras, jobs, o) {
+    var who = people(jobs), docs = [], asks = [], m = jobs.merged || {}, at = 0, marks = {};
+    o = o || {};
+    while (at < who.length) {
+      var from = at, c = { list: jobs.list, rec: jobs.list.r[who[at]], no: at, answers: o.answers || m.answers, marks: marks, props: jobs.props, go: {}, asks: asks, next: null };
+      c.next = (function (x) { return function () { at++; x.no = at; x.rec = at < who.length ? jobs.list.r[who[at]] : null; }; }(c));
+      var ps = filled(paras, c);
+      if (!(c.go.skip && !o.all)) { docs.push({ no: from, row: who[from], paras: ps }); }
+      at++;
+    }
+    if (jobs.kind === "directory") {
+      var one = docs.reduce(function (l, d) { return l.concat(d.paras); }, []);
+      if (paras.styles) { one.styles = paras.styles; }
+      return { docs: docs.length ? [{ no: 0, row: 0, paras: one }] : [], each: docs, asks: asks };
+    }
+    return { docs: docs, each: docs, asks: asks };
+  }
+  function sign(paras, jobs) { var t = MORE.stamp(paras) + JSON.stringify([jobs.list || 0, jobs.rec || 0, jobs.kind || 0, jobs.props || 0]), h = 7, i; for (i = 0; i < t.length; i++) { h = (h * 31 + t.charCodeAt(i)) >>> 0; } return h.toString(36); }
+  function wordsOf(d) { return W.textOf(d.paras).replace(/\u000b/g, "\n"); }
+
+  /* ---------- 4. How a field looks ---------- */
+
+  function shown(code) {   // what the page shows when the codes are off
+    var k = kindOf(code), p = read(code).p || [], n = p[1] && (p[1].w || p[1].q && p[1].q.join("")) || "";
+    if (k === "MERGEFIELD") { return "\u00ab" + n.replace(/ /g, "_") + "\u00bb"; }
+    if (k === "REF") { return "\u00ab" + n + "\u00bb"; }
+    if (k === "DATE") { return run(p, {}); }
+    return { ADDRESSBLOCK: "\u00abAddressBlock\u00bb", GREETINGLINE: "\u00abGreetingLine\u00bb", NEXT: "\u00abNext Record\u00bb", NEXTIF: "\u00abNext Record If...\u00bb", SKIPIF: "\u00abSkip Record If...\u00bb", MERGEREC: "\u00abMerge Record #\u00bb", IF: "\u00abIf...\u00bb", FILLIN: "\u00abFill-in\u00bb", ASK: "\u00abAsk\u00bb", "=": "\u00ab= formula\u00bb", DOCPROPERTY: "\u00ab" + n + "\u00bb" }[k] || "\u00ab" + k + "\u00bb";
+  }
+  function codeText(code) { return "{ " + squash(code) + " }"; }
+  var ENVS = [], NOW = null, oldMarks = MORE.listMarks, oldPic = MORE.picHtml;
+  MORE.listMarks = function (paras) { NOW = ENVS.filter(function (e) { return e.env.paras === paras; })[0] || null; if (NOW) { NOW.k = 0; } return MORE.moreMarks ? MORE.moreMarks(paras, oldMarks(paras)) : oldMarks(paras); };
+  MORE.picHtml = function (o) {
+    if (o.name !== "fd") { return oldPic(o); }
+    var t = MORE.fieldHtml && MORE.fieldHtml(o, NOW), codes = NOW && NOW.codes, k = kindOf(o.alt);
+    if (t) { return t; }
+    t = codes ? codeText(o.alt) : k === "DOCPROPERTY" && NOW ? run(read(o.alt).p || [], { props: NOW.env.jobs.props || NOW.env.cfg.props, marks: {} }) : shown(o.alt);
+    return '<span class="wd-fd' + (codes ? " is-code" : "") + '" data-pic="fd" contenteditable="false" role="img" aria-label="' + esc(t) + '" data-t="' + esc(t) + '"></span>';   // the words are in the CSS (::before), so the cursor cannot get inside the field
+  };
+
+  /* ---------- 5. The buttons ---------- */
+
+  function startJobs(cfg) { var j = JSON.parse(JSON.stringify(cfg.jobs || {})); if (j.src && !j.list) { j.list = JSON.parse(JSON.stringify(cfg.lists[j.src])); } return j; }
+  MORE.startJobs = startJobs;
+  function wrote(env) { return (env.cfg.tools || []).filter(function (t) { return /^rules/.test(t); })[0] || ""; }
+  var oldTools = MORE.tools;
+  MORE.tools = function (env) {
+    var res = oldTools(env), me = { env: env, codes: false, k: 0 }, has = env.has;
+    ENVS.push(me);
+    env.cfg.props = env.cfg.props || { Title: "Sailing letter", Author: "Mina Okoro", Company: "Otter Bay Sailing School" };
+    if (!has("mail") && !has("codes") && !has("cc")) { return res; }
+    var B = {}, ui = MORE.kit(env, B), bars = res.bar || el("div", "wd-exbars"), pv = el("div", "wd-merge"), view = null, tabs = el("div", "wd-doctabs"), nav = {};
+    res.bar = bars;
+    pv.hidden = tabs.hidden = true;
+    tabs.setAttribute("role", "group");
+    tabs.setAttribute("aria-label", "Open documents");
+    me.view = function () { return view; };
+
+    function jobs() { return env.jobs; }
+    function list() { return jobs().list || null; }
+    function noList() { env.say("Click Select Recipients first. Then Word knows the names of the fields.", true); }
+    function put(code, said) {   // a new field at the cursor
+      stop();
+      if (env.composing) { env.finish(); }
+      if (env.focused()) { env.readSel(); }
+      var a = env.sel.a, z = env.sel.b, here = fieldAt();
+      if (here !== null) { a = z; }
+      var l = W.changeLook(env.lookHere() || "", { pic: "" });
+      if (!env.change(a, z, W.PIC, "", [look(code, l)])) { return; }
+      env.sel = { a: a + 1, b: a + 1 };
+      if (!env.touchy() && !env.focused()) { env.page.focus({ preventScroll: true }); }
+      env.draw();
+      env.showSel();
+      env.say(said || shown(code) + " is on your page.");
+    }
+    function fieldAt() {   // the place of the selected field, or of the one just before the cursor. null: none
+      var s = env.sel, t = W.textOf(env.paras), hit = function (n) { if (t.charAt(n) !== W.PIC) { return null; } var f = K.find(env.paras, n); return isField(W.unpack(env.paras[f.i])[f.o]) === null ? null : n; };
+      return s.b === s.a + 1 ? hit(s.a) : null;
+    }
+    function nearField() { var n = fieldAt(), t = W.textOf(env.paras), s = env.sel; if (n !== null) { return n; } n = s.a > 0 && t.charAt(s.a - 1) === W.PIC ? s.a - 1 : t.charAt(s.a) === W.PIC ? s.a : null; if (n === null) { return null; } var f = K.find(env.paras, n); return isField(W.unpack(env.paras[f.i])[f.o]) === null ? null : n; }
+    function codeHere(n) { var f = K.find(env.paras, n); return isField(W.unpack(env.paras[f.i])[f.o]); }
+    function choose(n) { env.sel = { a: n, b: n + 1 }; env.lastKind = ""; if (env.touchy()) { env.page.blur(); } else { env.page.focus({ preventScroll: true }); } env.showSel(); env.draw(); }
+
+    // A click on a field selects it. js/word-course.js would show the tools of a picture
+    env.root.addEventListener("mousedown", function (e) {
+      var s = e.target.closest && e.target.closest('.wd-page [data-pic="fd"]');
+      if (!s || e.button || !env.page.contains(s)) { return; }
+      e.preventDefault();
+      e.stopPropagation();
+      var x = W.pictures(env.paras)[Array.prototype.indexOf.call(env.page.querySelectorAll("[data-pic]"), s)];
+      if (!x) { return; }
+      if (env.composing) { env.finish(); }
+      choose(x.pos);
+      if (MORE.fieldClick && MORE.fieldClick(env, me, x, ui)) { return; }
+      env.say("The field is selected: " + codeText(x.pic.alt));
+    }, true);
+    env.root.classList.add("wd-fds");
+    me.put = put; me.ui = ui; me.B = B; me.bars = bars; me.choose = choose; me.fieldAt = fieldAt; me.nearField = nearField; me.codeHere = codeHere;
+
+    // --- The merged document and the preview
+    function build(d) {   // one letter, to look at
+      var h = el("div", "wd-view is-view"), g = env.cfg.page;
+      var made = W.buildPage(h, { doc: { paras: d.paras.map(function (p) { var q = { t: p.t.replace(/\u000b/g, "\n") }; if (p.m) { q.m = p.m; } if (p.f) { q.f = p.f; } if (p.c) { q.c = p.c; } return q; }), styles: env.cfg.styles || d.paras.styles, page: g, tools: [] }, noHelp: true }), page = h.querySelector(".wd-page");
+      page.setAttribute("contenteditable", "false");
+      page.setAttribute("aria-readonly", "true");
+      page.setAttribute("aria-label", "Finished letter");
+      return made && h;
+    }
+    function stop() { if (view) { view = null; pv.hidden = true; env.desk.hidden = false; if (B.preview) { B.preview.setAttribute("aria-pressed", "false"); } showTabs(); } }
+    me.stop = stop;
+    function show() {   // view: {kind: "preview" or "merged", k}
+      if (!view) { return; }
+      var m = view.kind === "preview" ? merge(env.paras, jobs(), { all: true }) : cut(merge(env.paras, jobs())), n = m.docs.length, d;
+      view.k = Math.max(0, Math.min(n - 1, view.k));
+      d = m.docs[view.k];
+      pv.textContent = "";
+      var row = el("p", "wd-merge-nav"), name = el("span", "wd-print-name", view.kind === "preview" ? "Preview: record " + (view.k + 1) + " of " + n : (jobs().kind === "directory" ? "Directory1" : jobs().kind === "labels" ? "Labels1: sheet " + (view.k + 1) + " of " + n : docNameOf() + ": letter " + (view.k + 1) + " of " + n));
+      [["\u25c0", "Record before", -1], ["\u25b6", "Next record", 1]].forEach(function (x, i) {
+        var b = el("button", "wd-key", x[0]);
+        b.type = "button";
+        b.setAttribute("aria-label", x[1]);
+        b.disabled = x[2] < 0 ? view.k === 0 : view.k >= n - 1;
+        b.addEventListener("click", function () { view.k += x[2]; show(); var again = pv.querySelectorAll(".wd-key")[i]; if (again && !again.disabled) { again.focus({ preventScroll: true }); } });
+        if (i) { row.appendChild(name); }
+        row.appendChild(b);
+      });
+      pv.appendChild(row);
+      if (d) { pv.appendChild(build(d)); } else { pv.appendChild(el("p", "wd-form-note", "Nobody gets a letter. Look at your recipients and rules.")); }
+      pv.hidden = false;
+      env.desk.hidden = true;
+      if (B.preview) { B.preview.setAttribute("aria-pressed", view.kind === "preview" ? "true" : "false"); }
+      if (view.kind === "preview") { jobs().seen = (jobs().seen || []).filter(function (x) { return x !== view.k; }).concat([view.k]).slice(-40); env.changed(); }
+      showTabs();
+    }
+    function cut(m) { var g = jobs().merged || {}; if (g.from !== undefined) { m.docs = m.docs.filter(function (d) { return d.no >= g.from && d.no <= g.to; }); } return m; }
+    function docNameOf() { var g = jobs().merged; return g && g.saved ? g.saved.name + ".docx" : { labels: "Labels1", directory: "Directory1" }[jobs().kind] || "Letters1"; }
+    function showTabs() {
+      var g = jobs().merged, old = g && g.sign !== sign(env.paras, jobs());
+      tabs.hidden = !g;
+      tabs.textContent = "";
+      if (!g) { return; }
+      [[MORE.docName(env), !view || view.kind === "preview", function () { stop(); env.say("This is the master document, with its fields."); }], [docNameOf() + (old ? " (old)" : ""), !!view && view.kind === "merged", function () {
+        if (old) { env.say("You have changed the letter or the list since the merge. Click Finish & Merge again to make new letters.", true); return; }
+        view = { kind: "merged", k: 0 }; show(); env.say("This is the merged document. It has no fields any more.");
+      }]].forEach(function (x) {
+        var b = el("button", "wd-doctab", x[0]);
+        b.type = "button";
+        b.setAttribute("aria-pressed", x[1] ? "true" : "false");
+        b.addEventListener("mousedown", function (e) { e.preventDefault(); });
+        b.addEventListener("click", x[2]);
+        tabs.appendChild(b);
+      });
+    }
+    me.merged = function () { return !!view && view.kind === "merged"; };
+    function finish(from, to) {
+      var m = merge(env.paras, jobs(), { answers: {} }), g = { answers: {} };
+      if (from !== undefined) { g.from = from; g.to = to; m.asks = m.asks.filter(function (x) { return x.once || x.no >= from && x.no <= to; }); }
+      ask(m.asks.slice(), g, function () {
+        var was = jobs().merged;
+        g.sign = sign(env.paras, jobs());
+        if (was && was.saved && was.sign === g.sign && JSON.stringify(was.answers) === JSON.stringify(g.answers) && was.from === g.from && was.to === g.to) { g.saved = was.saved; }
+        jobs().merged = g;
+        env.changed();
+        view = { kind: "merged", k: 0 };
+        show();
+        var n = cut(merge(env.paras, jobs())).each.length;
+        env.say(jobs().kind === "directory" ? "Word made one new document with " + n + (n === 1 ? " record." : " records.") : jobs().kind === "labels" ? "Word made a new document with your labels." : "Word made one new document with " + n + (n === 1 ? " letter." : " letters.") + " Use the arrows to look at each one.");
+      });
+    }
+    function ask(l, g, done) {   // the questions of Fill-in and Ask, one after the other
+      if (!l.length) { done(); return; }
+      var x = l.shift(), who = people(jobs())[x.no], row = list().r[who], name = x.once ? "" : row.slice(0, 3).filter(function (v) { return typeof v === "string" && v && !isDate(v); }).slice(-2).join(" ");
+      ui.form("Microsoft Word", [{ k: "t", label: x.prompt || "(no question)", type: "text", v: x.def, wide: true }], function (v) { g.answers[x.key] = v.t; ask(l, g, done); }, { note: x.once ? "Your answer is used in every letter." : "Record " + (x.no + 1) + (name ? ": " + name : "") + "." });
+    }
+
+    // --- Mailings
+    if (has("mail")) {
+      var row = ui.group("Mailings");
+      if (has("kinds")) {
+        ui.menu(row, "startmm", "Start Mail Merge", "Start Mail Merge", function () {
+          return [["letters", "Letters"], ["directory", "Directory"]].concat(MORE.labelBox ? [["labels", "Labels"]] : []).map(function (x) { return { label: x[1], on: (jobs().kind || "letters") === x[0], stay: x[0] === "labels", go: function () { stop(); if (x[0] === "labels") { MORE.labelBox(env, me); return; } jobs().kind = x[0]; delete jobs().merged; env.changed(); showTabs(); env.say("The merge makes " + (x[0] === "directory" ? "a directory: all the records in one document." : "letters: one for each record.")); } }; });
+        });
+      }
+      ui.menu(row, "recips", "Select Recipients", "Select Recipients", function () {
+        return (has("newlist") ? [{ label: "Type a New List", stay: true, go: function () { stop(); grid({ f: ["Title", "First_Name", "Last_Name", "Address", "Town", "Postcode"], r: [["", "", "", "", "", ""]] }, "New Address List"); } }] : []).concat(Object.keys(env.cfg.lists || {}).map(function (f) {
+          return { label: "Use an Existing List: " + f, on: jobs().src === f, go: function () {
+            stop();
+            jobs().src = f;
+            jobs().list = JSON.parse(JSON.stringify(env.cfg.lists[f]));
+            delete jobs().rec;
+            env.changed();
+            env.say("The letter is linked to " + f + ": " + list().r.length + " records with " + list().f.length + " fields.");
+          } };
+        }));
+      });
+      if (has("recip")) { ui.button(row, "edlist", "Edit Recipient List", "Edit Recipient List", function () { if (!list()) { noList(); return; } stop(); recipBox(); }); }
+      if (has("blocks")) {
+        ui.button(row, "adblock", "Address Block", "Address Block", function () { if (!list()) { noList(); return; } put("ADDRESSBLOCK"); });
+        ui.button(row, "greet", "Greeting Line", "Greeting Line", function () {
+          if (!list()) { noList(); return; }
+          ui.form("Insert Greeting Line", [{ k: "a", label: "Greeting line format", type: "pick", v: "Dear", opts: [["Dear", "Dear"], ["To", "To"], ["", "(none)"]] }, { k: "b", label: "Name", type: "pick", v: "Title Last", opts: [["Title Last", "Mr Randall"], ["First", "Joshua"], ["First Last", "Joshua Randall"]] }, { k: "c", label: "Sign", type: "pick", v: ",", opts: [[",", ","], [":", ":"], ["", "(none)"]] },
+            { k: "e", label: "For names that Word cannot use", type: "pick", v: "Dear Sir or Madam,", opts: [["Dear Sir or Madam,", "Dear Sir or Madam,"], ["To Whom It May Concern:", "To Whom It May Concern:"]] }], function (v) { put('GREETINGLINE \\f "' + squash(v.a + " " + v.b) + v.c + '" \\e "' + v.e + '"'); }, { name: "greet" });
+        });
+      }
+      ui.menu(row, "insfield", "Insert Merge Field", "Insert Merge Field", function () {
+        if (!list()) { noList(); return [{ label: "No list yet: click Select Recipients", go: function () {} }]; }
+        return list().f.map(function (f) { return { label: f.replace(/ /g, "_"), go: function () { put("MERGEFIELD " + f.replace(/ /g, "_")); } }; });
+      });
+      if (wrote(env)) { rules(row); }
+      if (has("labels") && MORE.labelTools) { MORE.labelTools(env, me, row); }
+      ui.button(row, "preview", "Preview Results", "Preview Results", function () {
+        if (!list()) { noList(); return; }
+        env.shutTool(false);
+        if (view && view.kind === "preview") { stop(); env.say("You see the fields again. Now you can change the letter."); return; }
+        view = { kind: "preview", k: 0 };
+        show();
+        env.say("This is how the letters will look. Use the arrows to see each person. Click Preview Results again to go back.");
+      });
+      B.preview.setAttribute("aria-pressed", "false");
+      ui.menu(row, "finish", "Finish & Merge", "Finish & Merge", function () {
+        return [{ label: "Edit Individual Documents", stay: true, go: function () {
+          if (!list()) { noList(); return; }
+          stop();
+          var n = people(jobs()).length;
+          ui.form("Merge to New Document", [{ k: "w", label: "Merge records", type: "pick", v: "all", opts: [["all", "All"], ["part", "From and To"]] }, { k: "a", label: "From", type: "num", v: 1, min: 1, max: Math.max(1, n) }, { k: "b", label: "To", type: "num", v: n, min: 1, max: Math.max(1, n) }], function (v) { if (v.w === "all") { finish(); } else { finish(v.a - 1, v.b - 1); } }, { check: function (v) { return !n ? "The list has nobody in it. Look at your filter." : v.w === "part" && v.b < v.a ? "To cannot be less than From." : ""; } });
+        } }, { label: "Print Documents", go: function () { env.say("This is for practice, so nothing is printed. Choose Edit Individual Documents: then you can check the letters first."); } }];
+      });
+      bars.appendChild(row);
+    }
+
+    /* A box with a table */
+    function tableBox(title, heads, rows2, note) {   // rows2: [[cell: text or an element]]
+      env.toolStart(title);
+      var box = el("div", "wd-gridbox"), t = el("table", "wd-grid"), h = el("tr");
+      heads.forEach(function (x) { var c = el("th"); c.scope = "col"; if (typeof x === "string") { c.textContent = x; } else { c.appendChild(x); } h.appendChild(c); });
+      t.appendChild(h);
+      rows2.forEach(function (r) { var tr = el("tr"); r.forEach(function (x) { var c = el("td"); if (typeof x === "string") { c.textContent = x; } else { c.appendChild(x); } tr.appendChild(c); }); t.appendChild(tr); });
+      box.tabIndex = 0;
+      box.setAttribute("role", "region");
+      box.setAttribute("aria-label", title + ", table");
+      box.appendChild(t);
+      env.toolBox.appendChild(box);
+      if (note) { env.toolBox.appendChild(el("p", "wd-form-note", note)); }
+      var row2 = el("p", "wd-savebox-buttons");
+      env.toolBox.appendChild(row2);
+      return row2;
+    }
+    function setRec(fn) { var r = JSON.parse(JSON.stringify(jobs().rec || {})); fn(r); Object.keys(r).forEach(function (k) { if (!r[k].length) { delete r[k]; } }); if (Object.keys(r).length) { jobs().rec = r; } else { delete jobs().rec; } env.changed(); }
+    function recipBox() {
+      var l = list(), rec = jobs().rec || {}, inn = people({ list: l, rec: { filter: rec.filter, sort: rec.sort } }), ticks = [];
+      var r = tableBox("Mail Merge Recipients", [""].concat(l.f), inn.map(function (k) {
+        var i = el("input");
+        i.type = "checkbox";
+        i.checked = (rec.off || []).indexOf(k) < 0;
+        i.setAttribute("aria-label", l.r[k].slice(0, 3).map(plainValue).join(" "));
+        ticks.push([k, i]);
+        return [i].concat(l.r[k].map(plainValue));
+      }), inn.length + " of " + l.r.length + " records are here." + (rec.filter ? " The filter hides the others." : ""));
+      env.toolButton(r, "OK", true, function () { setRec(function (x) { x.off = (x.off || []).filter(function (k) { return inn.indexOf(k) < 0; }).concat(ticks.filter(function (q) { return !q[1].checked; }).map(function (q) { return q[0]; })); }); env.shutTool(false); var n = people(jobs()).length; env.say(n + (n === 1 ? " person gets a letter." : " people get a letter.")); });
+      if (has("sortfilter")) {
+        env.toolButton(r, "Sort...", false, function () { sortBox(); });
+        env.toolButton(r, "Filter...", false, function () { filterBox(); });
+      }
+      if (has("editlist")) { env.toolButton(r, "Edit...", false, function () { grid(l, jobs().src || "New Address List"); }); }
+      env.toolButton(r, "Cancel", false, function () { env.shutTool(false); });
+    }
+    function names(none) { return (none ? [["", "(none)"]] : []).concat(list().f.map(function (f) { return [f, f]; })); }
+    function sortBox() {
+      var s = (jobs().rec || {}).sort || [], way = [["0", "Ascending"], ["1", "Descending"]];
+      ui.form("Filter and Sort: Sort Records", [{ k: "a", label: "Sort by", type: "pick", v: s[0] ? s[0][0] : "", opts: names(true) }, { k: "x", label: "Order", type: "pick", v: s[0] && s[0][1] ? "1" : "0", opts: way }, { k: "b", label: "Then by", type: "pick", v: s[1] ? s[1][0] : "", opts: names(true) }, { k: "y", label: "Order", type: "pick", v: s[1] && s[1][1] ? "1" : "0", opts: way }],
+        function (v) { setRec(function (r) { r.sort = [[v.a, v.x === "1" ? 1 : 0], [v.b, v.y === "1" ? 1 : 0]].filter(function (q) { return q[0]; }); }); recipBox(); });
+    }
+    function filterBox() {
+      var f = (jobs().rec || {}).filter || [], fs = [];
+      [0, 1, 2].forEach(function (n) {
+        var x = f[n] || ["", "=", "", "and"];
+        if (n) { fs.push({ k: "j" + n, label: "And / Or", type: "pick", v: x[3] || "and", opts: [["and", "And"], ["or", "Or"]], sub: "Rule " + (n + 1) }); } else { fs.push({ k: "j0", label: "", type: "pick", v: "and", opts: [["and", "And"]], disabled: true, sub: "Rule 1" }); }
+        fs.push({ k: "f" + n, label: "Field", type: "pick", v: x[0], opts: names(true) }, { k: "c" + n, label: "Comparison", type: "pick", v: x[1], opts: OPS }, { k: "v" + n, label: "Compare to", type: "text", v: x[2] });
+      });
+      fs[0].skip = true;
+      ui.form("Filter and Sort: Filter Records", fs, function (v) { setRec(function (r) { r.filter = [0, 1, 2].filter(function (n) { return v["f" + n]; }).map(function (n) { var need = !/^(blank|full)$/.test(v["c" + n]); return [v["f" + n], v["c" + n], need ? v["v" + n].trim() : "", v["j" + n]]; }); }); recipBox(); },
+        { check: function (v) { return [0, 1, 2].some(function (n) { return v["f" + n] && !/^(blank|full)$/.test(v["c" + n]) && !v["v" + n].trim(); }) ? "Type a value to compare with." : ""; } });
+      var hide = env.toolBox.querySelector('[data-k="j0"]');
+      if (hide) { hide.parentNode.hidden = true; }
+    }
+    function grid(l, title) {   // the list itself, to change it. Names of fields are in the first row
+      var f = l.f.slice(), r = l.r.map(function (x) { return x.slice(); });
+      var put2 = function () { var i = env.toolBox.querySelectorAll("[data-cell]"); Array.prototype.forEach.call(i, function (x) { var a = x.getAttribute("data-cell").split(","), v = x.value.trim(); if (a[0] === "h") { f[a[1]] = v; } else { r[a[0]][a[1]] = back(v, r[a[0]][a[1]]); } }); };
+      var inp = function (v, at, name) { var i = el("input", "wd-cellin"); i.type = "text"; i.value = isDate(v) ? v.slice(8) + "/" + v.slice(5, 7) + "/" + v.slice(0, 4) : plainValue(v); i.setAttribute("data-cell", at); i.setAttribute("aria-label", name); i.autocomplete = "off"; i.spellcheck = false; return i; };
+      var row = tableBox(title === "New Address List" ? title : title + " - edit the list", f.map(function (x, k) { return inp(x, "h," + k, "Field name " + (k + 1)); }), r.map(function (x, n) { return x.map(function (v, k) { return inp(v, n + "," + k, f[k] + ", record " + (n + 1)); }); }), title === "New Address List" ? "The first row has the field names." : "The first row has the field names. In Excel, you change the list in the workbook itself, save it and close it.");
+      env.toolButton(row, "OK", true, function () {
+        put2();
+        var low = f.map(fieldKey), bad = f.some(function (x) { return !x; }) ? "Every column needs a field name." : low.some(function (x, k) { return low.indexOf(x) !== k; }) ? "Two columns have the same field name." : "";
+        if (bad) { env.say(bad, true); return; }
+        r = r.filter(function (x) { return x.some(function (v) { return v !== ""; }); });
+        jobs().list = { f: f, r: r };
+        jobs().src = title === "New Address List" ? "New list" : title;
+        if (r.length !== l.r.length) { delete jobs().rec; }
+        env.shutTool(false);
+        env.changed();
+        env.say("The list has " + r.length + (r.length === 1 ? " record" : " records") + " and " + f.length + " fields.");
+      });
+      env.toolButton(row, "New Entry", false, function () { put2(); r.push(f.map(function () { return ""; })); grid({ f: f, r: r }, title); var i = env.toolBox.querySelector('[data-cell="' + (r.length - 1) + ',0"]'); if (i) { i.focus(); } });
+      env.toolButton(row, "Delete Last Entry", false, function () { put2(); if (r.length > 1) { r.pop(); } grid({ f: f, r: r }, title); });
+      env.toolButton(row, "Add a Column", false, function () { put2(); f.push(""); r.forEach(function (x) { x.push(""); }); grid({ f: f, r: r }, title); var i = env.toolBox.querySelector('[data-cell="h,' + (f.length - 1) + '"]'); if (i) { i.focus(); } });
+      env.toolButton(row, "Cancel", false, function () { env.shutTool(false); });
+    }
+    function back(v, was) { var d = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v); return d ? d[3] + "-" + two(+d[2]) + "-" + two(+d[1]) : typeof was === "number" && !isNaN(numberOf(v)) ? numberOf(v) : v; }
+
+    // --- Rules
+    function quote(t) { return '"' + String(t).replace(/"/g, "\u2019\u2019") + '"'; }
+    function cond(v) { return "{ MERGEFIELD " + v.f.replace(/ /g, "_") + " } " + (v.c === "blank" ? '= ""' : v.c === "full" ? '<> ""' : v.c + " " + quote(v.v)); }
+    function rules(row) {
+      var only = (wrote(env).split(":")[1] || "ask,fillin,if,rec,next,nextif,skip").split(","), three = function () { return [{ k: "f", label: "Field name", type: "pick", v: list().f[0], opts: names() }, { k: "c", label: "Comparison", type: "pick", v: "=", opts: OPS }, { k: "v", label: "Compare to", type: "text", v: "" }]; };
+      var need = function (v) { return !/^(blank|full)$/.test(v.c) && !v.v.trim() ? "Type a value to compare with." : ""; };
+      var R = {
+        ask: ["Ask...", function () { ui.form("Insert Word Field: Ask", [{ k: "b", label: "Bookmark", type: "text" }, { k: "p", label: "Prompt", type: "text", wide: true }, { k: "d", label: "Default bookmark text", type: "text" }, { k: "o", label: "Ask once", type: "tick" }], function (v) { put("ASK " + v.b.trim() + " " + quote(v.p) + (v.d ? " \\d " + quote(v.d) : "") + (v.o ? " \\o" : "")); }, { check: function (v) { return !/^[A-Za-z]\w*$/.test(v.b.trim()) ? "Type a bookmark name with no spaces." : v.p.trim() ? "" : "Type the question for the Prompt."; } }); }],
+        fillin: ["Fill-in...", function () { ui.form("Insert Word Field: Fill-in", [{ k: "p", label: "Prompt", type: "text", wide: true }, { k: "d", label: "Default fill-in text", type: "text" }, { k: "o", label: "Ask once", type: "tick" }], function (v) { put("FILLIN " + quote(v.p) + (v.d ? " \\d " + quote(v.d) : "") + (v.o ? " \\o" : "")); }, { check: function (v) { return v.p.trim() ? "" : "Type the question for the Prompt."; } }); }],
+        "if": ["If...Then...Else...", function () { ui.form("Insert Word Field: IF", three().concat([{ k: "y", label: "Insert this text", type: "text", wide: true }, { k: "n", label: "Otherwise insert this text", type: "text", wide: true }]), function (v) { put("IF " + cond(v) + " " + quote(v.y) + " " + quote(v.n)); }, { check: function (v) { return need(v) || (v.y || v.n ? "" : "Type a text to insert."); } }); }],
+        rec: ["Merge Record #", function () { put("MERGEREC"); }],
+        next: ["Next Record", function () { put("NEXT"); }],
+        nextif: ["Next Record If...", function () { ui.form("Insert Word Field: Next Record If", three(), function (v) { put("NEXTIF " + cond(v)); }, { check: need }); }],
+        skip: ["Skip Record If...", function () { ui.form("Insert Word Field: Skip Record If", three(), function (v) { put("SKIPIF " + cond(v)); }, { check: need }); }]
+      };
+      ui.menu(row, "rules", "Rules", "Rules", function () { if (!list()) { noList(); return []; } return only.map(function (k) { return { label: R[k][0], stay: !/^(rec|next)$/.test(k), go: function () { stop(); R[k][1](); } }; }); });
+    }
+
+    // --- Field codes, Edit Field, document properties
+    if (has("codes")) {
+      var cr = ui.group("Fields");
+      ui.button(cr, "fcodes", "Field codes", "Show or hide field codes (Alt + F9)", function () { stop(); me.codes = !me.codes; B.fcodes.setAttribute("aria-pressed", me.codes ? "true" : "false"); env.draw(); env.showSel(); env.say(me.codes ? "The page shows the codes of the fields." : "The codes are hidden."); });
+      B.fcodes.classList.add("wd-rb-codes");
+      B.fcodes.setAttribute("aria-pressed", "false");
+      ui.button(cr, "edfield", "Edit Field", "Edit Field: change the code of the field at the cursor", function () { stop(); if (env.focused()) { env.readSel(); } var n = nearField(); if (n === null) { env.say("Click a field first, then click Edit Field.", true); return; } codeBox(codeHere(n), n); });
+      if (has("newfield")) { ui.button(cr, "newfield", "Insert Field { }", "Insert an empty field (Ctrl + F9)", function () { stop(); codeBox("", null); }); }
+      bars.appendChild(cr);
+      env.root.addEventListener("keydown", function (e) { if (e.key === "F9" && e.altKey) { e.preventDefault(); B.fcodes.click(); } });
+    }
+    function codeBox(code, at) {
+      env.toolStart(at === null ? "Insert Field" : "Edit Field");
+      var t = el("textarea", "wd-codein"), msg = el("p", "wd-savebox-msg"), row = el("p", "wd-savebox-buttons"), help = el("p", "wd-codehelp");
+      t.value = squash(code); t.rows = 4; t.spellcheck = false; t.setAttribute("autocapitalize", "off"); t.setAttribute("aria-label", "Field code, without the outside { }");
+      msg.setAttribute("role", "alert");
+      var ins = function (x, back2) { var a = t.selectionStart, z = t.selectionEnd; t.value = t.value.slice(0, a) + x + t.value.slice(z); t.focus(); t.setSelectionRange(a + x.length - (back2 || 0), a + x.length - (back2 || 0)); };
+      if (list()) {
+        var s = el("select"); s.setAttribute("aria-label", "Insert a merge field"); s.appendChild(el("option", null, "Insert merge field..."));
+        list().f.forEach(function (f) { s.appendChild(el("option", null, f.replace(/ /g, "_"))); });
+        s.addEventListener("change", function () { if (s.selectedIndex) { ins("{ MERGEFIELD " + s.value + " }"); s.selectedIndex = 0; } });
+        help.appendChild(s);
+      }
+      [["IF", 'IF { MERGEFIELD } = "" "" ""'], ["{ }", "{  }", 2], ['" "', '""', 1]].concat([["\\@", ' \\@ "d MMMM yyyy"'], ["\\#", ' \\# "\u00a30.00"']]).forEach(function (x) {
+        if (x[0] === "IF" && !wrote(env)) { return; }
+        var b = el("button", "wd-opt", x[0]); b.type = "button"; b.title = "Type " + squash(x[1]);
+        b.addEventListener("click", function () { ins(x[0] === "IF" && t.value ? "{ " + x[1] + " }" : x[1], x[2]); });
+        help.appendChild(b);
+      });
+      env.toolBox.appendChild(t); env.toolBox.appendChild(help); env.toolBox.appendChild(msg);
+      env.toolButton(row, "OK", true, function () {
+        var v = squash(t.value.replace(/[\u201c\u201d]/g, '"')).replace(/^\{(.*)\}$/, function (m, x) { return read(x).bad ? m : x; }), bad = badCode(v);
+        if (bad) { msg.textContent = bad; return; }
+        env.shutTool(false);
+        if (at === null) { put(squash(v)); return; }
+        var f = K.find(env.paras, at), l = W.unpack(env.paras[f.i])[f.o];
+        env.sel = { a: at, b: at + 1 };
+        env.change(at, at + 1, W.PIC, "", [look(squash(v), l)]);
+        env.sel = { a: at + 1, b: at + 1 };
+        env.draw(); env.showSel();
+        env.say("The field is now " + codeText(v));
+      });
+      env.toolButton(row, "Cancel", false, function () { env.shutTool(!env.touchy()); });
+      env.toolBox.appendChild(row);
+      t.focus({ preventScroll: true });
+      t.setSelectionRange(t.value.length, t.value.length);
+    }
+    me.codeBox = codeBox;
+    if (has("props")) {
+      var pr = ui.group("Insert");
+      ui.menu(pr, "docprop", "Document Property", "Quick Parts: Document Property", function () { return Object.keys(env.cfg.props).map(function (k) { return { label: k, go: function () { jobs().props = env.cfg.props; put("DOCPROPERTY " + k); } }; }); });
+      ui.button(pr, "today", "Date & Time", "Date & Time", function () {
+        var d = new Date();
+        ui.form("Date and Time", [{ k: "f", label: "Available formats", type: "pick", v: "d MMMM yyyy", opts: ["dd/MM/yyyy", "d MMMM yyyy", "dddd, d MMMM yyyy", "d-MMM-yy"].map(function (x) { return [x, dateText(d, x)]; }) }, { k: "a", label: "Update automatically", type: "tick" }], function (v) { if (v.a) { put('DATE \\@ "' + v.f + '"'); } else { env.edit(env.sel.a, env.sel.b, dateText(d, v.f), ""); env.say("The date is normal text. It will not change."); } });
+      });
+      bars.appendChild(pr);
+    }
+    if (MORE.moreTools) { MORE.moreTools.forEach(function (f) { f(env, me, ui, bars, B); }); }
+
+    var oldShow = res.show, oldClosed = res.closed, set = false;
+    res.show = function () {
+      var j = env.jobs, start = env.cfg.jobs;
+      if (start && !Object.keys(j).length) { Object.assign(j, startJobs(env.cfg)); }   // the page starts with a list that is linked already
+      oldShow();
+      if (!set && env.desk && env.desk.parentNode) { set = true; env.desk.parentNode.insertBefore(pv, env.desk.nextSibling); env.app.insertBefore(tabs, env.ribbon); }
+      if (view) { return; }
+      showTabs();
+    };
+    res.closed = function () { oldClosed(); ui.closed(); };
+    me.show = show; me.reset = stop;
+    return res;
+  };
+  var oldSave = MORE.save;
+  MORE.save = function (env, as) {   // with the merged document in front, Save As saves that one
+    var me = ENVS.filter(function (e) { return e.env === env; })[0];
+    if (!me || !me.merged || !me.merged()) { oldSave(env, as); return; }
+    var g = env.jobs.merged, ui = MORE.kit(env, {}), fs = env.cfg.save.folders || ["Documents"];
+    ui.form("Save As", [{ k: "name", label: "File name", type: "text", v: g.saved ? g.saved.name : "Letters1", wide: true }, { k: "folder", label: "Folder", type: "pick", v: g.saved ? g.saved.folder : fs[0], opts: fs.map(function (x) { return [x, x]; }) }], function (v) {
+      g.saved = { name: v.name.trim().replace(/\.docx$/i, ""), folder: v.folder };
+      env.changed();
+      me.show();
+      env.say("The finished letters are saved as " + g.saved.name + ".docx in " + v.folder + ".");
+    }, { ok: "Save", check: function (v) { return K.badName(v.name); } });
+  };
+
+  /* ---------- 6. Checks ---------- */
+
+  function low(t) { return String(t).replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/[\u2013\u2014]/g, "-").replace(/\u00a0/g, " "); }
+  function whoIs(list, row, key) { return plainValue(list.r[row][list.f.map(fieldKey).indexOf(fieldKey(key || "First_Name"))]); }
+  function keyOf(list, c) { return c.key || (list.f.map(fieldKey).indexOf("first_name") >= 0 ? "First_Name" : list.f[0]); }
+  function made(paras, ex, c) { var j = ex.jobs || {}; if (!j.list) { return { bad: "is not linked to a list yet" }; } var m = merge(paras, j); return { m: m, list: j.list, key: keyOf(j.list, c) }; }
+  MORE.merge = merge; MORE.people = people; MORE.runCode = function (code, c) { return run(read(code).p || [], c); }; MORE.badCode = badCode; MORE.readCode = read; MORE.fieldOf = isField; MORE.fieldLook = look; MORE.filled = filled; MORE.kindOf = kindOf; MORE.shown = shown; MORE.codeText = codeText; MORE.fieldKey = fieldKey; MORE.dateText = dateText;
+  MORE.sign = sign;
+  function allCodes(paras) { return W.pictures(paras).filter(function (x) { return x.pic.name === "fd"; }).map(function (x) { return x.pic.alt; }); }
+  var norm = function (t) { return squash(low(t)).replace(/\s*([{}<>=]+)\s*/g, "$1").toLowerCase(); };
+
+  MORE.checks.linked = function (c, paras, ex) { var j = ex.jobs || {}; return !j.src ? "is not linked to a list yet" : j.src !== c.is ? "is linked to " + j.src : ""; };
+  /* The people who get a letter. "is": [first names, or the field "key"]. "order": true also looks at the order */
+  MORE.checks.who = function (c, paras, ex) {
+    var x = made(paras, ex, c), got, want = c.is, more, less;
+    if (x.bad) { return x.bad; }
+    got = (x.m.each.length ? x.m.each : []).map(function (d) { return whoIs(x.list, d.row, x.key); });
+    more = got.filter(function (n) { return want.indexOf(n) < 0; })[0]; less = want.filter(function (n) { return got.indexOf(n) < 0; })[0];
+    if (more !== undefined) { return "makes a letter for " + (more || "somebody with no name"); }
+    if (less !== undefined) { return "makes no letter for " + less; }
+    if (got.length !== want.length) { return "makes " + got.length + " letters"; }
+    if (c.order) { var k = got.map(function (n, i) { return n === want[i]; }).indexOf(false); if (k >= 0) { return "has " + got[k] + " in place " + (k + 1); } }
+    return "";
+  };
+  /* The finished letter of one person ("for"). "has" and "lacks": texts, letter by letter, with their spaces. "\n" is a new line */
+  MORE.checks.letter = function (c, paras, ex) {
+    var x = made(paras, ex, c), d, t, bad = "";
+    if (x.bad) { return x.bad; }
+    d = x.m.each.filter(function (q) { return whoIs(x.list, q.row, x.key) === c["for"]; })[0];
+    if (!d) { return "makes no letter for " + c["for"]; }
+    t = low(wordsOf(d));
+    (c.has || []).some(function (w) {
+      if (t.indexOf(low(w)) >= 0) { return false; }
+      var say2 = w.replace(/\n/g, " / "), tight = low(w).replace(/\s/g, "");
+      bad = t.replace(/\s/g, "").indexOf(tight) >= 0 ? "has \u201c" + say2 + "\u201d with the wrong spaces or lines" : t.toLowerCase().indexOf(low(w).toLowerCase()) >= 0 ? "has \u201c" + say2 + "\u201d with the wrong capital letters" : "does not have \u201c" + say2 + "\u201d";
+      return true;
+    });
+    if (!bad) { (c.lacks || []).some(function (w) { if (t.indexOf(low(w)) < 0) { return false; } bad = "has \u201c" + w.replace(/\n/g, " / ") + "\u201d"; return true; }); }
+    return bad;
+  };
+  // No letter has two spaces together, a space before a comma or a full stop, two empty lines, or an error
+  MORE.checks.neat = function (c, paras, ex) {
+    var x = made(paras, ex, c), bad = "";
+    if (x.bad) { return x.bad; }
+    if (!x.m.each.length) { return "makes no letters"; }
+    x.m.each.some(function (d) { var t = wordsOf(d), n = whoIs(x.list, d.row, x.key); bad = /Error!|!Syntax/.test(t) ? "has an error message" : /\S  +\S/.test(t) ? "has two spaces together" : / [,.!?]/.test(t) ? "has a space before a comma or a full stop" : /\n[ ]*\n[ ]*\n/.test(t) ? "has two empty lines together" : ""; if (bad) { bad += ": see the letter for " + (n || "record " + (d.no + 1)); } return !!bad; });
+    return bad;
+  };
+  // A field with these pieces in its code, such as ["SKIPIF", "Town"]. "count": how many of them. "none": true, there is no such field
+  MORE.checks.code = function (c, paras) {
+    var n = allCodes(paras).filter(function (x) { return c.has.every(function (w) { return norm(x).indexOf(norm(w)) >= 0; }); }).length;
+    if (c.none) { return n ? "still has it" : ""; }
+    return "count" in c ? n === c.count ? "" : "has " + n + " of them" : n ? "" : "does not have it yet";
+  };
+  // The list. "fields": the exact names, in order. "rows": how many. "at": [[value of the key field, field, value]]
+  MORE.checks.list_is = function (c, paras, ex) {
+    var l = ex.jobs && ex.jobs.list, bad = "";
+    if (!l) { return "is not there yet"; }
+    if (c.fields) { c.fields.some(function (f, k) { if (l.f[k] === f) { return false; } bad = l.f[k] === undefined ? "has no field " + f : "has the field name " + l.f[k] + " in place " + (k + 1); return true; }); if (!bad && l.f.length > c.fields.length) { bad = "has " + l.f.length + " fields"; } }
+    if (!bad && "rows" in c && l.r.length !== c.rows) { bad = "has " + l.r.length + (l.r.length === 1 ? " record" : " records"); }
+    if (!bad) { (c.at || []).some(function (q) { var key = keyOf(l, c), row = l.r.map(function (r, k) { return k; }).filter(function (k) { return whoIs(l, k, key) === q[0]; })[0], v; if (row === undefined) { bad = "has no record for " + q[0]; return true; } v = l.r[row][l.f.map(fieldKey).indexOf(fieldKey(q[1]))]; if (v === undefined || plainValue(v) !== plainValue(q[2])) { bad = "has \u201c" + plainValue(v) + "\u201d as the " + q[1] + " of " + q[0]; return true; } return false; }); }
+    return bad;
+  };
+  // Finish & Merge was used, and nothing has changed since. "name" and "folder": the finished letters are saved
+  MORE.checks.merged = function (c, paras, ex) {
+    var j = ex.jobs || {}, g = j.merged;
+    if (!g) { return "are not made yet"; }
+    if (g.sign !== sign(paras, j)) { return "are old: you changed the letter or the list after the merge"; }
+    if (g.from !== undefined && !c.part) { return "are only a part of the list"; }
+    if (!c.name) { return ""; }
+    if (!g.saved) { return "are not saved yet"; }
+    if (g.saved.name !== c.name) { return "are saved as " + g.saved.name + (g.saved.name.toLowerCase() === c.name.toLowerCase() ? " (look at the capital letters)" : ""); }
+    return c.folder && g.saved.folder !== c.folder ? "are in the folder " + g.saved.folder : "";
+  };
+  MORE.checks.kind = function (c, paras, ex) { var k = ex.jobs && ex.jobs.kind || "letters"; return k === c.is ? "" : "makes " + (k === "directory" ? "a directory" : k); };
+  // Recipients were chosen with a tool: "filter", "sort" or "off" (the tick boxes)
+  MORE.checks.recip = function (c, paras, ex) { var r = ex.jobs && ex.jobs.rec || {}; return r[c.is] && r[c.is].length ? "" : { filter: "has no filter yet", sort: "is not sorted yet", off: "still has every tick" }[c.is]; };
+  MORE.checks.seen = function (c, paras, ex) { var s = ex.jobs && ex.jobs.seen || []; return s.length >= c.is ? "" : s.length ? "were not all looked at: " + s.length + " of " + c.is : "were not looked at yet"; };
+
+  var oldFinished = MORE.finished;
+  MORE.finished = function (d) {   // the sign of a merge is worked out from the finished page
+    var f = oldFinished(d);
+    if (f.jobs.merged && !f.jobs.merged.sign) { f.jobs.merged = Object.assign({ answers: {} }, f.jobs.merged, { sign: sign(f.paras, f.jobs) }); }
+    return f;
+  };
+}());

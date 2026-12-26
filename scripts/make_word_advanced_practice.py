@@ -1,0 +1,192 @@
+"""Makes the practice files and model answers of Word for A-Level IT in files/word-advanced/. Run: python3 scripts/make_word_advanced_practice.py 1
+Give the section numbers, so files of older sections are not written again. Needs python-docx, openpyxl and node.
+A model answer is made from the finished page of the exam task, with real Word fields (nested ones too). The finished letters are the result of the same merge as on the page.
+A letter is not linked to its list: Word keeps the full path of a list, and that is different on every computer."""
+import datetime
+import json
+import re
+import subprocess
+import sys
+from urllib.parse import unquote
+
+import make_word_igcse_practice as P
+from make_word_igcse_practice import Cm, Pt, RGBColor, element, font, qn, words   # noqa: F401
+from openpyxl import Workbook
+from openpyxl.styles import Font
+
+ROOT = P.ROOT
+OUT = P.OUT = ROOT / "files" / "word-advanced"
+OUT.mkdir(parents=True, exist_ok=True)
+CONTENT = ROOT / "content" / "word-advanced"
+JS = 'const M=require("./js/word-igcse.js");require("./js/word-advanced.js");const W=require("./js/word-course.js"),d=JSON.parse(require("fs").readFileSync(0));'
+
+
+def node(script, data):
+    return json.loads(subprocess.run(["node", "-e", JS + script], input=json.dumps(data), text=True, capture_output=True, check=True, cwd=ROOT).stdout)
+
+
+def read(page):
+    return node('const p=W.startParas(d);console.log(JSON.stringify({paras:p,styles:p.styles||{},secs:WordMore.sections(p).map(s=>({to:s.to,end:s.end,set:s.set}))}))', page)
+
+
+P.read = read
+
+
+def merged(finish):
+    """The finished letters of a task: [[paragraphs]], as on the page."""
+    return node('const f=WordMore.finished(d);const m=WordMore.merge(f.paras,f.jobs);console.log(JSON.stringify(m.docs.map(x=>x.paras)))', finish)
+
+
+def pieces(code):
+    """A field code -> [text or a list for a field inside]."""
+    out, i = [], 0
+
+    def go():
+        nonlocal i
+        l, t = [], ""
+        while i < len(code):
+            c = code[i]
+            i += 1
+            if c == "{":
+                l.append(t)
+                t = ""
+                l.append(go())
+            elif c == "}":
+                break
+            else:
+                t += c
+        l.append(t)
+        return l
+    out = go()
+    return out
+
+
+def real_field(p, code, result, own=""):
+    """A Word field, with real fields inside it."""
+    def char(kind):
+        r = p.add_run()
+        element("w:fldChar", r._r, fldCharType=kind)
+        font(r.font, own)
+
+    def codes(l, top):
+        for x in l:
+            if isinstance(x, list):
+                char("begin")
+                codes(x, False)
+                char("separate")
+                name = "".join(y for y in x if isinstance(y, str)).split()
+                r = p.add_run("\u00ab" + (name[1] if len(name) > 1 else name[0]).strip('"') + "\u00bb")
+                font(r.font, own)
+                char("end")
+            elif x:
+                r = p.add_run()
+                e = element("w:instrText", r._r)
+                e.set(qn("xml:space"), "preserve")
+                e.text = x
+                font(r.font, own)
+    char("begin")
+    codes(pieces(" " + code + " "), True)
+    char("separate")
+    r = p.add_run(result)
+    font(r.font, own)
+    char("end")
+
+
+SHOW = {"IF": "", "SKIPIF": "\u00abSkip Record If...\u00bb", "NEXTIF": "\u00abNext Record If...\u00bb", "NEXT": "\u00abNext Record\u00bb", "MERGEREC": "\u00abMerge Record #\u00bb", "FILLIN": "", "ASK": "", "ADDRESSBLOCK": "\u00abAddressBlock\u00bb", "GREETINGLINE": "\u00abGreetingLine\u00bb", "=": "0"}
+PROPS = {}
+WORD_CODES = {   # what Word itself writes for the two blocks
+    "ADDRESSBLOCK": 'ADDRESSBLOCK \\f "<<_TITLE0_ >><<_FIRST0_>><< _LAST0_>><< _SUFFIX0_>><<\n_COMPANY_>><<\n_STREET1_>><<\n_STREET2_>><<\n_CITY_>><<\n_POSTAL_>><<\n_COUNTRY_>>" \\l 2057 \\c 1 \\e ""',
+}
+GREET = {"Title Last": "<<_TITLE0_>><< _LAST0_>>", "First": "<<_FIRST0_>>", "First Last": "<<_FIRST0_>><< _LAST0_>>"}
+
+
+def word_code(code):
+    kind = code.split()[0].upper()
+    if kind == "GREETINGLINE":
+        m = re.match(r'GREETINGLINE \\f "(Dear|To)? ?(Title Last|First Last|First)(.?)" \\e "(.*)"', code)
+        return f'GREETINGLINE \\f "<<_BEFORE_ {m[1] or ""} >>{GREET[m[2]]}<<_AFTER_ {m[3]}>>" \\l 2057 \\e "{m[4]}"'
+    return WORD_CODES.get(kind, code)
+
+
+def put_field(p, t, look, own):
+    if "p:fd;" not in look:
+        return False
+    code = unquote(next(w for w in look.split() if w.startswith("p:fd;")).split(";")[5])
+    kind = code.split()[0].upper() if not code.startswith("=") else "="
+    own = " ".join(w for w in own.split() if not w.startswith("p:"))
+    result = SHOW.get(kind)
+    if result is None:
+        name = code.split()[1].strip('"') if len(code.split()) > 1 else kind
+        result = {"DATE": datetime.date(2026, 12, 26).strftime("%-d %B %Y"), "DOCPROPERTY": PROPS.get(name, name)}.get(kind, f"\u00ab{name}\u00bb")
+    for _ in t:
+        real_field(p, word_code(code), result, own)
+    return True
+
+
+P.EXTRA_RUNS.insert(0, put_field)
+
+
+def workbook(name, l, sheet="Sheet1"):
+    """A list of data as an Excel workbook. Dates and money are real dates and numbers."""
+    wb = Workbook()
+    ws = wb.active
+    ws.title = sheet
+    ws.append(l["f"])
+    for c in ws[1]:
+        c.font = Font(bold=True)
+    for r in l["r"]:
+        ws.append([datetime.datetime.strptime(v, "%Y-%m-%d") if isinstance(v, str) and re.fullmatch(r"\d{4}-\d\d-\d\d", v) else v if v != "" else None for v in r])
+    for k, f in enumerate(l["f"], 1):
+        cells = [ws.cell(n, k) for n in range(2, ws.max_row + 1)]
+        for c in cells:
+            if isinstance(c.value, datetime.datetime):
+                c.number_format = "dd/mm/yyyy"
+            elif f in MONEY and isinstance(c.value, (int, float)):
+                c.number_format = '"\u00a3"#,##0.00'
+        ws.column_dimensions[ws.cell(1, k).column_letter].width = max(len(str(f)), *(12 if isinstance(c.value, datetime.datetime) else len(str(c.value or "")) for c in cells)) + 3
+    wb.properties.creator, wb.properties.title = "Compute Lounge", name
+    wb.save(OUT / name)
+    print("wrote", name)
+
+
+MONEY = {"Fee", "Paid", "Owed", "Price", "Cost", "Total", "Balance", "Deposit"}
+
+
+def step(section, lesson):
+    """The last task of a lesson: (its page, its finished page)."""
+    les = json.loads((CONTENT / f"section-{section}.json").read_text(encoding="utf-8"))["lessons"]
+    les = next(x for x in les if x["id"] == lesson)
+    s = [x for x in les["steps"] if x["type"] == "code"][-1]
+    return s["doc"], s["finish"]
+
+
+def page_of(d):
+    return {k: d[k] for k in ("paras", "page", "styles") if k in d}
+
+
+def finished_letters(finish, title, name):
+    """All the finished letters in one document, each on its own page, as Edit Individual Documents makes them."""
+    paras = []
+    for k, l in enumerate(merged(finish)):
+        paras += (["\f"] if k else []) + [{"t": q["t"].replace("\u000b", "\n"), **{a: q[a] for a in ("m", "f", "c") if q.get(a)}} for q in l]
+    P.build({**{k: finish[k] for k in ("page", "styles") if k in finish}, "paras": paras}, title, name)
+
+
+def exam(section, lesson, letter, answer, finished, title, extra=()):
+    d, f = step(section, lesson)
+    PROPS.update(f.get("jobs", {}).get("props", {}))
+    P.build(page_of(d), title, letter)
+    P.build(page_of(f), title + " (master document)", answer)
+    if finished:
+        finished_letters(f, title + " (finished letters)", finished)
+    for name, l in (d.get("lists") or {}).items():
+        workbook(name, l)
+
+
+def section_1():
+    exam(1, "section-1-quiz-and-exam-task", "stars-letter.docx", "section-1-model-answer.docx", "section-1-finished-letters.docx", "Beacon Hill Stargazers")
+
+
+if __name__ == "__main__":
+    for n in sys.argv[1:]:
+        globals()[f"section_{n}"]()
