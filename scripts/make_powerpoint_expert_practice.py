@@ -33,8 +33,62 @@ def art(slide, p):   # an object that js/powerpoint-expert.js draws: a picture o
 import io  # noqa: E402
 
 P.io = io
-for key in ("thlogo", "kflogo"):
+for key in ("thlogo", "kflogo", "beanphoto", "canphoto", "cupphoto", "bagphoto", "bottlephoto", *(f"ic_{k}" for k in ("cup", "bean", "van", "shop", "clock", "leaf", "paper", "can", "jar"))):
     P.OWN[key] = art
+
+
+def rings(tree):   # what Merge Shapes made, as polygons (in cm). The leaves have their outline in "l", see scripts/dump_powerpoint_expert.js
+    from shapely.affinity import affine_transform
+    from shapely.geometry import Polygon
+    if tree.get("o") == "scale":
+        return affine_transform(rings(tree["a"]), [tree["fx"], 0, 0, tree["fy"], tree["x"], tree["y"]])
+    if tree.get("o"):
+        a, b = rings(tree["a"]), rings(tree["b"])
+        return {"union": a.union, "subtract": a.difference, "intersect": a.intersection, "combine": a.symmetric_difference}[tree["o"]](b)
+    return affine_transform(Polygon(tree["l"]).buffer(0), [1, 0, 0, 1, tree["x"], tree["y"]])
+
+
+def freeform(slide, p):   # a real freeform. With a photo or letters in it: a picture
+    ad = p["ad"]
+    if ad.get("zp") or "abc" in json.dumps(ad.get("mg", {})):
+        return art(slide, p)
+    if ad.get("mg"):
+        t = ad["mg"]
+        poly = rings(t["n"])
+        lines = [list(r.coords) for g in getattr(poly, "geoms", [poly]) for r in (g.exterior, *g.interiors)]
+        lines = [[(x * p["w"] / t["w"], y * p["h"] / t["h"]) for x, y in r] for r in lines]
+    else:
+        lines = [p["outline"]]
+    E = 360000
+    b = slide.shapes.build_freeform(round((p["x"] + lines[0][0][0]) * E), round((p["y"] + lines[0][0][1]) * E), scale=1.0)
+    for k, r in enumerate(lines):
+        pts = [(round((p["x"] + x) * E), round((p["y"] + y) * E)) for x, y in r]
+        if k:
+            b.move_to(*pts[0])
+        b.add_line_segments(pts[1:], close=True)
+    o = b.convert_to_shape()
+    o.fill.solid()
+    o.fill.fore_color.rgb = P.RGBColor.from_string(p["ink"][1:].upper())
+    o.line.fill.background()
+    o.shadow.inherit = False
+    return o
+
+
+for key in range(1, 9):
+    P.OWN[f"fz{key}"] = freeform
+
+
+def letters(slide, p):   # a text box with very big letters
+    from pptx.util import Pt
+    o = slide.shapes.add_textbox(Cm(p["x"]), Cm(p["y"]), Cm(p["w"]), Cm(p["h"]))
+    r = o.text_frame.paragraphs[0].add_run()
+    o.text_frame.word_wrap = False
+    r.text, r.font.size, r.font.name, r.font.bold = p["ad"]["lw"], Pt(round(p["h"] * 28.35 * 0.9)), "Arial Black", True
+    r.font.color.rgb = P.RGBColor.from_string(p["ink"][1:].upper())
+    return o
+
+
+P.OWN["letters"] = letters
 
 
 def lock(o, p, slide, d, s):   # Lock in the Selection Pane sets all the locks of the object

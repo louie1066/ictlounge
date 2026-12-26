@@ -1,6 +1,9 @@
 """Draws the SVG diagrams for PowerPoint Expert into images/powerpoint-expert/. Run: python3 scripts/make_powerpoint_expert_diagrams.py
 The drawing functions and the look are those of scripts/make_powerpoint_advanced_diagrams.py. Each section is a function. New file names only."""
+import json
 import re
+import subprocess
+from pathlib import Path
 
 import make_powerpoint_advanced_diagrams as D
 from make_powerpoint_advanced_diagrams import AMBER, BLUE, COLS, GREEN, INK, LINE, PP, RED, arrow, box, cards, circle, cover, dash, head, left, lines, pair, path, person, rect, slide, text, write  # noqa: F401
@@ -104,6 +107,82 @@ def section_2():
         y = 60 + k * 84
         p += [box(40, y, 560, 52, COLS[k % 4]), left(64, y + 35, f"{k + 1}. {a}", 25, bold=True), left(200, y + 34, b, 21)] + ([arrow(f"M320 {y + 53}V{y + 80}", width=4)] if k < 4 else [])
     write("repair-in-five-steps", "Repair a file in five steps. 1 Theme: give the file the fonts and colours. 2 Reset: Home, Reset takes away old formats. 3 Fonts: Replace Fonts for the rest. 4 Logo: one logo, right size, right place. 5 Look: compare each slide with the guide", p)
+
+
+def js_art():   # the photos and icons of js/powerpoint-expert.js, so that the diagrams show the same ones
+    code = 'const M=require("./js/powerpoint-expert.js").exp,o={p:{},i:{},u:{}};for(const k in M.PHOTO){o.p[k]=M.photoArt(k);if(Array.isArray(M.PHOTO[k][1]))o.u[k]=M.PHOTO[k][1].map(q=>[q[0],q[2],q[3],q[4]])}for(const k in M.ICONS)o.i[k]=M.ICONS[k][1];console.log(JSON.stringify(o))'
+    return json.loads(subprocess.run(["node", "-e", code], cwd=Path(__file__).parent.parent, capture_output=True, text=True, check=True).stdout)
+
+
+ART = js_art()
+TEAL = "#1f6b4a"
+
+
+def photo(k, x, y, s, skip=()):   # skip: parts that are gone
+    inner = ART["p"][k] if not skip else "".join(q[1] for q in ART["u"][k] if q[0] not in skip)
+    return f'<g transform="translate({x} {y}) scale({s})">{inner}</g>'
+
+
+def icon(k, x, y, s=2, col=TEAL, w=1.4, solid=False):
+    import re as r
+    body = r.sub(r' class="(f|d|w)"', lambda m: {"f": f' fill="{col}"', "d": ' stroke="#ffffff"', "w": f' fill="{col}" stroke="#ffffff"'}[m[1]] if solid else (' fill="#ffffff"' if m[1] == "w" else ""), ART["i"][k])
+    return f'<g transform="translate({x} {y}) scale({s})" fill="none" stroke="{col}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round">{body}</g>'
+
+
+def section_3():
+    sq, ci = lambda x, y, f=TEAL: f'<path d="M{x} {y}h70v70h-70Z" fill="{f}"/>', lambda x, y, f=TEAL: f'<circle cx="{x + 70}" cy="{y + 70}" r="36" fill="{f}"/>'
+
+    def op(k, x, y):   # a square and a circle after one of the five commands
+        i = f"m3{k}{x}{y}".replace(".", "_")
+        big = f'<path d="M{x - 9} {y - 9}h200v200h-200Z" fill="#fff"/>'
+        if k == "union":
+            return sq(x, y) + ci(x, y)
+        if k == "subtract":
+            return f'<mask id="{i}">{big}{ci(x, y, "#000")}</mask><g mask="url(#{i})">{sq(x, y)}</g>'
+        if k == "intersect":
+            return f'<mask id="{i}">{ci(x, y, "#fff")}</mask><g mask="url(#{i})">{sq(x, y)}</g>'
+        if k == "other":
+            return f'<mask id="{i}">{big}{sq(x, y, "#000")}</mask><g mask="url(#{i})">{ci(x, y)}</g>'
+        return op("subtract", x, y) + op("other", x, y)
+
+    def two(x, y):
+        return sq(x, y, "#93c5fd") + ci(x, y, "#fcd34d") + f'<path d="M{x} {y}h70v70h-70Z" fill="none" stroke="{INK}" stroke-width="2"/><circle cx="{x + 70}" cy="{y + 70}" r="36" fill="none" stroke="{INK}" stroke-width="2"/>'
+    cover("section-3-draw-your-own-graphics", "A square and a circle become a new shape, and there is a row of icons in the same style", [two(50, 40), text(100, 180, "Two shapes", size=20), arrow("M185 95H255", width=6), op("subtract", 300, 40), text(350, 180, "One new shape", size=20), *[icon(k, 60 + n * 100, 220, 3) for n, k in enumerate(("cup", "van", "shop", "clock"))]])
+    p = [head("Merge Shapes: join and cut"), two(40, 70), *lines(180, 106, ["First shape: the square", "Second shape: the circle"], 21, 32)]
+    for k, (a, t, rows) in enumerate([("union", "Union", ["one shape", "from both"]), ("combine", "Combine", ["a hole where", "they overlap"]), ("subtract", "Subtract", ["the second is cut", "out of the first"])]):
+        x = 16 + k * 206
+        p += [box(x, 206, 196, 256, COLS[k]), text(x + 98, 240, t, size=23, bold=True), op(a, x + 44, 260), *lines(x + 98, 408, rows, 20, 27, "middle")]
+    write("union-combine-subtract", "A square and a circle overlap. Union: one shape from both. Combine: a hole where they overlap. Subtract: the second shape is cut out of the first", p)
+    p = [head("Merge Shapes: keep and split"), two(40, 70), *lines(180, 106, ["First shape: the square", "Second shape: the circle"], 21, 32)]
+    x, y = 60, 262
+    p += [box(16, 206, 298, 256, BLUE), text(165, 240, "Intersect", size=23, bold=True), op("intersect", 112, y), *lines(165, 408, ["Only the part where they", "overlap stays"], 20, 27, "middle"), box(326, 206, 298, 256, GREEN), text(475, 240, "Fragment", size=23, bold=True), op("subtract", 392, y - 6), op("intersect", 404, y + 4), op("other", 418, y + 16), *lines(475, 408, ["Three pieces. You can move", "or delete each one"], 20, 27, "middle")]
+    write("intersect-and-fragment", "A square and a circle overlap. Intersect: only the part where they overlap stays. Fragment: three pieces, and you can move or delete each one", p)
+    big = lambda x, y, s, f, more="": f'<text x="{x}" y="{y}" font-family="Arial, sans-serif" font-weight="900" font-size="{s}" fill="{f}" text-anchor="middle" {more}>CAFE</text>'
+    p = [head("A picture inside letters"), box(20, 58, 190, 190, BLUE), text(115, 90, "1. Picture", size=21, bold=True), photo("beanphoto", 40, 116, 1.25), text(230, 170, "+", size=40, bold=True), box(250, 58, 190, 190, AMBER), text(345, 90, "2. Big letters", size=21, bold=True), big(345, 190, 64, INK), *lines(460, 130, ["Select the", "picture first,", "then the text."], 20, 28)]
+    p += [arrow("M320 256V292", width=6), left(340, 284, "Intersect", 21, bold=True), box(20, 304, 600, 158, GREEN), f'<mask id="m3cafe">{big(320, 436, 150, "#fff", "textLength=&quot;480&quot;".replace("&quot;", chr(34)))}</mask><g mask="url(#m3cafe)">{photo("beanphoto", 60, 300, 4.4)}</g>']
+    write("a-picture-inside-letters", "Select the picture of coffee beans first, then the big letters CAFE. Intersect gives the word CAFE filled with coffee beans", p)
+    pt = lambda x, y, on=False: f'<rect x="{x - 8}" y="{y - 8}" width="16" height="16" fill="{"#fde047" if on else INK}" stroke="{INK}" stroke-width="2"/>'
+    pair("edit-points", "A rectangle has four corner points. When you move the point at the top right down, you get a new shape. A smooth point makes a curve", "Edit Points: every corner can move",
+         ("Move a point", ["Drag the point.", "The lines follow."], lambda x, y: [path(f"M{x + 40} {y + 30}H{x + 220}V{y + 150}H{x + 40}Z", "none", "#64748b", 2, 'stroke-dasharray="6 6"'), path(f"M{x + 40} {y + 30}L{x + 220} {y + 90}V{y + 150}H{x + 40}Z", "#93c5fd"), arrow(f"M{x + 220} {y + 34}V{y + 74}", width=4), pt(x + 40, y + 30), pt(x + 220, y + 90, True), pt(x + 220, y + 150), pt(x + 40, y + 150)]),
+         ("Make it smooth", ["A smooth point", "makes a curve."], lambda x, y: [path(f"M{x + 40} {y + 150}C{x + 40} {y + 60} {x + 80} {y + 30} {x + 130} {y + 30}S{x + 220} {y + 60} {x + 220} {y + 150}Z", "#93c5fd"), path(f"M{x + 70} {y + 30}H{x + 190}", "none", "#b91c1c", 3), pt(x + 40, y + 150), pt(x + 130, y + 30, True), pt(x + 220, y + 150)]))
+    pair("an-icon-set", "Two rows of icons. On the left every icon is different: thick, thin, solid, large, small and in other colours. On the right all have the same style, weight, colour and size", "Icons that belong together",
+         ("Mixed", ["Other styles, weights,", "colours and sizes"], lambda x, y: [icon("cup", x + 10, y + 10, 4, "#b91c1c", 2.4), icon("van", x + 130, y + 26, 2.4, "#2563eb", 0.8), icon("shop", x + 24, y + 120, 2, "#7e22ce", solid=True), icon("clock", x + 134, y + 92, 3.4, "#c2410c", 1.2)]),
+         ("A set", ["One style, one weight,", "one colour, one size"], lambda x, y: [icon(k, x + 30 + n % 2 * 120, y + 6 + n // 2 * 92, 3.2, TEAL, 1.5) for n, k in enumerate(("cup", "van", "shop", "clock"))]))
+    gone = f'<g filter="url(#gone)">{photo("cupphoto", 0, 0, 1.5, ("cup", "lamp"))}</g>'
+    p = [head("Remove Background, then correct it"), '<filter id="gone"><feColorMatrix values="0.3 0.3 0.3 0 0.25  0.1 0.1 0.1 0 0  0.3 0.3 0.3 0 0.35  0 0 0 0.75 0"/></filter>']
+    for k, (t, rows) in enumerate([("The photo", ["wall, table, lamp,", "cup and spoon"]), ("First guess", ["Purple goes away.", "The spoon is wrong,", "and so is the lamp."]), ("Corrected", ["Keep: the spoon", "Remove: the lamp"])]):
+        x = 16 + k * 206
+        p += [box(x, 62, 196, 392, COLS[k]), text(x + 98, 98, t, size=22, bold=True), *lines(x + 98, 300, rows, 20, 29, "middle"), rect(x + 6, 126, 184, 124, "#ffffff", "#94a3b8", 1)]
+        skip = [(), ("wall", "table", "spoon"), ("wall", "table", "lamp")][k]
+        p += ([f'<g transform="translate({x + 8} 128)">{gone}</g>'] if k == 1 else []) + [photo("cupphoto", x + 8, 128, 1.5, skip)]
+    write("remove-background", "Three steps. The photo: wall, table, lamp, cup and spoon. First guess: purple goes away, but the spoon and the lamp are wrong. Corrected: keep the spoon, remove the lamp", p)
+    p = [head("A road map: who does what, and when"), rect(20, 60, 600, 330)]
+    for m, t in enumerate(("Jan", "Feb", "Mar", "Apr")):
+        p += [rect(140 + m * 120, 60, 120, 40, "#1e3a5f", INK, 1, 0), text(200 + m * 120, 88, t, size=21, bold=True, fill="#ffffff"), path(f"M{140 + m * 120} 100V390", "none", "#cbd5e1", 2)]
+    for r, (n, a, w, t, c) in enumerate([("Shop", 140, 230, "Build", "#bfdbfe"), ("Team", 260, 240, "Hire and train", "#bbf7d0"), ("Menu", 380, 180, "Test", "#fde68a")]):
+        p += [left(34, 162 + r * 92, n, 21, bold=True), rect(a, 128 + r * 92, w, 54, c), text(a + w / 2, 163 + r * 92, t, size=21)]
+    p += [path("M590 100V390", "none", "#b91c1c", 3, 'stroke-dasharray="8 6"'), path("M590 366L608 384L590 402L572 384Z", "#b91c1c", INK, 2), left(20, 440, "Row = a team", 20), left(178, 440, "Bar = how long", 20), left(360, 440, "Diamond = one important day", 20)]
+    write("a-road-map", "A road map from January to April. Shop: build, January to February. Team: hire and train, February and March. Menu: test, March to April. A red diamond at the end of April is the opening day. A row is a team, a bar shows how long, a diamond is one important day", p)
 
 
 for _n in range(1, 12):

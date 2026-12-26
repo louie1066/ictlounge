@@ -6,3 +6,10 @@
 .ppx-dot { display: inline-block; width: 1em; height: 1em; margin-right: 0.4rem; border: 1px solid #475569; vertical-align: -0.1em; }
 .ppx-sample { padding: 0.8rem; font-size: 1.2rem; border: 1px solid #64748b; max-width: 24rem; }
 .ppt-slide.is-live .ppa-lk-true::after { content: ""; position: absolute; right: 2px; top: 2px; width: 14px; height: 16px; background: #1f2937; border: 1px solid #ffffff; clip-path: polygon(20% 40%, 20% 0, 80% 0, 80% 40%, 100% 40%, 100% 100%, 0 100%, 0 40%); pointer-events: none; }
+
+/* 3. Own graphics */
+.ppx-points svg { touch-action: none; }
+.ppx-points circle { cursor: move; }
+.ppx-cut [data-p] { cursor: pointer; }
+.ppx-gone { filter: sepia(1) saturate(8) hue-rotate(240deg) opacity(0.6); }
+.ppa-btn.ppx-on { outline: 3px solid #c2410c; outline-offset: 1px; }
