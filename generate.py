@@ -57,7 +57,7 @@ HIDDEN_COURSES = {"igcse-cs",
                   # Tobbo parts 3 and 4, and every Excel course except Excel Basic (25 Dec 2026)
                   "blocks-course-3", "blocks-course-4", "excel-igcse", "excel-advanced", "excel-expert",
                   # PowerPoint, Word and Access Intermediate (26 Dec 2026)
-                  "powerpoint-igcse", "word-igcse", "access-igcse"}
+                  "powerpoint-igcse", "word-igcse", "access-igcse", "access-advanced"}
 HIDDEN_LIST_PAGE = "hidden-courses.html"   # Mark's private list of the hidden courses; nothing links to it
 SHOWN_COURSES = [key for key in CATEGORIES if key not in HIDDEN_COURSES]
 # The header and phone menu. Each course lists its sections and each section lists its topics (units).
@@ -1002,19 +1002,21 @@ SKILLS_CARDS = {
                       "M12 3c4 0 7 1.1 7 2.6S16 8.2 12 8.2 5 7.1 5 5.6 8 3 12 3zM5 5.6v12.8C5 19.9 8 21 12 21s7-1.1 7-2.6V5.6M5 12c0 1.5 3 2.6 7 2.6s7-1.1 7-2.6"),
     "access-igcse": ("Access Intermediate (for IGCSE ICT)", "Exam-style databases (Unit 18)",
                      "M12 3c4 0 7 1.1 7 2.6S16 8.2 12 8.2 5 7.1 5 5.6 8 3 12 3zM5 5.6v12.8C5 19.9 8 21 12 21M19 5.6V11M13.5 16.5l2.5 2.5 4.5-5"),
+    "access-advanced": ("Access Advanced (for A-Level IT)", "Design, query and build (9626)",
+                     "M12 3c4 0 7 1.1 7 2.6S16 8.2 12 8.2 5 7.1 5 5.6 8 3 12 3zM5 5.6v12.8C5 19.9 8 21 12 21M19 5.6V11M13.5 16.5l2.5 2.5 4.5-5"),
 }
 SKILLS_GROUPS = [
     ("Spreadsheets", ("excel-course", "excel-igcse", "excel-advanced", "excel-expert"), "Excel"),
     ("Word Processing", ("word-course", "word-igcse"), "Word"),
     ("Presentations", ("powerpoint-course", "powerpoint-igcse"), "PowerPoint"),
-    ("Databases", ("access-course", "access-igcse"), "Access"),
+    ("Databases", ("access-course", "access-igcse", "access-advanced"), "Access"),
 ]
 SOON_ICON = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2"
 
 
 def skills_groups():
     """[(heading, program, [(key, label, blurb, icon, built), ...]), ...]: a heading with no built course gets one "Coming soon" card."""
-    built = {"excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2}
+    built = {"excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3}
     out = []
     for heading, keys, program in SKILLS_GROUPS:
         cards = [(key,) + SKILLS_CARDS[key] + (bool(built.get(key)),) for key in keys if key not in HIDDEN_COURSES]
@@ -2537,6 +2539,7 @@ HOME_COURSE_LINES = {
     "powerpoint-igcse": "Text files, master slides and charts, with tasks in the style of the exam.",
     "access-course": "New to databases? Work in tables like Access has, with instant checks.",
     "access-igcse": "Import, search and report, with tasks in the style of the exam.",
+    "access-advanced": "Design databases, write smarter queries and build menus.",
 }
 # The eight bars on the home page: the colours of the bars in the logo, spread over eight steps.
 HOME_BIT_COLOURS = ("#ff4d4d", "#ff7b00", "#ffb000", "#ffe600", "#9bef2f", "#00f566", "#00f5b4", "#00f0ff")
@@ -2582,7 +2585,7 @@ def home_course_list(lesson_counts):
     built = {card[0]: (card[0], card[1], card[3]) for card in python_courses()}
     science = [(sub, [built[k] for k in keys if k in built]) for sub, keys in dict(COURSE_SUBGROUPS)["Computer Science"]]
     science = [(sub, items) for sub, items in science if items]
-    office = [(key, SKILLS_CARDS[key][0], SKILLS_CARDS[key][2]) for key, course in (("excel-course", EXCELCOURSE), ("excel-igcse", EXCELCOURSE2), ("excel-advanced", EXCELCOURSE3), ("excel-expert", EXCELCOURSE4), ("word-course", WORDCOURSE), ("word-igcse", WORDCOURSE2), ("powerpoint-course", PPTCOURSE), ("powerpoint-igcse", PPTCOURSE2), ("access-course", ACCESSCOURSE), ("access-igcse", ACCESSCOURSE2)) if course and key not in HIDDEN_COURSES]
+    office = [(key, SKILLS_CARDS[key][0], SKILLS_CARDS[key][2]) for key, course in (("excel-course", EXCELCOURSE), ("excel-igcse", EXCELCOURSE2), ("excel-advanced", EXCELCOURSE3), ("excel-expert", EXCELCOURSE4), ("word-course", WORDCOURSE), ("word-igcse", WORDCOURSE2), ("powerpoint-course", PPTCOURSE), ("powerpoint-igcse", PPTCOURSE2), ("access-course", ACCESSCOURSE), ("access-igcse", ACCESSCOURSE2), ("access-advanced", ACCESSCOURSE3)) if course and key not in HIDDEN_COURSES]
     by_key = {row[0]: row for row in office}
     skills = [(program, [by_key[k] for k in keys if k in by_key]) for _, keys, program in SKILLS_GROUPS]
     skills = [(program, items) for program, items in skills if items]
@@ -2609,7 +2612,7 @@ def home_content(lessons=(), news=()):
     summaries = sum(1 for i in lessons if i.get("migrated") and i.get("is_summary"))
     stepped = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE,
                "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "php-course": PHPCOURSE, "php-course-2": PHPCOURSE2, "logo-course": LOGOCOURSE,
-               "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2}
+               "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3}
     puzzles = {"blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4}
     count = {key: sum(len(s.get("lessons", [])) for s in course.get("sections", [])) for key, course in stepped.items() if course}
     labels = {key: plural(n, "lesson") if n else "Coming soon" for key, n in count.items()}
@@ -2937,6 +2940,7 @@ FOOTER_EXPLORE = [
         ("PowerPoint for IGCSE ICT", "powerpoint-igcse/index.html"),
         ("Access Basic", "access-course/index.html"),
         ("Access for IGCSE ICT", "access-igcse/index.html"),
+        ("Access Advanced", "access-advanced/index.html"),
     ]),
     ("News and Blog", [
         ("Tech News", "news/index.html"),
@@ -3180,7 +3184,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for course in PYCOURSES:
         if not course:
             continue
-        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "markdown-course": "Markdown Basic, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "logic-course": "Logic Gates Basic, ", "logic-course-2": "Logic Gates Advanced, ", "flowchart-course": "Flowcharts Basic, ", "flowchart-course-2": "Flowcharts Advanced, ", "basic-course": "Code Like It's 1982, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "excel-expert": "Excel Expert, ", "word-course": "Word Basic, ", "word-igcse": "Word for IGCSE ICT, ", "powerpoint-course": "PowerPoint Basic, ", "powerpoint-igcse": "PowerPoint for IGCSE ICT, ", "access-course": "Access Basic, ", "access-igcse": "Access for IGCSE ICT, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, ", "php-course": "PHP Basic, ", "php-course-2": "PHP and SQL, "}.get(course["slug"], "")
+        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "markdown-course": "Markdown Basic, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "logic-course": "Logic Gates Basic, ", "logic-course-2": "Logic Gates Advanced, ", "flowchart-course": "Flowcharts Basic, ", "flowchart-course-2": "Flowcharts Advanced, ", "basic-course": "Code Like It's 1982, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "excel-expert": "Excel Expert, ", "word-course": "Word Basic, ", "word-igcse": "Word for IGCSE ICT, ", "powerpoint-course": "PowerPoint Basic, ", "powerpoint-igcse": "PowerPoint for IGCSE ICT, ", "access-course": "Access Basic, ", "access-igcse": "Access for IGCSE ICT, ", "access-advanced": "Access Advanced, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, ", "php-course": "PHP Basic, ", "php-course-2": "PHP and SQL, "}.get(course["slug"], "")
         records.append(record("Course", "python-course", course["crumb"], f"{folder}/index.html", course["intro"]))
         for section, lesson in pc_lessons(course):
             records.append(record("Course", "python-course", lesson["title"], f"{folder}/{lesson['id']}.html", lesson["summary"],
@@ -6729,6 +6733,10 @@ WORDCOURSE2 = {}
 ACCESSCOURSE = {}
 # Access Intermediate "Databases the Exam Way" (/access-igcse/, 26 Dec 2026): the same player and database, plus js/access-igcse.js
 ACCESSCOURSE2 = {}
+# Access Advanced "Design and Build Databases" (/access-advanced/, 26 Dec 2026): the same player and database, with the files in ACC3_SCRIPTS. "adv": true in a base turns on
+# the parts of js/access-advanced.js, and a base with a "board" is a design board (js/access-design.js): an ERD, a normalisation board or a data dictionary.
+ACCESSCOURSE3 = {}
+ACC3_SCRIPTS = ("access-igcse.js", "access-advanced.js", "access-window.js", "access-design.js")
 # SQL Basic "Ask Questions of Data" (/sql-course/): the HTML course editor (js/html-course.js) in SQL mode, with "lang" "sql".
 # Queries run in SQLite (sql.js, js/vendor/sqljs) inside a Web Worker (js/sql-worker.js, js/sql-run.js), on a copy of a shop
 # database in files/sql-course (made by scripts/make_shop_db.py). A step's "db" picks the file (default shop-small). Code steps
@@ -6765,7 +6773,7 @@ FLOWCOURSE2 = {}
 # js/basic-course.js the editor and the checks (BASIC_CHECK_TYPES below). "typein": true on a code step: the learner types one line at a time, as in 1982.
 # course.json "game" puts the finished game (content/basic-course/star-rescue.bas) on the start page.
 BASICCOURSE = {}
-PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PHPCOURSE, PHPCOURSE2, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, WORDCOURSE2, PPTCOURSE, PPTCOURSE2, ACCESSCOURSE, ACCESSCOURSE2, LOGICCOURSE, LOGICCOURSE2, FLOWCOURSE, FLOWCOURSE2, BASICCOURSE]
+PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PHPCOURSE, PHPCOURSE2, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, WORDCOURSE2, PPTCOURSE, PPTCOURSE2, ACCESSCOURSE, ACCESSCOURSE2, ACCESSCOURSE3, LOGICCOURSE, LOGICCOURSE2, FLOWCOURSE, FLOWCOURSE2, BASICCOURSE]
 PC_COURSE_SETUP = {
     "python-course": {"nav": "python-course", "crumb": "Python Basic", "store": "computelounge-pycourse-v1",
                       "app": "computelounge-python-course", "script_course": "", "lang": "python"},
@@ -6825,6 +6833,8 @@ PC_COURSE_SETUP = {
                       "app": "computelounge-access-course", "script_course": "access-course", "lang": "database"},
     "access-igcse": {"nav": "access-igcse", "crumb": "Access for IGCSE ICT", "store": "computelounge-accesscourse2-v1",
                      "app": "computelounge-access-igcse", "script_course": "access-igcse", "lang": "database"},
+    "access-advanced": {"nav": "access-advanced", "crumb": "Access Advanced", "store": "computelounge-accesscourse3-v1",
+                        "app": "computelounge-access-advanced", "script_course": "access-advanced", "lang": "database"},
 }
 PC_STEP_TYPES = {"learn", "quiz", "fill", "code", "trace", "table", "write", "tree", "sort", "stages"}   # table and write: Logic Gates only. tree, sort and stages: Flowcharts Advanced only
 # "trace" (engine item F, Python Course 2 Section 6 on): a trace table to fill in. "columns" names the variables (and OUTPUT),
@@ -7040,6 +7050,8 @@ BASE_CHECK_TYPES = {"records", "record", "unchanged", "complete", "current", "so
                     "form_fields", "form_saved", "form_title", "form_labels", "form_layout", "form_size", "form_view",
                     "report_of", "report_fields", "report_saved", "report_title", "report_labels", "report_group", "report_sorted", "report_total", "report_size", "report_fits", "report_page", "report_view", "report_pdf", "relationship", "query_tables", "fields_exact"}
 BASE_MORE_CHECKS = {"format", "query_calc", "query_format", "report_text", "report_calc", "report_align", "report_decimals", "report_layout", "report_format", "label_size", "label_lines", "label_look", "label_fits", "form_control", "form_font", "form_gap"}   # Access Intermediate only: js/access-igcse.js
+BASE_MORE_CHECKS |= {"field_mask", "query_same", "query_kind", "query_prompts", "query_source", "report_group_calc", "report_says", "exported", "form_sub", "form_calc", "form_button", "form_note", "form_mark", "menu",
+                     "design_tables", "design_fields", "design_link", "design_links", "design_key", "design_type", "design_size", "design_check", "design_normal"}   # Access Advanced only: js/access-advanced.js and js/access-design.js
 BASE_CHECK_TYPES |= BASE_MORE_CHECKS
 BASE_TYPES = {"text": "Short Text", "long": "Long Text", "number": "Number", "money": "Currency", "date": "Date/Time", "yesno": "Yes/No", "auto": "AutoNumber"}
 BASE_FORMATS = {"number": ["", "Fixed", "Standard"], "money": ["", "Currency", "Fixed", "Standard"], "date": ["", "Long Date", "Medium Date"]}   # the same as FORMATS in js/access-course.js
@@ -7067,6 +7079,9 @@ def acc_calc_names(step):
 def acc_base_problem(base):
     """What is wrong with the database of an Access Basic step, or "" (see the content format at the top of js/access-course.js)."""
     tables = base.get("tables") if isinstance(base, dict) else None
+    if isinstance(base, dict) and (base.get("adv") or base.get("board")):   # Access Advanced: scripts/test_access_tasks.js runs every task, so only the shape of the tables is looked at here
+        wrong = next((t["name"] for t in tables if any(f[1] not in BASE_TYPES for f in t["fields"]) or any(len(r) != len(t["fields"]) for r in t.get("rows", []))), "")
+        return f"the table {wrong} has a wrong type, or a row with too few values" if wrong else ""
     if not isinstance(tables, list) or not tables and not base.get("create"):
         return '"base" needs "tables": a list of tables (empty only with "create")'
     names = [x["name"] for x in tables] + [x["name"] for kind in ("queries", "forms", "reports") for x in base.get(kind, [])]
@@ -7229,7 +7244,7 @@ def load_pycourse(slug):
                     if not 0 < int(step["practice"]) <= len(sets):
                         sys.exit(f"{slug} {lesson['id']}: a step has \"practice\": {json.dumps(step['practice'])} but section {section['number']} has {len(sets)} sets of \"practice\" files")
                     one = {k: v for k, v in sets[int(step["practice"]) - 1].items() if k != "more"}
-                    for name in (one["file"], one["answer"], *pc_data_files(one), *([one["answer2"]] if one.get("answer2") else [])):
+                    for name in (*([one["file"]] if one.get("file") else []), one["answer"], *pc_data_files(one), *([one["answer2"]] if one.get("answer2") else [])):
                         if not (ROOT / "files" / name).exists():
                             sys.exit(f"{slug} section {section['number']}: files/{name} does not exist")
                     step["practice"] = one
@@ -7301,7 +7316,7 @@ def load_pycourse(slug):
                             sys.exit(f"{where}: a fonts check needs \"max\"")
                         continue
                     if course["lang"] == "database":
-                        if check["type"] in BASE_MORE_CHECKS:   # scripts/test_access_tasks.js runs them on the start and on the solution
+                        if check["type"] in BASE_MORE_CHECKS or step["base"].get("adv"):   # scripts/test_access_tasks.js runs them on the start and on the solution
                             continue
                         if check["type"] == "records" and not any(k in check for k in ("is", "min", "max")) or check["type"] == "record" and not (check.get("find") and check.get("is")):
                             sys.exit(f"{where}: a records check needs is, min or max, and a record check needs \"find\" and \"is\"")
@@ -8722,12 +8737,16 @@ def acc_value(kind, v, fmt=""):
 def pc_base_static(base):
     """The tables of an Access Basic step as plain HTML. Used for questions, solutions, and examples when scripts are off."""
     out = ""
+    for t in base.get("board", {}).get("tables", []):   # Access Advanced: a design board
+        out += f'<p class="acc-staticname">{esc(t["name"])}</p><ul>' + "".join(f"<li>{esc(f if isinstance(f, str) else f[0])}</li>" for f in t.get("fields", [])) + "</ul>\n"
+    if base.get("board", {}).get("list") and not base["board"].get("tables"):
+        out += "<p>Fields: " + esc(", ".join(base["board"]["list"])) + "</p>\n"
     for t in base["tables"]:
         if t.get("view") == "design":   # a table in Design View: a row for each field, and the settings that were changed
             key, rows = t.get("key", next((f[0] for f in t["fields"] if f[1] == "auto"), None)), ""
             for f in t["fields"]:
                 x = f[2] if len(f) > 2 else {}
-                notes = ["Primary key"] * (f[0] == key) + [f"Field Size: {x.get('size')}"] * ("size" in x) + [f"Format: {x.get('format')}"] * bool(x.get("format"))
+                notes = ["Primary key"] * (f[0] in key if isinstance(key, list) else f[0] == key) + [f"Field Size: {x.get('size')}"] * ("size" in x) + [f"Format: {x.get('format')}"] * bool(x.get("format"))
                 notes += [f"{k}: {x[p]}" for p, k in (("default", "Default Value"), ("rule", "Validation Rule"), ("message", "Validation Text")) if x.get(p)] + ["Required: Yes"] * bool(x.get("required"))
                 notes += [f'List: {"; ".join(x["list"])}', f'Limit to List: {"Yes" if x.get("only") else "No"}'] if x.get("list") else []
                 rows += f'<tr><td>{esc(f[0])}</td><td>{BASE_TYPES[f[1]]}</td><td>{esc(", ".join(notes))}</td><td>{esc(x.get("desc", ""))}</td></tr>'
@@ -8745,6 +8764,8 @@ def pc_base_static(base):
         out += f'<p class="acc-staticname">{esc(q["name"])} in Design View</p><div class="acc-staticbox"><table class="acc-static" aria-label="Design grid of the query {esc(q["name"])}"><tbody>{rows}</tbody></table></div>\n'
     if base.get("relate") and base.get("relations"):   # the relationships in words
         out += '<p class="acc-staticname">Relationships</p><ul>' + "".join(f'<li>{esc(x[0])}.{esc(x[1])} to {esc(x[2])}.{esc(x[3])}, one to many, referential integrity {"on" if x[4:] == [True] else "off"}</li>' for x in base["relations"]) + "</ul>\n"
+    if base.get("adv"):
+        return out.replace(", one to many, referential", ", referential")
     for f in base.get("forms", []) if base.get("form") else []:   # a form: its title, and its labels with the first record (columnar) or the first five (tabular)
         t = next(t for t in base["tables"] if t["name"] == f["of"])
         names = [x[0] for x in t["fields"]]
@@ -8840,8 +8861,8 @@ def pc_data_files(pr):
 
 
 def pc_practice_set(pr, intro):
-    ext = pr["file"].rsplit(".", 1)[-1]
-    text = (f'<p>Download the practice file and {"import it into Access" if ext == "csv" else "open it in " + ("Word" if ext in ("docx", "rtf") else "PowerPoint" if ext == "pptx" else "Access" if ext == "accdb" else "Excel")}. {esc(pr.get("text", "It has the same task as the project, so you can try it in the real program."))} '
+    ext = pr.get("file", "").rsplit(".", 1)[-1]   # no file: a task on paper (Access Advanced, Section 1)
+    text = f'<p>{esc(pr["text"])}</p>' if intro and not ext else (f'<p>Download the practice file and {"import it into Access" if ext == "csv" else "open it in " + ("Word" if ext in ("docx", "rtf") else "PowerPoint" if ext == "pptx" else "Access" if ext == "accdb" else "Excel")}. {esc(pr.get("text", "It has the same task as the project, so you can try it in the real program."))} '
             f'Then compare your work with the model answer.</p>' if intro else "")
     more = "".join(f'<a class="quiz-button" href="../files/{esc(d)}" download>{"Source workbook" if d.endswith(".xlsx") else "Video" if d.endswith(".mp4") else "Sound" if d.endswith(".mp3") else "Animated image" if d.endswith(".gif") else "PDF file" if d.endswith(".pdf") else "Picture" if d.endswith(".png") else "Files to join" if d.endswith(".zip") else "Data file" if d.startswith("powerpoint-") and d.endswith(".csv") else "Model answer 2" if "model-answer-2" in d else "Word file" if d.endswith(".docx") else "Text file"} ({esc(d.rsplit("/", 1)[-1])})</a>' for d in pc_data_files(pr))   # a file to import (Excel Advanced, Section 6), or a list of them (PowerPoint for IGCSE ICT)
     more += f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["code"])}" download>{esc(pr.get("code_name", "VBA code"))} (.txt)</a>' if pr.get("code") else ""   # Excel Expert, Section 9: the macros as text, because Windows blocks macros in downloaded files
@@ -8852,7 +8873,7 @@ def pc_practice_set(pr, intro):
              f'<a class="quiz-button pdf-secondary" href="../files/{esc(pack["file"])}" download>Lesson pack (.zip)</a></p>' if pack else "")
     name = f'<p class="xl-files-name"><strong>{esc(pr["name"])}</strong></p>' if pr.get("name") else ""
     return (f'<div class="xl-files">{name}{text}<p class="quiz-buttons xl-files-buttons">'
-            f'<a class="quiz-button" href="../files/{esc(pr["file"])}" download>Practice file (.{ext})</a>{more}'
+            + (f'<a class="quiz-button" href="../files/{esc(pr["file"])}" download>Practice file (.{ext})</a>' if ext else "") + more +
             f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["answer"])}" download>Model answer (.{pr["answer"].rsplit(".", 1)[-1]})</a>'
             + (f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["answer2"])}" download>Model answer (.{pr["answer2"].rsplit(".", 1)[-1]})</a>' if pr.get("answer2") else "") + f"</p>{extra}</div>\n")
 
@@ -9624,6 +9645,7 @@ def pc_scripts(course, start=False):
               "".join(f'<script src="../js/flowchart-{name}.js" defer></script>\n  ' for name in ("core", "scenes", "board")) if course["lang"] == "flow" else
               '<script src="../js/word-course.js" defer></script>\n  ' + ('<script src="../js/powerpoint-igcse.js" defer></script>\n  ' if course["slug"] == "powerpoint-igcse" else "") if course["lang"] == "slides" else
               '<script src="../js/access-igcse.js" defer></script>\n  ' if course["slug"] == "access-igcse" else
+              "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in ACC3_SCRIPTS) if course["slug"] == "access-advanced" else
               '<script src="../js/word-igcse.js" defer></script>\n  ' if course["slug"] == "word-igcse" else "")   # SQL Basic: SQLite in a worker
     quiz = '<script src="../js/self-check.js" defer></script>\n  ' if start and course.get("selfcheck") else ""
     return f'{runner}<script src="../js/{helper}" defer></script>\n  <script src="../js/py-course.js"{mark} defer></script>\n  {quiz}'
@@ -9677,7 +9699,7 @@ def fill_site_stats(out_dir):
     stats = {
         "pages": f"{len(pages):,}", "words": f"{words:,}", "chars": f"{chars:,}", "images": f"{len(images):,}",
         "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
-        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('markdown-course', 0) + sections.get('js-course', 0) + sections.get('php-course', 0) + sections.get('php-course-2', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('blocks-course-4', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('excel-expert', 0) + sections.get('word-course', 0) + sections.get('word-igcse', 0) + sections.get('powerpoint-course', 0) + sections.get('powerpoint-igcse', 0) + sections.get('access-course', 0) + sections.get('access-igcse', 0) + sections.get('logic-course', 0) + sections.get('logic-course-2', 0) + sections.get('flowchart-course', 0) + sections.get('flowchart-course-2', 0) + sections.get('basic-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0) + sections.get('sql-course-3', 0):,}",
+        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('markdown-course', 0) + sections.get('js-course', 0) + sections.get('php-course', 0) + sections.get('php-course-2', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('blocks-course-4', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('excel-expert', 0) + sections.get('word-course', 0) + sections.get('word-igcse', 0) + sections.get('powerpoint-course', 0) + sections.get('powerpoint-igcse', 0) + sections.get('access-course', 0) + sections.get('access-igcse', 0) + sections.get('access-advanced', 0) + sections.get('logic-course', 0) + sections.get('logic-course-2', 0) + sections.get('flowchart-course', 0) + sections.get('flowchart-course-2', 0) + sections.get('basic-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0) + sections.get('sql-course-3', 0):,}",
         "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
         "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
         "questions": f"{questions:,}", "keywords": f"{key_words:,}",
@@ -9744,6 +9766,7 @@ def main():
     PPTCOURSE2.update(load_pycourse("powerpoint-igcse"))
     ACCESSCOURSE.update(load_pycourse("access-course"))
     ACCESSCOURSE2.update(load_pycourse("access-igcse"))
+    ACCESSCOURSE3.update(load_pycourse("access-advanced"))
     LOGICCOURSE.update(load_pycourse("logic-course"))
     LOGICCOURSE2.update(load_pycourse("logic-course-2"))
     FLOWCOURSE.update(load_pycourse("flowchart-course"))

@@ -1,0 +1,331 @@
+{
+ "title": "Section 1 Notes: Design with ERDs",
+ "summary": "Notes for Access Advanced Section 1: entities, attributes, one to one, one to many and many to many links, linking tables, composite keys, and conceptual, logical and physical ERDs.",
+ "concepts": [
+  {
+   "id": "the-database-task-at-a-level",
+   "lesson": "the-database-task-at-a-level",
+   "title": "The database task",
+   "intro": "<p>Databases are in Paper 2 of the AS Level. The work has four stages: design, build, ask and report.</p>",
+   "terms": [
+    {
+     "term": "AS Level",
+     "say": "The first half of the A Level course. In 9626, its exams are Papers 1 and 2."
+    },
+    {
+     "term": "Task brief",
+     "say": "The text that tells you what the database must do."
+    }
+   ],
+   "steps": [
+    "Read the whole brief before you touch the computer.",
+    "Underline the things, the facts and words such as each and many.",
+    "Draw the ERD.",
+    "Build the tables only when the design is finished."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/four-stages-of-the-database-task.svg",
+     "alt": "Four stages with arrows: design with an ERD and a data dictionary, build the tables and links, ask with queries, and report",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Building tables while you read",
+     "why": "You find out too late that a table is missing.",
+     "right": "Read, draw, and then build"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Design first, then build. A mistake in the design goes into every table, query and report."
+   ]
+  },
+  {
+   "id": "quick-recap-keys-and-links",
+   "lesson": "quick-recap-keys-and-links",
+   "title": "Keys and links",
+   "intro": "<p>A primary key finds one record. A foreign key points to a record in another table.</p>",
+   "terms": [
+    {
+     "term": "Foreign key",
+     "say": "A field that holds the primary key of a record in another table."
+    },
+    {
+     "term": "Referential integrity",
+     "say": "A rule that stops a foreign key with no match in the other table."
+    }
+   ],
+   "steps": [
+    "Find a field that is different in every record: this is the primary key.",
+    "Put this key in the other table: there it is the foreign key.",
+    "Give both fields the same data type and size."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Last_Name as the primary key",
+     "why": "Two people can have the same name.",
+     "right": "MemberID"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "The primary key is different in every record. The foreign key links to it and can repeat."
+   ]
+  },
+  {
+   "id": "entities-and-attributes",
+   "lesson": "entities-and-attributes",
+   "title": "Entities and attributes",
+   "intro": "<p>An entity is a thing with facts of its own. An attribute is one of these facts.</p>",
+   "terms": [
+    {
+     "term": "Entity",
+     "say": "A thing that you store data about, such as a member. It becomes a table."
+    },
+    {
+     "term": "Attribute",
+     "say": "One fact about an entity, such as a phone number. It becomes a field."
+    }
+   ],
+   "steps": [
+    "Write down every thing in the brief.",
+    "Write the facts under each thing.",
+    "Ask for each fact: what does this describe? Move it if it is in the wrong place."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/entities-and-attributes.svg",
+     "alt": "The entity Members has the attributes MemberID, First_Name, Last_Name, Town and Joined. An arrow shows that it becomes a table with these fields",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Fee in Members",
+     "why": "A fee is a fact about a workshop.",
+     "right": "Fee in Workshops"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "An entity is a thing. An attribute is a fact about it."
+   ]
+  },
+  {
+   "id": "three-kinds-of-link",
+   "lesson": "three-kinds-of-link",
+   "title": "Three kinds of link",
+   "intro": "<p>A link is one to one, one to many or many to many.</p>",
+   "terms": [
+    {
+     "term": "One to one",
+     "say": "One record in the first table matches only one record in the second table."
+    },
+    {
+     "term": "One to many",
+     "say": "One record in the first table can match many records in the second table."
+    },
+    {
+     "term": "Many to many",
+     "say": "Many records in the first table can match many records in the second table."
+    }
+   ],
+   "steps": [
+    "Take two entities.",
+    "Ask: how many B can one A have?",
+    "Ask: how many A can one B have?",
+    "One and many gives one to many. Many and many gives many to many."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/three-kinds-of-link.svg",
+     "alt": "Three pairs of boxes. Member and Locker: one to one, a bar at both ends. Workshop and Session: one to many, a crow's foot at Session. Member and Session: many to many, a crow's foot at both ends",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Asking only one question",
+     "why": "One member has many sessions, but one session also has many members.",
+     "right": "Ask from both sides"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Ask the question from both sides: how many can one of these have?"
+   ]
+  },
+  {
+   "id": "split-a-many-to-many",
+   "lesson": "split-a-many-to-many",
+   "title": "Linking tables",
+   "intro": "<p>Access cannot build a many to many link, so you put a table in the middle.</p>",
+   "terms": [
+    {
+     "term": "Linking table",
+     "say": "A table with a foreign key for each of the tables that it joins, such as Bookings."
+    }
+   ],
+   "steps": [
+    "Delete the many to many line.",
+    "Add a table with the keys of both tables.",
+    "Add facts about the pair, such as a date.",
+    "Draw two one to many lines, with the many at the new table."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/split-a-many-to-many.svg",
+     "alt": "Members and Sessions are many to many. With the linking table Bookings between them there are two one to many links, and both crow's feet are at Bookings",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Session1, Session2 and Session3 as fields in Members",
+     "why": "What if a member books four sessions?",
+     "right": "One record in Bookings for each session"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Do not link the two tables directly. Put a linking table between them, with the “many” ends at the linking table."
+   ]
+  },
+  {
+   "id": "composite-and-compound-keys",
+   "lesson": "composite-and-compound-keys",
+   "title": "Composite and compound keys",
+   "intro": "<p>Sometimes only two fields together are different in every record.</p>",
+   "terms": [
+    {
+     "term": "Composite key",
+     "say": "A primary key made of two or more fields."
+    },
+    {
+     "term": "Compound key",
+     "say": "A composite key in which every field is also a foreign key."
+    }
+   ],
+   "steps": [
+    "Look for one field that is different in every record.",
+    "Is there none? Look for two fields that are different together.",
+    "Are both foreign keys? Then it is a compound key too."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/a-composite-key.svg",
+     "alt": "In Bookings, MemberID M101 comes twice and SessionID S201 comes twice, but the pair M101 and S201 comes only once",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "MemberID alone as the key of Bookings",
+     "why": "Then each member can book only once.",
+     "right": "MemberID and SessionID together"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Use two fields as the key when one field is not enough to find one record."
+   ]
+  },
+  {
+   "id": "draw-a-conceptual-erd",
+   "lesson": "draw-a-conceptual-erd",
+   "title": "The conceptual ERD",
+   "intro": "<p>This is the first and simplest drawing of a database.</p>",
+   "terms": [
+    {
+     "term": "Entity Relationship Diagram (ERD)",
+     "say": "A drawing that shows the entities in a database and how they are linked."
+    },
+    {
+     "term": "Conceptual ERD",
+     "say": "The simplest ERD. It shows entities, attributes and links, but no keys, data types or field sizes."
+    },
+    {
+     "term": "Crow's foot",
+     "say": "The three-pronged end of a line in an ERD. It means “many”."
+    }
+   ],
+   "steps": [
+    "Draw a box with round corners for each entity, and write its name.",
+    "Write the attributes in the box.",
+    "Draw a line for each link, with a crow's foot at the many side.",
+    "Check that there are no keys, data types or sizes."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/a-conceptual-erd.svg",
+     "alt": "A conceptual ERD with round boxes: Members to Bookings one to many, Sessions to Bookings one to many, Workshops to Sessions one to many. There are attribute names but no keys and no data types",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Data types in a conceptual ERD",
+     "why": "They are not part of this kind of ERD.",
+     "right": "Only names and links"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Draw each entity as a box with round corners. Leave out keys, data types and field sizes."
+   ]
+  },
+  {
+   "id": "logical-and-physical-erds",
+   "lesson": "logical-and-physical-erds",
+   "title": "Logical and physical ERDs",
+   "intro": "<p>Each kind adds more detail to the same drawing.</p>",
+   "terms": [
+    {
+     "term": "Logical ERD",
+     "say": "An ERD that also shows the primary keys and foreign keys."
+    },
+    {
+     "term": "Physical ERD",
+     "say": "An ERD with every detail you need to build the tables: keys, data types and field sizes."
+    },
+    {
+     "term": "Field length",
+     "say": "The most characters a text field can hold."
+    }
+   ],
+   "steps": [
+    "Copy the conceptual ERD.",
+    "Mark the primary keys (PK) and foreign keys (FK): this is the logical ERD.",
+    "Add a data type to each attribute, and a size to each text field: this is the physical ERD."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/three-levels-of-erd.svg",
+     "alt": "The entity Members three times. Conceptual: only names. Logical: MemberID is marked PK. Physical: each attribute also has a data type and a size",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "WorkshopID with size 4 in one table and 10 in the other",
+     "why": "The two ends of a link must match.",
+     "right": "Size 4 in both tables"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Logical adds the keys. Physical adds the data types and field sizes too."
+   ]
+  }
+ ]
+}

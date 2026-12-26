@@ -1,0 +1,244 @@
+{
+ "title": "Section 8 Notes: Forms, Subforms and Menus",
+ "summary": "Notes for Access Advanced Section 8: form design, record buttons, calculated controls, subforms, switchboards and Navigation Forms.",
+ "concepts": [
+  {
+   "id": "design-a-form",
+   "lesson": "design-a-form",
+   "title": "Design a form",
+   "intro": "<p>Plan the form before you make it.</p>",
+   "terms": [
+    {
+     "term": "Key field",
+     "say": "The field that finds the record, such as MemberID. Make it stand out on the form."
+    },
+    {
+     "term": "White space",
+     "say": "The empty space on a form. It keeps the parts apart, so the form is easy to read."
+    },
+    {
+     "term": "Instructions",
+     "say": "Short words on a form that tell the user what to do."
+    }
+   ],
+   "steps": [
+    "Put the key field first and make it stand out.",
+    "Put fields that belong together near each other.",
+    "Leave equal space between the fields.",
+    "Write short instructions.",
+    "Use the same style on every form."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/a-well-designed-form.svg",
+     "alt": "A form for members. The title is at the top, under it are short instructions. The key field Member ID stands out in a yellow box. The other fields have equal space between them, and there are three buttons at the bottom",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Long instructions in small letters",
+     "why": "Nobody reads them.",
+     "right": "One short sentence where it is needed"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Key field first, clear labels, space between the parts, and short instructions."
+   ]
+  },
+  {
+   "id": "controls-and-record-buttons",
+   "lesson": "controls-and-record-buttons",
+   "title": "Controls and buttons",
+   "intro": "<p>Buttons do a job with the records.</p>",
+   "terms": [
+    {
+     "term": "Record button",
+     "say": "A button that does one job with the records, such as Add Record or Next Record."
+    }
+   ],
+   "steps": [
+    "Choose a list for a few fixed values.",
+    "Add a button with the wizard.",
+    "Choose the group and the action.",
+    "Give it clear words, and test it in Form View."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "A button with the name Command12",
+     "why": "Nobody knows what it does.",
+     "right": "Add a member"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "A record button saves the user from looking for the small arrows at the bottom."
+   ]
+  },
+  {
+   "id": "calculated-controls",
+   "lesson": "calculated-controls",
+   "title": "Calculated controls",
+   "intro": "<p>A calculated control shows an answer for the record on the screen.</p>",
+   "terms": [
+    {
+     "term": "Calculated control",
+     "say": "A text box that works out an answer. The answer is not saved in a table."
+    }
+   ],
+   "steps": [
+    "Add a text box.",
+    "Type = and the formula in Control Source.",
+    "Set the format.",
+    "Change the label."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Typing the answer in a field",
+     "why": "It does not change with the data.",
+     "right": "A formula"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "A calculated control starts with =. It shows an answer, but it does not save it."
+   ]
+  },
+  {
+   "id": "what-a-subform-is",
+   "lesson": "what-a-subform-is",
+   "title": "Subforms",
+   "intro": "<p>A subform shows the many side in the form of the one side.</p>",
+   "terms": [
+    {
+     "term": "Main form",
+     "say": "The form that holds the subform. It shows one record from the “one” side."
+    },
+    {
+     "term": "Subform",
+     "say": "A form inside another form. It shows the matching records from the “many” side."
+    }
+   ],
+   "steps": [
+    "Find the one to many relationship.",
+    "Use the one side for the main form.",
+    "Use the many side for the subform."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/main-form-and-subform.svg",
+     "alt": "The main form shows the member M101 Asha Bell from the table Members, the one side. The subform in it shows her three bookings from the table Bookings, the many side",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Bookings as the main form and Members as the subform",
+     "why": "You see one booking and one member.",
+     "right": "Members as the main form"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "The main form is the “one” side. The subform is the “many” side."
+   ]
+  },
+  {
+   "id": "make-a-form-with-a-subform",
+   "lesson": "make-a-form-with-a-subform",
+   "title": "Make a subform",
+   "intro": "<p>Two keys link the form and the subform.</p>",
+   "terms": [],
+   "steps": [
+    "Make the relationship.",
+    "Open the main form in Design View and add a subform.",
+    "Choose the table and the fields.",
+    "Check the link and test with three records."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "The subform shows the same records for everyone",
+     "why": "There is no link.",
+     "right": "Link the primary key to the foreign key"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "The primary key of the main form and the foreign key of the subform make the link."
+   ]
+  },
+  {
+   "id": "a-switchboard",
+   "lesson": "a-switchboard",
+   "title": "Switchboard",
+   "intro": "<p>A switchboard is a page of buttons.</p>",
+   "terms": [
+    {
+     "term": "Switchboard",
+     "say": "A menu with buttons that open the forms and reports of a database."
+    }
+   ],
+   "steps": [
+    "Make the forms and reports first.",
+    "Open Switchboard Manager and make a page.",
+    "Add a line for each job: words, action, object.",
+    "Add a line for Exit.",
+    "Set it as the Display Form."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/two-kinds-of-menu.svg",
+     "alt": "On the left a switchboard: a page with a button for each line, Members, Bookings, Town report and Exit. On the right a Navigation Form: tabs across the top and the form under them",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "No Exit line",
+     "why": "The user looks for a way out.",
+     "right": "A last line: Exit"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Give each line of the menu clear words, a job and the form or report that it opens. Do not forget the exit."
+   ]
+  },
+  {
+   "id": "a-navigation-form",
+   "lesson": "a-navigation-form",
+   "title": "Navigation Form",
+   "intro": "<p>A Navigation Form has tabs that stay on the screen.</p>",
+   "terms": [
+    {
+     "term": "Navigation Form",
+     "say": "A form with tabs. Each tab shows another form or report."
+    }
+   ],
+   "steps": [
+    "Click Create > Navigation and choose a layout.",
+    "Drag each form and report to [Add New].",
+    "Rename the tabs with clear words."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "A tab called frm_Members2",
+     "why": "It is a name for the maker, not for the user.",
+     "right": "Members"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "A switchboard has buttons on its own page. A Navigation Form has tabs that stay on the screen."
+   ]
+  }
+ ]
+}

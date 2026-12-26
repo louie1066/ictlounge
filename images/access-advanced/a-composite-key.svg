@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>In Bookings, MemberID M101 comes twice and SessionID S201 comes twice, but the pair M101 and S201 comes only once</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One field is not enough</text>
+  <rect x="80" y="76" width="150" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="89" y="107.28" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">MemberID</text>
+  <rect x="230" y="76" width="150" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="239" y="107.28" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">SessionID</text>
+  <rect x="380" y="76" width="180" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="389" y="107.28" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Booked_On</text>
+  <rect x="80" y="122" width="150" height="46" rx="0" fill="#fff1b8" stroke="#64748b" stroke-width="2"/>
+  <text x="89" y="153.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">M101</text>
+  <rect x="230" y="122" width="150" height="46" rx="0" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+  <text x="239" y="153.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">S201</text>
+  <rect x="380" y="122" width="180" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="389" y="153.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">20-Dec-26</text>
+  <rect x="80" y="168" width="150" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="89" y="199.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">M103</text>
+  <rect x="230" y="168" width="150" height="46" rx="0" fill="#dbeafe" stroke="#64748b" stroke-width="2"/>
+  <text x="239" y="199.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">S201</text>
+  <rect x="380" y="168" width="180" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="389" y="199.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">21-Dec-26</text>
+  <rect x="80" y="214" width="150" height="46" rx="0" fill="#fff1b8" stroke="#64748b" stroke-width="2"/>
+  <text x="89" y="245.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">M101</text>
+  <rect x="230" y="214" width="150" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="239" y="245.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">S203</text>
+  <rect x="380" y="214" width="180" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="389" y="245.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">5-Jan-27</text>
+  <rect x="80" y="260" width="150" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="89" y="291.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">M104</text>
+  <rect x="230" y="260" width="150" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="239" y="291.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">S203</text>
+  <rect x="380" y="260" width="180" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="389" y="291.28" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">8-Jan-27</text>
+  <rect x="76" y="72" width="308" height="238" rx="6" fill="none" stroke="#a4373a" stroke-width="5"/>
+  <text x="230" y="346" font-size="24" text-anchor="middle" fill="#a4373a" font-weight="700" xml:space="preserve">the key: both together</text>
+  <text x="320" y="404" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">M101 comes twice. S201 comes twice.</text>
+  <text x="320" y="438" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">M101 with S201 comes once.</text>
+</svg>
