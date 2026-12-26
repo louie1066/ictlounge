@@ -257,6 +257,10 @@ NODE = ('const M=require("./js/word-igcse.js");require("./js/word-advanced.js");
         'const ref=(w,word,to,kind)=>{const n=rf(at(to)),c=(kind==="page"?"PAGEREF":"REF")+" _Ref"+n+(kind==="num"?" \\\\r":"")+" \\\\h";swapText(w,word,M_.rlook(c,M_.refNow(p,c)));};'
         'const note=(w,after,kind,t)=>{const i=at(w),k=p[i].t.indexOf(after)+after.length,ls=W.unpack(p[i]),id=M_.notesOf(p).reduce((m,x)=>Math.max(m,x.id),0)+1;p[i].t=p[i].t.slice(0,k)+"\\ufffc"+p[i].t.slice(k);ls.splice(k,0,M_.noteLook({kind,id,t}));p[i].m=K.pack(ls);};'
         'const toc=(before,tl)=>{const s=p.findIndex(q=>W.isToc(q));if(s>=0){let n=0;while(p[s+n]&&W.isToc(p[s+n]))n++;p=M_.tocMake(p,s,n,tl);}else p=M_.tocMake(p,at(before),0,tl);};'
+        'const edit=(w,after,del,put,by)=>{const i=at(w),k=after===""?0:p[i].t.indexOf(after)+after.length;if(after&&p[i].t.indexOf(after)<0)throw Error(after);if(p[i].t.substr(k,del.length)!==del)throw Error("not here: "+del);const ls=W.unpack(p[i]),L=ls[k]||ls[k-1]||"";for(let n=k;n<k+del.length;n++)ls[n]=W.changeLook(ls[n],{td:by});ls.splice(k+del.length,0,...put.split("").map(()=>W.changeLook(L,{ti:by,td:"",cm:""})));p[i].t=p[i].t.slice(0,k+del.length)+put+p[i].t.slice(k+del.length);delete p[i].m;const m=K.pack(ls);if(m)p[i].m=m;};'
+        'const cm=(w,on,by,t,re,done)=>{const i=at(w),k=p[i].t.indexOf(on);if(k<0)throw Error(on);j.cm=j.cm||{};const id=String(Object.keys(j.cm).length+1);j.cm[id]={by,t,re:(re||[]).map(([b,x])=>({by:b,t:x})),done:!!done};const ls=W.unpack(p[i]);for(let n=k;n<k+on.length;n++)ls[n]=W.changeLook(ls[n],{cm:id});p[i].m=K.pack(ls);};'
+        'const cmOf=on=>M_.commentsOf(p,j).find(c=>c.on.includes(on)),reply=(on,t)=>cmOf(on).d.re.push({by:"You",t}),resolve=on=>{cmOf(on).d.done=true;},delCm=on=>{const c=cmOf(on);p=W.reshape(p,c.a,c.b,l=>W.changeLook(l,{cm:""}));};'
+        'const judge=(t,yes)=>{const c=M_.changesOf(p).find(c=>c.t.trim()===t);if(!c)throw Error("no change: "+t);const s=p.styles;p=M_.decide(p,c,yes);if(s)K.withStyles(p,s);},judgeAll=yes=>{p=M_.decideAll(p,yes);};'
         'const add=(before,...x)=>{const l=x.map(t=>K.para(t));p.splice(before===null?p.length:at(before),0,...l);};const refs=()=>{p=M_.updateRefs(p).paras;};const page=fn=>{p=W.setPage(p,fn);};')
 A5 = {"flow": True, "size": "a5", "margins": [1.8, 1.8, 1.8, 1.8]}
 
@@ -347,3 +351,36 @@ def HFP(page, on, label, fail, empty=False, **is_):
 
 def LABELS(label, fail="Open the footer on that page. Use Page Number > Format Page Numbers.", **is_):
     return chk("page_label", label, f"Your document {{got}}. {fail}", is_={k.replace("_", " "): v for k, v in is_.items()})
+
+
+# checks of Section 7 (part 9 of js/word-advanced.js)
+def CM(on, label, fail="Look at the comments under the page.", **kw):   # by, has, reply, done, gone
+    return chk("comment", label, f"Your document {{got}}. {fail}", on=on, **kw)
+
+
+def CMS(n, label):
+    return chk("comment", label, "Your document {got}.", count=n)
+
+
+def CLEAN(label, fail, **kw):   # changes, comments
+    return chk("clean", label, f"Your document {{got}}. {fail}", **kw)
+
+
+def READS(label, fail, *has, **kw):   # lacks, was
+    return chk("reads", label, f"Your document {{got}}. {fail}", has=list(has), **kw)
+
+
+def ADDED(t, label=None, by="You"):
+    return chk("change", label or f"\u201c{t}\u201d is added as a tracked change", "Your document {got}. Turn Track Changes on, then make the change. If it was off, click Undo first.", what="ins", t=t, by=by)
+
+
+def DELETED(t, label=None, by="You"):
+    return chk("change", label or f"\u201c{t}\u201d is deleted as a tracked change", "Your document {got}. Turn Track Changes on, then make the change. If it was off, click Undo first.", what="del", t=t, by=by)
+
+
+def TRACK(state, label, fail="Click Track Changes.", **kw):
+    return chk("tracking", label, f"Your document {{got}}. {fail}", is_=state, **kw)
+
+
+def VIEWED(label, *views, **kw):
+    return chk("viewed", label, "Your document {got}. Use the menu beside Track Changes.", is_=list(views), **kw)

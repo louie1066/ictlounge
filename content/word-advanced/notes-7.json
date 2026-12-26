@@ -1,0 +1,1168 @@
+{
+ "title": "Section 7 Notes: Work on a Document Together",
+ "summary": "Notes for Word for A-Level IT Section 7: comments, resolve and delete, Track Changes, the four views, accept and reject, lock tracking and a clean final copy, with practice tasks.",
+ "concepts": [
+  {
+   "id": "ask-with-a-comment",
+   "lesson": "ask-with-a-comment",
+   "title": "Comments",
+   "intro": "<p>A <strong>comment</strong> is a question or a note beside the text.</p>",
+   "terms": [
+    {
+     "term": "Comment",
+     "say": "A note beside the text. It belongs to some words, but it is not a part of the document text."
+    },
+    {
+     "term": "Reply",
+     "say": "An answer under a comment."
+    }
+   ],
+   "steps": [
+    "Select the words.",
+    "Click <strong>New Comment</strong>, type, and click <strong>Post</strong>.",
+    "Click <strong>Reply</strong> to answer a comment."
+   ],
+   "word": {
+    "path": "Review > Comments > New Comment",
+    "win": "Ctrl + Alt + M, then Ctrl + Enter to post",
+    "mac": "Command + Option + A",
+    "note": "In Word, comments are in the margin on the right. On our page, they are in a list under the document."
+   },
+   "images": [
+    {
+     "src": "word-advanced/comment-parts.svg",
+     "alt": "A comment belongs to the words 10 pm. The box shows who wrote it, the question, the reply and the button Reply",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A question about water",
+    "intro": "<p>Put a comment on <strong>water</strong>: <strong>Is one bottle enough?</strong></p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Boat day",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "All members meet on Saturday at 9:00 on the jetty.",
+      "Bring a sandwich and a bottle of water."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "comments"
+     ]
+    },
+    "explain": [
+     "The sentence itself does not change."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing the question into the text",
+     "why": "It can be printed.",
+     "right": "New Comment"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Ask",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Boat day",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "All members meet on Saturday at 9:00 on the jetty.",
+       "Bring a sandwich and a bottle of water."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "comments"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Boat day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "All members meet on Saturday at 9:00 on the jetty."
+       },
+       {
+        "t": "Bring a sandwich and a bottle of water.",
+        "m": [
+         [
+          33,
+          ""
+         ],
+         [
+          5,
+          "cm:1"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "You",
+         "t": "Is one bottle enough?",
+         "re": [],
+         "done": false
+        }
+       }
+      }
+     },
+     "explain": "<ol><li>Select water. New Comment: Is one bottle enough?</li></ol>"
+    }
+   ],
+   "remember": [
+    "Use a comment for a question. Do not type the question into the text."
+   ]
+  },
+  {
+   "id": "resolve-or-delete-a-comment",
+   "lesson": "resolve-or-delete-a-comment",
+   "title": "Resolve or delete",
+   "intro": "<p><strong>Resolve</strong> keeps the comment in the file. <strong>Delete</strong> takes it away.</p>",
+   "terms": [
+    {
+     "term": "Resolve thread",
+     "say": "Marks a comment as finished. It turns gray, but it is still in the file."
+    },
+    {
+     "term": "Delete thread",
+     "say": "Takes a comment away, with all its replies."
+    }
+   ],
+   "steps": [
+    "Is the question answered? Click <strong>Resolve thread</strong>.",
+    "Should nobody read it any more? Click <strong>Delete thread</strong>.",
+    "Before you send the final file: delete all comments."
+   ],
+   "word": {
+    "path": "Click the three dots (More thread actions) in the comment",
+    "note": "There you find <strong>Resolve thread</strong> and <strong>Delete thread</strong>. To delete all of them: <strong>Review &gt; Delete &gt; Delete All Comments in Document</strong>."
+   },
+   "images": [
+    {
+     "src": "word-advanced/resolve-or-delete.svg",
+     "alt": "Resolve: the comment turns gray and stays in the document. Delete: the comment is gone",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two comments",
+    "intro": "<p>Resolve the first one and delete the second one.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Boat day",
+       "m": [
+        [
+         8,
+         "s:28"
+        ]
+       ],
+       "f": "st:title ls:1 sa:4"
+      },
+      {
+       "t": "All members meet on Saturday at 9:00 on the jetty.",
+       "m": [
+        [
+         32,
+         ""
+        ],
+        [
+         4,
+         "cm:1"
+        ],
+        [
+         14,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "Bring a sandwich and a bottle of water.",
+       "m": [
+        [
+         8,
+         ""
+        ],
+        [
+         8,
+         "cm:2"
+        ],
+        [
+         23,
+         ""
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "comments"
+     ],
+     "jobs": {
+      "cm": {
+       "1": {
+        "by": "Theo",
+        "t": "Is this OK?",
+        "re": [
+         {
+          "by": "Mina",
+          "t": "Yes."
+         }
+        ],
+        "done": false
+       },
+       "2": {
+        "by": "Theo",
+        "t": "test",
+        "re": [],
+        "done": false
+       }
+      }
+     }
+    },
+    "explain": [
+     "The first comment is gray. The second one is gone."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Sending a file with resolved comments",
+     "why": "Everybody can read them.",
+     "right": "Delete them first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Finish both",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Boat day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "All members meet on Saturday at 9:00 on the jetty.",
+        "m": [
+         [
+          32,
+          ""
+         ],
+         [
+          4,
+          "cm:1"
+         ],
+         [
+          14,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Bring a sandwich and a bottle of water.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          8,
+          "cm:2"
+         ],
+         [
+          23,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "comments"
+      ],
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "Theo",
+         "t": "Is this OK?",
+         "re": [
+          {
+           "by": "Mina",
+           "t": "Yes."
+          }
+         ],
+         "done": false
+        },
+        "2": {
+         "by": "Theo",
+         "t": "test",
+         "re": [],
+         "done": false
+        }
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Boat day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "All members meet on Saturday at 9:00 on the jetty.",
+        "m": [
+         [
+          32,
+          ""
+         ],
+         [
+          4,
+          "cm:1"
+         ],
+         [
+          14,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Bring a sandwich and a bottle of water."
+       }
+      ],
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "Theo",
+         "t": "Is this OK?",
+         "re": [
+          {
+           "by": "Mina",
+           "t": "Yes."
+          }
+         ],
+         "done": true
+        },
+        "2": {
+         "by": "Theo",
+         "t": "test",
+         "re": [],
+         "done": false
+        }
+       }
+      }
+     },
+     "explain": "<ol><li>Resolve thread under the first one. Delete thread under the second one.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Resolve a comment when the question is answered.",
+    "Delete all comments before the document goes to other people."
+   ]
+  },
+  {
+   "id": "track-changes",
+   "lesson": "track-changes",
+   "title": "Track Changes",
+   "intro": "<p>Word marks added words with a line under them and deleted words with a line through them.</p>",
+   "terms": [
+    {
+     "term": "Track Changes",
+     "say": "Marks every word that somebody adds or deletes, with the name of that person."
+    },
+    {
+     "term": "Reviewer",
+     "say": "A person who reads a document and suggests changes."
+    }
+   ],
+   "steps": [
+    "Click <strong>Track Changes</strong> &gt; <strong>For Everyone</strong>.",
+    "Type and delete as always.",
+    "Click the same choice again to turn it off."
+   ],
+   "word": {
+    "path": "Review > Tracking > Track Changes > For Everyone",
+    "win": "Ctrl + Shift + E turns it on and off",
+    "mac": "Command + Shift + E",
+    "note": "<strong>Just Mine</strong> tracks only your own changes. Word tracks new formats too, such as bold. Our page tracks only words."
+   },
+   "images": [
+    {
+     "src": "word-advanced/track-changes-idea.svg",
+     "alt": "Without tracking you see only the new text. With tracking the old word is crossed out and the new word is underlined",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A new day",
+    "intro": "<p>Turn tracking on and change <strong>Saturday</strong> to <strong>Sunday</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Boat day",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "All members meet on Saturday at 9:00 on the jetty.",
+      "Bring a sandwich and a bottle of water."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "track"
+     ]
+    },
+    "explain": [
+     "You see both words, and only Sunday is underlined."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Turning it on after the change",
+     "why": "Word cannot show what you did before.",
+     "right": "Turn it on first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Change the day",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Boat day",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "All members meet on Saturday at 9:00 on the jetty.",
+       "Bring a sandwich and a bottle of water."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "track"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Boat day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "All members meet on SaturdaySunday at 9:00 on the jetty.",
+        "m": [
+         [
+          20,
+          ""
+         ],
+         [
+          8,
+          "td:You"
+         ],
+         [
+          6,
+          "ti:You"
+         ],
+         [
+          22,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Bring a sandwich and a bottle of water."
+       }
+      ],
+      "jobs": {
+       "track": "all"
+      }
+     },
+     "explain": "<ol><li>Track Changes > For Everyone.</li><li>Select Saturday and type Sunday.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Turn Track Changes on before you type. It does not show older changes."
+   ]
+  },
+  {
+   "id": "four-views-of-changes",
+   "lesson": "four-views-of-changes",
+   "title": "Four views",
+   "intro": "<p>The view changes only what you see, not the document.</p>",
+   "terms": [
+    {
+     "term": "All Markup",
+     "say": "Shows everything that was added and deleted."
+    },
+    {
+     "term": "Simple Markup",
+     "say": "Shows the new text, with a red line beside each change."
+    },
+    {
+     "term": "No Markup",
+     "say": "Hides all the marks. It shows the document as if every change was accepted."
+    },
+    {
+     "term": "Original",
+     "say": "Shows the document as it was before the changes."
+    }
+   ],
+   "steps": [
+    "Click the list beside Track Changes.",
+    "Choose <strong>All Markup</strong> to work with the changes.",
+    "Choose <strong>No Markup</strong> to read the new text.",
+    "Choose <strong>Original</strong> to read the old text."
+   ],
+   "word": {
+    "path": "Review > Tracking > the list with Simple Markup",
+    "note": "The list is called <strong>Display for Review</strong>. In Simple Markup, click the red line in the margin to see all the marks."
+   },
+   "images": [
+    {
+     "src": "word-advanced/four-views.svg",
+     "alt": "All Markup shows 11 pm crossed out and 10 pm underlined. Simple Markup shows 10 pm and a red line. No Markup shows 10 pm. Original shows 11 pm",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One change",
+    "intro": "<p>Look at this page in all four views. Leave it in <strong>Simple Markup</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Boat day",
+       "m": [
+        [
+         8,
+         "s:28"
+        ]
+       ],
+       "f": "st:title ls:1 sa:4"
+      },
+      {
+       "t": "All members meet on Saturday at 9:0010:00 on the jetty.",
+       "m": [
+        [
+         32,
+         ""
+        ],
+        [
+         4,
+         "td:Mina"
+        ],
+        [
+         5,
+         "ti:Mina"
+        ],
+        [
+         14,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "Bring a sandwich and a bottle of water."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "track"
+     ]
+    },
+    "explain": [
+     "All Markup: both times.",
+     "Simple Markup: 10:00 and a red line.",
+     "No Markup: 10:00.",
+     "Original: 9:00."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "No Markup before you send the file",
+     "why": "The changes are still there.",
+     "right": "Accept or reject them"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Use the views",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Boat day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "All members meet on Saturday at 9:0010:00 on the jetty.",
+        "m": [
+         [
+          32,
+          ""
+         ],
+         [
+          4,
+          "td:Mina"
+         ],
+         [
+          5,
+          "ti:Mina"
+         ],
+         [
+          14,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Bring a sandwich and a bottle of water."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "track"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Boat day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "All members meet on Saturday at 9:0010:00 on the jetty.",
+        "m": [
+         [
+          32,
+          ""
+         ],
+         [
+          4,
+          "td:Mina"
+         ],
+         [
+          5,
+          "ti:Mina"
+         ],
+         [
+          14,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Bring a sandwich and a bottle of water."
+       }
+      ],
+      "jobs": {
+       "view": "simple",
+       "views": [
+        "all",
+        "none",
+        "orig",
+        "simple"
+       ]
+      }
+     },
+     "explain": "<ol><li>Choose each view, and Simple Markup last.</li></ol>"
+    }
+   ],
+   "remember": [
+    "No Markup only hides the changes. They are still in the file."
+   ]
+  },
+  {
+   "id": "accept-or-reject-changes",
+   "lesson": "accept-or-reject-changes",
+   "title": "Accept or reject",
+   "intro": "<p><strong>Accept</strong> keeps the change. <strong>Reject</strong> brings the old text back.</p>",
+   "terms": [
+    {
+     "term": "Accept",
+     "say": "Makes a change real and takes its marks away."
+    },
+    {
+     "term": "Reject",
+     "say": "Brings the old text back and takes the marks away."
+    }
+   ],
+   "steps": [
+    "Click <strong>Next Change</strong> and read it.",
+    "Click <strong>Accept</strong> or <strong>Reject</strong>, and Move to Next.",
+    "Go on until Word says that there are no more changes."
+   ],
+   "word": {
+    "path": "Review > Accept or Reject",
+    "note": "Click the arrow under the button for more choices, such as <strong>Accept All Changes</strong>. A right-click on a change has Accept and Reject too."
+   },
+   "images": [
+    {
+     "src": "word-advanced/accept-or-reject.svg",
+     "alt": "The change from 11 pm to 10 pm: accept gives 10 pm, reject gives 11 pm. Both take the marks away",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two people",
+    "intro": "<p>Accept the new time of Mina. Reject the change of Theo: people need water.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Boat day",
+       "m": [
+        [
+         8,
+         "s:28"
+        ]
+       ],
+       "f": "st:title ls:1 sa:4"
+      },
+      {
+       "t": "All members meet on Saturday at 9:0010:00 on the jetty.",
+       "m": [
+        [
+         32,
+         ""
+        ],
+        [
+         4,
+         "td:Mina"
+        ],
+        [
+         5,
+         "ti:Mina"
+        ],
+        [
+         14,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "Bring a sandwich and a bottle of water.",
+       "m": [
+        [
+         16,
+         ""
+        ],
+        [
+         22,
+         "td:Theo"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "track",
+      "accept"
+     ]
+    },
+    "explain": [
+     "A replaced word has two parts, so the time needs two clicks."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Accepting everything without reading",
+     "why": "A mistake becomes real.",
+     "right": "Look at each change"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Decide",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Boat day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "All members meet on Saturday at 9:0010:00 on the jetty.",
+        "m": [
+         [
+          32,
+          ""
+         ],
+         [
+          4,
+          "td:Mina"
+         ],
+         [
+          5,
+          "ti:Mina"
+         ],
+         [
+          14,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Bring a sandwich and a bottle of water.",
+        "m": [
+         [
+          16,
+          ""
+         ],
+         [
+          22,
+          "td:Theo"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "track",
+       "accept"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Boat day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "All members meet on Saturday at 10:00 on the jetty."
+       },
+       {
+        "t": "Bring a sandwich and a bottle of water."
+       }
+      ]
+     },
+     "explain": "<ol><li>Accept 9:00 and 10:00.</li><li>Reject the last change.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Read each change before you decide. Accept keeps it. Reject brings the old text back."
+   ]
+  },
+  {
+   "id": "lock-tracking-and-a-clean-copy",
+   "lesson": "lock-tracking-and-a-clean-copy",
+   "title": "Lock tracking, and a clean copy",
+   "intro": "<p>Lock tracking before you send the file. Clean the file when the work is done.</p>",
+   "terms": [
+    {
+     "term": "Lock Tracking",
+     "say": "Keeps Track Changes on. Only a person with the password can turn it off."
+    }
+   ],
+   "steps": [
+    "Click <strong>Track Changes</strong> &gt; <strong>Lock Tracking</strong> and type a password two times.",
+    "When all is back, unlock it with the password.",
+    "Accept or reject every change.",
+    "Delete the comments.",
+    "Save the clean copy with a new name."
+   ],
+   "word": {
+    "path": "Review > Tracking > Track Changes > Lock Tracking",
+    "note": "While tracking is locked, nobody can turn it off, and nobody can accept or reject. Before you send a final file, you can also use <strong>File &gt; Info &gt; Check for Issues &gt; Inspect Document</strong>. It finds comments and changes that you forgot."
+   },
+   "images": [
+    {
+     "src": "word-advanced/lock-and-clean.svg",
+     "alt": "Before: lock tracking so that nobody can turn it off. At the end: unlock, accept or reject everything, delete the comments and save under a new name",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A clean notice",
+    "intro": "<p>Accept everything, stop tracking and delete the comment.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Boat day",
+       "m": [
+        [
+         8,
+         "s:28"
+        ]
+       ],
+       "f": "st:title ls:1 sa:4"
+      },
+      {
+       "t": "All members meet on Saturday at 9:0010:00 on the jetty.",
+       "m": [
+        [
+         32,
+         ""
+        ],
+        [
+         4,
+         "td:Mina"
+        ],
+        [
+         5,
+         "ti:Mina"
+        ],
+        [
+         14,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "Bring a sandwich and a bottle of water.",
+       "m": [
+        [
+         33,
+         ""
+        ],
+        [
+         5,
+         "cm:1"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "comments",
+      "track",
+      "accept",
+      "lock"
+     ],
+     "jobs": {
+      "cm": {
+       "1": {
+        "by": "Ana",
+        "t": "Still or sparkling?",
+        "re": [],
+        "done": false
+       }
+      },
+      "track": "all"
+     }
+    },
+    "explain": [
+     "Accept All Changes and Stop Tracking does the first two jobs in one click."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Forgetting the password",
+     "why": "Word cannot tell you. You cannot unlock the file.",
+     "right": "Write it down in a safe place"
+    },
+    {
+     "wrong": "Saving the clean copy over the draft",
+     "why": "You cannot look at the changes again.",
+     "right": "Save As with a new name"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Clean it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Boat day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "All members meet on Saturday at 9:0010:00 on the jetty.",
+        "m": [
+         [
+          32,
+          ""
+         ],
+         [
+          4,
+          "td:Mina"
+         ],
+         [
+          5,
+          "ti:Mina"
+         ],
+         [
+          14,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Bring a sandwich and a bottle of water.",
+        "m": [
+         [
+          33,
+          ""
+         ],
+         [
+          5,
+          "cm:1"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "comments",
+       "track",
+       "accept",
+       "lock"
+      ],
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "Ana",
+         "t": "Still or sparkling?",
+         "re": [],
+         "done": false
+        }
+       },
+       "track": "all"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Boat day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "All members meet on Saturday at 10:00 on the jetty."
+       },
+       {
+        "t": "Bring a sandwich and a bottle of water."
+       }
+      ],
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "Ana",
+         "t": "Still or sparkling?",
+         "re": [],
+         "done": false
+        }
+       },
+       "track": ""
+      }
+     },
+     "explain": "<ol><li>Accept > Accept All Changes and Stop Tracking.</li><li>Delete thread under the comment.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Lock tracking while people work. For the final copy: unlock, decide about every change, delete the comments, save a new file."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3315 @@
+{
+ "lessons": [
+  {
+   "id": "ask-with-a-comment",
+   "title": "Ask with a Comment",
+   "summary": "Ask a question about some words, and answer the questions of others.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Talk about the text, not in it",
+     "html": "<p>This section is <strong>not in the A Level IT exam</strong>, but people do this every day at work.</p><p>Mina and Theo write a notice with you. You have a question about the time. If you type it into the text, somebody may print it. A comment stays beside the text.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Comment",
+       "say": "A note beside the text. It belongs to some words, but it is not a part of the document text."
+      },
+      {
+       "word": "Reply",
+       "say": "An answer under a comment."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/comment-parts.svg",
+      "alt": "A comment belongs to the words 10 pm. The box shows who wrote it, the question, the reply and the button Reply",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Review > Comments > New Comment",
+      "win": "Ctrl + Alt + M, then Ctrl + Enter to post",
+      "mac": "Command + Option + A",
+      "note": "In Word, comments are in the margin on the right. On our page, they are in a list under the document."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a comment change in the text of the document?",
+     "options": [
+      "Nothing",
+      "It adds a line",
+      "It deletes the words",
+      "It makes them bold"
+     ],
+     "answer": 0,
+     "explain": "The comment only belongs to the words. The words stay the same."
+    },
+    {
+     "type": "learn",
+     "title": "Write a comment",
+     "html": "<ol><li>Select <strong>9:00</strong>. Click <strong>New Comment</strong>.</li><li>Type: <strong>Is this too early?</strong> Click <strong>Post</strong>.</li><li>Look under the page. Your comment is there, with your name.</li><li>Click <strong>Reply</strong> under the comment of Mina and answer her: <strong>The one near the club house.</strong></li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Boat day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "All members meet on Saturday at 9:00 on the jetty.",
+        "m": [
+         [
+          37,
+          ""
+         ],
+         [
+          12,
+          "cm:1"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Bring a sandwich and a bottle of water."
+       },
+       {
+        "t": "The boats are back at 16:00."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "comments"
+      ],
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "Mina",
+         "t": "Which jetty? We have two.",
+         "re": [],
+         "done": false
+        }
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "New Comment",
+       "say": "Ask something about the selected words"
+      },
+      {
+       "code": "Post",
+       "say": "Send the comment"
+      },
+      {
+       "code": "Reply",
+       "say": "Answer under a comment"
+      }
+     ],
+     "remember": [
+      "Use a comment for a question. Do not type the question into the text."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You post a comment and then print the notice for the wall with no markup. What is on the paper?",
+     "options": [
+      "Only the text of the notice",
+      "The text and your comment",
+      "Only your comment",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "With No Markup, comments are not printed. With All Markup they can be, so always look at the print preview."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Select the [[words]] first.",
+      "Click New [[Comment]].",
+      "Type your question and click [[Post]]."
+     ],
+     "extra": [
+      "Page",
+      "Save"
+     ],
+     "explain": "If you select nothing, Word uses the word at the cursor."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a question in the text",
+     "html": "<p>Somebody typed a question into the notice. It must not be printed!</p><ol><li>Delete <strong>(is this not too early???)</strong> and one space, so that the sentence is neat again.</li><li>Put a comment on <strong>9:00</strong>: <strong>Is this too early?</strong></li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Boat day",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "All members meet on Saturday at 9:00 (is this not too early???) on the jetty.",
+       "Bring a sandwich and a bottle of water."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "comments"
+      ]
+     },
+     "hint": "First clean the sentence. Then select 9:00 and click New Comment.",
+     "checks": [
+      {
+       "type": "reads",
+       "label": "The sentence is neat again",
+       "fail": "Your document {got}. Delete the brackets, the words in them and one space.",
+       "has": [
+        "All members meet on Saturday at 9:00 on the jetty."
+       ],
+       "lacks": [
+        "(",
+        "???"
+       ]
+      },
+      {
+       "type": "comment",
+       "label": "Your comment is on 9:00",
+       "fail": "Your document {got}. Select 9:00 and use New Comment.",
+       "on": "9:00",
+       "by": "You",
+       "has": "Is this too early"
+      }
+     ],
+     "solution": [
+      "Select (is this not too early???) with the space after it, and press Delete.",
+      "Select 9:00. Click New Comment, type: Is this too early? Click Post."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Boat day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "All members meet on Saturday at 9:00 on the jetty.",
+        "m": [
+         [
+          32,
+          ""
+         ],
+         [
+          4,
+          "cm:1"
+         ],
+         [
+          14,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Bring a sandwich and a bottle of water."
+       }
+      ],
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "You",
+         "t": "Is this too early?",
+         "re": [],
+         "done": false
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two answers and one question",
+     "html": "<ol><li>Reply to Mina: <strong>The one near the club house.</strong></li><li>Reply to Theo: <strong>Yes, of course.</strong></li><li>Put a new comment on <strong>a sandwich</strong>: <strong>Can they buy food there?</strong></li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Boat day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "All members meet on Saturday at 9:00 on the jetty.",
+        "m": [
+         [
+          37,
+          ""
+         ],
+         [
+          12,
+          "cm:1"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Bring a sandwich and a bottle of water."
+       },
+       {
+        "t": "The boats are back at 16:00.",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          5,
+          "cm:2"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "comments"
+      ],
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "Mina",
+         "t": "Which jetty? We have two.",
+         "re": [],
+         "done": false
+        },
+        "2": {
+         "by": "Theo",
+         "t": "Can parents come at this time?",
+         "re": [],
+         "done": false
+        }
+       }
+      }
+     },
+     "hint": "The buttons Reply are under the page. Each comment has its own.",
+     "checks": [
+      {
+       "type": "comment",
+       "label": "Mina has an answer",
+       "fail": "Your document {got}. Look at the comments under the page.",
+       "on": "on the jetty",
+       "reply": "The one near the club house"
+      },
+      {
+       "type": "comment",
+       "label": "Theo has an answer",
+       "fail": "Your document {got}. Look at the comments under the page.",
+       "on": "16:00",
+       "reply": "Yes, of course"
+      },
+      {
+       "type": "comment",
+       "label": "Your question is on “a sandwich”",
+       "fail": "Your document {got}. Select the two words and use New Comment.",
+       "on": "a sandwich",
+       "by": "You",
+       "has": "Can they buy food there"
+      }
+     ],
+     "solution": [
+      "Under the comment of Mina, click Reply. Type: The one near the club house. Click Post.",
+      "Under the comment of Theo, click Reply. Type: Yes, of course. Click Post.",
+      "Select a sandwich. Click New Comment and type: Can they buy food there? Click Post."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Boat day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "All members meet on Saturday at 9:00 on the jetty.",
+        "m": [
+         [
+          37,
+          ""
+         ],
+         [
+          12,
+          "cm:1"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Bring a sandwich and a bottle of water.",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          10,
+          "cm:3"
+         ],
+         [
+          23,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The boats are back at 16:00.",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          5,
+          "cm:2"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "Mina",
+         "t": "Which jetty? We have two.",
+         "re": [
+          {
+           "by": "You",
+           "t": "The one near the club house."
+          }
+         ],
+         "done": false
+        },
+        "2": {
+         "by": "Theo",
+         "t": "Can parents come at this time?",
+         "re": [
+          {
+           "by": "You",
+           "t": "Yes, of course."
+          }
+         ],
+         "done": false
+        },
+        "3": {
+         "by": "You",
+         "t": "Can they buy food there?",
+         "re": [],
+         "done": false
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "resolve-or-delete-a-comment",
+   "title": "Resolve or Delete a Comment",
+   "summary": "Finish a comment in the right way.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The question is answered. What now?",
+     "html": "<p>After a week, a document can have fifty comments. You need to see which ones are still open.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Resolve thread",
+       "say": "Marks a comment as finished. It turns gray, but it is still in the file."
+      },
+      {
+       "word": "Delete thread",
+       "say": "Takes a comment away, with all its replies."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/resolve-or-delete.svg",
+      "alt": "Resolve: the comment turns gray and stays in the document. Delete: the comment is gone",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Click the three dots (More thread actions) in the comment",
+      "note": "There you find <strong>Resolve thread</strong> and <strong>Delete thread</strong>. To delete all of them: <strong>Review &gt; Delete &gt; Delete All Comments in Document</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Theo asked something, and Mina answered. Others may want to read it later. What do you do?",
+     "options": [
+      "Resolve the thread",
+      "Delete the thread",
+      "Delete the words",
+      "Start a new document"
+     ],
+     "answer": 0,
+     "explain": "A resolved comment stays in the file, so people can still read the answer."
+    },
+    {
+     "type": "learn",
+     "title": "Try both",
+     "html": "<ol><li>The question of Theo has an answer. Click <strong>Resolve thread</strong> under it.</li><li>What does the comment look like now? Click <strong>Reopen</strong>, then resolve it again.</li><li>Click <strong>Delete thread</strong> under the comment of Mina.</li><li>Click <strong>Undo</strong>. The comment is back.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Prices",
+        "m": [
+         [
+          6,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "One hour in a dinghy costs £9.",
+        "m": [
+         [
+          27,
+          ""
+         ],
+         [
+          2,
+          "cm:1"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "A lesson for a group costs £45."
+       },
+       {
+        "t": "Life jackets are free.",
+        "m": [
+         [
+          17,
+          ""
+         ],
+         [
+          4,
+          "cm:2"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "comments"
+      ],
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "Theo",
+         "t": "Is this the new price?",
+         "re": [
+          {
+           "by": "Mina",
+           "t": "Yes, since May."
+          }
+         ],
+         "done": false
+        },
+        "2": {
+         "by": "Mina",
+         "t": "Do we have enough of them?",
+         "re": [],
+         "done": false
+        }
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "Resolve thread",
+       "say": "Finished, but still in the file"
+      },
+      {
+       "code": "Reopen",
+       "say": "Go on with a resolved comment"
+      },
+      {
+       "code": "Delete thread",
+       "say": "Gone, with all replies"
+      }
+     ],
+     "remember": [
+      "Resolve a comment when the question is answered.",
+      "Delete all comments before the document goes to other people."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You resolve all the comments and send the file to a customer. What can the customer read?",
+     "options": [
+      "All the comments",
+      "Nothing but the text",
+      "Only the names",
+      "Only the replies"
+     ],
+     "answer": 0,
+     "explain": "Resolved comments are still in the file. Delete them first."
+    },
+    {
+     "type": "fill",
+     "ask": "Resolve or delete?",
+     "code": [
+      "Keep the answer for the team: [[resolve]]",
+      "A test comment with no meaning: [[delete]]",
+      "The final copy for a customer: [[delete]]"
+     ],
+     "extra": [
+      "print",
+      "hide"
+     ],
+     "explain": "Delete what nobody should read."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a secret for the customer",
+     "html": "<p>This price list goes to a customer. Somebody thinks it is ready, because all the comments are resolved. Read them!</p><p>Make the file safe.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Prices",
+        "m": [
+         [
+          6,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "One hour in a dinghy costs £9.",
+        "m": [
+         [
+          27,
+          ""
+         ],
+         [
+          2,
+          "cm:1"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "A lesson for a group costs £45.",
+        "m": [
+         [
+          27,
+          ""
+         ],
+         [
+          3,
+          "cm:2"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Life jackets are free."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "comments"
+      ],
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "Theo",
+         "t": "Is this the new price?",
+         "re": [
+          {
+           "by": "Mina",
+           "t": "Yes, since May."
+          }
+         ],
+         "done": true
+        },
+        "2": {
+         "by": "Mina",
+         "t": "Do not tell them that we pay the teacher only £15!",
+         "re": [],
+         "done": true
+        }
+       }
+      }
+     },
+     "hint": "A resolved comment is still in the file.",
+     "checks": [
+      {
+       "type": "comment",
+       "label": "There are no comments in the file any more",
+       "fail": "Your document {got}.",
+       "count": 0
+      },
+      {
+       "type": "reads",
+       "label": "The text did not change",
+       "fail": "Your document {got}. Click Undo until the text is right again.",
+       "has": [
+        "One hour in a dinghy costs £9.",
+        "A lesson for a group costs £45."
+       ]
+      }
+     ],
+     "solution": [
+      "Click Delete thread under both comments."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Prices",
+        "m": [
+         [
+          6,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "One hour in a dinghy costs £9."
+       },
+       {
+        "t": "A lesson for a group costs £45."
+       },
+       {
+        "t": "Life jackets are free."
+       }
+      ],
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "Theo",
+         "t": "Is this the new price?",
+         "re": [
+          {
+           "by": "Mina",
+           "t": "Yes, since May."
+          }
+         ],
+         "done": true
+        },
+        "2": {
+         "by": "Mina",
+         "t": "Do not tell them that we pay the teacher only £15!",
+         "re": [],
+         "done": true
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three comments, three endings",
+     "html": "<ol><li>The question about <strong>£9</strong> has an answer: resolve it.</li><li>The comment on <strong>a group</strong> is only a test: delete it.</li><li>Reply to the question about <strong>free</strong>: <strong>I will count them.</strong> Leave it open.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Prices",
+        "m": [
+         [
+          6,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "One hour in a dinghy costs £9.",
+        "m": [
+         [
+          27,
+          ""
+         ],
+         [
+          2,
+          "cm:1"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "A lesson for a group costs £45.",
+        "m": [
+         [
+          13,
+          ""
+         ],
+         [
+          7,
+          "cm:2"
+         ],
+         [
+          11,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Life jackets are free.",
+        "m": [
+         [
+          17,
+          ""
+         ],
+         [
+          4,
+          "cm:3"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "comments"
+      ],
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "Theo",
+         "t": "Is this the new price?",
+         "re": [
+          {
+           "by": "Mina",
+           "t": "Yes, since May."
+          }
+         ],
+         "done": false
+        },
+        "2": {
+         "by": "Theo",
+         "t": "asdf test test",
+         "re": [],
+         "done": false
+        },
+        "3": {
+         "by": "Mina",
+         "t": "Do we have enough of them?",
+         "re": [],
+         "done": false
+        }
+       }
+      }
+     },
+     "hint": "An open question stays open until somebody has the answer.",
+     "checks": [
+      {
+       "type": "comment",
+       "label": "The comment on £9 is resolved",
+       "fail": "Your document {got}. Look at the comments under the page.",
+       "on": "9",
+       "done": true
+      },
+      {
+       "type": "comment",
+       "label": "The test comment is gone",
+       "fail": "Your document {got}. Click Delete thread under it.",
+       "on": "a group",
+       "gone": true
+      },
+      {
+       "type": "comment",
+       "label": "The question about “free” has your reply and is open",
+       "fail": "Your document {got}. Look at the comments under the page.",
+       "on": "free",
+       "reply": "I will count them",
+       "done": false
+      }
+     ],
+     "solution": [
+      "Under the comment on £9, click Resolve thread.",
+      "Under the comment on a group, click Delete thread.",
+      "Under the comment on free, click Reply and type: I will count them. Click Post."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Prices",
+        "m": [
+         [
+          6,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "One hour in a dinghy costs £9.",
+        "m": [
+         [
+          27,
+          ""
+         ],
+         [
+          2,
+          "cm:1"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "A lesson for a group costs £45."
+       },
+       {
+        "t": "Life jackets are free.",
+        "m": [
+         [
+          17,
+          ""
+         ],
+         [
+          4,
+          "cm:3"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "Theo",
+         "t": "Is this the new price?",
+         "re": [
+          {
+           "by": "Mina",
+           "t": "Yes, since May."
+          }
+         ],
+         "done": true
+        },
+        "2": {
+         "by": "Theo",
+         "t": "asdf test test",
+         "re": [],
+         "done": false
+        },
+        "3": {
+         "by": "Mina",
+         "t": "Do we have enough of them?",
+         "re": [
+          {
+           "by": "You",
+           "t": "I will count them."
+          }
+         ],
+         "done": false
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "track-changes",
+   "title": "Track Changes",
+   "summary": "Let everybody see what you add and what you delete.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Who changed this?",
+     "html": "<p>Four people work on one page. You read it again, and a time is different. Was it a mistake? Who did it? With <strong>Track Changes</strong>, Word keeps the old words and writes down the name.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Track Changes",
+       "say": "Marks every word that somebody adds or deletes, with the name of that person."
+      },
+      {
+       "word": "Reviewer",
+       "say": "A person who reads a document and suggests changes."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/track-changes-idea.svg",
+      "alt": "Without tracking you see only the new text. With tracking the old word is crossed out and the new word is underlined",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Review > Tracking > Track Changes > For Everyone",
+      "win": "Ctrl + Shift + E turns it on and off",
+      "mac": "Command + Shift + E",
+      "note": "<strong>Just Mine</strong> tracks only your own changes. Word tracks new formats too, such as bold. Our page tracks only words."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a deleted word look like in All Markup?",
+     "options": [
+      "It is crossed out",
+      "It is underlined",
+      "It is gone",
+      "It is in a box"
+     ],
+     "answer": 0,
+     "explain": "It stays on the page with a line through it, until somebody accepts the change."
+    },
+    {
+     "type": "learn",
+     "title": "Change the notice",
+     "html": "<ol><li>Click <strong>Track Changes</strong> and choose <strong>For Everyone</strong>. The button says On.</li><li>Select <strong>three</strong> and type <strong>two</strong>.</li><li>Click before <strong>very</strong> and press <kbd>Delete</kbd> five times.</li><li>Click <strong>Track Changes</strong> &gt; <strong>For Everyone</strong> again. It is off now. Type something. What is different?</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Race day",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The race starts at 9:30 at the red buoy.",
+       "We do not sail when the wind is very strong.",
+       "Every boat needs a crew of three."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "track"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "For Everyone",
+       "say": "Track the changes of all people"
+      },
+      {
+       "code": "Just Mine",
+       "say": "Track only my changes"
+      },
+      {
+       "code": "Underlined",
+       "say": "Added"
+      },
+      {
+       "code": "Crossed out",
+       "say": "Deleted"
+      }
+     ],
+     "remember": [
+      "Turn Track Changes on before you type. It does not show older changes."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Tracking is off. You delete a word. Then you turn tracking on. What do the others see?",
+     "options": [
+      "Nothing: the word is just gone",
+      "The word is crossed out",
+      "Your name beside the word",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "Word marks only what happens while tracking is on."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Turn tracking [[on]] first.",
+      "An added word is [[underlined]].",
+      "A deleted word is [[crossed out]]."
+     ],
+     "extra": [
+      "off",
+      "bold"
+     ],
+     "explain": "Each person has another color."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong time",
+     "html": "<p>The race starts at <strong>10:00</strong>, not at 9:30. Correct it so that everybody can see the old time and the new time.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Race day",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The race starts at 9:30 at the red buoy.",
+       "We do not sail when the wind is very strong.",
+       "Every boat needs a crew of three."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "track"
+      ]
+     },
+     "hint": "First Track Changes > For Everyone. Then select 9:30 and type 10:00.",
+     "checks": [
+      {
+       "type": "tracking",
+       "label": "Track Changes is on for everyone",
+       "fail": "Your document {got}. Click Track Changes.",
+       "is": "on",
+       "who": "all"
+      },
+      {
+       "type": "change",
+       "label": "“9:30” is deleted as a tracked change",
+       "fail": "Your document {got}. Turn Track Changes on, then make the change. If it was off, click Undo first.",
+       "what": "del",
+       "t": "9:30",
+       "by": "You"
+      },
+      {
+       "type": "change",
+       "label": "“10:00” is added as a tracked change",
+       "fail": "Your document {got}. Turn Track Changes on, then make the change. If it was off, click Undo first.",
+       "what": "ins",
+       "t": "10:00",
+       "by": "You"
+      },
+      {
+       "type": "reads",
+       "label": "Nothing else changed",
+       "fail": "Your document {got}. Click Undo and change only the time.",
+       "has": [
+        "The race starts at 10:00 at the red buoy.",
+        "We do not sail when the wind is very strong."
+       ]
+      }
+     ],
+     "solution": [
+      "Click Track Changes > For Everyone.",
+      "Select 9:30 and type 10:00."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Race day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The race starts at 9:3010:00 at the red buoy.",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          4,
+          "td:You"
+         ],
+         [
+          5,
+          "ti:You"
+         ],
+         [
+          17,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We do not sail when the wind is very strong."
+       },
+       {
+        "t": "Every boat needs a crew of three."
+       }
+      ],
+      "jobs": {
+       "track": "all"
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three changes",
+     "html": "<p>Turn on <strong>Track Changes</strong> for everyone. Then:</p><ol><li>Delete the word <strong>really</strong> and the space after it.</li><li>Change <strong>three</strong> to <strong>two</strong>.</li><li>At the end of the last line, add a space and the sentence <strong>Bring a towel.</strong></li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Race day",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The race starts at 10:00 at the red buoy.",
+       "We do not sail when the wind is really very strong.",
+       "Every boat needs a crew of three.",
+       "Wear a life jacket."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "track"
+      ]
+     },
+     "hint": "If a word is gone and not crossed out, tracking was off. Click Undo and turn it on.",
+     "checks": [
+      {
+       "type": "tracking",
+       "label": "Track Changes is on for everyone",
+       "fail": "Your document {got}. Click Track Changes.",
+       "is": "on",
+       "who": "all"
+      },
+      {
+       "type": "change",
+       "label": "“really” is deleted as a tracked change",
+       "fail": "Your document {got}. Turn Track Changes on, then make the change. If it was off, click Undo first.",
+       "what": "del",
+       "t": "really",
+       "by": "You"
+      },
+      {
+       "type": "change",
+       "label": "“three” is deleted as a tracked change",
+       "fail": "Your document {got}. Turn Track Changes on, then make the change. If it was off, click Undo first.",
+       "what": "del",
+       "t": "three",
+       "by": "You"
+      },
+      {
+       "type": "change",
+       "label": "“two” is added as a tracked change",
+       "fail": "Your document {got}. Turn Track Changes on, then make the change. If it was off, click Undo first.",
+       "what": "ins",
+       "t": "two",
+       "by": "You"
+      },
+      {
+       "type": "change",
+       "label": "“Bring a towel.” is added as a tracked change",
+       "fail": "Your document {got}. Turn Track Changes on, then make the change. If it was off, click Undo first.",
+       "what": "ins",
+       "t": "Bring a towel.",
+       "by": "You"
+      },
+      {
+       "type": "reads",
+       "label": "The new text is neat",
+       "fail": "Your document {got}. Look at the spaces.",
+       "has": [
+        "when the wind is very strong.",
+        "a crew of two.",
+        "Wear a life jacket. Bring a towel."
+       ]
+      }
+     ],
+     "solution": [
+      "Click Track Changes > For Everyone.",
+      "Select really and the space after it. Press Delete.",
+      "Select three and type two.",
+      "Click at the end of the last line. Type a space and: Bring a towel."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Race day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The race starts at 10:00 at the red buoy."
+       },
+       {
+        "t": "We do not sail when the wind is really very strong.",
+        "m": [
+         [
+          32,
+          ""
+         ],
+         [
+          7,
+          "td:You"
+         ],
+         [
+          12,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Every boat needs a crew of threetwo.",
+        "m": [
+         [
+          27,
+          ""
+         ],
+         [
+          5,
+          "td:You"
+         ],
+         [
+          3,
+          "ti:You"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Wear a life jacket. Bring a towel.",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          15,
+          "ti:You"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "track": "all"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "four-views-of-changes",
+   "title": "Four Views of the Changes",
+   "summary": "Look at the marks, at the new text, or at the old text.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Too many colors?",
+     "html": "<p>With all the marks, a sentence can be hard to read. You can choose how much you see. The view does not change the document.</p><!--term--><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "All Markup",
+       "say": "Shows everything that was added and deleted."
+      },
+      {
+       "word": "Simple Markup",
+       "say": "Shows the new text, with a red line beside each change."
+      },
+      {
+       "word": "No Markup",
+       "say": "Hides all the marks. It shows the document as if every change was accepted."
+      },
+      {
+       "word": "Original",
+       "say": "Shows the document as it was before the changes."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/four-views.svg",
+      "alt": "All Markup shows 11 pm crossed out and 10 pm underlined. Simple Markup shows 10 pm and a red line. No Markup shows 10 pm. Original shows 11 pm",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Review > Tracking > the list with Simple Markup",
+      "note": "The list is called <strong>Display for Review</strong>. In Simple Markup, click the red line in the margin to see all the marks."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to read the text as it was last week, before the changes. Which view do you choose?",
+     "options": [
+      "Original",
+      "No Markup",
+      "Simple Markup",
+      "All Markup"
+     ],
+     "answer": 0,
+     "explain": "Original shows the text before all the changes."
+    },
+    {
+     "type": "learn",
+     "title": "Try the four views",
+     "html": "<ol><li>Click <strong>All Markup</strong> and choose <strong>Simple Markup</strong>. Where are the red lines?</li><li>Choose <strong>No Markup</strong>. Read the text.</li><li>Choose <strong>Original</strong>. Which day was the open day?</li><li>Go back to <strong>All Markup</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Open day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The open day is on 613 June.",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          1,
+          "td:Mina"
+         ],
+         [
+          2,
+          "ti:Mina"
+         ],
+         [
+          6,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The first boat leaves at 9:009:45.",
+        "m": [
+         [
+          25,
+          ""
+         ],
+         [
+          4,
+          "td:Theo"
+         ],
+         [
+          4,
+          "ti:Theo"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Tickets cost £4, and children are free.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          23,
+          "ti:Mina"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Lunch is at 12:30."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "track"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "Simple Markup",
+       "say": "New text and red lines"
+      },
+      {
+       "code": "All Markup",
+       "say": "Everything"
+      },
+      {
+       "code": "No Markup",
+       "say": "As if all is accepted"
+      },
+      {
+       "code": "Original",
+       "say": "As if all is rejected"
+      }
+     ],
+     "remember": [
+      "No Markup only hides the changes. They are still in the file."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You choose No Markup, save the file and send it to Ana. She opens it. What can she see?",
+     "options": [
+      "All the changes, if she chooses All Markup",
+      "Only the new text",
+      "Only the old text",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "The changes are still in the file. Only the view was different."
+    },
+    {
+     "type": "fill",
+     "ask": "Which view is it?",
+     "code": [
+      "The old text: [[Original]]",
+      "The new text without marks: [[No Markup]]",
+      "The new text with red lines: [[Simple Markup]]"
+     ],
+     "extra": [
+      "Draft",
+      "Print Layout"
+     ],
+     "explain": "All Markup shows the old and the new text together."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: “there are no changes”",
+     "html": "<p>Theo says: “I see no changes in this file.” But his view is <strong>No Markup</strong>.</p><ol><li>Choose <strong>Original</strong>. When did the first boat leave before the change?</li><li>Type this old time at the end of the last line, after a space.</li><li>Then choose <strong>All Markup</strong>, so that Theo can see the changes.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Open day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The open day is on 613 June.",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          1,
+          "td:Mina"
+         ],
+         [
+          2,
+          "ti:Mina"
+         ],
+         [
+          6,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The first boat leaves at 9:009:45.",
+        "m": [
+         [
+          25,
+          ""
+         ],
+         [
+          4,
+          "td:Theo"
+         ],
+         [
+          4,
+          "ti:Theo"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Tickets cost £4, and children are free.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          23,
+          "ti:Mina"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Lunch is at 12:30."
+       },
+       {
+        "t": "The old time of the first boat was"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "track"
+      ],
+      "jobs": {
+       "view": "none"
+      }
+     },
+     "hint": "Read the line about the first boat in the view Original.",
+     "checks": [
+      {
+       "type": "viewed",
+       "label": "You looked at Original and went back to All Markup",
+       "fail": "Your document {got}. Use the menu beside Track Changes.",
+       "is": [
+        "orig",
+        "all"
+       ],
+       "now": "all"
+      },
+      {
+       "type": "reads",
+       "label": "The old time is in the last line",
+       "fail": "Your document {got}. Look at the first boat in the view Original.",
+       "has": [
+        "The old time of the first boat was 9:00"
+       ]
+      }
+     ],
+     "solution": [
+      "Click No Markup and choose Original. The first boat left at 9:00.",
+      "Click at the end of the last line. Type a space and 9:00.",
+      "Choose All Markup."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Open day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The open day is on 613 June.",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          1,
+          "td:Mina"
+         ],
+         [
+          2,
+          "ti:Mina"
+         ],
+         [
+          6,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The first boat leaves at 9:009:45.",
+        "m": [
+         [
+          25,
+          ""
+         ],
+         [
+          4,
+          "td:Theo"
+         ],
+         [
+          4,
+          "ti:Theo"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Tickets cost £4, and children are free.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          23,
+          "ti:Mina"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Lunch is at 12:30."
+       },
+       {
+        "t": "The old time of the first boat was 9:00"
+       }
+      ],
+      "jobs": {
+       "view": "all",
+       "views": [
+        "orig",
+        "all"
+       ]
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: how many changes?",
+     "html": "<ol><li>Look at the notice in <strong>Simple Markup</strong>, <strong>No Markup</strong> and <strong>Original</strong>.</li><li>How many paragraphs have a red line in Simple Markup? Type the number at the end of the last line, after a space.</li><li>Leave the page in <strong>Simple Markup</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Open day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The open day is on 613 June.",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          1,
+          "td:Mina"
+         ],
+         [
+          2,
+          "ti:Mina"
+         ],
+         [
+          6,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The first boat leaves at 9:009:45.",
+        "m": [
+         [
+          25,
+          ""
+         ],
+         [
+          4,
+          "td:Theo"
+         ],
+         [
+          4,
+          "ti:Theo"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Tickets cost £4, and children are free.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          23,
+          "ti:Mina"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Lunch is at 12:30."
+       },
+       {
+        "t": "Paragraphs with a change:"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "track"
+      ]
+     },
+     "hint": "Count the red lines, not the marks.",
+     "checks": [
+      {
+       "type": "viewed",
+       "label": "You looked at three views, and Simple Markup is on",
+       "fail": "Your document {got}. Use the menu beside Track Changes.",
+       "is": [
+        "simple",
+        "none",
+        "orig"
+       ],
+       "now": "simple"
+      },
+      {
+       "type": "reads",
+       "label": "The number is right",
+       "fail": "Your document {got}. Count the red lines beside the paragraphs.",
+       "has": [
+        "Paragraphs with a change: 3"
+       ]
+      }
+     ],
+     "solution": [
+      "Choose No Markup, then Original, then Simple Markup. There are three red lines.",
+      "Click at the end of the last line. Type a space and 3."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Open day",
+        "m": [
+         [
+          8,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The open day is on 613 June.",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          1,
+          "td:Mina"
+         ],
+         [
+          2,
+          "ti:Mina"
+         ],
+         [
+          6,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The first boat leaves at 9:009:45.",
+        "m": [
+         [
+          25,
+          ""
+         ],
+         [
+          4,
+          "td:Theo"
+         ],
+         [
+          4,
+          "ti:Theo"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Tickets cost £4, and children are free.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          23,
+          "ti:Mina"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Lunch is at 12:30."
+       },
+       {
+        "t": "Paragraphs with a change: 3"
+       }
+      ],
+      "jobs": {
+       "view": "simple",
+       "views": [
+        "none",
+        "orig",
+        "simple"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "accept-or-reject-changes",
+   "title": "Accept or Reject Each Change",
+   "summary": "Decide about every change, one after the other.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Somebody has to decide",
+     "html": "<p>The changes of the others are only suggestions. One person reads them all and decides. After that, the marks are gone.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Accept",
+       "say": "Makes a change real and takes its marks away."
+      },
+      {
+       "word": "Reject",
+       "say": "Brings the old text back and takes the marks away."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/accept-or-reject.svg",
+      "alt": "The change from 11 pm to 10 pm: accept gives 10 pm, reject gives 11 pm. Both take the marks away",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Review > Accept or Reject",
+      "note": "Click the arrow under the button for more choices, such as <strong>Accept All Changes</strong>. A right-click on a change has Accept and Reject too."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Theo deleted a sentence. You want to keep it. What do you click?",
+     "options": [
+      "Reject",
+      "Accept",
+      "Delete",
+      "Undo"
+     ],
+     "answer": 0,
+     "explain": "Reject brings back what was deleted."
+    },
+    {
+     "type": "learn",
+     "title": "Go through the changes",
+     "html": "<ol><li>Click <strong>Next Change</strong>. Read the message under the buttons.</li><li>Click <strong>Accept</strong> &gt; <strong>Accept and Move to Next</strong>. Word goes to the next change.</li><li>Accept 21:00 too.</li><li>Dogs are welcome! <strong>Reject</strong> both parts of this change.</li><li>Accept the last one.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Harbor rules",
+        "m": [
+         [
+          12,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Walk slowly on the jetty."
+       },
+       {
+        "t": "The gate is open from 8:00 to 20:0021:00.",
+        "m": [
+         [
+          30,
+          ""
+         ],
+         [
+          5,
+          "td:Theo"
+         ],
+         [
+          5,
+          "ti:Theo"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Dogs must be on a lead stay at home.",
+        "m": [
+         [
+          9,
+          ""
+         ],
+         [
+          13,
+          "td:Theo"
+         ],
+         [
+          13,
+          "ti:Theo"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Do not swim near the boats."
+       },
+       {
+        "t": "Call Mina or Theo if you need help.",
+        "m": [
+         [
+          9,
+          ""
+         ],
+         [
+          8,
+          "ti:Mina"
+         ],
+         [
+          18,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "track",
+       "accept"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "Accept and Move to Next",
+       "say": "Yes, and show me the next one"
+      },
+      {
+       "code": "Reject and Move to Next",
+       "say": "No, and show me the next one"
+      },
+      {
+       "code": "Accept All Changes",
+       "say": "Yes to everything"
+      },
+      {
+       "code": "Next Change",
+       "say": "Look only"
+      }
+     ],
+     "remember": [
+      "Read each change before you decide. Accept keeps it. Reject brings the old text back."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Mina replaced “slowly” with “fast”. You reject only the added word “fast”. What is left?",
+     "options": [
+      "“slowly”, still crossed out",
+      "“slowly” without a mark",
+      "“fast”",
+      "Nothing at all"
+     ],
+     "answer": 0,
+     "explain": "A replaced word is two changes: one deleted and one added. Decide about both."
+    },
+    {
+     "type": "fill",
+     "ask": "What happens?",
+     "code": [
+      "Accept an added word: it [[stays]]",
+      "Accept a deleted word: it is [[gone]]",
+      "Reject a deleted word: it is [[back]]"
+     ],
+     "extra": [
+      "bold",
+      "locked"
+     ],
+     "explain": "Reject always gives you the old text."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: one change is dangerous",
+     "html": "<p>Two people changed the rules. One change is good, and one is dangerous on a wet jetty.</p><ol><li>Reject the dangerous change, both parts of it.</li><li>Accept the other one.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Harbor rules",
+        "m": [
+         [
+          12,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Walk slowlyfast on the jetty.",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          6,
+          "td:Theo"
+         ],
+         [
+          4,
+          "ti:Theo"
+         ],
+         [
+          14,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The gate is open from 8:00 to 20:0021:00.",
+        "m": [
+         [
+          30,
+          ""
+         ],
+         [
+          5,
+          "td:Mina"
+         ],
+         [
+          5,
+          "ti:Mina"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Dogs must be on a lead."
+       },
+       {
+        "t": "Do not swim near the boats."
+       },
+       {
+        "t": "Call Mina if you need help."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "track",
+       "accept"
+      ]
+     },
+     "hint": "Which word is a bad idea on wet wood?",
+     "checks": [
+      {
+       "type": "reads",
+       "label": "People still walk slowly",
+       "fail": "Your document {got}. Reject the change in the first rule, both parts.",
+       "has": [
+        "Walk slowly on the jetty."
+       ],
+       "lacks": [
+        "fast"
+       ]
+      },
+      {
+       "type": "reads",
+       "label": "The gate is open until 21:00",
+       "fail": "Your document {got}. Accept the change in the second rule, both parts.",
+       "has": [
+        "The gate is open from 8:00 to 21:00."
+       ],
+       "lacks": [
+        "20:00"
+       ]
+      },
+      {
+       "type": "clean",
+       "label": "There are no marks left",
+       "fail": "Your document {got}. Look for the next change.",
+       "changes": true
+      }
+     ],
+     "solution": [
+      "Click Next Change: slowly. Click Reject > Reject and Move to Next. Reject the added word fast too.",
+      "Click Accept > Accept and Move to Next for 20:00 and for 21:00."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Harbor rules",
+        "m": [
+         [
+          12,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Walk slowly on the jetty."
+       },
+       {
+        "t": "The gate is open from 8:00 to 21:00."
+       },
+       {
+        "t": "Dogs must be on a lead."
+       },
+       {
+        "t": "Do not swim near the boats."
+       },
+       {
+        "t": "Call Mina if you need help."
+       }
+      ]
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: four decisions",
+     "html": "<ul><li>Mina: <strong>and hold the rail</strong>: yes, a good idea.</li><li>Theo: the gate opens at <strong>7:00</strong>: no, it stays at 8:00.</li><li>Theo deleted <strong>near the boats</strong>: no, we need these words.</li><li>Mina: call <strong>the office</strong>: yes.</li></ul>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Harbor rules",
+        "m": [
+         [
+          12,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Walk slowly on the jetty and hold the rail.",
+        "m": [
+         [
+          24,
+          ""
+         ],
+         [
+          18,
+          "ti:Mina"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The gate is open from 8:007:00 to 20:00.",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          4,
+          "td:Theo"
+         ],
+         [
+          4,
+          "ti:Theo"
+         ],
+         [
+          10,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Dogs must be on a lead."
+       },
+       {
+        "t": "Do not swim near the boats.",
+        "m": [
+         [
+          11,
+          ""
+         ],
+         [
+          15,
+          "td:Theo"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Call Minathe office if you need help.",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          4,
+          "td:Mina"
+         ],
+         [
+          10,
+          "ti:Mina"
+         ],
+         [
+          18,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "track",
+       "accept"
+      ]
+     },
+     "hint": "Use Next Change and read who did it. Yes is Accept, no is Reject.",
+     "checks": [
+      {
+       "type": "reads",
+       "label": "Rule 1 has the new words",
+       "fail": "Your document {got}. Accept this change.",
+       "has": [
+        "Walk slowly on the jetty and hold the rail."
+       ]
+      },
+      {
+       "type": "reads",
+       "label": "The gate opens at 8:00",
+       "fail": "Your document {got}. Reject both parts of this change.",
+       "has": [
+        "The gate is open from 8:00 to 20:00."
+       ],
+       "lacks": [
+        "7:00"
+       ]
+      },
+      {
+       "type": "reads",
+       "label": "The words near the boats are back",
+       "fail": "Your document {got}. Reject this change.",
+       "has": [
+        "Do not swim near the boats."
+       ]
+      },
+      {
+       "type": "reads",
+       "label": "People call the office",
+       "fail": "Your document {got}. Accept both parts of this change.",
+       "has": [
+        "Call the office if you need help."
+       ],
+       "lacks": [
+        "Mina"
+       ]
+      },
+      {
+       "type": "clean",
+       "label": "There are no marks left",
+       "fail": "Your document {got}. Look for the next change.",
+       "changes": true
+      }
+     ],
+     "solution": [
+      "Click Next Change. Accept and hold the rail.",
+      "Reject 8:00 (deleted) and 7:00 (added).",
+      "Reject the deleted words near the boats.",
+      "Accept Mina (deleted) and the office (added)."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Harbor rules",
+        "m": [
+         [
+          12,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Walk slowly on the jetty and hold the rail."
+       },
+       {
+        "t": "The gate is open from 8:00 to 20:00."
+       },
+       {
+        "t": "Dogs must be on a lead."
+       },
+       {
+        "t": "Do not swim near the boats."
+       },
+       {
+        "t": "Call the office if you need help."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "lock-tracking-and-a-clean-copy",
+   "title": "Lock Tracking and a Clean Copy",
+   "summary": "Keep tracking on while people work, and make a clean final copy.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Before and after the work",
+     "html": "<p>You send a document to five people. One of them turns off Track Changes, and you will never know what he changed. So lock it first.</p><p>At the end, you need a <strong>clean copy</strong>: a file with no marks and no comments.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Lock Tracking",
+       "say": "Keeps Track Changes on. Only a person with the password can turn it off."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/lock-and-clean.svg",
+      "alt": "Before: lock tracking so that nobody can turn it off. At the end: unlock, accept or reject everything, delete the comments and save under a new name",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Review > Tracking > Track Changes > Lock Tracking",
+      "note": "While tracking is locked, nobody can turn it off, and nobody can accept or reject. Before you send a final file, you can also use <strong>File &gt; Info &gt; Check for Issues &gt; Inspect Document</strong>. It finds comments and changes that you forgot."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Tracking is locked. What can a person without the password still do?",
+     "options": [
+      "Type and delete, with marks",
+      "Turn tracking off",
+      "Accept all changes",
+      "Reject a change"
+     ],
+     "answer": 0,
+     "explain": "People can work as before. But every change has a mark."
+    },
+    {
+     "type": "learn",
+     "title": "Lock it and test it",
+     "html": "<ol><li>Click <strong>Track Changes</strong> &gt; <strong>Lock Tracking</strong>. Type the password <strong>tent</strong> two times.</li><li>Try to turn tracking off. What does Word say?</li><li>Change <strong>warm</strong> to <strong>thick</strong>.</li><li>Click <strong>Lock Tracking</strong> again and type the password. Now you can turn tracking off.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Summer camp",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The camp is from 5 to 9 July.",
+       "Children sleep in tents behind the club house.",
+       "Bring a warm sleeping bag."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "comments",
+       "track",
+       "accept",
+       "lock"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "Lock Tracking",
+       "say": "Only with a password"
+      },
+      {
+       "code": "Accept All Changes and Stop Tracking",
+       "say": "Decide and turn it off"
+      },
+      {
+       "code": "Delete thread",
+       "say": "Take a comment away"
+      },
+      {
+       "code": "Save As",
+       "say": "A new name for the clean copy"
+      }
+     ],
+     "remember": [
+      "Lock tracking while people work. For the final copy: unlock, decide about every change, delete the comments, save a new file."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You choose Accept All Changes. What happens to the comments?",
+     "options": [
+      "They are still there",
+      "They are gone too",
+      "They become text",
+      "They are resolved"
+     ],
+     "answer": 0,
+     "explain": "Changes and comments are different things. Delete the comments yourself."
+    },
+    {
+     "type": "fill",
+     "ask": "Put the steps in order.",
+     "code": [
+      "1. [[Unlock]] tracking with the password.",
+      "2. [[Accept]] or reject every change.",
+      "3. Delete the [[comments]].",
+      "4. Save a [[new]] file."
+     ],
+     "extra": [
+      "headings",
+      "old"
+     ],
+     "explain": "The draft stays as it was, so you can look at it again."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistakes: this copy is not clean",
+     "html": "<p>This file should go to the parents today. It still has changes and a comment.</p><ol><li>Accept all the changes and stop tracking.</li><li>Delete the comment.</li><li>Save the clean copy as <strong>CAMP FINAL</strong> in the folder <strong>Shared</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Summer camp",
+        "m": [
+         [
+          11,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The camp is from 5 to 910 July.",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          1,
+          "td:Theo"
+         ],
+         [
+          2,
+          "ti:Theo"
+         ],
+         [
+          6,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Children sleep in big tents behind the club house.",
+        "m": [
+         [
+          17,
+          ""
+         ],
+         [
+          4,
+          "ti:Mina"
+         ],
+         [
+          29,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Bring a warm sleeping bag.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          4,
+          "cm:1"
+         ],
+         [
+          14,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "comments",
+       "track",
+       "accept",
+       "lock",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Shared"
+       ],
+       "name": "Notice"
+      },
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "Ana",
+         "t": "Is July not warm enough?",
+         "re": [
+          {
+           "by": "Mina",
+           "t": "Not at night."
+          }
+         ],
+         "done": true
+        }
+       },
+       "track": "all"
+      }
+     },
+     "hint": "A resolved comment is still a comment. Save at the very end.",
+     "checks": [
+      {
+       "type": "clean",
+       "label": "There are no marks left",
+       "fail": "Your document {got}. Click Accept > Accept All Changes and Stop Tracking.",
+       "changes": true
+      },
+      {
+       "type": "reads",
+       "label": "The new words are there",
+       "fail": "Your document {got}. Accept the changes, do not reject them.",
+       "has": [
+        "The camp is from 5 to 10 July.",
+        "Children sleep in big tents"
+       ]
+      },
+      {
+       "type": "tracking",
+       "label": "Track Changes is off",
+       "fail": "Your document {got}. Click Track Changes and turn it off.",
+       "is": "off"
+      },
+      {
+       "type": "clean",
+       "label": "There are no comments left",
+       "fail": "Your document {got}. Click Delete thread under it.",
+       "comments": true
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as CAMP FINAL.docx in Shared",
+       "fail": "Your file {got}. Click Save As, type CAMP FINAL exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "CAMP FINAL",
+       "file_type": "docx",
+       "folder": "Shared"
+      }
+     ],
+     "solution": [
+      "Click Accept > Accept All Changes and Stop Tracking.",
+      "Click Delete thread under the comment.",
+      "Click Save As. File name: CAMP FINAL. Save as type: Word Document (*.docx). Folder: Shared. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Summer camp",
+        "m": [
+         [
+          11,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The camp is from 5 to 10 July."
+       },
+       {
+        "t": "Children sleep in big tents behind the club house."
+       },
+       {
+        "t": "Bring a warm sleeping bag."
+       }
+      ],
+      "saved": {
+       "name": "CAMP FINAL",
+       "folder": "Shared",
+       "type": "docx"
+      },
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "Ana",
+         "t": "Is July not warm enough?",
+         "re": [
+          {
+           "by": "Mina",
+           "t": "Not at night."
+          }
+         ],
+         "done": true
+        }
+       },
+       "track": ""
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ready for the team",
+     "html": "<ol><li>Lock tracking with the password <strong>tent</strong>.</li><li>Then change <strong>5</strong> to <strong>6</strong> in the first sentence.</li><li>Put a comment on <strong>9 July</strong>: <strong>Is the boat free on this day?</strong></li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Summer camp",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The camp is from 5 to 9 July.",
+       "Children sleep in tents behind the club house.",
+       "Bring a warm sleeping bag."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "comments",
+       "track",
+       "accept",
+       "lock"
+      ]
+     },
+     "hint": "Lock first. Then the change has a mark by itself.",
+     "checks": [
+      {
+       "type": "tracking",
+       "label": "Tracking is locked with the password tent",
+       "fail": "Your document {got}. Click Track Changes > Lock Tracking and type tent two times.",
+       "is": "locked",
+       "password": "tent"
+      },
+      {
+       "type": "change",
+       "label": "“5” is deleted as a tracked change",
+       "fail": "Your document {got}. Turn Track Changes on, then make the change. If it was off, click Undo first.",
+       "what": "del",
+       "t": "5",
+       "by": "You"
+      },
+      {
+       "type": "change",
+       "label": "“6” is added as a tracked change",
+       "fail": "Your document {got}. Turn Track Changes on, then make the change. If it was off, click Undo first.",
+       "what": "ins",
+       "t": "6",
+       "by": "You"
+      },
+      {
+       "type": "comment",
+       "label": "Your comment is on “9 July”",
+       "fail": "Your document {got}. Select the words and use New Comment.",
+       "on": "9 July",
+       "by": "You",
+       "has": "Is the boat free on this day"
+      }
+     ],
+     "solution": [
+      "Click Track Changes > Lock Tracking. Type tent two times. Click OK.",
+      "Select 5 and type 6.",
+      "Select 9 July. Click New Comment and type: Is the boat free on this day? Click Post."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Summer camp",
+        "m": [
+         [
+          11,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The camp is from 56 to 9 July.",
+        "m": [
+         [
+          17,
+          ""
+         ],
+         [
+          1,
+          "td:You"
+         ],
+         [
+          1,
+          "ti:You"
+         ],
+         [
+          4,
+          ""
+         ],
+         [
+          6,
+          "cm:1"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Children sleep in tents behind the club house."
+       },
+       {
+        "t": "Bring a warm sleeping bag."
+       }
+      ],
+      "jobs": {
+       "track": "all",
+       "lock": "tent",
+       "cm": {
+        "1": {
+         "by": "You",
+         "t": "Is the boat free on this day?",
+         "re": [],
+         "done": false
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-7-quiz-and-project",
+   "title": "Quiz and Project: Village Hall Rules",
+   "summary": "Six quick questions, then you are the person who decides.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which tool asks a question without changing the text?",
+     "options": [
+      "New Comment",
+      "Track Changes",
+      "Replace",
+      "Footer"
+     ],
+     "answer": 0,
+     "explain": "A comment is beside the text."
+    },
+    {
+     "type": "quiz",
+     "ask": "A resolved comment is still in the file.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "Only Delete thread takes it away."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which view shows the added words underlined and the deleted words crossed out?",
+     "options": [
+      "All Markup",
+      "No Markup",
+      "Original",
+      "Simple Markup"
+     ],
+     "answer": 0,
+     "explain": "All Markup shows everything."
+    },
+    {
+     "type": "quiz",
+     "ask": "No Markup deletes the changes from the file.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It only hides them. Accept or reject them."
+    },
+    {
+     "type": "quiz",
+     "ask": "You reject a deleted word. What happens?",
+     "options": [
+      "The word is back",
+      "The word is gone",
+      "The word is underlined",
+      "The document closes"
+     ],
+     "answer": 0,
+     "explain": "Reject brings back the old text."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you lock tracking before you send a file to others?",
+     "options": [
+      "So that nobody can turn it off",
+      "So that nobody can read it",
+      "So that the file is smaller",
+      "So that nobody can type"
+     ],
+     "answer": 0,
+     "explain": "Everybody can work, and every change has a mark."
+    },
+    {
+     "type": "code",
+     "title": "Project: the rules of the village hall",
+     "html": "<p><strong>14 marks. Not in the exam.</strong> You are the secretary of the village hall. Theo, Ana and Mina have worked on the rules.</p><ol><li>Accept both times of <strong>Theo</strong>: 16:00 and 22:00. (4)</li><li>Reject the change of <strong>Ana</strong> in the rule about the kitchen. (1)</li><li>Reply to the comment of Ana: <strong>The neighbors asked for this.</strong> Then resolve it. (2)</li><li>Delete the comment of Mina. It says only OK. (1)</li><li>Turn on Track Changes for everyone. In the rule about tables, change <strong>the chairs</strong> to <strong>the tables and chairs</strong>. (3)</li><li>Put a comment on <strong>£20</strong>: <strong>Is this still enough?</strong> (2)</li><li>Save as <strong>HALL RULES</strong> in <strong>Shared</strong>. (1)</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Village Hall Rules",
+        "m": [
+         [
+          18,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Keys: get the key from the office before 17:0016:00.",
+        "m": [
+         [
+          41,
+          ""
+         ],
+         [
+          5,
+          "td:Theo"
+         ],
+         [
+          5,
+          "ti:Theo"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Music: turn it off at 23:0022:00.",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          11,
+          "cm:1"
+         ],
+         [
+          4,
+          ""
+         ],
+         [
+          5,
+          "td:Theo"
+         ],
+         [
+          5,
+          "ti:Theo"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Rent: the hall costs £20 a day."
+       },
+       {
+        "t": "Tables: put the chairs back after your party."
+       },
+       {
+        "t": "Kitchen: wash all cups and plates.",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          11,
+          "td:Ana"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Lights: turn them off when you leave.",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          14,
+          "cm:2"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "comments",
+       "track",
+       "accept",
+       "lock",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Shared"
+       ],
+       "name": "Hall Rules"
+      },
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "Ana",
+         "t": "Why so early?",
+         "re": [],
+         "done": false
+        },
+        "2": {
+         "by": "Mina",
+         "t": "OK",
+         "re": [],
+         "done": false
+        }
+       }
+      }
+     },
+     "hint": "Decide about the old changes first. Then turn on Track Changes for your own.",
+     "checks": [
+      {
+       "type": "reads",
+       "label": "Both times of Theo are accepted",
+       "fail": "Your document {got}. Accept all four parts: 17:00, 16:00, 23:00 and 22:00.",
+       "has": [
+        "before 16:00.",
+        "turn it off at 22:00."
+       ]
+      },
+      {
+       "type": "change",
+       "label": "The mark on 16:00 is gone",
+       "fail": "Your document {got}. Accept this change.",
+       "what": "ins",
+       "t": "16:00",
+       "by": "Theo",
+       "gone": true
+      },
+      {
+       "type": "change",
+       "label": "The mark on 22:00 is gone",
+       "fail": "Your document {got}. Accept this change.",
+       "what": "ins",
+       "t": "22:00",
+       "by": "Theo",
+       "gone": true
+      },
+      {
+       "type": "reads",
+       "label": "The kitchen rule has its old words",
+       "fail": "Your document {got}. Reject the change of Ana.",
+       "has": [
+        "Kitchen: wash all cups and plates."
+       ]
+      },
+      {
+       "type": "comment",
+       "label": "Ana has an answer, and her comment is resolved",
+       "fail": "Your document {got}. Look at the comments under the page.",
+       "on": "turn it off",
+       "reply": "The neighbors asked for this",
+       "done": true
+      },
+      {
+       "type": "comment",
+       "label": "The comment of Mina is deleted",
+       "fail": "Your document {got}. Click Delete thread under it.",
+       "on": "when you leave",
+       "gone": true
+      },
+      {
+       "type": "tracking",
+       "label": "Track Changes is on for everyone",
+       "fail": "Your document {got}. Click Track Changes.",
+       "is": "on",
+       "who": "all"
+      },
+      {
+       "type": "change",
+       "label": "“tables and” is added as a tracked change",
+       "fail": "Your document {got}. Turn Track Changes on, then make the change. If it was off, click Undo first.",
+       "what": "ins",
+       "t": "tables and",
+       "by": "You"
+      },
+      {
+       "type": "reads",
+       "label": "The rule about tables is neat",
+       "fail": "Your document {got}. Look at the spaces.",
+       "has": [
+        "put the tables and chairs back"
+       ]
+      },
+      {
+       "type": "comment",
+       "label": "Your comment is on £20",
+       "fail": "Your document {got}. Select £20 and use New Comment.",
+       "on": "20",
+       "by": "You",
+       "has": "Is this still enough"
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as HALL RULES.docx in Shared",
+       "fail": "Your file {got}. Click Save As, type HALL RULES exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "HALL RULES",
+       "file_type": "docx",
+       "folder": "Shared"
+      }
+     ],
+     "solution": [
+      "Go to each change of Theo and accept it: 17:00, 16:00, 23:00 and 22:00.",
+      "Reject the change of Ana: the words and plates are back.",
+      "Under the comment of Ana, click Reply and type: The neighbors asked for this. Click Post, then Resolve thread.",
+      "Under the comment of Mina, click Delete thread.",
+      "Click Track Changes > For Everyone.",
+      "Click before chairs. Type tables and, and a space.",
+      "Select £20. Click New Comment and type: Is this still enough? Click Post.",
+      "Click Save As. File name: HALL RULES. Save as type: Word Document (*.docx). Folder: Shared. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Village Hall Rules",
+        "m": [
+         [
+          18,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Keys: get the key from the office before 16:00."
+       },
+       {
+        "t": "Music: turn it off at 22:00.",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          11,
+          "cm:1"
+         ],
+         [
+          10,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Rent: the hall costs £20 a day.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          3,
+          "cm:3"
+         ],
+         [
+          7,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Tables: put the tables and chairs back after your party.",
+        "m": [
+         [
+          16,
+          ""
+         ],
+         [
+          11,
+          "ti:You"
+         ],
+         [
+          29,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Kitchen: wash all cups and plates."
+       },
+       {
+        "t": "Lights: turn them off when you leave."
+       }
+      ],
+      "saved": {
+       "name": "HALL RULES",
+       "folder": "Shared",
+       "type": "docx"
+      },
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "Ana",
+         "t": "Why so early?",
+         "re": [
+          {
+           "by": "You",
+           "t": "The neighbors asked for this."
+          }
+         ],
+         "done": true
+        },
+        "2": {
+         "by": "Mina",
+         "t": "OK",
+         "re": [],
+         "done": false
+        },
+        "3": {
+         "by": "You",
+         "t": "Is this still enough?",
+         "re": [],
+         "done": false
+        }
+       },
+       "track": "all"
+      }
+     }
+    },
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You can work on one document with other people, and nobody loses a word. A good order for a team:</p><ol><li>Lock tracking and send the file.</li><li>Everybody changes and comments.</li><li>One person decides.</li><li>Make a clean copy with a new name.</li></ol><p>Next: templates and forms, so that a document is ready before you start.</p>"
+    }
+   ]
+  }
+ ]
+}

@@ -11782,5 +11782,20 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .wd-st-toc3 { display: flex; align-items: baseline; cursor: pointer; } .wd-nav-3 { padding-left: 38px; }
 .wd-tl-1n ~ .wd-p .wd-toc-dots, .wd-tl-2n ~ .wd-p .wd-toc-dots, .wd-tl-3n ~ .wd-p .wd-toc-dots { background: none; }
 .wd-tl-1l ~ .wd-p .wd-toc-dots, .wd-tl-2l ~ .wd-p .wd-toc-dots, .wd-tl-3l ~ .wd-p .wd-toc-dots { background: none; border-bottom: 1px solid currentColor; }
+/* Comments and tracked changes. Colors by person: You blue, Mina purple, Theo green, Ana brown */
+.wd-review [class*="wd-ti-"], .wd-review [class*="wd-td-"] { --who: #1d4ed8; color: var(--who); } .wd-review .wd-ti-Mina, .wd-review .wd-td-Mina { --who: #7e22ce; } .wd-review .wd-ti-Theo, .wd-review .wd-td-Theo { --who: #166534; } .wd-review .wd-ti-Ana, .wd-review .wd-td-Ana { --who: #9a3412; }
+.wd-review .wd-td-You { --who: #1d4ed8; }
+.wd-review [class*="wd-ti-"] { text-decoration: underline; } .wd-review [class*="wd-td-"] { text-decoration: line-through; }
+.wd-review[data-view="simple"] [class*="wd-ti-"], .wd-review[data-view="none"] [class*="wd-ti-"], .wd-review[data-view="orig"] [class*="wd-td-"] { color: inherit; text-decoration: none; }
+.wd-review[data-view="simple"] [class*="wd-td-"], .wd-review[data-view="none"] [class*="wd-td-"], .wd-review[data-view="orig"] [class*="wd-ti-"] { display: none; }
+.wd-review[data-view="simple"] .wd-p:has([class*="wd-ti-"], [class*="wd-td-"]), .wd-review[data-view="all"] .wd-p:has([class*="wd-ti-"], [class*="wd-td-"]) { margin-left: -11px; padding-left: calc(8px + var(--wd-in, 0px)); border-left: 3px solid #dc2626; }
+.wd-review[data-view="all"] .wd-p:has([class*="wd-ti-"], [class*="wd-td-"]) { border-left-color: #6b7280; }
+.wd-review .wd-page [class*="wd-cm-"] { background: #fdecc8; border-bottom: 2px solid #b45309; }
+.wd-cmts { padding: 10px 12px; background: var(--surface); border-top: 1px solid var(--wd-line); } .wd-cmts[hidden] { display: none; }
+.lesson .wd-cmts p, .wd-cmts p { margin: 0 0 6px; } .wd-cmts-title { font-weight: 700; }
+.wd-cmt { margin: 0 0 10px; padding: 10px 12px; background: var(--bg); border: 1px solid var(--wd-line); border-left: 5px solid #b45309; border-radius: 6px; } .wd-cmt.is-done { border-left-color: #9ca3af; } .wd-cmt.is-done p { color: var(--text-muted); }
+.wd-cmt-on { display: inline-block; margin: 0 8px 6px 0; padding: 4px 8px; font: inherit; font-size: 0.92rem; text-align: left; color: #1f1f1f; background: #fdecc8; border: 1px solid #b45309; border-radius: 4px; cursor: pointer; } .wd-cmt-tag { font-size: 0.88rem; font-weight: 700; }
+.wd-cmt .wd-cmt-re { margin-left: 18px; padding-left: 10px; border-left: 3px solid var(--wd-line); } .wd-cmt-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.wd-cmt-row .wd-opt { min-height: 40px; } .wd-rb-track.is-on { box-shadow: inset 0 -3px 0 var(--wd-blue); }
 .lesson .wd-codehelp, .wd-codehelp { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .wd-codehelp select { min-height: 40px; max-width: 100%; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 4px; }

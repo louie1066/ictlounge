@@ -126,6 +126,7 @@ def put_field(p, t, look, own):
 
 P.EXTRA_RUNS.insert(0, put_field)
 P.EXTRA_RUNS.insert(0, X.put_long)
+P.EXTRA_RUNS.insert(0, X.put_review)
 
 
 def workbook(name, l, sheet="Sheet1"):
@@ -216,6 +217,13 @@ def section_6():
     d, f = step(6, "section-6-quiz-and-project")
     X.build(page_of(d), "Rowan Valley Footpath Report", "footpaths-report.docx")
     X.build(page_of(f), "Rowan Valley Footpath Report (model answer)", "section-6-model-answer.docx")
+
+
+def section_7():
+    d, f = step(7, "section-7-quiz-and-project")
+    for x, name in ((d, "hall-rules-draft.docx"), (f, "section-7-model-answer.docx")):
+        j = x.get("jobs", {})
+        X.build(page_of(x), "Village Hall Rules", name, lambda doc, pairs: X.comments(doc, j.get("cm", {}), bool(j.get("track"))))
 
 
 if __name__ == "__main__":

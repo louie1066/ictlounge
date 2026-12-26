@@ -225,6 +225,46 @@ def section_6():
         head("Two sections, two kinds of numbers"), *[q for k, n in enumerate(("i", "ii", "1", "2", "3")) for q in (sheet(24 + k * 104 + (72 if k > 1 else 0), 90, 94, 134, True), *rows(36 + k * 104 + (72 if k > 1 else 0), 112, 70, 4), text(71 + k * 104 + (72 if k > 1 else 0), 212, n, 21, bold=True, fill=RED[1]))], line(268, 76, 268, 240, AMBER[1], 5, "10 7"), text(122, 262, "section 1: contents", 20, bold=True), text(268, 290, "section break (next page)", 20, bold=True, fill=AMBER[1]), text(456, 262, "section 2: the report", 20, bold=True),
         *card(24, 312, 288, 146, BLUE, "Section 1", "Number format: i, ii, iii"), *card(328, 312, 288, 146, GREEN, "Section 2", "Number format: 1, 2, 3", "Start at: 1", "Not: Continue from ...")])
 
+def person(x, y, name, col):
+    return [f'<circle cx="{x}" cy="{y}" r="24" fill="{col[0]}" stroke="{col[1]}" stroke-width="4"/>', text(x, y + 8, name[0], 23, bold=True), text(x, y + 48, name, 19, bold=True)]
+
+
+def ins(x, y, s, size=20, col="#7e22ce"):
+    return [left(x, y, s, size, fill=col, bold=True), line(x, y + 5, x + len(s) * size * 0.56, y + 5, col, 2.5)]
+
+
+def dele(x, y, s, size=20, col="#166534"):
+    return [left(x, y, s, size, fill=col), line(x, y - size * 0.3, x + len(s) * size * 0.53, y - size * 0.3, col, 2.5)]
+
+
+def section_7():
+    pic("section-7-work-together", "A page with one word deleted, one word added and a comment beside it with a reply", [
+        sheet(20, 20, 262, 300, True), left(40, 62, "Hall Rules", 24, bold=True), *rows(40, 82, 220, 2), left(40, 142, "Close at", 20), *dele(124, 142, "11 pm", 20), *ins(186, 142, "10 pm", 20), *rows(40, 164, 220, 3), rect(36, 222, 90, 30, "#fdecc8", AMBER[1], 2, 3), left(44, 244, "\u00a320 a day", 18), *rows(40, 270, 220, 2),
+        box(314, 60, 150, 96, AMBER, rx=9), left(328, 90, "Ana", 20, bold=True), left(328, 118, "Is this still", 19), left(328, 142, "enough?", 19), box(334, 170, 130, 74, BLUE, rx=9), left(348, 200, "You", 20, bold=True), left(348, 228, "Yes, it is.", 19)])
+    write("comment-parts", "A comment belongs to the words 10 pm. The box shows who wrote it, the question, the reply and the button Reply", [
+        head("A comment talks about the text"), sheet(24, 64, 280, 240, True), left(44, 108, "Hall Rules", 25, bold=True), *rows(44, 130, 236, 2), left(44, 194, "The hall closes at", 20), rect(212, 173, 62, 30, "#fdecc8", AMBER[1], 2, 3), left(218, 194, "10 pm", 20), *rows(44, 220, 236, 3),
+        box(356, 64, 260, 240, AMBER, rx=10), left(376, 98, "Ana", 22, bold=True), left(376, 128, "Why not 11 pm?", 21), line(376, 146, 596, 146, "#cbd5e1", 2), left(394, 180, "You", 22, bold=True), left(394, 210, "The neighbors", 21), left(394, 236, "asked for this.", 21), box(376, 254, 104, 38, BLUE, rx=6), text(428, 280, "Reply", 20, bold=True), arrow(286, 186, 348, 160),
+        *card(24, 324, 288, 134, BLUE, "The text stays", "A comment changes no word", "of the document."), *card(328, 324, 288, 134, GREEN, "Ask and answer", "The reply is under the", "question, so everybody", "can read both.")])
+    write("resolve-or-delete", "Resolve: the comment turns gray and stays in the document. Delete: the comment is gone", [
+        head("Resolve or delete?"), *card(24, 62, 284, 250, GREEN, "Resolve thread"), box(50, 114, 232, 88, ("#f1f5f9", "#94a3b8"), rx=8), left(66, 146, "Ana: Why not 11 pm?", 20, fill="#64748b"), left(66, 178, "Resolved", 20, bold=True, fill="#64748b"), left(44, 240, "The question is answered.", 20), left(44, 268, "The comment turns gray.", 20), left(44, 296, "You can open it again.", 20),
+        *card(332, 62, 284, 250, RED, "Delete thread"), rect(358, 114, 232, 88, "#ffffff", "#cbd5e1", 3, 8, "9 7"), cross(474, 158, 1.4), left(352, 240, "The comment is gone,", 20), left(352, 268, "with all its replies.", 20), left(352, 296, "Nobody can read it.", 20),
+        *card(24, 330, 592, 128, AMBER, "While you work: resolve. For the final copy: delete.", "A resolved comment is still in the file.", "A person who gets the file can read it.", "", size=21)])
+    write("track-changes-idea", "Without tracking you see only the new text. With tracking the old word is crossed out and the new word is underlined", [
+        head("Track Changes keeps the old words"), *card(24, 62, 592, 112, RED, "Tracking is off"), left(44, 140, "The hall closes at 10 pm.", 24), text(486, 126, "Who changed it?", 20), text(486, 154, "What was it before?", 20),
+        *card(24, 190, 592, 112, GREEN, "Tracking is on"), left(44, 268, "The hall closes at", 24), *dele(250, 268, "11 pm", 24), *ins(326, 268, "10 pm", 24), text(500, 254, "Theo deleted 11 pm.", 19), text(500, 282, "Mina added 10 pm.", 19),
+        *card(24, 318, 288, 140, BLUE, "Added", "underlined, in the color", "of the person"), *card(328, 318, 288, 140, BLUE, "Deleted", "crossed out. The word is", "still there until somebody", "accepts the change.")])
+    p = [head("Four ways to look at the same changes")]
+    for k, (a, b) in enumerate((("All Markup", "everything"), ("Simple Markup", "new text, red line"), ("No Markup", "if you accept all"), ("Original", "before the changes"))):
+        y = 60 + k * 74
+        p += [box(24, y, 592, 64, (BLUE, GREEN)[k % 2], rx=9), left(42, y + 28, a, 21, bold=True), left(42, y + 53, b, 19), left(270, y + 41, "Close at", 22)]
+        p += [*dele(360, y + 41, "11 pm", 22), *ins(430, y + 41, "10 pm", 22)] if k == 0 else [left(360, y + 41, "11 pm" if k == 3 else "10 pm", 22, bold=True), *([line(258, y + 14, 258, y + 52, "#dc2626", 5)] if k == 1 else [])]
+    write("four-views", "All Markup shows 11 pm crossed out and 10 pm underlined. Simple Markup shows 10 pm and a red line. No Markup shows 10 pm. Original shows 11 pm", [*p, *card(24, 362, 592, 98, AMBER, "No Markup does not remove anything", "The changes are only hidden. Accept or reject them.", size=21)])
+    write("accept-or-reject", "The change from 11 pm to 10 pm: accept gives 10 pm, reject gives 11 pm. Both take the marks away", [
+        head("Accept or reject each change"), sheet(170, 62, 300, 66, True), left(190, 104, "Close at", 23), *dele(284, 104, "11 pm", 23), *ins(362, 104, "10 pm", 23), arrow(230, 136, 170, 186), arrow(410, 136, 470, 186), text(110, 160, "Accept both", 21, bold=True, fill=GREEN[1]), text(540, 160, "Reject both", 21, bold=True, fill=RED[1]),
+        box(24, 194, 288, 70, GREEN, rx=9), text(168, 238, "Close at 10 pm", 25, bold=True), box(328, 194, 288, 70, RED, rx=9), text(472, 238, "Close at 11 pm", 25, bold=True), *card(24, 286, 288, 172, BLUE, "Accept", "The added word stays.", "The deleted word goes.", "The marks are gone."), *card(328, 286, 288, 172, BLUE, "Reject", "The added word goes.", "The deleted word is back.", "The marks are gone.")])
+    write("lock-and-clean", "Before: lock tracking so that nobody can turn it off. At the end: unlock, accept or reject everything, delete the comments and save under a new name", [
+        head("From the first draft to a clean copy"), *[q for k, (a, b, c) in enumerate((("Lock Tracking", "only with a password", AMBER), ("Everybody works", "each change has a name", BLUE), ("Unlock", "type the password", AMBER), ("Accept or reject", "every change", GREEN), ("Delete the comments", "also the resolved ones", GREEN), ("Save a new file", "keep the draft too", BLUE))) for q in (box(24, 60 + k * 67, 592, 58, c, rx=9), *num(56, 89 + k * 67, k + 1), left(88, 96 + k * 67, a, 21, bold=True), left(330, 96 + k * 67, b, 21))]])
+
 
 if __name__ != "__never__":
     for f in [v for k, v in sorted(globals().items(), key=lambda x: int(x[0].split("_")[1]) if x[0].startswith("section_") else 0) if k.startswith("section_") and v.__module__ == __name__]:

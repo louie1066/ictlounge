@@ -90,6 +90,21 @@ JOBS[6] = [("plan-with-headings", 5, [*sty("Weather", 2), *sty("Signals", 2)]), 
            ("page-numbers-in-parts", 5, ["sel:On the land", "c:hff", "b:Edit", *numf("1", 1), "c:shut"]), ("page-numbers-in-parts", 6, ["sel:On the land", "k:ArrowLeft", *NEXTB, "sel:Before you start", "c:hff", "b:Edit", *numf("i"), "c:shut", "sel:On the land", "c:hff", "b:Edit", *numf("1", 1), "c:shut"]),
            ("section-6-quiz-and-project", 6, [*[x for w, n in (("Introduction", 1), ("The paths", 1), ("The Mill Path", 2), ("The Ridge Path", 2), ("What to do next", 1), ("The gates", 2), ("The signs@1", 2)) for x in sty(w, n)], *MULTI, *xref("REFERENCE", "num", "The gates"), *note("is missing.", "foot", "A stile is a step that helps people over a fence."), "sel:Introduction", "k:ArrowLeft", *NEXTB,
              "sel:By the Rowan", "c:hff", "b:Edit", *numf("i"), "c:shut", "sel:Introduction", "c:hff", "b:Edit", *numf("1", 1), "c:shut", "s:2", *custom(2, "d"), "c:refall", "c:saveas", "f:name=FOOTPATHS", "f:folder=Reports", "B:Save"])]
+def cmt(words, t): return [f"sel:{words}", "c:newcm", f"f:t={t}", "B:Post"]
+def under(n, name): return [f"js:document.querySelectorAll('.pc-step.is-current .wd-cmt')[{n}].querySelectorAll('.wd-cmt-row button').forEach(b=>{{if(b.textContent==='{name}')b.click()}})"]
+def rpl(n, t): return [*under(n, "Reply"), f"f:t={t}", "B:Post"]
+EVERY = ["c:track", "b:For Everyone"]
+def vw(name): return ["c:view", f"B:{name}"]
+def dec(*l): return ["s:0", "c:nextch", *[x for a in l for x in (f"c:{a}", f"b:{a.capitalize()} and Move")]]
+def lockt(pw): return ["c:track", "b:Lock", f"f:p={pw}", f"f:r={pw}", "B:OK"]
+def sv(name, folder="Shared"): return ["c:saveas", f"f:name={name}", f"f:folder={folder}", "B:Save"]
+JOBS[7] = [("ask-with-a-comment", 5, ["sel:(is this not too early???) ", "k:Delete", *cmt("9:00", "Is this too early?")]), ("ask-with-a-comment", 6, [*rpl(0, "The one near the club house."), *rpl(1, "Yes, of course."), *cmt("a sandwich", "Can they buy food there?")]),
+           ("resolve-or-delete-a-comment", 5, [*under(0, "Delete thread"), *under(0, "Delete thread")]), ("resolve-or-delete-a-comment", 6, [*under(0, "Resolve thread"), *under(1, "Delete thread"), *rpl(1, "I will count them.")]),
+           ("track-changes", 5, [*EVERY, "sel:9:30", "t:10:00"]), ("track-changes", 6, [*EVERY, "sel:really ", "bk:", "sel:three", "t:two", "sel:jacket.", "k:ArrowRight", "t: Bring a towel."]),
+           ("four-views-of-changes", 5, [*vw("Original"), "sel:boat was", "k:ArrowRight", "t: 9:00", *vw("All Markup")]), ("four-views-of-changes", 6, [*vw("No Markup"), *vw("Original"), *vw("Simple Markup"), "sel:a change:", "k:ArrowRight", "t: 3"]),
+           ("accept-or-reject-changes", 5, dec("reject", "reject", "accept", "accept")), ("accept-or-reject-changes", 6, dec("accept", "reject", "reject", "reject", "accept", "accept")),
+           ("lock-tracking-and-a-clean-copy", 5, ["c:accept", "b:Accept All Changes and Stop", *under(0, "Delete thread"), *sv("CAMP FINAL")]), ("lock-tracking-and-a-clean-copy", 6, [*lockt("tent"), "sel:5", "t:6", *cmt("9 July", "Is the boat free on this day?")]),
+           ("section-7-quiz-and-project", 6, [*dec("accept", "accept", "accept", "accept", "reject"), *rpl(0, "The neighbors asked for this."), *under(0, "Resolve thread"), *under(1, "Delete thread"), *EVERY, "sel:chairs", "k:ArrowLeft", "t:tables and ", *cmt("\u00a320", "Is this still enough?"), *sv("HALL RULES")])]
 ONLY = next((x[1:] for x in argv if x.startswith("=")), "")
 async def main():
     bad = n = 0

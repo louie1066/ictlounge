@@ -142,6 +142,83 @@ def hf(section, slot, t, name):
     P.put_hf(getattr(section, slot), t, name)
 
 
+PEOPLE = {"You": ("Alex Reed", "AR"), "Mina": ("Mina Okoro", "MO"), "Theo": ("Theo Lind", "TL"), "Ana": ("Ana Silva", "AS")}
+DATE = "2026-12-26T09:00:00Z"
+COUNT = [100]
+
+
+def put_review(p, t, look, own):
+    """Tracked changes (w:ins, w:del) and the places of comments."""
+    v = words(look)
+    if not any(k in v for k in ("ti", "td", "cm")) or t == "\ufffc":
+        return False
+    r = p.add_run(t)
+    font(r.font, " ".join(w for w in own.split() if not w.startswith(("ti:", "td:", "cm:"))))
+    e = r._r
+    for k, tag in (("td", "w:del"), ("ti", "w:ins")):
+        if k in v:
+            COUNT[0] += 1
+            x = element(tag, id=COUNT[0], author=PEOPLE[v[k]][0], date=DATE)
+            e.addprevious(x)
+            x.append(e)
+            e = x
+            if k == "td":
+                for w in r._r.findall(qn("w:t")):
+                    w.tag = qn("w:delText")
+                    w.set(qn("xml:space"), "preserve")
+    if "cm" in v:
+        e.addprevious(element("w:commentRangeStart", id=v["cm"]))
+        e.addnext(element("w:commentRangeEnd", id=v["cm"]))
+    return True
+
+
+def comments(d, cms, track=False):
+    """The comments with their replies, and which ones are resolved. cms: jobs.cm of the page"""
+    body, xs, xe, n = d.element.body, "", "", 0
+    ids = {}
+    for e in list(body.iter(qn("w:commentRangeStart"))):   # one start and one end for each comment
+        i = e.get(qn("w:id"))
+        if i in ids:
+            e.getparent().remove(e)
+        ids.setdefault(i, None)
+    for e in reversed(list(body.iter(qn("w:commentRangeEnd")))):
+        i = e.get(qn("w:id"))
+        if ids.get(i) is not None:
+            e.getparent().remove(e)
+        else:
+            ids[i] = e
+    esc_ = lambda t: esc(t).replace("&quot;", '"')   # noqa: E731
+    for i in ids:
+        c = cms[i]
+        first = f"{0x3A000000 + 16 * int(i):08X}"
+        start = next(e for e in body.iter(qn("w:commentRangeStart")) if e.get(qn("w:id")) == i)
+        for k, x in enumerate([c, *c.get("re", [])]):
+            wid, pid = (i if not k else str(200 + n)), (first if not k else f"{0x3B000000 + n:08X}")
+            n += 1
+            who, short = PEOPLE[x["by"]]
+            xs += f'<w:comment w:id="{wid}" w:author="{who}" w:date="{DATE}" w:initials="{short}"><w:p w14:paraId="{pid}"><w:r><w:t xml:space="preserve">{esc_(x["t"])}</w:t></w:r></w:p></w:comment>'
+            xe += f'<w15:commentEx w15:paraId="{pid}"' + (f' w15:paraIdParent="{first}"' if k else "") + f' w15:done="{int(bool(c.get("done")))}"/>'
+            if k:
+                start.addnext(element("w:commentRangeStart", id=wid))
+                ids[i].addnext(element("w:commentRangeEnd", id=wid))
+            r = element("w:r")
+            element("w:commentReference", r, id=wid)
+            last = ids[i]
+            while last.getnext() is not None and (last.getnext().tag == qn("w:commentRangeEnd") or last.getnext().find(qn("w:commentReference")) is not None):
+                last = last.getnext()
+            last.addnext(r)
+    if xs:
+        n14 = 'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="w14"'
+        add_part(d, "comments", "comments", f"<w:comments {W} {n14}>{xs}</w:comments>", "application/vnd.openxmlformats-officedocument.wordprocessingml.comments+xml")
+        part = Part(PackURI("/word/commentsExtended.xml"), "application/vnd.openxmlformats-officedocument.wordprocessingml.commentsExtended+xml", f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w15:commentsEx xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml">{xe}</w15:commentsEx>'.encode(), d.part.package)
+        d.part.relate_to(part, "http://schemas.microsoft.com/office/2011/relationships/commentsExtended")
+    if track:
+        s = d.settings.element
+        e = element("w:trackRevisions")
+        at = next((x for x in s if x.tag in (qn("w:defaultTabStop"), qn("w:characterSpacingControl"), qn("w:compat"))), None)
+        at.addprevious(e) if at is not None else s.append(e)
+
+
 def build(page, title, name, after=None):
     """page: a finished page. after(document, [(paragraph of Word, paragraph of the page)]): more changes"""
     NOTES["foot"], NOTES["end"] = [], []
