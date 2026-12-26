@@ -9109,7 +9109,7 @@ span.vba-status { margin: 0 0 0 10px; }
 .xl-selfcheck > summary { display: flex; align-items: center; gap: 10px; margin: -12px -16px; padding: 14px 16px; background: var(--panel-purple-bg); cursor: pointer; list-style: none; }
 .xl-selfcheck[open] > summary { margin-bottom: 14px; }
 .xl-selfcheck > summary::-webkit-details-marker { display: none; }
-.xl-selfcheck > summary h3 { margin: 0; padding: 0; border: 0; }
+.xl-selfcheck > summary h3 { margin: 0; padding: 0; border: 0; font-size: 1.15rem; }   /* same size as the .section-title headings around it (Mark, 26 Dec 2026) */
 .xl-selfcheck > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* Computer Skills menu: a course that is not built yet */
