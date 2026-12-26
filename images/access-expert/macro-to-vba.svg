@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>On the left a macro with OpenForm and MessageBox. On the right the same two steps as lines of VBA</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="16" y="40" width="250" height="230" rx="8" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M16 78V48q0-8 8-8H258q8 0 8 8V78z" fill="#a4373a"/>
+  <text x="30" y="67" font-size="20" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Macro</text>
+  <rect x="34" y="96" width="214" height="70" rx="10" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="141.0" y="126.05" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OpenForm</text>
+  <text x="141.0" y="154.05" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Job form</text>
+  <rect x="34" y="180" width="214" height="70" rx="10" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="141.0" y="210.05" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">MessageBox</text>
+  <text x="141.0" y="238.05" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Good morning</text>
+  <path d="M274 156H318" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="326" y="60" width="300" height="204" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <rect x="332" y="100" width="288" height="31" rx="3" fill="#fff1b8" stroke="#fff1b8" stroke-width="0"/>
+  <rect x="332" y="131" width="288" height="31" rx="3" fill="#fff1b8" stroke="#fff1b8" stroke-width="0"/>
+  <rect x="332" y="162" width="288" height="31" rx="3" fill="#fff1b8" stroke="#fff1b8" stroke-width="0"/>
+  <rect x="332" y="193" width="288" height="31" rx="3" fill="#fff1b8" stroke="#fff1b8" stroke-width="0"/>
+  <text x="342" y="90.7" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Sub Morning()</text>
+  <text x="342" y="121.7" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">DoCmd.OpenForm _</text>
+  <text x="342" y="152.7" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  "Job form"</text>
+  <text x="342" y="183.7" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">MsgBox _</text>
+  <text x="342" y="214.7" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  "Good morning"</text>
+  <text x="342" y="245.7" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">End Sub</text>
+  <text x="320" y="330" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The same work, written as text</text>
+  <text x="320" y="366" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">In code you can do much more:</text>
+  <text x="320" y="396" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">count, repeat, work with text, handle mistakes</text>
+</svg>

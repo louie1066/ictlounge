@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Six clauses in their order: SELECT fields, FROM tables, WHERE records, GROUP BY groups, HAVING groups, ORDER BY sort</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="60" y="14" width="520" height="62" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="84" y="54" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">SELECT</text>
+  <text x="300" y="54" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">which fields?</text>
+  <rect x="60" y="90" width="520" height="62" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="84" y="130" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">FROM</text>
+  <text x="300" y="130" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">which tables?</text>
+  <rect x="60" y="166" width="520" height="62" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="84" y="206" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">WHERE</text>
+  <text x="300" y="206" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">which records?</text>
+  <rect x="60" y="242" width="520" height="62" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="84" y="282" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">GROUP BY</text>
+  <text x="300" y="282" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">which groups?</text>
+  <rect x="60" y="318" width="520" height="62" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="84" y="358" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">HAVING</text>
+  <text x="300" y="358" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">which groups stay?</text>
+  <rect x="60" y="394" width="520" height="62" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="84" y="434" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">ORDER BY</text>
+  <text x="300" y="434" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">in which order?</text>
+</svg>

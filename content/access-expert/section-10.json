@@ -1,0 +1,3924 @@
+{
+ "lessons": [
+  {
+   "id": "indexes",
+   "title": "Indexes: Fast Searches *",
+   "summary": "Find one customer of 9,000 in a few steps.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Like the index of a book",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Index",
+       "say": "A sorted list of the values of a field. It shows Access where each record is."
+      },
+      {
+       "word": "Duplicates OK",
+       "say": "The kind of index for a field with the same value in many records."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Index",
+       "say": "A sorted list of the values of a field. It shows Access where each record is"
+      },
+      {
+       "code": "Duplicates OK",
+       "say": "The kind of index for a field with the same value in many records"
+      }
+     ],
+     "remember": [
+      "Index the fields that you search, sort and join. Do not index every field: each new record gets slower."
+     ],
+     "image": {
+      "src": "access-expert/an-index-is-a-sorted-list.svg",
+      "alt": "On the left a sorted list of names with record numbers. It points at record 5 of the table Customers. Without the list, Access reads every record",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Table Design View > the field > General > Indexed",
+      "note": "Choose <strong>Yes (Duplicates OK)</strong> for names, dates and towns. <strong>Yes (No Duplicates)</strong> lets each value be there only once."
+     },
+     "after": "<p>Access makes some indexes by itself: for the primary key, for relationships with referential integrity, and for fields whose names begin or end with ID, key, code or num.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which field does not need an index?",
+     "options": [
+      "Paid, with only Yes and No",
+      "Last_Name, which you search each day",
+      "Job_Date, which you sort each week",
+      "Town, which is in many conditions"
+     ],
+     "answer": 0,
+     "explain": "Half of the records are Yes. The index hardly helps, and it costs time.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You put an index on all 12 fields. What gets slower?",
+     "options": [
+      "Adding and changing records",
+      "Opening a form",
+      "Searching by name",
+      "Printing one record"
+     ],
+     "answer": 0,
+     "explain": "Access must update 12 lists for each new record.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Make the search fast",
+     "html": "<p>On this page, <strong>Customers</strong> stands for a table with 9,000 records. The button <strong>Count Records Read</strong> shows how many Access must read.</p><ol><li>Open the query <strong>Find Holt</strong>, and click <strong>Count Records Read</strong>.</li><li>Open the table <strong>Customers</strong> in <strong>Design View</strong>. Give the field <strong>Last_Name</strong> the right index.</li><li>Count again for <strong>Find Holt</strong>.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Find Holt",
+      "queries": [
+       {
+        "name": "Find Holt",
+        "sql": "SELECT CustomerID, Last_Name, Phone\nFROM Customers\nWHERE Last_Name = \"Holt\";"
+       }
+      ],
+      "lab": {
+       "tools": [
+        "count"
+       ],
+       "big": {
+        "Jobs": [
+         40000,
+         4
+        ],
+        "Customers": [
+         9000,
+         1
+        ]
+       },
+       "index": true
+      }
+     },
+     "hint": "Two customers can have the same last name. So the index must allow duplicates.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "Last_Name has the right index",
+       "fail": "The index of Last_Name is: {got}.",
+       "at": "T:Customers.f.Last_Name.ix",
+       "is": "Yes (Duplicates OK)"
+      },
+      {
+       "type": "x_did",
+       "label": "Find Holt uses the index now",
+       "fail": "Count the records again: {got}.",
+       "what": "count",
+       "is": {
+        "n": "Find Holt",
+        "hit": true
+       },
+       "last": true
+      }
+     ],
+     "solution": [
+      "[Count Records Read]",
+      "[Open Customers]",
+      "[Design View]",
+      "Field Last_Name: Indexed = Yes (Duplicates OK)",
+      "[Open Find Holt]",
+      "[Count Records Read]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slow-queries",
+   "title": "Slow Queries, and Performance Analyzer *",
+   "summary": "The index is there, but the query does not use it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Leave the field alone",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Full scan",
+       "say": "When Access must read every record of a table to find the answer."
+      },
+      {
+       "word": "Performance Analyzer",
+       "say": "A tool that looks at your tables and queries, and suggests changes such as a new index."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Full scan",
+       "say": "When Access must read every record of a table to find the answer"
+      },
+      {
+       "code": "Performance Analyzer",
+       "say": "A tool that looks at your tables and queries, and suggests changes such as a new index"
+      }
+     ],
+     "remember": [
+      "Leave the field alone on its side of the condition. A function around it, or a star at the start, stops the index."
+     ],
+     "image": {
+      "src": "access-expert/index-or-no-index.svg",
+      "alt": "Three pairs of conditions. The left ones stop the index: Year of Job_Date equals 2027, Like star end, Cost times 2 greater than 400. The right ones use it",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Database Tools > Analyze > Performance Analyzer",
+      "note": "It gives a <strong>Recommendation</strong>, a <strong>Suggestion</strong> or an <strong>Idea</strong>. For the first two, click <strong>Optimize</strong>, and Access makes the change. An Idea you do yourself. Back up first."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Town has an index. Which condition uses it?",
+     "options": [
+      "Town Like \"Thorn*\"",
+      "Town Like \"*by\"",
+      "Left(Town, 5) = \"Thorn\"",
+      "Len(Town) = 7"
+     ],
+     "answer": 0,
+     "explain": "The start of the word is known, so Access can jump to it in the sorted list.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Your database is slow over the network. What else helps?",
+     "options": [
+      "Open forms with only the records you need",
+      "Bigger letters on the forms",
+      "More colours in the reports",
+      "Longer field names"
+     ],
+     "answer": 0,
+     "explain": "A form that opens with all 40,000 jobs must read all of them. Open it with a condition.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Repair the query",
+     "html": "<p><strong>Jobs</strong> stands for a table with 40,000 records. The field <strong>Job_Date</strong> has an index already. But the query <strong>Big February</strong> puts functions around the field.</p><ol><li>Count the records that it reads.</li><li>Change the WHERE: use <strong>Between</strong> with the first and the last day of February 2027.</li><li>Run it, and count again. The answer must be the same six jobs.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date",
+          {
+           "index": "Yes (Duplicates OK)"
+          }
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Big February",
+      "queries": [
+       {
+        "name": "Big February",
+        "sql": "SELECT JobID, Job_Date, Cost\nFROM Jobs\nWHERE Year(Job_Date) = 2027\nAnd Month(Job_Date) = 2;"
+       }
+      ],
+      "lab": {
+       "tools": [
+        "run",
+        "count"
+       ],
+       "view": "sql",
+       "big": {
+        "Jobs": [
+         40000,
+         4
+        ],
+        "Customers": [
+         9000,
+         1
+        ]
+       }
+      }
+     },
+     "hint": "WHERE Job_Date Between #1-Feb-2027# And #28-Feb-2027#;",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "The answer is still the six jobs of February",
+       "fail": "The answer is different: {got}.",
+       "name": "Big February",
+       "sql": "SELECT JobID, Job_Date, Cost FROM Jobs WHERE Job_Date Between #2027-02-01# And #2027-02-28#"
+      },
+      {
+       "type": "x_text",
+       "label": "There is no function around Job_Date",
+       "fail": "Take Year and Month away.",
+       "at": "Q:Big February",
+       "not": [
+        "year\\s*\\(",
+        "month\\s*\\(",
+        "format\\s*\\("
+       ]
+      },
+      {
+       "type": "x_did",
+       "label": "The query uses the index now",
+       "fail": "Count the records again: {got}.",
+       "what": "count",
+       "is": {
+        "n": "Big February",
+        "hit": true
+       },
+       "last": true
+      }
+     ],
+     "solution": [
+      "[SQL View]",
+      "SQL:\nSELECT JobID, Job_Date, Cost\nFROM Jobs\nWHERE Job_Date Between\n#1-Feb-2027# And #28-Feb-2027#;",
+      "[Run]",
+      "[Count Records Read]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Ask the Performance Analyzer",
+     "html": "<p>Let Access look at the query <strong>Find Holt</strong>.</p><ol><li>Run the <strong>Performance Analyzer</strong> for <strong>Find Holt</strong>, and read the suggestion.</li><li>Make the index that it suggests.</li><li>Run it again. There must be no suggestion.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Find Holt",
+      "queries": [
+       {
+        "name": "Find Holt",
+        "sql": "SELECT CustomerID, Last_Name, Phone\nFROM Customers\nWHERE Last_Name = \"Holt\";"
+       }
+      ],
+      "lab": {
+       "tools": [
+        "perf"
+       ],
+       "big": {
+        "Jobs": [
+         40000,
+         4
+        ],
+        "Customers": [
+         9000,
+         1
+        ]
+       },
+       "index": true
+      }
+     },
+     "hint": "The suggestion names the table and the field.",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "You read the suggestion",
+       "fail": "Run the Performance Analyzer before you make the index.",
+       "what": "perf",
+       "is": {
+        "n": 1
+       }
+      },
+      {
+       "type": "x_did",
+       "label": "The second run has no suggestion",
+       "fail": "It still has {got} suggestion.",
+       "what": "perf",
+       "is": {
+        "n": 0
+       },
+       "last": true
+      },
+      {
+       "type": "x_at",
+       "label": "The index is there",
+       "fail": "The index of Last_Name is: {got}.",
+       "at": "T:Customers.f.Last_Name.ix",
+       "is": "Yes (Duplicates OK)"
+      }
+     ],
+     "solution": [
+      "[Performance Analyzer: Objects = Find Holt]",
+      "[Open Customers]",
+      "[Design View]",
+      "Field Last_Name: Indexed = Yes (Duplicates OK)",
+      "[Performance Analyzer: Objects = Find Holt]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "In real Access (optional)",
+     "html": "<p>Use a copy of a practice file. If you do not have Access, click Continue.</p><ol><li>Click <strong>Performance Analyzer</strong>. There is a tab for each kind of object, and one tab for all.</li><li>Choose the tab <strong>All Object Types</strong>, click <strong>Select All</strong> and <strong>OK</strong>.</li><li>The results have different signs. A green question mark, a light bulb: what is the light bulb? Type the word.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [],
+      "open": "",
+      "lab": {
+       "tools": [],
+       "ask": [
+        [
+         "w",
+         "The light bulb is an ..."
+        ]
+       ]
+      }
+     },
+     "hint": "Recommendation, Suggestion, or ...",
+     "checks": [
+      {
+       "type": "x_ans",
+       "label": "The light bulb",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "w",
+       "is": "idea"
+      }
+     ],
+     "solution": [
+      "Answer: w = Idea"
+     ],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "compact-and-repair",
+   "title": "Compact and Repair *",
+   "summary": "Why the file grows, and how it gets small again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Empty space",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Compact",
+       "say": "To make the file small again. Deleted records leave empty space in the file."
+      },
+      {
+       "word": "Repair",
+       "say": "To correct small damage in the file. Access does it together with compact."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Compact",
+       "say": "To make the file small again. Deleted records leave empty space in the file"
+      },
+      {
+       "code": "Repair",
+       "say": "To correct small damage in the file. Access does it together with compact"
+      }
+     ],
+     "remember": [
+      "Back up, ask everybody to close the file, and then compact the back end."
+     ],
+     "image": {
+      "src": "access-expert/compact-the-file.svg",
+      "alt": "Before: a file with 9 blocks, 5 of them empty, 96 megabytes. After compact: the 4 full blocks stand together, 34 megabytes",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "File > Info > Compact & Repair Database",
+      "note": "The back end grows most. Open the <strong>back end</strong> itself, and compact it. The option <strong>Compact on Close</strong> is for a small file with one user. Do not use it for a shared back end."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You deleted 5,000 old records. The file has the same size as before. Why?",
+     "options": [
+      "The space is empty, but still in the file",
+      "The records are only hidden",
+      "The delete query did not run",
+      "Access keeps a secret backup"
+     ],
+     "answer": 0,
+     "explain": "Compact gives the space back.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Access says: the database is already opened by a user on BEN-PC. What do you do?",
+     "options": [
+      "Ask Ben to close it, and try again",
+      "Switch off Ben's computer",
+      "Compact it anyway with Shift",
+      "Copy the file and delete the old one"
+     ],
+     "answer": 0,
+     "explain": "If you switch off his computer, you can damage the file.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Make it small again",
+     "html": "<p>The back end has <strong>96 MB</strong>, and it is slow.</p><ol><li><strong>Back up</strong> to the <strong>Backup disk</strong>.</li><li>Try <strong>Compact and Repair Database</strong> with <strong>boiler-care_be.accdb</strong>. Somebody has it open.</li><li><strong>Ask Ben to Close Access</strong>, and try again.</li><li>Type the new size.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ]
+      ],
+      "open": "",
+      "lab": {
+       "tools": [
+        "disk",
+        "backup",
+        "compact",
+        "ask"
+       ],
+       "disk": {
+        "me": "boiler-care.accdb",
+        "at": "Ana's PC",
+        "places": [
+         "Ana's PC",
+         "Office server",
+         "Backup disk"
+        ],
+        "files": [
+         {
+          "n": "boiler-care_be.accdb",
+          "at": "Office server",
+          "v": 0,
+          "mb": 96,
+          "small": 34,
+          "busy": true
+         }
+        ],
+        "v": 1
+       },
+       "ask": [
+        [
+         "mb",
+         "The new size in MB"
+        ]
+       ]
+      }
+     },
+     "hint": "The File Explorer shows the size next to the file.",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "You made a backup first",
+       "fail": "Back up {got}. Use Reset database, and begin with the backup.",
+       "what": "backup",
+       "is": {},
+       "before": "compact"
+      },
+      {
+       "type": "x_did",
+       "label": "The back end is compact",
+       "fail": "Not yet: {got}.",
+       "what": "compact",
+       "is": {
+        "n": "boiler-care_be.accdb"
+       }
+      },
+      {
+       "type": "x_ans",
+       "label": "You read the new size",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "mb",
+       "is": [
+        "34",
+        "34 mb"
+       ]
+      }
+     ],
+     "solution": [
+      "[Back Up Database: Save in = Backup disk]",
+      "[Ask Ben to Close Access]",
+      "[Compact and Repair Database: File = boiler-care_be.accdb (Office server)]",
+      "Answer: mb = 34"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "In real Access (optional)",
+     "html": "<p>Use a copy of a practice file. If you do not have Access, click Continue.</p><ol><li>Look at the size of the file in the File Explorer.</li><li>Open it, and compact it. Look at the size again.</li><li>Is the file smaller now, the same, or bigger? Type one word.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [],
+      "open": "",
+      "lab": {
+       "tools": [],
+       "ask": [
+        [
+         "w",
+         "smaller, same or bigger"
+        ]
+       ]
+      }
+     },
+     "hint": "A new practice file has not much empty space, so every answer is possible.",
+     "checks": [
+      {
+       "type": "x_ans",
+       "label": "You compared the two sizes",
+       "fail": "Type smaller, same or bigger.",
+       "id": "w",
+       "is": [
+        "smaller",
+        "same",
+        "bigger",
+        "the same"
+       ]
+      }
+     ],
+     "solution": [
+      "Answer: w = smaller"
+     ],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "a-backup-plan",
+   "title": "A Backup Plan, and a Restore Test *",
+   "summary": "One day you will need it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "When, where, how long",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Backup plan",
+       "say": "A rule that says when, where and how long you keep backups."
+      },
+      {
+       "word": "Restore",
+       "say": "To bring lost data back from a backup."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Backup plan",
+       "say": "A rule that says when, where and how long you keep backups"
+      },
+      {
+       "code": "Restore",
+       "say": "To bring lost data back from a backup"
+      }
+     ],
+     "remember": [
+      "A backup that you never tested is only a hope. Restore one table each month to see that it works."
+     ],
+     "image": {
+      "src": "access-expert/a-backup-plan.svg",
+      "alt": "A plan: each evening on the backup disk, each Friday a copy in another building, each month a restore test",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Back up the <strong>back end</strong>, because the data is there. Back up the .accdb of the front end each time you change it.</p><p>To restore one table, import it from the backup file with <strong>New Data Source &gt; From Database &gt; Access</strong>. First keep the damaged table under another name.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "The backup disk is always next to the server. What is the problem?",
+     "options": [
+      "Fire or a thief takes both",
+      "The disk gets too warm",
+      "The backup is too slow",
+      "There is no problem"
+     ],
+     "answer": 0,
+     "explain": "Keep one copy in another building.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Ben deleted 6 jobs on Monday. You see it on Thursday. You have only one backup, from Wednesday. What now?",
+     "options": [
+      "The jobs are lost: keep older backups too",
+      "Restore the backup from Wednesday",
+      "Undo it with Ctrl + Z",
+      "Compact the database"
+     ],
+     "answer": 0,
+     "explain": "The backup from Wednesday has the mistake in it already. That is why the plan says 14 days.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "The day after",
+     "html": "<p>It is Monday evening.</p><ol><li><strong>Back up</strong> to the <strong>Backup disk</strong>.</li><li><strong>Test the Backup:</strong> how many <strong>Jobs</strong> are in it? Type the number.</li><li>Click <strong>Next Day</strong>, and read what Ben did.</li><li><strong>Restore</strong> the table <strong>Jobs</strong> from the backup.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ]
+      ],
+      "open": "",
+      "lab": {
+       "tools": [
+        "disk",
+        "backup",
+        "testbk",
+        "next",
+        "restore"
+       ],
+       "disk": {
+        "me": "boiler-care.accdb",
+        "at": "Ana's PC",
+        "places": [
+         "Ana's PC",
+         "Office server",
+         "Backup disk"
+        ],
+        "files": [
+         {
+          "n": "boiler-care_be.accdb",
+          "at": "Office server",
+          "v": 0
+         }
+        ],
+        "v": 1
+       },
+       "today": "2027-03-01",
+       "next": [
+        {
+         "say": "Ben wanted to delete the paid jobs of an old customer. He forgot the WHERE for the customer. All paid jobs are gone.",
+         "sql": [
+          "DELETE FROM Jobs WHERE Paid = True"
+         ]
+        }
+       ],
+       "ask": [
+        [
+         "n",
+         "Jobs in the backup"
+        ]
+       ]
+      }
+     },
+     "hint": "Restore Table needs the backup file and the name of the table.",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "You tested the backup",
+       "fail": "Click Test the Backup.",
+       "what": "testbk",
+       "is": {}
+      },
+      {
+       "type": "x_ans",
+       "label": "The backup has 12 jobs",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "n",
+       "is": "12"
+      },
+      {
+       "type": "x_at",
+       "label": "It is the next day",
+       "fail": "Click Next Day.",
+       "at": "day",
+       "is": 1
+      },
+      {
+       "type": "x_did",
+       "label": "You restored Jobs",
+       "fail": "Not yet: {got}.",
+       "what": "restore",
+       "is": {
+        "n": "Jobs"
+       }
+      },
+      {
+       "type": "x_data",
+       "label": "All 12 jobs are back",
+       "fail": "I found: {got}.",
+       "sql": "SELECT Count(*), Sum(Cost) FROM Jobs",
+       "is": "12|$1,920.00"
+      }
+     ],
+     "solution": [
+      "[Back Up Database: Save in = Backup disk]",
+      "[Test the Backup: Backup = boiler-care_be_2027-03-01.accdb (Backup disk)]",
+      "Answer: n = 12",
+      "[Next Day]",
+      "[Restore Table: Backup = boiler-care_be_2027-03-01.accdb (Backup disk); Table = Jobs]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "document-your-database",
+   "title": "Document Your Database: Documenter and Object Dependencies *",
+   "summary": "Write it down for the person who comes after you.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Who needs whom?",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Database Documenter",
+       "say": "A tool that writes a list of all the fields, settings and links of an object."
+      },
+      {
+       "word": "Object Dependencies",
+       "say": "A list that shows which objects need this one, and which ones it needs."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Database Documenter",
+       "say": "A tool that writes a list of all the fields, settings and links of an object"
+      },
+      {
+       "code": "Object Dependencies",
+       "say": "A list that shows which objects need this one, and which ones it needs"
+      }
+     ],
+     "remember": [
+      "Before you delete an object, look at Object Dependencies. Then search the macros and the code too."
+     ],
+     "image": {
+      "src": "access-expert/what-depends-on-what.svg",
+      "alt": "The table Jobs in the middle. The queries Open jobs and Old test and the form Job form depend on it. The report Open list depends on the query. The query Old test has no object that needs it",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Database Tools > Relationships > Object Dependencies",
+      "note": "The Documenter is in <strong>Database Tools &gt; Analyze</strong>. Its list is long: use <strong>Options</strong> to choose what you need, and save it as a PDF."
+     },
+     "after": "<p>Object Dependencies needs the option <strong>Track name AutoCorrect info</strong>. It does not look into macros and VBA code.</p><p>Write one more page by hand: what the database is for, where the files are, who has the password, and whom to call.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Object Dependencies shows nothing for a query. Can you delete it now?",
+     "options": [
+      "Search the macros and the code first",
+      "Yes, nobody needs it",
+      "No, you must never delete queries",
+      "Only after a compact"
+     ],
+     "answer": 0,
+     "explain": "DoCmd.OpenQuery in a button does not show in the list.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the best note in the description of a table?",
+     "options": [
+      "One row for each repair or service visit",
+      "This table has a lot of data",
+      "Made by Ana in January",
+      "Do not change this table"
+     ],
+     "answer": 0,
+     "explain": "It says what one record is. A new colleague understands the table at once.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Clean up safely",
+     "html": "<p>There are three queries. Which one can go?</p><ol><li>Look at the <strong>Object Dependencies</strong> of <strong>Open jobs</strong>. How many objects need it? Type the number.</li><li>Look at <strong>Old test</strong> and <strong>Reminders</strong> too. The office opens Reminders by hand each Friday.</li><li><strong>Back up</strong>, and delete the query that nobody needs.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ]
+      ],
+      "open": "Open jobs",
+      "queries": [
+       {
+        "name": "Open jobs",
+        "sql": "SELECT JobID, CustomerID, Cost\nFROM Jobs\nWHERE Paid = False;"
+       },
+       {
+        "name": "Old test",
+        "sql": "SELECT *\nFROM Jobs\nWHERE Cost > 100;"
+       },
+       {
+        "name": "Reminders",
+        "sql": "SELECT Customers.Last_Name, Customers.Phone\nFROM Customers INNER JOIN [Open jobs]\nON Customers.CustomerID = [Open jobs].CustomerID;"
+       }
+      ],
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Open list",
+        "of": "Open jobs",
+        "title": "Open jobs",
+        "width": 14,
+        "columns": [
+         "JobID",
+         "CustomerID",
+         "Cost"
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "deps",
+        "backup",
+        "delobj"
+       ],
+       "ask": [
+        [
+         "n",
+         "Objects that need Open jobs"
+        ]
+       ]
+      }
+     },
+     "hint": "Open jobs is in another query and in a report.",
+     "checks": [
+      {
+       "type": "x_ans",
+       "label": "Two objects need Open jobs",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "n",
+       "is": [
+        "2",
+        "two"
+       ]
+      },
+      {
+       "type": "x_did",
+       "label": "You looked at Old test before you deleted it",
+       "fail": "Look at the Object Dependencies of Old test.",
+       "what": "deps",
+       "is": {
+        "n": "Old test"
+       }
+      },
+      {
+       "type": "x_did",
+       "label": "You made a backup",
+       "fail": "Click Back Up Database.",
+       "what": "backup",
+       "is": {}
+      },
+      {
+       "type": "x_at",
+       "label": "Old test is deleted",
+       "fail": "It is still there.",
+       "at": "Q:Old test",
+       "gone": true
+      },
+      {
+       "type": "x_at",
+       "label": "Open jobs is still there",
+       "fail": "You deleted Open jobs. Click Undo.",
+       "at": "Q:Open jobs"
+      },
+      {
+       "type": "x_at",
+       "label": "Reminders is still there",
+       "fail": "You deleted Reminders. Click Undo.",
+       "at": "Q:Reminders"
+      }
+     ],
+     "solution": [
+      "[Object Dependencies: Object = Open jobs]",
+      "Answer: n = 2",
+      "[Object Dependencies: Object = Old test]",
+      "[Back Up Database]",
+      "[Delete Object: Object = Old test]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Read the Documenter",
+     "html": "<p>Run the <strong>Database Documenter</strong> for the table <strong>Jobs</strong>. Answer from its list:</p><ul><li>Which field is the primary key?</li><li>What is the size of <strong>Kind</strong>?</li></ul>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ]
+      ],
+      "open": "Jobs",
+      "lab": {
+       "tools": [
+        "docu"
+       ],
+       "ask": [
+        [
+         "k",
+         "The primary key"
+        ],
+        [
+         "s",
+         "The size of Kind"
+        ]
+       ]
+      }
+     },
+     "hint": "The list is under the table.",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "You ran the Documenter for Jobs",
+       "fail": "I found: {got}.",
+       "what": "docu",
+       "is": {
+        "n": "Jobs"
+       }
+      },
+      {
+       "type": "x_ans",
+       "label": "The primary key is right",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "k",
+       "is": "jobid"
+      },
+      {
+       "type": "x_ans",
+       "label": "The size is right",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "s",
+       "is": "10"
+      }
+     ],
+     "solution": [
+      "[Database Documenter: Object = Jobs]",
+      "Answer: k = JobID",
+      "Answer: s = 10"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "In real Access (optional)",
+     "html": "<p>If you do not have Access, click Continue.</p><ol><li>Open a practice file, and click <strong>Database Documenter</strong>.</li><li>Choose the tab <strong>Tables</strong>, tick one table, and click <strong>OK</strong>.</li><li>Access shows a report. In the tab Print Preview, you can export it as a ... Type one kind of file.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [],
+      "open": "",
+      "lab": {
+       "tools": [],
+       "ask": [
+        [
+         "w",
+         "A kind of file"
+        ]
+       ]
+      }
+     },
+     "hint": "The most useful one has three letters, and every computer can open it.",
+     "checks": [
+      {
+       "type": "x_ans",
+       "label": "A kind of file that Access can export",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "w",
+       "is": [
+        "pdf",
+        "pdf or xps",
+        "xps",
+        "word",
+        "text",
+        "text file",
+        "rtf",
+        "excel",
+        "html",
+        "xml"
+       ]
+      }
+     ],
+     "solution": [
+      "Answer: w = PDF"
+     ],
+     "optional": true
+    }
+   ]
+  },
+  {
+   "id": "a-monthly-check",
+   "title": "A Monthly Check, and When to Move to SQL Server *",
+   "summary": "Fifteen minutes that save a week.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The same list, every month",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Database server",
+       "say": "A program such as SQL Server that keeps the data for many users at once."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Database server",
+       "say": "A program such as SQL Server that keeps the data for many users at once"
+      }
+     ],
+     "remember": [
+      "Do the same short check every month, and write down the size of the file."
+     ],
+     "image": {
+      "src": "access-expert/monthly-check.svg",
+      "alt": "A list with five ticks: backup and restore test, compact, links, slow queries, old records and old users. Under it: time for a database server when there are more than about 20 users, people at home, or a file near 2 gigabytes",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>One Access file can hold <strong>2 GB</strong>, and up to <strong>255</strong> people can open it at the same time. In real life, it gets slow long before that. Many offices change to a server at about 20 users who type all day.</p><p>You do not lose your work: the tables move to <strong>SQL Server</strong>, and your front end keeps its forms and reports. Only the links change.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Three people work at home and need the database over the internet. What fits best?",
+     "options": [
+      "The tables on a database server",
+      "The back end on OneDrive",
+      "The back end by e-mail each evening",
+      "A USB stick for each person"
+     ],
+     "answer": 0,
+     "explain": "Access files are made for an office network.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "The back end had 34 MB in January, 35 in February and 380 in March. What do you do?",
+     "options": [
+      "Find out what grew, such as pictures",
+      "Nothing, files always grow",
+      "Move to a server today",
+      "Delete the front end"
+     ],
+     "answer": 0,
+     "explain": "A sudden jump has a reason. That is why you write the size down.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "The first Monday",
+     "html": "<p>Do the monthly check for boiler-care:</p><ol><li><strong>Back up</strong> to the <strong>Backup disk</strong>, and <strong>Test the Backup</strong>.</li><li><strong>Compact</strong> the back end.</li><li><strong>Refresh</strong> the links of all tables in the <strong>Linked Table Manager</strong>.</li><li>Type the size of the back end after compact.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ],
+        "link": "access",
+        "file": "boiler-care_be.accdb",
+        "place": "Office server"
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ]
+      ],
+      "open": "",
+      "lab": {
+       "tools": [
+        "disk",
+        "backup",
+        "testbk",
+        "compact",
+        "ltm"
+       ],
+       "disk": {
+        "me": "boiler-care.accdb",
+        "at": "Ana's PC",
+        "places": [
+         "Ana's PC",
+         "Office server",
+         "Backup disk"
+        ],
+        "files": [
+         {
+          "n": "boiler-care_be.accdb",
+          "at": "Office server",
+          "v": 0,
+          "mb": 58,
+          "small": 35
+         }
+        ],
+        "v": 1
+       },
+       "today": "2027-04-05",
+       "ask": [
+        [
+         "mb",
+         "The size in MB"
+        ]
+       ]
+      }
+     },
+     "hint": "In the Linked Table Manager: Do = Refresh, and tick both tables.",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "You made a backup before compact",
+       "fail": "Back up {got}. Use Reset database, and begin with the backup.",
+       "what": "backup",
+       "is": {},
+       "before": "compact"
+      },
+      {
+       "type": "x_did",
+       "label": "You tested the backup",
+       "fail": "Click Test the Backup.",
+       "what": "testbk",
+       "is": {}
+      },
+      {
+       "type": "x_did",
+       "label": "The back end is compact",
+       "fail": "Not yet: {got}.",
+       "what": "compact",
+       "is": {
+        "n": "boiler-care_be.accdb"
+       }
+      },
+      {
+       "type": "x_did",
+       "label": "All the links work",
+       "fail": "Refresh the links.",
+       "what": "refresh",
+       "is": {
+        "bad": 0
+       }
+      },
+      {
+       "type": "x_ans",
+       "label": "You noted the size",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "mb",
+       "is": [
+        "35",
+        "35 mb"
+       ]
+      }
+     ],
+     "solution": [
+      "[Back Up Database: Save in = Backup disk]",
+      "[Test the Backup: Backup = boiler-care_be_2027-04-05.accdb (Backup disk)]",
+      "[Compact and Repair Database: File = boiler-care_be.accdb (Office server)]",
+      "[Linked Table Manager: Do = Refresh; Tables = Customers, Jobs]",
+      "Answer: mb = 35"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "steady-hands-scaffolding",
+   "title": "Quiz and Project: Steady Hands Scaffolding",
+   "summary": "Answer the section quiz, then look after a scaffolding database.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which condition uses the index of Start_Date?",
+     "options": [
+      "Start_Date >= #1-Feb-2027#",
+      "Month(Start_Date) = 2",
+      "Year(Start_Date) = 2027",
+      "Format(Start_Date, \"mm\") = \"02\""
+     ],
+     "answer": 0,
+     "explain": "The field stands alone on its side.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What must you do before Compact and Repair?",
+     "options": [
+      "Back up, and make sure nobody uses the file",
+      "Delete all the indexes of the tables",
+      "Restart the server in the office",
+      "Make an ACCDE file of the front end"
+     ],
+     "answer": 0,
+     "explain": "Nobody else may have the file open.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a restore test?",
+     "options": [
+      "You bring a table back from a backup, to see that it works",
+      "You delete a table, to see if somebody needs it",
+      "You start the computer again after a backup",
+      "You copy the backup disk to a second backup disk"
+     ],
+     "answer": 0,
+     "explain": "Only a tested backup is a good backup.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which tool shows the size and type of every field?",
+     "options": [
+      "Database Documenter",
+      "Object Dependencies",
+      "Performance Analyzer",
+      "Linked Table Manager"
+     ],
+     "answer": 0,
+     "explain": "Its list is a good start for your notes.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: a fast query",
+     "html": "<p><strong>Hires</strong> stands for a table with 25,000 records.</p><ol><li>Give the field <strong>Start_Date</strong> an index with duplicates.</li><li>Change the query <strong>Hires of February</strong>, so that it can use the index. The answer must stay the same.</li><li><strong>Run</strong> it, and <strong>Count Records Read</strong>.</li></ol>",
+     "base": {
+      "file": "steady-hands",
+      "tables": [
+       {
+        "name": "Sites",
+        "fields": [
+         [
+          "SiteID",
+          "auto"
+         ],
+         [
+          "Client",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ]
+        ],
+        "key": "SiteID",
+        "rows": [
+         [
+          1,
+          "Hill Roofing",
+          "4 Ferry Road",
+          "Eastmoor"
+         ],
+         [
+          2,
+          "Mrs Adeyemi",
+          "19 Oak Street",
+          "Thornby"
+         ],
+         [
+          3,
+          "Bright Windows",
+          "2 Ferry Road",
+          "Eastmoor"
+         ],
+         [
+          4,
+          "Parish Hall",
+          "1 Church Lane",
+          "Millbeck"
+         ]
+        ]
+       },
+       {
+        "name": "Hires",
+        "fields": [
+         [
+          "HireID",
+          "auto"
+         ],
+         [
+          "SiteID",
+          "number"
+         ],
+         [
+          "Start_Date",
+          "date"
+         ],
+         [
+          "Weeks",
+          "number"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "key": "HireID",
+        "rows": [
+         [
+          1,
+          1,
+          "2027-01-11",
+          3,
+          540,
+          true
+         ],
+         [
+          2,
+          2,
+          "2027-01-25",
+          2,
+          310,
+          true
+         ],
+         [
+          3,
+          3,
+          "2027-02-08",
+          4,
+          760,
+          false
+         ],
+         [
+          4,
+          1,
+          "2027-02-15",
+          2,
+          380,
+          false
+         ],
+         [
+          5,
+          4,
+          "2027-02-22",
+          6,
+          1120,
+          false
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Sites",
+        "SiteID",
+        "Hires",
+        "SiteID",
+        true
+       ]
+      ],
+      "open": "Hires of February",
+      "queries": [
+       {
+        "name": "Hires of February",
+        "sql": "SELECT HireID, Start_Date, Price\nFROM Hires\nWHERE Format(Start_Date, \"yyyymm\") = \"202702\";"
+       }
+      ],
+      "lab": {
+       "tools": [
+        "run",
+        "count"
+       ],
+       "today": "2027-03-01",
+       "big": {
+        "Hires": [
+         25000,
+         5
+        ]
+       },
+       "index": true
+      }
+     },
+     "hint": "Between #1-Feb-2027# And #28-Feb-2027#, and no Format.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "Start_Date has an index",
+       "fail": "The index of Start_Date is: {got}.",
+       "at": "T:Hires.f.Start_Date.ix",
+       "is": "Yes (Duplicates OK)"
+      },
+      {
+       "type": "x_same",
+       "label": "The answer is still the hires 3, 4 and 5",
+       "fail": "The answer is different: {got}.",
+       "name": "Hires of February",
+       "sql": "SELECT HireID, Start_Date, Price FROM Hires WHERE Start_Date Between #2027-02-01# And #2027-02-28#"
+      },
+      {
+       "type": "x_did",
+       "label": "The query uses the index",
+       "fail": "Count the records again: {got}.",
+       "what": "count",
+       "is": {
+        "n": "Hires of February",
+        "hit": true
+       },
+       "last": true
+      }
+     ],
+     "solution": [
+      "[Open Hires]",
+      "[Design View]",
+      "Field Start_Date: Indexed = Yes (Duplicates OK)",
+      "[Open Hires of February]",
+      "[SQL View]",
+      "SQL:\nSELECT HireID, Start_Date, Price\nFROM Hires\nWHERE Start_Date Between\n#1-Feb-2027# And #28-Feb-2027#;",
+      "[Run]",
+      "[Count Records Read]"
+     ],
+     "practice": true,
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: the monthly check",
+     "html": "<p>The back end has 120 MB, and Ben has it open.</p><ol><li><strong>Back up</strong> to the <strong>Backup disk</strong>, and <strong>test</strong> the backup.</li><li>Make sure that nobody has the file open, and <strong>compact</strong> it.</li><li>Type the new size.</li></ol>",
+     "base": {
+      "file": "steady-hands",
+      "tables": [
+       {
+        "name": "Sites",
+        "fields": [
+         [
+          "SiteID",
+          "auto"
+         ],
+         [
+          "Client",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ]
+        ],
+        "key": "SiteID",
+        "rows": [
+         [
+          1,
+          "Hill Roofing",
+          "4 Ferry Road",
+          "Eastmoor"
+         ],
+         [
+          2,
+          "Mrs Adeyemi",
+          "19 Oak Street",
+          "Thornby"
+         ],
+         [
+          3,
+          "Bright Windows",
+          "2 Ferry Road",
+          "Eastmoor"
+         ],
+         [
+          4,
+          "Parish Hall",
+          "1 Church Lane",
+          "Millbeck"
+         ]
+        ],
+        "link": "access",
+        "file": "steady-hands_be.accdb",
+        "place": "Office server"
+       },
+       {
+        "name": "Hires",
+        "fields": [
+         [
+          "HireID",
+          "auto"
+         ],
+         [
+          "SiteID",
+          "number"
+         ],
+         [
+          "Start_Date",
+          "date"
+         ],
+         [
+          "Weeks",
+          "number"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "key": "HireID",
+        "rows": [
+         [
+          1,
+          1,
+          "2027-01-11",
+          3,
+          540,
+          true
+         ],
+         [
+          2,
+          2,
+          "2027-01-25",
+          2,
+          310,
+          true
+         ],
+         [
+          3,
+          3,
+          "2027-02-08",
+          4,
+          760,
+          false
+         ],
+         [
+          4,
+          1,
+          "2027-02-15",
+          2,
+          380,
+          false
+         ],
+         [
+          5,
+          4,
+          "2027-02-22",
+          6,
+          1120,
+          false
+         ]
+        ],
+        "link": "access",
+        "file": "steady-hands_be.accdb",
+        "place": "Office server"
+       }
+      ],
+      "relations": [
+       [
+        "Sites",
+        "SiteID",
+        "Hires",
+        "SiteID",
+        true
+       ]
+      ],
+      "open": "",
+      "lab": {
+       "tools": [
+        "disk",
+        "backup",
+        "testbk",
+        "ask",
+        "compact"
+       ],
+       "today": "2027-03-01",
+       "disk": {
+        "me": "steady-hands.accdb",
+        "at": "Ana's PC",
+        "places": [
+         "Ana's PC",
+         "Office server",
+         "Backup disk"
+        ],
+        "files": [
+         {
+          "n": "steady-hands_be.accdb",
+          "at": "Office server",
+          "v": 0,
+          "mb": 120,
+          "small": 41,
+          "busy": true
+         }
+        ],
+        "v": 1
+       },
+       "ask": [
+        [
+         "mb",
+         "The new size in MB"
+        ]
+       ]
+      }
+     },
+     "hint": "Ask Ben first.",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "You made a backup first",
+       "fail": "Back up {got}. Use Reset database, and begin with the backup.",
+       "what": "backup",
+       "is": {},
+       "before": "compact"
+      },
+      {
+       "type": "x_did",
+       "label": "You tested the backup",
+       "fail": "Click Test the Backup.",
+       "what": "testbk",
+       "is": {}
+      },
+      {
+       "type": "x_did",
+       "label": "The back end is compact",
+       "fail": "Not yet: {got}.",
+       "what": "compact",
+       "is": {
+        "n": "steady-hands_be.accdb"
+       }
+      },
+      {
+       "type": "x_ans",
+       "label": "You noted the new size",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "mb",
+       "is": [
+        "41",
+        "41 mb"
+       ]
+      }
+     ],
+     "solution": [
+      "[Back Up Database: Save in = Backup disk]",
+      "[Test the Backup: Backup = steady-hands_be_2027-03-01.accdb (Backup disk)]",
+      "[Ask Ben to Close Access]",
+      "[Compact and Repair Database: File = steady-hands_be.accdb (Office server)]",
+      "Answer: mb = 41"
+     ],
+     "practice": true,
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 3: an accident",
+     "html": "<p>Do this in order:</p><ol><li><strong>Back up</strong> to the <strong>Backup disk</strong>.</li><li>Click <strong>Next Day</strong>, and read what happened. <strong>Restore</strong> the damaged table.</li><li>One of the two queries is not needed by any object. Find it with <strong>Object Dependencies</strong>, and <strong>delete</strong> it.</li></ol>",
+     "base": {
+      "file": "steady-hands",
+      "tables": [
+       {
+        "name": "Sites",
+        "fields": [
+         [
+          "SiteID",
+          "auto"
+         ],
+         [
+          "Client",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ]
+        ],
+        "key": "SiteID",
+        "rows": [
+         [
+          1,
+          "Hill Roofing",
+          "4 Ferry Road",
+          "Eastmoor"
+         ],
+         [
+          2,
+          "Mrs Adeyemi",
+          "19 Oak Street",
+          "Thornby"
+         ],
+         [
+          3,
+          "Bright Windows",
+          "2 Ferry Road",
+          "Eastmoor"
+         ],
+         [
+          4,
+          "Parish Hall",
+          "1 Church Lane",
+          "Millbeck"
+         ]
+        ],
+        "link": "access",
+        "file": "steady-hands_be.accdb",
+        "place": "Office server"
+       },
+       {
+        "name": "Hires",
+        "fields": [
+         [
+          "HireID",
+          "auto"
+         ],
+         [
+          "SiteID",
+          "number"
+         ],
+         [
+          "Start_Date",
+          "date"
+         ],
+         [
+          "Weeks",
+          "number"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "key": "HireID",
+        "rows": [
+         [
+          1,
+          1,
+          "2027-01-11",
+          3,
+          540,
+          true
+         ],
+         [
+          2,
+          2,
+          "2027-01-25",
+          2,
+          310,
+          true
+         ],
+         [
+          3,
+          3,
+          "2027-02-08",
+          4,
+          760,
+          false
+         ],
+         [
+          4,
+          1,
+          "2027-02-15",
+          2,
+          380,
+          false
+         ],
+         [
+          5,
+          4,
+          "2027-02-22",
+          6,
+          1120,
+          false
+         ]
+        ],
+        "link": "access",
+        "file": "steady-hands_be.accdb",
+        "place": "Office server"
+       }
+      ],
+      "relations": [
+       [
+        "Sites",
+        "SiteID",
+        "Hires",
+        "SiteID",
+        true
+       ]
+      ],
+      "open": "",
+      "queries": [
+       {
+        "name": "Still out",
+        "sql": "SELECT HireID, SiteID, Weeks\nFROM Hires\nWHERE Returned = False;"
+       },
+       {
+        "name": "Copy of Still out",
+        "sql": "SELECT HireID, SiteID\nFROM Hires\nWHERE Returned = False;"
+       }
+      ],
+      "reports": [
+       {
+        "name": "Out list",
+        "of": "Still out",
+        "title": "Still out",
+        "width": 14,
+        "columns": [
+         "HireID",
+         "SiteID",
+         "Weeks"
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "disk",
+        "backup",
+        "next",
+        "restore",
+        "deps",
+        "delobj"
+       ],
+       "today": "2027-03-01",
+       "disk": {
+        "me": "steady-hands.accdb",
+        "at": "Ana's PC",
+        "places": [
+         "Ana's PC",
+         "Office server",
+         "Backup disk"
+        ],
+        "files": [
+         {
+          "n": "steady-hands_be.accdb",
+          "at": "Office server",
+          "v": 0
+         }
+        ],
+        "v": 1
+       },
+       "next": [
+        {
+         "say": "Somebody ran an old update query by mistake. Every price in the table Hires is 0 now.",
+         "sql": [
+          "UPDATE Hires SET Price = 0"
+         ]
+        }
+       ]
+      }
+     },
+     "hint": "The report Out list needs one of the two queries.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "It is the next day",
+       "fail": "Click Next Day.",
+       "at": "day",
+       "is": 1
+      },
+      {
+       "type": "x_data",
+       "label": "The prices are back",
+       "fail": "I found: {got}.",
+       "sql": "SELECT Sum(Price), Count(*) FROM Hires",
+       "is": "$3,110.00|5"
+      },
+      {
+       "type": "x_did",
+       "label": "You looked at the dependencies",
+       "fail": "Click Object Dependencies.",
+       "what": "deps",
+       "is": {}
+      },
+      {
+       "type": "x_at",
+       "label": "The query that nobody needs is deleted",
+       "fail": "It is still there.",
+       "at": "Q:Copy of Still out",
+       "gone": true
+      },
+      {
+       "type": "x_at",
+       "label": "Still out is still there",
+       "fail": "You deleted Still out. Click Undo.",
+       "at": "Q:Still out"
+      }
+     ],
+     "solution": [
+      "[Back Up Database: Save in = Backup disk]",
+      "[Next Day]",
+      "[Restore Table: Backup = steady-hands_be_2027-03-01.accdb (Backup disk); Table = Hires]",
+      "[Object Dependencies: Object = Still out]",
+      "[Object Dependencies: Object = Copy of Still out]",
+      "[Delete Object: Object = Copy of Still out]"
+     ],
+     "practice": true,
+     "project": true
+    }
+   ]
+  }
+ ]
+}
