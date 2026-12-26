@@ -300,6 +300,9 @@ def brand(d, data, slides):   # the colours and the fonts of the brand, and the 
 P.DECK.append(brand)
 
 
+P.OWN["greenbus"] = art
+
+
 def main(n):
     for k in range(2 if n == 11 else 1):
         data = json.loads(subprocess.run(["node", "scripts/dump_powerpoint_expert.js", str(n), str(k)], capture_output=True, text=True, check=True, cwd=P.ROOT).stdout)

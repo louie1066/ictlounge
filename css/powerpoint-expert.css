@@ -40,3 +40,10 @@
 .ppx-code textarea { flex: 1; min-width: 0; padding: 0.5rem; border: 0; font: inherit; color: #111827; background: #ffffff; resize: vertical; white-space: pre; overflow-x: auto; }
 .ppx-vbad { margin: 0.4rem 0; padding: 0.5rem 0.7rem; border-left: 5px solid #b91c1c; background: #fee2e2; color: #7f1d1d; }
 .ppx-vrow { align-items: flex-end; }
+
+/* 10. The final check */
+.ppx-level { padding: 0.5rem 0.7rem; border-left: 5px solid #b91c1c; background: #fef2f2; color: #1f2937; } .ppx-level-1 { border-color: #b45309; background: #fffbeb; } .ppx-level-2 { border-color: #1d4ed8; background: #eff6ff; } .ppx-level p { margin: 0 0 0.3rem; }
+.ppx-find { display: block; width: 100%; margin: 0.25rem 0; text-align: left; white-space: normal; }
+.ppx-vtt { font-family: Consolas, "Courier New", monospace; }
+.ppx-bars p { display: flex; align-items: center; gap: 0.5rem; margin: 0.25rem 0; } .ppx-bars span { flex: 0 0 34%; } .ppx-bars b { flex: none; height: 1.1rem; background: #b7472a; } .ppx-bars em { font-style: normal; white-space: nowrap; }
+.ppx-size { text-align: center; } .ppx-size svg { max-width: 100%; height: 15rem; border: 2px solid #334155; background: #ffffff; }
