@@ -316,7 +316,22 @@
   {
    "number": 10,
    "title": "Keep It Fast and Safe",
-   "summary": "Indexes, slow queries, Compact and Repair, backups and a monthly check."
+   "summary": "Indexes, slow queries, Compact and Repair, backups and a monthly check.",
+   "picture": {
+    "src": "access-expert/section-10-fast.svg",
+    "alt": "A clock and an index: the index finds a job after 3 records, without it Access reads 4,000",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-10.json",
+   "notes": "notes-10.json",
+   "practice": {
+    "file": "access-expert/section-10-practice.accdb",
+    "code": "access-expert/section-10-code.txt",
+    "code_name": "SQL",
+    "answer": "access-expert/section-10-model-answer.pdf",
+    "text": "It has the tables of the project. Add the index, compact the file, make a backup and test it."
+   }
   },
   {
    "number": 11,

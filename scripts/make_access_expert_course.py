@@ -37,7 +37,7 @@ TEXT = {1: "It has the two tables of the project. Put it in one folder with the 
         8: "It has the two tables of the project in one file. First make the form Order form. Then split the file, and use two folders on your computer as Ana's PC and the server. The model answer has the steps.",
         9: "It has the tables of the project. Use it for the password and the change log. Practise passwords only on this file, and write the password down.",
         10: "It has the tables of the project. Add the index, compact the file, make a backup and test it."}   # what to do with the practice files of a section
-PRACTICE = {n: {"file": f"section-{n}-practice.accdb", **({"data": DATA[n]} if n in DATA else {}), **({"code": f"section-{n}-code.txt", "code_name": "SQL" if n in (3, 4) else "VBA code"} if (FILES / f"section-{n}-code.txt").exists() else {}), "answer": f"section-{n}-model-answer.pdf", "text": t}
+PRACTICE = {n: {"file": f"section-{n}-practice.accdb", **({"data": DATA[n]} if n in DATA else {}), **({"code": f"section-{n}-code.txt", "code_name": "SQL" if n in (3, 4, 10) else "VBA code"} if (FILES / f"section-{n}-code.txt").exists() else {}), "answer": f"section-{n}-model-answer.pdf", "text": t}
             for n, t in TEXT.items() if (FILES / f"section-{n}-practice.accdb").exists()}   # scripts/make_access_expert_practice.py makes the files
 SECTIONS = [
     ("Organise a Work Database", "Linked tables, objects from another file, captions, the Total Row and Replace."),
