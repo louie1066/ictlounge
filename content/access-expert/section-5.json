@@ -1,0 +1,3770 @@
+{
+ "lessons": [
+  {
+   "id": "three-kinds-of-macros",
+   "title": "What a Macro Is, and Three Kinds *",
+   "summary": "Let Access do several steps with one click.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Work that repeats itself",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><p>Every morning you open a form, go to a new record and look at a date. A macro can do all of this for you. You choose the steps from a list. You do not write code.</p>",
+     "terms": [
+      {
+       "word": "Macro",
+       "say": "A list of actions that Access does for you, one after the other."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Macro",
+       "say": "A list of actions that Access does for you, one after the other"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Where does the macro live?",
+     "html": "<!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Standalone macro",
+       "say": "A macro with its own name in the Navigation Pane. Many forms can use it."
+      },
+      {
+       "word": "Embedded macro",
+       "say": "A macro inside a form, a report or a button. It does not show in the Navigation Pane."
+      },
+      {
+       "word": "Data macro",
+       "say": "A macro inside a table. It runs when a record is added, changed or deleted."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Standalone macro",
+       "say": "A macro with its own name in the Navigation Pane. Many forms can use it"
+      },
+      {
+       "code": "Embedded macro",
+       "say": "A macro inside a form, a report or a button. It does not show in the Navigation Pane"
+      },
+      {
+       "code": "Data macro",
+       "say": "A macro inside a table. It runs when a record is added, changed or deleted"
+      }
+     ],
+     "remember": [
+      "A button for one form: embedded macro. The same steps in many places: standalone macro. A rule for the data: data macro."
+     ],
+     "image": {
+      "src": "access-expert/three-kinds-of-macros.svg",
+      "alt": "Three boxes. A standalone macro is used by two forms, an embedded macro is inside one button, and a data macro is inside a table",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Create > Macros & Code > Macro",
+      "note": "This makes a standalone macro. Embedded macros start in the Property Sheet of a form. Data macros start in an open table, on the tab <strong>Table</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A button on one form must close this form. Which kind of macro fits best?",
+     "options": [
+      "Embedded macro",
+      "Standalone macro",
+      "Data macro",
+      "AutoExec"
+     ],
+     "answer": 0,
+     "explain": "Only this button needs it, so it can live in the button.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Nobody may save a job of more than 10 hours, not in a form and not with a query. What do you use?",
+     "options": [
+      "A data macro",
+      "An embedded macro in the form",
+      "A standalone macro",
+      "A label with a note"
+     ],
+     "answer": 0,
+     "explain": "The rule must be in the table, because a query does not use the form.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You look for the macro of a button in the Navigation Pane, and it is not there. Why?",
+     "options": [
+      "It is an embedded macro",
+      "It is hidden",
+      "It was deleted",
+      "It has no name yet"
+     ],
+     "answer": 0,
+     "explain": "Embedded macros are part of the form. Open the Property Sheet, tab Event.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Run a macro",
+     "html": "<p>The macro <strong>Morning</strong> is ready. Click <strong>Run Macro</strong> and look at what happens. Then answer the questions under the database.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Morning",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "macros": [
+       {
+        "name": "Morning",
+        "actions": [
+         {
+          "a": "OpenForm",
+          "v": {
+           "Form Name": "Job form",
+           "View": "Form"
+          }
+         },
+         {
+          "a": "GoToRecord",
+          "v": {
+           "Record": "Last"
+          }
+         },
+         {
+          "a": "MessageBox",
+          "v": {
+           "Message": "Good morning! This is the newest job.",
+           "Type": "Information"
+          }
+         }
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "runm"
+       ],
+       "ask": [
+        [
+         "job",
+         "Which JobID does the form show?"
+        ],
+        [
+         "n",
+         "How many actions has the macro?"
+        ]
+       ]
+      }
+     },
+     "hint": "Open the macro again to count its actions.",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "You ran the macro",
+       "fail": "Not yet. Open Morning, and click Run Macro.",
+       "what": "runmacro",
+       "is": {
+        "n": "Morning"
+       }
+      },
+      {
+       "type": "x_ans",
+       "label": "The JobID on the form",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "job",
+       "is": "12"
+      },
+      {
+       "type": "x_ans",
+       "label": "The number of actions",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "n",
+       "is": [
+        "3",
+        "three"
+       ]
+      }
+     ],
+     "solution": [
+      "[Run Macro]",
+      "Answer: job = 12",
+      "Answer: n = 3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-macro-builder",
+   "title": "The Macro Builder: Actions and Arguments *",
+   "summary": "Build your first macro, action by action.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What, and with what?",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Macro Builder",
+       "say": "The window where you choose the actions of a macro."
+      },
+      {
+       "word": "Action",
+       "say": "One step of a macro, such as OpenForm or MessageBox."
+      },
+      {
+       "word": "Argument",
+       "say": "A setting of an action, such as the name of the form that it opens."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Macro Builder",
+       "say": "The window where you choose the actions of a macro"
+      },
+      {
+       "code": "Action",
+       "say": "One step of a macro, such as OpenForm or MessageBox"
+      },
+      {
+       "code": "Argument",
+       "say": "A setting of an action, such as the name of the form that it opens"
+      }
+     ],
+     "remember": [
+      "Access does the actions from top to bottom. The order matters."
+     ],
+     "image": {
+      "src": "access-expert/actions-and-arguments.svg",
+      "alt": "A macro with two actions. OpenForm has the arguments Form Name and View. MessageBox has the argument Message",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Create > Macros & Code > Macro",
+      "note": "Choose from the list <strong>Add New Action</strong>, or type the first letters. Click the action to see its arguments."
+     },
+     "after": "<div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Action</th><th scope=\"col\">What it does</th></tr></thead><tbody><tr><td>OpenForm, OpenReport</td><td>opens a form or a report</td></tr><tr><td>MessageBox</td><td>shows a message</td></tr><tr><td>GoToRecord</td><td>goes to the next, the last or a new record</td></tr><tr><td>SaveRecord</td><td>saves the record now</td></tr><tr><td>CloseWindow</td><td>closes a form or a report</td></tr></tbody></table></div><p>A text that starts with = is a calculation: <strong>=\"Today is \" & Date()</strong>.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A macro has 1. MessageBox and 2. OpenForm. What does the user see first?",
+     "options": [
+      "The message",
+      "The form",
+      "Both at the same time",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "The form opens only after the user clicks OK.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which argument of OpenForm must you always fill in?",
+     "options": [
+      "Form Name",
+      "View",
+      "Where Condition",
+      "Data Mode"
+     ],
+     "answer": 0,
+     "explain": "Access must know which form to open.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your first macro",
+     "html": "<p>Make a new macro with three actions, in this order:</p><ol><li><strong>OpenForm</strong>: open <strong>Job form</strong>.</li><li><strong>GoToRecord</strong>: go to a <strong>New</strong> record.</li><li><strong>MessageBox</strong>: show the message <strong>Check the customer number first.</strong></li></ol><p>Save it as <strong>New job</strong>, and run it.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Jobs",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "newmacro",
+        "addact",
+        "delact",
+        "moveact",
+        "savem",
+        "runm"
+       ]
+      }
+     },
+     "hint": "Add the first action, fill in its argument under the list, and then add the next one.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "There is a macro New job",
+       "fail": "It is not there yet.",
+       "at": "M:New job"
+      },
+      {
+       "type": "x_at",
+       "label": "The first action is OpenForm",
+       "fail": "The first action is {got}.",
+       "at": "M:New job.a.0.a",
+       "is": "OpenForm"
+      },
+      {
+       "type": "x_at",
+       "label": "It opens Job form",
+       "fail": "The form name is {got}.",
+       "at": "M:New job.a.0.v.Form Name",
+       "is": "Job form"
+      },
+      {
+       "type": "x_at",
+       "label": "The second action goes to a new record",
+       "fail": "It goes to: {got}.",
+       "at": "M:New job.a.1.v.Record",
+       "is": "New"
+      },
+      {
+       "type": "x_at",
+       "label": "The third action shows the message",
+       "fail": "The message is {got}.",
+       "at": "M:New job.a.2.v.Message",
+       "is": [
+        "Check the customer number first.",
+        "Check the customer number first"
+       ],
+       "any": true
+      },
+      {
+       "type": "x_did",
+       "label": "You ran New job",
+       "fail": "You ran: {got}.",
+       "what": "runmacro",
+       "is": {
+        "n": "New job"
+       }
+      }
+     ],
+     "solution": [
+      "[New Macro]",
+      "[Add New Action: Action = OpenForm]",
+      "Action 1: Form Name = Job form",
+      "[Add New Action: Action = GoToRecord]",
+      "Action 2: Record = New",
+      "[Add New Action: Action = MessageBox]",
+      "Action 3: Message = Check the customer number first.",
+      "[Save As: Name = New job]",
+      "[Run Macro]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open-the-right-record",
+   "title": "A Button That Opens the Right Record *",
+   "summary": "Click on a customer, and see only the jobs of this customer.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From one form to the other",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Event",
+       "say": "Something that happens, such as a click on a button. An event can start a macro."
+      },
+      {
+       "word": "Where Condition",
+       "say": "An argument that chooses the records, like WHERE in SQL."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Event",
+       "say": "Something that happens, such as a click on a button. An event can start a macro"
+      },
+      {
+       "code": "Where Condition",
+       "say": "An argument that chooses the records, like WHERE in SQL"
+      }
+     ],
+     "remember": [
+      "The Where Condition compares the field of the new form with the box of the old form."
+     ],
+     "image": {
+      "src": "access-expert/open-the-right-record.svg",
+      "alt": "The customer form shows C104. The button opens the job form with a where condition, and it shows only the jobs of C104",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Property Sheet > Event > On Click",
+      "note": "Click the button with three dots and choose <strong>Macro Builder</strong>. In real Access, the button wizard can also make this macro for you."
+     },
+     "after": "<p>Read <strong>[Forms]![Customer form]![CustomerID]</strong> from left to right: among the open forms, the form Customer form, and on it the box CustomerID.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "The Where Condition is [CustomerID]=[Forms]![Customer form]![CustomerID]. Which form must be open?",
+     "options": [
+      "Customer form",
+      "Job form",
+      "Both forms",
+      "No form"
+     ],
+     "answer": 0,
+     "explain": "Access reads the value from this form at the moment of the click.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You leave the Where Condition empty. What does the button do?",
+     "options": [
+      "It opens the form with all the jobs",
+      "It shows an error",
+      "It opens an empty form",
+      "It asks for a customer"
+     ],
+     "answer": 0,
+     "explain": "No condition means all the records.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Show jobs",
+     "html": "<p>The form <strong>Customer form</strong> has a button <strong>Show jobs</strong> (its name is <strong>cmdJobs</strong>), but it does nothing yet.</p><ol><li>Go to Layout View and click <strong>Build Event</strong> for <strong>cmdJobs</strong>, <strong>On Click</strong>.</li><li>Add <strong>OpenForm</strong>. It opens <strong>Job form</strong>.</li><li>In the Where Condition, compare <strong>[CustomerID]</strong> with the box CustomerID of the form Customer form.</li><li>Close the Macro Builder, go to Form View, and test the button.</li></ol><p>The check also tries your button for other customers.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ]
+      ],
+      "open": "Customer form",
+      "forms": [
+       {
+        "name": "Customer form",
+        "of": "Customers",
+        "title": "Customers",
+        "controls": [
+         [
+          "CustomerID",
+          {
+           "label": "Number"
+          }
+         ],
+         [
+          "First_Name",
+          {
+           "label": "First name"
+          }
+         ],
+         [
+          "Last_Name",
+          {
+           "label": "Last name"
+          }
+         ],
+         "Town",
+         [
+          "cmdJobs",
+          {
+           "kind": "button",
+           "label": "Show jobs"
+          }
+         ]
+        ]
+       },
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "event",
+        "addact",
+        "delact",
+        "moveact",
+        "endmac",
+        "newbtn"
+       ]
+      }
+     },
+     "hint": "The Where Condition is [CustomerID]=[Forms]![Customer form]![CustomerID]",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "The button runs OpenForm",
+       "fail": "The first action is {got}.",
+       "at": "F:Customer form.c.cmdJobs.ev.On Click.m.0.a",
+       "is": "OpenForm"
+      },
+      {
+       "type": "x_try",
+       "label": "For customer C102, it shows the jobs 2 and 11",
+       "fail": "For customer C102: {got}.",
+       "do": [
+        "[Open Customer form]",
+        "[Next Record]",
+        "[Click cmdJobs]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "I found {got}.",
+         "sql": "SELECT Count(*) FROM Jobs WHERE CustomerID='C102'",
+         "is": "2"
+        },
+        {
+         "type": "x_form",
+         "name": "Job form",
+         "field": "JobID",
+         "is": "2, 11"
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "For customer C101, it shows the jobs 1 and 6",
+       "fail": "For customer C101: {got}.",
+       "do": [
+        "[Open Customer form]",
+        "[Click cmdJobs]"
+       ],
+       "then": [
+        {
+         "type": "x_form",
+         "name": "Job form",
+         "field": "JobID",
+         "is": "1, 6"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Build Event: Control = cmdJobs; Event = On Click]",
+      "[Add New Action: Action = OpenForm]",
+      "Action 1: Form Name = Job form; Where Condition = [CustomerID]=[Forms]![Customer form]![CustomerID]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "decisions-in-macros",
+   "title": "Decisions with If and Else *",
+   "summary": "Let the macro look at the data before it acts.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A fork in the road",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term-->",
+     "terms": [
+      {
+       "word": "If and Else",
+       "say": "The two ways of a decision: If the test is true, do this. Else, do that."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "If and Else",
+       "say": "The two ways of a decision: If the test is true, do this. Else, do that"
+      }
+     ],
+     "remember": [
+      "Test both ways of an If: once with a value that is true, and once with one that is false."
+     ],
+     "image": {
+      "src": "access-expert/if-and-else.svg",
+      "alt": "A question, Is Paid equal to No? Yes leads to the message Please call. No leads to the message All paid",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Macro Builder > Add New Action > If",
+      "note": "Type the condition, and then add actions inside. Click <strong>Add Else</strong> for the other way."
+     },
+     "after": "<div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Condition</th><th scope=\"col\">True when</th></tr></thead><tbody><tr><td>[Paid]=False</td><td>the job is not paid</td></tr><tr><td>[Cost]>300</td><td>the cost is over 300</td></tr><tr><td>IsNull([Phone])</td><td>there is no phone number</td></tr><tr><td>[Kind]=\"Repair\" And [Hours]>4</td><td>both are true</td></tr></tbody></table></div>"
+    },
+    {
+     "type": "quiz",
+     "ask": "If [Cost]>300 Then message A, Else message B. The cost is exactly 300. Which message shows?",
+     "options": [
+      "Message B",
+      "Message A",
+      "Both",
+      "None"
+     ],
+     "answer": 0,
+     "explain": "300 is not greater than 300.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "When does a macro with If but no Else do nothing?",
+     "options": [
+      "When the condition is false",
+      "When the condition is true",
+      "Always",
+      "When the form is new"
+     ],
+     "answer": 0,
+     "explain": "There is nothing to do on the other way.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Is it paid?",
+     "html": "<p>On <strong>Job form</strong>, build the event <strong>On Click</strong> of the button <strong>cmdCheck</strong>:</p><ul><li>If the job is <strong>not paid</strong>, show the message <strong>Please call the customer.</strong></li><li>Else, show <strong>This job is paid.</strong></li></ul><p>Test it with job 1 (paid) and job 3 (not paid).</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Job form",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ],
+         [
+          "cmdCheck",
+          {
+           "kind": "button",
+           "label": "Check"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "event",
+        "addact",
+        "delact",
+        "moveact",
+        "endmac",
+        "newbtn"
+       ]
+      }
+     },
+     "hint": "Add If first. Then add a MessageBox with the place 1 Then, and another with the place 1 Else.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "The macro starts with If",
+       "fail": "The first action is {got}.",
+       "at": "F:Job form.c.cmdCheck.ev.On Click.m.0.a",
+       "is": "If"
+      },
+      {
+       "type": "x_try",
+       "label": "Job 3 (not paid) shows: Please call the customer.",
+       "fail": "For job 3, I see: {got}",
+       "do": [
+        "[Open Job form]",
+        "[Next Record]",
+        "[Next Record]",
+        "[Click cmdCheck]"
+       ],
+       "then": [
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "message",
+         "is": {
+          "m": [
+           "Please call the customer.",
+           "Please call the customer"
+          ]
+         },
+         "last": true
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "Job 1 (paid) shows: This job is paid.",
+       "fail": "For job 1, I see: {got}",
+       "do": [
+        "[Open Job form]",
+        "[Click cmdCheck]"
+       ],
+       "then": [
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "message",
+         "is": {
+          "m": [
+           "This job is paid.",
+           "This job is paid"
+          ]
+         },
+         "last": true
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Build Event: Control = cmdCheck; Event = On Click]",
+      "[Add New Action: Action = If]",
+      "Action 1: Condition = [Paid]=False",
+      "[Add New Action: Action = MessageBox; Place = 1 Then]",
+      "Action 1.1: Message = Please call the customer.",
+      "[Add New Action: Action = MessageBox; Place = 1 Else]",
+      "Action 1.E1: Message = This job is paid."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "autoexec",
+   "title": "Start by Itself: AutoExec *",
+   "summary": "Open the right form when the database opens.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A friendly start",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><p>Your colleagues open the file and see a long list of objects. They do not know what to click. Show them a start form.</p><!--term-->",
+     "terms": [
+      {
+       "word": "AutoExec",
+       "say": "A macro with this exact name runs by itself when the database opens."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "AutoExec",
+       "say": "A macro with this exact name runs by itself when the database opens"
+      }
+     ],
+     "remember": [
+      "Hold down the Shift key when you open the file, and AutoExec does not run."
+     ],
+     "image": {
+      "src": "access-expert/autoexec-start.svg",
+      "alt": "You open the file. Access looks for a macro with the name AutoExec and runs it. The start form opens",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "File > Options > Current Database > Display Form",
+      "note": "To open one form, this setting is enough. AutoExec can do more: several steps, and decisions. It runs before all other macros and code."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You save the macro as “Auto Exec” with a space. What happens when the file opens?",
+     "options": [
+      "Nothing. The name is wrong",
+      "The macro runs",
+      "Access corrects the name",
+      "Access shows an error"
+     ],
+     "answer": 0,
+     "explain": "Only the exact name AutoExec starts by itself.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Your AutoExec has a mistake and closes Access at once. How do you get in?",
+     "options": [
+      "Hold Shift while you open the file",
+      "Press Esc three times",
+      "Delete the file",
+      "Rename the file AutoExec"
+     ],
+     "answer": 0,
+     "explain": "Shift skips AutoExec and the start settings.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Open the start form",
+     "html": "<p>Make a macro that runs when the database opens:</p><ol><li>It opens the form <strong>Start form</strong>.</li><li>It shows the message <strong>=\"Open bills: \" & DCount(\"*\",\"Jobs\",\"Paid=False\")</strong>. Type it exactly like this: it counts the jobs that are not paid.</li></ol><p>Save it with the right name. Then click <strong>Close and Open</strong> to test it.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Jobs",
+      "forms": [
+       {
+        "name": "Start form",
+        "of": "",
+        "title": "Quarry Road Boiler Care",
+        "controls": [
+         [
+          "lblHello",
+          {
+           "kind": "label",
+           "label": "Welcome. Choose what to do."
+          }
+         ],
+         [
+          "cmdJobs",
+          {
+           "kind": "button",
+           "label": "Jobs"
+          }
+         ]
+        ]
+       },
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "newmacro",
+        "addact",
+        "delact",
+        "moveact",
+        "savem",
+        "runm",
+        "reopen"
+       ]
+      }
+     },
+     "hint": "The name is AutoExec, one word.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "There is a macro with the right name",
+       "fail": "I do not see a macro AutoExec.",
+       "at": "M:AutoExec"
+      },
+      {
+       "type": "x_try",
+       "label": "Start form opens by itself",
+       "fail": "This is open: {got}",
+       "do": [
+        "[Close and Open]"
+       ],
+       "then": [
+        {
+         "type": "x_at",
+         "label": "",
+         "fail": "{got}",
+         "at": "act",
+         "is": "F:Start form"
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "The message counts the open bills",
+       "fail": "The message is: {got}",
+       "do": [
+        "[Close and Open]"
+       ],
+       "then": [
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "message",
+         "is": {
+          "m": "Open bills: 4"
+         }
+        }
+       ]
+      },
+      {
+       "type": "x_did",
+       "label": "You tested it with Close and Open",
+       "fail": "You have not tested it yet.",
+       "what": "reopen",
+       "is": {}
+      }
+     ],
+     "solution": [
+      "[New Macro]",
+      "[Add New Action: Action = OpenForm]",
+      "Action 1: Form Name = Start form",
+      "[Add New Action: Action = MessageBox]",
+      "Action 2: Message = =\"Open bills: \" & DCount(\"*\",\"Jobs\",\"Paid=False\")",
+      "[Save As: Name = AutoExec]",
+      "[Close and Open]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data-macros",
+   "title": "Data Macros: Rules That Run with the Table *",
+   "summary": "Guard the data, whatever door people use.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Every door into the table",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Before Change",
+       "say": "The table event just before a record is saved. It can still stop the change."
+      },
+      {
+       "word": "RaiseError",
+       "say": "An action that shows your message and stops the change of the record."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Before Change",
+       "say": "The table event just before a record is saved. It can still stop the change"
+      },
+      {
+       "code": "RaiseError",
+       "say": "An action that shows your message and stops the change of the record"
+      }
+     ],
+     "remember": [
+      "A rule in a form works only in this form. A data macro works for every form, every query and every import."
+     ],
+     "image": {
+      "src": "access-expert/every-way-into-a-table.svg",
+      "alt": "A form, a query and an import all want to change the table. The data macro Before Change stands in front of the table and checks each one",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Table > Before Events > Before Change",
+      "note": "Open the table in Datasheet View first. <strong>After Insert</strong>, <strong>After Update</strong> and <strong>After Delete</strong> are in the group After Events."
+     },
+     "after": "<div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Event</th><th scope=\"col\">Good for</th></tr></thead><tbody><tr><td>Before Change</td><td>stop a wrong record, or fill in a field</td></tr><tr><td>Before Delete</td><td>stop a deletion</td></tr><tr><td>After Insert, After Update</td><td>write in another table, such as a log</td></tr></tbody></table></div><p>A validation rule can test one record too. A data macro can do more: decisions, your own fields, and a different message for each problem.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A colleague imports 200 jobs from Excel. Does the data macro of the table check them?",
+     "options": [
+      "Yes, every new record",
+      "No, it works only in forms",
+      "Only the first record",
+      "Only when the form is open"
+     ],
+     "answer": 0,
+     "explain": "A data macro belongs to the table.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which event can still stop the change?",
+     "options": [
+      "Before Change",
+      "After Update",
+      "After Insert",
+      "On Click"
+     ],
+     "answer": 0,
+     "explain": "After the event After Update, the record is saved already.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "No giant jobs",
+     "html": "<p>Make a <strong>Before Change</strong> data macro for the table <strong>Jobs</strong>:</p><ol><li>If <strong>[Hours]>10</strong>, raise the error number <strong>1</strong> with the description <strong>More than 10 hours? Check the time.</strong></li><li>After that, set the field <strong>Changed_On</strong> to <strong>Date()</strong>.</li></ol><p>Then test it: change the hours of job 1 to 12, and then to 2.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ],
+         [
+          "Changed_On",
+          "date"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true,
+          null
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true,
+          null
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false,
+          null
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true,
+          null
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false,
+          null
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true,
+          null
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true,
+          null
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false,
+          null
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true,
+          null
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true,
+          null
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false,
+          null
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true,
+          null
+         ]
+        ]
+       }
+      ],
+      "open": "Jobs",
+      "lab": {
+       "tools": [
+        "datamacro",
+        "addact",
+        "delact",
+        "moveact",
+        "endmac"
+       ],
+       "today": "2027-03-01"
+      }
+     },
+     "hint": "Add If, and put RaiseError inside it (place 1 Then). SetField goes at the end, outside the If.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "The data macro starts with If",
+       "fail": "It starts with {got}.",
+       "at": "T:Jobs.ev.Before Change.0.a",
+       "is": "If"
+      },
+      {
+       "type": "x_try",
+       "label": "A job of 12 hours is not saved",
+       "fail": "Job 2 has {got} hours now.",
+       "do": [
+        "[Open Jobs]",
+        "Record 2: Hours = 12"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Hours FROM Jobs WHERE JobID=2",
+         "is": "3"
+        }
+       ],
+       "stop": true
+      },
+      {
+       "type": "x_try",
+       "label": "A job of 9 hours is saved, with the date of today",
+       "fail": "I find: {got}",
+       "do": [
+        "[Open Jobs]",
+        "Record 2: Hours = 9"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Hours, Changed_On FROM Jobs WHERE JobID=2",
+         "is": "9|1-Mar-2027"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[Data Macro: Event = Before Change]",
+      "[Add New Action: Action = If]",
+      "Action 1: Condition = [Hours]>10",
+      "[Add New Action: Action = RaiseError; Place = 1 Then]",
+      "Action 1.1: Error Number = 1; Error Description = More than 10 hours? Check the time.",
+      "[Add New Action: Action = SetField; Place = End]",
+      "Action 2: Name = Changed_On; Value = Date()"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "when-a-macro-goes-wrong",
+   "title": "When a Macro Goes Wrong: OnError and Single Step *",
+   "summary": "Find the mistake, and show a kind message.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A hard stop, or a kind word",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "OnError",
+       "say": "An action that says what the macro does when something goes wrong."
+      },
+      {
+       "word": "Single Step",
+       "say": "A tool that runs a macro one action at a time, so you can find the mistake."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "OnError",
+       "say": "An action that says what the macro does when something goes wrong"
+      },
+      {
+       "code": "Single Step",
+       "say": "A tool that runs a macro one action at a time, so you can find the mistake"
+      }
+     ],
+     "remember": [
+      "Put OnError at the top of a macro. Then test the macro with wrong values too."
+     ],
+     "image": {
+      "src": "access-expert/onerror-next.svg",
+      "alt": "Without OnError the macro stops at a mistake with a hard message. With OnError it goes on, and your own message explains the problem",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Macro Design > Tools > Single Step",
+      "note": "Click Single Step, and then Run. Access shows each action with its arguments, and the buttons <strong>Step</strong>, <strong>Stop All Macros</strong> and <strong>Continue</strong>. Click Continue at the end, or Single Step stays on."
+     },
+     "after": "<p>With <strong>OnError: Next</strong>, the macro goes on after a mistake. Then ask: <strong>If [MacroError].[Number]&lt;&gt;0 Then</strong> show a message.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A macro uses OnError: Next, but shows no message of its own. What is the danger?",
+     "options": [
+      "Nobody sees that something went wrong",
+      "The macro runs two times",
+      "The database closes",
+      "There is no danger"
+     ],
+     "answer": 0,
+     "explain": "Always test MacroError after a step that can fail.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Single Step shows: If [Paid]=False Then: the condition is False. What do you know now?",
+     "options": [
+      "The job is paid, so Then is not used",
+      "The macro has a mistake",
+      "The field Paid does not exist",
+      "The job is not paid"
+     ],
+     "answer": 0,
+     "explain": "The test is false, so Paid is Yes.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "The button at the end of the list",
+     "html": "<p>On the last job, the button <strong>Next job</strong> (<strong>cmdNext</strong>) shows an ugly error. Open its macro with <strong>Build Event</strong>, and repair it:</p><ol><li>At the top: <strong>OnError</strong>, Go to <strong>Next</strong>.</li><li>Then <strong>GoToRecord</strong> Next (it is there already).</li><li>At the end: If <strong>[MacroError].[Number]&lt;&gt;0</strong>, show the message <strong>This is the last job.</strong></li></ol><p>Test it on the last record.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Job form",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ],
+         [
+          "cmdNext",
+          {
+           "kind": "button",
+           "label": "Next job",
+           "events": {
+            "On Click": {
+             "m": [
+              {
+               "a": "GoToRecord",
+               "v": {
+                "Record": "Next"
+               }
+              }
+             ]
+            }
+           }
+          }
+         ]
+        ],
+        "additions": false
+       }
+      ],
+      "lab": {
+       "tools": [
+        "event",
+        "addact",
+        "delact",
+        "moveact",
+        "endmac",
+        "newbtn"
+       ]
+      }
+     },
+     "hint": "Add OnError at the end, and use Move Action to put it at the top.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "OnError is the first action",
+       "fail": "The first action is {got}.",
+       "at": "F:Job form.c.cmdNext.ev.On Click.m.0.a",
+       "is": "OnError"
+      },
+      {
+       "type": "x_try",
+       "label": "On the last job, it shows your message",
+       "fail": "On the last job: {got}",
+       "do": [
+        "[Open Job form]",
+        "[Last Record]",
+        "[Click cmdNext]"
+       ],
+       "then": [
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "message",
+         "is": {
+          "m": [
+           "This is the last job.",
+           "This is the last job"
+          ]
+         },
+         "last": true
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "On the first job, it goes to job 2, with no message",
+       "fail": "On the first job: {got}",
+       "do": [
+        "[Open Job form]",
+        "[Click cmdNext]"
+       ],
+       "then": [
+        {
+         "type": "x_did",
+         "what": "message",
+         "is": {},
+         "none": true
+        },
+        {
+         "type": "x_at",
+         "label": "",
+         "fail": "{got}",
+         "at": "fr.Job form.at",
+         "is": 1
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Build Event: Control = cmdNext; Event = On Click]",
+      "[Add New Action: Action = OnError]",
+      "Action 2: Go to = Next",
+      "[Move Action: Action = 2; Direction = Up]",
+      "[Add New Action: Action = If]",
+      "Action 3: Condition = [MacroError].[Number]<>0",
+      "[Add New Action: Action = MessageBox; Place = 3 Then]",
+      "Action 3.1: Message = This is the last job."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Find it with Single Step",
+     "html": "<p>The macro <strong>Dear jobs</strong> should show all jobs over 200, but it stops with an error. Turn on <strong>Single Step</strong>, run it, and find the action that fails. Correct the macro, and run it again.</p><p>This part is also a good one to try in <strong>real Access</strong>: make the same macro there, with the same mistake, and use Single Step.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Dear jobs",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "macros": [
+       {
+        "name": "Dear jobs",
+        "actions": [
+         {
+          "a": "OpenForm",
+          "v": {
+           "Form Name": "Job form",
+           "View": "Form"
+          }
+         },
+         {
+          "a": "ApplyFilter",
+          "v": {
+           "Where Condition": "[Costs]>200"
+          }
+         },
+         {
+          "a": "MessageBox",
+          "v": {
+           "Message": "These are the jobs over 200.",
+           "Type": "Information"
+          }
+         }
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "newmacro",
+        "addact",
+        "delact",
+        "moveact",
+        "savem",
+        "runm",
+        "single"
+       ]
+      }
+     },
+     "hint": "Read the last line of Single Step. Which name does Access not know?",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "The filter uses the right field",
+       "fail": "The condition is {got}.",
+       "at": "M:Dear jobs.a.1.v.Where Condition",
+       "is": [
+        "[Cost]>200",
+        "Cost>200",
+        "[Cost] > 200",
+        "Cost > 200"
+       ],
+       "any": true
+      },
+      {
+       "type": "x_at",
+       "label": "Single Step is on",
+       "fail": "It is off.",
+       "at": "step",
+       "is": true
+      },
+      {
+       "type": "x_try",
+       "label": "The macro shows the jobs 2, 5 and 11",
+       "fail": "It shows: {got}",
+       "do": [
+        "[Open Dear jobs]",
+        "[Run Macro]"
+       ],
+       "then": [
+        {
+         "type": "x_form",
+         "name": "Job form",
+         "field": "JobID",
+         "is": "2, 5, 11"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[Single Step]",
+      "Action 2: Where Condition = [Cost]>200"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "top-hat-chimney-sweeps",
+   "title": "Quiz and Project: Top Hat Chimney Sweeps",
+   "summary": "Answer the section quiz, then build the macros of a small firm.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "What starts an embedded macro?",
+     "options": [
+      "An event, such as a click",
+      "The name AutoExec",
+      "The Navigation Pane",
+      "A query"
+     ],
+     "answer": 0,
+     "explain": "The macro is in the event property of the form or the button.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do you put a rule that every change of the table must follow?",
+     "options": [
+      "In a data macro",
+      "In a label",
+      "In an embedded macro",
+      "In AutoExec"
+     ],
+     "answer": 0,
+     "explain": "Forms, queries and imports all go through the table.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake: Where Condition: [HouseID]=[Forms]![Visit form]![HouseID], for a button on House form that opens Visit form.",
+     "options": [
+      "It must read the box on House form",
+      "It needs quotation marks",
+      "It needs an If",
+      "HouseID must be a number"
+     ],
+     "answer": 0,
+     "explain": "The value comes from the form that is open: House form.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which action shows your message and stops a change of a record?",
+     "options": [
+      "RaiseError",
+      "MessageBox",
+      "StopMacro",
+      "OnError"
+     ],
+     "answer": 0,
+     "explain": "A MessageBox does not stop anything. In data macros it does not even exist.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: show the visits",
+     "html": "<p>On <strong>House form</strong>, build the event <strong>On Click</strong> of <strong>cmdVisits</strong>. It opens <strong>Visit form</strong> with only the visits of <strong>the house on the screen</strong>.</p>",
+     "base": {
+      "file": "top-hat",
+      "tables": [
+       {
+        "name": "Houses",
+        "fields": [
+         [
+          "HouseID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "Owner",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Chimneys",
+          "number"
+         ]
+        ],
+        "key": "HouseID",
+        "rows": [
+         [
+          "H1",
+          "Mrs Dell",
+          "3 Pond Row",
+          1
+         ],
+         [
+          "H2",
+          "Mr Finch",
+          "17 High Street",
+          3
+         ],
+         [
+          "H3",
+          "The Old Inn",
+          "1 Market Square",
+          5
+         ]
+        ]
+       },
+       {
+        "name": "Visits",
+        "fields": [
+         [
+          "VisitID",
+          "auto"
+         ],
+         [
+          "HouseID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "Visit_Date",
+          "date"
+         ],
+         [
+          "Swept",
+          "number"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "VisitID",
+        "rows": [
+         [
+          1,
+          "H1",
+          "2027-01-08",
+          1,
+          55,
+          true
+         ],
+         [
+          2,
+          "H2",
+          "2027-01-15",
+          2,
+          98,
+          false
+         ],
+         [
+          3,
+          "H3",
+          "2027-01-22",
+          5,
+          210,
+          true
+         ],
+         [
+          4,
+          "H2",
+          "2027-02-12",
+          1,
+          55,
+          true
+         ],
+         [
+          5,
+          "H3",
+          "2027-02-19",
+          3,
+          140,
+          false
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Houses",
+        "HouseID",
+        "Visits",
+        "HouseID",
+        true
+       ]
+      ],
+      "open": "House form",
+      "forms": [
+       {
+        "name": "House form",
+        "of": "Houses",
+        "title": "Houses",
+        "controls": [
+         "HouseID",
+         "Owner",
+         "Street",
+         "Chimneys",
+         [
+          "cmdVisits",
+          {
+           "kind": "button",
+           "label": "Show visits"
+          }
+         ]
+        ]
+       },
+       {
+        "name": "Visit form",
+        "of": "Visits",
+        "title": "Visits",
+        "controls": [
+         "VisitID",
+         "HouseID",
+         "Visit_Date",
+         "Swept",
+         "Price",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "addact",
+        "delact",
+        "endmac",
+        "event",
+        "moveact",
+        "newmacro",
+        "runm",
+        "savem",
+        "datamacro",
+        "reopen",
+        "newrec"
+       ]
+      }
+     },
+     "hint": "[HouseID]=[Forms]![House form]![HouseID]",
+     "checks": [
+      {
+       "type": "x_try",
+       "label": "For house H2, it shows the visits 2 and 4",
+       "fail": "For H2: {got}.",
+       "do": [
+        "[Open House form]",
+        "[Next Record]",
+        "[Click cmdVisits]"
+       ],
+       "then": [
+        {
+         "type": "x_form",
+         "name": "Visit form",
+         "field": "VisitID",
+         "is": "2, 4"
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "For house H3, it shows the visits 3 and 5",
+       "fail": "For H3: {got}.",
+       "do": [
+        "[Open House form]",
+        "[Last Record]",
+        "[Click cmdVisits]"
+       ],
+       "then": [
+        {
+         "type": "x_form",
+         "name": "Visit form",
+         "field": "VisitID",
+         "is": "3, 5"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Build Event: Control = cmdVisits; Event = On Click]",
+      "[Add New Action: Action = OpenForm]",
+      "Action 1: Form Name = Visit form; Where Condition = [HouseID]=[Forms]![House form]![HouseID]"
+     ],
+     "practice": true,
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: guard the prices",
+     "html": "<p>Make a <strong>Before Change</strong> data macro for the table <strong>Visits</strong>. If the price is <strong>less than 40</strong>, raise the error number <strong>1</strong> with the description <strong>The lowest price is 40.</strong></p>",
+     "base": {
+      "file": "top-hat",
+      "tables": [
+       {
+        "name": "Houses",
+        "fields": [
+         [
+          "HouseID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "Owner",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Chimneys",
+          "number"
+         ]
+        ],
+        "key": "HouseID",
+        "rows": [
+         [
+          "H1",
+          "Mrs Dell",
+          "3 Pond Row",
+          1
+         ],
+         [
+          "H2",
+          "Mr Finch",
+          "17 High Street",
+          3
+         ],
+         [
+          "H3",
+          "The Old Inn",
+          "1 Market Square",
+          5
+         ]
+        ]
+       },
+       {
+        "name": "Visits",
+        "fields": [
+         [
+          "VisitID",
+          "auto"
+         ],
+         [
+          "HouseID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "Visit_Date",
+          "date"
+         ],
+         [
+          "Swept",
+          "number"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "VisitID",
+        "rows": [
+         [
+          1,
+          "H1",
+          "2027-01-08",
+          1,
+          55,
+          true
+         ],
+         [
+          2,
+          "H2",
+          "2027-01-15",
+          2,
+          98,
+          false
+         ],
+         [
+          3,
+          "H3",
+          "2027-01-22",
+          5,
+          210,
+          true
+         ],
+         [
+          4,
+          "H2",
+          "2027-02-12",
+          1,
+          55,
+          true
+         ],
+         [
+          5,
+          "H3",
+          "2027-02-19",
+          3,
+          140,
+          false
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Houses",
+        "HouseID",
+        "Visits",
+        "HouseID",
+        true
+       ]
+      ],
+      "open": "Visits",
+      "forms": [
+       {
+        "name": "House form",
+        "of": "Houses",
+        "title": "Houses",
+        "controls": [
+         "HouseID",
+         "Owner",
+         "Street",
+         "Chimneys",
+         [
+          "cmdVisits",
+          {
+           "kind": "button",
+           "label": "Show visits"
+          }
+         ]
+        ]
+       },
+       {
+        "name": "Visit form",
+        "of": "Visits",
+        "title": "Visits",
+        "controls": [
+         "VisitID",
+         "HouseID",
+         "Visit_Date",
+         "Swept",
+         "Price",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "addact",
+        "delact",
+        "endmac",
+        "event",
+        "moveact",
+        "newmacro",
+        "runm",
+        "savem",
+        "datamacro",
+        "reopen",
+        "newrec"
+       ]
+      }
+     },
+     "hint": "If [Price]<40, and RaiseError inside it.",
+     "checks": [
+      {
+       "type": "x_try",
+       "label": "A price of 15 is not saved",
+       "fail": "The price is {got} now.",
+       "do": [
+        "[Open Visits]",
+        "Record 1: Price = 15"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Price FROM Visits WHERE VisitID=1",
+         "is": "$55.00"
+        }
+       ],
+       "stop": true
+      },
+      {
+       "type": "x_try",
+       "label": "A price of 40 is saved",
+       "fail": "The price is {got}.",
+       "do": [
+        "[Open Visits]",
+        "Record 1: Price = 40"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Price FROM Visits WHERE VisitID=1",
+         "is": "$40.00"
+        }
+       ]
+      },
+      {
+       "type": "x_at",
+       "label": "The message is right",
+       "fail": "The description is {got}.",
+       "at": "T:Visits.ev.Before Change.0.t.0.v.Error Description",
+       "is": [
+        "The lowest price is 40.",
+        "The lowest price is 40"
+       ],
+       "any": true
+      }
+     ],
+     "solution": [
+      "[Data Macro: Event = Before Change]",
+      "[Add New Action: Action = If]",
+      "Action 1: Condition = [Price]<40",
+      "[Add New Action: Action = RaiseError; Place = 1 Then]",
+      "Action 1.1: Error Number = 1; Error Description = The lowest price is 40."
+     ],
+     "practice": true,
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 3: a good start",
+     "html": "<p>Make a macro that runs when the database opens. It opens <strong>House form</strong>. Then, <strong>if</strong> there are visits that are not paid (<strong>DCount(\"*\",\"Visits\",\"Paid=False\")>0</strong>), it shows the message <strong>There are open bills.</strong></p>",
+     "base": {
+      "file": "top-hat",
+      "tables": [
+       {
+        "name": "Houses",
+        "fields": [
+         [
+          "HouseID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "Owner",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Chimneys",
+          "number"
+         ]
+        ],
+        "key": "HouseID",
+        "rows": [
+         [
+          "H1",
+          "Mrs Dell",
+          "3 Pond Row",
+          1
+         ],
+         [
+          "H2",
+          "Mr Finch",
+          "17 High Street",
+          3
+         ],
+         [
+          "H3",
+          "The Old Inn",
+          "1 Market Square",
+          5
+         ]
+        ]
+       },
+       {
+        "name": "Visits",
+        "fields": [
+         [
+          "VisitID",
+          "auto"
+         ],
+         [
+          "HouseID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "Visit_Date",
+          "date"
+         ],
+         [
+          "Swept",
+          "number"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "VisitID",
+        "rows": [
+         [
+          1,
+          "H1",
+          "2027-01-08",
+          1,
+          55,
+          true
+         ],
+         [
+          2,
+          "H2",
+          "2027-01-15",
+          2,
+          98,
+          false
+         ],
+         [
+          3,
+          "H3",
+          "2027-01-22",
+          5,
+          210,
+          true
+         ],
+         [
+          4,
+          "H2",
+          "2027-02-12",
+          1,
+          55,
+          true
+         ],
+         [
+          5,
+          "H3",
+          "2027-02-19",
+          3,
+          140,
+          false
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Houses",
+        "HouseID",
+        "Visits",
+        "HouseID",
+        true
+       ]
+      ],
+      "open": "Visits",
+      "forms": [
+       {
+        "name": "House form",
+        "of": "Houses",
+        "title": "Houses",
+        "controls": [
+         "HouseID",
+         "Owner",
+         "Street",
+         "Chimneys",
+         [
+          "cmdVisits",
+          {
+           "kind": "button",
+           "label": "Show visits"
+          }
+         ]
+        ]
+       },
+       {
+        "name": "Visit form",
+        "of": "Visits",
+        "title": "Visits",
+        "controls": [
+         "VisitID",
+         "HouseID",
+         "Visit_Date",
+         "Swept",
+         "Price",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "addact",
+        "delact",
+        "endmac",
+        "event",
+        "moveact",
+        "newmacro",
+        "runm",
+        "savem",
+        "datamacro",
+        "reopen",
+        "newrec"
+       ]
+      }
+     },
+     "hint": "The name of the macro makes it run by itself.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "The macro has the right name",
+       "fail": "I do not see a macro AutoExec.",
+       "at": "M:AutoExec"
+      },
+      {
+       "type": "x_try",
+       "label": "It opens House form and shows the message",
+       "fail": "I see: {got}",
+       "do": [
+        "[Close and Open]"
+       ],
+       "then": [
+        {
+         "type": "x_at",
+         "label": "",
+         "fail": "{got}",
+         "at": "act",
+         "is": "F:House form"
+        },
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "message",
+         "is": {
+          "m": [
+           "There are open bills.",
+           "There are open bills"
+          ]
+         }
+        }
+       ]
+      },
+      {
+       "type": "x_at",
+       "label": "The message is inside an If",
+       "fail": "The second action is {got}.",
+       "at": "M:AutoExec.a.1.a",
+       "is": "If"
+      }
+     ],
+     "solution": [
+      "[New Macro]",
+      "[Add New Action: Action = OpenForm]",
+      "Action 1: Form Name = House form",
+      "[Add New Action: Action = If]",
+      "Action 2: Condition = DCount(\"*\",\"Visits\",\"Paid=False\")>0",
+      "[Add New Action: Action = MessageBox; Place = 2 Then]",
+      "Action 2.1: Message = There are open bills.",
+      "[Save As: Name = AutoExec]"
+     ],
+     "practice": true,
+     "project": true
+    }
+   ]
+  }
+ ]
+}

@@ -62,7 +62,7 @@
   function free(st, n) { n = String(n || "").trim(); return !n ? "Type a name." : /[.!`\[\]]/.test(n) ? "A name cannot have any of these: . ! ` [ ]" : idOf(st, n) && /^[TQ]/.test(idOf(st, n)) ? "There is already a " + ONE[idOf(st, n).charAt(0)] + " with the name " + n + "." : ""; }
   function rename(st, id, n) { var o = get(st, id), k = id.charAt(0), was = o.n; o.n = n; st.tabs = st.tabs.map(function (x) { return x === id ? k + ":" + n : x; }); if (st.act === id) { st.act = k + ":" + n; } if (k === "T") { st.L.forEach(function (l) { [0, 2].forEach(function (i) { if (same(l[i], was)) { l[i] = n; } }); }); } }
   function gone(st, id) { var k = id.charAt(0); close(st, id); st[k] = st[k].filter(function (x) { return !same(x.n, id.slice(2)); }); if (k === "T") { st.L = st.L.filter(function (l) { return !same(l[0], id.slice(2)) && !same(l[2], id.slice(2)); }); } }
-  function db(st) { return { T: st.T, Q: st.Q, today: SPEC.today, fn: Lab.fns ? Lab.fns(st) : {}, guard: function (act, t, rows, idx) { return guard(st, act, t, rows, idx); } }; }
+  function db(st) { return { T: st.T, Q: st.Q, today: SPEC.today, par: function (n, t) { return /^\[?forms\]?!/i.test(t || "") && Lab.look ? Lab.look(st, { c: [], n: "" })(n, t) : undefined; }, fn: Lab.fns ? Lab.fns(st) : {}, guard: function (act, t, rows, idx) { return guard(st, act, t, rows, idx); }, after: function (act, t, row, was) { if (Lab.after) { Lab.after(st, act, t, row, was); } } }; }
 
   function ruleBad(t, f, v) {   // the message of a validation rule that the value breaks
     if (!f.vr || v === null) { return ""; }
@@ -120,7 +120,7 @@
     if (!p) { return bad("not a setting here: " + who + ": " + prop); }
     if (p.t === "pick" && p.o.map(low).indexOf(low(v)) < 0) { return bad("not in the list of " + prop + ": " + v); }
     no = p.set(answer(p, v));
-    return no && no.bad ? no : no && typeof no === "string" ? bad(no) : no && no.ok || who + ": " + prop + " is " + (v === "" ? "empty" : v === true ? "Yes" : v === false ? "No" : v) + ".";
+    return no && no.bad ? no : no && typeof no === "string" ? bad(no) : no && no.ok || who + ": " + prop + " is " + (v === "" ? "empty" : v === true ? "Yes" : v === false ? "No" : String(v).replace(/\.$/, "")) + ".";
   }
   function runCmd(st, key, vals) {   // vals: {label: value}
     var c = CMD[key], v = {}, f = fieldsOf(c, st), r;
@@ -131,11 +131,12 @@
   function pairs(s) { var o = {}; s.split("; ").forEach(function (x) { var i = x.indexOf(" = "); if (i < 0 && / =$/.test(x)) { i = x.length - 2; } if (i < 0) { throw new Error("no = in: " + x); } o[x.slice(0, i).trim()] = x.slice(i + 3).trim(); }); return o; }
   function doLine(st, l) {   // one line -> a message or {bad}
     var m, key, r = null, o;
+    if ((m = /^([\s\S]*\]) and answer: (.+)$/.exec(l))) { Lab.answers = m[2].split(" | "); l = m[1]; } else if (!Lab.asking) { Lab.answers = []; }
     for (var k = 0; k < DOER.length; k++) { r = DOER[k](st, l); if (r) { return r; } }
     if ((m = /^\[Open (.+)\]$/.exec(l))) { o = idOf(st, m[1]); if (!o) { return bad("There is no object with the name " + m[1] + "."); } if (get(st, o).miss) { return bad(get(st, o).miss); } did(st, "open", { n: get(st, o).n }); open(st, o); return get(st, o).n + " is open."; }
-    if ((m = /^\[Close (.+)\]$/.exec(l))) { close(st, idOf(st, m[1])); return m[1] + " is closed."; }
+    if ((m = /^\[Close (.+)\]$/.exec(l)) && Lab.idOf(st, m[1])) { close(st, idOf(st, m[1])); return m[1] + " is closed."; }
     if ((m = /^\[(.+ View|Print Preview)\]$/.exec(l)) && st.act) { o = VIEW[st.act.charAt(0)].filter(function (v) { return v[1] === m[1]; })[0]; if (o) { r = o[2] && o[2](st); if (r) { return bad(r); } st.view = o[0]; did(st, "view", { v: o[0], n: st.act.slice(2) }); return m[1] + "."; } }
-    if ((m = /^\[([^:\]]+?)(?:: ([\s\S]*))?\]$/.exec(l))) { key = ORDER.filter(function (x) { return CMD[x].label === m[1] && has(x); })[0]; if (key) { return runCmd(st, key, m[2] ? pairs(m[2]) : {}); } }
+    if ((m = /^\[([^:\]]+?)(?:: ([\s\S]*))?\]$/.exec(l))) { key = ORDER.filter(function (x) { return CMD[x].label === m[1] && has(x); }).sort(function (a, b) { return (CMD[b].on && CMD[b].on(st) ? 1 : 0) - (CMD[a].on && CMD[a].on(st) ? 1 : 0); })[0]; if (key) { return runCmd(st, key, m[2] ? pairs(m[2]) : {}); } }
     if ((m = /^((?:Record|Total|Field|Table|Control|Form|Report|Column|Action|Answer|Event|Window|Button|Type|Box)\b[^:]*): ([\s\S]+)$/.exec(l))) { o = pairs(m[2]); Object.keys(o).forEach(function (k) { if (!r || !r.bad) { r = setOne(st, m[1], k, o[k]); } }); return r; }
     throw new Error("not a line for this window: " + l);
   }
@@ -150,6 +151,7 @@
     return out;
   }
   function setText(st, x) { var v = Array.isArray(x.v) ? x.v.join("\n").replace(/\s+$/, "") : x.v, r = Lab.text && Lab.text(st, x.text, v, x.of); return r || bad("There is no window for " + x.text + " here."); }
+  function ask(kind, prompt) { if (Lab.answers && Lab.answers.length) { return Lab.answers.shift(); } var e = new Error("This needs an answer: " + prompt); e.need = { k: kind, p: prompt }; throw e; }   // a box of a macro or of code that waits for an answer: "yesno" or "input"
   function solve(text, base) { use(base); var st = start(base); lines(text).forEach(function (l) { var r = typeof l === "string" ? doLine(st, l) : setText(st, l); if (r && r.bad) { throw new Error((typeof l === "string" ? l : l.text) + " \u2192 " + r.bad); } }); return st; }
 
   /* ---------- Saved work ---------- */
@@ -184,12 +186,12 @@
     if (a.r.length !== b.r.length) { return [false, s1(a.r.length, "record") + ", and not " + b.r.length]; }
     return [f(a).join() === f(b).join(), c.order && JSON.stringify(a.r.map(String).sort()) === JSON.stringify(b.r.map(String).sort()) ? "the right records in the wrong order" : "the right number of records, but other values"];
   };
-  CHECK.x_text = function (c, st) { var o = get(st, c.at), t = o ? (o.sql || o.v || "").replace(/^\s*'.*$/gm, "") : "", no = (c.has || []).filter(function (r) { return !new RegExp(r, "i").test(t); }), yes = (c.not || []).filter(function (r) { return new RegExp(r, "i").test(t); }); return [!!o && !no.length && !yes.length, o ? "not the right words" : "nothing with the name " + c.at.slice(2)]; };
-  CHECK.x_did = function (c, st) { var l = st.log.filter(function (e) { return e.e === c.what; }), ok = l.filter(function (e) { return Object.keys(c.is || {}).every(function (k) { return [].concat(c.is[k]).some(function (w) { return eq(e[k], w); }); }); }), x = l[l.length - 1], k; if (!x) { return [false, "not yet"]; } if (c.before && ok.length) { k = st.log.filter(function (e) { return e.e === c.before; })[0]; return [!k || st.log.indexOf(ok[0]) < st.log.indexOf(k), "too late"]; } k = Object.keys(c.is || {}).filter(function (y) { return ![].concat(c.is[y]).some(function (w) { return eq(x[y], w); }); })[0]; return [c.last ? ok.indexOf(x) >= 0 : ok.length > 0, k ? words(x[k]) : "not yet"]; };
+  CHECK.x_text = function (c, st) { var o = get(st, c.at), t = o ? (o.sql || o.v || o.code || "").replace(/^\s*'.*$/gm, "") : "", no = (c.has || []).filter(function (r) { return !new RegExp(r, "i").test(t); }), yes = (c.not || []).filter(function (r) { return new RegExp(r, "i").test(t); }); return [!!o && !no.length && !yes.length, o ? "not the right words" : "nothing with the name " + c.at.slice(2)]; };
+  CHECK.x_did = function (c, st) { var l = st.log.filter(function (e) { return e.e === c.what; }), ok = l.filter(function (e) { return Object.keys(c.is || {}).every(function (k) { return [].concat(c.is[k]).some(function (w) { return eq(e[k], w); }); }); }), x = l[l.length - 1], k; if (c.none) { return [!ok.length, ok.length ? "a message: " + words(ok[0].m) : ""]; } if (!x) { return [false, "not yet"]; } if (c.before && ok.length) { k = st.log.filter(function (e) { return e.e === c.before; })[0]; return [!k || st.log.indexOf(ok[0]) < st.log.indexOf(k), "too late"]; } k = Object.keys(c.is || {}).filter(function (y) { return ![].concat(c.is[y]).some(function (w) { return eq(x[y], w); }); })[0]; return [c.last ? ok.indexOf(x) >= 0 : ok.length > 0, k ? words(x[k]) : "not yet"]; };
   CHECK.x_ans = function (c, st) { var a = low(st.ans[c.id]).replace(/[$,]/g, ""); return [[].concat(c.is).some(function (w) { return low(w) === a; }), a || "nothing yet"]; };
   CHECK.x_try = function (c, st) {
     var x = copy(st), r = null, no = "";
-    try { (c.do || []).forEach(function (l) { if (!no) { r = doLine(x, l); if (r && r.bad && !c.stop) { no = r.bad; } } }); } catch (e) { return [false, "nothing that can be tested yet"]; }
+    try { (c.do || []).forEach(function (l) { if (!no) { r = doLine(x, l); if (r && r.bad && !c.stop) { no = r.bad; } } }); } catch (e) { return [false, e.need ? "a box that asks: " + e.need.p : "nothing that can be tested yet"]; }
     if (no) { return [false, no]; }
     c.then.forEach(function (k) { if (!no) { r = check(k, x); if (!r[0]) { no = r[1]; } } });
     return [!no, no];
@@ -318,10 +320,10 @@
     function say(t, no) { status.textContent = t || ""; status.classList.toggle("ce-bad", !!no); }
     function no(t) { alertBox.textContent = t; alertBox.hidden = !t; if (t) { say(t, true); } }
     function tell() { if (o.onChange) { o.onChange(write(st, base)); } }
-    function act(fn, keepCard) {   // does something to the database, and draws it again. fn -> a message or {bad}
+    function act(fn, keepCard, got) {   // does something to the database, and draws it again. fn -> a message or {bad}
       use(base);
       var was = JSON.stringify(st), r;
-      try { r = fn(); } catch (e) { if (window.console) { window.console.error(e); } r = bad("This page cannot do that here."); }
+      try { Lab.asking = !!got; Lab.answers = (got || []).slice(); r = fn(); Lab.asking = false; } catch (e) { Lab.asking = false; if (e.need) { st = JSON.parse(was); shut(); askCard(e.need, function (v) { act(fn, false, (got || []).concat([v])); }); return false; } if (window.console) { window.console.error(e); } r = bad("This page cannot do that here."); }
       if (r && r.bad) { if (!r.keep) { st = JSON.parse(was); } if (keepCard && card) { cardNo(r.bad); } else { no(r.bad); draw(); } if (r.keep) { tell(); } return false; }
       if (JSON.stringify(st) !== was) { back.push(was); if (back.length > 40) { back.shift(); } }
       no(""); shut(); draw(); tell(); say(typeof r === "string" ? r : "");
@@ -366,6 +368,16 @@
       if (f.length) { form(); } else { sure({}, c.ask(st, {})); }
       var one = box.querySelector("input,select,textarea,button"); if (one) { one.focus({ preventScroll: true }); }
     }
+    function askCard(need, then) {   // MsgBox with Yes and No, or InputBox
+      var box = el("div", "acc-card"), i;
+      box.setAttribute("role", "dialog"); box.setAttribute("aria-label", need.p);
+      box.innerHTML = '<p class="acc-ask"><strong>Microsoft Access</strong></p><p class="acx-q">' + esc(need.p) + "</p>" + (need.k === "input" ? '<div class="wd-field"><input type="text" data-answer aria-label="' + esc(need.p) + '" autocomplete="off"></div>' : "") + '<p class="wd-savebox-buttons">' + (need.k === "input" ? '<button type="button" class="quiz-button" data-a="ok">OK</button><button type="button" class="quiz-button pdf-secondary" data-a="">Cancel</button>' : '<button type="button" class="quiz-button" data-a="Yes">Yes</button><button type="button" class="quiz-button pdf-secondary" data-a="No">No</button>') + "</p>";
+      i = box.querySelector("input");
+      box.addEventListener("click", function (e) { var b = e.target.closest ? e.target.closest("button") : null, a; if (!b) { return; } a = b.getAttribute("data-a"); a = a === "ok" ? i.value : a; shut(); then(a); });
+      box.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target === i) { e.preventDefault(); box.querySelector("button").click(); } });
+      card = { from: DOC.activeElement }; dialog.textContent = ""; dialog.appendChild(box); dialog.hidden = false;
+      (i || box.querySelector("button")).focus({ preventScroll: true }); say(need.p);
+    }
     function rb(label, icon, on, attrs) { return '<button type="button" class="wd-rb"' + (on ? ' aria-pressed="true"' : "") + attrs + ">" + A.icon(ICON[icon] || ICON.table) + "<span>" + esc(label) + "</span></button>"; }
     function draw() {
       use(base);
@@ -383,10 +395,11 @@
       area.innerHTML = (obj ? (Lab.draw[st.act.charAt(0)] || (st.act.charAt(0) === "Q" ? queryView : tableView))(st) : Lab.home && Lab.home(st) || '<p class="acc-none">Click an object in the list to open it.</p>') + (Lab.under ? Lab.under(st) : "");
       y = area.querySelector(".acc-scroll"); if (y && top) { y.scrollTop = top[0]; y.scrollLeft = top[1]; }
       sh = sheets(st);
+      if (Lab.pickWho) { who = Lab.pickWho; Lab.pickWho = ""; }
       if (sh.length) {
         if (!sh.some(function (x) { return x.id === who; })) { who = (sh.filter(function (x) { return x.first; })[0] || sh[0]).id; }
         y = sh.filter(function (x) { return x.id === who; })[0];
-        panel.innerHTML = '<p class="acc-propshead">' + (Lab.panelName || "Property Sheet") + '</p><label class="adz-set"><span>Selection</span><select data-pickwho>' + sh.map(function (x) { return "<option" + (x.id === who ? " selected" : "") + ">" + esc(x.id) + "</option>"; }).join("") + "</select></label>"
+        panel.innerHTML = '<p class="acc-propshead">' + (y.name || "Property Sheet") + '</p><label class="adz-set"><span>Selection</span><select data-pickwho>' + sh.map(function (x) { return "<option" + (x.id === who ? " selected" : "") + ">" + esc(x.id) + "</option>"; }).join("") + "</select></label>"
           + y.p.map(function (p) { var a = ' data-set="' + esc(who + ": " + p.k) + '"'; return p.t === "yes" ? '<label class="adz-set"><span>' + esc(p.k) + "</span><select" + a + "><option" + (p.v ? "" : " selected") + ">No</option><option" + (p.v ? " selected" : "") + ">Yes</option></select></label>" : p.t === "pick" ? '<label class="adz-set"><span>' + esc(p.k) + "</span><select" + a + ">" + p.o.map(function (x) { return '<option value="' + esc(x) + '"' + (same(x, p.v) ? " selected" : "") + ">" + esc(x || "(none)") + "</option>"; }).join("") + "</select></label>" : '<label class="adz-set' + (p.wide ? " is-wide" : "") + '"><span>' + esc(p.k) + "</span><input" + a + ' value="' + esc(p.v) + '" autocomplete="off" autocapitalize="off" spellcheck="false"></label>'; }).join("") + (y.note ? '<p class="acx-hint">' + esc(y.note) + "</p>" : "");
         panel.scrollTop = gridTop;
       }
@@ -411,7 +424,7 @@
       if (b.hasAttribute("data-cmd")) { openCard(b.getAttribute("data-cmd"), b); return; }
       if (b.hasAttribute("data-do")) { x = b.getAttribute("data-do"); if (line(x) && small && /^\[Open /.test(x)) { shutPane = true; draw(); } return; }
       if (b.hasAttribute("data-tab")) { x = b.getAttribute("data-tab"); act(function () { open(st, x); return x.slice(2) + "."; }); return; }
-      if (b.hasAttribute("data-who")) { who = b.getAttribute("data-who"); draw(); say(who + " is selected. Change it in the " + (Lab.panelName || "Property Sheet") + "."); }
+      if (b.hasAttribute("data-who")) { who = b.getAttribute("data-who"); draw(); say(who + " is selected. Change it under the list."); }
     });
     root.addEventListener("change", function (e) {
       var t = e.target;
@@ -445,9 +458,9 @@
   }
 
   var Lab = { link: function (kit) { A = kit; }, start: function (base) { use(base); return start(base); }, write: write, load: load, solve: solve, check: function (c, st, base) { if (base) { use(base); } return check(c, st); }, build: build,
-    act: null, fire: null, events: null, fns: null, before: null, after: null, text: null, home: null, under: null, drawn: null,
+    act: null, fire: null, events: null, fns: null, before: null, after: null, text: null, home: null, under: null, drawn: null, pickWho: "", lastPlace: "", lastSaid: "", code: null, 
     /* for the other files of this course */
-    S: S, cmd: cmd, CMD: CMD, VIEW: VIEW, SHEET: SHEET, READ: READ, DOER: DOER, SETTER: SETTER, setText: setText, CHECK: CHECK, ICON: ICON, KIND: KIND, make: {}, draw: {}, spec: function () { return SPEC; }, on: onView, get: get, tab: tab, fld: fld, cur: cur, did: did, open: open, close: close, idOf: idOf, free: free, rename: rename, gone: gone, db: db, put: put, del: del, bad: bad, same: same, low: low, esc: esc, copy: copy, s1: s1, names: names, sheetHtml: sheetHtml, resultHtml: resultHtml, doLine: doLine, setOne: setOne, TYPES: TYPES, table: table, words: words, list: list, seen: seen, has: has };
+    S: S, cmd: cmd, CMD: CMD, VIEW: VIEW, SHEET: SHEET, READ: READ, DOER: DOER, SETTER: SETTER, setText: setText, ask: ask, answers: [], asking: false, CHECK: CHECK, ICON: ICON, KIND: KIND, make: {}, draw: {}, spec: function () { return SPEC; }, on: onView, get: get, tab: tab, fld: fld, cur: cur, did: did, open: open, close: close, idOf: idOf, free: free, rename: rename, gone: gone, db: db, put: put, del: del, bad: bad, same: same, low: low, esc: esc, copy: copy, s1: s1, names: names, sheetHtml: sheetHtml, resultHtml: resultHtml, tableView: tableView, doLine: doLine, setOne: setOne, TYPES: TYPES, table: table, words: words, list: list, seen: seen, has: has };
   if (!node) { window.AccessLab = Lab; } else { module.exports = Lab; }
 }());
 if (typeof window === "undefined") { ["layout", "query", "macro", "vba", "share"].forEach(function (n) { if (require("fs").existsSync(__dirname + "/access-" + n + ".js")) { require("./access-" + n + ".js"); } }); }   // Node (the tests) loads the other files of this course here

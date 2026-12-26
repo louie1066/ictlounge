@@ -28,9 +28,15 @@
       + (d.note ? '<p class="acx-note">' + esc(d.note) + "</p>" : "")
       + '<div class="acc-scroll"><table class="acc-static acx-sheet acx-grid" aria-label="Design grid"><tbody>' + rows.map(function (r) { return '<tr><th scope="row">' + r[0] + ":</th>" + d.cols.map(function (c) { return "<td>" + r[1](c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
   }
+  Lab.editor = function (kind, words, v) {   // a box for SQL or VBA, with the numbers of the lines
+    var n = v.split("\n").length + 1, l = "", i;
+    for (i = 1; i <= n; i++) { l += i + "\n"; }
+    return '<label class="acx-sqllab" for="acx-' + kind + '">' + esc(words) + '</label><div class="acx-ed"><pre class="acx-nums" aria-hidden="true">' + l + '</pre><textarea id="acx-' + kind + '" class="acx-text" wrap="off" data-text="' + kind + '" rows="' + Math.max(8, n) + '" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">' + esc(v) + "</textarea></div>";
+  };
+  Lab.drawn = (function (next) { return function (st, area) { var t = area.querySelector(".acx-text"), p = area.querySelector(".acx-nums"); if (t && p) { t.addEventListener("input", function () { var n = t.value.split("\n").length + 1, l = "", i; for (i = 1; i <= n; i++) { l += i + "\n"; } p.textContent = l; t.rows = Math.max(8, n); }); } if (next) { next(st, area); } }; }(Lab.drawn));
   Lab.draw.Q = function (st) {
     var q = cur(st), r;
-    if (st.view === "sql") { return '<label class="acx-sqllab" for="acx-sql">SQL of ' + esc(q.n) + '</label><textarea id="acx-sql" class="acx-text" data-text="SQL" rows="' + Math.max(8, q.sql.split("\n").length + 2) + '" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off">' + esc(q.sql) + "</textarea>"; }
+    if (st.view === "sql") { return Lab.editor("SQL", "SQL of " + q.n, q.sql); }
     if (st.view === "design") { return grid(st); }
     r = S.run(q.sql, Lab.db(st));
     if (r.bad || r.act) { return '<p class="acc-none">' + esc(r.bad ? where(q.sql, r) : "This query changes data. It has no result to show.") + "</p>"; }

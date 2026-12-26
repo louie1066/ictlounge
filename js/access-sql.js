@@ -278,6 +278,7 @@
     if (k === "(") { return val(x.a, c); }
     if (k === "f") {
       for (f = c; f; f = f.up) { i = find(f, x); if (i >= 0) { return f.row ? f.row[i] : null; } if (f.look) { a = f.look(x.n, x.t); if (a !== undefined) { return a; } } }
+      if (c.db && c.db.par) { a = c.db.par(x.n, x.t); if (a !== undefined) { return a; } }   // a box of an open form, or a parameter of VBA
       throw lost(x, c);
     }
     if (k === "neg") { a = val(x.a, c); return a === null ? null : -num(a, x.at); }
@@ -457,7 +458,7 @@
       rows = q.vals ? [q.vals.map(function (v) { return val(v, { db: db, cols: [] }); })] : select(q.q, db, null).r;
       if (rows[0] && rows[0].length !== cols.length) { throw err("Number of query values and destination fields are not the same. There are " + cols.length + " fields and " + rows[0].length + " values."); }
       rows = rows.map(function (r) { var y = t.f.map(function (f) { return f.t === "yesno" ? false : f.dv !== undefined && f.dv !== "" ? fit(t, f, f.dv === "Date()" ? val({ k: "fn", f: "date", a: [] }, { db: db, cols: [] }) : f.dv) : null; }); cols.forEach(function (i, k) { y[i] = fit(t, t.f[i], r[k]); }); t.f.forEach(function (f, i) { if (f.t === "auto" && y[i] === null) { y[i] = "auto"; } }); return y; });
-      return { act: "insert", n: rows.length, t: t.n, go: function () { rows.forEach(function (r) { t.f.forEach(function (f, i) { if (r[i] === "auto") { r[i] = t.r.reduce(function (m, z) { return Math.max(m, z[i] || 0); }, 0) + 1; } }); }); bad = db.guard && db.guard("insert", t, rows); if (bad) { return bad; } rows.forEach(function (r) { t.r.push(r); }); } };
+      return { act: "insert", n: rows.length, t: t.n, go: function () { rows.forEach(function (r) { t.f.forEach(function (f, i) { if (r[i] === "auto") { r[i] = t.r.reduce(function (m, z) { return Math.max(m, z[i] || 0); }, 0) + 1; } }); }); bad = db.guard && db.guard("insert", t, rows); if (bad) { return bad; } rows.forEach(function (r) { t.r.push(r); if (db.after) { db.after("insert", t, r, null); } }); } };
     }
     s = q.from[0]; if (s.k !== "tab") { throw err("On this page, UPDATE and DELETE work with one table. Use a query in WHERE for a second one."); }
     t = tableOf(db, s.n);
@@ -467,14 +468,14 @@
     c.row = t.f.map(function () { return null; }); if (q.where) { val(q.where, c); }
     rows = source({ k: "tab", n: t.n }, db, null).rows;
     rows.forEach(function (r, i) { c.row = r; var v = q.where ? val(q.where, c) : true; if (v !== null && num(v)) { hit.push(i); } });
-    if (q.k === "delete") { return { act: "delete", n: hit.length, t: t.n, go: function () { bad = db.guard && db.guard("delete", t, hit.map(function (i) { return t.r[i]; })); if (bad) { return bad; } t.r = t.r.filter(function (_, i) { return hit.indexOf(i) < 0; }); } }; }
+    if (q.k === "delete") { return { act: "delete", n: hit.length, t: t.n, go: function () { bad = db.guard && db.guard("delete", t, hit.map(function (i) { return t.r[i]; })); if (bad) { return bad; } s = hit.map(function (i) { return t.r[i]; }); t.r = t.r.filter(function (_, i) { return hit.indexOf(i) < 0; }); if (db.after) { s.forEach(function (y) { db.after("delete", t, y, y); }); } } }; }
     cols = q.set.map(function (y) { x = find(c, y[0]); if (x < 0) { throw lost(y[0], c); } if (t.f[x].t === "auto") { throw err("You cannot change " + t.f[x].n + ". It is an AutoNumber."); } return x; });
     x = hit.map(function (i) { c.row = rows[i]; var y = t.r[i].slice(); q.set.forEach(function (z, k) { y[cols[k]] = fit(t, t.f[cols[k]], val(z[1], c), z[0].at); }); return y; });
-    return { act: "update", n: hit.length, t: t.n, go: function () { bad = db.guard && db.guard("update", t, x, hit); if (bad) { return bad; } hit.forEach(function (i, k) { t.r[i] = x[k]; }); } };
+    return { act: "update", n: hit.length, t: t.n, go: function () { bad = db.guard && db.guard("update", t, x, hit); if (bad) { return bad; } hit.forEach(function (i, k) { var old = t.r[i]; t.r[i] = x[k]; if (db.after) { db.after("update", t, x[k], old); } }); } };
   }
   function run(sql, db) {
     try {
-      var q = parser(sql).statement(), r;
+      var q = parser(String(sql).replace(/^\s*parameters\b[^;]*;/i, function (x) { return x.replace(/[^\n]/g, " "); })).statement(), r;
       deep = 0;
       if (q.k !== "select" && q.k !== "union") { return change(q, db); }
       r = select(q, db, null);
