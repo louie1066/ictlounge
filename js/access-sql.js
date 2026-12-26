@@ -90,7 +90,7 @@
         throw err(m === '"' || m === "'" ? "A quotation mark is missing. Text needs one at each end, such as \"Fenwick\"." : m === "#" ? "A # is missing. A date needs one at each end, such as #8-Jan-2027#." : m === "[" ? "A square bracket is missing. A name needs one at each end, such as [First Name]." : m === "%" ? "Access uses * and not % for \u201cany letters\u201d." : "Access cannot read the sign " + m + " here.", end);
       }
       end = re.lastIndex;
-      if (m[1] !== undefined) { throw err("Access SQL has no comments. Take out the line that starts with --.", m.index); }
+      if (m[1] !== undefined) { if (!out.length) { continue; } throw err("Access allows a comment only at the start of a query. Take out the part after --.", m.index); }
       if (m[2] !== undefined) { out.push({ k: "n", v: Number(m[2]), at: m.index }); } else if (m[3] !== undefined) { out.push({ k: "s", v: m[3].replace(/""/g, '"'), at: m.index }); } else if (m[4] !== undefined) { out.push({ k: "s", v: m[4].replace(/''/g, "'"), at: m.index }); }
       else if (m[5] !== undefined) { var d = toDate(m[5]); if (!d) { throw err("#" + m[5] + "# is not a date. Write a date such as #8-Jan-2027#.", m.index); } out.push({ k: "d", v: d, raw: m[5], at: m.index }); }
       else if (m[6] !== undefined) { out.push({ k: "b", v: m[6].trim(), at: m.index }); } else if (m[7]) { out.push({ k: "w", v: m[7], at: m.index }); } else if (m[8]) { if (m[8] === "!=" || m[8] === "==") { throw err(m[8] === "!=" ? "In Access, \u201cnot equal\u201d is <> and not !=." : "Access uses one = sign.", m.index); } out.push({ k: "o", v: m[8], at: m.index }); }
