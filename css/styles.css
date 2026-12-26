@@ -10998,13 +10998,40 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
 }
 @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) { .explore-row > summary::after { transition: transform 0.2s ease; } }
 
-/* ---------- 3D Designer (tools/3d-designer.html, js/cad-designer.js and js/cad-view.js) ----------
+/* ---------- 3D CAD Designer (tools/3d-designer.html, js/cad-designer.js and js/cad-view.js) ----------
    The stage is a size container, so the same three layouts work on the page and in full screen:
    narrow = a strip of shapes, the view, then the settings; 560px = settings in columns; 820px = shapes | view | settings. */
 .c3-stage { container: cad / inline-size; background: var(--surface); }
 .c3-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .c3-bar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
-.c3-bar--edit { gap: 6px; }
+.c3-bar--edit { gap: 6px; min-height: 54px; }
+.c3-bar--top, .c3-bar--top .c3-group { gap: 4px; }
+.c3-bar--top .c3-btn { padding: 5px 8px; }
+.c3-end { margin-left: auto; }
+.c3-icon { display: block; flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.c3-tool { display: inline-flex; gap: 6px; align-items: center; justify-content: center; min-width: 38px; }
+.c3-word { display: none; }
+/* Buttons for the selected shapes: a small picture above a short name, so they all fit in one row on a phone. */
+.c3-btn.c3-act { display: flex; flex-direction: column; gap: 3px; align-items: center; justify-content: center; min-width: 46px; min-height: 52px; padding: 4px 5px; font-size: 0.75rem; line-height: 1.1; }
+.c3-hint { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
+/* File menu */
+.c3-menu { position: relative; }
+.c3-menu > summary { display: inline-flex; gap: 7px; align-items: center; box-sizing: border-box; list-style: none; }
+.c3-menu > summary::-webkit-details-marker { display: none; }
+.c3-menu > summary::after { content: ""; width: 7px; height: 7px; margin-top: -4px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.c3-menu[open] > summary { background: var(--current-row); border-color: var(--text); }
+.c3-drop { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; width: 230px; padding: 6px; border: 1px solid var(--btn-extra-border); border-radius: 8px; background: var(--surface); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); }
+.c3-drop .c3-item { display: block; width: 100%; min-height: 40px; font-size: 0.92rem; }
+.c3-drop-title { margin: 6px 0 2px; padding: 8px 9px 0; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.8rem; font-weight: 700; }
+/* Buttons on top of the 3D view */
+.c3-pick, .c3-zoom { position: absolute; z-index: 2; display: flex; gap: 6px; align-items: center; }
+.c3-pick { top: 8px; left: 8px; }
+.c3-pick .c3-btn { display: inline-flex; gap: 6px; align-items: center; }
+.c3-pick--on { padding: 5px 5px 5px 11px; border: 1px solid var(--btn-extra-border); border-radius: 8px; background: var(--surface); }
+.c3-pick--on .c3-icon { display: none; }
+.c3-count { min-width: 5.4em; font-size: 0.88rem; font-weight: 700; }
+.c3-zoom { right: 8px; bottom: 8px; flex-direction: column; }
+.c3-zoom .c3-btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; }
 .c3-group, .c3-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
 .c3-btn { min-height: 38px; padding: 5px 11px; border: 1px solid var(--btn-extra-border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
 .c3-btn:hover:not(:disabled) { background: var(--current-row); border-color: var(--text); }
@@ -11012,12 +11039,20 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
 .c3-btn--main { background: var(--btn-main-bg); border-color: var(--btn-main-bg); color: var(--btn-main-text); }
 .c3-btn--main:hover:not(:disabled) { background: var(--btn-main-hover); border-color: var(--btn-main-hover); }
 .c3-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.c3 :is(.c3-btn, .c3-shape, .c3-colour, .c3-item, input, select, textarea, .c3-frame):focus-visible { outline: 3px solid var(--btn-focus); outline-offset: 2px; }
+.c3 :is(.c3-btn, .c3-shape, .c3-tab, .c3-colour, .c3-item, .c3-fold > summary, input, select, textarea, .c3-frame):focus-visible { outline: 3px solid var(--btn-focus); outline-offset: 2px; }
 .c3-inline { display: inline-flex; gap: 6px; align-items: center; font-size: 0.88rem; font-weight: 700; }
 .c3 :is(select, textarea, input[type="number"], input[type="text"]) { min-height: 38px; padding: 4px 8px; border: 1px solid var(--btn-extra-border); border-radius: 6px; background: var(--surface); color: var(--text); font: inherit; font-size: 0.92rem; }
 .c3-check { display: inline-flex; gap: 7px; align-items: center; min-height: 38px; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
 .c3-check input { width: 20px; height: 20px; margin: 0; }
-.c3-shapes { display: flex; gap: 6px; overflow-x: auto; padding: 3px 3px 8px; }
+.c3-add { min-width: 0; }
+.c3-tabs { display: flex; gap: 4px; margin-bottom: 4px; }
+.c3-tab { flex: 1 1 auto; min-height: 38px; padding: 4px 6px; border: 0; border-bottom: 3px solid var(--border); background: transparent; color: var(--text); font: inherit; font-size: 0.86rem; font-weight: 700; cursor: pointer; }
+.c3-tab:hover { background: var(--current-row); }
+.c3-tab[aria-pressed="true"] { border-bottom-color: var(--btn-main-bg); background: var(--current-row); }
+.c3-shapes { overflow-x: auto; padding: 3px 3px 8px; }
+.c3-set { display: none; gap: 6px; }
+.c3-set--on { display: flex; }
+.c3-set-title { display: none; margin: 0; font-size: 0.86rem; font-weight: 700; }
 .c3-shape { flex: 0 0 74px; min-height: 84px; padding: 4px 2px 5px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font: inherit; font-size: 0.78rem; font-weight: 700; line-height: 1.2; cursor: pointer; }
 .c3-shape:hover { border-color: var(--text); background: var(--current-row); }
 .c3 .c3-short { width: 4.6rem; }
@@ -11065,6 +11100,13 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
 .c3-panel { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 24px; align-content: start; }
 .c3-panel h3 { margin: 0 0 5px; font-size: 0.92rem; }
 .c3-panel .c3-title { margin: 0; font-size: 1.05rem; overflow-wrap: anywhere; }
+.c3-fold { border-top: 1px solid var(--border); }
+.c3-fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: 42px; padding: 0 4px; font-size: 0.92rem; font-weight: 700; list-style: none; cursor: pointer; }
+.c3-fold > summary::-webkit-details-marker { display: none; }
+.c3-fold > summary::after { content: ""; width: 8px; height: 8px; margin: -4px 5px 0 0; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.c3-fold[open] > summary::after { margin-top: 4px; transform: rotate(225deg); }
+.c3-fold > summary:hover { background: var(--current-row); }
+.c3-fold-in { display: grid; gap: 12px; padding: 4px 0 8px; }
 .c3-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; align-items: end; }
 .c3-field { display: block; min-width: 0; font-size: 0.8rem; }
 .c3-field > span { display: block; margin-bottom: 2px; line-height: 1.25; }
@@ -11096,18 +11138,27 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
 @container cad (min-width: 820px) {
   .c3-grid { grid-template-columns: 158px minmax(0, 1fr) 232px; gap: 12px; }
   .c3-grid > .c3-bar { grid-column: 1 / -1; }
-  .c3-shapes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; overflow: hidden auto; padding: 3px; max-height: 720px; }
-  .c3-shape { min-height: 72px; padding: 3px 2px 4px; }
-  .c3-shape :is(img, svg) { width: 47px; height: 47px; }
+  .c3-word { display: inline; }
+  .c3-bar--top, .c3-bar--top .c3-group { gap: 6px; }
+  .c3-bar--top .c3-btn { padding: 5px 11px; }
+  .c3-bar--edit .c3-act { min-width: 64px; font-size: 0.8rem; }
+  .c3-tabs { display: none; }
+  .c3-shapes { overflow: hidden auto; padding: 3px; max-height: 720px; }
+  .c3-set { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 8px; }
+  .c3-set-title { display: block; grid-column: 1 / -1; }
+  .c3-shape { min-height: 66px; padding: 2px 2px 3px; }
+  .c3-shape :is(img, svg) { width: 42px; height: 42px; }
   .c3-panel { grid-template-columns: minmax(0, 1fr); max-height: 720px; overflow-y: auto; padding: 3px 6px 3px 3px; }
   .c3-frame { height: 540px; }
   .c3--full .c3-grid { height: calc(100vh - 20px); grid-template-rows: auto minmax(0, 1fr); }
   .c3--full .c3-frame { flex: 1 1 0; height: auto; min-height: 220px; }
+  .c3--full .c3-add { display: flex; min-height: 0; }
+  .c3--full .c3-shapes { flex: 1; }
   .c3--full :is(.c3-shapes, .c3-panel) { max-height: none; }
 }
 @media print { .c3 { display: none; } }
 
-/* ---------- Tool pages: small buttons and chosen options, in the same style as .quiz-button and the 3D Designer (.c3-btn) ----------
+/* ---------- Tool pages: small buttons and chosen options, in the same style as .quiz-button and the 3D CAD Designer (.c3-btn) ----------
    Small buttons: white with a thin grey outline. Chosen (a pressed button or picked option): blue-grey with a dark outline. */
 .tool-card :is(.pdf-small, .cc-copy, .cc-eyedropper, .pe-tool, .cv-steps button) { border-color: var(--btn-extra-border); border-radius: 6px; }
 .tool-card .cc-primary { border-color: var(--btn-main-bg); background: var(--btn-main-bg); color: var(--btn-main-text); }

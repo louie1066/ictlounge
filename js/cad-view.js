@@ -1,7 +1,7 @@
-/* 3D Designer, part 2: the 3D view (tools/3d-designer.html). Draws the shapes with three.js (js/vendor/three) and turns mouse,
+/* 3D CAD Designer, part 2: the 3D view (tools/3d-designer.html). Draws the shapes with three.js (js/vendor/three) and turns mouse,
    touch and pen actions into changes. It does not keep the design itself: js/cad-designer.js gives it the shapes and the selection.
    window.CadView(THREE, core, frame, app) where core comes from js/cad-shapes.js, frame is the box on the page, and app has:
-     shapes(), selection() (a Set of ids), step(), pick(id, add), drawn(), pickMany(ids, add), begin(), live(), end(), say(text).
+     shapes(), selection() (a Set of ids), step(), pick(id, add), several() (Select several is on), held(id), drawn(), pickMany(ids, add), begin(), live(), end(), say(text).
    The handles are small page elements placed over the picture, so they stay easy to press on a phone.
    It draws only when something changes, so an open page does not use the battery. */
 (function () {
@@ -260,7 +260,7 @@
     }
     let drag = null;
     function placeHandles() {
-      const list = chosenShapes(), hide = !list.length || (drag && drag.kind === "place"), box = hide ? null : boxOfAll(list);
+      const list = chosenShapes(), hide = !list.length || app.several() || (drag && drag.kind === "place"), box = hide ? null : boxOfAll(list);
       HANDLES.forEach(function (h, i) {
         const p = hide || (drag && drag.kind === "handle" && drag.h !== h) ? null : handlePoint(h, list[0], box, list), el = marks[i];
         const s = p && toScreen(p);
@@ -421,9 +421,15 @@
         listen(true); draw();
         return;
       }
-      const free = e.button !== 0, found = free ? null : hit(e);
+      const free = e.button !== 0, found = free ? null : hit(e), several = app.several(), touch = e.pointerType === "touch";
+      // Select several: a drag that starts on a selected shape moves the selection, any other drag draws a box, with a finger too.
+      const boxing = several ? !found || !app.selection().has(found.object.userData.id) : !found && e.pointerType === "mouse";
       drag = { kind: "wait", id: e.pointerId, x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, hit: found, add: e.shiftKey || e.ctrlKey || e.metaKey,
-        then: free ? (e.button === 1 || e.shiftKey ? "pan" : "orbit") : found ? "move" : e.pointerType === "mouse" ? "band" : "orbit" };   // left button selects, right button turns the view; a finger turns it
+        then: free ? (e.button === 1 || e.shiftKey ? "pan" : "orbit") : boxing ? "band" : found ? "move" : "orbit" };   // left button selects, right button turns the view; a finger turns it
+      if (touch && found && !several) {     // a finger held still on a shape turns on Select several
+        const mine = drag;
+        setTimeout(function () { if (drag === mine && mine.kind === "wait") { mine.kind = "held"; app.held(found.object.userData.id); } }, 500);
+      }
       listen(true);
     });
     function spread() {
