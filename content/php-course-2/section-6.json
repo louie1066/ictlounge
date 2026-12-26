@@ -1,0 +1,4861 @@
+{
+ "lessons": [
+  {
+   "id": "plan-the-board",
+   "title": "Plan the Message Board",
+   "summary": "Decide what guests and staff can do on the board, and which files and tables you need.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A board for a hotel",
+     "html": "<p>The Sea View Hotel wants a page where guests write to each other: about the food, the pool and trips. The staff want to delete messages that do not belong there.</p><p>You know everything that you need. In this section, you build the whole site: first the table, then the board, the login and the delete page.</p><p>Start with the people. A <strong>role</strong> is a group that may do the same things. A <strong>feature</strong> is one thing that the site can do.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Role",
+       "say": "A group of people who may do the same things on a site.",
+       "eg": "guest, staff"
+      },
+      {
+       "word": "Feature",
+       "say": "One thing that a site can do.",
+       "eg": "post a message"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-hotel-roles.svg",
+      "alt": "Two groups. Guests can read the messages and post a message. The staff can do the same, and they can also log in, delete a message and log out.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which feature is only for the staff?",
+     "options": [
+      "Delete a message",
+      "Read the messages",
+      "Post a message",
+      "Choose a topic"
+     ],
+     "answer": 0,
+     "explain": "Guests can read and post. Only the staff can delete, so this feature needs a login.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What do you ask for?",
+     "html": "<p>Somebody at the hotel has an idea: \"Let the guests type their room number, so we know who wrote it.\" Is that good?</p><p>No! Everybody can read the board. A stranger could learn that Ana is in room 214, and that she is on a trip today. A name and a room number are <strong>personal data</strong>.</p><!--term--><p>So the board asks for only three things: a first name, a topic and the message.</p>",
+     "terms": [
+      {
+       "word": "Personal data",
+       "say": "Facts about a real person. Show as little of it as you can.",
+       "eg": "a room number"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which question belongs in the form of a public board?",
+     "options": [
+      "What is the topic?",
+      "What is your room number?",
+      "When do you leave the hotel?",
+      "What is your phone number?"
+     ],
+     "answer": 0,
+     "explain": "The topic helps the readers, and it tells nothing about the guest. The other three can help a thief.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "The files",
+     "html": "<p>One file for each job makes a big site easy to read. Four files are pages that a browser opens. The other four are helpers that the pages load.</p><ul><li>Ready: <code>db.php</code>, <code>staff.php</code> and <code>tools.php</code>. You know them from Section 5. This <code>db.php</code> opens a new database, <code>hotel.db</code>.</li><li>You write: <code>tables.php</code>, <code>index.php</code>, <code>login.php</code>, <code>logout.php</code> and <code>delete.php</code>.</li></ul>",
+     "image": {
+      "src": "php-course-2/php2-hotel-files.svg",
+      "alt": "The files of the board. The visitor opens index.php, login.php, logout.php and delete.php. These pages load four helpers: db.php opens the database, tables.php makes the tables, staff.php holds the staff and tools.php has the functions.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Write down who uses the site and what each person may do.",
+      "Build in small steps, and test after each one.",
+      "Do not ask for data that you do not need.",
+      "Never show a room number on a public page. A stranger could learn who is in which room."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? tables.php is a page that the guests open.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It is a helper. The pages load it with require. Guests open index.php."
+    },
+    {
+     "type": "fill",
+     "ask": "Match each job with its file.",
+     "code": [
+      "The board:      [[index]].php",
+      "Check password: [[login]].php",
+      "Delete a post:  [[delete]].php",
+      "Open database:  [[db]].php"
+     ],
+     "extra": [
+      "tools",
+      "tables"
+     ],
+     "explain": "Each file has one job, so you know where to look when something is wrong."
+    },
+    {
+     "type": "quiz",
+     "ask": "In which order is it best to build?",
+     "options": [
+      "The table, the board, the login, the delete page",
+      "The delete page, the login, the board, the table",
+      "All files at once, and then test",
+      "The login, the delete page, the table, the board"
+     ],
+     "answer": 0,
+     "explain": "Each step uses the one before it, and you can test after each step. You cannot delete a message before there are messages.",
+     "pos": 1
+    }
+   ]
+  },
+  {
+   "id": "make-the-tables",
+   "title": "Make the Tables",
+   "summary": "Write the file that makes the table for the messages, and let the database add the number and the time.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A table with help",
+     "html": "<p>You know <code>CREATE TABLE</code> from SQL Basic. Here it runs from PHP. There are two new parts.</p><p>With <strong><code>DEFAULT</code></strong>, a column gets a value if you send none. And <strong><code>CURRENT_TIMESTAMP</code></strong> is the date and the time now. Together, they write down when a message was posted.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "DEFAULT",
+       "say": "The value that a column gets if you send none.",
+       "eg": "posted TEXT DEFAULT ...",
+       "mark": "DEFAULT"
+      },
+      {
+       "word": "CURRENT_TIMESTAMP",
+       "say": "The date and the time now, in world time (UTC).",
+       "eg": "2026-12-26 09:30:00"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-messages-table.svg",
+      "alt": "The table messages with its five columns: id, name, topic, message and posted. PHP sends the name, the topic and the message. The database fills in the id and the time.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "$sql = \"CREATE TABLE IF",
+      "  NOT EXISTS trips (",
+      "  id INTEGER PRIMARY KEY,",
+      "  place TEXT NOT NULL,",
+      "  seats INTEGER DEFAULT 8,",
+      "  made TEXT DEFAULT",
+      "    CURRENT_TIMESTAMP)\";",
+      "$db->query($sql);",
+      "$sql = \"INSERT INTO trips",
+      "  (place) VALUES (:p)\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"p\" => \"Turtle Bay\",",
+      "]);",
+      "$sql = \"SELECT * FROM trips\";",
+      "$result = $db->query($sql);",
+      "$row = $result->fetch();",
+      "echo $row[\"place\"] . \": \";",
+      "echo $row[\"seats\"];"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:hotel.db\";",
+       "$db = new PDO($dsn);"
+      ]
+     },
+     "after": "<ul><li>Try it and press Run. The code sends only the place. Look at the table <code>trips</code> in <strong>Database</strong>.</li><li>The database has filled in the ID, the 8 seats and the time.</li><li>The time is world time (UTC). It can be some hours different from your clock.</li></ul>",
+     "cheat": [
+      {
+       "code": "posted TEXT DEFAULT CURRENT_TIMESTAMP",
+       "say": "SQL. The database writes the date and the time itself."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Only the first time",
+     "html": "<p>Every page of the site needs the table, so every page loads <code>tables.php</code>. But a table can be made only once. The second time, there is an error.</p><p><strong><code>IF NOT EXISTS</code></strong> repairs this. If the table is already there, SQL does nothing, and your messages stay.</p><!--term-->",
+     "terms": [
+      {
+       "word": "IF NOT EXISTS",
+       "say": "Makes the table only the first time.",
+       "eg": "CREATE TABLE IF NOT EXISTS",
+       "mark": "IF NOT EXISTS"
+      }
+     ],
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "$sql = \"CREATE TABLE trips",
+      "  (id INTEGER, place TEXT)\";",
+      "$db->query($sql);",
+      "$db->query($sql);",
+      "echo \"Done\";"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:hotel.db\";",
+       "$db = new PDO($dsn);"
+      ]
+     },
+     "after": "<ul><li>Try it and press Run. The code makes the same table two times. Read the yellow box.</li><li>Change the first line of the SQL to <code>CREATE TABLE IF NOT</code>, and put <code>EXISTS trips</code> in the next line. Now it works.</li></ul>",
+     "remember": [
+      "<code>IF NOT EXISTS</code> makes a file safe to load on every page.",
+      "Let the database fill in the ID and the time.",
+      "Use <code>NOT NULL</code> for a column that must have a value."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does CREATE TABLE IF NOT EXISTS do when the table is already there?",
+     "options": [
+      "Nothing, and the rows stay",
+      "It deletes the rows",
+      "It gives an error",
+      "It makes a second table"
+     ],
+     "answer": 0,
+     "explain": "So you can load the file on every page. The table is made only the first time.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A guest posts a message. Which values does your PHP send?",
+     "options": [
+      "The name, the topic and the message",
+      "All five values",
+      "Only the message",
+      "The ID and the time"
+     ],
+     "answer": 0,
+     "explain": "The database fills in the other two: the ID and the time.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? NOT NULL stops an empty text, such as \"\".",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "An empty text is still a value. NOT NULL stops only a missing value. So PHP must check for an empty text."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the table.",
+     "code": [
+      "CREATE TABLE IF NOT [[EXISTS]]",
+      "  messages (",
+      "  id INTEGER [[PRIMARY]] KEY,",
+      "  name TEXT NOT [[NULL]],",
+      "  posted TEXT [[DEFAULT]]",
+      "    CURRENT_TIMESTAMP)"
+     ],
+     "extra": [
+      "VALUES",
+      "SET",
+      "THERE"
+     ],
+     "explain": "PRIMARY KEY gives each row its number, and DEFAULT gives the time."
+    },
+    {
+     "type": "code",
+     "title": "Build it: tables.php",
+     "html": "<p>Now the first file of your project. Open <code>tables.php</code> above the code, and make the table <code>messages</code>. It must be safe to load the file on every page. These are the columns:</p><ul><li><code>id</code>: a whole number, the primary key.</li><li><code>name</code>, <code>topic</code> and <code>message</code>: texts that must have a value.</li><li><code>posted</code>: a text. If there is no value, it is the date and the time now.</li></ul><p>Do not forget to send the SQL with <code>query()</code>. The page <code>index.php</code> is ready. It saves one message to test your table.</p>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tables.php\";",
+      "$sql = \"INSERT",
+      "  INTO messages",
+      "  (name, topic, message)",
+      "  VALUES (:n, :t, :m)\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"n\" => \"Ana\",",
+      "  \"t\" => \"Pool\",",
+      "  \"m\" => \"Hello!\",",
+      "]);",
+      "echo \"Saved.\";"
+     ],
+     "hint": "Look at the table trips in the example. The variable $db comes from db.php, so you do not open the database again.",
+     "checks": [
+      {
+       "type": "table",
+       "table": "messages",
+       "label": "The table messages has the test message",
+       "fail": "Make the table with the columns <code>id</code>, <code>name</code>, <code>topic</code>, <code>message</code> and <code>posted</code>.",
+       "count": 1,
+       "row": {
+        "id": 1,
+        "name": "Ana",
+        "topic": "Pool",
+        "message": "Hello!"
+       }
+      },
+      {
+       "type": "table",
+       "table": "messages",
+       "label": "The database writes the time in posted",
+       "fail": "Write <code>posted TEXT DEFAULT CURRENT_TIMESTAMP</code>.",
+       "match": {
+        "posted": "^\\d{4}-\\d\\d-\\d\\d \\d\\d:\\d\\d"
+       }
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "index.php"
+        },
+        {
+         "open": "index.php"
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "messages",
+         "label": "The table messages is right",
+         "fail": "",
+         "count": 2
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The page works a second time, and the messages stay",
+       "fail": "Write <code>CREATE TABLE IF NOT EXISTS messages</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "name\\s+TEXT\\s+NOT\\s+NULL[\\s\\S]*topic\\s+TEXT\\s+NOT\\s+NULL[\\s\\S]*message\\s+TEXT\\s+NOT\\s+NULL",
+       "min": 1,
+       "label": "The three texts must have a value",
+       "fail": "Write <code>TEXT NOT NULL</code> for <code>name</code>, <code>topic</code> and <code>message</code>.",
+       "file": "tables.php"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tables.php\";",
+      "$sql = \"INSERT",
+      "  INTO messages",
+      "  (name, topic, message)",
+      "  VALUES (:n, :t, :m)\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"n\" => \"Ana\",",
+      "  \"t\" => \"Pool\",",
+      "  \"m\" => \"Hello!\",",
+      "]);",
+      "echo \"Saved.\";"
+     ],
+     "files": {
+      "tables.php": [
+       "<?php",
+       ""
+      ],
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:hotel.db\";",
+       "$db = new PDO($dsn);"
+      ]
+     },
+     "solution_files": {
+      "tables.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS messages (",
+       "  id INTEGER PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  topic TEXT NOT NULL,",
+       "  message TEXT NOT NULL,",
+       "  posted TEXT DEFAULT",
+       "    CURRENT_TIMESTAMP)\";",
+       "$db->query($sql);"
+      ],
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:hotel.db\";",
+       "$db = new PDO($dsn);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "show-and-post-messages",
+   "title": "Show and Post Messages",
+   "summary": "Build the board: a list with the newest message first, and a form that checks and saves a new one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Lines in a message",
+     "html": "<p>A guest can press Enter in a message. The database keeps the new line, but HTML shows it as a space.</p><p><strong><code>nl2br()</code></strong> puts a <code>&lt;br&gt;</code> tag at each new line. Use it <strong>after</strong> <code>e()</code>. If you use it before, <code>e()</code> turns your own <code>&lt;br&gt;</code> into text.</p><!--term-->",
+     "terms": [
+      {
+       "word": "nl2br()",
+       "say": "Puts a br tag at each new line. Use it after e().",
+       "eg": "nl2br(e($text))",
+       "mark": "nl2br"
+      }
+     ],
+     "code": [
+      "<?php",
+      "require \"tools.php\";",
+      "$text = \"Pools:\\n<b>big</b>\";",
+      "$a = e($text);",
+      "$a = nl2br($a);",
+      "echo \"<p>$a</p>\";"
+     ],
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it and press Run. The message has two lines, and the <code>&lt;b&gt;</code> tag is only text.</li><li>Change the order: first <code>nl2br()</code>, then <code>e()</code>. Now you see the tag <code>&lt;br /&gt;</code> on the page.</li></ul>",
+     "cheat": [
+      {
+       "code": "nl2br(e($text))",
+       "say": "Safe text that keeps its new lines."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Build it: show the messages",
+     "html": "<p>Start with the easy half: only show the board. The file <code>sample.php</code> puts three messages in the table, so you have something to look at. Write the two missing parts of <code>index.php</code>:</p><ul><li>At the top: read all the rows of <code>messages</code>, the newest first. Sort by <code>id</code>.</li><li>Under the heading: for each message, show the name and the topic in an <code>h3</code>, such as <code>Kai: Food</code>. Under it, show the message in a paragraph, with <code>e()</code> and <code>nl2br()</code>.</li><li>Then show the date in a paragraph, such as <code>2026-12-26</code>. These are the first 10 characters of <code>posted</code>: <code>substr($d, 0, 10)</code>.</li></ul>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tables.php\";",
+      "require \"tools.php\";",
+      "require \"sample.php\";",
+      "",
+      "?>",
+      "<h1>Hotel message board</h1>",
+      "<?php",
+      "",
+      "?>",
+      "<p>Only you can see",
+      "this board.</p>"
+     ],
+     "hint": "Use query() and fetchAll(), because there is no value from a visitor. In the loop, make each text safe first, and then echo it.",
+     "checks": [
+      {
+       "type": "shows",
+       "texts": [
+        "Mia: Trips",
+        "Kai: Food",
+        "Ana: Pool"
+       ],
+       "label": "The newest message is first",
+       "fail": "Add <code>ORDER BY id DESC</code> to the SQL."
+      },
+      {
+       "type": "count",
+       "selector": "h3",
+       "min": 3,
+       "max": 3,
+       "label": "Each message has a heading",
+       "fail": "Send one <code><h3></code> with the name and the topic for each row."
+      },
+      {
+       "type": "from_php",
+       "selector": "p",
+       "text": "Try the soup!",
+       "label": "The messages are in paragraphs",
+       "fail": "Send <code>$row[\"message\"]</code> in a paragraph."
+      },
+      {
+       "type": "count",
+       "selector": "p b",
+       "min": 0,
+       "max": 0,
+       "label": "HTML in a message is shown as text",
+       "fail": "Use <code>e()</code> for the message."
+      },
+      {
+       "type": "with",
+       "get": {},
+       "checks": [
+        {
+         "type": "count",
+         "selector": "p",
+         "min": 7,
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "code_has",
+         "pattern": "substr\\s*\\(",
+         "min": 1,
+         "label": "",
+         "fail": ""
+        }
+       ],
+       "label": "Each message has its date",
+       "fail": "Take the first 10 characters of <code>posted</code> with <code>substr()</code>, and show them in a paragraph."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tables.php\";",
+      "require \"tools.php\";",
+      "require \"sample.php\";",
+      "$sql = \"SELECT *",
+      "  FROM messages",
+      "  ORDER BY id DESC\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "?>",
+      "<h1>Hotel message board</h1>",
+      "<?php",
+      "foreach ($rows as $row) {",
+      "  $who = e($row[\"name\"]);",
+      "  $about = e($row[\"topic\"]);",
+      "  $text = e($row[\"message\"]);",
+      "  $text = nl2br($text);",
+      "  $d = $row[\"posted\"];",
+      "  $d = substr($d, 0, 10);",
+      "  $h = \"$who: $about\";",
+      "  echo \"<h3>$h</h3>\";",
+      "  echo \"<p>$text</p>\";",
+      "  echo \"<p>$d</p>\\n\";",
+      "}",
+      "?>",
+      "<p>Only you can see",
+      "this board.</p>"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:hotel.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tables.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS messages (",
+       "  id INTEGER PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  topic TEXT NOT NULL,",
+       "  message TEXT NOT NULL,",
+       "  posted TEXT DEFAULT",
+       "    CURRENT_TIMESTAMP)\";",
+       "$db->query($sql);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "sample.php": [
+       "<?php",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO messages",
+       "  (id, name, topic, message)",
+       "  VALUES",
+       "  (1, 'Ana', 'Pool',",
+       "    'The water is warm.'),",
+       "  (2, 'Kai', 'Food',",
+       "    'Try the soup!'),",
+       "  (3, 'Mia', 'Trips',",
+       "    'We saw <b>fish</b>')\";",
+       "$db->query($sql);"
+      ]
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The form",
+     "html": "<p>Now the other half. The form has a list with three topics. But a visitor can send any word, also without your form. So <code>$all</code> holds the allowed topics, and PHP checks the word with <code>in_array()</code>.</p><p>The form changes data, so it needs a token. Then <code>token_ok()</code> also tells you if the form was sent.</p>",
+     "image": {
+      "src": "php-course-2/php2-post-a-message.svg",
+      "alt": "The way of a message. The guest presses Post. PHP asks: is the token right? Are there errors? If all is fine, it saves the message and opens the board again. If not, it shows the errors and keeps the typed text.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Check on the server that the topic is on your list. A visitor can send any word.",
+      "First <code>e()</code>, then <code>nl2br()</code>.",
+      "Save only if the token is right and there are no errors. Then redirect."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The form has a list with three topics. Why does PHP check the topic again?",
+     "options": [
+      "A visitor can send any word without the list",
+      "The list can be empty",
+      "The browser changes the words",
+      "The database has no topics"
+     ],
+     "answer": 0,
+     "explain": "The list helps honest visitors. Only the check in PHP stops the others.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A guest writes the message and forgets the name. What should the page do?",
+     "options": [
+      "Show an error and keep the message in the box",
+      "Save the message with no name",
+      "Show an empty form",
+      "Open the login page"
+     ],
+     "answer": 0,
+     "explain": "Nobody wants to type a long message twice. Show what is missing, and keep the rest.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the decision.",
+     "code": [
+      "$sent = [[token_ok]]();",
+      "$ok = $sent && [[!]]$errors;",
+      "if ([[$ok]]) {",
+      "  // save the message",
+      "  [[go]](\"index.php\");",
+      "}"
+     ],
+     "extra": [
+      "$sent",
+      "staff_only",
+      "==="
+     ],
+     "explain": "The form was sent with the right token, and there are no errors. Then save and redirect."
+    },
+    {
+     "type": "code",
+     "title": "Build it: post a message",
+     "html": "<p>This is the real <code>index.php</code>, with no sample messages. The form, the values and the list are ready. Two parts are missing. Write the checks first:</p><ul><li>An empty name: <code>No name.</code></li><li>A topic that is not in <code>$all</code>: <code>No topic.</code></li><li>An empty message: <code>No message.</code></li><li>A message with more than 300 characters: <code>Too long.</code></li></ul><p>Then, under the line with <code>$ok</code>: if <code>$ok</code> is true, save the message and open <code>index.php</code> again. The columns are <code>name</code>, <code>topic</code> and <code>message</code>. The values are in <code>$n</code>, <code>$t</code> and <code>$m</code>.</p>",
+     "starter": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tables.php\";",
+      "require \"tools.php\";",
+      "$all = [",
+      "  \"Food\", \"Pool\", \"Trips\"",
+      "];",
+      "$n = $_POST[\"name\"] ?? \"\";",
+      "$t = $_POST[\"topic\"] ?? \"\";",
+      "$m = $_POST[\"msg\"] ?? \"\";",
+      "$n = trim($n);",
+      "$m = trim($m);",
+      "$errors = [];",
+      "",
+      "$sent = token_ok();",
+      "$ok = $sent && !$errors;",
+      "",
+      "$sql = \"SELECT *",
+      "  FROM messages",
+      "  ORDER BY id DESC\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "?>",
+      "<h1>Hotel message board</h1>",
+      "<?php",
+      "if ($sent) {",
+      "  foreach ($errors as $err) {",
+      "    echo \"<p>$err</p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"token\"",
+      " value=\"<?= token() ?>\">",
+      "<p><label>Name:",
+      "<input name=\"name\"",
+      " value=\"<?= e($n) ?>\">",
+      "</label></p>",
+      "<p><label>Topic:",
+      "<select name=\"topic\">",
+      "<?php",
+      "foreach ($all as $o) {",
+      "  $s = \"\";",
+      "  if ($o === $t) {",
+      "    $s = \"selected\";",
+      "  }",
+      "  echo \"<option $s>\";",
+      "  echo \"$o</option>\";",
+      "}",
+      "?>",
+      "</select></label></p>",
+      "<p><label>Message:",
+      "<textarea name=\"msg\"><?=",
+      "  e($m) ?></textarea></label>",
+      "</p>",
+      "<button>Post</button>",
+      "</form>",
+      "<?php",
+      "foreach ($rows as $row) {",
+      "  $who = e($row[\"name\"]);",
+      "  $about = e($row[\"topic\"]);",
+      "  $text = e($row[\"message\"]);",
+      "  $text = nl2br($text);",
+      "  $d = $row[\"posted\"];",
+      "  $d = substr($d, 0, 10);",
+      "  $h = \"$who: $about\";",
+      "  echo \"<h3>$h</h3>\";",
+      "  echo \"<p>$text</p>\";",
+      "  echo \"<p>$d</p>\\n\";",
+      "}",
+      "?>",
+      "<p>Only you can see",
+      "this board.</p>"
+     ],
+     "hint": "Each check adds a message: $errors[] = \"No name.\"; The second part is INSERT INTO with prepare() and execute(), and then go(\"index.php\");",
+     "checks": [
+      {
+       "type": "shows",
+       "lacks": "No name",
+       "label": "The first visit shows no errors",
+       "fail": "Leave the block <code>if ($sent)</code> as it is."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "Leo",
+        "topic": "Pool",
+        "msg": "Is the pool open?"
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "messages",
+         "label": "The table messages is right",
+         "fail": "",
+         "count": 1,
+         "row": {
+          "name": "Leo",
+          "topic": "Pool",
+          "message": "Is the pool open?"
+         }
+        },
+        {
+         "type": "has",
+         "selector": "h3",
+         "text": "Leo: Pool",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A good message is saved and shown",
+       "fail": "Use <code>INSERT INTO messages (name, topic, message)</code>, and send the three values."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "Leo",
+        "topic": "Pool",
+        "msg": "Is the pool open?"
+       },
+       "checks": [
+        {
+         "type": "goes",
+         "to": "index.php",
+         "label": "The page sends the browser to index.php",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "After Post, the browser opens the board again",
+       "fail": "Write <code>go(\"index.php\");</code> under <code>execute()</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": " ",
+        "topic": "Food",
+        "msg": ""
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "messages",
+         "label": "The table messages is right",
+         "fail": "",
+         "count": 0
+        },
+        {
+         "type": "shows",
+         "text": "No name.",
+         "label": "The page shows: No name.",
+         "fail": "The page must show <code>No name.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "No message.",
+         "label": "The page shows: No message.",
+         "fail": "The page must show <code>No message.</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "An empty name and an empty message are not saved",
+       "fail": "Check <code>$n</code> and <code>$m</code>, and save only if <code>$ok</code> is true."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "Leo",
+        "topic": "Money",
+        "msg": "Is the pool open?"
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "messages",
+         "label": "The table messages is right",
+         "fail": "",
+         "count": 0
+        },
+        {
+         "type": "shows",
+         "text": "No topic.",
+         "label": "The page shows: No topic.",
+         "fail": "The page must show <code>No topic.</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A wrong topic is not saved",
+       "fail": "Check with <code>in_array($t, $all)</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "Leo",
+        "topic": "Pool",
+        "msg": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "messages",
+         "label": "The table messages is right",
+         "fail": "",
+         "count": 0
+        },
+        {
+         "type": "shows",
+         "text": "Too long.",
+         "label": "The page shows: Too long.",
+         "fail": "The page must show <code>Too long.</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A message with 301 characters is not saved",
+       "fail": "Check <code>strlen($m) > 300</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "Leo",
+        "topic": "Pool",
+        "msg": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "messages",
+         "label": "The table messages is right",
+         "fail": "",
+         "count": 1
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A message with 300 characters is fine",
+       "fail": "Only more than 300 is too long."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "index.php"
+        },
+        {
+         "post": "index.php",
+         "send": {
+          "name": "Leo",
+          "topic": "Pool",
+          "msg": "Is the pool open?"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "messages",
+         "label": "The table messages is right",
+         "fail": "",
+         "count": 0
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A form with no token saves nothing",
+       "fail": "Do not change the line with <code>token_ok()</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "name": "Leo",
+        "topic": "Pool",
+        "msg": "It's great"
+       },
+       "checks": [
+        {
+         "type": "table",
+         "table": "messages",
+         "label": "The table messages is right",
+         "fail": "",
+         "count": 1,
+         "row": {
+          "message": "It's great"
+         }
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A quote mark in a message works",
+       "fail": "Send the values with <code>execute()</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*prepare\\s*\\(",
+       "min": 1,
+       "label": "The query is sent with prepare()",
+       "fail": "Write <code>$stmt = $db->prepare($sql);</code>"
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b(WHERE|AND|OR|LIKE)\\b[^\\\";]*([=<>'%]\\s*['%]?\\{?\\$\\w|\\\"\\s*\\.\\s*\\$\\w)",
+       "label": "No variable is joined into the SQL",
+       "fail": "Take the variable out of the SQL. Write a placeholder there, and send the value with <code>execute()</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tables.php\";",
+      "require \"tools.php\";",
+      "$all = [",
+      "  \"Food\", \"Pool\", \"Trips\"",
+      "];",
+      "$n = $_POST[\"name\"] ?? \"\";",
+      "$t = $_POST[\"topic\"] ?? \"\";",
+      "$m = $_POST[\"msg\"] ?? \"\";",
+      "$n = trim($n);",
+      "$m = trim($m);",
+      "$errors = [];",
+      "if ($n === \"\") {",
+      "  $errors[] = \"No name.\";",
+      "}",
+      "if (!in_array($t, $all)) {",
+      "  $errors[] = \"No topic.\";",
+      "}",
+      "if ($m === \"\") {",
+      "  $errors[] = \"No message.\";",
+      "}",
+      "if (strlen($m) > 300) {",
+      "  $errors[] = \"Too long.\";",
+      "}",
+      "$sent = token_ok();",
+      "$ok = $sent && !$errors;",
+      "if ($ok) {",
+      "  $sql = \"INSERT",
+      "    INTO messages",
+      "    (name, topic, message)",
+      "    VALUES (:n, :t, :m)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"n\" => $n,",
+      "    \"t\" => $t,",
+      "    \"m\" => $m,",
+      "  ]);",
+      "  go(\"index.php\");",
+      "}",
+      "$sql = \"SELECT *",
+      "  FROM messages",
+      "  ORDER BY id DESC\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "?>",
+      "<h1>Hotel message board</h1>",
+      "<?php",
+      "if ($sent) {",
+      "  foreach ($errors as $err) {",
+      "    echo \"<p>$err</p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"token\"",
+      " value=\"<?= token() ?>\">",
+      "<p><label>Name:",
+      "<input name=\"name\"",
+      " value=\"<?= e($n) ?>\">",
+      "</label></p>",
+      "<p><label>Topic:",
+      "<select name=\"topic\">",
+      "<?php",
+      "foreach ($all as $o) {",
+      "  $s = \"\";",
+      "  if ($o === $t) {",
+      "    $s = \"selected\";",
+      "  }",
+      "  echo \"<option $s>\";",
+      "  echo \"$o</option>\";",
+      "}",
+      "?>",
+      "</select></label></p>",
+      "<p><label>Message:",
+      "<textarea name=\"msg\"><?=",
+      "  e($m) ?></textarea></label>",
+      "</p>",
+      "<button>Post</button>",
+      "</form>",
+      "<?php",
+      "foreach ($rows as $row) {",
+      "  $who = e($row[\"name\"]);",
+      "  $about = e($row[\"topic\"]);",
+      "  $text = e($row[\"message\"]);",
+      "  $text = nl2br($text);",
+      "  $d = $row[\"posted\"];",
+      "  $d = substr($d, 0, 10);",
+      "  $h = \"$who: $about\";",
+      "  echo \"<h3>$h</h3>\";",
+      "  echo \"<p>$text</p>\";",
+      "  echo \"<p>$d</p>\\n\";",
+      "}",
+      "?>",
+      "<p>Only you can see",
+      "this board.</p>"
+     ],
+     "files": {
+      "tables.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS messages (",
+       "  id INTEGER PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  topic TEXT NOT NULL,",
+       "  message TEXT NOT NULL,",
+       "  posted TEXT DEFAULT",
+       "    CURRENT_TIMESTAMP)\";",
+       "$db->query($sql);"
+      ],
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:hotel.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ]
+     },
+     "address": "index.php"
+    }
+   ]
+  },
+  {
+   "id": "a-login-for-the-hotel",
+   "title": "A Login for the Hotel Staff",
+   "summary": "Let the staff log in, and show them more on the same board.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One board, two views",
+     "html": "<p>Guests and staff use the same page. But the staff see a little more: their name, a Log out button and later the Delete links.</p><p>You do not need a second page for this. Ask the session who is there, and send other HTML. HTML between two PHP blocks is sent only if the condition is true.</p>",
+     "image": {
+      "src": "php-course-2/php2-two-views.svg",
+      "alt": "The same board seen by two people. The guest sees the messages and a link Staff login. Ana from the staff sees the same messages, but each one has a Delete link, and there is a Log out button.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "session_start();",
+      "require \"tools.php\";",
+      "$me = $_SESSION[\"me\"] ?? \"\";",
+      "?>",
+      "<?php if ($me === \"\") { ?>",
+      "<p>Hello, guest!</p>",
+      "<?php } else { ?>",
+      "<p>Hello, <?= e($me) ?>!</p>",
+      "<p>You can delete posts.</p>",
+      "<?php } ?>"
+     ],
+     "files": {
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it and press Run. Nobody is logged in, so you see the first part.</li><li>Add the line <code>$me = \"ana\";</code> above <code>?&gt;</code> and run it again. Now you see the other part.</li><li>Open <strong>HTML sent</strong>. The part that is not for you is not there at all.</li></ul>",
+     "remember": [
+      "The board is one page for everybody. The session decides what each person sees.",
+      "What a page does not show can still be sent. So the check belongs in each file."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A guest looks at the HTML of the board. Can the guest see the Delete links?",
+     "options": [
+      "No, PHP does not send them",
+      "Yes, but they are grey",
+      "Yes, in a comment",
+      "Only with the right browser"
+     ],
+     "answer": 0,
+     "explain": "PHP decides before the page is sent. What it does not send, nobody can find in the HTML.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "So is the message safe, because guests have no Delete link?",
+     "options": [
+      "No, they can still type the address of delete.php",
+      "Yes, nobody can delete now",
+      "Yes, if the link is secret",
+      "No, because the link is slow"
+     ],
+     "answer": 0,
+     "explain": "delete.php must check the login itself. You write that in the next lesson.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Build it: login.php and logout.php",
+     "html": "<p>Two files at once. You have written both before, in Section 5. The staff table and the form are ready.</p><p><strong><code>login.php</code></strong>: find the person, check the password, call <code>log_in($name)</code> and open <code>index.php</code>. The values come from <code>$_POST[\"name\"]</code> and <code>$_POST[\"pw\"]</code>. The message for a wrong login is already there.</p><p><strong><code>logout.php</code></strong>: empty the session, delete it and open <code>index.php</code>. The guests can stay on the board.</p><p>Open the two files above the code. The page <code>index.php</code> here is small and only shows who is logged in.</p>",
+     "starter": [
+      "<?php",
+      "session_start();",
+      "require \"tools.php\";",
+      "$me = $_SESSION[\"me\"] ?? \"\";",
+      "?>",
+      "<?php if ($me === \"\") { ?>",
+      "<p>Hello, guest!</p>",
+      "<?php } else { ?>",
+      "<p>Hello, <?= e($me) ?>!</p>",
+      "<p>You can delete posts.</p>",
+      "<?php } ?>",
+      "<form action=\"logout.php\"",
+      " method=\"post\">",
+      "<button>Log out</button>",
+      "</form>",
+      "<p><a href=\"login.php\">",
+      "Staff login</a></p>"
+     ],
+     "hint": "login.php has four parts: read the two values, the query, password_verify() and the if block. logout.php has three lines under require.",
+     "checks": [
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "goes",
+         "to": "index.php",
+         "label": "The page sends the browser to index.php",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Hello, ana!",
+         "label": "The page shows: Hello, ana!",
+         "fail": "The page must show <code>Hello, ana!</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "ana can log in with maple-river-42",
+       "fail": "Check the password with <code>password_verify()</code>. Then call <code>log_in($name)</code> and <code>go(\"index.php\")</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "abc"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Wrong name or password.",
+         "label": "The page shows: Wrong name or password.",
+         "fail": "The page must show <code>Wrong name or password.</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A wrong password shows the message",
+       "fail": "Log in only if <code>password_verify()</code> gives true."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "zoe",
+          "pw": "abc"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Wrong name or password.",
+         "label": "The page shows: Wrong name or password.",
+         "fail": "The page must show <code>Wrong name or password.</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A name that does not exist gives no warning",
+       "fail": "Use <code>$row[\"hash\"] ?? \"\"</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ben",
+          "pw": "sunny-desk-17"
+         }
+        },
+        {
+         "post": "logout.php"
+        }
+       ],
+       "checks": [
+        {
+         "type": "goes",
+         "to": "index.php",
+         "label": "The page sends the browser to index.php",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Hello, guest!",
+         "label": "The page shows: Hello, guest!",
+         "fail": "The page must show <code>Hello, guest!</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Log out ends the session and opens index.php",
+       "fail": "Write <code>$_SESSION = [];</code>, <code>session_destroy();</code> and <code>go(\"index.php\");</code>"
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\bpassword_verify\\s*\\(",
+       "min": 1,
+       "label": "The code uses password_verify()",
+       "fail": "Write <code>password_verify($pw, $hash)</code>. It gives true or false.",
+       "file": "login.php"
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*prepare\\s*\\(",
+       "min": 1,
+       "label": "login.php uses prepare()",
+       "fail": "Write <code>$stmt = $db->prepare($sql);</code>",
+       "file": "login.php"
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b(WHERE|AND|OR|LIKE)\\b[^\\\";]*([=<>'%]\\s*['%]?\\{?\\$\\w|\\\"\\s*\\.\\s*\\$\\w)",
+       "label": "No variable is joined into the SQL",
+       "fail": "Take the variable out of the SQL. Write a placeholder there, and send the value with <code>execute()</code>.",
+       "file": "login.php"
+      }
+     ],
+     "solution": [
+      "<?php",
+      "session_start();",
+      "require \"tools.php\";",
+      "$me = $_SESSION[\"me\"] ?? \"\";",
+      "?>",
+      "<?php if ($me === \"\") { ?>",
+      "<p>Hello, guest!</p>",
+      "<?php } else { ?>",
+      "<p>Hello, <?= e($me) ?>!</p>",
+      "<p>You can delete posts.</p>",
+      "<?php } ?>",
+      "<form action=\"logout.php\"",
+      " method=\"post\">",
+      "<button>Log out</button>",
+      "</form>",
+      "<p><a href=\"login.php\">",
+      "Staff login</a></p>"
+     ],
+     "files": {
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tables.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       ""
+      ],
+      "tables.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS messages (",
+       "  id INTEGER PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  topic TEXT NOT NULL,",
+       "  message TEXT NOT NULL,",
+       "  posted TEXT DEFAULT",
+       "    CURRENT_TIMESTAMP)\";",
+       "$db->query($sql);"
+      ],
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:hotel.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ]
+     },
+     "solution_files": {
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tables.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "$name = $_POST[\"name\"] ?? \"\";",
+       "$pw = $_POST[\"pw\"] ?? \"\";",
+       "$sql = \"SELECT * FROM staff",
+       "  WHERE name = :name\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"name\" => $name,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$hash = $row[\"hash\"] ?? \"\";",
+       "$ok = password_verify(",
+       "  $pw, $hash",
+       ");",
+       "if ($ok) {",
+       "  log_in($name);",
+       "  go(\"index.php\");",
+       "}",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       "$_SESSION = [];",
+       "session_destroy();",
+       "go(\"index.php\");"
+      ],
+      "tables.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS messages (",
+       "  id INTEGER PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  topic TEXT NOT NULL,",
+       "  message TEXT NOT NULL,",
+       "  posted TEXT DEFAULT",
+       "    CURRENT_TIMESTAMP)\";",
+       "$db->query($sql);"
+      ],
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:hotel.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ]
+     },
+     "address": "index.php"
+    },
+    {
+     "type": "code",
+     "title": "Build it: the board knows you",
+     "html": "<p>Now put it on the board. The name is in <code>$me</code>. Under the heading, add this:</p><ul><li>If nobody is logged in: a link to <code>login.php</code> with the words <code>Staff login</code>.</li><li>If somebody is logged in: <code>Hello, ana!</code> with the right name, and a button <code>Log out</code>. It sends a form with POST to <code>logout.php</code>.</li></ul>",
+     "starter": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tables.php\";",
+      "require \"tools.php\";",
+      "$all = [",
+      "  \"Food\", \"Pool\", \"Trips\"",
+      "];",
+      "$n = $_POST[\"name\"] ?? \"\";",
+      "$t = $_POST[\"topic\"] ?? \"\";",
+      "$m = $_POST[\"msg\"] ?? \"\";",
+      "$n = trim($n);",
+      "$m = trim($m);",
+      "$errors = [];",
+      "if ($n === \"\") {",
+      "  $errors[] = \"No name.\";",
+      "}",
+      "if (!in_array($t, $all)) {",
+      "  $errors[] = \"No topic.\";",
+      "}",
+      "if ($m === \"\") {",
+      "  $errors[] = \"No message.\";",
+      "}",
+      "if (strlen($m) > 300) {",
+      "  $errors[] = \"Too long.\";",
+      "}",
+      "$sent = token_ok();",
+      "$ok = $sent && !$errors;",
+      "if ($ok) {",
+      "  $sql = \"INSERT",
+      "    INTO messages",
+      "    (name, topic, message)",
+      "    VALUES (:n, :t, :m)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"n\" => $n,",
+      "    \"t\" => $t,",
+      "    \"m\" => $m,",
+      "  ]);",
+      "  go(\"index.php\");",
+      "}",
+      "$me = $_SESSION[\"me\"] ?? \"\";",
+      "$sql = \"SELECT *",
+      "  FROM messages",
+      "  ORDER BY id DESC\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "?>",
+      "<h1>Hotel message board</h1>",
+      "",
+      "<?php",
+      "if ($sent) {",
+      "  foreach ($errors as $err) {",
+      "    echo \"<p>$err</p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"token\"",
+      " value=\"<?= token() ?>\">",
+      "<p><label>Name:",
+      "<input name=\"name\"",
+      " value=\"<?= e($n) ?>\">",
+      "</label></p>",
+      "<p><label>Topic:",
+      "<select name=\"topic\">",
+      "<?php",
+      "foreach ($all as $o) {",
+      "  $s = \"\";",
+      "  if ($o === $t) {",
+      "    $s = \"selected\";",
+      "  }",
+      "  echo \"<option $s>\";",
+      "  echo \"$o</option>\";",
+      "}",
+      "?>",
+      "</select></label></p>",
+      "<p><label>Message:",
+      "<textarea name=\"msg\"><?=",
+      "  e($m) ?></textarea></label>",
+      "</p>",
+      "<button>Post</button>",
+      "</form>",
+      "<?php",
+      "foreach ($rows as $row) {",
+      "  $who = e($row[\"name\"]);",
+      "  $about = e($row[\"topic\"]);",
+      "  $text = e($row[\"message\"]);",
+      "  $text = nl2br($text);",
+      "  $d = $row[\"posted\"];",
+      "  $d = substr($d, 0, 10);",
+      "  $h = \"$who: $about\";",
+      "  echo \"<h3>$h</h3>\";",
+      "  echo \"<p>$text</p>\";",
+      "  echo \"<p>$d</p>\\n\";",
+      "}",
+      "?>",
+      "<p>Only you can see",
+      "this board.</p>"
+     ],
+     "hint": "Use the pattern from the first step of this lesson: <?php if ($me === \"\") { ?> ... <?php } else { ?> ... <?php } ?>",
+     "checks": [
+      {
+       "type": "has",
+       "selector": "a[href='login.php']",
+       "text": "Staff login",
+       "label": "A guest sees the link Staff login",
+       "fail": "Write <code><a href=\"login.php\">Staff login</a></code> in the first part."
+      },
+      {
+       "type": "shows",
+       "lacks": "Log out",
+       "label": "A guest sees no Log out button",
+       "fail": "The button belongs in the <code>else</code> part."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Hello, ana!",
+         "label": "The page shows: Hello, ana!",
+         "fail": "The page must show <code>Hello, ana!</code>. Check the spelling."
+        },
+        {
+         "type": "count",
+         "selector": "form[action='logout.php'][method=post i] button",
+         "min": 1,
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "lacks": "Staff login",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "ana sees her name and a Log out button",
+       "fail": "Show <code>Hello, <?= e($me) ?>!</code> and the form in the <code>else</code> part."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        },
+        {
+         "fill": {
+          "name": "Leo",
+          "topic": "Pool",
+          "msg": "Is the pool open?"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "has",
+         "selector": "h3",
+         "text": "Leo: Pool",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "ana can still post a message",
+       "fail": "Do not change the form for messages."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\be\\s*\\(\\s*\\$me\\s*\\)",
+       "min": 1,
+       "label": "The name goes through e()",
+       "fail": "Write <code><?= e($me) ?></code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tables.php\";",
+      "require \"tools.php\";",
+      "$all = [",
+      "  \"Food\", \"Pool\", \"Trips\"",
+      "];",
+      "$n = $_POST[\"name\"] ?? \"\";",
+      "$t = $_POST[\"topic\"] ?? \"\";",
+      "$m = $_POST[\"msg\"] ?? \"\";",
+      "$n = trim($n);",
+      "$m = trim($m);",
+      "$errors = [];",
+      "if ($n === \"\") {",
+      "  $errors[] = \"No name.\";",
+      "}",
+      "if (!in_array($t, $all)) {",
+      "  $errors[] = \"No topic.\";",
+      "}",
+      "if ($m === \"\") {",
+      "  $errors[] = \"No message.\";",
+      "}",
+      "if (strlen($m) > 300) {",
+      "  $errors[] = \"Too long.\";",
+      "}",
+      "$sent = token_ok();",
+      "$ok = $sent && !$errors;",
+      "if ($ok) {",
+      "  $sql = \"INSERT",
+      "    INTO messages",
+      "    (name, topic, message)",
+      "    VALUES (:n, :t, :m)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"n\" => $n,",
+      "    \"t\" => $t,",
+      "    \"m\" => $m,",
+      "  ]);",
+      "  go(\"index.php\");",
+      "}",
+      "$me = $_SESSION[\"me\"] ?? \"\";",
+      "$sql = \"SELECT *",
+      "  FROM messages",
+      "  ORDER BY id DESC\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "?>",
+      "<h1>Hotel message board</h1>",
+      "<?php if ($me === \"\") { ?>",
+      "<p><a href=\"login.php\">",
+      "Staff login</a></p>",
+      "<?php } else { ?>",
+      "<p>Hello, <?= e($me) ?>!</p>",
+      "<form action=\"logout.php\"",
+      " method=\"post\">",
+      "<button>Log out</button>",
+      "</form>",
+      "<?php } ?>",
+      "<?php",
+      "if ($sent) {",
+      "  foreach ($errors as $err) {",
+      "    echo \"<p>$err</p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"token\"",
+      " value=\"<?= token() ?>\">",
+      "<p><label>Name:",
+      "<input name=\"name\"",
+      " value=\"<?= e($n) ?>\">",
+      "</label></p>",
+      "<p><label>Topic:",
+      "<select name=\"topic\">",
+      "<?php",
+      "foreach ($all as $o) {",
+      "  $s = \"\";",
+      "  if ($o === $t) {",
+      "    $s = \"selected\";",
+      "  }",
+      "  echo \"<option $s>\";",
+      "  echo \"$o</option>\";",
+      "}",
+      "?>",
+      "</select></label></p>",
+      "<p><label>Message:",
+      "<textarea name=\"msg\"><?=",
+      "  e($m) ?></textarea></label>",
+      "</p>",
+      "<button>Post</button>",
+      "</form>",
+      "<?php",
+      "foreach ($rows as $row) {",
+      "  $who = e($row[\"name\"]);",
+      "  $about = e($row[\"topic\"]);",
+      "  $text = e($row[\"message\"]);",
+      "  $text = nl2br($text);",
+      "  $d = $row[\"posted\"];",
+      "  $d = substr($d, 0, 10);",
+      "  $h = \"$who: $about\";",
+      "  echo \"<h3>$h</h3>\";",
+      "  echo \"<p>$text</p>\";",
+      "  echo \"<p>$d</p>\\n\";",
+      "}",
+      "?>",
+      "<p>Only you can see",
+      "this board.</p>"
+     ],
+     "files": {
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tables.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "$name = $_POST[\"name\"] ?? \"\";",
+       "$pw = $_POST[\"pw\"] ?? \"\";",
+       "$sql = \"SELECT * FROM staff",
+       "  WHERE name = :name\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"name\" => $name,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$hash = $row[\"hash\"] ?? \"\";",
+       "$ok = password_verify(",
+       "  $pw, $hash",
+       ");",
+       "if ($ok) {",
+       "  log_in($name);",
+       "  go(\"index.php\");",
+       "}",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       "$_SESSION = [];",
+       "session_destroy();",
+       "go(\"index.php\");"
+      ],
+      "tables.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS messages (",
+       "  id INTEGER PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  topic TEXT NOT NULL,",
+       "  message TEXT NOT NULL,",
+       "  posted TEXT DEFAULT",
+       "    CURRENT_TIMESTAMP)\";",
+       "$db->query($sql);"
+      ],
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:hotel.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ]
+     },
+     "address": "index.php"
+    }
+   ]
+  },
+  {
+   "id": "delete-a-post",
+   "title": "Delete a Post",
+   "summary": "Give the staff a Delete link and a safe page behind it. Then the board is finished.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Somebody must read the posts",
+     "html": "<p>\"Buy cheap watches!\" On every public board, some people post adverts, or say bad things about others. So somebody must <strong>moderate</strong> it: read the posts, and delete what does not belong there.</p><!--term--><p>You need two things: a link for the staff on the board, and the page <code>delete.php</code> behind it. This page asks three questions before it deletes.</p>",
+     "terms": [
+      {
+       "word": "Moderate",
+       "say": "Read what people post, and delete what does not belong there.",
+       "eg": "delete.php"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-three-questions.svg",
+      "alt": "Three questions before a message is deleted. Is somebody logged in? Did the form have the right token? Does the message exist? Only after three times yes, the message is deleted.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Hiding the Delete link is only for the eye. <code>staff_only()</code> in <code>delete.php</code> is the lock.",
+      "Ask, check the token, delete only one row, and go back."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line comes first in delete.php, after the require lines?",
+     "options": [
+      "staff_only();",
+      "if (token_ok()) {",
+      "$stmt->execute(...);",
+      "go(\"index.php\");"
+     ],
+     "answer": 0,
+     "explain": "First ask who is there. If it is a guest, nothing else on this page may run.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does the Delete link open a question, and not delete at once?",
+     "options": [
+      "A link uses GET, and GET must change nothing",
+      "The question makes the page faster",
+      "The database needs the question",
+      "Guests want to see the question"
+     ],
+     "answer": 0,
+     "explain": "Programs open links by themselves. And a finger can slip. So the button with POST does the work.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the start of the page.",
+     "code": [
+      "staff_only();",
+      "if ([[token_ok]]()) {",
+      "  $sql = \"[[DELETE]]",
+      "    FROM messages",
+      "    WHERE [[id]] = :id\";"
+     ],
+     "extra": [
+      "staff_only",
+      "UPDATE",
+      "name"
+     ],
+     "explain": "The login check, the token check and then a DELETE for exactly one row."
+    },
+    {
+     "type": "code",
+     "title": "Build it: the Delete link",
+     "html": "<p>On the board, each message gets a link for the staff. In the loop, under the date, write this:</p><ul><li>If somebody is logged in, show a link with the word <code>Delete</code>. It opens <code>delete.php?id=...</code> with the ID of this message.</li><li>Guests must not see it.</li></ul>",
+     "starter": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tables.php\";",
+      "require \"tools.php\";",
+      "$all = [",
+      "  \"Food\", \"Pool\", \"Trips\"",
+      "];",
+      "$n = $_POST[\"name\"] ?? \"\";",
+      "$t = $_POST[\"topic\"] ?? \"\";",
+      "$m = $_POST[\"msg\"] ?? \"\";",
+      "$n = trim($n);",
+      "$m = trim($m);",
+      "$errors = [];",
+      "if ($n === \"\") {",
+      "  $errors[] = \"No name.\";",
+      "}",
+      "if (!in_array($t, $all)) {",
+      "  $errors[] = \"No topic.\";",
+      "}",
+      "if ($m === \"\") {",
+      "  $errors[] = \"No message.\";",
+      "}",
+      "if (strlen($m) > 300) {",
+      "  $errors[] = \"Too long.\";",
+      "}",
+      "$sent = token_ok();",
+      "$ok = $sent && !$errors;",
+      "if ($ok) {",
+      "  $sql = \"INSERT",
+      "    INTO messages",
+      "    (name, topic, message)",
+      "    VALUES (:n, :t, :m)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"n\" => $n,",
+      "    \"t\" => $t,",
+      "    \"m\" => $m,",
+      "  ]);",
+      "  go(\"index.php\");",
+      "}",
+      "$me = $_SESSION[\"me\"] ?? \"\";",
+      "$sql = \"SELECT *",
+      "  FROM messages",
+      "  ORDER BY id DESC\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "?>",
+      "<h1>Hotel message board</h1>",
+      "<?php if ($me === \"\") { ?>",
+      "<p><a href=\"login.php\">",
+      "Staff login</a></p>",
+      "<?php } else { ?>",
+      "<p>Hello, <?= e($me) ?>!</p>",
+      "<form action=\"logout.php\"",
+      " method=\"post\">",
+      "<button>Log out</button>",
+      "</form>",
+      "<?php } ?>",
+      "<?php",
+      "if ($sent) {",
+      "  foreach ($errors as $err) {",
+      "    echo \"<p>$err</p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"token\"",
+      " value=\"<?= token() ?>\">",
+      "<p><label>Name:",
+      "<input name=\"name\"",
+      " value=\"<?= e($n) ?>\">",
+      "</label></p>",
+      "<p><label>Topic:",
+      "<select name=\"topic\">",
+      "<?php",
+      "foreach ($all as $o) {",
+      "  $s = \"\";",
+      "  if ($o === $t) {",
+      "    $s = \"selected\";",
+      "  }",
+      "  echo \"<option $s>\";",
+      "  echo \"$o</option>\";",
+      "}",
+      "?>",
+      "</select></label></p>",
+      "<p><label>Message:",
+      "<textarea name=\"msg\"><?=",
+      "  e($m) ?></textarea></label>",
+      "</p>",
+      "<button>Post</button>",
+      "</form>",
+      "<?php",
+      "foreach ($rows as $row) {",
+      "  $who = e($row[\"name\"]);",
+      "  $about = e($row[\"topic\"]);",
+      "  $text = e($row[\"message\"]);",
+      "  $text = nl2br($text);",
+      "  $d = $row[\"posted\"];",
+      "  $d = substr($d, 0, 10);",
+      "  $h = \"$who: $about\";",
+      "  echo \"<h3>$h</h3>\";",
+      "  echo \"<p>$text</p>\";",
+      "  echo \"<p>$d</p>\\n\";",
+      "",
+      "}",
+      "?>",
+      "<p>Only you can see",
+      "this board.</p>"
+     ],
+     "hint": "In the loop: if ($me !== \"\") { ... } The ID is in $row[\"id\"]. Build the address first: $a = \"delete.php?id=$id\";",
+     "checks": [
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "index.php",
+         "fill": {
+          "name": "Leo",
+          "topic": "Pool",
+          "msg": "Is the pool open?"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "count",
+         "selector": "a[href*='delete.php']",
+         "min": 0,
+         "max": 0,
+         "label": "0 x a[href*='delete.php']",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A guest sees no Delete link",
+       "fail": "Put the link in <code>if ($me !== \"\") { }</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        },
+        {
+         "fill": {
+          "name": "Leo",
+          "topic": "Pool",
+          "msg": "Is the pool open?"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "has",
+         "selector": "a[href$='delete.php?id=1']",
+         "text": "Delete",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "ana sees a Delete link with the right ID",
+       "fail": "Take the ID from the row: <code>$row[\"id\"]</code>"
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        },
+        {
+         "fill": {
+          "name": "Leo",
+          "topic": "Pool",
+          "msg": "Is the pool open?"
+         }
+        },
+        {
+         "fill": {
+          "name": "Leo",
+          "topic": "Pool",
+          "msg": "Is the pool open?"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "count",
+         "selector": "a[href*='delete.php?id=']",
+         "min": 2,
+         "max": 2,
+         "label": "2 x a[href*='delete.php?id=']",
+         "fail": ""
+        },
+        {
+         "type": "has",
+         "selector": "a[href$='delete.php?id=2']",
+         "text": "Delete",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Each message has its own link",
+       "fail": "Write the link inside the loop."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tables.php\";",
+      "require \"tools.php\";",
+      "$all = [",
+      "  \"Food\", \"Pool\", \"Trips\"",
+      "];",
+      "$n = $_POST[\"name\"] ?? \"\";",
+      "$t = $_POST[\"topic\"] ?? \"\";",
+      "$m = $_POST[\"msg\"] ?? \"\";",
+      "$n = trim($n);",
+      "$m = trim($m);",
+      "$errors = [];",
+      "if ($n === \"\") {",
+      "  $errors[] = \"No name.\";",
+      "}",
+      "if (!in_array($t, $all)) {",
+      "  $errors[] = \"No topic.\";",
+      "}",
+      "if ($m === \"\") {",
+      "  $errors[] = \"No message.\";",
+      "}",
+      "if (strlen($m) > 300) {",
+      "  $errors[] = \"Too long.\";",
+      "}",
+      "$sent = token_ok();",
+      "$ok = $sent && !$errors;",
+      "if ($ok) {",
+      "  $sql = \"INSERT",
+      "    INTO messages",
+      "    (name, topic, message)",
+      "    VALUES (:n, :t, :m)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"n\" => $n,",
+      "    \"t\" => $t,",
+      "    \"m\" => $m,",
+      "  ]);",
+      "  go(\"index.php\");",
+      "}",
+      "$me = $_SESSION[\"me\"] ?? \"\";",
+      "$sql = \"SELECT *",
+      "  FROM messages",
+      "  ORDER BY id DESC\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "?>",
+      "<h1>Hotel message board</h1>",
+      "<?php if ($me === \"\") { ?>",
+      "<p><a href=\"login.php\">",
+      "Staff login</a></p>",
+      "<?php } else { ?>",
+      "<p>Hello, <?= e($me) ?>!</p>",
+      "<form action=\"logout.php\"",
+      " method=\"post\">",
+      "<button>Log out</button>",
+      "</form>",
+      "<?php } ?>",
+      "<?php",
+      "if ($sent) {",
+      "  foreach ($errors as $err) {",
+      "    echo \"<p>$err</p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"token\"",
+      " value=\"<?= token() ?>\">",
+      "<p><label>Name:",
+      "<input name=\"name\"",
+      " value=\"<?= e($n) ?>\">",
+      "</label></p>",
+      "<p><label>Topic:",
+      "<select name=\"topic\">",
+      "<?php",
+      "foreach ($all as $o) {",
+      "  $s = \"\";",
+      "  if ($o === $t) {",
+      "    $s = \"selected\";",
+      "  }",
+      "  echo \"<option $s>\";",
+      "  echo \"$o</option>\";",
+      "}",
+      "?>",
+      "</select></label></p>",
+      "<p><label>Message:",
+      "<textarea name=\"msg\"><?=",
+      "  e($m) ?></textarea></label>",
+      "</p>",
+      "<button>Post</button>",
+      "</form>",
+      "<?php",
+      "foreach ($rows as $row) {",
+      "  $who = e($row[\"name\"]);",
+      "  $about = e($row[\"topic\"]);",
+      "  $text = e($row[\"message\"]);",
+      "  $text = nl2br($text);",
+      "  $d = $row[\"posted\"];",
+      "  $d = substr($d, 0, 10);",
+      "  $h = \"$who: $about\";",
+      "  echo \"<h3>$h</h3>\";",
+      "  echo \"<p>$text</p>\";",
+      "  echo \"<p>$d</p>\\n\";",
+      "  if ($me !== \"\") {",
+      "    $id = $row[\"id\"];",
+      "    $a = \"delete.php?id=$id\";",
+      "    echo \"<p><a href='$a'>\";",
+      "    echo \"Delete</a></p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<p>Only you can see",
+      "this board.</p>"
+     ],
+     "files": {
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tables.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "$name = $_POST[\"name\"] ?? \"\";",
+       "$pw = $_POST[\"pw\"] ?? \"\";",
+       "$sql = \"SELECT * FROM staff",
+       "  WHERE name = :name\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"name\" => $name,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$hash = $row[\"hash\"] ?? \"\";",
+       "$ok = password_verify(",
+       "  $pw, $hash",
+       ");",
+       "if ($ok) {",
+       "  log_in($name);",
+       "  go(\"index.php\");",
+       "}",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       "$_SESSION = [];",
+       "session_destroy();",
+       "go(\"index.php\");"
+      ],
+      "tables.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS messages (",
+       "  id INTEGER PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  topic TEXT NOT NULL,",
+       "  message TEXT NOT NULL,",
+       "  posted TEXT DEFAULT",
+       "    CURRENT_TIMESTAMP)\";",
+       "$db->query($sql);"
+      ],
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:hotel.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ]
+     },
+     "address": "index.php"
+    },
+    {
+     "type": "code",
+     "title": "Build it: delete.php",
+     "html": "<p>The last file. Open <code>delete.php</code> above the code and write it:</p><ol><li>Only the staff can open it.</li><li>Read the ID from the address.</li><li>If the form was sent with the right token, delete this one message and open <code>index.php</code>.</li><li>If not, find the message. If it does not exist, show <code>Message not found.</code> and stop.</li><li>Show the question <code>Delete this message?</code> in an <code>h1</code>, and the message in a paragraph.</li><li>Add a form with POST, a token and the button <code>Yes, delete</code>. Add a link <code>No</code> to the board.</li></ol><p>Then test the whole site: post as a guest, log in, delete, log out. Well done!</p>",
+     "starter": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tables.php\";",
+      "require \"tools.php\";",
+      "$all = [",
+      "  \"Food\", \"Pool\", \"Trips\"",
+      "];",
+      "$n = $_POST[\"name\"] ?? \"\";",
+      "$t = $_POST[\"topic\"] ?? \"\";",
+      "$m = $_POST[\"msg\"] ?? \"\";",
+      "$n = trim($n);",
+      "$m = trim($m);",
+      "$errors = [];",
+      "if ($n === \"\") {",
+      "  $errors[] = \"No name.\";",
+      "}",
+      "if (!in_array($t, $all)) {",
+      "  $errors[] = \"No topic.\";",
+      "}",
+      "if ($m === \"\") {",
+      "  $errors[] = \"No message.\";",
+      "}",
+      "if (strlen($m) > 300) {",
+      "  $errors[] = \"Too long.\";",
+      "}",
+      "$sent = token_ok();",
+      "$ok = $sent && !$errors;",
+      "if ($ok) {",
+      "  $sql = \"INSERT",
+      "    INTO messages",
+      "    (name, topic, message)",
+      "    VALUES (:n, :t, :m)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"n\" => $n,",
+      "    \"t\" => $t,",
+      "    \"m\" => $m,",
+      "  ]);",
+      "  go(\"index.php\");",
+      "}",
+      "$me = $_SESSION[\"me\"] ?? \"\";",
+      "$sql = \"SELECT *",
+      "  FROM messages",
+      "  ORDER BY id DESC\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "?>",
+      "<h1>Hotel message board</h1>",
+      "<?php if ($me === \"\") { ?>",
+      "<p><a href=\"login.php\">",
+      "Staff login</a></p>",
+      "<?php } else { ?>",
+      "<p>Hello, <?= e($me) ?>!</p>",
+      "<form action=\"logout.php\"",
+      " method=\"post\">",
+      "<button>Log out</button>",
+      "</form>",
+      "<?php } ?>",
+      "<?php",
+      "if ($sent) {",
+      "  foreach ($errors as $err) {",
+      "    echo \"<p>$err</p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"token\"",
+      " value=\"<?= token() ?>\">",
+      "<p><label>Name:",
+      "<input name=\"name\"",
+      " value=\"<?= e($n) ?>\">",
+      "</label></p>",
+      "<p><label>Topic:",
+      "<select name=\"topic\">",
+      "<?php",
+      "foreach ($all as $o) {",
+      "  $s = \"\";",
+      "  if ($o === $t) {",
+      "    $s = \"selected\";",
+      "  }",
+      "  echo \"<option $s>\";",
+      "  echo \"$o</option>\";",
+      "}",
+      "?>",
+      "</select></label></p>",
+      "<p><label>Message:",
+      "<textarea name=\"msg\"><?=",
+      "  e($m) ?></textarea></label>",
+      "</p>",
+      "<button>Post</button>",
+      "</form>",
+      "<?php",
+      "foreach ($rows as $row) {",
+      "  $who = e($row[\"name\"]);",
+      "  $about = e($row[\"topic\"]);",
+      "  $text = e($row[\"message\"]);",
+      "  $text = nl2br($text);",
+      "  $d = $row[\"posted\"];",
+      "  $d = substr($d, 0, 10);",
+      "  $h = \"$who: $about\";",
+      "  echo \"<h3>$h</h3>\";",
+      "  echo \"<p>$text</p>\";",
+      "  echo \"<p>$d</p>\\n\";",
+      "  if ($me !== \"\") {",
+      "    $id = $row[\"id\"];",
+      "    $a = \"delete.php?id=$id\";",
+      "    echo \"<p><a href='$a'>\";",
+      "    echo \"Delete</a></p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<p>Only you can see",
+      "this board.</p>"
+     ],
+     "hint": "Take the page from Section 4, Lesson 5, and add staff_only() and token_ok(). The form needs no hidden ID, because it goes to the same address, with ?id=... in it.",
+     "checks": [
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "index.php",
+         "fill": {
+          "name": "Leo",
+          "topic": "Pool",
+          "msg": "Is the pool open?"
+         }
+        },
+        {
+         "open": "delete.php?id=1"
+        }
+       ],
+       "checks": [
+        {
+         "type": "goes",
+         "to": "login.php",
+         "label": "The page sends the browser to login.php",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "lacks": "Delete this",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A guest who types the address is sent to login.php",
+       "fail": "Write <code>staff_only();</code> under the <code>require</code> lines."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        },
+        {
+         "fill": {
+          "name": "Leo",
+          "topic": "Pool",
+          "msg": "Is the pool open?"
+         }
+        },
+        {
+         "open": "delete.php?id=1"
+        }
+       ],
+       "checks": [
+        {
+         "type": "has",
+         "selector": "h1",
+         "text": "Delete this message?",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Is the pool open?",
+         "label": "The page shows: Is the pool open?",
+         "fail": "The page must show <code>Is the pool open?</code>. Check the spelling."
+        },
+        {
+         "type": "has",
+         "selector": "a[href='index.php']",
+         "text": "No",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "table",
+         "table": "messages",
+         "label": "The table messages is right",
+         "fail": "",
+         "count": 1
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "ana sees the question and the message, and nothing is deleted yet",
+       "fail": "Delete only inside <code>if (token_ok()) { }</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        },
+        {
+         "fill": {
+          "name": "Leo",
+          "topic": "Pool",
+          "msg": "Is the pool open?"
+         }
+        },
+        {
+         "fill": {
+          "name": "Leo",
+          "topic": "Pool",
+          "msg": "Second"
+         }
+        },
+        {
+         "open": "delete.php?id=1",
+         "fill": {}
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "messages",
+         "label": "The table messages is right",
+         "fail": "",
+         "count": 1,
+         "row": {
+          "message": "Second"
+         }
+        },
+        {
+         "type": "goes",
+         "to": "index.php",
+         "label": "The page sends the browser to index.php",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "lacks": "Is the pool open",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The button deletes only this message",
+       "fail": "Use <code>DELETE FROM messages WHERE id = :id</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        },
+        {
+         "fill": {
+          "name": "Leo",
+          "topic": "Pool",
+          "msg": "Is the pool open?"
+         }
+        },
+        {
+         "post": "delete.php?id=1",
+         "send": {
+          "yes": "1"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "messages",
+         "label": "The table messages is right",
+         "fail": "",
+         "count": 1
+        }
+       ],
+       "label": "A form with no token deletes nothing",
+       "fail": "Check <code>token_ok()</code> before you delete."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "index.php",
+         "fill": {
+          "name": "Leo",
+          "topic": "Pool",
+          "msg": "Is the pool open?"
+         }
+        },
+        {
+         "post": "delete.php?id=1",
+         "send": {
+          "yes": "1"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "messages",
+         "label": "The table messages is right",
+         "fail": "",
+         "count": 1
+        }
+       ],
+       "label": "A guest cannot delete with a form",
+       "fail": "<code>staff_only();</code> must be above the delete block."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        },
+        {
+         "open": "delete.php?id=99"
+        }
+       ],
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Message not found.",
+         "label": "The page shows: Message not found.",
+         "fail": "The page must show <code>Message not found.</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A number that does not exist shows: Message not found.",
+       "fail": "Check <code>if ($row === false)</code> after <code>fetch()</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        },
+        {
+         "fill": {
+          "name": "Leo",
+          "topic": "Pool",
+          "msg": "<b>Hi</b>"
+         }
+        },
+        {
+         "open": "delete.php?id=1"
+        }
+       ],
+       "checks": [
+        {
+         "type": "count",
+         "selector": "p b",
+         "min": 0,
+         "max": 0,
+         "label": "No p b",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "HTML in the message is shown as text",
+       "fail": "Use <code>e()</code> for the message."
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*prepare\\s*\\(",
+       "min": 1,
+       "label": "delete.php uses prepare()",
+       "fail": "Write <code>$stmt = $db->prepare($sql);</code>",
+       "file": "delete.php"
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b(WHERE|AND|OR|LIKE)\\b[^\\\";]*([=<>'%]\\s*['%]?\\{?\\$\\w|\\\"\\s*\\.\\s*\\$\\w)",
+       "label": "No variable is joined into the SQL",
+       "fail": "Take the variable out of the SQL. Write a placeholder there, and send the value with <code>execute()</code>.",
+       "file": "delete.php"
+      }
+     ],
+     "solution": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tables.php\";",
+      "require \"tools.php\";",
+      "$all = [",
+      "  \"Food\", \"Pool\", \"Trips\"",
+      "];",
+      "$n = $_POST[\"name\"] ?? \"\";",
+      "$t = $_POST[\"topic\"] ?? \"\";",
+      "$m = $_POST[\"msg\"] ?? \"\";",
+      "$n = trim($n);",
+      "$m = trim($m);",
+      "$errors = [];",
+      "if ($n === \"\") {",
+      "  $errors[] = \"No name.\";",
+      "}",
+      "if (!in_array($t, $all)) {",
+      "  $errors[] = \"No topic.\";",
+      "}",
+      "if ($m === \"\") {",
+      "  $errors[] = \"No message.\";",
+      "}",
+      "if (strlen($m) > 300) {",
+      "  $errors[] = \"Too long.\";",
+      "}",
+      "$sent = token_ok();",
+      "$ok = $sent && !$errors;",
+      "if ($ok) {",
+      "  $sql = \"INSERT",
+      "    INTO messages",
+      "    (name, topic, message)",
+      "    VALUES (:n, :t, :m)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"n\" => $n,",
+      "    \"t\" => $t,",
+      "    \"m\" => $m,",
+      "  ]);",
+      "  go(\"index.php\");",
+      "}",
+      "$me = $_SESSION[\"me\"] ?? \"\";",
+      "$sql = \"SELECT *",
+      "  FROM messages",
+      "  ORDER BY id DESC\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "?>",
+      "<h1>Hotel message board</h1>",
+      "<?php if ($me === \"\") { ?>",
+      "<p><a href=\"login.php\">",
+      "Staff login</a></p>",
+      "<?php } else { ?>",
+      "<p>Hello, <?= e($me) ?>!</p>",
+      "<form action=\"logout.php\"",
+      " method=\"post\">",
+      "<button>Log out</button>",
+      "</form>",
+      "<?php } ?>",
+      "<?php",
+      "if ($sent) {",
+      "  foreach ($errors as $err) {",
+      "    echo \"<p>$err</p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"token\"",
+      " value=\"<?= token() ?>\">",
+      "<p><label>Name:",
+      "<input name=\"name\"",
+      " value=\"<?= e($n) ?>\">",
+      "</label></p>",
+      "<p><label>Topic:",
+      "<select name=\"topic\">",
+      "<?php",
+      "foreach ($all as $o) {",
+      "  $s = \"\";",
+      "  if ($o === $t) {",
+      "    $s = \"selected\";",
+      "  }",
+      "  echo \"<option $s>\";",
+      "  echo \"$o</option>\";",
+      "}",
+      "?>",
+      "</select></label></p>",
+      "<p><label>Message:",
+      "<textarea name=\"msg\"><?=",
+      "  e($m) ?></textarea></label>",
+      "</p>",
+      "<button>Post</button>",
+      "</form>",
+      "<?php",
+      "foreach ($rows as $row) {",
+      "  $who = e($row[\"name\"]);",
+      "  $about = e($row[\"topic\"]);",
+      "  $text = e($row[\"message\"]);",
+      "  $text = nl2br($text);",
+      "  $d = $row[\"posted\"];",
+      "  $d = substr($d, 0, 10);",
+      "  $h = \"$who: $about\";",
+      "  echo \"<h3>$h</h3>\";",
+      "  echo \"<p>$text</p>\";",
+      "  echo \"<p>$d</p>\\n\";",
+      "  if ($me !== \"\") {",
+      "    $id = $row[\"id\"];",
+      "    $a = \"delete.php?id=$id\";",
+      "    echo \"<p><a href='$a'>\";",
+      "    echo \"Delete</a></p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<p>Only you can see",
+      "this board.</p>"
+     ],
+     "files": {
+      "delete.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tables.php\";",
+       "require \"tools.php\";",
+       "",
+       "?>"
+      ],
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tables.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "$name = $_POST[\"name\"] ?? \"\";",
+       "$pw = $_POST[\"pw\"] ?? \"\";",
+       "$sql = \"SELECT * FROM staff",
+       "  WHERE name = :name\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"name\" => $name,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$hash = $row[\"hash\"] ?? \"\";",
+       "$ok = password_verify(",
+       "  $pw, $hash",
+       ");",
+       "if ($ok) {",
+       "  log_in($name);",
+       "  go(\"index.php\");",
+       "}",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       "$_SESSION = [];",
+       "session_destroy();",
+       "go(\"index.php\");"
+      ],
+      "tables.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS messages (",
+       "  id INTEGER PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  topic TEXT NOT NULL,",
+       "  message TEXT NOT NULL,",
+       "  posted TEXT DEFAULT",
+       "    CURRENT_TIMESTAMP)\";",
+       "$db->query($sql);"
+      ],
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:hotel.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ]
+     },
+     "solution_files": {
+      "delete.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tables.php\";",
+       "require \"tools.php\";",
+       "staff_only();",
+       "$id = $_GET[\"id\"] ?? \"\";",
+       "if (token_ok()) {",
+       "  $sql = \"DELETE",
+       "    FROM messages",
+       "    WHERE id = :id\";",
+       "  $stmt = $db->prepare($sql);",
+       "  $stmt->execute([",
+       "    \"id\" => $id,",
+       "  ]);",
+       "  go(\"index.php\");",
+       "}",
+       "$sql = \"SELECT *",
+       "  FROM messages",
+       "  WHERE id = :id\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"id\" => $id,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "if ($row === false) {",
+       "  echo \"Message not found.\";",
+       "  exit;",
+       "}",
+       "$text = e($row[\"message\"]);",
+       "?>",
+       "<h1>Delete this message?</h1>",
+       "<p><?= $text ?></p>",
+       "<form method=\"post\">",
+       "<input type=\"hidden\"",
+       " name=\"token\"",
+       " value=\"<?= token() ?>\">",
+       "<button>Yes, delete</button>",
+       "</form>",
+       "<p><a href=\"index.php\">No",
+       "</a></p>"
+      ],
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tables.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "$name = $_POST[\"name\"] ?? \"\";",
+       "$pw = $_POST[\"pw\"] ?? \"\";",
+       "$sql = \"SELECT * FROM staff",
+       "  WHERE name = :name\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"name\" => $name,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$hash = $row[\"hash\"] ?? \"\";",
+       "$ok = password_verify(",
+       "  $pw, $hash",
+       ");",
+       "if ($ok) {",
+       "  log_in($name);",
+       "  go(\"index.php\");",
+       "}",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       "$_SESSION = [];",
+       "session_destroy();",
+       "go(\"index.php\");"
+      ],
+      "tables.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS messages (",
+       "  id INTEGER PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  topic TEXT NOT NULL,",
+       "  message TEXT NOT NULL,",
+       "  posted TEXT DEFAULT",
+       "    CURRENT_TIMESTAMP)\";",
+       "$db->query($sql);"
+      ],
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:hotel.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ]
+     },
+     "address": "index.php",
+     "project": true
+    }
+   ]
+  },
+  {
+   "id": "php-and-sql-final-quiz",
+   "title": "Final Quiz and Certificate",
+   "summary": "Check what you learned in the whole course, print your certificate and see what a real site needs.",
+   "certificate": true,
+   "certificate_text": "and built a hotel message board with PHP and SQL: messages in a database, a staff login and a safe way to delete posts.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Final review",
+     "html": "<p>You built a site that remembers. That is what most of the web does: shops, boards, schools and banks. Well done!</p><ol><li>Answer ten questions about the whole course.</li><li>Fill in the gaps in one piece of code.</li><li>See how to run your board on your own computer. This is extra.</li><li>Try the last challenge, if you like.</li><li>Print your certificate.</li></ol>",
+     "remember": [
+      "Read data with a prepared query, and show it with <code>e()</code>.",
+      "Change data only with POST, a token and a redirect.",
+      "Save hashes, not passwords.",
+      "Check on every page who is there."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line opens a database?",
+     "options": [
+      "$db = new PDO(\"sqlite:hotel.db\");",
+      "$db = open(\"hotel.db\");",
+      "$db->query(\"hotel.db\");",
+      "$db = require \"hotel.db\";"
+     ],
+     "answer": 0,
+     "explain": "PDO is the class that works with databases. The text says which kind it is and where the file is.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A query finds 12 rows. Which line gives you all of them in an array?",
+     "options": [
+      "$rows = $stmt->fetchAll();",
+      "$rows = $stmt->fetch();",
+      "$rows = $stmt->rowCount();",
+      "$rows = $db->lastInsertId();"
+     ],
+     "answer": 0,
+     "explain": "fetch() gives one row, and fetchAll() gives all that are left.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows for index.php?id=2. Choose your answer, then run the code to check.",
+     "options": [
+      "Kai",
+      "No",
+      "2",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "The value 2 goes to :id, and the query finds the message of Kai.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tables.php\";",
+      "require \"sample.php\";",
+      "$id = $_GET[\"id\"] ?? \"\";",
+      "$sql = \"SELECT *",
+      "  FROM messages",
+      "  WHERE id = :id\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"id\" => $id,",
+      "]);",
+      "$row = $stmt->fetch();",
+      "$n = $row[\"name\"] ?? \"No\";",
+      "echo $n;"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:hotel.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tables.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS messages (",
+       "  id INTEGER PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  topic TEXT NOT NULL,",
+       "  message TEXT NOT NULL,",
+       "  posted TEXT DEFAULT",
+       "    CURRENT_TIMESTAMP)\";",
+       "$db->query($sql);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "sample.php": [
+       "<?php",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO messages",
+       "  (id, name, topic, message)",
+       "  VALUES",
+       "  (1, 'Ana', 'Pool',",
+       "    'The water is warm.'),",
+       "  (2, 'Kai', 'Food',",
+       "    'Try the soup!'),",
+       "  (3, 'Mia', 'Trips',",
+       "    'We saw <b>fish</b>')\";",
+       "$db->query($sql);"
+      ]
+     },
+     "address": "index.php?id=2",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What stops SQL injection?",
+     "options": [
+      "prepare() and execute()",
+      "htmlspecialchars()",
+      "A longer password",
+      "A redirect"
+     ],
+     "answer": 0,
+     "explain": "The SQL and the value go to the database apart, so the value can never become SQL.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What stops HTML in a message from working on your page?",
+     "options": [
+      "e() when you show it",
+      "prepare() when you save it",
+      "trim() when you read it",
+      "NOT NULL in the table"
+     ],
+     "answer": 0,
+     "explain": "The placeholder protects the query. e() protects the page. You need both.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? After a successful save, you should send the browser to another page.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "Then Reload does not send the form again, and the row is not saved twice."
+    },
+    {
+     "type": "quiz",
+     "ask": "What is wrong with DELETE FROM messages?",
+     "options": [
+      "It has no WHERE, so it deletes everything",
+      "It needs a star",
+      "It must be SELECT",
+      "The table name needs quotes"
+     ],
+     "answer": 0,
+     "explain": "Without WHERE, every row matches, and there is no way back.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you save for a password?",
+     "options": [
+      "The text from password_hash()",
+      "The password in capital letters",
+      "The password backwards",
+      "The session ID"
+     ],
+     "answer": 0,
+     "explain": "A hash cannot be turned back. password_verify() checks a typed password with it.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does the site remember that Ana is logged in?",
+     "options": [
+      "In the session on the server",
+      "In the HTML of the page",
+      "In the address",
+      "In tools.php"
+     ],
+     "answer": 0,
+     "explain": "The browser has only the session ID. The name is on the server.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Ana is logged in, and another site sends a form to your page. What stops it?",
+     "options": [
+      "The token",
+      "The hash",
+      "The login check",
+      "The placeholder"
+     ],
+     "answer": 0,
+     "explain": "The login check says yes, because it is really Ana's browser. Only the token shows that the form is not yours.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete a safe page that changes data.",
+     "code": [
+      "[[session_start]]();",
+      "require \"tools.php\";",
+      "[[staff_only]]();",
+      "if (token_ok()) {",
+      "  $stmt = $db->[[prepare]]($sql);",
+      "  $stmt->execute([$id]);",
+      "  [[go]](\"index.php\");",
+      "}"
+     ],
+     "extra": [
+      "query",
+      "echo",
+      "session_destroy"
+     ],
+     "explain": "Start the session, check who is there, check the token, change the row and send the browser on."
+    },
+    {
+     "type": "learn",
+     "title": "Run it on your own computer",
+     "html": "<p>This step is extra, and you need a computer. Your board is real PHP, so it runs outside this course too.</p><ol><li>Go back to the last task of Lesson 5. Press <strong>Save</strong>. You get a ZIP file with all your files.</li><li>Open the ZIP file, and put the files in one folder.</li><li>Install PHP from <code>php.net</code>.</li><li>Open a terminal window in the folder. Type <code>php -S localhost:8000</code> and press Enter.</li><li>Open <code>http://localhost:8000</code> in your browser.</li></ol><p>If PHP says <code>could not find driver</code>, the part for SQLite is switched off. Open the file <code>php.ini</code>, find the line <code>;extension=pdo_sqlite</code> and delete the semicolon.</p><p>PHP makes the file <code>hotel.db</code> in your folder. Your messages are still there tomorrow.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "From practice to a real site",
+     "html": "<p>Only you can see your board now. Before real guests can use it, a hotel needs more:</p><ul><li>A web host that runs PHP. The database file must be outside the public folder, so nobody can download it.</li><li><strong>HTTPS</strong>, so nobody can read a password on its way.</li><li>A new password for each member of the staff. Everybody who takes this course knows the ones in <code>staff.php</code>.</li><li>A <strong>backup</strong> every day.</li><li>Somebody who reads the posts.</li></ul><!--term--><!--term--><p>Many companies use another database, MySQL or MariaDB. Then the text for <code>new PDO</code> is different, and some SQL words too. But <code>prepare()</code>, <code>execute()</code> and <code>fetchAll()</code> are the same.</p>",
+     "terms": [
+      {
+       "word": "HTTPS",
+       "say": "Locks the data on its way between the browser and the server.",
+       "eg": "https://",
+       "mark": "https"
+      },
+      {
+       "word": "Backup",
+       "say": "A copy of your data in another safe place.",
+       "eg": "a copy of hotel.db"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-real-site.svg",
+      "alt": "From practice to a real site. In this course, only you can see the board. A real site also needs PHP hosting, https, a new password for each person, backups and somebody who reads the posts.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Challenge (optional): wait for a yes",
+     "html": "<p>This task is extra. You can go on without it and still get your certificate.</p><p>The hotel wants to read each message before the guests see it. The table now has a new column, <code>shown</code>. It is 0 for a new message, and the board shows only messages with a 1. Both files are ready.</p><p>Write the new page <code>wait.php</code>:</p><ol><li>Only the staff can open it.</li><li>Show every message with <code>shown = 0</code> in a paragraph.</li><li>Under each one, put a form with POST, a token, a hidden field <code>id</code> and the button <code>Show it</code>.</li><li>The button sets <code>shown</code> to 1 for this message, and opens <code>wait.php</code> again.</li></ol>",
+     "starter": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tables.php\";",
+      "require \"tools.php\";",
+      "$all = [",
+      "  \"Food\", \"Pool\", \"Trips\"",
+      "];",
+      "$n = $_POST[\"name\"] ?? \"\";",
+      "$t = $_POST[\"topic\"] ?? \"\";",
+      "$m = $_POST[\"msg\"] ?? \"\";",
+      "$n = trim($n);",
+      "$m = trim($m);",
+      "$errors = [];",
+      "if ($n === \"\") {",
+      "  $errors[] = \"No name.\";",
+      "}",
+      "if (!in_array($t, $all)) {",
+      "  $errors[] = \"No topic.\";",
+      "}",
+      "if ($m === \"\") {",
+      "  $errors[] = \"No message.\";",
+      "}",
+      "if (strlen($m) > 300) {",
+      "  $errors[] = \"Too long.\";",
+      "}",
+      "$sent = token_ok();",
+      "$ok = $sent && !$errors;",
+      "if ($ok) {",
+      "  $sql = \"INSERT",
+      "    INTO messages",
+      "    (name, topic, message)",
+      "    VALUES (:n, :t, :m)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"n\" => $n,",
+      "    \"t\" => $t,",
+      "    \"m\" => $m,",
+      "  ]);",
+      "  go(\"index.php\");",
+      "}",
+      "$me = $_SESSION[\"me\"] ?? \"\";",
+      "$sql = \"SELECT *",
+      "  FROM messages",
+      "  WHERE shown = 1",
+      "  ORDER BY id DESC\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "?>",
+      "<h1>Hotel message board</h1>",
+      "<?php if ($me === \"\") { ?>",
+      "<p><a href=\"login.php\">",
+      "Staff login</a></p>",
+      "<?php } else { ?>",
+      "<p>Hello, <?= e($me) ?>!</p>",
+      "<form action=\"logout.php\"",
+      " method=\"post\">",
+      "<button>Log out</button>",
+      "</form>",
+      "<?php } ?>",
+      "<?php",
+      "if ($sent) {",
+      "  foreach ($errors as $err) {",
+      "    echo \"<p>$err</p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"token\"",
+      " value=\"<?= token() ?>\">",
+      "<p><label>Name:",
+      "<input name=\"name\"",
+      " value=\"<?= e($n) ?>\">",
+      "</label></p>",
+      "<p><label>Topic:",
+      "<select name=\"topic\">",
+      "<?php",
+      "foreach ($all as $o) {",
+      "  $s = \"\";",
+      "  if ($o === $t) {",
+      "    $s = \"selected\";",
+      "  }",
+      "  echo \"<option $s>\";",
+      "  echo \"$o</option>\";",
+      "}",
+      "?>",
+      "</select></label></p>",
+      "<p><label>Message:",
+      "<textarea name=\"msg\"><?=",
+      "  e($m) ?></textarea></label>",
+      "</p>",
+      "<button>Post</button>",
+      "</form>",
+      "<?php",
+      "foreach ($rows as $row) {",
+      "  $who = e($row[\"name\"]);",
+      "  $about = e($row[\"topic\"]);",
+      "  $text = e($row[\"message\"]);",
+      "  $text = nl2br($text);",
+      "  $d = $row[\"posted\"];",
+      "  $d = substr($d, 0, 10);",
+      "  $h = \"$who: $about\";",
+      "  echo \"<h3>$h</h3>\";",
+      "  echo \"<p>$text</p>\";",
+      "  echo \"<p>$d</p>\\n\";",
+      "  if ($me !== \"\") {",
+      "    $id = $row[\"id\"];",
+      "    $a = \"delete.php?id=$id\";",
+      "    echo \"<p><a href='$a'>\";",
+      "    echo \"Delete</a></p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<p>Only you can see",
+      "this board.</p>"
+     ],
+     "hint": "This is an UPDATE with a WHERE. The page is like delete.php, but with a loop and one small form for each message.",
+     "checks": [
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "index.php",
+         "fill": {
+          "name": "Leo",
+          "topic": "Pool",
+          "msg": "Is the pool open?"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "count",
+         "selector": "h3",
+         "min": 0,
+         "max": 0,
+         "label": "0 x h3",
+         "fail": ""
+        },
+        {
+         "type": "table",
+         "table": "messages",
+         "label": "The table messages is right",
+         "fail": "",
+         "count": 1
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A new message is not on the board yet",
+       "fail": "Do not change index.php."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "wait.php"
+        }
+       ],
+       "checks": [
+        {
+         "type": "goes",
+         "to": "login.php",
+         "label": "The page sends the browser to login.php",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A guest cannot open wait.php",
+       "fail": "Write <code>staff_only();</code> at the top."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        },
+        {
+         "fill": {
+          "name": "Leo",
+          "topic": "Pool",
+          "msg": "Is the pool open?"
+         }
+        },
+        {
+         "open": "wait.php"
+        }
+       ],
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Is the pool open?",
+         "label": "The page shows: Is the pool open?",
+         "fail": "The page must show <code>Is the pool open?</code>. Check the spelling."
+        },
+        {
+         "type": "has",
+         "selector": "form button",
+         "text": "Show it",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "wait.php shows the message to ana",
+       "fail": "Read the rows with <code>WHERE shown = 0</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        },
+        {
+         "fill": {
+          "name": "Leo",
+          "topic": "Pool",
+          "msg": "Is the pool open?"
+         }
+        },
+        {
+         "open": "wait.php",
+         "fill": {
+          "id": "1"
+         }
+        },
+        {
+         "open": "index.php"
+        }
+       ],
+       "checks": [
+        {
+         "type": "has",
+         "selector": "h3",
+         "text": "Leo: Pool",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "After Show it, the message is on the board",
+       "fail": "Use <code>UPDATE messages SET shown = 1 WHERE id = :id</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        },
+        {
+         "fill": {
+          "name": "Leo",
+          "topic": "Pool",
+          "msg": "Is the pool open?"
+         }
+        },
+        {
+         "fill": {
+          "name": "Leo",
+          "topic": "Pool",
+          "msg": "Is the pool open?"
+         }
+        },
+        {
+         "open": "wait.php",
+         "fill": {
+          "id": "1"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "messages",
+         "label": "The table messages is right",
+         "fail": "",
+         "row": {
+          "id": 2,
+          "shown": 0
+         }
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The other messages still wait",
+       "fail": "The <code>UPDATE</code> needs a <code>WHERE</code>."
+      },
+      {
+       "type": "path",
+       "do": [
+        {
+         "open": "login.php",
+         "fill": {
+          "name": "ana",
+          "pw": "maple-river-42"
+         }
+        },
+        {
+         "fill": {
+          "name": "Leo",
+          "topic": "Pool",
+          "msg": "Is the pool open?"
+         }
+        },
+        {
+         "post": "wait.php",
+         "send": {
+          "id": "1"
+         }
+        }
+       ],
+       "checks": [
+        {
+         "type": "table",
+         "table": "messages",
+         "label": "The table messages is right",
+         "fail": "",
+         "row": {
+          "id": 1,
+          "shown": 0
+         }
+        }
+       ],
+       "label": "A form with no token changes nothing",
+       "fail": "Check <code>token_ok()</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "session_start();",
+      "require \"db.php\";",
+      "require \"tables.php\";",
+      "require \"tools.php\";",
+      "$all = [",
+      "  \"Food\", \"Pool\", \"Trips\"",
+      "];",
+      "$n = $_POST[\"name\"] ?? \"\";",
+      "$t = $_POST[\"topic\"] ?? \"\";",
+      "$m = $_POST[\"msg\"] ?? \"\";",
+      "$n = trim($n);",
+      "$m = trim($m);",
+      "$errors = [];",
+      "if ($n === \"\") {",
+      "  $errors[] = \"No name.\";",
+      "}",
+      "if (!in_array($t, $all)) {",
+      "  $errors[] = \"No topic.\";",
+      "}",
+      "if ($m === \"\") {",
+      "  $errors[] = \"No message.\";",
+      "}",
+      "if (strlen($m) > 300) {",
+      "  $errors[] = \"Too long.\";",
+      "}",
+      "$sent = token_ok();",
+      "$ok = $sent && !$errors;",
+      "if ($ok) {",
+      "  $sql = \"INSERT",
+      "    INTO messages",
+      "    (name, topic, message)",
+      "    VALUES (:n, :t, :m)\";",
+      "  $stmt = $db->prepare($sql);",
+      "  $stmt->execute([",
+      "    \"n\" => $n,",
+      "    \"t\" => $t,",
+      "    \"m\" => $m,",
+      "  ]);",
+      "  go(\"index.php\");",
+      "}",
+      "$me = $_SESSION[\"me\"] ?? \"\";",
+      "$sql = \"SELECT *",
+      "  FROM messages",
+      "  WHERE shown = 1",
+      "  ORDER BY id DESC\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "?>",
+      "<h1>Hotel message board</h1>",
+      "<?php if ($me === \"\") { ?>",
+      "<p><a href=\"login.php\">",
+      "Staff login</a></p>",
+      "<?php } else { ?>",
+      "<p>Hello, <?= e($me) ?>!</p>",
+      "<form action=\"logout.php\"",
+      " method=\"post\">",
+      "<button>Log out</button>",
+      "</form>",
+      "<?php } ?>",
+      "<?php",
+      "if ($sent) {",
+      "  foreach ($errors as $err) {",
+      "    echo \"<p>$err</p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<form method=\"post\">",
+      "<input type=\"hidden\"",
+      " name=\"token\"",
+      " value=\"<?= token() ?>\">",
+      "<p><label>Name:",
+      "<input name=\"name\"",
+      " value=\"<?= e($n) ?>\">",
+      "</label></p>",
+      "<p><label>Topic:",
+      "<select name=\"topic\">",
+      "<?php",
+      "foreach ($all as $o) {",
+      "  $s = \"\";",
+      "  if ($o === $t) {",
+      "    $s = \"selected\";",
+      "  }",
+      "  echo \"<option $s>\";",
+      "  echo \"$o</option>\";",
+      "}",
+      "?>",
+      "</select></label></p>",
+      "<p><label>Message:",
+      "<textarea name=\"msg\"><?=",
+      "  e($m) ?></textarea></label>",
+      "</p>",
+      "<button>Post</button>",
+      "</form>",
+      "<?php",
+      "foreach ($rows as $row) {",
+      "  $who = e($row[\"name\"]);",
+      "  $about = e($row[\"topic\"]);",
+      "  $text = e($row[\"message\"]);",
+      "  $text = nl2br($text);",
+      "  $d = $row[\"posted\"];",
+      "  $d = substr($d, 0, 10);",
+      "  $h = \"$who: $about\";",
+      "  echo \"<h3>$h</h3>\";",
+      "  echo \"<p>$text</p>\";",
+      "  echo \"<p>$d</p>\\n\";",
+      "  if ($me !== \"\") {",
+      "    $id = $row[\"id\"];",
+      "    $a = \"delete.php?id=$id\";",
+      "    echo \"<p><a href='$a'>\";",
+      "    echo \"Delete</a></p>\";",
+      "  }",
+      "}",
+      "?>",
+      "<p>Only you can see",
+      "this board.</p>"
+     ],
+     "files": {
+      "wait.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tables.php\";",
+       "require \"tools.php\";",
+       "staff_only();",
+       "",
+       "?>",
+       "<h1>Waiting</h1>"
+      ],
+      "delete.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tables.php\";",
+       "require \"tools.php\";",
+       "staff_only();",
+       "$id = $_GET[\"id\"] ?? \"\";",
+       "if (token_ok()) {",
+       "  $sql = \"DELETE",
+       "    FROM messages",
+       "    WHERE id = :id\";",
+       "  $stmt = $db->prepare($sql);",
+       "  $stmt->execute([",
+       "    \"id\" => $id,",
+       "  ]);",
+       "  go(\"index.php\");",
+       "}",
+       "$sql = \"SELECT *",
+       "  FROM messages",
+       "  WHERE id = :id\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"id\" => $id,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "if ($row === false) {",
+       "  echo \"Message not found.\";",
+       "  exit;",
+       "}",
+       "$text = e($row[\"message\"]);",
+       "?>",
+       "<h1>Delete this message?</h1>",
+       "<p><?= $text ?></p>",
+       "<form method=\"post\">",
+       "<input type=\"hidden\"",
+       " name=\"token\"",
+       " value=\"<?= token() ?>\">",
+       "<button>Yes, delete</button>",
+       "</form>",
+       "<p><a href=\"index.php\">No",
+       "</a></p>"
+      ],
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tables.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "$name = $_POST[\"name\"] ?? \"\";",
+       "$pw = $_POST[\"pw\"] ?? \"\";",
+       "$sql = \"SELECT * FROM staff",
+       "  WHERE name = :name\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"name\" => $name,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$hash = $row[\"hash\"] ?? \"\";",
+       "$ok = password_verify(",
+       "  $pw, $hash",
+       ");",
+       "if ($ok) {",
+       "  log_in($name);",
+       "  go(\"index.php\");",
+       "}",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       "$_SESSION = [];",
+       "session_destroy();",
+       "go(\"index.php\");"
+      ],
+      "tables.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS messages (",
+       "  id INTEGER PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  topic TEXT NOT NULL,",
+       "  message TEXT NOT NULL,",
+       "  shown INTEGER DEFAULT 0,",
+       "  posted TEXT DEFAULT",
+       "    CURRENT_TIMESTAMP)\";",
+       "$db->query($sql);"
+      ],
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:hotel.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ]
+     },
+     "solution_files": {
+      "wait.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tables.php\";",
+       "require \"tools.php\";",
+       "staff_only();",
+       "$id = $_POST[\"id\"] ?? \"\";",
+       "if (token_ok()) {",
+       "  $sql = \"UPDATE messages",
+       "    SET shown = 1",
+       "    WHERE id = :id\";",
+       "  $stmt = $db->prepare($sql);",
+       "  $stmt->execute([",
+       "    \"id\" => $id,",
+       "  ]);",
+       "  go(\"wait.php\");",
+       "}",
+       "$sql = \"SELECT *",
+       "  FROM messages",
+       "  WHERE shown = 0\";",
+       "$result = $db->query($sql);",
+       "$rows = $result->fetchAll();",
+       "?>",
+       "<h1>Waiting</h1>",
+       "<?php",
+       "foreach ($rows as $r) {",
+       "  $m = e($r[\"message\"]);",
+       "  $id = $r[\"id\"];",
+       "?>",
+       "<p><?= $m ?></p>",
+       "<form method=\"post\">",
+       "<input type=\"hidden\"",
+       " name=\"token\"",
+       " value=\"<?= token() ?>\">",
+       "<input type=\"hidden\"",
+       " name=\"id\"",
+       " value=\"<?= $id ?>\">",
+       "<button>Show it</button>",
+       "</form>",
+       "<?php } ?>"
+      ],
+      "delete.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tables.php\";",
+       "require \"tools.php\";",
+       "staff_only();",
+       "$id = $_GET[\"id\"] ?? \"\";",
+       "if (token_ok()) {",
+       "  $sql = \"DELETE",
+       "    FROM messages",
+       "    WHERE id = :id\";",
+       "  $stmt = $db->prepare($sql);",
+       "  $stmt->execute([",
+       "    \"id\" => $id,",
+       "  ]);",
+       "  go(\"index.php\");",
+       "}",
+       "$sql = \"SELECT *",
+       "  FROM messages",
+       "  WHERE id = :id\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"id\" => $id,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "if ($row === false) {",
+       "  echo \"Message not found.\";",
+       "  exit;",
+       "}",
+       "$text = e($row[\"message\"]);",
+       "?>",
+       "<h1>Delete this message?</h1>",
+       "<p><?= $text ?></p>",
+       "<form method=\"post\">",
+       "<input type=\"hidden\"",
+       " name=\"token\"",
+       " value=\"<?= token() ?>\">",
+       "<button>Yes, delete</button>",
+       "</form>",
+       "<p><a href=\"index.php\">No",
+       "</a></p>"
+      ],
+      "login.php": [
+       "<?php",
+       "session_start();",
+       "require \"db.php\";",
+       "require \"tables.php\";",
+       "require \"tools.php\";",
+       "require \"staff.php\";",
+       "$name = $_POST[\"name\"] ?? \"\";",
+       "$pw = $_POST[\"pw\"] ?? \"\";",
+       "$sql = \"SELECT * FROM staff",
+       "  WHERE name = :name\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"name\" => $name,",
+       "]);",
+       "$row = $stmt->fetch();",
+       "$hash = $row[\"hash\"] ?? \"\";",
+       "$ok = password_verify(",
+       "  $pw, $hash",
+       ");",
+       "if ($ok) {",
+       "  log_in($name);",
+       "  go(\"index.php\");",
+       "}",
+       "?>",
+       "<?php if ($_POST !== []) { ?>",
+       "<p>Wrong name or password.",
+       "</p>",
+       "<?php } ?>",
+       "<form method=\"post\">",
+       "<p><label>Name:",
+       "<input name=\"name\">",
+       "</label></p>",
+       "<p><label>Password:",
+       "<input name=\"pw\"",
+       " type=\"password\">",
+       "</label></p>",
+       "<button>Log in</button>",
+       "</form>"
+      ],
+      "logout.php": [
+       "<?php",
+       "session_start();",
+       "require \"tools.php\";",
+       "$_SESSION = [];",
+       "session_destroy();",
+       "go(\"index.php\");"
+      ],
+      "tables.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS messages (",
+       "  id INTEGER PRIMARY KEY,",
+       "  name TEXT NOT NULL,",
+       "  topic TEXT NOT NULL,",
+       "  message TEXT NOT NULL,",
+       "  shown INTEGER DEFAULT 0,",
+       "  posted TEXT DEFAULT",
+       "    CURRENT_TIMESTAMP)\";",
+       "$db->query($sql);"
+      ],
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:hotel.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function go($page) {",
+       "  header(\"Location: $page\");",
+       "  exit;",
+       "}",
+       "function log_in($name) {",
+       "  session_regenerate_id(",
+       "    true",
+       "  );",
+       "  $_SESSION[\"me\"] = $name;",
+       "}",
+       "function staff_only() {",
+       "  $me = $_SESSION[\"me\"]",
+       "    ?? \"\";",
+       "  if ($me === \"\") {",
+       "    go(\"login.php\");",
+       "  }",
+       "}",
+       "function token() {",
+       "  $r = bin2hex(",
+       "    random_bytes(16)",
+       "  );",
+       "  $_SESSION[\"token\"] ??= $r;",
+       "  return $_SESSION[\"token\"];",
+       "}",
+       "function token_ok() {",
+       "  $t = $_POST[\"token\"] ?? \"\";",
+       "  return",
+       "    hash_equals(token(), $t);",
+       "}"
+      ],
+      "staff.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE IF",
+       "  NOT EXISTS staff (",
+       "  staff_id INTEGER",
+       "    PRIMARY KEY,",
+       "  name TEXT UNIQUE,",
+       "  hash TEXT NOT NULL)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT OR IGNORE",
+       "  INTO staff (name, hash)",
+       "  VALUES (:name, :hash)\";",
+       "$stmt = $db->prepare($sql);",
+       "$h = '$2y$08$XZ.M0uZYn6iu';",
+       "$h .= 'YOjSuhZJS.GiXOZ';",
+       "$h .= '6.eSlzRA.xS69sMd';",
+       "$h .= 'EzIHy/Ht16';",
+       "$stmt->execute([",
+       "  \"name\" => \"ana\",",
+       "  \"hash\" => $h,",
+       "]);",
+       "$h = '$2y$08$QnB.gkyY7nKh';",
+       "$h .= 'b1q.TAHizOalOUG';",
+       "$h .= 'Kdg5fD8BCoitTj5i';",
+       "$h .= 'B23iIKprGG';",
+       "$stmt->execute([",
+       "  \"name\" => \"ben\",",
+       "  \"hash\" => $h,",
+       "]);"
+      ]
+     },
+     "address": "index.php",
+     "optional": true
+    },
+    {
+     "type": "learn",
+     "title": "What next?",
+     "html": "<p>You finished PHP and SQL. You can build a site with a database, a login and safe forms. That is a big step.</p><ul><li>Learn to join tables with <a href=\"../sql-course-2/index.html\">SQL Intermediate</a>. Then your board can count the messages of each guest.</li><li>Add <a href=\"../js-course/index.html\">JavaScript Basic</a>, and your pages can react without a reload.</li><li>Make the board look good with <a href=\"../css-course/index.html\">CSS Basic</a>.</li><li>Use the <a href=\"section-6-notes.html\">Section 6 notes</a> for more practice.</li></ul><p>Or change the board into something of your own: a book club, a sports team or a recipe box. The pattern stays the same.</p><p>Press <strong>Finish lesson</strong> to print your certificate.</p>"
+    }
+   ]
+  }
+ ]
+}

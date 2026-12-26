@@ -2024,7 +2024,9 @@
           PR.show(frame, r.html, webOn ? heard : null);
           if (r.html) { mdHtml.innerHTML = colourHtml(r.html); } else { mdHtml.textContent = "(nothing was sent)"; }
           if (dbBox && !r.ended && !r.missing) {
-            PR.showDb(dbBox, r.db);
+            // Only the databases that the code names: the hotel project uses hotel.db, so shop.db would be in the way
+            var used = (r.db || []).filter(function (f) { return Object.keys(site).some(function (n) { return site[n].indexOf(f.file) !== -1; }); });
+            PR.showDb(dbBox, used.length ? used : r.db);
             if (webOn && r.db && r.db.length) {   // changes stay from page to page, so there is a way back to the start
               var again = el("button", "hc-dbbtn hc-dbreset", "Reset database");
               again.type = "button";

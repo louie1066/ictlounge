@@ -1,8 +1,8 @@
 {
  "title": "PHP and SQL: Pages That Remember",
  "page_title": "PHP and SQL: Free Course with a Real Database",
- "intro": "Join PHP to a database, so your pages can remember things. You write real PHP and SQL in your browser and work with the database of Pixel Games Shop: 40 games and 25 customers. First you read games from the database. Later you search safely, save, change and delete, and add a staff login. The last project is a message board for a hotel. New sections are still being added.",
- "description": "A free PHP and SQL course for ages 12 and up. Open a real SQLite database with PDO, send queries and show the rows on a page. Everything runs in your browser.",
+ "intro": "Join PHP to a database, so your pages can remember things. You write real PHP and SQL in your browser and work with the database of Pixel Games Shop: 40 games and 25 customers. First you read games from the database. Then you search safely, save, change and delete rows, and build a staff login. The last project is a message board for a hotel.",
+ "description": "A free PHP and SQL course for ages 12 and up. Search safely, save and delete rows, build a staff login and a message board. Everything runs in your browser.",
  "level": "Intermediate",
  "teaches": "PHP with a database: objects, PDO, SQLite, opening a database, sending a query, fetching rows, showing them in a table, escaping text, detail pages, reading database errors, stopping SQL injection, prepared statements searching with LIKE, adding, changing and deleting rows, redirects, cookies, sessions, password hashes, a login and form tokens",
  "before": "You need <a href=\"../php-course/index.html\">PHP Basic</a> and <a href=\"../sql-course/index.html\">SQL Basic</a>. You do not need joins.",
@@ -10,7 +10,7 @@
   "<strong>Learn:</strong> each lesson explains one idea in short steps. Click <strong>Try it</strong> to open the example in the editor and run it.",
   "<strong>Check:</strong> answer quick quiz questions, predict what a page will show, spot the bug and fill in the gaps in code as you go.",
   "<strong>Code:</strong> your code is a page called <strong>index.php</strong>. After Run, <strong>Page</strong> shows how it looks, <strong>HTML sent</strong> shows what a browser gets, and <strong>Database</strong> shows the tables and their rows.",
-  "<strong>Run safely:</strong> PHP and the database run inside your browser, and your code never leaves your device. Each Run starts with a fresh copy of the database, so you cannot break it. The first time, your browser downloads PHP and the database program (about 5 MB) and keeps them. <strong>Submit</strong> checks your code, and the yellow box explains any mistake in plain words.",
+  "<strong>Run safely:</strong> PHP and the database run inside your browser, and your code never leaves your device. Each Run starts with a fresh copy of the database, so you cannot break it. Your changes stay while you use forms and links in the preview. The first time, your browser downloads PHP and the database program (about 5 MB) and keeps them. <strong>Submit</strong> checks your code, and the yellow box explains any mistake in plain words.",
   "<strong>Save:</strong> your progress and your code are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Save</strong> downloads your code as a .php file, and <strong>Reset code</strong> brings back the starter code."
  ],
  "sections": [
@@ -44,7 +44,7 @@
   {
    "number": 4,
      "picture": {"src": "php-course-2/section-4-add-change-delete.svg", "width": 480, "height": 340,
-                 "alt": "A table of games in the middle. Three buttons beside it say Add, Change and Delete, with a plus sign, a pencil line and a cross."},
+                 "alt": "A table of games in the middle. Three buttons beside it say Add, Change and Delete, with a plus sign, an equals sign and a cross."},
    "title": "Add, Change, Delete",
    "summary": "Save rows from a form, change them, delete them safely and send the browser on with a redirect.",
    "file": "section-4.json",
@@ -58,6 +58,15 @@
    "summary": "Remember a visitor with a session, save passwords as hashes, build a login and protect your pages and forms.",
    "file": "section-5.json",
    "notes": "notes-5.json"
+  },
+  {
+   "number": 6,
+     "picture": {"src": "php-course-2/section-6-final-project.svg", "width": 480, "height": 340,
+                 "alt": "A browser page called Hotel board with three messages: Food, Pool and Trips. One message has a red Delete button beside it."},
+   "title": "Final Project: Hotel Message Board",
+   "summary": "Build a message board for a hotel: a table, posts, a staff login and a safe delete page. Then print your certificate.",
+   "file": "section-6.json",
+   "notes": "notes-6.json"
   }
  ]
 }
