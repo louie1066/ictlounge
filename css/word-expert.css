@@ -27,3 +27,14 @@
 .wd-linenos { position: absolute; inset: 0; pointer-events: none; }
 @media (max-width: 700px) { .wd-page.has-nos { padding-left: 2.1rem; } }
 .wd-linenos span { position: absolute; transform: translateY(-50%); width: 1.3rem; text-align: right; color: #475569; font-size: 0.72rem; }
+
+/* Themes: the values come from paint() in js/word-expert.js. A fixed color or font wins over the theme */
+.wd-page.is-theme { --thf-aptos: Aptos, Calibri, Carlito, "Segoe UI", Arial, sans-serif; --thf-arial: Arial, Helvetica, sans-serif; --thf-calibri: Calibri, Carlito, sans-serif; --thf-comic: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive; --thf-georgia: Georgia, "Noto Serif", serif; --thf-impact: Impact, "Arial Narrow", "Roboto Condensed", sans-serif; --thf-times: "Times New Roman", Times, serif; --thf-verdana: Verdana, "DejaVu Sans", sans-serif; font-family: var(--th-b); }
+.is-theme .wd-f-aptos { font-family: var(--th-b); }
+.is-theme .wd-tf-h:not([class*="wd-f-"]), .is-theme .wd-tf-h.wd-f-aptos { font-family: var(--th-h); }
+.is-theme .wd-tc-d2:not([class*="wd-c-"]), .is-theme .wd-tc-d2.wd-c-auto { color: var(--th-d2); }
+.is-theme .wd-tc-a1:not([class*="wd-c-"]), .is-theme .wd-tc-a1.wd-c-auto { color: var(--th-a1); }
+.is-theme .wd-tc-a2:not([class*="wd-c-"]), .is-theme .wd-tc-a2.wd-c-auto { color: var(--th-a2); }
+.is-theme .wd-tc-a3:not([class*="wd-c-"]), .is-theme .wd-tc-a3.wd-c-auto { color: var(--th-a3); }
+.is-theme .wd-tc-hl:not([class*="wd-c-"]), .is-theme .wd-tc-hl.wd-c-auto { color: var(--th-hl); }
+.wd-th-row { display: inline-flex; align-items: center; gap: 0.4rem; margin-left: 0.4rem; font-size: 0.85rem; } .wd-th-sw { width: 1.5rem; height: 1.5rem; border: 1px solid #64748b; border-radius: 4px; }

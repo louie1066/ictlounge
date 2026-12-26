@@ -10,6 +10,7 @@
    3. Find, replace and paste: "findx" (Find and Replace with special characters, wildcards and formats), "pasteopts" (with "clip": {"from", "paras", "styles"}: what is on the clipboard)
    4. Styles and page layout: "xstyles" (paragraph, character and linked styles, Based on, next style, page rules), "tstyle" (table styles), "organizer" (with "from": {"company.docx": {"styles"}}), "hyph" (with "hy": {"documentation": "doc|u|men|ta|tion"}, "slim": true),
       "linenos", "suppress" (this paragraph has no line number, or no hyphens)
+   5. One look for every document: "themes" (Themes, Colors, Fonts; with "from": {"company.docx": {"theme": {name, c, f, cset, fset}}} also Browse for Themes), "tlook" (theme colors and fonts for words), "ssets" (style sets), "attach" (Document Template, with "from": {"company.dotx": {"styles"}})
       "words": {"es": "Hola casa", "none": "GR-204"}: words of the page that are not English. A word with the wrong proofing language has a red line. "trans": {sentence: translation} */
 (function () {
   "use strict";
@@ -829,5 +830,129 @@
   MORE.checks.no_style = function (c, paras) { return byName(paras, c.style) ? "also has the style " + c.style : ""; };
   // These words in the paragraph that starts with "at" have this character style
   MORE.checks.part_style = function (c, paras) { var p = paras.filter(function (q) { return K.loose(q.t).indexOf(K.loose(c.at)) === 0; })[0], a = p ? p.t.indexOf(c.words) : -1, k = byName(paras, c.style), ls; if (a < 0) { return "does not have " + q2(c.words); } ls = W.unpack(p).slice(a, a + c.words.length); return k && ls.every(function (l) { return K.readLook(l).cs === k; }) ? "" : "has " + q2(c.words) + " without the style " + c.style; };
+  /* ---------- 5. One look for every document (Section 5) ----------
+     A letter can have a theme color (tc:a1) and a theme font (tf:h headings, tf:b body), a paragraph or a cell a theme color as its fill (tz:a1). They get their values from the theme: jobs.th {name, c: color set, f: font set}.
+     jobs: cset {name: {d2, a1, a2, a3, hl}}, fset {name: {h, b}}, thms {name: {c, f}}, ss {name: {style: {l, f}}}, sset (the style set in use), tpl {f, auto} (the template of this document) */
+  LOOKX.tc = /^(d2|a[1-3]|hl)$/; LOOKX.tf = /^[hb]$/; PARAX.tz = /^(d2|a[1-3])$/; CK.push("tc", "tf");
+  INIT.push(function () { K.LOOK0.tc = ""; K.LOOK0.tf = ""; });
+  var CSETS = X.CSETS = { Office: { d2: "0E2841", a1: "156082", a2: "E97132", a3: "196B24", hl: "467886" }, "Office 2013 - 2022": { d2: "44546A", a1: "4472C4", a2: "ED7D31", a3: "A5A5A5", hl: "0563C1" }, Blue: { d2: "17406D", a1: "0F6FC6", a2: "009DD9", a3: "0BD0D9", hl: "F49100" }, Green: { d2: "455F51", a1: "549E39", a2: "8AB833", a3: "C0CF3A", hl: "6B9F25" } };
+  var FSETS = X.FSETS = { Office: { h: "aptos", b: "aptos" }, "Office 2013 - 2022": { h: "calibri", b: "calibri" }, Arial: { h: "arial", b: "arial" }, "Times New Roman-Arial": { h: "times", b: "arial" }, Georgia: { h: "georgia", b: "georgia" } };
+  var THMS = { Office: { c: "Office", f: "Office" }, "Office 2013 - 2022": { c: "Office 2013 - 2022", f: "Office 2013 - 2022" } };
+  var SLOTS = { d2: "Text/Background - Dark 2", a1: "Accent 1", a2: "Accent 2", a3: "Accent 3", hl: "Hyperlink" };
+  var SSETS = X.SSETS = {
+    "Default": { title: ["s:28 tf:h", "ls:1 sa:4"], h1: ["s:20 tc:a1 tf:h", "sb:18 sa:4"], h2: ["s:16 tc:a1 tf:h", "sb:8 sa:4"] },
+    "Basic (Simple)": { title: ["b s:24 tc:d2 tf:h", "ls:1 sa:6"], h1: ["b s:16 tc:d2 tf:h", "sb:12 sa:2"], h2: ["b s:13 tc:a1 tf:h", "sb:8 sa:2"] },
+    "Centered": { title: ["s:26 tc:a1 tf:h", "ls:1 sa:8 al:center"], h1: ["s:18 tc:a1 tf:h", "sb:18 sa:6 al:center"], h2: ["i s:14 tc:a2 tf:h", "sb:10 sa:4 al:center"] },
+    "Shaded": { title: ["b s:24 tc:a1 tf:h", "ls:1 sa:8"], h1: ["b s:14 c:white tf:h", "sb:10 sa:6 tz:a1"], h2: ["b s:12 tc:a1 tf:h", "sb:8 sa:4"] } };
+  function lum(h) { var v = [0, 2, 4].map(function (k) { var x = parseInt(h.substr(k, 2), 16) / 255; return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4); }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; }
+  function ratio(h) { return Math.floor(1.05 / (lum(h) + 0.05) * 10) / 10; }   // contrast with white (1.05 / ...), rounded down
+  X.ratio = ratio;
+  function themeOf(j) { var t = j && j.th || { name: "Office", c: "Office", f: "Office" }; return { name: t.name, cn: t.c, fn: t.f, c: j && j.cset && j.cset[t.c] || CSETS[t.c] || CSETS.Office, f: j && j.fset && j.fset[t.f] || FSETS[t.f] || FSETS.Office }; }
+  X.themeOf = themeOf;
+  function paint(env) {
+    if (!env.page || !(env.jobs && env.jobs.th || env.has && env.has("themes"))) { return; }
+    var t = themeOf(env.jobs), s = env.page.style;
+    env.page.classList.add("is-theme");
+    Object.keys(SLOTS).forEach(function (k) { s.setProperty("--th-" + k, "#" + t.c[k]); });
+    ["h", "b"].forEach(function (k) { s.setProperty("--th-" + k, "var(--thf-" + t.f[k] + ")"); });
+  }
+  var hy5 = MORE.hyphens, pc5 = null;
+  MORE.hyphens = function (env, h) { paint(env); return hy5(env, h); };
+  INIT.push(function () { pc5 = MORE.paraCss; MORE.paraCss = function (p, i, paras, grid, paged) { var m = /(?:^| )tz:(\w\w)/.exec(p.f || ""), css = pc5(p, i, paras, grid, paged); return m ? css + ";background:var(--th-" + m[1] + ")" + (p.c ? "" : ";padding-left:0.4em;padding-right:0.4em") : css; }; });
+  function useSet(paras, set) { var out = paras; Object.keys(set).forEach(function (k) { var d = set[k]; out = setStyle(out, k, Array.isArray(d) ? { l: d[0], f: d[1] } : dup(d)); }); return out; }
+  X.useSet = useSet;
+  X.setNow = function (paras) { var o = {}; ["title", "h1", "h2"].forEach(function (k) { o[k] = dup(K.styleDef(paras, k)); o[k] = { l: o[k].l, f: o[k].f }; }); return o; };
+  X.themeLook = function (l, k, v) { var o = K.readLook(l); if (k === "tc") { delete o.c; o.tc = v; } else { delete o.f; o.tf = v; } return K.writeLook(o); };
+
+  part(function (p) {
+    var env = p.env, has = p.has, jobs = p.jobs, r;
+    function put(k, name, v) { var o = Object.assign({}, jobs()[k]); o[name] = v; jobs()[k] = o; }
+    function now() { return Object.assign({ name: "Office", c: "Office", f: "Office" }, jobs().th); }
+    function use(set, t) { jobs().th = Object.assign(now(), set); env.page.textContent = ""; p.did(t); }
+    function keys(a, b) { return Object.keys(a).concat(Object.keys(b || {})); }
+    if (has("themes")) {
+      r = p.row("Design");
+      p.menu(r, "themes", "Themes", function () {
+        var T = Object.assign({}, THMS, jobs().thms), from = env.cfg.from || {};
+        return Object.keys(T).map(function (n) { return { label: n, on: now().name === n, go: function () { use({ name: n, c: T[n].c, f: T[n].f }, "The document has the theme " + n + ". Colors and fonts changed together."); } }; })
+          .concat(Object.keys(from).filter(function (n) { return from[n].theme; }).length ? [{ label: "Browse for Themes...", stay: true, go: function () {
+            var b = p.box("Choose Theme or Themed Document"), f = b.pick("file", "File", Object.keys(from));
+            b.btn("Open", true, function () { var t = from[f.value].theme; if (!t) { b.msg("This file has no theme of its own."); return; } if (t.cset) { put("cset", t.c, t.cset); } if (t.fset) { put("fset", t.f, t.fset); } b.close(); use({ name: t.name, c: t.c, f: t.f }, "The document has the theme from " + f.value + "."); });
+            b.btn("Cancel", false, b.close);
+          } }] : []).concat([{ label: "Save Current Theme...", stay: true, go: function () {
+            p.form("Save Current Theme", [{ k: "name", label: "File name", type: "text", v: "Theme1" }, { k: "ty", label: "Save as type", type: "pick", v: "t", opts: [["t", "Office Theme (*.thmx)"]], disabled: true }], function (v) { var n = v.name.trim().replace(/\.thmx$/, ""); put("thms", n, { c: now().c, f: now().f }); use({ name: n }, "The theme " + n + " is saved. It is in the menu Themes now."); }, { check: function (v) { return v.name.trim() ? "" : "Type a name for the theme."; } });
+          } }]);
+      });
+      p.menu(r, "thcolors", "Colors", function () {
+        return keys(CSETS, jobs().cset).map(function (n) { return { label: n, on: now().c === n, go: function () { use({ c: n }, "The colors of the theme are " + n + "."); } }; }).concat([{ label: "Customize Colors...", stay: true, go: function () { colors(""); } }], Object.keys(jobs().cset || {}).map(function (n) { return { label: "Edit " + n + "...", stay: true, go: function () { colors(n); } }; }));
+      });
+      p.menu(r, "thfonts", "Fonts", function () {
+        return keys(FSETS, jobs().fset).map(function (n) { return { label: n, on: now().f === n, go: function () { use({ f: n }, "The fonts of the theme are " + n + "."); } }; }).concat([{ label: "Customize Fonts...", stay: true, go: function () { fonts(""); } }], Object.keys(jobs().fset || {}).map(function (n) { return { label: "Edit " + n + "...", stay: true, go: function () { fonts(n); } }; }));
+      });
+    }
+    function colors(name) {
+      var c = name ? jobs().cset[name] : themeOf(jobs()).c, b = p.box(name ? "Edit Theme Colors" : "Create New Theme Colors", "Type the six signs of the color code (Hex). The page shows the contrast with white: 4.5 or more is good for text."), rows = {};
+      function clean(v) { return v.trim().replace(/^#/, "").toUpperCase(); }
+      function show(k) { var h = clean(b.get[k].value), ok = /^[0-9A-F]{6}$/.test(h), n = ok && ratio(h); rows[k].style.background = ok ? "#" + h : "transparent"; rows[k].nextSibling.textContent = ok ? "contrast " + n + (n >= 4.5 ? " \u2713 good" : " \u2717 too light") : "not a color code"; }
+      Object.keys(SLOTS).forEach(function (k) {
+        var i = b.text(k, SLOTS[k], "#" + c[k]), s = el("span", "wd-th-row"); i.style.width = "7rem"; i.setAttribute("autocapitalize", "characters");
+        rows[k] = el("span", "wd-th-sw"); s.appendChild(rows[k]); s.appendChild(el("span", "wd-th-say")); i.parentNode.appendChild(s); i.addEventListener("input", function () { show(k); }); show(k);
+      });
+      b.text("name", "Name", name || "Custom 1"); if (name) { b.get.name.disabled = true; }
+      b.btn("Save", true, function () {
+        var o = {}, bad = "", n = b.get.name.value.trim();
+        Object.keys(SLOTS).forEach(function (k) { o[k] = clean(b.get[k].value); if (!/^[0-9A-F]{6}$/.test(o[k])) { bad = bad || SLOTS[k] + ": type six signs, 0 to 9 and A to F."; } });
+        if (bad || !n) { b.msg(bad || "Type a name for the colors."); return; }
+        put("cset", n, o); b.close(); use({ c: n }, "The color set " + n + " is saved, and the document uses it.");
+      });
+      b.btn("Cancel", false, b.close);
+    }
+    function fonts(name) {
+      var f = name ? jobs().fset[name] : themeOf(jobs()).f, opts = Object.keys(K.FONTS).map(function (k) { return [k, K.FONTS[k]]; });
+      p.form(name ? "Edit Theme Fonts" : "Create New Theme Fonts", [{ k: "h", label: "Heading font", type: "pick", v: f.h, opts: opts }, { k: "b", label: "Body font", type: "pick", v: f.b, opts: opts }, { k: "name", label: "Name", type: "text", v: name || "Custom 1", disabled: !!name }], function (v) { var n = name || v.name.trim(); put("fset", n, { h: v.h, b: v.b }); use({ f: n }, "The font set " + n + " is saved, and the document uses it."); }, { check: function (v) { return v.name.trim() ? "" : "Type a name for the fonts."; } });
+    }
+    if (has("tlook")) {
+      r = p.row("Font");
+      var put2 = function (k, v, t) { p.sel(); if (env.sel.a === env.sel.b) { env.say("Select the words first.", true); return; } p.keep(K.withStyles(W.reshape(env.paras, env.sel.a, env.sel.b, function (l) { return k === "c" || k === "f" ? W.changeLook(X.themeLook(l, "t" + (k === "c" ? "c" : "f"), ""), k === "c" ? { c: v } : { f: v }) : X.themeLook(l, k, v); }), env.paras.styles), t); };
+      p.menu(r, "tcolor", "Font Color", function () { return Object.keys(SLOTS).filter(function (k) { return k !== "hl"; }).map(function (k) { return { label: "Theme Colors: " + SLOTS[k], go: function () { put2("tc", k, "The words have the theme color " + SLOTS[k] + "."); } }; }).concat(["red", "blue", "darkblue"].map(function (k) { return { label: "Standard Colors: " + K.COLOURS[k][0], go: function () { put2("c", k, "The words are " + K.COLOURS[k][0] + ". The theme cannot change this color."); } }; })); });
+      p.menu(r, "tfont", "Font", function () { return [["tf", "h", "Theme Fonts: (Headings)"], ["tf", "b", "Theme Fonts: (Body)"], ["f", "arial", "All Fonts: Arial"], ["f", "georgia", "All Fonts: Georgia"]].map(function (x) { return { label: x[2], go: function () { put2(x[0], x[1], x[0] === "tf" ? "The words follow the theme now." : "The theme cannot change this font."); } }; }); });
+    }
+    if (has("ssets")) {
+      p.menu(p.row("Document Formatting"), "ssets", "Style Set", function () {
+        var S = Object.assign({}, SSETS, jobs().ss);
+        return Object.keys(S).map(function (n) { return { label: n, on: (jobs().sset || "Default") === n, go: function () { p.keep(useSet(env.paras, S[n])); jobs().sset = n; p.did("The document has the style set " + n + "."); } }; }).concat([{ label: "Save as a New Style Set...", stay: true, go: function () { p.form("Save as a New Style Set", [{ k: "name", label: "File name", type: "text", v: "Style set 1" }], function (v) { var n = v.name.trim(); put("ss", n, X.setNow(env.paras)); jobs().sset = n; p.did("The style set " + n + " is saved. You can use it in every document."); }, { check: function (v) { return v.name.trim() ? "" : "Type a name for the style set."; } }); } }]);
+      });
+    }
+    if (has("attach")) {
+      p.button(p.row("Developer"), "attach", "Document Template", function () {
+        var from = env.cfg.from, t = jobs().tpl || { f: "Normal.dotm", auto: false }, b = p.box("Templates and Add-ins"), f = b.pick("file", "Document template", ["Normal.dotm"].concat(Object.keys(from).filter(function (n) { return /dotx$/.test(n); })), t.f);
+        b.tick("auto", "Automatically update document styles", t.auto);
+        b.btn("OK", true, function () {
+          var n = f.value, a = b.get.auto.checked, s = from[n] && from[n].styles; b.close();
+          if (a && s) { p.keep(copyStyles(env.paras, s, Object.keys(s))); }
+          jobs().tpl = { f: n, auto: a }; if (a && s) { jobs().tplup = n; }
+          p.did("This document belongs to " + n + " now." + (a && s ? " Its styles are updated." : s ? " The styles did not change: the box for the update has no tick." : ""));
+        });
+        b.btn("Cancel", false, b.close);
+      });
+    }
+    return function () { paint(env); };
+  });
+  // A color set of the learner: "is": {a1: "1F4E79"}, "pass": all these colors have a contrast of 4.5 or more with white
+  MORE.checks.color_set = function (c, paras, ex) {
+    var d = ex.jobs && ex.jobs.cset && ex.jobs.cset[c.name], bad = "";
+    if (!d) { return "has no color set " + q2(c.name) + " yet"; }
+    Object.keys(c.is || {}).some(function (k) { if (d[k] === c.is[k]) { return false; } bad = "has #" + d[k] + " for " + SLOTS[k]; return true; });
+    (c.pass || []).forEach(function (k) { if (!bad && ratio(d[k]) < 4.5) { bad = "has a color that is too light for text: " + SLOTS[k] + ", contrast " + ratio(d[k]); } });
+    return bad;
+  };
+  // The words follow the theme: "tc" and "tf" are the slots they must have
+  MORE.checks.themed = function (c, paras) {
+    var bad = "";
+    paras.forEach(function (p) { if (bad || !c.on.some(function (w) { return K.loose(p.t).indexOf(K.loose(w)) === 0; })) { return; } W.unpack(p).forEach(function (l, i) { var o = K.readLook(l); if (bad || !p.t.charAt(i).trim()) { return; } if (c.tc && (o.c && o.c !== "auto" || (c.tc === "any" ? !o.tc : o.tc !== c.tc))) { bad = "has " + q2(p.t) + " with " + (o.c && o.c !== "auto" ? "the fixed color " + K.COLOURS[o.c][0] : o.tc ? "the theme color " + SLOTS[o.tc] : "no theme color"); } else if (c.tf && (o.f && o.f !== "aptos" || o.tf !== c.tf)) { bad = "has " + q2(p.t) + " with " + (o.f && o.f !== "aptos" ? "the fixed font " + K.FONTS[o.f] : "another theme font"); } }); });
+    return bad;
+  };
+  // A saved style set that was made from one of Word's sets
+  MORE.checks.set_like = function (c, paras, ex) { var s = ex.jobs && ex.jobs.ss && ex.jobs.ss[c.name], w = SSETS[c.like], P = function (f) { return JSON.stringify(W.readPara(f)); }, L = function (l) { var o = K.readLook(l); return JSON.stringify(Object.keys(o).sort().map(function (k) { return [k, o[k]]; })); }; return !s ? "has no style set " + q2(c.name) + " yet" : s.h1 && L(s.h1.l) === L(w.h1[0]) && P(s.h1.f) === P(w.h1[1]) ? "" : "has a style set " + c.name + " with other headings"; };
   /* next part */
 }());

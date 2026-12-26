@@ -161,6 +161,42 @@ def section_4():
         *rows(410, 84, 60, 3), rect(518, 80, 64, 12, WB, WB, 1, 2), *rows(518, 104, 64, 3), *rows(410, 200, 60, 3), rect(516, 194, 68, 40, "#dcfce7", GREEN[1], 2, 2), *rows(522, 204, 56, 2, 14), *rows(410, 316, 60, 2), rect(518, 312, 64, 14, AMBER[1], AMBER[1], 1, 2), *rows(518, 340, 64, 3), *card(24, 414, 592, 56, PURPLE, "Set once, and right in every document", tsize=21)])
 
 
+def swatch(x, y, c, w=44, h=44):
+    return rect(x, y, w, h, c, INK, 2, 6)
+
+
+def section_5():
+    pic("section-5-one-look-for-every-document", "Three documents with the same colors and fonts, and a box with four colors and two letters", [
+        *[q for k, t in enumerate(("Letter", "Report", "Notice")) for q in (sheet(18 + k * 150, 20, 136, 176, True), rect(30 + k * 150, 34, 112, 30, WB, WB, 1, 3), text(86 + k * 150, 56, t, 19, bold=True, fill="#ffffff"), *rows(30 + k * 150, 84, 112, 3, 22), rect(30 + k * 150, 152, 112, 28, "#dbeafe", WB, 2, 3))], *box_theme(18, 212, 436)])
+    write("what-a-theme-is", "A theme has three parts: colors, fonts and effects. A change of the theme changes the whole document", [
+        head("Theme = colors + fonts + effects"), *card(20, 62, 190, 128, BLUE, "Colors", tsize=22), *[swatch(34 + k * 42, 116, c, 36, 50) for k, c in enumerate(("#0E2841", "#156082", "#E97132", "#196B24"))], *card(225, 62, 190, 128, GREEN, "Fonts", "Aa for headings", "Aa for the text", tsize=22), *card(430, 62, 190, 128, PURPLE, "Effects", "shadows and", "lines of shapes", tsize=22),
+        *[q for k, (n, a, b) in enumerate((("one theme", "#156082", "#E97132"), ("another theme", "#3F7A2B", "#8AB833"))) for q in (sheet(70 + k * 290, 214, 210, 176, True), rect(86 + k * 290, 230, 178, 34, a, a, 1, 3), text(175 + k * 290, 254, "Report", 21, bold=True, fill="#ffffff"), *rows(86 + k * 290, 286, 178, 3, 20), rect(86 + k * 290, 346, 90, 30, b, b, 1, 3), text(175 + k * 290, 414, n, 19, bold=True))], arrow(292, 300, 350, 300), text(320, 452, "One click, and everything changes together.", 21, bold=True)])
+    write("color-contrast", "Dark blue on white has a contrast of 8.6 and is easy to read. Light orange on white has 1.8 and is hard to read", [
+        head("Can everybody read it?"), *[q for k, (c, n, t, col, ok) in enumerate((("#1F4E79", "8.6", "good", GREEN, True), ("#F4B183", "1.8", "too light", RED, False))) for q in (box(24 + k * 308, 64, 284, 220, col, rx=10), rect(44 + k * 308, 84, 244, 60, "#ffffff", LINE, 2, 6), text(166 + k * 308, 124, "Rent day", 30, bold=True, fill=c), rect(44 + k * 308, 154, 244, 60, c, c, 1, 6), text(166 + k * 308, 194, "Rent day", 30, bold=True, fill="#ffffff"), text(166 + k * 308, 250, "contrast " + n + ": " + t, 22, bold=True))],
+        *card(24, 306, 592, 74, BLUE, "Text needs a contrast of 4.5 or more with the page.", tsize=21), *card(24, 394, 592, 74, AMBER, "#1F4E79 is a color code: six signs, 0 to 9 and A to F.", tsize=21)])
+    write("font-set", "A font set has two fonts: one for headings and one for the text", [
+        head("Two fonts, not ten"), sheet(40, 66, 330, 300, True), rect(56, 86, 298, 60, "#dbeafe", WB, 2, 4), t_serif(205, 128, "House rules", 34), rect(56, 164, 298, 180, "#dcfce7", GREEN[1], 2, 4), left(70, 200, "Quiet hours start at", 24), left(70, 232, "22:00. Please close", 24), left(70, 264, "the doors softly.", 24), arrow(400, 116, 362, 116), arrow(400, 250, 362, 250), *card(404, 72, 216, 100, BLUE, "Heading font", "Georgia"), *card(404, 204, 216, 100, GREEN, "Body font", "Verdana"), *card(24, 390, 592, 76, AMBER, "The body font must be easy to read when it is small.", tsize=21)])
+    write("save-a-theme", "Colors and fonts are saved together in one theme file. Word, PowerPoint and Excel can use it", [
+        head("Save it once, use it everywhere"), *pill(30, 76, 180, "GR Colors", BLUE), *pill(30, 146, 180, "GR Fonts", GREEN), arrow(218, 100, 262, 122), arrow(218, 166, 262, 144), box(268, 86, 200, 96, PURPLE, rx=10), text(368, 126, "GR Theme", 25, bold=True), text(368, 158, "a file: .thmx", 19), *[q for k, (t, c) in enumerate((("Word", BLUE), ("PowerPoint", AMBER), ("Excel", GREEN))) for q in (arrow(368, 190, 120 + k * 200, 252), *pill(35 + k * 200, 258, 170, t, c, 22, 60))], *card(24, 344, 592, 116, AMBER, "Browse for Themes", "Takes the theme of any document or template,", "also when nobody saved it as a file.", tsize=22, size=20)])
+    write("style-sets", "The same text with three style sets: simple, centered and shaded", [
+        head("Same words, three looks"), *[q for k, n in enumerate(("Basic (Simple)", "Centered", "Shaded")) for q in (sheet(20 + k * 206, 64, 190, 250, True), text(115 + k * 206, 344, n, 20, bold=True))],
+        left(34, 100, "Report", 27, bold=True), left(34, 140, "Bins", 20, bold=True), *rows(34, 160, 160, 3), left(34, 236, "Lift", 20, bold=True), *rows(34, 256, 160, 2),
+        text(321, 100, "Report", 27, fill=WB), text(321, 140, "Bins", 21, fill=WB), *rows(240, 160, 160, 3), text(321, 236, "Lift", 21, fill=WB), *rows(240, 256, 160, 2),
+        left(446, 100, "Report", 27, bold=True, fill=WB), rect(446, 122, 162, 26, WB, WB, 1, 2), left(454, 142, "Bins", 19, bold=True, fill="#ffffff"), *rows(446, 162, 160, 3), rect(446, 218, 162, 26, WB, WB, 1, 2), left(454, 238, "Lift", 19, bold=True, fill="#ffffff"), *rows(446, 258, 160, 2),
+        *card(20, 366, 602, 98, AMBER, "It changes styles only.", "A line without a style does not change.", tsize=22, size=20)])
+    write("attach-a-template", "An old document gets the company template. With a tick in the box, its styles become the styles of the template", [
+        head("New clothes for an old document"), sheet(24, 70, 150, 190, True), text(99, 104, "Rules", 27, bold=True, fill="#dc2626"), *rows(40, 130, 118, 5, 22), text(99, 288, "old letter.docx", 19), text(200, 172, "+", 38, bold=True), box(228, 96, 164, 130, PURPLE, rx=10), text(310, 140, "company", 23, bold=True), text(310, 168, ".dotx", 23, bold=True), text(310, 204, "the styles", 19), arrow(404, 166, 452, 166), sheet(466, 70, 150, 190, True), text(541, 104, "Rules", 27, bold=True, fill=WB), *rows(482, 130, 118, 5, 22), text(541, 288, "new look", 19),
+        box(24, 312, 592, 64, GREEN, rx=10), rect(42, 330, 28, 28, "#ffffff", INK, 2, 3), line(46, 344, 54, 352, GREEN[1], 5), line(54, 352, 68, 332, GREEN[1], 5), left(86, 352, "Automatically update document styles", 22, bold=True), *card(24, 390, 592, 76, AMBER, "Colors look wrong? Take the theme too.", "Design > Themes > Browse for Themes", tsize=21)])
+
+
+def box_theme(x, y, w):
+    return [rect(x, y, w, 100, "#f5f3ff", PURPLE[1], 3, 10), *[swatch(x + 18 + k * 56, y + 28, c, 46, 46) for k, c in enumerate(("#1F4E79", "#B45309", "#2E7D32", "#0E2841"))], t_serif(x + 294, y + 66, "Aa", 44), text(x + 370, y + 66, "Aa", 44)]
+
+
+def t_serif(x, y, s, size):
+    return text(x, y, s, size, bold=True).replace("<text ", '<text font-family="Georgia, serif" ', 1)
+
+
 n = 1
 while f"section_{n}" in globals() and globals()[f"section_{n}"].__module__ == __name__:   # every import draws the pictures again: they are always the same
     globals()[f"section_{n}"]()

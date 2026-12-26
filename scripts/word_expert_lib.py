@@ -31,7 +31,7 @@ class Exp(Long):
                 self.jobs.pop(k, None)
             else:
                 self.jobs[k] = v
-        return self.say(line)
+        return self.say(line) if line else self
 
     def fx(self, f, r="", w=False, ff="", rf="", m=False, note=""):
         """Find and Replace > Replace All. The box remembers what was used (jobs.fx)."""

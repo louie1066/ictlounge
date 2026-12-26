@@ -110,6 +110,71 @@ def layout(doc, pairs, f):
                 st.next_paragraph_style = doc.styles[names[v["nx"]]]
 
 
+def section_5():
+    d, f = step(5, "section-5-quiz-and-project")
+    X.build(page_of(d), "Furniture repairs", "furniture-repairs-text.docx", lambda doc, pairs: themed(doc, pairs, d))
+    X.build(page_of(f), "Furniture repairs (model answer)", "section-5-model-answer.docx", lambda doc, pairs: themed(doc, pairs, f))
+
+
+CSETS = {"Office": {"d2": "0E2841", "a1": "156082", "a2": "E97132", "a3": "196B24", "hl": "467886"}}
+FNAME = {"aptos": "Aptos", "arial": "Arial", "calibri": "Calibri", "georgia": "Georgia", "impact": "Impact", "times": "Times New Roman", "verdana": "Verdana"}
+SLOT = {"d2": ("dk2", "text2"), "a1": ("accent1", "accent1"), "a2": ("accent2", "accent2"), "a3": ("accent3", "accent3"), "hl": ("hlink", "hyperlink")}
+
+
+def themed(doc, pairs, f):
+    """The colors and fonts of the page as the real theme of the file, and theme colors and fonts in the styles and words."""
+    import re
+    j = f["jobs"]
+    c = j.get("cset", {}).get(j["th"]["c"]) or CSETS["Office"]
+    fo = j.get("fset", {}).get(j["th"]["f"]) or {"h": "aptos", "b": "aptos"}
+    part = next(r.target_part for r in doc.part.rels.values() if r.reltype.endswith("/theme"))
+    x = part.blob.decode("utf-8")
+    for k, (tag, _) in SLOT.items():
+        x = re.sub(rf"(<a:{tag}>).*?(</a:{tag}>)", rf'\g<1><a:srgbClr val="{c[k]}"/>\g<2>', x, flags=re.S)
+    for tag, k in (("majorFont", "h"), ("minorFont", "b")):
+        x = re.sub(rf'(<a:{tag}>\s*<a:latin typeface=")[^"]*', rf"\g<1>{FNAME[fo[k]]}", x)
+    x = re.sub(r'(<a:theme [^>]*name=")[^"]*', rf'\g<1>{j["th"]["name"]}', x, count=1)
+    part._blob = x.encode("utf-8")
+
+    def look(rpr, l):
+        o = words(l)
+        if o.get("tf"):
+            fonts = rpr.find(qn("w:rFonts"))
+            if fonts is not None:
+                rpr.remove(fonts)
+            t = "majorHAnsi" if o["tf"] == "h" else "minorHAnsi"
+            fonts = element("w:rFonts", asciiTheme=t, hAnsiTheme=t)
+            at = rpr.find(qn("w:rStyle"))
+            at.addnext(fonts) if at is not None else rpr.insert(0, fonts)
+        if o.get("tc"):
+            old = rpr.find(qn("w:color"))
+            new = element("w:color", val=c[o["tc"]], themeColor=SLOT[o["tc"]][1])
+            if old is not None:
+                old.addprevious(new)
+                rpr.remove(old)
+            else:
+                after = [e for e in rpr if e.tag in [qn("w:" + t) for t in ("spacing", "w", "kern", "position", "sz", "szCs", "highlight", "u")]]
+                after[0].addprevious(new) if after else rpr.append(new)
+
+    n = doc.styles["Normal"].element.get_or_add_rPr()
+    look(n, "tf:b")
+    for k, name in (("title", "Title"), ("h1", "Heading 1"), ("h2", "Heading 2")):
+        if f.get("styles", {}).get(k):
+            look(doc.styles[name].element.get_or_add_rPr(), f["styles"][k]["l"])
+    for w, q in pairs:
+        for r in w.runs:
+            for _, l in q.get("m", [])[:1]:
+                look(r._r.get_or_add_rPr(), " ".join(y for y in l.split() if y[:3] in ("tc:", "tf:")))
+    for t in doc.tables:
+        for cell in t.rows[0].cells:
+            pr = cell._tc.get_or_add_tcPr()
+            for old in pr.findall(qn("w:shd")):
+                pr.remove(old)
+            shd = element("w:shd", val="clear", color="auto", fill=c["a1"], themeFill="accent1")
+            at = pr.find(qn("w:tcMar"))
+            at.addprevious(shd) if at is not None else pr.append(shd)
+
+
 def protect(doc, kind):
     """Restrict Editing with no password."""
     X.protect_forms(doc)

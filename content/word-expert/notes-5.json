@@ -1,0 +1,1706 @@
+{
+ "title": "Section 5 Notes: One Look for Every Document",
+ "summary": "Notes for Word Expert Section 5: themes, color sets with good contrast, font sets, theme files, style sets and attached templates, with practice tasks.",
+ "concepts": [
+  {
+   "id": "what-a-theme-is",
+   "lesson": "what-a-theme-is",
+   "title": "Themes",
+   "intro": "<p>Colors, fonts and effects for a whole document.</p>",
+   "terms": [
+    {
+     "term": "Theme",
+     "say": "A set of colors, fonts and effects for a whole document."
+    },
+    {
+     "term": "Theme color",
+     "say": "A color with a job, such as Accent 1. The theme decides which color it is."
+    }
+   ],
+   "steps": [
+    "Click <strong>Design &gt; Themes</strong>.",
+    "Choose one. The page changes."
+   ],
+   "word": {
+    "path": "Design > Themes",
+    "note": "Point at a theme, and Word shows it on your page before you click. In the menu <strong>Font Color</strong>, theme colors are at the top and standard colors are at the bottom."
+   },
+   "images": [
+    {
+     "src": "word-expert/what-a-theme-is.svg",
+     "alt": "A theme has three parts: colors, fonts and effects. A change of the theme changes the whole document",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Another theme",
+    "intro": "<p>Choose <strong>Office 2013 - 2022</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Notice",
+       "m": [
+        [
+         6,
+         "s:28 tf:h"
+        ]
+       ],
+       "f": "st:title ls:1 sa:4"
+      },
+      {
+       "t": "The yard",
+       "m": [
+        [
+         8,
+         "s:20 tc:a1 tf:h"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "The yard is closed today."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "themes"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "th": {
+       "name": "Office",
+       "c": "Office",
+       "f": "Office"
+      }
+     },
+     "styles": {
+      "h1": {
+       "l": "s:20 tc:a1 tf:h",
+       "f": "sb:18 sa:4"
+      },
+      "h2": {
+       "l": "s:16 tc:a1 tf:h",
+       "f": "sb:8 sa:4"
+      },
+      "title": {
+       "l": "s:28 tf:h",
+       "f": "ls:1 sa:4"
+      }
+     }
+    },
+    "explain": [
+     "Colors and fonts change together."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Standard colors for headings",
+     "why": "They do not change with the theme.",
+     "right": "Choose theme colors"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Change the theme",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Notice",
+        "m": [
+         [
+          6,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The yard",
+        "m": [
+         [
+          8,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The yard is closed today."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "themes"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Notice",
+        "m": [
+         [
+          6,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The yard",
+        "m": [
+         [
+          8,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The yard is closed today."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      },
+      "jobs": {
+       "th": {
+        "name": "Office 2013 - 2022",
+        "c": "Office 2013 - 2022",
+        "f": "Office 2013 - 2022"
+       }
+      }
+     },
+     "explain": "<ol><li>Themes > Office 2013 - 2022.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Theme colors change with the theme. Standard colors do not.",
+    "Choose colors from the top part of the menu, and fonts with (Headings) or (Body)."
+   ]
+  },
+  {
+   "id": "your-own-color-set",
+   "lesson": "your-own-color-set",
+   "title": "A color set",
+   "intro": "<p>The colors of your company, with a contrast of 4.5 or more.</p>",
+   "terms": [
+    {
+     "term": "Color set",
+     "say": "All the colors of a theme, saved with one name."
+    },
+    {
+     "term": "Hex code",
+     "say": "Six signs that name one exact color, such as #1F4E79."
+    },
+    {
+     "term": "Contrast",
+     "say": "How different two colors are. Text needs 4.5 or more."
+    }
+   ],
+   "steps": [
+    "Click <strong>Colors &gt; Customize Colors</strong>.",
+    "Type the codes.",
+    "Give the set a name."
+   ],
+   "word": {
+    "path": "Design > Colors > Customize Colors",
+    "note": "For an exact color: click a color, then <strong>More Colors &gt; Custom</strong>, and type the code in the box <strong>Hex</strong>. Word has six accents, our page has three. On a Mac, make the colors in PowerPoint and save them as a theme."
+   },
+   "images": [
+    {
+     "src": "word-expert/color-contrast.svg",
+     "alt": "Dark blue on white has a contrast of 8.6 and is easy to read. Light orange on white has 1.8 and is hard to read",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "GR Colors",
+    "intro": "<p>Make <strong>GR Colors</strong> with Accent 1 <strong>#1F4E79</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Notice",
+       "m": [
+        [
+         6,
+         "s:28 tf:h"
+        ]
+       ],
+       "f": "st:title ls:1 sa:4"
+      },
+      {
+       "t": "The yard",
+       "m": [
+        [
+         8,
+         "s:20 tc:a1 tf:h"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "The yard is closed today."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "themes"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "th": {
+       "name": "Office",
+       "c": "Office",
+       "f": "Office"
+      }
+     },
+     "styles": {
+      "h1": {
+       "l": "s:20 tc:a1 tf:h",
+       "f": "sb:18 sa:4"
+      },
+      "h2": {
+       "l": "s:16 tc:a1 tf:h",
+       "f": "sb:8 sa:4"
+      },
+      "title": {
+       "l": "s:28 tf:h",
+       "f": "ls:1 sa:4"
+      }
+     }
+    },
+    "explain": [
+     "The headings use Accent 1."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Light colors for text",
+     "why": "Many people cannot read them.",
+     "right": "Check the contrast"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make the set",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Notice",
+        "m": [
+         [
+          6,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The yard",
+        "m": [
+         [
+          8,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The yard is closed today."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "themes"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Notice",
+        "m": [
+         [
+          6,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The yard",
+        "m": [
+         [
+          8,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The yard is closed today."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "GR Colors",
+        "f": "Office"
+       },
+       "cset": {
+        "GR Colors": {
+         "d2": "1B365D",
+         "a1": "1F4E79",
+         "a2": "B45309",
+         "a3": "2E7D32",
+         "hl": "1F4E79"
+        }
+       }
+      }
+     },
+     "explain": "<ol><li>Colors > Customize Colors. Accent 1: #1F4E79. Name: GR Colors.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Text needs a contrast of 4.5 or more.",
+    "Give the color set the name of the company."
+   ]
+  },
+  {
+   "id": "your-own-font-set",
+   "lesson": "your-own-font-set",
+   "title": "A font set",
+   "intro": "<p>One font for headings, one for the text.</p>",
+   "terms": [
+    {
+     "term": "Heading font",
+     "say": "The font of the theme for titles and headings."
+    },
+    {
+     "term": "Body font",
+     "say": "The font of the theme for all the other text."
+    }
+   ],
+   "steps": [
+    "Click <strong>Fonts &gt; Customize Fonts</strong>.",
+    "Choose two fonts.",
+    "Give the set a name."
+   ],
+   "word": {
+    "path": "Design > Fonts > Customize Fonts",
+    "note": "On a Mac, make the font set in PowerPoint: <strong>View &gt; Slide Master &gt; Fonts &gt; Customize Fonts</strong>. Then save the theme."
+   },
+   "images": [
+    {
+     "src": "word-expert/font-set.svg",
+     "alt": "A font set has two fonts: one for headings and one for the text",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "GR Fonts",
+    "intro": "<p>Headings Georgia, body Verdana.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Notice",
+       "m": [
+        [
+         6,
+         "s:28 tf:h"
+        ]
+       ],
+       "f": "st:title ls:1 sa:4"
+      },
+      {
+       "t": "The yard",
+       "m": [
+        [
+         8,
+         "s:20 tc:a1 tf:h"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "The yard is closed today."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "themes"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "th": {
+       "name": "Office",
+       "c": "Office",
+       "f": "Office"
+      }
+     },
+     "styles": {
+      "h1": {
+       "l": "s:20 tc:a1 tf:h",
+       "f": "sb:18 sa:4"
+      },
+      "h2": {
+       "l": "s:16 tc:a1 tf:h",
+       "f": "sb:8 sa:4"
+      },
+      "title": {
+       "l": "s:28 tf:h",
+       "f": "ls:1 sa:4"
+      }
+     }
+    },
+    "explain": [
+     "The page uses it at once."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Five fonts on a page",
+     "why": "It looks like an advertisement.",
+     "right": "Two fonts are enough"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make the set",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Notice",
+        "m": [
+         [
+          6,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The yard",
+        "m": [
+         [
+          8,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The yard is closed today."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "themes"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Notice",
+        "m": [
+         [
+          6,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The yard",
+        "m": [
+         [
+          8,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The yard is closed today."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "GR Fonts"
+       },
+       "fset": {
+        "GR Fonts": {
+         "h": "georgia",
+         "b": "verdana"
+        }
+       }
+      }
+     },
+     "explain": "<ol><li>Fonts > Customize Fonts. Georgia, Verdana. Name: GR Fonts.</li></ol>"
+    }
+   ],
+   "remember": [
+    "One font for headings, one for the text.",
+    "The body font must be easy to read when it is small."
+   ]
+  },
+  {
+   "id": "save-a-theme",
+   "lesson": "save-a-theme",
+   "title": "Save a theme",
+   "intro": "<p>A .thmx file for Word, Excel and PowerPoint.</p>",
+   "terms": [
+    {
+     "term": "Theme file",
+     "say": "A file (.thmx) with the colors and fonts. Word, Excel and PowerPoint can use it."
+    },
+    {
+     "term": "Browse for Themes",
+     "say": "Takes the theme out of another document."
+    }
+   ],
+   "steps": [
+    "Choose the colors and the fonts.",
+    "Click <strong>Themes &gt; Save Current Theme</strong>."
+   ],
+   "word": {
+    "path": "Design > Themes > Save Current Theme",
+    "note": "Leave the folder as it is (Document Themes). Then the theme is in the menu, at the top, under <strong>Custom</strong>. The button <strong>Set as Default</strong> uses the look for all new documents."
+   },
+   "images": [
+    {
+     "src": "word-expert/save-a-theme.svg",
+     "alt": "Colors and fonts are saved together in one theme file. Word, PowerPoint and Excel can use it",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A green theme",
+    "intro": "<p>Colors Green, then save the theme as <strong>Garden</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Notice",
+       "m": [
+        [
+         6,
+         "s:28 tf:h"
+        ]
+       ],
+       "f": "st:title ls:1 sa:4"
+      },
+      {
+       "t": "The yard",
+       "m": [
+        [
+         8,
+         "s:20 tc:a1 tf:h"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "The yard is closed today."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "themes"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "th": {
+       "name": "Office",
+       "c": "Office",
+       "f": "Office"
+      }
+     },
+     "styles": {
+      "h1": {
+       "l": "s:20 tc:a1 tf:h",
+       "f": "sb:18 sa:4"
+      },
+      "h2": {
+       "l": "s:16 tc:a1 tf:h",
+       "f": "sb:8 sa:4"
+      },
+      "title": {
+       "l": "s:28 tf:h",
+       "f": "ls:1 sa:4"
+      }
+     }
+    },
+    "explain": [
+     "It is in the menu Themes now."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Saving before the fonts are right",
+     "why": "The file keeps the old fonts.",
+     "right": "Change first, save last"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Save it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Notice",
+        "m": [
+         [
+          6,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The yard",
+        "m": [
+         [
+          8,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The yard is closed today."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "themes"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Notice",
+        "m": [
+         [
+          6,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The yard",
+        "m": [
+         [
+          8,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The yard is closed today."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      },
+      "jobs": {
+       "th": {
+        "name": "Garden",
+        "c": "Green",
+        "f": "Office"
+       },
+       "thms": {
+        "Garden": {
+         "c": "Green",
+         "f": "Office"
+        }
+       }
+      }
+     },
+     "explain": "<ol><li>Colors > Green. Themes > Save Current Theme: Garden.</li></ol>"
+    }
+   ],
+   "remember": [
+    "A theme keeps the colors and the fonts together.",
+    "Browse for Themes takes the theme from any document."
+   ]
+  },
+  {
+   "id": "style-sets",
+   "lesson": "style-sets",
+   "title": "Style sets",
+   "intro": "<p>A look for all the styles.</p>",
+   "terms": [
+    {
+     "term": "Style set",
+     "say": "A saved look for all the styles of a document."
+    }
+   ],
+   "steps": [
+    "Click <strong>Design</strong>.",
+    "Choose a style set in the row <strong>Document Formatting</strong>."
+   ],
+   "word": {
+    "path": "Design > Document Formatting",
+    "note": "Click the small arrow at the end of the row to see all style sets and <strong>Save as a New Style Set</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/style-sets.svg",
+     "alt": "The same text with three style sets: simple, centered and shaded",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Shaded headings",
+    "intro": "<p>Choose <strong>Shaded</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Notice",
+       "m": [
+        [
+         6,
+         "s:28 tf:h"
+        ]
+       ],
+       "f": "st:title ls:1 sa:4"
+      },
+      {
+       "t": "The yard",
+       "m": [
+        [
+         8,
+         "s:20 tc:a1 tf:h"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "The yard is closed today."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "ssets"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "th": {
+       "name": "Office",
+       "c": "Office",
+       "f": "Office"
+      }
+     },
+     "styles": {
+      "h1": {
+       "l": "s:20 tc:a1 tf:h",
+       "f": "sb:18 sa:4"
+      },
+      "h2": {
+       "l": "s:16 tc:a1 tf:h",
+       "f": "sb:8 sa:4"
+      },
+      "title": {
+       "l": "s:28 tf:h",
+       "f": "ls:1 sa:4"
+      }
+     }
+    },
+    "explain": [
+     "The words stay the same."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A heading without a style",
+     "why": "It does not change.",
+     "right": "Give it Heading 1 first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Change the set",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Notice",
+        "m": [
+         [
+          6,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The yard",
+        "m": [
+         [
+          8,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The yard is closed today."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "ssets"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Notice",
+        "m": [
+         [
+          6,
+          "b s:24 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1"
+       },
+       {
+        "t": "The yard",
+        "m": [
+         [
+          8,
+          "b s:14 c:white tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:10 sa:6 tz:a1"
+       },
+       {
+        "t": "The yard is closed today."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "b s:14 c:white tf:h",
+        "f": "sb:10 sa:6 tz:a1"
+       },
+       "h2": {
+        "l": "b tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "b s:24 tc:a1 tf:h",
+        "f": "ls:1"
+       }
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       },
+       "sset": "Shaded"
+      }
+     },
+     "explain": "<ol><li>Style Set > Shaded.</li></ol>"
+    }
+   ],
+   "remember": [
+    "A style set changes styles, not words.",
+    "A line without a style does not change."
+   ]
+  },
+  {
+   "id": "attach-the-company-template",
+   "lesson": "attach-the-company-template",
+   "title": "Attach a template",
+   "intro": "<p>An old document takes the styles of a template.</p>",
+   "terms": [
+    {
+     "term": "Attached template",
+     "say": "The template that a document belongs to."
+    },
+    {
+     "term": "Automatically update document styles",
+     "say": "A tick box: the document takes the styles of its template when you open it."
+    }
+   ],
+   "steps": [
+    "Click <strong>Developer &gt; Document Template &gt; Attach</strong>.",
+    "Tick the box.",
+    "Click <strong>OK</strong>.",
+    "Take the tick away when the styles are right."
+   ],
+   "word": {
+    "path": "Developer > Document Template > Attach",
+    "note": "Word updates the styles each time you open the document. After the first time, take the tick away. On a Mac: <strong>Tools &gt; Templates and Add-ins</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/attach-a-template.svg",
+     "alt": "An old document gets the company template. With a tick in the box, its styles become the styles of the template",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "New headings",
+    "intro": "<p>Attach <strong>company.dotx</strong> and update the styles.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Notice",
+       "m": [
+        [
+         6,
+         "s:28 tf:h"
+        ]
+       ],
+       "f": "st:title ls:1 sa:4"
+      },
+      {
+       "t": "The yard",
+       "m": [
+        [
+         8,
+         "s:20 tc:a1 tf:h"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "The yard is closed today."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "attach"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "th": {
+       "name": "Office",
+       "c": "Office",
+       "f": "Office"
+      }
+     },
+     "styles": {
+      "h1": {
+       "l": "s:20 tc:a1 tf:h",
+       "f": "sb:18 sa:4"
+      },
+      "h2": {
+       "l": "s:16 tc:a1 tf:h",
+       "f": "sb:8 sa:4"
+      },
+      "title": {
+       "l": "s:28 tf:h",
+       "f": "ls:1 sa:4"
+      }
+     },
+     "from": {
+      "company.dotx": {
+       "styles": {
+        "h1": {
+         "l": "b s:18 tc:a1 tf:h",
+         "f": "sb:14 sa:4"
+        }
+       }
+      }
+     }
+    },
+    "explain": [
+     "The theme does not come with it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "No tick in the box",
+     "why": "The styles stay old.",
+     "right": "Tick it once"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Attach it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Notice",
+        "m": [
+         [
+          6,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The yard",
+        "m": [
+         [
+          8,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The yard is closed today."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "attach"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      },
+      "from": {
+       "company.dotx": {
+        "styles": {
+         "h1": {
+          "l": "b s:18 tc:a1 tf:h",
+          "f": "sb:14 sa:4"
+         }
+        }
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Notice",
+        "m": [
+         [
+          6,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The yard",
+        "m": [
+         [
+          8,
+          "b s:18 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:14 sa:4"
+       },
+       {
+        "t": "The yard is closed today."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "b s:18 tc:a1 tf:h",
+        "f": "sb:14 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       },
+       "tpl": {
+        "f": "company.dotx",
+        "auto": true
+       }
+      }
+     },
+     "explain": "<ol><li>Document Template > company.dotx > tick the box > OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Attach the template, tick the box, and the styles are new.",
+    "The theme does not come with the template. Take it with Browse for Themes."
+   ]
+  }
+ ]
+}

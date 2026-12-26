@@ -56,6 +56,15 @@ JOBS[4] = [("paragraph-character-and-linked-styles", 5, ["p:1", *sty("Normal"), 
            ("page-rules-inside-a-style", 5, ["sel:The bicycle room", "k:Home", *["k:Backspace"] * 12, *mod("GR Chapter", "x:pb")]), ("page-rules-inside-a-style", 6, [*mod("GR Chapter", "x:kn"), *mod("GR Rule", "x:kl")]),
            ("section-4-quiz-and-project", 6, ["sel:We look", *new("RD Text", base="x-RD_Base", font="georgia", size=11), "sel:Children come", *sty("RD Text"), "p:0", *new("RD Heading", "x:b", "x:kn", base="x-RD_Base", nx="x-RD_Text", font="georgia", size=18, c="darkred"), "sel:Rules for", *sty("RD Heading"), "sel:Pepper@1", *new("Dog Name", "x:b", ty="char", c="darkred"),
              "c:tstyles", "b:New Table", "f:name=RD Table", "f:head=darkblue", "f:band=lightyellow", "f:line=all", "B:OK", "sel:Bramble", "c:tstyles", "B:RD Table", "c:hyph", "b:Automatic", "c:linenos", "b:Continuous", "sel:Signature", "c:linenos", "b:Suppress", *save("RESCUE DOGS")])]
+def thm(m, w): return [f"c:th{m}", f"B:{w}"]
+SW = lambda w: [w, "c:tcolor", "b:Accent 1", "c:tfont", "b:(Headings)"]
+JOBS[5] = [("what-a-theme-is", 5, SW("sel:The lift")), ("what-a-theme-is", 6, [*thm("emes", "Office 2013 - 2022"), *thm("colors", "Green"), *SW("sel:Where")]),
+           ("your-own-color-set", 5, ["c:thcolors", "b:Edit GR", "f:a1=#1F4E79", "B:Save"]), ("your-own-color-set", 6, ["c:thcolors", "b:Customize", "f:d2=#1B365D", "f:a1=1f4e79", "f:a2=#B45309", "f:a3=#2E7D32", "f:name=GR Colors", "B:Save"]),
+           ("your-own-font-set", 5, ["c:thfonts", "b:Edit GR", "f:h=georgia", "f:b=verdana", "B:OK"]), ("your-own-font-set", 6, ["c:thfonts", "b:Customize", "f:h=arial", "f:b=calibri", "f:name=GR Notice", "B:OK"]),
+           ("save-a-theme", 5, [*thm("fonts", "GR Fonts"), "c:themes", "b:Save Current", "f:name=GR Theme", "B:OK"]), ("save-a-theme", 6, ["c:themes", "b:Browse", "B:Open", *thm("fonts", "Arial"), "c:themes", "b:Save Current", "f:name=GR Summer", "B:OK"]),
+           ("style-sets", 5, ["p:3", *sty("Heading 1"), "c:ssets", "B:Basic (Simple)"]), ("style-sets", 6, [*thm("colors", "GR Colors"), "c:ssets", "B:Shaded", "c:ssets", "b:Save as a New", "f:name=GR Report", "B:OK"]),
+           ("attach-the-company-template", 5, ["c:attach", "x:auto", "B:OK"]), ("attach-the-company-template", 6, ["c:attach", "f:file=company.dotx", "x:auto", "B:OK", "c:themes", "b:Browse", "B:Open"]),
+           ("section-5-quiz-and-project", 6, ["c:thcolors", "b:Customize", "f:d2=#3B2A1E", "f:a1=#7A3E1D", "f:a2=#4A6B3A", "f:a3=#8A4B14", "f:name=Ironbark Colors", "B:Save", "c:thfonts", "b:Customize", "f:h=times", "f:b=calibri", "f:name=Ironbark Fonts", "B:OK", "c:themes", "b:Save Current", "f:name=Ironbark", "B:OK", *SW("sel:Prices"), "c:ssets", "B:Basic (Simple)", *save("IRONBARK LOOK")])]
 # next section
 ONLY = next((x[1:] for x in argv if x.startswith("=")), "")
 async def main():
