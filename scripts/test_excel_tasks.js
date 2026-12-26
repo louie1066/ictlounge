@@ -24,12 +24,14 @@ const ddFile = path.join(ROOT, "js", "excel-pivot-dash.js"), pivotDash = fs.exis
 if (pivotDash) { globalThis.ExcelPivotDash = pivotDash; }   // slicers, a second pivot table, chart styles and Show Details (Excel Expert)
 const ecFile = path.join(ROOT, "js", "excel-expert-charts.js"), expertCharts = fs.existsSync(ecFile) ? require(ecFile) : null;
 if (expertCharts) { globalThis.ExcelExpertCharts = expertCharts; }   // histogram, box and whisker and waterfall charts (Excel Expert)
+const dsFile = path.join(ROOT, "js", "data-sheet.js"), dataFns = fs.existsSync(dsFile) ? require(dsFile) : null;
+if (dataFns) { globalThis.ExcelDataFns = dataFns; }   // MEDIAN, PROPER, TEXT and others (Data Analysis Basic)
 const advFile = path.join(ROOT, "js", "excel-advanced.js");
 if (fs.existsSync(advFile)) { globalThis.ExcelAdvanced = require(advFile); }
 const X = require(path.join(ROOT, "js", "excel-course.js"));
 const VBA = require(path.join(ROOT, "js", "excel-vba.js"));
 const args = process.argv.slice(2), at = args.indexOf("--dump"), dump = at >= 0 ? args.splice(at, 2)[1] : null;
-const courses = args.length ? args : ["excel-course", "excel-igcse", "excel-advanced", "excel-expert"].filter((c) => fs.existsSync(path.join(ROOT, "content", c)));
+const courses = args.length ? args : ["excel-course", "excel-igcse", "excel-advanced", "excel-expert", "data-course"].filter((c) => fs.existsSync(path.join(ROOT, "content", c)));
 
 function start(sheet) {   // the state a sheet starts in, as buildSheet makes it
   const n = X.normSheet(sheet);
@@ -53,7 +55,7 @@ const values = (sheet) => { const n = X.normSheet(sheet), sh = X.makeSheet(n.cel
 
 let tasks = 0, bad = 0; const out = {};
 for (const course of courses) {
-  globalThis.ExcelArrays = course === "excel-expert" ? arrays : null; globalThis.ExcelFunctions = course === "excel-expert" ? functions : null; globalThis.ExcelAudit = course === "excel-expert" ? audit : null; globalThis.ExcelWhatIf = course === "excel-expert" ? whatif : null; globalThis.ExcelPivotPlus = course === "excel-expert" ? pivotPlus : null; globalThis.ExcelPivotDash = course === "excel-expert" ? pivotDash : null;   // only the Excel Expert pages load it
+  globalThis.ExcelArrays = course === "excel-expert" ? arrays : null; globalThis.ExcelFunctions = course === "excel-expert" ? functions : null; globalThis.ExcelAudit = course === "excel-expert" ? audit : null; globalThis.ExcelWhatIf = course === "excel-expert" ? whatif : null; globalThis.ExcelPivotPlus = course === "excel-expert" || course === "data-course" ? pivotPlus : null; globalThis.ExcelPivotDash = course === "excel-expert" || course === "data-course" ? pivotDash : null; globalThis.ExcelDataFns = course === "data-course" ? dataFns : null;   // only the Excel Expert pages load it
   const dir = path.join(ROOT, "content", course);
   for (const file of fs.readdirSync(dir).filter((f) => /^section-\d+\.json$/.test(f))) {
     for (const les of JSON.parse(fs.readFileSync(path.join(dir, file), "utf8")).lessons) {

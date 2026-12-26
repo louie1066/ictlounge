@@ -1,0 +1,2595 @@
+{
+ "lessons": [
+  {
+   "id": "open-the-data",
+   "title": "Open the Data: 40 Bike Trips",
+   "summary": "Meet the bike-hire data, look around a table of 40 trips and find out what one row stands for.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A table full of answers",
+     "html": "<p>Saltmarsh Bikes is a made-up company. It hires out bikes from four stations in a small city by the sea. The manager wants to know how people use the bikes.</p><!--term--><!--term--><p>This sheet holds 40 trips from one week. Do not calculate anything yet. Just look.</p><ol><li>Scroll down to the last row.</li><li>Click a cell in the <strong>Minutes</strong> column. The formula bar shows what is in it.</li></ol>",
+     "terms": [
+      {
+       "word": "Data",
+       "say": "Facts that we collect, such as numbers, words and dates.",
+       "eg": "25 minutes, Harbour, 3 May"
+      },
+      {
+       "word": "Data set",
+       "say": "A collection of data about one topic.",
+       "eg": "40 bike trips"
+      }
+     ],
+     "image": {
+      "src": "data-course/data-set-of-trips.svg",
+      "alt": "A table of bike trips with the headings Day, Start station, Rider and Minutes. One row is marked: Saturday, Harbour, Visitor, 33. It is one trip",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Start station",
+       "C1": "Rider",
+       "D1": "Minutes",
+       "A2": "Mon",
+       "B2": "Market",
+       "C2": "Member",
+       "D2": "13",
+       "A3": "Mon",
+       "B3": "Castle",
+       "C3": "Visitor",
+       "D3": "37",
+       "A4": "Mon",
+       "B4": "Harbour",
+       "C4": "Visitor",
+       "D4": "28",
+       "A5": "Mon",
+       "B5": "Harbour",
+       "C5": "Member",
+       "D5": "13",
+       "A6": "Tue",
+       "B6": "Park",
+       "C6": "Member",
+       "D6": "9",
+       "A7": "Tue",
+       "B7": "Castle",
+       "C7": "Member",
+       "D7": "12",
+       "A8": "Tue",
+       "B8": "Castle",
+       "C8": "Visitor",
+       "D8": "30",
+       "A9": "Tue",
+       "B9": "Park",
+       "C9": "Member",
+       "D9": "23",
+       "A10": "Wed",
+       "B10": "Harbour",
+       "C10": "Member",
+       "D10": "15",
+       "A11": "Wed",
+       "B11": "Market",
+       "C11": "Visitor",
+       "D11": "32",
+       "A12": "Wed",
+       "B12": "Harbour",
+       "C12": "Visitor",
+       "D12": "38",
+       "A13": "Wed",
+       "B13": "Park",
+       "C13": "Member",
+       "D13": "16",
+       "A14": "Wed",
+       "B14": "Market",
+       "C14": "Member",
+       "D14": "8",
+       "A15": "Thu",
+       "B15": "Market",
+       "C15": "Member",
+       "D15": "18",
+       "A16": "Thu",
+       "B16": "Park",
+       "C16": "Visitor",
+       "D16": "30",
+       "A17": "Thu",
+       "B17": "Harbour",
+       "C17": "Member",
+       "D17": "11",
+       "A18": "Thu",
+       "B18": "Market",
+       "C18": "Member",
+       "D18": "12",
+       "A19": "Fri",
+       "B19": "Park",
+       "C19": "Member",
+       "D19": "21",
+       "A20": "Fri",
+       "B20": "Harbour",
+       "C20": "Member",
+       "D20": "10",
+       "A21": "Fri",
+       "B21": "Harbour",
+       "C21": "Member",
+       "D21": "21",
+       "A22": "Fri",
+       "B22": "Castle",
+       "C22": "Member",
+       "D22": "11",
+       "A23": "Fri",
+       "B23": "Park",
+       "C23": "Member",
+       "D23": "15",
+       "A24": "Fri",
+       "B24": "Harbour",
+       "C24": "Visitor",
+       "D24": "37",
+       "A25": "Sat",
+       "B25": "Harbour",
+       "C25": "Member",
+       "D25": "21",
+       "A26": "Sat",
+       "B26": "Market",
+       "C26": "Member",
+       "D26": "10",
+       "A27": "Sat",
+       "B27": "Harbour",
+       "C27": "Member",
+       "D27": "15",
+       "A28": "Sat",
+       "B28": "Harbour",
+       "C28": "Visitor",
+       "D28": "34",
+       "A29": "Sat",
+       "B29": "Market",
+       "C29": "Visitor",
+       "D29": "37",
+       "A30": "Sat",
+       "B30": "Harbour",
+       "C30": "Member",
+       "D30": "19",
+       "A31": "Sat",
+       "B31": "Castle",
+       "C31": "Member",
+       "D31": "16",
+       "A32": "Sat",
+       "B32": "Harbour",
+       "C32": "Member",
+       "D32": "9",
+       "A33": "Sat",
+       "B33": "Market",
+       "C33": "Visitor",
+       "D33": "32",
+       "A34": "Sun",
+       "B34": "Market",
+       "C34": "Visitor",
+       "D34": "34",
+       "A35": "Sun",
+       "B35": "Harbour",
+       "C35": "Visitor",
+       "D35": "34",
+       "A36": "Sun",
+       "B36": "Harbour",
+       "C36": "Visitor",
+       "D36": "34",
+       "A37": "Sun",
+       "B37": "Market",
+       "C37": "Visitor",
+       "D37": "31",
+       "A38": "Sun",
+       "B38": "Castle",
+       "C38": "Visitor",
+       "D38": "30",
+       "A39": "Sun",
+       "B39": "Castle",
+       "C39": "Visitor",
+       "D39": "30",
+       "A40": "Sun",
+       "B40": "Harbour",
+       "C40": "Member",
+       "D40": "21",
+       "A41": "Sun",
+       "B41": "Market",
+       "C41": "Member",
+       "D41": "13"
+      },
+      "cols": 4,
+      "rows": 41,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 56,
+       "B": 108,
+       "C": 76,
+       "D": 80
+      },
+      "sort": true
+     },
+     "excel": {
+      "win": "Ctrl + Down Arrow jumps to the last row",
+      "mac": "Command + Down Arrow",
+      "note": "Jump to the bottom of a long list to see how many rows it has. Ctrl + Home takes you back to A1. <strong>Google Sheets:</strong> the same keys work."
+     },
+     "cheat": [
+      {
+       "code": "Ctrl + Down Arrow",
+       "say": "Jump to the last row of a list"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does one row of this table stand for?",
+     "options": [
+      "One bike trip",
+      "One bike",
+      "One station",
+      "One day"
+     ],
+     "answer": 0,
+     "explain": "Every row has a day, a station, a kind of rider and a number of minutes. Together they describe one trip.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "What is data analysis?",
+     "html": "<p>The table has answers in it, but nobody can see them yet. Which station is the busiest? Do visitors ride for longer?</p><!--term--><p>You do not need difficult maths. You need a good question, tidy data and a careful look.</p>",
+     "terms": [
+      {
+       "word": "Data analysis",
+       "say": "Looking at data carefully to answer a question.",
+       "eg": "Which station is the busiest?"
+      }
+     ],
+     "image": {
+      "src": "data-course/from-data-to-answer.svg",
+      "alt": "Three boxes with arrows: a table of data, then a careful look, then an answer: Harbour is the busiest station",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Look at the data before you calculate anything. Ask what one row stands for."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The sheet has headings in row 1 and trips in rows 2 to 41. How many trips are there?",
+     "options": [
+      "40",
+      "41",
+      "42",
+      "39"
+     ],
+     "answer": 0,
+     "explain": "Row 1 is not a trip. Rows 2 to 41 are 40 rows.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: look around",
+     "html": "<p>Here is a smaller list. Look at it, then type your answers in the marked cells.</p><ul><li><strong>B9</strong>: how many trips are in the list?</li><li><strong>B10</strong>: at which station did the longest trip start?</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Start station",
+       "C1": "Rider",
+       "D1": "Minutes",
+       "A2": "Mon",
+       "B2": "Park",
+       "C2": "Member",
+       "D2": "12",
+       "A3": "Tue",
+       "B3": "Castle",
+       "C3": "Visitor",
+       "D3": "35",
+       "A4": "Tue",
+       "B4": "Park",
+       "C4": "Member",
+       "D4": "9",
+       "A5": "Wed",
+       "B5": "Harbour",
+       "C5": "Visitor",
+       "D5": "41",
+       "A6": "Thu",
+       "B6": "Castle",
+       "C6": "Member",
+       "D6": "16",
+       "A7": "Fri",
+       "B7": "Harbour",
+       "C7": "Member",
+       "D7": "7",
+       "A9": "Trips",
+       "A10": "Station"
+      },
+      "cols": 4,
+      "rows": 10,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 72,
+       "B": 104,
+       "C": 76,
+       "D": 72
+      },
+      "target": [
+       "B9",
+       "B10"
+      ]
+     },
+     "hint": "Do not count the heading row. For B10, find the biggest number in the Minutes column and read along the row.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B9",
+       "label": "B9 has the number of trips",
+       "fail": "B9 should show 6. It shows {got}.",
+       "is": 6
+      },
+      {
+       "type": "text",
+       "cell": "B10",
+       "label": "B10 has the station of the longest trip",
+       "fail": "B10 should say Harbour. It has {got}.",
+       "is": "Harbour"
+      }
+     ],
+     "solution": [
+      "B9: 6",
+      "B10: Harbour"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rows-columns-and-data-types",
+   "title": "Rows, Columns and Data Types",
+   "summary": "Learn the names for the parts of a data table, and why each column should hold only one type of data.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Records and fields",
+     "html": "<p>In a data table, rows and columns have special names.</p><!--term--><!--term--><!--term--><p>Click a few cells. Go along a row: the facts are about the same trip. Go down a column: it is the same kind of fact for different trips.</p>",
+     "terms": [
+      {
+       "word": "Record",
+       "say": "One row. It holds everything about one thing.",
+       "eg": "One bike trip"
+      },
+      {
+       "word": "Field",
+       "say": "One column. It holds the same kind of fact for every record.",
+       "eg": "Minutes"
+      },
+      {
+       "word": "Header",
+       "say": "The name at the top of a column.",
+       "eg": "Start station"
+      }
+     ],
+     "image": {
+      "src": "data-course/record-field-header.svg",
+      "alt": "A small table. The top row is marked header, one row is marked record, and the Minutes column is marked field",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Start station",
+       "C1": "Rider",
+       "D1": "Minutes",
+       "A2": "Mon",
+       "B2": "Park",
+       "C2": "Member",
+       "D2": "12",
+       "A3": "Tue",
+       "B3": "Castle",
+       "C3": "Visitor",
+       "D3": "35",
+       "A4": "Tue",
+       "B4": "Park",
+       "C4": "Member",
+       "D4": "9",
+       "A5": "Wed",
+       "B5": "Harbour",
+       "C5": "Visitor",
+       "D5": "41",
+       "A6": "Thu",
+       "B6": "Castle",
+       "C6": "Member",
+       "D6": "16",
+       "A7": "Fri",
+       "B7": "Harbour",
+       "C7": "Member",
+       "D7": "7"
+      },
+      "cols": 4,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 56,
+       "B": 108,
+       "C": 76,
+       "D": 80
+      },
+      "sort": true
+     },
+     "cheat": [
+      {
+       "code": "Row",
+       "say": "One record"
+      },
+      {
+       "code": "Column",
+       "say": "One field"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part of the table holds everything about one trip?",
+     "options": [
+      "A record",
+      "A field",
+      "A header",
+      "A cell"
+     ],
+     "answer": 0,
+     "explain": "A record is one row. A field is one column.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Text, numbers and dates",
+     "html": "<p>Excel treats words and numbers differently. It can add up numbers, but it cannot add up words.</p><!--term--><p>Look at how the cells line up: text goes to the left and numbers go to the right. Type <strong>15</strong> in <strong>D3</strong>. Now type <strong>15 min</strong>. What happens to the total in D6?</p>",
+     "terms": [
+      {
+       "word": "Data type",
+       "say": "The kind of value in a column.",
+       "eg": "Text, number, date"
+      }
+     ],
+     "image": {
+      "src": "data-course/three-data-types.svg",
+      "alt": "Three boxes. Text, such as Harbour, lines up on the left. A number, such as 25, lines up on the right. A date, such as 03/05/2026, lines up on the right, because Excel stores it as a number",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Start station",
+       "C1": "Rider",
+       "D1": "Minutes",
+       "A2": "Mon",
+       "B2": "Park",
+       "C2": "Member",
+       "D2": "12",
+       "A3": "Tue",
+       "B3": "Castle",
+       "C3": "Visitor",
+       "D3": "35",
+       "A4": "Wed",
+       "B4": "Harbour",
+       "C4": "Member",
+       "D4": "9",
+       "A5": "Thu",
+       "B5": "Park",
+       "C5": "Member",
+       "D5": "20",
+       "C6": "Total",
+       "D6": "=SUM(D2:D5)"
+      },
+      "cols": 4,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 56,
+       "B": 108,
+       "C": 76,
+       "D": 80
+      },
+      "open": [
+       "D3"
+      ],
+      "target": [
+       "D3"
+      ]
+     },
+     "after": "<p>With <strong>15 min</strong> the cell is text, so SUM leaves it out. Put the unit in the header instead, such as Minutes.</p>",
+     "remember": [
+      "One row is one record. One column is one kind of fact.",
+      "Keep only one type of data in a column."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about a data table.",
+     "code": [
+      "One row is one [[record]].",
+      "One column is one [[field]].",
+      "Text lines up on the [[left]] of a cell."
+     ],
+     "extra": [
+      "right",
+      "header"
+     ],
+     "explain": "A record is a row and a field is a column. Numbers and dates line up on the right."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which column has a problem with its data type?",
+     "options": [
+      "Price: 4, 5, five, 6",
+      "Town: Ely, York, Bath",
+      "Age: 12, 14, 13, 15",
+      "Colour: red, blue, red"
+     ],
+     "answer": 0,
+     "explain": "The word five is text, so Excel leaves it out of the total. Keep only one type of data in a column.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a cell that Excel cannot add",
+     "html": "<p>The total in <strong>D7</strong> is too small. One of the numbers has a word in the cell, so Excel treats it as text.</p><p>Find the cell and type only the number.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Start station",
+       "C1": "Rider",
+       "D1": "Minutes",
+       "A2": "Mon",
+       "B2": "Park",
+       "C2": "Member",
+       "D2": "12",
+       "A3": "Tue",
+       "B3": "Castle",
+       "C3": "Visitor",
+       "D3": "35",
+       "A4": "Wed",
+       "B4": "Harbour",
+       "C4": "Member",
+       "D4": "20 mins",
+       "A5": "Thu",
+       "B5": "Park",
+       "C5": "Member",
+       "D5": "18",
+       "A6": "Fri",
+       "B6": "Market",
+       "C6": "Visitor",
+       "D6": "40",
+       "C7": "Total",
+       "D7": "=SUM(D2:D6)"
+      },
+      "cols": 4,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 56,
+       "B": 108,
+       "C": 76,
+       "D": 80
+      },
+      "open": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6"
+      ]
+     },
+     "hint": "Look for the cell that lines up on the left. Click it and type 20.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D4",
+       "label": "D4 holds the number 20",
+       "fail": "D4 should show 20. It shows {got}.",
+       "is": 20
+      },
+      {
+       "type": "value",
+       "cell": "D7",
+       "label": "The total shows 125",
+       "fail": "D7 should show 125. It shows {got}. Use a formula.",
+       "is": 125,
+       "formula": true
+      }
+     ],
+     "solution": [
+      "D4: 20"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ask-a-question",
+   "title": "Ask a Question That Data Can Answer",
+   "summary": "Turn a vague question into a clear one, and check that the table has the columns to answer it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Vague or clear?",
+     "html": "<p>The manager asks: “How are we doing?” Nobody can answer that with one number. A clear question is easier.</p><!--term--><p>Compare the two:</p><ul><li><strong>Vague:</strong> Are the bikes popular?</li><li><strong>Clear:</strong> Which day had the most trips this week?</li></ul>",
+     "terms": [
+      {
+       "word": "Analysis question",
+       "say": "A clear question that the data can answer.",
+       "eg": "Which day had the most trips?"
+      }
+     ],
+     "image": {
+      "src": "data-course/vague-and-clear-questions.svg",
+      "alt": "Two panels. Vague: Are we doing well? Clear: Which day had the most trips this week? The clear question has a measure, a group and a time",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Which ... has the most ...?",
+       "say": "The shape of a clear question"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What to count, and which groups",
+     "html": "<p>A clear question has two parts: something to count, and groups to compare.</p><!--term--><!--term--><p>In our table, <strong>Minutes</strong> is a good measure. <strong>Day</strong>, <strong>Start station</strong> and <strong>Rider</strong> are categories. You can always use the number of rows as a measure too.</p>",
+     "terms": [
+      {
+       "word": "Measure",
+       "say": "The number that answers the question.",
+       "eg": "Number of trips"
+      },
+      {
+       "word": "Category",
+       "say": "A word that puts records into groups.",
+       "eg": "Member or visitor"
+      }
+     ],
+     "image": {
+      "src": "data-course/measure-and-category.svg",
+      "alt": "The question Which station has the most trips? is split into two parts: most trips is the measure and station is the category",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Start station",
+       "C1": "Rider",
+       "D1": "Minutes",
+       "A2": "Mon",
+       "B2": "Park",
+       "C2": "Member",
+       "D2": "12",
+       "A3": "Tue",
+       "B3": "Castle",
+       "C3": "Visitor",
+       "D3": "35",
+       "A4": "Tue",
+       "B4": "Park",
+       "C4": "Member",
+       "D4": "9",
+       "A5": "Wed",
+       "B5": "Harbour",
+       "C5": "Visitor",
+       "D5": "41",
+       "A6": "Thu",
+       "B6": "Castle",
+       "C6": "Member",
+       "D6": "16",
+       "A7": "Fri",
+       "B7": "Harbour",
+       "C7": "Member",
+       "D7": "7"
+      },
+      "cols": 4,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 56,
+       "B": 108,
+       "C": 76,
+       "D": 80
+      },
+      "sort": true
+     },
+     "remember": [
+      "Start with a question, not with a chart.",
+      "A good question names what you count and which groups you compare."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which question can this table answer? It has the columns Day, Start station, Rider and Minutes.",
+     "options": [
+      "Do visitors ride for longer than members?",
+      "Which bike is the oldest?",
+      "Why do people like the park?",
+      "How much money did we make?"
+     ],
+     "answer": 0,
+     "explain": "The table has Rider and Minutes. It has no columns for the age of a bike, for reasons or for money.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "“Which station has the longest trips on average?” What is the category?",
+     "options": [
+      "Start station",
+      "Minutes",
+      "The number of rows",
+      "Average"
+     ],
+     "answer": 0,
+     "explain": "You make one group for each station. The average minutes is the measure.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: measure or category?",
+     "html": "<p>A cafe keeps a list of its sales. For each column, type <strong>Measure</strong> or <strong>Category</strong> in column C.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Column",
+       "B1": "Example",
+       "C1": "Kind",
+       "A2": "Drink",
+       "B2": "Tea",
+       "A3": "Price",
+       "B3": "3",
+       "A4": "Weekday",
+       "B4": "Monday",
+       "A5": "Cups sold",
+       "B5": "14",
+       "A6": "Size",
+       "B6": "Large"
+      },
+      "cols": 3,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 92,
+       "B": 84,
+       "C": 92
+      },
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6"
+      ]
+     },
+     "hint": "Can you work out a useful average of it? Then it is a measure. Does it put the rows in groups? Then it is a category.",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "C2",
+       "label": "Drink is right",
+       "fail": "C2 should say Category. It has {got}.",
+       "is": "Category"
+      },
+      {
+       "type": "text",
+       "cell": "C3",
+       "label": "Price is right",
+       "fail": "C3 should say Measure. It has {got}.",
+       "is": "Measure"
+      },
+      {
+       "type": "text",
+       "cell": "C4",
+       "label": "Weekday is right",
+       "fail": "C4 should say Category. It has {got}.",
+       "is": "Category"
+      },
+      {
+       "type": "text",
+       "cell": "C5",
+       "label": "Cups sold is right",
+       "fail": "C5 should say Measure. It has {got}.",
+       "is": "Measure"
+      },
+      {
+       "type": "text",
+       "cell": "C6",
+       "label": "Size is right",
+       "fail": "C6 should say Category. It has {got}.",
+       "is": "Category"
+      }
+     ],
+     "solution": [
+      "C2: Category",
+      "C3: Measure",
+      "C4: Category",
+      "C5: Measure",
+      "C6: Category"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sort-and-filter-for-answers",
+   "title": "Your First Answer: Sort and Filter",
+   "summary": "Find the longest trips with a sort, then count the trips from one station with a filter.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Sort to find the top",
+     "html": "<p><strong>Question:</strong> which trips were the longest?</p><!--term--><ol><li>Click <strong>D2</strong>, a cell in the Minutes column.</li><li>Click <strong>Z→A</strong> above the sheet. The biggest number goes to the top.</li></ol>",
+     "terms": [
+      {
+       "word": "Sort",
+       "say": "Puts the rows in order.",
+       "eg": "Longest trip first"
+      }
+     ],
+     "image": {
+      "src": "data-course/sort-moves-whole-rows.svg",
+      "alt": "A table before and after a sort. The row with 41 minutes moves to the top, and its station and rider move with it",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Start station",
+       "C1": "Rider",
+       "D1": "Minutes",
+       "A2": "Mon",
+       "B2": "Market",
+       "C2": "Member",
+       "D2": "13",
+       "A3": "Mon",
+       "B3": "Castle",
+       "C3": "Visitor",
+       "D3": "37",
+       "A4": "Mon",
+       "B4": "Harbour",
+       "C4": "Visitor",
+       "D4": "28",
+       "A5": "Mon",
+       "B5": "Harbour",
+       "C5": "Member",
+       "D5": "13",
+       "A6": "Tue",
+       "B6": "Park",
+       "C6": "Member",
+       "D6": "9",
+       "A7": "Tue",
+       "B7": "Castle",
+       "C7": "Member",
+       "D7": "12",
+       "A8": "Tue",
+       "B8": "Castle",
+       "C8": "Visitor",
+       "D8": "30",
+       "A9": "Tue",
+       "B9": "Park",
+       "C9": "Member",
+       "D9": "23",
+       "A10": "Wed",
+       "B10": "Harbour",
+       "C10": "Member",
+       "D10": "15",
+       "A11": "Wed",
+       "B11": "Market",
+       "C11": "Visitor",
+       "D11": "32",
+       "A12": "Wed",
+       "B12": "Harbour",
+       "C12": "Visitor",
+       "D12": "38",
+       "A13": "Wed",
+       "B13": "Park",
+       "C13": "Member",
+       "D13": "16",
+       "A14": "Wed",
+       "B14": "Market",
+       "C14": "Member",
+       "D14": "8",
+       "A15": "Thu",
+       "B15": "Market",
+       "C15": "Member",
+       "D15": "18",
+       "A16": "Thu",
+       "B16": "Park",
+       "C16": "Visitor",
+       "D16": "30",
+       "A17": "Thu",
+       "B17": "Harbour",
+       "C17": "Member",
+       "D17": "11",
+       "A18": "Thu",
+       "B18": "Market",
+       "C18": "Member",
+       "D18": "12",
+       "A19": "Fri",
+       "B19": "Park",
+       "C19": "Member",
+       "D19": "21",
+       "A20": "Fri",
+       "B20": "Harbour",
+       "C20": "Member",
+       "D20": "10",
+       "A21": "Fri",
+       "B21": "Harbour",
+       "C21": "Member",
+       "D21": "21",
+       "A22": "Fri",
+       "B22": "Castle",
+       "C22": "Member",
+       "D22": "11",
+       "A23": "Fri",
+       "B23": "Park",
+       "C23": "Member",
+       "D23": "15",
+       "A24": "Fri",
+       "B24": "Harbour",
+       "C24": "Visitor",
+       "D24": "37",
+       "A25": "Sat",
+       "B25": "Harbour",
+       "C25": "Member",
+       "D25": "21",
+       "A26": "Sat",
+       "B26": "Market",
+       "C26": "Member",
+       "D26": "10",
+       "A27": "Sat",
+       "B27": "Harbour",
+       "C27": "Member",
+       "D27": "15",
+       "A28": "Sat",
+       "B28": "Harbour",
+       "C28": "Visitor",
+       "D28": "34",
+       "A29": "Sat",
+       "B29": "Market",
+       "C29": "Visitor",
+       "D29": "37",
+       "A30": "Sat",
+       "B30": "Harbour",
+       "C30": "Member",
+       "D30": "19",
+       "A31": "Sat",
+       "B31": "Castle",
+       "C31": "Member",
+       "D31": "16",
+       "A32": "Sat",
+       "B32": "Harbour",
+       "C32": "Member",
+       "D32": "9",
+       "A33": "Sat",
+       "B33": "Market",
+       "C33": "Visitor",
+       "D33": "32",
+       "A34": "Sun",
+       "B34": "Market",
+       "C34": "Visitor",
+       "D34": "34",
+       "A35": "Sun",
+       "B35": "Harbour",
+       "C35": "Visitor",
+       "D35": "34",
+       "A36": "Sun",
+       "B36": "Harbour",
+       "C36": "Visitor",
+       "D36": "34",
+       "A37": "Sun",
+       "B37": "Market",
+       "C37": "Visitor",
+       "D37": "31",
+       "A38": "Sun",
+       "B38": "Castle",
+       "C38": "Visitor",
+       "D38": "30",
+       "A39": "Sun",
+       "B39": "Castle",
+       "C39": "Visitor",
+       "D39": "30",
+       "A40": "Sun",
+       "B40": "Harbour",
+       "C40": "Member",
+       "D40": "21",
+       "A41": "Sun",
+       "B41": "Market",
+       "C41": "Member",
+       "D41": "13"
+      },
+      "cols": 4,
+      "rows": 41,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 56,
+       "B": 108,
+       "C": 76,
+       "D": 80
+      },
+      "sort": true,
+      "target": [
+       "D2"
+      ]
+     },
+     "after": "<p>The longest trip took <strong>38 minutes</strong>. Look at the Rider column: the top 16 trips were all made by visitors.</p>",
+     "excel": {
+      "path": "Data > Sort & Filter > Sort Largest to Smallest",
+      "note": "Click one cell in the column first. Excel moves whole rows, as long as the table has no empty rows or columns. <strong>Google Sheets:</strong> select the table, then Data &gt; Sort range &gt; Advanced range sorting options."
+     },
+     "cheat": [
+      {
+       "code": "Data > Sort & Filter",
+       "say": "Put the rows in order, or show only some of them"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Filter to count a group",
+     "html": "<p><strong>Question:</strong> how many trips started at Harbour?</p><!--term--><ol><li>Click a cell in the table, then click <strong>Filter</strong> above the sheet.</li><li>Click the arrow in <strong>B1</strong>. Untick <strong>(Select All)</strong> and tick <strong>Harbour</strong>. Click <strong>OK</strong>.</li><li>Read the line under the sheet. It says how many records were found.</li></ol>",
+     "terms": [
+      {
+       "word": "Filter",
+       "say": "Shows only the rows you want. The other rows are hidden, not deleted.",
+       "eg": "Only Harbour"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Start station",
+       "C1": "Rider",
+       "D1": "Minutes",
+       "A2": "Mon",
+       "B2": "Market",
+       "C2": "Member",
+       "D2": "13",
+       "A3": "Mon",
+       "B3": "Castle",
+       "C3": "Visitor",
+       "D3": "37",
+       "A4": "Mon",
+       "B4": "Harbour",
+       "C4": "Visitor",
+       "D4": "28",
+       "A5": "Mon",
+       "B5": "Harbour",
+       "C5": "Member",
+       "D5": "13",
+       "A6": "Tue",
+       "B6": "Park",
+       "C6": "Member",
+       "D6": "9",
+       "A7": "Tue",
+       "B7": "Castle",
+       "C7": "Member",
+       "D7": "12",
+       "A8": "Tue",
+       "B8": "Castle",
+       "C8": "Visitor",
+       "D8": "30",
+       "A9": "Tue",
+       "B9": "Park",
+       "C9": "Member",
+       "D9": "23",
+       "A10": "Wed",
+       "B10": "Harbour",
+       "C10": "Member",
+       "D10": "15",
+       "A11": "Wed",
+       "B11": "Market",
+       "C11": "Visitor",
+       "D11": "32",
+       "A12": "Wed",
+       "B12": "Harbour",
+       "C12": "Visitor",
+       "D12": "38",
+       "A13": "Wed",
+       "B13": "Park",
+       "C13": "Member",
+       "D13": "16",
+       "A14": "Wed",
+       "B14": "Market",
+       "C14": "Member",
+       "D14": "8",
+       "A15": "Thu",
+       "B15": "Market",
+       "C15": "Member",
+       "D15": "18",
+       "A16": "Thu",
+       "B16": "Park",
+       "C16": "Visitor",
+       "D16": "30",
+       "A17": "Thu",
+       "B17": "Harbour",
+       "C17": "Member",
+       "D17": "11",
+       "A18": "Thu",
+       "B18": "Market",
+       "C18": "Member",
+       "D18": "12",
+       "A19": "Fri",
+       "B19": "Park",
+       "C19": "Member",
+       "D19": "21",
+       "A20": "Fri",
+       "B20": "Harbour",
+       "C20": "Member",
+       "D20": "10",
+       "A21": "Fri",
+       "B21": "Harbour",
+       "C21": "Member",
+       "D21": "21",
+       "A22": "Fri",
+       "B22": "Castle",
+       "C22": "Member",
+       "D22": "11",
+       "A23": "Fri",
+       "B23": "Park",
+       "C23": "Member",
+       "D23": "15",
+       "A24": "Fri",
+       "B24": "Harbour",
+       "C24": "Visitor",
+       "D24": "37",
+       "A25": "Sat",
+       "B25": "Harbour",
+       "C25": "Member",
+       "D25": "21",
+       "A26": "Sat",
+       "B26": "Market",
+       "C26": "Member",
+       "D26": "10",
+       "A27": "Sat",
+       "B27": "Harbour",
+       "C27": "Member",
+       "D27": "15",
+       "A28": "Sat",
+       "B28": "Harbour",
+       "C28": "Visitor",
+       "D28": "34",
+       "A29": "Sat",
+       "B29": "Market",
+       "C29": "Visitor",
+       "D29": "37",
+       "A30": "Sat",
+       "B30": "Harbour",
+       "C30": "Member",
+       "D30": "19",
+       "A31": "Sat",
+       "B31": "Castle",
+       "C31": "Member",
+       "D31": "16",
+       "A32": "Sat",
+       "B32": "Harbour",
+       "C32": "Member",
+       "D32": "9",
+       "A33": "Sat",
+       "B33": "Market",
+       "C33": "Visitor",
+       "D33": "32",
+       "A34": "Sun",
+       "B34": "Market",
+       "C34": "Visitor",
+       "D34": "34",
+       "A35": "Sun",
+       "B35": "Harbour",
+       "C35": "Visitor",
+       "D35": "34",
+       "A36": "Sun",
+       "B36": "Harbour",
+       "C36": "Visitor",
+       "D36": "34",
+       "A37": "Sun",
+       "B37": "Market",
+       "C37": "Visitor",
+       "D37": "31",
+       "A38": "Sun",
+       "B38": "Castle",
+       "C38": "Visitor",
+       "D38": "30",
+       "A39": "Sun",
+       "B39": "Castle",
+       "C39": "Visitor",
+       "D39": "30",
+       "A40": "Sun",
+       "B40": "Harbour",
+       "C40": "Member",
+       "D40": "21",
+       "A41": "Sun",
+       "B41": "Market",
+       "C41": "Member",
+       "D41": "13"
+      },
+      "cols": 4,
+      "rows": 41,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 56,
+       "B": 108,
+       "C": 76,
+       "D": 80
+      },
+      "sort": true
+     },
+     "after": "<p>Harbour had <strong>16 of 40</strong> trips. Try the other stations too: Market had 11, Castle had 7 and Park had 6. So Harbour was the busiest station.</p>",
+     "excel": {
+      "path": "Data > Sort & Filter > Filter",
+      "win": "Ctrl + Shift + L",
+      "mac": "Command + Shift + F",
+      "note": "Click a cell in the table first. To show every row again, click <strong>Clear</strong>. <strong>Google Sheets:</strong> Data &gt; Create a filter."
+     },
+     "remember": [
+      "Sort the whole table, not one column.",
+      "Clear the filter before you answer a new question."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You filter this list to show only Park. What happens to the Harbour row?",
+     "options": [
+      "It is hidden, but it is still there",
+      "It is deleted, and you must type it again",
+      "It moves to the bottom",
+      "It changes to Park"
+     ],
+     "answer": 0,
+     "explain": "A filter only hides rows. Clear the filter and the row comes back.",
+     "pos": 3,
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Minutes",
+       "A2": "Park",
+       "B2": "12",
+       "A3": "Harbour",
+       "B3": "30",
+       "A4": "Park",
+       "B4": "9"
+      },
+      "cols": 2,
+      "rows": 4,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "title": "Predict the result"
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to find the three shortest trips. What do you do?",
+     "options": [
+      "Sort Minutes from smallest to largest",
+      "Sort Minutes from largest to smallest",
+      "Filter the Rider column",
+      "Sort the Day column"
+     ],
+     "answer": 0,
+     "explain": "The smallest numbers go to the top, so the three shortest trips are the first three rows.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the Castle trips",
+     "html": "<p>The manager asks: “Show me the trips from <strong>Castle</strong>, with the longest one first.”</p><ul><li>Sort the table by <strong>Minutes</strong>, from largest to smallest.</li><li>Filter it to show only <strong>Castle</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Start station",
+       "C1": "Rider",
+       "D1": "Minutes",
+       "A2": "Mon",
+       "B2": "Market",
+       "C2": "Member",
+       "D2": "13",
+       "A3": "Mon",
+       "B3": "Castle",
+       "C3": "Visitor",
+       "D3": "37",
+       "A4": "Mon",
+       "B4": "Harbour",
+       "C4": "Visitor",
+       "D4": "28",
+       "A5": "Mon",
+       "B5": "Harbour",
+       "C5": "Member",
+       "D5": "13",
+       "A6": "Tue",
+       "B6": "Park",
+       "C6": "Member",
+       "D6": "9",
+       "A7": "Tue",
+       "B7": "Castle",
+       "C7": "Member",
+       "D7": "12",
+       "A8": "Tue",
+       "B8": "Castle",
+       "C8": "Visitor",
+       "D8": "30",
+       "A9": "Tue",
+       "B9": "Park",
+       "C9": "Member",
+       "D9": "23",
+       "A10": "Wed",
+       "B10": "Harbour",
+       "C10": "Member",
+       "D10": "15",
+       "A11": "Wed",
+       "B11": "Market",
+       "C11": "Visitor",
+       "D11": "32",
+       "A12": "Wed",
+       "B12": "Harbour",
+       "C12": "Visitor",
+       "D12": "38",
+       "A13": "Wed",
+       "B13": "Park",
+       "C13": "Member",
+       "D13": "16",
+       "A14": "Wed",
+       "B14": "Market",
+       "C14": "Member",
+       "D14": "8",
+       "A15": "Thu",
+       "B15": "Market",
+       "C15": "Member",
+       "D15": "18",
+       "A16": "Thu",
+       "B16": "Park",
+       "C16": "Visitor",
+       "D16": "30",
+       "A17": "Thu",
+       "B17": "Harbour",
+       "C17": "Member",
+       "D17": "11"
+      },
+      "cols": 4,
+      "rows": 17,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 56,
+       "B": 108,
+       "C": 76,
+       "D": 80
+      },
+      "sort": true
+     },
+     "hint": "Click a number in column D and click Z→A. Then click Filter, open the arrow in B1 and tick only Castle.",
+     "checks": [
+      {
+       "type": "sorted",
+       "cell": "A2:D17",
+       "label": "The longest trips are at the top, and every row is still complete",
+       "fail": "The rows are not in the right order yet. Now {got}.",
+       "by": "D",
+       "order": "desc"
+      },
+      {
+       "type": "filtered",
+       "cell": "A1:D17",
+       "label": "Only the Castle trips show",
+       "fail": "The filter is not right yet. Now {got}.",
+       "where": {
+        "col": "B",
+        "in": [
+         "Castle"
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Sort A2:D17 by D: Largest to Smallest",
+      "Filter A1:D17 by B: Castle"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "your-first-numbers",
+   "title": "Your First Numbers: COUNT, SUM and AVERAGE",
+   "summary": "Describe 40 trips with three short formulas, and learn why the number of rows matters.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Many rows, three numbers",
+     "html": "<p>Nobody wants to read 40 rows. So we describe them with a few numbers.</p><!--term--><!--term--><p>Type these formulas in the marked cells:</p><ol><li><strong>G1</strong>: =COUNT(D2:D41)</li><li><strong>G2</strong>: =SUM(D2:D41)</li><li><strong>G3</strong>: =AVERAGE(D2:D41)</li></ol>",
+     "terms": [
+      {
+       "word": "Summary",
+       "say": "A few numbers that describe many rows.",
+       "eg": "40 trips, 22 minutes on average"
+      },
+      {
+       "word": "Average (mean)",
+       "say": "The total divided by how many values there are.",
+       "eg": "=AVERAGE(D2:D41)"
+      }
+     ],
+     "image": {
+      "src": "data-course/count-sum-average.svg",
+      "alt": "40 trips go into three boxes: COUNT gives 40, SUM gives 880 minutes, and AVERAGE gives 22 minutes. 880 divided by 40 is 22",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Start station",
+       "C1": "Rider",
+       "D1": "Minutes",
+       "A2": "Mon",
+       "B2": "Market",
+       "C2": "Member",
+       "D2": "13",
+       "A3": "Mon",
+       "B3": "Castle",
+       "C3": "Visitor",
+       "D3": "37",
+       "A4": "Mon",
+       "B4": "Harbour",
+       "C4": "Visitor",
+       "D4": "28",
+       "A5": "Mon",
+       "B5": "Harbour",
+       "C5": "Member",
+       "D5": "13",
+       "A6": "Tue",
+       "B6": "Park",
+       "C6": "Member",
+       "D6": "9",
+       "A7": "Tue",
+       "B7": "Castle",
+       "C7": "Member",
+       "D7": "12",
+       "A8": "Tue",
+       "B8": "Castle",
+       "C8": "Visitor",
+       "D8": "30",
+       "A9": "Tue",
+       "B9": "Park",
+       "C9": "Member",
+       "D9": "23",
+       "A10": "Wed",
+       "B10": "Harbour",
+       "C10": "Member",
+       "D10": "15",
+       "A11": "Wed",
+       "B11": "Market",
+       "C11": "Visitor",
+       "D11": "32",
+       "A12": "Wed",
+       "B12": "Harbour",
+       "C12": "Visitor",
+       "D12": "38",
+       "A13": "Wed",
+       "B13": "Park",
+       "C13": "Member",
+       "D13": "16",
+       "A14": "Wed",
+       "B14": "Market",
+       "C14": "Member",
+       "D14": "8",
+       "A15": "Thu",
+       "B15": "Market",
+       "C15": "Member",
+       "D15": "18",
+       "A16": "Thu",
+       "B16": "Park",
+       "C16": "Visitor",
+       "D16": "30",
+       "A17": "Thu",
+       "B17": "Harbour",
+       "C17": "Member",
+       "D17": "11",
+       "A18": "Thu",
+       "B18": "Market",
+       "C18": "Member",
+       "D18": "12",
+       "A19": "Fri",
+       "B19": "Park",
+       "C19": "Member",
+       "D19": "21",
+       "A20": "Fri",
+       "B20": "Harbour",
+       "C20": "Member",
+       "D20": "10",
+       "A21": "Fri",
+       "B21": "Harbour",
+       "C21": "Member",
+       "D21": "21",
+       "A22": "Fri",
+       "B22": "Castle",
+       "C22": "Member",
+       "D22": "11",
+       "A23": "Fri",
+       "B23": "Park",
+       "C23": "Member",
+       "D23": "15",
+       "A24": "Fri",
+       "B24": "Harbour",
+       "C24": "Visitor",
+       "D24": "37",
+       "A25": "Sat",
+       "B25": "Harbour",
+       "C25": "Member",
+       "D25": "21",
+       "A26": "Sat",
+       "B26": "Market",
+       "C26": "Member",
+       "D26": "10",
+       "A27": "Sat",
+       "B27": "Harbour",
+       "C27": "Member",
+       "D27": "15",
+       "A28": "Sat",
+       "B28": "Harbour",
+       "C28": "Visitor",
+       "D28": "34",
+       "A29": "Sat",
+       "B29": "Market",
+       "C29": "Visitor",
+       "D29": "37",
+       "A30": "Sat",
+       "B30": "Harbour",
+       "C30": "Member",
+       "D30": "19",
+       "A31": "Sat",
+       "B31": "Castle",
+       "C31": "Member",
+       "D31": "16",
+       "A32": "Sat",
+       "B32": "Harbour",
+       "C32": "Member",
+       "D32": "9",
+       "A33": "Sat",
+       "B33": "Market",
+       "C33": "Visitor",
+       "D33": "32",
+       "A34": "Sun",
+       "B34": "Market",
+       "C34": "Visitor",
+       "D34": "34",
+       "A35": "Sun",
+       "B35": "Harbour",
+       "C35": "Visitor",
+       "D35": "34",
+       "A36": "Sun",
+       "B36": "Harbour",
+       "C36": "Visitor",
+       "D36": "34",
+       "A37": "Sun",
+       "B37": "Market",
+       "C37": "Visitor",
+       "D37": "31",
+       "A38": "Sun",
+       "B38": "Castle",
+       "C38": "Visitor",
+       "D38": "30",
+       "A39": "Sun",
+       "B39": "Castle",
+       "C39": "Visitor",
+       "D39": "30",
+       "A40": "Sun",
+       "B40": "Harbour",
+       "C40": "Member",
+       "D40": "21",
+       "A41": "Sun",
+       "B41": "Market",
+       "C41": "Member",
+       "D41": "13",
+       "F1": "Trips",
+       "F2": "Total minutes",
+       "F3": "Average"
+      },
+      "cols": 7,
+      "rows": 41,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "F1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 52,
+       "B": 108,
+       "C": 76,
+       "D": 80,
+       "E": 24,
+       "F": 108,
+       "G": 64
+      },
+      "target": [
+       "G1",
+       "G2",
+       "G3"
+      ]
+     },
+     "after": "<p>There are <strong>40</strong> trips and <strong>880</strong> minutes. The average is 880 / 40 = <strong>22</strong> minutes.</p>",
+     "excel": {
+      "path": "Home > Editing > AutoSum",
+      "win": "Alt + =",
+      "note": "The arrow beside AutoSum also has Average and Count Numbers. <strong>Google Sheets:</strong> the same functions work. Type them, or use the Σ button on the toolbar."
+     },
+     "cheat": [
+      {
+       "code": "=COUNT(D2:D41)",
+       "say": "How many numbers there are"
+      },
+      {
+       "code": "=SUM(D2:D41)",
+       "say": "The total"
+      },
+      {
+       "code": "=AVERAGE(D2:D41)",
+       "say": "The total divided by how many"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does =COUNT(B2:B5) show?",
+     "options": [
+      "3",
+      "4",
+      "5",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "COUNT counts only cells with numbers. The word none is text, so it is not counted.",
+     "pos": 3,
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Trips",
+       "A2": "Mon",
+       "B2": "12",
+       "A3": "Tue",
+       "B3": "none",
+       "A4": "Wed",
+       "B4": "9",
+       "A5": "Thu",
+       "B5": "15"
+      },
+      "cols": 2,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "title": "Predict the result"
+    },
+    {
+     "type": "learn",
+     "title": "How many rows are behind it?",
+     "html": "<p>Look at these two averages. Which one do you trust more?</p><ul><li>Castle: an average of 24 minutes, from <strong>7</strong> trips.</li><li>Tower: an average of 50 minutes, from <strong>1</strong> trip.</li></ul><p>One long trip is not a pattern. When you give an average, say how many rows it comes from.</p>",
+     "image": {
+      "src": "data-course/average-and-row-count.svg",
+      "alt": "Two bars. Castle has an average of 24 minutes from 7 trips. Tower has an average of 50 minutes from only 1 trip, with a warning sign",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "COUNT counts only cells with numbers.",
+      "Always say how many rows are behind an average."
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the formulas for the numbers in C2 to C20.",
+     "code": [
+      "How many: =[[COUNT]](C2:C20)",
+      "Total: =[[SUM]](C2:C20)",
+      "Average: =[[AVERAGE]](C2:C20)"
+     ],
+     "extra": [
+      "TOTAL",
+      "MEAN"
+     ],
+     "explain": "Excel has no functions called TOTAL or MEAN. The mean is AVERAGE."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the visitors",
+     "html": "<p>This list has only the visitors' trips. Describe it with three formulas.</p><ul><li><strong>D1</strong>: how many trips there are</li><li><strong>D2</strong>: the total minutes</li><li><strong>D3</strong>: the average minutes</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Minutes",
+       "A2": "Castle",
+       "B2": "37",
+       "A3": "Harbour",
+       "B3": "28",
+       "A4": "Castle",
+       "B4": "30",
+       "A5": "Market",
+       "B5": "32",
+       "A6": "Harbour",
+       "B6": "38",
+       "A7": "Park",
+       "B7": "30",
+       "A8": "Harbour",
+       "B8": "37",
+       "A9": "Harbour",
+       "B9": "34",
+       "A10": "Market",
+       "B10": "37",
+       "A11": "Market",
+       "B11": "32",
+       "A12": "Market",
+       "B12": "34",
+       "A13": "Harbour",
+       "B13": "34",
+       "A14": "Harbour",
+       "B14": "34",
+       "A15": "Market",
+       "B15": "31",
+       "A16": "Castle",
+       "B16": "30",
+       "A17": "Castle",
+       "B17": "30",
+       "C1": "Trips",
+       "C2": "Total",
+       "C3": "Average"
+      },
+      "cols": 4,
+      "rows": 17,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 76,
+       "D": 68
+      },
+      "target": [
+       "D1",
+       "D2",
+       "D3"
+      ]
+     },
+     "hint": "The numbers are in B2 to B17. Use COUNT, SUM and AVERAGE with that range.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D1",
+       "label": "D1 shows 16",
+       "fail": "D1 should show 16. It shows {got}. Use a formula.",
+       "is": 16,
+       "formula": true
+      },
+      {
+       "type": "uses_function",
+       "cell": "D1",
+       "label": "D1 uses COUNT",
+       "fail": "Use the COUNT function in D1.",
+       "name": "COUNT"
+      },
+      {
+       "type": "value",
+       "cell": "D2",
+       "label": "D2 shows 528",
+       "fail": "D2 should show 528. It shows {got}. Use a formula.",
+       "is": 528,
+       "formula": true
+      },
+      {
+       "type": "uses_function",
+       "cell": "D2",
+       "label": "D2 uses SUM",
+       "fail": "Use the SUM function in D2.",
+       "name": "SUM"
+      },
+      {
+       "type": "value",
+       "cell": "D3",
+       "label": "D3 shows 33",
+       "fail": "D3 should show 33. It shows {got}. Use a formula.",
+       "is": 33,
+       "formula": true
+      },
+      {
+       "type": "uses_function",
+       "cell": "D3",
+       "label": "D3 uses AVERAGE",
+       "fail": "Use the AVERAGE function in D3.",
+       "name": "AVERAGE"
+      }
+     ],
+     "solution": [
+      "D1: =COUNT(B2:B17)",
+      "D2: =SUM(B2:B17)",
+      "D3: =AVERAGE(B2:B17)"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The average trip of all 40 riders is 22 minutes. The 16 visitors have an average of 33 minutes. What can you say about the members?",
+     "options": [
+      "Their average is lower than 22 minutes",
+      "Their average is also 22 minutes",
+      "Their average is higher than 33 minutes",
+      "You can say nothing"
+     ],
+     "answer": 0,
+     "explain": "The visitors pull the average up, so the members must be below 22. Their real average is about 15 minutes.",
+     "pos": 0
+    }
+   ]
+  },
+  {
+   "id": "the-analysis-cycle",
+   "title": "From Question to Decision: the Analysis Cycle",
+   "summary": "See the six steps of a data project, and learn to finish with something that people can use.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Six steps, again and again",
+     "html": "<p>In this section you have asked questions, looked at the data and found answers. That is most of a data project already.</p><!--term--><ul><li><strong>Ask</strong> a clear question.</li><li><strong>Collect</strong> the data.</li><li><strong>Clean</strong> it: fix the mistakes.</li><li><strong>Analyse</strong> it: sort, filter, count and compare.</li><li><strong>Share</strong> what you found.</li><li><strong>Act</strong>: decide what to do. Then ask the next question.</li></ul>",
+     "terms": [
+      {
+       "word": "Analysis cycle",
+       "say": "The steps of a data project: ask, collect, clean, analyse, share, act.",
+       "eg": "Then ask again"
+      }
+     ],
+     "image": {
+      "src": "data-course/analysis-cycle.svg",
+      "alt": "Six boxes in a circle with arrows: ask, collect, clean, analyse, share, act, and then back to ask",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Ask, collect, clean, analyse, share, act",
+       "say": "The analysis cycle"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Put the missing steps in the analysis cycle.",
+     "code": [
+      "Ask, collect, [[clean]], analyse, [[share]], [[act]]"
+     ],
+     "extra": [
+      "delete",
+      "guess"
+     ],
+     "explain": "First you clean the data and analyse it. Then you share the answer, and somebody acts on it."
+    },
+    {
+     "type": "learn",
+     "title": "From a number to an insight",
+     "html": "<p>“The average is 22 minutes” is a number. It does not tell the manager anything yet.</p><!--term--><p>Now somebody can act: put more bikes with comfortable seats at the stations that visitors use.</p>",
+     "terms": [
+      {
+       "word": "Insight",
+       "say": "Something useful that you learn from data.",
+       "eg": "Visitors ride longer than members"
+      }
+     ],
+     "image": {
+      "src": "data-course/number-insight-action.svg",
+      "alt": "Three steps. Number: visitors 33 minutes, members 15 minutes. Insight: visitors ride longer than members. Action: give visitors comfortable bikes",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Most projects go round the cycle more than once.",
+      "An answer helps only if someone can use it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which sentence is an insight?",
+     "options": [
+      "Saturday is the busiest day, so we need more bikes then",
+      "The table has four columns",
+      "The total is 880",
+      "The data is in a spreadsheet with one row for each trip"
+     ],
+     "answer": 0,
+     "explain": "It says something useful that the manager can act on. The other sentences only describe the table or give a number.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You finish a project. The manager says: “Good! Now, is it the same in winter?” What happens?",
+     "options": [
+      "You go round the cycle again with a new question",
+      "You did the first project wrong",
+      "You delete the old data and make a new table for May",
+      "You can answer from the May data"
+     ],
+     "answer": 0,
+     "explain": "Most answers lead to a new question. For this one you need to collect winter data.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: put the steps in order",
+     "html": "<p>Sam did a project about lost umbrellas. The steps are mixed up. Type a number from <strong>1</strong> to <strong>6</strong> in column B, so that they follow the analysis cycle.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "What Sam did",
+       "B1": "Step",
+       "A2": "Put a box for umbrellas at the door",
+       "A3": "Counted the lost umbrellas for each month",
+       "A4": "Asked: in which month do we lose the most?",
+       "A5": "Showed the head teacher a chart",
+       "A6": "Copied the list from the office book",
+       "A7": "Fixed two spelling mistakes in the list"
+      },
+      "cols": 2,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 300,
+       "B": 60
+      },
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6",
+       "B7"
+      ]
+     },
+     "hint": "Start with the question. Copying the list is collecting, and fixing spelling is cleaning.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "Ask comes first",
+       "fail": "B4 should show 1. It shows {got}.",
+       "is": 1
+      },
+      {
+       "type": "value",
+       "cell": "B6",
+       "label": "Collect is step 2",
+       "fail": "B6 should show 2. It shows {got}.",
+       "is": 2
+      },
+      {
+       "type": "value",
+       "cell": "B7",
+       "label": "Clean is step 3",
+       "fail": "B7 should show 3. It shows {got}.",
+       "is": 3
+      },
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "Analyse is step 4",
+       "fail": "B3 should show 4. It shows {got}.",
+       "is": 4
+      },
+      {
+       "type": "value",
+       "cell": "B5",
+       "label": "Share is step 5",
+       "fail": "B5 should show 5. It shows {got}.",
+       "is": 5
+      },
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "Act is step 6",
+       "fail": "B2 should show 6. It shows {got}.",
+       "is": 6
+      }
+     ],
+     "solution": [
+      "B2: 6",
+      "B3: 4",
+      "B4: 1",
+      "B5: 5",
+      "B6: 2",
+      "B7: 3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-busy-weekend",
+   "title": "Quiz and Project: The Busy Weekend",
+   "summary": "Check the whole section with a quiz, then answer the manager's question about a busy weekend.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 1 in a nutshell",
+     "html": "<ul><li>One row is a <strong>record</strong>. One column is a <strong>field</strong>.</li><li>A clear question has a <strong>measure</strong> and a <strong>category</strong>.</li><li><strong>Sort</strong> finds the top. <strong>Filter</strong> shows one group.</li><li><strong>COUNT</strong>, <strong>SUM</strong> and <strong>AVERAGE</strong> describe many rows with a few numbers.</li><li>Finish with an <strong>insight</strong>: something that people can use.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A table has one row for each lost bag. What is the bag's colour?",
+     "options": [
+      "A field",
+      "A record",
+      "A header",
+      "A data set"
+     ],
+     "answer": 0,
+     "explain": "Colour is a column. It is the same kind of fact for every bag.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which is a clear question for a list of library loans?",
+     "options": [
+      "Which month had the most loans?",
+      "Is the library good?",
+      "What about the books?",
+      "Why?"
+     ],
+     "answer": 0,
+     "explain": "It names what to count (loans) and the groups to compare (months).",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You have filtered a list to show only Sunday. What must you do before you count all the trips?",
+     "options": [
+      "Clear the filter",
+      "Sort the list",
+      "Delete the other rows",
+      "Save the file"
+     ],
+     "answer": 0,
+     "explain": "With the filter on, you see only the Sunday rows.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "COUNT counts cells with words in them.",
+     "options": [
+      "False",
+      "True"
+     ],
+     "answer": 0,
+     "explain": "COUNT counts only cells with numbers."
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: understand the data (5 marks)",
+     "html": "<p><strong>The Busy Weekend.</strong> The manager has a list of 40 trips from one weekend. It has the columns <strong>Day</strong>, <strong>Start station</strong>, <strong>Rider</strong> and <strong>Minutes</strong>. The first three trips are in the sheet.</p><ul><li><strong>B6</strong>: what does one row stand for? Type one word.</li><li><strong>B7</strong>: how many fields does the list have?</li><li><strong>B8</strong>: which field holds numbers?</li><li><strong>B9</strong> and <strong>B10</strong>: which two questions can the list answer? Type their letters, in the order of the alphabet.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Start station",
+       "C1": "Rider",
+       "D1": "Minutes",
+       "A2": "Sat",
+       "B2": "Market",
+       "C2": "Visitor",
+       "D2": "24",
+       "A3": "Sat",
+       "B3": "Park",
+       "C3": "Visitor",
+       "D3": "33",
+       "A4": "Sat",
+       "B4": "Market",
+       "C4": "Member",
+       "D4": "29",
+       "A6": "One row is one ...",
+       "A7": "Number of fields",
+       "A8": "Field with numbers",
+       "A9": "First question (letter)",
+       "A10": "Second question (letter)",
+       "A12": "A: Which station was the busiest on Saturday?",
+       "A13": "B: How old were the riders?",
+       "A14": "C: Did visitors ride for longer than members?",
+       "A15": "D: Which bikes were broken?"
+      },
+      "cols": 4,
+      "rows": 15,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 290,
+       "B": 104,
+       "C": 76,
+       "D": 72
+      },
+      "target": [
+       "B6",
+       "B7",
+       "B8",
+       "B9",
+       "B10"
+      ]
+     },
+     "hint": "Look at the headings. A question about age needs a column with ages.",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "B6",
+       "label": "The record is named",
+       "fail": "B6 should say Trip. It has {got}.",
+       "is": "Trip"
+      },
+      {
+       "type": "value",
+       "cell": "B7",
+       "label": "The number of fields is right",
+       "fail": "B7 should show 4. It shows {got}.",
+       "is": 4
+      },
+      {
+       "type": "text",
+       "cell": "B8",
+       "label": "The field with numbers is right",
+       "fail": "B8 should say Minutes. It has {got}.",
+       "is": "Minutes"
+      },
+      {
+       "type": "text",
+       "cell": "B9",
+       "label": "The first question is right",
+       "fail": "B9 should say A. It has {got}.",
+       "is": "A"
+      },
+      {
+       "type": "text",
+       "cell": "B10",
+       "label": "The second question is right",
+       "fail": "B10 should say C. It has {got}.",
+       "is": "C"
+      }
+     ],
+     "solution": [
+      "B6: Trip",
+      "B7: 4",
+      "B8: Minutes",
+      "B9: A",
+      "B10: C"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: answer the manager (5 marks)",
+     "html": "<p>The manager asks: “<strong>Which station needs more bikes on Saturday?</strong>” All 40 trips are under the answers.</p><ul><li><strong>B1</strong>: the longest trip, in minutes</li><li><strong>B2</strong>: the number of trips from <strong>Harbour</strong>, on both days</li><li><strong>B3</strong>: the total minutes, with a formula</li><li><strong>B4</strong>: the average minutes, with a formula</li><li><strong>B5</strong>: the station that had the most trips on <strong>Saturday</strong></li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Longest trip",
+       "A2": "Harbour trips",
+       "A3": "Total minutes",
+       "A4": "Average minutes",
+       "A5": "More bikes at",
+       "A9": "Day",
+       "B9": "Start station",
+       "C9": "Rider",
+       "D9": "Minutes",
+       "A10": "Sat",
+       "B10": "Market",
+       "C10": "Visitor",
+       "D10": "24",
+       "A11": "Sat",
+       "B11": "Park",
+       "C11": "Visitor",
+       "D11": "33",
+       "A12": "Sat",
+       "B12": "Market",
+       "C12": "Member",
+       "D12": "29",
+       "A13": "Sat",
+       "B13": "Market",
+       "C13": "Visitor",
+       "D13": "52",
+       "A14": "Sat",
+       "B14": "Harbour",
+       "C14": "Visitor",
+       "D14": "49",
+       "A15": "Sat",
+       "B15": "Harbour",
+       "C15": "Visitor",
+       "D15": "26",
+       "A16": "Sat",
+       "B16": "Harbour",
+       "C16": "Visitor",
+       "D16": "25",
+       "A17": "Sat",
+       "B17": "Park",
+       "C17": "Member",
+       "D17": "19",
+       "A18": "Sat",
+       "B18": "Harbour",
+       "C18": "Visitor",
+       "D18": "25",
+       "A19": "Sat",
+       "B19": "Market",
+       "C19": "Member",
+       "D19": "17",
+       "A20": "Sat",
+       "B20": "Castle",
+       "C20": "Member",
+       "D20": "29",
+       "A21": "Sat",
+       "B21": "Harbour",
+       "C21": "Member",
+       "D21": "22",
+       "A22": "Sat",
+       "B22": "Park",
+       "C22": "Member",
+       "D22": "25",
+       "A23": "Sat",
+       "B23": "Harbour",
+       "C23": "Member",
+       "D23": "26",
+       "A24": "Sat",
+       "B24": "Market",
+       "C24": "Member",
+       "D24": "24",
+       "A25": "Sat",
+       "B25": "Harbour",
+       "C25": "Member",
+       "D25": "22",
+       "A26": "Sat",
+       "B26": "Harbour",
+       "C26": "Member",
+       "D26": "11",
+       "A27": "Sat",
+       "B27": "Harbour",
+       "C27": "Visitor",
+       "D27": "47",
+       "A28": "Sat",
+       "B28": "Harbour",
+       "C28": "Visitor",
+       "D28": "55",
+       "A29": "Sat",
+       "B29": "Castle",
+       "C29": "Visitor",
+       "D29": "46",
+       "A30": "Sat",
+       "B30": "Castle",
+       "C30": "Member",
+       "D30": "12",
+       "A31": "Sat",
+       "B31": "Harbour",
+       "C31": "Member",
+       "D31": "24",
+       "A32": "Sun",
+       "B32": "Park",
+       "C32": "Member",
+       "D32": "16",
+       "A33": "Sun",
+       "B33": "Castle",
+       "C33": "Visitor",
+       "D33": "33",
+       "A34": "Sun",
+       "B34": "Park",
+       "C34": "Visitor",
+       "D34": "21",
+       "A35": "Sun",
+       "B35": "Harbour",
+       "C35": "Visitor",
+       "D35": "35",
+       "A36": "Sun",
+       "B36": "Harbour",
+       "C36": "Visitor",
+       "D36": "38",
+       "A37": "Sun",
+       "B37": "Park",
+       "C37": "Visitor",
+       "D37": "30",
+       "A38": "Sun",
+       "B38": "Market",
+       "C38": "Visitor",
+       "D38": "27",
+       "A39": "Sun",
+       "B39": "Park",
+       "C39": "Member",
+       "D39": "29",
+       "A40": "Sun",
+       "B40": "Park",
+       "C40": "Member",
+       "D40": "14",
+       "A41": "Sun",
+       "B41": "Castle",
+       "C41": "Member",
+       "D41": "17",
+       "A42": "Sun",
+       "B42": "Harbour",
+       "C42": "Member",
+       "D42": "8",
+       "A43": "Sun",
+       "B43": "Castle",
+       "C43": "Visitor",
+       "D43": "41",
+       "A44": "Sun",
+       "B44": "Harbour",
+       "C44": "Member",
+       "D44": "26",
+       "A45": "Sun",
+       "B45": "Park",
+       "C45": "Visitor",
+       "D45": "34",
+       "A46": "Sun",
+       "B46": "Market",
+       "C46": "Member",
+       "D46": "21",
+       "A47": "Sun",
+       "B47": "Park",
+       "C47": "Visitor",
+       "D47": "46",
+       "A48": "Sun",
+       "B48": "Park",
+       "C48": "Visitor",
+       "D48": "25",
+       "A49": "Sun",
+       "B49": "Park",
+       "C49": "Member",
+       "D49": "17"
+      },
+      "cols": 4,
+      "rows": 49,
+      "fmt": {
+       "A9": {
+        "b": true
+       },
+       "B9": {
+        "b": true
+       },
+       "C9": {
+        "b": true
+       },
+       "D9": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 120,
+       "B": 104,
+       "C": 76,
+       "D": 72
+      },
+      "sort": true,
+      "target": [
+       "B1",
+       "B2",
+       "B3",
+       "B4",
+       "B5"
+      ]
+     },
+     "hint": "Filter column B for Harbour and read how many records were found. For B5, filter Day to show only Sat, then try each station. The formulas use D10:D49. Clear the filter at the end.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B1",
+       "label": "The longest trip is right",
+       "fail": "B1 should show 55. It shows {got}.",
+       "is": 55
+      },
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "The number of Harbour trips is right",
+       "fail": "B2 should show 15. It shows {got}.",
+       "is": 15
+      },
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "The total is right",
+       "fail": "B3 should show 1120. It shows {got}. Use a formula.",
+       "is": 1120,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "The average is right",
+       "fail": "B4 should show 28. It shows {got}. Use a formula.",
+       "is": 28,
+       "formula": true
+      },
+      {
+       "type": "text",
+       "cell": "B5",
+       "label": "The station for the manager is right",
+       "fail": "B5 should say Harbour. It has {got}.",
+       "is": "Harbour"
+      }
+     ],
+     "solution": [
+      "B1: 55",
+      "B2: 15",
+      "B3: =SUM(D10:D49)",
+      "B4: =AVERAGE(D10:D49)",
+      "B5: Harbour"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Excel",
+     "html": "<p>The practice file has the same 40 trips.</p><ol><li>Download it and open it in Excel. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Answer the questions on the <strong>Task</strong> sheet.</li><li>Do one more thing: which station needs more bikes on <strong>Sunday</strong>?</li><li>Compare your work with the model answer.</li></ol><p>In Google Sheets, choose File &gt; Import &gt; Upload to open the file.</p>",
+     "after": "<p>A sentence for the manager could be: “Put more bikes at <strong>Harbour</strong> on Saturday (11 of 22 trips) and at <strong>Park</strong> on Sunday (9 of 18 trips).”</p>",
+     "practice": true
+    }
+   ]
+  }
+ ]
+}
