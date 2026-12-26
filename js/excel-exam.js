@@ -148,7 +148,7 @@
         li.appendChild(link(t));
         li.appendChild(el("span", "ex-note", (st.saved[t.n] ? "✓ Submitted" : "Not submitted") + (st.flag[t.n] ? " · ⚑ Review" : "")));
       });
-      resultBox.appendChild(el("p", null, "You can go back to any task. When you finish the exam, all your sheets are marked as they are now."));
+      resultBox.appendChild(el("p", null, "You can go back to any task. When you finish the exam, all your " + (window.AccessLab ? "databases" : "sheets") + " are marked as they are now."));
       var fin = btn("Finish the exam", function () { markAll(); phase("done"); keep(); drawStart(); result(); draw(); kit.show(last, true); });
       fin.className += " pc-gold ex-finish";
       resultBox.appendChild(fin);

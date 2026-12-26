@@ -1,0 +1,2785 @@
+{
+ "lessons": [
+  {
+   "id": "properties-of-a-control",
+   "title": "The Properties of a Control",
+   "summary": "Decide what people can see, click and change in a form.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Every box has settings",
+     "html": "<!--term--><p>In Layout View, click a control and look at the Property Sheet. The four settings that offices use most are here:</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Property Sheet",
+       "say": "The panel with all the settings of a form, a report or a control. Press F4 to open it."
+      },
+      {
+       "word": "Enabled",
+       "say": "Says if people can click in a control. With No, the control is grey."
+      },
+      {
+       "word": "Locked",
+       "say": "With Yes, people can click in a box and copy its text, but they cannot change it."
+      },
+      {
+       "word": "ControlTip Text",
+       "say": "A short help text that shows when the mouse stops on a control."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Property Sheet",
+       "say": "The panel with all the settings of a form, a report or a control. Press F4 to open it"
+      },
+      {
+       "code": "Enabled",
+       "say": "Says if people can click in a control. With No, the control is grey"
+      },
+      {
+       "code": "Locked",
+       "say": "With Yes, people can click in a box and copy its text, but they cannot change it"
+      },
+      {
+       "code": "ControlTip Text",
+       "say": "A short help text that shows when the mouse stops on a control"
+      }
+     ],
+     "remember": [
+      "Locked = Yes: you can read and copy. Enabled = No: you cannot even click."
+     ],
+     "image": {
+      "src": "access-expert/enabled-and-locked.svg",
+      "alt": "A table with three boxes. A normal box can be clicked and changed. A locked box can be clicked and copied. A box with Enabled No cannot be clicked",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "win": "F4",
+      "path": "Form Layout Design > Tools > Property Sheet",
+      "note": "Enabled and Locked are on the tab <strong>Data</strong>. ControlTip Text is on the tab <strong>Other</strong>. Format is on the tab <strong>Format</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The office must copy the invoice number into an email, but must not change it. What do you set?",
+     "options": [
+      "Locked = Yes",
+      "Enabled = No",
+      "Visible = No",
+      "Tab Stop = No"
+     ],
+     "answer": 0,
+     "explain": "With Locked, people can still select and copy the text.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A box is grey, and a click does nothing. Which setting did somebody use?",
+     "options": [
+      "Enabled = No",
+      "Locked = Yes",
+      "Format = Fixed",
+      "ControlTip Text"
+     ],
+     "answer": 0,
+     "explain": "Enabled = No switches the control off.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You set the Format of Hours to Fixed in the form. What happens in the table Jobs?",
+     "options": [
+      "Nothing changes",
+      "Hours gets two decimals",
+      "Hours becomes text",
+      "The table is locked"
+     ],
+     "answer": 0,
+     "explain": "A property of a control belongs only to this form.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Protect the job form",
+     "html": "<p>Open <strong>Job form</strong> in <strong>Layout View</strong> and change these properties:</p><ul><li><strong>JobID</strong>: people cannot click in it;</li><li><strong>Cost</strong>: people can copy it, but not change it;</li><li><strong>Hours</strong>: two decimals (format <strong>Fixed</strong>), and the help text <strong>Time at the customer, in hours</strong>;</li><li><strong>CustomerID</strong>: its label (Caption) is <strong>Customer</strong>.</li></ul><p>Then try the form in Form View.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Job form",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         [
+          "JobID",
+          {
+           "enabled": true
+          }
+         ],
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": []
+      }
+     },
+     "hint": "Click a control, and look under the form. One property for each line of the task, and two for Hours.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "JobID: Enabled is No",
+       "fail": "Enabled is still Yes.",
+       "at": "F:Job form.c.JobID.dis",
+       "is": true
+      },
+      {
+       "type": "x_at",
+       "label": "Cost: Locked is Yes",
+       "fail": "Locked is still No.",
+       "at": "F:Job form.c.Cost.lk",
+       "is": true
+      },
+      {
+       "type": "x_at",
+       "label": "Cost: Enabled is still Yes",
+       "fail": "Cost cannot be clicked now, so nobody can copy it.",
+       "at": "F:Job form.c.Cost.dis",
+       "is": ""
+      },
+      {
+       "type": "x_at",
+       "label": "Hours: Format is Fixed",
+       "fail": "The format is {got}.",
+       "at": "F:Job form.c.Hours.fm",
+       "is": "Fixed"
+      },
+      {
+       "type": "x_at",
+       "label": "Hours: ControlTip Text",
+       "fail": "The text is {got}.",
+       "at": "F:Job form.c.Hours.tip",
+       "is": "Time at the customer, in hours"
+      },
+      {
+       "type": "x_at",
+       "label": "CustomerID: the caption is Customer",
+       "fail": "The caption is {got}.",
+       "at": "F:Job form.c.CustomerID.l",
+       "is": "Customer"
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "Control JobID: Enabled = No",
+      "Control Cost: Locked = Yes",
+      "Control Hours: Format = Fixed; ControlTip Text = Time at the customer, in hours",
+      "Control CustomerID: Caption = Customer"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tab-order-and-sort-order",
+   "title": "Tab Order and Sort Order",
+   "summary": "Make the Tab key and the records follow the way people work.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The next box, the next record",
+     "html": "<!--term--><p>People type fast when they do not need the mouse. When you move a box in a form, the Tab key often keeps the old order.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Tab order",
+       "say": "The order in which the Tab key goes from one control to the next."
+      },
+      {
+       "word": "Order By",
+       "say": "The setting of a form or report that says how its records are sorted."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Tab order",
+       "say": "The order in which the Tab key goes from one control to the next"
+      },
+      {
+       "code": "Order By",
+       "say": "The setting of a form or report that says how its records are sorted"
+      }
+     ],
+     "remember": [
+      "The Tab key must go through a form in the order in which people work."
+     ],
+     "image": {
+      "src": "access-expert/tab-order.svg",
+      "alt": "Two forms with numbers on the boxes. In the first, the Tab key jumps up and down. In the second, it goes from top to bottom",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Form Design > Tools > Tab Order",
+      "note": "In the box, drag a row to its new place. <strong>Auto Order</strong> goes from left to right and from top to bottom. The button Tab Order is there in Design View."
+     },
+     "after": "<p>For the order of the <strong>records</strong>, set <strong>Order By</strong> in the Property Sheet of the form, and <strong>Order By On Load</strong> to Yes. Or click a field and use Ascending or Descending.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Tab Stop = No do?",
+     "options": [
+      "The Tab key jumps over this control",
+      "The Tab key stops at this control",
+      "The control is locked",
+      "The form closes"
+     ],
+     "answer": 0,
+     "explain": "People can still click in it. Use it for a box that they change only now and then.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You write Order By: Town, Last_Name. How are the records sorted?",
+     "options": [
+      "By town, and by last name in each town",
+      "By last name, and then by town",
+      "Only by town",
+      "By the first letter of both"
+     ],
+     "answer": 0,
+     "explain": "The first field is the most important one.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Fix the customer form",
+     "html": "<p>In <strong>Customer form</strong>, the box Phone is in the wrong place in the tab order.</p><ol><li>Set the tab order to <strong>CustomerID, First_Name, Last_Name, Town, Phone, Care_Plan</strong>.</li><li>Sort the records of the form by <strong>Last_Name</strong>, A to Z.</li><li>Go to Form View. Press Tab, and look at the first customer.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Customer form",
+      "forms": [
+       {
+        "name": "Customer form",
+        "of": "Customers",
+        "title": "Customers",
+        "controls": [
+         [
+          "CustomerID",
+          {
+           "label": "Number"
+          }
+         ],
+         [
+          "Phone",
+          {}
+         ],
+         [
+          "First_Name",
+          {
+           "label": "First name"
+          }
+         ],
+         [
+          "Last_Name",
+          {
+           "label": "Last name"
+          }
+         ],
+         "Town",
+         [
+          "Care_Plan",
+          {
+           "label": "Care plan",
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "taborder",
+        "sortf"
+       ]
+      }
+     },
+     "hint": "Click Tab Order in Layout View. The arrows move a line up or down.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "The tab order is right",
+       "fail": "The order is {got}.",
+       "at": "F:Customer form.tabs",
+       "is": [
+        "CustomerID",
+        "First_Name",
+        "Last_Name",
+        "Town",
+        "Phone",
+        "Care_Plan"
+       ]
+      },
+      {
+       "type": "x_at",
+       "label": "The records are sorted by Last_Name",
+       "fail": "Order By is {got}.",
+       "at": "F:Customer form.sort",
+       "is": [
+        "Last_Name",
+        "Last_Name ASC",
+        "[Last_Name]"
+       ],
+       "any": true
+      },
+      {
+       "type": "x_at",
+       "label": "The form is in Form View",
+       "fail": "It is in {got}.",
+       "at": "view",
+       "is": "form"
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Tab Order: Order = CustomerID, First_Name, Last_Name, Town, Phone, Care_Plan]",
+      "[Sort: Field = Last_Name; Order = Ascending]",
+      "[Form View]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "logos-headers-and-footers",
+   "title": "Logos, Headers and Footers",
+   "summary": "Give your forms and reports the look of your company.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three parts of a form",
+     "html": "<!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Form header",
+       "say": "The top part of a form. It stays the same for every record."
+      },
+      {
+       "word": "Form footer",
+       "say": "The bottom part of a form. It is a good place for a note or a phone number."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Form header",
+       "say": "The top part of a form. It stays the same for every record"
+      },
+      {
+       "code": "Form footer",
+       "say": "The bottom part of a form. It is a good place for a note or a phone number"
+      }
+     ],
+     "remember": [
+      "Put the logo and title in the header. Put help and contact details in the footer."
+     ],
+     "image": {
+      "src": "access-expert/form-sections.svg",
+      "alt": "A form with three parts: the header with a logo and title, the detail with the record, and the footer with a phone number",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Form Layout Design > Header / Footer > Logo",
+      "note": "<strong>Title</strong> and <strong>Date and Time</strong> are beside it. For a picture in another place, use <strong>Insert Image</strong> in the group Controls. The same buttons are there for reports."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You put the name of the customer in the form header as plain text. What is wrong?",
+     "options": [
+      "It is the same for every record",
+      "Nobody can read text in a header",
+      "The header prints twice",
+      "Nothing is wrong"
+     ],
+     "answer": 0,
+     "explain": "Plain words in the header stay the same for all records.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does a logo go when you click the button Logo?",
+     "options": [
+      "In the header, beside the title",
+      "In the detail, before the first box",
+      "In the footer, at the right",
+      "In every text box"
+     ],
+     "answer": 0,
+     "explain": "Access makes a header when there is none.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You use a photo of 12 MB as a logo. What is the problem?",
+     "options": [
+      "The database file gets big and slow",
+      "Access cannot open photos",
+      "The form has no title",
+      "The photo turns grey"
+     ],
+     "answer": 0,
+     "explain": "Make a picture small before you insert it.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "The company look",
+     "html": "<p>Change <strong>Job form</strong> in Layout View:</p><ol><li>put the logo <strong>flame-logo.png</strong> in the header;</li><li>change the title to <strong>Quarry Road jobs</strong>;</li><li>put a label in the <strong>footer</strong>: <strong>Office: 555 0100</strong>.</li></ol><p>Then put the same logo on the report <strong>Job list</strong>.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Job form",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         [
+          "JobID",
+          {
+           "enabled": true
+          }
+         ],
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Job list",
+        "of": "Jobs",
+        "title": "Jobs of this year",
+        "width": 16,
+        "columns": [
+         "JobID",
+         "Job_Date",
+         "CustomerID",
+         "Kind",
+         "Cost",
+         "Paid"
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "logo",
+        "ftitle",
+        "datetime",
+        "image",
+        "label",
+        "delctl"
+       ]
+      }
+     },
+     "hint": "Open the report, go to Layout View, and click Logo again.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "The form has the logo",
+       "fail": "The logo is {got}.",
+       "at": "F:Job form.logo",
+       "is": "flame-logo.png"
+      },
+      {
+       "type": "x_at",
+       "label": "The title of the form",
+       "fail": "The title is {got}.",
+       "at": "F:Job form.t",
+       "is": "Quarry Road jobs"
+      },
+      {
+       "type": "x_at",
+       "label": "The label has the right words",
+       "fail": "I found {got}.",
+       "at": "F:Job form.c.Label1.l",
+       "is": "Office: 555 0100"
+      },
+      {
+       "type": "x_at",
+       "label": "The label is in the footer",
+       "fail": "It is in another section.",
+       "at": "F:Job form.c.Label1.at",
+       "is": "f"
+      },
+      {
+       "type": "x_at",
+       "label": "The report has the same logo",
+       "fail": "The logo of the report is {got}.",
+       "at": "R:Job list.logo",
+       "is": "flame-logo.png"
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Logo: Picture = flame-logo.png]",
+      "[Title: Text = Quarry Road jobs]",
+      "[Label: Text = Office: 555 0100; Section = Form Footer]",
+      "[Open Job list]",
+      "[Layout View]",
+      "[Logo: Picture = flame-logo.png]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "conditional-formatting",
+   "title": "Conditional Formatting *",
+   "summary": "Let Access colour the values that need attention.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Colours with a reason",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><p>A long list is hard to read. A red box says: look here first. You make a rule, and Access tests it for every record.</p><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Rule type</th><th scope=\"col\">Example</th><th scope=\"col\">Use it when</th></tr></thead><tbody><tr><td>Field Value Is</td><td>greater than 300</td><td>the value itself decides</td></tr><tr><td>Expression Is</td><td>[Paid]=False</td><td>another field decides</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "Conditional formatting",
+       "say": "Rules that give a value a colour when something is true."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Conditional formatting",
+       "say": "Rules that give a value a colour when something is true"
+      }
+     ],
+     "remember": [
+      "Access uses the first rule that is true. Put the most important rule at the top."
+     ],
+     "image": {
+      "src": "access-expert/first-true-rule.svg",
+      "alt": "The cost 365 is tested by two rules. Rule 1, greater than 300, is true, so the box is red and rule 2 is not used",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Format > Control Formatting > Conditional Formatting",
+      "note": "Click the control first. Click <strong>New Rule</strong>. The arrows in the box move a rule up or down. One control can have up to 50 rules."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Rule 1: greater than 150, yellow. Rule 2: greater than 300, red. The cost is 365. Which colour do you see?",
+     "options": [
+      "Yellow",
+      "Red",
+      "Orange",
+      "No colour"
+     ],
+     "answer": 0,
+     "explain": "Rule 1 is true, so Access stops there. The rule for 300 must come first.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Cost must be red when the job is not paid. Which rule do you use?",
+     "options": [
+      "Expression Is [Paid]=False",
+      "Field Value Is equal to False",
+      "Field Value Is less than 0",
+      "Expression Is [Cost]=Red"
+     ],
+     "answer": 0,
+     "explain": "Paid is another field, so you need an expression.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Why should you not use only colours?",
+     "options": [
+      "Some people cannot see the difference",
+      "Colours do not print at all",
+      "Access allows two colours",
+      "Colours change the data"
+     ],
+     "answer": 0,
+     "explain": "Add bold, or a word such as “late”.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Which jobs need a call?",
+     "html": "<p>In <strong>Job form</strong>, make rules for the control <strong>Cost</strong>:</p><ol><li><strong>Red</strong> and <strong>bold</strong> when the value is <strong>greater than 300</strong>.</li><li><strong>Yellow</strong> when the job is <strong>not paid</strong>.</li></ol><p>The red rule must be the first one. Look at jobs 3, 5 and 11 in Form View.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Job form",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         [
+          "JobID",
+          {
+           "enabled": true
+          }
+         ],
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "condfmt",
+        "clearcf",
+        "rules"
+       ]
+      }
+     },
+     "hint": "For the second rule, choose Expression Is and type [Paid]=False. Compare is not used there.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "Cost has two rules",
+       "fail": "I found {got}. Use Delete Rules to start again.",
+       "at": "F:Job form.c.Cost.cf.length",
+       "is": 2
+      },
+      {
+       "type": "x_at",
+       "label": "The red rule is the first one",
+       "fail": "The first rule is {got}.",
+       "at": "F:Job form.c.Cost.cf.0.col",
+       "is": "Red"
+      },
+      {
+       "type": "x_at",
+       "label": "The red rule tests the number 300",
+       "fail": "It tests {got}.",
+       "at": "F:Job form.c.Cost.cf.0.v",
+       "is": "300"
+      },
+      {
+       "type": "x_at",
+       "label": "The red rule uses greater than",
+       "fail": "It uses {got}.",
+       "at": "F:Job form.c.Cost.cf.0.op",
+       "is": "greater than"
+      },
+      {
+       "type": "x_at",
+       "label": "The red rule is bold",
+       "fail": "It is not bold.",
+       "at": "F:Job form.c.Cost.cf.0.b",
+       "is": true
+      },
+      {
+       "type": "x_at",
+       "label": "The yellow rule is an expression",
+       "fail": "It is {got}.",
+       "at": "F:Job form.c.Cost.cf.1.k",
+       "is": "Expression Is"
+      },
+      {
+       "type": "x_at",
+       "label": "The yellow rule tests Paid",
+       "fail": "It tests {got}.",
+       "at": "F:Job form.c.Cost.cf.1.v",
+       "is": [
+        "[Paid]=False",
+        "[Paid]=No",
+        "Not [Paid]",
+        "Paid=False",
+        "[Paid]=0"
+       ],
+       "any": true
+      },
+      {
+       "type": "x_at",
+       "label": "The second rule is yellow",
+       "fail": "It is {got}.",
+       "at": "F:Job form.c.Cost.cf.1.col",
+       "is": "Yellow"
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Conditional Formatting: Control = Cost; Rule = Field Value Is; Compare = greater than; Value = 300; Colour = Red; Bold = Yes]",
+      "[Conditional Formatting: Control = Cost; Rule = Expression Is; Value = [Paid]=False; Colour = Yellow]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reports-in-two-columns",
+   "title": "Reports in Two Columns",
+   "summary": "Print a list or labels on half the paper.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Use the whole page",
+     "html": "<!--term--><p>A list of names is narrow, and half of the paper stays empty. Print it in columns.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Multi-column report",
+       "say": "A report that prints its records in two or more columns on each page."
+      },
+      {
+       "word": "Page Setup",
+       "say": "The box where you set the margins, the direction of the page and the columns."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Multi-column report",
+       "say": "A report that prints its records in two or more columns on each page"
+      },
+      {
+       "code": "Page Setup",
+       "say": "The box where you set the margins, the direction of the page and the columns"
+      }
+     ],
+     "remember": [
+      "Columns fit when all the widths and the spaces together are not wider than the paper without its margins."
+     ],
+     "image": {
+      "src": "access-expert/two-columns.svg",
+      "alt": "A page of 19.8 cm inside its margins. Two columns of 9 cm and a space of 0.5 cm need 18.5 cm, so they fit",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Print Preview > Page Layout > Columns",
+      "note": "First make the report itself narrow in Layout View or Design View. Its width is the width of one column (<strong>Same as Detail</strong>)."
+     },
+     "after": "<p>This page works in centimetres. Your Access can show inches: 1 inch is 2.54 cm.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Which way do the records go?",
+     "html": "<p>There are two directions. Choose the one that people expect.</p>",
+     "image": {
+      "src": "access-expert/down-or-across.svg",
+      "alt": "Two pages with six records in two columns. Across, then Down goes 1 2 in the first row. Down, then Across goes 1 2 3 in the first column",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The page has 19.8 cm. Each column is 10 cm, with a space of 0.5 cm. Do two columns fit?",
+     "options": [
+      "No, they need 20.5 cm",
+      "Yes, they need 20 cm",
+      "Yes, they need 19.5 cm",
+      "No, they need 30 cm"
+     ],
+     "answer": 0,
+     "explain": "10 + 0.5 + 10 = 20.5 cm. Make the report narrower.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "The Print Preview has an empty page after each page. What is a common reason?",
+     "options": [
+      "The report is wider than the paper",
+      "The table has empty records",
+      "The printer has no ink",
+      "The report has a logo"
+     ],
+     "answer": 0,
+     "explain": "Access puts the part that is too wide on a second page.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "A phone list on one page",
+     "html": "<p>The report <strong>Customer list</strong> has one column. Change it:</p><ul><li><strong>2 columns</strong>, with a column spacing of <strong>0.5 cm</strong>;</li><li>the records go <strong>down, then across</strong>;</li><li>both columns must fit on a <strong>portrait</strong> page.</li></ul>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Customer list",
+      "reports": [
+       {
+        "name": "Customer list",
+        "of": "Customers",
+        "title": "Our customers",
+        "kind": "columnar",
+        "width": 10,
+        "columns": [
+         [
+          "CustomerID",
+          "Number"
+         ],
+         [
+          "First_Name",
+          "First name"
+         ],
+         [
+          "Last_Name",
+          "Last name"
+         ],
+         "Town",
+         "Phone"
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "page"
+       ]
+      }
+     },
+     "hint": "At 10 cm, two columns are too wide. Go to Layout View and make the width of the report 9 cm, or type 9 in Column Width.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "The report has 2 columns",
+       "fail": "It has {got}.",
+       "at": "R:Customer list.pg.n",
+       "is": 2
+      },
+      {
+       "type": "x_at",
+       "label": "The column spacing is 0.5 cm",
+       "fail": "It is {got} cm.",
+       "at": "R:Customer list.pg.cs",
+       "is": 0.5
+      },
+      {
+       "type": "x_at",
+       "label": "The records go down, then across",
+       "fail": "They go {got}.",
+       "at": "R:Customer list.pg.lay",
+       "is": "Down, then Across"
+      },
+      {
+       "type": "x_at",
+       "label": "The page is portrait",
+       "fail": "It is landscape.",
+       "at": "R:Customer list.pg.land",
+       "is": ""
+      },
+      {
+       "type": "x_fits",
+       "label": "Both columns fit on the page",
+       "fail": "They need {got}. Make the report narrower.",
+       "name": "Customer list"
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "Report: Width = 9",
+      "[Print Preview]",
+      "[Page Setup: Number of Columns = 2; Column Spacing (cm) = 0.5; Column Layout = Down, then Across]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "print-only-what-you-need",
+   "title": "Print Only What You Need",
+   "summary": "Print some pages or some records, or only the data.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Stop before you print",
+     "html": "<p>The table Jobs grows every day. One click on Print can use 80 pages. Choose first.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Print Range",
+       "say": "The setting that says what to print: all, some pages or the selected records."
+      },
+      {
+       "word": "Print Data Only",
+       "say": "Prints the values without labels, lines and titles."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Print Range",
+       "say": "The setting that says what to print: all, some pages or the selected records"
+      },
+      {
+       "code": "Print Data Only",
+       "say": "Prints the values without labels, lines and titles"
+      }
+     ],
+     "remember": [
+      "Look at the Print Preview first. Then print only the pages or records that you need."
+     ],
+     "image": {
+      "src": "access-expert/print-range.svg",
+      "alt": "Three print ranges: All prints every page, Pages 3 to 4 prints two pages, and Selected Records prints one record",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "win": "Ctrl+P",
+      "path": "File > Print > Print",
+      "note": "To print one record of a form, click in the record and choose <strong>Selected Record(s)</strong>. <strong>Print Data Only</strong> is in Page Setup, on the tab Print Options."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You need the job of one customer from a form with 400 jobs. What do you choose?",
+     "options": [
+      "Selected Record(s)",
+      "All",
+      "Pages 1 to 400",
+      "Print Data Only"
+     ],
+     "answer": 0,
+     "explain": "Go to the record first. Then print the selected record.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "The paper has printed boxes and labels already. What do you use?",
+     "options": [
+      "Print Data Only",
+      "Landscape",
+      "Two columns",
+      "A logo"
+     ],
+     "answer": 0,
+     "explain": "Only the values print, so the labels do not print twice.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "You print a filtered table. What comes out?",
+     "options": [
+      "Only the records that the filter shows",
+      "All the records",
+      "An empty page",
+      "Only the field names"
+     ],
+     "answer": 0,
+     "explain": "The printer gets what you see.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "One customer, two copies",
+     "html": "<p>In <strong>Customer form</strong>, go to the record of <strong>Tariq Aziz</strong> (the fourth one). Print only <strong>this record</strong>, in <strong>2 copies</strong>.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Customer form",
+      "forms": [
+       {
+        "name": "Customer form",
+        "of": "Customers",
+        "title": "Customers",
+        "controls": [
+         [
+          "CustomerID",
+          {
+           "label": "Number"
+          }
+         ],
+         [
+          "Phone",
+          {}
+         ],
+         [
+          "First_Name",
+          {
+           "label": "First name"
+          }
+         ],
+         [
+          "Last_Name",
+          {
+           "label": "Last name"
+          }
+         ],
+         "Town",
+         [
+          "Care_Plan",
+          {
+           "label": "Care plan",
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "print"
+       ]
+      }
+     },
+     "hint": "Click the arrow for the next record three times. Then click Print.",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "You printed only the selected record",
+       "fail": "The print range is {got}.",
+       "what": "print",
+       "is": {
+        "n": "Customer form",
+        "range": "Selected Record(s)"
+       }
+      },
+      {
+       "type": "x_did",
+       "label": "It is the record of Tariq Aziz",
+       "fail": "It is record {got}.",
+       "what": "print",
+       "is": {
+        "at": 4
+       }
+      },
+      {
+       "type": "x_did",
+       "label": "You printed 2 copies",
+       "fail": "I found {got}.",
+       "what": "print",
+       "is": {
+        "copies": 2
+       }
+      }
+     ],
+     "solution": [
+      "[Next Record]",
+      "[Next Record]",
+      "[Next Record]",
+      "[Print: Print Range = Selected Record(s); Number of Copies = 2]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Only the open repairs",
+     "html": "<p>The report <strong>Job list</strong> has all the jobs.</p><ol><li>Filter the report to the jobs that are <strong>not paid</strong> (Paid equals No).</li><li>The paper has the headings already, so set <strong>Print Data Only</strong>.</li><li>Print <strong>page 1</strong> only.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Job list",
+      "reports": [
+       {
+        "name": "Job list",
+        "of": "Jobs",
+        "title": "Jobs of this year",
+        "width": 16,
+        "columns": [
+         "JobID",
+         "Job_Date",
+         "CustomerID",
+         "Kind",
+         "Cost",
+         "Paid"
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "rfilter",
+        "page",
+        "print"
+       ]
+      }
+     },
+     "hint": "The filter is in Layout View. Print Data Only is in Page Setup.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "The report shows only jobs that are not paid",
+       "fail": "The filter is {got}.",
+       "at": "R:Job list.flt",
+       "is": "[Paid]=False"
+      },
+      {
+       "type": "x_at",
+       "label": "Print Data Only is on",
+       "fail": "It is off.",
+       "at": "R:Job list.pg.data",
+       "is": true
+      },
+      {
+       "type": "x_did",
+       "label": "You printed only page 1",
+       "fail": "I found {got}.",
+       "what": "print",
+       "is": {
+        "n": "Job list",
+        "range": "Pages",
+        "from": "1",
+        "to": "1"
+       }
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Filter the Report: Field = Paid; Equals = No]",
+      "[Print Preview]",
+      "[Page Setup: Print Data Only = Yes]",
+      "[Print: Print Range = Pages; From = 1; To = 1]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gilt-edge-picture-framers",
+   "title": "Quiz and Project: Gilt Edge Picture Framers",
+   "summary": "Answer the section quiz, then finish a form and a report for a small shop.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "People may read and copy the price, but not change it. Which setting?",
+     "options": [
+      "Locked = Yes",
+      "Enabled = No",
+      "Visible = No",
+      "Order By"
+     ],
+     "answer": 0,
+     "explain": "Enabled = No would also stop them from copying.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "After you moved a box, the Tab key jumps around the form. What do you open?",
+     "options": [
+      "Tab Order",
+      "Page Setup",
+      "Conditional Formatting",
+      "Navigation Options"
+     ],
+     "answer": 0,
+     "explain": "Put the list in the order of the work.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Two rules are true for one value. Which colour do you see?",
+     "options": [
+      "The colour of the first rule",
+      "The colour of the last rule",
+      "Both colours",
+      "No colour"
+     ],
+     "answer": 0,
+     "explain": "Access stops at the first true rule.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Three columns of 6 cm with two spaces of 0.5 cm: how wide is this?",
+     "options": [
+      "19 cm",
+      "18 cm",
+      "18.5 cm",
+      "20 cm"
+     ],
+     "answer": 0,
+     "explain": "3 x 6 = 18, and 2 x 0.5 = 1.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: the order form",
+     "html": "<p>Finish <strong>Order form</strong> for the shop:</p><ol><li>the logo <strong>frame-logo.png</strong>, and the title <strong>Gilt Edge orders</strong>;</li><li><strong>OrderID</strong> cannot be clicked;</li><li>the tab order is <strong>OrderID, Client, Picture, Frame, Ready_By, Price, Collected</strong>;</li><li>the records are sorted by <strong>Ready_By</strong>;</li><li><strong>Price</strong> is <strong>green</strong> when it is <strong>greater than 150</strong>.</li></ol>",
+     "base": {
+      "file": "gilt-edge",
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Client",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Picture",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Frame",
+          "text",
+          {
+           "size": 12
+          }
+         ],
+         [
+          "Ready_By",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Collected",
+          "yesno"
+         ]
+        ],
+        "key": "OrderID",
+        "rows": [
+         [
+          1,
+          "Bram Oake",
+          "Harbour at dawn",
+          "Oak",
+          "2027-03-02",
+          88,
+          true
+         ],
+         [
+          2,
+          "Ines Vale",
+          "Two hares",
+          "Gold",
+          "2027-03-04",
+          142,
+          false
+         ],
+         [
+          3,
+          "Kofi Amar",
+          "School photo",
+          "Black",
+          "2027-03-04",
+          39,
+          true
+         ],
+         [
+          4,
+          "Lucy Penn",
+          "Old map",
+          "Walnut",
+          "2027-03-09",
+          210,
+          false
+         ],
+         [
+          5,
+          "Bram Oake",
+          "Winter field",
+          "Oak",
+          "2027-03-11",
+          95,
+          false
+         ],
+         [
+          6,
+          "Sana Iqbal",
+          "Wedding",
+          "Gold",
+          "2027-03-12",
+          168,
+          false
+         ],
+         [
+          7,
+          "Theo Lark",
+          "Match poster",
+          "Black",
+          "2027-03-15",
+          45,
+          false
+         ],
+         [
+          8,
+          "Ines Vale",
+          "Self portrait",
+          "Walnut",
+          "2027-03-18",
+          124,
+          false
+         ]
+        ]
+       }
+      ],
+      "open": "Order form",
+      "forms": [
+       {
+        "name": "Order form",
+        "of": "Orders",
+        "title": "Orders",
+        "controls": [
+         "OrderID",
+         "Price",
+         "Client",
+         "Picture",
+         "Frame",
+         "Ready_By",
+         [
+          "Collected",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Shelf labels",
+        "of": "Orders",
+        "title": "Shelf labels",
+        "kind": "columnar",
+        "width": 6,
+        "columns": [
+         "OrderID",
+         "Client",
+         "Picture"
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "taborder",
+        "sortf",
+        "logo",
+        "ftitle",
+        "label",
+        "condfmt",
+        "clearcf",
+        "rules",
+        "page",
+        "print"
+       ],
+       "pics": [
+        "frame-logo.png",
+        "workshop.png"
+       ]
+      }
+     },
+     "hint": "Work in Layout View. Do one line of the list at a time.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "The logo",
+       "fail": "The logo is {got}.",
+       "at": "F:Order form.logo",
+       "is": "frame-logo.png"
+      },
+      {
+       "type": "x_at",
+       "label": "The title",
+       "fail": "The title is {got}.",
+       "at": "F:Order form.t",
+       "is": "Gilt Edge orders"
+      },
+      {
+       "type": "x_at",
+       "label": "OrderID cannot be clicked",
+       "fail": "Enabled is still Yes.",
+       "at": "F:Order form.c.OrderID.dis",
+       "is": true
+      },
+      {
+       "type": "x_at",
+       "label": "The tab order",
+       "fail": "The order is {got}.",
+       "at": "F:Order form.tabs",
+       "is": [
+        "OrderID",
+        "Client",
+        "Picture",
+        "Frame",
+        "Ready_By",
+        "Price",
+        "Collected"
+       ]
+      },
+      {
+       "type": "x_at",
+       "label": "The records are sorted by Ready_By",
+       "fail": "Order By is {got}.",
+       "at": "F:Order form.sort",
+       "is": [
+        "Ready_By",
+        "[Ready_By]",
+        "Ready_By ASC"
+       ],
+       "any": true
+      },
+      {
+       "type": "x_at",
+       "label": "Price has the green rule, and no other rule",
+       "fail": "The rule is not right yet.",
+       "at": "F:Order form.c.Price.cf",
+       "is": [
+        {
+         "k": "Field Value Is",
+         "v": "150",
+         "col": "Green",
+         "op": "greater than"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Logo: Picture = frame-logo.png]",
+      "[Title: Text = Gilt Edge orders]",
+      "Control OrderID: Enabled = No",
+      "[Tab Order: Order = OrderID, Client, Picture, Frame, Ready_By, Price, Collected]",
+      "[Sort: Field = Ready_By; Order = Ascending]",
+      "[Conditional Formatting: Control = Price; Rule = Field Value Is; Compare = greater than; Value = 150; Colour = Green]"
+     ],
+     "practice": true,
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: the shelf labels",
+     "html": "<p>Every finished picture gets a label. Set up the report <strong>Shelf labels</strong>:</p><ul><li><strong>3 columns</strong> with a column spacing of <strong>0.5 cm</strong> and a row spacing of <strong>0.3 cm</strong>;</li><li>the records go <strong>across, then down</strong>;</li><li>everything fits on a portrait page.</li></ul><p>Then print <strong>2 copies</strong> of page 1.</p>",
+     "base": {
+      "file": "gilt-edge",
+      "tables": [
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "auto"
+         ],
+         [
+          "Client",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Picture",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Frame",
+          "text",
+          {
+           "size": 12
+          }
+         ],
+         [
+          "Ready_By",
+          "date"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Collected",
+          "yesno"
+         ]
+        ],
+        "key": "OrderID",
+        "rows": [
+         [
+          1,
+          "Bram Oake",
+          "Harbour at dawn",
+          "Oak",
+          "2027-03-02",
+          88,
+          true
+         ],
+         [
+          2,
+          "Ines Vale",
+          "Two hares",
+          "Gold",
+          "2027-03-04",
+          142,
+          false
+         ],
+         [
+          3,
+          "Kofi Amar",
+          "School photo",
+          "Black",
+          "2027-03-04",
+          39,
+          true
+         ],
+         [
+          4,
+          "Lucy Penn",
+          "Old map",
+          "Walnut",
+          "2027-03-09",
+          210,
+          false
+         ],
+         [
+          5,
+          "Bram Oake",
+          "Winter field",
+          "Oak",
+          "2027-03-11",
+          95,
+          false
+         ],
+         [
+          6,
+          "Sana Iqbal",
+          "Wedding",
+          "Gold",
+          "2027-03-12",
+          168,
+          false
+         ],
+         [
+          7,
+          "Theo Lark",
+          "Match poster",
+          "Black",
+          "2027-03-15",
+          45,
+          false
+         ],
+         [
+          8,
+          "Ines Vale",
+          "Self portrait",
+          "Walnut",
+          "2027-03-18",
+          124,
+          false
+         ]
+        ]
+       }
+      ],
+      "open": "Shelf labels",
+      "forms": [
+       {
+        "name": "Order form",
+        "of": "Orders",
+        "title": "Orders",
+        "controls": [
+         "OrderID",
+         "Price",
+         "Client",
+         "Picture",
+         "Frame",
+         "Ready_By",
+         [
+          "Collected",
+          {
+           "kind": "check"
+          }
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Shelf labels",
+        "of": "Orders",
+        "title": "Shelf labels",
+        "kind": "columnar",
+        "width": 6,
+        "columns": [
+         "OrderID",
+         "Client",
+         "Picture"
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "taborder",
+        "sortf",
+        "logo",
+        "ftitle",
+        "label",
+        "condfmt",
+        "clearcf",
+        "rules",
+        "page",
+        "print"
+       ],
+       "pics": [
+        "frame-logo.png",
+        "workshop.png"
+       ]
+      }
+     },
+     "hint": "The report is 6 cm wide. Is there room for three?",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "The report has 3 columns",
+       "fail": "It has {got}.",
+       "at": "R:Shelf labels.pg.n",
+       "is": 3
+      },
+      {
+       "type": "x_at",
+       "label": "The column spacing is 0.5 cm",
+       "fail": "It is {got} cm.",
+       "at": "R:Shelf labels.pg.cs",
+       "is": 0.5
+      },
+      {
+       "type": "x_at",
+       "label": "The row spacing is 0.3 cm",
+       "fail": "It is {got} cm.",
+       "at": "R:Shelf labels.pg.rs",
+       "is": 0.3
+      },
+      {
+       "type": "x_at",
+       "label": "The records go across, then down",
+       "fail": "They go {got}.",
+       "at": "R:Shelf labels.pg.lay",
+       "is": "Across, then Down"
+      },
+      {
+       "type": "x_fits",
+       "label": "The columns fit on the page",
+       "fail": "They need {got}.",
+       "name": "Shelf labels"
+      },
+      {
+       "type": "x_did",
+       "label": "You printed 2 copies of page 1",
+       "fail": "I found {got}.",
+       "what": "print",
+       "is": {
+        "n": "Shelf labels",
+        "range": "Pages",
+        "from": "1",
+        "to": "1",
+        "copies": 2
+       }
+      }
+     ],
+     "solution": [
+      "[Page Setup: Number of Columns = 3; Column Spacing (cm) = 0.5; Row Spacing (cm) = 0.3; Column Layout = Across, then Down]",
+      "[Print: Print Range = Pages; From = 1; To = 1; Number of Copies = 2]"
+     ],
+     "practice": true,
+     "project": true
+    }
+   ]
+  }
+ ]
+}

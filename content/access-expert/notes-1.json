@@ -1,0 +1,299 @@
+{
+ "title": "Section 1 Notes: Organise a Work Database",
+ "summary": "Notes for Access Expert Section 1: linked tables, imported objects, the Navigation Pane, captions, the Total Row and Replace.",
+ "concepts": [
+  {
+   "id": "the-expert-level",
+   "lesson": "the-expert-level",
+   "title": "The Expert level",
+   "intro": "<p>This course ends the four levels of Access. It covers the last skills of the exam MO-500, and what you need at work.</p>",
+   "terms": [
+    {
+     "term": "Microsoft Office Specialist (MOS)",
+     "say": "Microsoft's own exams for Office programs. MO-500 is the one for Access."
+    },
+    {
+     "term": "Exam objective",
+     "say": "One skill that the exam can test, such as \"set default values\"."
+    }
+   ],
+   "steps": [
+    "Read the list of exam objectives on Microsoft's page.",
+    "Tick what you can do.",
+    "Practise the rest in real Access."
+   ],
+   "images": [
+    {
+     "src": "access-expert/exam-areas.svg",
+     "alt": "Five bars show the parts of the MO-500 exam. Tables and queries are the biggest parts, with 25 to 30 percent each",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Learning macros for the exam",
+     "why": "MO-500 does not ask for macros or code.",
+     "right": "Learn them for your work"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "The exam tests tables, queries, forms and reports. Macros, code and security are not in it, but you need them at work."
+   ]
+  },
+  {
+   "id": "link-to-data-in-another-file",
+   "lesson": "link-to-data-in-another-file",
+   "title": "Linked tables",
+   "intro": "<p>A linked table shows data that stays in another file.</p>",
+   "terms": [
+    {
+     "term": "Linked table",
+     "say": "A table that you can use in your database while its data stays in another file."
+    },
+    {
+     "term": "Data source",
+     "say": "The file that a linked table gets its data from."
+    }
+   ],
+   "steps": [
+    "External Data > New Data Source > From File > Excel.",
+    "Choose the file, and choose the link.",
+    "Say that the first row has the names of the columns.",
+    "Give the table a name."
+   ],
+   "images": [
+    {
+     "src": "access-expert/import-or-link.svg",
+     "alt": "Importing copies the sheet into the database. Linking leaves the data in the Excel file, and the database only shows it",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Import, when the file changes every day",
+     "why": "Your copy is old the next morning.",
+     "right": "Link to the file"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Import makes a copy. A link shows the data in the other file. You cannot change data in a linked Excel sheet from Access."
+   ]
+  },
+  {
+   "id": "import-objects",
+   "lesson": "import-objects",
+   "title": "Import objects",
+   "intro": "<p>Copy tables, queries, forms and reports from another Access file.</p>",
+   "terms": [
+    {
+     "term": "Import objects",
+     "say": "To copy tables, queries, forms or reports from another Access database into yours."
+    },
+    {
+     "term": "Definition Only",
+     "say": "A choice that copies the design of a table without its records."
+    }
+   ],
+   "steps": [
+    "External Data > New Data Source > From Database > Access.",
+    "Choose the first option, to import.",
+    "Click the objects on each tab.",
+    "Click Options for Definition Only and Relationships."
+   ],
+   "images": [
+    {
+     "src": "access-expert/definition-only.svg",
+     "alt": "Definition and Data copies the fields and the records. Definition Only copies only the fields, so the new table is empty",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Only the query, without its table",
+     "why": "The query cannot find its data.",
+     "right": "The query and its tables"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Use a copy of the design when you need an empty table. Check the links between tables after an import."
+   ]
+  },
+  {
+   "id": "tidy-the-navigation-pane",
+   "lesson": "tidy-the-navigation-pane",
+   "title": "The Navigation Pane",
+   "intro": "<p>Hide what people do not need.</p>",
+   "terms": [
+    {
+     "term": "Hidden object",
+     "say": "An object that is still in the database but does not show in the Navigation Pane."
+    },
+    {
+     "term": "Navigation Options",
+     "say": "The box where you choose what the Navigation Pane shows."
+    }
+   ],
+   "steps": [
+    "Right-click the object, and choose Hide in this Group.",
+    "To get it back, turn on Show Hidden Objects in Navigation Options.",
+    "Right-click the grey object, and choose Unhide in this Group."
+   ],
+   "images": [
+    {
+     "src": "access-expert/hide-an-object.svg",
+     "alt": "The Navigation Pane with four tables. After Hide in this Group, three show. With Show Hidden Objects, the hidden one is back in grey",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Hiding a table with wages to protect it",
+     "why": "Anybody can make it show.",
+     "right": "Keep it in a file that only a few people can open"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Hide an object when people do not need it. Hiding keeps the list tidy, but it does not protect the data."
+   ]
+  },
+  {
+   "id": "descriptions-captions-masks",
+   "lesson": "descriptions-captions-masks",
+   "title": "Descriptions, captions and masks",
+   "intro": "<p>Make the database easy to understand.</p>",
+   "terms": [
+    {
+     "term": "Table description",
+     "say": "A short note that says what a whole table is for."
+    },
+    {
+     "term": "Field caption",
+     "say": "The words that people see in place of the field name. The real name does not change."
+    },
+    {
+     "term": "Input Mask Wizard",
+     "say": "A wizard with ready-made input masks, such as one for dates."
+    }
+   ],
+   "steps": [
+    "Open the table in Design View.",
+    "Type the caption in the Field Properties.",
+    "Open the Property Sheet for the description of the table.",
+    "Click the three dots at Input Mask for the wizard."
+   ],
+   "images": [
+    {
+     "src": "access-expert/name-and-caption.svg",
+     "alt": "The field name Fitted_Dt stays in the design. People see the caption Date fitted in the table, in forms and in reports",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "A field with the name Date fitted (first time)",
+     "why": "Long names with spaces make queries hard.",
+     "right": "The name Fitted, with a caption"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Keep field names short and with no spaces. Use captions for the words that people read."
+   ]
+  },
+  {
+   "id": "hide-fields-total-row",
+   "lesson": "hide-fields-total-row",
+   "title": "Hide Fields and the Total Row",
+   "intro": "<p>Answer a quick question in the datasheet.</p>",
+   "terms": [
+    {
+     "term": "Hide Fields",
+     "say": "Takes a column out of view in a datasheet. Its data stays in the table."
+    },
+    {
+     "term": "Total Row",
+     "say": "A row at the end of a datasheet that adds up, counts or averages a column."
+    }
+   ],
+   "steps": [
+    "Right-click the header of a column for Hide Fields.",
+    "Home > Records > Totals.",
+    "Click under a column, and choose Sum, Average or Count.",
+    "Filter the table. The total changes too."
+   ],
+   "images": [
+    {
+     "src": "access-expert/total-row.svg",
+     "alt": "A datasheet with a Total Row. The filter shows three jobs of one engineer, and the total adds only these three",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Reading the total with a filter on",
+     "why": "It is not the total of the whole table.",
+     "right": "Look for the word Filtered first"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Hidden fields are not deleted. The Total Row counts only the records that you can see."
+   ]
+  },
+  {
+   "id": "find-and-replace",
+   "lesson": "find-and-replace",
+   "title": "Find and Replace",
+   "intro": "<p>Correct one mistake in many records.</p>",
+   "terms": [
+    {
+     "term": "Replace",
+     "say": "Finds a value and puts a new value in its place."
+    },
+    {
+     "term": "Look In",
+     "say": "The setting that says where to search, such as only in the field you are in."
+    },
+    {
+     "term": "Match",
+     "say": "The setting that says how much of the field must be the same: the whole field, any part or the start."
+    }
+   ],
+   "steps": [
+    "Back up the database.",
+    "Click in the field.",
+    "Press Ctrl + H.",
+    "Set Look In and Match. Then click Replace All."
+   ],
+   "images": [
+    {
+     "src": "access-expert/match-settings.svg",
+     "alt": "Three settings of Match for the word Carr. Whole Field finds only Carr. Start of Field finds Carr End too. Any Part of Field also finds Old Carr",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Any Part of Field for a short text",
+     "why": "It also changes the middle of other words.",
+     "right": "Whole Field"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Back up first. Check Look In and Match before you click Replace All."
+   ]
+  }
+ ]
+}
