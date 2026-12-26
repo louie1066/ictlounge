@@ -51,4 +51,4 @@ C.append(concept("finish-the-merge", "Finish the merge", "<p><strong>Finish &amp
      ("Medium", "Two files with exact names", "<p>Save the letter as <strong>THANKS MASTER</strong> and the finished letters as <strong>THANKS LETTERS</strong>, both in <strong>Paper 4</strong>.</p>", M1, Merge(M1).master("THANKS MASTER").merge("THANKS LETTERS"), "")], REM[6]))
 
 if __name__ == "__main__":
-    write_notes(1, "Your First Mail Merge: Section 1 Notes", "Mail merge step by step: the list, the link, merge fields, the preview and the finished letters, with examples and practice.", C)
+    write_notes(1, "Section 1 Notes: Your First Mail Merge", "Notes for Word for A-Level IT Section 1: what mail merge is, the data source, linking a letter to a list, merge fields, the preview and the finished letters, with letters to try and practice tasks.", C)

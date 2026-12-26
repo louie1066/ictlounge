@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The code MERGEFIELD Start_Date with the switch backslash at and the format d MMMM yyyy in quotation marks, with a label for each part</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Inside a merge field</text>
+  <rect x="24" y="66" width="592" height="56" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="38" y="102" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">{ MERGEFIELD Start_Date \@ "d MMMM yyyy" }</text>
+  <path d="M110 172L110 128" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M256 172L256 128" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M352 172L352 128" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M456 172L456 128" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="110" y="196" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">what it is</text>
+  <text x="250" y="196" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">field name</text>
+  <text x="352" y="196" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">switch</text>
+  <text x="476" y="196" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">format</text>
+  <rect x="24" y="224" width="288" height="112" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="256" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Alt + F9</text>
+  <text x="42" y="284" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">all the codes</text>
+  <text x="42" y="311" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">on or off</text>
+  <rect x="328" y="224" width="288" height="112" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="346" y="256" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Shift + F9</text>
+  <text x="346" y="284" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">only the code of the</text>
+  <text x="346" y="311" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">field that you clicked</text>
+  <rect x="24" y="352" width="592" height="108" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="42" y="384" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Change a code with care</text>
+  <text x="42" y="412" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Keep the { } and both quotation marks.</text>
+  <text x="42" y="439" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Then press F9, or click Preview Results twice.</text>
+</svg>
