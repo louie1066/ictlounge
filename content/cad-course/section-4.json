@@ -771,7 +771,7 @@
     {
      "type": "learn",
      "title": "What went wrong?",
-     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Problem</th><th scope=\"col\">What to try</th></tr></thead><tbody><tr><td>It came off the bed</td><td>Clean the bed. Add a brim in the slicer: a thin, flat edge round the first layer.</td></tr><tr><td>The bottom of an overhang looks messy</td><td>Turn supports on, or turn the object.</td></tr><tr><td>A part snapped off</td><td>Make it thicker, or make the overlap bigger.</td></tr><tr><td>It is too tight</td><td>Leave more space. Add 0.2 mm on each side and try again.</td></tr><tr><td>There are thin strings</td><td>Dry the filament, or print a little cooler.</td></tr></tbody></table></div><p>Then go back to your design, change it, export it and print it again. Every designer does this.</p>",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Problem</th><th scope=\"col\">What to try</th></tr></thead><tbody><tr><td>It came off the bed</td><td>Clean the bed. Add a brim in the slicer: a thin, flat edge round the first layer.</td></tr><tr><td>The bottom of an overhang looks messy</td><td>Turn supports on, or turn the object.</td></tr><tr><td>A part snapped off</td><td>Make it thicker, or add a support block behind it. Check that the whole edge is inside the other part.</td></tr><tr><td>It is too tight</td><td>Leave more space. Add 0.2 mm on each side and try again.</td></tr><tr><td>There are thin strings</td><td>Dry the filament, or print a little cooler.</td></tr></tbody></table></div><p>Then go back to your design, change it, export it and print it again. Every designer does this.</p>",
      "cheat": [
       {
        "code": "Brim",
