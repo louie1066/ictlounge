@@ -17,6 +17,7 @@ from make_word_igcse_practice import element, font, shape, tw, words
 
 W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
 NOTES = {"foot": [], "end": []}
+COUNT = [100]   # the numbers of changes and controls
 HEAD = {"h1": ("Heading 1", "s:20 c:teal", "sb:18 sa:4"), "h2": ("Heading 2", "s:16 c:teal", "sb:8 sa:4"), "h3": ("Heading 3", "s:14 c:teal", "sb:8 sa:4")}
 
 
@@ -57,10 +58,50 @@ def put_long(p, t, look, own):
         r.font.superscript = True
         element(f"w:{m[1]}noteReference", r._r, id=len(NOTES[m[1]]))
         return True
+    m = re.match(r'CC (text|date|drop|check) "([^"]*)"(?: "([^"]*)")?$', code)
+    if m:
+        control(p, m[1], m[2], m[3] or "", result or "")
+        return True
     if re.match(r"(REF|PAGEREF) _Ref", code):
         runs_of_field(p, code, result, own)
         return True
     return False
+
+
+HINT = {"text": "Click or tap here to enter text.", "date": "Click or tap to enter a date.", "drop": "Choose an item."}
+
+
+def control(p, kind, title, more, val):
+    """A content control (w:sdt) in the line, with its placeholder or its answer."""
+    COUNT[0] += 1
+    w14 = 'xmlns:w14="http://schemas.microsoft.com/office/word/2010/wordml"'
+    kinds = {"text": "<w:text/>", "date": f'<w:date><w:dateFormat w:val="{more or "dd/MM/yyyy"}"/><w:lid w:val="en-GB"/><w:storeMappedDataAs w:val="dateTime"/><w:calendar w:val="gregorian"/></w:date>',
+             "drop": "<w:dropDownList>" + '<w:listItem w:value="Choose an item."/>' + "".join(f'<w:listItem w:displayText="{esc(x)}" w:value="{esc(x)}"/>' for x in more.split("|") if x) + "</w:dropDownList>",
+             "check": f'<w14:checkbox><w14:checked w14:val="{int(bool(val))}"/><w14:checkedState w14:val="2612" w14:font="MS Gothic"/><w14:uncheckedState w14:val="2610" w14:font="MS Gothic"/></w14:checkbox>'}
+    if kind == "check":
+        run = f'<w:r><w:rPr><w:rFonts w:ascii="MS Gothic" w:eastAsia="MS Gothic" w:hAnsi="MS Gothic" w:hint="eastAsia"/></w:rPr><w:t>{chr(0x2612 if val else 0x2610)}</w:t></w:r>'
+    else:
+        run = f'<w:r><w:t>{esc(val)}</w:t></w:r>' if val else f'<w:r><w:rPr><w:color w:val="666666"/></w:rPr><w:t>{HINT[kind]}</w:t></w:r>'
+    p._p.append(parse_xml(f'<w:sdt {W} {w14}><w:sdtPr><w:alias w:val="{esc(title)}"/><w:tag w:val="{esc(title)}"/><w:id w:val="{4000 + COUNT[0]}"/>' + ("<w:showingPlcHdr/>" if not val and kind != "check" else "") + f"{kinds[kind]}</w:sdtPr><w:sdtContent>{run}</w:sdtContent></w:sdt>"))
+
+
+def protect_forms(d):
+    """Restrict Editing: Filling in forms, with no password."""
+    s = d.settings.element
+    e = element("w:documentProtection", edit="forms", enforcement=1)
+    at = next((x for x in s if x.tag in (qn("w:defaultTabStop"), qn("w:characterSpacingControl"), qn("w:compat"))), None)
+    at.addprevious(e) if at is not None else s.append(e)
+
+
+def as_template(name, new):
+    """A copy of a .docx file as a .dotx template."""
+    import zipfile
+    a = "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"
+    with zipfile.ZipFile(P.OUT / name) as z, zipfile.ZipFile(P.OUT / new, "w", zipfile.ZIP_DEFLATED) as o:
+        for i in z.namelist():
+            b = z.read(i)
+            o.writestr(i, b.replace(a.encode(), a.replace("document.main", "template.main").encode()) if i == "[Content_Types].xml" else b)
+    print("wrote", new)
 
 
 def add_part(d, name, kind, xml, ctype):
@@ -144,7 +185,6 @@ def hf(section, slot, t, name):
 
 PEOPLE = {"You": ("Alex Reed", "AR"), "Mina": ("Mina Okoro", "MO"), "Theo": ("Theo Lind", "TL"), "Ana": ("Ana Silva", "AS")}
 DATE = "2026-12-26T09:00:00Z"
-COUNT = [100]
 
 
 def put_review(p, t, look, own):

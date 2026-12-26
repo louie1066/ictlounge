@@ -226,6 +226,13 @@ def section_7():
         X.build(page_of(x), "Village Hall Rules", name, lambda doc, pairs: X.comments(doc, j.get("cm", {}), bool(j.get("track"))))
 
 
+def section_8():
+    d, f = step(8, "section-8-quiz-and-project")
+    X.build(page_of(d), "Puffin Island Landing Permit", "puffin-permit-text.docx")
+    X.build(page_of(f), "Puffin Island Landing Permit", "section-8-model-answer.docx", lambda doc, pairs: X.protect_forms(doc))
+    X.as_template("section-8-model-answer.docx", "puffin-permit.dotx")
+
+
 if __name__ == "__main__":
     for n in sys.argv[1:]:
         globals()[f"section_{n}"]()

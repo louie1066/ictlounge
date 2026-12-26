@@ -762,13 +762,14 @@
   MORE.stamp = function (paras) { var t = W.textOf(paras) + W.looksOf(paras), h = 5381, i; for (i = 0; i < t.length; i++) { h = (h * 33 ^ t.charCodeAt(i)) >>> 0; } return h.toString(36) + "." + t.length; };   // a short sign of the words and formats, to see if anything has changed since Save
   MORE.save = function (env, as) {
     var s = env.saved;
-    if (s && !as) { s.text = MORE.stamp(env.paras); env.changed(); env.say("Saved again as " + docName(env) + " in " + s.folder + "."); return; }
-    var ui = kit(env, {}), was = env.jobs.opened, type = s ? s.type || "docx" : was && /\.rtf$/i.test(was) ? "rtf" : "docx";
-    ui.form("Save As", [{ k: "name", label: "File name", type: "text", v: s ? s.name : was ? was.replace(/\.\w+$/, "") : env.cfg.save.name || "Document1", wide: true }, { k: "type", label: "Save as type", type: "pick", v: type, opts: Object.keys(TYPES).map(function (k) { return [k, TYPES[k]]; }) },
+    if (s && !as) { s.text = MORE.stamp(env.paras); if (MORE.onSaved) { MORE.onSaved(env); } env.changed(); env.say("Saved again as " + docName(env) + " in " + s.folder + "."); return; }
+    var ui = kit(env, {}), kinds = MORE.typesFor ? MORE.typesFor(env, TYPES) : TYPES, was = env.jobs.opened, type = s ? s.type || "docx" : was && /\.rtf$/i.test(was) ? "rtf" : "docx";
+    ui.form("Save As", [{ k: "name", label: "File name", type: "text", v: s ? s.name : was ? was.replace(/\.\w+$/, "") : env.cfg.save.name || "Document1", wide: true }, { k: "type", label: "Save as type", type: "pick", v: type, opts: Object.keys(kinds).map(function (k) { return [k, kinds[k]]; }), change: MORE.typeChange },
       { k: "folder", label: "Folder", type: "pick", v: s ? s.folder : (env.cfg.save.folders || ["Documents"])[0], opts: (env.cfg.save.folders || ["Documents"]).map(function (x) { return [x, x]; }) }], function (v) {
       var n = v.name.trim().replace(new RegExp("\\." + v.type + "$", "i"), "").trim();
       if (v.type === "pdf") { env.jobs.pdf = { name: n, folder: v.folder, text: K.pdfText(env.paras) }; env.changed(); env.say("Practice only: no file was made. In Word, you would now have " + n + ".pdf in " + v.folder + "."); return; }
       env.saved = { name: n, folder: v.folder, type: v.type, text: MORE.stamp(env.paras) };
+      if (MORE.onSaved) { MORE.onSaved(env); }
       env.changed();
       env.say("Saved as " + n + "." + v.type + " in " + v.folder + ".");
     }, { ok: "Save", check: function (v) { return K.badName(v.name); } });

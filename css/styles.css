@@ -11797,5 +11797,9 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .wd-cmt-on { display: inline-block; margin: 0 8px 6px 0; padding: 4px 8px; font: inherit; font-size: 0.92rem; text-align: left; color: #1f1f1f; background: #fdecc8; border: 1px solid #b45309; border-radius: 4px; cursor: pointer; } .wd-cmt-tag { font-size: 0.88rem; font-weight: 700; }
 .wd-cmt .wd-cmt-re { margin-left: 18px; padding-left: 10px; border-left: 3px solid var(--wd-line); } .wd-cmt-row { display: flex; flex-wrap: wrap; gap: 6px; }
 .wd-cmt-row .wd-opt { min-height: 40px; } .wd-rb-track.is-on { box-shadow: inset 0 -3px 0 var(--wd-blue); }
+/* Form controls, and a protected form */
+.wd-page .wd-cc { background: #f1f5f9; border: 1px solid #64748b; border-radius: 3px; padding: 0 5px; } .wd-page .wd-cc:hover { background: #dbeafe; } .wd-page .wd-cc.is-empty { color: #5a6470; }
+.wd-page .wd-cc.is-check { padding: 0 2px; font-size: 1.15em; line-height: 1.1; font-family: "Segoe UI Symbol", "DejaVu Sans", sans-serif; }
+.wd-app.is-prot .wd-page { background: #f8fafc; } .wd-app.is-prot .wd-cc { background: #fef9c3; }
 .lesson .wd-codehelp, .wd-codehelp { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .wd-codehelp select { min-height: 40px; max-width: 100%; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 4px; }
