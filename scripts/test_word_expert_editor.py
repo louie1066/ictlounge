@@ -150,6 +150,49 @@ JOBS[11] = [("what-a-macro-is", 5, ["c:trust", "f:f0=yes", "f:f1=no", "f:f2=no",
             ("copy-a-macro", 7, [*orgm("Normal.dotm", "b:Rename", "f:n=LetterMacros", "B:OK", m="NewMacros"), *orgm("Normal.dotm", "b:Copy", "B:Close", to="company.dotm", m="LetterMacros")]), ("copy-a-macro", 8, [*orgm("Document1.docm", "B:Delete", "f:la=NewMacros", "b:Rename", "f:n=Letters", "B:OK", m="OldTests"), *orgm("Document1.docm", "b:Copy", "B:Close", to="Normal.dotm", m="Letters")]),
             ("beyond-recording", 5, ide("beyond-recording", 5, "SecondBold")), ("beyond-recording", 6, ide("beyond-recording", 6, "Finish")[:-1] + ["B:OK"]), ("for-each-and-if", 5, ide("for-each-and-if", 5, "Heads")), ("for-each-and-if", 6, ide("for-each-and-if", 6, "Money")[:-1] + ["B:OK"]),
             ("section-11-quiz-and-project", 6, [*ide("section-11-quiz-and-project", 6, "ListLook", "SoldOut"), "sel:Fern", "k:End", "k:Delete", "sel:Ivy", "k:End", "k:Delete", "sel:Old apple", "k:End", "k:Delete", "c:recm", "f:n=Bye", "f:a=key", "f:k=Ctrl+Alt+B", "B:OK", *key11("Ctrl + End"), *key11("Enter"), *typ("Fern Hollow, open every day"), "c:recm", *save("SPRING LIST")])]
+def src12(les, k): return _json.load(open("content/word-expert/section-12.json"))["lessons"][les]["steps"][k]["finish"]["jobs"]["mods"]["Normal.dotm"]["NewMacros"]
+RAD = "Nightjar Community Radio\n1 Lighthouse Road\nOwlford"
+ORG2 = "js:document.querySelectorAll('.pc-step.is-current [data-k=st] option').forEach((o,i)=>o.selected=i<2)"
+JOBS[12] = [("how-the-exam-works", 5, ["sel:Phone:", "c:bold"]), ("work-project", 2, [*fx(" {2,}", " ", True), *fx("^13{2,}", "^p", True), *fx("^t", ": "), *fx("", ff="st:h3", rf="st:h1")]),
+            ("work-project", 3, [*thm("colors", "GR Colors"), *thm("fonts", "GR Fonts"), "c:themes", "b:Save Current", "f:name=GR Book", "B:OK", "sel:Quiet hours", *new("House Rule", "x:i", "x:kl"), "sel:One cat", *sty("House Rule")]),
+            ("work-project", 4, [*cap7("pic:0", "Figure", "House A"), *cap7("pic:1", "Figure", "The bicycle room"), *cap7("sel:Problem", "Table", "Who to call", "above"), *xe("sel:Quiet hours", "noise"), *xe("sel:small dog", "pets", "dogs"), *xe("sel:smoke alarm")]),
+            ("work-project", 5, ["c:cstyle", "b:APA", "sel:stay dry", "k:ArrowRight", "c:cite", "b:Add New Source", *srcf("web", corp="Damp Watch", ti="Dry Air, Healthy Rooms", site="Damp Watch", y="2025", url="https://dampwatch.example/dry"), *aft("Where our facts"), "c:bib", "b:Insert Bibliography"]),
+            ("work-project", 6, [*prp("Edition", "Spring 2027"), *fld("Edition", "DOCPROPERTY", "Edition"), "c:hf9", "B:OK", *aft("Pictures in this"), "c:tof", "B:OK", *aft("Index"), "c:index", "f:cols=2", "B:OK", *opts("", "gannet-page-31"), *save("RESIDENTS HANDBOOK")])]
+EXAMS = {"practice-exam-a": [["c:qatm", "B:Quick Print", "c:qatm", "B:Email", "c:qatm", "B:Redo"], [*font("verdana", 12), "c:newblank", "p:0", "t:Night news"], lang("Por favor, toque el timbre.", "es"), opts("", "owl-tower-68"),
+    [*cmp_("studio-rules-old", "studio-rules-new", "Milo"), *every("accept")], [*fx("^13{2,}", "^p", True), *fx("^t", ", ")], fx("([0-9]{1,}).([0-9]{2})", "\\1:\\2", True), [*fx("", ff="u", rf="i"), *fx("", ff="u", rf="nu")],
+    ["p:0", *new("Show Title", "x:b", "x:kn", nx="normal", font="georgia", size=16, c="darkblue"), "p:2", *sty("Show Title")], ["c:linenos", "b:Continuous", *lno(0, "Suppress")], ["c:thcolors", "b:Customize", "f:d2=#2A2A4A", "f:a1=#3B3B98", "f:a2=#9A3412", "f:a3=#166534", "f:name=Nightjar", "B:Save"], [*bbk("0,1", "Call us", c="Letters", o="para"), *putq(3, "Call us")],
+    [*cap7("pic:0", "Figure", "Our mast"), *cap7("pic:1", "Figure", "Our tree")], [*xe("sel:jingle", b=ALLX), "sel:Index", "k:ArrowDown", "k:End", "c:index", "f:cols=1", "B:OK"], [*prp("Licence", "NR-58"), *fld("Licence number", "DOCPROPERTY", "Licence")], [*aft("Price for"), "c:flock", *aft("Offer number"), "c:funlink"],
+    ctl("Evening", "drop", "Evening", "x:d", *its("Friday", "Saturday", "Sunday")), [*env10("dl", RAD), "c:adblock"], ["c:dups", "x:r3", "B:OK"], ["c:vbe", "f:code=" + src12(1, 20), "b:Run (F5)", "B:Close"]],
+  "practice-exam-b": [["c:opttabs", "x:t9", "x:t5", "B:OK"], ["p:1", "c:textfile", "f:l=1", "B:OK", "c:opensrc", "b:shop-hours.docx", "f:l1=Saturday: 9:00 to 15:00", "B:Save and close", "c:uplink"], [*open_("write here"), *RO], opts("spoke-and-chain-12"),
+    [*comb("prices-carla", "prices-joe"), "sel:\u00a328", *dec("reject", "reject"), *every("accept")], fx(" \\(*\\)", "", True), fx("QB-[0-9]{1,}", "", True, rf="b"), ["p:2", "c:pastem", "b:Use Destination"],
+    ["c:organizer", ORG2, "b:Copy", "B:Close", "p:0", *sty("QB Heading"), "p:1", *sty("QB Text")], ["c:hyph", "b:Hyphenation Options", "x:a", "f:limit=2", "B:OK", "p:0", "c:dhyph"], [*thm("colors", "Quayside"), *thm("fonts", "Quayside"), "c:themes", "b:Save Current", "f:name=Quayside", "B:OK"], [*dele("Goodbye 2020"), *edt("Goodbye", c="Letters"), *putq(1, "Goodbye")],
+    ["sel:The stand", "t:The repair stand", "sel:Pictures", "k:ArrowDown", "k:End", "c:tof", "f:l=Figure", "B:OK"], [*xe("sel:Disc brakes", "brakes", "disc"), *xe("sel:puncture", o="see", v="See Tyres")], [*fld("File:", "FILENAME", fmt="Upper"), "c:hf9", "B:OK"], [*ctl("Kind of", "combo", "Kind", *its("City", "Racing", "Cargo")), "c:design9", *ans(1, "f:v=Choose or type a kind"), "c:design9"],
+    ["row:1,2", "c:rep9", "f:t=Part", "B:OK", *ans(0, "f:v=Chain"), *ans(1, "f:v=2"), "c:repadd", *ans(2, "f:v=Light"), *ans(3, "f:v=5")], [*chk10("First_Name"), *cel(1, 5, "QP2 2RW")], recm("Ready", *key11("Ctrl + End"), *key11("Enter"), *typ("Your bike is ready."), a="key", k="Ctrl+Alt+R"), orgm("Document1.docm", "b:Copy", "B:Close", to="Normal.dotm", m="Bills")]}
+async def exams(b):   # start, 19 tasks by hand, task 5 stays wrong, a reload in the middle, finish, and the marks
+    bad = 0
+    for les, tasks in EXAMS.items():
+        for w in (1280, 390):
+            c, pg = await T.page_(b, w, les, 0); pg.set_default_timeout(4000)
+            async def at(): return await pg.evaluate("()=>[...document.querySelectorAll('.pc-step')].findIndex(s=>s.classList.contains('is-current'))")
+            await pg.get_by_role("button", name="Start the exam").click(); await pg.wait_for_timeout(150)
+            for i, acts in enumerate(tasks, 1):
+                if await at() != i: bad += 1; print("FAIL the exam is not at task", i, les, w, await at()); break
+                try:
+                    if i != 5: await E.run(pg, acts, w == 390)
+                except Exception as e: bad += 1; print("FAIL by hand", les, i, w, str(e)[:300]); await pg.screenshot(path=f"/tmp/fail-{les}-{i}-{w}.png")
+                await pg.click(CUR + ".pc-submit"); await pg.wait_for_timeout(80)
+                if await pg.locator(CUR + ".pc-result.is-pass, " + CUR + ".pc-result.is-fail").count() or not await pg.locator(CUR + ".ex-saved").count(): bad += 1; print("FAIL marks during the exam", les, i, w)
+                if i in (3, 13): await pg.screenshot(path=f"/tmp/w/exam-{les[-1]}-{i}-{w}.png")
+                if i == 10:
+                    await pg.wait_for_timeout(900); await pg.reload(); await pg.wait_for_timeout(400)
+                await pg.locator(".pc-continue").first.click(); await pg.wait_for_timeout(80)
+            await pg.get_by_role("button", name="Finish the exam").click(); await pg.wait_for_timeout(500)
+            t = await pg.locator(CUR + "[data-exam-result]").inner_text()
+            if "19 of 20" not in t: bad += 1; print("FAIL the marks", les, w, t[:1200])
+            if await pg.evaluate(T.WIDE) > 1: bad += 1; print("FAIL too wide", les, w)
+            if pg.errs: bad += 1; print("ERR", les, w, pg.errs[:2])
+            await pg.screenshot(path=f"/tmp/w/exam-{les[-1]}-result-{w}.png", full_page=True); await c.close()
+    print(len(EXAMS) * 2, "whole exams by hand,", bad, "problems"); return bad
 # next section
 ONLY = next((x[1:] for x in argv if x.startswith("=")), "")
 async def main():
@@ -163,6 +206,7 @@ async def main():
                     if not await T.submit(pg): bad += 1; print("FAIL", les, step + 1, w, await pg.locator(CUR + ".pc-check-msg").all_inner_texts()); await pg.screenshot(path=f"/tmp/fail-{les[:20]}-{step}-{w}.png")
                     if pg.errs: bad += 1; print("ERR", les, w, pg.errs[:2])
                     await c.close()
+        if 12 in [int(x) for x in argv[1:] if x.isdigit()] and not ONLY or ONLY == 'exam': bad += await exams(b)
         await b.close()
     print(n, "tasks by hand,", bad, "problems"); return bad
 if __name__ == "__main__": sys.exit(1 if asyncio.run(main()) else 0)

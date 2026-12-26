@@ -9068,7 +9068,7 @@ def pc_step_html(lesson, number, step):
             body += (f'<div data-exam-{step["exam_part"]}></div>\n<noscript><p class="tool-noscript">The practice exam needs JavaScript. '
                      'Turn JavaScript on in your browser and reload the page.</p></noscript>')
             body += pc_remember(step.get("remember", [])) if step["exam_part"] == "result" else ""   # under the marks
-            body += f'<div class="ex-files"><h3>Do this exam in {"Access" if step["practice"].get("file", "").endswith(".accdb") else "Excel"}</h3>{pc_practice_files({"practice": step["practice"]})}</div>' if isinstance(step.get("practice"), dict) else ""   # css: only after the exam, because of the model answer
+            body += f'<div class="ex-files"><h3>Do this exam in {"Access" if step["practice"].get("file", "").endswith(".accdb") else "Word" if step["practice"].get("file", "").endswith(".docx") else "Excel"}</h3>{pc_practice_files({"practice": step["practice"]})}</div>' if isinstance(step.get("practice"), dict) else ""   # css: only after the exam, because of the model answer
     elif kind == "quiz":
         body += f'<p class="pc-ask">{esc(step["ask"])}</p>\n'
         body += pc_figure(step)
@@ -9746,7 +9746,7 @@ def pc_scripts(course, start=False):
               '<script src="../js/access-igcse.js" defer></script>\n  ' if course["slug"] == "access-igcse" else
               "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in ACC3_SCRIPTS) if course["slug"] == "access-advanced" else
               "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in ACC4_SCRIPTS + ("excel-exam.js",)) if course["slug"] == "access-expert" else
-              '<script src="../js/word-igcse.js" defer></script>\n  ' + ('<script src="../js/word-advanced.js" defer></script>\n  ' if course["slug"] in ("word-advanced", "word-expert") else "") + ('<link rel="stylesheet" href="../css/word-expert.css">\n  <script src="../js/word-expert.js" defer></script>\n  <script src="../js/word-vba.js" defer></script>\n  ' if course["slug"] == "word-expert" else "") if course["slug"] in WORD_FLOW_COURSES else "")   # SQL Basic: SQLite in a worker
+              '<script src="../js/word-igcse.js" defer></script>\n  ' + ('<script src="../js/word-advanced.js" defer></script>\n  ' if course["slug"] in ("word-advanced", "word-expert") else "") + ('<link rel="stylesheet" href="../css/word-expert.css">\n  <script src="../js/word-expert.js" defer></script>\n  <script src="../js/word-vba.js" defer></script>\n  <script src="../js/excel-exam.js" defer></script>\n  ' if course["slug"] == "word-expert" else "") if course["slug"] in WORD_FLOW_COURSES else "")   # SQL Basic: SQLite in a worker
     quiz = '<script src="../js/self-check.js" defer></script>\n  ' if start and course.get("selfcheck") else ""
     return f'{runner}<script src="../js/{helper}" defer></script>\n  <script src="../js/py-course.js"{mark} defer></script>\n  {quiz}'
 

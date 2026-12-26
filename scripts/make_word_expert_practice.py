@@ -122,7 +122,7 @@ FNAME = {"aptos": "Aptos", "arial": "Arial", "calibri": "Calibri", "georgia": "G
 SLOT = {"d2": ("dk2", "text2"), "a1": ("accent1", "accent1"), "a2": ("accent2", "accent2"), "a3": ("accent3", "accent3"), "hl": ("hlink", "hyperlink")}
 
 
-def themed(doc, pairs, f):
+def themed(doc, pairs, f, heads=True):
     """The colors and fonts of the page as the real theme of the file, and theme colors and fonts in the styles and words."""
     import re
     j = f["jobs"]
@@ -166,7 +166,7 @@ def themed(doc, pairs, f):
         for r in w.runs:
             for _, l in q.get("m", [])[:1]:
                 look(r._r.get_or_add_rPr(), " ".join(y for y in l.split() if y[:3] in ("tc:", "tf:")))
-    for t in doc.tables:
+    for t in doc.tables if heads else []:
         for cell in t.rows[0].cells:
             pr = cell._tc.get_or_add_tcPr()
             for old in pr.findall(qn("w:shd")):
@@ -451,8 +451,15 @@ def form9(doc, pairs, f):
     h = doc.sections[0].header.paragraphs[0]
     h.add_run("")
     field(list(h._p)[-1], ' STYLEREF "Heading 1" ', "Incident form")
+    custom_property(doc, "FormNo", f["jobs"]["props"]["FormNo"])
+
+
+def custom_property(doc, name, value):
+    """File > Info > Advanced Properties > Custom: one text property."""
+    from docx.opc.packuri import PackURI
+    from docx.opc.part import Part
     vt = "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"
-    xml = f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" xmlns:vt="{vt}"><property fmtid="{{D5CDD505-2E9C-101B-9397-08002B2CF9AE}}" pid="2" name="FormNo"><vt:lpwstr>{f["jobs"]["props"]["FormNo"]}</vt:lpwstr></property></Properties>'
+    xml = f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" xmlns:vt="{vt}"><property fmtid="{{D5CDD505-2E9C-101B-9397-08002B2CF9AE}}" pid="2" name="{name}"><vt:lpwstr>{value}</vt:lpwstr></property></Properties>'
     pk = doc.part.package
     pk.relate_to(Part(PackURI("/docProps/custom.xml"), "application/vnd.openxmlformats-officedocument.custom-properties+xml", xml.encode("utf-8"), pk), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/custom-properties")
 
@@ -482,6 +489,28 @@ def section_11():
             r = p.add_run(l)
             r.font.name, r.font.size = "Consolas", Pt(10)
     X.build(page_of(f), "Plant list (model answer)", "section-11-model-answer.docx", listing)
+
+
+def section_12():
+    d, f = step(12, "work-project", 0)[0], step(12, "work-project", 4)[1]   # the messy text and the finished book
+    drawn("lighthouse", "bicycle")
+    X.build(page_of(d), "Handbook", "residents-handbook-text.docx")
+    f = json.loads(json.dumps(f))
+    f["page"].pop("h", None)
+    line = next(x for x in f["paras"] if x["t"].startswith("Edition: "))
+    line["t"], line["m"] = "Edition: ", []
+
+    def book(doc, pairs):
+        themed(doc, pairs, f, heads=False)
+        fields7(doc, pairs, f)
+        sources8(doc, pairs, f["jobs"])
+        w = next(w for w, q in pairs if q["t"].startswith("Edition: "))
+        field(list(w._p)[-1], " DOCPROPERTY Edition ", f["jobs"]["props"]["Edition"])
+        custom_property(doc, "Edition", f["jobs"]["props"]["Edition"])
+        h = doc.sections[0].header.paragraphs[0]
+        h.add_run("")
+        field(list(h._p)[-1], ' STYLEREF "Heading 1" ', "Your flat")
+    X.build(page_of(f), "Residents' Handbook (model answer)", "section-12-model-answer.docx", book)
 
 
 def protect(doc, kind):

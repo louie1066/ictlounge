@@ -1,0 +1,608 @@
+{
+ "title": "Section 12 Notes: Practice Exams and Certificate",
+ "summary": "Notes for Word Expert Section 12: how the MO-111 exam works, how to use the two practice exams, and the order of a long document, with practice tasks.",
+ "concepts": [
+  {
+   "id": "how-the-exam-works",
+   "lesson": "how-the-exam-works",
+   "title": "The exam",
+   "intro": "<p>MO-111: <strong>50 minutes</strong>, projects and tasks in four areas.</p>",
+   "terms": [
+    {
+     "term": "Performance-based exam",
+     "say": "You do real jobs in Word. You do not only choose answers."
+    },
+    {
+     "term": "Project",
+     "say": "A document with a short story and some tasks."
+    },
+    {
+     "term": "Task",
+     "say": "One job inside a project."
+    },
+    {
+     "term": "Exam area",
+     "say": "A group of skills. Each area is a part of the whole exam."
+    },
+    {
+     "term": "Mark for review",
+     "say": "A flag on a task that you want to look at again."
+    },
+    {
+     "term": "Restart project",
+     "say": "Puts the project back to the start. All your work in that project is lost."
+    },
+    {
+     "term": "Scaled score",
+     "say": "A score from 1 to 1,000. It is not the same as a percentage."
+    },
+    {
+     "term": "Practice exam",
+     "say": "A test for learning. It shows what to study next."
+    }
+   ],
+   "steps": [
+    "Read the whole task.",
+    "Find the place, the name and the exact text.",
+    "Do the task, and nothing more.",
+    "Mark hard tasks, and come back."
+   ],
+   "word": {
+    "path": "Exam > Mark for Review",
+    "note": "The screen of the real exam can look a little different. At the start, you can try the buttons before the time begins."
+   },
+   "images": [
+    {
+     "src": "word-expert/exam-screen.svg",
+     "alt": "The exam screen. At the top is a document. Under it is a panel with the time left, project tabs and the text of the task",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-expert/read-the-task.svg",
+     "alt": "A task with three parts to look for: the place after File, the thing a field in capital letters, and the exact word Kind",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-expert/skip-and-come-back.svg",
+     "alt": "Four tasks in a row. Task 2 has a flag. An arrow goes on to tasks 3 and 4, and then back to task 2",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A task in the style of the exam",
+    "intro": "<p>Take away the notes in brackets, with the space before them. Use one Replace All.</p>",
+    "doc": {
+     "paras": [
+      "Order QB-104 (see page 2)",
+      "Order QB-7 (see page 9)"
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "findx"
+     ]
+    },
+    "explain": [
+     "The task does not say wildcards.",
+     "The pattern is \\(*\\) with a space before it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Ten minutes on one task",
+     "why": "The other tasks give the same marks.",
+     "right": "Mark it, and go on"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Do the task",
+     "task": "<p>Take away both notes with one Replace All.</p>",
+     "starter": {
+      "paras": [
+       "Order QB-104 (see page 2)",
+       "Order QB-7 (see page 9)"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Order QB-104"
+       },
+       {
+        "t": "Order QB-7"
+       }
+      ],
+      "jobs": {
+       "fx": [
+        {
+         "f": " \\(*\\)",
+         "r": "",
+         "w": true,
+         "n": 2
+        }
+       ]
+      }
+     },
+     "explain": "<ol><li>Click Find and Replace. Find what:  \\(*\\) (a space). Replace with: (empty). Tick Use wildcards. Click Replace All.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Read the whole task first. Look for the place, the name and the exact text.",
+    "The task says what you need, not which tool to use. Choose the tool yourself.",
+    "If a task takes more than two minutes, leave it and come back."
+   ]
+  },
+  {
+   "id": "practice-exam-a",
+   "lesson": "practice-exam-a",
+   "title": "Practice Exam A",
+   "intro": "<p>It finds your weak areas.</p>",
+   "terms": [],
+   "steps": [
+    "Do all 20 tasks with no help.",
+    "Finish the exam, and look at the marks of each area.",
+    "Open the lessons that the result page names.",
+    "Do the wrong tasks again."
+   ],
+   "word": {
+    "path": "Exam > Mark for Review",
+    "note": "The screen of the real exam can look a little different. At the start, you can try the buttons before the time begins."
+   },
+   "images": [
+    {
+     "src": "word-expert/exam-four-parts.svg",
+     "alt": "The MO-111 exam has four parts: options and settings, editing and formatting, custom elements, and advanced features. The last part is the largest",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Words that give a hint",
+    "intro": "<p>“It must stay a field, but it must not change.” Which tool is this?</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Offer",
+       "m": [
+        [
+         5,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "Price: ￼",
+       "m": [
+        [
+         7,
+         ""
+        ],
+        [
+         1,
+         "p:fd;0.6;0.1;line;0,0,0,0;X9%200%20DOCPROPERTY%20Price;%3D%C2%A340"
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "fieldkeys"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "props": {
+       "Author": "Lena Berg",
+       "Price": "£40"
+      }
+     }
+    },
+    "explain": [
+     "Lock keeps the field and stops the update.",
+     "Unlink would make it normal text."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Looking up each answer during the exam",
+     "why": "You do not see what you must study.",
+     "right": "Look it up after the exam"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Do it",
+     "task": "<p>Lock the price.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Offer",
+        "m": [
+         [
+          5,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Price: ￼",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.6;0.1;line;0,0,0,0;X9%200%20DOCPROPERTY%20Price;%3D%C2%A340"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "fieldkeys"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "props": {
+        "Author": "Lena Berg",
+        "Price": "£40"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Offer",
+        "m": [
+         [
+          5,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Price: ￼",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.6;0.1;line;0,0,0,0;X9%20L%20DOCPROPERTY%20Price;%3D%C2%A340"
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "props": {
+        "Author": "Lena Berg",
+        "Price": "£40"
+       }
+      }
+     },
+     "explain": "<ol><li>Click after the price. Click Lock (Ctrl + F11).</li></ol>"
+    }
+   ],
+   "remember": [
+    "Do not look for the answer. Use the exam to find your weak areas."
+   ]
+  },
+  {
+   "id": "practice-exam-b",
+   "lesson": "practice-exam-b",
+   "title": "Practice Exam B",
+   "intro": "<p>It checks that you are ready.</p>",
+   "terms": [],
+   "steps": [
+    "Wait a few days after Exam A.",
+    "Leave the timer on.",
+    "Compare the marks of the four areas."
+   ],
+   "word": {
+    "path": "Exam > Mark for Review",
+    "note": "The screen of the real exam can look a little different. At the start, you can try the buttons before the time begins."
+   },
+   "images": [
+    {
+     "src": "word-expert/skip-and-come-back.svg",
+     "alt": "Four tasks in a row. Task 2 has a flag. An arrow goes on to tasks 3 and 4, and then back to task 2",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Who can do what?",
+    "intro": "<p>“Nobody can read it without a password” is a password to <strong>open</strong>. “Only we can save changes” is a password to <strong>modify</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Notice",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "The studio is closed today."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "encrypt"
+     ],
+     "page": {
+      "flow": true,
+      "size": "a5",
+      "margins": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ]
+     }
+    },
+    "explain": [
+     "Read this sentence two times in the exam."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Doing Exam B right after Exam A",
+     "why": "You remember the clicks, but not the ideas.",
+     "right": "Wait a few days"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Do it",
+     "task": "<p>Nobody can read this notice without the practice password <strong>red-light-20</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Notice",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The studio is closed today."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "encrypt"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Notice",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The studio is closed today."
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      },
+      "jobs": {
+       "enc": {
+        "open": "red-light-20",
+        "mod": ""
+       }
+      }
+     },
+     "explain": "<ol><li>Click Protect Document > Encrypt with Password. Type red-light-20 two times. Click OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Do Exam B on another day, with the timer on."
+   ]
+  },
+  {
+   "id": "work-project",
+   "lesson": "work-project",
+   "title": "The work project",
+   "intro": "<p>The order of a long document.</p>",
+   "terms": [],
+   "steps": [
+    "Clean the text with Replace All.",
+    "Give it a theme and styles.",
+    "Add captions and index entries.",
+    "Add the sources.",
+    "Make the lists, the header and the protection. Save."
+   ],
+   "word": {
+    "path": "Ctrl + A, then F9",
+    "note": "Update all fields before you send the file. Then look at every page one time."
+   },
+   "images": [
+    {
+     "src": "word-expert/handbook-in-five-parts.svg",
+     "alt": "The order of a long document: clean the text, give it a look, add captions and index entries, add the sources, and make the lists at the end",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The first five minutes",
+    "intro": "<p>Two spaces and a wrong heading style: both go away with Replace All.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Bins",
+       "look": "s:14 c:teal",
+       "f": "st:h3 sb:8 sa:4"
+      },
+      "Glass:  Monday"
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "findx"
+     ]
+    },
+    "explain": [
+     "Clean first. Later work is easier."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The index first, the text later",
+     "why": "The page numbers are old at once.",
+     "right": "Make the lists at the end"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Clean it",
+     "task": "<p>One space, and Heading 1 for the heading.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Bins",
+        "look": "s:14 c:teal",
+        "f": "st:h3 sb:8 sa:4"
+       },
+       "Glass:  Monday"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "findx"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Bins",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Glass: Monday"
+       }
+      ],
+      "jobs": {
+       "fx": [
+        {
+         "f": " {2,}",
+         "r": " ",
+         "w": true,
+         "n": 1
+        },
+        {
+         "f": "",
+         "r": "",
+         "w": false,
+         "n": 1
+        }
+       ]
+      }
+     },
+     "explain": "<ol><li>Click Find and Replace. Find what:  {2,} (a space). Replace with:  . Tick Use wildcards. Click Replace All.</li><li>Click Find and Replace. Leave Find what empty. Format to find: Style: Heading 3. Leave Replace with empty. New format: Style: Heading 1. Click Replace All.</li></ol>"
+    }
+   ],
+   "remember": [
+    "A long document has an order: clean, style, number, sources, and the lists at the end."
+   ]
+  }
+ ]
+}

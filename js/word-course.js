@@ -3771,11 +3771,15 @@
     pg.root.appendChild(resetRow);
     var items = box ? box.querySelectorAll("[data-pc-check]") : [];
 
+    function marks() { return runChecks(task.checks || [], pg.paras(), { saved: pg.saved(), selected: pg.selected(), jobs: pg.jobs() }); }
+    if (box) { box.xlMark = function () { pg.finish(); return marks(); }; }   // a practice exam marks every task at the end
+
     submit.addEventListener("click", function () {
       var typing = kit.keyboardOpen ? kit.keyboardOpen() : false;
       pg.finish();
       typing = (kit.closeKeyboard ? kit.closeKeyboard() : false) || typing;
-      var results = runChecks(task.checks || [], pg.paras(), { saved: pg.saved(), selected: pg.selected(), jobs: pg.jobs() });
+      if (box && box.examSaved && box.examSaved(result)) { pg.say("Submitted."); return; }   // a practice exam is on (Word Expert, js/excel-exam.js): no marks yet
+      var results = marks();
       var passed = results.every(function (m) { return m.ok; });
       items.forEach(function (li, k) {
         li.classList.remove("is-pass", "is-fail");

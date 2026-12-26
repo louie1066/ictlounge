@@ -40,6 +40,7 @@ async def main():
                 for k, s in enumerate(l["steps"]):
                     if s["type"] != "code": continue
                     seen += 1; c, pg = await page_(b, 1280, l["id"], k)
+                    if l.get("exam"): await pg.evaluate(GO, k); await pg.wait_for_timeout(100)   # before the start, an exam shows only its first step
                     if await submit(pg): fail("the start passes", l["id"], k + 1)
                     await pg.click(CUR + "[data-help=full]"); await pg.click(CUR + "[data-help=copy]"); await pg.wait_for_timeout(200)
                     if not await submit(pg): fail("the copied solution fails", l["id"], k + 1, await pg.locator(CUR + ".pc-check-msg").all_inner_texts())

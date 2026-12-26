@@ -9,7 +9,7 @@ from make_word_expert_diagrams import ALT
 WC = Path(__file__).resolve().parent.parent / "content" / "word-expert"
 B, I, A = "../word-course/", "../word-igcse/", "../word-advanced/"
 BUILT = {   # section number -> its picture
-    1: "section-1-set-up-word-for-work", 2: "section-2-versions-and-protection", 3: "section-3-find-replace-and-paste", 4: "section-4-styles-and-page-layout", 5: "section-5-one-look-for-every-document", 6: "section-6-building-blocks", 7: "section-7-captions-figures-and-an-index", 8: "section-8-sources-and-bibliography", 9: "section-9-fields-and-forms-for-work", 10: "section-10-mail-merge-for-work", 11: "section-11-macros-and-vba",
+    1: "section-1-set-up-word-for-work", 2: "section-2-versions-and-protection", 3: "section-3-find-replace-and-paste", 4: "section-4-styles-and-page-layout", 5: "section-5-one-look-for-every-document", 6: "section-6-building-blocks", 7: "section-7-captions-figures-and-an-index", 8: "section-8-sources-and-bibliography", 9: "section-9-fields-and-forms-for-work", 10: "section-10-mail-merge-for-work", 11: "section-11-macros-and-vba", 12: "section-12-practice-exams-and-certificate",
 }
 PRACTICE = {   # section number -> (practice file, other files, text)
     1: ("compass-notice.docx", [], "It is the notice of the project in this section, before the repair. The model answer is the finished notice. The settings of Word itself (toolbar, tabs, default font) are not in a file, so follow the steps of the task for them."),
@@ -23,6 +23,7 @@ PRACTICE = {   # section number -> (practice file, other files, text)
     9: ("gliding-club-form-text.docx", [], "It is the text of the project in this section, with no fields and no controls. The model answer has real controls: click them, and look at Developer > Properties."),
     10: ("puppet-theatre-friends.xlsx", [], "It is the list of the project in this section, with its mistakes. The model answer has the finished envelopes."),
     11: ("plant-list.docx", ["plant-macros.txt"], "Practice the project of this section in Word: open the list, press Alt + F11, insert a module, and paste the code from the text file. No file has a macro inside. The model answer shows the finished list and the code."),
+    12: ("residents-handbook-text.docx", [], "It is the messy text of the work project. Do the five parts in Word, and then compare your book with the model answer. In the model answer, the captions, the lists and the citation are real fields. It has no password. The two practice exams are only on the page."),
 }
 SECTIONS = [
     ("Set Up Word for Work", "Your own toolbar, the hidden tabs, a default font, and text in more than one language."),
