@@ -309,6 +309,7 @@
     if (n === "currentdb") { return { is: "db" }; }
     if (n === "forms") { return this.openForm(str(this.val(a[0], f))); }
     if (n === "iif") { v = this.args(a, f); return v[0] !== null && num(v[0]) ? v[1] : v[2]; }
+    if (n === "environ") { v = this.args(a, f); return /^(username|computername)$/i.test(str(v[0])) ? /^u/i.test(v[0]) ? st.U ? st.U.who : "Ana" : "OFFICE-PC" : ""; }   // the person who is signed in to Windows
     if (n === "time") { return S.FN.now[2]([], { db: {} }); }
     c = S.FN[n];
     if (!c) { throw Bad("Sub or Function not defined: " + name, this.line); }
