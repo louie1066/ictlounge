@@ -39,7 +39,7 @@ COURSE = {
         "<strong>Learn:</strong> each lesson explains one idea in short steps, with a diagram. Many steps have a small spreadsheet to try.",
         "<strong>Check:</strong> answer quick quiz questions, predict what a sheet will show and fill in the gaps as you go.",
         "<strong>Practise:</strong> each task gives you a spreadsheet with the Excel buttons you need. <strong>Submit</strong> checks your work and tells you what to fix.",
-        "<strong>One story:</strong> most lessons use made-up data from Saltmarsh Bikes, a small bike-hire company. No real people are in the data.",
+        "<strong>One story:</strong> most lessons use made-up data from Saltmarsh Bikes, a small bike-hire company. No real people are in the data. Each lesson has its own numbers, so do not compare one lesson with another.",
         "<strong>Save:</strong> your progress and your sheets are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Reset sheet</strong> brings back the starting cells.",
     ],
     "should_know": {

@@ -54,7 +54,7 @@ S.lesson("open-the-data", "Open the Data: 40 Bike Trips", "Meet the bike-hire da
         This sheet holds 40 trips from one week. Do not calculate anything yet. Just look.
         1. Scroll down to the last row.
         2. Click a cell in the **Minutes** column. The formula bar shows what is in it.""",
-        ["Data", "Data set"], trips(), ("data-set-of-trips", "A table of bike trips with the headings Day, Start station, Rider and Minutes. One row is marked: Saturday, Harbour, Visitor, 33. It is one trip"),
+        ["Data", "Data set"], trips(), ("data-set-of-trips", "A table of bike trips with the headings Day, Start station, Rider and Minutes. One row is marked: Saturday, Harbour, Visitor, 34. It is one trip"),
         END_BOX, cheat=[("Ctrl + Down Arrow", "Jump to the last row of a list")]),
     quiz("What does one row of this table stand for?", ["One bike trip", "One bike", "One station", "One day"], "Every row has a day, a station, a kind of rider and a number of minutes. Together they describe one trip."),
     learn("What is data analysis?", """
@@ -189,7 +189,7 @@ S.lesson("the-analysis-cycle", "From Question to Decision: the Analysis Cycle", 
         Now somebody can act: put more bikes with comfortable seats at the stations that visitors use.""",
         ["Insight"], img=("number-insight-action", "Three steps. Number: visitors 33 minutes, members 15 minutes. Insight: visitors ride longer than members. Action: give visitors comfortable bikes"), remember=6),
     quiz("Which sentence is an insight?", ["Saturday is the busiest day, so we need more bikes then", "The table has four columns", "The total is 880", "The data is in a spreadsheet with one row for each trip"], "It says something useful that the manager can act on. The other sentences only describe the table or give a number."),
-    quiz("You finish a project. The manager says: \u201cGood! Now, is it the same in winter?\u201d What happens?", ["You go round the cycle again with a new question", "You did the first project wrong", "You delete the old data and make a new table for May", "You can answer from the May data"], "Most answers lead to a new question. For this one you need to collect winter data."),
+    quiz("You finish a project. The manager says: \u201cGood! Now, is it the same in winter?\u201d What happens?", ["You go round the cycle again with a new question", "You did the first project wrong", "You delete the old data and make a new table", "You can answer it with the same data"], "Most answers lead to a new question. For this one you need to collect winter data."),
     task("Your turn: put the steps in order", """
         Sam did a project about lost umbrellas. The steps are mixed up. Type a number from **1** to **6** in column B, so that they follow the analysis cycle.""",
         sheet(table(["What Sam did", "Step"], [["Put a box for umbrellas at the door", ""], ["Counted the lost umbrellas for each month", ""], ["Asked: in which month do we lose the most?", ""], ["Showed the head teacher a chart", ""], ["Copied the list from the office book", ""], ["Fixed two spelling mistakes in the list", ""]]), 2, 7, widths=(300, 60), target=[f"B{r}" for r in range(2, 8)]),

@@ -27,6 +27,7 @@ REM = {
 }
 AUTO_BOX = {"mouse": "Select a range of numbers and look at the <strong>status bar</strong> at the bottom of the window. It shows the average, the count and the sum without a formula.", "note": "Right-click the status bar to add the minimum and the maximum. <strong>Google Sheets:</strong> the box is at the bottom right."}
 IFS_BOX = {"path": "Formulas > Function Library > More Functions > Statistical", "note": "Type the formula, or choose COUNTIFS here to get a box with one line for each part. <strong>Google Sheets:</strong> COUNTIFS, SUMIFS and AVERAGEIFS work in the same way."}
+SUM_BOX = {"path": "Formulas > Function Library > Math & Trig > SUMIFS", "note": "AVERAGEIFS is in another menu: More Functions &gt; Statistical. You can also type the formula. <strong>Google Sheets:</strong> both functions work in the same way."}
 PCT_BOX = {"path": "Home > Number > Percent Style", "win": "Ctrl + Shift + %", "mac": "Control + Shift + %", "note": "Excel keeps 0.25 in the cell and shows 25%. Do not multiply by 100 yourself. <strong>Google Sheets:</strong> Format &gt; Number &gt; Percent."}
 P = {"nf": "percent"}
 
@@ -115,7 +116,7 @@ S.lesson("totals-and-averages-for-a-group", "Totals and Averages for a Group: SU
         SUMIFS needs three parts: the numbers to add, the range to test and the condition.
         Type this in **G2** and fill it down: **=SUMIFS($D$2:$D$9,$B$2:$B$9,F2)**""",
         ["SUMIFS"], sheet({**table(DH, DAY), "F1": "Station", "G1": "Minutes", "F2": "Harbour", "F3": "Park"}, 7, 9, widths=DW[:6] + (76,), fill=True, target=["G2", "G3"]),
-        ("sumifs-three-parts", "The formula SUMIFS split into three parts: add these numbers, D2:D9; look in this range, B2:B9; and find this word, F2"), IFS_BOX,
+        ("sumifs-three-parts", "The formula SUMIFS split into three parts: add these numbers, D2:D9; look in this range, B2:B9; and find this word, F2"), SUM_BOX,
         after="Harbour has **138** minutes and Park has **87**. Together they make 225, the same as the total of column D.", cheat=[("=SUMIFS(D2:D9,B2:B9,\"Park\")", "Add up the rows of one group")]),
     predict("What does =SUMIFS(B2:B5,A2:A5,\"Tea\") show?", ["9", "4", "5", "14"], "The rows with Tea have 4 and 5. 4 + 5 = 9.", sheet(table(["Drink", "Sold"], [["Tea", 4], ["Juice", 3], ["Tea", 5], ["Milk", 2]]), 2, 5, widths=(76, 64))),
     learn("The average of one group", """
@@ -218,9 +219,10 @@ S.lesson("which-station-works-hardest", "Quiz and Project: Which Station Works H
         "D2: =B2/$B$6. E2: =(B2-C2)/C2. F2: =B2/G2. Then compare the numbers in column F.", True),
     learn("Now try it in Excel", """
         The practice file has 28 days of trips from the four stations.
-        1. Make a table with the mean, the median and the range for each station.
-        2. Use SUMIFS for the total and work out the share and the trips per bike.
-        3. Write one sentence for the manager. Then look at the model answer.""", practice=True,
+        1. For each station, work out the total, the mean per day and the range.
+        2. Work out the share and the trips per bike.
+        3. Find the mean and the median of all the numbers. Why are they different?
+        4. Write one sentence for the manager. Then look at the model answer.""", practice=True,
         after="A sentence for the manager: \u201cPark works hardest. It has only 15% of the trips, but each of its bikes makes **100** trips a year. Harbour's bikes make 80.\u201d"))
 
 HOP = [["Ana", "Blue", 8], ["Ben", "Red", 5], ["Cai", "Blue", 6], ["Dee", "Red", 7], ["Eli", "Blue", 40]]

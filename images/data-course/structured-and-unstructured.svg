@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two groups. Structured data: a table of trips, a price list, a list of members. Unstructured data: messages, photos, videos and phone calls</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Does it fit in a table?</text>
+  <rect x="24" y="62" width="288" height="330" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="168" y="98" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Structured</text>
+  <rect x="40" y="120" width="255.99999999999994" height="188" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="40" y="120" width="255.99999999999994" height="28" fill="#e5e7eb"/>
+  <rect x="40" y="120" width="36" height="188" fill="#e5e7eb"/>
+  <path d="M76 120V308" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M149.33333333333331 120V308" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M222.66666666666663 120V308" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M295.99999999999994 120V308" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M40 148H295.99999999999994" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M40 188H295.99999999999994" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M40 228H295.99999999999994" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M40 268H295.99999999999994" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M40 308H295.99999999999994" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="112.66666666666666" y="139" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="185.99999999999997" y="139" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <text x="259.33333333333326" y="139" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <text x="58.0" y="175.0" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <text x="58.0" y="215.0" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <text x="58.0" y="255.0" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <text x="58.0" y="295.0" font-size="16" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4</text>
+  <text x="84" y="175.0" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Day</text>
+  <text x="157.33333333333331" y="175.0" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Station</text>
+  <text x="230.66666666666663" y="175.0" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Min</text>
+  <text x="84" y="215.0" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Sat</text>
+  <text x="157.33333333333331" y="215.0" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Park</text>
+  <text x="287.99999999999994" y="215.0" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">35</text>
+  <text x="84" y="255.0" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Sun</text>
+  <text x="157.33333333333331" y="255.0" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Market</text>
+  <text x="287.99999999999994" y="255.0" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">12</text>
+  <text x="84" y="295.0" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Sun</text>
+  <text x="157.33333333333331" y="295.0" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Castle</text>
+  <text x="287.99999999999994" y="295.0" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">20</text>
+  <text x="168" y="343.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">A field for each fact</text>
+  <text x="168" y="371.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Easy to sort and count</text>
+  <rect x="328" y="62" width="288" height="330" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="472" y="98" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Unstructured</text>
+  <rect x="348" y="118" width="248" height="56" rx="14" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="472" y="153" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">“The app is so slow!”</text>
+  <rect x="348" y="188" width="110" height="100" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <circle cx="376" cy="214" r="10" fill="#f59e0b"/><path d="M354 282l32-40 24 26 16-16 26 30Z" fill="#15803d"/>
+  <rect x="476" y="188" width="120" height="100" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <path d="M520 214v48l38-24Z" fill="#b91c1c"/>
+  <text x="472" y="331.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Text, photos, video, sound</text>
+  <text x="472" y="359.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">You must read or look first</text>
+  <rect x="24" y="412" width="592" height="46" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="320" y="442" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Structured data goes straight into a spreadsheet</text>
+</svg>
