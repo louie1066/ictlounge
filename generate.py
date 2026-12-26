@@ -6622,7 +6622,7 @@ def write_blast_off(template_dir):
                                   for key, label in (("igcse-ict", "IGCSE ICT"), ("igcse-cs", "IGCSE Computer Science"), ("ks3-ict", "KS3 ICT")) if key not in HIDDEN_COURSES])]
     groups += [(heading, [(key, label, lambda key=key: quiz_set_course(key)) for key, label, *_ in cards if not key.startswith("blocks-")]) for heading, cards in course_groups()]
     groups.append(("Computer Skills", [(key, SKILLS_CARDS[key][0], lambda key=key: quiz_set_course(key)) for _, keys, _ in SKILLS_GROUPS for key in keys if key not in HIDDEN_COURSES]))
-    options = ""
+    options, index = "", []
     for heading, parts in groups:
         listed = ""
         for key, label, read in parts:
@@ -6634,8 +6634,10 @@ def write_blast_off(template_dir):
             if units:
                 write(OUT_DIR / "tools" / "quiz-sets" / f"{key}.json", json.dumps(units, ensure_ascii=False, separators=(",", ":")))
                 listed += f'<option value="{key}">{esc(label)}</option>'
+                index.append({"k": key, "p": label, "u": [[u["n"], len(u["qs"])] for u in units]})
         if listed:
             options += f'<optgroup label="{esc(heading)}">{listed}</optgroup>'
+    write(OUT_DIR / "tools" / "quiz-sets" / "units.json", json.dumps(index, ensure_ascii=False, separators=(",", ":")))   # every unit's name and number of questions, for the filter on the page
     for tool in TOOLS:   # the list of parts, and the stylesheet's version, on the tool page
         if tool["id"] == "blast-off-quiz":
             tool["body"] = tool["body"].replace("{{version}}", asset_version()).replace("{{quiz_sets}}", options)

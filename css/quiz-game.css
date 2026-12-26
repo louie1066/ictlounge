@@ -81,6 +81,13 @@ label.bb-open:has(input:focus-visible) { outline: 3px solid var(--focus); outlin
 .bb-row .bb-page { flex: 0 1 6.5rem; }
 .bb-row [data-notes-pages] { flex-wrap: nowrap; }
 .bb-size { font-size: 0.9rem; }
+/* Ready-made questions: the units that match the filter, in a box that scrolls, and the ticked units below it */
+.bb-units { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 0 16px; max-height: 17rem; padding: 8px 12px; overflow: auto; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.bb-units > strong { grid-column: 1 / -1; margin-top: 6px; }
+.bb-units .bb-check { min-height: 44px; }
+.bb-units span { min-width: 0; overflow-wrap: anywhere; }
+.bb-chosen { display: flex; flex-wrap: wrap; gap: 8px; }
+.bb-chosen .pdf-small { min-height: 44px; max-width: 100%; text-align: left; overflow-wrap: anywhere; }
 [data-notes-note] { font-weight: 700; }
 .bb-bar { height: 8px; border-radius: 999px; overflow: hidden; background: var(--border); }
 .bb-bar::before { content: ""; display: block; width: 35%; height: 100%; border-radius: inherit; background: #6a35e8; animation: bb-bar 1.6s ease-in-out infinite alternate; }
