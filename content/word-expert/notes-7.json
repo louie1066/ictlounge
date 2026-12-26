@@ -1,0 +1,1648 @@
+{
+ "title": "Section 7 Notes: Captions, Figures and an Index",
+ "summary": "Notes for Word Expert Section 7: captions, chapter numbers, tables of figures, index entries and the index, with practice tasks.",
+ "concepts": [
+  {
+   "id": "caption-labels",
+   "lesson": "caption-labels",
+   "title": "Captions",
+   "intro": "<p>A label, a number that Word counts, and your words.</p>",
+   "terms": [
+    {
+     "term": "Caption",
+     "say": "A line with a label, a number and your words, for a picture or a table."
+    },
+    {
+     "term": "Label",
+     "say": "The first word of a caption: Figure, Table or your own word."
+    },
+    {
+     "term": "Position",
+     "say": "Where the caption stands: above or below the item."
+    }
+   ],
+   "steps": [
+    "Click the picture or table.",
+    "Click <strong>Insert Caption</strong>.",
+    "Choose the label and type the words."
+   ],
+   "word": {
+    "path": "References > Insert Caption",
+    "note": "Click the picture or the table first. The button <strong>New Label</strong> is in the same box."
+   },
+   "images": [
+    {
+     "src": "word-expert/caption-labels.svg",
+     "alt": "A caption has a label, a number that Word counts, and your words",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A figure",
+    "intro": "<p>Give the picture the caption <strong>Figure 1 The lighthouse</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Our street",
+       "m": [
+        [
+         10,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "￼",
+       "m": [
+        [
+         1,
+         "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+        ]
+       ]
+      },
+      {
+       "t": ""
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "captions"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     }
+    },
+    "explain": [
+     "You type only the words."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing the number",
+     "why": "It never changes.",
+     "right": "Use Insert Caption"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Insert it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Our street",
+        "m": [
+         [
+          10,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "captions"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Our street",
+        "m": [
+         [
+          10,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 The lighthouse",
+        "m": [
+         [
+          23,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "lastcap": "Figure"
+      }
+     },
+     "explain": "<ol><li>Click the picture. Insert Caption > Figure > The lighthouse > OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Insert the caption with the button. A typed number never changes.",
+    "Below a picture, above a table."
+   ]
+  },
+  {
+   "id": "chapter-numbers-in-captions",
+   "lesson": "chapter-numbers-in-captions",
+   "title": "Chapter numbers",
+   "intro": "<p>Figure 2-1: chapter 2, figure 1.</p>",
+   "terms": [
+    {
+     "term": "Chapter number",
+     "say": "The number of the heading, as a part of the caption: Figure 2-1."
+    },
+    {
+     "term": "Separator",
+     "say": "The sign between the chapter number and the number: 2-1 or 2.1."
+    }
+   ],
+   "steps": [
+    "Number the headings.",
+    "Click <strong>Insert Caption &gt; Numbering</strong>.",
+    "Tick <strong>Include chapter number</strong>."
+   ],
+   "word": {
+    "path": "References > Insert Caption > Numbering",
+    "note": "The headings must have the style Heading 1 and a number from <strong>Home &gt; Multilevel List</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/chapter-numbers.svg",
+     "alt": "Figure 2-1 is the first figure in chapter 2. The number of the chapter comes from the numbered heading",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Figure 1-1",
+    "intro": "<p>Turn on chapter numbers for Figure.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Houses",
+       "m": [
+        [
+         6,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4 hn"
+      },
+      {
+       "t": "￼",
+       "m": [
+        [
+         1,
+         "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+        ]
+       ]
+      },
+      {
+       "t": "Figure 1 House A",
+       "m": [
+        [
+         16,
+         "i s:9 c:darkblue"
+        ]
+       ],
+       "f": "st:caption ls:1 sa:10 cp:Figure"
+      },
+      {
+       "t": ""
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "captions"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "styles": {
+      "h1": {
+       "l": "s:20 c:teal",
+       "f": "sb:18 sa:4 hn"
+      },
+      "h2": {
+       "l": "s:16 c:teal",
+       "f": "sb:8 sa:4 hn"
+      },
+      "h3": {
+       "l": "s:14 c:teal",
+       "f": "sb:8 sa:4 hn"
+      }
+     }
+    },
+    "explain": [
+     "The caption changes at once."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Headings without numbers",
+     "why": "The captions start with 0.",
+     "right": "Use Multilevel List"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Turn it on",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Houses",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 House A",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "captions"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 c:teal",
+        "f": "sb:18 sa:4 hn"
+       },
+       "h2": {
+        "l": "s:16 c:teal",
+        "f": "sb:8 sa:4 hn"
+       },
+       "h3": {
+        "l": "s:14 c:teal",
+        "f": "sb:8 sa:4 hn"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Houses",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1-1 House A",
+        "m": [
+         [
+          18,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 c:teal",
+        "f": "sb:18 sa:4 hn"
+       },
+       "h2": {
+        "l": "s:16 c:teal",
+        "f": "sb:8 sa:4 hn"
+       },
+       "h3": {
+        "l": "s:14 c:teal",
+        "f": "sb:8 sa:4 hn"
+       }
+      },
+      "jobs": {
+       "num": {
+        "Figure": {
+         "ch": true,
+         "sep": "-"
+        }
+       }
+      }
+     },
+     "explain": "<ol><li>Insert Caption > Numbering > Include chapter number.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Chapter numbers need numbered headings.",
+    "Figure 2-1 is the first figure in chapter 2."
+   ]
+  },
+  {
+   "id": "a-table-of-figures",
+   "lesson": "a-table-of-figures",
+   "title": "A table of figures",
+   "intro": "<p>All captions with one label, with their pages.</p>",
+   "terms": [
+    {
+     "term": "Table of figures",
+     "say": "A list of all captions with one label, and their pages."
+    }
+   ],
+   "steps": [
+    "Click where the list should be.",
+    "Click <strong>Insert Table of Figures</strong>.",
+    "Choose the caption label."
+   ],
+   "word": {
+    "path": "References > Insert Table of Figures",
+    "note": "Choose the <strong>Caption label</strong> at the bottom of the box. Word writes no heading over the list, so type one."
+   },
+   "images": [
+    {
+     "src": "word-expert/table-of-figures.svg",
+     "alt": "A table of figures collects all the captions with one label, with their page numbers",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two figures",
+    "intro": "<p>Insert the list in the last line.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Houses",
+       "m": [
+        [
+         6,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "￼",
+       "m": [
+        [
+         1,
+         "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+        ]
+       ]
+      },
+      {
+       "t": "Figure 1 House A",
+       "m": [
+        [
+         16,
+         "i s:9 c:darkblue"
+        ]
+       ],
+       "f": "st:caption ls:1 sa:10 cp:Figure"
+      },
+      {
+       "t": "￼",
+       "m": [
+        [
+         1,
+         "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree"
+        ]
+       ]
+      },
+      {
+       "t": "Figure 2 The tree",
+       "m": [
+        [
+         17,
+         "i s:9 c:darkblue"
+        ]
+       ],
+       "f": "st:caption ls:1 sa:10 cp:Figure"
+      },
+      {
+       "t": "Figures"
+      },
+      {
+       "t": ""
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "tof"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     }
+    },
+    "explain": [
+     "Each line has a page number."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Captions typed by hand",
+     "why": "They are not in the list.",
+     "right": "Use Insert Caption"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Insert the list",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Houses",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 House A",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 2 The tree",
+        "m": [
+         [
+          17,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "Figures"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "tof"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Houses",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 House A",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 2 The tree",
+        "m": [
+         [
+          17,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "Figures"
+       },
+       {
+        "t": "Figure 1 House A\t1",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": "Figure 2 The tree\t1",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "explain": "<ol><li>Click in the last line. Insert Table of Figures > Figure > OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "One list for one label.",
+    "Only real captions come into the list."
+   ]
+  },
+  {
+   "id": "change-it-and-update-it",
+   "lesson": "change-it-and-update-it",
+   "title": "Update",
+   "intro": "<p>First the numbers, then the list.</p>",
+   "terms": [
+    {
+     "term": "Update entire table",
+     "say": "Makes the list again, with new words and new page numbers."
+    }
+   ],
+   "steps": [
+    "Press <kbd>Ctrl</kbd> + <kbd>A</kbd>, then <kbd>F9</kbd>.",
+    "Click <strong>Update Table &gt; Update entire table</strong>."
+   ],
+   "word": {
+    "path": "References > Update Table",
+    "win": "Ctrl + A, then F9",
+    "mac": "Command + A, then Fn + F9",
+    "note": "F9 updates all fields in the text. Our page has the button <strong>Update Fields (F9)</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/update-the-list.svg",
+     "alt": "After a change: first update the captions with F9, then update the entire table",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "New words",
+    "intro": "<p>The caption is new. Update the list.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "￼",
+       "m": [
+        [
+         1,
+         "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+        ]
+       ]
+      },
+      {
+       "t": "Figure 1 House A",
+       "m": [
+        [
+         16,
+         "i s:9 c:darkblue"
+        ]
+       ],
+       "f": "st:caption ls:1 sa:10 cp:Figure"
+      },
+      {
+       "t": "Figures"
+      },
+      {
+       "t": "Figure 1 The big house\t1",
+       "f": "sa:4 tg:Figure"
+      },
+      {
+       "t": ""
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "captions",
+      "tof"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     }
+    },
+    "explain": [
+     "The list has the words of the caption."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing in the list",
+     "why": "The next update deletes it.",
+     "right": "Change the caption"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Update it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 House A",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "Figures"
+       },
+       {
+        "t": "Figure 1 The big house\t1",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "captions",
+       "tof"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 House A",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "Figures"
+       },
+       {
+        "t": "Figure 1 House A\t1",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "explain": "<ol><li>Update Table > Update entire table.</li></ol>"
+    }
+   ],
+   "remember": [
+    "First F9 for the numbers, then Update entire table.",
+    "Never type in the list itself."
+   ]
+  },
+  {
+   "id": "mark-index-entries",
+   "lesson": "mark-index-entries",
+   "title": "Index entries",
+   "intro": "<p>A hidden field after an important word.</p>",
+   "terms": [
+    {
+     "term": "Index",
+     "say": "A list of important words at the end of a book, with page numbers."
+    },
+    {
+     "term": "Index entry",
+     "say": "A hidden field in the text. It says: put this word in the index."
+    },
+    {
+     "term": "Mark All",
+     "say": "Marks the first place of a word in every paragraph."
+    }
+   ],
+   "steps": [
+    "Select the word.",
+    "Click <strong>Mark Entry</strong>.",
+    "Click <strong>Mark</strong> or <strong>Mark All</strong>."
+   ],
+   "word": {
+    "path": "References > Mark Entry",
+    "win": "Alt + Shift + X",
+    "note": "In Word the box stays open, so that you can mark the next word. Word also turns on the paragraph marks (¶), and you see the entries."
+   },
+   "images": [
+    {
+     "src": "word-expert/index-entries.svg",
+     "alt": "An index entry is a hidden field after the word. The index at the end shows the word and its pages",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Every lift",
+    "intro": "<p>Mark all paragraphs with <strong>lift</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "The lift is new."
+      },
+      {
+       "t": "Call us if the lift stops."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "index"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     }
+    },
+    "explain": [
+     "Each paragraph has one entry."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Marking Lift and lift together",
+     "why": "Mark All looks at capital letters.",
+     "right": "Mark both"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Mark it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "The lift is new."
+       },
+       {
+        "t": "Call us if the lift stops."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "index"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The lift{XE \"lift\"} is new.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          8,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Call us if the lift{XE \"lift\"} stops.",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          7,
+          ""
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "explain": "<ol><li>Select lift. Mark Entry > Mark All.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Mark: this place. Mark All: every paragraph.",
+    "Mark All looks for the same capital letters."
+   ]
+  },
+  {
+   "id": "subentries-see-and-page-ranges",
+   "lesson": "subentries-see-and-page-ranges",
+   "title": "Special entries",
+   "intro": "<p>Subentry, cross-reference and page range.</p>",
+   "terms": [
+    {
+     "term": "Subentry",
+     "say": "An entry under another entry, such as dogs under pets."
+    },
+    {
+     "term": "Cross-reference in an index",
+     "say": "An entry that sends the reader to another word: cat, See pets."
+    },
+    {
+     "term": "Page range",
+     "say": "Pages from one to another, such as 5–8. It needs a bookmark."
+    }
+   ],
+   "steps": [
+    "Type the main entry and the subentry.",
+    "Or choose <strong>Cross-reference</strong>.",
+    "Or choose <strong>Page range</strong> and a bookmark."
+   ],
+   "word": {
+    "path": "References > Mark Entry",
+    "note": "For a page range, first select the pages and make a bookmark: <strong>Insert &gt; Bookmark</strong>. In our tasks the bookmark is there already."
+   },
+   "images": [
+    {
+     "src": "word-expert/subentries-see-ranges.svg",
+     "alt": "Three special index entries: a subentry under dogs, a See entry, and a page range",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Dogs under pets",
+    "intro": "<p>Mark <strong>dog</strong> as pets, subentry dogs.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "One dog is allowed."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "index"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     }
+    },
+    "explain": [
+     "The code has a colon."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "See with a page number",
+     "why": "The reader goes to the wrong place.",
+     "right": "A See entry has no page"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Mark it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "One dog is allowed."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "index"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "One dog{XE \"pets:dogs\"} is allowed.",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          16,
+          "xe"
+         ],
+         [
+          12,
+          ""
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "explain": "<ol><li>Select dog. Mark Entry: pets, dogs. Mark.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Subentry: under a word. See: go to another word.",
+    "A page range needs a bookmark."
+   ]
+  },
+  {
+   "id": "make-the-index-and-update-it",
+   "lesson": "make-the-index-and-update-it",
+   "title": "The index",
+   "intro": "<p>Word makes it from the entries.</p>",
+   "terms": [
+    {
+     "term": "Update Index",
+     "say": "Makes the index again from the entries in the text."
+    }
+   ],
+   "steps": [
+    "Hide the codes with ¶.",
+    "Click <strong>Insert Index</strong>.",
+    "After changes, click <strong>Update Index</strong>."
+   ],
+   "word": {
+    "path": "References > Insert Index",
+    "note": "The index can have 1 to 4 columns. Our page shows one column. Turn off ¶ before you insert or update it."
+   },
+   "images": [
+    {
+     "src": "word-expert/make-the-index.svg",
+     "alt": "The index is made from the entries. A change in the index itself is lost, so change the entry in the text",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A small index",
+    "intro": "<p>Insert the index in the last line.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "The rent{XE \"rent\"} is £450.",
+       "m": [
+        [
+         8,
+         ""
+        ],
+        [
+         11,
+         "xe"
+        ],
+        [
+         9,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "Index"
+      },
+      {
+       "t": ""
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "index"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     }
+    },
+    "explain": [
+     "It is sorted from A to Z."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Correcting the index",
+     "why": "The next update brings the mistake back.",
+     "right": "Correct the entry"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Insert it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "The rent{XE \"rent\"} is £450.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          9,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Index"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "index"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The rent{XE \"rent\"} is £450.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          9,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Index"
+       },
+       {
+        "t": "rent, 1",
+        "f": "sa:0 ix:1"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "ix": {
+        "cols": 2,
+        "right": false
+       }
+      }
+     },
+     "explain": "<ol><li>Click in the last line. Insert Index > OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Correct the entry in the text, not the index.",
+    "Hide the entries before you update the index."
+   ]
+  }
+ ]
+}

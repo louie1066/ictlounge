@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three page rules inside styles: keep with next, keep lines together, page break before</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Page rules belong in the style</text>
+  <rect x="24" y="62" width="592" height="104" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="44" y="96" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Keep with next</text>
+  <text x="44" y="126" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">A heading stays with</text>
+  <text x="44" y="150" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">the text under it.</text>
+  <rect x="400" y="70" width="80" height="88" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="510" y="70" width="80" height="88" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="24" y="178" width="592" height="104" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="44" y="212" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Keep lines together</text>
+  <text x="44" y="242" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">A short rule is never</text>
+  <text x="44" y="266" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">cut in two.</text>
+  <rect x="400" y="186" width="80" height="88" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="510" y="186" width="80" height="88" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="24" y="294" width="592" height="104" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="44" y="328" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Page break before</text>
+  <text x="44" y="358" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Each chapter starts</text>
+  <text x="44" y="382" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">on a new page.</text>
+  <rect x="400" y="302" width="80" height="88" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="510" y="302" width="80" height="88" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <path d="M410 84L470 84" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M410 100L470 100" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M410 116L446.0 116" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="518" y="80" width="64" height="12" rx="2" fill="#185abd" stroke="#185abd" stroke-width="1"/>
+  <path d="M518 104L582 104" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M518 120L582 120" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M518 136L556.4 136" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M410 200L470 200" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M410 216L470 216" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M410 232L446.0 232" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="516" y="194" width="68" height="40" rx="2" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M522 204L578 204" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M522 218L555.6 218" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M410 316L470 316" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M410 332L446.0 332" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="518" y="312" width="64" height="14" rx="2" fill="#b45309" stroke="#b45309" stroke-width="1"/>
+  <path d="M518 340L582 340" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M518 356L582 356" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M518 372L556.4 372" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="24" y="414" width="592" height="56" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="42" y="446" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Set once, and right in every document</text>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Square brackets give a set of characters: 0 to 9 is one digit. Curly brackets give how many: 2 comma 4 is two to four</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which characters, and how many?</text>
+  <rect x="168" y="74" width="150" height="64" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="243.0" y="116.5" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">[0-9]</text>
+  <rect x="324" y="74" width="150" height="64" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="399.0" y="116.5" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">{2,4}</text>
+  <path d="M243 146L160 190" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M399 146L480 190" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="24" y="200" width="284" height="150" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="232" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">[ ] = a set</text>
+  <text x="42" y="260" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">[0-9]   one digit</text>
+  <text x="42" y="287" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">[A-Z]   one capital</text>
+  <text x="42" y="314" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">[!a-z]  not a to z</text>
+  <rect x="332" y="200" width="284" height="150" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="350" y="232" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">{ } = how many</text>
+  <text x="350" y="260" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">{3}     exactly 3</text>
+  <text x="350" y="287" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">{2,}    2 or more</text>
+  <text x="350" y="314" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">{2,4}   2, 3 or 4</text>
+  <rect x="24" y="370" width="592" height="92" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="42" y="402" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">[0-9]{2,4} finds</text>
+  <text x="42" y="430" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">12     450     2027     but not 7</text>
+</svg>

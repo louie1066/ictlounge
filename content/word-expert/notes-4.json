@@ -1,0 +1,1104 @@
+{
+ "title": "Section 4 Notes: Styles and Page Layout",
+ "summary": "Notes for Word Expert Section 4: kinds of styles, style families, table styles, the Organizer, hyphenation, line numbers and page rules in a style, with practice tasks.",
+ "concepts": [
+  {
+   "id": "paragraph-character-and-linked-styles",
+   "lesson": "paragraph-character-and-linked-styles",
+   "title": "Three kinds of styles",
+   "intro": "<p>¶ for paragraphs, a for words, ¶a for both.</p>",
+   "terms": [
+    {
+     "term": "Paragraph style",
+     "say": "A style for the whole paragraph: its letters, its spaces and its place."
+    },
+    {
+     "term": "Character style",
+     "say": "A style for some words only."
+    },
+    {
+     "term": "Linked style",
+     "say": "A style that works for a paragraph or for some words."
+    }
+   ],
+   "steps": [
+    "Select the words.",
+    "Click <strong>New Style</strong>.",
+    "Choose the type <strong>Character</strong>."
+   ],
+   "word": {
+    "path": "Home > Styles > the small arrow in the corner > New Style",
+    "win": "Alt + Ctrl + Shift + S",
+    "mac": "Command + Option + Shift + S",
+    "note": "This opens the Styles pane. The button <strong>New Style</strong> is at the bottom (A+)."
+   },
+   "images": [
+    {
+     "src": "word-expert/three-kinds-of-styles.svg",
+     "alt": "A paragraph style is for the whole paragraph, a character style is for some words, and a linked style can do both",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A flat number",
+    "intro": "<p>Make the character style <strong>Flat Code</strong> (bold) for <strong>A7</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Flats",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "Flat A7 is free."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "xstyles"
+     ]
+    },
+    "explain": [
+     "The rest of the line stays normal."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A paragraph style for one word",
+     "why": "The whole line changes.",
+     "right": "Choose the type Character"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A style for words",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Flats",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Flat A7 is free."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "xstyles"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Flats",
+        "m": [
+         [
+          5,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Flat A7 is free.",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          2,
+          "b cs:y-Flat_Code"
+         ],
+         [
+          9,
+          ""
+         ]
+        ]
+       }
+      ],
+      "styles": {
+       "y-Flat_Code": {
+        "l": "b",
+        "f": "",
+        "base": "normal",
+        "ty": "char"
+       }
+      }
+     },
+     "explain": "<ol><li>Select A7. New Style: Flat Code, Character, Bold.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Whole paragraph: paragraph style. Some words: character style.",
+    "In the list of styles, ¶ and a show you the kind."
+   ]
+  },
+  {
+   "id": "style-families",
+   "lesson": "style-families",
+   "title": "Style families",
+   "intro": "<p>A child style takes everything from its parent, except its own changes.</p>",
+   "terms": [
+    {
+     "term": "Based on",
+     "say": "A style gets everything from its parent style, except what you change in it."
+    },
+    {
+     "term": "Style for following paragraph",
+     "say": "The style that comes when you press Enter at the end."
+    }
+   ],
+   "steps": [
+    "Make a base style with the font.",
+    "Base the other styles on it.",
+    "Choose the style for the following paragraph."
+   ],
+   "word": {
+    "path": "Home > Styles > right-click a style > Modify",
+    "note": "The choices <strong>Style based on</strong> and <strong>Style for following paragraph</strong> are at the top of the box."
+   },
+   "images": [
+    {
+     "src": "word-expert/style-family-tree.svg",
+     "alt": "The base style has the font Calibri. Three styles are based on it. When the base changes to Georgia, all of them change",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A new font",
+    "intro": "<p>Change <strong>GR Base</strong> to <strong>Georgia</strong>. The text follows.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Rent"
+      },
+      {
+       "t": "Pay on the first day.",
+       "m": [
+        [
+         21,
+         "f:calibri s:11"
+        ]
+       ],
+       "f": "st:x-GR_Body sa:6"
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "xstyles"
+     ],
+     "styles": {
+      "x-GR_Base": {
+       "l": "f:calibri s:11",
+       "f": "sa:6",
+       "base": "normal"
+      },
+      "x-GR_Body": {
+       "l": "f:calibri s:11",
+       "f": "sa:6",
+       "base": "x-GR_Base"
+      }
+     }
+    },
+    "explain": [
+     "GR Body is based on GR Base."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Every style is based on Normal",
+     "why": "One change in Normal changes all of Word's text too.",
+     "right": "Make your own base style"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Change the parent",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Rent"
+       },
+       {
+        "t": "Pay on the first day.",
+        "m": [
+         [
+          21,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-GR_Body sa:6"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "xstyles"
+      ],
+      "styles": {
+       "x-GR_Base": {
+        "l": "f:calibri s:11",
+        "f": "sa:6",
+        "base": "normal"
+       },
+       "x-GR_Body": {
+        "l": "f:calibri s:11",
+        "f": "sa:6",
+        "base": "x-GR_Base"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Rent"
+       },
+       {
+        "t": "Pay on the first day.",
+        "m": [
+         [
+          21,
+          "f:georgia s:11"
+         ]
+        ],
+        "f": "st:x-GR_Body sa:6"
+       }
+      ],
+      "styles": {
+       "x-GR_Body": {
+        "l": "f:georgia s:11",
+        "f": "sa:6",
+        "base": "x-GR_Base"
+       },
+       "x-GR_Base": {
+        "l": "f:georgia s:11",
+        "f": "sa:6",
+        "base": "normal"
+       }
+      }
+     },
+     "explain": "<ol><li>Modify Style > GR Base > Georgia > OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Put the font of the company into one base style, and base the others on it.",
+    "Choose the style for the following paragraph, and Enter does the work."
+   ]
+  },
+  {
+   "id": "make-your-own-table-style",
+   "lesson": "make-your-own-table-style",
+   "title": "Table styles",
+   "intro": "<p>Colors, borders and the header row in one style.</p>",
+   "terms": [
+    {
+     "term": "Table style",
+     "say": "A saved look for tables: colors, borders and the header row."
+    },
+    {
+     "term": "Header row",
+     "say": "The first row of a table, with the names of the columns."
+    },
+    {
+     "term": "Banded rows",
+     "say": "Every second row has another color, so that long rows are easy to read."
+    }
+   ],
+   "steps": [
+    "Click <strong>Table Design &gt; New Table Style</strong>.",
+    "Format the header row, then the banded rows.",
+    "Click in a table and choose the style."
+   ],
+   "word": {
+    "path": "Table Design > Table Styles > New Table Style",
+    "note": "Under <strong>Apply formatting to</strong>, choose <strong>Header row</strong> first and format it. Then choose <strong>Odd banded rows</strong>, and so on."
+   },
+   "images": [
+    {
+     "src": "word-expert/table-style.svg",
+     "alt": "A table style says how the header row, the banded rows and the borders look. Two tables with the same style look the same",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "GR Table",
+    "intro": "<p>Make the style <strong>GR Table</strong> with a dark blue, bold header row. Use it.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Bins",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      {
+       "t": "Day",
+       "f": "ls:1 sa:0",
+       "c": "0,0,1,1;none;tlbr;0;5,5"
+      },
+      {
+       "t": "Bin",
+       "f": "ls:1 sa:0",
+       "c": "0,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Monday",
+       "f": "ls:1 sa:0",
+       "c": "1,0,1,1;none;tlbr"
+      },
+      {
+       "t": "blue",
+       "f": "ls:1 sa:0",
+       "c": "1,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Friday",
+       "f": "ls:1 sa:0",
+       "c": "2,0,1,1;none;tlbr"
+      },
+      {
+       "t": "green",
+       "f": "ls:1 sa:0",
+       "c": "2,1,1,1;none;tlbr"
+      },
+      ""
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "tstyle"
+     ]
+    },
+    "explain": [
+     "The words in the header row are white."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Coloring every table by hand",
+     "why": "They are never quite the same.",
+     "right": "Use a table style"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make and use it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Bins",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;5,5"
+       },
+       {
+        "t": "Bin",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "blue",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "green",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "tstyle"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Bins",
+        "m": [
+         [
+          4,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Day",
+        "m": [
+         [
+          3,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;darkblue;tlbr;1;5,5"
+       },
+       {
+        "t": "Bin",
+        "m": [
+         [
+          3,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;darkblue;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "blue",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "green",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "jobs": {
+       "ts": {
+        "GR Table": {
+         "head": "darkblue",
+         "bold": true,
+         "band": "none",
+         "line": "all"
+        }
+       },
+       "tson": [
+        "GR Table"
+       ]
+      }
+     },
+     "explain": "<ol><li>Table Styles > New Table Style: GR Table, Dark Blue, Bold.</li><li>Click in the table. Table Styles > GR Table.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Make a table style once and use it for every table.",
+    "Change the style, and all its tables change."
+   ]
+  },
+  {
+   "id": "copy-styles-to-another-document",
+   "lesson": "copy-styles-to-another-document",
+   "title": "The Organizer",
+   "intro": "<p>It copies styles, not text.</p>",
+   "terms": [
+    {
+     "term": "Organizer",
+     "say": "A box that copies styles from one file to another."
+    }
+   ],
+   "steps": [
+    "Open <strong>Manage Styles &gt; Import/Export</strong>.",
+    "Open the other file.",
+    "Choose the styles and click <strong>Copy</strong>."
+   ],
+   "word": {
+    "path": "Styles pane > Manage Styles > Import/Export",
+    "note": "The left side shows your document. The right side shows Normal.dotm: click <strong>Close File</strong>, then <strong>Open File</strong>, and choose <strong>All Word Documents</strong>. On a Mac: <strong>Tools &gt; Templates and Add-ins &gt; Organizer</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/copy-styles.svg",
+     "alt": "The Organizer copies styles from the company file into another document. The text there gets the new look at once",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One style",
+    "intro": "<p>Copy <strong>GR Title</strong> and give it to the first line.</p>",
+    "doc": {
+     "paras": [
+      "Garden",
+      "It is open all day."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "xstyles",
+      "organizer"
+     ],
+     "from": {
+      "company.docx": {
+       "styles": {
+        "x-GR_Title": {
+         "l": "b f:georgia s:20",
+         "f": "sa:6",
+         "base": "normal"
+        }
+       }
+      }
+     }
+    },
+    "explain": [
+     "The style was not there before."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Copying text to get its style",
+     "why": "You must delete the text again.",
+     "right": "Use the Organizer"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Copy a style",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       "Garden",
+       "It is open all day."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "xstyles",
+       "organizer"
+      ],
+      "from": {
+       "company.docx": {
+        "styles": {
+         "x-GR_Title": {
+          "l": "b f:georgia s:20",
+          "f": "sa:6",
+          "base": "normal"
+         }
+        }
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Garden",
+        "m": [
+         [
+          6,
+          "b f:georgia s:20"
+         ]
+        ],
+        "f": "st:x-GR_Title sa:6"
+       },
+       {
+        "t": "It is open all day."
+       }
+      ],
+      "styles": {
+       "x-GR_Title": {
+        "l": "b f:georgia s:20",
+        "f": "sa:6",
+        "base": "normal"
+       }
+      }
+     },
+     "explain": "<ol><li>Import/Export > GR Title > Copy.</li><li>Click in Garden. Styles > GR Title.</li></ol>"
+    }
+   ],
+   "remember": [
+    "The Organizer copies styles without copying text.",
+    "If both files have a style with the same name, the copied one wins."
+   ]
+  },
+  {
+   "id": "hyphenation",
+   "lesson": "hyphenation",
+   "title": "Hyphenation",
+   "intro": "<p>Word breaks long words at the end of a line.</p>",
+   "terms": [
+    {
+     "term": "Hyphenation",
+     "say": "Breaking a long word at the end of a line, with a small line (-)."
+    }
+   ],
+   "steps": [
+    "Click <strong>Layout &gt; Hyphenation &gt; Automatic</strong>.",
+    "Limit the hyphens in the options.",
+    "Use <strong>Don’t hyphenate</strong> for headings."
+   ],
+   "word": {
+    "path": "Layout > Hyphenation",
+    "note": "Word knows how to break words in many languages. The proofing language of the text decides which rules it uses. Our page has a list of words for each task."
+   },
+   "images": [
+    {
+     "src": "word-expert/hyphenation.svg",
+     "alt": "Without hyphens the right side has big gaps. With hyphens the long word is broken at the end of the line and the gaps are small",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A narrow text",
+    "intro": "<p>Turn automatic hyphenation on.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "The maintenance of every apartment is our responsibility.",
+       "f": "al:justify"
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "hyph"
+     ],
+     "hy": {
+      "documentation": "doc|u|men|ta|tion",
+      "responsibility": "re|spon|si|bil|i|ty",
+      "information": "in|for|ma|tion",
+      "neighborhood": "neigh|bor|hood",
+      "immediately": "im|me|di|ate|ly",
+      "temperature": "tem|per|a|ture",
+      "maintenance": "main|te|nance",
+      "electricity": "elec|tric|i|ty",
+      "apartment": "apart|ment",
+      "haddadstone": "had|dad|stone"
+     },
+     "slim": true
+    },
+    "explain": [
+     "The holes are smaller."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing a - yourself",
+     "why": "After a change it is in the middle of the line.",
+     "right": "Let Word do it"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Switch it on",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "The maintenance of every apartment is our responsibility.",
+        "f": "al:justify"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "hyph"
+      ],
+      "hy": {
+       "documentation": "doc|u|men|ta|tion",
+       "responsibility": "re|spon|si|bil|i|ty",
+       "information": "in|for|ma|tion",
+       "neighborhood": "neigh|bor|hood",
+       "immediately": "im|me|di|ate|ly",
+       "temperature": "tem|per|a|ture",
+       "maintenance": "main|te|nance",
+       "electricity": "elec|tric|i|ty",
+       "apartment": "apart|ment",
+       "haddadstone": "had|dad|stone"
+      },
+      "slim": true
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The maintenance of every apartment is our responsibility.",
+        "f": "al:justify"
+       }
+      ],
+      "jobs": {
+       "hy": {
+        "m": "auto",
+        "zone": 0.75,
+        "limit": 0
+       }
+      }
+     },
+     "explain": "<ol><li>Hyphenation > Automatic.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Automatic hyphenation works again after every change. Manual does not.",
+    "Do not hyphenate headings and names."
+   ]
+  },
+  {
+   "id": "line-numbers",
+   "lesson": "line-numbers",
+   "title": "Line numbers",
+   "intro": "<p>Numbers in the margin for people who talk about a text.</p>",
+   "terms": [
+    {
+     "term": "Line numbers",
+     "say": "A number in the margin beside every line."
+    },
+    {
+     "term": "Suppress",
+     "say": "Leave out. A suppressed paragraph has no line numbers."
+    }
+   ],
+   "steps": [
+    "Click <strong>Layout &gt; Line Numbers &gt; Continuous</strong>.",
+    "Suppress them for headings."
+   ],
+   "word": {
+    "path": "Layout > Line Numbers",
+    "note": "<strong>Start at</strong> and <strong>Count by</strong> are in <strong>Line Numbering Options &gt; Line Numbers</strong>. Text in tables, text boxes and footnotes has no line numbers."
+   },
+   "images": [
+    {
+     "src": "word-expert/line-numbers.svg",
+     "alt": "A page with a number beside every line. The heading has no number because its numbers are suppressed",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "An agreement",
+    "intro": "<p>Number all the lines.</p>",
+    "doc": {
+     "paras": [
+      "The tenant pays £40 a month.",
+      "The rent day is the first day of the month."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "linenos"
+     ]
+    },
+    "explain": [
+     "The numbers are not a part of the text."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing numbers in front of the lines",
+     "why": "They move with the text.",
+     "right": "Use Line Numbers"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Number the lines",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       "The tenant pays £40 a month.",
+       "The rent day is the first day of the month."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "linenos"
+      ]
+     },
+     "solution": {
+      "paras": [
+       "The tenant pays £40 a month.",
+       "The rent day is the first day of the month."
+      ],
+      "jobs": {
+       "ln": {
+        "m": "cont",
+        "from": 1,
+        "by": 1
+       }
+      }
+     },
+     "explain": "<ol><li>Line Numbers > Continuous.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Line numbers help people to talk about a text.",
+    "Suppress the numbers for headings and signatures."
+   ]
+  },
+  {
+   "id": "page-rules-inside-a-style",
+   "lesson": "page-rules-inside-a-style",
+   "title": "Page rules",
+   "intro": "<p>The style decides where a page ends.</p>",
+   "terms": [
+    {
+     "term": "Page break before",
+     "say": "A setting that starts a paragraph on a new page."
+    },
+    {
+     "term": "Keep lines together",
+     "say": "A setting that never cuts a paragraph in two."
+    }
+   ],
+   "steps": [
+    "Open <strong>Modify Style</strong>.",
+    "Choose <strong>Format &gt; Paragraph &gt; Line and Page Breaks</strong>.",
+    "Tick the rule."
+   ],
+   "word": {
+    "path": "Modify Style > Format > Paragraph > Line and Page Breaks",
+    "note": "In this box you also find <strong>Suppress line numbers</strong> and <strong>Don’t hyphenate</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/page-rules-in-a-style.svg",
+     "alt": "Three page rules inside styles: keep with next, keep lines together, page break before",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "New chapters",
+    "intro": "<p>Every chapter starts on a new page.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Chapter 1",
+       "m": [
+        [
+         9,
+         "b s:18"
+        ]
+       ],
+       "f": "st:x-GR_Chapter"
+      },
+      {
+       "t": "Some text."
+      },
+      {
+       "t": "Chapter 2",
+       "m": [
+        [
+         9,
+         "b s:18"
+        ]
+       ],
+       "f": "st:x-GR_Chapter"
+      },
+      {
+       "t": "More text."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "xstyles"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "styles": {
+      "x-GR_Chapter": {
+       "l": "b s:18",
+       "f": "",
+       "base": "normal"
+      }
+     }
+    },
+    "explain": [
+     "One tick, and both chapters move."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Many Enters before a chapter",
+     "why": "One new sentence, and all is wrong.",
+     "right": "Page break before"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Tick the rule",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Chapter 1",
+        "m": [
+         [
+          9,
+          "b s:18"
+         ]
+        ],
+        "f": "st:x-GR_Chapter"
+       },
+       {
+        "t": "Some text."
+       },
+       {
+        "t": "Chapter 2",
+        "m": [
+         [
+          9,
+          "b s:18"
+         ]
+        ],
+        "f": "st:x-GR_Chapter"
+       },
+       {
+        "t": "More text."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "xstyles"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "x-GR_Chapter": {
+        "l": "b s:18",
+        "f": "",
+        "base": "normal"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Chapter 1",
+        "m": [
+         [
+          9,
+          "b s:18"
+         ]
+        ],
+        "f": "st:x-GR_Chapter pb"
+       },
+       {
+        "t": "Some text."
+       },
+       {
+        "t": "Chapter 2",
+        "m": [
+         [
+          9,
+          "b s:18"
+         ]
+        ],
+        "f": "st:x-GR_Chapter pb"
+       },
+       {
+        "t": "More text."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "x-GR_Chapter": {
+        "l": "b s:18",
+        "f": "pb",
+        "base": "normal"
+       }
+      }
+     },
+     "explain": "<ol><li>Modify Style > GR Chapter > Page break before > OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Put page rules into the style, not into single paragraphs.",
+    "Page break before is safer than a page break that you type."
+   ]
+  }
+ ]
+}

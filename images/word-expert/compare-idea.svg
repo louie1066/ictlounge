@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The original document plus the revised document makes a third document with the differences as tracked changes</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two files in, one new file out</text>
+  <text x="118" y="78" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">original</text>
+  <rect x="24" y="90" width="188" height="150" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="40" y="130" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Rent: £450</text>
+  <path d="M40 154L196 154" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M40 170L196 170" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M40 186L133.6 186" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="118" y="278" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">revised</text>
+  <rect x="24" y="290" width="188" height="150" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="40" y="330" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Rent: £470</text>
+  <path d="M40 354L196 354" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M40 370L196 370" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M40 386L133.6 386" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="262" y="276" font-size="21" text-anchor="middle" fill="#185abd" font-weight="700" xml:space="preserve">Compare</text>
+  <path d="M222 170L322 232" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M222 366L322 304" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="476" y="78" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">a third document</text>
+  <rect x="336" y="90" width="280" height="260" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <text x="356" y="136" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Rent:</text>
+  <text x="414" y="136" font-size="22" text-anchor="start" fill="#b91c1c" xml:space="preserve">£450</text>
+  <path d="M410 129L466 129" stroke="#b91c1c" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="476" y="136" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">£470</text>
+  <path d="M474 144L532 144" stroke="#15803d" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M356 170L596 170" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M356 186L596 186" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M356 202L596 202" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M356 218L596 218" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M356 234L596 234" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M356 250L596 250" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M356 266L596 266" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M356 282L500.0 282" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="336" y="364" width="280" height="76" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="354" y="396" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Two old files:</text>
+  <text x="354" y="424" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">not changed</text>
+</svg>

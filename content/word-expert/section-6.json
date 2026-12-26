@@ -1,0 +1,2870 @@
+{
+ "lessons": [
+  {
+   "id": "autotext-type-less",
+   "title": "AutoText: Type Less",
+   "summary": "Type three letters, press F3, and get a whole address.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The same address, twenty times a day",
+     "html": "<p>Lena types “Gannet Row Homes, 3 Harbour Road” in every letter. That is 32 signs and sometimes a mistake. With <strong>AutoText</strong> she types <strong>gra</strong> and presses <kbd>F3</kbd>.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Building block",
+       "say": "A piece of a document that is saved, so that you can use it again."
+      },
+      {
+       "word": "AutoText",
+       "say": "A text that comes when you type its name and press F3."
+      },
+      {
+       "word": "F3",
+       "say": "The key that puts in a building block after you typed its name."
+      }
+     ],
+     "image": {
+      "src": "word-expert/autotext-f3.svg",
+      "alt": "Type the short name gra and press F3. Word replaces it with the full address",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Insert > Quick Parts > AutoText > Save Selection to AutoText Gallery",
+      "win": "F3",
+      "note": "Type the name of the block, and then press <strong>F3</strong>. On some laptops you must hold <kbd>Fn</kbd> too. On a Mac: <strong>Insert &gt; AutoText</strong>. On our page there is also a button <strong>F3</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which name is best for an AutoText with the address?",
+     "options": [
+      "gra",
+      "the",
+      "address of our company in Harbour Road",
+      "rent"
+     ],
+     "answer": 0,
+     "explain": "It is short, and you never type it as a real word."
+    },
+    {
+     "type": "learn",
+     "title": "Make gra",
+     "html": "<ol><li>Select the line with the address. (Use <strong>Select paragraph</strong> on a phone.)</li><li>Click <strong>Quick Parts</strong> &gt; <strong>Save Selection to AutoText Gallery</strong>. Name: <strong>gra</strong>. Click <strong>OK</strong>.</li><li>Click in the last line. Type <strong>gra</strong>.</li><li>Press <kbd>F3</kbd>, or click the button <strong>F3</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       "Dear Ms Ito",
+       "Please bring the keys to",
+       "Gannet Row Homes, 3 Harbour Road",
+       "Our address:",
+       ""
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "bblocks"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      },
+      "jobs": {
+       "bb": []
+      }
+     },
+     "cheat": [
+      {
+       "code": "AutoText",
+       "say": "Save a text with a short name"
+      },
+      {
+       "code": "F3",
+       "say": "Put it in after its name"
+      }
+     ],
+     "remember": [
+      "Type the name, press F3, and the text is there.",
+      "Give AutoText a short name that is not a real word."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You type gra and press F3. The address comes. What happens to the letters gra?",
+     "options": [
+      "They go away",
+      "They stay before the address",
+      "They stay after the address",
+      "They are bold"
+     ],
+     "answer": 0,
+     "explain": "Word replaces the name with the text."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Type the [[name]] of the block.",
+      "Then press [[F3]].",
+      "Give it a [[short]] name."
+     ],
+     "extra": [
+      "F7",
+      "long"
+     ],
+     "explain": "F3 works for all building blocks, not only for AutoText."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the office moved",
+     "html": "<p>The AutoText <strong>gra</strong> still has the old address, 9 Station Street.</p><ol><li>Correct line 2 of the letter: <strong>Gannet Row Homes, 3 Harbour Road</strong>.</li><li>Save it as AutoText with the <strong>same name</strong>, gra.</li><li>In the empty last line, type <strong>gra</strong> and press F3.</li></ol>",
+     "doc": {
+      "paras": [
+       "Your key is ready. Come to",
+       "Gannet Row Homes, 9 Station Street",
+       "New letter: come to",
+       ""
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "bblocks"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "gra",
+         "g": "AutoText",
+         "c": "General",
+         "d": "",
+         "s": "Normal.dotm",
+         "o": "here",
+         "p": [
+          {
+           "t": "Gannet Row Homes, 9 Station Street"
+          }
+         ],
+         "part": false
+        }
+       ]
+      }
+     },
+     "hint": "Change only 9 Station Street. Then select the whole line and save it.",
+     "checks": [
+      {
+       "type": "block",
+       "label": "gra has the new address",
+       "fail": "Your document {got}. Save the new line with the name gra.",
+       "name": "gra",
+       "is": {
+        "g": "AutoText"
+       },
+       "says": [
+        "3 Harbour Road"
+       ],
+       "lacks": [
+        "Station"
+       ]
+      },
+      {
+       "type": "reads",
+       "label": "The old address is not in the letter",
+       "fail": "Your document {got}. Correct line 2.",
+       "has": [],
+       "lacks": [
+        "Station Street"
+       ]
+      },
+      {
+       "type": "lines",
+       "label": "The new address is in both places",
+       "fail": "Your document {got}. Use gra and F3 in the last line.",
+       "is": [
+        "Your key is ready. Come to",
+        "Gannet Row Homes, 3 Harbour Road",
+        "New letter: come to",
+        "Gannet Row Homes, 3 Harbour Road"
+       ]
+      }
+     ],
+     "solution": [
+      "Change line 2 to: Gannet Row Homes, 3 Harbour Road",
+      "Select line 2. Click Quick Parts > Save Selection to AutoText Gallery. Name: gra. Click OK. Word replaces the old one.",
+      "Click in the last line. Type gra. Press F3."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Your key is ready. Come to"
+       },
+       {
+        "t": "Gannet Row Homes, 3 Harbour Road"
+       },
+       {
+        "t": "New letter: come to"
+       },
+       {
+        "t": "Gannet Row Homes, 3 Harbour Road"
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "gra",
+         "g": "AutoText",
+         "c": "General",
+         "d": "",
+         "s": "Normal.dotm",
+         "o": "here",
+         "p": [
+          {
+           "t": "Gannet Row Homes, 3 Harbour Road",
+           "k": false
+          }
+         ],
+         "part": false
+        }
+       ],
+       "f3": 1
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two short names",
+     "html": "<ol><li>Save line 1 as AutoText: <strong>gra</strong>. Save line 2 as AutoText: <strong>grh</strong>.</li><li>Under “Letter to Mr Ng” there are two empty lines. Use F3 to put the address in the first one and the office hours in the second one.</li></ol>",
+     "doc": {
+      "paras": [
+       "Gannet Row Homes, 3 Harbour Road",
+       "Office hours: Monday to Friday, 9:00 to 17:00",
+       "Letter to Mr Ng",
+       "",
+       ""
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "bblocks"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      },
+      "jobs": {
+       "bb": []
+      }
+     },
+     "hint": "Click in the empty line, type the name, press F3.",
+     "checks": [
+      {
+       "type": "block",
+       "label": "gra has the address",
+       "fail": "Your document {got}. Select line 1 and save it.",
+       "name": "gra",
+       "is": {
+        "g": "AutoText"
+       },
+       "says": [
+        "Harbour Road"
+       ]
+      },
+      {
+       "type": "block",
+       "label": "grh has the office hours",
+       "fail": "Your document {got}. Select line 2 and save it.",
+       "name": "grh",
+       "is": {
+        "g": "AutoText"
+       },
+       "says": [
+        "9:00 to 17:00"
+       ]
+      },
+      {
+       "type": "lines",
+       "label": "Both texts are in the letter",
+       "fail": "Your document {got}. Look at the two empty lines.",
+       "is": [
+        "Gannet Row Homes, 3 Harbour Road",
+        "Office hours: Monday to Friday, 9:00 to 17:00",
+        "Letter to Mr Ng",
+        "Gannet Row Homes, 3 Harbour Road",
+        "Office hours: Monday to Friday, 9:00 to 17:00"
+       ]
+      }
+     ],
+     "solution": [
+      "Select line 1. Save it as AutoText: gra. Select line 2. Save it as AutoText: grh.",
+      "Click in the first empty line. Type gra. Press F3.",
+      "Click in the next empty line. Type grh. Press F3."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes, 3 Harbour Road"
+       },
+       {
+        "t": "Office hours: Monday to Friday, 9:00 to 17:00"
+       },
+       {
+        "t": "Letter to Mr Ng"
+       },
+       {
+        "t": "Gannet Row Homes, 3 Harbour Road"
+       },
+       {
+        "t": "Office hours: Monday to Friday, 9:00 to 17:00"
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "gra",
+         "g": "AutoText",
+         "c": "General",
+         "d": "",
+         "s": "Normal.dotm",
+         "o": "here",
+         "p": [
+          {
+           "t": "Gannet Row Homes, 3 Harbour Road",
+           "k": false
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "grh",
+         "g": "AutoText",
+         "c": "General",
+         "d": "",
+         "s": "Normal.dotm",
+         "o": "here",
+         "p": [
+          {
+           "t": "Office hours: Monday to Friday, 9:00 to 17:00",
+           "k": false
+          }
+         ],
+         "part": false
+        }
+       ],
+       "f3": 2
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "make-a-quick-part",
+   "title": "Make a Quick Part: Name, Gallery, Category, Save In",
+   "summary": "Save text with its look, in a place where you find it again.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The pet rule",
+     "html": "<p>Every agreement has the same rule about pets. A <strong>Quick Part</strong> keeps it, with its look. The box asks a few questions: what is its name, in which menu is it, in which group, and who can use it?</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Quick Part",
+       "say": "A building block that is in the menu Insert > Quick Parts."
+      },
+      {
+       "word": "Gallery",
+       "say": "The menu in which Word shows a building block."
+      },
+      {
+       "word": "Category",
+       "say": "A group of building blocks in one gallery."
+      }
+     ],
+     "image": {
+      "src": "word-expert/quick-part-settings.svg",
+      "alt": "The box for a new building block asks for name, gallery, category, description, save in and options",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Insert > Quick Parts > Save Selection to Quick Part Gallery",
+      "win": "Alt + F3",
+      "note": "If you select the paragraph mark (¶) too, the block keeps the look of its paragraph. Without it, the block takes the look of the text around it."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You choose the gallery Quick Parts for your block. Where do you find the block later?",
+     "options": [
+      "In the menu Insert > Quick Parts",
+      "In the menu Home > Styles",
+      "In the header",
+      "In File > Open"
+     ],
+     "answer": 0,
+     "explain": "The gallery is the menu."
+    },
+    {
+     "type": "learn",
+     "title": "Save the pet rule",
+     "html": "<ol><li>Select the two lines <strong>Pets</strong> and <strong>One cat ...</strong></li><li>Click <strong>Quick Parts</strong> &gt; <strong>Save Selection to Quick Part Gallery</strong>.</li><li>Name: <strong>Pet rule</strong>. Category: <strong>Agreements</strong>. Options: <strong>own paragraph</strong>. Click <strong>OK</strong>.</li><li>Click in the line <strong>Agreement for flat B2</strong>. Click <strong>Quick Parts</strong> &gt; <strong>Pet rule</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       "Agreement for flat A7",
+       "Pets",
+       "One cat or one small dog is allowed. The tenant pays for damage.",
+       "Agreement for flat B2",
+       "Pets"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "bblocks"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      },
+      "jobs": {
+       "bb": []
+      }
+     },
+     "cheat": [
+      {
+       "code": "Name",
+       "say": "What you type or click"
+      },
+      {
+       "code": "Gallery",
+       "say": "In which menu it is"
+      },
+      {
+       "code": "Category",
+       "say": "In which group it is"
+      },
+      {
+       "code": "Save in",
+       "say": "Which template keeps it"
+      }
+     ],
+     "remember": [
+      "Name, gallery, category, save in: these four tell you where to find a block.",
+      "To change the text of a block, save it again with the same name."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You save a new text with the same name, gallery and category as an old block. What does Word do?",
+     "options": [
+      "It asks if it should replace the old one",
+      "It makes a second block",
+      "It deletes both",
+      "It changes the name"
+     ],
+     "answer": 0,
+     "explain": "Say Yes, and the block has the new text."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The menu of a block is its [[gallery]].",
+      "The group of a block is its [[category]].",
+      "The shortcut for a new block: [[Alt]] + F3"
+     ],
+     "extra": [
+      "Shift",
+      "font"
+     ],
+     "explain": "You can type a new category in our box. In Word, choose Create New Category."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a closing with one line",
+     "html": "<p>The Quick Part <strong>Closing</strong> has only the first line. It needs all <strong>three</strong> lines.</p><ol><li>Select the first three lines and save them again. Name <strong>Closing</strong>, category <strong>Letters</strong>.</li><li>Put the block at the end of the letter to Ms Ito.</li></ol>",
+     "doc": {
+      "paras": [
+       "Please call us if you have a question.",
+       "Kind regards",
+       "Lena Berg, Gannet Row Homes",
+       "Letter to Ms Ito",
+       "Your new key is ready."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "bblocks"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "Closing",
+         "g": "Quick Parts",
+         "c": "Letters",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Please call us if you have a question."
+          }
+         ],
+         "part": false
+        }
+       ]
+      }
+     },
+     "hint": "Same name and same category: then Word replaces the old block.",
+     "checks": [
+      {
+       "type": "block",
+       "label": "Closing has three lines",
+       "fail": "Your document {got}. Select all three lines before you save.",
+       "name": "Closing",
+       "is": {
+        "g": "Quick Parts",
+        "c": "Letters"
+       },
+       "says": [
+        "Please call us if you have a question.",
+        "Kind regards",
+        "Lena Berg, Gannet Row Homes"
+       ]
+      },
+      {
+       "type": "lines",
+       "label": "The closing is at the end of the letter",
+       "fail": "Your document {got}. Click in the last line, and then choose Closing.",
+       "is": [
+        "Please call us if you have a question.",
+        "Kind regards",
+        "Lena Berg, Gannet Row Homes",
+        "Letter to Ms Ito",
+        "Your new key is ready.",
+        "Please call us if you have a question.",
+        "Kind regards",
+        "Lena Berg, Gannet Row Homes"
+       ]
+      }
+     ],
+     "solution": [
+      "Select the first three lines. Click Quick Parts > Save Selection to Quick Part Gallery. Name: Closing. Category: Letters. Click OK.",
+      "Click in the last line. Click Quick Parts > Closing."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Please call us if you have a question."
+       },
+       {
+        "t": "Kind regards"
+       },
+       {
+        "t": "Lena Berg, Gannet Row Homes"
+       },
+       {
+        "t": "Letter to Ms Ito"
+       },
+       {
+        "t": "Your new key is ready."
+       },
+       {
+        "t": "Please call us if you have a question."
+       },
+       {
+        "t": "Kind regards"
+       },
+       {
+        "t": "Lena Berg, Gannet Row Homes"
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "Closing",
+         "g": "Quick Parts",
+         "c": "Letters",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Please call us if you have a question.",
+           "k": false
+          },
+          {
+           "t": "Kind regards",
+           "k": false
+          },
+          {
+           "t": "Lena Berg, Gannet Row Homes",
+           "k": false
+          }
+         ],
+         "part": false
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the quiet hours",
+     "html": "<ol><li>Save the heading and the text about quiet hours as a Quick Part. Name <strong>Quiet hours</strong>, category <strong>Agreements</strong>, description <strong>Heading and rule</strong>, option <strong>own paragraph</strong>.</li><li>Put it under <strong>Agreement for flat C3</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Quiet hours",
+        "look": "b s:14 c:darkblue"
+       },
+       "Quiet hours start at 22:00 and end at 7:00.",
+       "Agreement for flat C3"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "bblocks"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      },
+      "jobs": {
+       "bb": []
+      }
+     },
+     "hint": "Select both lines.",
+     "checks": [
+      {
+       "type": "block",
+       "label": "Quiet hours has the right settings",
+       "fail": "Your document {got}. Use the Organizer, or save it again.",
+       "name": "Quiet hours",
+       "is": {
+        "g": "Quick Parts",
+        "c": "Agreements",
+        "d": "Heading and rule",
+        "o": "para"
+       },
+       "says": [
+        "22:00"
+       ]
+      },
+      {
+       "type": "lines",
+       "label": "The block is under flat C3",
+       "fail": "Your document {got}. Click in the last line, and then choose Quiet hours.",
+       "is": [
+        "Quiet hours",
+        "Quiet hours start at 22:00 and end at 7:00.",
+        "Agreement for flat C3",
+        "Quiet hours",
+        "Quiet hours start at 22:00 and end at 7:00."
+       ]
+      }
+     ],
+     "solution": [
+      "Select both lines. Save them as a Quick Part: Quiet hours, category Agreements, description Heading and rule, Insert content in its own paragraph.",
+      "Click in the line Agreement for flat C3. Click Quick Parts > Quiet hours."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Quiet hours",
+        "m": [
+         [
+          11,
+          "b s:14 c:darkblue"
+         ]
+        ]
+       },
+       {
+        "t": "Quiet hours start at 22:00 and end at 7:00."
+       },
+       {
+        "t": "Agreement for flat C3"
+       },
+       {
+        "t": "Quiet hours",
+        "m": [
+         [
+          11,
+          "b s:14 c:darkblue"
+         ]
+        ]
+       },
+       {
+        "t": "Quiet hours start at 22:00 and end at 7:00."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "Quiet hours",
+         "g": "Quick Parts",
+         "c": "Agreements",
+         "d": "Heading and rule",
+         "s": "Building Blocks.dotx",
+         "o": "para",
+         "p": [
+          {
+           "t": "Quiet hours",
+           "k": false,
+           "m": [
+            [
+             11,
+             "b s:14 c:darkblue"
+            ]
+           ]
+          },
+          {
+           "t": "Quiet hours start at 22:00 and end at 7:00.",
+           "k": false
+          }
+         ],
+         "part": false
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-building-blocks-organizer",
+   "title": "The Building Blocks Organizer: Edit, Move, Delete",
+   "summary": "Look at all your blocks, and keep the list clean.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What was “aa”?",
+     "html": "<p>After a year, Lena has 40 blocks. One has the name “aa”, one is from 2019, and one is in the wrong menu. The <strong>Building Blocks Organizer</strong> shows all of them in one list.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Building Blocks Organizer",
+       "say": "A list of all building blocks, to insert, change or delete them."
+      },
+      {
+       "word": "Properties",
+       "say": "The name, gallery, category and template of a block. Not its text."
+      }
+     ],
+     "image": {
+      "src": "word-expert/building-blocks-organizer.svg",
+      "alt": "The Organizer lists all blocks. You can insert, edit the properties of, or delete a block",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Insert > Quick Parts > Building Blocks Organizer",
+      "note": "Click the head of a column to sort the list. Word’s own blocks are in the list too, so it is long. Our page shows only the blocks of the lesson. The box is not in Word for Mac."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What can you not change with Edit Properties?",
+     "options": [
+      "The text of the block",
+      "The name",
+      "The category",
+      "The gallery"
+     ],
+     "answer": 0,
+     "explain": "For new text, save the block again with the same name."
+    },
+    {
+     "type": "learn",
+     "title": "Open the list",
+     "html": "<ol><li>Click <strong>Quick Parts</strong> &gt; <strong>Building Blocks Organizer</strong>. Click on each block and read the preview.</li><li>Choose <strong>Closing 2019</strong>. Click <strong>Delete</strong> two times.</li><li>Choose <strong>aa</strong>. Click <strong>Edit Properties</strong>. Name: <strong>Pet rule</strong>. Click <strong>OK</strong>.</li><li>Click in the last line. Open the Organizer, choose <strong>Closing</strong> and click <strong>Insert</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       "Dear Mr Ng",
+       "Your parking place is number 12.",
+       ""
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "bblocks"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "Closing",
+         "g": "Quick Parts",
+         "c": "Letters",
+         "d": "",
+         "s": "company.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Please call us if you have a question."
+          },
+          {
+           "t": "Kind regards"
+          },
+          {
+           "t": "Lena Berg, Gannet Row Homes"
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "Closing 2019",
+         "g": "Quick Parts",
+         "c": "General",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Yours truly"
+          },
+          {
+           "t": "J. Old"
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "aa",
+         "g": "Quick Parts",
+         "c": "General",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "One cat or one small dog is allowed. The tenant pays for damage."
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "gra",
+         "g": "AutoText",
+         "c": "General",
+         "d": "",
+         "s": "Normal.dotm",
+         "o": "here",
+         "p": [
+          {
+           "t": "Gannet Row Homes, 3 Harbour Road"
+          }
+         ],
+         "part": false
+        }
+       ]
+      },
+      "bbfiles": [
+       "company.dotx"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "Edit Properties",
+       "say": "New name or place"
+      },
+      {
+       "code": "Delete",
+       "say": "The block goes, the text in documents stays"
+      },
+      {
+       "code": "Insert",
+       "say": "Put the block on the page"
+      }
+     ],
+     "remember": [
+      "Edit Properties changes the name and the place, not the text.",
+      "Deleting a block does not delete text in your documents."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You delete the block Closing. Yesterday you used it in five letters. What happens to these letters?",
+     "options": [
+      "Nothing, the text stays",
+      "The text goes away",
+      "They show an error",
+      "They get another closing"
+     ],
+     "answer": 0,
+     "explain": "The letters have a copy of the text."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "New name: Edit [[Properties]]",
+      "You do not need it: [[Delete]]",
+      "Put it on the page: [[Insert]]"
+     ],
+     "extra": [
+      "Print",
+      "Undo"
+     ],
+     "explain": "The Organizer has all three buttons under the list."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a name that says nothing",
+     "html": "<ol><li>The block <strong>aa</strong> is the pet rule. Give it the name <strong>Pet rule</strong> and the category <strong>Agreements</strong>.</li><li>Delete <strong>Closing 2019</strong>. Do not delete Closing.</li><li>Put the pet rule in the empty last line.</li></ol>",
+     "doc": {
+      "paras": [
+       "Agreement for flat D4",
+       "Pets",
+       ""
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "bblocks"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "Closing 2019",
+         "g": "Quick Parts",
+         "c": "General",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Yours truly"
+          },
+          {
+           "t": "J. Old"
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "aa",
+         "g": "Quick Parts",
+         "c": "General",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "One cat or one small dog is allowed. The tenant pays for damage."
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "Closing",
+         "g": "Quick Parts",
+         "c": "Letters",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Please call us if you have a question."
+          },
+          {
+           "t": "Kind regards"
+          },
+          {
+           "t": "Lena Berg, Gannet Row Homes"
+          }
+         ],
+         "part": false
+        }
+       ]
+      }
+     },
+     "hint": "Everything is in the Building Blocks Organizer.",
+     "checks": [
+      {
+       "type": "block",
+       "label": "There is a block Pet rule in the category Agreements",
+       "fail": "Your document {got}. Use Edit Properties for aa.",
+       "name": "Pet rule",
+       "is": {
+        "c": "Agreements"
+       },
+       "says": [
+        "One cat"
+       ]
+      },
+      {
+       "type": "block",
+       "label": "Closing 2019 is deleted",
+       "fail": "Your document {got}. Use the button Delete.",
+       "name": "Closing 2019",
+       "gone": true
+      },
+      {
+       "type": "block",
+       "label": "Closing is still there",
+       "fail": "Your document {got}. Reset the page and delete only Closing 2019.",
+       "name": "Closing",
+       "says": [
+        "Please call us if you have a question."
+       ]
+      },
+      {
+       "type": "lines",
+       "label": "The pet rule is on the page",
+       "fail": "Your document {got}. Click in the last line and insert it.",
+       "is": [
+        "Agreement for flat D4",
+        "Pets",
+        "One cat or one small dog is allowed. The tenant pays for damage."
+       ]
+      }
+     ],
+     "solution": [
+      "Click Quick Parts > Building Blocks Organizer. Choose aa. Click Edit Properties. Name: Pet rule. Category: Agreements. Click OK.",
+      "Open the Organizer. Choose Closing 2019. Click Delete two times. Click Close.",
+      "Click in the last line. Click Quick Parts > Pet rule."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Agreement for flat D4"
+       },
+       {
+        "t": "Pets"
+       },
+       {
+        "t": "One cat or one small dog is allowed. The tenant pays for damage."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "Pet rule",
+         "g": "Quick Parts",
+         "c": "Agreements",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "One cat or one small dog is allowed. The tenant pays for damage."
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "Closing",
+         "g": "Quick Parts",
+         "c": "Letters",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Please call us if you have a question."
+          },
+          {
+           "t": "Kind regards"
+          },
+          {
+           "t": "Lena Berg, Gannet Row Homes"
+          }
+         ],
+         "part": false
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tidy the list",
+     "html": "<ol><li>Move <strong>gra</strong> to the gallery <strong>AutoText</strong>.</li><li>Move <strong>Closing</strong> to the category <strong>Letters</strong>.</li><li>Delete <strong>Test</strong>.</li><li>Put <strong>Closing</strong> at the end of the letter.</li></ol>",
+     "doc": {
+      "paras": [
+       "Dear Ms Ito",
+       "The lift works again."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "bblocks"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "Closing",
+         "g": "Quick Parts",
+         "c": "General",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Please call us if you have a question."
+          },
+          {
+           "t": "Kind regards"
+          },
+          {
+           "t": "Lena Berg, Gannet Row Homes"
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "Test",
+         "g": "Quick Parts",
+         "c": "General",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "abc"
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "gra",
+         "g": "Quick Parts",
+         "c": "General",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Gannet Row Homes, 3 Harbour Road"
+          }
+         ],
+         "part": false
+        }
+       ]
+      }
+     },
+     "hint": "Moving means: Edit Properties, and then another gallery or category.",
+     "checks": [
+      {
+       "type": "block",
+       "label": "gra is in the gallery AutoText",
+       "fail": "Your document {got}. Use Edit Properties.",
+       "name": "gra",
+       "is": {
+        "g": "AutoText"
+       }
+      },
+      {
+       "type": "block",
+       "label": "Closing is in the category Letters",
+       "fail": "Your document {got}. Use Edit Properties.",
+       "name": "Closing",
+       "is": {
+        "c": "Letters",
+        "g": "Quick Parts"
+       }
+      },
+      {
+       "type": "block",
+       "label": "Test is deleted",
+       "fail": "Your document {got}. Use the button Delete.",
+       "name": "Test",
+       "gone": true
+      },
+      {
+       "type": "lines",
+       "label": "The closing is at the end",
+       "fail": "Your document {got}. Click in the last line and insert Closing.",
+       "is": [
+        "Dear Ms Ito",
+        "The lift works again.",
+        "Please call us if you have a question.",
+        "Kind regards",
+        "Lena Berg, Gannet Row Homes"
+       ]
+      }
+     ],
+     "solution": [
+      "Open the Organizer. Choose gra. Click Edit Properties. Gallery: AutoText. Click OK.",
+      "Choose Closing. Click Edit Properties. Category: Letters. Click OK.",
+      "Choose Test. Click Delete two times.",
+      "Click in the last line. Click Quick Parts > Closing."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear Ms Ito"
+       },
+       {
+        "t": "The lift works again."
+       },
+       {
+        "t": "Please call us if you have a question."
+       },
+       {
+        "t": "Kind regards"
+       },
+       {
+        "t": "Lena Berg, Gannet Row Homes"
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "Closing",
+         "g": "Quick Parts",
+         "c": "Letters",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Please call us if you have a question."
+          },
+          {
+           "t": "Kind regards"
+          },
+          {
+           "t": "Lena Berg, Gannet Row Homes"
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "gra",
+         "g": "AutoText",
+         "c": "General",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Gannet Row Homes, 3 Harbour Road"
+          }
+         ],
+         "part": false
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "headers-covers-watermarks",
+   "title": "Headers, Cover Pages and Watermarks as Blocks *",
+   "summary": "Save your own header, cover page and watermark.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The right place, at once",
+     "html": "<p><strong>Beyond the exam.</strong> The MO-111 exam does not ask for this, but it helps you at work.</p><p>When you click <strong>Insert &gt; Header</strong>, you see building blocks. You can add your own. The <strong>gallery</strong> tells Word where the block goes: into the header, before page 1, or behind the text.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Watermark",
+       "say": "Big, light words behind the text, such as DRAFT."
+      },
+      {
+       "word": "Cover page",
+       "say": "A first page with the title of the document."
+      }
+     ],
+     "image": {
+      "src": "word-expert/blocks-for-pages.svg",
+      "alt": "Three galleries for whole pages: header, cover page and watermark",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Insert > Header > Save Selection to Header Gallery",
+      "note": "The same command is in <strong>Insert &gt; Cover Page</strong> and in <strong>Design &gt; Watermark</strong>. There you save a watermark that you made yourself."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You save a block in the gallery Watermarks. Where does it go when you use it?",
+     "options": [
+      "Behind the text of the pages",
+      "Into the header",
+      "To the place of the cursor",
+      "Into a new document"
+     ],
+     "answer": 0,
+     "explain": "The gallery decides the place."
+    },
+    {
+     "type": "learn",
+     "title": "Use three galleries",
+     "html": "<ol><li>Click <strong>Header</strong> &gt; <strong>GR Header</strong>. Look at the top of the page.</li><li>Click <strong>Watermark</strong> &gt; <strong>GR Draft</strong>.</li><li>Click <strong>Cover Page</strong> &gt; <strong>GR Cover</strong>. Now there are two pages.</li><li>Click <strong>Watermark</strong> &gt; <strong>Remove Watermark</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "House rules",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Quiet hours start at 22:00."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "bblocks",
+       "galleries"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "GR Header",
+         "g": "Headers",
+         "c": "Gannet Row",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Gannet Row Homes"
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "GR Draft",
+         "g": "Watermarks",
+         "c": "Gannet Row",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "DRAFT"
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "GR Cover",
+         "g": "Cover Pages",
+         "c": "Gannet Row",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Residents’ handbook",
+           "f": "st:title ls:1 sa:4",
+           "look": "s:28"
+          },
+          {
+           "t": "Gannet Row Homes"
+          }
+         ],
+         "part": false
+        }
+       ]
+      }
+     },
+     "cheat": [
+      {
+       "code": "Header",
+       "say": "At the top of every page"
+      },
+      {
+       "code": "Cover Page",
+       "say": "Before page 1"
+      },
+      {
+       "code": "Watermark",
+       "say": "Behind the text"
+      }
+     ],
+     "remember": [
+      "Headers, cover pages and watermarks are building blocks with their own galleries.",
+      "Choose the gallery, and Word knows the place."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Your document has 12 pages. You use the header block one time. How many pages have the header?",
+     "options": [
+      "All 12",
+      "Only page 1",
+      "Only the page with the cursor",
+      "None"
+     ],
+     "answer": 0,
+     "explain": "The header belongs to all the pages of the section."
+    },
+    {
+     "type": "fill",
+     "ask": "Which gallery is it?",
+     "code": [
+      "The word DRAFT behind the text: [[Watermarks]]",
+      "The title page: [[Cover]] Pages",
+      "The company name on every page: [[Headers]]"
+     ],
+     "extra": [
+      "Tables",
+      "AutoText"
+     ],
+     "explain": "All of them are in the list of the Organizer."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a header in the wrong menu",
+     "html": "<p>The block <strong>GR Header</strong> is in the gallery Quick Parts. So it goes into the text, not into the header.</p><ol><li>Move it to the gallery <strong>Headers</strong>.</li><li>Use it.</li><li>The document is finished. Remove the watermark.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "House rules",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "Quiet hours start at 22:00.",
+       "Gannet Row Homes, Office"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "bblocks",
+       "galleries"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "GR Header",
+         "g": "Quick Parts",
+         "c": "Gannet Row",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Gannet Row Homes"
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "GR Draft",
+         "g": "Watermarks",
+         "c": "Gannet Row",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "DRAFT"
+          }
+         ],
+         "part": false
+        }
+       ],
+       "wm": "DRAFT"
+      }
+     },
+     "hint": "Use Edit Properties in the Organizer.",
+     "checks": [
+      {
+       "type": "block",
+       "label": "GR Header is in the gallery Headers",
+       "fail": "Your document {got}. Use Edit Properties.",
+       "name": "GR Header",
+       "is": {
+        "g": "Headers"
+       }
+      },
+      {
+       "type": "page_head",
+       "label": "The header says Gannet Row Homes",
+       "fail": "Your document {got}. Click Header > GR Header.",
+       "is": "Gannet Row Homes"
+      },
+      {
+       "type": "state",
+       "label": "There is no watermark",
+       "fail": "Your page {got}. Click Watermark > Remove Watermark.",
+       "k": "wm",
+       "is": null
+      }
+     ],
+     "solution": [
+      "Click Quick Parts > Building Blocks Organizer. Choose GR Header. Click Edit Properties. Gallery: Headers. Click OK.",
+      "Click Header > GR Header.",
+      "Click Watermark > Remove Watermark."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "House rules",
+        "m": [
+         [
+          11,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Quiet hours start at 22:00."
+       },
+       {
+        "t": "Gannet Row Homes, Office"
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "Gannet Row Homes",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "GR Header",
+         "g": "Headers",
+         "c": "Gannet Row",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Gannet Row Homes"
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "GR Draft",
+         "g": "Watermarks",
+         "c": "Gannet Row",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "DRAFT"
+          }
+         ],
+         "part": false
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: your own header and watermark",
+     "html": "<ol><li>Save line 1 in the <strong>Header</strong> gallery: name <strong>GR Header</strong>, category <strong>Gannet Row</strong>.</li><li>Save line 2 in the <strong>Watermark</strong> gallery: name <strong>GR Sample</strong>, category <strong>Gannet Row</strong>.</li><li>Delete both lines. Then use both blocks.</li></ol>",
+     "doc": {
+      "paras": [
+       "Gannet Row Homes",
+       "SAMPLE",
+       {
+        "t": "Agreement",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "The rent day is the first day of the month."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "bblocks",
+       "galleries"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      },
+      "jobs": {
+       "bb": []
+      }
+     },
+     "hint": "Select a line, open the menu, and choose Save Selection.",
+     "checks": [
+      {
+       "type": "block",
+       "label": "GR Header is in the gallery Headers",
+       "fail": "Your document {got}. Look at the gallery and the category.",
+       "name": "GR Header",
+       "is": {
+        "g": "Headers",
+        "c": "Gannet Row"
+       }
+      },
+      {
+       "type": "block",
+       "label": "GR Sample is in the gallery Watermarks",
+       "fail": "Your document {got}. Look at the gallery and the category.",
+       "name": "GR Sample",
+       "is": {
+        "g": "Watermarks",
+        "c": "Gannet Row"
+       }
+      },
+      {
+       "type": "page_head",
+       "label": "The header has the name of the company",
+       "fail": "Your document {got}. Click Header > GR Header.",
+       "is": "Gannet Row Homes"
+      },
+      {
+       "type": "state",
+       "label": "The watermark is SAMPLE",
+       "fail": "Your page {got}. Click Watermark > GR Sample.",
+       "k": "wm",
+       "is": "SAMPLE"
+      },
+      {
+       "type": "reads",
+       "label": "The two lines are not in the text",
+       "fail": "Your document {got}. Delete them.",
+       "has": [],
+       "lacks": [
+        "SAMPLE",
+        "Gannet"
+       ]
+      }
+     ],
+     "solution": [
+      "Select line 1. Click Header > Save Selection to Header Gallery. Name: GR Header. Category: Gannet Row. Click OK.",
+      "Select line 2. Click Watermark > Save Selection to Watermark Gallery. Name: GR Sample. Category: Gannet Row. Click OK.",
+      "Delete both lines.",
+      "Click Header > GR Header.",
+      "Click Watermark > GR Sample."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Agreement",
+        "m": [
+         [
+          9,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent day is the first day of the month."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "Gannet Row Homes",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "GR Header",
+         "g": "Headers",
+         "c": "Gannet Row",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Gannet Row Homes",
+           "k": false
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "GR Sample",
+         "g": "Watermarks",
+         "c": "Gannet Row",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "SAMPLE",
+           "k": false
+          }
+         ],
+         "part": false
+        }
+       ],
+       "wm": "SAMPLE"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "share-quick-parts-in-a-template",
+   "title": "Share Quick Parts in a Template",
+   "summary": "Save blocks where the whole office can use them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "It works only on my computer",
+     "html": "<p>Lena made the block Closing. Tom cannot see it. Why? She saved it in <strong>Normal.dotm</strong>, and this file is only on her computer. If she saves it in the <strong>company template</strong>, everybody who uses the template has it.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Save in",
+       "say": "The template that keeps the block. A document cannot keep it."
+      }
+     ],
+     "image": {
+      "src": "word-expert/share-blocks.svg",
+      "alt": "A block saved in Normal.dotm is only on your computer. A block saved in the company template is for everybody who uses the template",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Create New Building Block > Save in",
+      "note": "A template is in the list <strong>Save in</strong> only when it is open or attached. When you close Word, it asks if you want to save the changes in the template. Say <strong>Yes</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Where should a block be saved, so that all colleagues can use it?",
+     "options": [
+      "In the company template",
+      "In Normal.dotm",
+      "In the letter",
+      "On the desktop"
+     ],
+     "answer": 0,
+     "explain": "Everybody who works with this template can use its blocks."
+    },
+    {
+     "type": "learn",
+     "title": "Get the blocks of the company",
+     "html": "<ol><li>Open the menu <strong>Quick Parts</strong>. There is no block.</li><li>Click <strong>Document Template</strong>. Choose <strong>company.dotx</strong> and click <strong>OK</strong>.</li><li>Open the menu again. Now there are two blocks. Put <strong>Closing</strong> under the letter.</li></ol>",
+     "doc": {
+      "paras": [
+       "Dear Mr Ng",
+       "Your parking place is number 12."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "bblocks",
+       "attach"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      },
+      "jobs": {
+       "bb": []
+      },
+      "from": {
+       "company.dotx": {
+        "blocks": [
+         {
+          "n": "Pet rule",
+          "g": "Quick Parts",
+          "c": "Agreements",
+          "d": "",
+          "s": "company.dotx",
+          "o": "here",
+          "p": [
+           {
+            "t": "One cat or one small dog is allowed. The tenant pays for damage."
+           }
+          ],
+          "part": false
+         },
+         {
+          "n": "Closing",
+          "g": "Quick Parts",
+          "c": "Letters",
+          "d": "",
+          "s": "company.dotx",
+          "o": "here",
+          "p": [
+           {
+            "t": "Please call us if you have a question."
+           },
+           {
+            "t": "Kind regards"
+           },
+           {
+            "t": "Lena Berg, Gannet Row Homes"
+           }
+          ],
+          "part": false
+         }
+        ]
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "Normal.dotm",
+       "say": "Only for you"
+      },
+      {
+       "code": "company.dotx",
+       "say": "For everybody with this template"
+      },
+      {
+       "code": "Building Blocks.dotx",
+       "say": "Only for you, for all your documents"
+      }
+     ],
+     "remember": [
+      "Normal.dotm is only for you. The company template is for everybody.",
+      "Building blocks are saved in templates, never in a document."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A document has a block from company.dotx in its text. You send the document to a friend who does not have the template. What does she see?",
+     "options": [
+      "The text of the block",
+      "An empty place",
+      "An error",
+      "The name of the block"
+     ],
+     "answer": 0,
+     "explain": "The text is in the document. Only the menu entry is missing."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Building blocks are saved in [[templates]].",
+      "Only for me: [[Normal]].dotm",
+      "You choose the template in the list [[Save in]]."
+     ],
+     "extra": [
+      "documents",
+      "Print"
+     ],
+     "explain": "When Word asks to save the template, say Yes."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a block that nobody can use",
+     "html": "<p><strong>Closing</strong> is saved in Normal.dotm. Tom cannot use it.</p><ol><li>Change <strong>Save in</strong> of Closing to <strong>company.dotx</strong>.</li><li><strong>My joke</strong> is private. Leave it in Normal.dotm.</li></ol>",
+     "doc": {
+      "paras": [
+       "Dear team",
+       "The new closing is ready."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "bblocks"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "Closing",
+         "g": "Quick Parts",
+         "c": "Letters",
+         "d": "",
+         "s": "Normal.dotm",
+         "o": "here",
+         "p": [
+          {
+           "t": "Please call us if you have a question."
+          },
+          {
+           "t": "Kind regards"
+          },
+          {
+           "t": "Lena Berg, Gannet Row Homes"
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "My joke",
+         "g": "Quick Parts",
+         "c": "General",
+         "d": "",
+         "s": "Normal.dotm",
+         "o": "here",
+         "p": [
+          {
+           "t": "Why did the lift stop? It was down."
+          }
+         ],
+         "part": false
+        }
+       ]
+      },
+      "bbfiles": [
+       "company.dotx"
+      ]
+     },
+     "hint": "Building Blocks Organizer > Closing > Edit Properties.",
+     "checks": [
+      {
+       "type": "block",
+       "label": "Closing is saved in company.dotx",
+       "fail": "Your document {got}. Use Edit Properties.",
+       "name": "Closing",
+       "is": {
+        "s": "company.dotx",
+        "c": "Letters"
+       }
+      },
+      {
+       "type": "block",
+       "label": "My joke is still only for you",
+       "fail": "Your document {got}. Put it back into Normal.dotm.",
+       "name": "My joke",
+       "is": {
+        "s": "Normal.dotm"
+       }
+      }
+     ],
+     "solution": [
+      "Click Quick Parts > Building Blocks Organizer. Choose Closing. Click Edit Properties. Save in: company.dotx. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear team"
+       },
+       {
+        "t": "The new closing is ready."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "Closing",
+         "g": "Quick Parts",
+         "c": "Letters",
+         "d": "",
+         "s": "company.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Please call us if you have a question."
+          },
+          {
+           "t": "Kind regards"
+          },
+          {
+           "t": "Lena Berg, Gannet Row Homes"
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "My joke",
+         "g": "Quick Parts",
+         "c": "General",
+         "d": "",
+         "s": "Normal.dotm",
+         "o": "here",
+         "p": [
+          {
+           "t": "Why did the lift stop? It was down."
+          }
+         ],
+         "part": false
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a new block for everybody",
+     "html": "<ol><li>Attach <strong>company.dotx</strong>, so that you have its blocks.</li><li>Save the first two lines as a Quick Part: <strong>Rent day</strong>, category <strong>Agreements</strong>, save in <strong>company.dotx</strong>.</li><li>Put <strong>Pet rule</strong> under <strong>Agreement for flat E5</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       "Rent day",
+       "The rent day is the first day of the month.",
+       "Agreement for flat E5"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "bblocks",
+       "attach"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      },
+      "jobs": {
+       "bb": []
+      },
+      "bbfiles": [
+       "company.dotx"
+      ],
+      "from": {
+       "company.dotx": {
+        "blocks": [
+         {
+          "n": "Pet rule",
+          "g": "Quick Parts",
+          "c": "Agreements",
+          "d": "",
+          "s": "company.dotx",
+          "o": "here",
+          "p": [
+           {
+            "t": "One cat or one small dog is allowed. The tenant pays for damage."
+           }
+          ],
+          "part": false
+         },
+         {
+          "n": "Closing",
+          "g": "Quick Parts",
+          "c": "Letters",
+          "d": "",
+          "s": "company.dotx",
+          "o": "here",
+          "p": [
+           {
+            "t": "Please call us if you have a question."
+           },
+           {
+            "t": "Kind regards"
+           },
+           {
+            "t": "Lena Berg, Gannet Row Homes"
+           }
+          ],
+          "part": false
+         }
+        ]
+       }
+      }
+     },
+     "hint": "Document Template first. Pet rule comes from the template.",
+     "checks": [
+      {
+       "type": "block",
+       "label": "Rent day is saved in company.dotx",
+       "fail": "Your document {got}. Look at the category and at Save in.",
+       "name": "Rent day",
+       "is": {
+        "s": "company.dotx",
+        "c": "Agreements"
+       },
+       "says": [
+        "first day"
+       ]
+      },
+      {
+       "type": "block",
+       "label": "You have the blocks of the template",
+       "fail": "Your document {got}. Attach company.dotx.",
+       "name": "Pet rule"
+      },
+      {
+       "type": "lines",
+       "label": "The pet rule is under flat E5",
+       "fail": "Your document {got}. Click in the last line and choose Pet rule.",
+       "is": [
+        "Rent day",
+        "The rent day is the first day of the month.",
+        "Agreement for flat E5",
+        "One cat or one small dog is allowed. The tenant pays for damage."
+       ]
+      }
+     ],
+     "solution": [
+      "Click Document Template. Choose company.dotx. Click OK.",
+      "Select the first two lines. Save them as a Quick Part: Rent day, Agreements, company.dotx.",
+      "Click in the last line. Click Quick Parts > Pet rule."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Rent day"
+       },
+       {
+        "t": "The rent day is the first day of the month."
+       },
+       {
+        "t": "Agreement for flat E5"
+       },
+       {
+        "t": "One cat or one small dog is allowed. The tenant pays for damage."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "Pet rule",
+         "g": "Quick Parts",
+         "c": "Agreements",
+         "d": "",
+         "s": "company.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "One cat or one small dog is allowed. The tenant pays for damage."
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "Closing",
+         "g": "Quick Parts",
+         "c": "Letters",
+         "d": "",
+         "s": "company.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Please call us if you have a question."
+          },
+          {
+           "t": "Kind regards"
+          },
+          {
+           "t": "Lena Berg, Gannet Row Homes"
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "Rent day",
+         "g": "Quick Parts",
+         "c": "Agreements",
+         "d": "",
+         "s": "company.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Rent day",
+           "k": false
+          },
+          {
+           "t": "The rent day is the first day of the month.",
+           "k": false
+          }
+         ],
+         "part": false
+        }
+       ],
+       "tpl": {
+        "f": "company.dotx",
+        "auto": false
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-6-quiz-and-project",
+   "title": "Quiz and Project: Ginger Cat Boarding",
+   "summary": "Six quick questions, then you build the blocks for a small cat hotel.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "You typed the name of an AutoText. Which key do you press now?",
+     "options": [
+      "F3",
+      "F7",
+      "F1",
+      "Esc"
+     ],
+     "answer": 0,
+     "explain": "The name goes, and the text comes."
+    },
+    {
+     "type": "quiz",
+     "ask": "Edit Properties changes the text of a building block.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It changes the name, gallery, category and template."
+    },
+    {
+     "type": "quiz",
+     "ask": "In which file can you not save a building block?",
+     "options": [
+      "letter.docx",
+      "Normal.dotm",
+      "company.dotx",
+      "Building Blocks.dotx"
+     ],
+     "answer": 0,
+     "explain": "Only templates keep building blocks."
+    },
+    {
+     "type": "quiz",
+     "ask": "You delete a block. The text in your old letters stays.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "The letters have their own copy."
+    },
+    {
+     "type": "quiz",
+     "ask": "How do you change the text of a block?",
+     "options": [
+      "Save the new text with the same name, gallery and category",
+      "Click Edit Properties",
+      "Click Update",
+      "Change it in one letter"
+     ],
+     "answer": 0,
+     "explain": "Word asks if you want to redefine it."
+    },
+    {
+     "type": "quiz",
+     "ask": "Tom cannot see your Quick Part. What is the most likely reason?",
+     "options": [
+      "You saved it in Normal.dotm",
+      "Its name is too long",
+      "He has no printer",
+      "It has no picture"
+     ],
+     "answer": 0,
+     "explain": "Normal.dotm is only on your computer."
+    },
+    {
+     "type": "code",
+     "title": "Project: blocks for Ginger Cat Boarding",
+     "html": "<p><strong>14 marks.</strong> Olga writes the same sentences in every letter. All blocks go into <strong>ginger-cat.dotx</strong>.</p><ol><li>Line 1: AutoText <strong>gca</strong>. (2)</li><li>Line 2: Quick Part <strong>Food</strong>, category <strong>Care</strong>, own paragraph. (3)</li><li>Lines 4 and 5: Quick Part <strong>Goodbye</strong>, category <strong>Letters</strong>. (3)</li><li>The block <strong>x</strong> is about the vet. Give it the name <strong>Vet</strong>, the category <strong>Care</strong> and the right template. Delete <strong>Closing 2020</strong>. (3)</li><li>The letter to Mr Sato has two empty lines. Put <strong>Food</strong> in the first and <strong>Goodbye</strong> in the second. (2)</li><li>Save as <strong>LETTER TO MR SATO</strong> in <strong>Shared</strong>. (1)</li></ol>",
+     "doc": {
+      "paras": [
+       "Ginger Cat Boarding, 8 Mill Lane",
+       "We feed your cat three times a day. Please bring its own food if it is on a diet.",
+       "If your cat is ill, we call the vet and then you.",
+       "See you soon!",
+       "Olga Lind, Ginger Cat Boarding",
+       "Letter to Mr Sato",
+       "Thank you for your booking.",
+       "",
+       ""
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "bblocks",
+       "save"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Shared"
+       ],
+       "name": "Letter"
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "x",
+         "g": "Quick Parts",
+         "c": "General",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "If your cat is ill, we call the vet and then you."
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "Closing 2020",
+         "g": "Quick Parts",
+         "c": "General",
+         "d": "",
+         "s": "Building Blocks.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Best wishes"
+          },
+          {
+           "t": "The old owner"
+          }
+         ],
+         "part": false
+        }
+       ]
+      },
+      "bbfiles": [
+       "ginger-cat.dotx"
+      ]
+     },
+     "hint": "Check Save in every time. Word remembers another template.",
+     "checks": [
+      {
+       "type": "block",
+       "label": "gca is right",
+       "fail": "Your document {got}. Compare the settings with the task.",
+       "name": "gca",
+       "is": {
+        "g": "AutoText",
+        "s": "ginger-cat.dotx"
+       },
+       "says": [
+        "8 Mill Lane"
+       ]
+      },
+      {
+       "type": "block",
+       "label": "Food is right",
+       "fail": "Your document {got}. Compare the settings with the task.",
+       "name": "Food",
+       "is": {
+        "g": "Quick Parts",
+        "c": "Care",
+        "s": "ginger-cat.dotx",
+        "o": "para"
+       },
+       "says": [
+        "three times a day"
+       ]
+      },
+      {
+       "type": "block",
+       "label": "Goodbye is right",
+       "fail": "Your document {got}. Compare the settings with the task.",
+       "name": "Goodbye",
+       "is": {
+        "g": "Quick Parts",
+        "c": "Letters",
+        "s": "ginger-cat.dotx"
+       },
+       "says": [
+        "See you soon!",
+        "Olga Lind, Ginger Cat Boarding"
+       ]
+      },
+      {
+       "type": "block",
+       "label": "Vet is right",
+       "fail": "Your document {got}. Use Edit Properties for x.",
+       "name": "Vet",
+       "is": {
+        "c": "Care",
+        "s": "ginger-cat.dotx"
+       },
+       "says": [
+        "call the vet"
+       ]
+      },
+      {
+       "type": "block",
+       "label": "Closing 2020 is deleted",
+       "fail": "Your document {got}. Use the button Delete.",
+       "name": "Closing 2020",
+       "gone": true
+      },
+      {
+       "type": "lines",
+       "label": "Food and Goodbye are in the letter",
+       "fail": "Your document {got}. Look at the last lines.",
+       "is": [
+        "Ginger Cat Boarding, 8 Mill Lane",
+        "We feed your cat three times a day. Please bring its own food if it is on a diet.",
+        "If your cat is ill, we call the vet and then you.",
+        "See you soon!",
+        "Olga Lind, Ginger Cat Boarding",
+        "Letter to Mr Sato",
+        "Thank you for your booking.",
+        "We feed your cat three times a day. Please bring its own food if it is on a diet.",
+        "See you soon!",
+        "Olga Lind, Ginger Cat Boarding"
+       ]
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as LETTER TO MR SATO.docx in Shared",
+       "fail": "Your file {got}. Click Save As, type LETTER TO MR SATO exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "LETTER TO MR SATO",
+       "file_type": "docx",
+       "folder": "Shared"
+      }
+     ],
+     "solution": [
+      "Select line 1. Save it as AutoText: gca, save in ginger-cat.dotx.",
+      "Select line 2. Save it as a Quick Part: Food, category Care, own paragraph, save in ginger-cat.dotx.",
+      "Select lines 4 and 5. Save them as a Quick Part: Goodbye, category Letters, save in ginger-cat.dotx.",
+      "Open the Building Blocks Organizer. Choose x > Edit Properties. Name: Vet. Category: Care. Save in: ginger-cat.dotx. Then choose Closing 2020 and delete it.",
+      "Click in the last line. Click Quick Parts > Goodbye.",
+      "Click in the empty line above it. Click Quick Parts > Food.",
+      "Click Save As. File name: LETTER TO MR SATO. Save as type: Word Document (*.docx). Folder: Shared. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Ginger Cat Boarding, 8 Mill Lane"
+       },
+       {
+        "t": "We feed your cat three times a day. Please bring its own food if it is on a diet."
+       },
+       {
+        "t": "If your cat is ill, we call the vet and then you."
+       },
+       {
+        "t": "See you soon!"
+       },
+       {
+        "t": "Olga Lind, Ginger Cat Boarding"
+       },
+       {
+        "t": "Letter to Mr Sato"
+       },
+       {
+        "t": "Thank you for your booking."
+       },
+       {
+        "t": "We feed your cat three times a day. Please bring its own food if it is on a diet."
+       },
+       {
+        "t": "See you soon!"
+       },
+       {
+        "t": "Olga Lind, Ginger Cat Boarding"
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "saved": {
+       "name": "LETTER TO MR SATO",
+       "folder": "Shared",
+       "type": "docx"
+      },
+      "jobs": {
+       "bb": [
+        {
+         "n": "Vet",
+         "g": "Quick Parts",
+         "c": "Care",
+         "d": "",
+         "s": "ginger-cat.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "If your cat is ill, we call the vet and then you."
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "gca",
+         "g": "AutoText",
+         "c": "General",
+         "d": "",
+         "s": "ginger-cat.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "Ginger Cat Boarding, 8 Mill Lane",
+           "k": false
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "Food",
+         "g": "Quick Parts",
+         "c": "Care",
+         "d": "",
+         "s": "ginger-cat.dotx",
+         "o": "para",
+         "p": [
+          {
+           "t": "We feed your cat three times a day. Please bring its own food if it is on a diet.",
+           "k": false
+          }
+         ],
+         "part": false
+        },
+        {
+         "n": "Goodbye",
+         "g": "Quick Parts",
+         "c": "Letters",
+         "d": "",
+         "s": "ginger-cat.dotx",
+         "o": "here",
+         "p": [
+          {
+           "t": "See you soon!",
+           "k": false
+          },
+          {
+           "t": "Olga Lind, Ginger Cat Boarding",
+           "k": false
+          }
+         ],
+         "part": false
+        }
+       ]
+      }
+     }
+    },
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You save texts with their look, keep the list tidy and share blocks with your team.</p><p>Next: captions, figures and an index. Your long documents get the lists that readers need.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: a building block",
+      "note": "Read the whole task before you save the block. Name, gallery, category and template are in one sentence, and each of them can be a mark. Check the list Save in every time."
+     }
+    }
+   ]
+  }
+ ]
+}

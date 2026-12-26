@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>One source file with the rent rules is linked to three documents. Change the source once and update the links</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Change it once, not three times</text>
+  <rect x="220" y="66" width="200" height="120" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <text x="320" y="100" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">rent-rules.docx</text>
+  <text x="320" y="132" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Rent day: 1st</text>
+  <text x="320" y="160" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">the source</text>
+  <rect x="34" y="262" width="164" height="120" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="116" y="292" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Letter</text>
+  <rect x="48" y="306" width="136" height="34" rx="4" fill="#dbeafe" stroke="#185abd" stroke-width="2"/>
+  <text x="116" y="329" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Rent day: 1st</text>
+  <path d="M50 358L129.2 358" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="238" y="262" width="164" height="120" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="292" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Agreement</text>
+  <rect x="252" y="306" width="136" height="34" rx="4" fill="#dbeafe" stroke="#185abd" stroke-width="2"/>
+  <text x="320" y="329" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Rent day: 1st</text>
+  <path d="M254 358L333.2 358" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="442" y="262" width="164" height="120" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="524" y="292" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Handbook</text>
+  <rect x="456" y="306" width="136" height="34" rx="4" fill="#dbeafe" stroke="#185abd" stroke-width="2"/>
+  <text x="524" y="329" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Rent day: 1st</text>
+  <path d="M458 358L537.2 358" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M256 196L150 252" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M320 196L320 252" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M384 196L490 252" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="24" y="402" width="592" height="64" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="42" y="434" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">After a change in the source: Update Link (F9)</text>
+</svg>

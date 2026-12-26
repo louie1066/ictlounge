@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>One source has three parts: the source with its details, the citation in the text, and the line in the bibliography</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One source, three places</text>
+  <rect x="24" y="64" width="180" height="300" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="114" y="98" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Source</text>
+  <rect x="88" y="114" width="52" height="130" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <g transform="rotate(-90 114.0 179.0)"><text x="114.0" y="186.0" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Warm Flats</text></g>
+  <text x="114" y="276" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">author, title,</text>
+  <text x="114" y="302" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">year, city,</text>
+  <text x="114" y="328" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">publisher</text>
+  <path d="M212 140L252 140" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M212 280L252 280" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="260" y="64" width="356" height="140" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="278" y="96" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Citation, in your text</text>
+  <text x="278" y="124" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Old windows lose heat</text>
+  <text x="278" y="151" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">(Okoro, 2022).</text>
+  <rect x="260" y="224" width="356" height="140" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="278" y="256" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Bibliography, at the end</text>
+  <text x="278" y="284" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Okoro, D. (2022). Warm Flats.</text>
+  <text x="278" y="311" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Leeds: Lantern House.</text>
+  <rect x="24" y="384" width="592" height="84" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="42" y="416" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">You type the details once.</text>
+  <text x="42" y="444" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Word writes the other two.</text>
+</svg>

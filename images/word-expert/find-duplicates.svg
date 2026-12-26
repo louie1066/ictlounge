@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two records with the same name: Word puts them in a group, and you take the tick away from one</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One person, two letters?</text>
+  <rect x="24" y="62" width="592" height="210" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <path d="M24 94V68q0 -6 6 -6h580q6 0 6 6v26z" fill="#185abd"/>
+  <text x="36" y="85" font-size="18" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Find Duplicates</text>
+  <text x="44" y="118" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Group 1</text>
+  <rect x="44" y="134" width="552" height="42" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="56" y="143" width="24" height="24" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <path d="M60 155L67 163" stroke="#15803d" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M67 163L78 145" stroke="#15803d" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="96" y="162" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Ms   Yuki   Ito   Flat A7</text>
+  <rect x="44" y="186" width="552" height="42" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="56" y="195" width="24" height="24" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <text x="96" y="214" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Yuki   Ito   Flat 7</text>
+  <rect x="24" y="292" width="284" height="170" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="324" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Same name, but two</text>
+  <text x="42" y="352" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">people? Then keep both.</text>
+  <text x="42" y="379" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Father and son can have</text>
+  <text x="42" y="406" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">the same name. Look at</text>
+  <text x="42" y="433" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">the address.</text>
+  <rect x="332" y="292" width="284" height="170" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="350" y="324" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Better: repair the list</text>
+  <text x="350" y="352" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The tick helps only this</text>
+  <text x="350" y="379" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">one merge. Delete the</text>
+  <text x="350" y="406" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">record in the file, and it</text>
+  <text x="350" y="433" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">is gone for ever.</text>
+</svg>

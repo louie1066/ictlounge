@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The master list is on your computer, the current list is in the document. Copy brings a source from left to right</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two lists</text>
+  <rect x="24" y="62" width="592" height="270" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <path d="M24 94V68q0 -6 6 -6h580q6 0 6 6v26z" fill="#185abd"/>
+  <text x="36" y="85" font-size="18" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Source Manager</text>
+  <text x="44" y="116" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Master List</text>
+  <text x="376" y="116" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Current List</text>
+  <rect x="44" y="128" width="210" height="38" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="56" y="153" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Lind: Bins</text>
+  <rect x="44" y="174" width="210" height="38" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="56" y="199" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Okoro: Warm Flats</text>
+  <rect x="44" y="220" width="210" height="38" rx="4" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <text x="56" y="245" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Varga: Peat</text>
+  <rect x="266" y="184" width="98" height="38" rx="6" fill="#dbeafe" stroke="#185abd" stroke-width="3"/>
+  <text x="315.0" y="209.3" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Copy -&gt;</text>
+  <rect x="376" y="128" width="220" height="38" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="388" y="153" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">✓  Okoro: Warm Flats</text>
+  <rect x="376" y="174" width="220" height="38" rx="4" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="388" y="199" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">?   Bins23</text>
+  <text x="149" y="306" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">this computer</text>
+  <text x="486" y="306" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">this document</text>
+  <rect x="24" y="350" width="284" height="110" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="42" y="382" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">✓</text>
+  <text x="42" y="410" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The text has a</text>
+  <text x="42" y="437" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">citation of it.</text>
+  <rect x="332" y="350" width="284" height="110" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="350" y="382" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">?</text>
+  <text x="350" y="410" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">A placeholder:</text>
+  <text x="350" y="437" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">details are missing.</text>
+</svg>

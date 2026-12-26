@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A page with a number beside every line. The heading has no number because its numbers are suppressed</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">“Please look at line 4”</text>
+  <rect x="40" y="66" width="350" height="320" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <text x="92" y="106" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Agreement</text>
+  <text x="56" y="146" font-size="18" text-anchor="start" fill="#475569" xml:space="preserve">1</text>
+  <path d="M92 140L360 140" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="56" y="174" font-size="18" text-anchor="start" fill="#475569" xml:space="preserve">2</text>
+  <path d="M92 168L360 168" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="56" y="202" font-size="18" text-anchor="start" fill="#475569" xml:space="preserve">3</text>
+  <path d="M92 196L360 196" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="56" y="230" font-size="18" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">4</text>
+  <path d="M92 224L280 224" stroke="#dc2626" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="56" y="258" font-size="18" text-anchor="start" fill="#475569" xml:space="preserve">5</text>
+  <path d="M92 252L360 252" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="56" y="286" font-size="18" text-anchor="start" fill="#475569" xml:space="preserve">6</text>
+  <path d="M92 280L360 280" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="56" y="314" font-size="18" text-anchor="start" fill="#475569" xml:space="preserve">7</text>
+  <path d="M92 308L360 308" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="56" y="342" font-size="18" text-anchor="start" fill="#475569" xml:space="preserve">8</text>
+  <path d="M92 336L280 336" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="412" y="66" width="204" height="128" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="430" y="98" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Continuous</text>
+  <text x="430" y="126" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1 to the end</text>
+  <text x="430" y="153" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">of the document</text>
+  <rect x="412" y="208" width="204" height="128" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="430" y="240" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Restart</text>
+  <text x="430" y="268" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">each page or</text>
+  <text x="430" y="295" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">each section</text>
+  <rect x="24" y="402" width="592" height="66" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="42" y="434" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Heading: Suppress for Current Paragraph</text>
+</svg>

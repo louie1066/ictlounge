@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The base style has the font Calibri. Three styles are based on it. When the base changes to Georgia, all of them change</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A family of styles</text>
+  <rect x="210" y="64" width="220" height="50" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="320.0" y="96.7" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">GR Base: Calibri</text>
+  <path d="M250 122L130 166" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M320 122L320 166" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M390 122L510 166" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="40" y="174" width="170" height="42" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="125.0" y="202.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">GR Heading</text>
+  <rect x="236" y="174" width="168" height="42" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320.0" y="202.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">GR Body</text>
+  <rect x="430" y="174" width="170" height="42" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="515.0" y="202.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">GR Note</text>
+  <text x="125" y="244" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">+ bold, 16 pt</text>
+  <text x="320" y="244" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">+ 11 pt</text>
+  <text x="515" y="244" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">+ italic</text>
+  <rect x="24" y="270" width="284" height="104" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="42" y="302" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Based on</text>
+  <text x="42" y="330" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The child has all from the</text>
+  <text x="42" y="357" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">parent, but not its own part.</text>
+  <rect x="332" y="270" width="284" height="104" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="350" y="302" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Next paragraph</text>
+  <text x="350" y="330" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">GR Heading, then Enter:</text>
+  <text x="350" y="357" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">GR Body comes by itself.</text>
+  <rect x="24" y="392" width="592" height="72" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="42" y="424" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Change GR Base to Georgia: all four styles are in Georgia</text>
+</svg>

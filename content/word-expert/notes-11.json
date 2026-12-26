@@ -1,0 +1,1519 @@
+{
+ "title": "Section 11 Notes: Macros and VBA",
+ "summary": "Notes for Word Expert Section 11: safe macros, the recorder, shortcuts and places, reading and editing code, the Organizer, ranges, For Each and If, with practice tasks.",
+ "concepts": [
+  {
+   "id": "what-a-macro-is",
+   "lesson": "what-a-macro-is",
+   "title": "Macros and safety",
+   "intro": "<p>A macro can do everything that you can do.</p>",
+   "terms": [
+    {
+     "term": "Macro",
+     "say": "A list of steps that Word does with one click."
+    },
+    {
+     "term": "VBA",
+     "say": "The language of macros in Word, Excel and PowerPoint."
+    },
+    {
+     "term": "Enable Content",
+     "say": "The button that lets the macros of a file work."
+    }
+   ],
+   "steps": [
+    "Who sent it?",
+    "Why does it need a macro?",
+    "Did I expect it?"
+   ],
+   "word": {
+    "path": "File > Options > Trust Center > Trust Center Settings > Macro Settings",
+    "note": "Leave the setting <strong>Disable VBA macros with notification</strong>. Files with macros end with <strong>.docm</strong> or <strong>.dotm</strong>. Word blocks macros in files from the internet, and there is no button Enable."
+   },
+   "images": [
+    {
+     "src": "word-expert/what-a-macro-is.svg",
+     "alt": "A macro does many steps with one click. Before you enable a macro, ask three questions",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A gift",
+    "intro": "<p>Decide what to do with the file.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Letter"
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "trust"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "files": [
+      [
+       "free-gift.docm",
+       "From an address that you do not know."
+      ]
+     ]
+    },
+    "explain": [
+     "You do not know the sender."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Enable Content without thinking",
+     "why": "The macro can delete or steal files.",
+     "right": "Leave it off"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Decide",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Letter"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "trust"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "files": [
+       [
+        "free-gift.docm",
+        "From an address that you do not know."
+       ]
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Letter"
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "trust": {
+        "free-gift.docm": "no"
+       }
+      }
+     },
+     "explain": "<ol><li>Open the files > Do not enable the macros > OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "A macro can do everything that you can do, good and bad.",
+    "Not sure? Do not enable it. Ask the person who sent it."
+   ]
+  },
+  {
+   "id": "record-your-first-macro",
+   "lesson": "record-your-first-macro",
+   "title": "Record a macro",
+   "intro": "<p>Plan, record, do, stop.</p>",
+   "terms": [
+    {
+     "term": "Record Macro",
+     "say": "Word writes down everything that you do."
+    },
+    {
+     "term": "Stop Recording",
+     "say": "The end of the list of steps."
+    }
+   ],
+   "steps": [
+    "Click <strong>View &gt; Macros &gt; Record Macro</strong>.",
+    "Do the steps with the keys.",
+    "Click <strong>Stop Recording</strong>."
+   ],
+   "word": {
+    "path": "View > Macros > Record Macro",
+    "note": "The button is also on the tab <strong>Developer</strong>. While you record, the pointer has a small cassette. You can click buttons with the mouse, but you must select text with the keys."
+   },
+   "images": [
+    {
+     "src": "word-expert/record-a-macro.svg",
+     "alt": "Four steps: go to the start place, start the recorder, do the work with the keys, stop",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Sign a letter",
+    "intro": "<p>Record <strong>Sign</strong>: Ctrl + End, Enter, Lena Berg.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear Ms Ito"
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "macros",
+      "recorder"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     }
+    },
+    "explain": [
+     "Then run it in another letter."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Starting where the cursor is",
+     "why": "The text comes in the wrong place.",
+     "right": "Begin with Ctrl + Home or Ctrl + End"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Record it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear Ms Ito"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "macros",
+       "recorder"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear Ms Ito"
+       },
+       {
+        "t": "Lena Berg"
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "mods": {
+        "Normal.dotm": {
+         "NewMacros": "Sub Sign()\n  Selection.EndKey Unit:=wdStory\n  Selection.TypeParagraph\n  Selection.TypeText Text:=\"Lena Berg\"\nEnd Sub\n"
+        }
+       },
+       "macs": {
+        "Sign": {
+         "in": "Normal.dotm",
+         "key": "",
+         "btn": false,
+         "d": ""
+        }
+       }
+      }
+     },
+     "explain": "<ol><li>Record Macro > Sign > OK. Ctrl + End. Enter. Type Lena Berg.</li><li>Click Stop Recording.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Plan first, then record, then stop.",
+    "Begin with Ctrl + Home or Ctrl + End, so that the macro always starts in the same place."
+   ]
+  },
+  {
+   "id": "name-shortcut-button-place",
+   "lesson": "name-shortcut-button-place",
+   "title": "Name, start, place",
+   "intro": "<p>A good name, a key or a button, and the right file.</p>",
+   "terms": [
+    {
+     "term": "Store macro in",
+     "say": "The file that keeps the macro."
+    },
+    {
+     "term": "Shortcut key",
+     "say": "Keys that start a macro, such as Ctrl + Alt + R."
+    }
+   ],
+   "steps": [
+    "Name: no spaces.",
+    "Keyboard: Ctrl + Alt + a letter.",
+    "Store in: Normal.dotm for all documents."
+   ],
+   "word": {
+    "path": "View > Macros > Record Macro",
+    "note": "<strong>Button</strong> opens the Quick Access Toolbar settings: choose the macro and click <strong>Add</strong>. <strong>Keyboard</strong> opens a box: press the new keys and click <strong>Assign</strong>. You can also do both later in <strong>File &gt; Options</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/where-a-macro-lives.svg",
+     "alt": "A macro can have a button or a shortcut, and it lives in Normal.dotm, in a template or in one document",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Head",
+    "intro": "<p>Record <strong>Head</strong> with Ctrl+Alt+H: Ctrl + Home, Heading 1.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Notice"
+      },
+      {
+       "t": "Text"
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "macros",
+      "recorder"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     }
+    },
+    "explain": [
+     "The keys start it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Ctrl + C as a shortcut",
+     "why": "Copy does not work any more.",
+     "right": "Take free keys"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Record it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Notice"
+       },
+       {
+        "t": "Text"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "macros",
+       "recorder"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Notice",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Text"
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "mods": {
+        "Normal.dotm": {
+         "NewMacros": "Sub Head()\n  Selection.HomeKey Unit:=wdStory\n  Selection.Style = ActiveDocument.Styles(\"Heading 1\")\nEnd Sub\n"
+        }
+       },
+       "macs": {
+        "Head": {
+         "in": "Normal.dotm",
+         "key": "Ctrl+Alt+H",
+         "btn": false,
+         "d": ""
+        }
+       }
+      }
+     },
+     "explain": "<ol><li>Record Macro > Head > Keyboard > Ctrl+Alt+H > OK. Ctrl + Home. Styles > Heading 1.</li><li>Click Stop Recording.</li></ol>"
+    }
+   ],
+   "remember": [
+    "A macro name has no spaces and starts with a letter.",
+    "Normal.dotm: all your documents. A document: only this one."
+   ]
+  },
+  {
+   "id": "read-the-code",
+   "lesson": "read-the-code",
+   "title": "Read the code",
+   "intro": "<p>Every line is one step.</p><pre class=\"pc-code\"><code>Selection.HomeKey Unit:=wdStory\nSelection.Font.Bold = True</code></pre>",
+   "terms": [
+    {
+     "term": "Selection",
+     "say": "In code: the cursor, or the selected text."
+    },
+    {
+     "term": "Module",
+     "say": "A page in the code editor with one or more macros."
+    },
+    {
+     "term": "Comment",
+     "say": "A note in the code for people. It starts with an apostrophe (')."
+    }
+   ],
+   "steps": [
+    "Click <strong>View Macros &gt; Edit</strong>.",
+    "Read it line by line."
+   ],
+   "word": {
+    "path": "View > Macros > View Macros > Edit",
+    "win": "Alt + F11",
+    "mac": "Fn + Option + F11",
+    "note": "Real recorders write much more than you did. A simple change of the font can have 30 lines, because Word writes down every setting in the box. Our page writes the short version."
+   },
+   "images": [
+    {
+     "src": "word-expert/read-the-code.svg",
+     "alt": "Every line of the code is one thing that you did",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Red",
+    "intro": "<p>Read the macro <strong>Red</strong>. Then run it.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Notice"
+      },
+      {
+       "t": "The gate closes at 23:00."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "macros",
+      "vbe"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "mods": {
+       "Normal.dotm": {
+        "NewMacros": "Sub Red()\n  Selection.HomeKey Unit:=wdStory\n  Selection.EndKey Unit:=wdLine, Extend:=wdExtend\n  Selection.Font.Color = wdColorRed\nEnd Sub\n"
+       }
+      }
+     }
+    },
+    "explain": [
+     "It makes the first line red."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Running code that you did not read",
+     "why": "It can delete the text.",
+     "right": "Read first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Run it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Notice"
+       },
+       {
+        "t": "The gate closes at 23:00."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "macros",
+       "vbe"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "mods": {
+        "Normal.dotm": {
+         "NewMacros": "Sub Red()\n  Selection.HomeKey Unit:=wdStory\n  Selection.EndKey Unit:=wdLine, Extend:=wdExtend\n  Selection.Font.Color = wdColorRed\nEnd Sub\n"
+        }
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Notice",
+        "m": [
+         [
+          6,
+          "c:red"
+         ]
+        ]
+       },
+       {
+        "t": "The gate closes at 23:00."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "mods": {
+        "Normal.dotm": {
+         "NewMacros": "Sub Red()\n  Selection.HomeKey Unit:=wdStory\n  Selection.EndKey Unit:=wdLine, Extend:=wdExtend\n  Selection.Font.Color = wdColorRed\nEnd Sub\n"
+        }
+       },
+       "ran": {
+        "Red": 1
+       },
+       "said": []
+      }
+     },
+     "explain": "<ol><li>Click View Macros. Choose Red. Click Run.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Every line is one of your steps.",
+    "Selection is the place where you are."
+   ]
+  },
+  {
+   "id": "edit-a-macro",
+   "lesson": "edit-a-macro",
+   "title": "Edit a macro",
+   "intro": "<p>Change a word or a number in the code.</p>",
+   "terms": [
+    {
+     "term": "Visual Basic Editor",
+     "say": "The window where you read and change the code."
+    }
+   ],
+   "steps": [
+    "Click <strong>Visual Basic</strong>.",
+    "Change the code.",
+    "Press <kbd>F5</kbd>."
+   ],
+   "word": {
+    "path": "Developer > Visual Basic",
+    "win": "Alt + F11, then F5",
+    "note": "<kbd>F5</kbd> runs the macro with the cursor in it. <kbd>F8</kbd> runs one line at a time. Word saves the code together with the file: a document must be a <strong>.docm</strong> file."
+   },
+   "images": [
+    {
+     "src": "word-expert/edit-a-macro.svg",
+     "alt": "Change one number in the code, and the macro does something else",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Dark blue",
+    "intro": "<p>Change the color to <strong>wdColorDarkBlue</strong>. Run it.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Notice"
+      },
+      {
+       "t": "The gate closes at 23:00."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "macros",
+      "vbe"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "mods": {
+       "Normal.dotm": {
+        "NewMacros": "Sub Red()\n  Selection.HomeKey Unit:=wdStory\n  Selection.EndKey Unit:=wdLine, Extend:=wdExtend\n  Selection.Font.Color = wdColorRed\nEnd Sub\n"
+       }
+      }
+     }
+    },
+    "explain": [
+     "Only one word is new."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A missing dot",
+     "why": "Word stops at this line.",
+     "right": "Compare letter by letter"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Change it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Notice"
+       },
+       {
+        "t": "The gate closes at 23:00."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "macros",
+       "vbe"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "mods": {
+        "Normal.dotm": {
+         "NewMacros": "Sub Red()\n  Selection.HomeKey Unit:=wdStory\n  Selection.EndKey Unit:=wdLine, Extend:=wdExtend\n  Selection.Font.Color = wdColorRed\nEnd Sub\n"
+        }
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Notice",
+        "m": [
+         [
+          6,
+          "c:darkblue"
+         ]
+        ]
+       },
+       {
+        "t": "The gate closes at 23:00."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "mods": {
+        "Normal.dotm": {
+         "NewMacros": "Sub Red()\n  Selection.HomeKey Unit:=wdStory\n  Selection.EndKey Unit:=wdLine, Extend:=wdExtend\n  Selection.Font.Color = wdColorDarkBlue\nEnd Sub\n"
+        }
+       },
+       "ran": {
+        "Red": 1
+       },
+       "said": []
+      }
+     },
+     "explain": "<ol><li>Click Visual Basic. Change the code. It should be:</li><li>Sub Red()</li><li>  Selection.HomeKey Unit:=wdStory</li><li>  Selection.EndKey Unit:=wdLine, Extend:=wdExtend</li><li>  Selection.Font.Color = wdColorDarkBlue</li><li>End Sub</li><li>Click Run (F5).</li></ol>"
+    }
+   ],
+   "remember": [
+    "Test a changed macro on a copy of the document.",
+    "Word marks the line with the mistake."
+   ]
+  },
+  {
+   "id": "copy-a-macro",
+   "lesson": "copy-a-macro",
+   "title": "Copy a macro",
+   "intro": "<p>The Organizer copies modules.</p>",
+   "terms": [
+    {
+     "term": "Organizer (macros)",
+     "say": "Copies modules from one file to another."
+    }
+   ],
+   "steps": [
+    "Click <strong>View Macros &gt; Organizer</strong>.",
+    "Choose the module.",
+    "Click <strong>Copy</strong>."
+   ],
+   "word": {
+    "path": "View > Macros > View Macros > Organizer",
+    "note": "The tab is <strong>Macro Project Items</strong>. Use <strong>Close File</strong> and <strong>Open File</strong> under a list to choose another file."
+   },
+   "images": [
+    {
+     "src": "word-expert/copy-a-macro.svg",
+     "alt": "The Organizer copies a module with macros from one file to another",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "To the company",
+    "intro": "<p>Copy <strong>Letters</strong> to company.dotm.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Letter"
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "macros",
+      "macorg"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "mods": {
+       "Normal.dotm": {
+        "Letters": "Sub Red()\n  Selection.HomeKey Unit:=wdStory\n  Selection.EndKey Unit:=wdLine, Extend:=wdExtend\n  Selection.Font.Color = wdColorRed\nEnd Sub\n"
+       }
+      }
+     },
+     "mfiles": [
+      "Normal.dotm",
+      "company.dotm"
+     ]
+    },
+    "explain": [
+     "It is in both files now."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Two modules with the same name",
+     "why": "Word does not copy.",
+     "right": "Rename one first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Copy it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Letter"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "macros",
+       "macorg"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "mods": {
+        "Normal.dotm": {
+         "Letters": "Sub Red()\n  Selection.HomeKey Unit:=wdStory\n  Selection.EndKey Unit:=wdLine, Extend:=wdExtend\n  Selection.Font.Color = wdColorRed\nEnd Sub\n"
+        }
+       }
+      },
+      "mfiles": [
+       "Normal.dotm",
+       "company.dotm"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Letter"
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "mods": {
+        "Normal.dotm": {
+         "Letters": "Sub Red()\n  Selection.HomeKey Unit:=wdStory\n  Selection.EndKey Unit:=wdLine, Extend:=wdExtend\n  Selection.Font.Color = wdColorRed\nEnd Sub\n"
+        },
+        "company.dotm": {
+         "Letters": "Sub Red()\n  Selection.HomeKey Unit:=wdStory\n  Selection.EndKey Unit:=wdLine, Extend:=wdExtend\n  Selection.Font.Color = wdColorRed\nEnd Sub\n"
+        }
+       }
+      }
+     },
+     "explain": "<ol><li>Organizer > Letters > Copy > Close.</li></ol>"
+    }
+   ],
+   "remember": [
+    "The Organizer copies whole modules, not single macros.",
+    "Rename NewMacros before you copy it."
+   ]
+  },
+  {
+   "id": "beyond-recording",
+   "lesson": "beyond-recording",
+   "title": "Objects *",
+   "intro": "<p>ActiveDocument, Paragraphs, Range.</p>",
+   "terms": [
+    {
+     "term": "ActiveDocument",
+     "say": "In code: the document that is open in front of you."
+    },
+    {
+     "term": "Range",
+     "say": "In code: a piece of the document, without selecting it."
+    }
+   ],
+   "steps": [
+    "Put the document into <strong>d</strong>.",
+    "Take a paragraph: <strong>d.Paragraphs(2)</strong>.",
+    "Change its range."
+   ],
+   "word": {
+    "path": "Developer > Visual Basic > Insert > Module",
+    "note": "Type <strong>Sub</strong> and a name, and press <kbd>Enter</kbd>. Word writes <strong>End Sub</strong>. Select a word such as Paragraphs and press <kbd>F1</kbd> for help."
+   },
+   "images": [
+    {
+     "src": "word-expert/document-objects.svg",
+     "alt": "ActiveDocument has Paragraphs. Each paragraph has a Range, and the range has Text and Font",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The second line",
+    "intro": "<p>Run <strong>LastBold</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "House rules"
+      },
+      {
+       "t": "Lock the door."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "macros",
+      "vbe"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "mods": {
+       "Normal.dotm": {
+        "NewMacros": "Sub LastBold()\n  Dim d As Document\n  Set d = ActiveDocument\n  d.Paragraphs(2).Range.Font.Bold = True\nEnd Sub\n"
+       }
+      }
+     }
+    },
+    "explain": [
+     "The cursor does not move."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Paragraph 5 of 3",
+     "why": "Word stops with an error.",
+     "right": "Ask for Count first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Run it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "House rules"
+       },
+       {
+        "t": "Lock the door."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "macros",
+       "vbe"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "mods": {
+        "Normal.dotm": {
+         "NewMacros": "Sub LastBold()\n  Dim d As Document\n  Set d = ActiveDocument\n  d.Paragraphs(2).Range.Font.Bold = True\nEnd Sub\n"
+        }
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "House rules"
+       },
+       {
+        "t": "Lock the door.",
+        "m": [
+         [
+          14,
+          "b"
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "mods": {
+        "Normal.dotm": {
+         "NewMacros": "Sub LastBold()\n  Dim d As Document\n  Set d = ActiveDocument\n  d.Paragraphs(2).Range.Font.Bold = True\nEnd Sub\n"
+        }
+       },
+       "ran": {
+        "LastBold": 1
+       },
+       "said": []
+      }
+     },
+     "explain": "<ol><li>Click View Macros. Choose LastBold. Click Run.</li></ol>"
+    }
+   ],
+   "remember": [
+    "ActiveDocument, then Paragraphs, then Range.",
+    "With a Range, the cursor can stay where it is."
+   ]
+  },
+  {
+   "id": "for-each-and-if",
+   "lesson": "for-each-and-if",
+   "title": "For Each and If *",
+   "intro": "<p>Every paragraph, one question.</p>",
+   "terms": [
+    {
+     "term": "For Each",
+     "say": "Does the same steps with every thing in a group."
+    },
+    {
+     "term": "If",
+     "say": "Does the steps only when something is true."
+    }
+   ],
+   "steps": [
+    "<strong>For Each</strong> takes every paragraph.",
+    "<strong>If</strong> asks a question.",
+    "<strong>End If</strong> and <strong>Next</strong> close the blocks."
+   ],
+   "word": {
+    "path": "Developer > Visual Basic",
+    "note": "<strong>Option Explicit</strong> at the top of the module helps: Word tells you when a name has a typing mistake. The macro does not end? Press <kbd>Ctrl</kbd> + <kbd>Break</kbd>."
+   },
+   "images": [
+    {
+     "src": "word-expert/for-each-and-if.svg",
+     "alt": "The loop takes every paragraph. The question decides which ones become bold",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Short lines",
+    "intro": "<p>Run <strong>ShortBold</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Pets"
+      },
+      {
+       "t": "One cat or one small dog is allowed."
+      },
+      {
+       "t": "Rent"
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "macros",
+      "vbe"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "mods": {
+       "Normal.dotm": {
+        "NewMacros": "Sub ShortBold()\n  Dim p As Paragraph\n  For Each p In _\n    ActiveDocument.Paragraphs\n    If Len(p.Range.Text) < 20 Then\n      p.Range.Font.Bold = True\n    End If\n  Next p\nEnd Sub\n"
+       }
+      }
+     }
+    },
+    "explain": [
+     "Pets and Rent are bold."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "No Next",
+     "why": "Word does not start.",
+     "right": "Every For Each needs a Next"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Run it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Pets"
+       },
+       {
+        "t": "One cat or one small dog is allowed."
+       },
+       {
+        "t": "Rent"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "macros",
+       "vbe"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "mods": {
+        "Normal.dotm": {
+         "NewMacros": "Sub ShortBold()\n  Dim p As Paragraph\n  For Each p In _\n    ActiveDocument.Paragraphs\n    If Len(p.Range.Text) < 20 Then\n      p.Range.Font.Bold = True\n    End If\n  Next p\nEnd Sub\n"
+        }
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Pets",
+        "m": [
+         [
+          4,
+          "b"
+         ]
+        ]
+       },
+       {
+        "t": "One cat or one small dog is allowed."
+       },
+       {
+        "t": "Rent",
+        "m": [
+         [
+          4,
+          "b"
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "mods": {
+        "Normal.dotm": {
+         "NewMacros": "Sub ShortBold()\n  Dim p As Paragraph\n  For Each p In _\n    ActiveDocument.Paragraphs\n    If Len(p.Range.Text) < 20 Then\n      p.Range.Font.Bold = True\n    End If\n  Next p\nEnd Sub\n"
+        }
+       },
+       "ran": {
+        "ShortBold": 1
+       },
+       "said": []
+      }
+     },
+     "explain": "<ol><li>Click View Macros. Choose ShortBold. Click Run.</li></ol>"
+    }
+   ],
+   "remember": [
+    "For Each goes through all paragraphs. If decides.",
+    "Every For Each needs a Next. Every If block needs an End If."
+   ]
+  }
+ ]
+}

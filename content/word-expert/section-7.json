@@ -1,0 +1,6207 @@
+{
+ "lessons": [
+  {
+   "id": "caption-labels",
+   "title": "Caption Labels: Figure, Table and Your Own",
+   "summary": "Give pictures and tables a label and a number that Word counts.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "“See the picture above”",
+     "html": "<p>The residents’ handbook has 30 pictures. “See the picture above” is not clear. “See Figure 7” is. A real <strong>caption</strong> has a number that Word counts. If you add a picture, all the numbers after it change.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Caption",
+       "say": "A line with a label, a number and your words, for a picture or a table."
+      },
+      {
+       "word": "Label",
+       "say": "The first word of a caption: Figure, Table or your own word."
+      },
+      {
+       "word": "Position",
+       "say": "Where the caption stands: above or below the item."
+      }
+     ],
+     "image": {
+      "src": "word-expert/caption-labels.svg",
+      "alt": "A caption has a label, a number that Word counts, and your words",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "References > Insert Caption",
+      "note": "Click the picture or the table first. The button <strong>New Label</strong> is in the same box."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does the caption of a table usually stand?",
+     "options": [
+      "Above the table",
+      "Below the table",
+      "Inside the first cell",
+      "In the header"
+     ],
+     "answer": 0,
+     "explain": "For pictures it is below. For tables it is above, because people read a table from the top."
+    },
+    {
+     "type": "learn",
+     "title": "Three captions",
+     "html": "<ol><li>Click the first picture. Click <strong>Insert Caption</strong>. Label <strong>Figure</strong>, caption <strong>The lighthouse</strong>. Click <strong>OK</strong>.</li><li>Click in the table. Label <strong>Table</strong>, position <strong>above</strong>, caption <strong>Rents</strong>.</li><li>Click the tree. Open the box and click <strong>New Label</strong>. Type <strong>Photo</strong>. Then insert the caption <strong>The garden</strong> with this label.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Our street",
+        "m": [
+         [
+          10,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Flat",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;4,4"
+       },
+       {
+        "t": "Rent",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "A7",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£450",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "B2",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£470",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree"
+         ]
+        ]
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "captions"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "cheat": [
+      {
+       "code": "Label",
+       "say": "Figure, Table or your own word"
+      },
+      {
+       "code": "New Label",
+       "say": "Make your own word"
+      },
+      {
+       "code": "Position",
+       "say": "Above or below the item"
+      }
+     ],
+     "remember": [
+      "Insert the caption with the button. A typed number never changes.",
+      "Below a picture, above a table."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A document has Figure 1, 2 and 3. You insert a new figure between 1 and 2. What are the numbers now?",
+     "options": [
+      "1, 2, 3, 4 from top to bottom",
+      "1, 4, 2, 3",
+      "1, 1, 2, 3",
+      "Word asks you"
+     ],
+     "answer": 0,
+     "explain": "Word counts from the top each time."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Figure is the [[label]] of the caption.",
+      "A table has its caption [[above]].",
+      "Your own word: [[New]] Label"
+     ],
+     "extra": [
+      "footer",
+      "inside"
+     ],
+     "explain": "Each label has its own numbers: Figure 1, Table 1."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a table that is a figure",
+     "html": "<p>Two captions are wrong.</p><ol><li>The caption of the <strong>table</strong> has the label Figure and is below. Delete it. Insert <strong>Table 1 Rents in May</strong> above the table.</li><li>The caption of the tree was <strong>typed by hand</strong>. Delete it. Insert a real one: <strong>Figure 2 The garden</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Our street",
+        "m": [
+         [
+          10,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20bicycle"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 The bicycle room",
+        "m": [
+         [
+          25,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Flat",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;4,4"
+       },
+       {
+        "t": "Rent",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "A7",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£450",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "B2",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£470",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Figure 2 Rents in May",
+        "m": [
+         [
+          21,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 2 The garden",
+        "m": [
+         [
+          19,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "sa:10"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "captions"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "hint": "Select the whole wrong line and press Delete. Then click the item and use Insert Caption.",
+     "checks": [
+      {
+       "type": "captions",
+       "label": "The captions with the label Figure are right",
+       "fail": "Your document {got}. Compare them with the task, letter by letter.",
+       "cap": "Figure",
+       "is": [
+        "Figure 1 The bicycle room",
+        "Figure 2 The garden"
+       ]
+      },
+      {
+       "type": "captions",
+       "label": "The captions with the label Table are right",
+       "fail": "Your document {got}. Compare them with the task, letter by letter.",
+       "cap": "Table",
+       "is": [
+        "Table 1 Rents in May"
+       ]
+      },
+      {
+       "type": "cap_place",
+       "label": "Table: above the item",
+       "fail": "Your document {got}. Delete the caption and insert it again, with the other position.",
+       "cap": "Table",
+       "is": "above"
+      },
+      {
+       "type": "cap_place",
+       "label": "Figure: below the item",
+       "fail": "Your document {got}. Delete the caption and insert it again, with the other position.",
+       "cap": "Figure",
+       "is": "below"
+      }
+     ],
+     "solution": [
+      "Delete the line under the table. Click in the table. Click Insert Caption. Label: Table. Caption: Rents in May. Position: Above. Click OK.",
+      "Delete the typed line under the tree. Click the tree. Click Insert Caption. Label: Figure. Caption: The garden. Position: Below. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Our street",
+        "m": [
+         [
+          10,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20bicycle"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 The bicycle room",
+        "m": [
+         [
+          25,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Table 1 Rents in May",
+        "m": [
+         [
+          20,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 kn cp:Table"
+       },
+       {
+        "t": "Flat",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;4,4"
+       },
+       {
+        "t": "Rent",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "A7",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£450",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "B2",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£470",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 2 The garden",
+        "m": [
+         [
+          19,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "lastcap": "Figure"
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: photos and a table",
+     "html": "<ol><li>Make the new label <strong>Photo</strong>.</li><li>Boat: <strong>Photo 1 Our harbour</strong>, below. Bicycle: <strong>Photo 2 The bicycle room</strong>, below.</li><li>Table: <strong>Table 1 Bin days</strong>, above.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "For new tenants",
+        "m": [
+         [
+          15,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:boat;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20boat"
+         ]
+        ]
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;4,4"
+       },
+       {
+        "t": "Bin",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "blue",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20bicycle"
+         ]
+        ]
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "captions"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "hint": "Type only the words. Word writes the label and the number.",
+     "checks": [
+      {
+       "type": "captions",
+       "label": "The captions with the label Photo are right",
+       "fail": "Your document {got}. Compare them with the task, letter by letter.",
+       "cap": "Photo",
+       "is": [
+        "Photo 1 Our harbour",
+        "Photo 2 The bicycle room"
+       ]
+      },
+      {
+       "type": "cap_place",
+       "label": "Photo: below the item",
+       "fail": "Your document {got}. Delete the caption and insert it again, with the other position.",
+       "cap": "Photo",
+       "is": "below"
+      },
+      {
+       "type": "captions",
+       "label": "The captions with the label Table are right",
+       "fail": "Your document {got}. Compare them with the task, letter by letter.",
+       "cap": "Table",
+       "is": [
+        "Table 1 Bin days"
+       ]
+      },
+      {
+       "type": "cap_place",
+       "label": "Table: above the item",
+       "fail": "Your document {got}. Delete the caption and insert it again, with the other position.",
+       "cap": "Table",
+       "is": "above"
+      }
+     ],
+     "solution": [
+      "Click the boat. Click Insert Caption > New Label: Photo.",
+      "Click Insert Caption. Label: Photo. Caption: Our harbour. Click OK.",
+      "Click the bicycle. Click Insert Caption. Label: Photo. Caption: The bicycle room. Click OK.",
+      "Click in the table. Click Insert Caption. Label: Table. Caption: Bin days. Position: Above. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "For new tenants",
+        "m": [
+         [
+          15,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:boat;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20boat"
+         ]
+        ]
+       },
+       {
+        "t": "Photo 1 Our harbour",
+        "m": [
+         [
+          19,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Photo"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Table 1 Bin days",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 kn cp:Table"
+       },
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;4,4"
+       },
+       {
+        "t": "Bin",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "blue",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20bicycle"
+         ]
+        ]
+       },
+       {
+        "t": "Photo 2 The bicycle room",
+        "m": [
+         [
+          24,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Photo"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "labels": [
+        "Photo"
+       ],
+       "lastcap": "Table"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "chapter-numbers-in-captions",
+   "title": "Chapter Numbers in Captions",
+   "summary": "Make numbers such as Figure 2-1.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Which chapter?",
+     "html": "<p>In a long book, Figure 38 says nothing about the place. <strong>Figure 4-2</strong> says: chapter 4, second figure. Word takes the first number from the heading.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Chapter number",
+       "say": "The number of the heading, as a part of the caption: Figure 2-1."
+      },
+      {
+       "word": "Separator",
+       "say": "The sign between the chapter number and the number: 2-1 or 2.1."
+      }
+     ],
+     "image": {
+      "src": "word-expert/chapter-numbers.svg",
+      "alt": "Figure 2-1 is the first figure in chapter 2. The number of the chapter comes from the numbered heading",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "References > Insert Caption > Numbering",
+      "note": "The headings must have the style Heading 1 and a number from <strong>Home &gt; Multilevel List</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What must the headings have, before a caption can show a chapter number?",
+     "options": [
+      "A number from Multilevel List",
+      "A picture",
+      "The color blue",
+      "A bookmark"
+     ],
+     "answer": 0,
+     "explain": "Without numbered headings, Word writes 0 or an error."
+    },
+    {
+     "type": "learn",
+     "title": "Turn on chapter numbers",
+     "html": "<ol><li>The headings have numbers already. Click under a picture. Click <strong>Insert Caption</strong> &gt; <strong>Numbering</strong>.</li><li>Tick <strong>Include chapter number</strong>. Separator: <strong>- (hyphen)</strong>. Click <strong>OK</strong>.</li><li>Look at the three captions. Then try the separator <strong>. (period)</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Houses",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 House A",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20bicycle"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 2 House B",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "Gardens",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 3 The old tree",
+        "m": [
+         [
+          21,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "captions"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 c:teal",
+        "f": "sb:18 sa:4 hn"
+       },
+       "h2": {
+        "l": "s:16 c:teal",
+        "f": "sb:8 sa:4 hn"
+       },
+       "h3": {
+        "l": "s:14 c:teal",
+        "f": "sb:8 sa:4 hn"
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "Include chapter number",
+       "say": "Figure 2-1"
+      },
+      {
+       "code": "Use separator",
+       "say": "The sign between the numbers"
+      }
+     ],
+     "remember": [
+      "Chapter numbers need numbered headings.",
+      "Figure 2-1 is the first figure in chapter 2."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Chapter 1 has two figures. Which number has the first figure in chapter 2?",
+     "options": [
+      "2-1",
+      "2-3",
+      "1-3",
+      "3-1"
+     ],
+     "answer": 0,
+     "explain": "In each chapter, Word starts with 1 again."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Insert Caption > [[Numbering]]",
+      "Tick Include [[chapter]] number.",
+      "The sign between the numbers is the [[separator]]."
+     ],
+     "extra": [
+      "footer",
+      "page"
+     ],
+     "explain": "The style of the headings must be Heading 1."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: Figure 0-1",
+     "html": "<p>All the captions start with 0. The headings have no numbers!</p><ol><li>Number the headings: <strong>Multilevel List &gt; 1 Heading 1</strong>.</li><li>Click <strong>Update Fields (F9)</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Houses",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 0-1 House A",
+        "m": [
+         [
+          18,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20bicycle"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 0-2 House B",
+        "m": [
+         [
+          18,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "Gardens",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 0-1 The old tree",
+        "m": [
+         [
+          23,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "captions",
+       "multi"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "num": {
+        "Figure": {
+         "ch": true,
+         "sep": "-"
+        }
+       }
+      }
+     },
+     "hint": "Multilevel List first, then F9.",
+     "checks": [
+      {
+       "type": "captions",
+       "label": "The captions with the label Figure are right",
+       "fail": "Your document {got}. Compare them with the task, letter by letter.",
+       "cap": "Figure",
+       "is": [
+        "Figure 1-1 House A",
+        "Figure 1-2 House B",
+        "Figure 2-1 The old tree"
+       ]
+      },
+      {
+       "type": "heading_nos",
+       "label": "The headings have numbers",
+       "fail": "Your document {got}. Use Multilevel List."
+      }
+     ],
+     "solution": [
+      "Click Multilevel List > 1 Heading 1, 1.1 Heading 2.",
+      "Click Update Fields (F9)."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Houses",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1-1 House A",
+        "m": [
+         [
+          18,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20bicycle"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1-2 House B",
+        "m": [
+         [
+          18,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "Gardens",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 2-1 The old tree",
+        "m": [
+         [
+          23,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 c:teal",
+        "f": "sb:18 sa:4 hn"
+       },
+       "h2": {
+        "l": "s:16 c:teal",
+        "f": "sb:8 sa:4 hn"
+       },
+       "h3": {
+        "l": "s:14 c:teal",
+        "f": "sb:8 sa:4 hn"
+       }
+      },
+      "jobs": {
+       "num": {
+        "Figure": {
+         "ch": true,
+         "sep": "-"
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: tables with a point",
+     "html": "<ol><li>Captions with the label <strong>Table</strong> get the chapter number. Separator: <strong>. (period)</strong>.</li><li>The bicycle gets the caption <strong>Figure 1 Bicycle room</strong>, below, without a chapter number.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Rents",
+        "m": [
+         [
+          5,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "Table 1 Rents in House A",
+        "m": [
+         [
+          24,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Table"
+       },
+       {
+        "t": "Flat",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;4,4"
+       },
+       {
+        "t": "Rent",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "A7",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£450",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "B2",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£470",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Bins",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "Table 2 Bin days",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Table"
+       },
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;4,4"
+       },
+       {
+        "t": "Bin",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "blue",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20bicycle"
+         ]
+        ]
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "captions"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 c:teal",
+        "f": "sb:18 sa:4 hn"
+       },
+       "h2": {
+        "l": "s:16 c:teal",
+        "f": "sb:8 sa:4 hn"
+       },
+       "h3": {
+        "l": "s:14 c:teal",
+        "f": "sb:8 sa:4 hn"
+       }
+      }
+     },
+     "hint": "Choose the label Table in the box before you click Numbering.",
+     "checks": [
+      {
+       "type": "captions",
+       "label": "The captions with the label Table are right",
+       "fail": "Your document {got}. Compare them with the task, letter by letter.",
+       "cap": "Table",
+       "is": [
+        "Table 1.1 Rents in House A",
+        "Table 2.1 Bin days"
+       ]
+      },
+      {
+       "type": "captions",
+       "label": "The captions with the label Figure are right",
+       "fail": "Your document {got}. Compare them with the task, letter by letter.",
+       "cap": "Figure",
+       "is": [
+        "Figure 1 Bicycle room"
+       ]
+      },
+      {
+       "type": "cap_place",
+       "label": "Figure: below the item",
+       "fail": "Your document {got}. Delete the caption and insert it again, with the other position.",
+       "cap": "Figure",
+       "is": "below"
+      }
+     ],
+     "solution": [
+      "Click Insert Caption. Label: Table. Click Numbering. Tick Include chapter number. Separator: . (period). Click OK.",
+      "Click the bicycle. Click Insert Caption. Label: Figure. Caption: Bicycle room. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Rents",
+        "m": [
+         [
+          5,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "Table 1.1 Rents in House A",
+        "m": [
+         [
+          26,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Table"
+       },
+       {
+        "t": "Flat",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;4,4"
+       },
+       {
+        "t": "Rent",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "A7",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£450",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "B2",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£470",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Bins",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "Table 2.1 Bin days",
+        "m": [
+         [
+          18,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Table"
+       },
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;4,4"
+       },
+       {
+        "t": "Bin",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "blue",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20bicycle"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 Bicycle room",
+        "m": [
+         [
+          21,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 c:teal",
+        "f": "sb:18 sa:4 hn"
+       },
+       "h2": {
+        "l": "s:16 c:teal",
+        "f": "sb:8 sa:4 hn"
+       },
+       "h3": {
+        "l": "s:14 c:teal",
+        "f": "sb:8 sa:4 hn"
+       }
+      },
+      "jobs": {
+       "num": {
+        "Table": {
+         "ch": true,
+         "sep": "."
+        }
+       },
+       "lastcap": "Figure"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "a-table-of-figures",
+   "title": "A Table of Figures",
+   "summary": "Let Word collect all the captions.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Where was the picture of the garden?",
+     "html": "<p>A contents list shows the headings. A <strong>table of figures</strong> shows the captions. Word knows them all, because they are real captions.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Table of figures",
+       "say": "A list of all captions with one label, and their pages."
+      }
+     ],
+     "image": {
+      "src": "word-expert/table-of-figures.svg",
+      "alt": "A table of figures collects all the captions with one label, with their page numbers",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "References > Insert Table of Figures",
+      "note": "Choose the <strong>Caption label</strong> at the bottom of the box. Word writes no heading over the list, so type one."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You want a list of all your tables. Which caption label do you choose in the box?",
+     "options": [
+      "Table",
+      "Figure",
+      "Heading 1",
+      "All"
+     ],
+     "answer": 0,
+     "explain": "One list is for one label."
+    },
+    {
+     "type": "learn",
+     "title": "Two lists",
+     "html": "<ol><li>Go to page 4. Click in the empty line under <strong>List of figures</strong>.</li><li>Click <strong>Insert Table of Figures</strong>. Caption label: <strong>Figure</strong>. Click <strong>OK</strong>.</li><li>Click in the empty line under <strong>List of tables</strong>. Do the same with the label <strong>Table</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Houses",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 House A",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "Table 1 Rents",
+        "m": [
+         [
+          13,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Table"
+       },
+       {
+        "t": "Flat",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;4,4"
+       },
+       {
+        "t": "Rent",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "A7",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£450",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "B2",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£470",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Gardens",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 2 The old tree",
+        "m": [
+         [
+          21,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Yard",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20bicycle"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 3 The bicycle room",
+        "m": [
+         [
+          25,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "Table 2 Bin days",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Table"
+       },
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;4,4"
+       },
+       {
+        "t": "Bin",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "blue",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "List of figures"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "List of tables"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "tof"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "cheat": [
+      {
+       "code": "Insert Table of Figures",
+       "say": "A list of captions with pages"
+      },
+      {
+       "code": "Caption label",
+       "say": "Which captions you want"
+      }
+     ],
+     "remember": [
+      "One list for one label.",
+      "Only real captions come into the list."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You typed “Figure 4 The roof” under a picture by hand. Is it in the table of figures?",
+     "options": [
+      "No, it is not a real caption",
+      "Yes, it starts with Figure",
+      "Yes, but without a page",
+      "Only after F9"
+     ],
+     "answer": 0,
+     "explain": "Word looks for the field and the label, not for the word."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The list shows all [[captions]] with one label.",
+      "The menu is on the tab [[References]].",
+      "You choose the caption [[label]]."
+     ],
+     "extra": [
+      "Insert",
+      "headings"
+     ],
+     "explain": "Most books have the list after the contents page."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: only two figures",
+     "html": "<p>The handbook has three figures, but the list shows two. The caption of the bicycle was <strong>typed by hand</strong>.</p><ol><li>Delete the typed line. Insert a real caption: <strong>Figure 3 The bicycle room</strong>.</li><li>Click <strong>Update Table &gt; Update entire table</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Houses",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 House A",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Gardens",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 2 The old tree",
+        "m": [
+         [
+          21,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Yard",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20bicycle"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 3 The bicycle room",
+        "m": [
+         [
+          25,
+          "i s:9 c:darkblue"
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "List of figures"
+       },
+       {
+        "t": "Figure 1 House A\t1",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": "Figure 2 The old tree\t2",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "captions",
+       "tof"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "hint": "The bicycle is on page 3.",
+     "checks": [
+      {
+       "type": "captions",
+       "label": "The captions with the label Figure are right",
+       "fail": "Your document {got}. Compare them with the task, letter by letter.",
+       "cap": "Figure",
+       "is": [
+        "Figure 1 House A",
+        "Figure 2 The old tree",
+        "Figure 3 The bicycle room"
+       ]
+      },
+      {
+       "type": "tof_ok",
+       "label": "The list has all three figures",
+       "fail": "Your document {got}. Update the entire table.",
+       "cap": "Figure"
+      }
+     ],
+     "solution": [
+      "Delete the typed line on page 3. Click the bicycle. Click Insert Caption. Label: Figure. Caption: The bicycle room. Click OK.",
+      "Click Update Table > Update entire table."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Houses",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 House A",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Gardens",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 2 The old tree",
+        "m": [
+         [
+          21,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Yard",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20bicycle"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 3 The bicycle room",
+        "m": [
+         [
+          25,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "List of figures"
+       },
+       {
+        "t": "Figure 1 House A\t1",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": "Figure 2 The old tree\t2",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": "Figure 3 The bicycle room\t3",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a list of tables",
+     "html": "<p>The last page has the words <strong>List of tables</strong>. Insert the list of all the captions with the label <strong>Table</strong> in the empty line under them.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Houses",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 House A",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "Table 1 Rents",
+        "m": [
+         [
+          13,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Table"
+       },
+       {
+        "t": "Flat",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;4,4"
+       },
+       {
+        "t": "Rent",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "A7",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£450",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "B2",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£470",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Gardens",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 2 The old tree",
+        "m": [
+         [
+          21,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Yard",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20bicycle"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 3 The bicycle room",
+        "m": [
+         [
+          25,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "Table 2 Bin days",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Table"
+       },
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;4,4"
+       },
+       {
+        "t": "Bin",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "blue",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "List of tables"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "tof"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "hint": "The box shows Figure first. Change it.",
+     "checks": [
+      {
+       "type": "tof_ok",
+       "label": "The list has both tables, with the right pages",
+       "fail": "Your document {got}. Update the entire table.",
+       "cap": "Table"
+      },
+      {
+       "type": "no_tof",
+       "label": "There is no list for Figure",
+       "fail": "Your document {got}. Undo it, and choose the label Table.",
+       "cap": "Figure"
+      }
+     ],
+     "solution": [
+      "Click in the last line. Click Insert Table of Figures. Caption label: Table. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Houses",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 House A",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "Table 1 Rents",
+        "m": [
+         [
+          13,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Table"
+       },
+       {
+        "t": "Flat",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;4,4"
+       },
+       {
+        "t": "Rent",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "A7",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£450",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "B2",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£470",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Gardens",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 2 The old tree",
+        "m": [
+         [
+          21,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Yard",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20bicycle"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 3 The bicycle room",
+        "m": [
+         [
+          25,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "Table 2 Bin days",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Table"
+       },
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;4,4"
+       },
+       {
+        "t": "Bin",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "blue",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "List of tables"
+       },
+       {
+        "t": "Table 1 Rents\t1",
+        "f": "sa:4 tg:Table"
+       },
+       {
+        "t": "Table 2 Bin days\t3",
+        "f": "sa:4 tg:Table"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "change-it-and-update-it",
+   "title": "Change It and Update It",
+   "summary": "Keep numbers and lists right after a change.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The list is old",
+     "html": "<p>Lena deletes Figure 1 and writes a better caption for Figure 2. The text is new, but the list at the end is still old. Fields change only when you tell them.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Update entire table",
+       "say": "Makes the list again, with new words and new page numbers."
+      }
+     ],
+     "image": {
+      "src": "word-expert/update-the-list.svg",
+      "alt": "After a change: first update the captions with F9, then update the entire table",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "References > Update Table",
+      "win": "Ctrl + A, then F9",
+      "mac": "Command + A, then Fn + F9",
+      "note": "F9 updates all fields in the text. Our page has the button <strong>Update Fields (F9)</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You changed the words of a caption. Which update do you choose?",
+     "options": [
+      "Update entire table",
+      "Update page numbers only",
+      "No update",
+      "Save"
+     ],
+     "answer": 0,
+     "explain": "The other choice keeps the old words."
+    },
+    {
+     "type": "learn",
+     "title": "Break it and repair it",
+     "html": "<ol><li>On page 1, select the caption <strong>Figure 1 House A</strong> and delete it.</li><li>Click <strong>Update Fields (F9)</strong>. Now the tree is Figure 1.</li><li>Look at the list on the last page. It is still old!</li><li>Click <strong>Update Table</strong> &gt; <strong>Update entire table</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Houses",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 House A",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Gardens",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 2 The old tree",
+        "m": [
+         [
+          21,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Yard",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20bicycle"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 3 The bicycle room",
+        "m": [
+         [
+          25,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "List of figures"
+       },
+       {
+        "t": "Figure 1 House A\t1",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": "Figure 2 The old tree\t2",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": "Figure 3 The bicycle room\t3",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "captions",
+       "tof"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "cheat": [
+      {
+       "code": "Ctrl + A, F9",
+       "say": "Update all fields"
+      },
+      {
+       "code": "Update entire table",
+       "say": "New words and pages"
+      },
+      {
+       "code": "Update page numbers only",
+       "say": "The words stay"
+      }
+     ],
+     "remember": [
+      "First F9 for the numbers, then Update entire table.",
+      "Never type in the list itself."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You correct a word in the table of figures itself. Later you update the entire table. What happens to your correction?",
+     "options": [
+      "It is gone",
+      "It stays",
+      "It goes into the caption",
+      "It is bold"
+     ],
+     "answer": 0,
+     "explain": "Correct the caption, not the list."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Select all: Ctrl + [[A]]",
+      "Update all fields: [[F9]]",
+      "New words in the list: Update [[entire]] table"
+     ],
+     "extra": [
+      "F3",
+      "page"
+     ],
+     "explain": "Do it before you print, every time."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: two different trees",
+     "html": "<p>The caption on page 2 says <strong>The apple tree</strong>. The list still says The old tree. Do not type in the list.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Houses",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 House A",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Gardens",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 2 The apple tree",
+        "m": [
+         [
+          23,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Yard",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20bicycle"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 3 The bicycle room",
+        "m": [
+         [
+          25,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "List of figures"
+       },
+       {
+        "t": "Figure 1 House A\t1",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": "Figure 2 The old tree\t2",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": "Figure 3 The bicycle room\t3",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "captions",
+       "tof"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "hint": "Which update brings new words?",
+     "checks": [
+      {
+       "type": "tof_ok",
+       "label": "The list has the same words as the captions",
+       "fail": "Your document {got}. Update the entire table.",
+       "cap": "Figure"
+      },
+      {
+       "type": "captions",
+       "label": "The captions with the label Figure are right",
+       "fail": "Your document {got}. Compare them with the task, letter by letter.",
+       "cap": "Figure",
+       "is": [
+        "Figure 1 House A",
+        "Figure 2 The apple tree",
+        "Figure 3 The bicycle room"
+       ]
+      }
+     ],
+     "solution": [
+      "Click Update Table > Update entire table."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Houses",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 House A",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Gardens",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 2 The apple tree",
+        "m": [
+         [
+          23,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Yard",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20bicycle"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 3 The bicycle room",
+        "m": [
+         [
+          25,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "List of figures"
+       },
+       {
+        "t": "Figure 1 House A\t1",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": "Figure 2 The apple tree\t2",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": "Figure 3 The bicycle room\t3",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a change in the book",
+     "html": "<ol><li>Delete the first caption, <strong>Figure 1 House A</strong>.</li><li>Change the caption of the bicycle to <strong>The new bicycle room</strong>.</li><li>Make all numbers right, and then the list.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Houses",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 House A",
+        "m": [
+         [
+          16,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Gardens",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 2 The old tree",
+        "m": [
+         [
+          21,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Yard",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20bicycle"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 3 The bicycle room",
+        "m": [
+         [
+          25,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "List of figures"
+       },
+       {
+        "t": "Figure 1 House A\t1",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": "Figure 2 The old tree\t2",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": "Figure 3 The bicycle room\t3",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "captions",
+       "tof"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "hint": "Three steps: change, F9, Update entire table.",
+     "checks": [
+      {
+       "type": "captions",
+       "label": "The captions with the label Figure are right",
+       "fail": "Your document {got}. Compare them with the task, letter by letter.",
+       "cap": "Figure",
+       "is": [
+        "Figure 1 The old tree",
+        "Figure 2 The new bicycle room"
+       ]
+      },
+      {
+       "type": "tof_ok",
+       "label": "The list for Figure is up to date",
+       "fail": "Your document {got}. Update the entire table.",
+       "cap": "Figure"
+      }
+     ],
+     "solution": [
+      "Select the line Figure 1 House A on page 1. Press Delete.",
+      "On page 3, change the caption: The new bicycle room.",
+      "Click Update Fields (F9).",
+      "Click Update Table > Update entire table."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Houses",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:lighthouse;3;4;line;0,0,0,0;A%20drawing%20of%20a%20lighthouse"
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Gardens",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1 The old tree",
+        "m": [
+         [
+          21,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Yard",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:bicycle;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20bicycle"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 2 The new bicycle room",
+        "m": [
+         [
+          29,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "List of figures"
+       },
+       {
+        "t": "Figure 1 The old tree\t2",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": "Figure 2 The new bicycle room\t3",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mark-index-entries",
+   "title": "Mark Index Entries",
+   "summary": "Tell Word which words belong in the index.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The last pages of a good book",
+     "html": "<p>You want to know something about the lift. You open the last page: <strong>lift, 4, 17</strong>. Word can make such an index. But first, you mark the words. Word cannot know which words are important.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Index",
+       "say": "A list of important words at the end of a book, with page numbers."
+      },
+      {
+       "word": "Index entry",
+       "say": "A hidden field in the text. It says: put this word in the index."
+      },
+      {
+       "word": "Mark All",
+       "say": "Marks the first place of a word in every paragraph."
+      }
+     ],
+     "image": {
+      "src": "word-expert/index-entries.svg",
+      "alt": "An index entry is a hidden field after the word. The index at the end shows the word and its pages",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "References > Mark Entry",
+      "win": "Alt + Shift + X",
+      "note": "In Word the box stays open, so that you can mark the next word. Word also turns on the paragraph marks (¶), and you see the entries."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which word is good for an index of a residents’ handbook?",
+     "options": [
+      "lift",
+      "the",
+      "please",
+      "new"
+     ],
+     "answer": 0,
+     "explain": "A reader looks for things and topics."
+    },
+    {
+     "type": "learn",
+     "title": "Mark the lift",
+     "html": "<ol><li>Select the word <strong>lift</strong> in the first sentence. Click <strong>Mark Entry</strong>, and then <strong>Mark</strong>. Look at the code after the word.</li><li>Click <strong>Undo</strong>. Select <strong>lift</strong> again. Now click <strong>Mark All</strong>. How many entries are there?</li><li>Click <strong>Show/Hide ¶ entries</strong>. The codes are hidden.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "The lift",
+        "m": [
+         [
+          8,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The lift stops at every floor. The lift is new."
+       },
+       {
+        "t": "Call us if the lift stops. Lift keys are in the office."
+       },
+       {
+        "t": "Rent",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent day is the first day of the month."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "index"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "cheat": [
+      {
+       "code": "Mark",
+       "say": "An entry at this place"
+      },
+      {
+       "code": "Mark All",
+       "say": "One entry in every paragraph with the word"
+      },
+      {
+       "code": "{XE \"lift\"}",
+       "say": "The entry, a hidden field"
+      }
+     ],
+     "remember": [
+      "Mark: this place. Mark All: every paragraph.",
+      "Mark All looks for the same capital letters."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A paragraph has the word “lift” four times. You click Mark All. How many entries does this paragraph get?",
+     "options": [
+      "One",
+      "Four",
+      "Two",
+      "None"
+     ],
+     "answer": 0,
+     "explain": "The page number is the same, so one is enough."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "One place only: [[Mark]]",
+      "Every paragraph with the word: Mark [[All]]",
+      "The code of an entry starts with { [[XE]]"
+     ],
+     "extra": [
+      "Page",
+      "F9"
+     ],
+     "explain": "The codes are visible only when ¶ is on."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: Lift is not lift",
+     "html": "<p>Tom marked “Lift” with Mark All. So Word found only one paragraph. And one entry has a typing mistake.</p><ol><li>Mark all paragraphs with <strong>lift</strong> (small letters). The last paragraph then has two entries, and that is fine.</li><li>Correct the entry <strong>rnet</strong> to <strong>rent</strong>. Click into the code and change it.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "The lift",
+        "m": [
+         [
+          8,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The lift stops at every floor. The lift is new."
+       },
+       {
+        "t": "Call us if the lift stops. Lift{XE \"lift\"} keys are in the office.",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          24,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Rent",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent{XE \"rnet\"} day is the first day of the month.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          35,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "index"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "hint": "Select lift in the first paragraph and use Mark All. You can type inside { }.",
+     "checks": [
+      {
+       "type": "entries",
+       "label": "lift is marked in every paragraph",
+       "fail": "Your document {got}. Select lift and use Mark All one time.",
+       "has": [
+        {
+         "main": "lift",
+         "n": 4
+        }
+       ]
+      },
+      {
+       "type": "entries",
+       "label": "The entry rent is right",
+       "fail": "Your document {got}. Change the letters inside the code.",
+       "has": [
+        {
+         "main": "rent",
+         "n": 1
+        }
+       ],
+       "lacks": [
+        "rnet"
+       ]
+      }
+     ],
+     "solution": [
+      "Select lift in the first paragraph. Click Mark Entry > Mark All.",
+      "Click into the code after rent. Change rnet to rent."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "The lift{XE \"lift\"}",
+        "m": [
+         [
+          8,
+          "s:20 c:teal"
+         ],
+         [
+          11,
+          "s:20 c:teal xe"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The lift{XE \"lift\"} stops at every floor. The lift is new.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          39,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Call us if the lift{XE \"lift\"} stops. Lift{XE \"lift\"} keys are in the office.",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          12,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          24,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Rent",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent{XE \"rent\"} day is the first day of the month.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          35,
+          ""
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: entries for pets and keys",
+     "html": "<ol><li>Mark <strong>cat</strong> in every paragraph.</li><li>Mark <strong>keys</strong> one time.</li><li>The word <strong>chip</strong> gets the entry <strong>chip for cats</strong>. Change the main entry in the box.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Pets",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "One cat is allowed. A cat stays in the flat."
+       },
+       {
+        "t": "Each cat needs a chip. Ask the office for the form."
+       },
+       {
+        "t": "Keys",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "You get two keys. A new key costs £15."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "index"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "hint": "The main entry can have other words than the text.",
+     "checks": [
+      {
+       "type": "entries",
+       "label": "cat is marked in two paragraphs",
+       "fail": "Your document {got}. Use Mark All.",
+       "has": [
+        {
+         "main": "cat",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "entries",
+       "label": "keys is marked once",
+       "fail": "Your document {got}. Use Mark.",
+       "has": [
+        {
+         "main": "keys",
+         "n": 1
+        }
+       ]
+      },
+      {
+       "type": "entries",
+       "label": "There is the entry chip for cats",
+       "fail": "Your document {got}. Change the main entry in the box.",
+       "has": [
+        {
+         "main": "chip for cats",
+         "n": 1
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "Select cat. Click Mark Entry > Mark All.",
+      "Select keys. Click Mark Entry > Mark.",
+      "Select chip. Click Mark Entry. Main entry: chip for cats. Click Mark."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Pets",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "One cat{XE \"cat\"} is allowed. A cat stays in the flat.",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          10,
+          "xe"
+         ],
+         [
+          37,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Each cat{XE \"cat\"} needs a chip{XE \"chip for cats\"}. Ask the office for the form.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          10,
+          "xe"
+         ],
+         [
+          13,
+          ""
+         ],
+         [
+          20,
+          "xe"
+         ],
+         [
+          30,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Keys",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "You get two keys{XE \"keys\"}. A new key costs £15.",
+        "m": [
+         [
+          16,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          22,
+          ""
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "subentries-see-and-page-ranges",
+   "title": "Subentries, “See” and Page Ranges",
+   "summary": "Make an index that helps in every way.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Cat, dog, pets?",
+     "html": "<p>One reader looks for <strong>pets</strong>, another for <strong>cat</strong>. A good index helps both. You put dogs and cats <strong>under</strong> pets, and at cat you write: <strong>See pets</strong>.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Subentry",
+       "say": "An entry under another entry, such as dogs under pets."
+      },
+      {
+       "word": "Cross-reference in an index",
+       "say": "An entry that sends the reader to another word: cat, See pets."
+      },
+      {
+       "word": "Page range",
+       "say": "Pages from one to another, such as 5–8. It needs a bookmark."
+      }
+     ],
+     "image": {
+      "src": "word-expert/subentries-see-ranges.svg",
+      "alt": "Three special index entries: a subentry under dogs, a See entry, and a page range",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "References > Mark Entry",
+      "note": "For a page range, first select the pages and make a bookmark: <strong>Insert &gt; Bookmark</strong>. In our tasks the bookmark is there already."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the reader see at “cat, See pets”?",
+     "options": [
+      "The advice to look at the word pets",
+      "Two page numbers",
+      "A picture of a cat",
+      "A link to a web page"
+     ],
+     "answer": 0,
+     "explain": "There is no page number at this entry."
+    },
+    {
+     "type": "learn",
+     "title": "Three special entries",
+     "html": "<ol><li>Select <strong>dog</strong>. Click <strong>Mark Entry</strong>. Main entry: <strong>pets</strong>. Subentry: <strong>dogs</strong>. Click <strong>Mark</strong>.</li><li>Select <strong>cat</strong>. Main entry: cat. Options: <strong>Cross-reference</strong>, <strong>See pets</strong>. Click <strong>Mark</strong>.</li><li>Click after <strong>Help in the lift</strong>. Main entry: <strong>lift</strong>. Options: <strong>Page range</strong>, bookmark <strong>LiftHelp</strong>. Click <strong>Mark</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Pets",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "One dog is allowed."
+       },
+       {
+        "t": "A cat needs a chip."
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Help in the lift",
+        "m": [
+         [
+          16,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Call us when the lift stops.",
+        "m": [
+         [
+          28,
+          "bm:LiftHelp"
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Never open the door yourself.",
+        "m": [
+         [
+          29,
+          "bm:LiftHelp"
+         ]
+        ]
+       },
+       {
+        "t": "Wait for the engineer.",
+        "m": [
+         [
+          22,
+          "bm:LiftHelp"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "index"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "cheat": [
+      {
+       "code": "{XE \"pets:dogs\"}",
+       "say": "Subentry dogs under pets"
+      },
+      {
+       "code": "\\t \"See pets\"",
+       "say": "Cross-reference"
+      },
+      {
+       "code": "\\r \"LiftHelp\"",
+       "say": "Pages of a bookmark"
+      }
+     ],
+     "remember": [
+      "Subentry: under a word. See: go to another word.",
+      "A page range needs a bookmark."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A text about the lift goes from page 5 to page 8. You use a page range. What does the index show?",
+     "options": [
+      "lift, 5–8",
+      "lift, 5, 6, 7, 8",
+      "lift, 5",
+      "lift, 8"
+     ],
+     "answer": 0,
+     "explain": "The bookmark must cover all these pages."
+    },
+    {
+     "type": "fill",
+     "ask": "Which option is it?",
+     "code": [
+      "dogs under pets: [[Subentry]]",
+      "cat, See pets: [[Cross-reference]]",
+      "lift, 5–8: Page [[range]]"
+     ],
+     "extra": [
+      "number",
+      "Caption"
+     ],
+     "explain": "In the code, a colon stands between the entry and the subentry."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: dog is alone",
+     "html": "<p>Cats are under pets, but <strong>dog</strong> is an entry of its own.</p><ol><li>Delete the code of the entry <strong>dog</strong>.</li><li>Mark dog again: main entry <strong>pets</strong>, subentry <strong>dogs</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Pets",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "One dog{XE \"dog\"} is allowed.",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          10,
+          "xe"
+         ],
+         [
+          12,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "A cat{XE \"pets:cats\"} needs a chip.",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          16,
+          "xe"
+         ],
+         [
+          14,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Help in the lift",
+        "m": [
+         [
+          16,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Call us when the lift stops.",
+        "m": [
+         [
+          28,
+          "bm:LiftHelp"
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Never open the door yourself.",
+        "m": [
+         [
+          29,
+          "bm:LiftHelp"
+         ]
+        ]
+       },
+       {
+        "t": "Wait for the engineer.",
+        "m": [
+         [
+          22,
+          "bm:LiftHelp"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "index"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "hint": "Select the whole code, from { to }, and press Delete. Or change the letters in the code to pets:dogs.",
+     "checks": [
+      {
+       "type": "entries",
+       "label": "dogs is under pets",
+       "fail": "Your document {got}. Main entry pets, subentry dogs.",
+       "has": [
+        {
+         "main": "pets",
+         "sub": "dogs",
+         "n": 1
+        }
+       ],
+       "lacks": [
+        "dog"
+       ]
+      },
+      {
+       "type": "entries",
+       "label": "cats is still under pets",
+       "fail": "Your document {got}. Click Undo until it is back.",
+       "has": [
+        {
+         "main": "pets",
+         "sub": "cats",
+         "n": 1
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "Select the code {XE \"dog\"} and press Delete. Select dog. Click Mark Entry. Main entry: pets. Subentry: dogs. Click Mark."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Pets",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "One dog{XE \"pets:dogs\"} is allowed.",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          16,
+          "xe"
+         ],
+         [
+          12,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "A cat{XE \"pets:cats\"} needs a chip.",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          16,
+          "xe"
+         ],
+         [
+          14,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Help in the lift",
+        "m": [
+         [
+          16,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Call us when the lift stops.",
+        "m": [
+         [
+          28,
+          "bm:LiftHelp"
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Never open the door yourself.",
+        "m": [
+         [
+          29,
+          "bm:LiftHelp"
+         ]
+        ]
+       },
+       {
+        "t": "Wait for the engineer.",
+        "m": [
+         [
+          22,
+          "bm:LiftHelp"
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: parking and rubbish",
+     "html": "<ol><li><strong>Cars</strong>: main entry <strong>parking</strong>, subentry <strong>cars</strong>.</li><li><strong>Bicycles</strong>: main entry <strong>bicycles</strong>, cross-reference <strong>See parking</strong>.</li><li>After the heading <strong>Rubbish</strong>: main entry <strong>rubbish</strong>, page range with the bookmark <strong>RubbishPages</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Parking",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Cars have a place in the yard. Bicycles have a room."
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Rubbish",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Put your rubbish out on Monday.",
+        "m": [
+         [
+          31,
+          "bm:RubbishPages"
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Call the office for a sofa or a bed.",
+        "m": [
+         [
+          36,
+          "bm:RubbishPages"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "index"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "hint": "The box takes the word from the page. Change it to small letters.",
+     "checks": [
+      {
+       "type": "entries",
+       "label": "cars is under parking",
+       "fail": "Your document {got}. Use Mark Entry.",
+       "has": [
+        {
+         "main": "parking",
+         "sub": "cars",
+         "n": 1
+        }
+       ]
+      },
+      {
+       "type": "entries",
+       "label": "bicycles sends the reader to parking",
+       "fail": "Your document {got}. Use Mark Entry.",
+       "has": [
+        {
+         "main": "bicycles",
+         "see": "See parking",
+         "n": 1
+        }
+       ]
+      },
+      {
+       "type": "entries",
+       "label": "rubbish has a page range",
+       "fail": "Your document {got}. Use Mark Entry.",
+       "has": [
+        {
+         "main": "rubbish",
+         "range": "RubbishPages",
+         "n": 1
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "Select Cars. Click Mark Entry. Main entry: parking. Subentry: cars. Click Mark.",
+      "Select Bicycles. Click Mark Entry. Main entry: bicycles. Cross-reference: See parking. Click Mark.",
+      "Click after the heading Rubbish. Click Mark Entry. Main entry: rubbish. Page range: RubbishPages. Click Mark."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Parking",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Cars{XE \"parking:cars\"} have a place in the yard. Bicycles{XE \"bicycles\" \\t \"See parking\"} have a room.",
+        "m": [
+         [
+          4,
+          ""
+         ],
+         [
+          19,
+          "xe"
+         ],
+         [
+          35,
+          ""
+         ],
+         [
+          32,
+          "xe"
+         ],
+         [
+          13,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Rubbish{XE \"rubbish\" \\r \"RubbishPages\"}",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ],
+         [
+          32,
+          "s:20 c:teal xe"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Put your rubbish out on Monday.",
+        "m": [
+         [
+          31,
+          "bm:RubbishPages"
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Call the office for a sofa or a bed.",
+        "m": [
+         [
+          36,
+          "bm:RubbishPages"
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "make-the-index-and-update-it",
+   "title": "Make the Index and Update It",
+   "summary": "Build the index from the entries, and keep it right.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Now the easy part",
+     "html": "<p>The entries are in the text. Word sorts them from A to Z, finds the pages, and writes the index. It takes one click. After each change in the text, it takes one more.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Update Index",
+       "say": "Makes the index again from the entries in the text."
+      }
+     ],
+     "image": {
+      "src": "word-expert/make-the-index.svg",
+      "alt": "The index is made from the entries. A change in the index itself is lost, so change the entry in the text",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "References > Insert Index",
+      "note": "The index can have 1 to 4 columns. Our page shows one column. Turn off ¶ before you insert or update it."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You see a typing mistake in the index. Where do you correct it?",
+     "options": [
+      "In the entry in the text",
+      "In the index",
+      "In the header",
+      "In the contents list"
+     ],
+     "answer": 0,
+     "explain": "Then click Update Index."
+    },
+    {
+     "type": "learn",
+     "title": "Make the index",
+     "html": "<ol><li>Click <strong>Show/Hide ¶ entries</strong>, so that the codes are hidden.</li><li>Go to the last page. Click in the empty line under <strong>Index</strong>.</li><li>Click <strong>Insert Index</strong>. Columns: <strong>1</strong>. Tick <strong>Right align page numbers</strong>. Click <strong>OK</strong>.</li><li>Show the entries again. Change <strong>rent</strong> in the code to <strong>rent day</strong>. Click <strong>Update Index</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Pets",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "One dog{XE \"pets:dogs\"} is allowed.",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          16,
+          "xe"
+         ],
+         [
+          12,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Keys",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "You get two keys{XE \"keys\"}. Your dog{XE \"pets:dogs\"} gets no key.",
+        "m": [
+         [
+          16,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          10,
+          ""
+         ],
+         [
+          16,
+          "xe"
+         ],
+         [
+          13,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Rent",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent{XE \"rent\"} day is the first day of the month.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          35,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Index"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "index"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "cheat": [
+      {
+       "code": "Insert Index",
+       "say": "Make the index at the cursor"
+      },
+      {
+       "code": "Columns",
+       "say": "1 to 4"
+      },
+      {
+       "code": "Update Index",
+       "say": "Make it again"
+      }
+     ],
+     "remember": [
+      "Correct the entry in the text, not the index.",
+      "Hide the entries before you update the index."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You delete a paragraph with an entry and then update the index. What happens?",
+     "options": [
+      "Its page number is not in the index any more",
+      "The index shows an error",
+      "The index keeps it",
+      "Word asks for a new page"
+     ],
+     "answer": 0,
+     "explain": "The entry was in the paragraph, so it is gone too."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The index comes from the [[entries]] in the text.",
+      "After a change: [[Update]] Index",
+      "Before that, hide the codes with [[¶]]."
+     ],
+     "extra": [
+      "F3",
+      "headings"
+     ],
+     "explain": "Visible codes make the text longer, and pages can move."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: retn",
+     "html": "<p>The index says <strong>retn, 3</strong>. Correct it in the right place, and make the index again.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Pets",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "One dog{XE \"pets:dogs\"} is allowed.",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          16,
+          "xe"
+         ],
+         [
+          12,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Keys",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "You get two keys{XE \"keys\"}. Your dog{XE \"pets:dogs\"} gets no key.",
+        "m": [
+         [
+          16,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          10,
+          ""
+         ],
+         [
+          16,
+          "xe"
+         ],
+         [
+          13,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Rent",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent{XE \"retn\"} day is the first day of the month.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          35,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Index"
+       },
+       {
+        "t": "keys, 2",
+        "f": "sa:0 ix:1"
+       },
+       {
+        "t": "pets",
+        "f": "sa:0 ix:1"
+       },
+       {
+        "t": "dogs, 1, 2",
+        "f": "sa:0 ix:2"
+       },
+       {
+        "t": "retn, 3",
+        "f": "sa:0 ix:1"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "index"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "ix": {
+        "cols": 2,
+        "right": false
+       }
+      }
+     },
+     "hint": "The mistake is in the code on page 3.",
+     "checks": [
+      {
+       "type": "entries",
+       "label": "The entry in the text is rent",
+       "fail": "Your document {got}. Correct the code on page 3.",
+       "has": [
+        {
+         "main": "rent",
+         "n": 1
+        }
+       ],
+       "lacks": [
+        "retn"
+       ]
+      },
+      {
+       "type": "index_ok",
+       "label": "The index is there and up to date",
+       "fail": "Your document {got}. Use Insert Index or Update Index."
+      }
+     ],
+     "solution": [
+      "On page 3, click into the code and change retn to rent.",
+      "Click Update Index."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Pets",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "One dog{XE \"pets:dogs\"} is allowed.",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          16,
+          "xe"
+         ],
+         [
+          12,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Keys",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "You get two keys{XE \"keys\"}. Your dog{XE \"pets:dogs\"} gets no key.",
+        "m": [
+         [
+          16,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          10,
+          ""
+         ],
+         [
+          16,
+          "xe"
+         ],
+         [
+          13,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Rent",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent{XE \"rent\"} day is the first day of the month.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          35,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Index"
+       },
+       {
+        "t": "keys, 2",
+        "f": "sa:0 ix:1"
+       },
+       {
+        "t": "pets",
+        "f": "sa:0 ix:1"
+       },
+       {
+        "t": "dogs, 1, 2",
+        "f": "sa:0 ix:2"
+       },
+       {
+        "t": "rent, 3",
+        "f": "sa:0 ix:1"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "ix": {
+        "cols": 2,
+        "right": false
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the last entries and the index",
+     "html": "<ol><li>Mark all paragraphs with <strong>dog</strong>: main entry <strong>pets</strong>, subentry <strong>dogs</strong>.</li><li>Insert the index in the last line: <strong>1</strong> column, right-aligned page numbers.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Pets",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "One dog is allowed."
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Keys",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "You get two keys{XE \"keys\"}. Your dog gets no key.",
+        "m": [
+         [
+          16,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          23,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Rent",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent{XE \"rent\"} day is the first day of the month.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          35,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Index"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "index"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "hint": "First the entries, then the index.",
+     "checks": [
+      {
+       "type": "entries",
+       "label": "dogs is under pets, in both paragraphs",
+       "fail": "Your document {got}. Use Mark All with the subentry.",
+       "has": [
+        {
+         "main": "pets",
+         "sub": "dogs",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "index_ok",
+       "label": "The index is there and up to date",
+       "fail": "Your document {got}. Use Insert Index or Update Index.",
+       "cols": 1,
+       "right": true
+      }
+     ],
+     "solution": [
+      "Select dog. Click Mark Entry. Main entry: pets. Subentry: dogs. Click Mark All.",
+      "Click in the last line. Click Insert Index. Columns: 1. Tick Right align page numbers. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Pets",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "One dog{XE \"pets:dogs\"} is allowed.",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          16,
+          "xe"
+         ],
+         [
+          12,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Keys",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "You get two keys{XE \"keys\"}. Your dog{XE \"pets:dogs\"} gets no key.",
+        "m": [
+         [
+          16,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          10,
+          ""
+         ],
+         [
+          16,
+          "xe"
+         ],
+         [
+          13,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Rent",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent{XE \"rent\"} day is the first day of the month.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          35,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Index"
+       },
+       {
+        "t": "keys\t2",
+        "f": "sa:0 ix:1"
+       },
+       {
+        "t": "pets",
+        "f": "sa:0 ix:1"
+       },
+       {
+        "t": "dogs\t1, 2",
+        "f": "sa:0 ix:2"
+       },
+       {
+        "t": "rent\t3",
+        "f": "sa:0 ix:1"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "ix": {
+        "cols": 1,
+        "right": true
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-7-quiz-and-project",
+   "title": "Quiz and Project: Slate Valley Cave Survey",
+   "summary": "Six quick questions, then you finish a report with captions, a list and an index.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Why is a real caption better than a typed one?",
+     "options": [
+      "Word counts it and puts it in the list",
+      "It is always blue",
+      "It is shorter",
+      "It prints faster"
+     ],
+     "answer": 0,
+     "explain": "A typed number never changes."
+    },
+    {
+     "type": "quiz",
+     "ask": "One table of figures shows figures and tables together.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It shows the captions with one label."
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you need for Figure 3-2?",
+     "options": [
+      "Numbered headings",
+      "A bookmark",
+      "An index",
+      "Three columns"
+     ],
+     "answer": 0,
+     "explain": "The 3 is the number of the heading."
+    },
+    {
+     "type": "quiz",
+     "ask": "Mark All marks every single place of a word.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It marks the first place in each paragraph."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does {XE \"pets:dogs\"} do?",
+     "options": [
+      "It puts dogs under pets in the index",
+      "It shows a picture of a dog",
+      "It writes See pets",
+      "It makes a page range"
+     ],
+     "answer": 0,
+     "explain": "The part after the colon is the subentry."
+    },
+    {
+     "type": "quiz",
+     "ask": "The words of a caption are new, but the list is old. What do you click?",
+     "options": [
+      "Update entire table",
+      "Update page numbers only",
+      "Mark All",
+      "New Label"
+     ],
+     "answer": 0,
+     "explain": "Only this choice brings new words."
+    },
+    {
+     "type": "code",
+     "title": "Project: a report about two caves",
+     "html": "<p><strong>16 marks.</strong> The report for Slate Valley has pictures, a table and an empty last page.</p><ol><li>Label <strong>Figure</strong>: with chapter number and hyphen. (2)</li><li>Tree: caption <strong>The entrance</strong>. Boat: caption <strong>Our boat</strong>. Both below. (4)</li><li>Table: label <strong>Table</strong>, caption <strong>Bats in May</strong>, above. (2)</li><li>Mark <strong>bats</strong> in every paragraph. (1)</li><li>Mark <strong>lake</strong> in the text on page 2: main entry <strong>water</strong>, subentry <strong>lake</strong>. Mark <strong>hall</strong> in the text on page 1: cross-reference <strong>See Long Hall</strong>. (3)</li><li>Last page: a table of figures for <strong>Figure</strong>, and an index with <strong>2</strong> columns. (3)</li><li>Save as <strong>CAVE SURVEY</strong> in <strong>Shared</strong>. (1)</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "The Long Hall",
+        "m": [
+         [
+          13,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "The hall is 80 metres long. We saw many bats here."
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree%20at%20the%20entrance"
+         ]
+        ]
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "The Blue Lake",
+        "m": [
+         [
+          13,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "The water is very cold. Some bats sleep over the lake."
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:boat;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20boat%20on%20the%20lake"
+         ]
+        ]
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Cave",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;5,4"
+       },
+       {
+        "t": "Bats",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Long Hall",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "64",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Blue Lake",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Figures"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Index"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "captions",
+       "tof",
+       "index",
+       "save"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Shared"
+       ],
+       "name": "Caves"
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 c:teal",
+        "f": "sb:18 sa:4 hn"
+       },
+       "h2": {
+        "l": "s:16 c:teal",
+        "f": "sb:8 sa:4 hn"
+       },
+       "h3": {
+        "l": "s:14 c:teal",
+        "f": "sb:8 sa:4 hn"
+       }
+      }
+     },
+     "hint": "Captions first, then the entries, then the two lists.",
+     "checks": [
+      {
+       "type": "captions",
+       "label": "The captions with the label Figure are right",
+       "fail": "Your document {got}. Compare them with the task, letter by letter.",
+       "cap": "Figure",
+       "is": [
+        "Figure 1-1 The entrance",
+        "Figure 2-1 Our boat"
+       ]
+      },
+      {
+       "type": "cap_place",
+       "label": "Figure: below the item",
+       "fail": "Your document {got}. Delete the caption and insert it again, with the other position.",
+       "cap": "Figure",
+       "is": "below"
+      },
+      {
+       "type": "captions",
+       "label": "The captions with the label Table are right",
+       "fail": "Your document {got}. Compare them with the task, letter by letter.",
+       "cap": "Table",
+       "is": [
+        "Table 1 Bats in May"
+       ]
+      },
+      {
+       "type": "cap_place",
+       "label": "Table: above the item",
+       "fail": "Your document {got}. Delete the caption and insert it again, with the other position.",
+       "cap": "Table",
+       "is": "above"
+      },
+      {
+       "type": "entries",
+       "label": "bats is marked in both paragraphs",
+       "fail": "Your document {got}. Use Mark All.",
+       "has": [
+        {
+         "main": "bats",
+         "n": 2
+        }
+       ]
+      },
+      {
+       "type": "entries",
+       "label": "lake is under water",
+       "fail": "Your document {got}. Use Mark Entry.",
+       "has": [
+        {
+         "main": "water",
+         "sub": "lake",
+         "n": 1
+        }
+       ]
+      },
+      {
+       "type": "entries",
+       "label": "hall sends the reader to Long Hall",
+       "fail": "Your document {got}. Use Mark Entry.",
+       "has": [
+        {
+         "main": "hall",
+         "see": "See Long Hall",
+         "n": 1
+        }
+       ]
+      },
+      {
+       "type": "tof_ok",
+       "label": "The list for Figure is up to date",
+       "fail": "Your document {got}. Update the entire table.",
+       "cap": "Figure"
+      },
+      {
+       "type": "index_ok",
+       "label": "The index is there and up to date",
+       "fail": "Your document {got}. Use Insert Index or Update Index.",
+       "cols": 2
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as CAVE SURVEY.docx in Shared",
+       "fail": "Your file {got}. Click Save As, type CAVE SURVEY exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "CAVE SURVEY",
+       "file_type": "docx",
+       "folder": "Shared"
+      }
+     ],
+     "solution": [
+      "Click the tree. Click Insert Caption. Label: Figure. Click Numbering. Tick Include chapter number, separator - (hyphen). Click OK.",
+      "Click Insert Caption. Caption: The entrance. Position: Below. Click OK.",
+      "Click the boat. Insert the caption Our boat, below.",
+      "Click in the table. Click Insert Caption. Label: Table. Caption: Bats in May. Position: Above. Click OK.",
+      "Select bats on page 1. Click Mark Entry > Mark All.",
+      "Select lake. Click Mark Entry. Main entry: water. Subentry: lake. Click Mark.",
+      "Select hall. Click Mark Entry. Cross-reference: See Long Hall. Click Mark.",
+      "Click in the empty line under Figures. Click Insert Table of Figures. Label: Figure. Click OK.",
+      "Click in the empty line under Index. Click Insert Index. Columns: 2. Click OK.",
+      "Click Save As. File name: CAVE SURVEY. Save as type: Word Document (*.docx). Folder: Shared. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "The Long Hall",
+        "m": [
+         [
+          13,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "The hall{XE \"hall\" \\t \"See Long Hall\"} is 80 metres long. We saw many bats{XE \"bats\"} here.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          30,
+          "xe"
+         ],
+         [
+          36,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          6,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:tree;3;3.5;line;0,0,0,0;A%20drawing%20of%20a%20tree%20at%20the%20entrance"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 1-1 The entrance",
+        "m": [
+         [
+          23,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "The Blue Lake",
+        "m": [
+         [
+          13,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "The water is very cold. Some bats{XE \"bats\"} sleep over the lake{XE \"water:lake\"}.",
+        "m": [
+         [
+          33,
+          ""
+         ],
+         [
+          11,
+          "xe"
+         ],
+         [
+          20,
+          ""
+         ],
+         [
+          17,
+          "xe"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:boat;4.5;3;line;0,0,0,0;A%20drawing%20of%20a%20boat%20on%20the%20lake"
+         ]
+        ]
+       },
+       {
+        "t": "Figure 2-1 Our boat",
+        "m": [
+         [
+          19,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 cp:Figure"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Table 1 Bats in May",
+        "m": [
+         [
+          19,
+          "i s:9 c:darkblue"
+         ]
+        ],
+        "f": "st:caption ls:1 sa:10 kn cp:Table"
+       },
+       {
+        "t": "Cave",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;5,4"
+       },
+       {
+        "t": "Bats",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Long Hall",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "64",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Blue Lake",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Figures"
+       },
+       {
+        "t": "Figure 1-1 The entrance\t1",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": "Figure 2-1 Our boat\t2",
+        "f": "sa:4 tg:Figure"
+       },
+       {
+        "t": "Index"
+       },
+       {
+        "t": "bats, 1, 2",
+        "f": "sa:0 ix:1"
+       },
+       {
+        "t": "hall, See Long Hall",
+        "f": "sa:0 ix:1"
+       },
+       {
+        "t": "water",
+        "f": "sa:0 ix:1"
+       },
+       {
+        "t": "lake, 2",
+        "f": "sa:0 ix:2"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 c:teal",
+        "f": "sb:18 sa:4 hn"
+       },
+       "h2": {
+        "l": "s:16 c:teal",
+        "f": "sb:8 sa:4 hn"
+       },
+       "h3": {
+        "l": "s:14 c:teal",
+        "f": "sb:8 sa:4 hn"
+       }
+      },
+      "saved": {
+       "name": "CAVE SURVEY",
+       "folder": "Shared",
+       "type": "docx"
+      },
+      "jobs": {
+       "num": {
+        "Figure": {
+         "ch": true,
+         "sep": "-"
+        }
+       },
+       "lastcap": "Table",
+       "ix": {
+        "cols": 2,
+        "right": false
+       }
+      }
+     }
+    },
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You give long documents real captions, lists and an index, and you keep them right.</p><p>Next: sources. You say where your facts come from, and Word writes the bibliography.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: a list or an index",
+      "note": "Do all the other tasks first, and insert or update the lists at the end. If you add a caption later, update again. An old list costs marks."
+     }
+    }
+   ]
+  }
+ ]
+}

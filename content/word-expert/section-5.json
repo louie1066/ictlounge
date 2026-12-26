@@ -1,0 +1,4591 @@
+{
+ "lessons": [
+  {
+   "id": "what-a-theme-is",
+   "title": "What a Theme Is",
+   "summary": "Change all colors and fonts of a document with one click.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One click, a new look",
+     "html": "<p>Click on a theme, and the title, the headings, the table and the text change together. How does Word know? The colors in the document have jobs, such as <strong>Accent 1</strong>. The theme says which color does the job.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Theme",
+       "say": "A set of colors, fonts and effects for a whole document."
+      },
+      {
+       "word": "Theme color",
+       "say": "A color with a job, such as Accent 1. The theme decides which color it is."
+      }
+     ],
+     "image": {
+      "src": "word-expert/what-a-theme-is.svg",
+      "alt": "A theme has three parts: colors, fonts and effects. A change of the theme changes the whole document",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Design > Themes",
+      "note": "Point at a theme, and Word shows it on your page before you click. In the menu <strong>Font Color</strong>, theme colors are at the top and standard colors are at the bottom."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What are the three parts of a theme?",
+     "options": [
+      "Colors, fonts and effects",
+      "Text, pictures and tables",
+      "Header, footer and margins",
+      "Bold, italic and underline"
+     ],
+     "answer": 0,
+     "explain": "Effects are the shadows and lines of shapes."
+    },
+    {
+     "type": "learn",
+     "title": "Try three themes",
+     "html": "<ol><li>Click <strong>Themes</strong> &gt; <strong>Office 2013 - 2022</strong>. What changed?</li><li>Click <strong>Colors</strong> &gt; <strong>Green</strong>. The fonts stay.</li><li>Click <strong>Fonts</strong> &gt; <strong>Georgia</strong>. The colors stay.</li><li>Click <strong>Themes</strong> &gt; <strong>Office</strong>. Both are back.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Welcome",
+        "m": [
+         [
+          7,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The bins",
+        "m": [
+         [
+          8,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Put your bins out before 7:00."
+       },
+       {
+        "t": "Day",
+        "m": [
+         [
+          3,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0 tz:a1",
+        "c": "0,0,1,1;none;tlbr;0;5,5"
+       },
+       {
+        "t": "Bin",
+        "m": [
+         [
+          3,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0 tz:a1",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "blue",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "green",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "The lift",
+        "m": [
+         [
+          8,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Ten people can use the lift."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "themes"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "Themes",
+       "say": "Colors, fonts and effects together"
+      },
+      {
+       "code": "Colors",
+       "say": "Only the colors"
+      },
+      {
+       "code": "Fonts",
+       "say": "Only the fonts"
+      }
+     ],
+     "remember": [
+      "Theme colors change with the theme. Standard colors do not.",
+      "Choose colors from the top part of the menu, and fonts with (Headings) or (Body)."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A word has the standard color Red. You choose another theme. Which color does the word have?",
+     "options": [
+      "Red",
+      "The new Accent 1",
+      "Black",
+      "No color"
+     ],
+     "answer": 0,
+     "explain": "Standard colors do not listen to the theme."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The colors, fonts and effects of a document are its [[theme]].",
+      "A color that changes with the theme: a [[theme]] color.",
+      "A color that never changes: a [[standard]] color."
+     ],
+     "extra": [
+      "footer",
+      "header"
+     ],
+     "explain": "The menu Font Color has both kinds."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: one heading does not listen",
+     "html": "<p>The document has the color set Green. But one heading is red and in Arial.</p><ol><li>Give this heading the theme color <strong>Accent 1</strong>.</li><li>Give it the theme font <strong>(Headings)</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Welcome",
+        "m": [
+         [
+          7,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The bins",
+        "m": [
+         [
+          8,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Put your bins out before 7:00."
+       },
+       {
+        "t": "Day",
+        "m": [
+         [
+          3,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0 tz:a1",
+        "c": "0,0,1,1;none;tlbr;0;5,5"
+       },
+       {
+        "t": "Bin",
+        "m": [
+         [
+          3,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0 tz:a1",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "blue",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "green",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "The lift",
+        "m": [
+         [
+          8,
+          "s:20 f:arial c:red"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Ten people can use the lift."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "themes",
+       "tlook"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Green",
+        "f": "Office"
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      }
+     },
+     "hint": "Select the whole heading. Then use Font Color and Font.",
+     "checks": [
+      {
+       "type": "themed",
+       "label": "The heading has the theme color Accent 1",
+       "fail": "Your document {got}. Select it and use Font Color > Theme Colors.",
+       "on": [
+        "The lift"
+       ],
+       "tc": "a1"
+      },
+      {
+       "type": "themed",
+       "label": "The heading has the heading font of the theme",
+       "fail": "Your document {got}. Select it and use Font > Theme Fonts.",
+       "on": [
+        "The lift"
+       ],
+       "tf": "h"
+      },
+      {
+       "type": "state",
+       "label": "The colors are Green",
+       "fail": "Your page {got}. Use Design > Colors.",
+       "k": "th.c",
+       "is": "Green"
+      }
+     ],
+     "solution": [
+      "Select The lift. Click Font Color > Theme Colors: Accent 1. Click Font > Theme Fonts: (Headings)."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Welcome",
+        "m": [
+         [
+          7,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The bins",
+        "m": [
+         [
+          8,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Put your bins out before 7:00."
+       },
+       {
+        "t": "Day",
+        "m": [
+         [
+          3,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0 tz:a1",
+        "c": "0,0,1,1;none;tlbr;0;5,5"
+       },
+       {
+        "t": "Bin",
+        "m": [
+         [
+          3,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0 tz:a1",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "blue",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "green",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "The lift",
+        "m": [
+         [
+          8,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Ten people can use the lift."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Green",
+        "f": "Office"
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a poster for the open day",
+     "html": "<ol><li>Choose the theme <strong>Office 2013 - 2022</strong>.</li><li>Then choose the colors <strong>Green</strong>.</li><li>The heading <strong>Where</strong> does not listen. Repair it as before: Accent 1 and (Headings).</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Open day",
+        "m": [
+         [
+          8,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "When",
+        "m": [
+         [
+          4,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Saturday, from 10:00 to 16:00."
+       },
+       {
+        "t": "Where",
+        "m": [
+         [
+          5,
+          "s:20 f:arial c:red"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "House B, flat 12."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "themes",
+       "tlook"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      }
+     },
+     "hint": "First the theme, then the colors. The other way round, the theme changes the colors again.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "The fonts are Office 2013 - 2022",
+       "fail": "Your page {got}. Use Design > Fonts.",
+       "k": "th.f",
+       "is": "Office 2013 - 2022"
+      },
+      {
+       "type": "state",
+       "label": "The colors are Green",
+       "fail": "Your page {got}. Use Design > Colors.",
+       "k": "th.c",
+       "is": "Green"
+      },
+      {
+       "type": "themed",
+       "label": "Where has the theme color Accent 1",
+       "fail": "Your document {got}. Select it and use Font Color.",
+       "on": [
+        "Where"
+       ],
+       "tc": "a1"
+      },
+      {
+       "type": "themed",
+       "label": "Where has the heading font of the theme",
+       "fail": "Your document {got}. Select it and use Font.",
+       "on": [
+        "Where"
+       ],
+       "tf": "h"
+      }
+     ],
+     "solution": [
+      "Click Themes > Office 2013 - 2022. Then click Colors > Green.",
+      "Select Where. Click Font Color > Theme Colors: Accent 1. Click Font > Theme Fonts: (Headings)."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Open day",
+        "m": [
+         [
+          8,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "When",
+        "m": [
+         [
+          4,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Saturday, from 10:00 to 16:00."
+       },
+       {
+        "t": "Where",
+        "m": [
+         [
+          5,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "House B, flat 12."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      },
+      "jobs": {
+       "th": {
+        "name": "Office 2013 - 2022",
+        "c": "Green",
+        "f": "Office 2013 - 2022"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "your-own-color-set",
+   "title": "Your Own Color Set, with Contrast That Passes",
+   "summary": "Save the colors of your company, and check that everybody can read them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Our blue is not Word’s blue",
+     "html": "<p>The logo of Gannet Row Homes has its own blue: <strong>#1F4E79</strong>. We make a color set, and then every document can have it. But a beautiful color can be too light for text. So we check the contrast.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Color set",
+       "say": "All the colors of a theme, saved with one name."
+      },
+      {
+       "word": "Hex code",
+       "say": "Six signs that name one exact color, such as #1F4E79."
+      },
+      {
+       "word": "Contrast",
+       "say": "How different two colors are. Text needs 4.5 or more."
+      }
+     ],
+     "image": {
+      "src": "word-expert/color-contrast.svg",
+      "alt": "Dark blue on white has a contrast of 8.6 and is easy to read. Light orange on white has 1.8 and is hard to read",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Design > Colors > Customize Colors",
+      "note": "For an exact color: click a color, then <strong>More Colors &gt; Custom</strong>, and type the code in the box <strong>Hex</strong>. Word has six accents, our page has three. On a Mac, make the colors in PowerPoint and save them as a theme."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which contrast is good enough for normal text?",
+     "options": [
+      "8.6",
+      "1.8",
+      "3.0",
+      "4.0"
+     ],
+     "answer": 0,
+     "explain": "The rule for web pages and good documents is 4.5 or more."
+    },
+    {
+     "type": "learn",
+     "title": "Make GR Colors",
+     "html": "<ol><li>Click <strong>Colors</strong> &gt; <strong>Customize Colors</strong>.</li><li>Accent 1: type <strong>#FFCC66</strong>. Look at the contrast. It is too light!</li><li>Now type <strong>#1F4E79</strong>. That is good.</li><li>Name: <strong>GR Colors</strong>. Click <strong>Save</strong>. Look at the headings.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Rent day",
+        "m": [
+         [
+          8,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Dates",
+        "m": [
+         [
+          5,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent day is the first day of the month."
+       },
+       {
+        "t": "Questions",
+        "m": [
+         [
+          9,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Come to the office."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "themes"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "Customize Colors",
+       "say": "Make a color set"
+      },
+      {
+       "code": "#1F4E79",
+       "say": "The code of one color"
+      },
+      {
+       "code": "4.5",
+       "say": "The smallest contrast for text"
+      }
+     ],
+     "remember": [
+      "Text needs a contrast of 4.5 or more.",
+      "Give the color set the name of the company."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You make Accent 1 lighter and lighter. What happens to the contrast with the white page?",
+     "options": [
+      "It goes down",
+      "It goes up",
+      "It stays the same",
+      "It is always 4.5"
+     ],
+     "answer": 0,
+     "explain": "White on white has the contrast 1."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "#1F4E79 is a [[hex]] code.",
+      "Text needs a contrast of [[4.5]] or more.",
+      "Your own colors: Colors > [[Customize]] Colors"
+     ],
+     "extra": [
+      "1.5",
+      "Delete"
+     ],
+     "explain": "A hex code has six signs after the #."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: orange headings",
+     "html": "<p>Tom made the color set GR Colors. The headings are light orange, and people with weak eyes cannot read them. Change <strong>Accent 1</strong> in GR Colors to <strong>#1F4E79</strong>.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Rent day",
+        "m": [
+         [
+          8,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Dates",
+        "m": [
+         [
+          5,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent day is the first day of the month."
+       },
+       {
+        "t": "Questions",
+        "m": [
+         [
+          9,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Come to the office."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "themes"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "GR Colors",
+        "f": "Office"
+       },
+       "cset": {
+        "GR Colors": {
+         "d2": "1B365D",
+         "a1": "F4B183",
+         "a2": "B45309",
+         "a3": "2E7D32",
+         "hl": "1F4E79"
+        }
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      }
+     },
+     "hint": "Colors > Edit GR Colors. (In Word: right-click the set > Edit.)",
+     "checks": [
+      {
+       "type": "color_set",
+       "label": "Accent 1 is #1F4E79",
+       "fail": "Your document {got}. Use Colors > Edit GR Colors.",
+       "name": "GR Colors",
+       "is": {
+        "a1": "1F4E79"
+       }
+      },
+      {
+       "type": "color_set",
+       "label": "All accents are dark enough",
+       "fail": "Your document {got}. Look at the contrast in the box.",
+       "name": "GR Colors",
+       "pass": [
+        "d2",
+        "a1",
+        "a2",
+        "a3"
+       ]
+      },
+      {
+       "type": "state",
+       "label": "The colors are GR Colors",
+       "fail": "Your page {got}. Use Design > Colors.",
+       "k": "th.c",
+       "is": "GR Colors"
+      }
+     ],
+     "solution": [
+      "Click Colors > Edit GR Colors. Accent 1: #1F4E79. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Rent day",
+        "m": [
+         [
+          8,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Dates",
+        "m": [
+         [
+          5,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent day is the first day of the month."
+       },
+       {
+        "t": "Questions",
+        "m": [
+         [
+          9,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Come to the office."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "GR Colors",
+        "f": "Office"
+       },
+       "cset": {
+        "GR Colors": {
+         "d2": "1B365D",
+         "a1": "1F4E79",
+         "a2": "B45309",
+         "a3": "2E7D32",
+         "hl": "1F4E79"
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three colors for the company",
+     "html": "<ol><li>Make a color set with the name <strong>GR Colors</strong>.</li><li>Text/Background - Dark 2: <strong>#1B365D</strong>. Accent 1: <strong>#1F4E79</strong>.</li><li>Accent 2: choose between <strong>#F4B183</strong> and <strong>#B45309</strong>. Take the one that people can read. Accent 3: <strong>#2E7D32</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Rent day",
+        "m": [
+         [
+          8,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Dates",
+        "m": [
+         [
+          5,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent day is the first day of the month."
+       },
+       {
+        "t": "Questions",
+        "m": [
+         [
+          9,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Come to the office."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "themes"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      }
+     },
+     "hint": "Type both codes for Accent 2 and look at the contrast.",
+     "checks": [
+      {
+       "type": "color_set",
+       "label": "Dark 2, Accent 1 and Accent 3 are right",
+       "fail": "Your document {got}. Compare the codes with the task.",
+       "name": "GR Colors",
+       "is": {
+        "d2": "1B365D",
+        "a1": "1F4E79",
+        "a3": "2E7D32"
+       }
+      },
+      {
+       "type": "color_set",
+       "label": "Accent 2 is the readable one",
+       "fail": "Your document {got}. One of the two has a contrast under 4.5.",
+       "name": "GR Colors",
+       "is": {
+        "a2": "B45309"
+       }
+      },
+      {
+       "type": "state",
+       "label": "The colors are GR Colors",
+       "fail": "Your page {got}. Use Design > Colors.",
+       "k": "th.c",
+       "is": "GR Colors"
+      }
+     ],
+     "solution": [
+      "Click Colors > Customize Colors. Dark 2: #1B365D. Accent 1: #1F4E79. Accent 2: #B45309. Accent 3: #2E7D32. Name: GR Colors. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Rent day",
+        "m": [
+         [
+          8,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Dates",
+        "m": [
+         [
+          5,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent day is the first day of the month."
+       },
+       {
+        "t": "Questions",
+        "m": [
+         [
+          9,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Come to the office."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "GR Colors",
+        "f": "Office"
+       },
+       "cset": {
+        "GR Colors": {
+         "d2": "1B365D",
+         "a1": "1F4E79",
+         "a2": "B45309",
+         "a3": "2E7D32",
+         "hl": "467886"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "your-own-font-set",
+   "title": "Your Own Font Set",
+   "summary": "Choose one font for headings and one for the text.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two fonts are enough",
+     "html": "<p>A letter with five fonts looks like an advertisement. A company uses two: one for headings and one for the text. A font set keeps the pair.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Heading font",
+       "say": "The font of the theme for titles and headings."
+      },
+      {
+       "word": "Body font",
+       "say": "The font of the theme for all the other text."
+      }
+     ],
+     "image": {
+      "src": "word-expert/font-set.svg",
+      "alt": "A font set has two fonts: one for headings and one for the text",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Design > Fonts > Customize Fonts",
+      "note": "On a Mac, make the font set in PowerPoint: <strong>View &gt; Slide Master &gt; Fonts &gt; Customize Fonts</strong>. Then save the theme."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part of the document uses the body font?",
+     "options": [
+      "The normal text",
+      "The title",
+      "The headings",
+      "The pictures"
+     ],
+     "answer": 0,
+     "explain": "Titles and headings use the heading font."
+    },
+    {
+     "type": "learn",
+     "title": "Make GR Fonts",
+     "html": "<ol><li>Click <strong>Fonts</strong> &gt; <strong>Customize Fonts</strong>.</li><li>Heading font: <strong>Georgia</strong>. Body font: <strong>Verdana</strong>. Name: <strong>GR Fonts</strong>. Click <strong>Save</strong>.</li><li>Click <strong>Fonts</strong> &gt; <strong>Arial</strong>, and then <strong>GR Fonts</strong> again. Look at the page each time.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Rent day",
+        "m": [
+         [
+          8,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Dates",
+        "m": [
+         [
+          5,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent day is the first day of the month."
+       },
+       {
+        "t": "Questions",
+        "m": [
+         [
+          9,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Come to the office."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "themes"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "GR Colors",
+        "f": "Office"
+       },
+       "cset": {
+        "GR Colors": {
+         "d2": "1B365D",
+         "a1": "1F4E79",
+         "a2": "B45309",
+         "a3": "2E7D32",
+         "hl": "1F4E79"
+        }
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "Customize Fonts",
+       "say": "Make a font set"
+      },
+      {
+       "code": "(Headings)",
+       "say": "The heading font of the theme"
+      },
+      {
+       "code": "(Body)",
+       "say": "The body font of the theme"
+      }
+     ],
+     "remember": [
+      "One font for headings, one for the text.",
+      "The body font must be easy to read when it is small."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A paragraph has the font “Arial”, not “(Body)”. You choose another font set. What happens to it?",
+     "options": [
+      "It stays in Arial",
+      "It gets the new body font",
+      "It gets the heading font",
+      "It is bold"
+     ],
+     "answer": 0,
+     "explain": "A fixed font does not listen to the theme."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Fonts > [[Customize]] Fonts",
+      "The font for titles: [[heading]] font",
+      "The font for the text: [[body]] font"
+     ],
+     "extra": [
+      "footer",
+      "colors"
+     ],
+     "explain": "The names (Headings) and (Body) are at the top of the font menu."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a text that shouts",
+     "html": "<p>In GR Fonts the text is in <strong>Impact</strong>. This font is for posters, and it is hard to read. Change the set: heading font <strong>Georgia</strong>, body font <strong>Verdana</strong>.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Rent day",
+        "m": [
+         [
+          8,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Dates",
+        "m": [
+         [
+          5,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent day is the first day of the month."
+       },
+       {
+        "t": "Questions",
+        "m": [
+         [
+          9,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Come to the office."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "themes"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "GR Colors",
+        "f": "GR Fonts"
+       },
+       "cset": {
+        "GR Colors": {
+         "d2": "1B365D",
+         "a1": "1F4E79",
+         "a2": "B45309",
+         "a3": "2E7D32",
+         "hl": "1F4E79"
+        }
+       },
+       "fset": {
+        "GR Fonts": {
+         "h": "verdana",
+         "b": "impact"
+        }
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      }
+     },
+     "hint": "Fonts > Edit GR Fonts.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "The heading font is Georgia",
+       "fail": "Your page {got}. Use Fonts > Edit GR Fonts.",
+       "k": "fset.GR Fonts.h",
+       "is": "georgia",
+       "says": {
+        "aptos": "Aptos",
+        "arial": "Arial",
+        "calibri": "Calibri",
+        "georgia": "Georgia",
+        "impact": "Impact",
+        "times": "Times New Roman",
+        "verdana": "Verdana",
+        "comic": "Comic Sans MS"
+       }
+      },
+      {
+       "type": "state",
+       "label": "The body font is Verdana",
+       "fail": "Your page {got}. Use Fonts > Edit GR Fonts.",
+       "k": "fset.GR Fonts.b",
+       "is": "verdana",
+       "says": {
+        "aptos": "Aptos",
+        "arial": "Arial",
+        "calibri": "Calibri",
+        "georgia": "Georgia",
+        "impact": "Impact",
+        "times": "Times New Roman",
+        "verdana": "Verdana",
+        "comic": "Comic Sans MS"
+       }
+      },
+      {
+       "type": "state",
+       "label": "The fonts are GR Fonts",
+       "fail": "Your page {got}. Use Design > Fonts.",
+       "k": "th.f",
+       "is": "GR Fonts"
+      }
+     ],
+     "solution": [
+      "Click Fonts > Edit GR Fonts. Heading font: Georgia. Body font: Verdana. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Rent day",
+        "m": [
+         [
+          8,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Dates",
+        "m": [
+         [
+          5,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent day is the first day of the month."
+       },
+       {
+        "t": "Questions",
+        "m": [
+         [
+          9,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Come to the office."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "GR Colors",
+        "f": "GR Fonts"
+       },
+       "cset": {
+        "GR Colors": {
+         "d2": "1B365D",
+         "a1": "1F4E79",
+         "a2": "B45309",
+         "a3": "2E7D32",
+         "hl": "1F4E79"
+        }
+       },
+       "fset": {
+        "GR Fonts": {
+         "h": "georgia",
+         "b": "verdana"
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: fonts for a notice",
+     "html": "<ol><li>Make a font set with the name <strong>GR Notice</strong>: headings <strong>Arial</strong>, body <strong>Calibri</strong>.</li><li>The document must use it. The colors stay GR Colors.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "House rules",
+        "m": [
+         [
+          11,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "At night",
+        "m": [
+         [
+          8,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Quiet hours start at 22:00."
+       },
+       {
+        "t": "In the yard",
+        "m": [
+         [
+          11,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Please lock your bicycle."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "themes"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "GR Colors",
+        "f": "Office"
+       },
+       "cset": {
+        "GR Colors": {
+         "d2": "1B365D",
+         "a1": "1F4E79",
+         "a2": "B45309",
+         "a3": "2E7D32",
+         "hl": "1F4E79"
+        }
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      }
+     },
+     "hint": "Word uses a new font set at once.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "The heading font is Arial",
+       "fail": "Your page {got}. Use Fonts > Edit GR Notice.",
+       "k": "fset.GR Notice.h",
+       "is": "arial",
+       "says": {
+        "aptos": "Aptos",
+        "arial": "Arial",
+        "calibri": "Calibri",
+        "georgia": "Georgia",
+        "impact": "Impact",
+        "times": "Times New Roman",
+        "verdana": "Verdana",
+        "comic": "Comic Sans MS"
+       }
+      },
+      {
+       "type": "state",
+       "label": "The body font is Calibri",
+       "fail": "Your page {got}. Use Fonts > Edit GR Notice.",
+       "k": "fset.GR Notice.b",
+       "is": "calibri",
+       "says": {
+        "aptos": "Aptos",
+        "arial": "Arial",
+        "calibri": "Calibri",
+        "georgia": "Georgia",
+        "impact": "Impact",
+        "times": "Times New Roman",
+        "verdana": "Verdana",
+        "comic": "Comic Sans MS"
+       }
+      },
+      {
+       "type": "state",
+       "label": "The fonts are GR Notice",
+       "fail": "Your page {got}. Use Design > Fonts.",
+       "k": "th.f",
+       "is": "GR Notice"
+      },
+      {
+       "type": "state",
+       "label": "The colors are GR Colors",
+       "fail": "Your page {got}. Use Design > Colors.",
+       "k": "th.c",
+       "is": "GR Colors"
+      }
+     ],
+     "solution": [
+      "Click Fonts > Customize Fonts. Heading font: Arial. Body font: Calibri. Name: GR Notice. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "House rules",
+        "m": [
+         [
+          11,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "At night",
+        "m": [
+         [
+          8,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Quiet hours start at 22:00."
+       },
+       {
+        "t": "In the yard",
+        "m": [
+         [
+          11,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Please lock your bicycle."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "GR Colors",
+        "f": "GR Notice"
+       },
+       "cset": {
+        "GR Colors": {
+         "d2": "1B365D",
+         "a1": "1F4E79",
+         "a2": "B45309",
+         "a3": "2E7D32",
+         "hl": "1F4E79"
+        }
+       },
+       "fset": {
+        "GR Notice": {
+         "h": "arial",
+         "b": "calibri"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "save-a-theme",
+   "title": "Save a Theme and Use It Again",
+   "summary": "Keep colors and fonts in one file, for Word, Excel and PowerPoint.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The slides look different",
+     "html": "<p>Our letters are blue, but the slides of Mr Ng are orange. He uses PowerPoint. If we save colors and fonts as a <strong>theme file</strong>, he can use the same look with one click.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Theme file",
+       "say": "A file (.thmx) with the colors and fonts. Word, Excel and PowerPoint can use it."
+      },
+      {
+       "word": "Browse for Themes",
+       "say": "Takes the theme out of another document."
+      }
+     ],
+     "image": {
+      "src": "word-expert/save-a-theme.svg",
+      "alt": "Colors and fonts are saved together in one theme file. Word, PowerPoint and Excel can use it",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Design > Themes > Save Current Theme",
+      "note": "Leave the folder as it is (Document Themes). Then the theme is in the menu, at the top, under <strong>Custom</strong>. The button <strong>Set as Default</strong> uses the look for all new documents."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which programs can use a theme file (.thmx)?",
+     "options": [
+      "Word, Excel and PowerPoint",
+      "Only Word",
+      "Only PowerPoint",
+      "Any web browser"
+     ],
+     "answer": 0,
+     "explain": "That is why a company needs only one."
+    },
+    {
+     "type": "learn",
+     "title": "Save GR Theme",
+     "html": "<ol><li>This document has GR Colors and GR Fonts. Click <strong>Themes</strong> &gt; <strong>Save Current Theme</strong>.</li><li>File name: <strong>GR Theme</strong>. Click <strong>OK</strong>.</li><li>Choose the theme <strong>Office</strong>. Then open the menu again and choose <strong>GR Theme</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Rent day",
+        "m": [
+         [
+          8,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Dates",
+        "m": [
+         [
+          5,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent day is the first day of the month."
+       },
+       {
+        "t": "Questions",
+        "m": [
+         [
+          9,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Come to the office."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "themes"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "GR Colors",
+        "f": "GR Fonts"
+       },
+       "cset": {
+        "GR Colors": {
+         "d2": "1B365D",
+         "a1": "1F4E79",
+         "a2": "B45309",
+         "a3": "2E7D32",
+         "hl": "1F4E79"
+        }
+       },
+       "fset": {
+        "GR Fonts": {
+         "h": "georgia",
+         "b": "verdana"
+        }
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "Save Current Theme",
+       "say": "Make a theme file (.thmx)"
+      },
+      {
+       "code": "Browse for Themes",
+       "say": "Take the theme from another file"
+      },
+      {
+       "code": "Set as Default",
+       "say": "Use this look for all new documents"
+      }
+     ],
+     "remember": [
+      "A theme keeps the colors and the fonts together.",
+      "Browse for Themes takes the theme from any document."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You save a theme. Then you choose other fonts in your document. Does the theme file change?",
+     "options": [
+      "No, you must save it again",
+      "Yes, at once",
+      "Yes, after you close Word",
+      "Only the colors"
+     ],
+     "answer": 0,
+     "explain": "A saved theme is like a saved file."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "A theme file ends with .[[thmx]]",
+      "Themes > Save [[Current]] Theme",
+      "The theme of another document: [[Browse]] for Themes"
+     ],
+     "extra": [
+      "docx",
+      "Delete"
+     ],
+     "explain": "Save with the same name to write over the old one."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a theme with the wrong fonts",
+     "html": "<p>Lena saved GR Theme too early. It has GR Colors, but still the Office fonts.</p><ol><li>Choose the fonts <strong>GR Fonts</strong>.</li><li>Save the theme again with the same name, <strong>GR Theme</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Rent day",
+        "m": [
+         [
+          8,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Dates",
+        "m": [
+         [
+          5,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent day is the first day of the month."
+       },
+       {
+        "t": "Questions",
+        "m": [
+         [
+          9,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Come to the office."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "themes"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "GR Theme",
+        "c": "GR Colors",
+        "f": "Office"
+       },
+       "cset": {
+        "GR Colors": {
+         "d2": "1B365D",
+         "a1": "1F4E79",
+         "a2": "B45309",
+         "a3": "2E7D32",
+         "hl": "1F4E79"
+        }
+       },
+       "fset": {
+        "GR Fonts": {
+         "h": "georgia",
+         "b": "verdana"
+        }
+       },
+       "thms": {
+        "GR Theme": {
+         "c": "GR Colors",
+         "f": "Office"
+        }
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      }
+     },
+     "hint": "First the fonts, then Save Current Theme.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "The saved theme has GR Fonts",
+       "fail": "Your page {got}. Choose the fonts first, and then save the theme again.",
+       "k": "thms.GR Theme.f",
+       "is": "GR Fonts"
+      },
+      {
+       "type": "state",
+       "label": "The saved theme has GR Colors",
+       "fail": "Your page {got}. Choose the colors first, and then save the theme again.",
+       "k": "thms.GR Theme.c",
+       "is": "GR Colors"
+      },
+      {
+       "type": "state",
+       "label": "The theme is GR Theme",
+       "fail": "Your page {got}. Use Design > Themes.",
+       "k": "th.name",
+       "is": "GR Theme"
+      }
+     ],
+     "solution": [
+      "Click Fonts > GR Fonts.",
+      "Click Themes > Save Current Theme. File name: GR Theme. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Rent day",
+        "m": [
+         [
+          8,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Dates",
+        "m": [
+         [
+          5,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The rent day is the first day of the month."
+       },
+       {
+        "t": "Questions",
+        "m": [
+         [
+          9,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Come to the office."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      },
+      "jobs": {
+       "th": {
+        "name": "GR Theme",
+        "c": "GR Colors",
+        "f": "GR Fonts"
+       },
+       "cset": {
+        "GR Colors": {
+         "d2": "1B365D",
+         "a1": "1F4E79",
+         "a2": "B45309",
+         "a3": "2E7D32",
+         "hl": "1F4E79"
+        }
+       },
+       "fset": {
+        "GR Fonts": {
+         "h": "georgia",
+         "b": "verdana"
+        }
+       },
+       "thms": {
+        "GR Theme": {
+         "c": "GR Colors",
+         "f": "GR Fonts"
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a summer theme",
+     "html": "<ol><li>Take the theme from the file <strong>company.docx</strong>.</li><li>Change only the fonts: <strong>Arial</strong>.</li><li>Save this look as a new theme: <strong>GR Summer</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Garden party",
+        "m": [
+         [
+          12,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Food",
+        "m": [
+         [
+          4,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Everybody brings a salad."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "themes"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      },
+      "from": {
+       "company.docx": {
+        "theme": {
+         "name": "GR Theme",
+         "c": "GR Colors",
+         "f": "GR Fonts",
+         "cset": {
+          "d2": "1B365D",
+          "a1": "1F4E79",
+          "a2": "B45309",
+          "a3": "2E7D32",
+          "hl": "1F4E79"
+         },
+         "fset": {
+          "h": "georgia",
+          "b": "verdana"
+         }
+        }
+       }
+      }
+     },
+     "hint": "Themes > Browse for Themes.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "GR Summer has GR Colors",
+       "fail": "Your page {got}. Take the theme from company.docx first.",
+       "k": "thms.GR Summer.c",
+       "is": "GR Colors"
+      },
+      {
+       "type": "state",
+       "label": "GR Summer has the fonts Arial",
+       "fail": "Your page {got}. Change the fonts before you save.",
+       "k": "thms.GR Summer.f",
+       "is": "Arial"
+      },
+      {
+       "type": "state",
+       "label": "The theme is GR Summer",
+       "fail": "Your page {got}. Use Design > Themes.",
+       "k": "th.name",
+       "is": "GR Summer"
+      }
+     ],
+     "solution": [
+      "Click Themes > Browse for Themes. Choose company.docx. Click Open.",
+      "Click Fonts > Arial.",
+      "Click Themes > Save Current Theme. File name: GR Summer. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Garden party",
+        "m": [
+         [
+          12,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Food",
+        "m": [
+         [
+          4,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Everybody brings a salad."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      },
+      "jobs": {
+       "th": {
+        "name": "GR Summer",
+        "c": "GR Colors",
+        "f": "Arial"
+       },
+       "cset": {
+        "GR Colors": {
+         "d2": "1B365D",
+         "a1": "1F4E79",
+         "a2": "B45309",
+         "a3": "2E7D32",
+         "hl": "1F4E79"
+        }
+       },
+       "fset": {
+        "GR Fonts": {
+         "h": "georgia",
+         "b": "verdana"
+        }
+       },
+       "thms": {
+        "GR Summer": {
+         "c": "GR Colors",
+         "f": "Arial"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "style-sets",
+   "title": "Style Sets",
+   "summary": "Change how all headings look, and keep the words.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The theme is right, but the headings are boring",
+     "html": "<p>A theme changes colors and fonts. A <strong>style set</strong> changes more: the size, the space, the place and the background of every style. You see all style sets in the row <strong>Document Formatting</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Style set",
+       "say": "A saved look for all the styles of a document."
+      }
+     ],
+     "image": {
+      "src": "word-expert/style-sets.svg",
+      "alt": "The same text with three style sets: simple, centered and shaded",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Design > Document Formatting",
+      "note": "Click the small arrow at the end of the row to see all style sets and <strong>Save as a New Style Set</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a style set change?",
+     "options": [
+      "The settings of all the styles",
+      "The words in the headings",
+      "The number of pages in a book",
+      "Only the colors"
+     ],
+     "answer": 0,
+     "explain": "Your words stay the same."
+    },
+    {
+     "type": "learn",
+     "title": "Look at four style sets",
+     "html": "<ol><li>Click <strong>Style Set</strong> &gt; <strong>Basic (Simple)</strong>.</li><li>Then <strong>Centered</strong>, then <strong>Shaded</strong>.</li><li>Which one is best for a long report? Which one for an invitation?</li><li>Click <strong>Default</strong> to go back.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Report",
+        "m": [
+         [
+          6,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Bins",
+        "m": [
+         [
+          4,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "We need two more bins."
+       },
+       {
+        "t": "Lift",
+        "m": [
+         [
+          4,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The lift is slow."
+       },
+       {
+        "t": "Costs",
+        "m": [
+         [
+          5,
+          "s:16 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4"
+       },
+       {
+        "t": "A repair costs £900."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "ssets"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "Style Set",
+       "say": "A look for all styles"
+      },
+      {
+       "code": "Save as a New Style Set",
+       "say": "Keep the look that you have now"
+      }
+     ],
+     "remember": [
+      "A style set changes styles, not words.",
+      "A line without a style does not change."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "One heading is only big and bold. It has the style Normal. You choose the style set Centered. What happens to this heading?",
+     "options": [
+      "It does not become a centered heading",
+      "It is centered",
+      "It gets the style Heading 1",
+      "It is deleted"
+     ],
+     "answer": 0,
+     "explain": "The style set changes Heading 1, and this line does not have it."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "A style set changes the settings of all [[styles]].",
+      "It does not change your [[words]].",
+      "The style sets are on the tab [[Design]]."
+     ],
+     "extra": [
+      "Home",
+      "pages"
+     ],
+     "explain": "Themes and style sets work together."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: one heading stays small",
+     "html": "<p>The report has the style set <strong>Centered</strong>. For a report we want <strong>Basic (Simple)</strong>. And <strong>Lift</strong> is not a real heading.</p><ol><li>Give <strong>Lift</strong> the style <strong>Heading 1</strong>.</li><li>Choose the style set <strong>Basic (Simple)</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Report",
+        "m": [
+         [
+          6,
+          "s:26 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:title al:center ls:1"
+       },
+       {
+        "t": "Bins",
+        "m": [
+         [
+          4,
+          "s:18 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 al:center sb:18 sa:6"
+       },
+       {
+        "t": "We need two more bins."
+       },
+       {
+        "t": "Lift",
+        "m": [
+         [
+          4,
+          "b s:16"
+         ]
+        ]
+       },
+       {
+        "t": "The lift is slow."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "ssets",
+       "xstyles"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       },
+       "sset": "Centered"
+      },
+      "styles": {
+       "h1": {
+        "l": "s:18 tc:a1 tf:h",
+        "f": "al:center sb:18 sa:6"
+       },
+       "h2": {
+        "l": "i s:14 tc:a2 tf:h",
+        "f": "al:center sb:10 sa:4"
+       },
+       "title": {
+        "l": "s:26 tc:a1 tf:h",
+        "f": "al:center ls:1"
+       }
+      }
+     },
+     "hint": "Click in Lift. Use Styles > Heading 1.",
+     "checks": [
+      {
+       "type": "style_used",
+       "label": "Lift has the style Heading 1",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "Heading 1",
+       "on": [
+        "Lift"
+       ],
+       "free": true
+      },
+      {
+       "type": "state",
+       "label": "The style set is Basic (Simple)",
+       "fail": "Your page {got}. Use the menu Style Set.",
+       "k": "sset",
+       "is": "Basic (Simple)"
+      }
+     ],
+     "solution": [
+      "Click in Lift. Click Styles > Heading 1.",
+      "Click Style Set > Basic (Simple)."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Report",
+        "m": [
+         [
+          6,
+          "b s:24 tc:d2 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:6"
+       },
+       {
+        "t": "Bins",
+        "m": [
+         [
+          4,
+          "b s:16 tc:d2 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:12 sa:2"
+       },
+       {
+        "t": "We need two more bins."
+       },
+       {
+        "t": "Lift",
+        "m": [
+         [
+          4,
+          "b s:16 tc:d2 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:12 sa:2"
+       },
+       {
+        "t": "The lift is slow."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "b s:16 tc:d2 tf:h",
+        "f": "sb:12 sa:2"
+       },
+       "h2": {
+        "l": "b s:13 tc:a1 tf:h",
+        "f": "sb:8 sa:2"
+       },
+       "title": {
+        "l": "b s:24 tc:d2 tf:h",
+        "f": "ls:1 sa:6"
+       }
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       },
+       "sset": "Basic (Simple)"
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a look for reports",
+     "html": "<ol><li>Choose the colors <strong>GR Colors</strong>.</li><li>Choose the style set <strong>Shaded</strong>.</li><li>Save it as a new style set: <strong>GR Report</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Report",
+        "m": [
+         [
+          6,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Bins",
+        "m": [
+         [
+          4,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "We need two more bins."
+       },
+       {
+        "t": "Lift",
+        "m": [
+         [
+          4,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The lift is slow."
+       },
+       {
+        "t": "Costs",
+        "m": [
+         [
+          5,
+          "s:16 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4"
+       },
+       {
+        "t": "A repair costs £900."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "themes",
+       "ssets"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       },
+       "cset": {
+        "GR Colors": {
+         "d2": "1B365D",
+         "a1": "1F4E79",
+         "a2": "B45309",
+         "a3": "2E7D32",
+         "hl": "1F4E79"
+        }
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      }
+     },
+     "hint": "Colors first. Then the headings have the blue of the company.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "The colors are GR Colors",
+       "fail": "Your page {got}. Use Design > Colors.",
+       "k": "th.c",
+       "is": "GR Colors"
+      },
+      {
+       "type": "state",
+       "label": "The style set GR Report is saved",
+       "fail": "Your page {got}. Use Save as a New Style Set.",
+       "k": "ss.GR Report"
+      },
+      {
+       "type": "set_like",
+       "label": "GR Report is made from Shaded",
+       "fail": "Your document {got}. Choose Shaded, and then save the style set again.",
+       "name": "GR Report",
+       "like": "Shaded"
+      }
+     ],
+     "solution": [
+      "Click Colors > GR Colors.",
+      "Click Style Set > Shaded.",
+      "Click Style Set > Save as a New Style Set. File name: GR Report. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Report",
+        "m": [
+         [
+          6,
+          "b s:24 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1"
+       },
+       {
+        "t": "Bins",
+        "m": [
+         [
+          4,
+          "b s:14 c:white tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:10 sa:6 tz:a1"
+       },
+       {
+        "t": "We need two more bins."
+       },
+       {
+        "t": "Lift",
+        "m": [
+         [
+          4,
+          "b s:14 c:white tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:10 sa:6 tz:a1"
+       },
+       {
+        "t": "The lift is slow."
+       },
+       {
+        "t": "Costs",
+        "m": [
+         [
+          5,
+          "b tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4"
+       },
+       {
+        "t": "A repair costs £900."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "b s:14 c:white tf:h",
+        "f": "sb:10 sa:6 tz:a1"
+       },
+       "h2": {
+        "l": "b tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "b s:24 tc:a1 tf:h",
+        "f": "ls:1"
+       }
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "GR Colors",
+        "f": "Office"
+       },
+       "cset": {
+        "GR Colors": {
+         "d2": "1B365D",
+         "a1": "1F4E79",
+         "a2": "B45309",
+         "a3": "2E7D32",
+         "hl": "1F4E79"
+        }
+       },
+       "ss": {
+        "GR Report": {
+         "title": {
+          "l": "b s:24 tc:a1 tf:h",
+          "f": "ls:1"
+         },
+         "h1": {
+          "l": "b s:14 c:white tf:h",
+          "f": "sb:10 sa:6 tz:a1"
+         },
+         "h2": {
+          "l": "b tc:a1 tf:h",
+          "f": "sb:8 sa:4"
+         }
+        }
+       },
+       "sset": "GR Report"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "attach-the-company-template",
+   "title": "Attach the Company Template to an Old Document",
+   "summary": "Give an old document the styles of a template.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A document from 2019",
+     "html": "<p>A template is good for new documents. But we have 200 old ones, with red headings in Comic Sans. We <strong>attach</strong> the template company.dotx to an old document. Then it takes the styles.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Attached template",
+       "say": "The template that a document belongs to."
+      },
+      {
+       "word": "Automatically update document styles",
+       "say": "A tick box: the document takes the styles of its template when you open it."
+      }
+     ],
+     "image": {
+      "src": "word-expert/attach-a-template.svg",
+      "alt": "An old document gets the company template. With a tick in the box, its styles become the styles of the template",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Developer > Document Template > Attach",
+      "note": "Word updates the styles each time you open the document. After the first time, take the tick away. On a Mac: <strong>Tools &gt; Templates and Add-ins</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You attach a template but do not tick the box. What happens to the styles in the document?",
+     "options": [
+      "Nothing",
+      "They are new",
+      "They are deleted",
+      "They are all Normal"
+     ],
+     "answer": 0,
+     "explain": "The document belongs to the template now, but it keeps its old styles."
+    },
+    {
+     "type": "learn",
+     "title": "An old document gets new styles",
+     "html": "<ol><li>Click <strong>Document Template</strong>. Choose <strong>company.dotx</strong>.</li><li>Tick <strong>Automatically update document styles</strong>. Click <strong>OK</strong>.</li><li>The headings are better, but the blue is not our blue. The theme did not come.</li><li>Click <strong>Themes</strong> &gt; <strong>Browse for Themes</strong> &gt; company.dotx. Now it is right.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Rules for the yard",
+        "m": [
+         [
+          18,
+          "b f:comic s:24 c:red"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Bicycles",
+        "m": [
+         [
+          8,
+          "b f:comic s:16 c:red"
+         ]
+        ],
+        "f": "st:h1 sb:12 sa:4"
+       },
+       {
+        "t": "Lock your bicycle."
+       },
+       {
+        "t": "Playing",
+        "m": [
+         [
+          7,
+          "b f:comic s:16 c:red"
+         ]
+        ],
+        "f": "st:h1 sb:12 sa:4"
+       },
+       {
+        "t": "Children can play here until 20:00."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "attach",
+       "themes"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "b f:comic s:16 c:red",
+        "f": "sb:12 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "b f:comic s:24 c:red",
+        "f": "ls:1 sa:4"
+       }
+      },
+      "from": {
+       "company.dotx": {
+        "styles": {
+         "title": {
+          "l": "s:28 tc:d2 tf:h",
+          "f": "ls:1 sa:6"
+         },
+         "h1": {
+          "l": "b s:18 tc:a1 tf:h",
+          "f": "sb:14 sa:4"
+         }
+        },
+        "theme": {
+         "name": "GR Theme",
+         "c": "GR Colors",
+         "f": "GR Fonts",
+         "cset": {
+          "d2": "1B365D",
+          "a1": "1F4E79",
+          "a2": "B45309",
+          "a3": "2E7D32",
+          "hl": "1F4E79"
+         },
+         "fset": {
+          "h": "georgia",
+          "b": "verdana"
+         }
+        }
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "Document Template",
+       "say": "Attach a template"
+      },
+      {
+       "code": "Automatically update",
+       "say": "Take the styles of the template"
+      },
+      {
+       "code": "Browse for Themes",
+       "say": "Take the theme too"
+      }
+     ],
+     "remember": [
+      "Attach the template, tick the box, and the styles are new.",
+      "The theme does not come with the template. Take it with Browse for Themes."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The tick stays in the box. You change Heading 1 in this document only, save and close it. Tomorrow you open it. Which Heading 1 do you see?",
+     "options": [
+      "The one from the template",
+      "Your own one",
+      "No heading",
+      "Both"
+     ],
+     "answer": 0,
+     "explain": "Word updates the styles each time. So take the tick away after the first time."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the path.",
+     "code": [
+      "[[Developer]] tab > Document Template",
+      "> [[Attach]] > choose the file",
+      "> tick Automatically [[update]] document styles"
+     ],
+     "extra": [
+      "Delete",
+      "Mailings"
+     ],
+     "explain": "You switched on the tab Developer in Section 1."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: attached, but still red",
+     "html": "<p>Tom attached company.dotx. The document is still red and in Comic Sans. What did he forget?</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Rules for the yard",
+        "m": [
+         [
+          18,
+          "b f:comic s:24 c:red"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Bicycles",
+        "m": [
+         [
+          8,
+          "b f:comic s:16 c:red"
+         ]
+        ],
+        "f": "st:h1 sb:12 sa:4"
+       },
+       {
+        "t": "Lock your bicycle."
+       },
+       {
+        "t": "Playing",
+        "m": [
+         [
+          7,
+          "b f:comic s:16 c:red"
+         ]
+        ],
+        "f": "st:h1 sb:12 sa:4"
+       },
+       {
+        "t": "Children can play here until 20:00."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "attach"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       },
+       "tpl": {
+        "f": "company.dotx",
+        "auto": false
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "b f:comic s:16 c:red",
+        "f": "sb:12 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "b f:comic s:24 c:red",
+        "f": "ls:1 sa:4"
+       }
+      },
+      "from": {
+       "company.dotx": {
+        "styles": {
+         "title": {
+          "l": "s:28 tc:d2 tf:h",
+          "f": "ls:1 sa:6"
+         },
+         "h1": {
+          "l": "b s:18 tc:a1 tf:h",
+          "f": "sb:14 sa:4"
+         }
+        },
+        "theme": {
+         "name": "GR Theme",
+         "c": "GR Colors",
+         "f": "GR Fonts",
+         "cset": {
+          "d2": "1B365D",
+          "a1": "1F4E79",
+          "a2": "B45309",
+          "a3": "2E7D32",
+          "hl": "1F4E79"
+         },
+         "fset": {
+          "h": "georgia",
+          "b": "verdana"
+         }
+        }
+       }
+      }
+     },
+     "hint": "Open Document Template and look at the tick box.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "The template is attached, and the box has a tick",
+       "fail": "Your page {got}. Open Document Template and tick the box.",
+       "k": "tpl",
+       "is": {
+        "f": "company.dotx",
+        "auto": true
+       }
+      },
+      {
+       "type": "state",
+       "label": "The styles are updated",
+       "fail": "Your page {got}. Tick the box and click OK.",
+       "k": "tplup",
+       "is": "company.dotx"
+      },
+      {
+       "type": "themed",
+       "label": "The headings have the color of the theme",
+       "fail": "Your document {got}. The styles are not updated yet.",
+       "on": [
+        "Bicycles",
+        "Playing"
+       ],
+       "tc": "a1"
+      }
+     ],
+     "solution": [
+      "Click Document Template. Tick Automatically update document styles. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Rules for the yard",
+        "m": [
+         [
+          18,
+          "s:28 tc:d2 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:6"
+       },
+       {
+        "t": "Bicycles",
+        "m": [
+         [
+          8,
+          "b s:18 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:14 sa:4"
+       },
+       {
+        "t": "Lock your bicycle."
+       },
+       {
+        "t": "Playing",
+        "m": [
+         [
+          7,
+          "b s:18 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:14 sa:4"
+       },
+       {
+        "t": "Children can play here until 20:00."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "b s:18 tc:a1 tf:h",
+        "f": "sb:14 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tc:d2 tf:h",
+        "f": "ls:1 sa:6"
+       }
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       },
+       "tpl": {
+        "f": "company.dotx",
+        "auto": true
+       },
+       "tplup": "company.dotx"
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the notice at the pool",
+     "html": "<ol><li>Attach <strong>company.dotx</strong> and update the styles.</li><li>Take the theme from company.dotx too.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Swimming pool",
+        "m": [
+         [
+          13,
+          "b f:comic s:24 c:red"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Opening hours",
+        "m": [
+         [
+          13,
+          "b f:comic s:16 c:red"
+         ]
+        ],
+        "f": "st:h1 sb:12 sa:4"
+       },
+       {
+        "t": "The pool is open from 8:00 to 20:00."
+       },
+       {
+        "t": "Rules",
+        "m": [
+         [
+          5,
+          "b f:comic s:16 c:red"
+         ]
+        ],
+        "f": "st:h1 sb:12 sa:4"
+       },
+       {
+        "t": "No glass near the pool."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "attach",
+       "themes"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "b f:comic s:16 c:red",
+        "f": "sb:12 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "b f:comic s:24 c:red",
+        "f": "ls:1 sa:4"
+       }
+      },
+      "from": {
+       "company.dotx": {
+        "styles": {
+         "title": {
+          "l": "s:28 tc:d2 tf:h",
+          "f": "ls:1 sa:6"
+         },
+         "h1": {
+          "l": "b s:18 tc:a1 tf:h",
+          "f": "sb:14 sa:4"
+         }
+        },
+        "theme": {
+         "name": "GR Theme",
+         "c": "GR Colors",
+         "f": "GR Fonts",
+         "cset": {
+          "d2": "1B365D",
+          "a1": "1F4E79",
+          "a2": "B45309",
+          "a3": "2E7D32",
+          "hl": "1F4E79"
+         },
+         "fset": {
+          "h": "georgia",
+          "b": "verdana"
+         }
+        }
+       }
+      }
+     },
+     "hint": "Two steps: Document Template, then Browse for Themes.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "The styles come from company.dotx",
+       "fail": "Your page {got}. Attach the template and tick the box.",
+       "k": "tplup",
+       "is": "company.dotx"
+      },
+      {
+       "type": "state",
+       "label": "The theme is GR Theme",
+       "fail": "Your page {got}. Use Design > Themes.",
+       "k": "th.name",
+       "is": "GR Theme"
+      },
+      {
+       "type": "themed",
+       "label": "The headings have the color of the theme",
+       "fail": "Your document {got}. The styles are not updated yet.",
+       "on": [
+        "Opening",
+        "Rules"
+       ],
+       "tc": "a1"
+      }
+     ],
+     "solution": [
+      "Click Document Template. Choose company.dotx. Tick Automatically update document styles. Click OK.",
+      "Click Themes > Browse for Themes. Choose company.dotx. Click Open."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Swimming pool",
+        "m": [
+         [
+          13,
+          "s:28 tc:d2 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:6"
+       },
+       {
+        "t": "Opening hours",
+        "m": [
+         [
+          13,
+          "b s:18 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:14 sa:4"
+       },
+       {
+        "t": "The pool is open from 8:00 to 20:00."
+       },
+       {
+        "t": "Rules",
+        "m": [
+         [
+          5,
+          "b s:18 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:14 sa:4"
+       },
+       {
+        "t": "No glass near the pool."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "b s:18 tc:a1 tf:h",
+        "f": "sb:14 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tc:d2 tf:h",
+        "f": "ls:1 sa:6"
+       }
+      },
+      "jobs": {
+       "th": {
+        "name": "GR Theme",
+        "c": "GR Colors",
+        "f": "GR Fonts"
+       },
+       "tpl": {
+        "f": "company.dotx",
+        "auto": true
+       },
+       "tplup": "company.dotx",
+       "cset": {
+        "GR Colors": {
+         "d2": "1B365D",
+         "a1": "1F4E79",
+         "a2": "B45309",
+         "a3": "2E7D32",
+         "hl": "1F4E79"
+        }
+       },
+       "fset": {
+        "GR Fonts": {
+         "h": "georgia",
+         "b": "verdana"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-5-quiz-and-project",
+   "title": "Quiz and Project: Ironbark Furniture Repairs",
+   "summary": "Six quick questions, then you make the look of a small company.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "You want new colors, but the same fonts. Where do you click?",
+     "options": [
+      "Design > Colors",
+      "Design > Themes",
+      "Design > Fonts",
+      "Home > Styles"
+     ],
+     "answer": 0,
+     "explain": "Themes changes both."
+    },
+    {
+     "type": "quiz",
+     "ask": "A standard color changes when you change the theme.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Only theme colors change."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which contrast is too low for text?",
+     "options": [
+      "2.3",
+      "5.0",
+      "8.6",
+      "12.1"
+     ],
+     "answer": 0,
+     "explain": "Text needs 4.5 or more."
+    },
+    {
+     "type": "quiz",
+     "ask": "PowerPoint can use a theme that you saved in Word.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "A .thmx file works in Word, Excel and PowerPoint."
+    },
+    {
+     "type": "quiz",
+     "ask": "A document has a new template, but its colors are still wrong. What did not come with the template?",
+     "options": [
+      "The theme",
+      "The styles",
+      "The text",
+      "The Developer tab"
+     ],
+     "answer": 0,
+     "explain": "Use Browse for Themes."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a style set change?",
+     "options": [
+      "The settings of the styles",
+      "The words",
+      "The language",
+      "The file name"
+     ],
+     "answer": 0,
+     "explain": "It is a look for all styles at once."
+    },
+    {
+     "type": "code",
+     "title": "Project: a look for Ironbark",
+     "html": "<p><strong>14 marks.</strong> Ironbark Furniture Repairs wants its own look.</p><ol><li>Color set <strong>Ironbark Colors</strong>: Dark 2 <strong>#3B2A1E</strong>, Accent 1 <strong>#7A3E1D</strong>, Accent 3 <strong>#8A4B14</strong>. For Accent 2, choose the readable one: <strong>#C9A66B</strong> or <strong>#4A6B3A</strong>. (4)</li><li>Font set <strong>Ironbark Fonts</strong>: headings <strong>Times New Roman</strong>, body <strong>Calibri</strong>. (2)</li><li>Save the theme: <strong>Ironbark</strong>. (2)</li><li>The heading <strong>Prices</strong> does not listen to the theme. Repair it: Accent 1 and (Headings). (2)</li><li>Style set <strong>Basic (Simple)</strong>. (2)</li><li>Save as <strong>IRONBARK LOOK</strong> in <strong>Shared</strong>. (2)</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Furniture repairs",
+        "m": [
+         [
+          17,
+          "s:28 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "What we do",
+        "m": [
+         [
+          10,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "We repair chairs, tables and old cupboards. Bring a photo or the piece itself."
+       },
+       {
+        "t": "Prices",
+        "m": [
+         [
+          6,
+          "s:20 f:arial c:red"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Work",
+        "m": [
+         [
+          4,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0 tz:a1",
+        "c": "0,0,1,1;none;tlbr;0;6,4"
+       },
+       {
+        "t": "Price",
+        "m": [
+         [
+          5,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0 tz:a1",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "New chair leg",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£25",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "New table top",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£140",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Where we are",
+        "m": [
+         [
+          12,
+          "s:20 tc:a1 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Behind the old mill. Free parking."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "themes",
+       "tlook",
+       "ssets",
+       "save"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Shared"
+       ],
+       "name": "Repairs"
+      },
+      "jobs": {
+       "th": {
+        "name": "Office",
+        "c": "Office",
+        "f": "Office"
+       }
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 tc:a1 tf:h",
+        "f": "sb:18 sa:4"
+       },
+       "h2": {
+        "l": "s:16 tc:a1 tf:h",
+        "f": "sb:8 sa:4"
+       },
+       "title": {
+        "l": "s:28 tf:h",
+        "f": "ls:1 sa:4"
+       }
+      }
+     },
+     "hint": "Colors and fonts first, then the theme. Repair Prices before you choose the style set.",
+     "checks": [
+      {
+       "type": "color_set",
+       "label": "Ironbark Colors has the right codes",
+       "fail": "Your document {got}. Compare the codes with the task.",
+       "name": "Ironbark Colors",
+       "is": {
+        "d2": "3B2A1E",
+        "a1": "7A3E1D",
+        "a3": "8A4B14"
+       }
+      },
+      {
+       "type": "color_set",
+       "label": "All its colors can be read",
+       "fail": "Your document {got}. Look at the contrast of Accent 2.",
+       "name": "Ironbark Colors",
+       "pass": [
+        "d2",
+        "a1",
+        "a2",
+        "a3"
+       ]
+      },
+      {
+       "type": "state",
+       "label": "The heading font is Times New Roman",
+       "fail": "Your page {got}. Use Fonts > Edit.",
+       "k": "fset.Ironbark Fonts.h",
+       "is": "times",
+       "says": {
+        "aptos": "Aptos",
+        "arial": "Arial",
+        "calibri": "Calibri",
+        "georgia": "Georgia",
+        "impact": "Impact",
+        "times": "Times New Roman",
+        "verdana": "Verdana",
+        "comic": "Comic Sans MS"
+       }
+      },
+      {
+       "type": "state",
+       "label": "The body font is Calibri",
+       "fail": "Your page {got}. Use Fonts > Edit.",
+       "k": "fset.Ironbark Fonts.b",
+       "is": "calibri",
+       "says": {
+        "aptos": "Aptos",
+        "arial": "Arial",
+        "calibri": "Calibri",
+        "georgia": "Georgia",
+        "impact": "Impact",
+        "times": "Times New Roman",
+        "verdana": "Verdana",
+        "comic": "Comic Sans MS"
+       }
+      },
+      {
+       "type": "state",
+       "label": "The theme Ironbark has both",
+       "fail": "Your page {got}. Choose the colors and fonts, and then save the theme again.",
+       "k": "thms.Ironbark",
+       "is": {
+        "c": "Ironbark Colors",
+        "f": "Ironbark Fonts"
+       }
+      },
+      {
+       "type": "themed",
+       "label": "Prices listens to the theme",
+       "fail": "Your document {got}. Give it a theme color and a theme font.",
+       "on": [
+        "Prices"
+       ],
+       "tc": "any",
+       "tf": "h"
+      },
+      {
+       "type": "state",
+       "label": "The style set is Basic (Simple)",
+       "fail": "Your page {got}. Use the menu Style Set.",
+       "k": "sset",
+       "is": "Basic (Simple)"
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as IRONBARK LOOK.docx in Shared",
+       "fail": "Your file {got}. Click Save As, type IRONBARK LOOK exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "IRONBARK LOOK",
+       "file_type": "docx",
+       "folder": "Shared"
+      }
+     ],
+     "solution": [
+      "Click Colors > Customize Colors. Dark 2: #3B2A1E. Accent 1: #7A3E1D. Accent 2: #4A6B3A. Accent 3: #8A4B14. Name: Ironbark Colors. Click Save.",
+      "Click Fonts > Customize Fonts. Heading font: Times New Roman. Body font: Calibri. Name: Ironbark Fonts. Click Save.",
+      "Click Themes > Save Current Theme. File name: Ironbark. Click OK.",
+      "Select Prices. Click Font Color > Theme Colors: Accent 1. Click Font > Theme Fonts: (Headings).",
+      "Click Style Set > Basic (Simple).",
+      "Click Save As. File name: IRONBARK LOOK. Save as type: Word Document (*.docx). Folder: Shared. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Furniture repairs",
+        "m": [
+         [
+          17,
+          "b s:24 tc:d2 tf:h"
+         ]
+        ],
+        "f": "st:title ls:1 sa:6"
+       },
+       {
+        "t": "What we do",
+        "m": [
+         [
+          10,
+          "b s:16 tc:d2 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:12 sa:2"
+       },
+       {
+        "t": "We repair chairs, tables and old cupboards. Bring a photo or the piece itself."
+       },
+       {
+        "t": "Prices",
+        "m": [
+         [
+          6,
+          "b s:16 tc:d2 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:12 sa:2"
+       },
+       {
+        "t": "Work",
+        "m": [
+         [
+          4,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0 tz:a1",
+        "c": "0,0,1,1;none;tlbr;0;6,4"
+       },
+       {
+        "t": "Price",
+        "m": [
+         [
+          5,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0 tz:a1",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "New chair leg",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£25",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "New table top",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "£140",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Where we are",
+        "m": [
+         [
+          12,
+          "b s:16 tc:d2 tf:h"
+         ]
+        ],
+        "f": "st:h1 sb:12 sa:2"
+       },
+       {
+        "t": "Behind the old mill. Free parking."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "b s:16 tc:d2 tf:h",
+        "f": "sb:12 sa:2"
+       },
+       "h2": {
+        "l": "b s:13 tc:a1 tf:h",
+        "f": "sb:8 sa:2"
+       },
+       "title": {
+        "l": "b s:24 tc:d2 tf:h",
+        "f": "ls:1 sa:6"
+       }
+      },
+      "saved": {
+       "name": "IRONBARK LOOK",
+       "folder": "Shared",
+       "type": "docx"
+      },
+      "jobs": {
+       "th": {
+        "name": "Ironbark",
+        "c": "Ironbark Colors",
+        "f": "Ironbark Fonts"
+       },
+       "cset": {
+        "Ironbark Colors": {
+         "d2": "3B2A1E",
+         "a1": "7A3E1D",
+         "a2": "4A6B3A",
+         "a3": "8A4B14",
+         "hl": "467886"
+        }
+       },
+       "fset": {
+        "Ironbark Fonts": {
+         "h": "times",
+         "b": "calibri"
+        }
+       },
+       "thms": {
+        "Ironbark": {
+         "c": "Ironbark Colors",
+         "f": "Ironbark Fonts"
+        }
+       },
+       "sset": "Basic (Simple)"
+      }
+     }
+    },
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You make color sets, font sets, themes and style sets, and you give old documents the look of the company.</p><p>Next: building blocks. You write a text once and use it again with one key.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: a theme",
+      "note": "Read the order in the task. If you save the theme before you change the fonts, the saved theme is wrong. Change everything first, and save last."
+     }
+    }
+   ]
+  }
+ ]
+}

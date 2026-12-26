@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four tasks in a row. Task 2 has a flag. An arrow goes on to tasks 3 and 4, and then back to task 2</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Easy marks first</text>
+  <rect x="24" y="130" width="136" height="96" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="42" y="162" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Task 1</text>
+  <text x="42" y="190" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1 minute</text>
+  <rect x="176" y="130" width="136" height="96" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="194" y="162" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Task 2</text>
+  <text x="194" y="190" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">too hard</text>
+  <rect x="328" y="130" width="136" height="96" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="346" y="162" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Task 3</text>
+  <text x="346" y="190" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1 minute</text>
+  <rect x="480" y="130" width="136" height="96" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="498" y="162" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Task 4</text>
+  <text x="498" y="190" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2 minutes</text>
+  <path d="M236 126V66H290L276 82L290 98H242" fill="#fbbf24" stroke="#b45309" stroke-width="3"/>
+  <path d="M548 236Q548 324 396 324Q244 324 244 250" fill="none" stroke="#475569" stroke-width="5" stroke-dasharray="10 7"/>
+  <path d="M233 256L244 234L255 256z" fill="#475569"/>
+  <text x="396" y="364" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Come back at the end</text>
+  <text x="320" y="432" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">Every task gives the same mark.</text>
+</svg>

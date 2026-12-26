@@ -1,0 +1,59 @@
+/* Word Expert (js/word-expert.js, js/word-vba.js). Only its pages load this file. The page itself is always white paper, so its colors are fixed. */
+.wd-qat, .wd-tabs { display: flex; flex-wrap: wrap; gap: 4px 6px; padding: 6px 10px; background: var(--surface); border-bottom: 1px solid var(--wd-line); }
+.wd-tabs { gap: 2px 14px; }
+.wd-tabname { padding: 2px 0; color: var(--text); font-size: 0.95rem; }
+.wd-qatb { min-height: 32px; padding: 2px 9px; color: var(--text); background: transparent; border: 1px solid var(--wd-line); border-radius: 6px; font: inherit; font-size: 0.92rem; cursor: pointer; }
+.wd-qatb:hover { border-color: var(--wd-blue); }
+.wd-qatb:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.wd-page .wd-p.wd-rl { direction: rtl; text-align: right; }
+.wd-transout { flex-basis: 100%; margin: 0; padding: 8px 10px; color: var(--text); border-left: 4px solid var(--wd-blue); background: var(--bg); }
+.wd-toolbox select[size] { height: auto; min-width: min(17rem, 100%); }
+.wd-toolbox select option { padding: 3px 4px; }
+.wd-ev { box-shadow: inset 2px 0 0 -1px #a16207, inset -2px 0 0 -1px #a16207; }
+.wd-app.is-prot .wd-ev { background: #fff3b0; }
+.wd-hid { display: none; }
+.wd-page.has-marks .wd-hid { display: inline; border-bottom: 2px dotted #475569; }
+.wd-find { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; flex-basis: 100%; padding: 5px 0; color: var(--text); }
+.wd-view .wd-app { margin: 0; }
+.wd-chips { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }
+.wd-chips .wd-opt, .wd-code1 { font-family: "DejaVu Sans Mono", Consolas, monospace; }
+.wd-clip { margin: 0 0 12px; }
+.wd-clip-name { margin: 0 0 4px; font-weight: 700; color: var(--title); }
+.wd-clip .wd-title, .wd-clip .wd-ribbon, .wd-clip .wd-statusbar, .wd-clip .wd-keys, .wd-clip .wd-status, .wd-clip .wd-tools { display: none; }
+.wd-clip .wd-page { min-height: 0; }
+.wd-sh::before { content: "\00ad"; }
+.wd-dh .wd-sh::before { content: none; }
+.wd-page.wd-slim { max-width: 19rem; hyphens: manual; overflow-wrap: normal; }
+.wd-linenos { position: absolute; inset: 0; pointer-events: none; }
+@media (max-width: 700px) { .wd-page.has-nos { padding-left: 2.1rem; } }
+.wd-linenos span { position: absolute; transform: translateY(-50%); width: 1.3rem; text-align: right; color: #475569; font-size: 0.72rem; }
+
+/* Themes: the values come from paint() in js/word-expert.js. A fixed color or font wins over the theme */
+.wd-page.is-theme { --thf-aptos: Aptos, Calibri, Carlito, "Segoe UI", Arial, sans-serif; --thf-arial: Arial, Helvetica, sans-serif; --thf-calibri: Calibri, Carlito, sans-serif; --thf-comic: "Comic Sans MS", "Comic Neue", "Chalkboard SE", cursive; --thf-georgia: Georgia, "Noto Serif", serif; --thf-impact: Impact, "Arial Narrow", "Roboto Condensed", sans-serif; --thf-times: "Times New Roman", Times, serif; --thf-verdana: Verdana, "DejaVu Sans", sans-serif; font-family: var(--th-b); }
+.is-theme .wd-f-aptos { font-family: var(--th-b); }
+.is-theme .wd-tf-h:not([class*="wd-f-"]), .is-theme .wd-tf-h.wd-f-aptos { font-family: var(--th-h); }
+.is-theme .wd-tc-d2:not([class*="wd-c-"]), .is-theme .wd-tc-d2.wd-c-auto { color: var(--th-d2); }
+.is-theme .wd-tc-a1:not([class*="wd-c-"]), .is-theme .wd-tc-a1.wd-c-auto { color: var(--th-a1); }
+.is-theme .wd-tc-a2:not([class*="wd-c-"]), .is-theme .wd-tc-a2.wd-c-auto { color: var(--th-a2); }
+.is-theme .wd-tc-a3:not([class*="wd-c-"]), .is-theme .wd-tc-a3.wd-c-auto { color: var(--th-a3); }
+.is-theme .wd-tc-hl:not([class*="wd-c-"]), .is-theme .wd-tc-hl.wd-c-auto { color: var(--th-hl); }
+.wd-th-row { display: inline-flex; align-items: center; gap: 0.4rem; margin-left: 0.4rem; font-size: 0.85rem; } .wd-th-sw { width: 1.5rem; height: 1.5rem; border: 1px solid #64748b; border-radius: 4px; }
+
+/* Building blocks */
+.wd-bb-see { max-width: 34rem; padding: 0.4rem 0.6rem; border-left: 3px solid #185abd; background: #f1f5f9; color: #1f1f1f; }
+.has-wm .wd-app .wd-sheet::after { content: var(--wd-wm); position: absolute; inset: 0; display: grid; place-items: center; transform: rotate(-35deg); font: 700 4rem Arial, sans-serif; color: rgba(100, 116, 139, 0.28); pointer-events: none; }
+
+/* Index entries: fields in the text that Word shows only with the paragraph marks */
+.wd-xe { display: none; }
+.has-xe .wd-xe { display: inline; font-size: 0.78em; color: #475569; background: #f1f5f9; border-bottom: 1px dotted #475569; font-weight: 400; font-style: normal; }
+.wd-p:has(> .wd-toc-dots) { display: flex; align-items: baseline; }
+/* Citations are fields: a light gray background, as Word shows them when you click in them */
+.wd-page [class*="wd-ct-"] { background: #e8edf3; }
+/* Fields and controls of Section 9 */
+.wd-x9 { background: #e8edf3; border-radius: 2px; } .wd-x9.is-code { background: #fef3c7; font-size: 0.85em; } .wd-x9.is-locked { border-bottom: 2px solid #b45309; }
+.wd-page .wd-fd.wd-cc.is-pic { display: inline-block; width: 6em; height: 4.5em; vertical-align: bottom; background: #ffffff var(--ccpic) center / contain no-repeat; }
+.is-design .wd-cc { outline: 2px dashed #7c3aed; outline-offset: 1px; }
+/* Macros: the recorder and the editor */
+.wd-vbe-wrap { width: 100%; } .wd-vbe { font: 0.95rem/1.45 Consolas, "DejaVu Sans Mono", Menlo, monospace; tab-size: 2; overflow: auto; background: #ffffff; color: #1f1f1f; }
+.wd-bb-see.is-bad { border-left-color: #b91c1c; background: #fef2f2; }
+.is-recording { outline: 3px solid #b91c1c; outline-offset: 2px; } .wd-rb.is-rec { background: #b91c1c; color: #ffffff; } .wd-macbar { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; }

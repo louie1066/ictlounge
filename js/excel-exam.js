@@ -1,4 +1,4 @@
-/* Practice exams (Excel Expert, Section 10): the timer, the task list, "Mark for review" and the result page. Only the excel-expert/ pages load it.
+/* Practice exams (Excel Expert, Section 10): the timer, the task list, "Mark for review" and the result page. Only the pages of excel-expert/, access-expert/ and word-expert/ load it.
    js/py-course.js calls ExcelExam.init for a lesson with "exam" (see make_excel_expert_section10.py), and tells it which step is on the screen.
 
    A lesson has: a start step ("exam_part": "start"), the tasks (code steps with "exam": {"project", "task", "area", "study"}) and a result step ("exam_part": "result").
@@ -148,7 +148,7 @@
         li.appendChild(link(t));
         li.appendChild(el("span", "ex-note", (st.saved[t.n] ? "✓ Submitted" : "Not submitted") + (st.flag[t.n] ? " · ⚑ Review" : "")));
       });
-      resultBox.appendChild(el("p", null, "You can go back to any task. When you finish the exam, all your " + (window.AccessLab ? "databases" : "sheets") + " are marked as they are now."));
+      resultBox.appendChild(el("p", null, "You can go back to any task. When you finish the exam, all your " + (window.AccessLab ? "databases" : window.WordMore ? "documents" : "sheets") + " are marked as they are now."));
       var fin = btn("Finish the exam", function () { markAll(); phase("done"); keep(); drawStart(); result(); draw(); kit.show(last, true); });
       fin.className += " pc-gold ex-finish";
       resultBox.appendChild(fin);

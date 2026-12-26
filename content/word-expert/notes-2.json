@@ -1,0 +1,1078 @@
+{
+ "title": "Section 2 Notes: Versions and Protection",
+ "summary": "Notes for Word Expert Section 2: version history, compare and combine, linked text, exceptions, passwords, Inspect Document and the Accessibility Checker, with practice tasks.",
+ "concepts": [
+  {
+   "id": "version-history",
+   "lesson": "version-history",
+   "title": "Version History",
+   "intro": "<p>OneDrive keeps old versions of your file.</p>",
+   "terms": [
+    {
+     "term": "Version history",
+     "say": "A list of older versions of one file, with the date and the name of the person."
+    },
+    {
+     "term": "Restore",
+     "say": "Makes an old version the newest one again."
+    }
+   ],
+   "steps": [
+    "Open <strong>File &gt; Info &gt; Version History</strong>.",
+    "Click a version and read it.",
+    "Click <strong>Restore</strong> only if you want all of it."
+   ],
+   "word": {
+    "path": "File > Info > Version History",
+    "note": "You can also click the name of the file at the top. The file must be in OneDrive or SharePoint, with AutoSave on. On a Mac: <strong>File &gt; Browse Version History</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/version-history-list.svg",
+     "alt": "A list of versions of one file with date and name. Open an old version, look at it, and restore it if you need it",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A lost line",
+    "intro": "<p>Bring back the rule about the gate.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Rules",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "Keep the hall clear."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "versions"
+     ],
+     "versions": [
+      {
+       "when": "Monday, 10:00",
+       "by": "Lena",
+       "paras": [
+        {
+         "t": "Rules",
+         "look": "s:28",
+         "f": "st:title ls:1 sa:4"
+        },
+        "Keep the hall clear.",
+        "Close the gate at night."
+       ]
+      }
+     ]
+    },
+    "explain": [
+     "The version from Monday has it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Restoring before you look",
+     "why": "You may take the wrong version.",
+     "right": "Open it and read it first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Restore",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Rules",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Keep the hall clear."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "versions"
+      ],
+      "versions": [
+       {
+        "when": "Monday, 10:00",
+        "by": "Lena",
+        "paras": [
+         {
+          "t": "Rules",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "Keep the hall clear.",
+         "Close the gate at night."
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Rules",
+        "m": [
+         [
+          5,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Keep the hall clear."
+       },
+       {
+        "t": "Close the gate at night."
+       }
+      ],
+      "jobs": {
+       "restored": "Monday, 10:00"
+      }
+     },
+     "explain": "<ol><li>Version History > Monday, 10:00 > Restore.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Look at an old version first. Restore it only if you want all of it back.",
+    "Version History needs a file in OneDrive or SharePoint."
+   ]
+  },
+  {
+   "id": "compare-two-versions",
+   "lesson": "compare-two-versions",
+   "title": "Compare",
+   "intro": "<p>Two files in, a third document out.</p>",
+   "terms": [
+    {
+     "term": "Compare",
+     "say": "Finds the differences between two files and shows them as tracked changes in a third document."
+    },
+    {
+     "term": "Original document",
+     "say": "The older file. Word shows what was changed since then."
+    },
+    {
+     "term": "Revised document",
+     "say": "The newer file, with the changes."
+    }
+   ],
+   "steps": [
+    "Click <strong>Review &gt; Compare &gt; Compare</strong>.",
+    "Choose the old file, then the new file.",
+    "Accept or reject the changes."
+   ],
+   "word": {
+    "path": "Review > Compare > Compare",
+    "note": "Word can also show the two old files beside the new one: <strong>Compare &gt; Show Source Documents &gt; Show Both</strong>. On a Mac: <strong>Review &gt; Compare &gt; Compare Documents</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/compare-idea.svg",
+     "alt": "The original document plus the revised document makes a third document with the differences as tracked changes",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "New hours",
+    "intro": "<p>Compare <strong>old.docx</strong> with <strong>new.docx</strong>.</p>",
+    "doc": {
+     "paras": [
+      "Click Compare to start."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "compare",
+      "track",
+      "accept"
+     ],
+     "docs": {
+      "old.docx": {
+       "paras": [
+        {
+         "t": "Hours",
+         "look": "s:28",
+         "f": "st:title ls:1 sa:4"
+        },
+        "We open at 9:00."
+       ],
+       "by": "Lena"
+      },
+      "new.docx": {
+       "paras": [
+        {
+         "t": "Hours",
+         "look": "s:28",
+         "f": "st:title ls:1 sa:4"
+        },
+        "We open at 8:30."
+       ],
+       "by": "Mina"
+      }
+     }
+    },
+    "explain": [
+     "9:00 is crossed out. 8:30 is new."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The new file as the original",
+     "why": "Old and new are mixed up.",
+     "right": "The older file is the original"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Compare",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       "Click Compare to start."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "compare",
+       "track",
+       "accept"
+      ],
+      "docs": {
+       "old.docx": {
+        "paras": [
+         {
+          "t": "Hours",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "We open at 9:00."
+        ],
+        "by": "Lena"
+       },
+       "new.docx": {
+        "paras": [
+         {
+          "t": "Hours",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "We open at 8:30."
+        ],
+        "by": "Mina"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Hours",
+        "m": [
+         [
+          5,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "We open at 9:008:30.",
+        "m": [
+         [
+          11,
+          ""
+         ],
+         [
+          4,
+          "td:Mina"
+         ],
+         [
+          4,
+          "ti:Mina"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "cmp": {
+        "kind": "compare",
+        "o": "old.docx",
+        "r": "new.docx"
+       }
+      }
+     },
+     "explain": "<ol><li>Click Compare > Compare. Original document: old.docx. Revised document: new.docx. Label changes with: Mina. Click OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Choose the old file as the original and the new file as the revised document.",
+    "Compare does not change the two files."
+   ]
+  },
+  {
+   "id": "combine-changes-from-two-people",
+   "lesson": "combine-changes-from-two-people",
+   "title": "Combine",
+   "intro": "<p>The changes of two copies in one document.</p>",
+   "terms": [
+    {
+     "term": "Combine",
+     "say": "Puts the changes of several people into one document. You combine two files at a time."
+    }
+   ],
+   "steps": [
+    "Click <strong>Review &gt; Compare &gt; Combine</strong>.",
+    "Choose the two copies.",
+    "Decide about each change."
+   ],
+   "word": {
+    "path": "Review > Compare > Combine",
+    "note": "If the format is different in the two files, Word asks which format you want to keep."
+   },
+   "images": [
+    {
+     "src": "word-expert/combine-two-people.svg",
+     "alt": "Two people have changed two copies of one document. Combine puts the changes of both into one document, each with a name",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two copies",
+    "intro": "<p>Combine the two copies.</p>",
+    "doc": {
+     "paras": [
+      "Click Compare to start."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "compare",
+      "track",
+      "accept"
+     ],
+     "docs": {
+      "copy-theo.docx": {
+       "paras": [
+        {
+         "t": "Hours",
+         "m": [
+          [
+           5,
+           "s:28"
+          ]
+         ],
+         "f": "st:title ls:1 sa:4"
+        },
+        {
+         "t": "We open at 9:008:00 on Monday.",
+         "m": [
+          [
+           11,
+           ""
+          ],
+          [
+           4,
+           "td:Theo"
+          ],
+          [
+           4,
+           "ti:Theo"
+          ],
+          [
+           11,
+           ""
+          ]
+         ]
+        }
+       ],
+       "by": "Theo"
+      },
+      "copy-ana.docx": {
+       "paras": [
+        {
+         "t": "Hours",
+         "m": [
+          [
+           5,
+           "s:28"
+          ]
+         ],
+         "f": "st:title ls:1 sa:4"
+        },
+        {
+         "t": "We open at 9:00 on MondayTuesday.",
+         "m": [
+          [
+           19,
+           ""
+          ],
+          [
+           6,
+           "td:Ana"
+          ],
+          [
+           7,
+           "ti:Ana"
+          ],
+          [
+           1,
+           ""
+          ]
+         ]
+        }
+       ],
+       "by": "Ana"
+      }
+     }
+    },
+    "explain": [
+     "You see Theo and Ana beside their changes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Copying changes by hand",
+     "why": "You forget one.",
+     "right": "Use Combine"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Combine",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       "Click Compare to start."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "compare",
+       "track",
+       "accept"
+      ],
+      "docs": {
+       "copy-theo.docx": {
+        "paras": [
+         {
+          "t": "Hours",
+          "m": [
+           [
+            5,
+            "s:28"
+           ]
+          ],
+          "f": "st:title ls:1 sa:4"
+         },
+         {
+          "t": "We open at 9:008:00 on Monday.",
+          "m": [
+           [
+            11,
+            ""
+           ],
+           [
+            4,
+            "td:Theo"
+           ],
+           [
+            4,
+            "ti:Theo"
+           ],
+           [
+            11,
+            ""
+           ]
+          ]
+         }
+        ],
+        "by": "Theo"
+       },
+       "copy-ana.docx": {
+        "paras": [
+         {
+          "t": "Hours",
+          "m": [
+           [
+            5,
+            "s:28"
+           ]
+          ],
+          "f": "st:title ls:1 sa:4"
+         },
+         {
+          "t": "We open at 9:00 on MondayTuesday.",
+          "m": [
+           [
+            19,
+            ""
+           ],
+           [
+            6,
+            "td:Ana"
+           ],
+           [
+            7,
+            "ti:Ana"
+           ],
+           [
+            1,
+            ""
+           ]
+          ]
+         }
+        ],
+        "by": "Ana"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Hours",
+        "m": [
+         [
+          5,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "We open at 9:008:00 on MondayTuesday.",
+        "m": [
+         [
+          11,
+          ""
+         ],
+         [
+          4,
+          "td:Theo"
+         ],
+         [
+          4,
+          "ti:Theo"
+         ],
+         [
+          4,
+          ""
+         ],
+         [
+          6,
+          "td:Ana"
+         ],
+         [
+          7,
+          "ti:Ana"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "cmp": {
+        "kind": "combine",
+        "o": "copy-theo.docx",
+        "r": "copy-ana.docx"
+       }
+      }
+     },
+     "explain": "<ol><li>Click Compare > Combine. Choose copy-theo.docx and copy-ana.docx. Click OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Combine keeps the name beside each change.",
+    "For three people, combine two files, then combine the result with the third."
+   ]
+  },
+  {
+   "id": "text-from-another-document",
+   "lesson": "text-from-another-document",
+   "title": "Linked text",
+   "intro": "<p>One source file for text that is in many documents.</p>",
+   "terms": [
+    {
+     "term": "Insert as Text",
+     "say": "Puts the text of a file into your document and keeps a link to that file."
+    },
+    {
+     "term": "Update Link",
+     "say": "Gets the newest text from the linked file."
+    }
+   ],
+   "steps": [
+    "Click where the text goes.",
+    "Use <strong>Object &gt; Text from File</strong>, then <strong>Insert as Text</strong>.",
+    "After a change in the source: press F9."
+   ],
+   "word": {
+    "path": "Insert > Text > Object (the small arrow) > Text from File > Insert (the small arrow) > Insert as Text",
+    "win": "F9",
+    "mac": "Fn + F9",
+    "note": "F9 updates the link where your cursor is. Word keeps the full path of the source file, so do not move it."
+   },
+   "images": [
+    {
+     "src": "word-expert/linked-text.svg",
+     "alt": "One source file with the rent rules is linked to three documents. Change the source once and update the links",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The address",
+    "intro": "<p>Insert <strong>address.docx</strong> with a link under the last line.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Letter",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "Our address:"
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "textfile"
+     ],
+     "src": {
+      "address.docx": [
+       "14 Harbor Lane"
+      ]
+     }
+    },
+    "explain": [
+     "Change it only in the source file."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Changing the linked text in the letter",
+     "why": "The next update takes it away.",
+     "right": "Change the source"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Link a file",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Letter",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Our address:"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "textfile"
+      ],
+      "src": {
+       "address.docx": [
+        "14 Harbor Lane"
+       ]
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Letter",
+        "m": [
+         [
+          6,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Our address:"
+       },
+       {
+        "t": "14 Harbor Lane",
+        "f": "lt:1"
+       }
+      ],
+      "jobs": {
+       "links": {
+        "1": "address.docx"
+       }
+      }
+     },
+     "explain": "<ol><li>Click at the end of the last line. Text from File > Insert as Text.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Link text that is the same in many documents.",
+    "Change the source file, then update the link in each document."
+   ]
+  },
+  {
+   "id": "protect-all-but-one-part",
+   "lesson": "protect-all-but-one-part",
+   "title": "Exceptions",
+   "intro": "<p>Read-only, but one part is open.</p>",
+   "terms": [
+    {
+     "term": "Exception",
+     "say": "A part that people can change in a document that is protected as read-only."
+    }
+   ],
+   "steps": [
+    "Select the part and tick <strong>Everyone</strong>.",
+    "Choose <strong>No changes (Read only)</strong>.",
+    "Start the protection."
+   ],
+   "word": {
+    "path": "Review > Protect > Restrict Editing",
+    "note": "Under <strong>Editing restrictions</strong>, choose <strong>No changes (Read only)</strong>. Select a part and tick <strong>Everyone</strong> under <strong>Exceptions (optional)</strong>. Then click <strong>Yes, Start Enforcing Protection</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/exceptions-in-a-read-only-document.svg",
+     "alt": "A read-only page with a padlock. One line has brackets and a yellow background: everybody can change this part",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A sign",
+    "intro": "<p>Only <strong>write here</strong> may change.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Sign",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "Name: write here",
+      "Do not move this sign."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "cc",
+      "protect",
+      "except"
+     ]
+    },
+    "explain": [
+     "The brackets show the open part."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Protection before the exception",
+     "why": "Everything is locked.",
+     "right": "Choose the exception first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One open part",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Sign",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Name: write here",
+       "Do not move this sign."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cc",
+       "protect",
+       "except"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Sign",
+        "m": [
+         [
+          4,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Name: write here",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          10,
+          "ev"
+         ]
+        ]
+       },
+       {
+        "t": "Do not move this sign."
+       }
+      ],
+      "jobs": {
+       "prot": {
+        "k": "read",
+        "pw": ""
+       }
+      }
+     },
+     "explain": "<ol><li>Select write here > Everyone.</li><li>Restrict Editing > No changes (Read only) > Yes, Start Enforcing Protection.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Choose the exceptions first. Then start the protection.",
+    "Everything without an exception is read-only."
+   ]
+  },
+  {
+   "id": "passwords-to-open-and-to-change",
+   "lesson": "passwords-to-open-and-to-change",
+   "title": "Two passwords",
+   "intro": "<p>One keeps a file secret. The other one only protects it from changes.</p>",
+   "terms": [
+    {
+     "term": "Encrypt",
+     "say": "Changes a file into a secret code. Only a person with the password can read it."
+    },
+    {
+     "term": "Password to modify",
+     "say": "A password that you need to save changes. Everybody can still read the file."
+    }
+   ],
+   "steps": [
+    "Secret: <strong>Encrypt with Password</strong>.",
+    "Read, but do not change: <strong>General Options &gt; Password to modify</strong>.",
+    "Keep the password in a safe place."
+   ],
+   "word": {
+    "path": "File > Info > Protect Document > Encrypt with Password",
+    "note": "The password to modify: <strong>File &gt; Save As &gt; Tools &gt; General Options</strong>. On a Mac, both are in <strong>Review &gt; Protect &gt; Protect Document</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/two-passwords.svg",
+     "alt": "A password to open means nobody can read the file without it. A password to modify means everybody can read it, but only some can save changes",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A secret list",
+    "intro": "<p>Encrypt it with the practice password <strong>blue-door-7</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Secret",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "The code of the safe"
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "encrypt"
+     ]
+    },
+    "explain": [
+     "Nobody can read it without the password."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A password to modify for a secret",
+     "why": "Everybody can read it.",
+     "right": "Use Encrypt with Password"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Encrypt",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Secret",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The code of the safe"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "encrypt"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Secret",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The code of the safe"
+      ],
+      "jobs": {
+       "enc": {
+        "open": "blue-door-7"
+       }
+      }
+     },
+     "explain": "<ol><li>Protect Document > Encrypt with Password: blue-door-7, two times.</li></ol>"
+    }
+   ],
+   "remember": [
+    "A password to open keeps a file secret. A password to modify does not.",
+    "Word cannot find a lost password."
+   ]
+  },
+  {
+   "id": "before-you-send-it",
+   "lesson": "before-you-send-it",
+   "title": "Two checks *",
+   "intro": "<p>Beyond the exam: look for secrets and for problems.</p>",
+   "terms": [
+    {
+     "term": "Document Inspector",
+     "say": "Finds things that you do not see at once, such as comments, names and hidden text."
+    },
+    {
+     "term": "Accessibility Checker",
+     "say": "Finds parts that some people cannot read, such as a picture without alt text."
+    }
+   ],
+   "steps": [
+    "Save a copy.",
+    "<strong>Inspect Document</strong>, and remove what nobody should see.",
+    "<strong>Check Accessibility</strong>, and repair each problem."
+   ],
+   "word": {
+    "path": "File > Info > Check for Issues > Inspect Document",
+    "note": "The other check: <strong>Review &gt; Check Accessibility</strong>. A Mac has no Inspect Document; there you use <strong>Tools &gt; Protect Document &gt; Remove personal information</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/before-you-send-it.svg",
+     "alt": "Two checks before a file leaves the office: Inspect Document finds secrets, Check Accessibility finds problems for some readers",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The author",
+    "intro": "<p>Take the name of the author out of the file.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Notice",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "The office is closed."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "inspect"
+     ],
+     "jobs": {
+      "props": {
+       "Author": "Tom"
+      }
+     }
+    },
+    "explain": [
+     "The name is in the properties, not on the page."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Inspecting the only copy",
+     "why": "You cannot always get things back.",
+     "right": "Work on a copy"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Inspect",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Notice",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The office is closed."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "inspect"
+      ],
+      "jobs": {
+       "props": {
+        "Author": "Tom"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Notice",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "The office is closed."
+      ],
+      "jobs": {
+       "props": {
+        "Author": ""
+       }
+      }
+     },
+     "explain": "<ol><li>Inspect Document > Remove All properties.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Inspect a copy of the file, not the only one you have.",
+    "Give every picture alt text and every table a header row."
+   ]
+  }
+ ]
+}

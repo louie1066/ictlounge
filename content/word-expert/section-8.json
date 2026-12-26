@@ -1,0 +1,4023 @@
+{
+ "lessons": [
+  {
+   "id": "why-we-name-sources",
+   "title": "Why We Name Sources; Add a Source",
+   "summary": "Say where your facts come from, and let Word remember the details.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Who says that?",
+     "html": "<p>Mr Ng writes: “Old windows lose half of the heat.” The owner of the house asks: “Who says that?” If the report names a <strong>source</strong>, everybody can check it. And it is fair: the idea belongs to somebody.</p><p>All books and web pages in this section are made up.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Source",
+       "say": "A book, web page or report that your facts come from."
+      },
+      {
+       "word": "Citation",
+       "say": "A short note in the text that names the source: (Okoro, 2022)."
+      },
+      {
+       "word": "Bibliography",
+       "say": "The list of all sources at the end of a text."
+      }
+     ],
+     "image": {
+      "src": "word-expert/why-we-name-sources.svg",
+      "alt": "One source has three parts: the source with its details, the citation in the text, and the line in the bibliography",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "References > Insert Citation > Add New Source",
+      "note": "Choose the <strong>Type of Source</strong> first, because the boxes change. On a Mac, the button is <strong>Citations</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "When do you need a source?",
+     "options": [
+      "When you use a fact or an idea from somebody else",
+      "Only for books",
+      "Only in school",
+      "When you write your own opinion"
+     ],
+     "answer": 0,
+     "explain": "Your own ideas and things that everybody knows do not need one."
+    },
+    {
+     "type": "learn",
+     "title": "Add your first source",
+     "html": "<ol><li>Click at the end of the second line, <strong>before</strong> the full stop.</li><li>Click <strong>Insert Citation</strong> &gt; <strong>Add New Source</strong>. Type of Source: <strong>Book</strong>.</li><li>Author: <strong>Okoro, Daniel</strong>. Title: <strong>Warm Flats</strong>. Year: <strong>2022</strong>. City: <strong>Leeds</strong>. Publisher: <strong>Lantern House</strong>.</li><li>Click <strong>OK</strong>. The citation is in the text.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Heating in our flats",
+        "m": [
+         [
+          20,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat."
+       },
+       {
+        "t": "A warm flat needs dry air."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {},
+       "master": {}
+      }
+     },
+     "cheat": [
+      {
+       "code": "Add New Source",
+       "say": "Type the details of a source"
+      },
+      {
+       "code": "Type of Source",
+       "say": "Book, Web site, Report ..."
+      }
+     ],
+     "remember": [
+      "Use other people’s facts, but say where you found them.",
+      "Type a source once. Word writes the citation and the list."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You cite the same book again on page 5. What must you type?",
+     "options": [
+      "Nothing, you choose it from the menu",
+      "All the details again",
+      "Only the title",
+      "Only the year"
+     ],
+     "answer": 0,
+     "explain": "Word keeps the source. It is in the menu Insert Citation."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The short note in the text is a [[citation]].",
+      "The list at the end is the [[bibliography]].",
+      "The book itself is the [[source]]."
+     ],
+     "extra": [
+      "caption",
+      "index"
+     ],
+     "explain": "One source can have many citations."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a book that is a web page",
+     "html": "<p>The source <strong>Warm Flats</strong> has the wrong type, and details are missing. Click in the citation and use <strong>Edit Source</strong>. It is a book:</p><p>Type: <strong>Book</strong><br>Author: <strong>Okoro, Daniel</strong><br>Title: <strong>Warm Flats</strong><br>Year: <strong>2022</strong><br>City: <strong>Leeds</strong><br>Publisher: <strong>Lantern House</strong></p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Heating in our flats",
+        "m": [
+         [
+          20,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat."
+       },
+       {
+        "t": "A warm flat needs dry air (Okoro, 2022).",
+        "m": [
+         [
+          26,
+          ""
+         ],
+         [
+          13,
+          "ct:Oko22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "web",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "site": "",
+         "url": ""
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "web",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House",
+         "site": "",
+         "url": ""
+        }
+       }
+      }
+     },
+     "hint": "Change the Type of Source first. Then you see the boxes City and Publisher.",
+     "checks": [
+      {
+       "type": "source",
+       "label": "The source Warm Flats is right",
+       "fail": "Your document {got}. Compare every box with the task. Use Edit Source.",
+       "title": "Warm Flats",
+       "is": {
+        "k": "book",
+        "au": "Okoro, Daniel",
+        "ti": "Warm Flats",
+        "y": "2022",
+        "city": "Leeds",
+        "pub": "Lantern House"
+       }
+      },
+      {
+       "type": "cited",
+       "label": "The citation is still in the text",
+       "fail": "Your document {got}. Look at the place and at Edit Citation.",
+       "at": "A warm",
+       "title": "Warm Flats",
+       "before": "."
+      }
+     ],
+     "solution": [
+      "Click in the citation. Click Edit Source. Type of Source: Book. City: Leeds. Publisher: Lantern House. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Heating in our flats",
+        "m": [
+         [
+          20,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat."
+       },
+       {
+        "t": "A warm flat needs dry air (Okoro, 2022).",
+        "m": [
+         [
+          26,
+          ""
+         ],
+         [
+          13,
+          "ct:Oko22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a web page",
+     "html": "<p>The sentence “A warm flat needs dry air” comes from a web page. Add the source, with the citation before the full stop. The author is a group, so use <strong>Corporate author</strong>.</p><p>Type: <strong>Web site</strong><br>Corporate author: <strong>Heat Watch</strong><br>Title: <strong>Ten Ways to Save Heat</strong><br>Name of web site: <strong>Heat Watch</strong><br>Year: <strong>2024</strong><br>URL: <strong>https://heatwatch.example/ten</strong></p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Heating in our flats",
+        "m": [
+         [
+          20,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat."
+       },
+       {
+        "t": "A warm flat needs dry air."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {},
+       "master": {}
+      }
+     },
+     "hint": "Type of Source: Web site. Leave the box Author empty.",
+     "checks": [
+      {
+       "type": "source",
+       "label": "The source Ten Ways to Save Heat is right",
+       "fail": "Your document {got}. Compare every box with the task. Use Edit Source.",
+       "title": "Ten Ways to Save Heat",
+       "is": {
+        "k": "web",
+        "corp": "Heat Watch",
+        "ti": "Ten Ways to Save Heat",
+        "site": "Heat Watch",
+        "y": "2024",
+        "url": "https://heatwatch.example/ten"
+       }
+      },
+      {
+       "type": "cited",
+       "label": "The citation is before the full stop",
+       "fail": "Your document {got}. Look at the place and at Edit Citation.",
+       "at": "A warm",
+       "title": "Ten Ways to Save Heat",
+       "before": "."
+      }
+     ],
+     "solution": [
+      "Click before the full stop of the last line. Click Insert Citation > Add New Source. Type of Source: Web site. Fill in the boxes from the task. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Heating in our flats",
+        "m": [
+         [
+          20,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat."
+       },
+       {
+        "t": "A warm flat needs dry air (Heat Watch, 2024).",
+        "m": [
+         [
+          26,
+          ""
+         ],
+         [
+          18,
+          "ct:Hea24"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Hea24": {
+         "k": "web",
+         "corp": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        }
+       },
+       "master": {
+        "Hea24": {
+         "k": "web",
+         "corp": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "insert-a-citation-with-a-page-number",
+   "title": "Insert a Citation, with a Page Number",
+   "summary": "Show the reader the exact page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "300 pages, and one sentence",
+     "html": "<p>“(Okoro, 2022)” names the book. But the book has 300 pages. With the page number, the reader finds the sentence in a minute: <strong>(Okoro, 2022, p. 14)</strong>.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Edit Citation",
+       "say": "Adds a page number, or leaves out the name or the year."
+      },
+      {
+       "word": "Suppress",
+       "say": "Leave out. Suppress Author gives (2022)."
+      }
+     ],
+     "image": {
+      "src": "word-expert/citation-with-page.svg",
+      "alt": "A citation stands before the full stop. It has the name, the year and the page",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "References > Insert Citation",
+      "note": "To change it, click the citation, then its small arrow, and choose <strong>Edit Citation</strong>. Our page has a button for this."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Your sentence is: “Lind and Moss say that ...”. What do you leave out in the citation?",
+     "options": [
+      "The author",
+      "The year",
+      "The page",
+      "The brackets"
+     ],
+     "answer": 0,
+     "explain": "The names are in your sentence already: (2019, p. 7)."
+    },
+    {
+     "type": "learn",
+     "title": "Cite and edit",
+     "html": "<ol><li>Click before the full stop of the second line. Click <strong>Insert Citation</strong> and choose <strong>Okoro</strong>.</li><li>Click in the citation. Click <strong>Edit Citation</strong>. Pages: <strong>14</strong>. Click <strong>OK</strong>.</li><li>Put a citation of <strong>Lind &amp; Moss</strong> at the end of the last line. Then tick <strong>Suppress Author</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Heating in our flats",
+        "m": [
+         [
+          20,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat."
+       },
+       {
+        "t": "Lind and Moss say that thick curtains help at night."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        }
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "Pages",
+       "say": "14 gives p. 14, and 14-16 gives pp. 14-16"
+      },
+      {
+       "code": "Suppress Author",
+       "say": "(2019)"
+      },
+      {
+       "code": "Suppress Year",
+       "say": "(Lind & Moss)"
+      }
+     ],
+     "remember": [
+      "The citation stands before the full stop.",
+      "Page numbers belong in Edit Citation. Do not type them."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You type “, p. 14” into a citation by hand. Then you click Update. What happens?",
+     "options": [
+      "Your words are gone",
+      "They stay",
+      "They go into the source",
+      "Word asks you"
+     ],
+     "answer": 0,
+     "explain": "The citation is a field. Word writes it again."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The citation stands [[before]] the full stop.",
+      "The page number comes from Edit [[Citation]].",
+      "Leave out the name: [[Suppress]] Author"
+     ],
+     "extra": [
+      "after",
+      "Source"
+     ],
+     "explain": "Click in the citation first."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: behind the full stop",
+     "html": "<p>The citation of Okoro is <strong>behind</strong> the full stop, and the page is missing.</p><ol><li>Delete the citation. Put it before the full stop.</li><li>The page is <strong>14</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Heating in our flats",
+        "m": [
+         [
+          20,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat. (Okoro, 2022)",
+        "m": [
+         [
+          32,
+          ""
+         ],
+         [
+          13,
+          "ct:Oko22"
+         ]
+        ]
+       },
+       {
+        "t": "Lind and Moss say that thick curtains help at night."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        }
+       }
+      }
+     },
+     "hint": "Select the citation and press Delete. Then click between heat and the full stop.",
+     "checks": [
+      {
+       "type": "cited",
+       "label": "Okoro is before the full stop, with page 14",
+       "fail": "Your document {got}. Look at the place and at Edit Citation.",
+       "at": "Old windows",
+       "title": "Warm Flats",
+       "before": ".",
+       "pages": "14"
+      },
+      {
+       "type": "reads",
+       "label": "There is only one citation in the line",
+       "fail": "Your document {got}. Delete the old one.",
+       "has": [
+        "Old windows lose a lot of heat (Okoro, 2022, p. 14)."
+       ],
+       "free": true
+      }
+     ],
+     "solution": [
+      "Select the citation and press Delete. Click before the full stop. Click Insert Citation > Okoro.",
+      "Click in the citation. Click Edit Citation. Pages: 14. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Heating in our flats",
+        "m": [
+         [
+          20,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat (Okoro, 2022, p. 14).",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          20,
+          "ct:Oko22/14"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Lind and Moss say that thick curtains help at night."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three citations",
+     "html": "<ol><li>Line 2: <strong>Okoro</strong>, page <strong>31</strong>.</li><li>Line 3: <strong>Lind &amp; Moss</strong>, pages <strong>7-9</strong>. The names are in the sentence, so suppress the author.</li><li>Line 4: <strong>Heat Watch</strong>, no page.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Heating in our flats",
+        "m": [
+         [
+          20,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat."
+       },
+       {
+        "t": "Lind and Moss say that thick curtains help at night."
+       },
+       {
+        "t": "Dry air feels warmer."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        },
+        "Hea24": {
+         "k": "web",
+         "corp": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        },
+        "Hea24": {
+         "k": "web",
+         "corp": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        }
+       }
+      }
+     },
+     "hint": "Insert first, then Edit Citation.",
+     "checks": [
+      {
+       "type": "cited",
+       "label": "Line 2 cites Okoro, page 31",
+       "fail": "Your document {got}. Look at the place and at Edit Citation.",
+       "at": "Old windows",
+       "title": "Warm Flats",
+       "before": ".",
+       "pages": "31"
+      },
+      {
+       "type": "cited",
+       "label": "Line 3 cites Lind and Moss, pages 7-9, without the names",
+       "fail": "Your document {got}. Look at the place and at Edit Citation.",
+       "at": "Lind and Moss",
+       "title": "Windows and Heat",
+       "before": ".",
+       "pages": "7-9",
+       "flags": "a"
+      },
+      {
+       "type": "cited",
+       "label": "Line 4 cites Heat Watch",
+       "fail": "Your document {got}. Look at the place and at Edit Citation.",
+       "at": "Dry air",
+       "title": "Ten Ways to Save Heat",
+       "before": "."
+      }
+     ],
+     "solution": [
+      "Click before the full stop of line 2. Click Insert Citation > Okoro. Click Edit Citation. Pages: 31.",
+      "Click before the full stop of line 3. Click Insert Citation > Lind & Moss. Click Edit Citation. Pages: 7-9. Tick Author. Click OK.",
+      "Click before the full stop of line 4. Click Insert Citation > Heat Watch."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Heating in our flats",
+        "m": [
+         [
+          20,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat (Okoro, 2022, p. 31).",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          20,
+          "ct:Oko22/31"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Lind and Moss say that thick curtains help at night (2019, pp. 7-9).",
+        "m": [
+         [
+          52,
+          ""
+         ],
+         [
+          15,
+          "ct:Lin19/7-9/a"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Dry air feels warmer (Heat Watch, 2024).",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          18,
+          "ct:Hea24"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        },
+        "Hea24": {
+         "k": "web",
+         "corp": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        },
+        "Hea24": {
+         "k": "web",
+         "corp": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "placeholders-and-mistakes-in-a-source",
+   "title": "Placeholders and Mistakes in a Source",
+   "summary": "Keep a place for a source, and repair a wrong one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "I read it somewhere",
+     "html": "<p>You write, and you remember a report. But the report is at home. Do not stop: put in a <strong>placeholder</strong>. In the evening you fill in the details, and the citation is right.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Placeholder",
+       "say": "A name that keeps the place of a source until you know the details."
+      },
+      {
+       "word": "Corporate Author",
+       "say": "A company or group as the author, not a person."
+      }
+     ],
+     "image": {
+      "src": "word-expert/placeholder.svg",
+      "alt": "A placeholder keeps the place of a source that you do not know yet. Later, Edit Source fills in the details",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "References > Insert Citation > Add New Placeholder",
+      "note": "To fill it in, click the citation, then its small arrow, and choose <strong>Edit Source</strong>. The name cannot have a space."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The author of a report is “Heat Watch”, a group. Where do you type it?",
+     "options": [
+      "In Corporate Author",
+      "In Author",
+      "In Title",
+      "In City"
+     ],
+     "answer": 0,
+     "explain": "In the box Author, Word thinks that Watch is the last name: (Watch, 2024)."
+    },
+    {
+     "type": "learn",
+     "title": "Keep a place",
+     "html": "<ol><li>Click before the full stop of line 2. Click <strong>Insert Citation</strong> &gt; <strong>Add New Placeholder</strong>. Name: <strong>Bins23</strong>.</li><li>Click in the placeholder. Click <strong>Edit Source</strong>.</li><li>Type of Source: <strong>Report</strong>. Corporate author: <strong>Harbour Council</strong>. Title: <strong>Bins in May</strong>. Year: <strong>2023</strong>. Click <strong>OK</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Bins",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "People throw away less in May."
+       },
+       {
+        "t": "Glass is heavy."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        }
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "Add New Placeholder",
+       "say": "Keep the place of a source"
+      },
+      {
+       "code": "Edit Source",
+       "say": "Fill in or correct the details"
+      }
+     ],
+     "remember": [
+      "Last name, first name. A company is a Corporate Author.",
+      "Correct the source, and all its citations are right."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A source has the wrong year. You cited it eight times. How many times must you correct the year?",
+     "options": [
+      "Once, in the source",
+      "Eight times",
+      "Nine times",
+      "You must type a new source"
+     ],
+     "answer": 0,
+     "explain": "All citations come from the source."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The name of a person: Okoro, [[Daniel]]",
+      "A company goes into [[Corporate]] Author.",
+      "To repair a source: Edit [[Source]]"
+     ],
+     "extra": [
+      "Citation",
+      "City"
+     ],
+     "explain": "Two authors: put ; between them."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: (Daniel, 2022) and (Watch, 2024)",
+     "html": "<p>Two names are wrong. Repair the <strong>sources</strong>, not the text.</p><ol><li>The author of Warm Flats is <strong>Daniel Okoro</strong>. Okoro is the last name.</li><li>The author of the web page is the group <strong>Heat Watch</strong>, not a person.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Heat",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat (Daniel, 2022).",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          14,
+          "ct:Oko22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Dry air feels warmer (Watch, 2024).",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          13,
+          "ct:Hea24"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Daniel, Okoro",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Hea24": {
+         "k": "web",
+         "au": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Daniel, Okoro",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Hea24": {
+         "k": "web",
+         "au": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        }
+       }
+      }
+     },
+     "hint": "Click in a citation and then Edit Source. For the group, empty the box Author and use Corporate author.",
+     "checks": [
+      {
+       "type": "source",
+       "label": "The author of Warm Flats is Okoro, Daniel",
+       "fail": "Your document {got}. Compare every box with the task. Use Edit Source.",
+       "title": "Warm Flats",
+       "is": {
+        "au": "Okoro, Daniel"
+       }
+      },
+      {
+       "type": "source",
+       "label": "Heat Watch is a corporate author",
+       "fail": "Your document {got}. Compare every box with the task. Use Edit Source.",
+       "title": "Ten Ways to Save Heat",
+       "is": {
+        "corp": "Heat Watch",
+        "au": ""
+       }
+      },
+      {
+       "type": "cited",
+       "label": "The citation says Okoro",
+       "fail": "Your document {got}. Look at the place and at Edit Citation.",
+       "at": "Old windows",
+       "title": "Warm Flats",
+       "before": "."
+      },
+      {
+       "type": "cited",
+       "label": "The citation says Heat Watch",
+       "fail": "Your document {got}. Look at the place and at Edit Citation.",
+       "at": "Dry air",
+       "title": "Ten Ways to Save Heat",
+       "before": "."
+      }
+     ],
+     "solution": [
+      "Click in (Daniel, 2022). Click Edit Source. Author: Okoro, Daniel. Click OK.",
+      "Click in (Watch, 2024). Click Edit Source. Delete the author. Corporate author: Heat Watch. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Heat",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat (Okoro, 2022).",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          13,
+          "ct:Oko22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Dry air feels warmer (Heat Watch, 2024).",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          18,
+          "ct:Hea24"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Hea24": {
+         "k": "web",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten",
+         "corp": "Heat Watch"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Daniel, Okoro",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Hea24": {
+         "k": "web",
+         "au": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: fill in a placeholder",
+     "html": "<ol><li>The placeholder <strong>Bins23</strong> is this source:</li></ol><p>Type: <strong>Report</strong><br>Corporate author: <strong>Harbour Council</strong><br>Title: <strong>Bins in May</strong><br>Year: <strong>2023</strong><br>City: <strong>Harbour Town</strong><br>Publisher: <strong>Harbour Council</strong></p><p>2. The last line comes from the same report. Cite it there too, page <strong>4</strong>.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Bins",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "People throw away less in May (Bins23).",
+        "m": [
+         [
+          30,
+          ""
+         ],
+         [
+          8,
+          "ct:Bins23"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Glass is one third of the rubbish."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Bins23": {
+         "ph": true
+        }
+       },
+       "master": {}
+      }
+     },
+     "hint": "First Edit Source, then Insert Citation in the last line.",
+     "checks": [
+      {
+       "type": "source",
+       "label": "The source Bins in May is right",
+       "fail": "Your document {got}. Compare every box with the task. Use Edit Source.",
+       "title": "Bins in May",
+       "is": {
+        "k": "report",
+        "corp": "Harbour Council",
+        "ti": "Bins in May",
+        "y": "2023",
+        "city": "Harbour Town",
+        "pub": "Harbour Council"
+       }
+      },
+      {
+       "type": "cited",
+       "label": "The first citation has the details",
+       "fail": "Your document {got}. Look at the place and at Edit Citation.",
+       "at": "People",
+       "title": "Bins in May",
+       "before": "."
+      },
+      {
+       "type": "cited",
+       "label": "The last line cites page 4",
+       "fail": "Your document {got}. Look at the place and at Edit Citation.",
+       "at": "Glass",
+       "title": "Bins in May",
+       "before": ".",
+       "pages": "4"
+      }
+     ],
+     "solution": [
+      "Click in (Bins23). Click Edit Source. Type of Source: Report. Fill in the boxes. Click OK.",
+      "Click before the full stop of the last line. Click Insert Citation > Harbour Council. Click Edit Citation. Pages: 4. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Bins",
+        "m": [
+         [
+          4,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "People throw away less in May (Harbour Council, 2023).",
+        "m": [
+         [
+          30,
+          ""
+         ],
+         [
+          23,
+          "ct:Bins23"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Glass is one third of the rubbish (Harbour Council, 2023, p. 4).",
+        "m": [
+         [
+          34,
+          ""
+         ],
+         [
+          29,
+          "ct:Bins23/4"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Bins23": {
+         "k": "report",
+         "corp": "Harbour Council",
+         "ti": "Bins in May",
+         "y": "2023",
+         "city": "Harbour Town",
+         "pub": "Harbour Council"
+        }
+       },
+       "master": {
+        "Bins23": {
+         "k": "report",
+         "corp": "Harbour Council",
+         "ti": "Bins in May",
+         "y": "2023",
+         "city": "Harbour Town",
+         "pub": "Harbour Council"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-source-manager",
+   "title": "The Source Manager: Master List and Current List",
+   "summary": "Use an old source again, and keep the list of a document clean.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "I typed that book last month",
+     "html": "<p>Word remembers all the sources that you typed on this computer. They are in the <strong>Master List</strong>. A new document starts with an empty <strong>Current List</strong>. In the Source Manager you copy a source from the left to the right.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Source Manager",
+       "say": "The box with your two lists of sources."
+      },
+      {
+       "word": "Master List",
+       "say": "All the sources that you typed on this computer."
+      },
+      {
+       "word": "Current List",
+       "say": "The sources of this document. They go into the bibliography."
+      }
+     ],
+     "image": {
+      "src": "word-expert/source-manager.svg",
+      "alt": "The master list is on your computer, the current list is in the document. Copy brings a source from left to right",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "References > Manage Sources",
+      "note": "The list on the left is in a file on your computer. If you change computers, use the button <strong>Browse</strong> to open that file."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which list goes into the bibliography?",
+     "options": [
+      "The Current List",
+      "The Master List",
+      "Both lists",
+      "Only the sources with a page number"
+     ],
+     "answer": 0,
+     "explain": "Every source in the Current List is there, also one that you never cited."
+    },
+    {
+     "type": "learn",
+     "title": "Copy an old source",
+     "html": "<ol><li>Click <strong>Insert Citation</strong>. The menu has no source.</li><li>Click <strong>Manage Sources</strong>. Choose <strong>Okoro</strong> on the left. Click <strong>Copy -&gt;</strong>. Click <strong>Close</strong>.</li><li>Click before the full stop of line 2 and cite Okoro.</li><li>Open <strong>Manage Sources</strong> again. What do you see before Okoro?</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Letter about heating",
+        "m": [
+         [
+          20,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat."
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {},
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        },
+        "Old61": {
+         "k": "book",
+         "au": "Old, Peter",
+         "ti": "Coal Stoves",
+         "y": "1961",
+         "city": "London",
+         "pub": "Grate and Sons"
+        }
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "Copy ->",
+       "say": "From the Master List to this document"
+      },
+      {
+       "code": "✓",
+       "say": "This source has a citation"
+      },
+      {
+       "code": "?",
+       "say": "A placeholder without details"
+      }
+     ],
+     "remember": [
+      "The bibliography shows the Current List, not the Master List.",
+      "Copy brings an old source into a new document."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You send the document to Lena. She opens it on her computer. Which list has your sources?",
+     "options": [
+      "Her Current List for this document",
+      "Her Master List",
+      "No list",
+      "Her Normal.dotm"
+     ],
+     "answer": 0,
+     "explain": "The Current List is inside the document."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "All sources on this computer: [[Master]] List",
+      "The sources of this document: [[Current]] List",
+      "From left to right: the button [[Copy]]"
+     ],
+     "extra": [
+      "Print",
+      "Index"
+     ],
+     "explain": "Delete works in each list alone."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a book that nobody used",
+     "html": "<p>The bibliography has the book <strong>Coal Stoves</strong>. The text does not cite it.</p><ol><li>Delete it from the <strong>Current List</strong>.</li><li>Update the bibliography.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Letter about heating",
+        "m": [
+         [
+          20,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat (Okoro, 2022).",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          13,
+          "ct:Oko22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Bibliography"
+       },
+       {
+        "t": "Okoro, D. (2022). Warm Flats. Leeds: Lantern House.",
+        "m": [
+         [
+          18,
+          ""
+         ],
+         [
+          10,
+          "i"
+         ],
+         [
+          23,
+          ""
+         ]
+        ],
+        "f": "sa:6 hg:1.27 bi:1"
+       },
+       {
+        "t": "Old, P. (1961). Coal Stoves. London: Grate and Sons.",
+        "m": [
+         [
+          16,
+          ""
+         ],
+         [
+          11,
+          "i"
+         ],
+         [
+          25,
+          ""
+         ]
+        ],
+        "f": "sa:6 hg:1.27 bi:1"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Old61": {
+         "k": "book",
+         "au": "Old, Peter",
+         "ti": "Coal Stoves",
+         "y": "1961",
+         "city": "London",
+         "pub": "Grate and Sons"
+        }
+       },
+       "master": {
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        },
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Old61": {
+         "k": "book",
+         "au": "Old, Peter",
+         "ti": "Coal Stoves",
+         "y": "1961",
+         "city": "London",
+         "pub": "Grate and Sons"
+        }
+       }
+      }
+     },
+     "hint": "Choose it on the right side of the Source Manager.",
+     "checks": [
+      {
+       "type": "source",
+       "label": "Coal Stoves is not in the Current List",
+       "fail": "Your document {got}. Choose it in the right list and click Delete.",
+       "title": "Coal Stoves",
+       "gone": true
+      },
+      {
+       "type": "source",
+       "label": "Warm Flats is still there",
+       "fail": "Your document {got}. Compare every box with the task. Use Edit Source.",
+       "title": "Warm Flats",
+       "is": {}
+      },
+      {
+       "type": "bib_ok",
+       "label": "The bibliography is there and up to date",
+       "fail": "Your document {got}. Use Bibliography, or Update Citations and Bibliography.",
+       "n": 1
+      }
+     ],
+     "solution": [
+      "Click Manage Sources. Choose Coal Stoves in the Current List. Click Delete. Click Close.",
+      "Click Update Citations and Bibliography."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Letter about heating",
+        "m": [
+         [
+          20,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat (Okoro, 2022).",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          13,
+          "ct:Oko22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Bibliography"
+       },
+       {
+        "t": "Okoro, D. (2022). Warm Flats. Leeds: Lantern House.",
+        "m": [
+         [
+          18,
+          ""
+         ],
+         [
+          10,
+          "i"
+         ],
+         [
+          23,
+          ""
+         ]
+        ],
+        "f": "sa:6 hg:1.27 bi:1"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        }
+       },
+       "master": {
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        },
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Old61": {
+         "k": "book",
+         "au": "Old, Peter",
+         "ti": "Coal Stoves",
+         "y": "1961",
+         "city": "London",
+         "pub": "Grate and Sons"
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: sources for a new report",
+     "html": "<ol><li>Copy <strong>Warm Flats</strong> and <strong>Ten Ways to Save Heat</strong> into the Current List.</li><li>Delete <strong>Coal Stoves</strong> from the Current List.</li><li>Cite Okoro in line 2 and Heat Watch in line 3.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Report",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat."
+       },
+       {
+        "t": "Dry air feels warmer."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Old61": {
+         "k": "book",
+         "au": "Old, Peter",
+         "ti": "Coal Stoves",
+         "y": "1961",
+         "city": "London",
+         "pub": "Grate and Sons"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        },
+        "Hea24": {
+         "k": "web",
+         "corp": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        },
+        "Old61": {
+         "k": "book",
+         "au": "Old, Peter",
+         "ti": "Coal Stoves",
+         "y": "1961",
+         "city": "London",
+         "pub": "Grate and Sons"
+        }
+       }
+      }
+     },
+     "hint": "Copy one source, then the next one.",
+     "checks": [
+      {
+       "type": "cited",
+       "label": "Line 2 cites Okoro",
+       "fail": "Your document {got}. Look at the place and at Edit Citation.",
+       "at": "Old windows",
+       "title": "Warm Flats",
+       "before": "."
+      },
+      {
+       "type": "cited",
+       "label": "Line 3 cites Heat Watch",
+       "fail": "Your document {got}. Look at the place and at Edit Citation.",
+       "at": "Dry air",
+       "title": "Ten Ways to Save Heat",
+       "before": "."
+      },
+      {
+       "type": "source",
+       "label": "Coal Stoves is not in the Current List",
+       "fail": "Your document {got}. Choose it in the right list and click Delete.",
+       "title": "Coal Stoves",
+       "gone": true
+      },
+      {
+       "type": "source",
+       "label": "Windows and Heat is only in the Master List",
+       "fail": "Your document {got}. Delete it from the Current List.",
+       "title": "Windows and Heat",
+       "gone": true
+      }
+     ],
+     "solution": [
+      "Click Manage Sources. Choose Okoro and click Copy ->. Choose Heat Watch and click Copy ->. Choose Coal Stoves on the right and click Delete. Click Close.",
+      "Click before the full stop of line 2. Click Insert Citation > Okoro.",
+      "Click before the full stop of line 3. Click Insert Citation > Heat Watch."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Report",
+        "m": [
+         [
+          6,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat (Okoro, 2022).",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          13,
+          "ct:Oko22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Dry air feels warmer (Heat Watch, 2024).",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          18,
+          "ct:Hea24"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Hea24": {
+         "k": "web",
+         "corp": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        },
+        "Hea24": {
+         "k": "web",
+         "corp": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        },
+        "Old61": {
+         "k": "book",
+         "au": "Old, Peter",
+         "ti": "Coal Stoves",
+         "y": "1961",
+         "city": "London",
+         "pub": "Grate and Sons"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "bibliography-and-the-style-problem",
+   "title": "Bibliography, and the Style Problem (APA)",
+   "summary": "Make the list of sources in the right style.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three schools, three styles",
+     "html": "<p>One school wants APA, another wants MLA. The rules are different: the order, the commas, the brackets. You choose the <strong>style</strong>, and Word changes everything. But there is a problem: Word writes the <strong>sixth</strong> edition of APA. Many schools want the <strong>seventh</strong>.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Citation style",
+       "say": "The rules for citations and the bibliography, such as APA or MLA."
+      },
+      {
+       "word": "Static text",
+       "say": "Normal text that Word does not update any more."
+      }
+     ],
+     "image": {
+      "src": "word-expert/bibliography-styles.svg",
+      "alt": "The same source in APA and in MLA. Word writes the sixth edition of APA",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "References > Bibliography",
+      "note": "Choose the <strong>Style</strong> on the same tab. After changes, click the list and then <strong>Update Citations and Bibliography</strong>. Its small menu also has <strong>Convert bibliography to static text</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which edition of APA can Word write?",
+     "options": [
+      "The sixth",
+      "The seventh",
+      "The fifth",
+      "All of them"
+     ],
+     "answer": 0,
+     "explain": "We checked this in December 2026. Look at the menu Style: it says Sixth Edition."
+    },
+    {
+     "type": "learn",
+     "title": "One click for the list",
+     "html": "<ol><li>Click in the last, empty line. Click <strong>Bibliography</strong> &gt; <strong>References</strong>.</li><li>Click <strong>Style</strong> &gt; <strong>MLA</strong>. Look at the citations and at the list.</li><li>Go back to <strong>APA</strong>.</li><li>Click <strong>Bibliography</strong> &gt; <strong>Convert Bibliography to Static Text</strong>. Now you can delete <strong>Leeds:</strong> as APA 7 wants it. Word does not change this list any more.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Heating in our flats",
+        "m": [
+         [
+          20,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat (Okoro, 2022, p. 14).",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          20,
+          "ct:Oko22/14"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Thick curtains help at night (Lind & Moss, 2019).",
+        "m": [
+         [
+          29,
+          ""
+         ],
+         [
+          19,
+          "ct:Lin19"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        }
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "Style",
+       "say": "APA, MLA and others"
+      },
+      {
+       "code": "Bibliography",
+       "say": "The list of the Current List"
+      },
+      {
+       "code": "Update",
+       "say": "Make the list again"
+      },
+      {
+       "code": "Static text",
+       "say": "For corrections by hand, at the very end"
+      }
+     ],
+     "remember": [
+      "Ask which style you need before you start.",
+      "Word writes APA 6. For APA 7, correct the list by hand at the very end."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You change the list to static text. Then you add a new source. What happens in the list?",
+     "options": [
+      "Nothing, you must type it",
+      "The source comes by itself",
+      "The list is deleted",
+      "The list is MLA"
+     ],
+     "answer": 0,
+     "explain": "So do this only when everything else is finished."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The rules for the list are the [[style]].",
+      "Word writes APA, [[sixth]] edition.",
+      "Text that Word does not update: [[static]] text"
+     ],
+     "extra": [
+      "seventh",
+      "bold"
+     ],
+     "explain": "Always ask your teacher or your company which style they want."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: an old list",
+     "html": "<p>Tom added a web page to the sources, and he corrected the year of Warm Flats. The list <strong>References</strong> is still old.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Heating in our flats",
+        "m": [
+         [
+          20,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat (Okoro, 2023, p. 14).",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          20,
+          "ct:Oko22/14"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Thick curtains help at night (Lind & Moss, 2019).",
+        "m": [
+         [
+          29,
+          ""
+         ],
+         [
+          19,
+          "ct:Lin19"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "References",
+        "m": [
+         [
+          10,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Lind, S., & Moss, T. (2019). Windows and Heat. Oslo: Curlew Books.",
+        "m": [
+         [
+          29,
+          ""
+         ],
+         [
+          16,
+          "i"
+         ],
+         [
+          21,
+          ""
+         ]
+        ],
+        "f": "sa:6 hg:1.27 bi:1"
+       },
+       {
+        "t": "Okoro, D. (2022). Warm Flats. Leeds: Lantern House.",
+        "m": [
+         [
+          18,
+          ""
+         ],
+         [
+          10,
+          "i"
+         ],
+         [
+          23,
+          ""
+         ]
+        ],
+        "f": "sa:6 hg:1.27 bi:1"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2023",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        },
+        "Hea24": {
+         "k": "web",
+         "corp": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        },
+        "Hea24": {
+         "k": "web",
+         "corp": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        }
+       }
+      }
+     },
+     "hint": "One click is enough. Do not type in the list.",
+     "checks": [
+      {
+       "type": "bib_ok",
+       "label": "The bibliography is there and up to date",
+       "fail": "Your document {got}. Use Bibliography, or Update Citations and Bibliography.",
+       "n": 3,
+       "head": "References"
+      },
+      {
+       "type": "cited",
+       "label": "The citation has the new year",
+       "fail": "Your document {got}. Look at the place and at Edit Citation.",
+       "at": "Old windows",
+       "title": "Warm Flats",
+       "before": ".",
+       "pages": "14"
+      }
+     ],
+     "solution": [
+      "Click Update Citations and Bibliography."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Heating in our flats",
+        "m": [
+         [
+          20,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat (Okoro, 2023, p. 14).",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          20,
+          "ct:Oko22/14"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Thick curtains help at night (Lind & Moss, 2019).",
+        "m": [
+         [
+          29,
+          ""
+         ],
+         [
+          19,
+          "ct:Lin19"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "References",
+        "m": [
+         [
+          10,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Heat Watch. (2024). Ten Ways to Save Heat. Retrieved from Heat Watch: https://heatwatch.example/ten",
+        "m": [
+         [
+          20,
+          ""
+         ],
+         [
+          21,
+          "i"
+         ],
+         [
+          58,
+          ""
+         ]
+        ],
+        "f": "sa:6 hg:1.27 bi:1"
+       },
+       {
+        "t": "Lind, S., & Moss, T. (2019). Windows and Heat. Oslo: Curlew Books.",
+        "m": [
+         [
+          29,
+          ""
+         ],
+         [
+          16,
+          "i"
+         ],
+         [
+          21,
+          ""
+         ]
+        ],
+        "f": "sa:6 hg:1.27 bi:1"
+       },
+       {
+        "t": "Okoro, D. (2023). Warm Flats. Leeds: Lantern House.",
+        "m": [
+         [
+          18,
+          ""
+         ],
+         [
+          10,
+          "i"
+         ],
+         [
+          23,
+          ""
+         ]
+        ],
+        "f": "sa:6 hg:1.27 bi:1"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2023",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        },
+        "Hea24": {
+         "k": "web",
+         "corp": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        },
+        "Hea24": {
+         "k": "web",
+         "corp": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: from MLA to APA",
+     "html": "<ol><li>Change the style to <strong>APA</strong>.</li><li>Put a list with the heading <strong>References</strong> in the last line.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Heating in our flats",
+        "m": [
+         [
+          20,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat (Okoro 14).",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          10,
+          "ct:Oko22/14"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Thick curtains help at night (Lind and Moss).",
+        "m": [
+         [
+          29,
+          ""
+         ],
+         [
+          15,
+          "ct:Lin19"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        },
+        "Hea24": {
+         "k": "web",
+         "corp": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        },
+        "Hea24": {
+         "k": "web",
+         "corp": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        }
+       },
+       "cst": "mla"
+      }
+     },
+     "hint": "Bibliography > References writes the heading too.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "The style is APA",
+       "fail": "Your page {got}. Use the menu Style.",
+       "k": "cst",
+       "is": "apa",
+       "says": {
+        "mla": "MLA"
+       }
+      },
+      {
+       "type": "bib_ok",
+       "label": "The bibliography is there and up to date",
+       "fail": "Your document {got}. Use Bibliography, or Update Citations and Bibliography.",
+       "n": 3,
+       "head": "References"
+      },
+      {
+       "type": "cited",
+       "label": "The citations are in APA",
+       "fail": "Your document {got}. Look at the place and at Edit Citation.",
+       "at": "Old windows",
+       "title": "Warm Flats",
+       "before": ".",
+       "pages": "14"
+      }
+     ],
+     "solution": [
+      "Click Style > APA (Sixth Edition).",
+      "Click in the last line. Click Bibliography > References."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Heating in our flats",
+        "m": [
+         [
+          20,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Old windows lose a lot of heat (Okoro, 2022, p. 14).",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          20,
+          "ct:Oko22/14"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Thick curtains help at night (Lind & Moss, 2019).",
+        "m": [
+         [
+          29,
+          ""
+         ],
+         [
+          19,
+          "ct:Lin19"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "References",
+        "m": [
+         [
+          10,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Heat Watch. (2024). Ten Ways to Save Heat. Retrieved from Heat Watch: https://heatwatch.example/ten",
+        "m": [
+         [
+          20,
+          ""
+         ],
+         [
+          21,
+          "i"
+         ],
+         [
+          58,
+          ""
+         ]
+        ],
+        "f": "sa:6 hg:1.27 bi:1"
+       },
+       {
+        "t": "Lind, S., & Moss, T. (2019). Windows and Heat. Oslo: Curlew Books.",
+        "m": [
+         [
+          29,
+          ""
+         ],
+         [
+          16,
+          "i"
+         ],
+         [
+          21,
+          ""
+         ]
+        ],
+        "f": "sa:6 hg:1.27 bi:1"
+       },
+       {
+        "t": "Okoro, D. (2022). Warm Flats. Leeds: Lantern House.",
+        "m": [
+         [
+          18,
+          ""
+         ],
+         [
+          10,
+          "i"
+         ],
+         [
+          23,
+          ""
+         ]
+        ],
+        "f": "sa:6 hg:1.27 bi:1"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "refs": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        },
+        "Hea24": {
+         "k": "web",
+         "corp": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        }
+       },
+       "master": {
+        "Oko22": {
+         "k": "book",
+         "au": "Okoro, Daniel",
+         "ti": "Warm Flats",
+         "y": "2022",
+         "city": "Leeds",
+         "pub": "Lantern House"
+        },
+        "Lin19": {
+         "k": "book",
+         "au": "Lind, Sara; Moss, Tom",
+         "ti": "Windows and Heat",
+         "y": "2019",
+         "city": "Oslo",
+         "pub": "Curlew Books"
+        },
+        "Hea24": {
+         "k": "web",
+         "corp": "Heat Watch",
+         "ti": "Ten Ways to Save Heat",
+         "site": "Heat Watch",
+         "y": "2024",
+         "url": "https://heatwatch.example/ten"
+        }
+       },
+       "cst": "apa"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-8-quiz-and-project",
+   "title": "Quiz and Project: Peatland Restoration Briefing",
+   "summary": "Six quick questions, then you give a short paper its sources.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Where does the citation stand?",
+     "options": [
+      "Before the full stop",
+      "After the full stop",
+      "In the heading",
+      "In the footer"
+     ],
+     "answer": 0,
+     "explain": "It belongs to the sentence."
+    },
+    {
+     "type": "quiz",
+     "ask": "The bibliography shows every source in the Master List.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It shows the Current List."
+    },
+    {
+     "type": "quiz",
+     "ask": "The citation says (Watch, 2023), but the author is the group Bog Watch. What is wrong?",
+     "options": [
+      "The group is in the box Author",
+      "The year is wrong",
+      "The style is MLA",
+      "The page is missing"
+     ],
+     "answer": 0,
+     "explain": "Use Corporate Author for a group or company."
+    },
+    {
+     "type": "quiz",
+     "ask": "Word 365 can write a bibliography in APA 7.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Word writes APA 6. Correct the list by hand at the end."
+    },
+    {
+     "type": "quiz",
+     "ask": "How do you add the page 12 to a citation?",
+     "options": [
+      "Edit Citation > Pages",
+      "Type it into the citation",
+      "Edit Source > Year",
+      "Insert > Page Number"
+     ],
+     "answer": 0,
+     "explain": "Words that you type into a citation are lost at the next update."
+    },
+    {
+     "type": "quiz",
+     "ask": "You do not know the details of a source yet. What do you insert?",
+     "options": [
+      "A placeholder",
+      "A caption",
+      "A bookmark",
+      "A footnote"
+     ],
+     "answer": 0,
+     "explain": "Later, Edit Source fills it in."
+    },
+    {
+     "type": "code",
+     "title": "Project: a briefing about wet and dry peat",
+     "html": "<p><strong>16 marks.</strong> All the sources are made up.</p><ol><li>The style must be <strong>APA</strong>. (1)</li><li>Line 2, page <strong>12</strong>. A new source: (4)</li></ol><p>Type: <strong>Book</strong><br>Author: <strong>Varga, Ilona</strong><br>Title: <strong>Peat for Beginners</strong><br>Year: <strong>2021</strong><br>City: <strong>Dublin</strong><br>Publisher: <strong>Curlew Books</strong></p><p>3. The placeholder <strong>Moss23</strong> is this web page: (4)</p><p>Type: <strong>Web site</strong><br>Corporate author: <strong>Bog Watch</strong><br>Title: <strong>How Moss Grows</strong><br>Name of web site: <strong>Bog Watch</strong><br>Year: <strong>2023</strong><br>URL: <strong>https://bogwatch.example/moss</strong></p><p>4. The report <strong>Fires on Dry Peat</strong> is in the Master List. Use it in this document. Its first author is wrong: it must be <strong>Reed, Amina; Holt, Jan</strong>. (2)</p><p>5. Cite it at the end of the last sentence, page <strong>5</strong>. The names are in the sentence. (2)</p><p>6. Nobody uses <strong>Coal Stoves</strong>. Delete it from the Current List. (1)</p><p>7. A list with the heading <strong>References</strong> in the last line. Save as <strong>PEATLAND BRIEFING</strong> in <strong>Shared</strong>. (2)</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Why we make the bog wet again",
+        "m": [
+         [
+          29,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Peat keeps carbon in the ground."
+       },
+       {
+        "t": "Moss grows one millimetre a year (Moss23).",
+        "m": [
+         [
+          33,
+          ""
+         ],
+         [
+          8,
+          "ct:Moss23"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Reed and Holt show that dry peat burns for weeks."
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cite",
+       "save"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Shared"
+       ],
+       "name": "Briefing"
+      },
+      "jobs": {
+       "refs": {
+        "Moss23": {
+         "ph": true
+        },
+        "Old61": {
+         "k": "book",
+         "au": "Old, Peter",
+         "ti": "Coal Stoves",
+         "y": "1961",
+         "city": "London",
+         "pub": "Grate and Sons"
+        }
+       },
+       "master": {
+        "Ree20": {
+         "k": "report",
+         "au": "Amina, Reed; Holt, Jan",
+         "ti": "Fires on Dry Peat",
+         "y": "2020",
+         "city": "Galway",
+         "pub": "Moor Office"
+        },
+        "Old61": {
+         "k": "book",
+         "au": "Old, Peter",
+         "ti": "Coal Stoves",
+         "y": "1961",
+         "city": "London",
+         "pub": "Grate and Sons"
+        }
+       },
+       "cst": "mla"
+      }
+     },
+     "hint": "Do the sources first and the list last.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "The style is APA",
+       "fail": "Your page {got}. Use the menu Style.",
+       "k": "cst",
+       "is": "apa",
+       "says": {
+        "mla": "MLA"
+       }
+      },
+      {
+       "type": "source",
+       "label": "The source Peat for Beginners is right",
+       "fail": "Your document {got}. Compare every box with the task. Use Edit Source.",
+       "title": "Peat for Beginners",
+       "is": {
+        "k": "book",
+        "au": "Varga, Ilona",
+        "ti": "Peat for Beginners",
+        "y": "2021",
+        "city": "Dublin",
+        "pub": "Curlew Books"
+       }
+      },
+      {
+       "type": "cited",
+       "label": "Line 2 cites Varga, page 12",
+       "fail": "Your document {got}. Look at the place and at Edit Citation.",
+       "at": "Peat keeps",
+       "title": "Peat for Beginners",
+       "before": ".",
+       "pages": "12"
+      },
+      {
+       "type": "source",
+       "label": "The source How Moss Grows is right",
+       "fail": "Your document {got}. Compare every box with the task. Use Edit Source.",
+       "title": "How Moss Grows",
+       "is": {
+        "k": "web",
+        "corp": "Bog Watch",
+        "ti": "How Moss Grows",
+        "site": "Bog Watch",
+        "y": "2023",
+        "url": "https://bogwatch.example/moss"
+       }
+      },
+      {
+       "type": "cited",
+       "label": "The placeholder is a real citation now",
+       "fail": "Your document {got}. Look at the place and at Edit Citation.",
+       "at": "Moss grows",
+       "title": "How Moss Grows",
+       "before": "."
+      },
+      {
+       "type": "source",
+       "label": "The source Fires on Dry Peat is right",
+       "fail": "Your document {got}. Compare every box with the task. Use Edit Source.",
+       "title": "Fires on Dry Peat",
+       "is": {
+        "au": "Reed, Amina; Holt, Jan"
+       }
+      },
+      {
+       "type": "cited",
+       "label": "The last sentence cites page 5, without the names",
+       "fail": "Your document {got}. Look at the place and at Edit Citation.",
+       "at": "Reed and",
+       "title": "Fires on Dry Peat",
+       "before": ".",
+       "pages": "5",
+       "flags": "a"
+      },
+      {
+       "type": "source",
+       "label": "Coal Stoves is not in the Current List",
+       "fail": "Your document {got}. Choose it in the right list and click Delete.",
+       "title": "Coal Stoves",
+       "gone": true
+      },
+      {
+       "type": "bib_ok",
+       "label": "The bibliography is there and up to date",
+       "fail": "Your document {got}. Use Bibliography, or Update Citations and Bibliography.",
+       "n": 3,
+       "head": "References"
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as PEATLAND BRIEFING.docx in Shared",
+       "fail": "Your file {got}. Click Save As, type PEATLAND BRIEFING exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "PEATLAND BRIEFING",
+       "file_type": "docx",
+       "folder": "Shared"
+      }
+     ],
+     "solution": [
+      "Click Style > APA (Sixth Edition).",
+      "Click before the full stop of line 2. Click Insert Citation > Add New Source. Type of Source: Book. Fill in the boxes. Click OK. Click Edit Citation. Pages: 12.",
+      "Click in (Moss23). Click Edit Source. Type of Source: Web site. Fill in the boxes. Click OK.",
+      "Click Manage Sources. Choose Fires on Dry Peat in the Master List. Click Copy ->. Choose Coal Stoves in the Current List. Click Delete. Click Close.",
+      "Click before the full stop of the last sentence. Click Insert Citation > Fires on Dry Peat. Click Edit Source and correct the author: Reed, Amina; Holt, Jan. Click Edit Citation. Pages: 5. Tick Author. Click OK.",
+      "Click in the last line. Click Bibliography > References.",
+      "Click Save As. File name: PEATLAND BRIEFING. Save as type: Word Document (*.docx). Folder: Shared. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Why we make the bog wet again",
+        "m": [
+         [
+          29,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Peat keeps carbon in the ground (Varga, 2021, p. 12).",
+        "m": [
+         [
+          32,
+          ""
+         ],
+         [
+          20,
+          "ct:Var21/12"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Moss grows one millimetre a year (Bog Watch, 2023).",
+        "m": [
+         [
+          33,
+          ""
+         ],
+         [
+          17,
+          "ct:Moss23"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Reed and Holt show that dry peat burns for weeks (2020, p. 5).",
+        "m": [
+         [
+          49,
+          ""
+         ],
+         [
+          12,
+          "ct:Ree20/5/a"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "References",
+        "m": [
+         [
+          10,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Bog Watch. (2023). How Moss Grows. Retrieved from Bog Watch: https://bogwatch.example/moss",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          14,
+          "i"
+         ],
+         [
+          57,
+          ""
+         ]
+        ],
+        "f": "sa:6 hg:1.27 bi:1"
+       },
+       {
+        "t": "Reed, A., & Holt, J. (2020). Fires on Dry Peat. Galway: Moor Office.",
+        "m": [
+         [
+          29,
+          ""
+         ],
+         [
+          17,
+          "i"
+         ],
+         [
+          22,
+          ""
+         ]
+        ],
+        "f": "sa:6 hg:1.27 bi:1"
+       },
+       {
+        "t": "Varga, I. (2021). Peat for Beginners. Dublin: Curlew Books.",
+        "m": [
+         [
+          18,
+          ""
+         ],
+         [
+          18,
+          "i"
+         ],
+         [
+          23,
+          ""
+         ]
+        ],
+        "f": "sa:6 hg:1.27 bi:1"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "saved": {
+       "name": "PEATLAND BRIEFING",
+       "folder": "Shared",
+       "type": "docx"
+      },
+      "jobs": {
+       "refs": {
+        "Moss23": {
+         "k": "web",
+         "corp": "Bog Watch",
+         "ti": "How Moss Grows",
+         "site": "Bog Watch",
+         "y": "2023",
+         "url": "https://bogwatch.example/moss"
+        },
+        "Var21": {
+         "k": "book",
+         "au": "Varga, Ilona",
+         "ti": "Peat for Beginners",
+         "y": "2021",
+         "city": "Dublin",
+         "pub": "Curlew Books"
+        },
+        "Ree20": {
+         "k": "report",
+         "au": "Reed, Amina; Holt, Jan",
+         "ti": "Fires on Dry Peat",
+         "y": "2020",
+         "city": "Galway",
+         "pub": "Moor Office"
+        }
+       },
+       "master": {
+        "Ree20": {
+         "k": "report",
+         "au": "Reed, Amina; Holt, Jan",
+         "ti": "Fires on Dry Peat",
+         "y": "2020",
+         "city": "Galway",
+         "pub": "Moor Office"
+        },
+        "Old61": {
+         "k": "book",
+         "au": "Old, Peter",
+         "ti": "Coal Stoves",
+         "y": "1961",
+         "city": "London",
+         "pub": "Grate and Sons"
+        },
+        "Var21": {
+         "k": "book",
+         "au": "Varga, Ilona",
+         "ti": "Peat for Beginners",
+         "y": "2021",
+         "city": "Dublin",
+         "pub": "Curlew Books"
+        },
+        "Moss23": {
+         "k": "web",
+         "corp": "Bog Watch",
+         "ti": "How Moss Grows",
+         "site": "Bog Watch",
+         "y": "2023",
+         "url": "https://bogwatch.example/moss"
+        }
+       },
+       "cst": "apa"
+      }
+     }
+    },
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You name your sources, add page numbers, use old sources again and make the list in one click.</p><p>Next: fields and forms. You make forms that people cannot fill in wrongly.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: a source",
+      "note": "Copy the details exactly, letter by letter. A missing comma in the name or a wrong type of source costs the mark. And read which list the task means: Master or Current."
+     }
+    }
+   ]
+  }
+ ]
+}

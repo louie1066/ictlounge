@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A read-only page with a padlock. One line has brackets and a yellow background: everybody can change this part</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Locked, but not everywhere</text>
+  <rect x="40" y="66" width="330" height="330" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <g transform="translate(318 76) scale(0.8)"><path d="M8 22V14a14 14 0 0 1 28 0v8" fill="none" stroke="#b45309" stroke-width="6"/><rect x="0" y="22" width="44" height="34" rx="6" fill="#b45309"/><circle cx="22" cy="36" r="5" fill="#ffffff"/><rect x="20" y="38" width="4" height="10" fill="#ffffff"/></g>
+  <text x="62" y="112" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Notice</text>
+  <path d="M62 140L342 140" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M62 156L342 156" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M62 172L342 172" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M62 188L230.0 188" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="58" y="212" width="294" height="44" rx="0" fill="#fff3b0" stroke="#a16207" stroke-width="2"/>
+  <text x="66" y="241" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">[ Date: write here ]</text>
+  <path d="M62 284L342 284" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M62 300L342 300" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M62 316L342 316" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M62 332L342 332" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M62 348L230.0 348" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="394" y="90" width="222" height="120" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="412" y="122" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Exception</text>
+  <text x="412" y="150" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Everyone may</text>
+  <text x="412" y="177" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">change this part.</text>
+  <rect x="394" y="230" width="222" height="120" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="412" y="262" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">All the rest</text>
+  <text x="412" y="290" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">You can read it.</text>
+  <text x="412" y="317" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">You cannot change it.</text>
+  <path d="M392 190L360 226" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="24" y="408" width="592" height="60" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="440" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Select the part, tick Everyone, then start the protection</text>
+</svg>
