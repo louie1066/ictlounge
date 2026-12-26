@@ -1,0 +1,6707 @@
+{
+ "lessons": [
+  {
+   "id": "if-then-else",
+   "title": "If...Then...Else: One Text or Another",
+   "summary": "Let Word choose between two texts for each person.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The same letter, but not for everybody",
+     "html": "<p>People from Otter Bay can walk to the harbour. The others need the bus. Two letters? No: one rule.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "If...Then...Else",
+       "say": "A rule with two texts. Word prints the first one if the condition is true, and the other one if it is false."
+      },
+      {
+       "word": "Conditional text",
+       "say": "Text that is in the letter only when a condition is true."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/if-then-else.svg",
+      "alt": "The rule If Town is equal to Otter Bay inserts Walk to the harbour, otherwise it inserts Take the free bus",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Mailings > Rules > If...Then...Else",
+      "note": "On our page, the rule shows as «If...». In Word, you see the text for the first record, or nothing at all. Press <kbd>Alt</kbd> + <kbd>F9</kbd> to find the rule."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The rule is: If Level is Expert, then “Bring your own boat.”, else “We have a boat for you.” Ana is a Beginner. What does her letter say?",
+     "options": [
+      "We have a boat for you.",
+      "Bring your own boat.",
+      "Both sentences",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "The condition is false for Ana, so Word takes the second text."
+    },
+    {
+     "type": "learn",
+     "title": "Make the rule",
+     "html": "<ol><li>Select the word <strong>TRAVEL</strong>.</li><li>Click <strong>Rules</strong> &gt; <strong>If...Then...Else</strong>.</li><li>Field name: <strong>Town</strong>. Comparison: <strong>Equal to</strong>. Compare to: <strong>Otter Bay</strong>.</li><li>Insert this text: <strong>Walk to the harbour.</strong></li><li>Otherwise insert this text: <strong>Take the free bus.</strong> Click <strong>OK</strong>.</li><li>Look at Ana and at Ben in the preview.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The party starts at six. TRAVEL"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "cheat": [
+      {
+       "code": "Rules > If...Then...Else",
+       "say": "One text or another"
+      },
+      {
+       "code": "{ IF { MERGEFIELD Town } = \"Otter Bay\" \"...\" \"...\" }",
+       "say": "The code of the rule"
+      }
+     ],
+     "remember": [
+      "If the condition is true, Word prints the first text. If not, it prints the second.",
+      "Type the full stop inside both texts, or after the field, but not twice."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The condition is Age, Less than, 18. The texts are “Bring a parent.” and “Bring a friend.” Jonas is 24. What does his letter say?",
+     "options": [
+      "Bring a friend.",
+      "Bring a parent.",
+      "Bring a parent. Bring a friend.",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "24 is not less than 18: the condition is false."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code.",
+     "code": [
+      "[[IF]] { MERGEFIELD Town }",
+      "[[=]] \"Otter Bay\"",
+      "\"text if [[true]]\"",
+      "\"text if [[false]]\""
+     ],
+     "extra": [
+      "SKIPIF",
+      "blank"
+     ],
+     "explain": "First the condition, then the text for true, then the text for false."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the texts have changed places",
+     "html": "<p>People in Otter Bay get the text about the bus, and all the others are told to walk 20 kilometers.</p><p>Correct the rule with <strong>Edit Field</strong>, or make a new one.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The party starts at six. ￼",
+        "m": [
+         [
+          25,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Town%20%7D%20%3D%20%22Otter%20Bay%22%20%22Take%20the%20free%20bus.%22%20%22Walk%20to%20the%20harbour.%22"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Change the order of the two texts, or change = to <>.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Ana says “The party starts at six. Walk to the harbour.”",
+       "fail": "The letter for Ana {got}. Click Preview Results and read this letter.",
+       "for": "Ana",
+       "has": [
+        "The party starts at six. Walk to the harbour."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ben says “The party starts at six. Take the free bus.”",
+       "fail": "The letter for Ben {got}. Click Preview Results and read this letter.",
+       "for": "Ben",
+       "has": [
+        "The party starts at six. Take the free bus."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Isla says “The party starts at six. Take the free bus.”",
+       "fail": "The letter for Isla {got}. Click Preview Results and read this letter.",
+       "for": "Isla",
+       "has": [
+        "The party starts at six. Take the free bus."
+       ]
+      }
+     ],
+     "solution": [
+      "Click the rule, then Edit Field. Put the text about walking first and the text about the bus second. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The party starts at six. ￼",
+        "m": [
+         [
+          25,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Town%20%7D%20%3D%20%22Otter%20Bay%22%20%22Walk%20to%20the%20harbour.%22%20%22Take%20the%20free%20bus.%22"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two kinds of lessons",
+     "html": "<p>Put a rule in the place of <strong>LESSON</strong>.</p><ol><li>If the field <strong>Level</strong> is <strong>Beginner</strong>, the text is: <strong>Your teacher sails with you.</strong></li><li>For all the others, the text is: <strong>You sail alone.</strong></li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This is about your next lesson. LESSON"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Select LESSON. Click Rules, If...Then...Else. Copy the two texts letter by letter.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Eli says “This is about your next lesson. Your teacher sails with you.”",
+       "fail": "The letter for Eli {got}. Click Preview Results and read this letter.",
+       "for": "Eli",
+       "has": [
+        "This is about your next lesson. Your teacher sails with you."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ben says “This is about your next lesson. You sail alone.”",
+       "fail": "The letter for Ben {got}. Click Preview Results and read this letter.",
+       "for": "Ben",
+       "has": [
+        "This is about your next lesson. You sail alone."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Goran says “You sail alone.”",
+       "fail": "The letter for Goran {got}. Click Preview Results and read this letter.",
+       "for": "Goran",
+       "has": [
+        "You sail alone."
+       ]
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      }
+     ],
+     "solution": [
+      "Select LESSON. Click Rules > If...Then...Else. Level, Equal to, Beginner. Type the two texts and click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "This is about your next lesson. ￼",
+        "m": [
+         [
+          32,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Level%20%7D%20%3D%20%22Beginner%22%20%22Your%20teacher%20sails%20with%20you.%22%20%22You%20sail%20alone.%22"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "text-or-nothing",
+   "title": "A Text or Nothing",
+   "summary": "Add a sentence for some people only, and leave no gap for the others.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Sometimes there is nothing to say",
+     "html": "<p>Only people who owe money need the sentence “Please pay soon.” For the others, there should be nothing. Not even a space.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Empty text",
+       "say": "Two quotation marks with nothing between them: \"\". Word prints nothing."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/text-or-nothing.svg",
+      "alt": "If the space is outside the rule, an empty text leaves two spaces. If the space is inside the text, nothing is left over",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Mailings > Rules > If...Then...Else",
+      "note": "On our page, the rule shows as «If...». In Word, you see the text for the first record, or nothing at all. Press <kbd>Alt</kbd> + <kbd>F9</kbd> to find the rule."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "How do you say “otherwise nothing” in the box of the rule?",
+     "options": [
+      "Leave the second text empty",
+      "Type the word nothing",
+      "Type a space",
+      "Type 0"
+     ],
+     "answer": 0,
+     "explain": "Word writes \"\" in the code: an empty text."
+    },
+    {
+     "type": "learn",
+     "title": "Find the gap",
+     "html": "<ol><li>Look at the preview of Ana. There are two spaces after “Hello Ana.”</li><li>Click the rule, then <strong>Edit Field</strong>. Type a space inside the first text: <strong>\" Please pay soon.\"</strong></li><li>In the letter, delete the space <strong>before</strong> the rule.</li><li>Look at Ana and Ben again.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Hello ￼. ￼ See you on Friday.",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Owed%20%7D%20%3E%200%20%22Please%20pay%20soon.%22%20%22%22"
+         ],
+         [
+          19,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<p>Now the space belongs to the sentence. If the sentence is not there, the space is not there either.</p>",
+     "cheat": [
+      {
+       "code": "\"\"",
+       "say": "Empty text: print nothing"
+      },
+      {
+       "code": "\" Please pay.\"",
+       "say": "The space is inside the text"
+      }
+     ],
+     "remember": [
+      "For nothing, leave the box empty.",
+      "Put the space inside the text, so that no gap is left."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A rule stands alone on its line and gives an empty text. What does the finished letter have there?",
+     "options": [
+      "An empty line",
+      "Nothing, the line is gone",
+      "The word IF",
+      "The next line moves up"
+     ],
+     "answer": 0,
+     "explain": "Word prints the line with nothing on it. So put the rule at the end of a line that always has words."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Nothing is written as [[\"\"]] in the code.",
+      "The space goes [[inside]] the text.",
+      "Then no [[gap]] is left."
+     ],
+     "extra": [
+      "0",
+      "outside"
+     ],
+     "explain": "Check a letter where the condition is false."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: an empty line",
+     "html": "<p>For guests with no dog, there is an empty line in the middle of the letter.</p><p>Move the rule to the end of the first sentence. Put the space <strong>inside</strong> its text.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We have your seats."
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Dog%20%7D%20%3C%3E%20%22%22%20%22Your%20dog%20can%20come%20too.%22%20%22%22"
+         ]
+        ]
+       },
+       {
+        "t": "See you at the lake."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes",
+       "clip"
+      ],
+      "lists": {
+       "guests.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Dog",
+         "Seats"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Uma",
+          "Dale",
+          "Biscuit",
+          2
+         ],
+         [
+          "",
+          "Victor",
+          "Lane",
+          "",
+          1
+         ],
+         [
+          "Mr",
+          "Will",
+          "Frost",
+          "",
+          4
+         ],
+         [
+          "",
+          "Xena",
+          "Moor",
+          "Pebble",
+          1
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "guests.xlsx"
+      }
+     },
+     "hint": "Click at the end of the first sentence and press Delete, so that the rule joins this line. Then put the space into the text with Edit Field.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Uma says “We have your seats. Your dog can come too. / See you at the lake.”",
+       "fail": "The letter for Uma {got}. Click Preview Results and read this letter.",
+       "for": "Uma",
+       "has": [
+        "We have your seats. Your dog can come too.\nSee you at the lake."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Will has no empty line and no space left over",
+       "fail": "The letter for Will {got}. Click Preview Results and read this letter.",
+       "for": "Will",
+       "has": [
+        "We have your seats.\nSee you at the lake."
+       ]
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      }
+     ],
+     "solution": [
+      "Click at the end of the first sentence and press Delete, so that the rule joins this line.",
+      "Click the rule, then Edit Field. Type a space at the start of the first text. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We have your seats.￼",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Dog%20%7D%20%3C%3E%20%22%22%20%22%20Your%20dog%20can%20come%20too.%22%20%22%22"
+         ]
+        ]
+       },
+       {
+        "t": "See you at the lake."
+       }
+      ],
+      "jobs": {
+       "src": "guests.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Dog",
+         "Seats"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Uma",
+          "Dale",
+          "Biscuit",
+          2
+         ],
+         [
+          "",
+          "Victor",
+          "Lane",
+          "",
+          1
+         ],
+         [
+          "Mr",
+          "Will",
+          "Frost",
+          "",
+          4
+         ],
+         [
+          "",
+          "Xena",
+          "Moor",
+          "Pebble",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: only for Windsurfing",
+     "html": "<p>People on the course <strong>Windsurfing</strong> need one more sentence. The others do not.</p><ol><li>Put a rule at the <strong>end of the second line</strong>, right after the full stop.</li><li>If <strong>Course</strong> is <strong>Windsurfing</strong>, the text is: a space and <strong>Bring a wetsuit.</strong></li><li>For the others, print nothing.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course is ￼.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The first lesson is on Saturday."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Type the space in the box Insert this text, before the word Bring.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Fay says “Your course is Windsurfing. Bring a wetsuit. / The first lesson”",
+       "fail": "The letter for Fay {got}. Click Preview Results and read this letter.",
+       "for": "Fay",
+       "has": [
+        "Your course is Windsurfing. Bring a wetsuit.\nThe first lesson"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ana has nothing after Dinghy Sailing.",
+       "fail": "The letter for Ana {got}. Click Preview Results and read this letter.",
+       "for": "Ana",
+       "has": [
+        "Your course is Dinghy Sailing.\nThe first lesson"
+       ]
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      }
+     ],
+     "solution": [
+      "Click at the end of the second line. Click Rules > If...Then...Else. Course, Equal to, Windsurfing. First text: a space and Bring a wetsuit. Second text: empty. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course is ￼.￼",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Course%20%7D%20%3D%20%22Windsurfing%22%20%22%20Bring%20a%20wetsuit.%22%20%22%22"
+         ]
+        ]
+       },
+       {
+        "t": "The first lesson is on Saturday."
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "numbers-text-and-blank-fields",
+   "title": "Compare Numbers, Text and Blank Fields",
+   "summary": "Choose the right comparison, and repair a greeting when the title is missing.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The number on the line",
+     "html": "<!--term-->",
+     "terms": [
+      {
+       "word": "Boundary value",
+       "say": "The number where the text changes, such as 18. Always test it."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/boundary-value.svg",
+      "alt": "Age 17, 18 and 19 tested with greater than or equal to 18, and age 18 tested with greater than 18, which is false",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Write the condition so that it fits the words of the task: “more than 18” is &gt;, and “18 or more” is &gt;=.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A task says: if the score is 50 or less, print “Try again”. Which condition is right?",
+     "options": [
+      "Score, Less than or equal, 50",
+      "Score, Less than, 50",
+      "Score, Greater than, 50",
+      "Score, Equal to, 50"
+     ],
+     "answer": 0,
+     "explain": "A person with exactly 50 must get the text too."
+    },
+    {
+     "type": "learn",
+     "title": "When a field is empty",
+     "html": "<p>Some guests have no title. “Dear  Lane,” looks bad.</p><ol><li>Look at the preview of Victor.</li><li>Delete the first field and the space after it.</li><li>Click before the last name. Click <strong>Rules</strong> &gt; <strong>If...Then...Else</strong>. Field name: <strong>Title</strong>. Comparison: <strong>Is blank</strong>.</li><li>First text: <strong>Guest</strong> and a space. Second text: <strong>Friend</strong> and a space. Look at the letters.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We have your seats."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes"
+      ],
+      "lists": {
+       "guests.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Dog",
+         "Seats"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Uma",
+          "Dale",
+          "Biscuit",
+          2
+         ],
+         [
+          "",
+          "Victor",
+          "Lane",
+          "",
+          1
+         ],
+         [
+          "Mr",
+          "Will",
+          "Frost",
+          "",
+          4
+         ],
+         [
+          "",
+          "Xena",
+          "Moor",
+          "Pebble",
+          1
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "guests.xlsx"
+      }
+     },
+     "after": "<p>In the next lesson you put the real title in the place of the word Friend.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: find one person for each text",
+      "note": "Before you hand in, look for one letter with each of the texts. If a text never comes, the condition is wrong."
+     },
+     "cheat": [
+      {
+       "code": "Is blank",
+       "say": "Compares with \"\""
+      },
+      {
+       "code": ">= 18",
+       "say": "18 or more"
+      },
+      {
+       "code": "> 18",
+       "say": "More than 18"
+      }
+     ],
+     "remember": [
+      "Test the number on the line and one number on each side.",
+      "Is blank finds empty fields."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The condition is Seats, Greater than, 1. Victor has exactly 1 seat. Which text does he get?",
+     "options": [
+      "The second text",
+      "The first text",
+      "Both texts",
+      "No text at all"
+     ],
+     "answer": 0,
+     "explain": "1 is not greater than 1, so the condition is false."
+    },
+    {
+     "type": "fill",
+     "ask": "Which sign?",
+     "code": [
+      "at least 10: [[>=]] 10",
+      "fewer than 10: [[<]] 10",
+      "not 10: [[<>]] 10"
+     ],
+     "extra": [
+      "=",
+      ">"
+     ],
+     "explain": "At least means: this number or more."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: Hana is 18",
+     "html": "<p>Members who are <strong>18 or older</strong> can hire a boat alone. Hana is exactly 18, but her letter says that she cannot.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Age%20%7D%20%3E%2018%20%22You%20can%20hire%20a%20boat%20alone.%22%20%22You%20can%20hire%20a%20boat%20with%20an%20adult.%22"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Change the sign in the code: 18 must be true as well.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Hana says “You can hire a boat alone.”",
+       "fail": "The letter for Hana {got}. Click Preview Results and read this letter.",
+       "for": "Hana",
+       "has": [
+        "You can hire a boat alone."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Fay says “You can hire a boat with an adult.”",
+       "fail": "The letter for Fay {got}. Click Preview Results and read this letter.",
+       "for": "Fay",
+       "has": [
+        "You can hire a boat with an adult."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Jonas says “You can hire a boat alone.”",
+       "fail": "The letter for Jonas {got}. Click Preview Results and read this letter.",
+       "for": "Jonas",
+       "has": [
+        "You can hire a boat alone."
+       ]
+      }
+     ],
+     "solution": [
+      "Click the rule, then Edit Field. Change > to >=. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Age%20%7D%20%3E%3D%2018%20%22You%20can%20hire%20a%20boat%20alone.%22%20%22You%20can%20hire%20a%20boat%20with%20an%20adult.%22"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: one seat or more",
+     "html": "<p>Write two rules.</p><ol><li>In the place of <strong>SEATS</strong>: if <strong>Seats</strong> is <strong>1</strong>, the text is <strong>one seat</strong>. Otherwise it is <strong>some seats</strong>.</li><li>In the place of <strong>DOG</strong>: if the field <strong>Dog</strong> <strong>is blank</strong>, the text is <strong>Dogs must stay at home.</strong> Otherwise it is <strong>Your dog is welcome.</strong></li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We have SEATS for you. DOG"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes"
+      ],
+      "lists": {
+       "guests.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Dog",
+         "Seats"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Uma",
+          "Dale",
+          "Biscuit",
+          2
+         ],
+         [
+          "",
+          "Victor",
+          "Lane",
+          "",
+          1
+         ],
+         [
+          "Mr",
+          "Will",
+          "Frost",
+          "",
+          4
+         ],
+         [
+          "",
+          "Xena",
+          "Moor",
+          "Pebble",
+          1
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "guests.xlsx"
+      }
+     },
+     "hint": "For the second rule, choose the comparison Is blank.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Victor says “We have one seat for you. Dogs must stay at home.”",
+       "fail": "The letter for Victor {got}. Click Preview Results and read this letter.",
+       "for": "Victor",
+       "has": [
+        "We have one seat for you. Dogs must stay at home."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Xena says “We have one seat for you. Your dog is welcome.”",
+       "fail": "The letter for Xena {got}. Click Preview Results and read this letter.",
+       "for": "Xena",
+       "has": [
+        "We have one seat for you. Your dog is welcome."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Will says “We have some seats for you. Dogs must stay at home.”",
+       "fail": "The letter for Will {got}. Click Preview Results and read this letter.",
+       "for": "Will",
+       "has": [
+        "We have some seats for you. Dogs must stay at home."
+       ]
+      }
+     ],
+     "solution": [
+      "Select SEATS. Rules > If...Then...Else. Seats, Equal to, 1. Texts: one seat, some seats.",
+      "Select DOG. Rules > If...Then...Else. Dog, Is blank. Type the two texts."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We have ￼ for you. ￼",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Seats%20%7D%20%3D%20%221%22%20%22one%20seat%22%20%22some%20seats%22"
+         ],
+         [
+          10,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Dog%20%7D%20%3D%20%22%22%20%22Dogs%20must%20stay%20at%20home.%22%20%22Your%20dog%20is%20welcome.%22"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "guests.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Dog",
+         "Seats"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Uma",
+          "Dale",
+          "Biscuit",
+          2
+         ],
+         [
+          "",
+          "Victor",
+          "Lane",
+          "",
+          1
+         ],
+         [
+          "Mr",
+          "Will",
+          "Frost",
+          "",
+          4
+         ],
+         [
+          "",
+          "Xena",
+          "Moor",
+          "Pebble",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "a-field-inside-the-text",
+   "title": "A Merge Field inside the Text",
+   "summary": "Put a name, a date or an amount into a conditional sentence.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Please pay ... how much?",
+     "html": "<p>The sentence “Please pay £40.00.” is only for some people, and the amount is different for each of them. So the text needs a field of its own.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Nested field",
+       "say": "A field inside another field."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/field-in-a-text.svg",
+      "alt": "The text Please pay followed by the field Owed is inside the If rule, and the letter shows Please pay 40.00 pounds",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "win": "Alt + F9 to see the codes, Ctrl + F9 for new { }",
+      "mac": "Option + F9 and Command + F9",
+      "note": "You can also copy a merge field from the letter and paste it into the code. Press <kbd>F9</kbd> at the end."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does it not work to type { MERGEFIELD Owed } with the keyboard?",
+     "options": [
+      "Word sees normal text, not a field",
+      "The name of the field is too long",
+      "Only Excel can do it",
+      "The brackets are the wrong color"
+     ],
+     "answer": 0,
+     "explain": "The brackets of a field are special signs. Only Word can make them."
+    },
+    {
+     "type": "learn",
+     "title": "Put the field in",
+     "html": "<ol><li>Click the rule, then <strong>Edit Field</strong>. You see the whole code.</li><li>Click after <strong>Please pay £</strong>, inside the quotation marks.</li><li>Choose <strong>Owed</strong> in the list <strong>Insert merge field</strong>. Our page makes the brackets for you.</li><li>Click <strong>OK</strong>. Look at Ben, and then at Ana.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Thank you for sailing with us. ￼",
+        "m": [
+         [
+          31,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Owed%20%7D%20%3E%200%20%22Please%20pay%20%C2%A3.%22%20%22You%20have%20paid.%22"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<p>With the number switch it looks even better: <strong>{ MERGEFIELD Owed \\# \"£0.00\" }</strong>. Then delete the £ that you typed.</p>",
+     "cheat": [
+      {
+       "code": "Ctrl + F9",
+       "say": "New { } for a field"
+      },
+      {
+       "code": "\"Please pay { MERGEFIELD Owed }.\"",
+       "say": "A field inside a text"
+      }
+     ],
+     "remember": [
+      "Make the rule first. Then press Alt + F9 and insert the field between the quotation marks.",
+      "Never type { } on the keyboard."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The code is IF { MERGEFIELD Title } = \"\" \"Guest\" \"{ MERGEFIELD Title }\". The title is Dr. What does Word print?",
+     "options": [
+      "Dr",
+      "Guest",
+      "{ MERGEFIELD Title }",
+      "Guest Dr"
+     ],
+     "answer": 0,
+     "explain": "The title is not blank, so Word takes the second text: the field Title."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code.",
+     "code": [
+      "IF { MERGEFIELD Dog } [[<>]] \"\"",
+      "\"Bring { [[MERGEFIELD]] Dog }.\"",
+      "[[\"\"]]"
+     ],
+     "extra": [
+      "IF",
+      "="
+     ],
+     "explain": "If there is a dog, print its name. If not, print nothing."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: Dear  Lane,",
+     "html": "<p>For guests with no title, the greeting has two spaces and no title. It should use the <strong>first name</strong> instead: <strong>Dear Victor Lane,</strong></p><p>Put this rule in the place of the field <strong>Title</strong>: if Title is blank, print the field <strong>First_Name</strong>. Otherwise print the field <strong>Title</strong>.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We have your seats."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes",
+       "newfield"
+      ],
+      "lists": {
+       "guests.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Dog",
+         "Seats"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Uma",
+          "Dale",
+          "Biscuit",
+          2
+         ],
+         [
+          "",
+          "Victor",
+          "Lane",
+          "",
+          1
+         ],
+         [
+          "Mr",
+          "Will",
+          "Frost",
+          "",
+          4
+         ],
+         [
+          "",
+          "Xena",
+          "Moor",
+          "Pebble",
+          1
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "guests.xlsx"
+      }
+     },
+     "hint": "Make the rule with two short texts first, such as A and B. Then open Edit Field and put the fields in their place.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Victor says “Dear Victor Lane,”",
+       "fail": "The letter for Victor {got}. Click Preview Results and read this letter.",
+       "for": "Victor",
+       "has": [
+        "Dear Victor Lane,"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Uma says “Dear Ms Dale,”",
+       "fail": "The letter for Uma {got}. Click Preview Results and read this letter.",
+       "for": "Uma",
+       "has": [
+        "Dear Ms Dale,"
+       ]
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      }
+     ],
+     "solution": [
+      "Click the field Title. Click Rules > If...Then...Else: Title, Is blank, with the texts A and B. Delete the old field Title.",
+      "Click the rule, then Edit Field. Delete A and insert the field First_Name. Delete B and insert the field Title. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Title%20%7D%20%3D%20%22%22%20%22%7B%20MERGEFIELD%20First_Name%20%7D%22%20%22%7B%20MERGEFIELD%20Title%20%7D%22"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We have your seats."
+       }
+      ],
+      "jobs": {
+       "src": "guests.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Dog",
+         "Seats"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Uma",
+          "Dale",
+          "Biscuit",
+          2
+         ],
+         [
+          "",
+          "Victor",
+          "Lane",
+          "",
+          1
+         ],
+         [
+          "Mr",
+          "Will",
+          "Frost",
+          "",
+          4
+         ],
+         [
+          "",
+          "Xena",
+          "Moor",
+          "Pebble",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the right amount",
+     "html": "<p>Put a rule in the place of <strong>MONEY</strong>.</p><ol><li>If <strong>Owed</strong> is greater than <strong>0</strong>, the text is <strong>Please pay £40.00.</strong> with the real amount of each person and two decimal places.</li><li>Otherwise the text is <strong>You have paid. Thank you!</strong></li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course is ￼. MONEY",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          7,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "The field in the text is { MERGEFIELD Owed \\# \"£0.00\" }. The quotation marks of the switch do not end the text, because they are inside { }.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Ben says “Your course is Windsurfing. Please pay £40.00.”",
+       "fail": "The letter for Ben {got}. Click Preview Results and read this letter.",
+       "for": "Ben",
+       "has": [
+        "Your course is Windsurfing. Please pay £40.00."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Chloe says “Please pay £120.00.”",
+       "fail": "The letter for Chloe {got}. Click Preview Results and read this letter.",
+       "for": "Chloe",
+       "has": [
+        "Please pay £120.00."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ana says “Your course is Dinghy Sailing. You have paid. Thank you!”",
+       "fail": "The letter for Ana {got}. Click Preview Results and read this letter.",
+       "for": "Ana",
+       "has": [
+        "Your course is Dinghy Sailing. You have paid. Thank you!"
+       ]
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      }
+     ],
+     "solution": [
+      "Select MONEY. Rules > If...Then...Else. Owed, Greater than, 0. First text: Please pay . Second text: You have paid. Thank you!",
+      "Click the rule, then Edit Field. Click before the full stop of the first text and insert the field Owed. Add \\# \"£0.00\" after Owed. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course is ￼. ￼",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Owed%20%7D%20%3E%200%20%22Please%20pay%20%7B%20MERGEFIELD%20Owed%20%5C%23%20%22%C2%A30.00%22%20%7D.%22%20%22You%20have%20paid.%20Thank%20you%21%22"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "three-or-more-texts",
+   "title": "Three or More Texts: Nested If",
+   "summary": "Put one If inside another, one step at a time.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Ask one question, then the next",
+     "html": "<!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Nested If",
+       "say": "An If inside another If. With it, you can have three or more texts."
+      },
+      {
+       "word": "Decision tree",
+       "say": "A drawing of questions and answers. It shows which text comes out."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/nested-if-tree.svg",
+      "alt": "A decision tree. Is Age less than 13? Yes: child ticket. No: is Age less than 18? Yes: youth ticket. No: adult ticket",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Follow the tree for Eli (12), Fay (16) and Jonas (24). Eli gets an answer at the first question. The others go on to the second one.</p>",
+     "word": {
+      "win": "Alt + F9 to see the codes, Ctrl + F9 for new { }",
+      "mac": "Option + F9 and Command + F9",
+      "note": "You can also copy a merge field from the letter and paste it into the code. Press <kbd>F9</kbd> at the end."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "How many If fields do you need for four different texts?",
+     "options": [
+      "3",
+      "4",
+      "2",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "Each If separates one text from the rest. The last one gives two texts."
+    },
+    {
+     "type": "learn",
+     "title": "Build it in two steps",
+     "html": "<p>This rule knows only child and adult tickets. Add the youth ticket.</p><ol><li>Click the rule, then <strong>Edit Field</strong>.</li><li>Delete the words <strong>an adult ticket</strong>, but keep the two quotation marks.</li><li>Click between the quotation marks and then click the button <strong>IF</strong>. A new If in { } is there.</li><li>Fill it in: <strong>Age</strong>, <strong>&lt; 18</strong>, \"a youth ticket\", \"an adult ticket\".</li><li>Click <strong>OK</strong>, and look at Eli, Fay and Jonas.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You are ￼, so you need ￼.",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1;0.1;line;0,0,0,0;MERGEFIELD%20Age"
+         ],
+         [
+          14,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Age%20%7D%20%3C%2013%20%22a%20child%20ticket%22%20%22an%20adult%20ticket%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<p>The code of the finished rule is in the picture above. Count the brackets: every { needs a }.</p>",
+     "cheat": [
+      {
+       "code": "IF A \"1\" \"{ IF B \"2\" \"3\" }\"",
+       "say": "Three texts: a nested If"
+      }
+     ],
+     "remember": [
+      "Draw the decision tree first.",
+      "The second If goes in the “otherwise” part, and it needs its own { }."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Look at the tree in the picture. What does a person who is exactly 13 get?",
+     "options": [
+      "A youth ticket",
+      "A child ticket",
+      "An adult ticket",
+      "Two tickets"
+     ],
+     "answer": 0,
+     "explain": "13 is not less than 13, so go on. 13 is less than 18: youth."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the nested If.",
+     "code": [
+      "IF { MERGEFIELD Level } = \"Expert\"",
+      "\"gold\" \"{ [[IF]] { MERGEFIELD Level }",
+      "[[=]] \"Improver\" \"silver\"",
+      "\"bronze\" [[}]]\""
+     ],
+     "extra": [
+      "ELSE",
+      ")"
+     ],
+     "explain": "The second If is inside the quotation marks of the second text."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: everybody over 12 is an adult",
+     "html": "<p>The nested If asks the questions in the wrong order, so nobody ever gets a <strong>child ticket</strong>. Eli (12) should get one.</p><ul><li>younger than 13: a child ticket</li><li>13 to 17: a youth ticket</li><li>18 or older: an adult ticket</li></ul>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You need ￼.",
+        "m": [
+         [
+          9,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Age%20%7D%20%3C%2018%20%22a%20youth%20ticket%22%20%22%7B%20IF%20%7B%20MERGEFIELD%20Age%20%7D%20%3C%2013%20%22a%20child%20ticket%22%20%22an%20adult%20ticket%22%20%7D%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Is 12 less than 18? Yes, so Word stops at the first question. Ask about 13 first.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Eli says “You need a child ticket.”",
+       "fail": "The letter for Eli {got}. Click Preview Results and read this letter.",
+       "for": "Eli",
+       "has": [
+        "You need a child ticket."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Fay says “You need a youth ticket.”",
+       "fail": "The letter for Fay {got}. Click Preview Results and read this letter.",
+       "for": "Fay",
+       "has": [
+        "You need a youth ticket."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Hana says “You need an adult ticket.”",
+       "fail": "The letter for Hana {got}. Click Preview Results and read this letter.",
+       "for": "Hana",
+       "has": [
+        "You need an adult ticket."
+       ]
+      }
+     ],
+     "solution": [
+      "Click the rule, then Edit Field. In the first If, write < 13 and a child ticket. In the second If, write < 18 and a youth ticket. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You need ￼.",
+        "m": [
+         [
+          9,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Age%20%7D%20%3C%2013%20%22a%20child%20ticket%22%20%22%7B%20IF%20%7B%20MERGEFIELD%20Age%20%7D%20%3C%2018%20%22a%20youth%20ticket%22%20%22an%20adult%20ticket%22%20%7D%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three groups",
+     "html": "<p>Put <strong>one</strong> field in the place of <strong>GROUP</strong>. It gives three texts:</p><ul><li>Level is <strong>Beginner</strong>: <strong>the blue group</strong></li><li>Level is <strong>Improver</strong>: <strong>the green group</strong></li><li>all the others: <strong>the red group</strong></li></ul>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "On Saturday you sail with GROUP."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:if",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "First make the rule for Beginner, with the texts “the blue group” and “the red group”. Then change the second text into a new If.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Dina says “you sail with the blue group.”",
+       "fail": "The letter for Dina {got}. Click Preview Results and read this letter.",
+       "for": "Dina",
+       "has": [
+        "you sail with the blue group."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Fay says “you sail with the green group.”",
+       "fail": "The letter for Fay {got}. Click Preview Results and read this letter.",
+       "for": "Fay",
+       "has": [
+        "you sail with the green group."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Chloe says “you sail with the red group.”",
+       "fail": "The letter for Chloe {got}. Click Preview Results and read this letter.",
+       "for": "Chloe",
+       "has": [
+        "you sail with the red group."
+       ]
+      },
+      {
+       "type": "code",
+       "label": "The three texts are in one field",
+       "fail": "The letter {got}. Put the second If inside the first.",
+       "has": [
+        "IF {",
+        "blue",
+        "green",
+        "red"
+       ]
+      }
+     ],
+     "solution": [
+      "Select GROUP. Rules > If...Then...Else. Level, Equal to, Beginner. Texts: the blue group, the red group. Click OK.",
+      "Click the rule, then Edit Field. Delete the words the red group. Click between the quotation marks and click IF. Fill in: Level = \"Improver\" \"the green group\" \"the red group\". Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "On Saturday you sail with ￼.",
+        "m": [
+         [
+          26,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Level%20%7D%20%3D%20%22Beginner%22%20%22the%20blue%20group%22%20%22%7B%20IF%20%7B%20MERGEFIELD%20Level%20%7D%20%3D%20%22Improver%22%20%22the%20green%20group%22%20%22the%20red%20group%22%20%7D%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "fill-in-questions",
+   "title": "Fill-in: Word Asks You",
+   "summary": "Add words that are not in the list, while Word makes the letters.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A personal sentence",
+     "html": "<p>Mina wants to write something nice about each person. That is not in the list. So Word asks her, one letter after the other.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Fill-in",
+       "say": "A field that asks you for a text while Word makes the letters."
+      },
+      {
+       "word": "Prompt",
+       "say": "The question that Word shows."
+      },
+      {
+       "word": "Default text",
+       "say": "The answer that is there already. You can change it or leave it."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/fill-in-question.svg",
+      "alt": "While Word merges, a box asks: What did Ana do well? The answer goes into the letter for Ana. The box comes again for the next person",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Mailings > Rules > Fill-in",
+      "note": "Word can ask once already when you insert the field. Click <strong>OK</strong>. The real questions come at <strong>Finish &amp; Merge</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "When does Word show the question of a Fill-in field?",
+     "options": [
+      "While it makes the letters",
+      "When you print the list",
+      "When you open Excel",
+      "Every hour"
+     ],
+     "answer": 0,
+     "explain": "The questions come at Finish & Merge, one for each letter."
+    },
+    {
+     "type": "learn",
+     "title": "Let Word ask",
+     "html": "<ol><li>Select <strong>PRAISE</strong>. Click <strong>Rules</strong> &gt; <strong>Fill-in</strong>.</li><li>Prompt: <strong>What did this person do well?</strong> Default: <strong>You did well.</strong> Click <strong>OK</strong>.</li><li>Click <strong>Finish &amp; Merge</strong> &gt; <strong>Edit Individual Documents</strong> and make letters for records <strong>From 1 To 3</strong>.</li><li>Answer the three questions and look at the letters.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The course is over. PRAISE"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:fillin,if",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<p>Under each question you see who the letter is for. In Word itself, put the field First_Name into the prompt to see the name.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: a good prompt",
+      "note": "“Type the time of the lesson, such as 10:30” is better than “Time?”. Everybody knows what to type."
+     },
+     "cheat": [
+      {
+       "code": "Rules > Fill-in",
+       "say": "Asks for a text"
+      },
+      {
+       "code": "FILLIN \"Question\" \\d \"Default\"",
+       "say": "The code of the field"
+      }
+     ],
+     "remember": [
+      "Use Fill-in for words that are not in the list.",
+      "Write a prompt that says exactly what to type."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A letter goes to 8 people and has one Fill-in field without Ask once. How many questions come?",
+     "options": [
+      "8",
+      "1",
+      "0",
+      "16"
+     ],
+     "answer": 0,
+     "explain": "One question for each letter. With Ask once, there is only one."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The question is called the [[prompt]].",
+      "The [[default]] is there already.",
+      "[[Ask once]] gives one answer for all."
+     ],
+     "extra": [
+      "switch",
+      "record"
+     ],
+     "explain": "A good prompt says exactly what to type."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the same question ten times",
+     "html": "<p>The time of the race is the same for everybody. But Word asks for it in every letter.</p><ol><li>Change the field so that Word asks only once: add <strong>\\o</strong> at the end of its code. Or delete it and make a new one with <strong>Ask once</strong>.</li><li>Finish the merge and answer <strong>14:30</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The race starts at ￼.",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;FILLIN%20%22What%20time%20does%20the%20race%20start%3F%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:fillin,if",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "In the box of a new field, tick Ask once.",
+     "checks": [
+      {
+       "type": "code",
+       "label": "The field asks only once",
+       "fail": "The letter {got}. Use Ask once, or add \\o to the code.",
+       "has": [
+        "FILLIN",
+        "\\o"
+       ]
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are made",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents."
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ana says “The race starts at 14:30.”",
+       "fail": "The letter for Ana {got}. Click Preview Results and read this letter.",
+       "for": "Ana",
+       "has": [
+        "The race starts at 14:30."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Jonas says “The race starts at 14:30.”",
+       "fail": "The letter for Jonas {got}. Click Preview Results and read this letter.",
+       "for": "Jonas",
+       "has": [
+        "The race starts at 14:30."
+       ]
+      }
+     ],
+     "solution": [
+      "Click the field, then Edit Field. Type a space and \\o at the end. Click OK.",
+      "Click Finish & Merge > Edit Individual Documents, All. Answer 14:30 and click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The race starts at ￼.",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;FILLIN%20%22What%20time%20does%20the%20race%20start%3F%22%20%5Co"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       },
+       "merged": {
+        "answers": {
+         "What time does the race start?|*": "14:30"
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ask for the weather",
+     "html": "<p>Put a Fill-in field in the place of <strong>WEATHER</strong>.</p><ol><li>Prompt: <strong>What is the weather on race day?</strong></li><li>Default: <strong>dry and windy</strong></li><li>Word asks only <strong>once</strong>.</li><li>Finish the merge, and answer: <strong>warm and sunny</strong></li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The weather on race day is WEATHER. Dress for it!"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:fillin,if",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "All three settings are in the same box.",
+     "checks": [
+      {
+       "type": "code",
+       "label": "The prompt and the default are right",
+       "fail": "The letter {got}. Look at the box of the rule.",
+       "has": [
+        "FILLIN \"What is the weather on race day?\"",
+        "\\d \"dry and windy\""
+       ]
+      },
+      {
+       "type": "code",
+       "label": "Word asks only once",
+       "fail": "The letter {got}. Tick Ask once.",
+       "has": [
+        "FILLIN",
+        "\\o"
+       ]
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are made",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents."
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Dina says “The weather on race day is warm and sunny. Dress for it!”",
+       "fail": "The letter for Dina {got}. Click Preview Results and read this letter.",
+       "for": "Dina",
+       "has": [
+        "The weather on race day is warm and sunny. Dress for it!"
+       ]
+      }
+     ],
+     "solution": [
+      "Select WEATHER. Rules > Fill-in. Type the prompt and the default, and tick Ask once. Click OK.",
+      "Click Finish & Merge > Edit Individual Documents, All. Answer warm and sunny and click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The weather on race day is ￼. Dress for it!",
+        "m": [
+         [
+          27,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;FILLIN%20%22What%20is%20the%20weather%20on%20race%20day%3F%22%20%5Cd%20%22dry%20and%20windy%22%20%5Co"
+         ],
+         [
+          15,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       },
+       "merged": {
+        "answers": {
+         "What is the weather on race day?|*": "warm and sunny"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ask-and-ref",
+   "title": "Ask: One Answer in Many Places",
+   "summary": "Keep an answer under a name, and print it wherever you need it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The same room, three times",
+     "html": "<p>A letter says three times where the meeting is. With Fill-in, you would type the room three times. <strong>Ask</strong> needs it only once.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Ask",
+       "say": "A field that keeps your answer under a name. It prints nothing itself."
+      },
+      {
+       "word": "Ask once",
+       "say": "The tick box for one answer in all the letters."
+      },
+      {
+       "word": "Ref field",
+       "say": "A field that prints the text that is kept under a name."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/ask-and-ref.svg",
+      "alt": "Ask puts the answer, room 5, in a box with the name Room. Two Ref fields print it in two places",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Mailings > Rules > Ask",
+      "note": "Then print the answer: <strong>Insert</strong> &gt; <strong>Quick Parts</strong> &gt; <strong>Field</strong> &gt; <strong>Ref</strong>, and choose the bookmark name."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You insert an Ask field and nothing more. What does the letter show?",
+     "options": [
+      "Nothing: Ask only keeps the answer",
+      "The question",
+      "The answer, two times",
+      "The name of the bookmark"
+     ],
+     "answer": 0,
+     "explain": "You also need a Ref field at each place where the answer is printed."
+    },
+    {
+     "type": "learn",
+     "title": "Ask once, print twice",
+     "html": "<ol><li>Click at the very start of the letter. Click <strong>Rules</strong> &gt; <strong>Ask</strong>.</li><li>Bookmark: <strong>Room</strong>. Prompt: <strong>Which room is the meeting in?</strong> Tick <strong>Ask once</strong>. Click <strong>OK</strong>.</li><li>Select <strong>ROOM</strong> in the second line. Click <strong>Insert Field { }</strong>, type <strong>REF Room</strong> and click <strong>OK</strong>.</li><li>Do the same for the <strong>ROOM</strong> in the last line. Then finish the merge.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The meeting is in ROOM at two."
+       },
+       {
+        "t": "Please find ROOM before the meeting starts."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:ask,fillin",
+       "codes",
+       "newfield"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<p>The Ask field must stand above the first Ref field. If it comes later, Word does not know the answer yet.</p>",
+     "cheat": [
+      {
+       "code": "ASK Room \"Which room?\" \\o",
+       "say": "Keeps the answer under the name Room"
+      },
+      {
+       "code": "REF Room",
+       "say": "Prints the answer"
+      },
+      {
+       "code": "Ctrl + F9",
+       "say": "New { }, to type a field yourself"
+      }
+     ],
+     "remember": [
+      "Ask keeps the answer. Ref prints it.",
+      "The Ask field must come before the first Ref field."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The Ref field says REF Rom, but the bookmark is Room. What does the finished letter show?",
+     "options": [
+      "An error message",
+      "The answer",
+      "Rom",
+      "An empty space"
+     ],
+     "answer": 0,
+     "explain": "There is no bookmark with the name Rom, so Word finds nothing."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the codes.",
+     "code": [
+      "[[ASK]] Day \"Which day?\" \\o",
+      "[[REF]] Day prints the answer.",
+      "The name Day is a [[bookmark]]."
+     ],
+     "extra": [
+      "IF",
+      "record"
+     ],
+     "explain": "Ask first, then Ref."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the name is not the same",
+     "html": "<p>The bookmark is called <strong>Boat</strong>. But one of the two Ref fields has another name, so there is an error in every letter.</p><ol><li>Correct the code of the Ref field.</li><li>Finish the merge and answer <strong>Petrel</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼Dear ￼,",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;ASK%20Boat%20%22Which%20boat%20do%20we%20use%3F%22%20%5Co"
+         ],
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We sail with the boat ￼.",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;REF%20Boat"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You find ￼ at the end of the harbour.",
+        "m": [
+         [
+          9,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;REF%20Boot"
+         ],
+         [
+          27,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:ask,fillin",
+       "codes",
+       "newfield"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Click Field codes to see all the names.",
+     "checks": [
+      {
+       "type": "merged",
+       "label": "The finished letters are made",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents."
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ben says “We sail with the boat Petrel.”",
+       "fail": "The letter for Ben {got}. Click Preview Results and read this letter.",
+       "for": "Ben",
+       "has": [
+        "We sail with the boat Petrel."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ben says “You find Petrel at the end of the harbour.”",
+       "fail": "The letter for Ben {got}. Click Preview Results and read this letter.",
+       "for": "Ben",
+       "has": [
+        "You find Petrel at the end of the harbour."
+       ]
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      }
+     ],
+     "solution": [
+      "Click the second Ref field, then Edit Field. Change Boot to Boat. Click OK.",
+      "Click Finish & Merge > Edit Individual Documents, All. Answer Petrel and click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼Dear ￼,",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;ASK%20Boat%20%22Which%20boat%20do%20we%20use%3F%22%20%5Co"
+         ],
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We sail with the boat ￼.",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;REF%20Boat"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You find ￼ at the end of the harbour.",
+        "m": [
+         [
+          9,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;REF%20Boat"
+         ],
+         [
+          27,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       },
+       "merged": {
+        "answers": {
+         "Which boat do we use?|*": "Petrel"
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the day of the race",
+     "html": "<p>Word should ask for the day, and print it in two places.</p><ol><li>At the start of the letter: an <strong>Ask</strong> field with the bookmark <strong>RaceDay</strong> and the prompt <strong>On which day is the race?</strong> Word asks only once.</li><li>In the place of each <strong>DAY</strong>: a field that prints <strong>RaceDay</strong>.</li><li>Finish the merge and answer <strong>Sunday</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The race is on DAY."
+       },
+       {
+        "t": "Please tell us before DAY if you cannot come."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "rules:ask,fillin",
+       "codes",
+       "newfield"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Use Insert Field { } for REF RaceDay. A bookmark name has no spaces.",
+     "checks": [
+      {
+       "type": "code",
+       "label": "The Ask field is there, and it asks once",
+       "fail": "The letter {got}. Use Rules, Ask.",
+       "has": [
+        "ASK RaceDay",
+        "\\o"
+       ]
+      },
+      {
+       "type": "code",
+       "label": "The answer is printed with two Ref fields",
+       "fail": "The letter {got}. Insert REF RaceDay in the place of each DAY.",
+       "has": [
+        "REF RaceDay"
+       ],
+       "count": 2
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are made",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents."
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Eli says “The race is on Sunday. / Please tell us before Sunday if you cannot come.”",
+       "fail": "The letter for Eli {got}. Click Preview Results and read this letter.",
+       "for": "Eli",
+       "has": [
+        "The race is on Sunday.\nPlease tell us before Sunday if you cannot come."
+       ]
+      }
+     ],
+     "solution": [
+      "Click at the start of the letter. Rules > Ask. Bookmark RaceDay, prompt On which day is the race?, tick Ask once. Click OK.",
+      "Select the first DAY. Click Insert Field { }, type REF RaceDay and click OK.",
+      "Do the same for the second DAY.",
+      "Click Finish & Merge > Edit Individual Documents, All. Answer Sunday and click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼Dear ￼,",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;ASK%20RaceDay%20%22On%20which%20day%20is%20the%20race%3F%22%20%5Co"
+         ],
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The race is on ￼.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;REF%20RaceDay"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please tell us before ￼ if you cannot come.",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;REF%20RaceDay"
+         ],
+         [
+          20,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Level",
+         "Age",
+         "Owed"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Beginner",
+          15,
+          0
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          "Improver",
+          34,
+          40
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          "Expert",
+          47,
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          "Beginner",
+          52,
+          45
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          "Beginner",
+          12,
+          0
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          "Improver",
+          16,
+          0
+         ],
+         [
+          "Mr",
+          "Goran",
+          "Vuk",
+          "Westhaven",
+          "Night Sailing",
+          "Expert",
+          29,
+          0
+         ],
+         [
+          "Ms",
+          "Hana",
+          "Sato",
+          "Otter Bay",
+          "Dinghy Sailing",
+          "Improver",
+          18,
+          85
+         ],
+         [
+          "Mrs",
+          "Isla",
+          "Reid",
+          "Little Marrow",
+          "Knots and Ropes",
+          "Beginner",
+          61,
+          25
+         ],
+         [
+          "Mr",
+          "Jonas",
+          "Falk",
+          "Otter Bay",
+          "Windsurfing",
+          "Beginner",
+          24,
+          0
+         ]
+        ]
+       },
+       "merged": {
+        "answers": {
+         "On which day is the race?|*": "Sunday"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-4-quiz-and-exam-task",
+   "title": "Quiz and Exam Task: Cobble Lane Shoe Repairs",
+   "summary": "Six quick questions, then a letter with four kinds of text that change.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "What does \"\" mean at the end of an If field?",
+     "options": [
+      "Print nothing",
+      "Print two quotation marks",
+      "Print a space",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "It is the empty text."
+    },
+    {
+     "type": "quiz",
+     "ask": "How many texts can one If give, with one more If nested in it?",
+     "options": [
+      "3",
+      "2",
+      "4",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "The outer If gives one text or the inner If. The inner If gives two."
+    },
+    {
+     "type": "quiz",
+     "ask": "You can type the { } of a nested field on the keyboard.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Use Ctrl + F9, or insert the merge field."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which field asks for a text and prints it at the same place?",
+     "options": [
+      "Fill-in",
+      "Ask",
+      "Ref",
+      "If"
+     ],
+     "answer": 0,
+     "explain": "Ask prints nothing itself."
+    },
+    {
+     "type": "quiz",
+     "ask": "For “18 or older”, the condition is Age >= 18.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "The sign >= also takes the number 18."
+    },
+    {
+     "type": "quiz",
+     "ask": "A condition for a missing title is ...",
+     "options": [
+      "Title, Is blank",
+      "Title, Equal to, nothing",
+      "Title, Greater than, 0",
+      "Title, Is not blank"
+     ],
+     "answer": 0,
+     "explain": "Is blank compares the field with the empty text."
+    },
+    {
+     "type": "code",
+     "title": "Exam task: Cobble Lane Shoe Repairs",
+     "html": "<p>The shop tells its customers that their shoes are ready. <strong>18 marks.</strong></p><ol><li>Link the letter to <strong>repairs.xlsx</strong>. (1)</li><li>In the place of <strong>GREETING</strong>: if the title is blank, print <strong>Dear Customer,</strong> Otherwise, print a greeting like <strong>Dear Mr Ricci,</strong> (4)</li><li>Insert the field for the <strong>shoes</strong>. (1)</li><li>In the place of <strong>LATE</strong>, insert <strong>one</strong> field: if <strong>Days_Late</strong> is 0: <strong>They are ready on time.</strong> If it is 5 or less: <strong>Sorry that we are late.</strong> If it is more than 5: <strong>Sorry that we are so late. The next repair is free.</strong> (5)</li><li>In the place of <strong>HOURS</strong>, insert a Fill-in field with the prompt <strong>When is the shop open?</strong> It asks only once. (2)</li><li>In the place of <strong>MONEY</strong>: if the <strong>Deposit</strong> is less than <strong>20</strong>, print <strong>Please bring the rest of the money.</strong> Otherwise print nothing, with no gap. (2)</li><li>Save the letter as <strong>SHOES MASTER</strong>. Make the letters, answer <strong>9 to 5</strong>, and save them as <strong>SHOES LETTERS</strong>. Both are in <strong>Paper 4</strong>. (3)</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "GREETING"
+       },
+       {
+        "t": "Your SHOES are waiting for you. LATE"
+       },
+       {
+        "t": "The shop is open from HOURS.MONEY"
+       },
+       {
+        "t": "Cobble Lane Shoe Repairs"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "rules:if,fillin",
+       "codes",
+       "newfield",
+       "save"
+      ],
+      "lists": {
+       "repairs.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Shoes",
+         "Days_Late",
+         "Cost",
+         "Deposit",
+         "Collect"
+        ],
+        "r": [
+         [
+          "Mr",
+          "Aldo",
+          "Ricci",
+          "brown boots",
+          0,
+          24.5,
+          24.5,
+          "2027-03-02"
+         ],
+         [
+          "",
+          "Britt",
+          "Hansen",
+          "red sandals",
+          3,
+          12,
+          0,
+          "2027-03-02"
+         ],
+         [
+          "Mrs",
+          "Cleo",
+          "Mbeki",
+          "dance shoes",
+          7,
+          38,
+          10,
+          "2027-03-04"
+         ],
+         [
+          "Dr",
+          "Duncan",
+          "Reeve",
+          "hiking boots",
+          0,
+          45.75,
+          20,
+          "2027-03-05"
+         ],
+         [
+          "",
+          "Elsa",
+          "Vidal",
+          "blue heels",
+          6,
+          18.5,
+          18.5,
+          "2027-03-05"
+         ]
+        ]
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 4"
+       ],
+       "name": "Letter"
+      }
+     },
+     "hint": "The text for MONEY starts with a space. In the greeting, both texts end with a comma.",
+     "checks": [
+      {
+       "type": "linked",
+       "label": "The letter is linked to repairs.xlsx",
+       "fail": "Your letter {got}. Click Select Recipients and choose repairs.xlsx.",
+       "is": "repairs.xlsx"
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Aldo says “Dear Mr Ricci,”",
+       "fail": "The letter for Aldo {got}. Click Preview Results and read this letter.",
+       "for": "Aldo",
+       "has": [
+        "Dear Mr Ricci,"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Britt says “Dear Customer,”",
+       "fail": "The letter for Britt {got}. Click Preview Results and read this letter.",
+       "for": "Britt",
+       "has": [
+        "Dear Customer,"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Aldo says “Your brown boots are waiting for you. They are ready on time.”",
+       "fail": "The letter for Aldo {got}. Click Preview Results and read this letter.",
+       "for": "Aldo",
+       "has": [
+        "Your brown boots are waiting for you. They are ready on time."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Britt says “Your red sandals are waiting for you. Sorry that we are late.”",
+       "fail": "The letter for Britt {got}. Click Preview Results and read this letter.",
+       "for": "Britt",
+       "has": [
+        "Your red sandals are waiting for you. Sorry that we are late."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Elsa says “Sorry that we are so late. The next repair is free.”",
+       "fail": "The letter for Elsa {got}. Click Preview Results and read this letter.",
+       "for": "Elsa",
+       "has": [
+        "Sorry that we are so late. The next repair is free."
+       ]
+      },
+      {
+       "type": "code",
+       "label": "The three texts for LATE are in one field",
+       "fail": "The letter {got}. Use a nested If.",
+       "has": [
+        "IF {",
+        "Days_Late",
+        "on time",
+        "are late",
+        "so late"
+       ]
+      },
+      {
+       "type": "code",
+       "label": "The Fill-in field has the right prompt and asks once",
+       "fail": "The letter {got}. Use Rules, Fill-in, and tick Ask once.",
+       "has": [
+        "FILLIN \"When is the shop open?\"",
+        "\\o"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Britt says “The shop is open from 9 to 5. Please bring the rest of the money.”",
+       "fail": "The letter for Britt {got}. Click Preview Results and read this letter.",
+       "for": "Britt",
+       "has": [
+        "The shop is open from 9 to 5. Please bring the rest of the money."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Duncan says nothing about money",
+       "fail": "The letter for Duncan {got}. Click Preview Results and read this letter.",
+       "for": "Duncan",
+       "has": [
+        "The shop is open from 9 to 5.\nCobble Lane"
+       ]
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as SHOES MASTER.docx in Paper 4",
+       "fail": "Your file {got}. Click Save As, type SHOES MASTER exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "SHOES MASTER",
+       "file_type": "docx",
+       "folder": "Paper 4"
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are saved as SHOES LETTERS in Paper 4",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents, then Save As.",
+       "name": "SHOES LETTERS",
+       "folder": "Paper 4"
+      }
+     ],
+     "solution": [
+      "Click Select Recipients and choose repairs.xlsx.",
+      "Select GREETING. Rules > If...Then...Else. Title, Is blank. Texts: Dear Customer, and Dear X Y, Click OK. Then use Edit Field: put the field Title in the place of X and Last_Name in the place of Y.",
+      "Select SHOES. Click Insert Merge Field and choose Shoes.",
+      "Select LATE. Rules > If...Then...Else. Days_Late, Equal to, 0. Type the first text and any second text. Then use Edit Field: in the second text, click IF and fill in Days_Late <= 5 with the other two texts.",
+      "Select HOURS. Rules > Fill-in. Type the prompt and tick Ask once.",
+      "Select MONEY. Rules > If...Then...Else. Deposit, Less than, 20. First text: a space and the sentence. Second text: empty.",
+      "Click Save As. File name: SHOES MASTER. Save as type: Word Document (*.docx). Folder: Paper 4. Click Save.",
+      "Click Finish & Merge > Edit Individual Documents, All. Answer 9 to 5 and click OK.",
+      "With the finished letters in front, click Save As. File name: SHOES LETTERS. Folder: Paper 4."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Title%20%7D%20%3D%20%22%22%20%22Dear%20Customer%2C%22%20%22Dear%20%7B%20MERGEFIELD%20Title%20%7D%20%7B%20MERGEFIELD%20Last_Name%20%7D%2C%22"
+         ]
+        ]
+       },
+       {
+        "t": "Your ￼ are waiting for you. ￼",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Shoes"
+         ],
+         [
+          22,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Days_Late%20%7D%20%3D%200%20%22They%20are%20ready%20on%20time.%22%20%22%7B%20IF%20%7B%20MERGEFIELD%20Days_Late%20%7D%20%3C%3D%205%20%22Sorry%20that%20we%20are%20late.%22%20%22Sorry%20that%20we%20are%20so%20late.%20The%20next%20repair%20is%20free.%22%20%7D%22"
+         ]
+        ]
+       },
+       {
+        "t": "The shop is open from ￼.￼",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;FILLIN%20%22When%20is%20the%20shop%20open%3F%22%20%5Co"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Deposit%20%7D%20%3C%2020%20%22%20Please%20bring%20the%20rest%20of%20the%20money.%22%20%22%22"
+         ]
+        ]
+       },
+       {
+        "t": "Cobble Lane Shoe Repairs"
+       }
+      ],
+      "saved": {
+       "name": "SHOES MASTER",
+       "folder": "Paper 4",
+       "type": "docx"
+      },
+      "jobs": {
+       "src": "repairs.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Shoes",
+         "Days_Late",
+         "Cost",
+         "Deposit",
+         "Collect"
+        ],
+        "r": [
+         [
+          "Mr",
+          "Aldo",
+          "Ricci",
+          "brown boots",
+          0,
+          24.5,
+          24.5,
+          "2027-03-02"
+         ],
+         [
+          "",
+          "Britt",
+          "Hansen",
+          "red sandals",
+          3,
+          12,
+          0,
+          "2027-03-02"
+         ],
+         [
+          "Mrs",
+          "Cleo",
+          "Mbeki",
+          "dance shoes",
+          7,
+          38,
+          10,
+          "2027-03-04"
+         ],
+         [
+          "Dr",
+          "Duncan",
+          "Reeve",
+          "hiking boots",
+          0,
+          45.75,
+          20,
+          "2027-03-05"
+         ],
+         [
+          "",
+          "Elsa",
+          "Vidal",
+          "blue heels",
+          6,
+          18.5,
+          18.5,
+          "2027-03-05"
+         ]
+        ]
+       },
+       "merged": {
+        "saved": {
+         "name": "SHOES LETTERS",
+         "folder": "Paper 4"
+        },
+        "answers": {
+         "When is the shop open?|*": "9 to 5"
+        }
+       }
+      }
+     },
+     "word": {
+      "exam": true,
+      "title": "Exam tip: one field with all the texts",
+      "note": "A task can ask for a <strong>single</strong> conditional field. Then use a nested If, not three separate rules."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Think like an examiner",
+     "html": "<p><strong>Written question (4 marks):</strong> Explain the difference between a Fill-in field and an If...Then...Else field.</p><details class=\"pc-answer\"><summary>Show a model answer</summary><ul><li>A Fill-in field asks the user for a text while the letters are made.</li><li>It is used for data that is not in the data source.</li><li>An If...Then...Else field looks at the data of each record by itself.</li><li>It prints one of two texts, and nobody has to type anything.</li></ul></details><p>Next section: sums, labels and lists.</p>"
+    }
+   ]
+  }
+ ]
+}

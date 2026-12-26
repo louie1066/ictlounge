@@ -1,0 +1,3686 @@
+{
+ "lessons": [
+  {
+   "id": "plan-your-time-and-your-files",
+   "title": "Plan Your Time and Your Files",
+   "summary": "How long for each task, and what proves your work.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "150 minutes, 90 marks",
+     "html": "<p><strong>Paper 4</strong> of A Level IT is on the computer. It has <strong>90 marks</strong> in <strong>2 hours 30 minutes</strong>. In some years, mail merge is a big task with 20 to 45 marks. In other years, there is none. So learn it well, and learn the other topics too.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Mark scheme",
+       "say": "The list that examiners use. It says what earns each mark."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/exam-time-plan.svg",
+      "alt": "Paper 4 has 150 minutes for 90 marks. That is 1 minute 40 seconds a mark: 15 marks take 25 minutes, 30 marks take 50 minutes and 45 marks take 75 minutes",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A mail merge task has 30 marks. About how much time do you have?",
+     "options": [
+      "50 minutes",
+      "30 minutes",
+      "20 minutes",
+      "90 minutes"
+     ],
+     "answer": 0,
+     "explain": "30 times 1 minute 40 seconds is 50 minutes."
+    },
+    {
+     "type": "learn",
+     "title": "What the examiner needs to see",
+     "html": "<p>An examiner cannot look over your shoulder. The files must show what you did.</p><!--term--><!--term--><ul><li>Save the <strong>master document</strong> with its fields.</li><li>Save the <strong>finished letters</strong>.</li><li>If the task asks for the field codes, show them with <kbd>Alt</kbd> + <kbd>F9</kbd> before you print or take a screenshot.</li></ul>",
+     "terms": [
+      {
+       "word": "Evidence",
+       "say": "Something that proves how you did a task, such as a screenshot of the field codes."
+      },
+      {
+       "word": "Field name accuracy",
+       "say": "The names of fields and files are exactly the same as in the task, letter by letter."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/files-and-evidence.svg",
+      "alt": "Four things to hand in: the master document with its fields, the field codes, the finished letters, and the exact file names",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "win": "Alt + F9",
+      "mac": "Option + F9",
+      "note": "These keys show the field codes. For a screenshot of a part of the screen, press <kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd> (Mac: <kbd>Command</kbd> + <kbd>Shift</kbd> + <kbd>4</kbd>). Then paste it where the task says."
+     },
+     "remember": [
+      "Count 1 minute 40 seconds for each mark.",
+      "Read the whole task first. Underline words such as only, if and in the format."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A task says: save the letters as TRIP LETTERS. You save them as Trip letters. What can happen?",
+     "options": [
+      "You can lose the mark",
+      "Nothing: capitals never count",
+      "Word corrects it",
+      "The file does not open"
+     ],
+     "answer": 0,
+     "explain": "The name must be exactly the same."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the times.",
+     "code": [
+      "15 marks: [[25]] minutes",
+      "45 marks: [[75]] minutes",
+      "1 mark: 1 minute [[40]] seconds"
+     ],
+     "extra": [
+      "15",
+      "60"
+     ],
+     "explain": "Marks times 5, divided by 3."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistakes: good work, wrong files",
+     "html": "<p>This letter is right. But the task said: save the master document as <strong>FERRY MASTER</strong> in the folder <strong>Paper 4</strong>, and show the field codes.</p><ol><li>Save the file again with the right name in the right folder.</li><li>Show the <strong>field codes</strong> and take a <strong>screenshot</strong> of them.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your ticket for the ￼ costs ￼.",
+        "m": [
+         [
+          20,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Ship"
+         ],
+         [
+          7,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Fare%20%5C%23%20%22%C2%A30.00%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "codes",
+       "snip",
+       "save"
+      ],
+      "lists": {
+       "ferry.xlsx": {
+        "f": [
+         "First_Name",
+         "Ship",
+         "Fare"
+        ],
+        "r": [
+         [
+          "Ada",
+          "Swift",
+          12.5
+         ],
+         [
+          "Bruno",
+          "Marlin",
+          18
+         ],
+         [
+          "Cara",
+          "Swift",
+          12.5
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "ferry.xlsx"
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 4"
+       ],
+       "name": "Letter",
+       "saved": {
+        "name": "Ferry master",
+        "folder": "Documents",
+        "type": "docx"
+       }
+      }
+     },
+     "hint": "Use Save As. For the screenshot, click Field codes first.",
+     "checks": [
+      {
+       "type": "file",
+       "label": "The file is saved as FERRY MASTER.docx in Paper 4",
+       "fail": "Your file {got}. Click Save As, type FERRY MASTER exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "FERRY MASTER",
+       "file_type": "docx",
+       "folder": "Paper 4"
+      },
+      {
+       "type": "evidence",
+       "label": "A screenshot shows the field codes",
+       "fail": "Your evidence {got}. Click Field codes, then Screenshot.",
+       "has": "Field codes"
+      }
+     ],
+     "solution": [
+      "Click Save As. File name: FERRY MASTER. Save as type: Word Document (*.docx). Folder: Paper 4. Click Save.",
+      "Click Field codes, so that you see { }. Then click Screenshot."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your ticket for the ￼ costs ￼.",
+        "m": [
+         [
+          20,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Ship"
+         ],
+         [
+          7,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Fare%20%5C%23%20%22%C2%A30.00%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "saved": {
+       "name": "FERRY MASTER",
+       "folder": "Paper 4",
+       "type": "docx"
+      },
+      "jobs": {
+       "src": "ferry.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Ship",
+         "Fare"
+        ],
+        "r": [
+         [
+          "Ada",
+          "Swift",
+          12.5
+         ],
+         [
+          "Bruno",
+          "Marlin",
+          18
+         ],
+         [
+          "Cara",
+          "Swift",
+          12.5
+         ]
+        ]
+       },
+       "snips": [
+        "Field codes"
+       ]
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a time plan",
+     "html": "<p>Make a plan for a paper with 90 marks in 150 minutes. In the place of <strong>MINUTES-A</strong>, <strong>MINUTES-B</strong> and <strong>MINUTES-C</strong>, type the time for each task. Type only the number.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "My plan for Paper 4",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Task A, 45 marks: MINUTES-A minutes",
+       "Task B, 30 marks: MINUTES-B minutes",
+       "Task C, 15 marks: MINUTES-C minutes"
+      ],
+      "tools": [
+       "select",
+       "alt"
+      ]
+     },
+     "hint": "Marks times 5, divided by 3. The three times together are 150.",
+     "checks": [
+      {
+       "type": "text",
+       "label": "Task A has the right time",
+       "fail": "45 marks: 45 times 5 is 225. Divide it by 3.",
+       "has": "Task A, 45 marks: 75 minutes"
+      },
+      {
+       "type": "text",
+       "label": "Task B has the right time",
+       "fail": "30 marks: 30 times 5 is 150. Divide it by 3.",
+       "has": "Task B, 30 marks: 50 minutes"
+      },
+      {
+       "type": "text",
+       "label": "Task C has the right time",
+       "fail": "15 marks: 15 times 5 is 75. Divide it by 3.",
+       "has": "Task C, 15 marks: 25 minutes"
+      }
+     ],
+     "solution": [
+      "Type 75, 50 and 25 in the places of the words in capitals."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "My plan for Paper 4",
+        "m": [
+         [
+          19,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Task A, 45 marks: 75 minutes"
+       },
+       {
+        "t": "Task B, 30 marks: 50 minutes"
+       },
+       {
+        "t": "Task C, 15 marks: 25 minutes"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "practice-paper-1-pinball-palace",
+   "title": "Practice Paper 1: Pinball Palace",
+   "summary": "30 marks in 50 minutes: a list, dates, money, a filter and an If.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Before you start",
+     "html": "<p>This paper has <strong>30 marks</strong>. Set a clock to <strong>50 minutes</strong>. It is one long task, as in the exam.</p><p>Read all of it first. Which words tell you which tool to use?</p>",
+     "image": {
+      "src": "word-advanced/read-the-task.svg",
+      "alt": "Words in a task and what to do: only means filter, in the format means a date or number switch, if and otherwise mean If Then Else, calculate means a formula field",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Work in this order: list, fields, formats, rules, recipients, preview, merge, save."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Paper 1: the Pinball Palace Cup",
+     "html": "<p>An arcade invites its best players to a competition. <strong>30 marks.</strong></p><ol><li>Link the letter to <strong>players.xlsx</strong>. (1)</li><li>One <strong>field name</strong> in the list has a spelling mistake. Correct it. (2)</li><li>Put the right field in the place of each word in capitals: the name, the address, the town, the postcode and the greeting. (8)</li><li><strong>PLAYDATE</strong>: show the date in the format <strong>Saturday 3 July 2027</strong>. (3)</li><li><strong>SCORE</strong>: show the best score with a comma after the thousands and no decimals, such as <strong>640,250</strong>. (2)</li><li><strong>MONEY</strong>: if a player has been here <strong>20 times or more</strong> (Visits), print <strong>You play for free.</strong> Otherwise, print <strong>Please pay £6.00 at the door.</strong> with the fee of this player. (6)</li><li>Only players who are <strong>16 or older</strong> and have a best score of <strong>500000 or more</strong> get a letter. The letters are in the order of the last name, A to Z. (4)</li><li>Save the master document as <strong>PINBALL MASTER</strong>. Merge, and save the letters as <strong>PINBALL LETTERS</strong>. Both files are in <strong>Paper 4</strong>. (4)</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "TITLE FIRSTNAME LASTNAME"
+       },
+       {
+        "t": "ADDRESS"
+       },
+       {
+        "t": "TOWN"
+       },
+       {
+        "t": "POSTCODE"
+       },
+       {
+        "t": "Dear TITLE LASTNAME,"
+       },
+       {
+        "t": "You are invited to the Pinball Palace Cup on PLAYDATE. Your best score is SCORE points."
+       },
+       {
+        "t": "MONEY"
+       },
+       {
+        "t": "Pinball Palace, 1 Flipper Street"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter",
+       "editlist",
+       "rules:if,skip",
+       "codes",
+       "newfield",
+       "save"
+      ],
+      "lists": {
+       "players.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Adress",
+         "Town",
+         "Postcode",
+         "Age",
+         "Best_Score",
+         "Visits",
+         "Fee",
+         "Play_Date"
+        ],
+        "r": [
+         [
+          "Mr",
+          "Oscar",
+          "Bell",
+          "5 Lamp Street",
+          "Marlow Bridge",
+          "MB1 5LS",
+          19,
+          1250400,
+          34,
+          6,
+          "2027-07-03"
+         ],
+         [
+          "Ms",
+          "Priya",
+          "Nair",
+          "18 Canal Walk",
+          "Marlow Bridge",
+          "MB2 8CW",
+          27,
+          640250,
+          8,
+          6,
+          "2027-07-03"
+         ],
+         [
+          "Mrs",
+          "Greta",
+          "Holm",
+          "2 Bakers Row",
+          "Easton",
+          "ES4 2BR",
+          58,
+          98000,
+          3,
+          7.5,
+          "2027-07-04"
+         ],
+         [
+          "Mr",
+          "Tariq",
+          "Aziz",
+          "44 Mill Road",
+          "Easton",
+          "ES1 4MR",
+          15,
+          815900,
+          41,
+          6,
+          "2027-07-03"
+         ],
+         [
+          "Dr",
+          "Lena",
+          "Vogt",
+          "9 Park Side",
+          "Marlow Bridge",
+          "MB3 9PS",
+          36,
+          502100,
+          20,
+          7.5,
+          "2027-07-04"
+         ],
+         [
+          "Mr",
+          "Hugh",
+          "Carey",
+          "71 Station Hill",
+          "Upper Wick",
+          "UW7 1SH",
+          44,
+          499900,
+          25,
+          7.5,
+          "2027-07-04"
+         ],
+         [
+          "Miss",
+          "Zoe",
+          "Dunn",
+          "12 Orchard Lane",
+          "Upper Wick",
+          "UW2 1OL",
+          16,
+          730000,
+          12,
+          6,
+          "2027-07-03"
+         ],
+         [
+          "Mr",
+          "Ivo",
+          "Marek",
+          "30 Lamp Street",
+          "Marlow Bridge",
+          "MB1 3LS",
+          22,
+          2004750,
+          57,
+          6,
+          "2027-07-04"
+         ]
+        ]
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 4"
+       ],
+       "name": "Letter"
+      }
+     },
+     "hint": "Do the If without its field first. Then use Edit Field to put the fee into the second text.",
+     "checks": [
+      {
+       "type": "linked",
+       "label": "The letter is linked to players.xlsx",
+       "fail": "Your letter {got}. Click Select Recipients and choose players.xlsx.",
+       "is": "players.xlsx"
+      },
+      {
+       "type": "list_is",
+       "label": "The field name is correct",
+       "fail": "The list {got}. Click Edit Recipient List, then Edit.",
+       "fields": [
+        "Title",
+        "First_Name",
+        "Last_Name",
+        "Address",
+        "Town",
+        "Postcode",
+        "Age",
+        "Best_Score",
+        "Visits",
+        "Fee",
+        "Play_Date"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The address of Oscar is right",
+       "fail": "The letter for Oscar {got}. Click Preview Results and read this letter.",
+       "for": "Oscar",
+       "has": [
+        "Mr Oscar Bell\n5 Lamp Street\nMarlow Bridge\nMB1 5LS"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Priya says “Dear Ms Nair,”",
+       "fail": "The letter for Priya {got}. Click Preview Results and read this letter.",
+       "for": "Priya",
+       "has": [
+        "Dear Ms Nair,"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The date is right",
+       "fail": "The letter for Oscar {got}. Click Preview Results and read this letter.",
+       "for": "Oscar",
+       "has": [
+        "on Saturday 3 July 2027."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The score has a comma",
+       "fail": "The letter for Priya {got}. Click Preview Results and read this letter.",
+       "for": "Priya",
+       "has": [
+        "Your best score is 640,250 points."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "Oscar was here 34 times: he plays for free",
+       "fail": "The letter for Oscar {got}. Click Preview Results and read this letter.",
+       "for": "Oscar",
+       "has": [
+        "You play for free."
+       ],
+       "lacks": [
+        "Please pay"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "Priya was here 8 times: she pays £6.00",
+       "fail": "The letter for Priya {got}. Click Preview Results and read this letter.",
+       "for": "Priya",
+       "has": [
+        "Please pay £6.00 at the door."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "Lena was here exactly 20 times: she plays for free",
+       "fail": "The letter for Lena {got}. Click Preview Results and read this letter.",
+       "for": "Lena",
+       "has": [
+        "You play for free."
+       ]
+      },
+      {
+       "type": "code",
+       "label": "The money is one If field with the fee inside",
+       "fail": "The letter {got}. Use If...Then...Else, then Edit Field.",
+       "has": [
+        "IF {",
+        "Visits",
+        "Fee"
+       ]
+      },
+      {
+       "type": "who",
+       "label": "The right five players get a letter, in the order of the last name",
+       "fail": "Your merge {got}. Look at the filter, And, and the sort order.",
+       "is": [
+        "Oscar",
+        "Zoe",
+        "Ivo",
+        "Priya",
+        "Lena"
+       ],
+       "order": true
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as PINBALL MASTER.docx in Paper 4",
+       "fail": "Your file {got}. Click Save As, type PINBALL MASTER exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "PINBALL MASTER",
+       "file_type": "docx",
+       "folder": "Paper 4"
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are saved as PINBALL LETTERS in Paper 4",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents, then Save As.",
+       "name": "PINBALL LETTERS",
+       "folder": "Paper 4"
+      }
+     ],
+     "solution": [
+      "Click Select Recipients and choose players.xlsx.",
+      "Click Edit Recipient List, then Edit. Change the field name Adress to Address. Click OK.",
+      "Select TITLE. Click Insert Merge Field and choose Title.",
+      "Select FIRSTNAME. Click Insert Merge Field and choose First_Name.",
+      "Select LASTNAME. Click Insert Merge Field and choose Last_Name.",
+      "Select ADDRESS. Click Insert Merge Field and choose Address.",
+      "Select TOWN. Click Insert Merge Field and choose Town.",
+      "Select POSTCODE. Click Insert Merge Field and choose Postcode.",
+      "Select TITLE. Click Insert Merge Field and choose Title.",
+      "Select LASTNAME. Click Insert Merge Field and choose Last_Name.",
+      "Select PLAYDATE. Insert Play_Date. Then click Edit Field and add the date format: MERGEFIELD Play_Date \\@ \"dddd d MMMM yyyy\"",
+      "Select SCORE. Insert Best_Score. Then click Edit Field and add \\# \"#,##0\"",
+      "Select MONEY. Rules > If...Then...Else: Visits, Greater than or equal, 20. First text: You play for free. Second text: Please pay X at the door. Then use Edit Field and put the field Fee with \\# \"£0.00\" in the place of X.",
+      "Click Edit Recipient List, then Filter: Best_Score, Greater than or equal, 500000, And Age, Greater than or equal, 16. Then Sort: Last_Name, Ascending. Click OK.",
+      "Click Save As. File name: PINBALL MASTER. Save as type: Word Document (*.docx). Folder: Paper 4. Click Save.",
+      "Click Finish & Merge > Edit Individual Documents, leave All and click OK.",
+      "With the finished letters in front, click Save As. File name: PINBALL LETTERS. Folder: Paper 4."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼ ￼ ￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.1;0.1;line;0,0,0,0;MERGEFIELD%20Postcode"
+         ]
+        ]
+       },
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You are invited to the Pinball Palace Cup on ￼. Your best score is ￼ points.",
+        "m": [
+         [
+          45,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Play_Date%20%5C%40%20%22dddd%20d%20MMMM%20yyyy%22"
+         ],
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20Best_Score%20%5C%23%20%22%23%2C%23%230%22"
+         ],
+         [
+          8,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Visits%20%7D%20%3E%3D%2020%20%22You%20play%20for%20free.%22%20%22Please%20pay%20%7B%20MERGEFIELD%20Fee%20%5C%23%20%22%C2%A30.00%22%20%7D%20at%20the%20door.%22"
+         ]
+        ]
+       },
+       {
+        "t": "Pinball Palace, 1 Flipper Street"
+       }
+      ],
+      "saved": {
+       "name": "PINBALL MASTER",
+       "folder": "Paper 4",
+       "type": "docx"
+      },
+      "jobs": {
+       "src": "players.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Age",
+         "Best_Score",
+         "Visits",
+         "Fee",
+         "Play_Date"
+        ],
+        "r": [
+         [
+          "Mr",
+          "Oscar",
+          "Bell",
+          "5 Lamp Street",
+          "Marlow Bridge",
+          "MB1 5LS",
+          19,
+          1250400,
+          34,
+          6,
+          "2027-07-03"
+         ],
+         [
+          "Ms",
+          "Priya",
+          "Nair",
+          "18 Canal Walk",
+          "Marlow Bridge",
+          "MB2 8CW",
+          27,
+          640250,
+          8,
+          6,
+          "2027-07-03"
+         ],
+         [
+          "Mrs",
+          "Greta",
+          "Holm",
+          "2 Bakers Row",
+          "Easton",
+          "ES4 2BR",
+          58,
+          98000,
+          3,
+          7.5,
+          "2027-07-04"
+         ],
+         [
+          "Mr",
+          "Tariq",
+          "Aziz",
+          "44 Mill Road",
+          "Easton",
+          "ES1 4MR",
+          15,
+          815900,
+          41,
+          6,
+          "2027-07-03"
+         ],
+         [
+          "Dr",
+          "Lena",
+          "Vogt",
+          "9 Park Side",
+          "Marlow Bridge",
+          "MB3 9PS",
+          36,
+          502100,
+          20,
+          7.5,
+          "2027-07-04"
+         ],
+         [
+          "Mr",
+          "Hugh",
+          "Carey",
+          "71 Station Hill",
+          "Upper Wick",
+          "UW7 1SH",
+          44,
+          499900,
+          25,
+          7.5,
+          "2027-07-04"
+         ],
+         [
+          "Miss",
+          "Zoe",
+          "Dunn",
+          "12 Orchard Lane",
+          "Upper Wick",
+          "UW2 1OL",
+          16,
+          730000,
+          12,
+          6,
+          "2027-07-03"
+         ],
+         [
+          "Mr",
+          "Ivo",
+          "Marek",
+          "30 Lamp Street",
+          "Marlow Bridge",
+          "MB1 3LS",
+          22,
+          2004750,
+          57,
+          6,
+          "2027-07-04"
+         ]
+        ]
+       },
+       "rec": {
+        "filter": [
+         [
+          "Best_Score",
+          ">=",
+          "500000",
+          "and"
+         ],
+         [
+          "Age",
+          ">=",
+          "16",
+          "and"
+         ]
+        ],
+        "sort": [
+         [
+          "Last_Name",
+          0
+         ]
+        ]
+       },
+       "merged": {
+        "saved": {
+         "name": "PINBALL LETTERS",
+         "folder": "Paper 4"
+        }
+       }
+      }
+     },
+     "word": {
+      "exam": true,
+      "title": "Exam tip: test the number on the line",
+      "note": "Lena was here exactly 20 times. Zoe is exactly 16. Look at these letters first: they show whether you need > or >=."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Mark your own work",
+     "html": "<p>How did it go? For each point, look at the finished letters.</p><ul><li><strong>8 marks</strong> are for single fields with the right spaces and commas. They are easy marks, so do not lose them.</li><li><strong>9 marks</strong> are for date, score and the filter with the order.</li><li><strong>6 marks</strong> are for one If field. If you get lost there, save your work and go on. Come back at the end.</li></ul><p><strong>Written question (4 marks):</strong> The arcade could also use Skip Record If to leave people out. Compare the two methods.</p><details class=\"pc-answer\"><summary>Show a model answer</summary><ul><li>A filter is set in the recipient list, not in the letter.</li><li>It can have more than one rule, with And and Or.</li><li>Skip Record If is a field in the master document, so it can be seen in the field codes.</li><li>Skip Record If names the people who do not get a letter; a filter names the people who do.</li></ul></details>"
+    }
+   ]
+  },
+  {
+   "id": "practice-paper-2-button-lane",
+   "title": "Practice Paper 2: Button Lane Sewing Club",
+   "summary": "30 marks in 50 minutes: a nested If, two sets of letters, and labels.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three tasks, one list",
+     "html": "<p>This paper has <strong>30 marks</strong> in three tasks: 16, 5 and 9. Set your clock to <strong>50 minutes</strong>.</p><p>Task 1 and Task 2 use the same letter. The members get one set, and the guests get another set.</p>",
+     "image": {
+      "src": "word-advanced/two-sets-from-one-master.svg",
+      "alt": "One master document. With the filter Member equal to Yes it makes one set of letters, with No it makes the other set",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "For two sets of letters: filter, merge, save. Then change the filter, merge and save again."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Task 1: letters for the members",
+     "html": "<p><strong>16 marks.</strong></p><ol><li>Link the letter to <strong>sewers.xlsx</strong>. (1)</li><li>Insert the fields for the name, the address, the town, the greeting and the course. (4)</li><li><strong>STARTDATE</strong>: in the format <strong>6 September 2027</strong>. (1)</li><li><strong>TOTAL</strong>: a formula field, <strong>Hours times Price</strong>, with £ and two decimals. (3)</li><li><strong>WELCOME</strong>: one field with three texts. (4)<ul><li>Courses_Before is 0: <strong>This is your first course with us. Welcome!</strong></li><li>5 or less: <strong>It is good to see you again.</strong></li><li>more than 5: <strong>You are one of our regulars, so tea is free.</strong></li></ul></li><li>Only <strong>members</strong> get this letter (Member is Yes). (1)</li><li>Save as <strong>SEWING MASTER</strong> and the letters as <strong>MEMBER LETTERS</strong>, both in <strong>Paper 4</strong>. (2)</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "TITLE FIRSTNAME LASTNAME"
+       },
+       {
+        "t": "ADDRESS"
+       },
+       {
+        "t": "TOWN"
+       },
+       {
+        "t": "Dear TITLE LASTNAME,"
+       },
+       {
+        "t": "Your course COURSE starts on STARTDATE. The price for all hours together is TOTAL."
+       },
+       {
+        "t": "WELCOME"
+       },
+       {
+        "t": "Button Lane Sewing Club"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter",
+       "rules:if,skip",
+       "codes",
+       "newfield",
+       "save"
+      ],
+      "lists": {
+       "sewers.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Member",
+         "Course",
+         "Start_Date",
+         "Courses_Before",
+         "Hours",
+         "Price"
+        ],
+        "r": [
+         [
+          "Mrs",
+          "Alma",
+          "Petrov",
+          "3 Button Lane",
+          "Thimble Green",
+          "Yes",
+          "Curtains",
+          "2027-09-06",
+          7,
+          6,
+          8
+         ],
+         [
+          "Mr",
+          "Bo",
+          "Larsen",
+          "16 Wool Street",
+          "Thimble Green",
+          "No",
+          "First Stitches",
+          "2027-09-07",
+          0,
+          4,
+          9.5
+         ],
+         [
+          "Ms",
+          "Cleo",
+          "Santos",
+          "28 Needle Court",
+          "Hemford",
+          "No",
+          "Quilts",
+          "2027-10-04",
+          2,
+          10,
+          9.5
+         ],
+         [
+          "Mr",
+          "Dev",
+          "Kapoor",
+          "5 Cotton Row",
+          "Hemford",
+          "Yes",
+          "First Stitches",
+          "2027-09-07",
+          0,
+          4,
+          8
+         ],
+         [
+          "Dr",
+          "Edith",
+          "Moss",
+          "41 Wool Street",
+          "Thimble Green",
+          "Yes",
+          "Quilts",
+          "2027-10-04",
+          5,
+          10,
+          8
+         ],
+         [
+          "Miss",
+          "Flora",
+          "Keane",
+          "8 Station Yard",
+          "Hemford",
+          "No",
+          "Zips and Pockets",
+          "2027-09-20",
+          6,
+          3,
+          9.5
+         ],
+         [
+          "Mr",
+          "Gil",
+          "Brandao",
+          "19 Button Lane",
+          "Thimble Green",
+          "Yes",
+          "Zips and Pockets",
+          "2027-09-20",
+          3,
+          3,
+          8
+         ]
+        ]
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 4"
+       ],
+       "name": "Letter"
+      }
+     },
+     "hint": "Draw the decision tree for WELCOME first. Test it with Dev (0), Edith (5) and Alma (7).",
+     "checks": [
+      {
+       "type": "linked",
+       "label": "The letter is linked to sewers.xlsx",
+       "fail": "Your letter {got}. Click Select Recipients and choose sewers.xlsx.",
+       "is": "sewers.xlsx"
+      },
+      {
+       "type": "letter",
+       "label": "The address and the greeting of Alma are right",
+       "fail": "The letter for Alma {got}. Click Preview Results and read this letter.",
+       "for": "Alma",
+       "has": [
+        "Mrs Alma Petrov\n3 Button Lane\nThimble Green\nDear Mrs Petrov,"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The course and the date are right",
+       "fail": "The letter for Alma {got}. Click Preview Results and read this letter.",
+       "for": "Alma",
+       "has": [
+        "Your course Curtains starts on 6 September 2027."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The price is right: 6 hours for £8",
+       "fail": "The letter for Alma {got}. Click Preview Results and read this letter.",
+       "for": "Alma",
+       "has": [
+        "together is £48.00."
+       ]
+      },
+      {
+       "type": "code",
+       "label": "The price is a formula",
+       "fail": "The letter {got}. Use Insert Field { } and start with =",
+       "has": [
+        "=",
+        "Hours",
+        "Price"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "Dev has no courses before: welcome",
+       "fail": "The letter for Dev {got}. Click Preview Results and read this letter.",
+       "for": "Dev",
+       "has": [
+        "This is your first course with us. Welcome!"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "Edith has exactly 5: good to see you again",
+       "fail": "The letter for Edith {got}. Click Preview Results and read this letter.",
+       "for": "Edith",
+       "has": [
+        "It is good to see you again."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "Alma has 7: tea is free",
+       "fail": "The letter for Alma {got}. Click Preview Results and read this letter.",
+       "for": "Alma",
+       "has": [
+        "so tea is free."
+       ]
+      },
+      {
+       "type": "code",
+       "label": "The three texts are in one field",
+       "fail": "The letter {got}. Use a nested If.",
+       "has": [
+        "IF {",
+        "Courses_Before",
+        "first course",
+        "see you again",
+        "tea is free"
+       ]
+      },
+      {
+       "type": "who",
+       "label": "Only the four members get a letter",
+       "fail": "Your merge {got}. Filter: Member, Equal to, Yes.",
+       "is": [
+        "Alma",
+        "Dev",
+        "Edith",
+        "Gil"
+       ]
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as SEWING MASTER.docx in Paper 4",
+       "fail": "Your file {got}. Click Save As, type SEWING MASTER exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "SEWING MASTER",
+       "file_type": "docx",
+       "folder": "Paper 4"
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are saved as MEMBER LETTERS in Paper 4",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents, then Save As.",
+       "name": "MEMBER LETTERS",
+       "folder": "Paper 4"
+      }
+     ],
+     "solution": [
+      "Click Select Recipients and choose sewers.xlsx.",
+      "Select TITLE. Click Insert Merge Field and choose Title.",
+      "Select FIRSTNAME. Click Insert Merge Field and choose First_Name.",
+      "Select LASTNAME. Click Insert Merge Field and choose Last_Name.",
+      "Select ADDRESS. Click Insert Merge Field and choose Address.",
+      "Select TOWN. Click Insert Merge Field and choose Town.",
+      "Select TITLE. Click Insert Merge Field and choose Title.",
+      "Select LASTNAME. Click Insert Merge Field and choose Last_Name.",
+      "Select COURSE. Click Insert Merge Field and choose Course.",
+      "Select STARTDATE. Insert Start_Date. Edit Field: MERGEFIELD Start_Date \\@ \"d MMMM yyyy\"",
+      "Select TOTAL. Click Insert Field { }. The code is = { MERGEFIELD Hours } * { MERGEFIELD Price } \\# \"£0.00\"",
+      "Select WELCOME. Rules > If...Then...Else: Courses_Before, Equal to, 0, with the first text. Then use Edit Field: the second text is another { IF ... <= 5 ... } with the other two texts.",
+      "Click Edit Recipient List, then Filter: Member, Equal to, Yes. Click OK.",
+      "Click Save As. File name: SEWING MASTER. Save as type: Word Document (*.docx). Folder: Paper 4. Click Save.",
+      "Click Finish & Merge > Edit Individual Documents, leave All and click OK.",
+      "With the finished letters in front, click Save As. File name: MEMBER LETTERS. Folder: Paper 4."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼ ￼ ￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ]
+       },
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course ￼ starts on ￼. The price for all hours together is ￼.",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          11,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20Start_Date%20%5C%40%20%22d%20MMMM%20yyyy%22"
+         ],
+         [
+          38,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;%3D%20%7B%20MERGEFIELD%20Hours%20%7D%20%2A%20%7B%20MERGEFIELD%20Price%20%7D%20%5C%23%20%22%C2%A30.00%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Courses_Before%20%7D%20%3D%200%20%22This%20is%20your%20first%20course%20with%20us.%20Welcome%21%22%20%22%7B%20IF%20%7B%20MERGEFIELD%20Courses_Before%20%7D%20%3C%3D%205%20%22It%20is%20good%20to%20see%20you%20again.%22%20%22You%20are%20one%20of%20our%20regulars%2C%20so%20tea%20is%20free.%22%20%7D%22"
+         ]
+        ]
+       },
+       {
+        "t": "Button Lane Sewing Club"
+       }
+      ],
+      "saved": {
+       "name": "SEWING MASTER",
+       "folder": "Paper 4",
+       "type": "docx"
+      },
+      "jobs": {
+       "src": "sewers.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Member",
+         "Course",
+         "Start_Date",
+         "Courses_Before",
+         "Hours",
+         "Price"
+        ],
+        "r": [
+         [
+          "Mrs",
+          "Alma",
+          "Petrov",
+          "3 Button Lane",
+          "Thimble Green",
+          "Yes",
+          "Curtains",
+          "2027-09-06",
+          7,
+          6,
+          8
+         ],
+         [
+          "Mr",
+          "Bo",
+          "Larsen",
+          "16 Wool Street",
+          "Thimble Green",
+          "No",
+          "First Stitches",
+          "2027-09-07",
+          0,
+          4,
+          9.5
+         ],
+         [
+          "Ms",
+          "Cleo",
+          "Santos",
+          "28 Needle Court",
+          "Hemford",
+          "No",
+          "Quilts",
+          "2027-10-04",
+          2,
+          10,
+          9.5
+         ],
+         [
+          "Mr",
+          "Dev",
+          "Kapoor",
+          "5 Cotton Row",
+          "Hemford",
+          "Yes",
+          "First Stitches",
+          "2027-09-07",
+          0,
+          4,
+          8
+         ],
+         [
+          "Dr",
+          "Edith",
+          "Moss",
+          "41 Wool Street",
+          "Thimble Green",
+          "Yes",
+          "Quilts",
+          "2027-10-04",
+          5,
+          10,
+          8
+         ],
+         [
+          "Miss",
+          "Flora",
+          "Keane",
+          "8 Station Yard",
+          "Hemford",
+          "No",
+          "Zips and Pockets",
+          "2027-09-20",
+          6,
+          3,
+          9.5
+         ],
+         [
+          "Mr",
+          "Gil",
+          "Brandao",
+          "19 Button Lane",
+          "Thimble Green",
+          "Yes",
+          "Zips and Pockets",
+          "2027-09-20",
+          3,
+          3,
+          8
+         ]
+        ]
+       },
+       "rec": {
+        "filter": [
+         [
+          "Member",
+          "=",
+          "Yes",
+          "and"
+         ]
+        ]
+       },
+       "merged": {
+        "saved": {
+         "name": "MEMBER LETTERS",
+         "folder": "Paper 4"
+        }
+       }
+      }
+     },
+     "word": {
+      "exam": true,
+      "title": "Exam tip: draw it first",
+      "note": "For three texts, write the questions on paper: is it 0? If not, is it 5 or less? Then type the field."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Task 2: letters for the guests",
+     "html": "<p><strong>5 marks.</strong> The master document of Task 1 is open.</p><ol><li>Under the line with the If field, add a new line: <strong>Become a member and save £1.50 an hour.</strong> (1)</li><li>Now only people who are <strong>not</strong> members get a letter. (2)</li><li>Save the master as <strong>SEWING GUEST MASTER</strong> and the letters as <strong>GUEST LETTERS</strong>, both in <strong>Paper 4</strong>. (2)</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼ ￼ ￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ]
+       },
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course ￼ starts on ￼. The price for all hours together is ￼.",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          11,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20Start_Date%20%5C%40%20%22d%20MMMM%20yyyy%22"
+         ],
+         [
+          38,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;%3D%20%7B%20MERGEFIELD%20Hours%20%7D%20%2A%20%7B%20MERGEFIELD%20Price%20%7D%20%5C%23%20%22%C2%A30.00%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Courses_Before%20%7D%20%3D%200%20%22This%20is%20your%20first%20course%20with%20us.%20Welcome%21%22%20%22%7B%20IF%20%7B%20MERGEFIELD%20Courses_Before%20%7D%20%3C%3D%205%20%22It%20is%20good%20to%20see%20you%20again.%22%20%22You%20are%20one%20of%20our%20regulars%2C%20so%20tea%20is%20free.%22%20%7D%22"
+         ]
+        ]
+       },
+       {
+        "t": "Button Lane Sewing Club"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "sortfilter",
+       "rules:if,skip",
+       "codes",
+       "newfield",
+       "save"
+      ],
+      "lists": {
+       "sewers.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Member",
+         "Course",
+         "Start_Date",
+         "Courses_Before",
+         "Hours",
+         "Price"
+        ],
+        "r": [
+         [
+          "Mrs",
+          "Alma",
+          "Petrov",
+          "3 Button Lane",
+          "Thimble Green",
+          "Yes",
+          "Curtains",
+          "2027-09-06",
+          7,
+          6,
+          8
+         ],
+         [
+          "Mr",
+          "Bo",
+          "Larsen",
+          "16 Wool Street",
+          "Thimble Green",
+          "No",
+          "First Stitches",
+          "2027-09-07",
+          0,
+          4,
+          9.5
+         ],
+         [
+          "Ms",
+          "Cleo",
+          "Santos",
+          "28 Needle Court",
+          "Hemford",
+          "No",
+          "Quilts",
+          "2027-10-04",
+          2,
+          10,
+          9.5
+         ],
+         [
+          "Mr",
+          "Dev",
+          "Kapoor",
+          "5 Cotton Row",
+          "Hemford",
+          "Yes",
+          "First Stitches",
+          "2027-09-07",
+          0,
+          4,
+          8
+         ],
+         [
+          "Dr",
+          "Edith",
+          "Moss",
+          "41 Wool Street",
+          "Thimble Green",
+          "Yes",
+          "Quilts",
+          "2027-10-04",
+          5,
+          10,
+          8
+         ],
+         [
+          "Miss",
+          "Flora",
+          "Keane",
+          "8 Station Yard",
+          "Hemford",
+          "No",
+          "Zips and Pockets",
+          "2027-09-20",
+          6,
+          3,
+          9.5
+         ],
+         [
+          "Mr",
+          "Gil",
+          "Brandao",
+          "19 Button Lane",
+          "Thimble Green",
+          "Yes",
+          "Zips and Pockets",
+          "2027-09-20",
+          3,
+          3,
+          8
+         ]
+        ]
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 4"
+       ],
+       "name": "Letter"
+      },
+      "jobs": {
+       "src": "sewers.xlsx",
+       "rec": {
+        "filter": [
+         [
+          "Member",
+          "=",
+          "Yes",
+          "and"
+         ]
+        ]
+       }
+      }
+     },
+     "hint": "Change the value in the filter from Yes to No. Do not delete the first set: it has another name.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The new line is in the letter",
+       "fail": "The letter for Bo {got}. Click Preview Results and read this letter.",
+       "for": "Bo",
+       "has": [
+        "Become a member and save £1.50 an hour."
+       ]
+      },
+      {
+       "type": "who",
+       "label": "Only the three guests get a letter",
+       "fail": "Your merge {got}. Filter: Member, Equal to, No.",
+       "is": [
+        "Bo",
+        "Cleo",
+        "Flora"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The new line is right under the If field",
+       "fail": "The letter for Cleo {got}. Click Preview Results and read this letter.",
+       "for": "Cleo",
+       "has": [
+        "It is good to see you again.\nBecome a member"
+       ]
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as SEWING GUEST MASTER.docx in Paper 4",
+       "fail": "Your file {got}. Click Save As, type SEWING GUEST MASTER exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "SEWING GUEST MASTER",
+       "file_type": "docx",
+       "folder": "Paper 4"
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are saved as GUEST LETTERS in Paper 4",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents, then Save As.",
+       "name": "GUEST LETTERS",
+       "folder": "Paper 4"
+      }
+     ],
+     "solution": [
+      "Click at the end of the line with the If field. Press Enter and type: Become a member and save £1.50 an hour.",
+      "Click Edit Recipient List, then Filter: Member, Equal to, No. Click OK.",
+      "Click Save As. File name: SEWING GUEST MASTER. Save as type: Word Document (*.docx). Folder: Paper 4. Click Save.",
+      "Click Finish & Merge > Edit Individual Documents, leave All and click OK.",
+      "With the finished letters in front, click Save As. File name: GUEST LETTERS. Folder: Paper 4."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼ ￼ ￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ]
+       },
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course ￼ starts on ￼. The price for all hours together is ￼.",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          11,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20Start_Date%20%5C%40%20%22d%20MMMM%20yyyy%22"
+         ],
+         [
+          38,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;%3D%20%7B%20MERGEFIELD%20Hours%20%7D%20%2A%20%7B%20MERGEFIELD%20Price%20%7D%20%5C%23%20%22%C2%A30.00%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;IF%20%7B%20MERGEFIELD%20Courses_Before%20%7D%20%3D%200%20%22This%20is%20your%20first%20course%20with%20us.%20Welcome%21%22%20%22%7B%20IF%20%7B%20MERGEFIELD%20Courses_Before%20%7D%20%3C%3D%205%20%22It%20is%20good%20to%20see%20you%20again.%22%20%22You%20are%20one%20of%20our%20regulars%2C%20so%20tea%20is%20free.%22%20%7D%22"
+         ]
+        ]
+       },
+       "Become a member and save £1.50 an hour.",
+       {
+        "t": "Button Lane Sewing Club"
+       }
+      ],
+      "saved": {
+       "name": "SEWING GUEST MASTER",
+       "folder": "Paper 4",
+       "type": "docx"
+      },
+      "jobs": {
+       "src": "sewers.xlsx",
+       "rec": {
+        "filter": [
+         [
+          "Member",
+          "=",
+          "No",
+          "and"
+         ]
+        ]
+       },
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Member",
+         "Course",
+         "Start_Date",
+         "Courses_Before",
+         "Hours",
+         "Price"
+        ],
+        "r": [
+         [
+          "Mrs",
+          "Alma",
+          "Petrov",
+          "3 Button Lane",
+          "Thimble Green",
+          "Yes",
+          "Curtains",
+          "2027-09-06",
+          7,
+          6,
+          8
+         ],
+         [
+          "Mr",
+          "Bo",
+          "Larsen",
+          "16 Wool Street",
+          "Thimble Green",
+          "No",
+          "First Stitches",
+          "2027-09-07",
+          0,
+          4,
+          9.5
+         ],
+         [
+          "Ms",
+          "Cleo",
+          "Santos",
+          "28 Needle Court",
+          "Hemford",
+          "No",
+          "Quilts",
+          "2027-10-04",
+          2,
+          10,
+          9.5
+         ],
+         [
+          "Mr",
+          "Dev",
+          "Kapoor",
+          "5 Cotton Row",
+          "Hemford",
+          "Yes",
+          "First Stitches",
+          "2027-09-07",
+          0,
+          4,
+          8
+         ],
+         [
+          "Dr",
+          "Edith",
+          "Moss",
+          "41 Wool Street",
+          "Thimble Green",
+          "Yes",
+          "Quilts",
+          "2027-10-04",
+          5,
+          10,
+          8
+         ],
+         [
+          "Miss",
+          "Flora",
+          "Keane",
+          "8 Station Yard",
+          "Hemford",
+          "No",
+          "Zips and Pockets",
+          "2027-09-20",
+          6,
+          3,
+          9.5
+         ],
+         [
+          "Mr",
+          "Gil",
+          "Brandao",
+          "19 Button Lane",
+          "Thimble Green",
+          "Yes",
+          "Zips and Pockets",
+          "2027-09-20",
+          3,
+          3,
+          8
+         ]
+        ]
+       },
+       "merged": {
+        "saved": {
+         "name": "GUEST LETTERS",
+         "folder": "Paper 4"
+        }
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Task 3: labels for everybody",
+     "html": "<p><strong>9 marks.</strong> Everybody gets a box with cloth.</p><ol><li>Link the page to <strong>sewers.xlsx</strong>. (1)</li><li>Make a new label: name <strong>Course Label</strong>, height <strong>4 cm</strong>, width <strong>9 cm</strong>, <strong>2</strong> across, <strong>6</strong> down. (3)</li><li>First line: first name and last name. Second line: the course. Fill the whole sheet. (2)</li><li>The labels are in the order of the last name. (1)</li><li>Save as <strong>SEWING LABEL MASTER</strong> and the finished labels as <strong>SEWING LABELS</strong>, both in <strong>Paper 4</strong>. (2)</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "kinds",
+       "labels",
+       "newlabel",
+       "recip",
+       "sortfilter",
+       "codes",
+       "save"
+      ],
+      "lists": {
+       "sewers.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Member",
+         "Course",
+         "Start_Date",
+         "Courses_Before",
+         "Hours",
+         "Price"
+        ],
+        "r": [
+         [
+          "Mrs",
+          "Alma",
+          "Petrov",
+          "3 Button Lane",
+          "Thimble Green",
+          "Yes",
+          "Curtains",
+          "2027-09-06",
+          7,
+          6,
+          8
+         ],
+         [
+          "Mr",
+          "Bo",
+          "Larsen",
+          "16 Wool Street",
+          "Thimble Green",
+          "No",
+          "First Stitches",
+          "2027-09-07",
+          0,
+          4,
+          9.5
+         ],
+         [
+          "Ms",
+          "Cleo",
+          "Santos",
+          "28 Needle Court",
+          "Hemford",
+          "No",
+          "Quilts",
+          "2027-10-04",
+          2,
+          10,
+          9.5
+         ],
+         [
+          "Mr",
+          "Dev",
+          "Kapoor",
+          "5 Cotton Row",
+          "Hemford",
+          "Yes",
+          "First Stitches",
+          "2027-09-07",
+          0,
+          4,
+          8
+         ],
+         [
+          "Dr",
+          "Edith",
+          "Moss",
+          "41 Wool Street",
+          "Thimble Green",
+          "Yes",
+          "Quilts",
+          "2027-10-04",
+          5,
+          10,
+          8
+         ],
+         [
+          "Miss",
+          "Flora",
+          "Keane",
+          "8 Station Yard",
+          "Hemford",
+          "No",
+          "Zips and Pockets",
+          "2027-09-20",
+          6,
+          3,
+          9.5
+         ],
+         [
+          "Mr",
+          "Gil",
+          "Brandao",
+          "19 Button Lane",
+          "Thimble Green",
+          "Yes",
+          "Zips and Pockets",
+          "2027-09-20",
+          3,
+          3,
+          8
+         ]
+        ]
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 4"
+       ],
+       "name": "Letter"
+      }
+     },
+     "hint": "Members and guests get a label, so you need no filter here.",
+     "checks": [
+      {
+       "type": "linked",
+       "label": "The letter is linked to sewers.xlsx",
+       "fail": "Your letter {got}. Click Select Recipients and choose sewers.xlsx.",
+       "is": "sewers.xlsx"
+      },
+      {
+       "type": "label",
+       "label": "The label has the right name and size",
+       "fail": "Your page {got}. Click Start Mail Merge > Labels.",
+       "is": {
+        "name": "Course Label",
+        "h": 4,
+        "w": 9,
+        "a": 2,
+        "d": 6
+       }
+      },
+      {
+       "type": "result",
+       "label": "All seven labels are right and in order",
+       "fail": "The finished merge {got}. Look at the first label, Update Labels and the sort order.",
+       "has": [
+        "Gil Brandao\nZips and Pockets",
+        "Dev Kapoor\nFirst Stitches",
+        "Alma Petrov\nCurtains",
+        "Cleo Santos\nQuilts"
+       ],
+       "docs": 1
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as SEWING LABEL MASTER.docx in Paper 4",
+       "fail": "Your file {got}. Click Save As, type SEWING LABEL MASTER exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "SEWING LABEL MASTER",
+       "file_type": "docx",
+       "folder": "Paper 4"
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are saved as SEWING LABELS in Paper 4",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents, then Save As.",
+       "name": "SEWING LABELS",
+       "folder": "Paper 4"
+      }
+     ],
+     "solution": [
+      "Click Select Recipients and choose sewers.xlsx.",
+      "Click Edit Recipient List, then Sort: Last_Name, Ascending. Click OK.",
+      "Click Start Mail Merge > Labels > New Label. Name Course Label, height 4, width 9, across 2, down 6. Click OK.",
+      "In the first label: First_Name, a space, Last_Name, Enter, Course.",
+      "Click Update Labels.",
+      "Click Save As. File name: SEWING LABEL MASTER. Save as type: Word Document (*.docx). Folder: Paper 4. Click Save.",
+      "Click Finish & Merge > Edit Individual Documents, leave All and click OK.",
+      "With the finished letters in front, click Save As. File name: SEWING LABELS. Folder: Paper 4."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼ ￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "0,0,1,1;none;tlbr;0;7.8,7.8"
+       },
+       {
+        "t": "￼￼ ￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "5,0,1,1;none;tlbr"
+       },
+       {
+        "t": "￼￼ ￼\n￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;NEXT"
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ]
+        ],
+        "f": "ls:1 sa:0 rh:3.5",
+        "c": "5,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "saved": {
+       "name": "SEWING LABEL MASTER",
+       "folder": "Paper 4",
+       "type": "docx"
+      },
+      "jobs": {
+       "src": "sewers.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Member",
+         "Course",
+         "Start_Date",
+         "Courses_Before",
+         "Hours",
+         "Price"
+        ],
+        "r": [
+         [
+          "Mrs",
+          "Alma",
+          "Petrov",
+          "3 Button Lane",
+          "Thimble Green",
+          "Yes",
+          "Curtains",
+          "2027-09-06",
+          7,
+          6,
+          8
+         ],
+         [
+          "Mr",
+          "Bo",
+          "Larsen",
+          "16 Wool Street",
+          "Thimble Green",
+          "No",
+          "First Stitches",
+          "2027-09-07",
+          0,
+          4,
+          9.5
+         ],
+         [
+          "Ms",
+          "Cleo",
+          "Santos",
+          "28 Needle Court",
+          "Hemford",
+          "No",
+          "Quilts",
+          "2027-10-04",
+          2,
+          10,
+          9.5
+         ],
+         [
+          "Mr",
+          "Dev",
+          "Kapoor",
+          "5 Cotton Row",
+          "Hemford",
+          "Yes",
+          "First Stitches",
+          "2027-09-07",
+          0,
+          4,
+          8
+         ],
+         [
+          "Dr",
+          "Edith",
+          "Moss",
+          "41 Wool Street",
+          "Thimble Green",
+          "Yes",
+          "Quilts",
+          "2027-10-04",
+          5,
+          10,
+          8
+         ],
+         [
+          "Miss",
+          "Flora",
+          "Keane",
+          "8 Station Yard",
+          "Hemford",
+          "No",
+          "Zips and Pockets",
+          "2027-09-20",
+          6,
+          3,
+          9.5
+         ],
+         [
+          "Mr",
+          "Gil",
+          "Brandao",
+          "19 Button Lane",
+          "Thimble Green",
+          "Yes",
+          "Zips and Pockets",
+          "2027-09-20",
+          3,
+          3,
+          8
+         ]
+        ]
+       },
+       "rec": {
+        "sort": [
+         [
+          "Last_Name",
+          0
+         ]
+        ]
+       },
+       "kind": "labels",
+       "label": {
+        "name": "Course Label",
+        "h": 4,
+        "w": 9,
+        "a": 2,
+        "d": 6
+       },
+       "merged": {
+        "saved": {
+         "name": "SEWING LABELS",
+         "folder": "Paper 4"
+        }
+       }
+      }
+     },
+     "word": {
+      "exam": true,
+      "title": "Exam tip: labels last or first?",
+      "note": "Labels are quick marks. If the nested If takes too long, do the labels first and come back."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Mark your own work",
+     "html": "<p>Where did you lose time? Most people lose it in the nested If. Practice that part again with another example:</p><ul><li><a href=\"three-or-more-texts.html\">Three or More Texts: Nested If</a></li><li><a href=\"calculate-in-a-letter.html\">Calculate in a Letter</a></li><li><a href=\"custom-labels.html\">Labels with Your Own Size</a></li></ul><p><strong>Written question (3 marks):</strong> Explain why the club makes two sets of letters from one list, and not two lists.</p><details class=\"pc-answer\"><summary>Show a model answer</summary><ul><li>All the data is in one place, so each change is made only once.</li><li>A filter chooses the right people for each set.</li><li>Two lists can become different from each other, and somebody can be in both.</li></ul></details>"
+    }
+   ]
+  },
+  {
+   "id": "long-document-project-night-bus-guide",
+   "title": "Long Document Project: Night Bus Guide",
+   "summary": "20 marks, not in the exam: a guide with everything from Sections 6 and 7.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Show what you can do",
+     "html": "<p>This project is <strong>not in the exam</strong>. It is good practice for reports at college and at work. It has two parts: a guide (14 marks) and a notice (6 marks).</p>",
+     "image": {
+      "src": "word-advanced/long-document-checklist.svg",
+      "alt": "The order for a long document: styles, numbers, notes and references, sections and page numbers, contents list, update all, save",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Make the contents list late, and update everything at the end."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Part 1: the guide",
+     "html": "<p><strong>14 marks.</strong></p><ol><li>Styles: <strong>How to use this guide</strong>, <strong>The buses</strong> and <strong>Good to know</strong> are Heading 1. <strong>Line N1</strong>, <strong>Line N2</strong>, <strong>Tickets</strong> and <strong>Safety</strong> are Heading 2. Number the headings. (4)</li><li><strong>REFERENCE</strong>: the heading number of <strong>Tickets</strong>. (2)</li><li>After <strong>ring road.</strong>, a footnote: <strong>The ring road goes all the way around the town.</strong> (2)</li><li>A next page section break before <strong>How to use this guide</strong>. This page is page <strong>1</strong>. The title page shows <strong>no</strong> page number. (3)</li><li>On the empty line under the name of the town: a contents list with <strong>2 levels</strong> and dots. (2)</li><li>Update everything. Save as <strong>NIGHT BUS GUIDE</strong> in <strong>Reports</strong>. (1)</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Night Bus Guide",
+        "m": [
+         [
+          15,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "For the town of Lowmere"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "How to use this guide"
+       },
+       {
+        "t": "This guide shows you how to get home after midnight. If you have a question about tickets, read REFERENCE."
+       },
+       {
+        "t": "The buses"
+       },
+       {
+        "t": "Line N1"
+       },
+       {
+        "t": "The N1 goes from the station to the hospital every 30 minutes. It stops at the ring road."
+       },
+       {
+        "t": "Line N2"
+       },
+       {
+        "t": "The N2 goes from the station to the lake every hour. The last bus leaves at 04:00."
+       },
+       {
+        "t": "Good to know"
+       },
+       {
+        "t": "Tickets"
+       },
+       {
+        "t": "A night ticket costs £3. You can buy it on the bus with a card."
+       },
+       {
+        "t": "Safety"
+       },
+       {
+        "t": "The driver can stop between two stops if you ask."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "styles",
+       "multi",
+       "toc",
+       "xref",
+       "notes",
+       "breaks",
+       "hf",
+       "hfopts",
+       "numfmt",
+       "save"
+      ],
+      "page": {
+       "size": "a4",
+       "land": false,
+       "m": [
+        2.54,
+        2.54,
+        2.54,
+        2.54
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "\t{PAGE}",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Reports"
+       ],
+       "name": "Guide"
+      }
+     },
+     "hint": "Different First Page gives the title page an empty footer.",
+     "checks": [
+      {
+       "type": "outline",
+       "label": "The seven headings have the right styles",
+       "fail": "Your document {got}. Click the heading and choose its style with Styles.",
+       "is": [
+        [
+         1,
+         "How to use this guide"
+        ],
+        [
+         1,
+         "The buses"
+        ],
+        [
+         2,
+         "Line N1"
+        ],
+        [
+         2,
+         "Line N2"
+        ],
+        [
+         1,
+         "Good to know"
+        ],
+        [
+         2,
+         "Tickets"
+        ],
+        [
+         2,
+         "Safety"
+        ]
+       ]
+      },
+      {
+       "type": "numbers",
+       "label": "The headings are numbered",
+       "fail": "Your document {got}. Use Multilevel List, and choose the right heading styles.",
+       "is": {
+        "The buses": "2",
+        "Line N2": "2.2",
+        "Tickets": "3.1"
+       }
+      },
+      {
+       "type": "xref",
+       "label": "The reference shows the number of Tickets",
+       "fail": "The line “This guide shows ...” {got}. Click in the right place, then use Cross-reference.",
+       "at": "This guide shows",
+       "to": "Tickets",
+       "what": "num"
+      },
+      {
+       "type": "note",
+       "label": "The footnote is in the right place",
+       "fail": "Your document {got}. Click right after “ring road.” and use Insert Footnote.",
+       "what": "foot",
+       "has": "The ring road goes all the way around the town",
+       "after": "ring road."
+      },
+      {
+       "type": "break_before",
+       "label": "There is a next page section break above “How to use this guide”",
+       "fail": "“How to use this guide” {got}. Click at the start of it, then use Breaks.",
+       "with": "How to use this guide",
+       "brk": "next"
+      },
+      {
+       "type": "page_label",
+       "label": "How to use this guide is page 1",
+       "fail": "Your document {got}. Open the footer on that page. Use Page Number > Format Page Numbers.",
+       "is": {
+        "How to use this guide": "1"
+       }
+      },
+      {
+       "type": "hf_page",
+       "label": "The title page has no page number",
+       "fail": "Your document {got}. Use Different First Page, and leave this footer empty.",
+       "page": "first",
+       "on": "footer",
+       "empty": true
+      },
+      {
+       "type": "header_part",
+       "label": "The other pages have their page number",
+       "fail": "Your document {got}. Put the page number back in the center of the footer on page 2.",
+       "on": "footer",
+       "is": {
+        "center": "{PAGE}"
+       }
+      },
+      {
+       "type": "toc_is",
+       "label": "The contents list has 2 levels and dots",
+       "fail": "The contents list {got}. Use Table of Contents > Custom Table of Contents.",
+       "levels": 2,
+       "leader": "d"
+      },
+      {
+       "type": "contents",
+       "label": "The contents list matches the headings and their pages",
+       "fail": "The contents list {got}. Click Update Table and choose Update entire table."
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as NIGHT BUS GUIDE.docx in Reports",
+       "fail": "Your file {got}. Click Save As, type NIGHT BUS GUIDE exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "NIGHT BUS GUIDE",
+       "file_type": "docx",
+       "folder": "Reports"
+      }
+     ],
+     "solution": [
+      "Give the headings their styles: Heading 1 for How to use this guide, The buses and Good to know. Heading 2 for the other four.",
+      "Click Multilevel List and choose 1 Heading 1, 1.1 Heading 2, 1.1.1 Heading 3.",
+      "Select REFERENCE. Cross-reference: Heading, Heading number, 3.1 Tickets.",
+      "Click right after “ring road.” Insert Footnote: The ring road goes all the way around the town.",
+      "Click at the start of How to use this guide. Click Breaks > Section Breaks: Next Page.",
+      "Open the footer on page 1 and click Different First Page.",
+      "Open the footer in the second section. Page Number > Format Page Numbers: Start at 1.",
+      "Click on the empty line under the name of the town. Custom Table of Contents: dots, 2 levels.",
+      "Click Update All.",
+      "Click Save As. File name: NIGHT BUS GUIDE. Save as type: Word Document (*.docx). Folder: Reports. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Night Bus Guide",
+        "m": [
+         [
+          15,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "For the town of Lowmere"
+       },
+       {
+        "t": "Contents",
+        "m": [
+         [
+          8,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:toct sb:12 sa:4 tl:2d"
+       },
+       {
+        "t": "1 How to use this guide\t1",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "2 The buses\t1",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "2.1 Line N1\t1",
+        "f": "st:toc2 sa:6 in:1"
+       },
+       {
+        "t": "2.2 Line N2\t1",
+        "f": "st:toc2 sa:6 in:1"
+       },
+       {
+        "t": "3 Good to know\t1",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "3.1 Tickets\t1",
+        "f": "st:toc2 sa:6 in:1"
+       },
+       {
+        "t": "3.2 Safety\t1",
+        "f": "st:toc2 sa:6 in:1"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "How to use this guide",
+        "m": [
+         [
+          21,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "This guide shows you how to get home after midnight. If you have a question about tickets, read ￼.",
+        "m": [
+         [
+          96,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.6;0.1;line;0,0,0,0;REF%20_Ref1%20%5Cr%20%5Ch;%3D3.1"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The buses",
+        "m": [
+         [
+          9,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "Line N1",
+        "m": [
+         [
+          7,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4 hn"
+       },
+       {
+        "t": "The N1 goes from the station to the hospital every 30 minutes. It stops at the ring road.￼",
+        "m": [
+         [
+          89,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.2;0.1;line;0,0,0,0;NOTE%20foot%201%20%22The%20ring%20road%20goes%20all%20the%20way%20around%20the%20town.%22"
+         ]
+        ]
+       },
+       {
+        "t": "Line N2",
+        "m": [
+         [
+          7,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4 hn"
+       },
+       {
+        "t": "The N2 goes from the station to the lake every hour. The last bus leaves at 04:00."
+       },
+       {
+        "t": "Good to know",
+        "m": [
+         [
+          12,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "Tickets",
+        "m": [
+         [
+          7,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4 hn rf:1"
+       },
+       {
+        "t": "A night ticket costs £3. You can buy it on the bus with a card."
+       },
+       {
+        "t": "Safety",
+        "m": [
+         [
+          6,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4 hn"
+       },
+       {
+        "t": "The driver can stop between two stops if you ask."
+       }
+      ],
+      "page": {
+       "size": "a4",
+       "land": false,
+       "m": [
+        2.54,
+        2.54,
+        2.54,
+        2.54
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "\t{PAGE}",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": "",
+       "df": true,
+       "h1": [
+        "",
+        "left"
+       ],
+       "f1": [
+        "",
+        "left"
+       ],
+       "pn": "1_1"
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 c:teal",
+        "f": "sb:18 sa:4 hn"
+       },
+       "h2": {
+        "l": "s:16 c:teal",
+        "f": "sb:8 sa:4 hn"
+       },
+       "h3": {
+        "l": "s:14 c:teal",
+        "f": "sb:8 sa:4 hn"
+       }
+      },
+      "saved": {
+       "name": "NIGHT BUS GUIDE",
+       "folder": "Reports",
+       "type": "docx"
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Part 2: the notice",
+     "html": "<p><strong>6 marks.</strong> The bus company checked your notice. Make a clean copy.</p><ol><li>Accept the changes of <strong>Mina</strong>. (2)</li><li>Reject the change of <strong>Theo</strong>: the stop is at the library. (1)</li><li>Turn off <strong>Track Changes</strong> and delete the comment. (2)</li><li>Save as <strong>NIGHT BUS NOTICE</strong> in <strong>Reports</strong>. (1)</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Night bus notice",
+        "m": [
+         [
+          16,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The N1 does not stop at the market in MayJune.",
+        "m": [
+         [
+          38,
+          ""
+         ],
+         [
+          3,
+          "td:Mina"
+         ],
+         [
+          4,
+          "ti:Mina"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please use the stop at the librarytown hall.",
+        "m": [
+         [
+          27,
+          ""
+         ],
+         [
+          7,
+          "td:Theo"
+         ],
+         [
+          9,
+          "ti:Theo"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The N2 is not late: it leaves at 01:30 now.",
+        "m": [
+         [
+          33,
+          ""
+         ],
+         [
+          5,
+          "cm:1"
+         ],
+         [
+          5,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Tickets cost £3 on all lines.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          13,
+          "ti:Mina"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "comments",
+       "track",
+       "accept",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Reports"
+       ],
+       "name": "Guide"
+      },
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "Ana",
+         "t": "Is this right?",
+         "re": [
+          {
+           "by": "Mina",
+           "t": "Yes, I asked the driver."
+          }
+         ],
+         "done": true
+        }
+       },
+       "track": "all"
+      }
+     },
+     "hint": "A changed word has two parts: the deleted one and the added one.",
+     "checks": [
+      {
+       "type": "reads",
+       "label": "The changes of Mina are in the text",
+       "fail": "Your document {got}. Accept all her changes.",
+       "has": [
+        "at the market in June.",
+        "Tickets cost £3 on all lines."
+       ]
+      },
+      {
+       "type": "reads",
+       "label": "The stop is at the library",
+       "fail": "Your document {got}. Reject both parts of the change of Theo.",
+       "has": [
+        "Please use the stop at the library."
+       ],
+       "lacks": [
+        "town hall"
+       ]
+      },
+      {
+       "type": "clean",
+       "label": "There are no marks and no comments",
+       "fail": "Your document {got}. Look for the next change, and delete the comment.",
+       "changes": true,
+       "comments": true
+      },
+      {
+       "type": "tracking",
+       "label": "Track Changes is off",
+       "fail": "Your document {got}. Click Track Changes and turn it off.",
+       "is": "off"
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as NIGHT BUS NOTICE.docx in Reports",
+       "fail": "Your file {got}. Click Save As, type NIGHT BUS NOTICE exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "NIGHT BUS NOTICE",
+       "file_type": "docx",
+       "folder": "Reports"
+      }
+     ],
+     "solution": [
+      "Accept both parts of the first change: June.",
+      "Reject both parts of the change of Theo: the stop is at the library.",
+      "Accept the last change. Turn Track Changes off.",
+      "Click Delete thread under the comment.",
+      "Click Save As. File name: NIGHT BUS NOTICE. Save as type: Word Document (*.docx). Folder: Reports. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Night bus notice",
+        "m": [
+         [
+          16,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "The N1 does not stop at the market in June."
+       },
+       {
+        "t": "Please use the stop at the library."
+       },
+       {
+        "t": "The N2 is not late: it leaves at 01:30 now."
+       },
+       {
+        "t": "Tickets cost £3 on all lines."
+       }
+      ],
+      "saved": {
+       "name": "NIGHT BUS NOTICE",
+       "folder": "Reports",
+       "type": "docx"
+      },
+      "jobs": {
+       "cm": {
+        "1": {
+         "by": "Ana",
+         "t": "Is this right?",
+         "re": [
+          {
+           "by": "Mina",
+           "t": "Yes, I asked the driver."
+          }
+         ],
+         "done": true
+        }
+       },
+       "track": ""
+      }
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Look at it like a stranger",
+     "html": "<p>Close your eyes for a moment. Then read the guide as if you were a visitor at two o'clock in the morning. Do you find your bus in ten seconds? If yes, the headings are good.</p>"
+    }
+   ]
+  },
+  {
+   "id": "final-quiz-and-your-certificate",
+   "title": "Final Quiz and Certificate",
+   "summary": "Check what you learned in the whole course, and print your certificate.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Look how far you have come",
+     "html": "<p>You can do a whole mail merge task now, and much more:</p><ul><li>link a letter to a list, and insert fields with the right spaces</li><li>format dates and money with field codes</li><li>sort, filter and skip records</li><li>write text that changes, with If inside If</li><li>calculate, and make labels and directories</li><li>build long documents with numbers, notes and references</li><li>work together with comments and tracked changes</li><li>make templates and forms</li></ul><p>Answer eight questions about the whole course.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which file has the merge fields in it?",
+     "options": [
+      "The master document",
+      "The data source",
+      "The merged document",
+      "The template folder"
+     ],
+     "answer": 0,
+     "explain": "The merged document has only text."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which code shows 2027-06-05 as 5 June 2027?",
+     "options": [
+      "\\@ \"d MMMM yyyy\"",
+      "\\# \"d MMMM yyyy\"",
+      "\\@ \"d mmmm yyyy\"",
+      "\\* \"June\""
+     ],
+     "answer": 0,
+     "explain": "\\@ is for dates, and capital M is the month."
+    },
+    {
+     "type": "quiz",
+     "ask": "Only people in Hemford who are not members get a letter. How do the two rules go together?",
+     "options": [
+      "And",
+      "Or",
+      "Not",
+      "Then"
+     ],
+     "answer": 0,
+     "explain": "Both must be true."
+    },
+    {
+     "type": "quiz",
+     "ask": "The condition is Visits > 20. Somebody has exactly 20 visits. Is it true?",
+     "options": [
+      "No",
+      "Yes",
+      "Only on Sundays",
+      "It is an error"
+     ],
+     "answer": 0,
+     "explain": "> means more than. For 20 or more, use >=."
+    },
+    {
+     "type": "quiz",
+     "ask": "You changed the first label. What must you click?",
+     "options": [
+      "Update Labels",
+      "Update Table",
+      "Next Record",
+      "Accept"
+     ],
+     "answer": 0,
+     "explain": "It copies the first label to all the others."
+    },
+    {
+     "type": "quiz",
+     "ask": "A cross-reference says 3.2, but the heading is 4.2 now. What do you do?",
+     "options": [
+      "Press Ctrl + A, then F9",
+      "Type 4.2",
+      "Delete the heading",
+      "Save the file again"
+     ],
+     "answer": 0,
+     "explain": "The fields get their new results."
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to send a file without old comments. What is not enough?",
+     "options": [
+      "Resolve all of them",
+      "Delete all of them",
+      "Delete them one by one",
+      "Look at the list of comments and delete each one"
+     ],
+     "answer": 0,
+     "explain": "Resolved comments are still in the file."
+    },
+    {
+     "type": "quiz",
+     "ask": "People should fill in a form but not change the questions. What do you use?",
+     "options": [
+      "Restrict Editing with Filling in forms",
+      "Read only",
+      "Lock Tracking",
+      "A footnote"
+     ],
+     "answer": 0,
+     "explain": "Only the answers can change then."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "For each mark, count about 1 minute",
+      "[[40]] seconds.",
+      "File names must be [[exact]].",
+      "To see the field codes, press [[Alt + F9]]."
+     ],
+     "extra": [
+      "10",
+      "short",
+      "Ctrl + P"
+     ],
+     "explain": "Show the codes only when the task asks for them."
+    },
+    {
+     "type": "learn",
+     "title": "What next?",
+     "html": "<p>Well done! Choose what to learn next:</p><ul><li><a href=\"../excel-advanced/index.html\"><strong>Excel Advanced (for A-Level IT)</strong></a>: spreadsheets for the same exam. The data for a mail merge often starts there.</li><li><a href=\"../access-course/index.html\"><strong>Access Basic</strong></a>: databases for beginners. A query can be a data source too.</li><li><a href=\"../powerpoint-course/index.html\"><strong>PowerPoint Basic</strong></a>: present your report with slides.</li><li><a href=\"../js-course/index.html\"><strong>JavaScript Basic</strong></a>: write your first programs for a web page.</li></ul><p>Click <strong>Finish lesson</strong> to get your certificate.</p>"
+    }
+   ],
+   "certificate": true,
+   "certificate_text": "and finished two exam-style mail merge papers and a long document project."
+  }
+ ]
+}

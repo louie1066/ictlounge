@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four boxes. If left is 3 and sky is 1, go on. If left is 3 and sky is 0, go on. If left is 0 and sky is 1, go on. Only if left is 0 and sky is 0, the next wave starts.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is the wave over?</text>
+  <rect x="24" y="62" width="290" height="182" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="169" y="104" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">left=3   sky=1</text>
+  <text x="169" y="142" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Things are left,</text>
+  <text x="169" y="168" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">and some are in the sky.</text>
+  <text x="169" y="216" font-size="28" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Go on</text>
+  <rect x="326" y="62" width="290" height="182" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="471" y="104" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">left=3   sky=0</text>
+  <text x="471" y="142" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Things are left.</text>
+  <text x="471" y="168" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The next one comes soon.</text>
+  <text x="471" y="216" font-size="28" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Go on</text>
+  <rect x="24" y="258" width="290" height="182" rx="10" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="169" y="300" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">left=0   sky=1</text>
+  <text x="169" y="338" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The last things</text>
+  <text x="169" y="364" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">are still in the sky.</text>
+  <text x="169" y="412" font-size="28" text-anchor="middle" fill="#475569" font-weight="700" xml:space="preserve">Go on</text>
+  <rect x="326" y="258" width="290" height="182" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="471" y="300" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">left=0   sky=0</text>
+  <text x="471" y="338" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Nothing is left, and</text>
+  <text x="471" y="364" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">the sky is empty.</text>
+  <text x="471" y="412" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Next wave!</text>
+  <text x="320" y="470" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The next wave starts only when left+sky is 0.</text>
+</svg>
