@@ -5,7 +5,7 @@ import java.util.*;
 
 /* Makes a real Access database (.accdb) from a plain text file, with Jackcess (Apache 2.0, github.com/spannm/jackcess). Run by scripts/make_access_practice.py.
    Arguments: the text file, the .accdb to make. Each line of the text file has parts with a tab between them:
-     TABLE name | FIELD name type (auto, text, long, number, money, date, yesno) size format description required (1) default rule message list (a;b;c) limit to list (1) | KEY field | ROW value value ... (\N is an empty field)
+     TABLE name | FIELD name type (auto, text, long, number, money, date, yesno) size format description required (1) default rule message list (a;b;c) limit to list (1), and for Access Intermediate also: decimal places, text (a Yes/No field shown as text) | KEY field | ROW value value ... (\N is an empty field)
      | LINK table field table field: a relationship with referential integrity, from the primary key to the foreign key. Its line comes after all the tables. */
 public class MakeAccess {
     static String name; static List<String[]> fields = new ArrayList<>(); static List<Object[]> rows = new ArrayList<>(); static String key; static List<String[]> links = new ArrayList<>();
@@ -17,7 +17,7 @@ public class MakeAccess {
             for (String line : Files.readAllLines(Paths.get(a[0]))) {
                 String[] p = line.split("\t", -1);
                 if (p[0].equals("TABLE")) { finish(db); name = p[1]; fields.clear(); rows.clear(); key = null; }
-                else if (p[0].equals("FIELD")) { fields.add(Arrays.copyOfRange(p, 1, 12)); }
+                else if (p[0].equals("FIELD")) { fields.add(Arrays.copyOfRange(p, 1, 14)); }
                 else if (p[0].equals("KEY")) { key = p[1]; }
                 else if (p[0].equals("LINK")) { links.add(p); }
                 else if (p[0].equals("ROW")) {
@@ -38,7 +38,8 @@ public class MakeAccess {
             case "auto": return Integer.valueOf(s);
             case "number": return s.contains(".") ? (Object) Double.valueOf(s) : Integer.valueOf(s);
             case "money": return new java.math.BigDecimal(s);
-            case "date": return java.time.LocalDate.parse(s).atStartOfDay();
+            case "date": if (s.contains(":")) { return java.time.LocalDate.of(1899, 12, 30).atTime(java.time.LocalTime.parse(s)); }   // a time only
+                return java.time.LocalDate.parse(s).atStartOfDay();
             default: return s;
         }
     }
@@ -53,10 +54,11 @@ public class MakeAccess {
                 case "number": c = new ColumnBuilder(f[0], f[2].equals("Double") ? DataType.DOUBLE : DataType.LONG); if (!f[3].isEmpty()) { c.withProperty(PropertyMap.FORMAT_PROP, f[3]); } break;
                 case "money": c = new ColumnBuilder(f[0], DataType.MONEY).withProperty(PropertyMap.FORMAT_PROP, f[3].isEmpty() ? "Currency" : f[3]); break;
                 case "date": c = new ColumnBuilder(f[0], DataType.SHORT_DATE_TIME).withProperty(PropertyMap.FORMAT_PROP, f[3].isEmpty() ? "d-mmm-yyyy" : f[3]); break;
-                case "yesno": c = new ColumnBuilder(f[0], DataType.BOOLEAN).withProperty(PropertyMap.FORMAT_PROP, "Yes/No").withProperty("DisplayControl", DataType.INT, (short) 106); break;   // 106: a tick box. Without it Access shows 0 and -1
+                case "yesno": c = new ColumnBuilder(f[0], DataType.BOOLEAN).withProperty(PropertyMap.FORMAT_PROP, f[3].isEmpty() ? "Yes/No" : f[3]).withProperty("DisplayControl", DataType.INT, (short) ("text".equals(f[12]) ? 109 : 106)); break;   // 106: a tick box. Without it Access shows 0 and -1
                 case "long": c = new ColumnBuilder(f[0], DataType.MEMO); break;
                 default: c = new ColumnBuilder(f[0], DataType.TEXT).withLengthInUnits(f[2].isEmpty() ? 255 : Integer.parseInt(f[2])).withProperty("ColumnWidth", DataType.INT, (short) 2000);
             }
+            if (f[11] != null && !f[11].isEmpty()) { c.withProperty("DecimalPlaces", DataType.BYTE, Byte.valueOf(f[11])); }
             if (!f[4].isEmpty()) { c.withProperty(PropertyMap.DESCRIPTION_PROP, f[4]); }
             if (f[5].equals("1")) { c.withProperty(PropertyMap.REQUIRED_PROP, true); }
             if (!f[6].isEmpty()) { c.withProperty(PropertyMap.DEFAULT_VALUE_PROP, f[1].equals("text") ? '"' + f[6] + '"' : f[6]); }

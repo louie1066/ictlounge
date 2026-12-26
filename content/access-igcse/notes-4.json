@@ -1,0 +1,210 @@
+{
+ "title": "Section 4 Notes: Searching",
+ "summary": "Notes for Access for IGCSE ICT Section 4: queries on linked tables, AND with OR, NOT, empty fields, wildcards and sorting by two fields.",
+ "concepts": [
+  {
+   "id": "fields-from-more-tables",
+   "lesson": "fields-from-more-tables",
+   "title": "Fields from more than one table",
+   "intro": "<p>Add the linked tables, then put the fields in the grid in the order of the task.</p>",
+   "terms": [
+    {
+     "term": "Join line",
+     "say": "The line between two tables in a query. It shows which fields must match."
+    },
+    {
+     "term": "Field order",
+     "say": "The order of the fields from left to right in the result."
+    }
+   ],
+   "steps": [
+    "Read which fields the task asks for.",
+    "Find the table of each field.",
+    "Add only these tables.",
+    "Double-click the fields in the right order.",
+    "Run the query."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "All the right fields in the wrong order",
+     "why": "The task says “in this order”, so you can lose the mark.",
+     "right": "The fields from left to right as in the task"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Add only the tables you need. Put the fields in the grid in the order that the task gives."
+   ]
+  },
+  {
+   "id": "and-with-or",
+   "lesson": "and-with-or",
+   "title": "AND with OR",
+   "intro": "<p>Rules in one row belong together. Every row must hold all the rules that belong together.</p>",
+   "terms": [
+    {
+     "term": "AND",
+     "say": "Both rules must be true. Type them in the same Criteria row."
+    },
+    {
+     "term": "OR",
+     "say": "One of the rules is enough. Type the second one in the row under it."
+    }
+   ],
+   "steps": [
+    "Say the rule in words.",
+    "Type the first group in the Criteria row.",
+    "Type the second group in the row or.",
+    "Repeat the AND rule in both rows."
+   ],
+   "images": [
+    {
+     "src": "access-igcse/and-with-or.svg",
+     "alt": "Two design grids. Wrong: Strings and under 6 in the first row, but only Woodwind in the second row, so every woodwind price is found. Right: the rule under 6 is in both rows",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "The AND rule only in the first row",
+     "why": "The second row lets in records that break the rule.",
+     "right": "The AND rule in both rows"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "With OR, repeat the AND rule on every row. If not, the second row lets the wrong records in."
+   ]
+  },
+  {
+   "id": "not-and-empty-fields",
+   "lesson": "not-and-empty-fields",
+   "title": "NOT and empty fields",
+   "intro": "<p>Use Not or &lt;&gt; to leave records out. Use Is Null for empty fields.</p>",
+   "terms": [
+    {
+     "term": "NOT",
+     "say": "Finds the records that do not match. In Access you can type Not or <>."
+    },
+    {
+     "term": "Is Null",
+     "say": "The criteria that find empty fields."
+    }
+   ],
+   "steps": [
+    "Type &lt;&gt; and the value, such as &lt;&gt;\"Brass\".",
+    "Do you want empty fields too? Type Is Null in the row or."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "&lt;&gt;\"Brass\" to find empty fields",
+     "why": "Access does not count an empty field as different.",
+     "right": "Is Null"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "&lt;&gt; does not find empty fields. Use Is Null for them."
+   ]
+  },
+  {
+   "id": "wildcards-starts-ends-contains",
+   "lesson": "wildcards-starts-ends-contains",
+   "title": "Starts with, ends with, contains",
+   "intro": "<p>The star stands for any number of characters.</p>",
+   "terms": [
+    {
+     "term": "Wildcard",
+     "say": "A sign that stands for unknown letters or digits, such as * or ?."
+    }
+   ],
+   "steps": [
+    "Find the words in the task: starts with, ends with, includes.",
+    "Put the * where other letters can be.",
+    "Run the query and look at the names."
+   ],
+   "images": [
+    {
+     "src": "access-igcse/where-the-star-goes.svg",
+     "alt": "B star starts with B and finds Bass drum. Star bass ends with bass and finds Double bass. Star bass star has bass anywhere and finds both",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Road* for a street that ends with Road",
+     "why": "This finds streets that start with Road.",
+     "right": "*Road"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "B* starts with B. *B ends with B. *B* has B somewhere in it."
+   ]
+  },
+  {
+   "id": "more-wildcards",
+   "lesson": "more-wildcards",
+   "title": "?, # and [ ]",
+   "intro": "<p>These signs each stand for one character.</p>",
+   "terms": [
+    {
+     "term": "Square brackets",
+     "say": "The signs [ ] in a wildcard. [a-c] means one letter from a to c, and [!a] means any letter but a."
+    }
+   ],
+   "steps": [
+    "Use ? for any one character.",
+    "Use # for one digit.",
+    "Use [a-c] for one letter of a group, and [!a] for any other letter.",
+    "Type Like and the quotation marks yourself."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Like \"HL#\" for HL101",
+     "why": "One # is one digit, but there are three.",
+     "right": "Like \"HL###\""
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "? is one character, # is one digit, and [a-c] is one letter from a to c."
+   ]
+  },
+  {
+   "id": "sort-by-two-fields-in-any-order",
+   "lesson": "sort-by-two-fields-in-any-order",
+   "title": "Sort by two fields",
+   "intro": "<p>The sort field on the left comes first.</p>",
+   "terms": [
+    {
+     "term": "Hidden sort field",
+     "say": "A second copy of a field that sorts the records but does not show in the result."
+    }
+   ],
+   "steps": [
+    "Decide which field is the main sort.",
+    "Is it on the left? Then set both sorts.",
+    "If not, add it again on the left, set its sort and clear Show.",
+    "Take the sort away from the copy that shows."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Daily_Price sorted before Family",
+     "why": "Daily_Price is on the left, so it becomes the main sort.",
+     "right": "A hidden copy of Family in the first column"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Access sorts by the field on the left first. If the task wants a different order, add the sort field again and hide it."
+   ]
+  }
+ ]
+}

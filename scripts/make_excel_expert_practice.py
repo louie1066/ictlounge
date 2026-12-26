@@ -1,5 +1,5 @@
 """Writes the Excel Expert practice files and model answers into files/excel-expert/ (one pair per section).
-Run: python3 scripts/make_excel_expert_practice.py [section number]   (needs openpyxl, and XlsxWriter for sections 3 to 8 and 10: pip install openpyxl XlsxWriter; sections 8 and 10 also need node, playwright and Chrome, section 11 playwright and Chrome)
+Run: python3 scripts/make_excel_expert_practice.py [section number]   (needs openpyxl, and XlsxWriter for sections 3 to 8 and 10: pip install openpyxl XlsxWriter; sections 8 and 10 also need node, playwright and Chrome, sections 11 and 12 playwright and Chrome)
 Each practice file has the same task as the section's project, so learners can try it in Excel itself. All data is original."""
 import sys
 from pathlib import Path
@@ -1212,6 +1212,105 @@ def section_11():
         print("wrote", name)
 
 
+def section_12():
+    """Section 12 (Power Pivot and Python). Two sets: the lessons (Juniper Soap Works) and the project (Thistledown Ferries). The tables have the names that the lessons use: Orders, Products, Shops; Bookings, Lines, Fares.
+    A script cannot make a Data Model, so the model answer has the finished pivot tables as numbers, pictures of the steps and the code as text."""
+    import io
+    from openpyxl.drawing.image import Image
+    from playwright.sync_api import sync_playwright
+    import make_excel_expert_section12 as S
+
+    def put(wb, title, tab, head, data, look="TableStyleMedium2", formats=()):
+        ws = wb.create_sheet(title)
+        for r, row in enumerate([head, *data], 1):
+            for c, v in enumerate(row, 1):
+                cell = ws.cell(row=r, column=c, value=v)
+                if r > 1 and c <= len(formats) and formats[c - 1]:
+                    cell.number_format = formats[c - 1]
+        for k in range(len(head)):
+            ws.column_dimensions["ABCDEFG"[k]].width = max(11, *(len(str(row[k])) + 4 for row in [head, *data]))
+        if tab:
+            t = Table(displayName=tab, ref=f"A1:{'ABCDEFG'[len(head) - 1]}{len(data) + 1}")
+            t.tableStyleInfo = TableStyleInfo(name=look, showRowStripes=True)
+            ws.add_table(t)
+
+    def words(wb, title, lines):
+        ws = wb.create_sheet(title)
+        ws.column_dimensions["A"].width = 130
+        for r, line in enumerate(lines, 1):
+            ws.cell(row=r, column=1, value=line).alignment = Alignment(wrap_text=True, vertical="top")
+        ws["A1"].font = BOLD
+
+    def new():
+        wb = Workbook()
+        wb.remove(wb.active)
+        return wb
+
+    def save(wb, name):
+        wb.active = 0
+        wb.save(OUT / name)
+        print("wrote", name)
+
+    wb = new()
+    put(wb, "Orders", "Orders", S.ORDER_HEAD, S.ORDERS)
+    put(wb, "Products", "Products", S.PRODUCT_HEAD, S.PRODUCTS)
+    put(wb, "Shops", "Shops", S.SHOP_HEAD, S.SHOPS)
+    save(wb, "JuniperSoap.xlsx")
+
+    wb = new()
+    words(wb, "Task", ["Project: Thistledown Ferries", "Thistledown Ferries takes clubs to small islands. The bookings, the lines and the fares are in three separate tables. Join them and find out which line earns the most. All the data is made up.",
+                       "You need Excel for Windows with Power Pivot. The full steps are in the lesson on the website.",
+                       "1. Add Bookings, Lines and Fares to the Data Model. Link LineID and FareID. Make a pivot table: Line in Rows, Seats in Values.", "2. Find the bookings with no line: which LineID is missing?",
+                       f"3. Add {', '.join(S.OTTER)} to the sheet Lines and refresh. Show the seats of each coast.", "4. Add the calculated column Cost to Bookings: seats times price. Make the measure Takings.", "5. Make the measures Clubs (count each club once) and Takings per Club.",
+                       "6. Make the measure Adult Takings: only the fare Adult.", "7. Make the measure Line Share: one line divided by all lines, as a percentage.", "8. Paste the rows of New bookings under the table on the sheet Bookings, and refresh.", "9. Optional, with Python in Excel: add up all the seats, and the seats of each club."])
+    put(wb, "Bookings", "Bookings", S.BOOK_HEAD, S.BOOKINGS)
+    put(wb, "Lines", "Lines", S.LINE_HEAD, S.LINES)
+    put(wb, "Fares", "Fares", S.FARE_HEAD, S.FARES)
+    put(wb, "New bookings", None, S.BOOK_HEAD, S.NEW_BOOKINGS)
+    save(wb, "ThistledownFerries.xlsx")
+
+    folder, shots = OUT.parent.parent / "images" / "excel-expert", []
+    with sync_playwright() as p:
+        chrome = Path("/usr/bin/google-chrome")
+        b = p.chromium.launch(executable_path=str(chrome) if chrome.exists() else None, args=["--no-sandbox"])
+        pg = b.new_page(viewport={"width": 660, "height": 500}, device_scale_factor=1.5)
+        for title, name in (("Part 1: a relationship", "a-line-between-two-tables"), ("Part 2: why is there a (blank) row?", "why-is-there-a-blank-row"), ("Part 4: RELATED", "related-brings-the-price"), ("Part 5: DISTINCTCOUNT", "count-each-customer-once"), ("Part 6: CALCULATE", "the-parts-of-calculate"), ("Part 7: a share of the total", "a-share-of-the-total")):
+            pg.set_content("<style>body{margin:0}svg{display:block}</style>" + (folder / f"{name}.svg").read_text(encoding="utf-8"))
+            shots.append((title, pg.locator("svg").screenshot()))
+        b.close()
+    t, u = S.P1["Grand Total"], S.P2["Grand Total"]
+    wb = new()
+    words(wb, "Results", ["Model answer: compare it with your own work.", "This file has no Data Model. It shows the finished numbers. The code is in section-12-project-code.txt, and the sheet Pictures shows the main ideas from the lessons.",
+                          f"Part 1: Seal Line {S.P1['Seal Line'][0]} seats, {t[0]} in total.", f"Part 2: (blank) has {S.by(S.TRIPS0, 'Line', S.seats)['(blank)']} seats. The missing LineID is L4.", f"Part 3: South has {S.by(S.TRIPS, 'Coast', S.seats)['South']} seats.", f"Part 4: takings {t[1]}, Seal Line {S.P1['Seal Line'][1]}.",
+                          f"Part 5: {t[2]} clubs, {t[3]:g} for each club. Otter Line: {S.P1['Otter Line'][3]:g}.", f"Part 6: Adult Takings {t[4]}, Seal Line {S.P1['Seal Line'][4]}.", f"Part 7: Seal Line {S.P1['Seal Line'][5]:.0%}, Otter Line {S.P1['Otter Line'][5]:.0%}.",
+                          f"Part 8: {u[0]} seats, takings {u[1]}, {u[2]} clubs, {u[3]:g} for each club.", f"Part 9: {u[0]} seats. Drum Circle has {S.CLUB_SEATS['Drum Circle']}."])
+    head = ["Line", "Seats", "Takings", "Clubs", "Takings per Club", "Adult Takings", "Line Share"]
+    for title, data in (("After part 7", S.P1), ("After part 8", S.P2)):
+        put(wb, title, None, head, [[k, *v] for k, v in data.items()], formats=(None, "0", "0", "0", "0.00", "0", "0%"))
+        for c in [*wb[title][1], *wb[title][wb[title].max_row]]:
+            c.font = BOLD
+    put(wb, "All bookings", "AllBookings", ["Booking", "Club", "Line", "Coast", "Fare", "Seats", "Cost"], [[r[k] for k in ("Booking", "Club", "Line", "Coast", "Fare", "Seats", "Cost")] for r in S.TRIPS2], look="TableStyleMedium7")
+    put(wb, "Python", None, ["Club", "Seats"], [[k, S.CLUB_SEATS[k]] for k in sorted(S.CLUB_SEATS)])
+    ws = wb.create_sheet("Pictures")
+    ws.column_dimensions["A"].width = 60
+    for k, (title, png) in enumerate(shots):
+        ws.cell(row=1 + k * 20, column=1, value=title).font = BOLD
+        im = Image(io.BytesIO(png))
+        im.width, im.height = 460, 345
+        ws.add_image(im, f"A{2 + k * 20}")
+    save(wb, "section-12-model-answer.xlsx")
+
+    for name, title, dax, py in (("section-12-lesson-code.txt", "Juniper Soap Works: the code of lessons 3 to 5", S.DAX, S.PY), ("section-12-project-code.txt", "Thistledown Ferries: the finished code", S.DAX2, S.PY2)):
+        out = [title, "ComputeLounge, Excel Expert, Section 12 (computelounge.com)", "", "DAX", "Calculated column: Power Pivot > Manage, under Add Column. Measure: Power Pivot > Measures > New Measure.", ""]
+        for n, line in dax:
+            out += [n, line, ""]
+        out += ["PYTHON", "Formulas > Insert Python. Paste the lines of one cell and press Ctrl+Enter. Put the cells on a sheet after all the others.", ""]
+        for n, lines in py:
+            out += [n, *lines, ""]
+        (OUT / name).write_text("\r\n".join(out).rstrip() + "\r\n", encoding="ascii", newline="")
+        print("wrote", name)
+
+
 if __name__ == "__main__":
-    for n in sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"]:
+    for n in sys.argv[1:] or ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"]:
         globals()[f"section_{n}"]()

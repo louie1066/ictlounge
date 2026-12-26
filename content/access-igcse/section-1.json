@@ -1,0 +1,897 @@
+{
+ "lessons": [
+  {
+   "id": "the-database-task",
+   "title": "The Database Task in Paper 2",
+   "summary": "See what the database task asks you to do, and what to save as evidence.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One task, four jobs",
+     "html": "<p>In Paper 2 of IGCSE ICT (0417), the database task is a chain of jobs. You <strong>import</strong> data, <strong>link</strong> tables, <strong>search</strong> the data and make a <strong>report</strong>.</p><!--term--><p>You also show what you did. The examiner cannot see your screen, so you paste screenshots into one document.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Source file",
+       "say": "A file you are given to use in a task."
+      },
+      {
+       "word": "Evidence Document",
+       "say": "A document where you put screenshots that prove what you did."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Source file",
+       "say": "A file you are given to use in a task"
+      },
+      {
+       "code": "Evidence Document",
+       "say": "A document where you put screenshots that prove what you did"
+      }
+     ],
+     "after": "<p>A mistake near the start can spoil the later jobs. A date that is read as text cannot be sorted by date.</p>",
+     "remember": [
+      "Read the whole task first. Do the steps in order, and save your evidence after each one."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you save screenshots in the Evidence Document?",
+     "options": [
+      "To prove what you did on screen",
+      "To make the database run faster",
+      "To save the source files again",
+      "To choose the primary key"
+     ],
+     "answer": 0,
+     "explain": "The examiner marks what you show. A screenshot proves a data type or a formula.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "A file you are given is a",
+      "[[source]] file. You paste",
+      "screenshots in the",
+      "[[Evidence]] Document."
+     ],
+     "extra": [
+      "backup",
+      "Report"
+     ],
+     "explain": "You read the source files, and the Evidence Document shows your work."
+    }
+   ]
+  },
+  {
+   "id": "tables-fields-and-keys",
+   "title": "Quick Recap: Tables, Fields and Keys",
+   "summary": "Check that you remember tables, records, fields, data types and the primary key.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The structure of a table",
+     "html": "<p>A <strong>table</strong> holds records (rows) and fields (columns). Each field has one <strong>data type</strong>, such as Short Text, Number or Date/Time.</p><!--term--><p>The <strong>primary key</strong> is a field whose value is different in every record, such as InstrumentID. No two instruments share one.</p><p>All through this course you will help <strong>Harbour Lane Instrument Hire</strong>, a shop that lends musical instruments.</p>",
+     "terms": [
+      {
+       "word": "Table structure",
+       "say": "The field names, data types and primary key of a table."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Table structure",
+       "say": "The field names, data types and primary key of a table"
+      }
+     ],
+     "remember": [
+      "Each field has one data type. The primary key is different in every record."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which field would make the best primary key for a table of instruments?",
+     "options": [
+      "InstrumentID",
+      "Family",
+      "Daily_Price",
+      "Available"
+     ],
+     "answer": 0,
+     "explain": "Two instruments can have the same family or price. Each has its own InstrumentID.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A field holds prices such as 4.50. Which data type fits best?",
+     "options": [
+      "Currency",
+      "Short Text",
+      "Date/Time",
+      "Yes/No"
+     ],
+     "answer": 0,
+     "explain": "Currency is made for money, so sums stay exact.",
+     "pos": 3
+    }
+   ]
+  },
+  {
+   "id": "import-a-csv-file",
+   "title": "Import a CSV File as a New Table",
+   "summary": "Bring a CSV file into Access as a new table with the Import Text Wizard.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Text files with commas",
+     "html": "<p>Exam data usually comes as a text file. In a CSV file, each line is one record and commas separate the values.</p><!--term--><p>The first line often holds the field names.</p><!--term--><p>This is the start of the file <strong>instruments.csv</strong>:</p><p><code>InstrumentID,InstrumentName,Family</code><br><code>HL101,Violin,Strings</code></p>",
+     "terms": [
+      {
+       "word": "CSV file",
+       "say": "A plain text file that holds a table, with commas between the values."
+      },
+      {
+       "word": "Delimiter",
+       "say": "The sign between the values in a text file, such as a comma."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "CSV file",
+       "say": "A plain text file that holds a table, with commas between the values"
+      },
+      {
+       "code": "Delimiter",
+       "say": "The sign between the values in a text file, such as a comma"
+      }
+     ],
+     "access": {
+      "path": "External Data > New Data Source > From File > Text File",
+      "note": "Choose the file, keep <strong>Import the source data into a new table</strong> and click <strong>OK</strong>."
+     },
+     "remember": [
+      "Choose External Data > New Data Source > From File > Text File. Tick First Row Contains Field Names."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In a CSV file, what usually separates one value from the next?",
+     "options": [
+      "A comma",
+      "A full stop",
+      "A new page",
+      "A capital letter"
+     ],
+     "answer": 0,
+     "explain": "CSV means comma-separated values.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Import the instruments",
+     "html": "<ul><li>Click <strong>Text File</strong> and choose <strong>instruments.csv</strong>.</li><li>Tick <strong>First Row Contains Field Names</strong>.</li><li>Keep the suggested types for now, click <strong>Next</strong> and then <strong>Next</strong> again if asked.</li><li>Keep the table name <strong>instruments</strong> and finish.</li></ul>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [],
+      "create": true,
+      "design": true,
+      "importMore": true,
+      "import": [
+       {
+        "name": "instruments.csv",
+        "text": "InstrumentID,InstrumentName,Family,Weight_kg,Daily_Price,Bought,Available\nHL101,Violin,Strings,0.5,4.50,14/03/2024,Yes\nHL102,Cello,Strings,3.2,9.00,02/11/2023,No\nHL103,Flute,Woodwind,0.4,5.25,25/06/2025,Yes\nHL104,Clarinet,Woodwind,0.8,5.00,18/01/2024,Yes\nHL105,Trumpet,Brass,1.3,6.00,30/08/2022,No\nHL106,Trombone,Brass,2.1,6.50,07/05/2025,Yes\nHL107,Snare drum,Percussion,4.6,7.75,21/09/2023,Yes\nHL108,Keyboard,Keyboards,5.4,8.50,12/12/2025,No"
+       }
+      ]
+     },
+     "hint": "Tick First Row Contains Field Names on the first page of the wizard, or the names become a record.",
+     "checks": [
+      {
+       "type": "records",
+       "label": "The table instruments has all 8 records",
+       "fail": "I looked for 8 records in a table called instruments. Found: {got}.",
+       "table": "instruments",
+       "is": 8
+      },
+      {
+       "type": "fields_exact",
+       "label": "The field names come from the first row",
+       "fail": "Some field names are missing: {got}. Tick First Row Contains Field Names.",
+       "table": "instruments",
+       "is": [
+        "InstrumentID",
+        "InstrumentName"
+       ]
+      }
+     ],
+     "solution": [
+      "[Import instruments.csv as instruments; DMY]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "names-and-data-types",
+   "title": "Set Field Names and Data Types While You Import",
+   "summary": "Name each field and choose its data type in Field Options.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Check every column",
+     "html": "<p>Access guesses the data types. It can guess wrong, so check each column.</p><!--term--><p>The exam uses its own words for the types:</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Field Options",
+       "say": "The part of the import wizard where you set the name and data type of each field."
+      },
+      {
+       "word": "Integer",
+       "say": "A whole number, such as 12."
+      },
+      {
+       "word": "Decimal",
+       "say": "A number with a part after the point, such as 4.5."
+      },
+      {
+       "word": "Boolean",
+       "say": "Data with only two values, such as Yes and No. In Access, the data type is Yes/No."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Field Options",
+       "say": "The part of the import wizard where you set the name and data type of each field"
+      },
+      {
+       "code": "Integer",
+       "say": "A whole number, such as 12"
+      },
+      {
+       "code": "Decimal",
+       "say": "A number with a part after the point, such as 4.5"
+      },
+      {
+       "code": "Boolean",
+       "say": "Data with only two values, such as Yes and No. In Access, the data type is Yes/No"
+      }
+     ],
+     "after": "<div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">The task says</th><th scope=\"col\">Choose in the wizard</th></tr></thead><tbody><tr><td>Text</td><td>Short Text</td></tr><tr><td>Integer</td><td>Long Integer</td></tr><tr><td>Decimal</td><td>Double</td></tr><tr><td>Currency</td><td>Currency</td></tr><tr><td>Date</td><td>Date With Time</td></tr><tr><td>Boolean</td><td>Yes/No</td></tr></tbody></table></div>",
+     "remember": [
+      "Click each column and check its name and data type. Type field names exactly as the task shows them."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The task says the field Seats is Integer. Which type do you choose?",
+     "options": [
+      "Long Integer",
+      "Double",
+      "Short Text",
+      "Currency"
+     ],
+     "answer": 0,
+     "explain": "Integer means a whole number.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these values needs the Double type?",
+     "options": [
+      "6.75",
+      "12",
+      "Yes",
+      "Violin"
+     ],
+     "answer": 0,
+     "explain": "Double holds numbers with a part after the point.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Set the types",
+     "html": "<p>Import <strong>instruments.csv</strong> as a table called <strong>Instruments</strong>. On the Field Options page set:</p><ul><li>Weight_kg: <strong>Double</strong></li><li>Daily_Price: <strong>Currency</strong></li><li>Bought: <strong>Date With Time</strong>, with Date Order <strong>DMY</strong></li><li>Available: <strong>Yes/No</strong></li></ul>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [],
+      "create": true,
+      "design": true,
+      "importMore": true,
+      "import": [
+       {
+        "name": "instruments.csv",
+        "text": "InstrumentID,InstrumentName,Family,Weight_kg,Daily_Price,Bought,Available\nHL101,Violin,Strings,0.5,4.50,14/03/2024,Yes\nHL102,Cello,Strings,3.2,9.00,02/11/2023,No\nHL103,Flute,Woodwind,0.4,5.25,25/06/2025,Yes\nHL104,Clarinet,Woodwind,0.8,5.00,18/01/2024,Yes\nHL105,Trumpet,Brass,1.3,6.00,30/08/2022,No\nHL106,Trombone,Brass,2.1,6.50,07/05/2025,Yes\nHL107,Snare drum,Percussion,4.6,7.75,21/09/2023,Yes\nHL108,Keyboard,Keyboards,5.4,8.50,12/12/2025,No"
+       }
+      ]
+     },
+     "hint": "Pick each column in the Column list, then its Data Type. Advanced: Date Order is at the bottom.",
+     "checks": [
+      {
+       "type": "records",
+       "label": "The table Instruments has all 8 records",
+       "fail": "I looked for 8 records in a table called Instruments. Found: {got}.",
+       "table": "Instruments",
+       "is": 8
+      },
+      {
+       "type": "field",
+       "label": "InstrumentName is Short Text",
+       "fail": "InstrumentName is not set yet. Now: {got}. Click Reset database and import the file again, or change it in Design View and save.",
+       "table": "Instruments",
+       "name": "InstrumentName",
+       "is": {
+        "type": "text"
+       }
+      },
+      {
+       "type": "field",
+       "label": "Weight_kg is a Double number",
+       "fail": "Weight_kg is not set yet. Now: {got}. Click Reset database and import the file again, or change it in Design View and save.",
+       "table": "Instruments",
+       "name": "Weight_kg",
+       "is": {
+        "type": "number",
+        "size": "Double"
+       }
+      },
+      {
+       "type": "field",
+       "label": "Daily_Price is Currency",
+       "fail": "Daily_Price is not set yet. Now: {got}. Click Reset database and import the file again, or change it in Design View and save.",
+       "table": "Instruments",
+       "name": "Daily_Price",
+       "is": {
+        "type": "money"
+       }
+      },
+      {
+       "type": "field",
+       "label": "Bought is Date/Time",
+       "fail": "Bought is not set yet. Now: {got}. Click Reset database and import the file again, or change it in Design View and save.",
+       "table": "Instruments",
+       "name": "Bought",
+       "is": {
+        "type": "date"
+       }
+      },
+      {
+       "type": "field",
+       "label": "Available is Yes/No",
+       "fail": "Available is not set yet. Now: {got}. Click Reset database and import the file again, or change it in Design View and save.",
+       "table": "Instruments",
+       "name": "Available",
+       "is": {
+        "type": "yesno"
+       }
+      }
+     ],
+     "solution": [
+      "[Import instruments.csv as Instruments; DMY; Family: Short Text; Weight_kg: Double; Daily_Price: Currency; Bought: Date With Time; Available: Yes/No]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "your-own-primary-key",
+   "title": "Choose the Primary Key Yourself",
+   "summary": "Make your own field the primary key and avoid an extra ID field.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "No extra ID field",
+     "html": "<p>The wizard offers <strong>Let Access add primary key</strong>. That makes a new field called ID. In the exam, the file already has a key, so an extra field loses marks.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Choose my own primary key",
+       "say": "The choice in the import wizard that makes one of your own fields the primary key."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Choose my own primary key",
+       "say": "The choice in the import wizard that makes one of your own fields the primary key"
+      }
+     ],
+     "remember": [
+      "Choose your own primary key, and pick the field that the task names. Do not let Access add an ID field."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The file already has a field called MemberID with a different value in every record. What should you do?",
+     "options": [
+      "Choose MemberID as your own primary key",
+      "Let Access add an ID field as the key",
+      "Import the table with no key at all",
+      "Delete MemberID before importing"
+     ],
+     "answer": 0,
+     "explain": "The task names a key that is in the data already. Choose it.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Choose the key",
+     "html": "<p>Import <strong>instruments.csv</strong> as <strong>Instruments</strong>. Keep your types from before, and make <strong>InstrumentID</strong> the primary key.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [],
+      "create": true,
+      "design": true,
+      "importMore": true,
+      "import": [
+       {
+        "name": "instruments.csv",
+        "text": "InstrumentID,InstrumentName,Family,Weight_kg,Daily_Price,Bought,Available\nHL101,Violin,Strings,0.5,4.50,14/03/2024,Yes\nHL102,Cello,Strings,3.2,9.00,02/11/2023,No\nHL103,Flute,Woodwind,0.4,5.25,25/06/2025,Yes\nHL104,Clarinet,Woodwind,0.8,5.00,18/01/2024,Yes\nHL105,Trumpet,Brass,1.3,6.00,30/08/2022,No\nHL106,Trombone,Brass,2.1,6.50,07/05/2025,Yes\nHL107,Snare drum,Percussion,4.6,7.75,21/09/2023,Yes\nHL108,Keyboard,Keyboards,5.4,8.50,12/12/2025,No"
+       }
+      ]
+     },
+     "hint": "On the last page choose Choose my own primary key, then pick InstrumentID.",
+     "checks": [
+      {
+       "type": "records",
+       "label": "The table Instruments has all 8 records",
+       "fail": "I looked for 8 records in a table called Instruments. Found: {got}.",
+       "table": "Instruments",
+       "is": 8
+      },
+      {
+       "type": "primary_key",
+       "label": "InstrumentID is the primary key",
+       "fail": "The primary key is wrong. Now it is: {got}.",
+       "table": "Instruments",
+       "name": "InstrumentID"
+      },
+      {
+       "type": "fields",
+       "label": "There are 7 fields, with no extra ID field",
+       "fail": "The table should have 7 fields. It has {got}.",
+       "table": "Instruments",
+       "is": 7
+      },
+      {
+       "type": "field",
+       "label": "InstrumentName is Short Text",
+       "fail": "InstrumentName is not set yet. Now: {got}. Click Reset database and import the file again, or change it in Design View and save.",
+       "table": "Instruments",
+       "name": "InstrumentName",
+       "is": {
+        "type": "text"
+       }
+      },
+      {
+       "type": "field",
+       "label": "Weight_kg is a Double number",
+       "fail": "Weight_kg is not set yet. Now: {got}. Click Reset database and import the file again, or change it in Design View and save.",
+       "table": "Instruments",
+       "name": "Weight_kg",
+       "is": {
+        "type": "number",
+        "size": "Double"
+       }
+      },
+      {
+       "type": "field",
+       "label": "Daily_Price is Currency",
+       "fail": "Daily_Price is not set yet. Now: {got}. Click Reset database and import the file again, or change it in Design View and save.",
+       "table": "Instruments",
+       "name": "Daily_Price",
+       "is": {
+        "type": "money"
+       }
+      },
+      {
+       "type": "field",
+       "label": "Bought is Date/Time",
+       "fail": "Bought is not set yet. Now: {got}. Click Reset database and import the file again, or change it in Design View and save.",
+       "table": "Instruments",
+       "name": "Bought",
+       "is": {
+        "type": "date"
+       }
+      },
+      {
+       "type": "field",
+       "label": "Available is Yes/No",
+       "fail": "Available is not set yet. Now: {got}. Click Reset database and import the file again, or change it in Design View and save.",
+       "table": "Instruments",
+       "name": "Available",
+       "is": {
+        "type": "yesno"
+       }
+      }
+     ],
+     "solution": [
+      "[Import instruments.csv as Instruments; DMY; Family: Short Text; Weight_kg: Double; Daily_Price: Currency; Bought: Date With Time; Available: Yes/No; Key = InstrumentID]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dates-in-the-right-order",
+   "title": "Dates: Day, Month, Year in the Right Order",
+   "summary": "Tell Access whether the day or the month comes first.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Which number is the day?",
+     "html": "<p>The date 02/11/2023 is 2 November in the UK, but 11 February in the USA. Access must be told which one your file means.</p><!--term--><p>Look for a number above 12. In 25/06/2025, the 25 can only be a day, so the day is first.</p>",
+     "terms": [
+      {
+       "word": "Date order",
+       "say": "The order of day, month and year in a date. DMY means day, month, year."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Date order",
+       "say": "The order of day, month and year in a date. DMY means day, month, year"
+      }
+     ],
+     "access": {
+      "path": "Import Text Wizard > Advanced > Date Order",
+      "note": "Change <strong>MDY</strong> to <strong>DMY</strong> when the day is first."
+     },
+     "remember": [
+      "Look at the dates in the file first. If the day comes first, set the date order to DMY."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A file holds the date 30/08/2022. Which date order do you need?",
+     "options": [
+      "DMY",
+      "MDY",
+      "YMD",
+      "MYD"
+     ],
+     "answer": 0,
+     "explain": "30 cannot be a month, so the day is first.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Read the dates",
+     "html": "<p>Import <strong>instruments.csv</strong> as <strong>Instruments</strong> with <strong>InstrumentID</strong> as the key. Set the Bought field to <strong>Date With Time</strong> and the date order to <strong>DMY</strong>. Every record must have its date.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [],
+      "create": true,
+      "design": true,
+      "importMore": true,
+      "import": [
+       {
+        "name": "instruments.csv",
+        "text": "InstrumentID,InstrumentName,Family,Weight_kg,Daily_Price,Bought,Available\nHL101,Violin,Strings,0.5,4.50,14/03/2024,Yes\nHL102,Cello,Strings,3.2,9.00,02/11/2023,No\nHL103,Flute,Woodwind,0.4,5.25,25/06/2025,Yes\nHL104,Clarinet,Woodwind,0.8,5.00,18/01/2024,Yes\nHL105,Trumpet,Brass,1.3,6.00,30/08/2022,No\nHL106,Trombone,Brass,2.1,6.50,07/05/2025,Yes\nHL107,Snare drum,Percussion,4.6,7.75,21/09/2023,Yes\nHL108,Keyboard,Keyboards,5.4,8.50,12/12/2025,No"
+       }
+      ]
+     },
+     "hint": "If some dates are empty, the date order is wrong. Click Reset database and try again.",
+     "checks": [
+      {
+       "type": "records",
+       "label": "The table Instruments has all 8 records",
+       "fail": "I looked for 8 records in a table called Instruments. Found: {got}.",
+       "table": "Instruments",
+       "is": 8
+      },
+      {
+       "type": "field",
+       "label": "Bought is Date/Time",
+       "fail": "Bought is not set yet. Now: {got}. Click Reset database and import the file again, or change it in Design View and save.",
+       "table": "Instruments",
+       "name": "Bought",
+       "is": {
+        "type": "date"
+       }
+      },
+      {
+       "type": "complete",
+       "label": "Every record has its date",
+       "fail": "{got}. Check the date order.",
+       "table": "Instruments",
+       "fields": [
+        "Bought"
+       ]
+      },
+      {
+       "type": "record",
+       "label": "The date of the Cello is 2 November 2023",
+       "fail": "The Cello should have the date 2-Nov-2023. Now it is: {got}.",
+       "table": "Instruments",
+       "find": {
+        "InstrumentID": "HL102"
+       },
+       "is": {
+        "Bought": "2023-11-02"
+       }
+      }
+     ],
+     "solution": [
+      "[Import instruments.csv as Instruments; DMY; Bought: Date With Time; Key = InstrumentID]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "check-the-import",
+   "title": "Check the Import",
+   "summary": "Count the records, look for gaps and read the import errors table.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Do not trust it until you check",
+     "html": "<p>An import can finish and still be wrong. If a value does not fit its type, Access leaves the field empty.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Import errors table",
+       "say": "A table Access makes when it cannot import some of the values. It shows the field and the row of each problem."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Import errors table",
+       "say": "A table Access makes when it cannot import some of the values. It shows the field and the row of each problem"
+      }
+     ],
+     "after": "<p>Open the errors table from the Navigation Pane. It tells you the field and the row. Fix the value, or fix the data type, and check again.</p>",
+     "remember": [
+      "Count the records and look for empty fields. Then check the data types in Design View."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "After an import, you see a new table with a name ending in _ImportErrors. What does it mean?",
+     "options": [
+      "Some values could not be imported",
+      "The whole import failed",
+      "The table now has two keys",
+      "Access has made a backup"
+     ],
+     "answer": 0,
+     "explain": "The other values are imported. The table lists the ones with a problem.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Find the problem and fix it",
+     "html": "<p>This file has two bad weights. Import <strong>instruments-new.csv</strong> as <strong>NewStock</strong>, with Weight_kg as <strong>Double</strong> and InstrumentID as the key. Then open the errors table, find the two empty weights, and type them in: <strong>0.4</strong> for HL103 and <strong>2.1</strong> for HL106.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [],
+      "create": true,
+      "design": true,
+      "importMore": true,
+      "import": [
+       {
+        "name": "instruments-new.csv",
+        "text": "InstrumentID,InstrumentName,Family,Weight_kg,Daily_Price,Bought,Available\nHL101,Violin,Strings,0.5,4.50,14/03/2024,Yes\nHL102,Cello,Strings,3.2,9.00,02/11/2023,No\nHL103,Flute,Woodwind,light,5.25,25/06/2025,Yes\nHL104,Clarinet,Woodwind,0.8,5.00,18/01/2024,Yes\nHL105,Trumpet,Brass,1.3,6.00,30/08/2022,No\nHL106,Trombone,Brass,about 2,6.50,07/05/2025,Yes\nHL107,Snare drum,Percussion,4.6,7.75,21/09/2023,Yes\nHL108,Keyboard,Keyboards,5.4,8.50,12/12/2025,No"
+       }
+      ]
+     },
+     "hint": "The errors table shows row 3 and row 6. Open NewStock and type the weights in those records.",
+     "checks": [
+      {
+       "type": "records",
+       "label": "The table NewStock has all 8 records",
+       "fail": "I looked for 8 records in a table called NewStock. Found: {got}.",
+       "table": "NewStock",
+       "is": 8
+      },
+      {
+       "type": "complete",
+       "label": "No weight is empty",
+       "fail": "{got}.",
+       "table": "NewStock",
+       "fields": [
+        "Weight_kg"
+       ]
+      },
+      {
+       "type": "record",
+       "label": "HL103 weighs 0.4 kg",
+       "fail": "HL103 should weigh 0.4. Now it is: {got}.",
+       "table": "NewStock",
+       "find": {
+        "InstrumentID": "HL103"
+       },
+       "is": {
+        "Weight_kg": 0.4
+       }
+      },
+      {
+       "type": "record",
+       "label": "HL106 weighs 2.1 kg",
+       "fail": "HL106 should weigh 2.1. Now it is: {got}.",
+       "table": "NewStock",
+       "find": {
+        "InstrumentID": "HL106"
+       },
+       "is": {
+        "Weight_kg": 2.1
+       }
+      }
+     ],
+     "solution": [
+      "[Import instruments-new.csv as NewStock; DMY; Weight_kg: Double; Key = InstrumentID]",
+      "[Open NewStock]",
+      "Record 3: Weight_kg = 0.4",
+      "Record 6: Weight_kg = 2.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "giant-vegetable-show",
+   "title": "Quiz and Exam Task: Giant Vegetable Show",
+   "summary": "Answer the section quiz, then import and set up a table as the exam asks.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "A task asks for field names exactly as shown. Which name matches Entry_Fee?",
+     "options": [
+      "Entry_Fee",
+      "entry_fee",
+      "Entry Fee",
+      "EntryFee"
+     ],
+     "answer": 0,
+     "explain": "Capitals and the underscore both count.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which setting decides whether 04/09/2027 is in September or April?",
+     "options": [
+      "The date order",
+      "The delimiter",
+      "The primary key",
+      "The table name"
+     ],
+     "answer": 0,
+     "explain": "With DMY it is 4 September.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A field holds only Yes or No. Which data type does the exam call it?",
+     "options": [
+      "Boolean",
+      "Integer",
+      "Decimal",
+      "Currency"
+     ],
+     "answer": 0,
+     "explain": "In Access it is called Yes/No.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Exam tip",
+     "html": "<p><strong>Exam tip:</strong> take a screenshot of Design View after the import. It shows the field names, the data types and the key in one picture.</p><p>Read the task for the exact table name too. Marks are lost for a different name.</p><p>For more exam practice, see <a href=\"../data-manipulation/index.html\">Unit 18 Data Manipulation</a>.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Exam task: Giant Vegetable Show",
+     "html": "<p>A village show records its giant vegetables. Using <strong>entries.csv</strong>:</p><ol><li>Import it as a new table called <strong>Entries</strong>.</li><li>Use these exact field names: EntryID, Grower, Vegetable, Leaves, Weight_kg, Entry_Fee, Entry_Date, Judged.</li><li>Leaves is Integer, Weight_kg is Decimal, Entry_Fee is Currency, Entry_Date is Date, Judged is Boolean.</li><li>EntryID is the primary key. Do not add any other field.</li></ol>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [],
+      "create": true,
+      "design": true,
+      "importMore": true,
+      "import": [
+       {
+        "name": "entries.csv",
+        "text": "EntryID,Grower,Vegetable,Leaves,Weight_kg,Entry_Fee,Entry_Date,Judged\nGV201,Asha Bell,Pumpkin,7,86.35,2.50,03/09/2027,No\nGV202,Omar Said,Marrow,8,21.27,3.00,10/09/2027,Yes\nGV203,Lena Ortiz,Onion,6,3.46,4.50,17/09/2027,Yes\nGV204,Carl Ambrose,Carrot,4,1.73,2.50,24/09/2027,Yes\nGV205,Mei Lin,Cabbage,16,16.74,3.00,05/09/2027,No\nGV206,Jan Novak,Pumpkin,5,22.62,4.50,12/09/2027,Yes\nGV207,Priya Nair,Marrow,8,15.45,2.50,19/09/2027,Yes\nGV208,Tom Reyes,Onion,7,1.27,3.00,26/09/2027,Yes\nGV209,Ruth Cole,Carrot,7,1.12,4.50,07/09/2027,No\nGV210,Sam Hart,Cabbage,18,17.26,2.50,14/09/2027,Yes\nGV211,Asha Bell,Pumpkin,2,60.40,3.00,21/09/2027,Yes\nGV212,Omar Said,Marrow,8,6.24,4.50,28/09/2027,Yes\nGV213,Lena Ortiz,Onion,7,1.14,2.50,09/09/2027,No\nGV214,Carl Ambrose,Carrot,5,1.58,3.00,16/09/2027,Yes\nGV215,Mei Lin,Cabbage,19,11.57,4.50,23/09/2027,Yes\nGV216,Jan Novak,Pumpkin,6,59.22,2.50,04/09/2027,Yes\nGV217,Priya Nair,Marrow,4,7.58,3.00,11/09/2027,No\nGV218,Tom Reyes,Onion,10,2.92,4.50,18/09/2027,Yes\nGV219,Ruth Cole,Carrot,6,1.19,2.50,25/09/2027,Yes\nGV220,Sam Hart,Cabbage,17,11.90,3.00,06/09/2027,Yes\nGV221,Asha Bell,Pumpkin,5,54.75,4.50,13/09/2027,No\nGV222,Omar Said,Marrow,8,24.43,2.50,20/09/2027,Yes\nGV223,Lena Ortiz,Onion,9,2.76,3.00,27/09/2027,Yes\nGV224,Carl Ambrose,Carrot,7,1.72,4.50,08/09/2027,Yes\nGV225,Mei Lin,Cabbage,22,15.12,2.50,15/09/2027,No\nGV226,Jan Novak,Pumpkin,5,25.73,3.00,22/09/2027,Yes\nGV227,Priya Nair,Marrow,6,18.13,4.50,03/09/2027,Yes\nGV228,Tom Reyes,Onion,8,3.19,2.50,10/09/2027,Yes\nGV229,Ruth Cole,Carrot,6,2.22,3.00,17/09/2027,No\nGV230,Sam Hart,Cabbage,17,5.65,4.50,24/09/2027,Yes"
+       }
+      ]
+     },
+     "hint": "Set the date order to DMY, because some days are above 12.",
+     "checks": [
+      {
+       "type": "records",
+       "label": "The table Entries has all 30 records",
+       "fail": "I looked for 30 records in a table called Entries. Found: {got}.",
+       "table": "Entries",
+       "is": 30
+      },
+      {
+       "type": "fields_exact",
+       "label": "The field names are exact",
+       "fail": "These names are missing or different: {got}.",
+       "table": "Entries",
+       "is": [
+        "EntryID",
+        "Grower",
+        "Vegetable",
+        "Leaves",
+        "Weight_kg",
+        "Entry_Fee",
+        "Entry_Date",
+        "Judged"
+       ]
+      },
+      {
+       "type": "fields",
+       "label": "There are 8 fields, with no extra ID field",
+       "fail": "The table should have 8 fields. It has {got}.",
+       "table": "Entries",
+       "is": 8
+      },
+      {
+       "type": "primary_key",
+       "label": "EntryID is the primary key",
+       "fail": "The primary key is wrong. Now it is: {got}.",
+       "table": "Entries",
+       "name": "EntryID"
+      },
+      {
+       "type": "field",
+       "label": "Leaves is Integer",
+       "fail": "Leaves is not set yet. Now: {got}. Click Reset database and import the file again, or change it in Design View and save.",
+       "table": "Entries",
+       "name": "Leaves",
+       "is": {
+        "type": "number",
+        "size": "Long Integer"
+       }
+      },
+      {
+       "type": "field",
+       "label": "Weight_kg is Decimal",
+       "fail": "Weight_kg is not set yet. Now: {got}. Click Reset database and import the file again, or change it in Design View and save.",
+       "table": "Entries",
+       "name": "Weight_kg",
+       "is": {
+        "type": "number",
+        "size": "Double"
+       }
+      },
+      {
+       "type": "field",
+       "label": "Entry_Fee is Currency",
+       "fail": "Entry_Fee is not set yet. Now: {got}. Click Reset database and import the file again, or change it in Design View and save.",
+       "table": "Entries",
+       "name": "Entry_Fee",
+       "is": {
+        "type": "money"
+       }
+      },
+      {
+       "type": "field",
+       "label": "Entry_Date is Date/Time",
+       "fail": "Entry_Date is not set yet. Now: {got}. Click Reset database and import the file again, or change it in Design View and save.",
+       "table": "Entries",
+       "name": "Entry_Date",
+       "is": {
+        "type": "date"
+       }
+      },
+      {
+       "type": "field",
+       "label": "Judged is Yes/No",
+       "fail": "Judged is not set yet. Now: {got}. Click Reset database and import the file again, or change it in Design View and save.",
+       "table": "Entries",
+       "name": "Judged",
+       "is": {
+        "type": "yesno"
+       }
+      },
+      {
+       "type": "complete",
+       "label": "Every record has its date",
+       "fail": "{got}. Check the date order.",
+       "table": "Entries",
+       "fields": [
+        "Entry_Date"
+       ]
+      }
+     ],
+     "solution": [
+      "[Import entries.csv as Entries; DMY; Leaves: Long Integer; Weight_kg: Double; Entry_Fee: Currency; Entry_Date: Date With Time; Judged: Yes/No; Key = EntryID]"
+     ]
+    }
+   ]
+  }
+ ]
+}

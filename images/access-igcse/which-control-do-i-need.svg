@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Yes or no: a check box. A few choices, one answer: radio buttons. A long list of choices: a drop-down menu. Anything else: a text box</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which control do I need?</text>
+  <rect x="20" y="72" width="340" height="72" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="190" y="115" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Is it yes or no?</text>
+  <path d="M366 108H412" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="422" y="72" width="198" height="72" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="521" y="116" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Check box</text>
+  <rect x="20" y="166" width="340" height="72" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="190" y="209" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">2 to 5 choices, only one is right?</text>
+  <path d="M366 202H412" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="422" y="166" width="198" height="72" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="521" y="210" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Radio buttons</text>
+  <rect x="20" y="260" width="340" height="72" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="190" y="303" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">A longer list of choices?</text>
+  <path d="M366 296H412" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="422" y="260" width="198" height="72" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="521" y="304" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Drop-down menu</text>
+  <rect x="20" y="354" width="340" height="72" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="190" y="397" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Anything else?</text>
+  <path d="M366 390H412" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="422" y="354" width="198" height="72" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="521" y="398" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Text box</text>
+</svg>

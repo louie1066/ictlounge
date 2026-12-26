@@ -1,0 +1,186 @@
+{
+ "title": "Section 2 Notes: Numbers, Dates and Yes/No",
+ "summary": "Notes for Access for IGCSE ICT Section 2: field sizes, decimal places, currency symbols, percentages, date and time formats, and Yes/No displays.",
+ "concepts": [
+  {
+   "id": "whole-numbers-and-decimals",
+   "lesson": "whole-numbers-and-decimals",
+   "title": "Whole numbers and decimals",
+   "intro": "<p>The Field Size of a Number field decides what it can store. Choose it before you type the data.</p>",
+   "terms": [
+    {
+     "term": "Field Size",
+     "say": "The property that decides which numbers a Number field can store. Long Integer stores whole numbers. Double stores decimals too."
+    },
+    {
+     "term": "Rounding",
+     "say": "Changing a number to a shorter one that is close to it. 3.2 becomes 3 in a Long Integer field."
+    }
+   ],
+   "steps": [
+    "Open the table in Design View.",
+    "Click the field.",
+    "Choose <strong>Long Integer</strong> for whole numbers, or <strong>Double</strong> for decimals.",
+    "Save the table."
+   ],
+   "images": [
+    {
+     "src": "access-igcse/integer-or-double.svg",
+     "alt": "The weight 3.2 goes into two fields. In a Long Integer field it becomes 3, and the .2 is lost. In a Double field it stays 3.2",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "A weight field with the size Long Integer",
+     "why": "3.2 becomes 3. The part after the point is lost, and a format cannot bring it back.",
+     "right": "A weight field with the size Double"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Use Long Integer for whole numbers and Double for numbers with decimals."
+   ]
+  },
+  {
+   "id": "decimal-places-and-currency",
+   "lesson": "decimal-places-and-currency",
+   "title": "Decimal places and currency symbols",
+   "intro": "<p>The Format property changes how a number looks. The number in the table stays the same.</p>",
+   "terms": [
+    {
+     "term": "Format property",
+     "say": "The setting that decides how a value looks. It does not change the value that is stored."
+    },
+    {
+     "term": "Decimal Places",
+     "say": "The setting for how many digits you see after the point."
+    },
+    {
+     "term": "Currency symbol",
+     "say": "The sign for a kind of money, such as $, £ or €."
+    }
+   ],
+   "steps": [
+    "Click the field in Design View.",
+    "Choose a Format, such as Fixed or Currency.",
+    "Set Decimal Places.",
+    "For another money sign, type a format such as <code>£#,##0.00</code>."
+   ],
+   "images": [
+    {
+     "src": "access-igcse/stored-and-shown.svg",
+     "alt": "The table stores the number 9. With the format Fixed you see 9.00, with Currency you see $9.00, and with a custom format you see £9.00. The stored number is still 9",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Decimal Places set to 1, with an empty Format",
+     "why": "Nothing changes, because Decimal Places needs a Format.",
+     "right": "Format Fixed and Decimal Places 1"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Set the Format first, then Decimal Places. With no Format, Decimal Places does nothing."
+   ]
+  },
+  {
+   "id": "percentages",
+   "lesson": "percentages",
+   "title": "Percentages",
+   "intro": "<p>Access stores 15% as 0.15. The Percent format shows it as 15%.</p>",
+   "terms": [
+    {
+     "term": "Percent format",
+     "say": "A format that shows 0.15 as 15%."
+    }
+   ],
+   "steps": [
+    "Set the Field Size to Double.",
+    "Set the Format to Percent.",
+    "Set Decimal Places.",
+    "Type the values with a % sign, such as 15%."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Typing 15 in a Percent field",
+     "why": "Access may read it as 1500%.",
+     "right": "Typing 15% or 0.15"
+    },
+    {
+     "wrong": "A Percent field with the size Long Integer",
+     "why": "0.15 is rounded to 0, so you see 0%.",
+     "right": "The size Double"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "A percentage needs the Field Size Double. Type 15% or 0.15."
+   ]
+  },
+  {
+   "id": "dates-and-times",
+   "lesson": "dates-and-times",
+   "title": "Dates and times",
+   "intro": "<p>Use a ready format, or type letters for the look that the task asks for.</p>",
+   "terms": [
+    {
+     "term": "Custom format",
+     "say": "A format that you type yourself, such as dd-mmm-yy."
+    }
+   ],
+   "steps": [
+    "Click the date field in Design View.",
+    "Choose a format from the list, or type your own.",
+    "Use dd, mmm and yy for a date such as 08-Jan-27.",
+    "Use hh:nn:ss for a time such as 09:30:00."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "The format dd-mm-yy for 08-Jan-27",
+     "why": "mm shows the month as a number.",
+     "right": "The format dd-mmm-yy"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Use d, m and y for dates, and h, n and s for times. In a format, n means minutes."
+   ]
+  },
+  {
+   "id": "yes-no-true-false-check-box",
+   "lesson": "yes-no-true-false-check-box",
+   "title": "Yes/No, True/False or a check box",
+   "intro": "<p>A Boolean field stores two values. You choose a tick or words.</p>",
+   "terms": [
+    {
+     "term": "Display Control",
+     "say": "The setting that shows a Yes/No field as a check box or as words in a text box."
+    }
+   ],
+   "steps": [
+    "Click the Yes/No field in Design View.",
+    "On the tab Lookup, choose Check Box or Text Box.",
+    "For a text box, set the Format on the tab General to Yes/No or True/False."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "The Format True/False with a check box",
+     "why": "The check box still shows only a tick.",
+     "right": "Display Control set to Text Box, and then the Format"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "True/False shows only in a text box. A check box shows a tick."
+   ]
+  }
+ ]
+}

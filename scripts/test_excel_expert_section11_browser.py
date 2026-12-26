@@ -59,7 +59,7 @@ with sync_playwright() as p:
         for f in ("VelvetCurtain.xlsx", "BrambleStitch.xlsx", "BrambleWeeks.zip", "section-11-model-answer.xlsx", "section-11-project-code.txt", "section-11-lesson-code.txt"):
             ok(f, ctx.request.get(f"http://localhost:8765/files/excel-expert/{f}").ok)
         pg.goto(B + "excel-expert-final-quiz-and-certificate.html"); ok(f"{w} Section 10 goes on to Section 11", pg.locator("a.pc-next[href='what-power-query-does.html']").count() == 1)
-        pg.goto(B + L[-1]["id"] + ".html"); ok(f"{w} the last lesson goes on to SQL Basic", pg.locator("a.pc-next[href^='../sql-course/']").count() == 1)
+        pg.goto(B + L[-1]["id"] + ".html"); ok(f"{w} Section 11 goes on to Section 12", pg.locator("a.pc-next[href='the-data-model.html']").count() == 1)
         ok(f"{w} {theme} script errors", not errs, errs[:3]); ctx.close()
     b.close()
 print(n, "checks,", bad, "failed")
