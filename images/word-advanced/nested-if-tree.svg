@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A decision tree. Is Age less than 13? Yes: child ticket. No: is Age less than 18? Yes: youth ticket. No: adult ticket</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three texts need two questions</text>
+  <rect x="24" y="62" width="176" height="62" rx="9" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="112" y="101" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Age &lt; 13 ?</text>
+  <path d="M206 93L262 93" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="232" y="76" font-size="18" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">yes</text>
+  <rect x="270" y="62" width="180" height="62" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="360" y="101" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Child ticket</text>
+  <path d="M112 130L112 162" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="136" y="152" font-size="18" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
+  <rect x="24" y="168" width="176" height="62" rx="9" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="112" y="207" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Age &lt; 18 ?</text>
+  <path d="M206 199L262 199" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="232" y="182" font-size="18" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">yes</text>
+  <rect x="270" y="168" width="180" height="62" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="360" y="207" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Youth ticket</text>
+  <path d="M112 236L112 268" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="136" y="258" font-size="18" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">no</text>
+  <rect x="24" y="274" width="176" height="62" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="112" y="313" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Adult ticket</text>
+  <text x="228" y="296" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The second If stands in the</text>
+  <text x="228" y="324" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">“otherwise” part of the first.</text>
+  <rect x="24" y="352" width="592" height="108" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="38" y="387" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">IF { MERGEFIELD Age } &lt; 13 "Child ticket"</text>
+  <text x="38" y="416" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"{ IF { MERGEFIELD Age } &lt; 18</text>
+  <text x="38" y="445" font-size="19" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Youth ticket" "Adult ticket" }"</text>
+</svg>

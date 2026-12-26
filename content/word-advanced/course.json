@@ -203,7 +203,24 @@
   {
    "number": 4,
    "title": "Text That Changes",
-   "summary": "Show different text for different people with If...Then...Else, and let Word ask you questions."
+   "summary": "Show different text for different people with If...Then...Else, and let Word ask you questions.",
+   "picture": {
+    "src": "word-advanced/section-4-text-that-changes.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "One question, has Ana paid, leads to two different sentences in two letters"
+   },
+   "file": "section-4.json",
+   "notes": "notes-4.json",
+   "practice": {
+    "file": "word-advanced/shoes-letter.docx",
+    "answer": "word-advanced/section-4-model-answer.docx",
+    "text": "It is the letter of the exam task in this section, without fields. The list is repairs.xlsx. The model answer is the letter with its fields; the other .docx file has the finished letters.",
+    "data": [
+     "word-advanced/repairs.xlsx",
+     "word-advanced/section-4-finished-letters.docx"
+    ]
+   }
   },
   {
    "number": 5,
