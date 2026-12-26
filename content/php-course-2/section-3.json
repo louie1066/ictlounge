@@ -1,0 +1,3396 @@
+{
+ "lessons": [
+  {
+   "id": "text-from-a-visitor",
+   "title": "Why Text from a Visitor Is a Risk",
+   "summary": "See what happens when a visitor's text goes straight into your SQL, and how one quote mark can break a page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Let the visitor choose",
+     "html": "<p>So far, you decided what your SQL asks for. Now the visitor decides.</p><p>Everything that a visitor sends is <strong>input</strong>: words in a form, a choice in a menu, a value in the address.</p><!--term--><p>This page shows the games of one genre. The visitor puts the genre in the address.</p>",
+     "terms": [
+      {
+       "word": "Input",
+       "say": "Text or numbers that come from the visitor.",
+       "eg": "$_GET[\"genre\"]",
+       "mark": "$_GET"
+      }
+     ],
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$g = $_GET[\"genre\"] ?? \"\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE genre = '$g'\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?genre=Music",
+     "after": "<ul><li>Try it and press Run. The shop has one music game.</li><li>Change <code>Music</code> to <code>Sport</code> in the address and press <strong>Go</strong>.</li><li>The page works. But it is <strong>not safe</strong>, and this lesson shows why.</li></ul>",
+     "cheat": [
+      {
+       "code": "$g = $_GET[\"genre\"] ?? \"\";",
+       "say": "Reads the genre that the visitor sent."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which of these is input?",
+     "options": [
+      "The word that a visitor types in a search box",
+      "The name of your database file",
+      "The heading of your page",
+      "The names of your columns"
+     ],
+     "answer": 0,
+     "explain": "Input comes from the visitor. You do not know what it will be, so you cannot trust it.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "One long text",
+     "html": "<p>Look at the SQL: <code>'$g'</code>. PHP takes out <code>$g</code> and puts in what the visitor typed. We say that the text is <strong>joined into the SQL</strong>.</p><!--term--><p>The database then gets one long text. It cannot see which part you wrote and which part the visitor typed.</p>",
+     "terms": [
+      {
+       "word": "Join into SQL",
+       "say": "Put the visitor's text straight into the query. This is not safe.",
+       "eg": "WHERE genre = '$g'",
+       "mark": "$g"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-join-into-sql.svg",
+      "alt": "The visitor types Racing. PHP puts it into the query, between the two quote marks: WHERE genre = 'Racing'. The database gets one text. It cannot see that you wrote the first part and the visitor typed the last part.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"tools.php\";",
+      "$g = $_GET[\"genre\"] ?? \"\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE genre = '$g'\";",
+      "echo e($sql);"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?genre=Racing",
+     "after": "<ul><li>Try it and press Run. This page does not send the query. It only shows it.</li><li>Change <code>Racing</code> to <code>Racing Cars</code> and press Go. The visitor's words are now part of your SQL.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "One quote mark too many",
+     "html": "<p>In SQL, a <strong>quote mark</strong> starts a text, and the next one ends it.</p><!--term--><p>What if the visitor's word has a quote mark in it? Many normal words do: <code>Kid's</code>, <code>O'Neil</code>.</p>",
+     "terms": [
+      {
+       "word": "Quote mark '",
+       "say": "In SQL, it starts and ends a text.",
+       "eg": "'Racing'",
+       "mark": "'"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-quote-mark.svg",
+      "alt": "Two queries. With Racing, there are two quote marks: one starts the text and one ends it. With Kid's, there are three. The second quote mark ends the text after Kid. The letter s and the last quote mark are left over, so SQL gives an error.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$g = $_GET[\"genre\"] ?? \"\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE genre = '$g'\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?genre=Kid's",
+     "after": "<ul><li>Try it and press Run. The page stops with a database error.</li><li>Read the yellow box. The error is not in your code. It comes from the value.</li><li>This visitor did nothing wrong. A page must work for every word.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict the WHERE line of the query. Choose your answer, then run the code to check.",
+     "options": [
+      "WHERE genre = 'Dog's'",
+      "WHERE genre = 'Dogs'",
+      "WHERE genre = '$g'",
+      "WHERE genre = Dog's"
+     ],
+     "answer": 0,
+     "explain": "PHP puts in the value just as it is. Now there are three quote marks, and SQL cannot read the end of the line.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$g = \"Dog's\";",
+      "echo \"WHERE genre = '$g'\";"
+     ],
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Two tools that do not help",
+     "html": "<p>You know <code>(int)</code> and <code>e()</code>. Can they make this text safe?</p><ul><li><code>(int)</code> is only for numbers. It turns every word into 0.</li><li><code>e()</code> changes signs into HTML codes. Then the database looks for the wrong word.</li></ul><p>You need a new tool for text. It comes in Lesson 3.</p>",
+     "code": [
+      "<?php",
+      "require \"tools.php\";",
+      "$g = \"Kid's\";",
+      "$a = (int) $g;",
+      "$b = e($g);",
+      "echo \"<p>$a</p>\";",
+      "$n = strlen($g);",
+      "$m = strlen($b);",
+      "echo \"<p>$n and $m</p>\";"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it and press Run. <code>(int)</code> made 0 from the word.</li><li><code>Kid's</code> has 5 characters. After <code>e()</code>, it has 10, because the quote mark is now a code. No genre has that name.</li></ul>",
+     "remember": [
+      "If you join input into SQL, the visitor can change your query.",
+      "One quote mark, as in <code>Kid's</code>, ends the text too early. The query then breaks.",
+      "<code>(int)</code> makes a number safe. It cannot help with text.",
+      "<code>e()</code> makes text safe for the page, not for SQL."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? Only an attacker types a quote mark, so normal visitors never break the page.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Names and titles often have one, such as O'Neil or Kid's. Your page must work for them too."
+    },
+    {
+     "type": "quiz",
+     "ask": "Your SQL needs a number from the address. Which line makes it safe?",
+     "options": [
+      "$n = (int) $n;",
+      "$n = e($n);",
+      "$n = trim($n);",
+      "$n = strlen($n);"
+     ],
+     "answer": 0,
+     "explain": "After (int), the value can only be a whole number, so it cannot change the query. For text, you need another way.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "What does the database get when the visitor sends genre=Sport?",
+     "code": [
+      "SELECT * FROM [[games]]",
+      "  WHERE [[genre]] = '[[Sport]]'"
+     ],
+     "extra": [
+      "$g",
+      "Racing"
+     ],
+     "explain": "PHP puts the visitor's word in the place of $g, between the two quote marks."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a number that is not safe",
+     "html": "<p>This page shows the games that cost less than a price. With <code>index.php?max=8</code>, it works. But press <strong>Run</strong> and see what happens with <code>max=cheap</code>.</p><p>Add one line, so that <code>$max</code> is always a whole number.</p>",
+     "starter": [
+      "<h1>Low prices</h1>",
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$max = $_GET[\"max\"] ?? 0;",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE price < $max\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "hint": "Under the line that reads max, write: $max = (int) $max;",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "\\(\\s*int\\s*\\)|\\bintval\\s*\\(",
+       "min": 1,
+       "label": "The price becomes a whole number",
+       "fail": "Write <code>$max = (int) $max;</code> before the SQL."
+      },
+      {
+       "type": "with",
+       "get": {
+        "max": "8"
+       },
+       "checks": [
+        {
+         "type": "count",
+         "selector": "p",
+         "min": 8,
+         "max": 8,
+         "label": "8 x p",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Rocket Maze",
+         "label": "The page shows: Rocket Maze",
+         "fail": "The page must show <code>Rocket Maze</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "max=8 shows the 8 cheapest games",
+       "fail": "Keep the SQL and the loop as they are."
+      },
+      {
+       "type": "with",
+       "get": {
+        "max": "cheap"
+       },
+       "checks": [
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "max=cheap gives no error",
+       "fail": "Put the new line above the SQL."
+      }
+     ],
+     "solution": [
+      "<h1>Low prices</h1>",
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$max = $_GET[\"max\"] ?? 0;",
+      "$max = (int) $max;",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE price < $max\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?max=cheap"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: look at the query",
+     "html": "<p>Make a page that shows the query and does not send it. It is a good way to find mistakes.</p><ul><li>Read <code>city</code> from the address. If it is not there, use an empty text.</li><li>Build this SQL in <code>$sql</code>, with the visitor's city between the quote marks:<br><code>SELECT * FROM customers WHERE city = '...'</code></li><li>Show <code>$sql</code> in a paragraph. Use <code>e()</code>.</li></ul><p>Then type a city with a quote mark in the address, and count the quote marks.</p>",
+     "starter": [
+      "<?php",
+      "require \"tools.php\";",
+      ""
+     ],
+     "hint": "The first line is $c = $_GET[\"city\"] ?? \"\"; Then join $c into $sql, between two single quotes.",
+     "checks": [
+      {
+       "type": "with",
+       "get": {
+        "city": "Oakport"
+       },
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "p",
+         "text": "SELECT * FROM customers WHERE city = 'Oakport'",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "city=Oakport shows the query",
+       "fail": "The page must show <code>SELECT * FROM customers WHERE city = 'Oakport'</code>"
+      },
+      {
+       "type": "with",
+       "get": {
+        "city": "Seaview"
+       },
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "p",
+         "text": "city = 'Seaview'",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Another city shows another query",
+       "fail": "Use the value from the address, not a city that you typed."
+      },
+      {
+       "type": "with",
+       "get": {},
+       "checks": [
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "No city gives no warning",
+       "fail": "Use <code>?? \"\"</code> when you read the city."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\be\\s*\\(",
+       "min": 1,
+       "label": "The query is shown with e()",
+       "fail": "Write <code>$s = e($sql);</code> and show <code>$s</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"tools.php\";",
+      "$c = $_GET[\"city\"] ?? \"\";",
+      "$sql = \"SELECT *",
+      "  FROM customers",
+      "  WHERE city = '$c'\";",
+      "$s = e($sql);",
+      "echo \"<p>$s</p>\";"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?city=Oakport"
+    }
+   ]
+  },
+  {
+   "id": "sql-injection",
+   "title": "SQL Injection on Our Practice Table",
+   "summary": "Attack your own practice page to see how SQL injection works, so you know what you must stop.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A page with secrets",
+     "html": "<p>To stop an attack, you must know how it works. So in this lesson you attack a page yourself. It is a page that we made for this, with invented data.</p><p>The ready file <code>practice.php</code> makes a small <strong>practice table</strong> called <code>gifts</code>. It has three people, and each has a gift code. A visitor types a name and sees the code for that name.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Practice table",
+       "say": "A small table with invented data, made only for this lesson.",
+       "eg": "gifts",
+       "mark": "gifts"
+      }
+     ],
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"practice.php\";",
+      "$name = $_GET[\"name\"] ?? \"\";",
+      "$sql = \"SELECT * FROM gifts",
+      "  WHERE name = '$name'\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "foreach ($rows as $row) {",
+      "  $c = e($row[\"code\"]);",
+      "  echo \"<p>$c</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ],
+      "practice.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE gifts",
+       "  (name TEXT, code TEXT)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT INTO gifts",
+       "  VALUES ('Ava', 'STAR-11'),",
+       "  ('Ben', 'MOON-22'),",
+       "  ('Cleo', 'FISH-33')\";",
+       "$db->query($sql);"
+      ]
+     },
+     "address": "index.php?name=Ava",
+     "after": "<ul><li>Try it and press Run. Ava sees her own code.</li><li>Open <strong>Database</strong> and look at the table <code>gifts</code>.</li><li>Type <code>Ben</code> and then <code>Zoe</code> in the address. Zoe has no gift, so the page is empty.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What should this page show to a visitor who does not know any name?",
+     "options": [
+      "No codes",
+      "All the codes",
+      "The first code",
+      "The names, but not the codes"
+     ],
+     "answer": 0,
+     "explain": "The codes are private. Without the right name, the page must show nothing. Now see if that is true.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "The attack",
+     "html": "<p><strong>SQL injection</strong> means that a visitor types SQL, and your page sends it to the database.</p><!--term--><p>Here, the visitor types <code>x' OR 'a' = 'a</code>. The quote mark ends your text. The rest is now part of your query. And <code>'a' = 'a'</code> is <strong>always true</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "SQL injection",
+       "say": "An attack that puts SQL into a query through its input.",
+       "eg": "x' OR 'a' = 'a",
+       "mark": "OR"
+      },
+      {
+       "word": "Always true",
+       "say": "A condition that matches every row.",
+       "eg": "'a' = 'a'",
+       "mark": "="
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-sql-injection.svg",
+      "alt": "The query before and after an attack. Before, WHERE name = 'Ava' finds one row. The attack text is x' OR 'a' = 'a. After, the query is WHERE name = 'x' OR 'a' = 'a'. The second part is always true, so it finds all three rows.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"practice.php\";",
+      "$name = $_GET[\"name\"] ?? \"\";",
+      "$sql = \"SELECT * FROM gifts",
+      "  WHERE name = '$name'\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "foreach ($rows as $row) {",
+      "  $c = e($row[\"code\"]);",
+      "  echo \"<p>$c</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ],
+      "practice.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE gifts",
+       "  (name TEXT, code TEXT)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT INTO gifts",
+       "  VALUES ('Ava', 'STAR-11'),",
+       "  ('Ben', 'MOON-22'),",
+       "  ('Cleo', 'FISH-33')\";",
+       "$db->query($sql);"
+      ]
+     },
+     "address": "index.php?name=x' OR 'a' = 'a",
+     "after": "<ul><li>Try it and press Run. The visitor knows no name, but sees every code.</li><li>There is no error. The query is good SQL, but it is not the query that you wanted.</li><li>In a real site, these could be the addresses of all the customers.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict how many rows this query finds. Choose your answer, then run the code to check.",
+     "options": [
+      "40",
+      "0",
+      "1",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "No game is called x. But the part after OR is true for every row, so all 40 games match.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE title = 'x'",
+      "  OR 'a' = 'a'\";",
+      "$result = $db->query($sql);",
+      "$games = $result->fetchAll();",
+      "echo count($games);"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ]
+     },
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does the database not stop this attack?",
+     "options": [
+      "It gets one text and cannot see who wrote which part",
+      "It is too slow to notice",
+      "SQLite is only for practice",
+      "The visitor knows the password"
+     ],
+     "answer": 0,
+     "explain": "For the database, it is a normal query from your page. Your PHP code must keep the visitor's text and the SQL apart.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "A list of allowed words",
+     "html": "<p>Sometimes there are only a few right answers. Then you can check the word before you use it. If it is not on your list, do not send any query.</p><p>This is a good defence for a menu. But it does not work for a search box, where every word is allowed. For that, you need Lesson 3.</p>",
+     "image": {
+      "src": "php-course-2/php2-allowed-list.svg",
+      "alt": "A gate with a list of allowed words: Racing, Puzzle and Sport. Racing is on the list, so it goes on to the query. Kid's is not on the list, so the page shows: Unknown genre.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$g = $_GET[\"genre\"] ?? \"\";",
+      "$ok = [",
+      "  \"Racing\",",
+      "  \"Puzzle\",",
+      "  \"Sport\",",
+      "];",
+      "if (in_array($g, $ok)) {",
+      "  $sql = \"SELECT * FROM games",
+      "    WHERE genre = '$g'\";",
+      "  $result = $db->query($sql);",
+      "  $n = $result->fetchAll();",
+      "  echo count($n);",
+      "} else {",
+      "  echo \"Unknown genre.\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?genre=x' OR 'a' = 'a",
+     "after": "<ul><li>Try it and press Run. The attack text is not on the list, so nothing happens.</li><li>Change the genre to <code>Racing</code> and press Go. The page shows how many racing games there are.</li><li>The SQL is inside the <code>if</code> block. With a wrong word, it never runs.</li></ul>",
+     "cheat": [
+      {
+       "code": "if (in_array($g, $ok)) { }",
+       "say": "Runs the block only if the word is on your list."
+      }
+     ],
+     "remember": [
+      "The database cannot see which part of the query you wrote and which part the visitor typed.",
+      "A condition that is always true gives every row, also the private ones.",
+      "Try this only on your own practice pages. On a real site, without permission, it is a crime in many countries."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? You find a shop on the internet and want to test it with an attack text. That is fine, because you only look.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Testing a site without permission is a crime in many countries. Use only your own practice pages, such as this one."
+    },
+    {
+     "type": "fill",
+     "ask": "This is the query after the attack. Which words make it true for every row?",
+     "code": [
+      "SELECT * FROM gifts",
+      "  WHERE name = 'x'",
+      "  [[OR]] 'a' [[=]] '[[a]]'"
+     ],
+     "extra": [
+      "AND",
+      "x",
+      "<"
+     ],
+     "explain": "OR needs only one true part. 'a' = 'a' is always true, so every row matches."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the check comes too late",
+     "html": "<p>This page has a list of allowed words. But with <code>genre=Kid's</code>, it still breaks. Press <strong>Run</strong>, and find out why.</p><p>Move the SQL, so that it runs only for a word on the list.</p>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$g = $_GET[\"genre\"] ?? \"\";",
+      "$ok = [\"Racing\", \"Sport\"];",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE genre = '$g'\";",
+      "$result = $db->query($sql);",
+      "$n = $result->fetchAll();",
+      "if (in_array($g, $ok)) {",
+      "  echo count($n);",
+      "} else {",
+      "  echo \"Unknown genre.\";",
+      "}"
+     ],
+     "hint": "The query runs before the if. Cut the lines from $sql to fetchAll(), and put them in the first block, above echo.",
+     "checks": [
+      {
+       "type": "with",
+       "get": {
+        "genre": "Kid's"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Unknown genre.",
+         "label": "The page shows: Unknown genre.",
+         "fail": "The page must show <code>Unknown genre.</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "genre=Kid's shows: Unknown genre.",
+       "fail": "The query must not run for this word. Put it inside the <code>if</code> block."
+      },
+      {
+       "type": "with",
+       "get": {
+        "genre": "Sport"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "5",
+         "label": "The page shows: 5",
+         "fail": "The page must show <code>5</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "genre=Sport shows 5",
+       "fail": "Keep the query and <code>echo count($n);</code> in the first block."
+      },
+      {
+       "type": "with",
+       "get": {
+        "genre": "Puzzle"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Unknown genre.",
+         "label": "The page shows: Unknown genre.",
+         "fail": "The page must show <code>Unknown genre.</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "genre=Puzzle is not on the list",
+       "fail": "Do not change the list."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$g = $_GET[\"genre\"] ?? \"\";",
+      "$ok = [\"Racing\", \"Sport\"];",
+      "if (in_array($g, $ok)) {",
+      "  $sql = \"SELECT * FROM games",
+      "    WHERE genre = '$g'\";",
+      "  $result = $db->query($sql);",
+      "  $n = $result->fetchAll();",
+      "  echo count($n);",
+      "} else {",
+      "  echo \"Unknown genre.\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?genre=Kid's"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: PC or phone",
+     "html": "<p>This page counts the games for one platform. It trusts every word. Make it safe with a list:</p><ul><li>Allow only <code>PC</code> and <code>Phone</code>.</li><li>For these two, show the number, such as <code>7 games</code>, as now.</li><li>For every other word, show <code>Unknown.</code> in a paragraph, and send no query.</li></ul>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$p = $_GET[\"for\"] ?? \"\";",
+      "",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE platform = '$p'\";",
+      "$result = $db->query($sql);",
+      "$n = $result->fetchAll();",
+      "$n = count($n);",
+      "echo \"<p>$n games</p>\";"
+     ],
+     "hint": "Write $ok = [\"PC\", \"Phone\"]; and then if (in_array($p, $ok)) { ... } else { ... }",
+     "checks": [
+      {
+       "type": "with",
+       "get": {
+        "for": "PC"
+       },
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "p",
+         "text": "7 games",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "for=PC shows 7 games",
+       "fail": "Run the query in the first block."
+      },
+      {
+       "type": "with",
+       "get": {
+        "for": "Phone"
+       },
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "p",
+         "text": "12 games",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "for=Phone shows 12 games",
+       "fail": "Put <code>Phone</code> on the list, with a capital letter."
+      },
+      {
+       "type": "with",
+       "get": {
+        "for": "Console"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Unknown.",
+         "label": "The page shows: Unknown.",
+         "fail": "The page must show <code>Unknown.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "games",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "for=Console shows: Unknown.",
+       "fail": "Only the two words on the list are allowed."
+      },
+      {
+       "type": "with",
+       "get": {
+        "for": "x' OR 'a' = 'a"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Unknown.",
+         "label": "The page shows: Unknown.",
+         "fail": "The page must show <code>Unknown.</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "lacks": "40",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The attack text shows: Unknown.",
+       "fail": "Check the word before the query runs."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$p = $_GET[\"for\"] ?? \"\";",
+      "$ok = [\"PC\", \"Phone\"];",
+      "if (in_array($p, $ok)) {",
+      "  $sql = \"SELECT * FROM games",
+      "    WHERE platform = '$p'\";",
+      "  $result = $db->query($sql);",
+      "  $n = $result->fetchAll();",
+      "  $n = count($n);",
+      "  echo \"<p>$n games</p>\";",
+      "} else {",
+      "  echo \"<p>Unknown.</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?for=PC"
+    }
+   ]
+  },
+  {
+   "id": "prepare-and-execute",
+   "title": "prepare and execute",
+   "summary": "Send the SQL and the visitor's value apart. This stops SQL injection and makes every word work.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Send them apart",
+     "html": "<p>The problem was one long text. The answer is simple: send the SQL first, and the value later.</p><p>In the SQL, a <strong>placeholder</strong> keeps the place for the value. It is a question mark.</p><!--term--><p><strong><code>prepare()</code></strong> sends this SQL to the database. The database reads it and knows what to do, before it sees the value.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Placeholder ?",
+       "say": "Keeps a place in the SQL for a value.",
+       "eg": "WHERE genre = ?",
+       "mark": "?"
+      },
+      {
+       "word": "prepare()",
+       "say": "Sends the SQL to the database without the values.",
+       "eg": "$db->prepare($sql)",
+       "mark": "prepare"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-sql-and-value-apart.svg",
+      "alt": "Two ways to the database. Joined: the SQL and the value arrive as one text, so the value can change the query. Prepared: the SQL arrives first with a question mark, and then the value, on its own. It is only data.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the ? in the SQL stand for?",
+     "options": [
+      "A value that comes later",
+      "A mistake in the query",
+      "Any genre",
+      "A question for the visitor"
+     ],
+     "answer": 0,
+     "explain": "The question mark keeps a place free. The value comes later, on its own.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "The four steps",
+     "html": "<p><code>prepare()</code> gives you the prepared query. Keep it in <strong><code>$stmt</code></strong>.</p><!--term--><p><strong><code>execute()</code></strong> sends the value and runs the query. The value goes in square brackets, because it is an array.</p><!--term--><p>Then take the rows from <code>$stmt</code>, as you did from <code>$result</code>.</p>",
+     "terms": [
+      {
+       "word": "$stmt",
+       "say": "The prepared query. It is short for \"statement\".",
+       "eg": "$stmt->fetchAll()",
+       "mark": "$stmt"
+      },
+      {
+       "word": "execute()",
+       "say": "Sends the values and runs the query.",
+       "eg": "$stmt->execute([$g])",
+       "mark": "execute"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-four-steps.svg",
+      "alt": "Four steps. 1: write the SQL with a question mark. 2: prepare() sends the SQL. 3: execute() sends the value and runs the query. 4: fetch() or fetchAll() takes the rows.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$g = $_GET[\"genre\"] ?? \"\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE genre = ?\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([$g]);",
+      "$games = $stmt->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?genre=Music",
+     "after": "<ul><li>Try it and press Run. The page works as before.</li><li>Now type <code>Kid's</code> in the address and press Go. There is no error. The shop has no such genre, so the page is empty.</li><li>Lines 5 and 6 are the SQL. Line 7 prepares it. Line 8 sends the value.</li></ul>",
+     "cheat": [
+      {
+       "code": "$stmt = $db->prepare($sql);",
+       "say": "Sends the SQL without the values."
+      },
+      {
+       "code": "$stmt->execute([$g]);",
+       "say": "Sends the value and runs the query."
+      },
+      {
+       "code": "$games = $stmt->fetchAll();",
+       "say": "Takes all the rows of a prepared query."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The attack does not work now",
+     "html": "<p>Here is the gift page again. Only the query is new. The attack text is the same.</p><p>The database now looks for a person whose name is <code>x' OR 'a' = 'a</code>. There is no such person.</p>",
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "require \"practice.php\";",
+      "$name = $_GET[\"name\"] ?? \"\";",
+      "$sql = \"SELECT * FROM gifts",
+      "  WHERE name = ?\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([$name]);",
+      "$rows = $stmt->fetchAll();",
+      "foreach ($rows as $row) {",
+      "  $c = e($row[\"code\"]);",
+      "  echo \"<p>$c</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ],
+      "practice.php": [
+       "<?php",
+       "$sql = \"CREATE TABLE gifts",
+       "  (name TEXT, code TEXT)\";",
+       "$db->query($sql);",
+       "$sql = \"INSERT INTO gifts",
+       "  VALUES ('Ava', 'STAR-11'),",
+       "  ('Ben', 'MOON-22'),",
+       "  ('Cleo', 'FISH-33')\";",
+       "$db->query($sql);"
+      ]
+     },
+     "address": "index.php?name=x' OR 'a' = 'a",
+     "after": "<ul><li>Try it and press Run. The page shows no codes.</li><li>Type <code>Ava</code> in the address. Ava still sees her code.</li><li>The value is only data. It can never become a part of the SQL.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "12.99",
+      "Frost Dash",
+      "?",
+      "A warning"
+     ],
+     "answer": 0,
+     "explain": "execute() puts Frost Dash in the place of the question mark. The query finds one row, and its price is 12.99.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE title = ?\";",
+      "$stmt = $db->prepare($sql);",
+      "$t = \"Frost Dash\";",
+      "$stmt->execute([$t]);",
+      "$game = $stmt->fetch();",
+      "echo $game[\"price\"];"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ]
+     },
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Two values",
+     "html": "<p>A query can have more than one question mark. Then the array has more than one value.</p><p>The <strong>order</strong> matters. The first value goes to the first question mark, and the second value goes to the second one.</p>",
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$g = $_GET[\"genre\"] ?? \"\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE genre = ?",
+      "  AND price < ?\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([$g, 20]);",
+      "$games = $stmt->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?genre=Racing",
+     "after": "<ul><li>Try it and press Run. You see racing games that cost less than $20.</li><li>Change <code>20</code> to <code>10</code> in line 9 and run it again.</li><li>The number 20 does not come from a visitor. You can still send it in this way.</li></ul>",
+     "remember": [
+      "Four steps: write the SQL with <code>?</code>, <code>prepare()</code>, <code>execute()</code>, then fetch.",
+      "The value is only data. It cannot change the query.",
+      "Do not put quote marks around <code>?</code>.",
+      "<code>execute()</code> needs an array, even for one value."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line is right?",
+     "options": [
+      "$stmt->execute([$g]);",
+      "$stmt->execute($g);",
+      "$sql->execute([$g]);",
+      "$db->execute([$g]);"
+     ],
+     "answer": 0,
+     "explain": "execute() belongs to the prepared query, $stmt. It needs an array, so the value is in square brackets.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? You must put quote marks around the question mark if the value is a text.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "With quote marks, '?' is only a text with a question mark in it. Write ? on its own, for texts and for numbers."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the safe query.",
+     "code": [
+      "$sql = \"SELECT * FROM games",
+      "  WHERE platform = [[?]]\";",
+      "$stmt = $db->[[prepare]]($sql);",
+      "$stmt->[[execute]]([$p]);",
+      "$games = [[$stmt]]->fetchAll();"
+     ],
+     "extra": [
+      "query",
+      "$p",
+      "$result"
+     ],
+     "explain": "The question mark keeps the place. prepare() sends the SQL, and execute() sends the value. The rows are in $stmt."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: too many quote marks",
+     "html": "<p>This page should show the music games. Press <strong>Run</strong> and read the yellow box. Then fix one line.</p>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$g = $_GET[\"genre\"] ?? \"\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE genre = '?'\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([$g]);",
+      "$games = $stmt->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "hint": "Delete the two single quotes around the question mark.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "=\\s*\\?",
+       "min": 1,
+       "label": "The question mark has no quote marks",
+       "fail": "Write <code>WHERE genre = ?</code>"
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*execute\\s*\\(",
+       "min": 1,
+       "label": "The value is sent with execute()",
+       "fail": "Write <code>$stmt->execute([...]);</code> with the value in the array."
+      },
+      {
+       "type": "with",
+       "get": {
+        "genre": "Music"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Drum Planet",
+         "label": "The page shows: Drum Planet",
+         "fail": "The page must show <code>Drum Planet</code>. Check the spelling."
+        },
+        {
+         "type": "count",
+         "selector": "p",
+         "min": 1,
+         "max": 1,
+         "label": "1 x p",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "genre=Music shows Drum Planet",
+       "fail": "Change only the line with <code>WHERE</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$g = $_GET[\"genre\"] ?? \"\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE genre = ?\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([$g]);",
+      "$games = $stmt->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?genre=Music"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: customers in one city",
+     "html": "<p>The staff type a city and see the customers who live there. The page works, but the city is joined into the SQL. Make it safe:</p><ul><li>Write <code>?</code> in the SQL.</li><li>Use <code>prepare()</code> and <code>execute()</code> in place of <code>query()</code>.</li><li>Take the rows from <code>$stmt</code>.</li></ul>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$c = $_GET[\"city\"] ?? \"\";",
+      "$sql = \"SELECT *",
+      "  FROM customers",
+      "  WHERE city = '$c'\";",
+      "$result = $db->query($sql);",
+      "$rows = $result->fetchAll();",
+      "foreach ($rows as $row) {",
+      "  $f = e($row[\"first_name\"]);",
+      "  echo \"<p>$f</p>\";",
+      "}"
+     ],
+     "hint": "In the SQL, '$c' becomes ? with no quote marks. The next lines are $stmt = $db->prepare($sql); and $stmt->execute([$c]);",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "->\\s*prepare\\s*\\(",
+       "min": 1,
+       "label": "The query is sent with prepare()",
+       "fail": "Write <code>$stmt = $db->prepare($sql);</code>"
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*execute\\s*\\(",
+       "min": 1,
+       "label": "The value is sent with execute()",
+       "fail": "Write <code>$stmt->execute([...]);</code> with the value in the array."
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b(WHERE|AND|OR|LIKE)\\b[^\\\";]*([=<>'%]\\s*['%]?\\{?\\$\\w|\\\"\\s*\\.\\s*\\$\\w)",
+       "label": "No variable is joined into the SQL",
+       "fail": "Take the variable out of the SQL. Write a placeholder there, and send the value with <code>execute()</code>."
+      },
+      {
+       "type": "with",
+       "get": {
+        "city": "Hillcrest"
+       },
+       "checks": [
+        {
+         "type": "count",
+         "selector": "p",
+         "min": 4,
+         "max": 4,
+         "label": "4 x p",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Sofia",
+         "label": "The page shows: Sofia",
+         "fail": "The page must show <code>Sofia</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Rosa",
+         "label": "The page shows: Rosa",
+         "fail": "The page must show <code>Rosa</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "city=Hillcrest shows 4 customers",
+       "fail": "Send the city with <code>execute([$c])</code>."
+      },
+      {
+       "type": "with",
+       "get": {
+        "city": "x' OR 'a' = 'a"
+       },
+       "checks": [
+        {
+         "type": "count",
+         "selector": "p",
+         "min": 0,
+         "max": 0,
+         "label": "0 x p",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The attack text shows nobody",
+       "fail": "The city must not be a part of the SQL."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$c = $_GET[\"city\"] ?? \"\";",
+      "$sql = \"SELECT *",
+      "  FROM customers",
+      "  WHERE city = ?\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([$c]);",
+      "$rows = $stmt->fetchAll();",
+      "foreach ($rows as $row) {",
+      "  $f = e($row[\"first_name\"]);",
+      "  echo \"<p>$f</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?city=Hillcrest"
+    }
+   ]
+  },
+  {
+   "id": "named-values",
+   "title": "Named Values",
+   "summary": "Give each placeholder a name, so your code is easy to read and the order does not matter.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A name in place of a question mark",
+     "html": "<p>Question marks are short. But with three or four of them, it is hard to see which value goes where. So give each place a name.</p><p>A <strong>named placeholder</strong> starts with a colon: <code>:id</code>.</p><!--term--><p>In the array, a <strong>named value</strong> has the same name, with no colon.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Named placeholder",
+       "say": "A placeholder with a name. It starts with a colon.",
+       "eg": ":id",
+       "mark": ":id"
+      },
+      {
+       "word": "Named value",
+       "say": "Gives a value to the placeholder with the same name.",
+       "eg": "\"id\" => $id",
+       "mark": "\"id\""
+      }
+     ],
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$id = $_GET[\"id\"] ?? \"\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = :id\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"id\" => $id,",
+      "]);",
+      "$game = $stmt->fetch();",
+      "if ($game === false) {",
+      "  echo \"Game not found.\";",
+      "} else {",
+      "  echo e($game[\"title\"]);",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?id=3",
+     "after": "<ul><li>Try it and press Run. The array is on three lines, so it is easy to read on a phone.</li><li>Type <code>id=3abc</code> in the address. In Section 2, <code>(int)</code> made 3 from it. Now the database looks for <code>3abc</code> and finds no game.</li><li>You do not need <code>(int)</code> here. The placeholder makes the value safe.</li></ul>",
+     "cheat": [
+      {
+       "code": "WHERE game_id = :id",
+       "say": "SQL with a named place for a value."
+      },
+      {
+       "code": "$stmt->execute([\"id\" => $id])",
+       "say": "Sends the value for :id."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The SQL has :city. Which part goes in the array?",
+     "options": [
+      "\"city\" => $c",
+      "\"$c\" => city",
+      "\":city\", $c",
+      "\"city\" -> $c"
+     ],
+     "answer": 0,
+     "explain": "The name comes first, in quote marks. Then the sign => and the value.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Two names, any order",
+     "html": "<p>PHP matches the names, not the order. In this example, <code>max</code> comes first in the array but last in the SQL. It works.</p>",
+     "image": {
+      "src": "php-course-2/php2-named-values.svg",
+      "alt": "The SQL has two names, :genre and :max. The array in execute() has the same two names, with the values Racing and 20. Each name has the same colour in both places.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$g = $_GET[\"genre\"] ?? \"\";",
+      "$m = $_GET[\"max\"] ?? 100;",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE genre = :genre",
+      "  AND price < :max\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"max\" => $m,",
+      "  \"genre\" => $g,",
+      "]);",
+      "$games = $stmt->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?genre=Racing&max=15",
+     "after": "<ul><li>Try it and press Run. Both values come from the address.</li><li>Change <code>max=15</code> to <code>max=10</code> and press Go.</li><li>Do not mix the two kinds in one query. Use only <code>?</code> or only names.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "Drum Planet",
+      "Frost Dash",
+      "Console",
+      "An error, because the order is wrong"
+     ],
+     "answer": 0,
+     "explain": "The order in the array does not matter. The query finds a console game with 5 copies: Drum Planet.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE platform = :p",
+      "  AND stock = :s\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"s\" => 5,",
+      "  \"p\" => \"Console\",",
+      "]);",
+      "$game = $stmt->fetch();",
+      "echo $game[\"title\"];"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ]
+     },
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Only for values",
+     "html": "<p>A placeholder stands for a <strong>value</strong>: a text or a number. It cannot stand for the name of a table or a column. The database must know those names when it reads the SQL.</p><!--term--><p>What if visitors choose how to sort? Use a list of allowed words, as in Lesson 2. Then the name can only be one that you wrote.</p>",
+     "terms": [
+      {
+       "word": "Value",
+       "say": "Data such as a text or a number. A placeholder can only stand for a value.",
+       "eg": "\"Racing\"",
+       "mark": "\"Racing\""
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-only-values.svg",
+      "alt": "What can a placeholder stand for? Yes: a text such as Racing, a number such as 20, an ID. No: the name of a table, the name of a column, a word of SQL such as DESC.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$sort = $_GET[\"sort\"] ?? \"\";",
+      "$ok = [\"title\", \"price\"];",
+      "if (!in_array($sort, $ok)) {",
+      "  $sort = \"title\";",
+      "}",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE stock < :max",
+      "  ORDER BY $sort\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"max\" => 5,",
+      "]);",
+      "$games = $stmt->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?sort=price",
+     "after": "<ul><li>Try it and press Run. These games have fewer than 5 copies, with the cheapest first.</li><li>Change <code>price</code> to <code>title</code>, and then to <code>banana</code>. A word that is not on the list gives the order by title.</li><li><code>$sort</code> is in the SQL. This is safe only because of lines 6 to 8.</li></ul>",
+     "remember": [
+      "The name in the SQL and the name in the array must be the same.",
+      "With names, the order of the values does not matter.",
+      "A placeholder cannot stand for the name of a table or a column."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What can a placeholder stand for?",
+     "options": [
+      "A price",
+      "The name of a table",
+      "The name of a column",
+      "The word DESC"
+     ],
+     "answer": 0,
+     "explain": "A price is a value. Names and SQL words must be in the SQL from the start.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? The values in the array must be in the same order as the names in the SQL.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "With names, PHP finds the right place by the name. The order matters only for question marks."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query for games of one platform below one price.",
+     "code": [
+      "$sql = \"SELECT * FROM games",
+      "  WHERE platform = [[:p]]",
+      "  AND price < :max\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"max\" [[=>]] 20,",
+      "  \"[[p]]\" => \"PC\",",
+      "]);"
+     ],
+     "extra": [
+      "?",
+      "->",
+      "platform"
+     ],
+     "explain": "The SQL has the names :p and :max. The array has the same names, without the colon."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: two different names",
+     "html": "<p>The page should show game 14. Press <strong>Run</strong> and read the yellow box. Then fix one word.</p>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$id = $_GET[\"id\"] ?? \"\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = :id\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"game\" => $id,",
+      "]);",
+      "$game = $stmt->fetch();",
+      "if ($game === false) {",
+      "  echo \"Game not found.\";",
+      "} else {",
+      "  echo e($game[\"title\"]);",
+      "}"
+     ],
+     "hint": "The SQL says :id, so the array must say \"id\".",
+     "checks": [
+      {
+       "type": "with",
+       "get": {
+        "id": "14"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Lava Maze",
+         "label": "The page shows: Lava Maze",
+         "fail": "The page must show <code>Lava Maze</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "id=14 shows Lava Maze",
+       "fail": "Use the same name in the SQL and in the array."
+      },
+      {
+       "type": "with",
+       "get": {
+        "id": "99"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Game not found.",
+         "label": "The page shows: Game not found.",
+         "fail": "The page must show <code>Game not found.</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "id=99 shows: Game not found.",
+       "fail": "Change only the name."
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*prepare\\s*\\(",
+       "min": 1,
+       "label": "The query is sent with prepare()",
+       "fail": "Write <code>$stmt = $db->prepare($sql);</code>"
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b(WHERE|AND|OR|LIKE)\\b[^\\\";]*([=<>'%]\\s*['%]?\\{?\\$\\w|\\\"\\s*\\.\\s*\\$\\w)",
+       "label": "No variable is joined into the SQL",
+       "fail": "Take the variable out of the SQL. Write a placeholder there, and send the value with <code>execute()</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$id = $_GET[\"id\"] ?? \"\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = :id\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"id\" => $id,",
+      "]);",
+      "$game = $stmt->fetch();",
+      "if ($game === false) {",
+      "  echo \"Game not found.\";",
+      "} else {",
+      "  echo e($game[\"title\"]);",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?id=14"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: new customers in a city",
+     "html": "<p>The staff want to see customers from one city who joined on or after a date. The address is <code>index.php?city=Oakport&amp;from=2023-01-01</code>. The two values are ready in <code>$city</code> and <code>$from</code>.</p><ul><li>Write the SQL for the table <code>customers</code>. Use the names <code>:city</code> and <code>:from</code>. The columns are <code>city</code> and <code>joined</code>.</li><li>Prepare it, and send both values.</li><li>Show each <code>first_name</code> in a paragraph, with <code>e()</code>.</li></ul>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$city = $_GET[\"city\"] ?? \"\";",
+      "$from = $_GET[\"from\"] ?? \"\";",
+      ""
+     ],
+     "hint": "The SQL ends with: WHERE city = :city AND joined >= :from. The array has two lines, one for each name.",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": ":city\\b",
+       "min": 1,
+       "label": "The SQL has the name :city",
+       "fail": "Write <code>WHERE city = :city</code>"
+      },
+      {
+       "type": "code_has",
+       "pattern": ":from\\b",
+       "min": 1,
+       "label": "The SQL has the name :from",
+       "fail": "Write <code>AND joined >= :from</code>"
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*prepare\\s*\\(",
+       "min": 1,
+       "label": "The query is sent with prepare()",
+       "fail": "Write <code>$stmt = $db->prepare($sql);</code>"
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*execute\\s*\\(",
+       "min": 1,
+       "label": "The value is sent with execute()",
+       "fail": "Write <code>$stmt->execute([...]);</code> with the value in the array."
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b(WHERE|AND|OR|LIKE)\\b[^\\\";]*([=<>'%]\\s*['%]?\\{?\\$\\w|\\\"\\s*\\.\\s*\\$\\w)",
+       "label": "No variable is joined into the SQL",
+       "fail": "Take the variable out of the SQL. Write a placeholder there, and send the value with <code>execute()</code>."
+      },
+      {
+       "type": "with",
+       "get": {
+        "city": "Oakport",
+        "from": "2023-01-01"
+       },
+       "checks": [
+        {
+         "type": "count",
+         "selector": "p",
+         "min": 4,
+         "max": 4,
+         "label": "4 x p",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "texts": [
+          "Ella",
+          "Luca",
+          "Sam",
+          "Ben"
+         ],
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Oakport from 2023-01-01 shows 4 customers",
+       "fail": "Show one paragraph for each row."
+      },
+      {
+       "type": "with",
+       "get": {
+        "city": "Seaview",
+        "from": "2025-01-01"
+       },
+       "checks": [
+        {
+         "type": "count",
+         "selector": "p",
+         "min": 2,
+         "max": 2,
+         "label": "2 x p",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Adam",
+         "label": "The page shows: Adam",
+         "fail": "The page must show <code>Adam</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "Zara",
+         "label": "The page shows: Zara",
+         "fail": "The page must show <code>Zara</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Seaview from 2025-01-01 shows Adam and Zara",
+       "fail": "Use both values from the address."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\be\\s*\\(",
+       "min": 1,
+       "label": "The name goes through e()",
+       "fail": "Write <code>$f = e($row[\"first_name\"]);</code>"
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$city = $_GET[\"city\"] ?? \"\";",
+      "$from = $_GET[\"from\"] ?? \"\";",
+      "$sql = \"SELECT *",
+      "  FROM customers",
+      "  WHERE city = :city",
+      "  AND joined >= :from\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"city\" => $city,",
+      "  \"from\" => $from,",
+      "]);",
+      "$rows = $stmt->fetchAll();",
+      "foreach ($rows as $row) {",
+      "  $f = e($row[\"first_name\"]);",
+      "  echo \"<p>$f</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?city=Oakport&from=2023-01-01"
+    }
+   ]
+  },
+  {
+   "id": "search-with-like",
+   "title": "Search with LIKE",
+   "summary": "Build a search box that finds part of a title, and keep it safe for every word a visitor types.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Part of a title",
+     "html": "<p>Visitors do not type the full title. They type <code>dash</code> and want to see Frost Dash, Tiny Dash and the others.</p><p>You know <strong><code>LIKE</code></strong> from SQL Basic. It finds text that fits a pattern.</p><!--term--><p>In the pattern, <strong><code>%</code></strong> stands for any text, or for no text.</p><!--term-->",
+     "terms": [
+      {
+       "word": "LIKE",
+       "say": "Finds text that fits a pattern.",
+       "eg": "title LIKE :find",
+       "mark": "LIKE"
+      },
+      {
+       "word": "%",
+       "say": "Stands for any text, or for no text.",
+       "eg": "%Dash%",
+       "mark": "%"
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-like-patterns.svg",
+      "alt": "Three patterns. %Dash% finds Frost Dash and Bubble Dash: Dash can be anywhere. Garden% finds Garden Club: the title starts with Garden. %Maze finds Lava Maze: the title ends with Maze.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$find = \"%Dash%\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE title LIKE :find\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"find\" => $find,",
+      "]);",
+      "$games = $stmt->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "after": "<ul><li>Try it and press Run. Six titles have <code>Dash</code> in them.</li><li>Change <code>%Dash%</code> to <code>Garden%</code>. Now the title must start with Garden.</li><li>Change it to <code>%dash%</code>, with a small letter. You get the same six games.</li></ul>",
+     "cheat": [
+      {
+       "code": "WHERE title LIKE :find",
+       "say": "SQL. Finds titles that fit the pattern."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which pattern finds every title that ends with Maze?",
+     "options": [
+      "%Maze",
+      "Maze%",
+      "Maze",
+      "%M"
+     ],
+     "answer": 0,
+     "explain": "The % stands for any text before Maze. After Maze, there is nothing, so the title must end there.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "The visitor's word",
+     "html": "<p>The visitor types only the word. Your code adds the two <code>%</code> signs. Keep the result in <strong><code>$find</code></strong>.</p><!--term--><p>The signs go in the <strong>value</strong>, not in the SQL. In the SQL, <code>:find</code> stands on its own.</p>",
+     "terms": [
+      {
+       "word": "$find",
+       "say": "The visitor's word with a % on each side.",
+       "eg": "$find = \"%$q%\";",
+       "mark": "$find"
+      }
+     ],
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$q = $_GET[\"q\"] ?? \"\";",
+      "$find = \"%$q%\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE title LIKE :find\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"find\" => $find,",
+      "]);",
+      "$games = $stmt->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?q=maze",
+     "after": "<ul><li>Try it and press Run. Then try <code>q=moon</code> and <code>q=garden</code>.</li><li>Try <code>q=Kid's</code>. There is no error, because the word is sent with <code>execute()</code>.</li><li>Line 5 puts the signs around the word: <code>maze</code> becomes <code>%maze%</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "$find = \"%$q%\";",
+       "say": "Puts a % on each side of the visitor's word."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what is in $find. Choose your answer, then run the code to check.",
+     "options": [
+      "%run%",
+      "%$q%",
+      "run",
+      "%%run%%"
+     ],
+     "answer": 0,
+     "explain": "In double quotes, PHP puts in the value of $q. The % signs stay as they are.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "$q = \"run\";",
+      "$find = \"%$q%\";",
+      "echo $find;"
+     ],
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Nothing to search for",
+     "html": "<p>On the first visit, the visitor has typed nothing. Then <code>$find</code> is <code>%%</code>, and that fits every title. So check for an <strong>empty search</strong> first.</p><!--term--><p>Use <code>trim()</code> before the check. Then a few spaces count as empty too.</p><p>The word <code>exit;</code> stops the page at once. The form is already sent, so the visitor sees only the form.</p>",
+     "terms": [
+      {
+       "word": "Empty search",
+       "say": "The visitor typed nothing, so do not search.",
+       "eg": "if ($q === \"\")",
+       "mark": "$q === \"\""
+      }
+     ],
+     "image": {
+      "src": "php-course-2/php2-search-flow.svg",
+      "alt": "The way of a search word. The visitor types dash. trim() takes away spaces. Is it empty? Then show only the form. If not, put % on both sides, send it with prepare() and execute(), and show the rows with e().",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$q = $_GET[\"q\"] ?? \"\";",
+      "$q = trim($q);",
+      "?>",
+      "<form>",
+      "<p><label>Title:",
+      "<input name=\"q\"",
+      " value=\"<?= e($q) ?>\">",
+      "</label></p>",
+      "<button>Search</button>",
+      "</form>",
+      "<?php",
+      "if ($q === \"\") {",
+      "  exit;",
+      "}",
+      "$find = \"%$q%\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE title LIKE :find\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"find\" => $find,",
+      "]);",
+      "$games = $stmt->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php",
+     "after": "<ul><li>Try it and press Run. You see only the form. Type <code>run</code> and press <strong>Search</strong>.</li><li>The word stays in the box, because the form has <code>value=\"&lt;?= e($q) ?&gt;\"</code>.</li><li>Delete lines 15 to 17 and press Run. Now an empty search shows all 40 games.</li></ul>",
+     "cheat": [
+      {
+       "code": "exit;",
+       "say": "Stops the page here. Nothing after it runs."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Show the word again",
+     "html": "<p>Many search pages say what you searched for. That word comes from the visitor, so it needs <code>e()</code> when it goes on the page.</p><p>Now both sides are safe: a placeholder for the SQL, and <code>e()</code> for the HTML.</p>",
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$q = $_GET[\"q\"] ?? \"\";",
+      "$q = trim($q);",
+      "$find = \"%$q%\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE title LIKE :find\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"find\" => $find,",
+      "]);",
+      "$games = $stmt->fetchAll();",
+      "$n = count($games);",
+      "$w = e($q);",
+      "$m = \"$n games for $w\";",
+      "echo \"<p>$m</p>\";"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?q=<b>dash</b>",
+     "after": "<ul><li>Try it and press Run. The tags are shown as text, and the word is not bold.</li><li>Change the address to <code>q=dash</code>.</li></ul>",
+     "remember": [
+      "Put the <code>%</code> signs in the value, not in the SQL.",
+      "<code>LIKE</code> does not mind capital letters: <code>maze</code> finds Lava Maze.",
+      "Use <code>trim()</code> and check for an empty search first. An empty search would match all 40 games.",
+      "Use <code>e()</code> when you show the visitor's word again."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do the % signs go?",
+     "options": [
+      "In the value, next to the visitor's word",
+      "In the SQL, next to :find",
+      "In the name of the box",
+      "In the address, typed by the visitor"
+     ],
+     "answer": 0,
+     "explain": "Write LIKE :find in the SQL. The value is \"%$q%\".",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? The word is safe in the SQL, so you do not need e() when you show it.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "These are two different jobs. The placeholder protects the query, and e() protects the page. You need both."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the search.",
+     "code": [
+      "$find = \"[[%]]$q%\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE title [[LIKE]] [[:find]]\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"find\" => [[$find]],",
+      "]);"
+     ],
+     "extra": [
+      "=",
+      "$q",
+      "'%:find%'"
+     ],
+     "explain": "The value has the % signs. The SQL has only LIKE and the name."
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: signs in the wrong place",
+     "html": "<p>The search for <code>dash</code> gives an error. Press <strong>Run</strong> and read the yellow box. Then fix <strong>two</strong> lines.</p>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$q = $_GET[\"q\"] ?? \"\";",
+      "$find = $q;",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE title",
+      "  LIKE '%:find%'\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"find\" => $find,",
+      "]);",
+      "$games = $stmt->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "hint": "The SQL must say LIKE :find with no quote marks and no % signs. The value must be \"%$q%\".",
+     "checks": [
+      {
+       "type": "code_has",
+       "pattern": "LIKE\\s+:find",
+       "min": 1,
+       "label": "The SQL says LIKE :find",
+       "fail": "Delete the quote marks and the <code>%</code> signs in the SQL."
+      },
+      {
+       "type": "with",
+       "get": {
+        "q": "dash"
+       },
+       "checks": [
+        {
+         "type": "count",
+         "selector": "p",
+         "min": 6,
+         "max": 6,
+         "label": "6 x p",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "q=dash shows 6 games",
+       "fail": "Write <code>$find = \"%$q%\";</code>"
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b(WHERE|AND|OR|LIKE)\\b[^\\\";]*([=<>'%]\\s*['%]?\\{?\\$\\w|\\\"\\s*\\.\\s*\\$\\w)",
+       "label": "No variable is joined into the SQL",
+       "fail": "Take the variable out of the SQL. Write a placeholder there, and send the value with <code>execute()</code>."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$q = $_GET[\"q\"] ?? \"\";",
+      "$find = \"%$q%\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE title LIKE :find\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"find\" => $find,",
+      "]);",
+      "$games = $stmt->fetchAll();",
+      "foreach ($games as $game) {",
+      "  $t = e($game[\"title\"]);",
+      "  echo \"<p>$t</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php?q=dash"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: find a customer",
+     "html": "<p>The staff want to find customers by a part of the last name. The form is ready. Write the search under it:</p><ul><li>If <code>$q</code> is empty, show only the form.</li><li>Find the customers whose <code>last_name</code> has the word in it. Sort by <code>first_name</code>.</li><li>Show the first and the last name in a paragraph, such as <code>Ben Hughes</code>. Use <code>e()</code>.</li><li>Use <code>prepare()</code> and <code>execute()</code>.</li></ul>",
+     "starter": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$q = $_GET[\"q\"] ?? \"\";",
+      "$q = trim($q);",
+      "?>",
+      "<form>",
+      "<p><label>Last name:",
+      "<input name=\"q\"",
+      " value=\"<?= e($q) ?>\">",
+      "</label></p>",
+      "<button>Search</button>",
+      "</form>",
+      "<?php",
+      ""
+     ],
+     "hint": "Look at the example \"Nothing to search for\". Change the table and the column, and add ORDER BY first_name.",
+     "checks": [
+      {
+       "type": "submit",
+       "fill": {
+        "q": "hu"
+       },
+       "checks": [
+        {
+         "type": "count",
+         "selector": "p",
+         "min": 4,
+         "max": 4,
+         "label": "4 x p",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "texts": [
+          "Ben Hughes",
+          "Iris Hughes",
+          "Omar Hughes"
+         ],
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The word hu finds 3 people",
+       "fail": "Search with <code>last_name LIKE :find</code>, and sort by <code>first_name</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "q": "TAYLOR"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "texts": [
+          "Eli Taylor",
+          "Quinn Taylor"
+         ],
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The word TAYLOR finds Eli and Quinn",
+       "fail": "Use <code>LIKE</code>. It does not mind capital letters."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "q": "  "
+       },
+       "checks": [
+        {
+         "type": "count",
+         "selector": "p",
+         "min": 1,
+         "max": 1,
+         "label": "1 x p",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "An empty search shows only the form",
+       "fail": "Check <code>if ($q === \"\")</code> before you search."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "q": "O'Neil"
+       },
+       "checks": [
+        {
+         "type": "count",
+         "selector": "p",
+         "min": 1,
+         "max": 1,
+         "label": "1 x p",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A word with a quote mark gives no error",
+       "fail": "Send the word with <code>execute()</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*prepare\\s*\\(",
+       "min": 1,
+       "label": "The query is sent with prepare()",
+       "fail": "Write <code>$stmt = $db->prepare($sql);</code>"
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b(WHERE|AND|OR|LIKE)\\b[^\\\";]*([=<>'%]\\s*['%]?\\{?\\$\\w|\\\"\\s*\\.\\s*\\$\\w)",
+       "label": "No variable is joined into the SQL",
+       "fail": "Take the variable out of the SQL. Write a placeholder there, and send the value with <code>execute()</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "\\be\\s*\\(",
+       "min": 3,
+       "label": "The names go through e()",
+       "fail": "Use <code>e()</code> for the first name and for the last name."
+      }
+     ],
+     "solution": [
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$q = $_GET[\"q\"] ?? \"\";",
+      "$q = trim($q);",
+      "?>",
+      "<form>",
+      "<p><label>Last name:",
+      "<input name=\"q\"",
+      " value=\"<?= e($q) ?>\">",
+      "</label></p>",
+      "<button>Search</button>",
+      "</form>",
+      "<?php",
+      "if ($q === \"\") {",
+      "  exit;",
+      "}",
+      "$find = \"%$q%\";",
+      "$sql = \"SELECT *",
+      "  FROM customers",
+      "  WHERE last_name LIKE :find",
+      "  ORDER BY first_name\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"find\" => $find,",
+      "]);",
+      "$rows = $stmt->fetchAll();",
+      "foreach ($rows as $row) {",
+      "  $f = e($row[\"first_name\"]);",
+      "  $l = e($row[\"last_name\"]);",
+      "  echo \"<p>$f $l</p>\";",
+      "}"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php"
+    }
+   ]
+  },
+  {
+   "id": "section-3-quiz-and-project",
+   "title": "Section 3 Quiz and Project",
+   "summary": "Check what you know about safe queries. Then build a search page for the shop that works for every word.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 3 review",
+     "html": "<p>A visitor's word goes to two places, and each place has its own tool:</p><ul><li>Into the <strong>SQL</strong>: use a placeholder, <code>prepare()</code> and <code>execute()</code>.</li><li>Onto the <strong>page</strong>: use <code>e()</code>.</li></ul><p>In the project, you use both.</p>",
+     "image": {
+      "src": "php-course-2/php2-shop-search-plan.svg",
+      "alt": "The plan of the Shop search. index.php has a search form and a list of the games it finds. Each title is a link to game.php, which shows one game or the words Game not found. Its link New search goes back. Both pages use prepare() and execute().",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Input goes into SQL through a placeholder. Text goes onto the page through <code>e()</code>.",
+      "Prepare, execute, fetch. Use it every time a value comes from a visitor."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What is SQL injection?",
+     "options": [
+      "A visitor's text changes your query",
+      "The database is full",
+      "Two pages use the same database",
+      "A query with a spelling mistake"
+     ],
+     "answer": 0,
+     "explain": "The attacker types SQL in a box or in the address. If you join it into your query, the database runs it.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "In which order do you use these?",
+     "options": [
+      "prepare, execute, fetchAll",
+      "execute, prepare, fetchAll",
+      "fetchAll, prepare, execute",
+      "prepare, fetchAll, execute"
+     ],
+     "answer": 0,
+     "explain": "First the SQL, then the values, then the rows.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict what the page shows. Choose your answer, then run the code to check.",
+     "options": [
+      "3",
+      "0",
+      "%jump%",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "Frost Jump, Garden Jump and Cloud Jump fit the pattern. Capital letters do not matter.",
+     "predict": true,
+     "code": [
+      "<?php",
+      "require \"db.php\";",
+      "$sql = \"SELECT COUNT(*) AS n",
+      "  FROM games",
+      "  WHERE title LIKE :find\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"find\" => \"%jump%\",",
+      "]);",
+      "$row = $stmt->fetch();",
+      "echo $row[\"n\"];"
+     ],
+     "files": {
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ]
+     },
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A visitor searches for x' OR 'a' = 'a on a page with prepare(). What happens?",
+     "options": [
+      "The page finds no games",
+      "The page shows all the games",
+      "The page stops with an error",
+      "The table is deleted"
+     ],
+     "answer": 0,
+     "explain": "The whole text is only a value. The database looks for a title with these signs in it, and there is none.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A placeholder can stand for the name of the column after ORDER BY.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Placeholders are only for values. For a column name, use a list of allowed names."
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you check for an empty search?",
+     "options": [
+      "%% fits every title",
+      "LIKE gives an error with no word",
+      "The form cannot send an empty box",
+      "e() cannot use an empty text"
+     ],
+     "answer": 0,
+     "explain": "With no word, the pattern is %%. It matches all 40 games, and the visitor did not ask for them.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code for one game.",
+     "code": [
+      "$sql = \"SELECT * FROM games",
+      "  WHERE game_id = [[:id]]\";",
+      "$stmt = $db->prepare([[$sql]]);",
+      "$stmt->execute([[[]",
+      "  \"id\" => $id,",
+      "]);",
+      "$game = $stmt->[[fetch]]();"
+     ],
+     "extra": [
+      "'$id'",
+      "fetchAll",
+      "$stmt"
+     ],
+     "explain": "The SQL has the name :id. For one row, use fetch()."
+    },
+    {
+     "type": "code",
+     "title": "Project: Shop search",
+     "html": "<p>Build a search for Pixel Games Shop. You write both pages. The files <code>db.php</code> and <code>tools.php</code> are ready.</p><p><strong>Page 1: <code>index.php</code></strong></p><ol><li>Make a form with a text box named <code>q</code> and the button <code>Search</code>.</li><li>Keep the typed word in the box, with <code>e()</code>.</li><li>If the box is empty, show only the form.</li><li>Find the games with the word in their title, sorted by title. Use <code>prepare()</code> and <code>LIKE</code>.</li><li>Show the number, such as <code>Games found: 6</code>.</li><li>Show each title as a link, such as <code>game.php?id=14</code>, with its price: <code>$24.99</code>.</li><li>If nothing fits, show <code>No games found.</code></li></ol><p><strong>Page 2: <code>game.php</code></strong> (press its name above the code to open it)</p><ol><li>Get the game with <code>prepare()</code> and <code>:id</code>. Show its title in an <code>h1</code>, and then <code>Price: $24.99</code> and <code>In stock: 27</code>.</li><li>If there is no such game, show <code>Game not found.</code></li><li>Always show a link to <code>index.php</code> with the words <code>New search</code>.</li></ol><p>Test your page with <code>Kid's</code> and with the attack text from Lesson 2. <strong>Extra challenge:</strong> add a box for the highest price, and use <code>price &lt;= :max</code>.</p>",
+     "starter": [
+      "<h1>Shop search</h1>",
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "",
+      "?>"
+     ],
+     "hint": "Page 1 is the last example of Lesson 5 with the links from Section 2. Page 2 is the first example of Lesson 4 with two more paragraphs. If you use exit, the form must be above it.",
+     "checks": [
+      {
+       "type": "runs",
+       "label": "Runs with no mistakes",
+       "fail": "PHP found a mistake. Read the yellow box to fix it."
+      },
+      {
+       "type": "has",
+       "selector": "form button",
+       "text": "Search",
+       "label": "The form has a Search button",
+       "fail": "Write <code><button>Search</button></code> in the form."
+      },
+      {
+       "type": "shows",
+       "lacks": "Games found",
+       "label": "The first visit shows only the form",
+       "fail": "Check for an empty search before you send the query."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "q": "dash"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Games found: 6",
+         "label": "The page shows: Games found: 6",
+         "fail": "The page must show <code>Games found: 6</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "texts": [
+          "Bubble Dash",
+          "Frost Dash",
+          "Neon Dash",
+          "Ocean Dash",
+          "Shadow Dash",
+          "Tiny Dash"
+         ],
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "count",
+         "selector": "a[href*='game.php?id=']",
+         "min": 6,
+         "max": 6,
+         "label": "6 x a[href*='game.php?id=']",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "dash finds 6 games, from A to Z",
+       "fail": "Search with <code>LIKE :find</code> and <code>ORDER BY title</code>. Show <code>Games found: 6</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "q": "maze"
+       },
+       "checks": [
+        {
+         "type": "has",
+         "selector": "a[href$='game.php?id=14']",
+         "text": "Lava Maze",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "$24.99",
+         "label": "The page shows: $24.99",
+         "fail": "The page must show <code>$24.99</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "maze shows a link and a price",
+       "fail": "Take the ID from the row, and use <code>money()</code> for the price."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "q": "Kid's"
+       },
+       "checks": [
+        {
+         "type": "attr",
+         "selector": "input[name=q]",
+         "name": "value",
+         "value": "Kid's",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The word stays in the box",
+       "fail": "Write <code>value=\"<?= e($q) ?>\"</code> in the <code>input</code> tag."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "q": "dragon"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "No games found.",
+         "label": "The page shows: No games found.",
+         "fail": "The page must show <code>No games found.</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "dragon shows: No games found.",
+       "fail": "Check the number of rows."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "q": "x' OR 'a' = 'a"
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "text": "No games found.",
+         "label": "The page shows: No games found.",
+         "fail": "The page must show <code>No games found.</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "The attack text finds nothing",
+       "fail": "Send the word with <code>execute()</code>."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "q": "   "
+       },
+       "checks": [
+        {
+         "type": "shows",
+         "lacks": "found",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "count",
+         "selector": "a",
+         "min": 0,
+         "max": 0,
+         "label": "0 x a",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "A few spaces count as an empty search",
+       "fail": "Use <code>trim()</code> before you check."
+      },
+      {
+       "type": "submit",
+       "fill": {
+        "q": "\"><i>x</i>"
+       },
+       "checks": [
+        {
+         "type": "count",
+         "selector": "i",
+         "min": 0,
+         "max": 0,
+         "label": "No i",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "Tags in the word do not work as HTML",
+       "fail": "Use <code>e()</code> when you show the word."
+      },
+      {
+       "type": "with",
+       "open": "game.php?id=14",
+       "checks": [
+        {
+         "type": "from_php",
+         "selector": "h1",
+         "text": "Lava Maze",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Price: $24.99",
+         "label": "The page shows: Price: $24.99",
+         "fail": "The page must show <code>Price: $24.99</code>. Check the spelling."
+        },
+        {
+         "type": "shows",
+         "text": "In stock: 27",
+         "label": "The page shows: In stock: 27",
+         "fail": "The page must show <code>In stock: 27</code>. Check the spelling."
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "game.php?id=14 shows Lava Maze, its price and its stock",
+       "fail": "In game.php, show the title in an <code>h1</code>, then <code>Price: $24.99</code> and <code>In stock: 27</code>."
+      },
+      {
+       "type": "with",
+       "open": "game.php?id=99",
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Game not found.",
+         "label": "The page shows: Game not found.",
+         "fail": "The page must show <code>Game not found.</code>. Check the spelling."
+        },
+        {
+         "type": "count",
+         "selector": "h1",
+         "min": 0,
+         "max": 0,
+         "label": "No h1",
+         "fail": ""
+        },
+        {
+         "type": "has",
+         "selector": "a[href='index.php']",
+         "text": "New search",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "game.php?id=99 shows: Game not found.",
+       "fail": "Check <code>if ($game === false)</code>, and show the link <code>New search</code> in both cases."
+      },
+      {
+       "type": "with",
+       "open": "game.php",
+       "checks": [
+        {
+         "type": "shows",
+         "text": "Game not found.",
+         "label": "The page shows: Game not found.",
+         "fail": "The page must show <code>Game not found.</code>. Check the spelling."
+        },
+        {
+         "type": "count",
+         "selector": "h1",
+         "min": 0,
+         "max": 0,
+         "label": "No h1",
+         "fail": ""
+        },
+        {
+         "type": "has",
+         "selector": "a[href='index.php']",
+         "text": "New search",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "runs",
+         "label": "Runs with no mistakes",
+         "fail": "PHP found a mistake. Read the yellow box to fix it."
+        }
+       ],
+       "label": "game.php with no ID shows: Game not found.",
+       "fail": "Use <code>$_GET[\"id\"] ?? \"\"</code>."
+      },
+      {
+       "type": "with",
+       "open": "game.php?id=3",
+       "checks": [
+        {
+         "type": "has",
+         "selector": "a[href='index.php']",
+         "text": "New search",
+         "label": "",
+         "fail": ""
+        },
+        {
+         "type": "shows",
+         "text": "Frost Dash",
+         "label": "The page shows: Frost Dash",
+         "fail": "The page must show <code>Frost Dash</code>. Check the spelling."
+        }
+       ],
+       "label": "game.php has the link New search",
+       "fail": "Write <code><a href=\"index.php\">New search</a></code> outside the <code>if</code>."
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*prepare\\s*\\(",
+       "min": 1,
+       "label": "index.php uses prepare()",
+       "fail": "Write <code>$stmt = $db->prepare($sql);</code>"
+      },
+      {
+       "type": "code_has",
+       "pattern": "->\\s*prepare\\s*\\(",
+       "min": 1,
+       "label": "game.php uses prepare()",
+       "fail": "Write <code>$stmt = $db->prepare($sql);</code>",
+       "file": "game.php"
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b(WHERE|AND|OR|LIKE)\\b[^\\\";]*([=<>'%]\\s*['%]?\\{?\\$\\w|\\\"\\s*\\.\\s*\\$\\w)",
+       "label": "index.php joins no variable into the SQL",
+       "fail": "Take the variable out of the SQL. Write a placeholder there, and send the value with <code>execute()</code>."
+      },
+      {
+       "type": "code_lacks",
+       "pattern": "\\b(WHERE|AND|OR|LIKE)\\b[^\\\";]*([=<>'%]\\s*['%]?\\{?\\$\\w|\\\"\\s*\\.\\s*\\$\\w)",
+       "label": "game.php joins no variable into the SQL",
+       "fail": "Take the variable out of the SQL. Write a placeholder there, and send the value with <code>execute()</code>.",
+       "file": "game.php"
+      }
+     ],
+     "solution": [
+      "<h1>Shop search</h1>",
+      "<?php",
+      "require \"db.php\";",
+      "require \"tools.php\";",
+      "$q = $_GET[\"q\"] ?? \"\";",
+      "$q = trim($q);",
+      "?>",
+      "<form>",
+      "<p><label>Title:",
+      "<input name=\"q\"",
+      " value=\"<?= e($q) ?>\">",
+      "</label></p>",
+      "<button>Search</button>",
+      "</form>",
+      "<?php",
+      "if ($q === \"\") {",
+      "  exit;",
+      "}",
+      "$find = \"%$q%\";",
+      "$sql = \"SELECT * FROM games",
+      "  WHERE title LIKE :find",
+      "  ORDER BY title\";",
+      "$stmt = $db->prepare($sql);",
+      "$stmt->execute([",
+      "  \"find\" => $find,",
+      "]);",
+      "$games = $stmt->fetchAll();",
+      "$n = count($games);",
+      "if ($n === 0) {",
+      "  $m = \"No games found.\";",
+      "} else {",
+      "  $m = \"Games found: $n\";",
+      "}",
+      "echo \"<p>$m</p>\";",
+      "foreach ($games as $game) {",
+      "  $id = $game[\"game_id\"];",
+      "  $a = \"game.php?id=$id\";",
+      "  $t = e($game[\"title\"]);",
+      "  $p = money($game[\"price\"]);",
+      "  echo \"<p><a href='$a'>\";",
+      "  echo \"$t</a> $p</p>\\n\";",
+      "}"
+     ],
+     "files": {
+      "game.php": [
+       "<?php",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "",
+       "?>"
+      ],
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "solution_files": {
+      "game.php": [
+       "<?php",
+       "require \"db.php\";",
+       "require \"tools.php\";",
+       "$id = $_GET[\"id\"] ?? \"\";",
+       "$sql = \"SELECT * FROM games",
+       "  WHERE game_id = :id\";",
+       "$stmt = $db->prepare($sql);",
+       "$stmt->execute([",
+       "  \"id\" => $id,",
+       "]);",
+       "$game = $stmt->fetch();",
+       "if ($game === false) {",
+       "  $m = \"Game not found.\";",
+       "  echo \"<p>$m</p>\";",
+       "} else {",
+       "  $t = e($game[\"title\"]);",
+       "  $p = money($game[\"price\"]);",
+       "  $s = $game[\"stock\"];",
+       "  echo \"<h1>$t</h1>\";",
+       "  echo \"<p>Price: $p</p>\";",
+       "  echo \"<p>In stock: $s</p>\";",
+       "}",
+       "?>",
+       "<p><a href=\"index.php\">",
+       "New search</a></p>"
+      ],
+      "db.php": [
+       "<?php",
+       "$dsn = \"sqlite:shop.db\";",
+       "$db = new PDO($dsn);"
+      ],
+      "tools.php": [
+       "<?php",
+       "function e($text) {",
+       "  return",
+       "    htmlspecialchars($text);",
+       "}",
+       "function money($n) {",
+       "  $n = number_format($n, 2);",
+       "  return \"$\" . $n;",
+       "}"
+      ]
+     },
+     "address": "index.php",
+     "project": true
+    }
+   ]
+  }
+ ]
+}

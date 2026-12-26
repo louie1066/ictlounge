@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>The circuit for X = ((A OR B) AND C) OR (NOT A). A purple box is drawn around the OR gate and the AND gate. This is a sub-circuit. It does (A OR B) AND C. The NOT gate and the last OR gate are outside the box.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>The circuit for X = ((A OR B) AND C) OR (NOT A). A purple box is drawn around the OR gate and the AND gate. This is a sub-circuit. It does (A OR B) AND C. The NOT gate and the last OR gate are outside the box.</title><defs><filter id="fbcircuitinabox-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="fbcircuitinabox-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient><radialGradient id="fbcircuitinabox-ball1e293b" cx=".5" cy=".5" r=".62" fx=".34" fy=".28"><stop offset="0%" stop-color="#545c6a"/><stop offset="45%" stop-color="#1e293b"/><stop offset="100%" stop-color="#192230"/></radialGradient><linearGradient id="fbcircuitinabox-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A small circuit inside a bigger circuit</text>
-  <rect x="124" y="122" width="241" height="122" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="4" stroke-dasharray="12 7"/>
-  <path d="M82.5 80.0H218.6H235.0V178.3H267.9" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
-  <path d="M82.5 164.3H99.0V220.4H132.0" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
-  <path d="M82.5 248.5H115.5V192.4H132.0" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
+  <rect x="124" y="122" width="241" height="122" rx="14" fill="url(#fbcircuitinabox-cardede9fe)" stroke="#6d28d9" stroke-width="4" stroke-dasharray="12 7"/>
+  <path d="M82.5 80.0H218.6H235.0V176.0H267.9" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
+  <path d="M82.5 164.3H99.0V218.1H132.0" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
+  <path d="M82.5 248.5H115.5V194.7H132.0" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
   <path d="M82.5 248.5H115.5V290.6H132.0" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
-  <path d="M218.6 206.4H251.4V150.2H267.9" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
-  <path d="M354.5 164.3H371.0V234.5H404.0" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
-  <path d="M218.6 290.6H354.5H387.5V262.6H404.0" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
+  <path d="M218.6 206.4H251.4V152.6H267.9" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
+  <path d="M354.5 164.3H371.0V236.8H404.0" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
+  <path d="M218.6 290.6H354.5H387.5V260.2H404.0" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
   <path d="M490.6 248.5H534.1" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
-  <circle cx="115.5" cy="248.5" r="6.8" fill="#1e293b"/>
+  <circle cx="115.5" cy="248.5" r="6.8" fill="url(#fbcircuitinabox-ball1e293b)"/>
   <text x="63.8" y="90.1" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
   <text x="63.8" y="174.4" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
   <text x="63.8" y="258.6" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
@@ -21,25 +21,25 @@
   <path d="M131.9 220.4H143.9" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M210.6 206.4H219.0" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M10 5Q24 25 10 45Q42 45 62 25Q42 5 10 5Z" transform="translate(123.5 171.3) scale(1.404)" fill="#ffffff" stroke="#1e293b" stroke-width="2.56" stroke-linejoin="round"/>
-  <text x="172.6485" y="211.17359999999996" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
+  <text x="174.1" y="213.0" font-size="18.3" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
   <path d="M267.9 150.2H276.4" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M267.9 178.3H276.4" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M343.8 164.3H355.0" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(259.5 129.2) scale(1.404)" fill="#ffffff" stroke="#1e293b" stroke-width="2.56" stroke-linejoin="round"/>
-  <text x="307.257" y="169.0536" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <text x="308.7" y="170.6" font-size="17.5" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
   <path d="M131.9 290.6H143.2" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M207.7 290.6H219.0" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(123.5 255.5) scale(1.404)" fill="#ffffff" stroke="#1e293b" stroke-width="2.56" stroke-linejoin="round"/>
   <circle cx="202.1" cy="290.64" r="5.6" fill="#ffffff" stroke="#1e293b" stroke-width="3.6"/>
-  <text x="161.41649999999998" y="295.4136" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <text x="161.4" y="295.6" font-size="13.8" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
   <path d="M404.0 234.5H415.9" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M404.0 262.6H415.9" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M482.6 248.5H491.0" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M10 5Q24 25 10 45Q42 45 62 25Q42 5 10 5Z" transform="translate(395.5 213.4) scale(1.404)" fill="#ffffff" stroke="#1e293b" stroke-width="2.56" stroke-linejoin="round"/>
-  <text x="444.6735" y="253.29359999999997" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
+  <text x="446.1" y="255.1" font-size="18.3" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
   <text x="376.525" y="148.28" font-size="26" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">Sub-circuit</text>
-  <rect x="20" y="348" width="600" height="50" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="20" y="348" width="600" height="50" rx="12" fill="url(#fbcircuitinabox-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#fbcircuitinabox-s)"/>
   <text x="320" y="382" font-size="26" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Sub-circuit: (A OR B) AND C</text>
-  <rect x="20" y="410" width="600" height="54" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="20" y="410" width="600" height="54" rx="12" fill="url(#fbcircuitinabox-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#fbcircuitinabox-s)"/>
   <text x="320" y="446" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X = ((A OR B) AND C) OR (NOT A)</text>
-</svg>
+<!-- finished --></svg>

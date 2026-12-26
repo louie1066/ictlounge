@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>PHP sends a cookie, the browser keeps it and sends it back</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A cookie goes out and comes back</text>
+  <rect x="16" y="70" width="170" height="300" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="101" y="112" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Browser</text>
+  <rect x="36" y="180" width="130" height="80" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="101" y="212" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">cookie</text>
+  <text x="101" y="242" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">visits=1</text>
+  <rect x="454" y="70" width="170" height="300" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="539" y="112" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">PHP</text>
+  <text x="320" y="118" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1  Page, please</text>
+  <path d="M192 132H446" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="206" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2  Keep visits=1</text>
+  <path d="M448 220H194" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="300" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3  Page, please</text>
+  <text x="320" y="328" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">I have visits=1</text>
+  <path d="M192 342H446" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="420" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The browser keeps the cookie.</text>
+  <text x="320" y="452" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">So the visitor can change it.</text>
+</svg>

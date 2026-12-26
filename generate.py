@@ -102,6 +102,7 @@ PAGES = [
     ("privacy", "Privacy policy", "The Compute Lounge privacy policy: what information the site collects, how it is used and how you can contact us about it."),
     ("terms", "Terms of use", "The terms of use for Compute Lounge: how you may use the lessons, what is not allowed and the limits of our responsibility."),
     ("licence", "Licence", "Who owns the Compute Lounge lessons and pictures, and how teachers and students may use them."),
+    ("image-credits", "Image credits", "Who made the pictures used in Compute Lounge lessons, with the licence and original source for each image."),
 ]
 
 # Tool icons for the "What you need" list. The first rule whose words appear (at the start of a
@@ -1208,6 +1209,15 @@ FIGURE = re.compile(r"<figure\b[^>]*>.*?</figure>", re.S)
 HEADING = re.compile(r"<h[23]\b[^>]*>(.*?)</h[23]>", re.S)
 
 
+# The diagrams of these courses were redrawn with the same file names (26 Dec 2026). "?v=" changes with the picture, so a browser that kept the old one gets the new one.
+REDRAWN = re.compile(r'(src|href)="((?:\.\./)*images/(?:logic|flowchart)-course(?:-2)?/[a-z0-9-]+\.svg)"')
+
+
+@lru_cache(maxsize=None)
+def picture_version(file):
+    return hashlib.md5(file.read_bytes()).hexdigest()[:8] if file.is_file() else ""
+
+
 def plain_text(markup):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", markup))).strip()
 
@@ -1246,6 +1256,7 @@ def finish_page_images(page_file):
 
     text = FIGURE.sub(described, text)
     text = IMG_TAG.sub(sized, text)
+    text = REDRAWN.sub(lambda m: f'{m[1]}="{m[2]}?v={picture_version((page_file.parent / m[2]).resolve())}"', text)
     page_file.write_text(text, encoding="utf-8")
 
 
@@ -6970,7 +6981,7 @@ WORD_FORMAT_KEYS = {"bold", "italic", "underline", "font", "size", "size_min", "
 # PHP Basic tasks (G.PhpRun.mark in js/php-run.js, where each check is explained): what each check needs. "with" runs the page again with other
 # values and holds inner checks. "has", "count", "attr", "style" and "computed" read the HTML that PHP sent, as in HTML_CHECK_TYPES.
 PHP_CHECK_NEEDS = {"runs": (), "shows": ("text", "texts", "lacks"), "from_php": ("selector",), "in_html": ("selector",), "uses": ("word", "any"), "comment": (),
-                   "code_has": ("pattern",), "code_lacks": ("pattern",), "var": ("name",), "call": ("fn",), "table": ("table",), "with": ("checks",), "submit": ("checks",),
+                   "code_has": ("pattern",), "code_lacks": ("pattern",), "var": ("name",), "call": ("fn",), "table": ("table",), "goes": ("to", "never"), "path": ("do",), "with": ("checks",), "submit": ("checks",),
                    "has": ("selector",), "count": ("selector",), "attr": ("selector",), "style": ("selector",), "computed": ("selector",)}
 PHP_CHECK_TYPES = set(PHP_CHECK_NEEDS)
 SQL_CHECK_TYPES = {"result_equals", "columns_are", "row_count", "uses", "runs", "table_state", "refuses", "trigger_works", "schema_has", "view_has", "index_has"}
@@ -9667,8 +9678,8 @@ def pc_scripts(course, start=False):
               '<link rel="stylesheet" href="../css/basic-course.css">\n  <script src="../js/basic-run.js" defer></script>\n  <script src="../js/basic-screen.js" defer></script>\n  ' if course["lang"] == "basic" else
               "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in MD_SCRIPTS) if course["lang"] == "md" else   # Markdown Basic: the converter and its add-ons
               '<script src="../js/excel-pivot.js" defer></script>\n  <script src="../js/excel-charts.js" defer></script>\n  <script src="../js/excel-goalseek.js" defer></script>\n  ' + ('<script src="../js/excel-entry.js" defer></script>\n  <script src="../js/excel-tables.js" defer></script>\n  <script src="../js/excel-team.js" defer></script>\n  <script src="../js/excel-arrays.js" defer></script>\n  <script src="../js/excel-functions.js" defer></script>\n  <script src="../js/excel-audit.js" defer></script>\n  <script src="../js/excel-whatif.js" defer></script>\n  <script src="../js/excel-pivot-plus.js" defer></script>\n  <script src="../js/excel-pivot-dash.js" defer></script>\n  <script src="../js/excel-expert-charts.js" defer></script>\n  <script src="../js/excel-vba.js" defer></script>\n  <script src="../js/excel-exam.js" defer></script>\n  ' if course["slug"] == "excel-expert" else "") + '<script src="../js/excel-advanced.js" defer></script>\n  ' if course.get("slug") in ("excel-advanced", "excel-expert") else
-              '<script src="../js/logic-expression.js" defer></script>\n  <script src="../js/logic-scenes.js" defer></script>\n  ' if course["lang"] == "logic" else
-              "".join(f'<script src="../js/flowchart-{name}.js" defer></script>\n  ' for name in ("core", "scenes", "board")) if course["lang"] == "flow" else
+              '<script src="../js/logic-expression.js" defer></script>\n  <script src="../js/art-finish.js" defer></script>\n  <script src="../js/logic-scenes.js" defer></script>\n  ' if course["lang"] == "logic" else
+              "".join(f'<script src="../js/{name}.js" defer></script>\n  ' for name in ("flowchart-core", "art-finish", "flowchart-scenes", "flowchart-board")) if course["lang"] == "flow" else
               '<script src="../js/word-course.js" defer></script>\n  ' + ({"powerpoint-igcse": '<script src="../js/powerpoint-igcse.js" defer></script>\n  ', "powerpoint-advanced": '<link rel="stylesheet" href="../css/powerpoint-advanced.css">\n  <script src="../js/powerpoint-igcse.js" defer></script>\n  <script src="../js/powerpoint-advanced.js" defer></script>\n  '}.get(course["slug"], "")) if course["lang"] == "slides" else
               '<script src="../js/access-igcse.js" defer></script>\n  ' if course["slug"] == "access-igcse" else
               "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in ACC3_SCRIPTS) if course["slug"] == "access-advanced" else
