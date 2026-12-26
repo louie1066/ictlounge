@@ -628,6 +628,107 @@ def section_6():
     write("test-every-link", "Three steps. 1, start the show, because links do not work while you edit. 2, click: does the link go to the right place? 3, repair: Edit Link gives it a new place, and Remove Link takes it away while the words stay", p)
 
 
+MONO, GREY = "#334155", ("#f1f5f9", "#475569")
+
+
+def window(x, y, w, h, name, size=19):   # a window or a box of PowerPoint with its name
+    return [rect(x, y, w, h, "#ffffff", MONO, 3), f'<rect x="{x}" y="{y}" width="{w}" height="38" fill="{MONO}"/>', text(x + w / 2, y + 26, name, size=size, bold=True, fill="#ffffff")]
+
+
+def ticked(x, y, label, on=True, size=20, bold=False, dot=False):   # a check box or a round button with its words
+    shape = f'<circle cx="{x + 11}" cy="{y - 7}" r="11" fill="#ffffff" stroke="{INK}" stroke-width="3"/>' + (f'<circle cx="{x + 11}" cy="{y - 7}" r="5" fill="{INK}"/>' if on else "") if dot else \
+        f'<rect x="{x}" y="{y - 18}" width="22" height="22" fill="#ffffff" stroke="{INK}" stroke-width="3"/>' + (f'<path d="M{x + 4} {y - 8}l6 7l9 -13" fill="none" stroke="{PP}" stroke-width="4"/>' if on else "")
+    return shape + left(x + 32, y, label, size, bold=bold)
+
+
+def person(x, y):   # a speaker
+    return f'<circle cx="{x}" cy="{y}" r="17" fill="#f1c27d" stroke="{INK}" stroke-width="3"/><path d="M{x - 26} {y + 78}v-30q0 -26 26 -26q26 0 26 26v30z" fill="#1d4ed8" stroke="{INK}" stroke-width="3"/><path d="M{x + 22} {y + 40}L{x + 54} {y + 16}" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>'
+
+
+def round_arrow(cx, cy, r, width=6):   # a circle with an arrowhead: it starts again
+    return f'<path d="M{cx + r * 0.5:.1f} {cy - r * 0.87:.1f}A{r} {r} 0 1 1 {cx - r * 0.5:.1f} {cy - r * 0.87:.1f}" fill="none" stroke="{PP}" stroke-width="{width}"/>' + f'<path d="M{cx - r * 0.5 - 4:.1f} {cy - r * 0.87 - 15:.1f}l25 10l-20 18z" fill="{PP}"/>'
+
+
+def page7(x, y, w, h, n=0, lines=0):   # a printed page: n slides one above the other, or one slide with lines of notes
+    p = [rect(x, y, w, h, "#ffffff", LINE, 3)]
+    for k in range(n):
+        sw = w * 0.62
+        sh = sw * 9 / 16
+        gap = (h - n * sh) / (n + 1) if not lines else h * 0.12
+        p.append(f'<rect x="{x + (w - sw) / 2:.1f}" y="{y + gap + k * (sh + gap):.1f}" width="{sw:.1f}" height="{sh:.1f}" fill="#fff7ed" stroke="{PP}" stroke-width="3"/>')
+    for k in range(lines):
+        p.append(f'<path d="M{x + w * 0.19:.1f} {y + h * 0.62 + k * 14:.1f}h{w * (0.62 if k < lines - 1 else 0.38):.1f}" stroke="{INK}" stroke-width="3"/>')
+    return p
+
+
+def media(name, words, parts):   # a screenshot for lesson 6, in the folder of the clips
+    old = OUT / f"{name}.svg"
+    write(name, words, parts, h=400)
+    (OUT.parent / "powerpoint-media" / f"{name}.svg").write_text(old.read_text(encoding="utf-8"), encoding="utf-8")
+    old.unlink()
+
+
+def section_7():
+    # Course page picture
+    write("section-7-showing-and-printing", "A screen with slides that start again, and a printed handout with two slides on the page", [
+        rect(14, 30, 280, 180, line=PP, sw=5), left(34, 78, "Open today", 28, bold=True), left(34, 118, "Come in", 22), round_arrow(222, 138, 38), '<path d="M154 212v46M96 262h116" stroke="#334155" stroke-width="8" stroke-linecap="round"/>', *page7(322, 60, 144, 204, 2), text(394, 300, "2 slides", size=22, bold=True)], h=340, w=480)
+
+    # 1. Presenter or loop
+    p = [text(320, 34, "Is somebody there to speak?", size=26, bold=True)]
+    for k, (t, a, b, col) in enumerate((("Yes", "Presenter controlled", ("The speaker clicks", "for the next slide."), BLUE), ("No", "Looped carousel", ("Slides change by themselves", "and start again."), GREEN))):
+        x = 14 + k * 316
+        p += [box(x, 54, 296, 412, col, rx=12), text(x + 148, 94, t, size=28, bold=True), rect(x + 76, 114, 206, 132, line=PP, sw=4), text(x + 148, 306, a, size=22, bold=True), text(x + 148, 352, b[0], size=19), text(x + 148, 380, b[1], size=19), text(x + 148, 434, ("A talk, a lesson" if k == 0 else "A shop window, a museum"), size=19)]
+    p += [left(114, 160, "Our sea", 24, bold=True), left(114, 196, "Listen to me", 18), person(50, 176), round_arrow(510, 182, 42)]
+    write("presenter-or-loop", "Is somebody there to speak? Yes: a presenter controlled show. The speaker clicks for the next slide, as in a talk or a lesson. No: a looped carousel. The slides change by themselves and start again, as in a shop window or a museum", p)
+
+    # 2. Duration and After
+    p = [text(320, 34, "Two boxes with seconds", size=26, bold=True), *window(14, 54, 612, 156, "Transitions > Timing"), left(36, 136, "Duration:", 21, bold=True), rect(150, 112, 96, 36, "#ffffff", LINE, 2), text(198, 137, "01.00", size=20), left(306, 124, "Advance Slide", 21, bold=True), ticked(306, 156, "On Mouse Click", False), ticked(306, 190, "After:", True), rect(410, 168, 110, 32, "#ffffff", LINE, 2), text(465, 191, "00:08.00", size=20)]
+    p += [text(320, 246, "What you see in the show", size=22, bold=True), box(14, 264, 110, 90, AMBER, rx=0), box(124, 264, 392, 90, GREEN, rx=0), box(516, 264, 110, 90, AMBER, rx=0), text(69, 304, "It comes", size=19), text(69, 330, "in", size=19), text(320, 304, "The slide stays", size=22, bold=True), text(320, 334, "for 8 seconds", size=20), text(571, 304, "The next", size=19), text(571, 330, "one", size=19)]
+    p += [arrow("M69 398V362"), arrow("M320 398V362"), box(14, 402, 210, 64, AMBER, rx=10), text(119, 430, "Duration", size=21, bold=True), text(119, 455, "how fast it comes in", size=19), box(236, 402, 390, 64, GREEN, rx=10), text(431, 430, "After", size=21, bold=True), text(431, 455, "how long it stays", size=19)]
+    write("duration-and-after", "The Timing part of the Transitions tab has two boxes with seconds. Duration, here 1 second, is how fast the slide comes in. After, here 8 seconds, is how long the slide stays. On Mouse Click has no tick, and After has a tick", p)
+
+    # 3. A loop needs two things
+    p = [text(320, 34, "A loop needs two things", size=26, bold=True), box(14, 54, 612, 164, BLUE, rx=12), left(34, 92, "1. A time on every slide", 23, bold=True)]
+    for k in range(4):
+        x = 40 + k * 146
+        p += [rect(x, 108, 104, 60, sw=3), text(x + 52, 146, str(k + 1), size=24, bold=True), text(x + 52, 200, "00:08", size=20)] + ([arrow(f"M{x + 108} 138H{x + 142}", width=4)] if k < 3 else [])
+    p += [box(14, 232, 612, 234, GREEN, rx=12), left(34, 270, "2. The loop", 23, bold=True), *window(34, 288, 440, 164, "Set Up Show"), ticked(52, 356, "Presented by a speaker", True, 19, dot=True), ticked(52, 390, "Browsed at a kiosk", False, 19, dot=True), ticked(52, 432, "Loop continuously until 'Esc'", True, 20, bold=True), round_arrow(552, 366, 48)]
+    write("a-loop-needs-two-things", "A loop needs two things. 1: a time on every slide, here 8 seconds on slides 1 to 4. 2: the loop. In the Set Up Show box, Loop continuously until Esc has a tick, so the show goes back to slide 1", p)
+
+    # 4. Layouts
+    p = [text(320, 34, "What is on each page?", size=26, bold=True)]
+    for k, (t, a, col) in enumerate((("Full Page Slides", "one big slide", GREY), ("Handouts: 2 Slides", "for the audience", GREEN), ("Notes Pages", "for the speaker", BLUE))):
+        x = 10 + k * 210
+        p += [box(x, 54, 200, 282, col, rx=12), text(x + 100, 290, t, size=19, bold=True), text(x + 100, 318, a, size=19)]
+    p += [rect(28, 118, 164, 116, "#ffffff", LINE, 3), f'<rect x="38" y="130" width="144" height="90" fill="#fff7ed" stroke="{PP}" stroke-width="3"/>', *page7(256, 74, 128, 182, 2), *page7(466, 74, 128, 182, 1, 4)]
+    p += [box(10, 350, 620, 118, AMBER, rx=12), rect(40, 364, 62, 88, "#ffffff", LINE, 3), left(122, 402, "Portrait", 22, bold=True), left(122, 432, "taller than wide", 19), rect(330, 378, 90, 62, "#ffffff", LINE, 3), left(440, 402, "Landscape", 22, bold=True), left(440, 432, "wider than tall", 19)]
+    write("three-print-layouts", "Three print layouts. Full Page Slides: one big slide. Handouts, 2 Slides: two slides on each page, for the audience. Notes Pages: one slide with its notes, for the speaker. A portrait page is taller than it is wide. A landscape page is wider than it is tall", p)
+
+    # 5. Notes for one slide, no hidden slides
+    p = [text(320, 34, "Choose what goes on the paper", size=26, bold=True), box(14, 54, 300, 412, BLUE, rx=12), box(326, 54, 300, 412, GREEN, rx=12), text(164, 92, "Notes of slide 4", size=23, bold=True), text(476, 92, "No hidden slides", size=23, bold=True)]
+    p += [left(34, 138, "Slides:", 21, bold=True), rect(112, 112, 70, 38, "#ffffff", LINE, 2), text(147, 139, "4", size=22), left(34, 180, "Notes Pages", 21), *page7(88, 200, 152, 206, 1, 4), text(164, 444, "1 page", size=21, bold=True)]
+    p += [ticked(344, 138, "Print Hidden Slides", False, 20)]
+    for k in range(5):
+        x, y = 350 + (k % 3) * 90, 170 + (k // 3) * 74
+        p += [f'<g opacity="{0.45 if k == 3 else 1}">{rect(x, y, 74, 48, sw=3)}</g>', text(x + 37, y + 33, str(k + 1), size=22, bold=True)] + ([f'<path d="M{x + 14} {y + 44}L{x + 60} {y + 4}" stroke="{PP}" stroke-width="5"/>'] if k == 3 else [])
+    p += [arrow("M476 304V330", width=4), *page7(364, 336, 70, 92, 2), *page7(446, 336, 70, 92, 2), text(476, 454, "4 slides, 2 pages", size=20, bold=True), left(530, 390, "1 2 3 5", 21, bold=True)]
+    write("notes-and-hidden-slides", "Left: for the notes of slide 4, type 4 in the Slides box and choose Notes Pages. The result is one page with the slide and its notes. Right: Print Hidden Slides has no tick. Slide 4 is hidden, so slides 1, 2, 3 and 5 are on two pages", p)
+
+    # 6. Evidence
+    p = [text(320, 34, "Can the examiner read it?", size=26, bold=True)]
+    for k, (good, t) in enumerate(((True, "The setting is there, big and clear"), (False, "Too small to read"))):
+        x, w = (14, 386) if good else (412, 214)
+        p += [box(x, 54, w, 412, GREEN if good else RED, rx=12), rect(x + 14, 70, w - 28, 330, "#ffffff", LINE, 3), tick(x + 32, 432, good), left(x + 54, 439, t, 19, bold=True) if good else left(x + 54, 439, "Too small", 19, bold=True)]
+    p += [left(42, 104, "Name: Ana Reed", 19), left(42, 130, "Centre number: ZZ001", 19), left(42, 156, "Candidate number: 0042", 19), *window(42, 172, 330, 214, "Print"), left(60, 246, "Handouts: 2 Slides", 21, bold=True), left(60, 284, "Portrait Orientation", 21, bold=True), left(60, 322, "Slides: all", 20), left(60, 360, "Hidden slides: no", 20)]
+    p += [rect(446, 96, 64, 46, "#ffffff", MONO, 2), f'<rect x="446" y="96" width="64" height="10" fill="{MONO}"/>', '<path d="M452 116h30M452 124h40M452 132h24" stroke="#64748b" stroke-width="2"/>', left(440, 200, "No name", 20), left(440, 230, "No number", 20)]
+    write("good-and-bad-evidence", "Two pages of an Evidence Document. The good one has the name, the centre number and the candidate number, and a big screenshot of the print settings: Handouts, 2 Slides, Portrait Orientation. The bad one has no name and no number, and its screenshot is too small to read", p)
+
+    # The screenshots of lesson 6, 640 x 400
+    media("print-settings", "Print settings", [f'<rect x="0" y="0" width="640" height="400" fill="#f3f4f6"/>', *window(10, 10, 620, 380, "Print", 24), left(34, 92, "Settings", 28, bold=True), *(x for k, t in enumerate(("Print All Slides", "Handouts: 2 Slides", "Portrait Orientation")) for x in (rect(34, 110 + k * 88, 300, 66, "#ffffff", LINE, 3), left(50, 152 + k * 88, t, 25, bold=True))), *page7(396, 74, 200, 290, 2)])
+    media("set-up-show", "The Set Up Show box", [f'<rect x="0" y="0" width="640" height="400" fill="#f3f4f6"/>', *window(10, 10, 620, 380, "Set Up Show", 24), left(34, 92, "Show type", 26, bold=True), ticked(50, 136, "Presented by a speaker", True, 25, dot=True), ticked(50, 178, "Browsed at a kiosk", False, 25, dot=True), left(34, 238, "Show options", 26, bold=True), ticked(50, 284, "Loop continuously until 'Esc'", True, 25), rect(490, 330, 116, 42, "#e2e8f0", LINE, 3), text(548, 359, "OK", size=24, bold=True)])
+    media("only-the-slide", "Only the first slide", [f'<rect x="0" y="0" width="640" height="400" fill="#e5e7eb"/>', f'<rect x="0" y="0" width="640" height="44" fill="{PP}"/>', left(20, 31, "PowerPoint", 24, bold=True).replace(f'fill="{INK}"', 'fill="#ffffff"'), rect(70, 76, 500, 282, sw=3), text(320, 200, "Welcome", size=52, bold=True), text(320, 256, "Our first slide", size=28)])
+
+
 section_1()
 section_2()
 section_2b()
@@ -636,5 +737,6 @@ section_4()
 section_4b()
 section_5()
 section_6()
+section_7()
 if __name__ == "__main__":
     print("wrote", len(ALT), "diagrams to", OUT)

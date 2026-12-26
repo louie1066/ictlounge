@@ -414,6 +414,36 @@ def section_6():
         basic.save(d, name)
 
 
+def loop(d):
+    """Set Up Slide Show with Loop continuously until 'Esc', as PowerPoint writes it in presProps.xml."""
+    from pptx.opc.package import Part
+    part = next(r.target_part for r in d.part.rels.values() if r.reltype.endswith("/presProps"))
+    x = etree.fromstring(part.blob)
+    P = "http://schemas.openxmlformats.org/presentationml/2006/main"
+    for old in x.findall(f"{{{P}}}showPr"):
+        x.remove(old)
+    show = etree.Element(f"{{{P}}}showPr", loop="1", showNarration="1", useTimings="1")
+    etree.SubElement(show, f"{{{P}}}present")
+    x.insert(0, show)
+    assert isinstance(part, Part)
+    part._blob = etree.tostring(x, xml_declaration=True, encoding="UTF-8", standalone=True)
+
+
+def section_7():
+    """The exam task Blue Door Pottery Studio: the seven slides, and the same slides with a hidden slide, notes, timings and a loop."""
+    from make_powerpoint_igcse_section7 import POTTERY, SAY
+    for name, title, done in (("section-7-practice.pptx", "Blue Door Pottery Studio (practice)", False), ("section-7-model-answer.pptx", "Blue Door Pottery Studio (model answer)", True)):
+        d = new_deck(title)
+        l = [add(d, TITLE if n == 0 else CONTENT, g["title"], [g["subtitle"]] if n == 0 else g["body"]) for n, g in enumerate(POTTERY)]
+        if done:
+            l[4]._element.set("show", "0")   # hidden
+            l[3].notes_slide.notes_text_frame.text = SAY
+            for s in l:
+                s._element.append(etree.fromstring('<p:transition xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" advClick="0" advTm="8000"/>'))   # After 00:08, not On Mouse Click
+            loop(d)
+        basic.save(d, name)
+
+
 if __name__ == "__main__":
     for n in sys.argv[1:]:
         globals()[f"section_{n}"]()

@@ -12,13 +12,13 @@ for (const les of file(process.argv[2]).lessons) les.steps.forEach((st, i) => {
   if (st.type === "fill") st.code.forEach(c => { if (c.replace(/\[\[|\]\]/g, "").length > 31) say("a gap line is too long for a phone:", where, c); });
   if (st.type !== "code") return;
   n++;
-  const start = P.startSlides(st.deck), at = P.startAt(st.deck, start), begin = { slides: start, at, saved: P.startSaved(st.deck), shows: [] };
+  const start = P.startSlides(st.deck), at = P.startAt(st.deck, start), begin = { slides: start, at, saved: P.startSaved(st.deck), shows: [], setup: st.deck.setup };
   const first = P.runChecks(st.checks, begin);
   if (first.every(c => c.ok)) say("the start passes:", where);
   const sol = P.parseSolution(st.solution, start);
   if (sol.lost) say("the solution changes a locked box:", where);
   if (sol.save && !st.deck.save.folders.includes(sol.save.folder)) say("the folder is not in the list:", where);
-  const end = { slides: sol.slides, at: sol.at, shows: sol.shows, ignored: sol.ignored, did: sol.did, saved: sol.save ? { ...sol.save, text: P.deckText(sol.slides) } : null };
+  const end = { slides: sol.slides, at: sol.at, shows: sol.shows, ignored: sol.ignored, did: sol.did, saved: sol.save ? { ...sol.save, text: P.deckText(sol.slides) } : null, setup: st.deck.setup };
   P.runChecks(st.checks, end).forEach((c, k) => { if (!c.ok) say("the solution fails:", where, st.checks[k].label, "->", c.message); });
   first.concat(P.runChecks(st.checks, { ...end, slides: end.slides.slice(0, 1), shows: [[2, 2, 2]], saved: null })).forEach(c => { if (/\{got\}|undefined|NaN/.test(c.message)) say("a message is not filled in:", where, c.message); });
   const code = P.writeEdits(end, start, begin.saved, at), back = P.readEdits(code, start);
