@@ -180,7 +180,22 @@
   {
    "number": 3,
    "title": "SQL View",
-   "summary": "Read, write and fix the SQL behind every Access query."
+   "summary": "Read, write and fix the SQL behind every Access query.",
+   "picture": {
+    "src": "access-expert/section-3-sql-view.svg",
+    "alt": "A query in SQL: SELECT, FROM, WHERE and ORDER BY, with its result under it",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-3.json",
+   "notes": "notes-3.json",
+   "practice": {
+    "file": "access-expert/section-3-practice.accdb",
+    "code": "access-expert/section-3-code.txt",
+    "code_name": "SQL",
+    "answer": "access-expert/section-3-model-answer.pdf",
+    "text": "It has the two tables of the project. Write the three queries in SQL View. The text file has the SQL of the model answer, to copy."
+   }
   },
   {
    "number": 4,
