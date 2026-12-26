@@ -9088,6 +9088,11 @@ def pc_practice_set(pr, intro):
             + (f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["answer2"])}" download>Model answer (.{pr["answer2"].rsplit(".", 1)[-1]})</a>' if pr.get("answer2") else "") + f"</p>{extra}</div>\n")
 
 
+# On every course start page (27 Dec 2026): the practice tools are not the real software. pages/about.html says the same.
+SIMULATION_NOTE = ('<p class="xl-device-note"><strong>Taking an official exam?</strong> The tools in this course only copy the real software, '
+                   'and they do not work exactly the same. Practise with the software your exam uses too.</p>\n')
+
+
 def pc_device_note(course):
     """"Best on a tablet or computer" (course.json "device_note"): the lessons work on a phone, but a bigger screen is easier."""
     note = course.get("device_note")
@@ -9573,7 +9578,7 @@ def pycourse_index_content(course):
         '<div class="lesson-layout">\n<article class="lesson">\n'
         '<div class="course-card course-card--split pc-home">'
         f'<p class="breadcrumb breadcrumb--top">{crumb}</p>'
-        f'<section class="intro"><h1>{esc(course["title"])}</h1><p class="lead">{esc(course["intro"])}</p>{pc_device_note(course)}'
+        f'<section class="intro"><h1>{esc(course["title"])}</h1><p class="lead">{esc(course["intro"])}</p>{pc_device_note(course)}{SIMULATION_NOTE}'
         + (f'<p class="pc-before">{course["before"]}</p>' if course.get("before") else "") +   # what to know first (Logo Course 2)
         f'<p class="quiz-buttons"><a class="quiz-button pc-start pc-gold" href="{first}.html" data-pc-start>Start the course</a></p></section>'
         + pc_game(course) +
