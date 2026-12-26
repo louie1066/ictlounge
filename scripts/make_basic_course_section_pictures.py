@@ -159,4 +159,21 @@ for k in range(3):
     p.rect(286 + k * 60, 278 - k * 32, 48, 30, PURPLE, 6, 3)
 c.add(8, "section-8-score-sound-and-power-ups.svg", p)
 
+# 9 Waves and the Boss: the boss, a falling meteor, two lasers and the ship, beside three waves and the best score
+from make_basic_section9 import BOSS_ROWS
+p = Pic("A black TV screen with a big pink boss ship that drops a red meteor while a white ship fires at it. Beside it, three steps that go up with the words WAVE 1, WAVE 2 and BOSS, and a box with BEST 2450")
+p.rect(18, 24, 224, 292, ("#1e293b", "#0f172a"), 12, 2)
+p.rect(28, 34, 204, 272, ("#000000", "#000000"), 4, 1)
+p.text(130, 60, "BOSS 4", 20, True, mono=True, fill="#fde047")
+p.parts.append('<path fill="#ff00ff" d="' + "".join(f"M{66 + c * 4} {76 + r * 4}h4v4h-4z" for r in range(16) for c in range(32) if BOSS_ROWS[(r >> 3) * 32 + (c >> 3) * 8 + (r & 7)] >> (7 - (c & 7)) & 1) + '"/>')
+pixels(METEOR, 52, 168, 3.4, "#ff0000")
+p.path("M128 154V178M146 154V178", "#22d3ee", sw=5)
+pixels(SHIP, 108, 240, 3.6, "#ffffff")
+for k, (word, col) in enumerate((("WAVE 1", GREEN), ("WAVE 2", BLUE), ("BOSS", PURPLE))):
+    p.rect(262 + k * 34, 196 - k * 66, 204 - k * 34, 56, col, 8, 3)
+    p.text(364 + k * 17, 233 - k * 66, word, 24, True, mono=True)
+p.rect(262, 264, 204, 50, ("#fef3c7", "#b45309"), 8, 3)
+p.text(364, 297, "BEST 2450", 24, True, mono=True)
+c.add(9, "section-9-waves-and-the-boss.svg", p)
+
 c.patch()

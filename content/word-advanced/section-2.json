@@ -1,0 +1,4874 @@
+{
+ "lessons": [
+  {
+   "id": "make-or-repair-a-list",
+   "title": "Make or Repair a List",
+   "summary": "Find what is wrong in a list, correct it, or make a small list in Word itself.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Four problems that you will meet",
+     "html": "<p>Lists come from other people, and they are often untidy. Correct them before you insert any fields.</p>",
+     "image": {
+      "src": "word-advanced/repair-the-list.svg",
+      "alt": "Four problems in a list: a title above the names, a whole name in one field, two records in one row, and an empty row",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>In an exam, you may have to prepare the data in a spreadsheet or a database first. The <a href=\"../excel-advanced/index.html\">Excel Advanced</a> course teaches how to split names and join data from two sheets.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "The first row of a sheet says “Summer courses 2027”. The field names are in row 3. What do you do?",
+     "options": [
+      "Delete the two rows above the field names",
+      "Type the title in the letter",
+      "Make row 1 bold",
+      "Hide the column"
+     ],
+     "answer": 0,
+     "explain": "Word reads row 1 as the field names. So the names must be there."
+    },
+    {
+     "type": "learn",
+     "title": "A new list in Word",
+     "html": "<!--term--><!--term--><ol><li>Click <strong>Select Recipients</strong> &gt; <strong>Type a New List</strong>.</li><li>Type one person in the first empty row.</li><li>Click <strong>New Entry</strong> and type another person. Then click <strong>OK</strong>.</li><li>Click <strong>Insert Merge Field</strong>: the fields of your list are there.</li></ol>",
+     "terms": [
+      {
+       "word": "Type a New List",
+       "say": "Makes a small list inside Word, when you have no other file."
+      },
+      {
+       "word": "New Entry",
+       "say": "The button that adds an empty record to a list in Word."
+      }
+     ],
+     "doc": {
+      "paras": [
+       {
+        "t": "Hello NAME!"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "newlist",
+       "editlist"
+      ],
+      "lists": {}
+     },
+     "after": "<p>A list in Word is good for 5 people. For 50 people, use Excel: you can sort, check and calculate there.</p>",
+     "word": {
+      "path": "Mailings > Select Recipients > Type a New List",
+      "note": "<strong>Customize Columns</strong> changes the field names. When you click <strong>OK</strong>, Word saves the list as a small database file (.mdb)."
+     },
+     "cheat": [
+      {
+       "code": "Type a New List",
+       "say": "A small list inside Word"
+      },
+      {
+       "code": "New Entry",
+       "say": "One more record"
+      }
+     ],
+     "remember": [
+      "Repair the list first, and the letter after it.",
+      "Every part that you want to use alone needs its own field."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A list has two columns with the name Phone. You need the second one. What is the best repair?",
+     "options": [
+      "Change the second name to Phone_2",
+      "Delete the first column",
+      "Insert Phone twice in the letter",
+      "Make the second column wider"
+     ],
+     "answer": 0,
+     "explain": "Every field needs a name of its own. Then you can choose the right one."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The field names are in row [[1]].",
+      "Each name is there only [[once]].",
+      "Delete every [[empty]] row."
+     ],
+     "extra": [
+      "twice",
+      "3"
+     ],
+     "explain": "Then every row below the names is one person."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: two fields with one name",
+     "html": "<p>The letter should show the <strong>second</strong> phone number, but both columns are called <strong>Phone</strong>.</p><ol><li>In the list, change the second field name to <strong>Mobile</strong>.</li><li>In the letter, put the field <strong>Mobile</strong> in the place of the word <strong>NUMBER</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We will call you on NUMBER."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "editlist"
+      ],
+      "lists": {
+       "new-members.xlsx": {
+        "f": [
+         "First_Name",
+         "Phone",
+         "Phone"
+        ],
+        "r": [
+         [
+          "Gia",
+          "0555 010",
+          "0555 011"
+         ],
+         [
+          "Hans",
+          "0555 020",
+          "0555 021"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "new-members.xlsx"
+      }
+     },
+     "hint": "Click Edit Recipient List, Edit. The field names are in the first row.",
+     "checks": [
+      {
+       "type": "list_is",
+       "label": "The field names are First_Name, Phone and Mobile",
+       "fail": "The list {got}. Look at the first row.",
+       "fields": [
+        "First_Name",
+        "Phone",
+        "Mobile"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Hans says “We will call you on 0555 021.”",
+       "fail": "The letter for Hans {got}. Click Preview Results and read this letter.",
+       "for": "Hans",
+       "has": [
+        "We will call you on 0555 021."
+       ]
+      }
+     ],
+     "solution": [
+      "Click Edit Recipient List, then Edit. Change the third field name to Mobile. Click OK.",
+      "Select NUMBER. Click Insert Merge Field and choose Mobile."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We will call you on ￼.",
+        "m": [
+         [
+          20,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Mobile"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "new-members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Phone",
+         "Mobile"
+        ],
+        "r": [
+         [
+          "Gia",
+          "0555 010",
+          "0555 011"
+         ],
+         [
+          "Hans",
+          "0555 020",
+          "0555 021"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: add a person and split a name",
+     "html": "<p>The list needs two repairs.</p><ol><li>Change the field name <strong>Name</strong> to <strong>First_Name</strong>, and add a column <strong>Last_Name</strong>.</li><li>Put the first and the last names of <strong>Gia Moss</strong> and <strong>Hans Reuter</strong> in the right columns.</li><li>Add a third person: <strong>Ines Costa</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Welcome to the club!"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "editlist"
+      ],
+      "lists": {
+       "new.xlsx": {
+        "f": [
+         "Name"
+        ],
+        "r": [
+         [
+          "Gia Moss"
+         ],
+         [
+          "Hans Reuter"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "new.xlsx"
+      }
+     },
+     "hint": "In the box, use Add a Column and New Entry.",
+     "checks": [
+      {
+       "type": "list_is",
+       "label": "The list has the fields First_Name and Last_Name, and three people",
+       "fail": "The list {got}. Click Edit Recipient List, Edit.",
+       "fields": [
+        "First_Name",
+        "Last_Name"
+       ],
+       "rows": 3,
+       "at": [
+        [
+         "Gia",
+         "Last_Name",
+         "Moss"
+        ],
+        [
+         "Hans",
+         "Last_Name",
+         "Reuter"
+        ],
+        [
+         "Ines",
+         "Last_Name",
+         "Costa"
+        ]
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ines says “Dear Ines,”",
+       "fail": "The letter for Ines {got}. Click Preview Results and read this letter.",
+       "for": "Ines",
+       "has": [
+        "Dear Ines,"
+       ]
+      }
+     ],
+     "solution": [
+      "Click Edit Recipient List, then Edit. Click Add a Column. Type the field names First_Name and Last_Name.",
+      "Type Gia and Moss, then Hans and Reuter, in the two columns.",
+      "Click New Entry and type Ines and Costa. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Welcome to the club!"
+       }
+      ],
+      "jobs": {
+       "src": "new.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name"
+        ],
+        "r": [
+         [
+          "Gia",
+          "Moss"
+         ],
+         [
+          "Hans",
+          "Reuter"
+         ],
+         [
+          "Ines",
+          "Costa"
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "addresses-and-greetings",
+   "title": "Addresses and Greetings",
+   "summary": "Single fields, an Address Block or a Greeting Line: which one, and how.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One field for a whole address",
+     "html": "<!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Address Block",
+       "say": "One field that gives the name and the whole address."
+      },
+      {
+       "word": "Match Fields",
+       "say": "The box where you show Word which of your fields is the town, the last name and so on."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/address-block-or-fields.svg",
+      "alt": "Left: four single fields on four lines. Right: one Address Block. Both give the same address",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Word knows common names such as Last_Name, Town or City, and Postcode. If your field has a strange name, Word asks you to match it.</p>",
+     "word": {
+      "path": "Mailings > Address Block",
+      "note": "The box shows a preview. If a part is missing, click <strong>Match Fields</strong> and choose your own field for it."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "One person has no second address line. What does an Address Block do?",
+     "options": [
+      "It leaves the line out",
+      "It prints an empty line",
+      "It prints the word “none”",
+      "It skips this person"
+     ],
+     "answer": 0,
+     "explain": "That is a big advantage of the block: no gaps."
+    },
+    {
+     "type": "learn",
+     "title": "Try both",
+     "html": "<!--term--><ol><li>Click in the first empty line and click <strong>Address Block</strong>.</li><li>Click in the second empty line and click <strong>Greeting Line</strong>. Choose <strong>Dear</strong>, <strong>Mr Randall</strong> and the comma. Click <strong>OK</strong>.</li><li>Look at the preview.</li></ol>",
+     "terms": [
+      {
+       "word": "Greeting Line",
+       "say": "One field that gives a greeting, such as Dear Mr Cole,"
+      }
+     ],
+     "doc": {
+      "paras": [
+       {
+        "t": ""
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Your sailing card is here."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "blocks"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<p>If a name is missing, the Greeting Line writes the second greeting: <strong>Dear Sir or Madam,</strong></p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: one address field on each line",
+      "note": "A task often says: address fields on separate lines. Press <kbd>Enter</kbd> between them, and leave no empty line."
+     },
+     "cheat": [
+      {
+       "code": "Address Block",
+       "say": "The name and the whole address"
+      },
+      {
+       "code": "Greeting Line",
+       "say": "Dear Mr Cole,"
+      }
+     ],
+     "remember": [
+      "Address Block is fast. Single fields give you control.",
+      "If a task shows the fields one by one, insert them one by one."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A task says: the address must have the town and the postcode on ONE line. What do you use?",
+     "options": [
+      "Single merge fields",
+      "An Address Block",
+      "A Greeting Line",
+      "A table"
+     ],
+     "answer": 0,
+     "explain": "With single fields, you decide what stands on each line."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "[[Address]] Block gives the address.",
+      "[[Greeting]] Line gives Dear Mr Cole,",
+      "[[Match]] Fields repairs missing parts."
+     ],
+     "extra": [
+      "Finish",
+      "Sort"
+     ],
+     "explain": "Preview the letters to check the parts."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: lines in the wrong order",
+     "html": "<p>An address goes from small to big: name, street, town, postcode. Here the town is above the street, and there is an empty line.</p><p>Correct the address, one field on each line.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "￼ ￼ ￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ]
+        ]
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.1;0.1;line;0,0,0,0;MERGEFIELD%20Postcode"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Delete the field Town and insert it again under Address: in the empty line.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The address is in the right order, with no empty line",
+       "fail": "The letter for Ben {got}. Click Preview Results and read this letter.",
+       "for": "Ben",
+       "has": [
+        "Mr Ben Cole\n17 Mill Lane\nWesthaven\nWH2 7ML"
+       ]
+      }
+     ],
+     "solution": [
+      "Delete the field Town and its line.",
+      "Click in the empty line under Address and insert Town."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼ ￼ ￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.1;0.1;line;0,0,0,0;MERGEFIELD%20Postcode"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a formal letter",
+     "html": "<p>Finish the top of this letter with <strong>single fields</strong>.</p><ol><li>Line 1: title, first name and last name.</li><li>Line 2: the address. Line 3: the town, a comma, a space and the postcode.</li><li>Then a greeting like this: <strong>Dear Mr Cole,</strong></li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "TITLE FIRSTNAME LASTNAME"
+       },
+       {
+        "t": "ADDRESS"
+       },
+       {
+        "t": "TOWN, POSTCODE"
+       },
+       {
+        "t": "Dear TITLE LASTNAME,"
+       },
+       {
+        "t": "Your sailing card is here."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "blocks"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Replace each word in CAPITALS with its field.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The address is on three lines",
+       "fail": "The letter for Dina {got}. Click Preview Results and read this letter.",
+       "for": "Dina",
+       "has": [
+        "Mrs Dina Haddad\n31 Hill Road\nLittle Marrow, LM5 3HR"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Chloe says “Dear Dr Adeyemi,”",
+       "fail": "The letter for Chloe {got}. Click Preview Results and read this letter.",
+       "for": "Chloe",
+       "has": [
+        "Dear Dr Adeyemi,"
+       ]
+      },
+      {
+       "type": "code",
+       "label": "The address uses single fields, no Address Block",
+       "fail": "The letter {got}. Delete the Address Block.",
+       "has": [
+        "ADDRESSBLOCK"
+       ],
+       "none": true
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      }
+     ],
+     "solution": [
+      "Select TITLE. Click Insert Merge Field and choose Title.",
+      "Select FIRSTNAME. Click Insert Merge Field and choose First_Name.",
+      "Select LASTNAME. Click Insert Merge Field and choose Last_Name.",
+      "Select ADDRESS. Click Insert Merge Field and choose Address.",
+      "Select TOWN. Click Insert Merge Field and choose Town.",
+      "Select POSTCODE. Click Insert Merge Field and choose Postcode.",
+      "Do the same in the greeting: Title and Last_Name."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼ ￼ ￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ]
+        ]
+       },
+       {
+        "t": "￼, ￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.1;0.1;line;0,0,0,0;MERGEFIELD%20Postcode"
+         ]
+        ]
+       },
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your sailing card is here."
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-code-of-a-merge-field",
+   "title": "The Code of a Merge Field",
+   "summary": "Look behind a field, read its code and change it safely.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Every field has a code",
+     "html": "<p>«Town» is only the short view. Behind it is an instruction for Word.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Switch",
+       "say": "An extra instruction in a field code. It starts with \\."
+      },
+      {
+       "word": "Toggle Field Codes",
+       "say": "Shows the code of one field, or hides it again."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/field-code-parts.svg",
+      "alt": "The code MERGEFIELD Start_Date with the switch backslash at and the format d MMMM yyyy in quotation marks, with a label for each part",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "win": "Alt + F9 (all codes), Shift + F9 (one code), F9 (update)",
+      "mac": "Option + F9 and Shift + F9",
+      "mouse": "Right-click a field > Toggle Field Codes",
+      "note": "On many laptops, hold the <kbd>Fn</kbd> key too. On our page, use <strong>Field codes</strong> and <strong>Edit Field</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the part Start_Date mean in { MERGEFIELD Start_Date }?",
+     "options": [
+      "It is the name of the field in the list",
+      "It is the date of today",
+      "It is a kind of switch",
+      "It is the name of the file"
+     ],
+     "answer": 0,
+     "explain": "MERGEFIELD says what kind of field it is. Then comes the name."
+    },
+    {
+     "type": "learn",
+     "title": "Change a code",
+     "html": "<ol><li>Click <strong>Field codes</strong>. Read the two codes.</li><li>Click the field with <strong>First_Name</strong>, then <strong>Edit Field</strong>.</li><li>Change <strong>First_Name</strong> to <strong>Last_Name</strong> and click <strong>OK</strong>.</li><li>Click <strong>Field codes</strong> again and look at the preview.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course is ￼.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<p>In Word you type in the grey code itself, and then press <kbd>F9</kbd>. The signs { and } are not normal brackets: only Word can make them.</p>",
+     "cheat": [
+      {
+       "code": "Alt + F9",
+       "say": "Shows or hides all the codes"
+      },
+      {
+       "code": "Shift + F9",
+       "say": "Shows the code of one field"
+      },
+      {
+       "code": "{ MERGEFIELD Town }",
+       "say": "The code of «Town»"
+      }
+     ],
+     "remember": [
+      "Press Alt + F9 to see all the codes.",
+      "Change only the part that you need, and keep the { } and the quotation marks."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You type { MERGEFIELD Town } with the keys of the keyboard. What does the finished letter show?",
+     "options": [
+      "Exactly the words that you typed",
+      "The town of each person",
+      "An empty space",
+      "The town of the first person"
+     ],
+     "answer": 0,
+     "explain": "Typed brackets are only text. Use Insert Merge Field, or Ctrl + F9 for an empty field."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Alt + [[F9]] shows all the codes.",
+      "A [[switch]] starts with \\",
+      "[[MERGEFIELD]] is the kind of field."
+     ],
+     "extra": [
+      "F5",
+      "record"
+     ],
+     "explain": "The name of the field comes after MERGEFIELD."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a typing mistake in the code",
+     "html": "<p>The preview shows an error. Somebody changed the code and made a mistake in the field name.</p><p>Find it with <strong>Field codes</strong> and correct it with <strong>Edit Field</strong>.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We will send it to ￼ in ￼.",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Adress"
+         ],
+         [
+          4,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "The list has a field with the name Address.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Eli says “We will send it to 8 Chapel Row in Westhaven.”",
+       "fail": "The letter for Eli {got}. Click Preview Results and read this letter.",
+       "for": "Eli",
+       "has": [
+        "We will send it to 8 Chapel Row in Westhaven."
+       ]
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      }
+     ],
+     "solution": [
+      "Click the field Adress, then Edit Field. Type a second d: Address. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We will send it to ￼ in ￼.",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ],
+         [
+          4,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two new names",
+     "html": "<p>Change the codes. Do not delete the fields.</p><ol><li>The greeting must use the <strong>title and the last name</strong>: change the two codes in the first line to <strong>Title</strong> and <strong>Last_Name</strong>.</li><li>In the last line, change <strong>Town</strong> to <strong>Postcode</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Is your postcode still ￼?",
+        "m": [
+         [
+          23,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Click a field first, then Edit Field.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Fay says “Dear Miss Okafor,”",
+       "fail": "The letter for Fay {got}. Click Preview Results and read this letter.",
+       "for": "Fay",
+       "has": [
+        "Dear Miss Okafor,"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ana says “Is your postcode still OB1 4QS?”",
+       "fail": "The letter for Ana {got}. Click Preview Results and read this letter.",
+       "for": "Ana",
+       "has": [
+        "Is your postcode still OB1 4QS?"
+       ]
+      }
+     ],
+     "solution": [
+      "Click the field, then Edit Field. The code is: MERGEFIELD Title",
+      "Click the field, then Edit Field. The code is: MERGEFIELD Last_Name",
+      "Click the field, then Edit Field. The code is: MERGEFIELD Postcode"
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Is your postcode still ￼?",
+        "m": [
+         [
+          23,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.1;0.1;line;0,0,0,0;MERGEFIELD%20Postcode"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "dates-that-look-right",
+   "title": "Dates That Look Right",
+   "summary": "Use the date switch, so that a date looks the way you want.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Why is the date strange?",
+     "html": "<p>In Excel, the date looks fine: 10/04/2027. In the letter it can turn into <strong>4/10/2027</strong>, with the month first. Word takes the date, but not its format.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Date switch",
+       "say": "\\@ tells Word how to write a date."
+      },
+      {
+       "word": "Date format",
+       "say": "The letters that show how a date looks, such as d MMMM yyyy."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/date-letters.svg",
+      "alt": "A table of date letters with examples: d is 5, dd is 05, dddd is Saturday, MM is 06, MMM is Jun, MMMM is June, yy is 27, yyyy is 2027",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "win": "Shift + F9, then type the switch",
+      "mac": "Shift + F9",
+      "note": "Example: { MERGEFIELD Start_Date \\@ \"d MMMM yyyy\" }. Then press <kbd>F9</kbd>. The format of the cell in Excel does not come with the data."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which format gives 5 June 2027?",
+     "options": [
+      "d MMMM yyyy",
+      "dd/MM/yyyy",
+      "d MMM yy",
+      "dddd MMMM"
+     ],
+     "answer": 0,
+     "explain": "One d for the day, four M for the whole month and four y for the whole year."
+    },
+    {
+     "type": "learn",
+     "title": "Add the switch",
+     "html": "<ol><li>Look at the preview: the date has the month first.</li><li>Click the date field, then <strong>Edit Field</strong>.</li><li>After <strong>Start_Date</strong>, type a space and <strong>\\@ \"d MMMM yyyy\"</strong>. The button <strong>\\@</strong> types it for you.</li><li>Click <strong>OK</strong> and look again.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course starts on ￼.",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20Start_Date"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<p>Try <strong>dddd</strong> in front of the <strong>d</strong>: then the letter also has the day of the week.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: copy the date format exactly",
+      "note": "Tasks show a format such as <strong>dd-MM-yyyy</strong> or <strong>d-MMM-yy</strong>. Type it letter by letter, with the same signs between the parts."
+     },
+     "cheat": [
+      {
+       "code": "\\@ \"d MMMM yyyy\"",
+       "say": "5 June 2027"
+      },
+      {
+       "code": "\\@ \"dd/MM/yyyy\"",
+       "say": "05/06/2027"
+      },
+      {
+       "code": "\\@ \"dddd\"",
+       "say": "Saturday"
+      }
+     ],
+     "remember": [
+      "Use \\@ and the format in quotation marks.",
+      "Capital M is for the month. Small m is for minutes."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The date is 8 May 2027. What does \\@ \"dd-MMM-yy\" give?",
+     "options": [
+      "08-May-27",
+      "8-5-2027",
+      "08-05-27",
+      "May-08-27"
+     ],
+     "answer": 0,
+     "explain": "dd: two digits. MMM: three letters. yy: two digits."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the codes for 10/04/2027.",
+     "code": [
+      "[[dd]]/MM/yyyy gives 10/04/2027",
+      "d [[MMMM]] yyyy gives 10 April 2027",
+      "[[dddd]] gives Saturday"
+     ],
+     "extra": [
+      "mm",
+      "yy"
+     ],
+     "explain": "Capital M for the month."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: small letters",
+     "html": "<p>The course of Chloe starts on 8 May 2027. But the letter shows <strong>08/00/2027</strong>.</p><p>Look at the code and correct the format, so that it shows <strong>08/05/2027</strong>.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "First day: ￼",
+        "m": [
+         [
+          11,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20Start_Date%20%5C%40%20%22dd%2Fmm%2Fyyyy%22"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Small m is for minutes. Which letter is for the month?",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Chloe says “First day: 08/05/2027”",
+       "fail": "The letter for Chloe {got}. Click Preview Results and read this letter.",
+       "for": "Chloe",
+       "has": [
+        "First day: 08/05/2027"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Eli says “First day: 20/03/2027”",
+       "fail": "The letter for Eli {got}. Click Preview Results and read this letter.",
+       "for": "Eli",
+       "has": [
+        "First day: 20/03/2027"
+       ]
+      }
+     ],
+     "solution": [
+      "Click the field, then Edit Field. The code is: MERGEFIELD Start_Date \\@ \"dd/MM/yyyy\""
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "First day: ￼",
+        "m": [
+         [
+          11,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20Start_Date%20%5C%40%20%22dd%2FMM%2Fyyyy%22"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two formats for one date",
+     "html": "<p>The same field can be there twice, with two formats.</p><ol><li>In the second line, the date must look like this: <strong>Saturday 10 April 2027</strong>.</li><li>In the last line, it must look like this: <strong>10-Apr-27</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course starts on ￼.",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20Start_Date"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Card made for: ￼",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20Start_Date"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "The day of the week is dddd. A month with three letters is MMM.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Ana says “Your course starts on Saturday 10 April 2027.”",
+       "fail": "The letter for Ana {got}. Click Preview Results and read this letter.",
+       "for": "Ana",
+       "has": [
+        "Your course starts on Saturday 10 April 2027."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ana says “Card made for: 10-Apr-27”",
+       "fail": "The letter for Ana {got}. Click Preview Results and read this letter.",
+       "for": "Ana",
+       "has": [
+        "Card made for: 10-Apr-27"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Eli says “Card made for: 20-Mar-27”",
+       "fail": "The letter for Eli {got}. Click Preview Results and read this letter.",
+       "for": "Eli",
+       "has": [
+        "Card made for: 20-Mar-27"
+       ]
+      }
+     ],
+     "solution": [
+      "Click the first date, then Edit Field. Add \\@ \"dddd d MMMM yyyy\" after Start_Date.",
+      "Click the second date, then Edit Field. Add \\@ \"d-MMM-yy\"."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course starts on ￼.",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20Start_Date%20%5C%40%20%22dddd%20d%20MMMM%20yyyy%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Card made for: ￼",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20Start_Date%20%5C%40%20%22d-MMM-yy%22"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "money-and-numbers",
+   "title": "Money and Numbers",
+   "summary": "Use the number switch for pounds, pence and thousands.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "£7.5 is not a price",
+     "html": "<p>Excel shows £7.50, but the number in the cell is 7.5. Word gets only the number.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Number switch",
+       "say": "\\# tells Word how to write a number."
+      },
+      {
+       "word": "Decimal places",
+       "say": "The digits after the decimal point. Money has two."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/number-pictures.svg",
+      "alt": "Number formats: 0.00 gives 85.00, pound sign 0.00 gives 85.00 pounds, comma format gives 1,250.50, and 0 gives 1251",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "win": "Shift + F9, then type the switch",
+      "mac": "Shift + F9",
+      "note": "Example: { MERGEFIELD Fee \\# \"£0.00\" }. Then press <kbd>F9</kbd>. The format of the cell in Excel does not come with the data."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does \\# \"£0.00\" do with the number 12.4?",
+     "options": [
+      "It shows £12.40",
+      "It shows £12.4",
+      "It shows 12",
+      "It shows £0.00"
+     ],
+     "answer": 0,
+     "explain": "Each 0 after the point is a digit that always shows."
+    },
+    {
+     "type": "learn",
+     "title": "From 48.5 to £48.50",
+     "html": "<ol><li>Look at the four prices in the preview.</li><li>Click the field <strong>Price</strong>, then <strong>Edit Field</strong>.</li><li>Add <strong>\\# \"£0.00\"</strong> after the name. The button <strong>\\#</strong> types it for you.</li><li>Look at Chloe: £1499.99. Change the format to <strong>£#,##0.00</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your ￼ costs ￼.",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Item"
+         ],
+         [
+          7,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Price"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "codes"
+      ],
+      "lists": {
+       "shop.xlsx": {
+        "f": [
+         "First_Name",
+         "Item",
+         "Price",
+         "Points"
+        ],
+        "r": [
+         [
+          "Ana",
+          "life jacket",
+          48.5,
+          1250
+         ],
+         [
+          "Ben",
+          "rope",
+          7,
+          90
+         ],
+         [
+          "Chloe",
+          "used dinghy",
+          1499.99,
+          15300
+         ],
+         [
+          "Fay",
+          "gloves",
+          12.4,
+          480
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "shop.xlsx"
+      }
+     },
+     "after": "<p>With the comma, big numbers are easier to read: £1,499.99.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: two decimal places",
+      "note": "Money that shows £7.5 loses a mark. Write £7.50. Check this in the finished letters, not only in the code."
+     },
+     "cheat": [
+      {
+       "code": "\\# \"£0.00\"",
+       "say": "£7.50"
+      },
+      {
+       "code": "\\# \"£#,##0.00\"",
+       "say": "£1,499.99"
+      },
+      {
+       "code": "\\# \"0\"",
+       "say": "A whole number"
+      }
+     ],
+     "remember": [
+      "Use \\# and the format in quotation marks.",
+      "For money, type £0.00: the pound sign is part of the format."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The number is 1250. What does \\# \"#,##0\" give?",
+     "options": [
+      "1,250",
+      "1250.00",
+      "£1250",
+      "1.250"
+     ],
+     "answer": 0,
+     "explain": "There is no point in the format, so there are no decimal places."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the formats.",
+     "code": [
+      "\\# \"[[£0.00]]\" gives £7.00",
+      "\\# \"[[#,##0]]\" gives 1,250",
+      "\\# \"[[0]]\" gives 7"
+     ],
+     "extra": [
+      "d",
+      "@"
+     ],
+     "explain": "The switch for numbers is \\#."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: two pound signs",
+     "html": "<p>The letter shows <strong>££7.00</strong>. One pound sign is typed in the letter, and one is in the format.</p><p>Delete the one that is typed.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please pay £￼ today.",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Price%20%5C%23%20%22%C2%A30.00%22"
+         ],
+         [
+          7,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "codes"
+      ],
+      "lists": {
+       "shop.xlsx": {
+        "f": [
+         "First_Name",
+         "Item",
+         "Price",
+         "Points"
+        ],
+        "r": [
+         [
+          "Ana",
+          "life jacket",
+          48.5,
+          1250
+         ],
+         [
+          "Ben",
+          "rope",
+          7,
+          90
+         ],
+         [
+          "Chloe",
+          "used dinghy",
+          1499.99,
+          15300
+         ],
+         [
+          "Fay",
+          "gloves",
+          12.4,
+          480
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "shop.xlsx"
+      }
+     },
+     "hint": "Click just before the field and press Backspace.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Ben says “Please pay £7.00 today.”",
+       "fail": "The letter for Ben {got}. Click Preview Results and read this letter.",
+       "for": "Ben",
+       "has": [
+        "Please pay £7.00 today."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ana says “Please pay £48.50 today.”",
+       "fail": "The letter for Ana {got}. Click Preview Results and read this letter.",
+       "for": "Ana",
+       "has": [
+        "Please pay £48.50 today."
+       ]
+      }
+     ],
+     "solution": [
+      "Delete the £ in front of the field."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please pay ￼ today.",
+        "m": [
+         [
+          11,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Price%20%5C%23%20%22%C2%A30.00%22"
+         ],
+         [
+          7,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "shop.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Item",
+         "Price",
+         "Points"
+        ],
+        "r": [
+         [
+          "Ana",
+          "life jacket",
+          48.5,
+          1250
+         ],
+         [
+          "Ben",
+          "rope",
+          7,
+          90
+         ],
+         [
+          "Chloe",
+          "used dinghy",
+          1499.99,
+          15300
+         ],
+         [
+          "Fay",
+          "gloves",
+          12.4,
+          480
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: price and points",
+     "html": "<p>Give both numbers the right format.</p><ol><li>The price must look like this: <strong>£1,499.99</strong>, and <strong>£7.00</strong> for Ben.</li><li>The points are whole numbers with a comma: <strong>15,300</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You paid ￼ for your ￼.",
+        "m": [
+         [
+          9,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Price"
+         ],
+         [
+          10,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Item"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You have ￼ points now.",
+        "m": [
+         [
+          9,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Points"
+         ],
+         [
+          12,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "codes"
+      ],
+      "lists": {
+       "shop.xlsx": {
+        "f": [
+         "First_Name",
+         "Item",
+         "Price",
+         "Points"
+        ],
+        "r": [
+         [
+          "Ana",
+          "life jacket",
+          48.5,
+          1250
+         ],
+         [
+          "Ben",
+          "rope",
+          7,
+          90
+         ],
+         [
+          "Chloe",
+          "used dinghy",
+          1499.99,
+          15300
+         ],
+         [
+          "Fay",
+          "gloves",
+          12.4,
+          480
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "shop.xlsx"
+      }
+     },
+     "hint": "The same # and comma are in both formats.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Chloe says “You paid £1,499.99 for your used dinghy.”",
+       "fail": "The letter for Chloe {got}. Click Preview Results and read this letter.",
+       "for": "Chloe",
+       "has": [
+        "You paid £1,499.99 for your used dinghy."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ben says “You paid £7.00 for your rope.”",
+       "fail": "The letter for Ben {got}. Click Preview Results and read this letter.",
+       "for": "Ben",
+       "has": [
+        "You paid £7.00 for your rope."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Chloe says “You have 15,300 points now.”",
+       "fail": "The letter for Chloe {got}. Click Preview Results and read this letter.",
+       "for": "Chloe",
+       "has": [
+        "You have 15,300 points now."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ben says “You have 90 points now.”",
+       "fail": "The letter for Ben {got}. Click Preview Results and read this letter.",
+       "for": "Ben",
+       "has": [
+        "You have 90 points now."
+       ]
+      }
+     ],
+     "solution": [
+      "Click the field, then Edit Field. The code is: MERGEFIELD Price \\# \"£#,##0.00\"",
+      "Click the field, then Edit Field. The code is: MERGEFIELD Points \\# \"#,##0\""
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You paid ￼ for your ￼.",
+        "m": [
+         [
+          9,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Price%20%5C%23%20%22%C2%A3%23%2C%23%230.00%22"
+         ],
+         [
+          10,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Item"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You have ￼ points now.",
+        "m": [
+         [
+          9,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Points%20%5C%23%20%22%23%2C%23%230%22"
+         ],
+         [
+          12,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "shop.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Item",
+         "Price",
+         "Points"
+        ],
+        "r": [
+         [
+          "Ana",
+          "life jacket",
+          48.5,
+          1250
+         ],
+         [
+          "Ben",
+          "rope",
+          7,
+          90
+         ],
+         [
+          "Chloe",
+          "used dinghy",
+          1499.99,
+          15300
+         ],
+         [
+          "Fay",
+          "gloves",
+          12.4,
+          480
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "today-and-document-properties",
+   "title": "Today's Date and Document Properties",
+   "summary": "Add facts that are not in the list: today's date, the author, the company.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The same in every letter",
+     "html": "<p>Some facts are the same for everybody. They come from the computer or from the file.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Date field",
+       "say": "A field that always shows the date of today."
+      },
+      {
+       "word": "Document property",
+       "say": "A fact that is saved with the file, such as its title or its author."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/today-and-properties.svg",
+      "alt": "A letter with today's date at the top, and the company name and author at the bottom, which come from the document properties",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Insert > Date & Time",
+      "note": "Tick <strong>Update automatically</strong> to insert a field. For a property, use <strong>Insert</strong> &gt; <strong>Quick Parts</strong> &gt; <strong>Document Property</strong>, or <strong>Quick Parts</strong> &gt; <strong>Field</strong> &gt; <strong>DocProperty</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You send a letter on Monday with a date field in it. On Friday, you open the letter again. What date does it show?",
+     "options": [
+      "The date of Friday",
+      "The date of Monday",
+      "No date",
+      "The date of the file"
+     ],
+     "answer": 0,
+     "explain": "A date field always shows today. If the date must stay, leave the tick empty."
+    },
+    {
+     "type": "learn",
+     "title": "Three facts, three fields",
+     "html": "<ol><li>Select <strong>DATE</strong>. Click <strong>Date &amp; Time</strong>, choose a format and tick <strong>Update automatically</strong>.</li><li>Select <strong>NAME</strong>. Click <strong>Document Property</strong> &gt; <strong>Author</strong>.</li><li>Select <strong>SCHOOL</strong> and choose <strong>Company</strong>.</li><li>Look at the preview. These three are the same in every letter.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "DATE"
+       },
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The clubhouse has a new door."
+       },
+       {
+        "t": "NAME"
+       },
+       {
+        "t": "SCHOOL"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "props",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<p>Where do the properties come from? In Word, look at <strong>File</strong> &gt; <strong>Info</strong>. There you can change the title, the author and the company.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: a field, not typed text",
+      "note": "If a task says that the date is <strong>inserted as a field</strong>, typed text gets no mark. Press <kbd>Alt</kbd> + <kbd>F9</kbd> to check: you must see DATE."
+     },
+     "cheat": [
+      {
+       "code": "DATE \\@ \"d MMMM yyyy\"",
+       "say": "Today, as a field"
+      },
+      {
+       "code": "DOCPROPERTY Company",
+       "say": "The company of the file"
+      }
+     ],
+     "remember": [
+      "A date from Date &amp; Time with a tick changes every day.",
+      "Document properties are the same in every letter."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Mina changes the property Author from Mina Okoro to Theo Lamb. Then she merges again. What do the new letters show?",
+     "options": [
+      "Theo Lamb in every letter",
+      "Mina Okoro in every letter",
+      "Both names",
+      "A different name in each letter"
+     ],
+     "answer": 0,
+     "explain": "The property belongs to the file, not to a record."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "[[DATE]] shows the date of today.",
+      "Author and Company are document",
+      "[[properties]].",
+      "A [[tick]] makes the date a field."
+     ],
+     "extra": [
+      "records",
+      "space"
+     ],
+     "explain": "They do not come from the list."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a date that never changes",
+     "html": "<p>The task asked for the date <strong>as a field</strong>, in the format <strong>dd/MM/yyyy</strong>. Somebody typed it.</p><p>Put a date field in the place of <strong>01/12/2026</strong>.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "01/12/2026"
+       },
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your boat is dry again."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "props",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Select the typed date. Click Date & Time, choose the format with numbers and tick Update automatically.",
+     "checks": [
+      {
+       "type": "code",
+       "label": "The date is a field with the format dd/MM/yyyy",
+       "fail": "The letter {got}. Use Date & Time with the tick.",
+       "has": [
+        "DATE",
+        "dd/MM/yyyy"
+       ]
+      },
+      {
+       "type": "text",
+       "label": "The typed date is gone",
+       "fail": "Select the typed date and replace it.",
+       "lacks": "01/12/2026"
+      }
+     ],
+     "solution": [
+      "Select 01/12/2026. Click Date & Time. Choose the format with two digits, tick Update automatically and click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;DATE%20%5C%40%20%22dd%2FMM%2Fyyyy%22"
+         ]
+        ]
+       },
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your boat is dry again."
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the ends of a letter",
+     "html": "<p>Finish the letter.</p><ol><li>In the place of <strong>DATE</strong>: today's date as a field, with the format <strong>d-MMM-yy</strong>.</li><li>In the place of <strong>NAME</strong>: the property <strong>Author</strong>.</li><li>In the place of <strong>SCHOOL</strong>: the property <strong>Company</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       "DATE",
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       "The harbour is closed on Monday.",
+       "NAME",
+       "SCHOOL"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "props",
+       "codes"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "All the formats are in the box Date and Time. The properties are under Document Property.",
+     "checks": [
+      {
+       "type": "code",
+       "label": "The date is a field with the format d-MMM-yy",
+       "fail": "The letter {got}. Use Date & Time with the tick, or change the code.",
+       "has": [
+        "DATE",
+        "d-MMM-yy"
+       ]
+      },
+      {
+       "type": "code",
+       "label": "The author is a document property",
+       "fail": "The letter {got}. Use Document Property, Author.",
+       "has": [
+        "DOCPROPERTY",
+        "Author"
+       ]
+      },
+      {
+       "type": "code",
+       "label": "The company is a document property",
+       "fail": "The letter {got}. Use Document Property, Company.",
+       "has": [
+        "DOCPROPERTY",
+        "Company"
+       ]
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      }
+     ],
+     "solution": [
+      "Select DATE. Click Date & Time, choose the format with -, tick Update automatically and click OK.",
+      "Select NAME. Click Document Property > Author.",
+      "Select SCHOOL. Click Document Property > Company."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;DATE%20%5C%40%20%22d-MMM-yy%22"
+         ]
+        ]
+       },
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       "The harbour is closed on Monday.",
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;DOCPROPERTY%20Author"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;DOCPROPERTY%20Company"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Course",
+         "Start_Date",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "4 Quay Street",
+          "Otter Bay",
+          "OB1 4QS",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "17 Mill Lane",
+          "Westhaven",
+          "WH2 7ML",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "2 Harbour View",
+          "Otter Bay",
+          "OB1 9HV",
+          "Night Sailing",
+          "2027-05-08",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "31 Hill Road",
+          "Little Marrow",
+          "LM5 3HR",
+          "Dinghy Sailing",
+          "2027-04-10",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "8 Chapel Row",
+          "Westhaven",
+          "WH2 1CR",
+          "Knots and Ropes",
+          "2027-03-20",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "12 Shore Road",
+          "Otter Bay",
+          "OB1 2SR",
+          "Windsurfing",
+          "2027-04-17",
+          60
+         ]
+        ]
+       },
+       "props": {
+        "Title": "Sailing letter",
+        "Author": "Mina Okoro",
+        "Company": "Otter Bay Sailing School"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-2-quiz-and-exam-task",
+   "title": "Quiz and Exam Task: Fox Hollow Archery Club",
+   "summary": "Six quick questions, then a letter with dates, money and points in the right format.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which switch is for dates?",
+     "options": [
+      "\\@",
+      "\\#",
+      "\\d",
+      "\\o"
+     ],
+     "answer": 0,
+     "explain": "\\# is for numbers."
+    },
+    {
+     "type": "quiz",
+     "ask": "The date is 3 July 2027. What does \\@ \"dd/MM/yy\" give?",
+     "options": [
+      "03/07/27",
+      "3/7/2027",
+      "07/03/27",
+      "3 July 27"
+     ],
+     "answer": 0,
+     "explain": "Two digits for each part, with / between them."
+    },
+    {
+     "type": "quiz",
+     "ask": "The format of a cell in Excel comes to Word with the number.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Word gets only the number or the date. The format goes in the field."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does \\# \"£#,##0.00\" do with 2500?",
+     "options": [
+      "It shows £2,500.00",
+      "It shows £2500",
+      "It shows 2,500",
+      "It shows £2.50"
+     ],
+     "answer": 0,
+     "explain": "A comma for the thousands and two decimal places."
+    },
+    {
+     "type": "quiz",
+     "ask": "An Address Block leaves out an empty address line.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "So there is no gap in the address."
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does the text of DOCPROPERTY Author come from?",
+     "options": [
+      "From the facts that are saved with the file",
+      "From the first record",
+      "From the name of the printer",
+      "From the last letter"
+     ],
+     "answer": 0,
+     "explain": "Look at File > Info in Word."
+    },
+    {
+     "type": "code",
+     "title": "Exam task: Fox Hollow Archery Club",
+     "html": "<p>The club sends each archer a letter about the next lesson. <strong>15 marks.</strong></p><ol><li>Link the letter to <strong>archers.xlsx</strong>. (1)</li><li>In the place of <strong>DATE</strong>, insert today's date as a field, with the format <strong>dd/MM/yyyy</strong>. (2)</li><li>Insert the address with single fields. The town and the postcode are on one line. (3)</li><li>Make the greeting like this: <strong>Dear Mr Petrov,</strong> (2)</li><li>Insert the bow, the lesson date like <strong>Tuesday 4 May 2027</strong>, the price like <strong>£32.50</strong> and the points like <strong>12,600</strong>. (5)</li><li>Save the letter as <strong>ARCHERS MASTER</strong> and the finished letters as <strong>ARCHERS LETTERS</strong>, both in <strong>Paper 4</strong>. (2)</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "DATE"
+       },
+       {
+        "t": "TITLE FIRSTNAME LASTNAME"
+       },
+       {
+        "t": "ADDRESS"
+       },
+       {
+        "t": "TOWN, POSTCODE"
+       },
+       {
+        "t": "Dear TITLE LASTNAME,"
+       },
+       {
+        "t": "Your next lesson with the BOW is on LESSON. The price is PRICE."
+       },
+       {
+        "t": "You have POINTS points this season."
+       },
+       {
+        "t": "Fox Hollow Archery Club"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "blocks",
+       "props",
+       "codes",
+       "save"
+      ],
+      "lists": {
+       "archers.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Bow",
+         "Lesson_Date",
+         "Price",
+         "Points"
+        ],
+        "r": [
+         [
+          "Mr",
+          "Ivan",
+          "Petrov",
+          "6 Arrow Lane",
+          "Foxley",
+          "FX1 6AL",
+          "longbow",
+          "2027-05-04",
+          32.5,
+          1840
+         ],
+         [
+          "Mrs",
+          "Grace",
+          "Udo",
+          "19 Meadow Way",
+          "Foxley",
+          "FX1 9MW",
+          "short bow",
+          "2027-05-11",
+          28,
+          260
+         ],
+         [
+          "Ms",
+          "Mei",
+          "Tan",
+          "45 Mill Street",
+          "Hollow End",
+          "HE3 4MS",
+          "longbow",
+          "2027-06-01",
+          32.5,
+          975
+         ],
+         [
+          "Dr",
+          "Paul",
+          "Novak",
+          "2 Elm Court",
+          "Hollow End",
+          "HE3 2EC",
+          "crossbow",
+          "2027-06-08",
+          41.75,
+          12600
+         ],
+         [
+          "Miss",
+          "Rita",
+          "Lopez",
+          "77 Station Road",
+          "Foxley",
+          "FX2 7SR",
+          "short bow",
+          "2027-05-04",
+          28,
+          90
+         ]
+        ]
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 4"
+       ],
+       "name": "Letter"
+      }
+     },
+     "hint": "Insert all the fields first. Then add the switches with Edit Field.",
+     "checks": [
+      {
+       "type": "linked",
+       "label": "The letter is linked to archers.xlsx",
+       "fail": "Your letter {got}. Click Select Recipients and choose archers.xlsx.",
+       "is": "archers.xlsx"
+      },
+      {
+       "type": "code",
+       "label": "The date is a field with the format dd/MM/yyyy",
+       "fail": "The letter {got}. Use Date & Time with the tick.",
+       "has": [
+        "DATE",
+        "dd/MM/yyyy"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The address is right, on three lines",
+       "fail": "The letter for Mei {got}. Click Preview Results and read this letter.",
+       "for": "Mei",
+       "has": [
+        "Ms Mei Tan\n45 Mill Street\nHollow End, HE3 4MS"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ivan says “Dear Mr Petrov,”",
+       "fail": "The letter for Ivan {got}. Click Preview Results and read this letter.",
+       "for": "Ivan",
+       "has": [
+        "Dear Mr Petrov,"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ivan says “Your next lesson with the longbow is on Tuesday 4 May 2027.”",
+       "fail": "The letter for Ivan {got}. Click Preview Results and read this letter.",
+       "for": "Ivan",
+       "has": [
+        "Your next lesson with the longbow is on Tuesday 4 May 2027."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ivan says “The price is £32.50.”",
+       "fail": "The letter for Ivan {got}. Click Preview Results and read this letter.",
+       "for": "Ivan",
+       "has": [
+        "The price is £32.50."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Paul says “You have 12,600 points”",
+       "fail": "The letter for Paul {got}. Click Preview Results and read this letter.",
+       "for": "Paul",
+       "has": [
+        "You have 12,600 points"
+       ]
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as ARCHERS MASTER.docx in Paper 4",
+       "fail": "Your file {got}. Click Save As, type ARCHERS MASTER exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "ARCHERS MASTER",
+       "file_type": "docx",
+       "folder": "Paper 4"
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are saved as ARCHERS LETTERS in Paper 4",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents, then Save As.",
+       "name": "ARCHERS LETTERS",
+       "folder": "Paper 4"
+      }
+     ],
+     "solution": [
+      "Click Select Recipients and choose archers.xlsx.",
+      "Select DATE. Click Date & Time, choose the format with two digits, tick Update automatically and click OK.",
+      "Select TITLE. Click Insert Merge Field and choose Title.",
+      "Select FIRSTNAME. Click Insert Merge Field and choose First_Name.",
+      "Select LASTNAME. Click Insert Merge Field and choose Last_Name.",
+      "Select ADDRESS. Click Insert Merge Field and choose Address.",
+      "Select TOWN. Click Insert Merge Field and choose Town.",
+      "Select POSTCODE. Click Insert Merge Field and choose Postcode.",
+      "In the greeting, insert Title.",
+      "In the greeting, insert Last_Name.",
+      "Select BOW. Click Insert Merge Field and choose Bow.",
+      "Insert Lesson_Date. Click it, then Edit Field, and add \\@ \"dddd d MMMM yyyy\".",
+      "Insert Price. Add \\# \"£0.00\".",
+      "Insert Points. Add \\# \"#,##0\".",
+      "Click Save As. File name: ARCHERS MASTER. Save as type: Word Document (*.docx). Folder: Paper 4. Click Save.",
+      "Click Finish & Merge > Edit Individual Documents, leave All and click OK.",
+      "With the finished letters in front, click Save As. File name: ARCHERS LETTERS. Folder: Paper 4."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;DATE%20%5C%40%20%22dd%2FMM%2Fyyyy%22"
+         ]
+        ]
+       },
+       {
+        "t": "￼ ￼ ￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ]
+        ]
+       },
+       {
+        "t": "￼, ￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.1;0.1;line;0,0,0,0;MERGEFIELD%20Postcode"
+         ]
+        ]
+       },
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your next lesson with the ￼ is on ￼. The price is ￼.",
+        "m": [
+         [
+          26,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1;0.1;line;0,0,0,0;MERGEFIELD%20Bow"
+         ],
+         [
+          7,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.7;0.1;line;0,0,0,0;MERGEFIELD%20Lesson_Date%20%5C%40%20%22dddd%20d%20MMMM%20yyyy%22"
+         ],
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Price%20%5C%23%20%22%C2%A30.00%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You have ￼ points this season.",
+        "m": [
+         [
+          9,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Points%20%5C%23%20%22%23%2C%23%230%22"
+         ],
+         [
+          20,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Fox Hollow Archery Club"
+       }
+      ],
+      "saved": {
+       "name": "ARCHERS MASTER",
+       "folder": "Paper 4",
+       "type": "docx"
+      },
+      "jobs": {
+       "src": "archers.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Bow",
+         "Lesson_Date",
+         "Price",
+         "Points"
+        ],
+        "r": [
+         [
+          "Mr",
+          "Ivan",
+          "Petrov",
+          "6 Arrow Lane",
+          "Foxley",
+          "FX1 6AL",
+          "longbow",
+          "2027-05-04",
+          32.5,
+          1840
+         ],
+         [
+          "Mrs",
+          "Grace",
+          "Udo",
+          "19 Meadow Way",
+          "Foxley",
+          "FX1 9MW",
+          "short bow",
+          "2027-05-11",
+          28,
+          260
+         ],
+         [
+          "Ms",
+          "Mei",
+          "Tan",
+          "45 Mill Street",
+          "Hollow End",
+          "HE3 4MS",
+          "longbow",
+          "2027-06-01",
+          32.5,
+          975
+         ],
+         [
+          "Dr",
+          "Paul",
+          "Novak",
+          "2 Elm Court",
+          "Hollow End",
+          "HE3 2EC",
+          "crossbow",
+          "2027-06-08",
+          41.75,
+          12600
+         ],
+         [
+          "Miss",
+          "Rita",
+          "Lopez",
+          "77 Station Road",
+          "Foxley",
+          "FX2 7SR",
+          "short bow",
+          "2027-05-04",
+          28,
+          90
+         ]
+        ]
+       },
+       "merged": {
+        "saved": {
+         "name": "ARCHERS LETTERS",
+         "folder": "Paper 4"
+        }
+       }
+      }
+     },
+     "word": {
+      "exam": true,
+      "title": "Exam tip: copy the date format exactly",
+      "note": "Tasks show a format such as <strong>dd-MM-yyyy</strong> or <strong>d-MMM-yy</strong>. Type it letter by letter, with the same signs between the parts."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Think like an examiner",
+     "html": "<p><strong>Written question (3 marks):</strong> A date in the finished letters shows 4/10/2027, but it should be 10 April 2027. Explain why this happens and how to correct it.</p><details class=\"pc-answer\"><summary>Show a model answer</summary><ul><li>Word takes the date from the data source, but not the format of the cell.</li><li>Without a format, the month can come first.</li><li>Add the date switch \\@ with the format \"d MMMM yyyy\" to the merge field.</li><li>Update the field and check it with Preview Results.</li></ul></details><p>Next section: choose who gets a letter.</p>"
+    }
+   ]
+  }
+ ]
+}
