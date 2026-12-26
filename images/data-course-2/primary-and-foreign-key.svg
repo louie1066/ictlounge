@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two tables with a key. In stations, station_id is the primary key: 1 Harbour, 2 Castle, 3 Market, and no number comes twice. In trips, station_id is a foreign key, and it can repeat: trips 3, 4 and 5 all have station 1, so an arrow leads from them to Harbour.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A key links two tables</text>
+  <text x="140" y="80" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">trips</text>
+  <text x="505" y="80" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">stations</text>
+  <rect x="16" y="92" width="252" height="252" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="17" y="93" width="250" height="41" fill="#f1f5f9"/>
+  <text x="24" y="120.56" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">trip_id</text>
+  <rect x="130" y="94" width="136" height="38" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="136" y="120.56" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">station_id</text>
+  <text x="24" y="162.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="136" y="162.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">5</text>
+  <text x="24" y="204.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="136" y="204.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">6</text>
+  <text x="24" y="246.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="130" y="220" width="136" height="38" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="136" y="246.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="24" y="288.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="130" y="262" width="136" height="38" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="136" y="288.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="24" y="330.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">5</text>
+  <rect x="130" y="304" width="136" height="38" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="136" y="330.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <path d="M128 92V344" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 134H268" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 176H268" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 218H268" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 260H268" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M16 302H268" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="386" y="92" width="238" height="168" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="387" y="93" width="236" height="41" fill="#f1f5f9"/>
+  <rect x="388" y="94" width="134" height="38" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="394" y="120.56" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">station_id</text>
+  <text x="532" y="120.56" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <rect x="388" y="136" width="134" height="38" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="394" y="162.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="526" y="136" width="96" height="38" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="532" y="162.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Harbour</text>
+  <text x="394" y="204.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="532" y="204.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Castle</text>
+  <text x="394" y="246.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <text x="532" y="246.56" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Market</text>
+  <path d="M524 92V260" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M386 134H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M386 176H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M386 218H624" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M272 239H326V155H378" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M272 281H326V155" fill="none" stroke="#475569" stroke-width="4"/>
+  <path d="M272 323H326V155" fill="none" stroke="#475569" stroke-width="4"/>
+  <rect x="16" y="366" width="290" height="98" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="161" y="398" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Foreign key</text>
+  <text x="161" y="426" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">It can repeat:</text>
+  <text x="161" y="452" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1, 1, 1</text>
+  <rect x="334" y="366" width="290" height="98" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="479" y="398" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Primary key</text>
+  <text x="479" y="426" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">It never repeats:</text>
+  <text x="479" y="452" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1, 2, 3</text>
+</svg>

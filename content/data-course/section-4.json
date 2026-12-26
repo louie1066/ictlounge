@@ -1,0 +1,2227 @@
+{
+ "lessons": [
+  {
+   "id": "two-tables-one-key",
+   "title": "Two Tables, One Key",
+   "summary": "See why facts live in different tables, and find the column that joins them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The facts are in two places",
+     "html": "<p><strong>Question:</strong> do stations with more bikes have more trips?</p><p>The list on the left has the trips. The number of bikes is not there! It is in a second table.</p><!--term--><!--term--><p>Try it with your eyes first. How many bikes does the station of the first trip have?</p>",
+     "terms": [
+      {
+       "word": "Lookup table",
+       "say": "A short table that describes each thing once.",
+       "eg": "Station, Area, Bikes"
+      },
+      {
+       "word": "Key",
+       "say": "The column that two tables share, so that you can match their rows.",
+       "eg": "Station"
+      }
+     ],
+     "image": {
+      "src": "data-course/two-tables-one-key.svg",
+      "alt": "A trips table and a stations table. A line joins the Station column of both. Station is the key",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Trips",
+       "A2": "Market",
+       "B2": "31",
+       "A3": "Harbour",
+       "B3": "52",
+       "A4": "Park",
+       "B4": "18",
+       "A5": "Castle",
+       "B5": "22",
+       "A6": "Harbour",
+       "B6": "48",
+       "F1": "Station",
+       "G1": "Bikes",
+       "F2": "Harbour",
+       "G2": "40",
+       "F3": "Castle",
+       "G3": "20",
+       "F4": "Market",
+       "G4": "25",
+       "F5": "Park",
+       "G5": "12"
+      },
+      "cols": 7,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "F1": {
+        "b": true
+       },
+       "G1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 80,
+       "B": 64,
+       "C": 76,
+       "D": 20,
+       "E": 20,
+       "F": 80,
+       "G": 60
+      }
+     },
+     "after": "<p>The first trip row is <strong>Market</strong>. In the second table, Market has <strong>25</strong> bikes. You used the station to go from one table to the other.</p>",
+     "cheat": [
+      {
+       "code": "Key",
+       "say": "The column that two tables share"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Table 1 has Order, Customer number and Price. Table 2 has Customer number, Name and Town. What is the key?",
+     "options": [
+      "Customer number",
+      "Price",
+      "Town",
+      "Order"
+     ],
+     "answer": 0,
+     "explain": "It is the only column that is in both tables.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Why not put everything in one table?",
+     "html": "<p>You could type the number of bikes beside every trip. Then you would type <strong>40</strong> thousands of times. When Harbour gets five new bikes, you would change thousands of cells.</p><p>With two tables, you change <strong>one</strong> cell.</p>",
+     "image": {
+      "src": "data-course/one-fact-one-place.svg",
+      "alt": "One big table repeats 40 bikes in every Harbour row. With two tables, the 40 is there only once",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Keep each fact in one place. The number of bikes belongs in the station table, not in every trip.",
+      "The key must be written in the same way in both tables."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The trips table says “Harbour” and the stations table says “Harbour St”. What happens when you join them?",
+     "options": [
+      "Those rows do not match",
+      "Excel joins them anyway",
+      "Excel fixes the name",
+      "The trips are deleted"
+     ],
+     "answer": 0,
+     "explain": "The key must be the same in both tables. That is why you clean the data first.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: join by hand",
+     "html": "<p>The prices are in the table on the right. Use the key <strong>Item</strong> to fill in column C yourself. In the next lesson, Excel will do it for you.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Sold",
+       "C1": "Price",
+       "A2": "Pen",
+       "B2": "14",
+       "A3": "Ruler",
+       "B3": "6",
+       "A4": "Pen",
+       "B4": "9",
+       "A5": "Glue",
+       "B5": "5",
+       "E1": "Item",
+       "F1": "Price",
+       "E2": "Glue",
+       "F2": "3",
+       "E3": "Pen",
+       "F3": "1",
+       "E4": "Ruler",
+       "F4": "2"
+      },
+      "cols": 6,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "E1": {
+        "b": true
+       },
+       "F1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 72,
+       "B": 60,
+       "C": 64,
+       "D": 20,
+       "E": 72,
+       "F": 60
+      },
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ]
+     },
+     "hint": "Find the item in column E and read the price beside it.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "C2",
+       "label": "The first pen costs 1",
+       "fail": "C2 should show 1. It shows {got}.",
+       "is": 1
+      },
+      {
+       "type": "value",
+       "cell": "C3",
+       "label": "The ruler costs 2",
+       "fail": "C3 should show 2. It shows {got}.",
+       "is": 2
+      },
+      {
+       "type": "value",
+       "cell": "C4",
+       "label": "The second pen costs 1",
+       "fail": "C4 should show 1. It shows {got}.",
+       "is": 1
+      },
+      {
+       "type": "value",
+       "cell": "C5",
+       "label": "The glue costs 3",
+       "fail": "C5 should show 3. It shows {got}.",
+       "is": 3
+      }
+     ],
+     "solution": [
+      "C2: 1",
+      "C3: 2",
+      "C4: 1",
+      "C5: 3"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bring-data-in-with-xlookup",
+   "title": "Bring Data In with XLOOKUP",
+   "summary": "Use one formula to bring a fact from a second table into every row.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Find it, then give me the value beside it",
+     "html": "<!--term--><p>Type this in <strong>C2</strong> and fill it down to C6:</p><p><strong>=XLOOKUP(A2,$F$2:$F$5,$G$2:$G$5)</strong></p><p>Read it like this: find the station in A2, look in the Station column, and give me the number from the Bikes column.</p>",
+     "terms": [
+      {
+       "word": "XLOOKUP",
+       "say": "Finds a value in one column and gives you the value beside it from another column.",
+       "eg": "=XLOOKUP(A2,F2:F5,G2:G5)",
+       "mark": "XLOOKUP"
+      }
+     ],
+     "image": {
+      "src": "data-course/xlookup-three-parts.svg",
+      "alt": "The formula XLOOKUP split into three parts: find A2, look in the Station column F2 to F5, and give back the value from the Bikes column G2 to G5",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Trips",
+       "C1": "Bikes",
+       "A2": "Market",
+       "B2": "31",
+       "A3": "Harbour",
+       "B3": "52",
+       "A4": "Park",
+       "B4": "18",
+       "A5": "Castle",
+       "B5": "22",
+       "A6": "Harbour",
+       "B6": "48",
+       "F1": "Station",
+       "G1": "Bikes",
+       "F2": "Harbour",
+       "G2": "40",
+       "F3": "Castle",
+       "G3": "20",
+       "F4": "Market",
+       "G4": "25",
+       "F5": "Park",
+       "G5": "12"
+      },
+      "cols": 7,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "F1": {
+        "b": true
+       },
+       "G1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 80,
+       "B": 64,
+       "C": 76,
+       "D": 20,
+       "E": 20,
+       "F": 80,
+       "G": 60
+      },
+      "fill": true,
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6"
+      ]
+     },
+     "after": "<p>Every row has its number of bikes now: 25, 40, 12, 20 and 40.</p>",
+     "excel": {
+      "path": "Formulas > Function Library > Lookup & Reference > XLOOKUP",
+      "note": "XLOOKUP is in Microsoft 365 and in Excel 2021 and later. Older versions have VLOOKUP. <strong>Google Sheets:</strong> XLOOKUP works in the same way."
+     },
+     "cheat": [
+      {
+       "code": "=XLOOKUP(A2,$F$2:$F$5,$G$2:$G$5)",
+       "say": "Find A2 in F and give the value from G"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the formula. Find the item in A2, look in column E, and give the price from column F.",
+     "code": [
+      "=XLOOKUP([[A2]],[[$E$2:$E$9]],[[$F$2:$F$9]])"
+     ],
+     "extra": [
+      "$A$2:$F$9",
+      "F2"
+     ],
+     "explain": "First what to find, then where to find it, then what to give back."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does =XLOOKUP(\"Rug\",A2:A4,B2:B4) show?",
+     "options": [
+      "45",
+      "20",
+      "Rug",
+      "3"
+     ],
+     "answer": 0,
+     "explain": "Rug is in A3. The value beside it in column B is 45.",
+     "pos": 2,
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Price",
+       "A2": "Lamp",
+       "B2": "20",
+       "A3": "Rug",
+       "B3": "45",
+       "A4": "Chair",
+       "B4": "60"
+      },
+      "cols": 2,
+      "rows": 4,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "title": "Predict the result"
+    },
+    {
+     "type": "learn",
+     "title": "Then calculate with it",
+     "html": "<p>A lookup is only the first step. Now you can work with both tables together.</p><p>Column <strong>C</strong> has the bikes. Type <strong>=B2/C2</strong> in <strong>D2</strong> and fill it down. Which row has the most trips per bike?</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Trips",
+       "C1": "Bikes",
+       "D1": "Per bike",
+       "A2": "Market",
+       "B2": "31",
+       "C2": "=XLOOKUP(A2,$F$2:$F$5,$G$2:$G$5)",
+       "A3": "Harbour",
+       "B3": "52",
+       "C3": "=XLOOKUP(A3,$F$2:$F$5,$G$2:$G$5)",
+       "A4": "Park",
+       "B4": "18",
+       "C4": "=XLOOKUP(A4,$F$2:$F$5,$G$2:$G$5)",
+       "A5": "Castle",
+       "B5": "22",
+       "C5": "=XLOOKUP(A5,$F$2:$F$5,$G$2:$G$5)",
+       "A6": "Harbour",
+       "B6": "48",
+       "C6": "=XLOOKUP(A6,$F$2:$F$5,$G$2:$G$5)",
+       "F1": "Station",
+       "G1": "Bikes",
+       "F2": "Harbour",
+       "G2": "40",
+       "F3": "Castle",
+       "G3": "20",
+       "F4": "Market",
+       "G4": "25",
+       "F5": "Park",
+       "G5": "12"
+      },
+      "cols": 7,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "F1": {
+        "b": true
+       },
+       "G1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 80,
+       "B": 60,
+       "C": 60,
+       "D": 76,
+       "E": 20,
+       "F": 80,
+       "G": 60
+      },
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6"
+      ]
+     },
+     "after": "<p>Park has <strong>1.5</strong> trips per bike, the highest number. You could not see that in the trips table alone.</p>",
+     "remember": [
+      "XLOOKUP needs three parts: what to find, where to find it, and what to give back.",
+      "Lock both ranges with $ before you fill the formula down."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the snack bar",
+     "html": "<p>The snack bar has a list of sales and a list of prices.</p><ul><li><strong>C2 to C6</strong>: bring in the price with XLOOKUP.</li><li><strong>D2 to D6</strong>: work out the money: sold times price.</li><li><strong>D7</strong>: the total money</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Snack",
+       "B1": "Sold",
+       "C1": "Price",
+       "D1": "Money",
+       "A2": "Nuts",
+       "B2": "12",
+       "A3": "Apple",
+       "B3": "20",
+       "A4": "Crisps",
+       "B4": "15",
+       "A5": "Apple",
+       "B5": "8",
+       "A6": "Nuts",
+       "B6": "5",
+       "C7": "Total",
+       "F1": "Snack",
+       "G1": "Price",
+       "F2": "Apple",
+       "G2": "1",
+       "F3": "Crisps",
+       "G3": "2",
+       "F4": "Nuts",
+       "G4": "3"
+      },
+      "cols": 7,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "F1": {
+        "b": true
+       },
+       "G1": {
+        "b": true
+       },
+       "C7": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 72,
+       "B": 56,
+       "C": 64,
+       "D": 72,
+       "E": 20,
+       "F": 72,
+       "G": 60
+      },
+      "fill": true,
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6",
+       "D7"
+      ]
+     },
+     "hint": "C2: =XLOOKUP(A2,$F$2:$F$4,$G$2:$G$4). D2: =B2*C2. Fill both down, then add up D2:D6.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "C2",
+       "label": "C2 shows 3",
+       "fail": "C2 should show 3. It shows {got}. Use a formula.",
+       "is": 3,
+       "formula": true
+      },
+      {
+       "type": "uses_function",
+       "cell": "C2",
+       "label": "C2 uses XLOOKUP",
+       "fail": "Use the XLOOKUP function in C2.",
+       "name": "XLOOKUP"
+      },
+      {
+       "type": "value",
+       "cell": "C4",
+       "label": "C4 shows 2",
+       "fail": "C4 should show 2. It shows {got}. Use a formula.",
+       "is": 2,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "C6",
+       "label": "C6 shows 3",
+       "fail": "C6 should show 3. It shows {got}. Use a formula.",
+       "is": 3,
+       "formula": true
+      },
+      {
+       "type": "uses_function",
+       "cell": "C6",
+       "label": "C6 uses XLOOKUP",
+       "fail": "Use the XLOOKUP function in C6.",
+       "name": "XLOOKUP"
+      },
+      {
+       "type": "value",
+       "cell": "D3",
+       "label": "D3 shows 20",
+       "fail": "D3 should show 20. It shows {got}. Use a formula.",
+       "is": 20,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "D7",
+       "label": "The total money is 109",
+       "fail": "D7 should show 109. It shows {got}. Use a formula.",
+       "is": 109,
+       "formula": true
+      }
+     ],
+     "solution": [
+      "C2: =XLOOKUP(A2,$F$2:$F$4,$G$2:$G$4)",
+      "C3: =XLOOKUP(A3,$F$2:$F$4,$G$2:$G$4)",
+      "C4: =XLOOKUP(A4,$F$2:$F$4,$G$2:$G$4)",
+      "C5: =XLOOKUP(A5,$F$2:$F$4,$G$2:$G$4)",
+      "C6: =XLOOKUP(A6,$F$2:$F$4,$G$2:$G$4)",
+      "D2: =B2*C2",
+      "D3: =B3*C3",
+      "D4: =B4*C4",
+      "D5: =B5*C5",
+      "D6: =B6*C6",
+      "D7: =SUM(D2:D6)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "when-nothing-matches",
+   "title": "When Nothing Matches",
+   "summary": "Read the #N/A code, show a clear message, and find out why a row has no match.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What does #N/A mean?",
+     "html": "<!--term--><p>Two rows here have no match. Look at the names. One is a spelling mistake. The other is a station that nobody added to the table yet.</p><p>Click <strong>A3</strong> and type <strong>Harbour</strong>. What happens?</p>",
+     "terms": [
+      {
+       "word": "#N/A",
+       "say": "The error code for “not found”. The value is not in the lookup table.",
+       "eg": "Harbor is not in the list"
+      }
+     ],
+     "image": {
+      "src": "data-course/two-reasons-for-na.svg",
+      "alt": "Two reasons for #N/A. Reason 1: Harbor is spelled wrong, so fix the word. Reason 2: Tower is not in the table, so add a row to the table",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Trips",
+       "C1": "Bikes",
+       "A2": "Market",
+       "B2": "31",
+       "C2": "=XLOOKUP(A2,$F$2:$F$5,$G$2:$G$5)",
+       "A3": "Harbor",
+       "B3": "52",
+       "C3": "=XLOOKUP(A3,$F$2:$F$5,$G$2:$G$5)",
+       "A4": "Park",
+       "B4": "18",
+       "C4": "=XLOOKUP(A4,$F$2:$F$5,$G$2:$G$5)",
+       "A5": "Tower",
+       "B5": "9",
+       "C5": "=XLOOKUP(A5,$F$2:$F$5,$G$2:$G$5)",
+       "F1": "Station",
+       "G1": "Bikes",
+       "F2": "Harbour",
+       "G2": "40",
+       "F3": "Castle",
+       "G3": "20",
+       "F4": "Market",
+       "G4": "25",
+       "F5": "Park",
+       "G5": "12"
+      },
+      "cols": 7,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "F1": {
+        "b": true
+       },
+       "G1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 80,
+       "B": 64,
+       "C": 76,
+       "D": 20,
+       "E": 20,
+       "F": 80,
+       "G": 60
+      },
+      "open": [
+       "A2",
+       "A3",
+       "A4",
+       "A5"
+      ],
+      "target": [
+       "A3"
+      ]
+     },
+     "after": "<p>Harbour gets its 40 bikes. Tower still shows #N/A, because it is not in the table.</p>",
+     "cheat": [
+      {
+       "code": "#N/A",
+       "say": "The value is not in the lookup table"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A SUM adds a column that has one #N/A in it. What does the SUM show?",
+     "options": [
+      "#N/A",
+      "0",
+      "The sum of the other cells",
+      "An empty cell"
+     ],
+     "answer": 0,
+     "explain": "One error in the range makes the whole SUM an error.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Show a clear message",
+     "html": "<!--term--><p>Add a fourth part to the formula. Change <strong>C2</strong> to <strong>=XLOOKUP(A2,$F$2:$F$5,$G$2:$G$5,\"Not found\")</strong> and fill it down.</p>",
+     "terms": [
+      {
+       "word": "If not found",
+       "say": "The fourth part of XLOOKUP: the text to show when nothing matches.",
+       "eg": "=XLOOKUP(A2,F2:F5,G2:G5,\"Not found\")",
+       "mark": "\"Not found\""
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Trips",
+       "C1": "Bikes",
+       "A2": "Market",
+       "B2": "31",
+       "C2": "=XLOOKUP(A2,$F$2:$F$5,$G$2:$G$5)",
+       "A3": "Harbor",
+       "B3": "52",
+       "C3": "=XLOOKUP(A3,$F$2:$F$5,$G$2:$G$5)",
+       "A4": "Park",
+       "B4": "18",
+       "C4": "=XLOOKUP(A4,$F$2:$F$5,$G$2:$G$5)",
+       "A5": "Tower",
+       "B5": "9",
+       "C5": "=XLOOKUP(A5,$F$2:$F$5,$G$2:$G$5)",
+       "F1": "Station",
+       "G1": "Bikes",
+       "F2": "Harbour",
+       "G2": "40",
+       "F3": "Castle",
+       "G3": "20",
+       "F4": "Market",
+       "G4": "25",
+       "F5": "Park",
+       "G5": "12",
+       "A7": "No match",
+       "C7": "=COUNTIF(C2:C5,\"Not found\")"
+      },
+      "cols": 7,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "F1": {
+        "b": true
+       },
+       "G1": {
+        "b": true
+       },
+       "A7": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 80,
+       "B": 64,
+       "C": 76,
+       "D": 20,
+       "E": 20,
+       "F": 80,
+       "G": 60
+      },
+      "fill": true,
+      "open": [
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5"
+      ]
+     },
+     "after": "<p>Two rows say Not found, and <strong>C7</strong> counts them. Now everybody can see the problem. Do not write 0 there: a station with 0 bikes is something different.</p>",
+     "excel": {
+      "path": "Formulas > Function Library > Lookup & Reference > XLOOKUP",
+      "note": "XLOOKUP is in Microsoft 365 and in Excel 2021 and later. Older versions have VLOOKUP. <strong>Google Sheets:</strong> XLOOKUP works in the same way."
+     },
+     "remember": [
+      "#N/A is a message, not a disaster. It shows you a value that does not match.",
+      "Count the rows that did not match, and say how many there are."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Your join has 200 rows. 3 rows say “Not found”. What do you do?",
+     "options": [
+      "Look at the 3 keys and find out why",
+      "Delete the whole table",
+      "Write 0 in the 3 rows so that the SUM works",
+      "Ignore them and say nothing"
+     ],
+     "answer": 0,
+     "explain": "Perhaps they are spelling mistakes that you can fix. If not, say that 3 rows have no match.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the zoo's food",
+     "html": "<p>The keeper wants to know the food for each animal.</p><ul><li><strong>C2 to C6</strong>: use XLOOKUP to bring in the food. If the animal is not in the table, show <strong>Ask</strong>.</li><li>Fix the animal that has a spelling mistake in column A.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Animal",
+       "B1": "Zone",
+       "C1": "Food",
+       "A2": "Otter",
+       "B2": "Lake",
+       "A3": "Fox",
+       "B3": "Forest",
+       "A4": "Dear",
+       "B4": "Forest",
+       "A5": "Owl",
+       "B5": "Forest",
+       "A6": "Llama",
+       "B6": "Farm",
+       "E1": "Animal",
+       "F1": "Food",
+       "E2": "Deer",
+       "F2": "Hay",
+       "E3": "Fox",
+       "F3": "Meat",
+       "E4": "Otter",
+       "F4": "Fish",
+       "E5": "Owl",
+       "F5": "Mice"
+      },
+      "cols": 6,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "E1": {
+        "b": true
+       },
+       "F1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 76,
+       "B": 72,
+       "C": 76,
+       "D": 20,
+       "E": 76,
+       "F": 68
+      },
+      "fill": true,
+      "open": [
+       "A2",
+       "A3",
+       "A4",
+       "A5",
+       "A6"
+      ],
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6"
+      ]
+     },
+     "hint": "A dear is not an animal! The fourth part of XLOOKUP is \"Ask\", with quotes.",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "A4",
+       "label": "The spelling mistake is fixed",
+       "fail": "A4 should say Deer. It has {got}.",
+       "is": "Deer"
+      },
+      {
+       "type": "value",
+       "cell": "C2",
+       "label": "The otter eats fish",
+       "fail": "C2 should show Fish. It shows {got}. Use a formula.",
+       "is": "Fish",
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "C4",
+       "label": "The deer eats hay",
+       "fail": "C4 should show Hay. It shows {got}. Use a formula.",
+       "is": "Hay",
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "C6",
+       "label": "The llama says Ask",
+       "fail": "C6 should show Ask. It shows {got}. Use a formula.",
+       "is": "Ask",
+       "formula": true
+      },
+      {
+       "type": "uses_function",
+       "cell": "C6",
+       "label": "C6 uses XLOOKUP",
+       "fail": "Use the XLOOKUP function in C6.",
+       "name": "XLOOKUP"
+      }
+     ],
+     "solution": [
+      "A4: Deer",
+      "C2: =XLOOKUP(A2,$E$2:$E$5,$F$2:$F$5,\"Ask\")",
+      "C3: =XLOOKUP(A3,$E$2:$E$5,$F$2:$F$5,\"Ask\")",
+      "C4: =XLOOKUP(A4,$E$2:$E$5,$F$2:$F$5,\"Ask\")",
+      "C5: =XLOOKUP(A5,$E$2:$E$5,$F$2:$F$5,\"Ask\")",
+      "C6: =XLOOKUP(A6,$E$2:$E$5,$F$2:$F$5,\"Ask\")"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "make-groups-with-if",
+   "title": "Make Groups with IF",
+   "summary": "Turn a column of numbers into a few clear groups, and count each group.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two groups",
+     "html": "<p><strong>Question:</strong> how many people take a long ride?</p><p>First you must decide: what is long? Let us say <strong>30 minutes or more</strong>.</p><!--term--><p>Type <strong>=IF(B2>=30,\"Long\",\"Short\")</strong> in <strong>C2</strong> and fill it down. Then look at <strong>F1</strong> and <strong>F2</strong>.</p>",
+     "terms": [
+      {
+       "word": "Grouping",
+       "say": "Putting values into a few groups, so that you can compare them.",
+       "eg": "Short, Medium, Long"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Rider",
+       "B1": "Minutes",
+       "C1": "Group",
+       "A2": "Ana",
+       "B2": "8",
+       "A3": "Ben",
+       "B3": "42",
+       "A4": "Cai",
+       "B4": "19",
+       "A5": "Dee",
+       "B5": "30",
+       "A6": "Eli",
+       "B6": "12",
+       "A7": "Fay",
+       "B7": "65",
+       "A8": "Gus",
+       "B8": "27",
+       "A9": "Hal",
+       "B9": "9",
+       "E1": "Long",
+       "F1": "=COUNTIF(C2:C9,\"Long\")",
+       "E2": "Short",
+       "F2": "=COUNTIF(C2:C9,\"Short\")"
+      },
+      "cols": 6,
+      "rows": 9,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "E1": {
+        "b": true
+       },
+       "F1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 68,
+       "B": 72,
+       "C": 72,
+       "D": 20,
+       "E": 64,
+       "F": 52
+      },
+      "fill": true,
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C7",
+       "C8",
+       "C9"
+      ]
+     },
+     "after": "<p>Three people had a long ride and five had a short one. Dee's 30 minutes is in the long group, because the test says 30 <strong>or more</strong>.</p>",
+     "cheat": [
+      {
+       "code": "=IF(B2>=30,\"Long\",\"Short\")",
+       "say": "Put each row into one of two groups"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Three groups",
+     "html": "<p>Put a second IF inside the first one. Excel stops at the first test that is true.</p><!--term--><p>Type this in <strong>C2</strong> and fill it down:</p><p><strong>=IF(B2&lt;15,\"Short\",IF(B2&lt;30,\"Medium\",\"Long\"))</strong></p>",
+     "terms": [
+      {
+       "word": "Boundary",
+       "say": "The value where one group ends and the next one starts.",
+       "eg": "30 minutes: Long starts here",
+       "mark": "30"
+      }
+     ],
+     "image": {
+      "src": "data-course/groups-on-a-line.svg",
+      "alt": "A line from 0 to 60 minutes with boundaries at 15 and 30. Under 15 is Short, from 15 to under 30 is Medium, and 30 or more is Long",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Rider",
+       "B1": "Minutes",
+       "C1": "Group",
+       "A2": "Ana",
+       "B2": "8",
+       "A3": "Ben",
+       "B3": "42",
+       "A4": "Cai",
+       "B4": "19",
+       "A5": "Dee",
+       "B5": "30",
+       "A6": "Eli",
+       "B6": "12",
+       "A7": "Fay",
+       "B7": "65",
+       "A8": "Gus",
+       "B8": "27",
+       "A9": "Hal",
+       "B9": "9"
+      },
+      "cols": 3,
+      "rows": 9,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 68,
+       "B": 72,
+       "C": 80
+      },
+      "fill": true,
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C7",
+       "C8",
+       "C9"
+      ]
+     },
+     "after": "<p>You have 3 short, 2 medium and 3 long rides.</p>",
+     "remember": [
+      "Choose the boundaries before you look at the answer, and write them down.",
+      "Check what happens exactly on the boundary."
+     ],
+     "cheat": [
+      {
+       "code": "=IF(B2<15,\"Short\",IF(B2<30,\"Medium\",\"Long\"))",
+       "say": "Three groups with two tests"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does =IF(A1<15,\"Short\",IF(A1<30,\"Medium\",\"Long\")) show?",
+     "options": [
+      "Medium",
+      "Short",
+      "Long",
+      "15"
+     ],
+     "answer": 0,
+     "explain": "15 is not less than 15, so the first test is false. 15 is less than 30, so the answer is Medium.",
+     "pos": 3,
+     "sheet": {
+      "cells": {
+       "A1": "15"
+      },
+      "cols": 1,
+      "rows": 1
+     },
+     "title": "Predict the result"
+    },
+    {
+     "type": "quiz",
+     "ask": "A report puts people into the groups 0-18, 18-65 and 65-100. What is wrong?",
+     "options": [
+      "Somebody who is 18 fits in two groups",
+      "There are too few groups for so many people",
+      "The groups are not in order",
+      "Nothing is wrong"
+     ],
+     "answer": 0,
+     "explain": "Each value must fit in one group only. Better: under 18, 18 to 64, and 65 or over.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: hot or cold?",
+     "html": "<p>Put each day into a group in column C. Use one formula and fill it down.</p><ul><li>under <strong>10</strong> degrees: <strong>Cold</strong></li><li>from 10 to under <strong>20</strong>: <strong>Mild</strong></li><li><strong>20</strong> or more: <strong>Warm</strong></li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Degrees",
+       "C1": "Group",
+       "A2": "Mon",
+       "B2": "10",
+       "A3": "Tue",
+       "B3": "4",
+       "A4": "Wed",
+       "B4": "16",
+       "A5": "Thu",
+       "B5": "20",
+       "A6": "Fri",
+       "B6": "23",
+       "A7": "Sat",
+       "B7": "9"
+      },
+      "cols": 3,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 64,
+       "B": 80,
+       "C": 80
+      },
+      "fill": true,
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C7"
+      ]
+     },
+     "hint": "=IF(B2<10,\"Cold\",IF(B2<20,\"Mild\",\"Warm\"))",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "C2",
+       "label": "10 degrees is Mild",
+       "fail": "C2 should show Mild. It shows {got}. Use a formula.",
+       "is": "Mild",
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "C3",
+       "label": "4 degrees is Cold",
+       "fail": "C3 should show Cold. It shows {got}. Use a formula.",
+       "is": "Cold",
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "C4",
+       "label": "16 degrees is Mild",
+       "fail": "C4 should show Mild. It shows {got}. Use a formula.",
+       "is": "Mild",
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "C5",
+       "label": "20 degrees is Warm",
+       "fail": "C5 should show Warm. It shows {got}. Use a formula.",
+       "is": "Warm",
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "C6",
+       "label": "23 degrees is Warm",
+       "fail": "C6 should show Warm. It shows {got}. Use a formula.",
+       "is": "Warm",
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "C7",
+       "label": "9 degrees is Cold",
+       "fail": "C7 should show Cold. It shows {got}. Use a formula.",
+       "is": "Cold",
+       "formula": true
+      },
+      {
+       "type": "uses_function",
+       "cell": "C2",
+       "label": "C2 uses IF",
+       "fail": "Use the IF function in C2.",
+       "name": "IF"
+      }
+     ],
+     "solution": [
+      "C2: =IF(B2<10,\"Cold\",IF(B2<20,\"Mild\",\"Warm\"))",
+      "C3: =IF(B3<10,\"Cold\",IF(B3<20,\"Mild\",\"Warm\"))",
+      "C4: =IF(B4<10,\"Cold\",IF(B4<20,\"Mild\",\"Warm\"))",
+      "C5: =IF(B5<10,\"Cold\",IF(B5<20,\"Mild\",\"Warm\"))",
+      "C6: =IF(B6<10,\"Cold\",IF(B6<20,\"Mild\",\"Warm\"))",
+      "C7: =IF(B7<10,\"Cold\",IF(B7<20,\"Mild\",\"Warm\"))"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "weekday-and-month",
+   "title": "Weekday and Month from a Date",
+   "summary": "Take the day of the week and the month out of a date, and find a pattern that the dates hide.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Which day was it?",
+     "html": "<p>Here are the trips of seven days. Some days are much busier. Why? The dates do not tell you.</p><!--term--><p>Type <strong>=TEXT(A2,\"dddd\")</strong> in <strong>C2</strong> and fill it down.</p>",
+     "terms": [
+      {
+       "word": "TEXT",
+       "say": "Shows a number or a date as text, in the way that you choose.",
+       "eg": "=TEXT(A2,\"dddd\") gives Saturday",
+       "mark": "TEXT"
+      }
+     ],
+     "image": {
+      "src": "data-course/date-to-weekday-and-month.svg",
+      "alt": "The date 06/06/2026 goes into TEXT. With dddd it gives Saturday, with ddd Sat, and with mmmm June",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Trips",
+       "C1": "Day",
+       "A2": "01/06/2026",
+       "B2": "118",
+       "A3": "05/06/2026",
+       "B3": "131",
+       "A4": "06/06/2026",
+       "B4": "204",
+       "A5": "07/06/2026",
+       "B5": "188",
+       "A6": "10/06/2026",
+       "B6": "109",
+       "A7": "13/06/2026",
+       "B7": "215",
+       "A8": "14/06/2026",
+       "B8": "197"
+      },
+      "cols": 3,
+      "rows": 8,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 100,
+       "B": 64,
+       "C": 100
+      },
+      "fill": true,
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C7",
+       "C8"
+      ]
+     },
+     "after": "<p>Now you see it: all the busy days are <strong>Saturdays and Sundays</strong>.</p>",
+     "excel": {
+      "path": "Formulas > Function Library > Text > TEXT",
+      "note": "The code depends on the language of your computer. In English it is d, m and y. <strong>Google Sheets:</strong> the same codes work."
+     },
+     "cheat": [
+      {
+       "code": "=TEXT(A2,\"dddd\")",
+       "say": "The day of the week, such as Saturday"
+      },
+      {
+       "code": "=TEXT(A2,\"mmmm\")",
+       "say": "The month, such as June"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which formula gives Jun for a date in June?",
+     "options": [
+      "=TEXT(A2,\"mmm\")",
+      "=TEXT(A2,\"m\")",
+      "=TEXT(A2,\"ddd\")",
+      "=TEXT(A2,mmm)"
+     ],
+     "answer": 0,
+     "explain": "Three m's give the short name of the month. The code needs quotes.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Weekend or weekday?",
+     "html": "<p>You can use the day in a test. Type this in <strong>D2</strong> and fill it down:</p><p><strong>=IF(LEFT(C2,1)=\"S\",\"Weekend\",\"Weekday\")</strong></p><p>In English, only Saturday and Sunday start with an S. <strong>LEFT</strong> takes the first letter.</p><p>Then look at the two averages.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Trips",
+       "C1": "Day",
+       "D1": "Kind",
+       "A2": "01/06/2026",
+       "B2": "118",
+       "C2": "=TEXT(A2,\"dddd\")",
+       "A3": "05/06/2026",
+       "B3": "131",
+       "C3": "=TEXT(A3,\"dddd\")",
+       "A4": "06/06/2026",
+       "B4": "204",
+       "C4": "=TEXT(A4,\"dddd\")",
+       "A5": "07/06/2026",
+       "B5": "188",
+       "C5": "=TEXT(A5,\"dddd\")",
+       "A6": "10/06/2026",
+       "B6": "109",
+       "C6": "=TEXT(A6,\"dddd\")",
+       "A7": "13/06/2026",
+       "B7": "215",
+       "C7": "=TEXT(A7,\"dddd\")",
+       "A8": "14/06/2026",
+       "B8": "197",
+       "C8": "=TEXT(A8,\"dddd\")",
+       "A10": "Weekend",
+       "B10": "=AVERAGEIFS(B2:B8,D2:D8,\"Weekend\")",
+       "A11": "Weekday",
+       "B11": "=AVERAGEIFS(B2:B8,D2:D8,\"Weekday\")"
+      },
+      "cols": 4,
+      "rows": 11,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "A10": {
+        "b": true
+       },
+       "A11": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 100,
+       "B": 72,
+       "C": 100,
+       "D": 84
+      },
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6",
+       "D7",
+       "D8"
+      ]
+     },
+     "after": "<p>A weekend day has <strong>201</strong> trips on average, and a weekday has about <strong>119</strong>. The averages showed #DIV/0! before, because no row had a kind yet.</p>",
+     "remember": [
+      "ddd gives Sat and dddd gives Saturday. mmm gives Jun and mmmm gives June.",
+      "Days and months are groups too. Use them to look for patterns."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A cafe has a list with the date of every sale. Which question can you answer with TEXT and COUNTIFS?",
+     "options": [
+      "Which day of the week is the busiest?",
+      "Which customer comes most often?",
+      "What is the best price?",
+      "How long do people stay?"
+     ],
+     "answer": 0,
+     "explain": "You can take the weekday out of the date and count the sales for each day. The other questions need other columns.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: when do people join?",
+     "html": "<p>A gym has a list of new members.</p><ul><li><strong>C2 to C7</strong>: the full name of the <strong>month</strong></li><li><strong>F1</strong>: how many people joined in <strong>January</strong>? Use COUNTIF.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Member",
+       "B1": "Joined",
+       "C1": "Month",
+       "A2": "M1",
+       "B2": "04/01/2026",
+       "A3": "M2",
+       "B3": "17/01/2026",
+       "A4": "M3",
+       "B4": "02/02/2026",
+       "A5": "M4",
+       "B5": "28/01/2026",
+       "A6": "M5",
+       "B6": "09/03/2026",
+       "A7": "M6",
+       "B7": "11/01/2026",
+       "E1": "January"
+      },
+      "cols": 6,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "E1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 76,
+       "B": 100,
+       "C": 96,
+       "D": 20,
+       "E": 80,
+       "F": 56
+      },
+      "fill": true,
+      "target": [
+       "C2",
+       "C3",
+       "C4",
+       "C5",
+       "C6",
+       "C7",
+       "F1"
+      ]
+     },
+     "hint": "=TEXT(B2,\"mmmm\") gives the full name. Then count the cells in C2:C7 that say January.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "C2",
+       "label": "The first member joined in January",
+       "fail": "C2 should show January. It shows {got}. Use a formula.",
+       "is": "January",
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "C4",
+       "label": "The third member joined in February",
+       "fail": "C4 should show February. It shows {got}. Use a formula.",
+       "is": "February",
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "C6",
+       "label": "The fifth member joined in March",
+       "fail": "C6 should show March. It shows {got}. Use a formula.",
+       "is": "March",
+       "formula": true
+      },
+      {
+       "type": "uses_function",
+       "cell": "C2",
+       "label": "C2 uses TEXT",
+       "fail": "Use the TEXT function in C2.",
+       "name": "TEXT"
+      },
+      {
+       "type": "value",
+       "cell": "F1",
+       "label": "F1 shows 4",
+       "fail": "F1 should show 4. It shows {got}. Use a formula.",
+       "is": 4,
+       "formula": true
+      },
+      {
+       "type": "uses_function",
+       "cell": "F1",
+       "label": "F1 uses COUNTIF",
+       "fail": "Use the COUNTIF function in F1.",
+       "name": "COUNTIF"
+      }
+     ],
+     "solution": [
+      "C2: =TEXT(B2,\"mmmm\")",
+      "C3: =TEXT(B3,\"mmmm\")",
+      "C4: =TEXT(B4,\"mmmm\")",
+      "C5: =TEXT(B5,\"mmmm\")",
+      "C6: =TEXT(B6,\"mmmm\")",
+      "C7: =TEXT(B7,\"mmmm\")",
+      "F1: =COUNTIF(C2:C7,E1)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "members-and-visitors",
+   "title": "Quiz and Project: Members and Visitors",
+   "summary": "Check the section with a quiz, then join two tables to compare members and visitors.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 4 in a nutshell",
+     "html": "<ul><li>A <strong>key</strong> joins two tables.</li><li><strong>XLOOKUP</strong> finds a value and gives you the value beside it.</li><li><strong>#N/A</strong> means: not found. Find out why.</li><li><strong>IF</strong> puts numbers into groups. Take care at the boundary.</li><li><strong>TEXT</strong> takes the weekday or the month out of a date.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What makes a good key?",
+     "options": [
+      "A different value for each row of the lookup table",
+      "A long name",
+      "A number over 100",
+      "A value that is there many times in the lookup table"
+     ],
+     "answer": 0,
+     "explain": "If the lookup table has the same key twice, XLOOKUP gives you only the first one.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "XLOOKUP shows #N/A for one row. What do you check first?",
+     "options": [
+      "The spelling and the spaces of the key",
+      "The colour of the cell",
+      "The size of the file",
+      "The width of the column that has the formula"
+     ],
+     "answer": 0,
+     "explain": "Most of the time, the key is written in a different way in the two tables.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Prices under 10 are Cheap. All others are Expensive. What is the group of a price of exactly 10?",
+     "options": [
+      "Expensive",
+      "Cheap",
+      "Both",
+      "None"
+     ],
+     "answer": 0,
+     "explain": "10 is not under 10, so it goes to the other group.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "=TEXT(A2,\"dddd\") gives a number.",
+     "options": [
+      "False",
+      "True"
+     ],
+     "answer": 0,
+     "explain": "It gives text, such as Monday."
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: join the tables",
+     "html": "<p><strong>Members and visitors.</strong> The manager asks: “<strong>Do members and visitors use the bikes in different ways?</strong>” The trips have only a rider number. The kind of rider is on the second sheet, <strong>Riders</strong>. Click its tab to look at it.</p><p>In <strong>D2 to D11</strong>, bring in the kind of rider with XLOOKUP. If the rider is not on the list, show <strong>Unknown</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Rider",
+       "C1": "Minutes",
+       "D1": "Kind",
+       "A2": "06/06/2026",
+       "B2": "R3",
+       "C2": "44",
+       "A3": "06/06/2026",
+       "B3": "R1",
+       "C3": "12",
+       "A4": "08/06/2026",
+       "B4": "R2",
+       "C4": "15",
+       "A5": "09/06/2026",
+       "B5": "R5",
+       "C5": "28",
+       "A6": "10/06/2026",
+       "B6": "R1",
+       "C6": "9",
+       "A7": "12/06/2026",
+       "B7": "R4",
+       "C7": "36",
+       "A8": "13/06/2026",
+       "B8": "R4",
+       "C8": "52",
+       "A9": "13/06/2026",
+       "B9": "R9",
+       "C9": "20",
+       "A10": "14/06/2026",
+       "B10": "R3",
+       "C10": "40",
+       "A11": "15/06/2026",
+       "B11": "R2",
+       "C11": "18"
+      },
+      "cols": 4,
+      "rows": 11,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 100,
+       "B": 64,
+       "C": 72,
+       "D": 84
+      },
+      "fill": true,
+      "other": {
+       "name": "Riders",
+       "tab": "Trips",
+       "cells": {
+        "A1": "Rider",
+        "B1": "Kind",
+        "A2": "R1",
+        "B2": "Member",
+        "A3": "R2",
+        "B3": "Member",
+        "A4": "R3",
+        "B4": "Visitor",
+        "A5": "R4",
+        "B5": "Visitor",
+        "A6": "R5",
+        "B6": "Member"
+       },
+       "cols": 2,
+       "rows": 6,
+       "bold": [
+        "A1",
+        "B1"
+       ]
+      },
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "D6",
+       "D7",
+       "D8",
+       "D9",
+       "D10",
+       "D11"
+      ]
+     },
+     "hint": "=XLOOKUP(B2,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\"). Fill it down to D11.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D2",
+       "label": "The first trip was made by a visitor",
+       "fail": "D2 should show Visitor. It shows {got}. Use a formula.",
+       "is": "Visitor",
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "D3",
+       "label": "The second trip was made by a member",
+       "fail": "D3 should show Member. It shows {got}. Use a formula.",
+       "is": "Member",
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "D9",
+       "label": "Rider R9 is Unknown",
+       "fail": "D9 should show Unknown. It shows {got}. Use a formula.",
+       "is": "Unknown",
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "D11",
+       "label": "The last trip was made by a member",
+       "fail": "D11 should show Member. It shows {got}. Use a formula.",
+       "is": "Member",
+       "formula": true
+      },
+      {
+       "type": "uses_function",
+       "cell": "D11",
+       "label": "D11 uses XLOOKUP",
+       "fail": "Use the XLOOKUP function in D11.",
+       "name": "XLOOKUP"
+      }
+     ],
+     "solution": [
+      "D2: =XLOOKUP(B2,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")",
+      "D3: =XLOOKUP(B3,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")",
+      "D4: =XLOOKUP(B4,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")",
+      "D5: =XLOOKUP(B5,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")",
+      "D6: =XLOOKUP(B6,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")",
+      "D7: =XLOOKUP(B7,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")",
+      "D8: =XLOOKUP(B8,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")",
+      "D9: =XLOOKUP(B9,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")",
+      "D10: =XLOOKUP(B10,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")",
+      "D11: =XLOOKUP(B11,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: make groups",
+     "html": "<p>Column D is ready. Now add two more columns and fill them down.</p><ul><li><strong>E</strong>: the short name of the weekday, such as <strong>Sat</strong></li><li><strong>F</strong>: <strong>Long</strong> for 30 minutes or more, and <strong>Short</strong> for the others</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Date",
+       "B1": "Rider",
+       "C1": "Minutes",
+       "D1": "Kind",
+       "E1": "Day",
+       "F1": "Length",
+       "A2": "06/06/2026",
+       "B2": "R3",
+       "C2": "44",
+       "D2": "=XLOOKUP(B2,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")",
+       "A3": "06/06/2026",
+       "B3": "R1",
+       "C3": "12",
+       "D3": "=XLOOKUP(B3,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")",
+       "A4": "08/06/2026",
+       "B4": "R2",
+       "C4": "15",
+       "D4": "=XLOOKUP(B4,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")",
+       "A5": "09/06/2026",
+       "B5": "R5",
+       "C5": "28",
+       "D5": "=XLOOKUP(B5,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")",
+       "A6": "10/06/2026",
+       "B6": "R1",
+       "C6": "9",
+       "D6": "=XLOOKUP(B6,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")",
+       "A7": "12/06/2026",
+       "B7": "R4",
+       "C7": "36",
+       "D7": "=XLOOKUP(B7,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")",
+       "A8": "13/06/2026",
+       "B8": "R4",
+       "C8": "52",
+       "D8": "=XLOOKUP(B8,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")",
+       "A9": "13/06/2026",
+       "B9": "R9",
+       "C9": "20",
+       "D9": "=XLOOKUP(B9,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")",
+       "A10": "14/06/2026",
+       "B10": "R3",
+       "C10": "40",
+       "D10": "=XLOOKUP(B10,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")",
+       "A11": "15/06/2026",
+       "B11": "R2",
+       "C11": "18",
+       "D11": "=XLOOKUP(B11,Riders!$A$2:$A$6,Riders!$B$2:$B$6,\"Unknown\")"
+      },
+      "cols": 6,
+      "rows": 11,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "E1": {
+        "b": true
+       },
+       "F1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 100,
+       "B": 60,
+       "C": 72,
+       "D": 76,
+       "E": 56,
+       "F": 68
+      },
+      "fill": true,
+      "other": {
+       "name": "Riders",
+       "tab": "Trips",
+       "cells": {
+        "A1": "Rider",
+        "B1": "Kind",
+        "A2": "R1",
+        "B2": "Member",
+        "A3": "R2",
+        "B3": "Member",
+        "A4": "R3",
+        "B4": "Visitor",
+        "A5": "R4",
+        "B5": "Visitor",
+        "A6": "R5",
+        "B6": "Member"
+       },
+       "cols": 2,
+       "rows": 6,
+       "bold": [
+        "A1",
+        "B1"
+       ]
+      },
+      "target": [
+       "E2",
+       "E3",
+       "E4",
+       "E5",
+       "E6",
+       "E7",
+       "E8",
+       "E9",
+       "E10",
+       "E11",
+       "F2",
+       "F3",
+       "F4",
+       "F5",
+       "F6",
+       "F7",
+       "F8",
+       "F9",
+       "F10",
+       "F11"
+      ]
+     },
+     "hint": "E2: =TEXT(A2,\"ddd\"). F2: =IF(C2>=30,\"Long\",\"Short\").",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "E2",
+       "label": "6 June is a Sat",
+       "fail": "E2 should show Sat. It shows {got}. Use a formula.",
+       "is": "Sat",
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "E4",
+       "label": "8 June is a Mon",
+       "fail": "E4 should show Mon. It shows {got}. Use a formula.",
+       "is": "Mon",
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "E10",
+       "label": "14 June is a Sun",
+       "fail": "E10 should show Sun. It shows {got}. Use a formula.",
+       "is": "Sun",
+       "formula": true
+      },
+      {
+       "type": "uses_function",
+       "cell": "E2",
+       "label": "E2 uses TEXT",
+       "fail": "Use the TEXT function in E2.",
+       "name": "TEXT"
+      },
+      {
+       "type": "value",
+       "cell": "F2",
+       "label": "44 minutes is Long",
+       "fail": "F2 should show Long. It shows {got}. Use a formula.",
+       "is": "Long",
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "F3",
+       "label": "12 minutes is Short",
+       "fail": "F3 should show Short. It shows {got}. Use a formula.",
+       "is": "Short",
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "F7",
+       "label": "36 minutes is Long",
+       "fail": "F7 should show Long. It shows {got}. Use a formula.",
+       "is": "Long",
+       "formula": true
+      },
+      {
+       "type": "uses_function",
+       "cell": "F2",
+       "label": "F2 uses IF",
+       "fail": "Use the IF function in F2.",
+       "name": "IF"
+      }
+     ],
+     "solution": [
+      "E2: =TEXT(A2,\"ddd\")",
+      "E3: =TEXT(A3,\"ddd\")",
+      "E4: =TEXT(A4,\"ddd\")",
+      "E5: =TEXT(A5,\"ddd\")",
+      "E6: =TEXT(A6,\"ddd\")",
+      "E7: =TEXT(A7,\"ddd\")",
+      "E8: =TEXT(A8,\"ddd\")",
+      "E9: =TEXT(A9,\"ddd\")",
+      "E10: =TEXT(A10,\"ddd\")",
+      "E11: =TEXT(A11,\"ddd\")",
+      "F2: =IF(C2>=30,\"Long\",\"Short\")",
+      "F3: =IF(C3>=30,\"Long\",\"Short\")",
+      "F4: =IF(C4>=30,\"Long\",\"Short\")",
+      "F5: =IF(C5>=30,\"Long\",\"Short\")",
+      "F6: =IF(C6>=30,\"Long\",\"Short\")",
+      "F7: =IF(C7>=30,\"Long\",\"Short\")",
+      "F8: =IF(C8>=30,\"Long\",\"Short\")",
+      "F9: =IF(C9>=30,\"Long\",\"Short\")",
+      "F10: =IF(C10>=30,\"Long\",\"Short\")",
+      "F11: =IF(C11>=30,\"Long\",\"Short\")"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 3: compare",
+     "html": "<p>Everything is in one table now. Fill in the summary at the top with formulas.</p><ul><li><strong>B2</strong> and <strong>C2</strong>: the average minutes</li><li><strong>B3</strong> and <strong>C3</strong>: the number of <strong>Long</strong> trips</li><li><strong>B4</strong> and <strong>C4</strong>: the number of trips</li><li><strong>B5</strong>: how many trips have an <strong>Unknown</strong> rider?</li></ul>",
+     "sheet": {
+      "cells": {
+       "B1": "Member",
+       "C1": "Visitor",
+       "A2": "Average",
+       "A3": "Long trips",
+       "A4": "Trips",
+       "A5": "Unknown",
+       "A7": "Date",
+       "B7": "Rider",
+       "C7": "Minutes",
+       "D7": "Kind",
+       "E7": "Length",
+       "A8": "06/06/2026",
+       "B8": "R3",
+       "C8": "44",
+       "D8": "Visitor",
+       "E8": "Long",
+       "A9": "06/06/2026",
+       "B9": "R1",
+       "C9": "12",
+       "D9": "Member",
+       "E9": "Short",
+       "A10": "08/06/2026",
+       "B10": "R2",
+       "C10": "15",
+       "D10": "Member",
+       "E10": "Short",
+       "A11": "09/06/2026",
+       "B11": "R5",
+       "C11": "28",
+       "D11": "Member",
+       "E11": "Short",
+       "A12": "10/06/2026",
+       "B12": "R1",
+       "C12": "9",
+       "D12": "Member",
+       "E12": "Short",
+       "A13": "12/06/2026",
+       "B13": "R4",
+       "C13": "36",
+       "D13": "Visitor",
+       "E13": "Long",
+       "A14": "13/06/2026",
+       "B14": "R4",
+       "C14": "52",
+       "D14": "Visitor",
+       "E14": "Long",
+       "A15": "13/06/2026",
+       "B15": "R9",
+       "C15": "20",
+       "D15": "Unknown",
+       "E15": "Short",
+       "A16": "14/06/2026",
+       "B16": "R3",
+       "C16": "40",
+       "D16": "Visitor",
+       "E16": "Long",
+       "A17": "15/06/2026",
+       "B17": "R2",
+       "C17": "18",
+       "D17": "Member",
+       "E17": "Short"
+      },
+      "cols": 5,
+      "rows": 17,
+      "fmt": {
+       "A7": {
+        "b": true
+       },
+       "B7": {
+        "b": true
+       },
+       "C7": {
+        "b": true
+       },
+       "D7": {
+        "b": true
+       },
+       "E7": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 100,
+       "B": 76,
+       "C": 76,
+       "D": 76,
+       "E": 68
+      },
+      "target": [
+       "B2",
+       "C2",
+       "B3",
+       "C3",
+       "B4",
+       "C4",
+       "B5"
+      ],
+      "fill": true
+     },
+     "hint": "B2: =AVERAGEIFS(C8:C17,D8:D17,\"Member\"). B3: =COUNTIFS(D8:D17,\"Member\",E8:E17,\"Long\"). B4: =COUNTIFS(D8:D17,\"Member\").",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "Members ride for 16.4 minutes on average",
+       "fail": "B2 should show 16.4. It shows {got}. Use a formula.",
+       "is": 16.4,
+       "formula": true,
+       "tol": 0.01
+      },
+      {
+       "type": "value",
+       "cell": "C2",
+       "label": "Visitors ride for 43 minutes on average",
+       "fail": "C2 should show 43. It shows {got}. Use a formula.",
+       "is": 43,
+       "formula": true
+      },
+      {
+       "type": "uses_function",
+       "cell": "B2",
+       "label": "B2 uses AVERAGEIFS",
+       "fail": "Use the AVERAGEIFS function in B2.",
+       "name": "AVERAGEIFS"
+      },
+      {
+       "type": "value",
+       "cell": "B3",
+       "label": "Members made no long trips",
+       "fail": "B3 should show 0. It shows {got}. Use a formula.",
+       "is": 0,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "C3",
+       "label": "Visitors made 4 long trips",
+       "fail": "C3 should show 4. It shows {got}. Use a formula.",
+       "is": 4,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "B4",
+       "label": "B4 shows 5",
+       "fail": "B4 should show 5. It shows {got}. Use a formula.",
+       "is": 5,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "C4",
+       "label": "C4 shows 4",
+       "fail": "C4 should show 4. It shows {got}. Use a formula.",
+       "is": 4,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "B5",
+       "label": "B5 shows 1",
+       "fail": "B5 should show 1. It shows {got}. Use a formula.",
+       "is": 1,
+       "formula": true
+      }
+     ],
+     "solution": [
+      "B2: =AVERAGEIFS($C$8:$C$17,$D$8:$D$17,B$1)",
+      "C2: =AVERAGEIFS($C$8:$C$17,$D$8:$D$17,C$1)",
+      "B3: =COUNTIFS($D$8:$D$17,B$1,$E$8:$E$17,\"Long\")",
+      "C3: =COUNTIFS($D$8:$D$17,C$1,$E$8:$E$17,\"Long\")",
+      "B4: =COUNTIFS($D$8:$D$17,B$1)",
+      "C4: =COUNTIFS($D$8:$D$17,C$1)",
+      "B5: =COUNTIFS(D8:D17,\"Unknown\")"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Excel",
+     "html": "<p>The practice file has 300 trips from May and June, and a sheet with 80 riders.</p><ol><li>Join the two sheets with XLOOKUP. How many trips have no match?</li><li>Add the weekday and the length group.</li><li>Compare members and visitors, on weekdays and at the weekend.</li><li>Look at the model answer.</li></ol>",
+     "after": "<p>A sentence for the manager: “In this small list, visitors ride for 43 minutes and members for 16. Every long trip was made by a visitor. One trip has an unknown rider.”</p>",
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

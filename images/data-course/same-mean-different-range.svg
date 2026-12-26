@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Dots for two buses. Bus A is always close to 20 minutes. Bus B goes from 8 to 35 minutes. The mean of both is 20</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Same mean, different range</text>
+  <path d="M80 330H600" stroke="#1e293b" stroke-width="2.5"/>
+  <path d="M80 330v8" stroke="#1e293b" stroke-width="2"/>
+  <text x="80" y="358" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
+  <path d="M210 330v8" stroke="#1e293b" stroke-width="2"/>
+  <text x="210" y="358" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">10</text>
+  <path d="M340 330v8" stroke="#1e293b" stroke-width="2"/>
+  <text x="340" y="358" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">20</text>
+  <path d="M470 330v8" stroke="#1e293b" stroke-width="2"/>
+  <text x="470" y="358" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">30</text>
+  <path d="M600 330v8" stroke="#1e293b" stroke-width="2"/>
+  <text x="600" y="358" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">40</text>
+  <text x="24" y="147" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Bus A</text>
+  <path d="M327 166H353" stroke="#1d4ed8" stroke-width="5"/>
+  <text x="340.0" y="192" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">range 2</text>
+  <circle cx="327" cy="148" r="9" fill="#1d4ed8"/>
+  <circle cx="340" cy="148" r="9" fill="#1d4ed8"/>
+  <circle cx="353" cy="148" r="9" fill="#1d4ed8"/>
+  <circle cx="340" cy="127" r="9" fill="#1d4ed8"/>
+  <circle cx="340" cy="106" r="9" fill="#1d4ed8"/>
+  <text x="24" y="267" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Bus B</text>
+  <path d="M184 286H535" stroke="#c2410c" stroke-width="5"/>
+  <text x="359.5" y="312" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">range 27</text>
+  <circle cx="184" cy="268" r="9" fill="#c2410c"/>
+  <circle cx="535" cy="268" r="9" fill="#c2410c"/>
+  <circle cx="236" cy="268" r="9" fill="#c2410c"/>
+  <circle cx="470" cy="268" r="9" fill="#c2410c"/>
+  <circle cx="275" cy="268" r="9" fill="#c2410c"/>
+  <path d="M340 70V330" stroke="#15803d" stroke-width="3" stroke-dasharray="7 6"/>
+  <text x="450" y="84" font-size="19" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">mean of both: 20</text>
+  <rect x="24" y="412" width="592" height="46" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="320" y="442" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Give the range together with the mean</text>
+</svg>

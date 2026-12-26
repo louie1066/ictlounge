@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two bars. Castle has an average of 24 minutes from 7 trips. Tower has an average of 50 minutes from only 1 trip, with a warning sign</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">How many rows are behind the average?</text>
+  <path d="M60 80V340H330" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="81.6" y="232.7" width="91.8" height="107.3" fill="#cbd5e1"/>
+  <text x="127.5" y="226.7" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">24</text>
+  <text x="127.5" y="361" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Castle</text>
+  <rect x="216.6" y="116.4" width="91.8" height="223.6" fill="#c2410c"/>
+  <text x="262.5" y="110.4" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">50</text>
+  <text x="262.5" y="361" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Tower</text>
+  <rect x="364" y="80" width="252" height="124" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="490" y="123.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Castle</text>
+  <text x="490" y="149.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">7 trips</text>
+  <text x="490" y="175.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">You can trust it more</text>
+  <rect x="364" y="220" width="252" height="124" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="490" y="263.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Tower</text>
+  <text x="490" y="289.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Only 1 trip</text>
+  <text x="490" y="315.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">One long trip, no pattern</text>
+  <rect x="24" y="404" width="592" height="46" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="320" y="434" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Say it like this: 24 minutes, from 7 trips</text>
+</svg>
