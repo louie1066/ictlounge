@@ -2367,27 +2367,14 @@ def course_intro(key):
     return "".join(f'<p class="course-intro">{text}</p>' for text in COURSE_INTRO.get(key, ()))
 
 
-def course_rows(links, row):
-    """The list items for one group of links. The Computer Skills courses get a sub-heading for each kind (SKILLS_GROUPS);
-    a sub-heading with no link left is left out. row(label, href) makes one list item."""
-    kind = {f"{key}/index.html": heading for heading, keys, _ in SKILLS_GROUPS for key in keys}
-    out, last = [], None
-    for label, href in links:
-        if kind.get(href) not in (None, last):
-            out.append(f'<li class="unit-sub">{esc(kind[href])}</li>')
-        last = kind.get(href)
-        out.append(row(label, href))
-    return "".join(out)
-
-
 def explore_groups(here="", inside="", root="../"):
     """The FOOTER_EXPLORE links as <details> groups. The arguments are those of explore_card()."""
     groups = []
     for heading, links in FOOTER_EXPLORE:
         links = [(label, href) for label, href in links if href.split("/")[0] not in HIDDEN_COURSES]
-        rows = course_rows(links, lambda label, href:
+        rows = "".join(
             f'<li><span class="unit-current" aria-current="page">{esc(label)}</span></li>' if href == here
-            else f'<li><a href="{root}{href}">{esc(label)}</a></li>')
+            else f'<li><a href="{root}{href}">{esc(label)}</a></li>' for label, href in links)
         opened = " open" if any(href in (here, inside) for _, href in links) else ""
         groups.append(f'<details class="explore-group"{opened}><summary>{esc(heading)}</summary><ul class="unit-list">{rows}</ul></details>')
     return "\n".join(groups)
@@ -2411,13 +2398,26 @@ def more_courses_card(here):
     links = next((links for _, links in FOOTER_EXPLORE if any(href == page for _, href in links)), [])
     if not links:
         return ""
-    if here not in HIDDEN_COURSES:   # a visible page shows no hidden course, so no sub-heading is left empty
+    def rows(items):
+        return "".join(
+            f'<li><span class="unit-current" aria-current="page">{esc(label)}</span></li>' if href == page
+            else f'<li><a href="../{href}">{esc(label)}</a></li>' for label, href in items)
+
+    if here not in HIDDEN_COURSES:   # a visible page lists no hidden course, so no group is left empty
         links = [(label, href) for label, href in links if href.split("/")[0] not in HIDDEN_COURSES]
-    rows = course_rows(links, lambda label, href:
-        f'<li><span class="unit-current" aria-current="page">{esc(label)}</span></li>' if href == page
-        else f'<li><a href="../{href}">{esc(label)}</a></li>')
+    addresses = dict((href, label) for label, href in links)
+    groups = [(heading, [(addresses[f"{k}/index.html"], f"{k}/index.html") for k in keys if f"{k}/index.html" in addresses])
+              for heading, keys, _ in SKILLS_GROUPS]
+    if any(href == page for _, items in groups for _, href in items):
+        # Computer Skills: the same open-and-close groups as the Explore the Site card; this course's group starts open.
+        body = "\n".join(
+            f'<details class="explore-group"{" open" if any(href == page for _, href in items) else ""}>'
+            f'<summary>{esc(heading)}</summary><ul class="unit-list">{rows(items)}</ul></details>'
+            for heading, items in groups if items)
+    else:
+        body = f'<ul class="unit-list">{rows(links)}</ul>'
     return ('<div class="unit-box news-box">\n<h2 class="unit-box-title" id="more-courses-title">More courses</h2>\n'
-            f'<ul class="unit-list">{rows}</ul>\n</div>\n')
+            f'{body}\n</div>\n')
 
 
 def course_side(key):
@@ -3020,8 +3020,8 @@ def jump_card(anchors):
     list on this page. anchors: the folders that have a place in the list (id "map-<folder>"); any other link is left out."""
     groups = []
     for heading, links in FOOTER_EXPLORE:
-        rows = course_rows([(label, href) for label, href in links if href.split("/")[0] in anchors],
-                           lambda label, href: f'<li><a href="#map-{href.split("/")[0]}">{esc(label)}</a></li>')
+        rows = "".join(f'<li><a href="#map-{href.split("/")[0]}">{esc(label)}</a></li>'
+                       for label, href in links if href.split("/")[0] in anchors)
         if rows:
             groups.append(f'<details class="explore-group"{"" if groups else " open"}><summary>{esc(heading)}</summary>'
                           f'<ul class="unit-list">{rows}</ul></details>')
