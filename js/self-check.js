@@ -1,7 +1,7 @@
 (function () {
   "use strict";
   var DOC = document;
-  var COURSES = { "excel-course": "Excel Basic", "excel-igcse": "Excel Intermediate", "excel-advanced": "Excel Advanced", "data-course": "Data Analysis Basic", "powerpoint-course": "PowerPoint Basic", "logic-course": "Logic Gates Basic", "flowchart-course": "Flowcharts Basic" };   // the folder of a review link: the name to show
+  var COURSES = { "excel-course": "Excel Basic", "excel-igcse": "Excel Intermediate", "excel-advanced": "Excel Advanced", "data-course": "Data Analysis Basic", "sql-course": "SQL Basic", "powerpoint-course": "PowerPoint Basic", "logic-course": "Logic Gates Basic", "flowchart-course": "Flowcharts Basic" };   // the folder of a review link: the name to show
   function elx(tag, cls, text) {
     var e = DOC.createElement(tag);
     if (cls) { e.className = cls; }
