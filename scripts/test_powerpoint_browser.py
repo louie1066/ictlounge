@@ -176,7 +176,8 @@ async def main():
                         for c, x in enumerate(row, 1):
                             if x: await box4(r, c); await pg.keyboard.type(x)
                     for r in range(5, len(rows), -1): await cut4("row", r)
-                    for c in range(4, len(rows[0]), -1): await cut4("column", c)
+                    for c in range(4, len(rows[0]), -1):
+                        if await pg.locator(CUR + f".ppt-dcell >> nth={c - 1}").is_visible(): await cut4("column", c)   # a new pie has only two columns
                     return True
                 m = re.match(r"\[Type in Chart 1, row (\d), column (\d), slide (\d+): (.+)\]$", l)
                 if m: await open4(int(m[3]) - 1); await box4(int(m[1]), int(m[2])); await pg.keyboard.type(m[4]); return True
@@ -194,6 +195,21 @@ async def main():
                         for k, v in zip(("mn", "mx", "mu"), re.findall(r"[\d.]+", w)): await pg.fill(CUR + f"[data-ax={k}]", v)
                         await press(CUR + ".ppt-axis-ok")
                     elif w.startswith("Title"): await press(t4 + ".ppt-pb-ctitle"); await pg.fill(CUR + ".ppt-titlefield input", w[6:]); await press(CUR + ".ppt-title-ok")
+                    elif re.search(r" cm (from|wide|high)", w):   # the Format pane
+                        if not await pg.is_visible(CUR + ".ppt-fpane"): await press(t4 + ".ppt-pb-exact")
+                        k = {"wide": "w", "high": "h", "left": "x", "top": "y"}[w.split()[-1]]
+                        await pg.fill(CUR + f"[data-cm={k}]", w.split()[0]); await pg.keyboard.press("Enter")
+                    elif "clabels" in tools and w.startswith("Data Labels"):   # Section 4 of PowerPoint for IGCSE ICT: ticks, then the place
+                        await press(t4 + ".ppt-pb-clabels")
+                        for k, t in (("n", "Category Name"), ("v", "Value"), ("p", "Percentage")):
+                            q = CUR + f"[data-says={k}]"
+                            if await pg.locator(q).count() and await pg.is_checked(q) != (t in w): await press(q)
+                        await press(CUR + ".ppt-axis-ok")
+                    elif w.startswith("Labels "): await press(t4 + ".ppt-pb-clabels"); await pg.select_option(CUR + "[data-place]", label=w[7:]); await press(CUR + ".ppt-axis-ok")
+                    elif "clegend" in tools and w.startswith("Legend "): await press(t4 + ".ppt-pb-clegend"); await press(CUR + f"[data-legend={ {'off': 'none', 'Bottom': 'b', 'Right': 'r', 'Top': 't'}[w[7:]]}]")
+                    elif w.startswith("Pull out"):
+                        m2 = re.match(r"Pull out (.+) by (\d+)%", w); await press(t4 + ".ppt-pb-cpull")
+                        await pg.select_option(CUR + "[data-sector]", **({"value": "-1"} if m2[1] == "all sectors" else {"label": m2[1]})); await pg.fill(CUR + "[data-by]", m2[2]); await press(CUR + ".ppt-axis-ok")
                     elif w.startswith("Data Labels"): await press(t4 + ".ppt-pb-celems"); await pick7(w[12:])
                     else: raise SystemExit("no hands for: " + w)
                 return True
