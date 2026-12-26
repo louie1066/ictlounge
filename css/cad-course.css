@@ -1,0 +1,21 @@
+/* 3D Design Basic (cad-course/ pages): the 3D tool inside a task, and the two things to try. The tool's own styles (c3-) are in styles.css. */
+.cdc-tool { min-height: 420px; margin: 12px 0; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.cdc-tool .c3-panel h3 { padding: 0; border: 0; }
+.lesson .cdc-tool p { margin: 0; }
+.lesson .cdc-wait { padding: 40px 10px; text-align: center; color: var(--text-muted); }
+.cdc-bar { margin: 0 0 12px; }
+.cdc-demo { display: grid; gap: 16px; align-items: center; margin: 16px 0; padding: 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); }
+.cdc-picture { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto; border-radius: 8px; background: #f1f5f9; }
+.cdc-side { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.cdc-slide { display: grid; grid-template-columns: 4.2rem minmax(0, 1fr) 3.6rem; gap: 10px; align-items: center; min-height: 40px; font-weight: 700; }
+.cdc-slide input { width: 100%; height: 32px; margin: 0; accent-color: #1c7ed6; cursor: pointer; }
+.cdc-slide input:focus-visible { outline: 3px solid var(--btn-focus); outline-offset: 2px; }
+.cdc-slide output { text-align: right; font-variant-numeric: tabular-nums; }
+.lesson .cdc-said { min-height: 4.8em; margin: 0; }
+.cdc-side .quiz-button { justify-self: start; }
+.cdc-line { fill: none; stroke: #1864ab; stroke-width: 5; stroke-linecap: round; }
+.cdc-dot { fill: #e03131; }
+.cdc-left { fill: #1864ab; } .cdc-front { fill: #339af0; } .cdc-top { fill: #a5d8ff; }
+.cdc-left, .cdc-front, .cdc-top { stroke: #0b3a66; stroke-width: 1; stroke-linejoin: round; }
+@media (min-width: 700px) { .cdc-demo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.pc-step--code .pc-figure { max-width: 380px; }   /* a small goal picture, so the steps and the tool stay close together */

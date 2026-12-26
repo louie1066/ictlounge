@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Shapes must overlap</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="8" y="40" width="308" height="380" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="52" y="280" width="220" height="44" rx="2" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="142" y="100" width="40" height="154" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="324" y="40" width="308" height="380" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="368" y="280" width="220" height="44" rx="2" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="458" y="100" width="40" height="198" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="458" y="280" width="40" height="18" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>
+  <text x="172" y="274" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700">gap</text>
+  <text x="570" y="252" font-size="21" text-anchor="middle" fill="#15803d" font-weight="700">overlap</text>
+  <path d="M556 260L506 286" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <circle cx="40" cy="74" r="18" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <path d="M32.8 66.8L47.2 81.2M47.2 66.8L32.8 81.2" fill="none" stroke="#b91c1c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="356" cy="74" r="18" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M347.9 74.9L354.2 82.1L365.0 66.8" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="162" y="372" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">2 loose pieces</text>
+  <text x="478" y="372" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700">1 solid piece</text>
+</svg>
