@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The tables Orders, Products and Shops go into a box called Data Model. One pivot table comes out of it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="20" y="60" width="150" height="66" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="95.0" y="101.75" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Orders</text>
+  <path d="M174 93L222 150" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="20" y="164" width="150" height="66" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="95.0" y="205.75" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Products</text>
+  <path d="M174 197L222 197" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="20" y="268" width="150" height="66" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="95.0" y="309.75" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Shops</text>
+  <path d="M174 301L222 244" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="230" y="100" width="170" height="194" rx="16" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="315" y="188" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Data</text>
+  <text x="315" y="226" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Model</text>
+  <path d="M404 197H430" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="531" y="64" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Pivot table</text>
+  <rect x="436" y="82" width="112" height="58" fill="#ddebf7" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="445" y="118.35" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Manager</text>
+  <rect x="548" y="82" width="78" height="58" fill="#ddebf7" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="617" y="118.35" font-size="21" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Packs</text>
+  <rect x="436" y="140" width="112" height="58" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="445" y="176.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Ines</text>
+  <rect x="548" y="140" width="78" height="58" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="617" y="176.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">27</text>
+  <rect x="436" y="198" width="112" height="58" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="445" y="234.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Omar</text>
+  <rect x="548" y="198" width="78" height="58" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="617" y="234.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">10</text>
+  <rect x="436" y="256" width="112" height="58" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="445" y="292.35" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Total</text>
+  <rect x="548" y="256" width="78" height="58" fill="#ffffff" stroke="#9db8cb" stroke-width="1.5"/>
+  <text x="617" y="292.35" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">37</text>
+  <rect x="20" y="404" width="600" height="58" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="320" y="442" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One pivot table can use them all</text>
+</svg>

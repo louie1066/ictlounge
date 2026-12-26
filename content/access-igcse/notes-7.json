@@ -1,0 +1,174 @@
+{
+ "title": "Section 7 Notes: Labels",
+ "summary": "Notes for Access for IGCSE ICT Section 7: label reports, the Label Wizard, prototype labels, one bold line, sorting and your details.",
+ "concepts": [
+  {
+   "id": "what-a-label-report-is",
+   "lesson": "what-a-label-report-is",
+   "title": "What a label report is",
+   "intro": "<p>Labels are a report with one small box for each record.</p>",
+   "terms": [
+    {
+     "term": "Label report",
+     "say": "A report that prints each record on its own small label."
+    },
+    {
+     "term": "Label Wizard",
+     "say": "The pages in Access that help you make labels, step by step."
+    }
+   ],
+   "steps": [
+    "Decide which records need a label.",
+    "Make a query if you need only some of them.",
+    "Click the table or query in the Navigation Pane.",
+    "Click Create &gt; Labels."
+   ],
+   "images": [
+    {
+     "src": "access-igcse/one-record-one-label.svg",
+     "alt": "Four records of the table Customers become four labels on a sheet, two across",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Labels made from the table when the task wants only some records",
+     "why": "Every record gets a label.",
+     "right": "Labels made from a query"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "One record makes one label. Make the query first if the task wants only some records."
+   ]
+  },
+  {
+   "id": "size-across-and-down",
+   "lesson": "size-across-and-down",
+   "title": "Size, across and down",
+   "intro": "<p>Each label size has a number across.</p>",
+   "terms": [
+    {
+     "term": "Number across",
+     "say": "How many labels are beside each other on the sheet."
+    }
+   ],
+   "steps": [
+    "Read how many labels the task wants across.",
+    "Look at the column Number across.",
+    "Choose a size with this number and enough room for your lines."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "A size with 3 across when the task says 2",
+     "why": "The layout is wrong, and the text may not fit.",
+     "right": "A size with 2 in the column Number across"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Find the number of labels across in the task, and choose a size with this number."
+   ]
+  },
+  {
+   "id": "fields-commas-and-spaces",
+   "lesson": "fields-commas-and-spaces",
+   "title": "Fields, commas and spaces",
+   "intro": "<p>The prototype label shows what prints on every label.</p>",
+   "terms": [
+    {
+     "term": "Prototype label",
+     "say": "The example label in the wizard. You put the fields and the words on it."
+    },
+    {
+     "term": "Field in curly brackets",
+     "say": "A field on the prototype label, such as {Last_Name}. The value from the record prints in its place."
+    }
+   ],
+   "steps": [
+    "Add the first field.",
+    "Type the space or the comma.",
+    "Add the next field.",
+    "Press Enter for a new line.",
+    "Type words that are the same on every label."
+   ],
+   "images": [
+    {
+     "src": "access-igcse/prototype-and-label.svg",
+     "alt": "The prototype has {First_Name} {Last_Name}, then {Street}, then {Town}, {Postcode}. The label shows Mei Lin, 45 Harbour Road, Port Ellery, ZE1 9TF",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "{Town}{Postcode}",
+     "why": "It prints Port ElleryZE1 9TF.",
+     "right": "{Town}, {Postcode}"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Type the spaces, commas and words between the fields yourself. Press Enter for a new line."
+   ]
+  },
+  {
+   "id": "make-one-line-stand-out",
+   "lesson": "make-one-line-stand-out",
+   "title": "Make one line stand out",
+   "intro": "<p>Change one line in Design View, after the wizard.</p>",
+   "terms": [
+    {
+     "term": "Font weight",
+     "say": "How thick the letters are, such as normal or bold."
+    }
+   ],
+   "steps": [
+    "Leave the font normal in the wizard.",
+    "Open the labels in Design View.",
+    "Click the line and make it bold and bigger.",
+    "Check in Print Preview that nothing is cut off."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Bold chosen in the wizard",
+     "why": "All the lines are bold, so no line stands out.",
+     "right": "Only one line bold, in Design View"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Format only the line that the task names. Leave the other lines the same as each other."
+   ]
+  },
+  {
+   "id": "choose-sort-and-sign-your-labels",
+   "lesson": "choose-sort-and-sign-your-labels",
+   "title": "Choose, sort and sign",
+   "intro": "<p>A query chooses the records. The wizard sorts them. Your details are the last line.</p>",
+   "terms": [],
+   "steps": [
+    "Make and check the query.",
+    "Make the labels from the query.",
+    "Type your details as the last line.",
+    "Choose the sort fields.",
+    "Look at every page in Print Preview."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Labels checked in Report View",
+     "why": "This view shows one column, so you cannot see the sheet.",
+     "right": "Labels checked in Print Preview"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Choose the records with a query, and the order on the sort page. Check all the labels in Print Preview."
+   ]
+  }
+ ]
+}

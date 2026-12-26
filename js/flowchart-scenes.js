@@ -603,7 +603,7 @@
     return { slots: { days: s + word(90, 20, isNum(t) ? "Total " + short(t, 6) : "", 17) + word(232, 20, isNum(g) ? "Good days " + short(g, 4) : "", 17, "#a16207") }, say: all.length ? "Bottles on day " + all.length + ": " + short(all[all.length - 1], 5) + "." : "The school collects bottles.",
       end: end || (!all.length ? "A good day has 20 or more." : all[all.length - 1] >= 20 ? "That is a good day." : "That is under 20.") };
   });
-  SCENES.rain = scene(sky("#e0f2fe", "#4d7c0f") + slot("days"), function (m, out) {      // Lesson 1, the task: 4 days, and a dry day has 0
+  SCENES.rainfall = scene(sky("#e0f2fe", "#4d7c0f") + slot("days"), function (m, out) {      // Lesson 1, the task: 4 days, and a dry day has 0
     const all = typed(m).slice(0, 4), dry = all.filter(function (v) { return v === 0; }).length, t = m.v("Total"), d = m.v("DryDays"), end = both(m, add(all), dry, "Total rain " + short(add(all), 6) + ", and " + plural(dry, "dry day.", "dry days."), "Now show the dry days.");
     let s = "";
     for (let k = 0; k < 4; k++) {

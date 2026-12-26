@@ -1,0 +1,43 @@
+Juniper Soap Works: the code of lessons 3 to 5
+ComputeLounge, Excel Expert, Section 12 (computelounge.com)
+
+DAX
+Calculated column: Power Pivot > Manage, under Add Column. Measure: Power Pivot > Measures > New Measure.
+
+Calculated column Paid, in the table Orders
+=[Packs]*RELATED(Products[Price])
+
+Measure Total Sales
+=SUM(Orders[Paid])
+
+Measure Customers
+=DISTINCTCOUNT(Orders[Customer])
+
+Measure Sales per Customer
+=DIVIDE([Total Sales],[Customers])
+
+Measure Gift Sales
+=CALCULATE([Total Sales],Products[Kind]="Gift")
+
+Measure Product Share
+=DIVIDE([Total Sales],CALCULATE([Total Sales],ALL(Products)))
+
+PYTHON
+Formulas > Insert Python. Paste the lines of one cell and press Ctrl+Enter. Put the cells on a sheet after all the others.
+
+Cell A1
+df = xl("Orders[#All]", headers=True)
+df
+
+Cell A3
+df["Packs"].sum()
+
+Cell A5
+shops = df.groupby("Shop")
+packs = shops["Packs"].sum()
+packs.reset_index()
+
+Cell D1, a chart
+shops = df.groupby("Shop")
+packs = shops["Packs"].sum()
+packs.plot.bar()

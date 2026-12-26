@@ -1,0 +1,2296 @@
+{
+ "lessons": [
+  {
+   "id": "fields-from-more-tables",
+   "title": "Fields from More Than One Table",
+   "summary": "Choose fields from linked tables, in the order the task asks.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two tables in one query",
+     "html": "<p>A question can need data from two tables. Add both to the query. The join line comes from the relationship.</p><!--term--><p>The task often says “shows only these fields in this order”. Put them in the grid from left to right.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Join line",
+       "say": "The line between two tables in a query. It shows which fields must match."
+      },
+      {
+       "word": "Field order",
+       "say": "The order of the fields from left to right in the result."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Join line",
+       "say": "The line between two tables in a query. It shows which fields must match"
+      },
+      {
+       "code": "Field order",
+       "say": "The order of the fields from left to right in the result"
+      }
+     ],
+     "remember": [
+      "Add only the tables you need. Put the fields in the grid in the order that the task gives."
+     ],
+     "access": {
+      "path": "Create > Query Design",
+      "note": "Add the tables, then double-click each field in the right order. In the wrong place? Drag the grey bar over the column."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The task asks for Last_Name and Hire_Date. Which tables do you add?",
+     "options": [
+      "Customers and Hires",
+      "Customers only",
+      "Hires only",
+      "All the tables, always"
+     ],
+     "answer": 0,
+     "explain": "Last_Name is in Customers and Hire_Date is in Hires.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Why should you leave out tables that you do not need?",
+     "options": [
+      "An extra table with no link gives wrong records",
+      "Access can open only one table",
+      "The query cannot be saved",
+      "The fields change their names"
+     ],
+     "answer": 0,
+     "explain": "A table that is not linked is put beside every record.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Who hired when?",
+     "html": "<p>Make a query on <strong>Customers</strong> and <strong>Hires</strong> that shows only these fields in this order: <strong>First_Name</strong>, <strong>Last_Name</strong>, <strong>Hire_Date</strong>, <strong>Days</strong>. Run it, and save it as <strong>Who and when</strong>.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "First_Name",
+          "text"
+         ],
+         [
+          "Last_Name",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ],
+         [
+          "Postcode",
+          "text"
+         ],
+         [
+          "Member",
+          "yesno"
+         ],
+         [
+          "Discount",
+          "number",
+          {
+           "size": "Double"
+          }
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C01",
+          "Asha",
+          "Bell",
+          "12 Quay Street",
+          "Port Ellery",
+          "ZE1 4AB",
+          true,
+          0.1
+         ],
+         [
+          "C02",
+          "Tom",
+          "Reyes",
+          "3 Mill Lane",
+          "Saltmarsh",
+          "ZS2 7QD",
+          false,
+          0
+         ],
+         [
+          "C03",
+          "Mei",
+          "Lin",
+          "45 Harbour Road",
+          "Port Ellery",
+          "ZE1 9TF",
+          true,
+          0.15
+         ],
+         [
+          "C04",
+          "Omar",
+          "Said",
+          "8 Church Walk",
+          "Kittiwake Bay",
+          "ZK5 2LP",
+          false,
+          0
+         ],
+         [
+          "C05",
+          "Ruth",
+          "Cole",
+          "27 Beacon Hill",
+          "Saltmarsh",
+          "ZS2 1WN",
+          true,
+          0.1
+         ],
+         [
+          "C06",
+          "Jan",
+          "Novak",
+          "6 Station Road",
+          "Port Ellery",
+          "ZE3 5HC",
+          false,
+          0
+         ],
+         [
+          "C07",
+          "Lena",
+          "Ortiz",
+          "19 Orchard Close",
+          "Kittiwake Bay",
+          "ZK5 8RU",
+          true,
+          0.05
+         ],
+         [
+          "C08",
+          "Sam",
+          "Hart",
+          "2 Lantern Court",
+          "Saltmarsh",
+          null,
+          false,
+          0
+         ]
+        ]
+       },
+       {
+        "name": "Hires",
+        "fields": [
+         [
+          "HireID",
+          "text"
+         ],
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "Hire_Date",
+          "date"
+         ],
+         [
+          "Collect_Time",
+          "date"
+         ],
+         [
+          "Days",
+          "number"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "key": "HireID",
+        "rows": [
+         [
+          "H301",
+          "C03",
+          "HL101",
+          "2027-01-08",
+          "09:30:00",
+          7,
+          true
+         ],
+         [
+          "H302",
+          "C01",
+          "HL105",
+          "2027-01-11",
+          "10:15:00",
+          3,
+          true
+         ],
+         [
+          "H303",
+          "C06",
+          "HL108",
+          "2027-01-15",
+          "14:00:00",
+          14,
+          true
+         ],
+         [
+          "H304",
+          "C02",
+          "HL103",
+          "2027-01-19",
+          "11:45:00",
+          5,
+          true
+         ],
+         [
+          "H305",
+          "C05",
+          "HL102",
+          "2027-01-22",
+          "16:20:00",
+          21,
+          false
+         ],
+         [
+          "H306",
+          "C03",
+          "HL109",
+          "2027-01-25",
+          "09:00:00",
+          2,
+          true
+         ],
+         [
+          "H307",
+          "C04",
+          "HL107",
+          "2027-01-29",
+          "13:10:00",
+          10,
+          true
+         ],
+         [
+          "H308",
+          "C01",
+          "HL104",
+          "2027-02-02",
+          "15:30:00",
+          7,
+          true
+         ],
+         [
+          "H309",
+          "C07",
+          "HL110",
+          "2027-02-05",
+          "10:40:00",
+          4,
+          true
+         ],
+         [
+          "H310",
+          "C05",
+          "HL105",
+          "2027-02-09",
+          "12:00:00",
+          30,
+          false
+         ],
+         [
+          "H311",
+          "C08",
+          "HL111",
+          "2027-02-12",
+          "09:50:00",
+          1,
+          true
+         ],
+         [
+          "H312",
+          "C03",
+          "HL102",
+          "2027-02-16",
+          "14:45:00",
+          6,
+          false
+         ],
+         [
+          "H313",
+          "C06",
+          "HL112",
+          "2027-02-19",
+          "11:20:00",
+          3,
+          false
+         ],
+         [
+          "H314",
+          "C02",
+          "HL108",
+          "2027-02-23",
+          "16:00:00",
+          9,
+          false
+         ]
+        ]
+       }
+      ],
+      "query": true,
+      "relate": true,
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Hires",
+        "CustomerID",
+        true
+       ]
+      ],
+      "open": ""
+     },
+     "hint": "Click Query Design and tick both tables. First_Name must be in the first column.",
+     "checks": [
+      {
+       "type": "query_tables",
+       "label": "The query uses Customers and Hires",
+       "fail": "The query uses: {got}.",
+       "name": "Who and when",
+       "is": [
+        "Customers",
+        "Hires"
+       ]
+      },
+      {
+       "type": "query_fields",
+       "label": "The result shows the right fields in the right order",
+       "fail": "The result shows: {got}. Compare the names and the order with the task.",
+       "name": "Who and when",
+       "is": [
+        "First_Name",
+        "Last_Name",
+        "Hire_Date",
+        "Days"
+       ],
+       "order": true
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Who and when",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Who and when"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Customers]",
+      "[Add table Hires]",
+      "[Add field First_Name from Customers]",
+      "[Add field Last_Name from Customers]",
+      "[Add field Hire_Date from Hires]",
+      "[Add field Days from Hires]",
+      "[Run]",
+      "[Save Query1 as Who and when]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "and-with-or",
+   "title": "AND with OR",
+   "summary": "Repeat the AND rule on every row, so that no wrong record gets in.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The rule that is easy to forget",
+     "html": "<p>AND goes in the same row. OR goes in the next row.</p><!--term--><!--term--><p>When a task has both, each row must hold <strong>all</strong> the rules that go together.</p>",
+     "terms": [
+      {
+       "word": "AND",
+       "say": "Both rules must be true. Type them in the same Criteria row."
+      },
+      {
+       "word": "OR",
+       "say": "One of the rules is enough. Type the second one in the row under it."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "AND",
+       "say": "Both rules must be true. Type them in the same Criteria row"
+      },
+      {
+       "code": "OR",
+       "say": "One of the rules is enough. Type the second one in the row under it"
+      }
+     ],
+     "remember": [
+      "With OR, repeat the AND rule on every row. If not, the second row lets the wrong records in."
+     ],
+     "image": {
+      "src": "access-igcse/and-with-or.svg",
+      "alt": "Two design grids. Wrong: Strings and under 6 in the first row, but only Woodwind in the second row, so every woodwind price is found. Right: the rule under 6 is in both rows",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Create > Query Design",
+      "note": "You can also type <strong>\"Strings\" Or \"Woodwind\"</strong> in one box. Then the other rule is needed only once."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake. Criteria row: Brass and >6. Next row: Percussion, and nothing under Daily_Price. What goes wrong?",
+     "options": [
+      "Percussion of any price is found",
+      "Brass of any price is found",
+      "No records are found",
+      "The query cannot run"
+     ],
+     "answer": 0,
+     "explain": "The second row has only one rule, so every percussion instrument gets in.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which task needs an AND?",
+     "options": [
+      "Strings that cost more than 5",
+      "Strings or brass",
+      "Everything but brass",
+      "All the instruments"
+     ],
+     "answer": 0,
+     "explain": "The family must be right and the price must be right.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Strings or woodwind under 6",
+     "html": "<p>Find the instruments where the <strong>Family</strong> is <strong>Strings</strong> or <strong>Woodwind</strong>, and the <strong>Daily_Price</strong> is less than <strong>6</strong>. Show <strong>InstrumentName</strong>, <strong>Family</strong> and <strong>Daily_Price</strong>. Save the query as <strong>Under six</strong>.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Weight_kg",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Bought",
+          "date"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          0.5,
+          4.5,
+          "2024-03-14",
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          3.2,
+          9,
+          "2023-11-02",
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          0.4,
+          5.25,
+          "2025-06-25",
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          0.8,
+          5,
+          "2024-01-18",
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          1.3,
+          6,
+          "2022-08-30",
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          2.1,
+          6.5,
+          "2025-05-07",
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          4.6,
+          7.75,
+          "2023-09-21",
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          5.4,
+          8.5,
+          "2025-12-12",
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          10.4,
+          12,
+          "2023-02-03",
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          2.6,
+          7.25,
+          "2024-10-09",
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          0.6,
+          2.5,
+          "2025-01-15",
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          8.2,
+          9.5,
+          "2022-05-19",
+          false
+         ]
+        ]
+       }
+      ],
+      "query": true,
+      "open": ""
+     },
+     "hint": "Type <6 in both rows under Daily_Price.",
+     "checks": [
+      {
+       "type": "query_fields",
+       "label": "The result shows the right fields in the right order",
+       "fail": "The result shows: {got}. Compare the names and the order with the task.",
+       "name": "Under six",
+       "is": [
+        "InstrumentName",
+        "Family",
+        "Daily_Price"
+       ],
+       "order": true
+      },
+      {
+       "type": "query_records",
+       "label": "The right records are found, and no others",
+       "fail": "The result has {got}. Check the criteria.",
+       "name": "Under six",
+       "where": [
+        {
+         "Family": "\"Strings\"",
+         "Daily_Price": "<6"
+        },
+        {
+         "Family": "\"Woodwind\"",
+         "Daily_Price": "<6"
+        }
+       ]
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Under six",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Under six"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Instruments]",
+      "[Add field InstrumentName]",
+      "[Add field Family]",
+      "[Add field Daily_Price]",
+      "Column Family: Criteria = Strings, or = Woodwind",
+      "Column Daily_Price: Criteria = <6, or = <6",
+      "[Run]",
+      "[Save Query1 as Under six]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "not-and-empty-fields",
+   "title": "NOT, <> and Empty Fields",
+   "summary": "Leave records out, and find the fields that are empty.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Leave some out",
+     "html": "<p>The task may say “not”, “is not” or “except”.</p><!--term--><p>An empty field is a special case.</p><!--term--><p>Try it: run the query with <strong>&lt;&gt;\"ZE1 4AB\"</strong>. Sam Hart has no postcode. Is he in the result?</p>",
+     "terms": [
+      {
+       "word": "NOT",
+       "say": "Finds the records that do not match. In Access you can type Not or <>."
+      },
+      {
+       "word": "Is Null",
+       "say": "The criteria that find empty fields."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "NOT",
+       "say": "Finds the records that do not match. In Access you can type Not or <>"
+      },
+      {
+       "code": "Is Null",
+       "say": "The criteria that find empty fields"
+      }
+     ],
+     "remember": [
+      "&lt;&gt; does not find empty fields. Use Is Null for them."
+     ],
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "First_Name",
+          "text"
+         ],
+         [
+          "Last_Name",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ],
+         [
+          "Postcode",
+          "text"
+         ],
+         [
+          "Member",
+          "yesno"
+         ],
+         [
+          "Discount",
+          "number",
+          {
+           "size": "Double"
+          }
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C01",
+          "Asha",
+          "Bell",
+          "12 Quay Street",
+          "Port Ellery",
+          "ZE1 4AB",
+          true,
+          0.1
+         ],
+         [
+          "C02",
+          "Tom",
+          "Reyes",
+          "3 Mill Lane",
+          "Saltmarsh",
+          "ZS2 7QD",
+          false,
+          0
+         ],
+         [
+          "C03",
+          "Mei",
+          "Lin",
+          "45 Harbour Road",
+          "Port Ellery",
+          "ZE1 9TF",
+          true,
+          0.15
+         ],
+         [
+          "C04",
+          "Omar",
+          "Said",
+          "8 Church Walk",
+          "Kittiwake Bay",
+          "ZK5 2LP",
+          false,
+          0
+         ],
+         [
+          "C05",
+          "Ruth",
+          "Cole",
+          "27 Beacon Hill",
+          "Saltmarsh",
+          "ZS2 1WN",
+          true,
+          0.1
+         ],
+         [
+          "C06",
+          "Jan",
+          "Novak",
+          "6 Station Road",
+          "Port Ellery",
+          "ZE3 5HC",
+          false,
+          0
+         ],
+         [
+          "C07",
+          "Lena",
+          "Ortiz",
+          "19 Orchard Close",
+          "Kittiwake Bay",
+          "ZK5 8RU",
+          true,
+          0.05
+         ],
+         [
+          "C08",
+          "Sam",
+          "Hart",
+          "2 Lantern Court",
+          "Saltmarsh",
+          null,
+          false,
+          0
+         ]
+        ]
+       }
+      ],
+      "query": true,
+      "open": "Other postcodes",
+      "queries": [
+       {
+        "name": "Other postcodes",
+        "of": "Customers",
+        "grid": [
+         [
+          "First_Name"
+         ],
+         [
+          "Last_Name"
+         ],
+         [
+          "Postcode",
+          {
+           "criteria": "<>\"ZE1 4AB\""
+          }
+         ]
+        ],
+        "view": "design"
+       }
+      ]
+     },
+     "after": "<p>No. An empty field is not equal and not different: Access does not know its value.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which criteria find every family except Strings?",
+     "options": [
+      "<>\"Strings\"",
+      "\"Strings\"",
+      "=\"Not Strings\"",
+      "Like \"Strings\""
+     ],
+     "answer": 0,
+     "explain": "<> means not equal to. Not \"Strings\" works too.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which criteria find the customers with no postcode?",
+     "options": [
+      "Is Null",
+      "\"No\"",
+      "0",
+      "\"empty\""
+     ],
+     "answer": 0,
+     "explain": "Is Null finds empty fields.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Two short lists",
+     "html": "<p>Make two queries on <strong>Customers</strong>. Show <strong>First_Name</strong>, <strong>Last_Name</strong> and the field in the rule.</p><ol><li><strong>Not Saltmarsh</strong>: the customers whose <strong>Town</strong> is not Saltmarsh.</li><li><strong>No postcode</strong>: the customers whose <strong>Postcode</strong> is empty.</li></ol>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "First_Name",
+          "text"
+         ],
+         [
+          "Last_Name",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ],
+         [
+          "Postcode",
+          "text"
+         ],
+         [
+          "Member",
+          "yesno"
+         ],
+         [
+          "Discount",
+          "number",
+          {
+           "size": "Double"
+          }
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C01",
+          "Asha",
+          "Bell",
+          "12 Quay Street",
+          "Port Ellery",
+          "ZE1 4AB",
+          true,
+          0.1
+         ],
+         [
+          "C02",
+          "Tom",
+          "Reyes",
+          "3 Mill Lane",
+          "Saltmarsh",
+          "ZS2 7QD",
+          false,
+          0
+         ],
+         [
+          "C03",
+          "Mei",
+          "Lin",
+          "45 Harbour Road",
+          "Port Ellery",
+          "ZE1 9TF",
+          true,
+          0.15
+         ],
+         [
+          "C04",
+          "Omar",
+          "Said",
+          "8 Church Walk",
+          "Kittiwake Bay",
+          "ZK5 2LP",
+          false,
+          0
+         ],
+         [
+          "C05",
+          "Ruth",
+          "Cole",
+          "27 Beacon Hill",
+          "Saltmarsh",
+          "ZS2 1WN",
+          true,
+          0.1
+         ],
+         [
+          "C06",
+          "Jan",
+          "Novak",
+          "6 Station Road",
+          "Port Ellery",
+          "ZE3 5HC",
+          false,
+          0
+         ],
+         [
+          "C07",
+          "Lena",
+          "Ortiz",
+          "19 Orchard Close",
+          "Kittiwake Bay",
+          "ZK5 8RU",
+          true,
+          0.05
+         ],
+         [
+          "C08",
+          "Sam",
+          "Hart",
+          "2 Lantern Court",
+          "Saltmarsh",
+          null,
+          false,
+          0
+         ]
+        ]
+       }
+      ],
+      "query": true,
+      "open": ""
+     },
+     "hint": "Type <>Saltmarsh under Town, and Is Null under Postcode.",
+     "checks": [
+      {
+       "type": "query_records",
+       "label": "The query Not Saltmarsh finds the right customers",
+       "fail": "The result has {got}. Check the criteria.",
+       "name": "Not Saltmarsh",
+       "where": {
+        "Town": "<>\"Saltmarsh\""
+       }
+      },
+      {
+       "type": "query_fields",
+       "label": "The result shows the right fields in the right order",
+       "fail": "The result shows: {got}. Compare the names and the order with the task.",
+       "name": "Not Saltmarsh",
+       "is": [
+        "First_Name",
+        "Last_Name",
+        "Town"
+       ],
+       "order": true
+      },
+      {
+       "type": "query_records",
+       "label": "The query No postcode finds the right customer",
+       "fail": "The result has {got}. Check the criteria.",
+       "name": "No postcode",
+       "where": {
+        "Postcode": "Is Null"
+       }
+      },
+      {
+       "type": "query_fields",
+       "label": "The result shows the right fields in the right order",
+       "fail": "The result shows: {got}. Compare the names and the order with the task.",
+       "name": "No postcode",
+       "is": [
+        "First_Name",
+        "Last_Name",
+        "Postcode"
+       ],
+       "order": true
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Not Saltmarsh",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Not Saltmarsh"
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as No postcode",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "No postcode"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Customers]",
+      "[Add field First_Name]",
+      "[Add field Last_Name]",
+      "[Add field Town]",
+      "Column Town: Criteria = <>Saltmarsh",
+      "[Run]",
+      "[Save Query1 as Not Saltmarsh]",
+      "[Create a query in Design View]",
+      "[Add table Customers]",
+      "[Add field First_Name]",
+      "[Add field Last_Name]",
+      "[Add field Postcode]",
+      "Column Postcode: Criteria = Is Null",
+      "[Run]",
+      "[Save Query1 as No postcode]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wildcards-starts-ends-contains",
+   "title": "Wildcards: Starts With, Ends With, Contains",
+   "summary": "Use * to find part of a word.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The star stands for anything",
+     "html": "<p>The words of the task tell you where the * goes: “starts with”, “ends with”, “includes” or “contains”.</p><!--term--><p>Access adds the word Like for you: <strong>B*</strong> becomes <strong>Like \"B*\"</strong>.</p>",
+     "terms": [
+      {
+       "word": "Wildcard",
+       "say": "A sign that stands for unknown letters or digits, such as * or ?."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Wildcard",
+       "say": "A sign that stands for unknown letters or digits, such as * or ?"
+      }
+     ],
+     "remember": [
+      "B* starts with B. *B ends with B. *B* has B somewhere in it."
+     ],
+     "image": {
+      "src": "access-igcse/where-the-star-goes.svg",
+      "alt": "B star starts with B and finds Bass drum. Star bass ends with bass and finds Double bass. Star bass star has bass anywhere and finds both",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The task says: Street includes the word Road. What do you type?",
+     "options": [
+      "*Road*",
+      "Road",
+      "Road*",
+      "*Road"
+     ],
+     "answer": 0,
+     "explain": "The word can be anywhere, so there is a * on both sides.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which names does *o find?",
+     "options": [
+      "Cello",
+      "Trombone",
+      "Violin",
+      "Flute"
+     ],
+     "answer": 0,
+     "explain": "*o means: ends with o.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Find the drums",
+     "html": "<p>Find the instruments whose name <strong>ends with drum</strong>. Show <strong>InstrumentName</strong>, <strong>Family</strong> and <strong>Weight_kg</strong>. Save the query as <strong>Drums</strong>.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Weight_kg",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Bought",
+          "date"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          0.5,
+          4.5,
+          "2024-03-14",
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          3.2,
+          9,
+          "2023-11-02",
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          0.4,
+          5.25,
+          "2025-06-25",
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          0.8,
+          5,
+          "2024-01-18",
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          1.3,
+          6,
+          "2022-08-30",
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          2.1,
+          6.5,
+          "2025-05-07",
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          4.6,
+          7.75,
+          "2023-09-21",
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          5.4,
+          8.5,
+          "2025-12-12",
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          10.4,
+          12,
+          "2023-02-03",
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          2.6,
+          7.25,
+          "2024-10-09",
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          0.6,
+          2.5,
+          "2025-01-15",
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          8.2,
+          9.5,
+          "2022-05-19",
+          false
+         ]
+        ]
+       }
+      ],
+      "query": true,
+      "open": ""
+     },
+     "hint": "Type *drum under InstrumentName.",
+     "checks": [
+      {
+       "type": "query_fields",
+       "label": "The result shows the right fields in the right order",
+       "fail": "The result shows: {got}. Compare the names and the order with the task.",
+       "name": "Drums",
+       "is": [
+        "InstrumentName",
+        "Family",
+        "Weight_kg"
+       ],
+       "order": true
+      },
+      {
+       "type": "query_records",
+       "label": "The query finds the names that end with drum",
+       "fail": "The result has {got}. Check the criteria.",
+       "name": "Drums",
+       "where": {
+        "InstrumentName": "Like \"*drum\""
+       }
+      },
+      {
+       "type": "query_records",
+       "label": "It still works with new names",
+       "fail": "The query finds: {got}. The name must end with drum.",
+       "name": "Drums",
+       "where": {
+        "InstrumentName": "Like \"*drum\""
+       },
+       "also": [
+        [
+         "HL200",
+         "Steel drum",
+         "Percussion",
+         5,
+         6,
+         "2026-01-01",
+         true
+        ],
+        [
+         "HL201",
+         "Drum stool",
+         "Other",
+         5,
+         6,
+         "2026-01-01",
+         true
+        ]
+       ]
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Drums",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Drums"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Instruments]",
+      "[Add field InstrumentName]",
+      "[Add field Family]",
+      "[Add field Weight_kg]",
+      "Column InstrumentName: Criteria = *drum",
+      "[Run]",
+      "[Save Query1 as Drums]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "more-wildcards",
+   "title": "More Wildcards: ?, # and [ ]",
+   "summary": "Match one character, one digit or a group of letters.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One character at a time",
+     "html": "<p>The star stands for any number of characters. These stand for exactly <strong>one</strong>:</p><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">You type</th><th scope=\"col\">It finds</th><th scope=\"col\">Example</th></tr></thead><tbody><tr><td>?</td><td>one character</td><td>T?m finds Tom and Tim</td></tr><tr><td>#</td><td>one digit</td><td>HL10# finds HL101 to HL109</td></tr><tr><td>[a-c]*</td><td>starts with a, b or c</td><td>Asha, Bella, Carl</td></tr><tr><td>[!a]*</td><td>does not start with a</td><td>Tom, Mei, Ruth</td></tr></tbody></table></div><!--term-->",
+     "terms": [
+      {
+       "word": "Square brackets",
+       "say": "The signs [ ] in a wildcard. [a-c] means one letter from a to c, and [!a] means any letter but a."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Square brackets",
+       "say": "The signs [ ] in a wildcard. [a-c] means one letter from a to c, and [!a] means any letter but a"
+      }
+     ],
+     "remember": [
+      "? is one character, # is one digit, and [a-c] is one letter from a to c."
+     ],
+     "after": "<p>For # and [ ] type the word <strong>Like</strong> and the quotation marks yourself, such as <strong>Like \"HL10#\"</strong>. Without Like, Access may read these signs in a different way.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Like \"ZS#*\" find?",
+     "options": [
+      "Postcodes with ZS and then a digit",
+      "Postcodes that end with ZS",
+      "Only the postcode ZS",
+      "Postcodes with no digits"
+     ],
+     "answer": 0,
+     "explain": "# is one digit, and * is anything after it.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which names does Like \"[!T]*\" leave out?",
+     "options": [
+      "Trumpet and Trombone",
+      "Violin and Cello",
+      "Flute and Clarinet",
+      "Every name"
+     ],
+     "answer": 0,
+     "explain": "[!T] means: the first letter is not T.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Letters A to M",
+     "html": "<p>Find the customers whose <strong>Last_Name</strong> starts with a letter from <strong>A</strong> to <strong>M</strong>. Show <strong>Last_Name</strong> and <strong>Town</strong>. Save the query as <strong>A to M</strong>.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "First_Name",
+          "text"
+         ],
+         [
+          "Last_Name",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ],
+         [
+          "Postcode",
+          "text"
+         ],
+         [
+          "Member",
+          "yesno"
+         ],
+         [
+          "Discount",
+          "number",
+          {
+           "size": "Double"
+          }
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C01",
+          "Asha",
+          "Bell",
+          "12 Quay Street",
+          "Port Ellery",
+          "ZE1 4AB",
+          true,
+          0.1
+         ],
+         [
+          "C02",
+          "Tom",
+          "Reyes",
+          "3 Mill Lane",
+          "Saltmarsh",
+          "ZS2 7QD",
+          false,
+          0
+         ],
+         [
+          "C03",
+          "Mei",
+          "Lin",
+          "45 Harbour Road",
+          "Port Ellery",
+          "ZE1 9TF",
+          true,
+          0.15
+         ],
+         [
+          "C04",
+          "Omar",
+          "Said",
+          "8 Church Walk",
+          "Kittiwake Bay",
+          "ZK5 2LP",
+          false,
+          0
+         ],
+         [
+          "C05",
+          "Ruth",
+          "Cole",
+          "27 Beacon Hill",
+          "Saltmarsh",
+          "ZS2 1WN",
+          true,
+          0.1
+         ],
+         [
+          "C06",
+          "Jan",
+          "Novak",
+          "6 Station Road",
+          "Port Ellery",
+          "ZE3 5HC",
+          false,
+          0
+         ],
+         [
+          "C07",
+          "Lena",
+          "Ortiz",
+          "19 Orchard Close",
+          "Kittiwake Bay",
+          "ZK5 8RU",
+          true,
+          0.05
+         ],
+         [
+          "C08",
+          "Sam",
+          "Hart",
+          "2 Lantern Court",
+          "Saltmarsh",
+          null,
+          false,
+          0
+         ]
+        ]
+       }
+      ],
+      "query": true,
+      "open": ""
+     },
+     "hint": "Type Like \"[a-m]*\" under Last_Name.",
+     "checks": [
+      {
+       "type": "query_fields",
+       "label": "The result shows the right fields in the right order",
+       "fail": "The result shows: {got}. Compare the names and the order with the task.",
+       "name": "A to M",
+       "is": [
+        "Last_Name",
+        "Town"
+       ],
+       "order": true
+      },
+      {
+       "type": "query_records",
+       "label": "The query finds the names from A to M",
+       "fail": "The result has {got}. Check the criteria.",
+       "name": "A to M",
+       "where": {
+        "Last_Name": "Like \"[a-m]*\""
+       }
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as A to M",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "A to M"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Customers]",
+      "[Add field Last_Name]",
+      "[Add field Town]",
+      "Column Last_Name: Criteria = Like \"[a-m]*\"",
+      "[Run]",
+      "[Save Query1 as A to M]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sort-by-two-fields-in-any-order",
+   "title": "Sort by Two Fields in Any Order",
+   "summary": "Sort by one field and then another, when the fields show in a different order.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Left before right",
+     "html": "<p>With two sorts, Access uses the field on the <strong>left</strong> first.</p><p>The task may show Daily_Price before Family, but sort by Family first. Then add Family a second time, before Daily_Price, only for the sort.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Hidden sort field",
+       "say": "A second copy of a field that sorts the records but does not show in the result."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Hidden sort field",
+       "say": "A second copy of a field that sorts the records but does not show in the result"
+      }
+     ],
+     "remember": [
+      "Access sorts by the field on the left first. If the task wants a different order, add the sort field again and hide it."
+     ],
+     "after": "<div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Row</th><th scope=\"col\">Column 1</th><th scope=\"col\">Column 2</th><th scope=\"col\">Column 3</th></tr></thead><tbody><tr><td>Field</td><td>Family</td><td>Daily_Price</td><td>Family</td></tr><tr><td>Sort</td><td>Ascending</td><td>Descending</td><td></td></tr><tr><td>Show</td><td>no tick</td><td>tick</td><td>tick</td></tr></tbody></table></div>",
+     "access": {
+      "path": "Query Design > Show",
+      "note": "Take the tick out of <strong>Show</strong> for the extra field. A report can also do its own sort (Section 6)."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The grid has Town (Ascending) and then Last_Name (Ascending). How are the records sorted?",
+     "options": [
+      "By town, and in each town by last name",
+      "By last name, and then by town",
+      "By town only",
+      "By the primary key"
+     ],
+     "answer": 0,
+     "explain": "Town is on the left, so it is the main sort.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Your hidden sort field shows in the result. What did you forget?",
+     "options": [
+      "To clear the tick in Show",
+      "To save the query",
+      "To add a second table",
+      "To type criteria"
+     ],
+     "answer": 0,
+     "explain": "A field with no tick in Show still sorts.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Price first, but sorted by family",
+     "html": "<p>Make a query on <strong>Instruments</strong> that shows <strong>Daily_Price</strong>, <strong>Family</strong> and <strong>InstrumentName</strong>, in this order. Sort by <strong>Family</strong> in ascending order, and then by <strong>Daily_Price</strong> in descending order. Save it as <strong>By family</strong>.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Weight_kg",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Bought",
+          "date"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          0.5,
+          4.5,
+          "2024-03-14",
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          3.2,
+          9,
+          "2023-11-02",
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          0.4,
+          5.25,
+          "2025-06-25",
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          0.8,
+          5,
+          "2024-01-18",
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          1.3,
+          6,
+          "2022-08-30",
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          2.1,
+          6.5,
+          "2025-05-07",
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          4.6,
+          7.75,
+          "2023-09-21",
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          5.4,
+          8.5,
+          "2025-12-12",
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          10.4,
+          12,
+          "2023-02-03",
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          2.6,
+          7.25,
+          "2024-10-09",
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          0.6,
+          2.5,
+          "2025-01-15",
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          8.2,
+          9.5,
+          "2022-05-19",
+          false
+         ]
+        ]
+       }
+      ],
+      "query": true,
+      "open": ""
+     },
+     "hint": "Put a hidden copy of Family in the first column, with the sort Ascending.",
+     "checks": [
+      {
+       "type": "query_fields",
+       "label": "The result shows the right fields in the right order",
+       "fail": "The result shows: {got}. Compare the names and the order with the task.",
+       "name": "By family",
+       "is": [
+        "Daily_Price",
+        "Family",
+        "InstrumentName"
+       ],
+       "order": true
+      },
+      {
+       "type": "query_sorted",
+       "label": "Sorted by Family, then by Daily_Price (descending)",
+       "fail": "The query is {got}.",
+       "name": "By family",
+       "by": [
+        [
+         "Family"
+        ],
+        [
+         "Daily_Price",
+         "desc"
+        ]
+       ]
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as By family",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "By family"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Instruments]",
+      "[Add field Family]",
+      "Column Family: Sort = Ascending, Show = No",
+      "[Add field Daily_Price]",
+      "Column Daily_Price: Sort = Descending",
+      "[Add field Family]",
+      "[Add field InstrumentName]",
+      "[Run]",
+      "[Save Query1 as By family]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "silver-screen-props-store",
+   "title": "Quiz and Exam Task: Silver Screen Props Store",
+   "summary": "Answer the section quiz, then make two searches as in the exam.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Kind is Lamp or Clock, and Value is over 100. How many times do you type >100 when Lamp and Clock are in two rows?",
+     "options": [
+      "Twice",
+      "Once",
+      "Three times",
+      "Never"
+     ],
+     "answer": 0,
+     "explain": "The AND rule is needed in every row.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which criteria find names that contain glass?",
+     "options": [
+      "*glass*",
+      "glass",
+      "glass*",
+      "?glass?"
+     ],
+     "answer": 0,
+     "explain": "There can be letters before and after the word.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which criteria leave out the records with S2?",
+     "options": [
+      "Not \"S2\"",
+      "\"S2\"",
+      "Like \"S*\"",
+      "Is Null"
+     ],
+     "answer": 0,
+     "explain": "Not \"S2\" and <>\"S2\" do the same.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Exam tip",
+     "html": "<p><strong>Exam tip:</strong> take a screenshot of the query in <strong>Design View</strong>. Make the columns wide enough, so the examiner can read all the criteria.</p><p>Then count the records in the result. Does the number look right?</p>"
+    },
+    {
+     "type": "code",
+     "title": "Exam task: Silver Screen Props Store",
+     "html": "<p>A film studio keeps its props on shelves. The tables are linked already.</p><ol><li>Make a query that shows only the fields <strong>Prop_Name</strong>, <strong>Kind</strong>, <strong>Value</strong>, <strong>Room</strong> and <strong>Keeper</strong>, in this order. It finds the props where <strong>Kind</strong> is <strong>Lamp</strong> or <strong>Clock</strong>, and <strong>Value</strong> is <strong>100 or more</strong>. Sort by <strong>Kind</strong> in ascending order and then by <strong>Value</strong> in descending order. Save it as <strong>Lamps and clocks</strong>.</li><li>Make a query that shows only <strong>PropID</strong>, <strong>Prop_Name</strong>, <strong>Used_In</strong> and <strong>Made</strong>. It finds the props where <strong>Prop_Name</strong> includes the text <strong>garden</strong> or <strong>Used_In</strong> is empty. Sort by <strong>Made</strong>, newest first. Save it as <strong>Garden or not used</strong>.</li></ol>",
+     "base": {
+      "file": "props-store",
+      "tables": [
+       {
+        "name": "Shelves",
+        "fields": [
+         [
+          "ShelfID",
+          "text"
+         ],
+         [
+          "Room",
+          "text"
+         ],
+         [
+          "Keeper",
+          "text"
+         ]
+        ],
+        "key": "ShelfID",
+        "rows": [
+         [
+          "S1",
+          "North Hall",
+          "Ivy Marsh"
+         ],
+         [
+          "S2",
+          "North Hall",
+          "Leo Grant"
+         ],
+         [
+          "S3",
+          "Cellar",
+          "Ivy Marsh"
+         ],
+         [
+          "S4",
+          "Attic",
+          "Noor Aziz"
+         ]
+        ]
+       },
+       {
+        "name": "Props",
+        "fields": [
+         [
+          "PropID",
+          "text"
+         ],
+         [
+          "Prop_Name",
+          "text"
+         ],
+         [
+          "Kind",
+          "text"
+         ],
+         [
+          "Used_In",
+          "text"
+         ],
+         [
+          "Made",
+          "date"
+         ],
+         [
+          "Value",
+          "money"
+         ],
+         [
+          "Fragile",
+          "yesno"
+         ],
+         [
+          "ShelfID",
+          "text"
+         ]
+        ],
+        "key": "PropID",
+        "rows": [
+         [
+          "PR01",
+          "Crystal lamp",
+          "Lamp",
+          "Night Garden",
+          "2019-04-12",
+          180,
+          true,
+          "S1"
+         ],
+         [
+          "PR02",
+          "Desk lamp",
+          "Lamp",
+          "Paper Trail",
+          "2022-08-30",
+          35,
+          false,
+          "S3"
+         ],
+         [
+          "PR03",
+          "Garden lamp",
+          "Lamp",
+          "Night Garden",
+          "2024-02-06",
+          95,
+          true,
+          "S4"
+         ],
+         [
+          "PR04",
+          "Silver mirror",
+          "Mirror",
+          "The Clockmaker",
+          "2018-11-21",
+          240,
+          true,
+          "S1"
+         ],
+         [
+          "PR05",
+          "Hand mirror",
+          "Mirror",
+          null,
+          "2023-05-17",
+          60,
+          true,
+          "S2"
+         ],
+         [
+          "PR06",
+          "Tall clock",
+          "Clock",
+          "The Clockmaker",
+          "2018-10-02",
+          320,
+          true,
+          "S3"
+         ],
+         [
+          "PR07",
+          "Pocket clock",
+          "Clock",
+          "The Clockmaker",
+          "2021-01-25",
+          110,
+          false,
+          "S2"
+         ],
+         [
+          "PR08",
+          "Oak chair",
+          "Chair",
+          "Paper Trail",
+          "2020-07-08",
+          75,
+          false,
+          "S3"
+         ],
+         [
+          "PR09",
+          "Garden chair",
+          "Chair",
+          "Night Garden",
+          "2024-03-19",
+          45,
+          false,
+          "S4"
+         ],
+         [
+          "PR10",
+          "Glass vase",
+          "Vase",
+          null,
+          "2025-09-03",
+          130,
+          true,
+          "S1"
+         ],
+         [
+          "PR11",
+          "Stone vase",
+          "Vase",
+          "Night Garden",
+          "2022-06-14",
+          88,
+          false,
+          "S4"
+         ],
+         [
+          "PR12",
+          "Oil lamp",
+          "Lamp",
+          "The Clockmaker",
+          "2019-12-01",
+          150,
+          true,
+          "S2"
+         ]
+        ]
+       }
+      ],
+      "query": true,
+      "relate": true,
+      "relations": [
+       [
+        "Shelves",
+        "ShelfID",
+        "Props",
+        "ShelfID",
+        true
+       ]
+      ],
+      "open": ""
+     },
+     "hint": "In the first query, >=100 goes in both rows. In the second one, the two rules are in different rows.",
+     "checks": [
+      {
+       "type": "query_fields",
+       "label": "The result shows the right fields in the right order",
+       "fail": "The result shows: {got}. Compare the names and the order with the task.",
+       "name": "Lamps and clocks",
+       "is": [
+        "Prop_Name",
+        "Kind",
+        "Value",
+        "Room",
+        "Keeper"
+       ],
+       "order": true
+      },
+      {
+       "type": "query_records",
+       "label": "Lamps and clocks finds the right records",
+       "fail": "The result has {got}. Check the criteria.",
+       "name": "Lamps and clocks",
+       "where": [
+        {
+         "Kind": "\"Lamp\"",
+         "Value": ">=100"
+        },
+        {
+         "Kind": "\"Clock\"",
+         "Value": ">=100"
+        }
+       ]
+      },
+      {
+       "type": "query_sorted",
+       "label": "Lamps and clocks is sorted by Kind, then by Value (descending)",
+       "fail": "The query is {got}.",
+       "name": "Lamps and clocks",
+       "by": [
+        [
+         "Kind"
+        ],
+        [
+         "Value",
+         "desc"
+        ]
+       ]
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Lamps and clocks",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Lamps and clocks"
+      },
+      {
+       "type": "query_fields",
+       "label": "The result shows the right fields in the right order",
+       "fail": "The result shows: {got}. Compare the names and the order with the task.",
+       "name": "Garden or not used",
+       "is": [
+        "PropID",
+        "Prop_Name",
+        "Used_In",
+        "Made"
+       ],
+       "order": true
+      },
+      {
+       "type": "query_records",
+       "label": "Garden or not used finds the right records",
+       "fail": "The result has {got}. Check the criteria.",
+       "name": "Garden or not used",
+       "where": [
+        {
+         "Prop_Name": "Like \"*garden*\""
+        },
+        {
+         "Used_In": "Is Null"
+        }
+       ]
+      },
+      {
+       "type": "query_sorted",
+       "label": "Garden or not used is sorted by Made, newest first",
+       "fail": "The query is {got}.",
+       "name": "Garden or not used",
+       "by": [
+        [
+         "Made",
+         "desc"
+        ]
+       ]
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Garden or not used",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Garden or not used"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Shelves]",
+      "[Add table Props]",
+      "[Add field Prop_Name from Props]",
+      "[Add field Kind from Props]",
+      "[Add field Value from Props]",
+      "[Add field Room from Shelves]",
+      "[Add field Keeper from Shelves]",
+      "Column Kind: Criteria = Lamp, or = Clock, Sort = Ascending",
+      "Column Value: Criteria = >=100, or = >=100, Sort = Descending",
+      "[Run]",
+      "[Save Query1 as Lamps and clocks]",
+      "[Create a query in Design View]",
+      "[Add table Props]",
+      "[Add field PropID from Props]",
+      "[Add field Prop_Name from Props]",
+      "[Add field Used_In from Props]",
+      "[Add field Made from Props]",
+      "Column Prop_Name: Criteria = *garden*",
+      "Column Used_In: or = Is Null",
+      "Column Made: Sort = Descending",
+      "[Run]",
+      "[Save Query1 as Garden or not used]"
+     ]
+    }
+   ]
+  }
+ ]
+}

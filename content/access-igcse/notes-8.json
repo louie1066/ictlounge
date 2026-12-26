@@ -1,0 +1,184 @@
+{
+ "title": "Section 8 Notes: Data Entry Forms",
+ "summary": "Notes for Access for IGCSE ICT Section 8: good form design, titles, fonts, spacing, drop-down menus, check boxes and radio buttons.",
+ "concepts": [
+  {
+   "id": "what-makes-a-good-form",
+   "lesson": "what-makes-a-good-form",
+   "title": "What makes a good form",
+   "intro": "<p>A good form helps people type the right data.</p>",
+   "terms": [
+    {
+     "term": "Data entry form",
+     "say": "A form for typing new records in a table, one record at a time."
+    },
+    {
+     "term": "Good form design",
+     "say": "A layout that helps people type the right data quickly, with clear labels, enough space and suitable controls."
+    }
+   ],
+   "steps": [
+    "Choose the fields that people must fill in.",
+    "Put them in an order that makes sense.",
+    "Give the form a clear title.",
+    "Write labels in everyday words.",
+    "Choose the best control for each field."
+   ],
+   "images": [
+    {
+     "src": "access-igcse/a-poor-form-and-a-good-form.svg",
+     "alt": "Left: a poor form with no title, labels such as fld1 and boxes that touch. Right: a good form with the title New instrument, clear labels, equal spaces, a drop-down list, radio buttons and a check box",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Labels such as Daily_Price",
+     "why": "This is a name for the database, not for people.",
+     "right": "Price per day"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "A good form has a clear title, clear labels and the right kind of control for each field."
+   ]
+  },
+  {
+   "id": "title-labels-and-fonts",
+   "lesson": "title-labels-and-fonts",
+   "title": "Title, labels and fonts",
+   "intro": "<p>Letters must be easy to read.</p>",
+   "terms": [
+    {
+     "term": "Control",
+     "say": "Any part of a form, such as a label, a text box, a drop-down list or a button."
+    },
+    {
+     "term": "Font style",
+     "say": "The look of the letters, such as Arial, bold or size 12."
+    }
+   ],
+   "steps": [
+    "Choose one plain font.",
+    "Make the title the biggest text.",
+    "Give the labels and boxes a size such as 11 or 12."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Three fonts and four colours",
+     "why": "The form looks messy and is hard to read.",
+     "right": "One font, with a bigger title"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Use one easy font. Make the title bigger than the labels, and the labels easy to read."
+   ]
+  },
+  {
+   "id": "spacing-and-white-space",
+   "lesson": "spacing-and-white-space",
+   "title": "Spacing and white space",
+   "intro": "<p>Space keeps the parts of a form apart.</p>",
+   "terms": [
+    {
+     "term": "White space",
+     "say": "The empty space on a form. It keeps the parts apart, so the form is easy to read."
+    }
+   ],
+   "steps": [
+    "Give all the fields the same gap.",
+    "Make each box wide enough for its longest value.",
+    "Leave some empty space around the edges."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Boxes that touch",
+     "why": "People type in the wrong box.",
+     "right": "The same space between all the boxes"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Leave the same space between all the fields. Do not fill every part of the form."
+   ]
+  },
+  {
+   "id": "drop-down-menus-and-check-boxes",
+   "lesson": "drop-down-menus-and-check-boxes",
+   "title": "Drop-down menus and check boxes",
+   "intro": "<p>People choose, so they make fewer mistakes.</p>",
+   "terms": [
+    {
+     "term": "Drop-down menu",
+     "say": "A box with a list of choices. In Access it is called a combo box."
+    },
+    {
+     "term": "Check box",
+     "say": "A small box that you tick for Yes. Use it for a Yes/No field."
+    }
+   ],
+   "steps": [
+    "Is the answer yes or no? Use a check box.",
+    "Is there a list of possible answers? Use a drop-down menu.",
+    "Type each choice on its own line in the wizard."
+   ],
+   "images": [
+    {
+     "src": "access-igcse/which-control-do-i-need.svg",
+     "alt": "Yes or no: a check box. A few choices, one answer: radio buttons. A long list of choices: a drop-down menu. Anything else: a text box",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "A drop-down menu for a name",
+     "why": "There are too many possible names.",
+     "right": "A text box"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Use a drop-down menu for a list of choices, and a check box for yes or no."
+   ]
+  },
+  {
+   "id": "radio-buttons",
+   "lesson": "radio-buttons",
+   "title": "Radio buttons",
+   "intro": "<p>In a group of radio buttons, only one can be on.</p>",
+   "terms": [
+    {
+     "term": "Radio buttons",
+     "say": "A group of round buttons. You can choose only one of them."
+    },
+    {
+     "term": "Option group",
+     "say": "The name in Access for a group of radio buttons. It stores the number of the choice."
+    }
+   ],
+   "steps": [
+    "Check that the field is a Number field.",
+    "Add an option group.",
+    "Type a label for each button.",
+    "Link the group to the field."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "An option group for a Short Text field",
+     "why": "The group stores a number, not words.",
+     "right": "A Number field, or a drop-down menu"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Use radio buttons for a few choices when only one can be right. The table stores a number."
+   ]
+  }
+ ]
+}

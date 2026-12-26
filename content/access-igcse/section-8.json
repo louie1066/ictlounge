@@ -1,0 +1,1856 @@
+{
+ "lessons": [
+  {
+   "id": "what-makes-a-good-form",
+   "title": "What Makes a Good Form",
+   "summary": "Compare a poor form with a good one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Help people type the right data",
+     "html": "<p>A form is often used by somebody who has never seen the database.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Data entry form",
+       "say": "A form for typing new records in a table, one record at a time."
+      },
+      {
+       "word": "Good form design",
+       "say": "A layout that helps people type the right data quickly, with clear labels, enough space and suitable controls."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Data entry form",
+       "say": "A form for typing new records in a table, one record at a time"
+      },
+      {
+       "code": "Good form design",
+       "say": "A layout that helps people type the right data quickly, with clear labels, enough space and suitable controls"
+      }
+     ],
+     "remember": [
+      "A good form has a clear title, clear labels and the right kind of control for each field."
+     ],
+     "image": {
+      "src": "access-igcse/a-poor-form-and-a-good-form.svg",
+      "alt": "Left: a poor form with no title, labels such as fld1 and boxes that touch. Right: a good form with the title New instrument, clear labels, equal spaces, a drop-down list, radio buttons and a check box",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<ul><li>a title that says what the form is for</li><li>labels in words that everybody knows</li><li>the fields in an order that makes sense</li><li>the same space between the fields</li><li>lists and buttons, so there is less to type</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which label is best for the field Daily_Price?",
+     "options": [
+      "Price per day",
+      "Daily_Price",
+      "fld4",
+      "DP"
+     ],
+     "answer": 0,
+     "explain": "It uses everyday words. A field name with _ is for the database.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does a good form use lists and buttons?",
+     "options": [
+      "People make fewer typing mistakes",
+      "The table gets fewer fields",
+      "The form prints faster",
+      "The records sort themselves"
+     ],
+     "answer": 0,
+     "explain": "They choose from the right values, so they cannot spell them wrong.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Make a form",
+     "html": "<p>Use the <strong>Form Wizard</strong> on the table <strong>Stock</strong>. Put these fields on the form, in this order: <strong>InstrumentID</strong>, <strong>InstrumentName</strong>, <strong>Family</strong>, <strong>Daily_Price</strong>, <strong>Available</strong>. Choose <strong>Columnar</strong> and the title <strong>Stock form</strong>.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Stock",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Condition",
+          "number"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          4.5,
+          2,
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          9,
+          2,
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          5.25,
+          1,
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          5,
+          3,
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          6,
+          3,
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          6.5,
+          1,
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          7.75,
+          2,
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          8.5,
+          1,
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          12,
+          2,
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          7.25,
+          2,
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          2.5,
+          1,
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          9.5,
+          3,
+          false
+         ]
+        ]
+       }
+      ],
+      "form": true,
+      "formMore": true,
+      "open": ""
+     },
+     "hint": "Do not add Condition.",
+     "checks": [
+      {
+       "type": "form_fields",
+       "label": "The five fields are there, in the right order",
+       "fail": "The form has: {got}.",
+       "name": "Stock form",
+       "is": [
+        "InstrumentID",
+        "InstrumentName",
+        "Family",
+        "Daily_Price",
+        "Available"
+       ],
+       "order": true
+      },
+      {
+       "type": "form_layout",
+       "label": "The layout is columnar",
+       "fail": "The layout is {got}.",
+       "name": "Stock form",
+       "is": "columnar"
+      },
+      {
+       "type": "form_saved",
+       "label": "The form is saved as Stock form",
+       "fail": "The form is {got}. Save it.",
+       "name": "Stock form"
+      }
+     ],
+     "solution": [
+      "[Form Wizard: Stock; InstrumentID, InstrumentName, Family, Daily_Price, Available; Columnar; Stock form]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "title-labels-and-fonts",
+   "title": "A Clear Title, Clear Labels and Suitable Fonts",
+   "summary": "Choose the words, the font and the sizes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Easy to read",
+     "html": "<p>Everything on a form is a control. You can change its words and its letters.</p><!--term--><!--term--><p>The title is the biggest. Labels and boxes need a size that everybody can read, such as 11 or 12.</p>",
+     "terms": [
+      {
+       "word": "Control",
+       "say": "Any part of a form, such as a label, a text box, a drop-down list or a button."
+      },
+      {
+       "word": "Font style",
+       "say": "The look of the letters, such as Arial, bold or size 12."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Control",
+       "say": "Any part of a form, such as a label, a text box, a drop-down list or a button"
+      },
+      {
+       "code": "Font style",
+       "say": "The look of the letters, such as Arial, bold or size 12"
+      }
+     ],
+     "remember": [
+      "Use one easy font. Make the title bigger than the labels, and the labels easy to read."
+     ],
+     "access": {
+      "path": "Form Layout Design > Format > Font",
+      "note": "Click a label or a box first. To choose more than one, hold <kbd>Ctrl</kbd> and click. Click the title and type to change it."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which sizes fit a form best?",
+     "options": [
+      "Title 20, labels 12",
+      "Title 12, labels 20",
+      "Title 8, labels 8",
+      "Title 28, labels 28"
+     ],
+     "answer": 0,
+     "explain": "The title stands out, and the labels are easy to read.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which font is suitable for a form?",
+     "options": [
+      "Arial",
+      "Comic Sans MS in five colours",
+      "A font like handwriting",
+      "A font with only capitals"
+     ],
+     "answer": 0,
+     "explain": "A plain font is easy to read on a screen.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Mend the letters",
+     "html": "<p>On the form <strong>Stock form</strong>, the letters are hard to read. In Layout View:</p><ol><li>Change the title to <strong>Add a new instrument</strong>.</li><li>Change the label of <strong>InstrumentName</strong> to <strong>Name of instrument</strong>.</li><li>Click <strong>Font</strong>. Give the title a size of <strong>20</strong> or more, and the labels and boxes a size from <strong>11</strong> to <strong>14</strong>.</li></ol><p>Save the form.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Stock",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Condition",
+          "number"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          4.5,
+          2,
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          9,
+          2,
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          5.25,
+          1,
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          5,
+          3,
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          6,
+          3,
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          6.5,
+          1,
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          7.75,
+          2,
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          8.5,
+          1,
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          12,
+          2,
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          7.25,
+          2,
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          2.5,
+          1,
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          9.5,
+          3,
+          false
+         ]
+        ]
+       }
+      ],
+      "form": true,
+      "formMore": true,
+      "open": "Stock form",
+      "forms": [
+       {
+        "name": "Stock form",
+        "of": "Stock",
+        "title": "Form1",
+        "boxes": [
+         [
+          "InstrumentID",
+          {
+           "label": "Instrument ID",
+           "width": 10
+          }
+         ],
+         [
+          "InstrumentName",
+          {
+           "width": 18
+          }
+         ],
+         "Family"
+        ],
+        "view": "layout",
+        "style": {
+         "font": "Arial",
+         "title": 9,
+         "labels": 8,
+         "boxes": 8
+        }
+       }
+      ]
+     },
+     "hint": "The button Font is in the ribbon in Layout View.",
+     "checks": [
+      {
+       "type": "form_title",
+       "label": "The title is Add a new instrument",
+       "fail": "The title is {got}.",
+       "name": "Stock form",
+       "is": "Add a new instrument"
+      },
+      {
+       "type": "form_labels",
+       "label": "The label is Name of instrument",
+       "fail": "I found: {got}.",
+       "name": "Stock form",
+       "is": {
+        "InstrumentName": "Name of instrument"
+       }
+      },
+      {
+       "type": "form_font",
+       "label": "The title has the size 20 or more",
+       "fail": "The title is {got}.",
+       "name": "Stock form",
+       "part": "title",
+       "min": 20
+      },
+      {
+       "type": "form_font",
+       "label": "The labels have a size from 11 to 14",
+       "fail": "The labels are {got}.",
+       "name": "Stock form",
+       "part": "labels",
+       "min": 11,
+       "max": 14
+      },
+      {
+       "type": "form_font",
+       "label": "The boxes have a size from 11 to 14",
+       "fail": "The boxes are {got}.",
+       "name": "Stock form",
+       "part": "boxes",
+       "min": 11,
+       "max": 14
+      },
+      {
+       "type": "form_saved",
+       "label": "The form is saved as Stock form",
+       "fail": "The form is {got}. Save it.",
+       "name": "Stock form"
+      }
+     ],
+     "solution": [
+      "Form title: Add a new instrument",
+      "Box InstrumentName: Label = Name of instrument",
+      "[Form font: Title = 20, Labels = 12, Boxes = 12]",
+      "[Save Stock form]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spacing-and-white-space",
+   "title": "Spacing and White Space",
+   "summary": "Leave enough room between the fields and inside the boxes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Empty space is useful",
+     "html": "<p>When boxes touch, people skip one by mistake.</p><!--term--><p>Think about three kinds of space:</p><ul><li><strong>between the fields</strong>: the same gap everywhere;</li><li><strong>in the box</strong>: wide enough for the longest value;</li><li><strong>between the characters</strong>: letters that are not too close together.</li></ul>",
+     "terms": [
+      {
+       "word": "White space",
+       "say": "The empty space on a form. It keeps the parts apart, so the form is easy to read."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "White space",
+       "say": "The empty space on a form. It keeps the parts apart, so the form is easy to read"
+      }
+     ],
+     "remember": [
+      "Leave the same space between all the fields. Do not fill every part of the form."
+     ],
+     "access": {
+      "path": "Form Layout Design > Arrange > Control Padding",
+      "note": "In Design View you can also use <strong>Size/Space</strong> &gt; <strong>Equal Vertical</strong>. For the space between characters, open the Property Sheet of a box and set <strong>Text Align</strong> to <strong>Distribute</strong>. It spreads the characters over the whole box."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What is white space?",
+     "options": [
+      "The empty space between the parts of a form",
+      "A box with no data",
+      "A white background colour",
+      "A field that you cannot see"
+     ],
+     "answer": 0,
+     "explain": "It can have any colour. It is the space with nothing in it.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "The name Double bass shows as Double b. What do you change?",
+     "options": [
+      "The width of its box",
+      "The title of the form",
+      "The space between the fields",
+      "The data type of the field"
+     ],
+     "answer": 0,
+     "explain": "The box is too narrow for the value.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Give it some air",
+     "html": "<p>The boxes of <strong>Stock form</strong> touch each other, and two are too narrow. In Layout View:</p><ol><li>Click <strong>Spacing</strong> and choose <strong>Medium</strong> or <strong>Wide</strong>.</li><li>Make the boxes of <strong>InstrumentName</strong> and <strong>Family</strong> wide enough for their longest value.</li></ol><p>Save the form.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Stock",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Condition",
+          "number"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          4.5,
+          2,
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          9,
+          2,
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          5.25,
+          1,
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          5,
+          3,
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          6,
+          3,
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          6.5,
+          1,
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          7.75,
+          2,
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          8.5,
+          1,
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          12,
+          2,
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          7.25,
+          2,
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          2.5,
+          1,
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          9.5,
+          3,
+          false
+         ]
+        ]
+       }
+      ],
+      "form": true,
+      "formMore": true,
+      "open": "Stock form",
+      "forms": [
+       {
+        "name": "Stock form",
+        "of": "Stock",
+        "title": "New instrument",
+        "boxes": [
+         [
+          "InstrumentID",
+          {
+           "label": "Instrument ID",
+           "width": 10
+          }
+         ],
+         [
+          "InstrumentName",
+          {
+           "label": "Name",
+           "width": 6
+          }
+         ],
+         [
+          "Family",
+          {
+           "width": 5
+          }
+         ],
+         [
+          "Daily_Price",
+          {
+           "label": "Price per day",
+           "width": 10
+          }
+         ]
+        ],
+        "view": "layout"
+       }
+      ]
+     },
+     "hint": "Click a box and then Wider, or drag its right edge.",
+     "checks": [
+      {
+       "type": "form_gap",
+       "label": "There is space between the fields",
+       "fail": "There is {got}. Choose Medium or Wide.",
+       "name": "Stock form",
+       "min": 8
+      },
+      {
+       "type": "form_size",
+       "label": "No value is cut off",
+       "fail": "{got}.",
+       "name": "Stock form",
+       "fields": [
+        "InstrumentName",
+        "Family"
+       ]
+      },
+      {
+       "type": "form_saved",
+       "label": "The form is saved as Stock form",
+       "fail": "The form is {got}. Save it.",
+       "name": "Stock form"
+      }
+     ],
+     "solution": [
+      "[Form spacing: 8]",
+      "Box InstrumentName: Width = 14",
+      "Box Family: Width = 14",
+      "[Save Stock form]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "drop-down-menus-and-check-boxes",
+   "title": "Drop-Down Menus and Check Boxes",
+   "summary": "Give people a list to choose from, and a box to tick.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Choose, do not type",
+     "html": "<p>Family has only five possible values. A list saves typing and stops spelling mistakes.</p><!--term--><!--term--><p>A Yes/No field gets a check box by itself when you make a form.</p>",
+     "terms": [
+      {
+       "word": "Drop-down menu",
+       "say": "A box with a list of choices. In Access it is called a combo box."
+      },
+      {
+       "word": "Check box",
+       "say": "A small box that you tick for Yes. Use it for a Yes/No field."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Drop-down menu",
+       "say": "A box with a list of choices. In Access it is called a combo box"
+      },
+      {
+       "code": "Check box",
+       "say": "A small box that you tick for Yes. Use it for a Yes/No field"
+      }
+     ],
+     "remember": [
+      "Use a drop-down menu for a list of choices, and a check box for yes or no."
+     ],
+     "image": {
+      "src": "access-igcse/which-control-do-i-need.svg",
+      "alt": "Yes or no: a check box. A few choices, one answer: radio buttons. A long list of choices: a drop-down menu. Anything else: a text box",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Form Design > Controls > Combo Box",
+      "note": "In the wizard, choose <strong>I will type in the values that I want</strong>. Then choose <strong>Store that value in this field</strong> and pick the field."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which field suits a check box?",
+     "options": [
+      "Has the person paid?",
+      "Which town do they live in?",
+      "What is their name?",
+      "How old are they?"
+     ],
+     "answer": 0,
+     "explain": "The answer is yes or no.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which field suits a drop-down menu best?",
+     "options": [
+      "Day of the week",
+      "Name of the customer’s dog",
+      "Price of the ticket",
+      "Comments"
+     ],
+     "answer": 0,
+     "explain": "There are only seven choices, and they never change.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "A list of families",
+     "html": "<p>In Layout View of <strong>Stock form</strong>, click the box of <strong>Family</strong> and then <strong>Controls</strong>. Make it a drop-down list with these five choices: <strong>Strings</strong>, <strong>Woodwind</strong>, <strong>Brass</strong>, <strong>Percussion</strong>, <strong>Keyboards</strong>. Save the form.</p><p>Then go to Form View. The trumpet (record 5) is available again. Tick its check box.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Stock",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Condition",
+          "number"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          4.5,
+          2,
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          9,
+          2,
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          5.25,
+          1,
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          5,
+          3,
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          6,
+          3,
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          6.5,
+          1,
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          7.75,
+          2,
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          8.5,
+          1,
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          12,
+          2,
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          7.25,
+          2,
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          2.5,
+          1,
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          9.5,
+          3,
+          false
+         ]
+        ]
+       }
+      ],
+      "form": true,
+      "formMore": true,
+      "open": "Stock form",
+      "forms": [
+       {
+        "name": "Stock form",
+        "of": "Stock",
+        "title": "New instrument",
+        "boxes": [
+         [
+          "InstrumentID",
+          {
+           "label": "Instrument ID",
+           "width": 10
+          }
+         ],
+         [
+          "InstrumentName",
+          {
+           "label": "Name",
+           "width": 18
+          }
+         ],
+         [
+          "Family",
+          {
+           "width": 14
+          }
+         ],
+         [
+          "Daily_Price",
+          {
+           "label": "Price per day",
+           "width": 10
+          }
+         ],
+         "Available"
+        ],
+        "view": "layout",
+        "style": {
+         "gap": 8,
+         "title": 18
+        }
+       }
+      ]
+     },
+     "hint": "Choose Combo Box and type each choice on its own line.",
+     "checks": [
+      {
+       "type": "form_control",
+       "label": "Family is a drop-down list with the five choices",
+       "fail": "Family has {got}.",
+       "name": "Stock form",
+       "field": "Family",
+       "is": "combo",
+       "list": [
+        "Strings",
+        "Woodwind",
+        "Brass",
+        "Percussion",
+        "Keyboards"
+       ]
+      },
+      {
+       "type": "form_saved",
+       "label": "The form is saved as Stock form",
+       "fail": "The form is {got}. Save it.",
+       "name": "Stock form"
+      },
+      {
+       "type": "record",
+       "label": "The trumpet is available",
+       "fail": "Available for the trumpet is {got}.",
+       "table": "Stock",
+       "find": {
+        "InstrumentID": "HL105"
+       },
+       "is": {
+        "Available": true
+       }
+      }
+     ],
+     "solution": [
+      "Box Family: Control = Combo Box, List = Strings; Woodwind; Brass; Percussion; Keyboards",
+      "[Save Stock form]",
+      "[Go to Form View]",
+      "Record 5: Available = Yes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "radio-buttons",
+   "title": "Radio Buttons",
+   "summary": "Let people choose one of a few answers.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Only one can be on",
+     "html": "<p>When you click one radio button, the others go off.</p><!--term--><p>Access stores a <strong>number</strong>: 1 for the first button, 2 for the second one. So the field must be a Number field.</p><!--term--><p>Try it: click <strong>Old</strong>. Then open the table Stock and look at Condition.</p>",
+     "terms": [
+      {
+       "word": "Radio buttons",
+       "say": "A group of round buttons. You can choose only one of them."
+      },
+      {
+       "word": "Option group",
+       "say": "The name in Access for a group of radio buttons. It stores the number of the choice."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Radio buttons",
+       "say": "A group of round buttons. You can choose only one of them"
+      },
+      {
+       "code": "Option group",
+       "say": "The name in Access for a group of radio buttons. It stores the number of the choice"
+      }
+     ],
+     "remember": [
+      "Use radio buttons for a few choices when only one can be right. The table stores a number."
+     ],
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Stock",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Condition",
+          "number"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          4.5,
+          2,
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          9,
+          2,
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          5.25,
+          1,
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          5,
+          3,
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          6,
+          3,
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          6.5,
+          1,
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          7.75,
+          2,
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          8.5,
+          1,
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          12,
+          2,
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          7.25,
+          2,
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          2.5,
+          1,
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          9.5,
+          3,
+          false
+         ]
+        ]
+       }
+      ],
+      "form": true,
+      "formMore": true,
+      "open": "Condition form",
+      "forms": [
+       {
+        "name": "Condition form",
+        "of": "Stock",
+        "title": "New instrument",
+        "boxes": [
+         [
+          "InstrumentName",
+          {
+           "label": "Name",
+           "width": 18
+          }
+         ],
+         [
+          "Condition",
+          {
+           "width": 16,
+           "control": "radio",
+           "list": [
+            "New",
+            "Good",
+            "Old"
+           ]
+          }
+         ]
+        ],
+        "view": "form",
+        "style": {
+         "gap": 8
+        }
+       }
+      ]
+     },
+     "after": "<p>Condition is 3 now, because Old is the third button.</p>",
+     "access": {
+      "path": "Form Design > Controls > Option Group",
+      "note": "The wizard asks for the label names, a default choice, the values (1, 2, 3), the field and the style. Choose <strong>Option buttons</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Can you choose two radio buttons in one group?",
+     "options": [
+      "No, only one",
+      "Yes, all of them",
+      "Yes, but only two",
+      "Only in Form View"
+     ],
+     "answer": 0,
+     "explain": "For more than one answer, use check boxes.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Why can the field Family, a Short Text field, not use an option group?",
+     "options": [
+      "An option group stores a number",
+      "Its values are too long",
+      "It has too many records",
+      "It is not the primary key"
+     ],
+     "answer": 0,
+     "explain": "Text does not fit. Use a drop-down menu for text.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "New, Good or Old",
+     "html": "<p>In Layout View of <strong>Stock form</strong>, change <strong>Condition</strong> to an option group with the choices <strong>New</strong>, <strong>Good</strong> and <strong>Old</strong>, in this order. Save the form.</p><p>In Form View, add a new instrument: ID <strong>HL113</strong>, name <strong>Tuba</strong>, family <strong>Brass</strong>, price <strong>8.00</strong>, condition <strong>Good</strong>, available.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Stock",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Condition",
+          "number"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          4.5,
+          2,
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          9,
+          2,
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          5.25,
+          1,
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          5,
+          3,
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          6,
+          3,
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          6.5,
+          1,
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          7.75,
+          2,
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          8.5,
+          1,
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          12,
+          2,
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          7.25,
+          2,
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          2.5,
+          1,
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          9.5,
+          3,
+          false
+         ]
+        ]
+       }
+      ],
+      "form": true,
+      "formMore": true,
+      "open": "Stock form",
+      "forms": [
+       {
+        "name": "Stock form",
+        "of": "Stock",
+        "title": "New instrument",
+        "boxes": [
+         [
+          "InstrumentID",
+          {
+           "label": "Instrument ID",
+           "width": 10
+          }
+         ],
+         [
+          "InstrumentName",
+          {
+           "label": "Name",
+           "width": 18
+          }
+         ],
+         [
+          "Family",
+          {
+           "width": 14,
+           "control": "combo",
+           "list": [
+            "Strings",
+            "Woodwind",
+            "Brass",
+            "Percussion",
+            "Keyboards"
+           ]
+          }
+         ],
+         [
+          "Daily_Price",
+          {
+           "label": "Price per day",
+           "width": 10
+          }
+         ],
+         [
+          "Condition",
+          {
+           "width": 10
+          }
+         ],
+         "Available"
+        ],
+        "view": "layout",
+        "style": {
+         "gap": 8,
+         "title": 18
+        }
+       }
+      ]
+     },
+     "hint": "Click the box of Condition, then Controls. Use the New button for the new record.",
+     "checks": [
+      {
+       "type": "form_control",
+       "label": "Condition has the three radio buttons, in this order",
+       "fail": "Condition has {got}.",
+       "name": "Stock form",
+       "field": "Condition",
+       "is": "radio",
+       "list": [
+        "New",
+        "Good",
+        "Old"
+       ]
+      },
+      {
+       "type": "form_saved",
+       "label": "The form is saved as Stock form",
+       "fail": "The form is {got}. Save it.",
+       "name": "Stock form"
+      },
+      {
+       "type": "record",
+       "label": "The tuba is in the table, with the condition Good (2)",
+       "fail": "The new record is not right yet: {got}.",
+       "table": "Stock",
+       "find": {
+        "InstrumentID": "HL113"
+       },
+       "is": {
+        "InstrumentName": "Tuba",
+        "Family": "Brass",
+        "Daily_Price": 8,
+        "Condition": 2,
+        "Available": true
+       }
+      },
+      {
+       "type": "unchanged",
+       "label": "The old records did not change",
+       "fail": "The record {got} is different.",
+       "table": "Stock"
+      }
+     ],
+     "solution": [
+      "Box Condition: Control = Option Group, List = New; Good; Old",
+      "[Save Stock form]",
+      "[Go to Form View]",
+      "New record: InstrumentID = HL113, InstrumentName = Tuba, Family = Brass, Daily_Price = 8, Condition = 2, Available = Yes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sky-high-drone-race",
+   "title": "Quiz and Exam Task: Sky High Drone Race",
+   "summary": "Answer the section quiz, then design a whole data entry form.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "A form asks: What size of T-shirt? S, M, L or XL. Only one is possible. What fits well?",
+     "options": [
+      "Radio buttons",
+      "Four check boxes",
+      "A long text box",
+      "A second form"
+     ],
+     "answer": 0,
+     "explain": "There are four choices and only one answer.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which is a sign of good form design?",
+     "options": [
+      "The same space between all the fields",
+      "Four different fonts",
+      "No labels",
+      "All the text in size 8"
+     ],
+     "answer": 0,
+     "explain": "Equal spaces make a form easy to follow.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Access store for the third button of an option group?",
+     "options": [
+      "3",
+      "The word on the button",
+      "Yes",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "It stores the number of the button.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Exam tip",
+     "html": "<p><strong>Exam tip:</strong> a form task lists what you need: the fields, the controls and the title. Tick each one.</p><p>Take a screenshot of the form in <strong>Form View</strong>, with a record in it.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Exam task: Sky High Drone Race",
+     "html": "<p>A drone race needs a form for new pilots. Using the table <strong>Pilots</strong>:</p><ol><li>Make a <strong>columnar</strong> form with all the fields, except <strong>Fee</strong>. Keep the order of the table. Save it as <strong>Pilot form</strong>.</li><li>Its title is <strong>Sign Up for the Drone Race</strong>, with the size <strong>18</strong> or more.</li><li>Change the label of <strong>Own_Drone</strong> to <strong>I bring my own drone</strong>.</li><li>Make <strong>Race_Class</strong> a <strong>drop-down menu</strong> with Speed, Tricks and Obstacle.</li><li>Make <strong>Skill_Level</strong> a group of <strong>radio buttons</strong> with Beginner, Average and Expert, in this order.</li><li>Leave a <strong>medium</strong> or <strong>wide</strong> space between the fields. No value may be cut off. Save the form.</li><li>With the form, add this pilot: <strong>DR06</strong>, <strong>Max Rivera</strong>, <strong>Obstacle</strong>, <strong>Expert</strong>, <strong>12-Jun-2027</strong>, with his own drone.</li></ol>",
+     "base": {
+      "file": "drone-race",
+      "tables": [
+       {
+        "name": "Pilots",
+        "fields": [
+         [
+          "PilotID",
+          "text"
+         ],
+         [
+          "Pilot_Name",
+          "text"
+         ],
+         [
+          "Race_Class",
+          "text"
+         ],
+         [
+          "Skill_Level",
+          "number"
+         ],
+         [
+          "Race_Date",
+          "date"
+         ],
+         [
+          "Own_Drone",
+          "yesno"
+         ],
+         [
+          "Fee",
+          "money"
+         ]
+        ],
+        "key": "PilotID",
+        "rows": [
+         [
+          "DR01",
+          "Mila Stone",
+          "Speed",
+          2,
+          "2027-06-05",
+          true,
+          12
+         ],
+         [
+          "DR02",
+          "Theo Banks",
+          "Tricks",
+          1,
+          "2027-06-05",
+          false,
+          18
+         ],
+         [
+          "DR03",
+          "Zara Khan",
+          "Obstacle",
+          3,
+          "2027-06-06",
+          true,
+          12
+         ],
+         [
+          "DR04",
+          "Eli Turner",
+          "Speed",
+          1,
+          "2027-06-06",
+          false,
+          18
+         ],
+         [
+          "DR05",
+          "Nina Perez",
+          "Tricks",
+          2,
+          "2027-06-12",
+          true,
+          12
+         ]
+        ]
+       }
+      ],
+      "form": true,
+      "formMore": true,
+      "open": ""
+     },
+     "hint": "Make the form with the Form Wizard. Then use Controls, Font and Spacing in Layout View.",
+     "checks": [
+      {
+       "type": "form_fields",
+       "label": "The six fields are there, in the right order",
+       "fail": "The form has: {got}.",
+       "name": "Pilot form",
+       "is": [
+        "PilotID",
+        "Pilot_Name",
+        "Race_Class",
+        "Skill_Level",
+        "Race_Date",
+        "Own_Drone"
+       ],
+       "order": true
+      },
+      {
+       "type": "form_title",
+       "label": "The title is exact",
+       "fail": "The title is {got}.",
+       "name": "Pilot form",
+       "is": "Sign Up for the Drone Race"
+      },
+      {
+       "type": "form_font",
+       "label": "The title has the size 18 or more",
+       "fail": "The title is {got}.",
+       "name": "Pilot form",
+       "part": "title",
+       "min": 18
+      },
+      {
+       "type": "form_labels",
+       "label": "The label of Own_Drone is right",
+       "fail": "I found: {got}.",
+       "name": "Pilot form",
+       "is": {
+        "Own_Drone": "I bring my own drone"
+       }
+      },
+      {
+       "type": "form_control",
+       "label": "Race_Class is a drop-down menu",
+       "fail": "Race_Class has {got}.",
+       "name": "Pilot form",
+       "field": "Race_Class",
+       "is": "combo",
+       "list": [
+        "Speed",
+        "Tricks",
+        "Obstacle"
+       ]
+      },
+      {
+       "type": "form_control",
+       "label": "Skill_Level has three radio buttons",
+       "fail": "Skill_Level has {got}.",
+       "name": "Pilot form",
+       "field": "Skill_Level",
+       "is": "radio",
+       "list": [
+        "Beginner",
+        "Average",
+        "Expert"
+       ]
+      },
+      {
+       "type": "form_gap",
+       "label": "There is space between the fields",
+       "fail": "There is {got}.",
+       "name": "Pilot form",
+       "min": 8
+      },
+      {
+       "type": "form_size",
+       "label": "No value is cut off",
+       "fail": "{got}.",
+       "name": "Pilot form",
+       "fields": [
+        "PilotID",
+        "Pilot_Name",
+        "Race_Class",
+        "Race_Date"
+       ]
+      },
+      {
+       "type": "form_saved",
+       "label": "The form is saved as Pilot form",
+       "fail": "The form is {got}. Save it.",
+       "name": "Pilot form"
+      },
+      {
+       "type": "record",
+       "label": "Max Rivera is a new pilot",
+       "fail": "The new record is not right yet: {got}.",
+       "table": "Pilots",
+       "find": {
+        "PilotID": "DR06"
+       },
+       "is": {
+        "Pilot_Name": "Max Rivera",
+        "Race_Class": "Obstacle",
+        "Skill_Level": 3,
+        "Race_Date": "2027-06-12",
+        "Own_Drone": true
+       }
+      },
+      {
+       "type": "unchanged",
+       "label": "The old records did not change",
+       "fail": "The record {got} is different.",
+       "table": "Pilots"
+      }
+     ],
+     "solution": [
+      "[Form Wizard: Pilots; PilotID, Pilot_Name, Race_Class, Skill_Level, Race_Date, Own_Drone; Columnar; Pilot form]",
+      "[Go to Layout View]",
+      "Form title: Sign Up for the Drone Race",
+      "[Form font: Title = 18]",
+      "Box Own_Drone: Label = I bring my own drone",
+      "Box Race_Class: Control = Combo Box, List = Speed; Tricks; Obstacle",
+      "Box Skill_Level: Control = Option Group, List = Beginner; Average; Expert",
+      "[Form spacing: 8]",
+      "[Save Pilot form]",
+      "[Go to Form View]",
+      "New record: PilotID = DR06, Pilot_Name = Max Rivera, Race_Class = Obstacle, Skill_Level = 3, Race_Date = 12-Jun-2027, Own_Drone = Yes"
+     ]
+    }
+   ]
+  }
+ ]
+}

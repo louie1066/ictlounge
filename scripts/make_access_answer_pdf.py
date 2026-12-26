@@ -14,6 +14,7 @@ from make_access_section6 import VOL_QUERIES, VOLUNTEERS
 from make_access_section7 import BOOKING_FORM, BOOKINGS_DONE
 from make_access_section8 import SALE_REPORT, SALES
 from make_access_section9 import BAY, BOOKED_DONE, BOOKED_LINK, COTTAGES
+from make_access_section10 import BACK, BACK_REPORT, EITHER, LOAN_FORM, LOANS, LOANS_DONE, TOY_LINK, TOYS_DONE, UNDER
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "files" / "access-course"
@@ -111,12 +112,25 @@ def section_9():   # the relationship is in the .accdb file. This page shows the
         block("3. Sandy Bay bookings", "Who comes to Sandy Bay? CottageName and Village come from Cottages. The other fields come from Bookings. Village has no tick in Show, so you do not see it in the result. The Old Barn has no bookings, so it would not be in the result without the rule for the village either.", BAY, ("Result", [[COTTAGES, BOOKED_DONE], [BOOKED_LINK]], ""))]
 
 
-SECTIONS = {5: section_5, 6: section_6, 7: section_7, 8: section_8, 9: section_9}
+def section_10():   # the tables, rules and relationship are in the .accdb file
+    js = "const A=require('./js/access-course.js'),b=JSON.parse(process.argv[1]),s=A.startState(b);process.stdout.write(A.repHtml(s,s.rs[0],'preview'))"
+    page = subprocess.run(["node", "-e", js, json.dumps({"report": True, "query": True, "relate": True, "relations": [TOY_LINK], "tables": [TOYS_DONE, LOANS_DONE], "queries": [BACK], "reports": [BACK_REPORT]})], check=True, capture_output=True, text=True, cwd=ROOT).stdout
+    words = {**LOANS_DONE, "rows": [[*r[:4], "Yes" if r[4] else "No"] for r in LOANS_DONE["rows"]]}   # the form shows a tick box in Access
+    return "Section 10: Toy Library", "The final project. The finished tables, rules and relationship are in the file section-10-model-answer.accdb. Your colours and sizes can be different. Access may show the dates in the style of your computer.", [
+        block("1. Toys for under fives", "Which toys are for children under 5?", UNDER, ("Result", TOYS_DONE, "")),
+        block("2. Building or puzzle", "Which toys are for building, or are a puzzle? One of the two is enough, so Puzzle is in the row or. The order of your records can be different.", EITHER, ("Result", TOYS_DONE, "")),
+        block("3. Not back yet", "Which toys are not back yet, and who has them? ToyName comes from Toys. The other fields come from Loans. Returned has no tick in Show. After you add the loan of Mia Long, there are 7 records.", BACK, ("Result, before the new loan", [[TOYS_DONE, LOANS], [TOY_LINK]], "")),
+        f"<section><h2>4. Loan form, with the new loan</h2><p>LoanID is not on the form. Access fills it in. In Access, Returned is a tick box with no tick.</p>{drawn_form(LOAN_FORM, words, 13)}</section>",
+        f"<section><h2>5. The report Toys to bring back</h2><p>The data comes from the query Not back yet. The count is 7. Access may show it with no word above it.</p><div class=paper>{page}</div></section>"]
+
+
+SECTIONS = {5: section_5, 6: section_6, 7: section_7, 8: section_8, 9: section_9, 10: section_10}
 TIGHT = {9: "@page { margin: 11mm 16mm; } body { line-height: 1.35; } p { margin-bottom: 2mm; } h1 { font-size: 18pt; } .foot { margin-top: 2mm; } .ln { overflow: visible; } th, td { padding: .9mm 2.4mm; min-width: 0; } section { margin: 0 0 3.5mm; } .rel { display: flex; align-items: flex-start; } .rel div { width: 58mm; border: 1.5px solid #475569; border-radius: 2mm; overflow: hidden; } .rel div p { margin: 0; padding: 1mm 3mm; font-weight: 700; color: #fff; background: #8f2f33; } .rel ul { margin: 0; padding: 1mm 0; list-style: none; } .rel li { height: 6mm; padding: 0 3mm; line-height: 6mm; } .rel .k { font-weight: 700; background: #fff1b8; } .ln { width: 30mm; height: 13.8mm; margin-top: 8mm; font: 700 14px Arial; text-anchor: middle; }",
          6: "th, td { padding: .7mm 3mm; } table { margin-bottom: 2.5mm; } section { margin-bottom: 5mm; }",
          7: "th, td { padding: .8mm 3mm; min-width: 0; white-space: nowrap; } .form { width: 130mm; margin: 0 0 4mm; border: 1.5px solid #475569; border-radius: 2mm; } .ft { margin: 0 0 2mm; padding: 2mm 4mm; font-size: 14pt; font-weight: 700; color: #fff; background: #8f2f33; } .fr { display: flex; align-items: center; margin: 0; padding: .8mm 4mm; } .fr b { width: 38mm; } .fr span { border: 1px solid #64748b; padding: 1mm 2mm; } .fb { margin: 2mm 0 0; padding: 1.5mm 4mm; background: #e2e8f0; }",
          8: "section { margin: 0 0 4mm; } .foot { margin-top: 3mm; } ul { font-size: 10.5pt; line-height: 1.35; } li { margin: 0; } ul { margin: 0; padding-left: 6mm; } .acc-page { box-sizing: border-box; width: 178mm; padding: 4mm 8mm 3mm; border: 1.5px solid #475569; font-size: 10pt; line-height: 1.3; } .acc-rtitle { margin: 0 0 3mm; font-size: 16pt; font-weight: 700; color: #8f2f33; } .acc-rt { table-layout: fixed; margin: 0; } .acc-rt :is(th, td) { min-width: 0; padding: .4mm 1ch; border: 0; background: none; text-align: left; white-space: nowrap; } "
             ".acc-rt th { border-bottom: 2px solid #8f2f33; } .acc-rt .is-num { text-align: right; } .acc-r-group td { padding-top: 1.2mm; font-weight: 700; color: #8f2f33; } .acc-r-sub td { border-top: 1px solid #94a3b8; } .acc-r-end td { border-top: 3px double #1f2937; } .acc-rword { display: block; font-size: 8.5pt; } .acc-rsum { display: block; font-weight: 700; } .acc-pageno { margin: 2mm 0 0; text-align: right; }"}   # four queries on three pages
+TIGHT[10] = TIGHT[7] + TIGHT[8].replace("section { margin: 0 0 4mm; }", "section { margin: 0 0 4mm; }") + "th, td { padding: .45mm 3mm; line-height: 1.25; } table { margin-bottom: 2mm; } p { margin-bottom: 1.5mm; }"   # a form and a report
 if __name__ == "__main__":
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome")

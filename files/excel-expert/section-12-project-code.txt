@@ -1,0 +1,38 @@
+Thistledown Ferries: the finished code
+ComputeLounge, Excel Expert, Section 12 (computelounge.com)
+
+DAX
+Calculated column: Power Pivot > Manage, under Add Column. Measure: Power Pivot > Measures > New Measure.
+
+Calculated column Cost, in the table Bookings
+=[Seats]*RELATED(Fares[Price])
+
+Measure Takings
+=SUM(Bookings[Cost])
+
+Measure Clubs
+=DISTINCTCOUNT(Bookings[Club])
+
+Measure Takings per Club
+=DIVIDE([Takings],[Clubs])
+
+Measure Adult Takings
+=CALCULATE([Takings],Fares[Fare]="Adult")
+
+Measure Line Share
+=DIVIDE([Takings],CALCULATE([Takings],ALL(Lines)))
+
+PYTHON
+Formulas > Insert Python. Paste the lines of one cell and press Ctrl+Enter. Put the cells on a sheet after all the others.
+
+Cell A1
+df = xl("Bookings[#All]", headers=True)
+df
+
+Cell A3
+df["Seats"].sum()
+
+Cell A5
+clubs = df.groupby("Club")
+seats = clubs["Seats"].sum()
+seats.reset_index()
