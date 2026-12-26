@@ -74,8 +74,8 @@
         f.clear();
         axis(f.svg, 150, 30, 610, 0, 180, 20, "minutes");
         all.forEach(function (v, k) { el("circle", { cx: at(v), cy: 132, r: 9, "class": k === 9 ? "ds-dot ds-c" : "ds-dot ds-a" }, f.svg); });
-        mark(f.svg, at(med), 40, 150, "ds-b", "median " + round(med, 1), 32, "end");
-        mark(f.svg, at(m), 66, 150, "ds-c", "mean " + round(m, 1), 60, "start");
+        mark(f.svg, at(med), 14, 150, "ds-b", "median " + round(med, 1), 30, "start");
+        mark(f.svg, at(m), 50, 150, "ds-c", "mean " + round(m, 1), 64, "start");
         f.say.textContent = "The other nine trips take 8 to 18 minutes. With a tenth trip of " + last + " minutes, the mean is " + round(m, 1) + " and the median is still 13.5.";
       }).go();
     },
@@ -90,18 +90,18 @@
         var most = Math.max.apply(null, bins), q1 = quant(c, n, 0.25), q2 = quant(c, n, 0.5), q3 = quant(c, n, 0.75);
         f.clear();
         bins.forEach(function (v, k) {
-          var h = 170 * v / most;
+          var h = 150 * v / most;
           el("rect", { x: at(k * width), y: 200 - h, width: 580 * width / top, height: h, "class": "ds-bar1" }, f.svg);
         });
-        mark(f.svg, at(q2), 24, 200, "ds-b", "median " + q2, 18, "end");
-        mark(f.svg, at(who.mean), 24, 200, "ds-c", "mean " + round(who.mean, 1), 18, "start");
+        mark(f.svg, at(q2), 4, 200, "ds-b", "median " + q2, 20, "start");
+        mark(f.svg, at(who.mean), 32, 200, "ds-c", "mean " + round(who.mean, 1), 48, "start");
         axis(f.svg, 200, 30, 610, 0, top, 20);
         var low = who.low, high = Math.min(top, q3 + 1.5 * (q3 - q1));
         el("path", { d: "M" + at(low) + " 262H" + at(q1) + "M" + at(q3) + " 262H" + at(high) + "M" + at(low) + " 250v24M" + at(high) + " 250v24", "class": "ds-axis" }, f.svg);
         el("rect", { x: at(q1), y: 242, width: at(q3) - at(q1), height: 40, "class": "ds-box" }, f.svg);
         el("path", { d: "M" + at(q2) + " 242v40", "class": "ds-line ds-b" }, f.svg);
-        el("text", { x: at(q1), y: 304, "text-anchor": "middle" }, f.svg, "Q1 " + q1);
-        el("text", { x: at(q3), y: 304, "text-anchor": "middle" }, f.svg, "Q3 " + q3);
+        el("text", { x: at(q1) + 8, y: 308, "text-anchor": "end" }, f.svg, "Q1 " + q1);
+        el("text", { x: at(q3) - 8, y: 308, "text-anchor": "start" }, f.svg, "Q3 " + q3);
         f.say.textContent = who.name + ": " + n.toLocaleString("en-GB") + " trips. Half of them take between " + q1 + " and " + q3 + " minutes. The median is " + q2 + " and the mean is " + round(who.mean, 1) + ". Trips over 120 minutes are not drawn.";
       }
       choice(f.bar, "Riders", d.sets.map(function (s) { return { text: s.name, value: s }; }), function (s) { who = s; draw(); });
@@ -121,7 +121,7 @@
         el("path", { d: line, "class": "ds-curve" }, f.svg);
         axis(f.svg, 230, 20, 620, 20, 100, 10);
         el("path", { d: "M" + at(m) + " " + (230 - h(m)) + "V230", "class": "ds-line ds-b" }, f.svg);
-        el("text", { x: at(m), y: 222, "text-anchor": "middle", "class": "ds-strong" }, f.svg, share[k] + "%");
+        el("text", { x: at(m), y: 28, "text-anchor": "middle", "class": "ds-strong" }, f.svg, share[k] + "%");
         el("text", { x: 320, y: 280, "text-anchor": "middle" }, f.svg, "from " + round(m - k * s) + " to " + round(m + k * s));
         f.say.textContent = "The mean is 60 and the standard deviation is " + s + ". About " + share[k] + "% of the values are between " + round(m - k * s) + " and " + round(m + k * s) + ": " + k + (k === 1 ? " standard deviation" : " standard deviations") + " on each side of the mean.";
       }
@@ -151,7 +151,7 @@
     },
 
     interval: function (box, d) {
-      var f = frame(box, 330), size = 100, total = 0, hits = 0;
+      var f = frame(box, 345), size = 100, total = 0, hits = 0;
       function go(fresh) {
         var at = function (v) { return 30 + 580 * v / 100; }, k, now = 0;
         f.clear();
@@ -159,15 +159,15 @@
           for (k = 0; k < 20; k++) {
             var c = 0, i;
             for (i = 0; i < size; i++) { if (Math.random() < d.p) { c++; } }
-            var p = c / size, m = 1.96 * Math.sqrt(p * (1 - p) / size), ok = p - m <= d.p && d.p <= p + m, y = 34 + k * 12.4;
+            var p = c / size, m = 1.96 * Math.sqrt(p * (1 - p) / size), ok = p - m <= d.p && d.p <= p + m, y = 44 + k * 12;
             el("path", { d: "M" + at((p - m) * 100) + " " + y + "H" + at((p + m) * 100), "class": "ds-ci " + (ok ? "ds-a" : "ds-c") + (ok ? "" : " ds-miss") }, f.svg);
             el("circle", { cx: at(p * 100), cy: y, r: 4, "class": "ds-dot " + (ok ? "ds-a" : "ds-c") }, f.svg);
             total++; now += ok ? 1 : 0;
           }
           hits += now;
         }
-        axis(f.svg, 280, 30, 610, 0, 100, 10, "percentage of happy customers");
-        mark(f.svg, at(d.p * 100), 20, 280, "ds-b", "the truth: " + round(d.p * 100) + "%", 14);
+        axis(f.svg, 288, 30, 610, 0, 100, 10, "percentage of happy customers");
+        mark(f.svg, at(d.p * 100), 32, 288, "ds-b", "the truth: " + round(d.p * 100) + "%", 24);
         f.say.textContent = fresh ? "Each line will be one survey with its 95% confidence interval. Press the button." : now + " of these 20 intervals contain the truth. The ones that miss it are thick and dashed. In all: " + hits + " of " + total + " (" + round(hits * 100 / total) + "%).";
       }
       choice(f.bar, "People in each survey", [{ text: "100", value: 100 }, { text: "400", value: 400 }, { text: "25", value: 25 }], function (n) { size = n; total = hits = 0; go(true); });

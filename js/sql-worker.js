@@ -89,6 +89,8 @@ importScripts("vendor/sqljs/sql-wasm.js" + self.location.search, "sql-run.js" + 
     if (isMade(name)) { key = "made:" + name; }
     if (dbs[key] && dbs[key].name === name) { return Promise.resolve(dbs[key].db); }
     return fresh(name, size).then(function (db) {
+      // Two requests at once (the Tables panel and a quick Run): both use the copy that was ready first
+      if (dbs[key] && dbs[key].name === name) { db.close(); return dbs[key].db; }
       if (dbs[key]) { try { dbs[key].db.close(); } catch (e) { /* ignore */ } }
       dbs[key] = { name: name, db: db };
       return db;

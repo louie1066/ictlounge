@@ -201,17 +201,44 @@
   {
    "number": 8,
    "title": "Correlation and Careful Claims",
-   "summary": "Measure how two numbers move together, find hidden groups, and check a claim before you make it."
+   "summary": "Measure how two numbers move together, find hidden groups, and check a claim before you make it.",
+   "picture": {
+    "src": "data-course-2/section-8-correlation.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A scatter chart. All the dots together go up, but inside each of two groups the dots go down"
+   },
+   "file": "section-8.json",
+   "notes": "notes-8.json",
+   "db": "bikes"
   },
   {
    "number": 9,
    "title": "ETL, Warehouses and Lakes",
-   "summary": "See how data travels from many systems into one place, and how a star schema keeps it easy to use."
+   "summary": "See how data travels from many systems into one place, and how a star schema keeps it easy to use.",
+   "picture": {
+    "src": "data-course-2/section-9-warehouse.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "Three sources lead to a cleaning step and then to a star of tables: one fact table with four dimension tables around it"
+   },
+   "file": "section-9.json",
+   "notes": "notes-9.json",
+   "db": "bikes"
   },
   {
    "number": 10,
    "title": "Final Project: Why Are Members Leaving?",
-   "summary": "Plan, query, test the claims and write a report. Then take the final quiz and get your certificate."
+   "summary": "Plan, query, test the claims and write a report. Then take the final quiz and get your certificate.",
+   "picture": {
+    "src": "data-course-2/section-10-final-project.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A report with a line chart that has one high point, a magnifying glass, and a certificate with a star"
+   },
+   "file": "section-10.json",
+   "notes": "notes-10.json",
+   "db": "bikes"
   }
  ]
 }

@@ -128,9 +128,11 @@ def sections(only=()):
     from importlib import import_module
     from make_data_course2_course import SECTIONS
     from data_course2_covers import COVERS
+    from data_course2_lib import use_db
     for n in range(2, 11):
         if (only and n not in only) or not (ROOT / "scripts" / f"make_data_course2_section{n}.py").exists():
             continue
+        use_db("bikes")   # a section with its own small database changes this
         for name, (alt, parts) in import_module(f"make_data_course2_section{n}").PICS.items():
             write(name, alt, parts)
         p = sp.Pic(SECTIONS[n - 1][3])

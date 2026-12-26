@@ -1,0 +1,382 @@
+{
+ "title": "Section 10 notes: Final Project",
+ "summary": "Notes for the final project: plan a question, look for the pattern in time, place and people, compare with a fair group, and write a report with evidence, limits and a recommendation.",
+ "concepts": [
+  {
+   "id": "plan",
+   "lesson": "plan-and-profile",
+   "title": "Plan the project",
+   "intro": "<p>A big question needs a plan: small questions, several explanations and a first look at the data. The <strong>churn rate</strong> is the share of customers who leave.</p>",
+   "terms": [
+    {
+     "term": "Churn rate",
+     "say": "The share of customers who leave in a certain time."
+    },
+    {
+     "term": "Hypothesis",
+     "say": "A possible explanation that you can test with data."
+    }
+   ],
+   "steps": [
+    "Write the big question in one sentence.",
+    "Write three or four explanations that you can test.",
+    "Profile the tables.",
+    "Check if the problem is real."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/project-plan.svg",
+     "alt": "The plan for the project. The question: why are members leaving? Then four small questions: how many and when, where, who, and what happened there? Then test each explanation, and write the report."
+    }
+   ],
+   "example": {
+    "title": "who is still here?",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT COUNT(*) AS people,",
+     "  SUM(CASE WHEN",
+     "    left_on IS NULL",
+     "    THEN 1 ELSE 0 END)",
+     "    AS still_here",
+     "FROM members;"
+    ],
+    "explain": [
+     "1,544 of the 2,000 are still members."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Start with the first idea, and look only for facts that fit",
+     "why": "You will find some, even if the idea is wrong.",
+     "right": "Write down several ideas, and test each one."
+    },
+    {
+     "wrong": "“Many have left.”",
+     "why": "How many, and compared with what?",
+     "right": "“334 have left in 2026, and 122 in 2025.”"
+    }
+   ],
+   "remember": [
+    "Turn a big question into small ones that a query can answer.",
+    "Write down several explanations before you look for the answer. If not, you see only what you expect.",
+    "Profile the data first, even if you know it."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "New members",
+     "task": "<p>Count the people who joined in each year.</p>",
+     "starter": [
+      "-- New members"
+     ],
+     "solution": [
+      "SELECT",
+      "  strftime('%Y', joined)",
+      "    AS year, COUNT(*)",
+      "FROM members",
+      "GROUP BY year;"
+     ],
+     "explain": "<ul><li>2022 is a part year. Nobody joined after December 2025 in this data.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "How long did they stay?",
+     "task": "<p>For the people who left, show the average number of days between joined and left_on. Use julianday.</p>",
+     "starter": [
+      "-- Days as a member"
+     ],
+     "solution": [
+      "SELECT AVG(",
+      "  julianday(left_on)",
+      "  - julianday(joined)) AS days",
+      "FROM members",
+      "WHERE left_on IS NOT NULL;"
+     ],
+     "explain": "<ul><li>julianday turns a date into a number of days, so you can subtract.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Members at the start of each year",
+     "task": "<p>How many people were members on 1 January 2025, and how many on 1 January 2026?</p>",
+     "starter": [
+      "-- Members on two days"
+     ],
+     "solution": [
+      "SELECT",
+      "  SUM(CASE WHEN",
+      "    joined <= '2025-01-01'",
+      "    AND (left_on IS NULL OR",
+      "      left_on > '2025-01-01')",
+      "    THEN 1 ELSE 0 END)",
+      "    AS start_2025,",
+      "  SUM(CASE WHEN",
+      "    joined <= '2026-01-01'",
+      "    AND (left_on IS NULL OR",
+      "      left_on > '2026-01-01')",
+      "    THEN 1 ELSE 0 END)",
+      "    AS start_2026",
+      "FROM members;"
+     ],
+     "explain": "<ul><li>A member on a day has joined before it and has not left yet.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "pattern",
+   "lesson": "query-the-data",
+   "title": "Find the pattern",
+   "intro": "<p>Cut the data by time, place and people. Look for the cut where one group is very different.</p>",
+   "terms": [
+    {
+     "term": "Churn rate",
+     "say": "The share of customers who leave in a certain time."
+    }
+   ],
+   "steps": [
+    "When? Count for each month.",
+    "Where? Work out the rate for each station.",
+    "Who? Compare the plans inside each place.",
+    "What changed there? Look at the days."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/leaving-by-month.svg",
+     "alt": "Members who left in each month from February 2025 to November 2026. In most months, 5 to 19 people left. In April 2026 it was 36, in May 97 and in June 79. The dark part of the columns shows the members of Lighthouse: 22, 77 and 67."
+    }
+   ],
+   "example": {
+    "title": "Lighthouse, month by month",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change 9 to 6.</p>",
+    "code": [
+     "SELECT",
+     "  strftime('%Y-%m', left_on)",
+     "    AS month, COUNT(*)",
+     "FROM members",
+     "WHERE home_station_id = 9",
+     "  AND left_on IS NOT NULL",
+     "GROUP BY month;"
+    ],
+    "explain": [
+     "22, 77 and 67 people in April, May and June 2026."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“Harbour lost 35 members, and Museum only 10.”",
+     "why": "Harbour has more members. The rates are the same.",
+     "right": "“Both lost 11 percent.”"
+    },
+    {
+     "wrong": "GROUP BY left_on",
+     "why": "Almost every day is a group of its own.",
+     "right": "GROUP BY strftime('%Y-%m', left_on)"
+    }
+   ],
+   "remember": [
+    "Ask when, where and who. A pattern in one of them shows you where to look.",
+    "Compare rates, not totals.",
+    "Keep every query. Somebody will ask you how you got the number."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Trips at Lighthouse",
+     "task": "<p>Count the trips from station 9 in each month of 2026.</p>",
+     "starter": [
+      "-- Trips at Lighthouse"
+     ],
+     "solution": [
+      "SELECT",
+      "  strftime('%Y-%m',",
+      "    trip_date) AS month,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "WHERE station_id = 9",
+      "  AND trip_date",
+      "    >= '2026-01-01'",
+      "GROUP BY month;"
+     ],
+     "explain": "<ul><li>April and May are very low, and the summer is weaker than before.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Where did they ride?",
+     "task": "<p>Where did the members of Lighthouse start their trips from 13 April to 24 May 2026? Show station_id and trips.</p>",
+     "starter": [
+      "-- Trips while it was closed"
+     ],
+     "solution": [
+      "SELECT t.station_id,",
+      "  COUNT(*) AS trips",
+      "FROM trips t",
+      "JOIN members m",
+      "  ON m.member_id",
+      "    = t.member_id",
+      "WHERE m.home_station_id = 9",
+      "  AND t.trip_date",
+      "    BETWEEN '2026-04-13'",
+      "    AND '2026-05-24'",
+      "GROUP BY t.station_id",
+      "ORDER BY trips DESC;"
+     ],
+     "explain": "<ul><li>They used other stations, such as Park, University and Beach.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Other gaps?",
+     "task": "<p>Is there another station with a day without trips in 2026? Count the different days with trips for each station.</p>",
+     "starter": [
+      "-- Days with trips"
+     ],
+     "solution": [
+      "SELECT station_id,",
+      "  COUNT(DISTINCT trip_date)",
+      "    AS days",
+      "FROM trips",
+      "WHERE trip_date",
+      "  >= '2026-01-01'",
+      "GROUP BY station_id;"
+     ],
+     "explain": "<ul><li>The other stations have trips on almost all of the 334 days. Lighthouse has at least 42 days less.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "report",
+   "lesson": "test-and-report",
+   "title": "Test and report",
+   "intro": "<p>Test every explanation with a <strong>comparison group</strong>. Then write the answer, the <strong>evidence</strong>, the <strong>limits</strong> and the <strong>recommendation</strong>.</p>",
+   "terms": [
+    {
+     "term": "Comparison group",
+     "say": "A similar group where the thing did not happen."
+    },
+    {
+     "term": "Evidence",
+     "say": "Facts that make a claim stronger or weaker."
+    },
+    {
+     "term": "Limits",
+     "say": "What your data cannot tell you. An honest report says it."
+    },
+    {
+     "term": "Recommendation",
+     "say": "Your advice after the analysis. It says what to do."
+    }
+   ],
+   "steps": [
+    "Choose a group that is similar, but where the thing did not happen.",
+    "Compare rates in the same weeks, with margins.",
+    "Test the other explanations inside both groups.",
+    "Write the report: answer first."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/evidence-table.svg",
+     "alt": "The evidence. Members who left from 13 April to 30 June 2026. Lighthouse: 166 of 300, 55 percent. All other stations: 41 of 1,523, 3 percent. One year before, in the same weeks, Lighthouse had 1.5 percent and the others 1.6 percent."
+    }
+   ],
+   "example": {
+    "title": "one year before",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "WITH there AS (",
+     "  SELECT home_station_id,",
+     "    CASE WHEN left_on",
+     "      BETWEEN '2025-04-13'",
+     "      AND '2025-06-30'",
+     "      THEN 100.0 ELSE 0 END",
+     "      AS has_left",
+     "  FROM members",
+     "  WHERE joined < '2025-04-13'",
+     "    AND (left_on IS NULL",
+     "    OR left_on",
+     "      >= '2025-04-13'))",
+     "SELECT",
+     "  home_station_id = 9",
+     "    AS lighthouse,",
+     "  AVG(has_left) AS percent",
+     "FROM there",
+     "GROUP BY lighthouse;"
+    ],
+    "explain": [
+     "About 1.5 percent in both groups. In 2025, Lighthouse was a normal station."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“It is proven that the closing was the reason.”",
+     "why": "Nobody asked the people, and it was not an experiment.",
+     "right": "“All the evidence points to the closing.”"
+    },
+    {
+     "wrong": "Start the report with your queries",
+     "why": "The manager needs the answer, not the way.",
+     "right": "Answer, evidence, limits, recommendation."
+    }
+   ],
+   "remember": [
+    "Test the other explanations too, not only your favourite.",
+    "A strong case: the right time, the right place, a big gap, and a good reason.",
+    "A report has the answer first, then the evidence, the limits and the recommendation."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Still here",
+     "task": "<p>How many members of Lighthouse are still members?</p>",
+     "starter": [
+      "-- Still at Lighthouse"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM members",
+      "WHERE home_station_id = 9",
+      "  AND left_on IS NULL;"
+     ],
+     "explain": "<ul><li>125 people. Keep them happy!</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The other suburbs",
+     "task": "<p>Compare the churn rate of the Suburb stations without Lighthouse with the Centre.</p>",
+     "starter": [
+      "-- Without Lighthouse"
+     ],
+     "solution": [
+      "SELECT s.area,",
+      "  ROUND(COUNT(m.left_on)",
+      "    * 100.0 / COUNT(*), 1)",
+      "    AS percent",
+      "FROM members m",
+      "JOIN stations s",
+      "  ON s.station_id",
+      "    = m.home_station_id",
+      "WHERE s.station_id <> 9",
+      "GROUP BY s.area;"
+     ],
+     "explain": "<ul><li>The Suburb is still higher than the Centre. That would be a good next project.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A list for the letter",
+     "task": "<p>Show the member_id, the plan and left_on of the people from Lighthouse who left from 13 April to 30 June 2026, in the order of left_on.</p>",
+     "starter": [
+      "-- List for the letter"
+     ],
+     "solution": [
+      "SELECT member_id, plan,",
+      "  left_on",
+      "FROM members",
+      "WHERE home_station_id = 9",
+      "  AND left_on",
+      "    BETWEEN '2026-04-13'",
+      "    AND '2026-06-30'",
+      "ORDER BY left_on;"
+     ],
+     "explain": "<ul><li>166 people. Your analysis ends with something that somebody can do.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
