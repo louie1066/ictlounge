@@ -73,7 +73,7 @@
     {
       "heading": "Expert systems",
       "points": [
-        "<strong>Expert system</strong>: a program that copies a human expert to give advice to non-experts<ul><li><strong>Features</strong>: asks questions; gives solutions with % probability; explains its reasoning</li><li><strong>Advantages</strong>: available 24/7; fast and consistent; knowledge of many experts; unbiased</li><li><strong>Disadvantages</strong>: no common sense; only as good as its rules; costly; users may trust it too much</li></ul>",
+        "<strong>Expert system</strong>: a program that copies a human expert to give advice to non-experts<ul><li><strong>Features</strong>: asks questions; gives solutions with % probability; explains its reasoning</li><li><strong>Advantages</strong>: available 24/7; fast and consistent; knowledge of many experts; unbiased</li><li><strong>Disadvantages</strong>: no common sense; wrong data or rules give wrong answers; costly; users may trust it too much</li></ul>",
         "<strong>Components</strong>: user interface (questions and answers), inference engine (uses the rules to search the knowledge), knowledge base (facts from experts), rules base (IF ... THEN rules), explanation system (shows how the answer was reached)",
         "<strong>Uses</strong>: mineral prospecting, car engine fault diagnosis, medical diagnosis, chess games, financial planning, route scheduling for delivery vehicles, plant and animal identification",
         "<strong>Producing solutions</strong>: the user's answers are matched by the rules to give the most likely solutions for that scenario"
