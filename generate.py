@@ -6574,7 +6574,8 @@ def quiz_set_row(ask, right, wrong, explain, secs=0):
     if secs:
         row["s"] = secs
     fits = len(ask) <= 240 and all(len(a) <= 120 for a in [right, *wrong])
-    return row if fits and len({a.strip().lower() for a in [right, *wrong]}) == len(wrong) + 1 else None   # the quiz builder treats T and t as the same answer
+    same = {a.strip() if len(a.strip()) <= 3 else a.strip().lower() for a in [right, *wrong]}   # short ones keep capitals: BB, Bb and bb are different genotypes
+    return row if fits and len(same) == len(wrong) + 1 else None   # js/quiz-builder.js problem() uses the same rule
 
 
 def quiz_set_tests(course_key):
@@ -6628,6 +6629,30 @@ def quiz_set_course(slug):
     return out
 
 
+# School subjects with their own question bank (content/quiz-banks/<key>.txt): (key, name, level, subject, syllabus and exam years).
+QUIZ_BANKS = [("igcse-biology", "IGCSE Biology", "gcse", "biology", "Cambridge 0610, exams 2026 to 2028")]
+
+
+def quiz_set_bank(key):
+    """One question bank, topic by topic: [(topic, rows)]. A Supplement (Extended only) question is marked "x", for "Core only"."""
+    out = []
+    for line in (ROOT / "content" / "quiz-banks" / f"{key}.txt").read_text(encoding="utf-8").splitlines():
+        if line.startswith("# "):
+            out.append((line[2:].replace(" ", ". ", 1), []))
+        elif line and not line.startswith(";"):
+            tier, point, ask, *options, letter, explain = line.split("|")
+            if tier not in ("C", "S") or len(options) != 4 or letter not in tuple("ABCD"):
+                sys.exit(f"Quiz bank {key}: check the line for syllabus point {point}: {ask}")
+            right = "ABCD".index(letter)
+            row = quiz_set_row(ask, options[right], options[:right] + options[right + 1:], explain)
+            if not row:
+                sys.exit(f"Quiz bank {key}: too long or two answers the same: {ask}")
+            if tier == "S":
+                row["x"] = 1
+            out[-1][1].append(row)
+    return out
+
+
 def write_blast_off(template_dir):
     """Blast Off Quiz: the players' page (/play/, from content/play/index.html) and the ready-made questions, one JSON file for
     each part of the site (tools/quiz-sets/<part>.json): [{"n": unit, lesson or section, "qs": [quiz_set_row, ...]}, ...].
@@ -6637,6 +6662,11 @@ def write_blast_off(template_dir):
                                   for key, label in (("igcse-ict", "IGCSE ICT"), ("igcse-cs", "IGCSE Computer Science"), ("ks3-ict", "KS3 ICT")) if key not in HIDDEN_COURSES])]
     groups += [(heading, [(key, label, lambda key=key: quiz_set_course(key)) for key, label, *_ in cards if not key.startswith("blocks-")]) for heading, cards in course_groups()]
     groups.append(("Computer Skills", [(key, SKILLS_CARDS[key][0], lambda key=key: quiz_set_course(key)) for _, keys, _ in SKILLS_GROUPS for key in keys if key not in HIDDEN_COURSES]))
+    groups.insert(1, ("Science", [(key, label, lambda key=key: quiz_set_bank(key)) for key, label, *_ in QUIZ_BANKS]))
+    # Level and subject of each part, for the two boxes on the page. The online courses have no school level.
+    tags = {"igcse-ict": ("gcse", "computing"), "igcse-cs": ("gcse", "computing"), "ks3-ict": ("ks3", "computing")}
+    tags.update({key: (level, subject) for key, _, level, subject, _ in QUIZ_BANKS})
+    notes = {key: note for key, *_, note in QUIZ_BANKS}
     options, index = "", []
     for heading, parts in groups:
         listed = ""
@@ -6648,8 +6678,13 @@ def write_blast_off(template_dir):
                     units.append({"n": name, "qs": rows})
             if units:
                 write(OUT_DIR / "tools" / "quiz-sets" / f"{key}.json", json.dumps(units, ensure_ascii=False, separators=(",", ":")))
-                listed += f'<option value="{key}">{esc(label)}</option>'
-                index.append({"k": key, "p": label, "u": [[u["n"], len(u["qs"])] for u in units]})
+                level, subject = tags.get(key, ("", "computing"))
+                listed += f'<option value="{key}" data-level="{level}" data-subject="{subject}">{esc(label)}</option>'
+                part = {"k": key, "p": label, "l": level, "s": subject, "u": [[u["n"], len(u["qs"])] for u in units]}
+                if key in notes:   # the syllabus is shown, and each unit also says how many of its questions are Core
+                    part["note"] = notes[key]
+                    part["u"] = [[u["n"], len(u["qs"]), sum("x" not in q for q in u["qs"])] for u in units]
+                index.append(part)
         if listed:
             options += f'<optgroup label="{esc(heading)}">{listed}</optgroup>'
     write(OUT_DIR / "tools" / "quiz-sets" / "units.json", json.dumps(index, ensure_ascii=False, separators=(",", ":")))   # every unit's name and number of questions, for the filter on the page

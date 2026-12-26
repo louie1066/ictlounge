@@ -37,7 +37,7 @@
     if (!t.q) return "Type the question.";
     if (t.options.length < 2) return "Type at least 2 answers.";
     if (t.correct < 0) return "Choose which answer is right.";
-    if (new Set(t.options.map((o) => o.toLowerCase())).size < t.options.length) return "Two answers are the same.";
+    if (new Set(t.options.map((o) => (o.length <= 3 ? o : o.toLowerCase()))).size < t.options.length) return "Two answers are the same.";   // short ones keep capitals: BB, Bb and bb are different
     return "";
   }
   const stateOf = (q) => (problem(q) ? "Not finished" : q.check ? "Check this" : "Ready");
@@ -176,7 +176,7 @@
     return { q: q, options: options, correct: correct, secs: find(/^(time|seconds|secs|timer)\b/), explain: find(/^(explanation|explain|reason|why|feedback)\b/) };
   }
   function whichIsRight(value, options) {   // "B", "2", or the answer's own words. The words win, so an answer that is itself a number still works.
-    const v = value.toLowerCase(), words = options.findIndex((o) => o && o.toLowerCase() === v), k = /^[a-d]$/.test(v) ? v.charCodeAt(0) - 97 : /^[1-4]$/.test(v) ? Number(v) - 1 : -1;
+    const v = value.toLowerCase(), exact = options.indexOf(value), words = exact >= 0 && value ? exact : options.findIndex((o) => o && o.toLowerCase() === v), k = /^[a-d]$/.test(v) ? v.charCodeAt(0) - 97 : /^[1-4]$/.test(v) ? Number(v) - 1 : -1;
     return words >= 0 ? words : k >= 0 && options[k] ? k : -1;
   }
   function importCsv(text) {
@@ -242,17 +242,30 @@
   let parts = null, shown = [];
   const getJson = async (name) => { const r = await fetch("quiz-sets/" + name + ".json"); if (!r.ok) throw new Error("load"); return r.json(); };
   const unitOf = (id) => { const cut = id.lastIndexOf("/"), p = parts.find((x) => x.k === id.slice(0, cut)); return { part: p, name: p.u[id.slice(cut + 1)][0], at: Number(id.slice(cut + 1)) }; };
+  const levelBox = $("[data-ready-level]"), subjectBox = $("[data-ready-subject]"), partBox = $("[data-ready-part]"), coreBox = $("[data-ready-core]");
+  const allGroups = [...partBox.querySelectorAll("optgroup")].map((g) => g.cloneNode(true));
+  const fits = (level, subject) => (!levelBox.value || level === levelBox.value) && (!subjectBox.value || subject === subjectBox.value);
+  function listParts() {   // the part list offers only what matches the level and subject (rebuilt, because iPhones cannot hide an option)
+    const was = partBox.value;
+    partBox.querySelectorAll("optgroup").forEach((g) => g.remove());
+    allGroups.forEach((group) => {
+      const g = group.cloneNode(true);
+      g.querySelectorAll("option").forEach((o) => { if (!fits(o.dataset.level, o.dataset.subject)) o.remove(); });
+      if (g.children.length) partBox.appendChild(g);
+    });
+    partBox.value = [...partBox.options].some((o) => o.value === was) ? was : "";
+  }
   async function filterUnits() {   // shows only the units that match the chosen part and every typed word
     const words = $("[data-ready-find]").value.toLowerCase().split(/\s+/).filter(Boolean), note = $("[data-ready-note]");
     if (!parts) { try { parts = await getJson("units"); } catch (e) { note.textContent = "The list of units could not be loaded. Check your internet connection."; return; } return filterUnits(); }
-    const part = $("[data-ready-part]").value, ask = part || words.join("").length > 1; shown = [];
-    unitBox.innerHTML = !ask ? "" : parts.filter((p) => !part || p.k === part).map((p) => {
-      const rows = p.u.map((u, i) => ({ id: p.k + "/" + i, name: u[0], n: u[1] })).filter((u) => words.every((w) => (p.p + " " + u.name).toLowerCase().includes(w)));
+    const part = partBox.value, ask = part || levelBox.value || subjectBox.value || words.join("").length > 1, core = coreBox.checked; shown = [];
+    unitBox.innerHTML = !ask ? "" : parts.filter((p) => fits(p.l, p.s) && (!part || p.k === part)).map((p) => {
+      const rows = p.u.map((u, i) => ({ id: p.k + "/" + i, name: u[0], n: core && u.length > 2 ? u[2] : u[1] })).filter((u) => words.every((w) => (p.p + " " + u.name).toLowerCase().includes(w)));
       shown = shown.concat(rows.map((u) => u.id));
-      return rows.length ? "<strong>" + esc(p.p) + "</strong>" + rows.map((u) => '<label class="bb-check"><input type="checkbox" value="' + esc(u.id) + '"' + (ticked.has(u.id) ? " checked" : "") + "><span>" + esc(u.name) + " <small>(" + u.n + ")</small></span></label>").join("") : "";
+      return rows.length ? "<strong>" + esc(p.p + (p.note ? " (" + p.note + ")" : "")) + "</strong>" + rows.map((u) => '<label class="bb-check"><input type="checkbox" value="' + esc(u.id) + '"' + (ticked.has(u.id) ? " checked" : "") + "><span>" + esc(u.name) + " <small>(" + u.n + ")</small></span></label>").join("") : "";
     }).join("");
     unitBox.hidden = !shown.length; unitBox.scrollTop = 0;
-    note.textContent = !ask ? "Choose a part of the site or type a word, then tick one or more units." : shown.length ? BQ.plural(shown.length, "unit") + " found. The number of questions is in brackets." : "No units found. Try another word, or choose Any part of the site.";
+    note.textContent = !ask ? "Choose a level, subject or part of the site, or type a word. Then tick one or more units." : shown.length ? BQ.plural(shown.length, "unit") + " found. The number of questions is in brackets." : "No units found. Try another word, or choose Any level, Any subject and Any part of the site.";
     drawChosen();
   }
   function drawChosen() {   // the ticked units stay in view, whatever the filter shows
@@ -260,8 +273,12 @@
     chosenBox.innerHTML = [...ticked].map((id) => { const u = unitOf(id); return '<button type="button" class="pdf-small" data-untick="' + esc(id) + '" aria-label="Remove ' + esc(u.part.p + ", " + u.name) + '">' + esc(u.part.p + ": " + u.name) + ' <span aria-hidden="true">&times;</span></button>'; }).join("") +
       (shown.length > 1 && more ? '<button type="button" class="pdf-small" data-tick-all>Tick all ' + shown.length + " shown</button>" : "") + (ticked.size > 1 ? '<button type="button" class="pdf-small" data-untick-all>Untick all</button>' : "");
     chosenBox.hidden = !chosenBox.innerHTML;
+    // "Core only" shows when a subject with Core and Supplement questions is listed or ticked.
+    $("[data-ready-core-row]").hidden = !shown.concat([...ticked]).some((id) => unitOf(id).part.note);
   }
-  $("[data-ready-part]").addEventListener("change", filterUnits);
+  [levelBox, subjectBox].forEach((box) => box.addEventListener("change", () => { listParts(); filterUnits(); }));
+  partBox.addEventListener("change", filterUnits);
+  coreBox.addEventListener("change", filterUnits);
   $("[data-ready-find]").addEventListener("input", filterUnits);
   unitBox.addEventListener("change", (e) => { if (e.target.checked) ticked.add(e.target.value); else ticked.delete(e.target.value); drawChosen(); });
   chosenBox.addEventListener("click", (e) => {
@@ -279,7 +296,7 @@
     catch (err) { return say("The questions could not be loaded. Check your internet connection.", true); } finally { button.disabled = false; }
     // One question is taken from each unit in turn until there are enough, so a big unit cannot crowd out a small one.
     const key = (q, right) => JSON.stringify([q, right]), used = new Set(quiz.questions.map((q) => key(q.q, q.options[q.correct]))), some = [];
-    let piles = mix(units).map((u) => mix(sets[u.part.k][u.at].qs));
+    let piles = mix(units).map((u) => mix(sets[u.part.k][u.at].qs.filter((q) => !(coreBox.checked && q.x))));
     while (some.length < n && piles.length) {
       piles = piles.filter((pile) => {
         while (pile.length && used.has(key(pile[pile.length - 1].q, pile[pile.length - 1].c))) pile.pop();
