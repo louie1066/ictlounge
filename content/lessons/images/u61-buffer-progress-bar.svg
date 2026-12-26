@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" role="img" font-family="Verdana, 'DejaVu Sans', Arial, sans-serif">
+<title>A video progress bar with three parts: played, saved ahead in the buffer, and not here yet</title>
+<rect x="1" y="1" width="638" height="338" rx="12" fill="#eef5fb" stroke="#cbd5e1"/>
+<!-- video player -->
+<rect x="24" y="20" width="592" height="206" rx="12" fill="#0f172a"/>
+<clipPath id="scr"><rect x="36" y="32" width="568" height="136" rx="6"/></clipPath>
+<g clip-path="url(#scr)"><rect x="36" y="32" width="568" height="136" fill="#bae6fd"/><circle cx="520" cy="68" r="20" fill="#fde047"/><path d="M36 150 L150 74 L240 134 L330 84 L450 150 L604 110 V168 H36 z" fill="#4d8b5f"/><rect x="36" y="146" width="568" height="22" fill="#2f6b45"/></g>
+<circle cx="320" cy="100" r="28" fill="#ffffff"/><path d="M311 84 L337 100 L311 116 z" fill="#174d70"/>
+<!-- progress bar: 5.6 units = 1 second -->
+<rect x="40" y="188" width="560" height="18" fill="#94a3b8"/>
+<rect x="40" y="188" width="392" height="18" fill="#38a3e0"/>
+<rect x="40" y="188" width="235.2" height="18" fill="#EF5D15"/>
+<circle cx="275.2" cy="197" r="13" fill="#ffffff" stroke="#EF5D15" stroke-width="4"/>
+<!-- labels -->
+<g text-anchor="middle" fill="#0f172a" font-size="18">
+<rect x="40" y="238" width="229" height="6" rx="3" fill="#EF5D15"/><text x="154" y="270" font-weight="bold">Played</text><text x="154" y="296">0:00 to 0:42</text>
+<rect x="281" y="238" width="145" height="6" rx="3" fill="#1d5f8a"/><text x="353" y="270" font-weight="bold">Saved ahead</text><text x="353" y="296">0:42 to 1:10</text><text x="353" y="322">(the buffer)</text>
+<rect x="438" y="238" width="162" height="6" rx="3" fill="#64748b"/><text x="519" y="270" font-weight="bold">Not here yet</text><text x="519" y="296">after 1:10</text>
+</g>
+</svg>
