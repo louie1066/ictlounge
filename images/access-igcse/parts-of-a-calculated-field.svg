@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Total_Cost: [Days]*[Daily_Price] has four parts: the name, a colon, field names in square brackets and an operator</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="44" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Four parts, no = sign</text>
+  <rect x="24" y="150" width="592" height="70" rx="10" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="320" y="194" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Total_Cost : [Days] * [Daily_Price]</text>
+  <text x="133" y="290" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">the exact</text>
+  <text x="133" y="318" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">name</text>
+  <text x="230" y="290" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">a</text>
+  <text x="230" y="318" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">colon</text>
+  <text x="365" y="290" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">an</text>
+  <text x="365" y="318" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">operator</text>
+  <text x="518" y="290" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">a field in</text>
+  <text x="518" y="318" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">square brackets</text>
+  <path d="M133 266V230" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M230 266V230" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M365 266V230" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M518 266V230" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="410" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">* means multiply. / means divide.</text>
+</svg>

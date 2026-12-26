@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The prototype has {First_Name} {Last_Name}, then {Street}, then {Town}, {Postcode}. The label shows Mei Lin, 45 Harbour Road, Port Ellery, ZE1 9TF</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">You type this in the prototype label:</text>
+  <rect x="60" y="58" width="520" height="140" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="80" y="98" font-size="25" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">{First_Name} {Last_Name}</text>
+  <text x="80" y="138" font-size="25" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">{Street}</text>
+  <text x="80" y="178" font-size="25" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">{Town}, {Postcode}</text>
+  <path d="M320 206V252" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="320" y="288" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">This prints on the label:</text>
+  <rect x="150" y="306" width="340" height="130" rx="10" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="174" y="344" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">Mei Lin</text>
+  <text x="174" y="382" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">45 Harbour Road</text>
+  <text x="174" y="420" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">Port Ellery, ZE1 9TF</text>
+</svg>

@@ -1,0 +1,1309 @@
+{
+ "lessons": [
+  {
+   "id": "what-a-label-report-is",
+   "title": "What a Label Report Is",
+   "summary": "See how one record becomes one label.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Small reports on one sheet",
+     "html": "<p>Exam tasks can ask for labels: for a letter, a box, a badge or a ticket.</p><!--term--><p>Access has a wizard for it.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Label report",
+       "say": "A report that prints each record on its own small label."
+      },
+      {
+       "word": "Label Wizard",
+       "say": "The pages in Access that help you make labels, step by step."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Label report",
+       "say": "A report that prints each record on its own small label"
+      },
+      {
+       "code": "Label Wizard",
+       "say": "The pages in Access that help you make labels, step by step"
+      }
+     ],
+     "remember": [
+      "One record makes one label. Make the query first if the task wants only some records."
+     ],
+     "image": {
+      "src": "access-igcse/one-record-one-label.svg",
+      "alt": "Four records of the table Customers become four labels on a sheet, two across",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Create > Labels",
+      "note": "Click the table or query in the Navigation Pane <strong>first</strong>. Then click <strong>Labels</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A query finds 9 records. How many labels do you get?",
+     "options": [
+      "9",
+      "1",
+      "18",
+      "3"
+     ],
+     "answer": 0,
+     "explain": "Each record makes one label.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you click before you click Labels?",
+     "options": [
+      "The table or query with the data",
+      "The last report",
+      "The Print button",
+      "The title of the window"
+     ],
+     "answer": 0,
+     "explain": "The wizard uses the table or query that is selected.",
+     "pos": 0
+    }
+   ]
+  },
+  {
+   "id": "size-across-and-down",
+   "title": "The Label Wizard: Size, Across and Down",
+   "summary": "Choose a label size with the right number across.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two across, or three?",
+     "html": "<p>The first page of the wizard asks for the size. A task may say “with two labels across the page”.</p><!--term--><p>Look for this number in the list. The other number, the size in mm, decides how many labels go down the page.</p>",
+     "terms": [
+      {
+       "word": "Number across",
+       "say": "How many labels are beside each other on the sheet."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Number across",
+       "say": "How many labels are beside each other on the sheet"
+      }
+     ],
+     "remember": [
+      "Find the number of labels across in the task, and choose a size with this number."
+     ],
+     "after": "<div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Dimensions</th><th scope=\"col\">Number across</th><th scope=\"col\">On an A4 page</th></tr></thead><tbody><tr><td>99.1 mm x 67.7 mm</td><td>2</td><td>8 labels</td></tr><tr><td>99.1 mm x 38.1 mm</td><td>2</td><td>14 labels</td></tr><tr><td>63.5 mm x 38.1 mm</td><td>3</td><td>21 labels</td></tr><tr><td>199.6 mm x 143.5 mm</td><td>1</td><td>2 labels</td></tr></tbody></table></div>",
+     "access": {
+      "path": "Create > Labels",
+      "note": "Choose <strong>Metric</strong> to see the sizes in mm. The list is long and has a product number for each size. Any size with the right number across is fine, if your text fits."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The task says: three labels across the page. Which size fits?",
+     "options": [
+      "63.5 mm x 38.1 mm",
+      "99.1 mm x 38.1 mm",
+      "199.6 mm x 143.5 mm",
+      "99.1 mm x 67.7 mm"
+     ],
+     "answer": 0,
+     "explain": "It has 3 in the column Number across.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Name labels, two across",
+     "html": "<p>Make labels from the table <strong>Customers</strong>:</p><ul><li>a size with <strong>2</strong> labels across;</li><li>one line with <strong>First_Name</strong>, a <strong>space</strong> and <strong>Last_Name</strong>;</li><li>the name <strong>Name labels</strong>.</li></ul>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "First_Name",
+          "text"
+         ],
+         [
+          "Last_Name",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ],
+         [
+          "Postcode",
+          "text"
+         ],
+         [
+          "Member",
+          "yesno"
+         ],
+         [
+          "Discount",
+          "number",
+          {
+           "size": "Double"
+          }
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C01",
+          "Asha",
+          "Bell",
+          "12 Quay Street",
+          "Port Ellery",
+          "ZE1 4AB",
+          true,
+          0.1
+         ],
+         [
+          "C02",
+          "Tom",
+          "Reyes",
+          "3 Mill Lane",
+          "Saltmarsh",
+          "ZS2 7QD",
+          false,
+          0
+         ],
+         [
+          "C03",
+          "Mei",
+          "Lin",
+          "45 Harbour Road",
+          "Port Ellery",
+          "ZE1 9TF",
+          true,
+          0.15
+         ],
+         [
+          "C04",
+          "Omar",
+          "Said",
+          "8 Church Walk",
+          "Kittiwake Bay",
+          "ZK5 2LP",
+          false,
+          0
+         ],
+         [
+          "C05",
+          "Ruth",
+          "Cole",
+          "27 Beacon Hill",
+          "Saltmarsh",
+          "ZS2 1WN",
+          true,
+          0.1
+         ],
+         [
+          "C06",
+          "Jan",
+          "Novak",
+          "6 Station Road",
+          "Port Ellery",
+          "ZE3 5HC",
+          false,
+          0
+         ],
+         [
+          "C07",
+          "Lena",
+          "Ortiz",
+          "19 Orchard Close",
+          "Kittiwake Bay",
+          "ZK5 8RU",
+          true,
+          0.05
+         ],
+         [
+          "C08",
+          "Sam",
+          "Hart",
+          "2 Lantern Court",
+          "Saltmarsh",
+          null,
+          false,
+          0
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "labels": true,
+      "query": true,
+      "open": ""
+     },
+     "hint": "Click Customers in the Navigation Pane, then Labels. On the page of the prototype, click First_Name, type a space and click Last_Name.",
+     "checks": [
+      {
+       "type": "label_size",
+       "label": "There are 2 labels across",
+       "fail": "The labels are {got}.",
+       "name": "Name labels",
+       "across": 2
+      },
+      {
+       "type": "label_lines",
+       "label": "The lines of the label are right",
+       "fail": "I found: {got}. Compare the lines, the spaces and the commas with the task.",
+       "name": "Name labels",
+       "is": [
+        "{First_Name} {Last_Name}"
+       ]
+      },
+      {
+       "type": "report_saved",
+       "label": "The labels are saved as Name labels",
+       "fail": "The labels are {got}. Save them.",
+       "name": "Name labels"
+      }
+     ],
+     "solution": [
+      "[Label Wizard: Customers; 2 across; {First_Name} {Last_Name}; Name labels]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fields-commas-and-spaces",
+   "title": "Fields, Commas and Spaces",
+   "summary": "Put fields, words and punctuation on the label.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Build the prototype",
+     "html": "<p>The wizard shows one example label. What you put there prints on every label.</p><!--term--><!--term--><p>You can type words too, such as <strong>To:</strong> or <strong>Table</strong>. They are the same on every label.</p>",
+     "terms": [
+      {
+       "word": "Prototype label",
+       "say": "The example label in the wizard. You put the fields and the words on it."
+      },
+      {
+       "word": "Field in curly brackets",
+       "say": "A field on the prototype label, such as {Last_Name}. The value from the record prints in its place."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Prototype label",
+       "say": "The example label in the wizard. You put the fields and the words on it"
+      },
+      {
+       "code": "Field in curly brackets",
+       "say": "A field on the prototype label, such as {Last_Name}. The value from the record prints in its place"
+      }
+     ],
+     "remember": [
+      "Type the spaces, commas and words between the fields yourself. Press Enter for a new line."
+     ],
+     "image": {
+      "src": "access-igcse/prototype-and-label.svg",
+      "alt": "The prototype has {First_Name} {Last_Name}, then {Street}, then {Town}, {Postcode}. The label shows Mei Lin, 45 Harbour Road, Port Ellery, ZE1 9TF",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Your label shows MeiLin. What did you forget?",
+     "options": [
+      "A space between the two fields",
+      "The Last_Name field",
+      "A new line",
+      "The curly brackets"
+     ],
+     "answer": 0,
+     "explain": "Access puts the values beside each other. The space is your job.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake: the task wants Table 7, but the label shows only 7.",
+     "options": [
+      "The word Table was not typed",
+      "The field Table_No is missing",
+      "The label is too small",
+      "The sort is wrong"
+     ],
+     "answer": 0,
+     "explain": "Type the word and a space, and then add the field.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Address labels",
+     "html": "<p>Make labels from <strong>Customers</strong> with <strong>2</strong> across and these four lines:</p><ol><li>the word <strong>To:</strong>, a space, First_Name, a space, Last_Name</li><li>Street</li><li>Town, a comma, a space, Postcode</li><li>the words <strong>From Harbour Lane</strong></li></ol><p>Save them as <strong>Address labels</strong>.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "First_Name",
+          "text"
+         ],
+         [
+          "Last_Name",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ],
+         [
+          "Postcode",
+          "text"
+         ],
+         [
+          "Member",
+          "yesno"
+         ],
+         [
+          "Discount",
+          "number",
+          {
+           "size": "Double"
+          }
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C01",
+          "Asha",
+          "Bell",
+          "12 Quay Street",
+          "Port Ellery",
+          "ZE1 4AB",
+          true,
+          0.1
+         ],
+         [
+          "C02",
+          "Tom",
+          "Reyes",
+          "3 Mill Lane",
+          "Saltmarsh",
+          "ZS2 7QD",
+          false,
+          0
+         ],
+         [
+          "C03",
+          "Mei",
+          "Lin",
+          "45 Harbour Road",
+          "Port Ellery",
+          "ZE1 9TF",
+          true,
+          0.15
+         ],
+         [
+          "C04",
+          "Omar",
+          "Said",
+          "8 Church Walk",
+          "Kittiwake Bay",
+          "ZK5 2LP",
+          false,
+          0
+         ],
+         [
+          "C05",
+          "Ruth",
+          "Cole",
+          "27 Beacon Hill",
+          "Saltmarsh",
+          "ZS2 1WN",
+          true,
+          0.1
+         ],
+         [
+          "C06",
+          "Jan",
+          "Novak",
+          "6 Station Road",
+          "Port Ellery",
+          "ZE3 5HC",
+          false,
+          0
+         ],
+         [
+          "C07",
+          "Lena",
+          "Ortiz",
+          "19 Orchard Close",
+          "Kittiwake Bay",
+          "ZK5 8RU",
+          true,
+          0.05
+         ],
+         [
+          "C08",
+          "Sam",
+          "Hart",
+          "2 Lantern Court",
+          "Saltmarsh",
+          null,
+          false,
+          0
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "labels": true,
+      "query": true,
+      "open": ""
+     },
+     "hint": "Line 1 is To: {First_Name} {Last_Name}. Line 3 is {Town}, {Postcode}. Press Enter after each line.",
+     "checks": [
+      {
+       "type": "label_size",
+       "label": "There are 2 labels across",
+       "fail": "The labels are {got}.",
+       "name": "Address labels",
+       "across": 2
+      },
+      {
+       "type": "label_lines",
+       "label": "The lines of the label are right",
+       "fail": "I found: {got}. Compare the lines, the spaces and the commas with the task.",
+       "name": "Address labels",
+       "is": [
+        "To: {First_Name} {Last_Name}",
+        "{Street}",
+        "{Town}, {Postcode}",
+        "From Harbour Lane"
+       ]
+      },
+      {
+       "type": "report_saved",
+       "label": "The labels are saved as Address labels",
+       "fail": "The labels are {got}. Save them.",
+       "name": "Address labels"
+      }
+     ],
+     "solution": [
+      "[Label Wizard: Customers; 2 across; To: {First_Name} {Last_Name} | {Street} | {Town}, {Postcode} | From Harbour Lane; Address labels]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "make-one-line-stand-out",
+   "title": "Make One Line Stand Out",
+   "summary": "Make one line bold and bigger, and leave the others plain.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One line at a time",
+     "html": "<p>In the wizard, the font is the same for <strong>all</strong> the lines. To change only one line, finish the wizard and open the labels in <strong>Design View</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Font weight",
+       "say": "How thick the letters are, such as normal or bold."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Font weight",
+       "say": "How thick the letters are, such as normal or bold"
+      }
+     ],
+     "remember": [
+      "Format only the line that the task names. Leave the other lines the same as each other."
+     ],
+     "access": {
+      "path": "Format > Font",
+      "note": "In Design View, click the box of the line. Make it bold and choose a size. A bigger font needs a taller box, so drag its bottom edge."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The task says: only the name is bold. What do you do in the wizard?",
+     "options": [
+      "Leave the weight normal, and make the name bold later",
+      "Choose bold on the page of the font",
+      "Type the name in capitals",
+      "Put the name on two lines"
+     ],
+     "answer": 0,
+     "explain": "Bold in the wizard makes every line bold.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "After you made the name bigger, its bottom part is cut off. What do you change?",
+     "options": [
+      "The height of its box",
+      "The number across",
+      "The sort order",
+      "The name of the report"
+     ],
+     "answer": 0,
+     "explain": "The box is too low for the bigger letters.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "The name in bold",
+     "html": "<p>Open the labels <strong>Door labels</strong> in Design View. Make <strong>only the first line</strong> bold with the size <strong>16</strong>. Save the labels.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "First_Name",
+          "text"
+         ],
+         [
+          "Last_Name",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ],
+         [
+          "Postcode",
+          "text"
+         ],
+         [
+          "Member",
+          "yesno"
+         ],
+         [
+          "Discount",
+          "number",
+          {
+           "size": "Double"
+          }
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C01",
+          "Asha",
+          "Bell",
+          "12 Quay Street",
+          "Port Ellery",
+          "ZE1 4AB",
+          true,
+          0.1
+         ],
+         [
+          "C02",
+          "Tom",
+          "Reyes",
+          "3 Mill Lane",
+          "Saltmarsh",
+          "ZS2 7QD",
+          false,
+          0
+         ],
+         [
+          "C03",
+          "Mei",
+          "Lin",
+          "45 Harbour Road",
+          "Port Ellery",
+          "ZE1 9TF",
+          true,
+          0.15
+         ],
+         [
+          "C04",
+          "Omar",
+          "Said",
+          "8 Church Walk",
+          "Kittiwake Bay",
+          "ZK5 2LP",
+          false,
+          0
+         ],
+         [
+          "C05",
+          "Ruth",
+          "Cole",
+          "27 Beacon Hill",
+          "Saltmarsh",
+          "ZS2 1WN",
+          true,
+          0.1
+         ],
+         [
+          "C06",
+          "Jan",
+          "Novak",
+          "6 Station Road",
+          "Port Ellery",
+          "ZE3 5HC",
+          false,
+          0
+         ],
+         [
+          "C07",
+          "Lena",
+          "Ortiz",
+          "19 Orchard Close",
+          "Kittiwake Bay",
+          "ZK5 8RU",
+          true,
+          0.05
+         ],
+         [
+          "C08",
+          "Sam",
+          "Hart",
+          "2 Lantern Court",
+          "Saltmarsh",
+          null,
+          false,
+          0
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "labels": true,
+      "query": true,
+      "open": "Door labels",
+      "reports": [
+       {
+        "name": "Door labels",
+        "of": "Customers",
+        "labels": {
+         "across": 2,
+         "lines": [
+          "{First_Name} {Last_Name}",
+          "{Town}",
+          "Harbour Lane customer"
+         ]
+        },
+        "columns": [],
+        "view": "design"
+       }
+      ]
+     },
+     "hint": "Click the first line. Font Weight and Font Size are under the label.",
+     "checks": [
+      {
+       "type": "label_look",
+       "label": "Only line 1 is bold and big (16)",
+       "fail": "{got}.",
+       "name": "Door labels",
+       "line": 1,
+       "min": 16
+      },
+      {
+       "type": "label_lines",
+       "label": "The lines of the label are right",
+       "fail": "I found: {got}. Compare the lines, the spaces and the commas with the task.",
+       "name": "Door labels",
+       "is": [
+        "{First_Name} {Last_Name}",
+        "{Town}",
+        "Harbour Lane customer"
+       ]
+      },
+      {
+       "type": "label_fits",
+       "label": "All the text fits on the labels",
+       "fail": "This does not fit: {got}.",
+       "name": "Door labels"
+      },
+      {
+       "type": "report_saved",
+       "label": "The labels are saved as Door labels",
+       "fail": "The labels are {got}. Save them.",
+       "name": "Door labels"
+      }
+     ],
+     "solution": [
+      "Label line 1: Bold = Yes, Font Size = 16",
+      "[Save Door labels]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choose-sort-and-sign-your-labels",
+   "title": "Choose, Sort and Sign Your Labels",
+   "summary": "Print only some records, in the right order, with your details on each label.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three last things",
+     "html": "<p>A label task often asks for three more things:</p><ul><li><strong>only some records</strong>: make a query first, and make the labels from the query;</li><li><strong>an order</strong>: choose the fields on the sort page of the wizard;</li><li><strong>your details</strong>: type your name and numbers as the last line of the prototype.</li></ul><p>Only <strong>Print Preview</strong> shows the labels beside each other. Report View shows them in one long column.</p>",
+     "remember": [
+      "Choose the records with a query, and the order on the sort page. Check all the labels in Print Preview."
+     ],
+     "access": {
+      "path": "Create > Labels",
+      "note": "You can add a sort later too: Design View, <strong>Group &amp; Sort</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The labels must be in order of Postcode. Where do you choose this?",
+     "options": [
+      "On the sort page of the wizard",
+      "On the page of the font",
+      "On the page of the size",
+      "In the field list"
+     ],
+     "answer": 0,
+     "explain": "The wizard asks which fields to sort by.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You see all the labels in one column. Which view is this?",
+     "options": [
+      "Report View",
+      "Print Preview",
+      "Datasheet View",
+      "The Navigation Pane"
+     ],
+     "answer": 0,
+     "explain": "Go to Print Preview to see the real sheet.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Letters to Port Ellery",
+     "html": "<p>The query <strong>Port Ellery members</strong> finds the customers in Port Ellery. Make labels from this <strong>query</strong>:</p><ul><li><strong>2</strong> across;</li><li>line 1: First_Name, a space, Last_Name; line 2: Street; line 3: Town, a space, Postcode; line 4: <strong>Kai Moreno ZZ999 0123</strong>;</li><li>sorted by <strong>Last_Name</strong>;</li><li>the name <strong>Port Ellery labels</strong>.</li></ul>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "First_Name",
+          "text"
+         ],
+         [
+          "Last_Name",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ],
+         [
+          "Postcode",
+          "text"
+         ],
+         [
+          "Member",
+          "yesno"
+         ],
+         [
+          "Discount",
+          "number",
+          {
+           "size": "Double"
+          }
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C01",
+          "Asha",
+          "Bell",
+          "12 Quay Street",
+          "Port Ellery",
+          "ZE1 4AB",
+          true,
+          0.1
+         ],
+         [
+          "C02",
+          "Tom",
+          "Reyes",
+          "3 Mill Lane",
+          "Saltmarsh",
+          "ZS2 7QD",
+          false,
+          0
+         ],
+         [
+          "C03",
+          "Mei",
+          "Lin",
+          "45 Harbour Road",
+          "Port Ellery",
+          "ZE1 9TF",
+          true,
+          0.15
+         ],
+         [
+          "C04",
+          "Omar",
+          "Said",
+          "8 Church Walk",
+          "Kittiwake Bay",
+          "ZK5 2LP",
+          false,
+          0
+         ],
+         [
+          "C05",
+          "Ruth",
+          "Cole",
+          "27 Beacon Hill",
+          "Saltmarsh",
+          "ZS2 1WN",
+          true,
+          0.1
+         ],
+         [
+          "C06",
+          "Jan",
+          "Novak",
+          "6 Station Road",
+          "Port Ellery",
+          "ZE3 5HC",
+          false,
+          0
+         ],
+         [
+          "C07",
+          "Lena",
+          "Ortiz",
+          "19 Orchard Close",
+          "Kittiwake Bay",
+          "ZK5 8RU",
+          true,
+          0.05
+         ],
+         [
+          "C08",
+          "Sam",
+          "Hart",
+          "2 Lantern Court",
+          "Saltmarsh",
+          null,
+          false,
+          0
+         ]
+        ]
+       }
+      ],
+      "report": true,
+      "labels": true,
+      "query": true,
+      "open": "",
+      "queries": [
+       {
+        "name": "Port Ellery members",
+        "of": "Customers",
+        "grid": [
+         [
+          "First_Name"
+         ],
+         [
+          "Last_Name"
+         ],
+         [
+          "Street"
+         ],
+         [
+          "Town",
+          {
+           "criteria": "\"Port Ellery\""
+          }
+         ],
+         [
+          "Postcode"
+         ]
+        ]
+       }
+      ]
+     },
+     "hint": "Click the query in the Navigation Pane, not the table. Then click Labels.",
+     "checks": [
+      {
+       "type": "report_of",
+       "label": "The labels come from the query",
+       "fail": "The data comes from {got}.",
+       "name": "Port Ellery labels",
+       "is": "Port Ellery members"
+      },
+      {
+       "type": "label_size",
+       "label": "There are 2 labels across",
+       "fail": "The labels are {got}.",
+       "name": "Port Ellery labels",
+       "across": 2
+      },
+      {
+       "type": "label_lines",
+       "label": "The lines of the label are right",
+       "fail": "I found: {got}. Compare the lines, the spaces and the commas with the task.",
+       "name": "Port Ellery labels",
+       "is": [
+        "{First_Name} {Last_Name}",
+        "{Street}",
+        "{Town} {Postcode}",
+        "Kai Moreno ZZ999 0123"
+       ]
+      },
+      {
+       "type": "report_sorted",
+       "label": "Sorted by Last_Name",
+       "fail": "The labels are {got}.",
+       "name": "Port Ellery labels",
+       "by": [
+        [
+         "Last_Name"
+        ]
+       ]
+      },
+      {
+       "type": "report_saved",
+       "label": "The labels are saved as Port Ellery labels",
+       "fail": "The labels are {got}. Save them.",
+       "name": "Port Ellery labels"
+      }
+     ],
+     "solution": [
+      "[Label Wizard: Port Ellery members; 2 across; {First_Name} {Last_Name} | {Street} | {Town} {Postcode} | Kai Moreno ZZ999 0123; Sort = Last_Name; Port Ellery labels]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bright-sparks-science-fair",
+   "title": "Quiz and Exam Task: Bright Sparks Science Fair",
+   "summary": "Answer the section quiz, then make badges as in the exam.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "What does {School} on the prototype print?",
+     "options": [
+      "The school of each record",
+      "The word School",
+      "The name of the table",
+      "An empty line"
+     ],
+     "answer": 0,
+     "explain": "A field in curly brackets prints its value.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part of the wizard sets two labels side by side?",
+     "options": [
+      "The size of the label",
+      "The font of the lines",
+      "The sort order",
+      "The name of the report"
+     ],
+     "answer": 0,
+     "explain": "Each size has its own number across.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which view shows the sheet as it will print?",
+     "options": [
+      "Print Preview",
+      "Report View",
+      "Layout View",
+      "Design View"
+     ],
+     "answer": 0,
+     "explain": "Only Print Preview shows the labels beside each other.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Exam tip",
+     "html": "<p><strong>Exam tip:</strong> a label task can be worth 10 marks. Most of them are for small things: the right records, the right lines, one bold line, the sort and your details.</p><p>Print or save <strong>all</strong> the pages of labels, not only the first one.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Exam task: Bright Sparks Science Fair",
+     "html": "<p>A science fair needs badges for the students. Using the table <strong>Entries</strong>:</p><ol><li>Make a query called <strong>Juniors</strong> that finds only the entries where <strong>Age_Group</strong> is <strong>Junior</strong>. It shows all the fields that you need for the badges.</li><li>Make labels from this query with <strong>two</strong> labels across the page.</li><li>Each label has five lines: <strong>Bright Sparks Science Fair</strong>; First_Name, a space, Last_Name; School; Project; the word <strong>Table</strong>, a space, Table_No.</li><li>Only the <strong>second</strong> line, with the student’s name, is <strong>bold</strong>, with the size <strong>14</strong> or more. The other lines are plain and smaller.</li><li>Sort the labels by <strong>Last_Name</strong> in ascending order.</li><li>Save the labels as <strong>Badges</strong>.</li></ol>",
+     "base": {
+      "file": "science-fair",
+      "tables": [
+       {
+        "name": "Entries",
+        "fields": [
+         [
+          "EntryID",
+          "text"
+         ],
+         [
+          "First_Name",
+          "text"
+         ],
+         [
+          "Last_Name",
+          "text"
+         ],
+         [
+          "School",
+          "text"
+         ],
+         [
+          "Project",
+          "text"
+         ],
+         [
+          "Table_No",
+          "number"
+         ],
+         [
+          "Age_Group",
+          "text"
+         ]
+        ],
+        "key": "EntryID",
+        "rows": [
+         [
+          "SF01",
+          "Ana",
+          "Costa",
+          "Hill School",
+          "Solar Oven",
+          4,
+          "Junior"
+         ],
+         [
+          "SF02",
+          "Ben",
+          "Okoro",
+          "Bay Academy",
+          "Talking Robot",
+          11,
+          "Senior"
+         ],
+         [
+          "SF03",
+          "Chloe",
+          "Wong",
+          "Oak Primary",
+          "Rain Alarm",
+          2,
+          "Junior"
+         ],
+         [
+          "SF04",
+          "Dev",
+          "Shah",
+          "Lake College",
+          "Wind Car",
+          9,
+          "Senior"
+         ],
+         [
+          "SF05",
+          "Ella",
+          "Frost",
+          "Hill School",
+          "Paper Bridge",
+          7,
+          "Junior"
+         ],
+         [
+          "SF06",
+          "Finn",
+          "Moss",
+          "Bay Academy",
+          "Water Rocket",
+          12,
+          "Senior"
+         ],
+         [
+          "SF07",
+          "Gia",
+          "Ricci",
+          "Oak Primary",
+          "Bean Maze",
+          1,
+          "Junior"
+         ],
+         [
+          "SF08",
+          "Hugo",
+          "Lang",
+          "Lake College",
+          "Magnet Train",
+          10,
+          "Senior"
+         ],
+         [
+          "SF09",
+          "Iris",
+          "Bloom",
+          "Hill School",
+          "Colour Clock",
+          5,
+          "Junior"
+         ],
+         [
+          "SF10",
+          "Jude",
+          "Park",
+          "Oak Primary",
+          "Egg Lift",
+          3,
+          "Junior"
+         ]
+        ]
+       }
+      ],
+      "query": true,
+      "report": true,
+      "labels": true,
+      "open": ""
+     },
+     "hint": "Finish the wizard first. Then open Design View and change only line 2.",
+     "checks": [
+      {
+       "type": "query_records",
+       "label": "The query Juniors finds only the juniors",
+       "fail": "The query finds {got}.",
+       "name": "Juniors",
+       "where": {
+        "Age_Group": "\"Junior\""
+       }
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Juniors",
+       "fail": "The query is {got}.",
+       "name": "Juniors"
+      },
+      {
+       "type": "report_of",
+       "label": "The labels come from the query Juniors",
+       "fail": "The data comes from {got}.",
+       "name": "Badges",
+       "is": "Juniors"
+      },
+      {
+       "type": "label_size",
+       "label": "There are 2 labels across",
+       "fail": "The labels are {got}.",
+       "name": "Badges",
+       "across": 2
+      },
+      {
+       "type": "label_lines",
+       "label": "The lines of the label are right",
+       "fail": "I found: {got}. Compare the lines, the spaces and the commas with the task.",
+       "name": "Badges",
+       "is": [
+        "Bright Sparks Science Fair",
+        "{First_Name} {Last_Name}",
+        "{School}",
+        "{Project}",
+        "Table {Table_No}"
+       ]
+      },
+      {
+       "type": "label_look",
+       "label": "Only the name is bold, with the size 14 or more",
+       "fail": "{got}.",
+       "name": "Badges",
+       "line": 2,
+       "min": 14
+      },
+      {
+       "type": "label_fits",
+       "label": "All the text fits on the labels",
+       "fail": "This does not fit: {got}.",
+       "name": "Badges"
+      },
+      {
+       "type": "report_sorted",
+       "label": "Sorted by Last_Name",
+       "fail": "The labels are {got}.",
+       "name": "Badges",
+       "by": [
+        [
+         "Last_Name"
+        ]
+       ]
+      },
+      {
+       "type": "report_saved",
+       "label": "The labels are saved as Badges",
+       "fail": "The labels are {got}. Save them.",
+       "name": "Badges"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Entries]",
+      "[Add field First_Name]",
+      "[Add field Last_Name]",
+      "[Add field School]",
+      "[Add field Project]",
+      "[Add field Table_No]",
+      "[Add field Age_Group]",
+      "Column Age_Group: Criteria = Junior",
+      "[Run]",
+      "[Save Query1 as Juniors]",
+      "[Label Wizard: Juniors; 2 across; Bright Sparks Science Fair | {First_Name} {Last_Name} | {School} | {Project} | Table {Table_No}; Sort = Last_Name; Badges]",
+      "[Go to Design View]",
+      "Label line 2: Bold = Yes, Font Size = 14",
+      "[Save Badges]"
+     ]
+    }
+   ]
+  }
+ ]
+}

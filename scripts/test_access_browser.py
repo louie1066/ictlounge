@@ -1,17 +1,21 @@
 """Access Basic: does every task of the built sections by hand in Chrome (mouse and keyboard at 1280, taps at 390), tests the help ladder, saved work, Reset, full screen and
-the notes, and opens every screen at four widths in light and dark. Build the site first. Run: python3 scripts/test_access_browser.py [folder for pictures] [section numbers]"""
-import asyncio, functools, http.server, json, re, sys, threading
+the notes, and opens every screen at four widths in light and dark. Build the site first. Run: python3 scripts/test_access_browser.py [folder for pictures] [section numbers]
+Access Intermediate: ACC_COURSE=access-igcse python3 scripts/test_access_browser.py ... (its own steps are in scripts/test_access_igcse_steps.py). ACC_PART=hand or look runs only one half."""
+import asyncio, functools, http.server, json, os, re, sys, threading
 from pathlib import Path
 from playwright.async_api import async_playwright
+from test_access_igcse_steps import more
+
+COURSE, PART = os.environ.get("ACC_COURSE", "access-course"), os.environ.get("ACC_PART", "")
 
 ROOT = Path(__file__).resolve().parent.parent
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=str(ROOT / "build")))
 threading.Thread(target=srv.serve_forever, daemon=True).start()
-B, KEY, CUR = f"http://127.0.0.1:{srv.server_port}/", "computelounge-accesscourse-v1", ".pc-step.is-current "
-SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
-C = ROOT / "content/access-course"
+B, KEY, CUR = f"http://127.0.0.1:{srv.server_port}/", {"access-course": "computelounge-accesscourse-v1", "access-igcse": "computelounge-accesscourse2-v1"}[COURSE], ".pc-step.is-current "
+SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1] != "-" else None
+C = ROOT / "content" / COURSE
 course = json.loads((C / "course.json").read_text(encoding="utf-8"))
 ONLY = [int(x) for x in sys.argv[2:]]
 SECS = [s for s in course["sections"] if s.get("file") and (not ONLY or s["number"] in ONLY)]
@@ -33,7 +37,7 @@ async def main():
             pr = json.dumps({"done": {}, "reached": {les: step}, "code": {}, "last": "", "help": {}})
             await c.add_init_script(f"try{{localStorage.setItem('fixwise-theme','{theme}');if(!sessionStorage.s){{sessionStorage.s=1;localStorage.setItem('{KEY}',{json.dumps(pr)})}}}}catch(e){{}}")
             pg = await c.new_page(); pg.errs = []; pg.on("pageerror", lambda e: pg.errs.append(str(e)))
-            await pg.goto(f"{B}access-course/{les}.html"); await pg.wait_for_timeout(250)
+            await pg.goto(f"{B}{COURSE}/{les}.html"); await pg.wait_for_timeout(250)
             return pg
         async def submit(pg):
             await pg.click(CUR + ".pc-submit"); await pg.wait_for_timeout(150)
@@ -59,7 +63,7 @@ async def main():
             async def row_of(name): return 1 + await pg.evaluate("([c,n])=>[...document.querySelectorAll(c+\" .acc-design [data-d='n']\")].findIndex(x=>x.value===n)", [CUR.strip(), name])
             async def design(row, pairs):   # one row of Design View, and the properties under it
                 at = lambda col: CUR + f".acc-design tbody tr:nth-child({row}) [data-d='{col}']"
-                for x in re.split(r", (?=(?:Field Name|Data Type|Field Size|Format|Description|Default Value|Validation Rule|Validation Text|Required|List|Limit to List) = )", pairs):
+                for x in re.split(r", (?=(?:Field Name|Data Type|Field Size|Format|Decimal Places|Display Control|Description|Default Value|Validation Rule|Validation Text|Required|List|Limit to List) = )", pairs):
                     k, v = x.split(" = ", 1)
                     if k in ("Field Name", "Description"): await press(at("n" if k == "Field Name" else "d")); await pg.keyboard.press("Control+a"); await pg.keyboard.type(v)
                     elif k == "Data Type": await pg.select_option(at("t"), label=v); await pg.focus(at("t"))
@@ -70,14 +74,15 @@ async def main():
                     elif k == "Limit to List" and pairs.startswith("List = "): continue
                     else:
                         if await pg.locator(at("n")).evaluate("e=>!e.closest('tr').classList.contains('is-cur')"): await press(at("n"))
-                        p1 = CUR + f".acc-props [data-p='{dict(zip(('Field Size', 'Format', 'Default Value', 'Validation Rule', 'Validation Text', 'Required', 'Limit to List'), ('s', 'f', 'dv', 'vr', 'vt', 'q', 'lo')))[k]}']"
+                        p1 = CUR + f".acc-props [data-p='{dict(zip(('Field Size', 'Format', 'Default Value', 'Validation Rule', 'Validation Text', 'Required', 'Limit to List', 'Decimal Places', 'Display Control'), ('s', 'f', 'dv', 'vr', 'vt', 'q', 'lo', 'p', 'dc')))[k]}']"
                         if await pg.locator(p1).evaluate("e=>e.tagName") == "SELECT": await pg.select_option(p1, label=v)
-                        else: await pg.fill(p1, v); await pg.keyboard.press("Tab")
+                        else: await pg.fill(p1, v); await pg.keyboard.press("Enter" if k == "Format" else "Tab")
             head = lambda f: CUR + f".acc-grid thead th[data-h] >> text=/^{f}$/"
             async def menu(f, op):   # the arrow beside a field name, and a line in its menu
                 await press(CUR + f".acc-colbtn[aria-label*=' {f}']"); await press(CUR + f".acc-card .acc-menuline >> text={op}")
             async def column(f): return await pg.evaluate("([c,n])=>[...document.querySelectorAll(c+\" .acc-q-f [data-q^='f']\")].findIndex(x=>x.value.split('.').pop()===n)", [CUR.strip(), f])
             for l in st["solution"]:
+                if COURSE == "access-igcse" and await more(pg, l, CUR, press, phone, ok): continue
                 m = re.match(r"\[Create a form for (.+)\]", l)
                 if m:   # a click selects the table in the Navigation Pane. A tap opens it
                     if phone and await pg.locator(CUR + ".is-shut").count(): await pg.tap(CUR + ".acc-sidehead")
@@ -163,7 +168,7 @@ async def main():
                         await pg.mouse.move(b1["x"] + 40, b1["y"] + 12); await pg.mouse.down(); await pg.mouse.move(b2["x"] + 30, b2["y"] + 14, steps=6); await pg.mouse.up()
                     ok("one-to-many" in (await pg.inner_text(CUR + ".acc-relkind")).lower(), "the box knows the type: " + l)
                     if m[3]: await pg.check(CUR + ".acc-rel-e")
-                    await press(CUR + ".acc-ok"); ok(await pg.locator(CUR + ".acc-lines .acc-line" + (".is-thick" if m[3] else "")).count() == 1, "there is a line: " + l); continue
+                    await press(CUR + ".acc-ok"); ok(await pg.locator(CUR + ".acc-lines .acc-line" + (".is-thick" if m[3] else "")).count() == 1 + st["solution"][:st["solution"].index(l)].__str__().count("[Link "), "there is a line: " + l); continue
                 if l.startswith("[Edit the link"): await press(CUR + ".acc-rb-reledit"); await pg.check(CUR + ".acc-rel-e"); await press(CUR + ".acc-ok"); ok(await pg.locator(CUR + ".acc-line.is-thick").count() == 1, "a thick line"); continue
                 if l.startswith("[Delete the link"): await press(CUR + ".acc-rellink"); await press(CUR + ".acc-reldel"); await press(CUR + ".acc-yes"); ok(await pg.locator(CUR + ".acc-line").count() == 0, "the line is gone"); continue
                 m = re.match(r"\[Add field (\w+)\]", l)
@@ -218,6 +223,10 @@ async def main():
                     await press(CUR + ".acc-findnext"); ok(await pg.locator(CUR + "td.is-found").count() == 1, "Find marks the value: " + l); await press(CUR + ".acc-find .acc-cancel"); continue
                 if l in ("[Toggle Filter]", "[Clear All Filters]", "[Remove Sort]"): await press(CUR + {"T": ".acc-rb-toggle", "C": ".acc-rb-unfilter", "R": ".acc-rb-unsort"}[l[1]]); continue
                 if l == "[Create a table in Design View]": await press(CUR + ".acc-rb-create"); continue
+                m = re.match(r"\[Open (.+) in Design View\]", l)
+                if m and await pg.is_disabled(CUR + ".acc-rb-design"):    # nothing is open yet: open the table first
+                    if phone and await pg.locator(CUR + ".is-shut").count(): await pg.tap(CUR + ".acc-sidehead")
+                    o = pg.locator(CUR + ".acc-obj", has_text=re.compile(f"^{re.escape(m[1])}$")); await (o.tap() if phone else o.dblclick())
                 if l == "[Go to Datasheet View]" or re.match(r"\[Open .+ in Design View\]", l): await press(CUR + ".acc-rb-design"); continue
                 m = re.match(r"New field: (.+)", l)
                 if m: await design(await pg.locator(CUR + ".acc-design tbody tr").count(), m[1]); continue
@@ -263,35 +272,7 @@ async def main():
                     else: await pg.keyboard.press("Control+s")
                     await pg.fill(CUR + ".acc-card input", m[2]); await press(CUR + ".acc-ok"); continue
                 raise SystemExit("cannot do this by hand: " + l)
-        for w in (1280, 390):
-            for les in LESSONS:
-                for i, st in enumerate(les["steps"]):
-                    if st["type"] != "code": continue
-                    tid = f"{les['id']}-{i + 1} at {w}"
-                    pg = await page(w, "light", les["id"], i)
-                    ok(not await submit(pg), tid + ": the start fails")
-                    await by_hand(pg, st, w < 768)
-                    ok(await submit(pg), tid + ": passes by hand", " ; ".join(await pg.locator(CUR + ".pc-check-msg").all_inner_texts()))
-                    if SHOTS and st.get("project"): await pg.screenshot(path=SHOTS / f"project-{w}.png", full_page=True)
-                    ok(await pg.evaluate(f"!!JSON.parse(localStorage.getItem('{KEY}')).code['{les['id']}-{i + 1}']"), tid + ": the work is kept")
-                    await pg.reload(); await pg.wait_for_timeout(250); await pg.evaluate("k=>document.querySelectorAll('.pc-step').forEach((s,i)=>s.classList.toggle('is-current',i===k))", i); ok(await submit(pg), tid + ": saved work passes after a reload")
-                    ok(not pg.errs, tid + ": script errors", pg.errs)
-                    pg2 = await page(w, "light", les["id"], i)   # the help ladder: full solution, copy it, undo the copy, copy again, Submit
-                    await submit(pg2); await pg2.click(CUR + "[data-help=full]"); await pg2.click(CUR + "[data-help=copy]"); await pg2.click(CUR + "[data-help=undo]")
-                    ok(not await submit(pg2), tid + ": Undo copy")
-                    await pg2.click(CUR + "[data-help=copy]"); ok(await submit(pg2), tid + ": the copied solution passes"); ok(not pg2.errs, tid + ": ladder errors", pg2.errs)
-                    await pg.context.close(); await pg2.context.close()
-        # Reset, Undo reset, a wrong value with Submit, full screen with Esc
-        les = json.loads((C / "section-1.json").read_text(encoding="utf-8"))["lessons"][0]; i = next(k for k, s in enumerate(les["steps"]) if s["type"] == "code")
-        pg = await page(1280, "light", les["id"], i); one = CUR + ".acc-grid tbody tr:nth-child(1) [data-f='1']"; was = await pg.input_value(one)
-        await pg.click(one); await pg.keyboard.press("End"); await pg.keyboard.type("zz"); await pg.keyboard.press("ArrowDown")
-        await pg.click(CUR + ".pc-reset-row button >> nth=1"); ok(await pg.input_value(one) == was, "Reset database"); await pg.click(CUR + ".pc-reset-row button >> nth=0"); ok(await pg.input_value(one) == was + "zz", "Undo reset")
-        age = CUR + ".acc-grid tbody tr:nth-child(1) [data-f='3']"; await pg.click(age); await pg.keyboard.type("x"); await pg.click(CUR + ".pc-submit"); await pg.wait_for_timeout(100); ok("numbers" in await pg.inner_text(CUR + ".wd-status") and await pg.locator(CUR + ".pc-result:visible").count() == 0, "Submit stops at a value of the wrong type")
-        await pg.keyboard.press("Escape"); await pg.click(CUR + ".hc-fullbtn"); await pg.wait_for_timeout(200)
-        if SHOTS: await pg.screenshot(path=SHOTS / "full.png")
-        await pg.click(age); await pg.keyboard.type("8"); await pg.keyboard.press("Escape"); ok(await pg.locator(".acc-full").count() == 1 and await pg.input_value(age) != "8", "Esc in full screen undoes the field and stays"); r = await pg.locator(CUR + ".pc-submit").bounding_box(); ok(r["y"] + r["height"] <= 900, "full screen: Submit is on the screen", r); await pg.context.close()
-        # every screen, four widths, light and dark
-        for theme in ("light", "dark"):
+        async def look(theme):   # every screen, four widths
             for w in (390, 768, 1024, 1280):
                 for les in PAGES:
                     pg = await page(w, theme, les, 0); steps = await pg.locator(".pc-step").count()
@@ -306,6 +287,38 @@ async def main():
                     imgs = await pg.evaluate("async()=>{const l=[...document.querySelectorAll('.pc-step img,.pc-notes img,.pc-section img')];l.forEach(i=>i.loading='eager');await Promise.all(l.map(i=>i.decode().catch(()=>0)));return l.filter(i=>!i.naturalWidth).map(i=>i.src)}"); ok(not imgs, f"pictures: {les}", imgs)
                     ok(not pg.errs, f"script errors: {les} at {w}", pg.errs)
                     await pg.context.close()
+        for w in (1280, 390) if PART != "look" else ():
+            for les in LESSONS:
+                for i, st in enumerate(les["steps"]):
+                    if st["type"] != "code": continue
+                    tid = f"{les['id']}-{i + 1} at {w}"
+                    if COURSE != "access-course": print(tid, flush=True)
+                    pg = await page(w, "light", les["id"], i)
+                    ok(not await submit(pg), tid + ": the start fails")
+                    await by_hand(pg, st, w < 768)
+                    ok(await submit(pg), tid + ": passes by hand", " ; ".join(await pg.locator(CUR + ".pc-check-msg").all_inner_texts()))
+                    if SHOTS and st.get("project"): await pg.screenshot(path=SHOTS / f"project-{w}.png", full_page=True)
+                    ok(await pg.evaluate(f"!!JSON.parse(localStorage.getItem('{KEY}')).code['{les['id']}-{i + 1}']"), tid + ": the work is kept")
+                    await pg.reload(); await pg.wait_for_timeout(250); await pg.evaluate("k=>document.querySelectorAll('.pc-step').forEach((s,i)=>s.classList.toggle('is-current',i===k))", i); ok(await submit(pg), tid + ": saved work passes after a reload")
+                    ok(not pg.errs, tid + ": script errors", pg.errs)
+                    pg2 = await page(w, "light", les["id"], i)   # the help ladder: full solution, copy it, undo the copy, copy again, Submit
+                    await submit(pg2); await pg2.click(CUR + "[data-help=full]"); await pg2.click(CUR + "[data-help=copy]"); await pg2.click(CUR + "[data-help=undo]")
+                    ok(not await submit(pg2), tid + ": Undo copy")
+                    await pg2.click(CUR + "[data-help=copy]"); ok(await submit(pg2), tid + ": the copied solution passes"); ok(not pg2.errs, tid + ": ladder errors", pg2.errs)
+                    await pg.context.close(); await pg2.context.close()
+        # Reset, Undo reset, a wrong value with Submit, full screen with Esc
+        if COURSE != "access-course" or PART:
+            for theme in ("light", "dark") if PART != "hand" else (): await look(theme)
+            print(n - bad, "of", n, "passed"); await b.close(); return
+        les = json.loads((C / "section-1.json").read_text(encoding="utf-8"))["lessons"][0]; i = next(k for k, s in enumerate(les["steps"]) if s["type"] == "code")
+        pg = await page(1280, "light", les["id"], i); one = CUR + ".acc-grid tbody tr:nth-child(1) [data-f='1']"; was = await pg.input_value(one)
+        await pg.click(one); await pg.keyboard.press("End"); await pg.keyboard.type("zz"); await pg.keyboard.press("ArrowDown")
+        await pg.click(CUR + ".pc-reset-row button >> nth=1"); ok(await pg.input_value(one) == was, "Reset database"); await pg.click(CUR + ".pc-reset-row button >> nth=0"); ok(await pg.input_value(one) == was + "zz", "Undo reset")
+        age = CUR + ".acc-grid tbody tr:nth-child(1) [data-f='3']"; await pg.click(age); await pg.keyboard.type("x"); await pg.click(CUR + ".pc-submit"); await pg.wait_for_timeout(100); ok("numbers" in await pg.inner_text(CUR + ".wd-status") and await pg.locator(CUR + ".pc-result:visible").count() == 0, "Submit stops at a value of the wrong type")
+        await pg.keyboard.press("Escape"); await pg.click(CUR + ".hc-fullbtn"); await pg.wait_for_timeout(200)
+        if SHOTS: await pg.screenshot(path=SHOTS / "full.png")
+        await pg.click(age); await pg.keyboard.type("8"); await pg.keyboard.press("Escape"); ok(await pg.locator(".acc-full").count() == 1 and await pg.input_value(age) != "8", "Esc in full screen undoes the field and stays"); r = await pg.locator(CUR + ".pc-submit").bounding_box(); ok(r["y"] + r["height"] <= 900, "full screen: Submit is on the screen", r); await pg.context.close()
+        for theme in ("light", "dark"): await look(theme)
         print(n - bad, "of", n, "passed"); await b.close()
 asyncio.run(main())
 raise SystemExit(1 if bad else 0)

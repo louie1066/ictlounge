@@ -1,0 +1,207 @@
+{
+ "title": "Section 3 Notes: Linked Tables",
+ "summary": "Notes for Access for IGCSE ICT Section 3: flat file and relational databases, primary and foreign keys, one to many relationships and safe changes to records.",
+ "concepts": [
+  {
+   "id": "flat-file-and-relational",
+   "lesson": "flat-file-and-relational",
+   "title": "Flat file and relational databases",
+   "intro": "<p>A flat file keeps all its data in one table. A relational database has linked tables.</p>",
+   "terms": [
+    {
+     "term": "Flat file database",
+     "say": "A database with all its data in one table."
+    },
+    {
+     "term": "Relational database",
+     "say": "A database with two or more linked tables."
+    },
+    {
+     "term": "Data redundancy",
+     "say": "The same data stored more than once when it is not needed."
+    }
+   ],
+   "steps": [
+    "Look for data that repeats.",
+    "Put each kind of thing in its own table.",
+    "Give each table a primary key.",
+    "Link the tables with keys."
+   ],
+   "images": [
+    {
+     "src": "access-igcse/flat-file-or-relational.svg",
+     "alt": "A flat file repeats the customer Mei Lin and her town in three rows. In a relational database, Mei Lin is one record in Customers, and three hires point to her with C03",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "The town of a customer typed in every hire",
+     "why": "One copy can be wrong, and a change must be made many times.",
+     "right": "The town stored once, in Customers"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "A flat file has one table. A relational database has linked tables, so each fact is stored once."
+   ]
+  },
+  {
+   "id": "advantages-and-disadvantages",
+   "lesson": "advantages-and-disadvantages",
+   "title": "Which one would you use?",
+   "intro": "<p>Choose the kind of database that fits the data.</p>",
+   "terms": [],
+   "steps": [
+    "Ask: is it one short list?",
+    "Ask: does the same data repeat?",
+    "Choose a flat file for a simple list.",
+    "Choose a relational database when data repeats."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "“A relational database is always better”",
+     "why": "It takes more planning. For one short list, a flat file is enough.",
+     "right": "A reason that fits the data in the question"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Use a flat file for a short, simple list. Use a relational database when the same data repeats."
+   ]
+  },
+  {
+   "id": "primary-and-foreign-keys",
+   "lesson": "primary-and-foreign-keys",
+   "title": "Primary and foreign keys",
+   "intro": "<p>The same value in two tables links their records.</p>",
+   "terms": [
+    {
+     "term": "Foreign key",
+     "say": "A field that holds the primary key of a record in another table."
+    },
+    {
+     "term": "One to many",
+     "say": "One record in the first table can match many records in the second table."
+    }
+   ],
+   "steps": [
+    "Find the primary key of the first table.",
+    "Find the same data in the second table. That is the foreign key.",
+    "Check that both have the same data type."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "A primary key with the same value twice",
+     "why": "A primary key must be different in every record.",
+     "right": "The repeated value in the foreign key only"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "The primary key is different in every record. The foreign key can repeat."
+   ]
+  },
+  {
+   "id": "make-a-relationship-with-evidence",
+   "lesson": "make-a-relationship-with-evidence",
+   "title": "Make a relationship",
+   "intro": "<p>Drag the primary key onto the foreign key, and save a screenshot that shows the type.</p>",
+   "terms": [
+    {
+     "term": "Referential integrity",
+     "say": "A rule that stops a foreign key with no match in the other table."
+    }
+   ],
+   "steps": [
+    "Close all tables.",
+    "Click Database Tools &gt; Relationships and add the tables.",
+    "Drag the primary key onto the foreign key.",
+    "Tick Enforce Referential Integrity.",
+    "Take a screenshot, then click Create."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "A line with no 1 and ∞",
+     "why": "Referential integrity is off, so the type does not show.",
+     "right": "Enforce Referential Integrity ticked"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Link the primary key to the foreign key. Tick Enforce Referential Integrity, then take a screenshot of the line."
+   ]
+  },
+  {
+   "id": "three-tables-two-relationships",
+   "lesson": "three-tables-two-relationships",
+   "title": "Three tables, two relationships",
+   "intro": "<p>A linking table has a foreign key for each of the other tables.</p>",
+   "terms": [
+    {
+     "term": "Linking table",
+     "say": "A table with a foreign key for each of the tables that it joins, such as Hires."
+    }
+   ],
+   "steps": [
+    "Find the table with two foreign keys.",
+    "Link the first table to it.",
+    "Link the second table to it.",
+    "Check that both lines show 1 and ∞."
+   ],
+   "images": [
+    {
+     "src": "access-igcse/two-links-one-table.svg",
+     "alt": "Customers is linked to Hires by CustomerID, and Instruments is linked to Hires by InstrumentID. Each line has a 1 at the main table and the sign for many at Hires",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "A line between Customers and Instruments",
+     "why": "They have no field in common.",
+     "right": "Both tables linked to Hires"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Two relationships can meet in one table. Make each link on its own."
+   ]
+  },
+  {
+   "id": "add-and-change-records",
+   "lesson": "add-and-change-records",
+   "title": "Add and change records",
+   "intro": "<p>A new record goes in the empty row. A change goes in the record with the right key.</p>",
+   "terms": [
+    {
+     "term": "New record row",
+     "say": "The empty row at the end of a table, marked with a star (*). Type a new record here."
+    }
+   ],
+   "steps": [
+    "Open the table and count the records.",
+    "Click New and type the values.",
+    "Check each value against the task.",
+    "Count again: there must be one more."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "The new record typed over the first one",
+     "why": "The old record is lost, and so is the mark.",
+     "right": "The new record in the empty row at the end"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Add a new record in the empty row at the end. Never type over an old record."
+   ]
+  }
+ ]
+}

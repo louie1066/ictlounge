@@ -1,0 +1,1532 @@
+{
+ "lessons": [
+  {
+   "id": "whole-numbers-and-decimals",
+   "title": "Whole Numbers and Decimals",
+   "summary": "Choose the field size that keeps your numbers as they are.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two sizes of number",
+     "html": "<p>A Number field has a <strong>Field Size</strong>. It decides what the field can store.</p><!--term--><p>A weight of 3.2 kg does not fit in a Long Integer field. Access keeps 3 and loses the rest.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Field Size",
+       "say": "The property that decides which numbers a Number field can store. Long Integer stores whole numbers. Double stores decimals too."
+      },
+      {
+       "word": "Rounding",
+       "say": "Changing a number to a shorter one that is close to it. 3.2 becomes 3 in a Long Integer field."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Field Size",
+       "say": "The property that decides which numbers a Number field can store. Long Integer stores whole numbers. Double stores decimals too"
+      },
+      {
+       "code": "Rounding",
+       "say": "Changing a number to a shorter one that is close to it. 3.2 becomes 3 in a Long Integer field"
+      }
+     ],
+     "remember": [
+      "Use Long Integer for whole numbers and Double for numbers with decimals."
+     ],
+     "image": {
+      "src": "access-igcse/integer-or-double.svg",
+      "alt": "The weight 3.2 goes into two fields. In a Long Integer field it becomes 3, and the .2 is lost. In a Double field it stays 3.2",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Design View > Field Properties > General",
+      "note": "Click the field name first. Its properties are under the list of fields. Save with <kbd>Ctrl</kbd> + <kbd>S</kbd>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A field must store 0.75. Which Field Size do you choose?",
+     "options": [
+      "Double",
+      "Long Integer",
+      "Short Text",
+      "AutoNumber"
+     ],
+     "answer": 0,
+     "explain": "Double keeps the part after the point. Long Integer would round it.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: you type 6.8 in a Long Integer field. What does Access store?",
+     "options": [
+      "7",
+      "6",
+      "6.8",
+      "68"
+     ],
+     "answer": 0,
+     "explain": "Access rounds to the nearest whole number.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the weights",
+     "html": "<p>Open <strong>Instruments</strong> in Design View. Somebody chose the wrong Field Size for <strong>Weight_kg</strong>, so 3.2 kg became 3.</p><ol><li>Change the Field Size of <strong>Weight_kg</strong> to <strong>Double</strong> and save.</li><li>Go to Datasheet View and type the right weights: <strong>0.5</strong> for HL101, <strong>3.2</strong> for HL102 and <strong>0.4</strong> for HL103.</li></ol>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Weight_kg",
+          "number",
+          {
+           "size": "Long Integer"
+          }
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Bought",
+          "date"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          0,
+          4.5,
+          "2024-03-14",
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          3,
+          9,
+          "2023-11-02",
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          0,
+          5.25,
+          "2025-06-25",
+          true
+         ]
+        ]
+       }
+      ],
+      "design": true,
+      "formats": true
+     },
+     "hint": "Click the row Weight_kg in Design View. The Field Size is under the list. Save before you type the weights.",
+     "checks": [
+      {
+       "type": "field",
+       "label": "Weight_kg has the Field Size Double",
+       "fail": "Weight_kg is not right yet: {got}.",
+       "table": "Instruments",
+       "name": "Weight_kg",
+       "is": {
+        "type": "number",
+        "size": "Double"
+       }
+      },
+      {
+       "type": "record",
+       "label": "HL101 weighs 0.5 kg",
+       "fail": "The weight of HL101 should be 0.5. Now it is: {got}.",
+       "table": "Instruments",
+       "find": {
+        "InstrumentID": "HL101"
+       },
+       "is": {
+        "Weight_kg": 0.5
+       }
+      },
+      {
+       "type": "record",
+       "label": "HL102 weighs 3.2 kg",
+       "fail": "The weight of HL102 should be 3.2. Now it is: {got}.",
+       "table": "Instruments",
+       "find": {
+        "InstrumentID": "HL102"
+       },
+       "is": {
+        "Weight_kg": 3.2
+       }
+      },
+      {
+       "type": "record",
+       "label": "HL103 weighs 0.4 kg",
+       "fail": "The weight of HL103 should be 0.4. Now it is: {got}.",
+       "table": "Instruments",
+       "find": {
+        "InstrumentID": "HL103"
+       },
+       "is": {
+        "Weight_kg": 0.4
+       }
+      }
+     ],
+     "solution": [
+      "[Open Instruments in Design View]",
+      "Field Weight_kg: Field Size = Double",
+      "[Save Instruments]",
+      "[Go to Datasheet View]",
+      "Record 1: Weight_kg = 0.5",
+      "Record 2: Weight_kg = 3.2",
+      "Record 3: Weight_kg = 0.4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "decimal-places-and-currency",
+   "title": "Decimal Places and Currency Symbols",
+   "summary": "Show the right number of decimals and the right money sign.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "How a number looks",
+     "html": "<p>The exam may ask for “2 decimal places” or “the £ symbol”. You set this in the field properties.</p><!--term--><!--term--><p>For another money sign, type your own format, such as <code>£#,##0.00</code>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Format property",
+       "say": "The setting that decides how a value looks. It does not change the value that is stored."
+      },
+      {
+       "word": "Decimal Places",
+       "say": "The setting for how many digits you see after the point."
+      },
+      {
+       "word": "Currency symbol",
+       "say": "The sign for a kind of money, such as $, £ or €."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Format property",
+       "say": "The setting that decides how a value looks. It does not change the value that is stored"
+      },
+      {
+       "code": "Decimal Places",
+       "say": "The setting for how many digits you see after the point"
+      },
+      {
+       "code": "Currency symbol",
+       "say": "The sign for a kind of money, such as $, £ or €"
+      }
+     ],
+     "remember": [
+      "Set the Format first, then Decimal Places. With no Format, Decimal Places does nothing."
+     ],
+     "image": {
+      "src": "access-igcse/stored-and-shown.svg",
+      "alt": "The table stores the number 9. With the format Fixed you see 9.00, with Currency you see $9.00, and with a custom format you see £9.00. The stored number is still 9",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Format</th><th scope=\"col\">1234.5 looks like</th></tr></thead><tbody><tr><td>General Number</td><td>1234.5</td></tr><tr><td>Fixed</td><td>1234.50</td></tr><tr><td>Standard</td><td>1,234.50</td></tr><tr><td>Currency</td><td>$1,234.50</td></tr><tr><td>Euro</td><td>€1,234.50</td></tr></tbody></table></div>",
+     "access": {
+      "path": "Design View > Field Properties > Format, then Decimal Places",
+      "note": "The format Currency uses the money sign of your computer. On a UK computer it is £."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You set Decimal Places to 1, but nothing changes. Why?",
+     "options": [
+      "The Format is empty",
+      "The table has no key",
+      "The field is Currency",
+      "The numbers are too big"
+     ],
+     "answer": 0,
+     "explain": "Decimal Places works only when a Format such as Fixed is chosen.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which format shows 7.5 as €7.50?",
+     "options": [
+      "Euro",
+      "Fixed",
+      "Standard",
+      "General Number"
+     ],
+     "answer": 0,
+     "explain": "Euro always uses the € sign.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Weights and prices",
+     "html": "<p>Harbour Lane wants every weight with <strong>1 decimal place</strong> and every price in <strong>pounds</strong>.</p><ul><li><strong>Weight_kg</strong>: Format <strong>Fixed</strong>, Decimal Places <strong>1</strong>.</li><li><strong>Daily_Price</strong>: type the Format <strong>£#,##0.00</strong>.</li><li>Save the table.</li></ul>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Weight_kg",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Daily_Price",
+          "money",
+          {
+           "format": ""
+          }
+         ],
+         [
+          "Bought",
+          "date"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          0.5,
+          4.5,
+          "2024-03-14",
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          3.2,
+          9,
+          "2023-11-02",
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          0.4,
+          5.25,
+          "2025-06-25",
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          0.8,
+          5,
+          "2024-01-18",
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          1.3,
+          6,
+          "2022-08-30",
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          2.1,
+          6.5,
+          "2025-05-07",
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          4.6,
+          7.75,
+          "2023-09-21",
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          5.4,
+          8.5,
+          "2025-12-12",
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          10.4,
+          12,
+          "2023-02-03",
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          2.6,
+          7.25,
+          "2024-10-09",
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          0.6,
+          2.5,
+          "2025-01-15",
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          8.2,
+          9.5,
+          "2022-05-19",
+          false
+         ]
+        ]
+       }
+      ],
+      "design": true,
+      "formats": true
+     },
+     "hint": "No £ key? Copy the format from the task. Set both properties of Weight_kg.",
+     "checks": [
+      {
+       "type": "format",
+       "label": "Weight_kg shows 1 decimal place",
+       "fail": "Weight_kg looks like this now: {got}. Change it in Design View, save the table, and look again.",
+       "table": "Instruments",
+       "name": "Weight_kg",
+       "value": 3,
+       "is": "3.0"
+      },
+      {
+       "type": "format",
+       "label": "Daily_Price shows the £ sign and 2 decimal places",
+       "fail": "Daily_Price looks like this now: {got}. Change it in Design View, save the table, and look again.",
+       "table": "Instruments",
+       "name": "Daily_Price",
+       "value": 9,
+       "is": "£9.00"
+      },
+      {
+       "type": "unchanged",
+       "label": "The values in the table did not change",
+       "fail": "The record {got} has a different value now. Click Reset database and change only the format.",
+       "table": "Instruments"
+      }
+     ],
+     "solution": [
+      "[Open Instruments in Design View]",
+      "Field Weight_kg: Format = Fixed, Decimal Places = 1",
+      "Field Daily_Price: Format = £#,##0.00",
+      "[Save Instruments]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "percentages",
+   "title": "Percentages",
+   "summary": "Store and show percentages, such as a discount of 15%.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "15% is 0.15",
+     "html": "<p>A percentage is a part of 1. Access stores 15% as <strong>0.15</strong>, so the field must hold decimals.</p><!--term--><p>With the Percent format you can type <strong>15%</strong> and Access stores 0.15.</p>",
+     "terms": [
+      {
+       "word": "Percent format",
+       "say": "A format that shows 0.15 as 15%."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Percent format",
+       "say": "A format that shows 0.15 as 15%"
+      }
+     ],
+     "remember": [
+      "A percentage needs the Field Size Double. Type 15% or 0.15."
+     ],
+     "access": {
+      "path": "Design View > Field Properties > Format > Percent",
+      "note": "Set the Field Size to <strong>Double</strong> first. Percent shows 2 decimal places until you change it."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake: a Percent field shows 0% for every record, whatever you type. What is wrong?",
+     "options": [
+      "The Field Size is Long Integer",
+      "The Format is Percent",
+      "The field has no description",
+      "The table has too many records"
+     ],
+     "answer": 0,
+     "explain": "Long Integer rounds 0.15 to 0, so you see 0%.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which number does Access store for 5%?",
+     "options": [
+      "0.05",
+      "0.5",
+      "5",
+      "500"
+     ],
+     "answer": 0,
+     "explain": "5% is 5 out of 100, which is 0.05.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Discounts for customers",
+     "html": "<ul><li>In <strong>Customers</strong>, set the Format of <strong>Discount</strong> to <strong>Percent</strong> with <strong>0</strong> decimal places. Save.</li><li>In Datasheet View, give Tom Reyes (C02) a discount of <strong>5%</strong>.</li></ul>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "First_Name",
+          "text"
+         ],
+         [
+          "Last_Name",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ],
+         [
+          "Postcode",
+          "text"
+         ],
+         [
+          "Member",
+          "yesno"
+         ],
+         [
+          "Discount",
+          "number",
+          {
+           "size": "Double"
+          }
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C01",
+          "Asha",
+          "Bell",
+          "12 Quay Street",
+          "Port Ellery",
+          "ZE1 4AB",
+          true,
+          0.1
+         ],
+         [
+          "C02",
+          "Tom",
+          "Reyes",
+          "3 Mill Lane",
+          "Saltmarsh",
+          "ZS2 7QD",
+          false,
+          0
+         ],
+         [
+          "C03",
+          "Mei",
+          "Lin",
+          "45 Harbour Road",
+          "Port Ellery",
+          "ZE1 9TF",
+          true,
+          0.15
+         ],
+         [
+          "C04",
+          "Omar",
+          "Said",
+          "8 Church Walk",
+          "Kittiwake Bay",
+          "ZK5 2LP",
+          false,
+          0
+         ],
+         [
+          "C05",
+          "Ruth",
+          "Cole",
+          "27 Beacon Hill",
+          "Saltmarsh",
+          "ZS2 1WN",
+          true,
+          0.1
+         ],
+         [
+          "C06",
+          "Jan",
+          "Novak",
+          "6 Station Road",
+          "Port Ellery",
+          "ZE3 5HC",
+          false,
+          0
+         ],
+         [
+          "C07",
+          "Lena",
+          "Ortiz",
+          "19 Orchard Close",
+          "Kittiwake Bay",
+          "ZK5 8RU",
+          true,
+          0.05
+         ],
+         [
+          "C08",
+          "Sam",
+          "Hart",
+          "2 Lantern Court",
+          "Saltmarsh",
+          null,
+          false,
+          0
+         ]
+        ]
+       }
+      ],
+      "design": true,
+      "formats": true
+     },
+     "hint": "Type 5% with the % sign, or 0.05. If you type 5, Access reads it as 500%.",
+     "checks": [
+      {
+       "type": "format",
+       "label": "Discount is a percentage with no decimals",
+       "fail": "Discount looks like this now: {got}. Change it in Design View, save the table, and look again.",
+       "table": "Customers",
+       "name": "Discount",
+       "value": 0.15,
+       "is": "15%"
+      },
+      {
+       "type": "record",
+       "label": "Tom Reyes has a discount of 5%",
+       "fail": "Tom should have 5%. Now he has: {got}.",
+       "table": "Customers",
+       "find": {
+        "CustomerID": "C02"
+       },
+       "is": {
+        "Discount": 0.05
+       }
+      },
+      {
+       "type": "unchanged",
+       "label": "The other customers did not change",
+       "fail": "The record of {got} has a different value now.",
+       "table": "Customers",
+       "except": [
+        {
+         "CustomerID": "C02"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[Open Customers in Design View]",
+      "Field Discount: Format = Percent, Decimal Places = 0",
+      "[Save Customers]",
+      "[Go to Datasheet View]",
+      "Record 2: Discount = 5%"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "dates-and-times",
+   "title": "Dates and Times",
+   "summary": "Show a date as 08-Jan-27 and a time as 09:30:00.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Letters for dates and times",
+     "html": "<p>Access has ready formats such as <strong>Medium Date</strong> and <strong>Short Time</strong>. For any other look, use letters.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Custom format",
+       "say": "A format that you type yourself, such as dd-mmm-yy."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Custom format",
+       "say": "A format that you type yourself, such as dd-mmm-yy"
+      }
+     ],
+     "remember": [
+      "Use d, m and y for dates, and h, n and s for times. In a format, n means minutes."
+     ],
+     "after": "<div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">You type</th><th scope=\"col\">You see</th></tr></thead><tbody><tr><td>dd-mmm-yy</td><td>08-Jan-27</td></tr><tr><td>dd/mm/yyyy</td><td>08/01/2027</td></tr><tr><td>dddd d mmmm</td><td>Friday 8 January</td></tr><tr><td>hh:nn</td><td>09:30</td></tr><tr><td>hh:nn:ss</td><td>09:30:00</td></tr></tbody></table></div><p>The exam may write minutes as <strong>mm</strong>, as in hh:mm:ss. Access understands this when mm comes straight after hh.</p>",
+     "access": {
+      "path": "Design View > Field Properties > Format",
+      "note": "Access may add a sign such as \\ to your format. That is fine."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which format shows 5 March 2027 as 05-Mar-27?",
+     "options": [
+      "dd-mmm-yy",
+      "d-m-yy",
+      "dd-mm-yyyy",
+      "mmm-dd-yy"
+     ],
+     "answer": 0,
+     "explain": "dd is 05, mmm is Mar and yy is 27.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does nn mean in hh:nn?",
+     "options": [
+      "Minutes",
+      "The month",
+      "The night",
+      "The number"
+     ],
+     "answer": 0,
+     "explain": "Access uses n for minutes, because m is already the month.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Tidy the hires",
+     "html": "<p>In the table <strong>Hires</strong>:</p><ul><li>show <strong>Hire_Date</strong> as <strong>dd-mmm-yy</strong>;</li><li>show <strong>Collect_Time</strong> with hours and minutes only, such as 09:30.</li></ul><p>Save the table and look at it in Datasheet View.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Hires",
+        "fields": [
+         [
+          "HireID",
+          "text"
+         ],
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "Hire_Date",
+          "date"
+         ],
+         [
+          "Collect_Time",
+          "date"
+         ],
+         [
+          "Days",
+          "number"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "key": "HireID",
+        "rows": [
+         [
+          "H301",
+          "C03",
+          "HL101",
+          "2027-01-08",
+          "09:30:00",
+          7,
+          true
+         ],
+         [
+          "H302",
+          "C01",
+          "HL105",
+          "2027-01-11",
+          "10:15:00",
+          3,
+          true
+         ],
+         [
+          "H303",
+          "C06",
+          "HL108",
+          "2027-01-15",
+          "14:00:00",
+          14,
+          true
+         ],
+         [
+          "H304",
+          "C02",
+          "HL103",
+          "2027-01-19",
+          "11:45:00",
+          5,
+          true
+         ],
+         [
+          "H305",
+          "C05",
+          "HL102",
+          "2027-01-22",
+          "16:20:00",
+          21,
+          false
+         ],
+         [
+          "H306",
+          "C03",
+          "HL109",
+          "2027-01-25",
+          "09:00:00",
+          2,
+          true
+         ],
+         [
+          "H307",
+          "C04",
+          "HL107",
+          "2027-01-29",
+          "13:10:00",
+          10,
+          true
+         ],
+         [
+          "H308",
+          "C01",
+          "HL104",
+          "2027-02-02",
+          "15:30:00",
+          7,
+          true
+         ],
+         [
+          "H309",
+          "C07",
+          "HL110",
+          "2027-02-05",
+          "10:40:00",
+          4,
+          true
+         ],
+         [
+          "H310",
+          "C05",
+          "HL105",
+          "2027-02-09",
+          "12:00:00",
+          30,
+          false
+         ],
+         [
+          "H311",
+          "C08",
+          "HL111",
+          "2027-02-12",
+          "09:50:00",
+          1,
+          true
+         ],
+         [
+          "H312",
+          "C03",
+          "HL102",
+          "2027-02-16",
+          "14:45:00",
+          6,
+          false
+         ],
+         [
+          "H313",
+          "C06",
+          "HL112",
+          "2027-02-19",
+          "11:20:00",
+          3,
+          false
+         ],
+         [
+          "H314",
+          "C02",
+          "HL108",
+          "2027-02-23",
+          "16:00:00",
+          9,
+          false
+         ]
+        ]
+       }
+      ],
+      "design": true,
+      "formats": true
+     },
+     "hint": "For the time, choose Short Time or type hh:nn.",
+     "checks": [
+      {
+       "type": "format",
+       "label": "Hire_Date looks like 08-Jan-27",
+       "fail": "Hire_Date looks like this now: {got}. Change it in Design View, save the table, and look again.",
+       "table": "Hires",
+       "name": "Hire_Date",
+       "value": "2027-01-08",
+       "is": "08-Jan-27"
+      },
+      {
+       "type": "format",
+       "label": "Collect_Time looks like 09:30",
+       "fail": "Collect_Time looks like this now: {got}. Change it in Design View, save the table, and look again.",
+       "table": "Hires",
+       "name": "Collect_Time",
+       "value": "09:30:00",
+       "is": "09:30"
+      },
+      {
+       "type": "unchanged",
+       "label": "The values in the table did not change",
+       "fail": "The record {got} has a different value now. Click Reset database and change only the format.",
+       "table": "Hires"
+      }
+     ],
+     "solution": [
+      "[Open Hires in Design View]",
+      "Field Hire_Date: Format = dd-mmm-yy",
+      "Field Collect_Time: Format = Short Time",
+      "[Save Hires]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "yes-no-true-false-check-box",
+   "title": "Yes/No, True/False or a Check Box",
+   "summary": "Choose how a Boolean field looks.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One value, three looks",
+     "html": "<p>A Yes/No field stores only two values. You choose how they look: a <strong>check box</strong>, <strong>Yes/No</strong> or <strong>True/False</strong>.</p><!--term--><p>The Format does nothing while the field is a check box. For words, choose <strong>Text Box</strong> first.</p>",
+     "terms": [
+      {
+       "word": "Display Control",
+       "say": "The setting that shows a Yes/No field as a check box or as words in a text box."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Display Control",
+       "say": "The setting that shows a Yes/No field as a check box or as words in a text box"
+      }
+     ],
+     "remember": [
+      "True/False shows only in a text box. A check box shows a tick."
+     ],
+     "access": {
+      "path": "Design View > Field Properties > Lookup > Display Control",
+      "note": "Choose <strong>Text Box</strong>, then go to the tab <strong>General</strong> and set the Format. For a tick, keep <strong>Check Box</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A task says: display Boolean fields as a check box. What do you do?",
+     "options": [
+      "Keep Display Control as Check Box",
+      "Set the Format to True/False",
+      "Change the type to Short Text",
+      "Type a tick in each record"
+     ],
+     "answer": 0,
+     "explain": "Check Box is the normal setting of a Yes/No field.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "For words, set",
+      "Display Control to",
+      "[[Text Box]]. Then set",
+      "the Format to",
+      "[[True/False]]."
+     ],
+     "extra": [
+      "Check Box",
+      "Currency"
+     ],
+     "explain": "Both settings are needed to see True and False."
+    },
+    {
+     "type": "code",
+     "title": "True or False?",
+     "html": "<p>In <strong>Hires</strong>, show the field <strong>Returned</strong> as the words <strong>True</strong> and <strong>False</strong>. Save the table.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Hires",
+        "fields": [
+         [
+          "HireID",
+          "text"
+         ],
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "Hire_Date",
+          "date"
+         ],
+         [
+          "Collect_Time",
+          "date"
+         ],
+         [
+          "Days",
+          "number"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "key": "HireID",
+        "rows": [
+         [
+          "H301",
+          "C03",
+          "HL101",
+          "2027-01-08",
+          "09:30:00",
+          7,
+          true
+         ],
+         [
+          "H302",
+          "C01",
+          "HL105",
+          "2027-01-11",
+          "10:15:00",
+          3,
+          true
+         ],
+         [
+          "H303",
+          "C06",
+          "HL108",
+          "2027-01-15",
+          "14:00:00",
+          14,
+          true
+         ],
+         [
+          "H304",
+          "C02",
+          "HL103",
+          "2027-01-19",
+          "11:45:00",
+          5,
+          true
+         ],
+         [
+          "H305",
+          "C05",
+          "HL102",
+          "2027-01-22",
+          "16:20:00",
+          21,
+          false
+         ],
+         [
+          "H306",
+          "C03",
+          "HL109",
+          "2027-01-25",
+          "09:00:00",
+          2,
+          true
+         ],
+         [
+          "H307",
+          "C04",
+          "HL107",
+          "2027-01-29",
+          "13:10:00",
+          10,
+          true
+         ],
+         [
+          "H308",
+          "C01",
+          "HL104",
+          "2027-02-02",
+          "15:30:00",
+          7,
+          true
+         ],
+         [
+          "H309",
+          "C07",
+          "HL110",
+          "2027-02-05",
+          "10:40:00",
+          4,
+          true
+         ],
+         [
+          "H310",
+          "C05",
+          "HL105",
+          "2027-02-09",
+          "12:00:00",
+          30,
+          false
+         ],
+         [
+          "H311",
+          "C08",
+          "HL111",
+          "2027-02-12",
+          "09:50:00",
+          1,
+          true
+         ],
+         [
+          "H312",
+          "C03",
+          "HL102",
+          "2027-02-16",
+          "14:45:00",
+          6,
+          false
+         ],
+         [
+          "H313",
+          "C06",
+          "HL112",
+          "2027-02-19",
+          "11:20:00",
+          3,
+          false
+         ],
+         [
+          "H314",
+          "C02",
+          "HL108",
+          "2027-02-23",
+          "16:00:00",
+          9,
+          false
+         ]
+        ]
+       }
+      ],
+      "design": true,
+      "formats": true
+     },
+     "hint": "Change two settings: Display Control and Format.",
+     "checks": [
+      {
+       "type": "format",
+       "label": "Returned shows True or False in a text box",
+       "fail": "Returned looks like this now: {got}. Change it in Design View, save the table, and look again.",
+       "table": "Hires",
+       "name": "Returned",
+       "value": true,
+       "is": "True",
+       "control": "text"
+      },
+      {
+       "type": "unchanged",
+       "label": "The values in the table did not change",
+       "fail": "The record {got} has a different value now. Click Reset database and change only the format.",
+       "table": "Hires"
+      }
+     ],
+     "solution": [
+      "[Open Hires in Design View]",
+      "Field Returned: Display Control = Text Box, Format = True/False",
+      "[Save Hires]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mountain-weather-station",
+   "title": "Quiz and Exam Task: Mountain Weather Station",
+   "summary": "Answer the section quiz, then set the formats of a whole table.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "A price is stored as 12. The format is Fixed with 2 decimal places. What do you see?",
+     "options": [
+      "12.00",
+      "$12.00",
+      "12",
+      "1200"
+     ],
+     "answer": 0,
+     "explain": "Fixed shows decimals, but no money sign.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Does a format change the number that is stored?",
+     "options": [
+      "No, only how it looks",
+      "Yes, it rounds the number",
+      "Yes, but only for money",
+      "Yes, when you save"
+     ],
+     "answer": 0,
+     "explain": "The Field Size changes what is stored. The Format changes what you see.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which setting must be Text Box before you can see True and False?",
+     "options": [
+      "Display Control",
+      "Field Size",
+      "Decimal Places",
+      "Default Value"
+     ],
+     "answer": 0,
+     "explain": "A check box shows a tick, not words.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Exam tip",
+     "html": "<p><strong>Exam tip:</strong> formats are easy marks, because the task tells you exactly what to show. Tick off each field as you do it.</p><p>Take a screenshot of <strong>Design View</strong> with the field properties, or of the finished table if the task asks for it.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Exam task: Mountain Weather Station",
+     "html": "<p>A weather station on a mountain also has a small cafe. In the table <strong>Readings</strong>:</p><ol><li>Show <strong>Reading_Date</strong> as <strong>dd-mmm-yy</strong> and <strong>Reading_Time</strong> as <strong>hh:mm:ss</strong>.</li><li>Show <strong>Temperature</strong> with <strong>1</strong> decimal place.</li><li>Show <strong>Humidity</strong> as a percentage with <strong>1</strong> decimal place.</li><li>Show <strong>Takings</strong> in <strong>pounds (£)</strong> with <strong>2</strong> decimal places.</li><li>Show <strong>Snow</strong> as <strong>True/False</strong> in a text box.</li><li>Save the table.</li></ol>",
+     "base": {
+      "file": "mountain-weather",
+      "tables": [
+       {
+        "name": "Readings",
+        "fields": [
+         [
+          "ReadingID",
+          "text"
+         ],
+         [
+          "Reading_Date",
+          "date"
+         ],
+         [
+          "Reading_Time",
+          "date"
+         ],
+         [
+          "Temperature",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Humidity",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Visitors",
+          "number"
+         ],
+         [
+          "Takings",
+          "money",
+          {
+           "format": "Currency"
+          }
+         ],
+         [
+          "Snow",
+          "yesno"
+         ]
+        ],
+        "key": "ReadingID",
+        "rows": [
+         [
+          "MW11",
+          "2027-01-04",
+          "08:15:00",
+          -3.25,
+          0.82,
+          14,
+          63,
+          true
+         ],
+         [
+          "MW12",
+          "2027-01-06",
+          "12:30:00",
+          1.5,
+          0.64,
+          41,
+          184.5,
+          false
+         ],
+         [
+          "MW13",
+          "2027-01-08",
+          "08:10:00",
+          -6,
+          0.905,
+          9,
+          40.5,
+          true
+         ],
+         [
+          "MW14",
+          "2027-01-10",
+          "16:45:00",
+          -1.75,
+          0.77,
+          22,
+          99,
+          true
+         ],
+         [
+          "MW15",
+          "2027-01-12",
+          "09:05:00",
+          2.4,
+          0.58,
+          35,
+          157.5,
+          false
+         ],
+         [
+          "MW16",
+          "2027-01-14",
+          "13:20:00",
+          3,
+          0.51,
+          57,
+          256.5,
+          false
+         ],
+         [
+          "MW17",
+          "2027-01-16",
+          "08:00:00",
+          -4.6,
+          0.88,
+          12,
+          54,
+          true
+         ],
+         [
+          "MW18",
+          "2027-01-18",
+          "15:55:00",
+          0.25,
+          0.7,
+          28,
+          126,
+          false
+         ],
+         [
+          "MW19",
+          "2027-01-20",
+          "10:40:00",
+          -2,
+          0.795,
+          19,
+          85.5,
+          true
+         ],
+         [
+          "MW20",
+          "2027-01-22",
+          "11:25:00",
+          4.75,
+          0.46,
+          63,
+          283.5,
+          false
+         ]
+        ]
+       }
+      ],
+      "design": true,
+      "formats": true
+     },
+     "hint": "For pounds, type the format £#,##0.00.",
+     "checks": [
+      {
+       "type": "format",
+       "label": "Reading_Date looks like 04-Jan-27",
+       "fail": "Reading_Date looks like this now: {got}. Change it in Design View, save the table, and look again.",
+       "table": "Readings",
+       "name": "Reading_Date",
+       "value": "2027-01-04",
+       "is": "04-Jan-27"
+      },
+      {
+       "type": "format",
+       "label": "Reading_Time looks like 08:15:00",
+       "fail": "Reading_Time looks like this now: {got}. Change it in Design View, save the table, and look again.",
+       "table": "Readings",
+       "name": "Reading_Time",
+       "value": "08:15:00",
+       "is": "08:15:00"
+      },
+      {
+       "type": "format",
+       "label": "Temperature has 1 decimal place",
+       "fail": "Temperature looks like this now: {got}. Change it in Design View, save the table, and look again.",
+       "table": "Readings",
+       "name": "Temperature",
+       "value": -6,
+       "is": "-6.0"
+      },
+      {
+       "type": "format",
+       "label": "Humidity is a percentage with 1 decimal place",
+       "fail": "Humidity looks like this now: {got}. Change it in Design View, save the table, and look again.",
+       "table": "Readings",
+       "name": "Humidity",
+       "value": 0.82,
+       "is": "82.0%"
+      },
+      {
+       "type": "format",
+       "label": "Takings shows £ and 2 decimal places",
+       "fail": "Takings looks like this now: {got}. Change it in Design View, save the table, and look again.",
+       "table": "Readings",
+       "name": "Takings",
+       "value": 63,
+       "is": [
+        "£63.00"
+       ]
+      },
+      {
+       "type": "format",
+       "label": "Snow shows True or False",
+       "fail": "Snow looks like this now: {got}. Change it in Design View, save the table, and look again.",
+       "table": "Readings",
+       "name": "Snow",
+       "value": false,
+       "is": "False",
+       "control": "text"
+      },
+      {
+       "type": "unchanged",
+       "label": "The values in the table did not change",
+       "fail": "The record {got} has a different value now. Click Reset database and change only the format.",
+       "table": "Readings"
+      }
+     ],
+     "solution": [
+      "[Open Readings in Design View]",
+      "Field Reading_Date: Format = dd-mmm-yy",
+      "Field Reading_Time: Format = hh:mm:ss",
+      "Field Temperature: Format = Fixed, Decimal Places = 1",
+      "Field Humidity: Format = Percent, Decimal Places = 1",
+      "Field Takings: Format = £#,##0.00",
+      "Field Snow: Display Control = Text Box, Format = True/False",
+      "[Save Readings]"
+     ]
+    }
+   ]
+  }
+ ]
+}

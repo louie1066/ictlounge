@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>Days 3 times price 9.00 makes a new field Total_Cost with 27.00</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="20" y="60" width="128" height="40" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="84" y="87" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Days</text>
+  <rect x="20" y="100" width="128" height="60" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="84" y="141" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3</text>
+  <rect x="176" y="60" width="128" height="40" rx="0" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="240" y="87" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Daily_Price</text>
+  <rect x="176" y="100" width="128" height="60" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="240" y="141" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">9.00</text>
+  <rect x="332" y="60" width="128" height="40" rx="0" fill="#a4373a" stroke="#a4373a" stroke-width="2"/>
+  <text x="396" y="87" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Total_Cost</text>
+  <rect x="332" y="100" width="128" height="60" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="396" y="141" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">27.00</text>
+  <text x="162" y="141" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">×</text>
+  <text x="318" y="141" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=</text>
+  <rect x="20" y="210" width="440" height="76" rx="10" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="240" y="257" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Total_Cost: [Days]*[Daily_Price]</text>
+</svg>

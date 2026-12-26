@@ -1,0 +1,2172 @@
+{
+ "lessons": [
+  {
+   "id": "what-a-calculated-field-is",
+   "title": "What a Calculated Field Is",
+   "summary": "See how a query works out new values from other fields.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A field that is not in any table",
+     "html": "<p>How much does each hire cost? No table has the answer, but Access can work it out.</p><!--term--><p>The exam says “calculated at <strong>run time</strong>”.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Calculated field",
+       "say": "A field whose values Access works out from other fields each time the query runs."
+      },
+      {
+       "word": "Run time",
+       "say": "The time when the query or report runs. Values worked out at run time are not stored in a table."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Calculated field",
+       "say": "A field whose values Access works out from other fields each time the query runs"
+      },
+      {
+       "code": "Run time",
+       "say": "The time when the query or report runs. Values worked out at run time are not stored in a table"
+      }
+     ],
+     "remember": [
+      "A calculated field is made in a query. Its values are always up to date."
+     ],
+     "image": {
+      "src": "access-igcse/a-field-that-access-works-out.svg",
+      "alt": "Hire H305 has Days 21 and the cello has the price 9.00. The query multiplies them and shows Total_Cost 189.00. The answer is not stored in a table",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Why should you not type the total cost in the table Hires?",
+     "options": [
+      "It would be wrong after a price change",
+      "Tables cannot hold money",
+      "Access deletes typed numbers",
+      "A table has room for one number only"
+     ],
+     "answer": 0,
+     "explain": "A calculated field is worked out again each time, so it is always right.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do you make a calculated field?",
+     "options": [
+      "In the design grid of a query",
+      "In the Navigation Pane",
+      "In the Relationships window",
+      "In the import wizard"
+     ],
+     "answer": 0,
+     "explain": "It gets its own column in the row Field.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: H302 is a trumpet for 3 days, and the price is 6.00 a day. What does Days times Daily_Price give?",
+     "options": [
+      "18.00",
+      "9.00",
+      "2.00",
+      "63.00"
+     ],
+     "answer": 0,
+     "explain": "3 × 6.00 is 18.00.",
+     "pos": 2
+    }
+   ]
+  },
+  {
+   "id": "name-it-exactly",
+   "title": "Name It Exactly",
+   "summary": "Type a calculated field with the right name, a colon and square brackets.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Name, colon, calculation",
+     "html": "<p>Type the field in the row <strong>Field</strong> of an empty column.</p><!--term--><p>The task gives the name. Copy it letter for letter, with its capitals and its underscore.</p>",
+     "terms": [
+      {
+       "word": "Expression",
+       "say": "A calculation that Access can read, such as [Days]*[Daily_Price]."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Expression",
+       "say": "A calculation that Access can read, such as [Days]*[Daily_Price]"
+      }
+     ],
+     "remember": [
+      "Type the exact name, a colon and then the calculation. Put each field name in square brackets."
+     ],
+     "image": {
+      "src": "access-igcse/parts-of-a-calculated-field.svg",
+      "alt": "Total_Cost: [Days]*[Daily_Price] has four parts: the name, a colon, field names in square brackets and an operator",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Create > Query Design",
+      "note": "Click the next empty box in the row <strong>Field</strong> and type. For more room, press <kbd>Shift</kbd> + <kbd>F2</kbd>."
+     },
+     "after": "<p>On this page, open the list in an empty Field box and choose <strong>Type a calculation…</strong>. In Access you type straight in the box.</p><p>Did you make a spelling mistake in a field name? Access asks you to <strong>Enter Parameter Value</strong>. Click Cancel and correct the name.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake: Total_Cost = [Days]*[Daily_Price]",
+     "options": [
+      "It needs a colon, not an equals sign",
+      "The brackets must be round",
+      "The name must be last",
+      "The star must be an x"
+     ],
+     "answer": 0,
+     "explain": "In a query it is Name: calculation, with no = sign.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You run the query and Access asks for a value of Day. What is wrong?",
+     "options": [
+      "A field name is not spelled right",
+      "The table is empty",
+      "The query has no sort",
+      "The answer is too big"
+     ],
+     "answer": 0,
+     "explain": "Access does not know a field called Day. The field is Days.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "The cost of each hire",
+     "html": "<p>Make a query on <strong>Hires</strong> and <strong>Instruments</strong> with the fields <strong>HireID</strong>, <strong>InstrumentName</strong>, <strong>Days</strong> and <strong>Daily_Price</strong>. Add a new field called <strong>Total_Cost</strong>, calculated at run time. It multiplies <strong>Days</strong> by <strong>Daily_Price</strong>. Save the query as <strong>Hire costs</strong>.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Hires",
+        "fields": [
+         [
+          "HireID",
+          "text"
+         ],
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "Hire_Date",
+          "date"
+         ],
+         [
+          "Collect_Time",
+          "date"
+         ],
+         [
+          "Days",
+          "number"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "key": "HireID",
+        "rows": [
+         [
+          "H301",
+          "C03",
+          "HL101",
+          "2027-01-08",
+          "09:30:00",
+          7,
+          true
+         ],
+         [
+          "H302",
+          "C01",
+          "HL105",
+          "2027-01-11",
+          "10:15:00",
+          3,
+          true
+         ],
+         [
+          "H303",
+          "C06",
+          "HL108",
+          "2027-01-15",
+          "14:00:00",
+          14,
+          true
+         ],
+         [
+          "H304",
+          "C02",
+          "HL103",
+          "2027-01-19",
+          "11:45:00",
+          5,
+          true
+         ],
+         [
+          "H305",
+          "C05",
+          "HL102",
+          "2027-01-22",
+          "16:20:00",
+          21,
+          false
+         ],
+         [
+          "H306",
+          "C03",
+          "HL109",
+          "2027-01-25",
+          "09:00:00",
+          2,
+          true
+         ],
+         [
+          "H307",
+          "C04",
+          "HL107",
+          "2027-01-29",
+          "13:10:00",
+          10,
+          true
+         ],
+         [
+          "H308",
+          "C01",
+          "HL104",
+          "2027-02-02",
+          "15:30:00",
+          7,
+          true
+         ],
+         [
+          "H309",
+          "C07",
+          "HL110",
+          "2027-02-05",
+          "10:40:00",
+          4,
+          true
+         ],
+         [
+          "H310",
+          "C05",
+          "HL105",
+          "2027-02-09",
+          "12:00:00",
+          30,
+          false
+         ],
+         [
+          "H311",
+          "C08",
+          "HL111",
+          "2027-02-12",
+          "09:50:00",
+          1,
+          true
+         ],
+         [
+          "H312",
+          "C03",
+          "HL102",
+          "2027-02-16",
+          "14:45:00",
+          6,
+          false
+         ],
+         [
+          "H313",
+          "C06",
+          "HL112",
+          "2027-02-19",
+          "11:20:00",
+          3,
+          false
+         ],
+         [
+          "H314",
+          "C02",
+          "HL108",
+          "2027-02-23",
+          "16:00:00",
+          9,
+          false
+         ]
+        ]
+       },
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Weight_kg",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Bought",
+          "date"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          0.5,
+          4.5,
+          "2024-03-14",
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          3.2,
+          9,
+          "2023-11-02",
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          0.4,
+          5.25,
+          "2025-06-25",
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          0.8,
+          5,
+          "2024-01-18",
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          1.3,
+          6,
+          "2022-08-30",
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          2.1,
+          6.5,
+          "2025-05-07",
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          4.6,
+          7.75,
+          "2023-09-21",
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          5.4,
+          8.5,
+          "2025-12-12",
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          10.4,
+          12,
+          "2023-02-03",
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          2.6,
+          7.25,
+          "2024-10-09",
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          0.6,
+          2.5,
+          "2025-01-15",
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          8.2,
+          9.5,
+          "2022-05-19",
+          false
+         ]
+        ]
+       }
+      ],
+      "query": true,
+      "calc": true,
+      "relate": true,
+      "relations": [
+       [
+        "Instruments",
+        "InstrumentID",
+        "Hires",
+        "InstrumentID",
+        true
+       ]
+      ],
+      "open": ""
+     },
+     "hint": "Total_Cost: [Days]*[Daily_Price]",
+     "checks": [
+      {
+       "type": "query_fields",
+       "label": "The result shows the right fields in the right order",
+       "fail": "The result shows: {got}.",
+       "name": "Hire costs",
+       "is": [
+        "HireID",
+        "InstrumentName",
+        "Days",
+        "Daily_Price",
+        "Total_Cost"
+       ],
+       "order": true
+      },
+      {
+       "type": "query_calc",
+       "label": "Total_Cost has the right name and the right calculation",
+       "fail": "I found: {got}. The name must be exactly Total_Cost.",
+       "name": "Hire costs",
+       "field": "Total_Cost",
+       "same": "[Days]*[Daily_Price]"
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Hire costs",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Hire costs"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Hires]",
+      "[Add table Instruments]",
+      "[Add field HireID from Hires]",
+      "[Add field InstrumentName from Instruments]",
+      "[Add field Days from Hires]",
+      "[Add field Daily_Price from Instruments]",
+      "[Add calculated field Total_Cost: [Days]*[Daily_Price]]",
+      "[Run]",
+      "[Save Query1 as Hire costs]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "add-subtract-divide-and-brackets",
+   "title": "Add, Subtract, Divide and Brackets",
+   "summary": "Use the four operators, and brackets when one part must come first.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Which part comes first?",
+     "html": "<p>You know the signs from maths.</p><!--term--><p>Harbour Lane adds a cleaning fee of 2.00 to every hire: <strong>[Days]*[Daily_Price]+2</strong>. Access multiplies first and then adds 2.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Operator",
+       "say": "A sign in a calculation: + adds, - subtracts, * multiplies and / divides."
+      },
+      {
+       "word": "Order of operations",
+       "say": "Access does * and / before + and -. Round brackets come first."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Operator",
+       "say": "A sign in a calculation: + adds, - subtracts, * multiplies and / divides"
+      },
+      {
+       "code": "Order of operations",
+       "say": "Access does * and / before + and -. Round brackets come first"
+      }
+     ],
+     "remember": [
+      "Put round brackets around the part that must come first."
+     ],
+     "after": "<div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Calculation</th><th scope=\"col\">With Days 3 and price 6</th></tr></thead><tbody><tr><td>[Days]*[Daily_Price]+2</td><td>20</td></tr><tr><td>[Days]*([Daily_Price]+2)</td><td>24</td></tr><tr><td>[Daily_Price]/2</td><td>3</td></tr></tbody></table></div><p>You can also take one date from another. <strong>[Due_Date]-[Hire_Date]</strong> gives the number of days between them.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Price is 10 and Fee is 5. Four people share both. Which one is right?",
+     "options": [
+      "([Price]+[Fee])/4",
+      "[Price]+[Fee]/4",
+      "[Price]/4+[Fee]",
+      "[Price]+([Fee]/4)"
+     ],
+     "answer": 0,
+     "explain": "Add first, so the brackets go around the plus.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: [Days]+1*2 when Days is 4",
+     "options": [
+      "6",
+      "10",
+      "8",
+      "7"
+     ],
+     "answer": 0,
+     "explain": "1*2 comes first, which is 2. Then 4+2 is 6.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Two new prices",
+     "html": "<p>Make a query on <strong>Instruments</strong> with <strong>InstrumentName</strong> and <strong>Daily_Price</strong>. Add two calculated fields:</p><ul><li><strong>Week_Price</strong>: seven days, minus 5.00;</li><li><strong>Half_Day</strong>: 1.00 is added to the daily price, and then the answer is divided by 2.</li></ul><p>Save the query as <strong>Other prices</strong>.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Weight_kg",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Bought",
+          "date"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          0.5,
+          4.5,
+          "2024-03-14",
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          3.2,
+          9,
+          "2023-11-02",
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          0.4,
+          5.25,
+          "2025-06-25",
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          0.8,
+          5,
+          "2024-01-18",
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          1.3,
+          6,
+          "2022-08-30",
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          2.1,
+          6.5,
+          "2025-05-07",
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          4.6,
+          7.75,
+          "2023-09-21",
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          5.4,
+          8.5,
+          "2025-12-12",
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          10.4,
+          12,
+          "2023-02-03",
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          2.6,
+          7.25,
+          "2024-10-09",
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          0.6,
+          2.5,
+          "2025-01-15",
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          8.2,
+          9.5,
+          "2022-05-19",
+          false
+         ]
+        ]
+       }
+      ],
+      "query": true,
+      "calc": true,
+      "open": ""
+     },
+     "hint": "Week_Price needs no brackets. Half_Day needs brackets around the plus.",
+     "checks": [
+      {
+       "type": "query_calc",
+       "label": "Week_Price has the right name and the right calculation",
+       "fail": "I found: {got}. The name must be exactly Week_Price.",
+       "name": "Other prices",
+       "field": "Week_Price",
+       "same": "[Daily_Price]*7-5"
+      },
+      {
+       "type": "query_calc",
+       "label": "Half_Day has the right name and the right calculation",
+       "fail": "I found: {got}. The name must be exactly Half_Day.",
+       "name": "Other prices",
+       "field": "Half_Day",
+       "same": "([Daily_Price]+1)/2"
+      },
+      {
+       "type": "query_fields",
+       "label": "The result shows the right fields in the right order",
+       "fail": "The result shows: {got}.",
+       "name": "Other prices",
+       "is": [
+        "InstrumentName",
+        "Daily_Price",
+        "Week_Price",
+        "Half_Day"
+       ],
+       "order": true
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Other prices",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Other prices"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Instruments]",
+      "[Add field InstrumentName]",
+      "[Add field Daily_Price]",
+      "[Add calculated field Week_Price: [Daily_Price]*7-5]",
+      "[Add calculated field Half_Day: ([Daily_Price]+1)/2]",
+      "[Run]",
+      "[Save Query1 as Other prices]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "percentages-off-and-more",
+   "title": "Percentages: 15% Off, 5% More",
+   "summary": "Turn a percentage in the task into a number that Access can use.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From % to a number",
+     "html": "<p>Access does not read % in a calculation. Write the percentage as a decimal: 15% is 0.15.</p><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">The task says</th><th scope=\"col\">Multiply by</th><th scope=\"col\">Why</th></tr></thead><tbody><tr><td>15% of the price</td><td>0.15</td><td>15 out of 100</td></tr><tr><td>15% off</td><td>0.85</td><td>1 - 0.15</td></tr><tr><td>5% more</td><td>1.05</td><td>1 + 0.05</td></tr></tbody></table></div>",
+     "remember": [
+      "For 15% off, multiply by 0.85. For 5% more, multiply by 1.05."
+     ],
+     "after": "<p>Is the percentage in a field, such as Discount? Then use <strong>[Daily_Price]*(1-[Discount])</strong>.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A price goes up by 20%. What do you multiply by?",
+     "options": [
+      "1.2",
+      "0.2",
+      "0.8",
+      "20"
+     ],
+     "answer": 0,
+     "explain": "The old price is 1, and 20% more is 0.2.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A price is reduced by 30%. What do you multiply by?",
+     "options": [
+      "0.7",
+      "0.3",
+      "1.3",
+      "30"
+     ],
+     "answer": 0,
+     "explain": "1 - 0.3 is 0.7. You still pay 70%.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake: Sale_Price: [Price]*0.1 for 10% off",
+     "options": [
+      "It gives the discount, not the new price",
+      "It needs a % sign",
+      "It adds 10%",
+      "It must be divided by 10"
+     ],
+     "answer": 0,
+     "explain": "[Price]*0.1 is only the 10%. The new price is [Price]*0.9.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Prices for members",
+     "html": "<p>Members pay less. Make a query on all three tables with <strong>Last_Name</strong>, <strong>InstrumentName</strong>, <strong>Days</strong>, <strong>Daily_Price</strong> and <strong>Discount</strong>. Add:</p><ul><li><strong>Member_Price</strong>: Daily_Price with the discount of the customer taken off;</li><li><strong>New_Price</strong>: Daily_Price with 5% added.</li></ul><p>Save the query as <strong>Member prices</strong>.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "First_Name",
+          "text"
+         ],
+         [
+          "Last_Name",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ],
+         [
+          "Postcode",
+          "text"
+         ],
+         [
+          "Member",
+          "yesno"
+         ],
+         [
+          "Discount",
+          "number",
+          {
+           "size": "Double"
+          }
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C01",
+          "Asha",
+          "Bell",
+          "12 Quay Street",
+          "Port Ellery",
+          "ZE1 4AB",
+          true,
+          0.1
+         ],
+         [
+          "C02",
+          "Tom",
+          "Reyes",
+          "3 Mill Lane",
+          "Saltmarsh",
+          "ZS2 7QD",
+          false,
+          0
+         ],
+         [
+          "C03",
+          "Mei",
+          "Lin",
+          "45 Harbour Road",
+          "Port Ellery",
+          "ZE1 9TF",
+          true,
+          0.15
+         ],
+         [
+          "C04",
+          "Omar",
+          "Said",
+          "8 Church Walk",
+          "Kittiwake Bay",
+          "ZK5 2LP",
+          false,
+          0
+         ],
+         [
+          "C05",
+          "Ruth",
+          "Cole",
+          "27 Beacon Hill",
+          "Saltmarsh",
+          "ZS2 1WN",
+          true,
+          0.1
+         ],
+         [
+          "C06",
+          "Jan",
+          "Novak",
+          "6 Station Road",
+          "Port Ellery",
+          "ZE3 5HC",
+          false,
+          0
+         ],
+         [
+          "C07",
+          "Lena",
+          "Ortiz",
+          "19 Orchard Close",
+          "Kittiwake Bay",
+          "ZK5 8RU",
+          true,
+          0.05
+         ],
+         [
+          "C08",
+          "Sam",
+          "Hart",
+          "2 Lantern Court",
+          "Saltmarsh",
+          null,
+          false,
+          0
+         ]
+        ]
+       },
+       {
+        "name": "Hires",
+        "fields": [
+         [
+          "HireID",
+          "text"
+         ],
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "Hire_Date",
+          "date"
+         ],
+         [
+          "Collect_Time",
+          "date"
+         ],
+         [
+          "Days",
+          "number"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "key": "HireID",
+        "rows": [
+         [
+          "H301",
+          "C03",
+          "HL101",
+          "2027-01-08",
+          "09:30:00",
+          7,
+          true
+         ],
+         [
+          "H302",
+          "C01",
+          "HL105",
+          "2027-01-11",
+          "10:15:00",
+          3,
+          true
+         ],
+         [
+          "H303",
+          "C06",
+          "HL108",
+          "2027-01-15",
+          "14:00:00",
+          14,
+          true
+         ],
+         [
+          "H304",
+          "C02",
+          "HL103",
+          "2027-01-19",
+          "11:45:00",
+          5,
+          true
+         ],
+         [
+          "H305",
+          "C05",
+          "HL102",
+          "2027-01-22",
+          "16:20:00",
+          21,
+          false
+         ],
+         [
+          "H306",
+          "C03",
+          "HL109",
+          "2027-01-25",
+          "09:00:00",
+          2,
+          true
+         ],
+         [
+          "H307",
+          "C04",
+          "HL107",
+          "2027-01-29",
+          "13:10:00",
+          10,
+          true
+         ],
+         [
+          "H308",
+          "C01",
+          "HL104",
+          "2027-02-02",
+          "15:30:00",
+          7,
+          true
+         ],
+         [
+          "H309",
+          "C07",
+          "HL110",
+          "2027-02-05",
+          "10:40:00",
+          4,
+          true
+         ],
+         [
+          "H310",
+          "C05",
+          "HL105",
+          "2027-02-09",
+          "12:00:00",
+          30,
+          false
+         ],
+         [
+          "H311",
+          "C08",
+          "HL111",
+          "2027-02-12",
+          "09:50:00",
+          1,
+          true
+         ],
+         [
+          "H312",
+          "C03",
+          "HL102",
+          "2027-02-16",
+          "14:45:00",
+          6,
+          false
+         ],
+         [
+          "H313",
+          "C06",
+          "HL112",
+          "2027-02-19",
+          "11:20:00",
+          3,
+          false
+         ],
+         [
+          "H314",
+          "C02",
+          "HL108",
+          "2027-02-23",
+          "16:00:00",
+          9,
+          false
+         ]
+        ]
+       },
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Weight_kg",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Bought",
+          "date"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          0.5,
+          4.5,
+          "2024-03-14",
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          3.2,
+          9,
+          "2023-11-02",
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          0.4,
+          5.25,
+          "2025-06-25",
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          0.8,
+          5,
+          "2024-01-18",
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          1.3,
+          6,
+          "2022-08-30",
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          2.1,
+          6.5,
+          "2025-05-07",
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          4.6,
+          7.75,
+          "2023-09-21",
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          5.4,
+          8.5,
+          "2025-12-12",
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          10.4,
+          12,
+          "2023-02-03",
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          2.6,
+          7.25,
+          "2024-10-09",
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          0.6,
+          2.5,
+          "2025-01-15",
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          8.2,
+          9.5,
+          "2022-05-19",
+          false
+         ]
+        ]
+       }
+      ],
+      "query": true,
+      "calc": true,
+      "relate": true,
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Hires",
+        "CustomerID",
+        true
+       ],
+       [
+        "Instruments",
+        "InstrumentID",
+        "Hires",
+        "InstrumentID",
+        true
+       ]
+      ],
+      "open": ""
+     },
+     "hint": "Member_Price: [Daily_Price]*(1-[Discount])",
+     "checks": [
+      {
+       "type": "query_calc",
+       "label": "Member_Price has the right name and the right calculation",
+       "fail": "I found: {got}. The name must be exactly Member_Price.",
+       "name": "Member prices",
+       "field": "Member_Price",
+       "same": "[Daily_Price]*(1-[Discount])"
+      },
+      {
+       "type": "query_calc",
+       "label": "New_Price has the right name and the right calculation",
+       "fail": "I found: {got}. The name must be exactly New_Price.",
+       "name": "Member prices",
+       "field": "New_Price",
+       "same": "[Daily_Price]*1.05"
+      },
+      {
+       "type": "query_fields",
+       "label": "The result shows the right fields in the right order",
+       "fail": "The result shows: {got}.",
+       "name": "Member prices",
+       "is": [
+        "Last_Name",
+        "InstrumentName",
+        "Days",
+        "Daily_Price",
+        "Discount",
+        "Member_Price",
+        "New_Price"
+       ],
+       "order": true
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Member prices",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Member prices"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Customers]",
+      "[Add table Hires]",
+      "[Add table Instruments]",
+      "[Add field Last_Name from Customers]",
+      "[Add field InstrumentName from Instruments]",
+      "[Add field Days from Hires]",
+      "[Add field Daily_Price from Instruments]",
+      "[Add field Discount from Customers]",
+      "[Add calculated field Member_Price: [Daily_Price]*(1-[Discount])]",
+      "[Add calculated field New_Price: [Daily_Price]*1.05]",
+      "[Run]",
+      "[Save Query1 as Member prices]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "format-search-and-sort-the-answer",
+   "title": "Format, Search and Sort the Answer",
+   "summary": "Show the answer as money, find the biggest answers and sort them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Make the answer look right",
+     "html": "<p>An answer can have too many decimals, such as 4.4625. Set its Format, as you did for a field in a table.</p><!--term--><p>You can also type criteria such as <strong>&gt;50</strong> under a calculated field, and sort it.</p>",
+     "terms": [
+      {
+       "word": "Property Sheet",
+       "say": "The panel where you set how a field looks, such as its Format."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Property Sheet",
+       "say": "The panel where you set how a field looks, such as its Format"
+      }
+     ],
+     "remember": [
+      "Set the Format in the Property Sheet. You can sort and search a calculated field like any other field."
+     ],
+     "access": {
+      "path": "Query Design > Property Sheet",
+      "note": "Click the calculated field in the grid first. Then set <strong>Format</strong>, and <strong>Decimal Places</strong> if you need it."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Total_Cost must show £ and 2 decimal places. Where do you set this?",
+     "options": [
+      "In the Property Sheet of the field",
+      "In the calculation, with a £ sign",
+      "In the row Criteria",
+      "In the name of the field"
+     ],
+     "answer": 0,
+     "explain": "A £ sign in the calculation gives an error.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which criteria find the hires that cost 50 or more?",
+     "options": [
+      ">=50 under Total_Cost",
+      ">=50 under Days",
+      ">50 under Daily_Price",
+      "=50 under HireID"
+     ],
+     "answer": 0,
+     "explain": "The rule belongs under the calculated field.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "The biggest bills",
+     "html": "<p>Open the query <strong>Hire costs</strong> in Design View. Change it, so that it:</p><ul><li>shows only the hires with a <strong>Total_Cost</strong> of <strong>50 or more</strong>;</li><li>sorts them by <strong>Total_Cost</strong>, biggest first;</li><li>shows <strong>Total_Cost</strong> in the format <strong>Currency</strong> with <strong>2</strong> decimal places.</li></ul><p>Save the query.</p>",
+     "base": {
+      "file": "harbour-lane",
+      "tables": [
+       {
+        "name": "Hires",
+        "fields": [
+         [
+          "HireID",
+          "text"
+         ],
+         [
+          "CustomerID",
+          "text"
+         ],
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "Hire_Date",
+          "date"
+         ],
+         [
+          "Collect_Time",
+          "date"
+         ],
+         [
+          "Days",
+          "number"
+         ],
+         [
+          "Returned",
+          "yesno"
+         ]
+        ],
+        "key": "HireID",
+        "rows": [
+         [
+          "H301",
+          "C03",
+          "HL101",
+          "2027-01-08",
+          "09:30:00",
+          7,
+          true
+         ],
+         [
+          "H302",
+          "C01",
+          "HL105",
+          "2027-01-11",
+          "10:15:00",
+          3,
+          true
+         ],
+         [
+          "H303",
+          "C06",
+          "HL108",
+          "2027-01-15",
+          "14:00:00",
+          14,
+          true
+         ],
+         [
+          "H304",
+          "C02",
+          "HL103",
+          "2027-01-19",
+          "11:45:00",
+          5,
+          true
+         ],
+         [
+          "H305",
+          "C05",
+          "HL102",
+          "2027-01-22",
+          "16:20:00",
+          21,
+          false
+         ],
+         [
+          "H306",
+          "C03",
+          "HL109",
+          "2027-01-25",
+          "09:00:00",
+          2,
+          true
+         ],
+         [
+          "H307",
+          "C04",
+          "HL107",
+          "2027-01-29",
+          "13:10:00",
+          10,
+          true
+         ],
+         [
+          "H308",
+          "C01",
+          "HL104",
+          "2027-02-02",
+          "15:30:00",
+          7,
+          true
+         ],
+         [
+          "H309",
+          "C07",
+          "HL110",
+          "2027-02-05",
+          "10:40:00",
+          4,
+          true
+         ],
+         [
+          "H310",
+          "C05",
+          "HL105",
+          "2027-02-09",
+          "12:00:00",
+          30,
+          false
+         ],
+         [
+          "H311",
+          "C08",
+          "HL111",
+          "2027-02-12",
+          "09:50:00",
+          1,
+          true
+         ],
+         [
+          "H312",
+          "C03",
+          "HL102",
+          "2027-02-16",
+          "14:45:00",
+          6,
+          false
+         ],
+         [
+          "H313",
+          "C06",
+          "HL112",
+          "2027-02-19",
+          "11:20:00",
+          3,
+          false
+         ],
+         [
+          "H314",
+          "C02",
+          "HL108",
+          "2027-02-23",
+          "16:00:00",
+          9,
+          false
+         ]
+        ]
+       },
+       {
+        "name": "Instruments",
+        "fields": [
+         [
+          "InstrumentID",
+          "text"
+         ],
+         [
+          "InstrumentName",
+          "text"
+         ],
+         [
+          "Family",
+          "text"
+         ],
+         [
+          "Weight_kg",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Daily_Price",
+          "money"
+         ],
+         [
+          "Bought",
+          "date"
+         ],
+         [
+          "Available",
+          "yesno"
+         ]
+        ],
+        "key": "InstrumentID",
+        "rows": [
+         [
+          "HL101",
+          "Violin",
+          "Strings",
+          0.5,
+          4.5,
+          "2024-03-14",
+          true
+         ],
+         [
+          "HL102",
+          "Cello",
+          "Strings",
+          3.2,
+          9,
+          "2023-11-02",
+          false
+         ],
+         [
+          "HL103",
+          "Flute",
+          "Woodwind",
+          0.4,
+          5.25,
+          "2025-06-25",
+          true
+         ],
+         [
+          "HL104",
+          "Clarinet",
+          "Woodwind",
+          0.8,
+          5,
+          "2024-01-18",
+          true
+         ],
+         [
+          "HL105",
+          "Trumpet",
+          "Brass",
+          1.3,
+          6,
+          "2022-08-30",
+          false
+         ],
+         [
+          "HL106",
+          "Trombone",
+          "Brass",
+          2.1,
+          6.5,
+          "2025-05-07",
+          true
+         ],
+         [
+          "HL107",
+          "Snare drum",
+          "Percussion",
+          4.6,
+          7.75,
+          "2023-09-21",
+          true
+         ],
+         [
+          "HL108",
+          "Keyboard",
+          "Keyboards",
+          5.4,
+          8.5,
+          "2025-12-12",
+          false
+         ],
+         [
+          "HL109",
+          "Double bass",
+          "Strings",
+          10.4,
+          12,
+          "2023-02-03",
+          true
+         ],
+         [
+          "HL110",
+          "Saxophone",
+          "Woodwind",
+          2.6,
+          7.25,
+          "2024-10-09",
+          true
+         ],
+         [
+          "HL111",
+          "Tambourine",
+          "Percussion",
+          0.6,
+          2.5,
+          "2025-01-15",
+          true
+         ],
+         [
+          "HL112",
+          "Bass drum",
+          "Percussion",
+          8.2,
+          9.5,
+          "2022-05-19",
+          false
+         ]
+        ]
+       }
+      ],
+      "query": true,
+      "calc": true,
+      "relate": true,
+      "relations": [
+       [
+        "Instruments",
+        "InstrumentID",
+        "Hires",
+        "InstrumentID",
+        true
+       ]
+      ],
+      "open": "Hire costs",
+      "queries": [
+       {
+        "name": "Hire costs",
+        "of": [
+         "Hires",
+         "Instruments"
+        ],
+        "grid": [
+         [
+          "HireID"
+         ],
+         [
+          "InstrumentName",
+          {
+           "table": "Instruments"
+          }
+         ],
+         [
+          "Days"
+         ],
+         [
+          "Total_Cost",
+          {
+           "calc": "[Days]*[Daily_Price]",
+           "format": "General Number"
+          }
+         ]
+        ],
+        "view": "design"
+       }
+      ]
+     },
+     "hint": "Click the column Total_Cost first. Then use Criteria, Sort and Property Sheet.",
+     "checks": [
+      {
+       "type": "query_records",
+       "label": "Only hires of 50 or more are found",
+       "fail": "The result has {got}. Type >=50 under Total_Cost.",
+       "name": "Hire costs",
+       "where": {
+        "Total_Cost": ">=50"
+       }
+      },
+      {
+       "type": "query_sorted",
+       "label": "Total_Cost is sorted, biggest first",
+       "fail": "The query is {got}.",
+       "name": "Hire costs",
+       "by": [
+        [
+         "Total_Cost",
+         "desc"
+        ]
+       ]
+      },
+      {
+       "type": "query_format",
+       "label": "Total_Cost shows money with 2 decimal places",
+       "fail": "Total_Cost looks like this now: {got}. Use the Property Sheet.",
+       "name": "Hire costs",
+       "field": "Total_Cost",
+       "value": 189,
+       "is": "$189.00"
+      },
+      {
+       "type": "query_calc",
+       "label": "The calculation is still right",
+       "fail": "I found: {got}. The name must be exactly Total_Cost.",
+       "name": "Hire costs",
+       "field": "Total_Cost",
+       "same": "[Days]*[Daily_Price]"
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Hire costs",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Hire costs"
+      }
+     ],
+     "solution": [
+      "Column Total_Cost: Criteria = >=50, Sort = Descending, Format = Currency, Decimal Places = 2",
+      "[Run]",
+      "[Save Hire costs]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rainbow-paint-workshop",
+   "title": "Quiz and Exam Task: Rainbow Paint Workshop",
+   "summary": "Answer the section quiz, then make a search with two calculated fields.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which one is a good calculated field?",
+     "options": [
+      "Area: [Length]*[Width]",
+      "Area = Length * Width",
+      "[Length]*[Width]: Area",
+      "Area: (Length)x(Width)"
+     ],
+     "answer": 0,
+     "explain": "Name, colon, then field names in square brackets.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Litres is 5, Tins is 4 and Litre_Price is 2. What does [Litres]*[Tins]*[Litre_Price] give?",
+     "options": [
+      "40",
+      "11",
+      "22",
+      "28"
+     ],
+     "answer": 0,
+     "explain": "5 × 4 is 20, and 20 × 2 is 40.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "The price is 12% lower. What do you multiply by?",
+     "options": [
+      "0.88",
+      "0.12",
+      "1.12",
+      "12"
+     ],
+     "answer": 0,
+     "explain": "1 - 0.12 is 0.88.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Exam tip",
+     "html": "<p><strong>Exam tip:</strong> the marks are often split: one for the exact name, one for the calculation and one for the format. Check all three.</p><p>Work out one answer with a calculator, and compare it with the first record.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Exam task: Rainbow Paint Workshop",
+     "html": "<p>A workshop sells paint in tins. Using both tables, make a query that:</p><ol><li>shows only the fields <strong>OrderID</strong>, <strong>Client</strong>, <strong>Colour</strong>, <strong>Tins</strong>, <strong>Full_Price</strong> and <strong>Sale_Price</strong>, in this order;</li><li>has a new field called <strong>Full_Price</strong>, calculated at run time: <strong>Litres</strong> multiplied by <strong>Tins</strong> multiplied by <strong>Litre_Price</strong>;</li><li>has a new field called <strong>Sale_Price</strong>, calculated at run time: the same answer, reduced by <strong>15%</strong>;</li><li>shows both new fields in <strong>pounds (£)</strong> with <strong>2</strong> decimal places;</li><li>finds only the orders where <strong>Finish</strong> is <strong>Gloss</strong> or <strong>Satin</strong>, and does not show Finish;</li><li>is sorted by <strong>Client</strong> in ascending order, and is saved as <strong>Paint sale</strong>.</li></ol>",
+     "base": {
+      "file": "rainbow-paint",
+      "tables": [
+       {
+        "name": "Paints",
+        "fields": [
+         [
+          "PaintID",
+          "text"
+         ],
+         [
+          "Colour",
+          "text"
+         ],
+         [
+          "Finish",
+          "text"
+         ],
+         [
+          "Litre_Price",
+          "money"
+         ],
+         [
+          "Trade",
+          "yesno"
+         ]
+        ],
+        "key": "PaintID",
+        "rows": [
+         [
+          "RP1",
+          "Sky blue",
+          "Matt",
+          6.5,
+          false
+         ],
+         [
+          "RP2",
+          "Fire red",
+          "Gloss",
+          9.2,
+          true
+         ],
+         [
+          "RP3",
+          "Moss green",
+          "Matt",
+          7.4,
+          false
+         ],
+         [
+          "RP4",
+          "Snow white",
+          "Gloss",
+          5.8,
+          true
+         ],
+         [
+          "RP5",
+          "Coal black",
+          "Satin",
+          8.1,
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "text"
+         ],
+         [
+          "PaintID",
+          "text"
+         ],
+         [
+          "Client",
+          "text"
+         ],
+         [
+          "Litres",
+          "number"
+         ],
+         [
+          "Tins",
+          "number"
+         ],
+         [
+          "Order_Date",
+          "date"
+         ]
+        ],
+        "key": "OrderID",
+        "rows": [
+         [
+          "PO21",
+          "RP2",
+          "Hill School",
+          5,
+          4,
+          "2027-03-02"
+         ],
+         [
+          "PO22",
+          "RP1",
+          "Blue Door Cafe",
+          2,
+          6,
+          "2027-03-03"
+         ],
+         [
+          "PO23",
+          "RP4",
+          "Hill School",
+          10,
+          3,
+          "2027-03-05"
+         ],
+         [
+          "PO24",
+          "RP5",
+          "Boat Club",
+          5,
+          2,
+          "2027-03-08"
+         ],
+         [
+          "PO25",
+          "RP2",
+          "Toy Museum",
+          1,
+          9,
+          "2027-03-09"
+         ],
+         [
+          "PO26",
+          "RP4",
+          "Boat Club",
+          10,
+          7,
+          "2027-03-11"
+         ],
+         [
+          "PO27",
+          "RP3",
+          "Toy Museum",
+          2,
+          5,
+          "2027-03-12"
+         ],
+         [
+          "PO28",
+          "RP5",
+          "Blue Door Cafe",
+          1,
+          3,
+          "2027-03-15"
+         ]
+        ]
+       }
+      ],
+      "query": true,
+      "calc": true,
+      "relate": true,
+      "relations": [
+       [
+        "Paints",
+        "PaintID",
+        "Orders",
+        "PaintID",
+        true
+       ]
+      ],
+      "open": ""
+     },
+     "hint": "Sale_Price: [Litres]*[Tins]*[Litre_Price]*0.85. For pounds, type the format £#,##0.00.",
+     "checks": [
+      {
+       "type": "query_fields",
+       "label": "The result shows the right fields in the right order",
+       "fail": "The result shows: {got}.",
+       "name": "Paint sale",
+       "is": [
+        "OrderID",
+        "Client",
+        "Colour",
+        "Tins",
+        "Full_Price",
+        "Sale_Price"
+       ],
+       "order": true
+      },
+      {
+       "type": "query_calc",
+       "label": "Full_Price has the right name and the right calculation",
+       "fail": "I found: {got}. The name must be exactly Full_Price.",
+       "name": "Paint sale",
+       "field": "Full_Price",
+       "same": "[Litres]*[Tins]*[Litre_Price]"
+      },
+      {
+       "type": "query_calc",
+       "label": "Sale_Price has the right name and the right calculation",
+       "fail": "I found: {got}. The name must be exactly Sale_Price.",
+       "name": "Paint sale",
+       "field": "Sale_Price",
+       "same": "[Litres]*[Tins]*[Litre_Price]*0.85"
+      },
+      {
+       "type": "query_format",
+       "label": "Full_Price shows £ and 2 decimal places",
+       "fail": "Full_Price looks like this now: {got}. Use the Property Sheet.",
+       "name": "Paint sale",
+       "field": "Full_Price",
+       "value": 184,
+       "is": "£184.00"
+      },
+      {
+       "type": "query_format",
+       "label": "Sale_Price shows £ and 2 decimal places",
+       "fail": "Sale_Price looks like this now: {got}. Use the Property Sheet.",
+       "name": "Paint sale",
+       "field": "Sale_Price",
+       "value": 156.4,
+       "is": "£156.40"
+      },
+      {
+       "type": "query_records",
+       "label": "Only Gloss and Satin are found",
+       "fail": "The result has {got}. Check the criteria.",
+       "name": "Paint sale",
+       "where": [
+        {
+         "Finish": "\"Gloss\""
+        },
+        {
+         "Finish": "\"Satin\""
+        }
+       ]
+      },
+      {
+       "type": "query_sorted",
+       "label": "Sorted by Client",
+       "fail": "The query is {got}.",
+       "name": "Paint sale",
+       "by": [
+        [
+         "Client"
+        ]
+       ]
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Paint sale",
+       "fail": "The query is {got}. Save it with the name in the task.",
+       "name": "Paint sale"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Paints]",
+      "[Add table Orders]",
+      "[Add field OrderID from Orders]",
+      "[Add field Client from Orders]",
+      "[Add field Colour from Paints]",
+      "[Add field Tins from Orders]",
+      "[Add calculated field Full_Price: [Litres]*[Tins]*[Litre_Price]]",
+      "[Add calculated field Sale_Price: [Litres]*[Tins]*[Litre_Price]*0.85]",
+      "[Add field Finish from Paints]",
+      "Column Finish: Criteria = Gloss, or = Satin, Show = No",
+      "Column Client: Sort = Ascending",
+      "Column Full_Price: Format = £#,##0.00",
+      "Column Sale_Price: Format = £#,##0.00",
+      "[Run]",
+      "[Save Query1 as Paint sale]"
+     ]
+    }
+   ]
+  }
+ ]
+}

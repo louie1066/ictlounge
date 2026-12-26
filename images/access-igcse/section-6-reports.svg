@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A report page with a title, column headings, three lines of data, an average at the end and a name at the bottom of the page</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="90" y="12" width="300" height="316" rx="4" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="240" y="46" font-size="22" text-anchor="middle" fill="#a4373a" font-weight="700" xml:space="preserve">Instruments for hire</text>
+  <text x="110" y="80" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name</text>
+  <text x="370" y="80" font-size="18" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Price</text>
+  <path d="M110 90H370" stroke="#a4373a" stroke-width="3"/>
+  <text x="110" y="116" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Violin</text>
+  <text x="370" y="116" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">4.50</text>
+  <text x="110" y="146" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Cello</text>
+  <text x="370" y="146" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">9.00</text>
+  <text x="110" y="176" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Flute</text>
+  <text x="370" y="176" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">5.25</text>
+  <path d="M110 192H370" stroke="#1e293b" stroke-width="2"/>
+  <text x="110" y="220" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Average price</text>
+  <text x="370" y="220" font-size="18" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">6.25</text>
+  <text x="110" y="310" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Your name, 12345</text>
+  <text x="370" y="310" font-size="17" text-anchor="end" fill="#1e293b" xml:space="preserve">Page 1</text>
+</svg>

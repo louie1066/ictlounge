@@ -1,0 +1,2738 @@
+{
+ "lessons": [
+  {
+   "id": "plan-your-time",
+   "title": "Plan Your Time",
+   "summary": "Share your time between the steps, and leave some to check.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "About 2 minutes a mark",
+     "html": "<p>Paper 2 has <strong>70 marks</strong> in <strong>2 hours 15 minutes</strong>. The database task is often 26 to 30 of these marks.</p><p>Before you click anything, read the whole task. Mark the words that tell you what to do.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Command word",
+       "say": "The word in a task that tells you what to do, such as import, create, sort or show."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Command word",
+       "say": "The word in a task that tells you what to do, such as import, create, sort or show"
+      }
+     ],
+     "remember": [
+      "You have about 2 minutes for each mark. If you are stuck, write down the step and go on."
+     ],
+     "image": {
+      "src": "access-igcse/two-minutes-for-each-mark.svg",
+      "alt": "The whole paper: 135 minutes for 70 marks. A database task of 28 marks: about 54 minutes. For example 5 minutes to read, 42 minutes to work and 7 minutes to check",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A report is worth 8 marks. About how long should it take?",
+     "options": [
+      "16 minutes",
+      "4 minutes",
+      "40 minutes",
+      "8 seconds"
+     ],
+     "answer": 0,
+     "explain": "8 marks times 2 minutes is 16 minutes.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You cannot make the relationship work. What do you do?",
+     "options": [
+      "Leave it, go on, and come back later",
+      "Stop the exam",
+      "Delete the tables",
+      "Spend 30 minutes on it"
+     ],
+     "answer": 0,
+     "explain": "The next steps have marks too. Come back when you have time.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Put the words in the right place.",
+     "code": [
+      "First [[read]] the whole",
+      "task. Then work step by",
+      "step. At the end,",
+      "[[check]] every name and",
+      "number."
+     ],
+     "extra": [
+      "print",
+      "delete"
+     ],
+     "explain": "Reading and checking save marks."
+    }
+   ]
+  },
+  {
+   "id": "evidence-and-exporting",
+   "title": "Evidence Screenshots and Exporting",
+   "summary": "Take clear screenshots and save data as .pdf, .csv or .xlsx.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Show what you did",
+     "html": "<p>The task tells you when to put a screenshot in your Evidence Document. Each one must show the <strong>whole</strong> box or grid.</p><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">The task is about</th><th scope=\"col\">Show this</th></tr></thead><tbody><tr><td>data types and keys</td><td>Design View of the table</td></tr><tr><td>a relationship</td><td>the box Edit Relationships</td></tr><tr><td>a search</td><td>Design View of the query, with all the criteria</td></tr><tr><td>a formula</td><td>Design View of the report, with the formula</td></tr></tbody></table></div>",
+     "remember": [
+      "One screenshot for each piece of evidence: the whole box, big enough to read."
+     ],
+     "access": {
+      "win": "Windows + Shift + S",
+      "note": "Drag over the part that you need. Then paste it in the document with <kbd>Ctrl</kbd> + <kbd>V</kbd>. Make it big enough to read."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Export",
+     "html": "<p>Sometimes you must hand in a file and not a screenshot.</p><!--term--><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Export",
+       "say": "To save data from Access in a different kind of file."
+      },
+      {
+       "word": ".pdf",
+       "say": "A file that looks the same on every computer. Good for reports."
+      },
+      {
+       "word": ".csv",
+       "say": "A plain text file with commas between the values. Good for moving data to another program."
+      },
+      {
+       "word": ".xlsx",
+       "say": "An Excel workbook. Good for more work with numbers."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Export",
+       "say": "To save data from Access in a different kind of file"
+      },
+      {
+       "code": ".pdf",
+       "say": "A file that looks the same on every computer. Good for reports"
+      },
+      {
+       "code": ".csv",
+       "say": "A plain text file with commas between the values. Good for moving data to another program"
+      },
+      {
+       "code": ".xlsx",
+       "say": "An Excel workbook. Good for more work with numbers"
+      }
+     ],
+     "image": {
+      "src": "access-igcse/which-file-do-i-need.svg",
+      "alt": "A report goes to a .pdf file for people to read. A table or query goes to a .csv file for another program, or to an .xlsx file for Excel",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "External Data > Export > Excel, Text File, or PDF or XPS",
+      "note": "Click the table, query or report in the Navigation Pane first. For a .csv file choose <strong>Text File</strong>, change the ending of the name to <strong>.csv</strong>, choose <strong>Delimited</strong> and tick <strong>Include Field Names on First Row</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The examiner cannot read the last criteria in your screenshot. What should you do before you take it?",
+     "options": [
+      "Make the columns of the grid wider",
+      "Save the query as a PDF",
+      "Sort the query",
+      "Close the Navigation Pane and the ribbon"
+     ],
+     "answer": 0,
+     "explain": "Then all the criteria fit in the boxes.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You must send a query to a person who works in Excel. Which file is best?",
+     "options": [
+      ".xlsx",
+      ".pdf",
+      ".accdb",
+      ".jpg"
+     ],
+     "answer": 0,
+     "explain": "An .xlsx file opens in Excel, and the numbers stay numbers.",
+     "pos": 3
+    }
+   ]
+  },
+  {
+   "id": "practice-paper-1",
+   "title": "Practice Paper 1: Greywell Castle (28 marks)",
+   "summary": "Do a whole database task in four parts. The page checks each part and counts the marks.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Before you start",
+     "html": "<p>This paper has <strong>28 marks</strong>. Give yourself about <strong>55 minutes</strong>, and set a timer.</p><ul><li>There are four parts. Each part opens a new copy of the database, with the earlier parts done. A mistake in part 1 does not spoil part 2.</li><li>Beside each check you see its marks. A check is right or wrong: count the green ones after your first <strong>Submit</strong> to get your score.</li><li>Names and titles must be exact.</li></ul><p>Greywell Castle has workshops for groups. The manager needs a database for the bookings.</p>",
+     "remember": [
+      "Read the task twice: once before you start, and once to check your work."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Part 1: import and set up (8 marks)",
+     "html": "<ol><li>Import the file <strong>workshops.csv</strong> as a new table called <strong>Workshops</strong>. The first row has the field names.</li><li>Set these data types: <strong>Person_Price</strong> is Currency, <strong>Hours</strong> is Decimal, <strong>Outdoors</strong> is Boolean, and the other fields are Text.</li><li>Make <strong>WorkshopID</strong> the primary key. Do not add any other field.</li></ol>",
+     "base": {
+      "file": "greywell-castle",
+      "tables": [
+       {
+        "name": "Bookings",
+        "fields": [
+         [
+          "BookingID",
+          "text"
+         ],
+         [
+          "WorkshopID",
+          "text"
+         ],
+         [
+          "Group_Name",
+          "text"
+         ],
+         [
+          "Visit_Date",
+          "date"
+         ],
+         [
+          "People",
+          "number"
+         ]
+        ],
+        "key": "BookingID",
+        "rows": [
+         [
+          "GB01",
+          "GW3",
+          "Hill School",
+          "2027-04-03",
+          24
+         ],
+         [
+          "GB02",
+          "GW1",
+          "River Scouts",
+          "2027-04-03",
+          12
+         ],
+         [
+          "GB03",
+          "GW5",
+          "Oak Primary",
+          "2027-04-06",
+          28
+         ],
+         [
+          "GB04",
+          "GW2",
+          "Book Club",
+          "2027-04-09",
+          9
+         ],
+         [
+          "GB05",
+          "GW4",
+          "Bay Academy",
+          "2027-04-12",
+          15
+         ],
+         [
+          "GB06",
+          "GW1",
+          "Oak Primary",
+          "2027-04-14",
+          30
+         ],
+         [
+          "GB07",
+          "GW3",
+          "River Scouts",
+          "2027-04-17",
+          18
+         ],
+         [
+          "GB08",
+          "GW2",
+          "Hill School",
+          "2027-04-20",
+          26
+         ],
+         [
+          "GB09",
+          "GW5",
+          "Garden Club",
+          "2027-04-22",
+          11
+         ],
+         [
+          "GB10",
+          "GW4",
+          "Lake College",
+          "2027-04-27",
+          14
+         ],
+         [
+          "GB11",
+          "GW3",
+          "Bay Academy",
+          "2027-04-29",
+          20
+         ],
+         [
+          "GB12",
+          "GW1",
+          "Lake College",
+          "2027-05-04",
+          16
+         ]
+        ]
+       }
+      ],
+      "create": true,
+      "design": true,
+      "importMore": true,
+      "import": [
+       {
+        "name": "workshops.csv",
+        "text": "WorkshopID,Workshop_Name,Teacher,Person_Price,Hours,Outdoors\nGW1,Shield Painting,Edda Frost,8.50,1.5,No\nGW2,Castle Cooking,Bram Locke,14.00,2.5,No\nGW3,Archery,Edda Frost,12.25,2,Yes\nGW4,Stone Carving,Oona Birch,16.50,3,Yes\nGW5,Candle Making,Bram Locke,9.75,1.5,No"
+       }
+      ],
+      "open": ""
+     },
+     "hint": "Decimal is Double in the wizard. Choose your own primary key on the last page.",
+     "checks": [
+      {
+       "type": "records",
+       "label": "Workshops has all 5 records (2 marks)",
+       "fail": "Records found: {got}.",
+       "table": "Workshops",
+       "is": 5
+      },
+      {
+       "type": "fields_exact",
+       "label": "The field names are exact (1 mark)",
+       "fail": "These names are missing or different: {got}.",
+       "table": "Workshops",
+       "is": [
+        "WorkshopID",
+        "Workshop_Name",
+        "Teacher",
+        "Person_Price",
+        "Hours",
+        "Outdoors"
+       ]
+      },
+      {
+       "type": "field",
+       "label": "Person_Price is Currency (1 mark)",
+       "fail": "Person_Price is not right yet: {got}.",
+       "table": "Workshops",
+       "name": "Person_Price",
+       "is": {
+        "type": "money"
+       }
+      },
+      {
+       "type": "field",
+       "label": "Hours is Decimal (1 mark)",
+       "fail": "Hours is not right yet: {got}.",
+       "table": "Workshops",
+       "name": "Hours",
+       "is": {
+        "type": "number",
+        "size": "Double"
+       }
+      },
+      {
+       "type": "field",
+       "label": "Outdoors is Boolean (1 mark)",
+       "fail": "Outdoors is not right yet: {got}.",
+       "table": "Workshops",
+       "name": "Outdoors",
+       "is": {
+        "type": "yesno"
+       }
+      },
+      {
+       "type": "primary_key",
+       "label": "WorkshopID is the primary key (1 mark)",
+       "fail": "The primary key is: {got}.",
+       "table": "Workshops",
+       "name": "WorkshopID"
+      },
+      {
+       "type": "fields",
+       "label": "There are 6 fields, with no extra field (1 mark)",
+       "fail": "The table has {got} fields.",
+       "table": "Workshops",
+       "is": 6
+      }
+     ],
+     "solution": [
+      "[Import workshops.csv as Workshops; WorkshopID: Short Text; Person_Price: Currency; Hours: Double; Outdoors: Yes/No; Key = WorkshopID]"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Part 2: link and add a record (4 marks)",
+     "html": "<ol><li>Make a <strong>one to many</strong> relationship between <strong>WorkshopID</strong> in Workshops and <strong>WorkshopID</strong> in Bookings. Enforce referential integrity.</li><li>Add this record to <strong>Bookings</strong>: BookingID <strong>GB13</strong>, WorkshopID <strong>GW5</strong>, Group_Name <strong>Drama Club</strong>, Visit_Date <strong>6-May-2027</strong>, People <strong>17</strong>.</li></ol>",
+     "base": {
+      "file": "greywell-castle",
+      "tables": [
+       {
+        "name": "Workshops",
+        "fields": [
+         [
+          "WorkshopID",
+          "text"
+         ],
+         [
+          "Workshop_Name",
+          "text"
+         ],
+         [
+          "Teacher",
+          "text"
+         ],
+         [
+          "Person_Price",
+          "money"
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Outdoors",
+          "yesno"
+         ]
+        ],
+        "key": "WorkshopID",
+        "rows": [
+         [
+          "GW1",
+          "Shield Painting",
+          "Edda Frost",
+          8.5,
+          1.5,
+          false
+         ],
+         [
+          "GW2",
+          "Castle Cooking",
+          "Bram Locke",
+          14,
+          2.5,
+          false
+         ],
+         [
+          "GW3",
+          "Archery",
+          "Edda Frost",
+          12.25,
+          2,
+          true
+         ],
+         [
+          "GW4",
+          "Stone Carving",
+          "Oona Birch",
+          16.5,
+          3,
+          true
+         ],
+         [
+          "GW5",
+          "Candle Making",
+          "Bram Locke",
+          9.75,
+          1.5,
+          false
+         ]
+        ]
+       },
+       {
+        "name": "Bookings",
+        "fields": [
+         [
+          "BookingID",
+          "text"
+         ],
+         [
+          "WorkshopID",
+          "text"
+         ],
+         [
+          "Group_Name",
+          "text"
+         ],
+         [
+          "Visit_Date",
+          "date"
+         ],
+         [
+          "People",
+          "number"
+         ]
+        ],
+        "key": "BookingID",
+        "rows": [
+         [
+          "GB01",
+          "GW3",
+          "Hill School",
+          "2027-04-03",
+          24
+         ],
+         [
+          "GB02",
+          "GW1",
+          "River Scouts",
+          "2027-04-03",
+          12
+         ],
+         [
+          "GB03",
+          "GW5",
+          "Oak Primary",
+          "2027-04-06",
+          28
+         ],
+         [
+          "GB04",
+          "GW2",
+          "Book Club",
+          "2027-04-09",
+          9
+         ],
+         [
+          "GB05",
+          "GW4",
+          "Bay Academy",
+          "2027-04-12",
+          15
+         ],
+         [
+          "GB06",
+          "GW1",
+          "Oak Primary",
+          "2027-04-14",
+          30
+         ],
+         [
+          "GB07",
+          "GW3",
+          "River Scouts",
+          "2027-04-17",
+          18
+         ],
+         [
+          "GB08",
+          "GW2",
+          "Hill School",
+          "2027-04-20",
+          26
+         ],
+         [
+          "GB09",
+          "GW5",
+          "Garden Club",
+          "2027-04-22",
+          11
+         ],
+         [
+          "GB10",
+          "GW4",
+          "Lake College",
+          "2027-04-27",
+          14
+         ],
+         [
+          "GB11",
+          "GW3",
+          "Bay Academy",
+          "2027-04-29",
+          20
+         ],
+         [
+          "GB12",
+          "GW1",
+          "Lake College",
+          "2027-05-04",
+          16
+         ]
+        ]
+       }
+      ],
+      "relate": true,
+      "open": ""
+     },
+     "hint": "Use the empty row at the end of Bookings.",
+     "checks": [
+      {
+       "type": "relationship",
+       "label": "The relationship is right (2 marks)",
+       "fail": "The link is: {got}.",
+       "one": "Workshops",
+       "many": "Bookings",
+       "by": [
+        "WorkshopID",
+        "WorkshopID"
+       ],
+       "enforced": true
+      },
+      {
+       "type": "record",
+       "label": "The new record is right (1 mark)",
+       "fail": "Not right yet: {got}.",
+       "table": "Bookings",
+       "find": {
+        "BookingID": "GB13"
+       },
+       "is": {
+        "WorkshopID": "GW5",
+        "Group_Name": "Drama Club",
+        "Visit_Date": "2027-05-06",
+        "People": 17
+       }
+      },
+      {
+       "type": "unchanged",
+       "label": "The old records did not change (1 mark)",
+       "fail": "The record {got} is different or gone.",
+       "table": "Bookings"
+      }
+     ],
+     "solution": [
+      "[Open Relationships]",
+      "[Add table Workshops]",
+      "[Add table Bookings]",
+      "[Link Workshops.WorkshopID to Bookings.WorkshopID, Enforce Referential Integrity]",
+      "[Open Bookings]",
+      "New record: BookingID = GB13, WorkshopID = GW5, Group_Name = Drama Club, Visit_Date = 6-May-2027, People = 17"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Part 3: search and calculate (8 marks)",
+     "html": "<p>Using fields from both tables, make a query called <strong>Big groups</strong> that:</p><ol><li>shows only <strong>Workshop_Name</strong>, <strong>Group_Name</strong>, <strong>Visit_Date</strong>, <strong>People</strong>, <strong>Person_Price</strong> and <strong>Total_Price</strong>, in this order;</li><li>finds only the bookings with <strong>15 or more</strong> people;</li><li>has the new field <strong>Total_Price</strong>, calculated at run time: <strong>People</strong> multiplied by <strong>Person_Price</strong>;</li><li>shows Person_Price and Total_Price in <strong>pounds (£)</strong> with <strong>2</strong> decimal places;</li><li>is sorted by <strong>Group_Name</strong> in ascending order and then by <strong>Visit_Date</strong> in descending order.</li></ol>",
+     "base": {
+      "file": "greywell-castle",
+      "tables": [
+       {
+        "name": "Workshops",
+        "fields": [
+         [
+          "WorkshopID",
+          "text"
+         ],
+         [
+          "Workshop_Name",
+          "text"
+         ],
+         [
+          "Teacher",
+          "text"
+         ],
+         [
+          "Person_Price",
+          "money"
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Outdoors",
+          "yesno"
+         ]
+        ],
+        "key": "WorkshopID",
+        "rows": [
+         [
+          "GW1",
+          "Shield Painting",
+          "Edda Frost",
+          8.5,
+          1.5,
+          false
+         ],
+         [
+          "GW2",
+          "Castle Cooking",
+          "Bram Locke",
+          14,
+          2.5,
+          false
+         ],
+         [
+          "GW3",
+          "Archery",
+          "Edda Frost",
+          12.25,
+          2,
+          true
+         ],
+         [
+          "GW4",
+          "Stone Carving",
+          "Oona Birch",
+          16.5,
+          3,
+          true
+         ],
+         [
+          "GW5",
+          "Candle Making",
+          "Bram Locke",
+          9.75,
+          1.5,
+          false
+         ]
+        ]
+       },
+       {
+        "name": "Bookings",
+        "fields": [
+         [
+          "BookingID",
+          "text"
+         ],
+         [
+          "WorkshopID",
+          "text"
+         ],
+         [
+          "Group_Name",
+          "text"
+         ],
+         [
+          "Visit_Date",
+          "date"
+         ],
+         [
+          "People",
+          "number"
+         ]
+        ],
+        "key": "BookingID",
+        "rows": [
+         [
+          "GB01",
+          "GW3",
+          "Hill School",
+          "2027-04-03",
+          24
+         ],
+         [
+          "GB02",
+          "GW1",
+          "River Scouts",
+          "2027-04-03",
+          12
+         ],
+         [
+          "GB03",
+          "GW5",
+          "Oak Primary",
+          "2027-04-06",
+          28
+         ],
+         [
+          "GB04",
+          "GW2",
+          "Book Club",
+          "2027-04-09",
+          9
+         ],
+         [
+          "GB05",
+          "GW4",
+          "Bay Academy",
+          "2027-04-12",
+          15
+         ],
+         [
+          "GB06",
+          "GW1",
+          "Oak Primary",
+          "2027-04-14",
+          30
+         ],
+         [
+          "GB07",
+          "GW3",
+          "River Scouts",
+          "2027-04-17",
+          18
+         ],
+         [
+          "GB08",
+          "GW2",
+          "Hill School",
+          "2027-04-20",
+          26
+         ],
+         [
+          "GB09",
+          "GW5",
+          "Garden Club",
+          "2027-04-22",
+          11
+         ],
+         [
+          "GB10",
+          "GW4",
+          "Lake College",
+          "2027-04-27",
+          14
+         ],
+         [
+          "GB11",
+          "GW3",
+          "Bay Academy",
+          "2027-04-29",
+          20
+         ],
+         [
+          "GB12",
+          "GW1",
+          "Lake College",
+          "2027-05-04",
+          16
+         ],
+         [
+          "GB13",
+          "GW5",
+          "Drama Club",
+          "2027-05-06",
+          17
+         ]
+        ]
+       }
+      ],
+      "relate": true,
+      "relations": [
+       [
+        "Workshops",
+        "WorkshopID",
+        "Bookings",
+        "WorkshopID",
+        true
+       ]
+      ],
+      "query": true,
+      "calc": true,
+      "open": ""
+     },
+     "hint": "Group_Name is on the left of Visit_Date already, so you can sort both in the grid.",
+     "checks": [
+      {
+       "type": "query_fields",
+       "label": "The six fields are in the right order (1 mark)",
+       "fail": "The result shows: {got}.",
+       "name": "Big groups",
+       "is": [
+        "Workshop_Name",
+        "Group_Name",
+        "Visit_Date",
+        "People",
+        "Person_Price",
+        "Total_Price"
+       ],
+       "order": true
+      },
+      {
+       "type": "query_records",
+       "label": "The right records are found (2 marks)",
+       "fail": "The result has {got}.",
+       "name": "Big groups",
+       "where": {
+        "People": ">=15"
+       }
+      },
+      {
+       "type": "query_calc",
+       "label": "Total_Price has the exact name and the right calculation (2 marks)",
+       "fail": "I found: {got}.",
+       "name": "Big groups",
+       "field": "Total_Price",
+       "same": "[People]*[Person_Price]"
+      },
+      {
+       "type": "query_format",
+       "label": "Both prices show £ and 2 decimal places (1 mark)",
+       "fail": "Total_Price looks like {got}.",
+       "name": "Big groups",
+       "field": "Total_Price",
+       "value": 294,
+       "is": "£294.00"
+      },
+      {
+       "type": "query_sorted",
+       "label": "The sort is right (2 marks)",
+       "fail": "The query is {got}.",
+       "name": "Big groups",
+       "by": [
+        [
+         "Group_Name"
+        ],
+        [
+         "Visit_Date",
+         "desc"
+        ]
+       ]
+      },
+      {
+       "type": "query_saved",
+       "label": "The query is saved as Big groups",
+       "fail": "The query is {got}.",
+       "name": "Big groups"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Workshops]",
+      "[Add table Bookings]",
+      "[Add field Workshop_Name from Workshops]",
+      "[Add field Group_Name from Bookings]",
+      "[Add field Visit_Date from Bookings]",
+      "[Add field People from Bookings]",
+      "[Add field Person_Price from Workshops]",
+      "[Add calculated field Total_Price: [People]*[Person_Price]]",
+      "Column People: Criteria = >=15",
+      "Column Group_Name: Sort = Ascending",
+      "Column Visit_Date: Sort = Descending",
+      "Column Person_Price: Format = £#,##0.00",
+      "Column Total_Price: Format = £#,##0.00",
+      "[Run]",
+      "[Save Query1 as Big groups]"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Part 4: report (8 marks)",
+     "html": "<p>Make a <strong>tabular</strong> report from the query <strong>Big groups</strong>.</p><ol><li>It has all the fields of the query, in the same order. It is sorted by <strong>Group_Name</strong> and then by <strong>Visit_Date</strong>, newest first.</li><li>The title is <strong>Large Groups at Greywell Castle</strong>. Keep this name for the report.</li><li>At the end of the report, show the <strong>total</strong> of <strong>Total_Price</strong> in the same format, with the label <strong>Total income</strong>.</li><li>Put <strong>Kai Moreno ZZ999 0123</strong> on every page.</li><li>The report is <strong>one page wide</strong>, and nothing is cut off. Save it, and make a PDF called <strong>large-groups</strong>.</li></ol>",
+     "base": {
+      "file": "greywell-castle",
+      "tables": [
+       {
+        "name": "Workshops",
+        "fields": [
+         [
+          "WorkshopID",
+          "text"
+         ],
+         [
+          "Workshop_Name",
+          "text"
+         ],
+         [
+          "Teacher",
+          "text"
+         ],
+         [
+          "Person_Price",
+          "money"
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Outdoors",
+          "yesno"
+         ]
+        ],
+        "key": "WorkshopID",
+        "rows": [
+         [
+          "GW1",
+          "Shield Painting",
+          "Edda Frost",
+          8.5,
+          1.5,
+          false
+         ],
+         [
+          "GW2",
+          "Castle Cooking",
+          "Bram Locke",
+          14,
+          2.5,
+          false
+         ],
+         [
+          "GW3",
+          "Archery",
+          "Edda Frost",
+          12.25,
+          2,
+          true
+         ],
+         [
+          "GW4",
+          "Stone Carving",
+          "Oona Birch",
+          16.5,
+          3,
+          true
+         ],
+         [
+          "GW5",
+          "Candle Making",
+          "Bram Locke",
+          9.75,
+          1.5,
+          false
+         ]
+        ]
+       },
+       {
+        "name": "Bookings",
+        "fields": [
+         [
+          "BookingID",
+          "text"
+         ],
+         [
+          "WorkshopID",
+          "text"
+         ],
+         [
+          "Group_Name",
+          "text"
+         ],
+         [
+          "Visit_Date",
+          "date"
+         ],
+         [
+          "People",
+          "number"
+         ]
+        ],
+        "key": "BookingID",
+        "rows": [
+         [
+          "GB01",
+          "GW3",
+          "Hill School",
+          "2027-04-03",
+          24
+         ],
+         [
+          "GB02",
+          "GW1",
+          "River Scouts",
+          "2027-04-03",
+          12
+         ],
+         [
+          "GB03",
+          "GW5",
+          "Oak Primary",
+          "2027-04-06",
+          28
+         ],
+         [
+          "GB04",
+          "GW2",
+          "Book Club",
+          "2027-04-09",
+          9
+         ],
+         [
+          "GB05",
+          "GW4",
+          "Bay Academy",
+          "2027-04-12",
+          15
+         ],
+         [
+          "GB06",
+          "GW1",
+          "Oak Primary",
+          "2027-04-14",
+          30
+         ],
+         [
+          "GB07",
+          "GW3",
+          "River Scouts",
+          "2027-04-17",
+          18
+         ],
+         [
+          "GB08",
+          "GW2",
+          "Hill School",
+          "2027-04-20",
+          26
+         ],
+         [
+          "GB09",
+          "GW5",
+          "Garden Club",
+          "2027-04-22",
+          11
+         ],
+         [
+          "GB10",
+          "GW4",
+          "Lake College",
+          "2027-04-27",
+          14
+         ],
+         [
+          "GB11",
+          "GW3",
+          "Bay Academy",
+          "2027-04-29",
+          20
+         ],
+         [
+          "GB12",
+          "GW1",
+          "Lake College",
+          "2027-05-04",
+          16
+         ],
+         [
+          "GB13",
+          "GW5",
+          "Drama Club",
+          "2027-05-06",
+          17
+         ]
+        ]
+       }
+      ],
+      "relate": true,
+      "relations": [
+       [
+        "Workshops",
+        "WorkshopID",
+        "Bookings",
+        "WorkshopID",
+        true
+       ]
+      ],
+      "query": true,
+      "calc": true,
+      "report": true,
+      "reportMore": true,
+      "queries": [
+       {
+        "name": "Big groups",
+        "of": [
+         "Bookings",
+         "Workshops"
+        ],
+        "grid": [
+         [
+          "Workshop_Name",
+          {
+           "table": "Workshops"
+          }
+         ],
+         [
+          "Group_Name",
+          {
+           "sort": "Ascending"
+          }
+         ],
+         [
+          "Visit_Date",
+          {
+           "sort": "Descending"
+          }
+         ],
+         [
+          "People",
+          {
+           "criteria": ">=15"
+          }
+         ],
+         [
+          "Person_Price",
+          {
+           "table": "Workshops",
+           "format": "£#,##0.00"
+          }
+         ],
+         [
+          "Total_Price",
+          {
+           "calc": "[People]*[Person_Price]",
+           "format": "£#,##0.00"
+          }
+         ]
+        ]
+       }
+      ],
+      "open": ""
+     },
+     "hint": "Choose Landscape in the wizard. The formula is =Sum([Total_Price]) in the Report Footer.",
+     "checks": [
+      {
+       "type": "report_fields",
+       "label": "The six fields are in the right order (1 mark)",
+       "fail": "The report has: {got}.",
+       "name": "Large Groups at Greywell Castle",
+       "is": [
+        "Workshop_Name",
+        "Group_Name",
+        "Visit_Date",
+        "People",
+        "Person_Price",
+        "Total_Price"
+       ],
+       "order": true
+      },
+      {
+       "type": "report_title",
+       "label": "The title is exact (1 mark)",
+       "fail": "The title is {got}.",
+       "name": "Large Groups at Greywell Castle",
+       "is": "Large Groups at Greywell Castle"
+      },
+      {
+       "type": "report_sorted",
+       "label": "The sort is right (1 mark)",
+       "fail": "The report is {got}.",
+       "name": "Large Groups at Greywell Castle",
+       "by": [
+        [
+         "Group_Name"
+        ],
+        [
+         "Visit_Date",
+         "desc"
+        ]
+       ]
+      },
+      {
+       "type": "report_calc",
+       "label": "The total is at the end, with its label and format (2 marks)",
+       "fail": "I found: {got}.",
+       "name": "Large Groups at Greywell Castle",
+       "how": "Sum",
+       "field": "Total_Price",
+       "words": [
+        "Total income"
+       ],
+       "shows": "£2,200.75"
+      },
+      {
+       "type": "report_text",
+       "label": "Your details are on every page (1 mark)",
+       "fail": "I found: {got}.",
+       "name": "Large Groups at Greywell Castle",
+       "has": [
+        "Kai Moreno",
+        "ZZ999",
+        "0123"
+       ],
+       "in": [
+        "ph",
+        "pf"
+       ]
+      },
+      {
+       "type": "report_fits",
+       "label": "One page wide (1 mark)",
+       "fail": "The report is {got}.",
+       "name": "Large Groups at Greywell Castle"
+      },
+      {
+       "type": "report_size",
+       "label": "Nothing is cut off (1 mark)",
+       "fail": "{got}.",
+       "name": "Large Groups at Greywell Castle",
+       "fields": [
+        "Workshop_Name",
+        "Group_Name",
+        "Visit_Date",
+        "People",
+        "Person_Price",
+        "Total_Price"
+       ]
+      },
+      {
+       "type": "report_layout",
+       "label": "The report is tabular",
+       "fail": "It is {got}.",
+       "name": "Large Groups at Greywell Castle",
+       "is": "tabular"
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved",
+       "fail": "The report is {got}.",
+       "name": "Large Groups at Greywell Castle"
+      },
+      {
+       "type": "report_pdf",
+       "label": "The PDF is made after the last change",
+       "fail": "I found: {got}.",
+       "name": "large-groups",
+       "of": "Large Groups at Greywell Castle"
+      }
+     ],
+     "solution": [
+      "[Report Wizard: Big groups; Workshop_Name, Group_Name, Visit_Date, People, Person_Price, Total_Price; Sort = Group_Name, Visit_Date (desc); Layout = Tabular; Landscape; Large Groups at Greywell Castle]",
+      "[Go to Design View]",
+      "[Label in Page Footer: Kai Moreno ZZ999 0123]",
+      "[Text Box in Report Footer: Total income; =Sum([Total_Price]); £#,##0.00]",
+      "[Save Large Groups at Greywell Castle]",
+      "[Go to Print Preview]",
+      "[Publish PDF: large-groups]"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Your score",
+     "html": "<p>Add up your marks from your <strong>first</strong> Submit of each part. The paper has 28.</p><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Marks</th><th scope=\"col\">What to do next</th></tr></thead><tbody><tr><td>24 to 28</td><td>Very good. Go on to paper 2.</td></tr><tr><td>17 to 23</td><td>Good. Read the notes for the parts where you lost marks.</td></tr><tr><td>0 to 16</td><td>Do the lessons for these parts again, and then try the paper once more.</td></tr></tbody></table></div><p>Part 1 is Section 1, part 2 is Section 3, part 3 is Sections 4 and 5, and part 4 is Section 6. These bands are only a guide. They are not exam grades.</p>"
+    }
+   ]
+  },
+  {
+   "id": "practice-paper-2",
+   "title": "Practice Paper 2: Clover Hill Honey (30 marks)",
+   "summary": "Do a second database task, with three tables and a page of labels.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Before you start",
+     "html": "<p>This paper has <strong>30 marks</strong>. Give yourself about <strong>58 minutes</strong>.</p><p>It has three tables and it ends with labels. As before, each part opens with the earlier parts done.</p><p>Clover Hill sells honey to small shops. The tables are <strong>Shops</strong>, <strong>Honeys</strong> and <strong>Orders</strong>.</p>",
+     "remember": [
+      "On labels, check the records, the lines, the bold line, the sort and your details."
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Part 1: formats, links and a new record (9 marks)",
+     "html": "<ol><li>In <strong>Honeys</strong>, show <strong>Jar_Price</strong> in <strong>pounds (£)</strong> with <strong>2</strong> decimal places. Show <strong>Organic</strong> as <strong>True/False</strong> in a text box. Save the table.</li><li>Make a one to many relationship between <strong>ShopID</strong> in Shops and <strong>ShopID</strong> in Orders, and between <strong>HoneyID</strong> in Honeys and <strong>HoneyID</strong> in Orders. Enforce referential integrity.</li><li>Add this record to <strong>Orders</strong>: OrderID <strong>HO13</strong>, ShopID <strong>SH6</strong>, HoneyID <strong>HN4</strong>, Order_Date <strong>30-Aug-2027</strong>, Jars <strong>16</strong>. It is not delivered.</li></ol>",
+     "base": {
+      "file": "clover-hill",
+      "tables": [
+       {
+        "name": "Shops",
+        "fields": [
+         [
+          "ShopID",
+          "text"
+         ],
+         [
+          "Shop_Name",
+          "text"
+         ],
+         [
+          "Contact",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ],
+         [
+          "Postcode",
+          "text"
+         ],
+         [
+          "Region",
+          "text"
+         ]
+        ],
+        "key": "ShopID",
+        "rows": [
+         [
+          "SH1",
+          "Corner Pantry",
+          "Nia Webb",
+          "4 Mill Street",
+          "Ashcombe",
+          "YA2 6TT",
+          "North"
+         ],
+         [
+          "SH2",
+          "Green Basket",
+          "Raj Patel",
+          "18 Bridge Road",
+          "Fernley",
+          "YF1 3KD",
+          "South"
+         ],
+         [
+          "SH3",
+          "Teapot Cafe",
+          "Lucy Dorn",
+          "7 Station Way",
+          "Ashcombe",
+          "YA2 9PL",
+          "North"
+         ],
+         [
+          "SH4",
+          "Village Stores",
+          "Ivan Kolt",
+          "31 High Street",
+          "Peverell",
+          "YP7 1BN",
+          "East"
+         ],
+         [
+          "SH5",
+          "Honey Pot",
+          "Amal Nasser",
+          "2 Orchard Lane",
+          "Fernley",
+          "YF1 8SW",
+          "South"
+         ],
+         [
+          "SH6",
+          "Farm Kitchen",
+          "Beth Rowe",
+          "Long Barn",
+          "Thornby",
+          "YT4 5QG",
+          "North"
+         ]
+        ]
+       },
+       {
+        "name": "Honeys",
+        "fields": [
+         [
+          "HoneyID",
+          "text"
+         ],
+         [
+          "Honey_Name",
+          "text"
+         ],
+         [
+          "Jar_Grams",
+          "number"
+         ],
+         [
+          "Jar_Price",
+          "money"
+         ],
+         [
+          "Organic",
+          "yesno"
+         ]
+        ],
+        "key": "HoneyID",
+        "rows": [
+         [
+          "HN1",
+          "Wildflower Honey",
+          340,
+          6.4,
+          true
+         ],
+         [
+          "HN2",
+          "Heather Honey",
+          340,
+          8.2,
+          true
+         ],
+         [
+          "HN3",
+          "Lime Blossom",
+          227,
+          5.5,
+          false
+         ],
+         [
+          "HN4",
+          "Set Honey",
+          454,
+          7.6,
+          false
+         ],
+         [
+          "HN5",
+          "Honeycomb",
+          200,
+          9.8,
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "text"
+         ],
+         [
+          "ShopID",
+          "text"
+         ],
+         [
+          "HoneyID",
+          "text"
+         ],
+         [
+          "Order_Date",
+          "date"
+         ],
+         [
+          "Jars",
+          "number"
+         ],
+         [
+          "Delivered",
+          "yesno"
+         ]
+        ],
+        "key": "OrderID",
+        "rows": [
+         [
+          "HO01",
+          "SH1",
+          "HN1",
+          "2027-08-02",
+          24,
+          true
+         ],
+         [
+          "HO02",
+          "SH3",
+          "HN5",
+          "2027-08-03",
+          6,
+          true
+         ],
+         [
+          "HO03",
+          "SH2",
+          "HN4",
+          "2027-08-05",
+          18,
+          true
+         ],
+         [
+          "HO04",
+          "SH5",
+          "HN2",
+          "2027-08-09",
+          30,
+          false
+         ],
+         [
+          "HO05",
+          "SH6",
+          "HN1",
+          "2027-08-10",
+          12,
+          true
+         ],
+         [
+          "HO06",
+          "SH4",
+          "HN3",
+          "2027-08-12",
+          20,
+          false
+         ],
+         [
+          "HO07",
+          "SH1",
+          "HN2",
+          "2027-08-16",
+          15,
+          false
+         ],
+         [
+          "HO08",
+          "SH5",
+          "HN1",
+          "2027-08-17",
+          36,
+          true
+         ],
+         [
+          "HO09",
+          "SH3",
+          "HN4",
+          "2027-08-19",
+          10,
+          false
+         ],
+         [
+          "HO10",
+          "SH2",
+          "HN5",
+          "2027-08-23",
+          8,
+          false
+         ],
+         [
+          "HO11",
+          "SH6",
+          "HN2",
+          "2027-08-24",
+          14,
+          true
+         ],
+         [
+          "HO12",
+          "SH4",
+          "HN1",
+          "2027-08-26",
+          25,
+          false
+         ]
+        ]
+       }
+      ],
+      "design": true,
+      "formats": true,
+      "relate": true,
+      "open": ""
+     },
+     "hint": "For pounds, type the format £#,##0.00. For True/False, set Display Control to Text Box as well.",
+     "checks": [
+      {
+       "type": "format",
+       "label": "Jar_Price shows £ and 2 decimal places (1 mark)",
+       "fail": "It looks like {got}.",
+       "table": "Honeys",
+       "name": "Jar_Price",
+       "value": 6.4,
+       "is": "£6.40"
+      },
+      {
+       "type": "format",
+       "label": "Organic shows True or False (1 mark)",
+       "fail": "It looks like {got}.",
+       "table": "Honeys",
+       "name": "Organic",
+       "value": true,
+       "is": "True",
+       "control": "text"
+      },
+      {
+       "type": "relationship",
+       "label": "Shops is linked to Orders (2 marks)",
+       "fail": "The link is: {got}.",
+       "one": "Shops",
+       "many": "Orders",
+       "by": [
+        "ShopID",
+        "ShopID"
+       ],
+       "enforced": true
+      },
+      {
+       "type": "relationship",
+       "label": "Honeys is linked to Orders (2 marks)",
+       "fail": "The link is: {got}.",
+       "one": "Honeys",
+       "many": "Orders",
+       "by": [
+        "HoneyID",
+        "HoneyID"
+       ],
+       "enforced": true
+      },
+      {
+       "type": "record",
+       "label": "The new record is right (2 marks)",
+       "fail": "Not right yet: {got}.",
+       "table": "Orders",
+       "find": {
+        "OrderID": "HO13"
+       },
+       "is": {
+        "ShopID": "SH6",
+        "HoneyID": "HN4",
+        "Order_Date": "2027-08-30",
+        "Jars": 16,
+        "Delivered": false
+       }
+      },
+      {
+       "type": "unchanged",
+       "label": "The old records did not change (1 mark)",
+       "fail": "The record {got} is different or gone.",
+       "table": "Orders"
+      }
+     ],
+     "solution": [
+      "[Open Honeys in Design View]",
+      "Field Jar_Price: Format = £#,##0.00",
+      "Field Organic: Display Control = Text Box, Format = True/False",
+      "[Save Honeys]",
+      "[Open Relationships]",
+      "[Add table Shops]",
+      "[Add table Orders]",
+      "[Add table Honeys]",
+      "[Link Shops.ShopID to Orders.ShopID, Enforce Referential Integrity]",
+      "[Link Honeys.HoneyID to Orders.HoneyID, Enforce Referential Integrity]",
+      "[Open Orders]",
+      "New record: OrderID = HO13, ShopID = SH6, HoneyID = HN4, Order_Date = 30-Aug-2027, Jars = 16"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Part 2: search, calculate and report (11 marks)",
+     "html": "<p>Using fields from all three tables:</p><ol><li>Make a query called <strong>Honey sales</strong> with <strong>OrderID</strong>, <strong>Shop_Name</strong>, <strong>Region</strong>, <strong>Honey_Name</strong>, <strong>Jars</strong>, <strong>Jar_Price</strong> and the new field <strong>Order_Value</strong>, in this order. Order_Value is calculated at run time: <strong>Jars</strong> multiplied by <strong>Jar_Price</strong>, with <strong>10% off</strong>.</li><li>Find only the orders where <strong>Region</strong> is <strong>not East</strong> and <strong>Honey_Name</strong> includes the text <strong>Honey</strong>.</li><li>Show Order_Value in <strong>pounds (£)</strong> with <strong>2</strong> decimal places.</li><li>Make a report from this query with all its fields, sorted by <strong>Order_Value</strong>, biggest first. The title is <strong>Honey Sales with Discount</strong>. Keep this name for the report.</li><li>At the end of the report, show the <strong>average</strong> of <strong>Jars</strong> with <strong>1</strong> decimal place and the label <strong>Average number of jars</strong>.</li><li>Put <strong>Kai Moreno ZZ999 0123</strong> on every page. Make it one page wide, with nothing cut off. Save the report.</li></ol>",
+     "base": {
+      "file": "clover-hill",
+      "tables": [
+       {
+        "name": "Shops",
+        "fields": [
+         [
+          "ShopID",
+          "text"
+         ],
+         [
+          "Shop_Name",
+          "text"
+         ],
+         [
+          "Contact",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ],
+         [
+          "Postcode",
+          "text"
+         ],
+         [
+          "Region",
+          "text"
+         ]
+        ],
+        "key": "ShopID",
+        "rows": [
+         [
+          "SH1",
+          "Corner Pantry",
+          "Nia Webb",
+          "4 Mill Street",
+          "Ashcombe",
+          "YA2 6TT",
+          "North"
+         ],
+         [
+          "SH2",
+          "Green Basket",
+          "Raj Patel",
+          "18 Bridge Road",
+          "Fernley",
+          "YF1 3KD",
+          "South"
+         ],
+         [
+          "SH3",
+          "Teapot Cafe",
+          "Lucy Dorn",
+          "7 Station Way",
+          "Ashcombe",
+          "YA2 9PL",
+          "North"
+         ],
+         [
+          "SH4",
+          "Village Stores",
+          "Ivan Kolt",
+          "31 High Street",
+          "Peverell",
+          "YP7 1BN",
+          "East"
+         ],
+         [
+          "SH5",
+          "Honey Pot",
+          "Amal Nasser",
+          "2 Orchard Lane",
+          "Fernley",
+          "YF1 8SW",
+          "South"
+         ],
+         [
+          "SH6",
+          "Farm Kitchen",
+          "Beth Rowe",
+          "Long Barn",
+          "Thornby",
+          "YT4 5QG",
+          "North"
+         ]
+        ]
+       },
+       {
+        "name": "Honeys",
+        "fields": [
+         [
+          "HoneyID",
+          "text"
+         ],
+         [
+          "Honey_Name",
+          "text"
+         ],
+         [
+          "Jar_Grams",
+          "number"
+         ],
+         [
+          "Jar_Price",
+          "money",
+          {
+           "format": "£#,##0.00"
+          }
+         ],
+         [
+          "Organic",
+          "yesno"
+         ]
+        ],
+        "key": "HoneyID",
+        "rows": [
+         [
+          "HN1",
+          "Wildflower Honey",
+          340,
+          6.4,
+          true
+         ],
+         [
+          "HN2",
+          "Heather Honey",
+          340,
+          8.2,
+          true
+         ],
+         [
+          "HN3",
+          "Lime Blossom",
+          227,
+          5.5,
+          false
+         ],
+         [
+          "HN4",
+          "Set Honey",
+          454,
+          7.6,
+          false
+         ],
+         [
+          "HN5",
+          "Honeycomb",
+          200,
+          9.8,
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "text"
+         ],
+         [
+          "ShopID",
+          "text"
+         ],
+         [
+          "HoneyID",
+          "text"
+         ],
+         [
+          "Order_Date",
+          "date"
+         ],
+         [
+          "Jars",
+          "number"
+         ],
+         [
+          "Delivered",
+          "yesno"
+         ]
+        ],
+        "key": "OrderID",
+        "rows": [
+         [
+          "HO01",
+          "SH1",
+          "HN1",
+          "2027-08-02",
+          24,
+          true
+         ],
+         [
+          "HO02",
+          "SH3",
+          "HN5",
+          "2027-08-03",
+          6,
+          true
+         ],
+         [
+          "HO03",
+          "SH2",
+          "HN4",
+          "2027-08-05",
+          18,
+          true
+         ],
+         [
+          "HO04",
+          "SH5",
+          "HN2",
+          "2027-08-09",
+          30,
+          false
+         ],
+         [
+          "HO05",
+          "SH6",
+          "HN1",
+          "2027-08-10",
+          12,
+          true
+         ],
+         [
+          "HO06",
+          "SH4",
+          "HN3",
+          "2027-08-12",
+          20,
+          false
+         ],
+         [
+          "HO07",
+          "SH1",
+          "HN2",
+          "2027-08-16",
+          15,
+          false
+         ],
+         [
+          "HO08",
+          "SH5",
+          "HN1",
+          "2027-08-17",
+          36,
+          true
+         ],
+         [
+          "HO09",
+          "SH3",
+          "HN4",
+          "2027-08-19",
+          10,
+          false
+         ],
+         [
+          "HO10",
+          "SH2",
+          "HN5",
+          "2027-08-23",
+          8,
+          false
+         ],
+         [
+          "HO11",
+          "SH6",
+          "HN2",
+          "2027-08-24",
+          14,
+          true
+         ],
+         [
+          "HO12",
+          "SH4",
+          "HN1",
+          "2027-08-26",
+          25,
+          false
+         ],
+         [
+          "HO13",
+          "SH6",
+          "HN4",
+          "2027-08-30",
+          16,
+          false
+         ]
+        ]
+       }
+      ],
+      "relate": true,
+      "relations": [
+       [
+        "Shops",
+        "ShopID",
+        "Orders",
+        "ShopID",
+        true
+       ],
+       [
+        "Honeys",
+        "HoneyID",
+        "Orders",
+        "HoneyID",
+        true
+       ]
+      ],
+      "query": true,
+      "calc": true,
+      "formats": true,
+      "report": true,
+      "reportMore": true,
+      "open": ""
+     },
+     "hint": "Order_Value: [Jars]*[Jar_Price]*0.9. The criteria are <>East and *Honey*.",
+     "checks": [
+      {
+       "type": "query_fields",
+       "label": "The seven fields are in the right order (1 mark)",
+       "fail": "The result shows: {got}.",
+       "name": "Honey sales",
+       "is": [
+        "OrderID",
+        "Shop_Name",
+        "Region",
+        "Honey_Name",
+        "Jars",
+        "Jar_Price",
+        "Order_Value"
+       ],
+       "order": true
+      },
+      {
+       "type": "query_calc",
+       "label": "Order_Value has the exact name and the right calculation (2 marks)",
+       "fail": "I found: {got}.",
+       "name": "Honey sales",
+       "field": "Order_Value",
+       "same": "[Jars]*[Jar_Price]*0.9"
+      },
+      {
+       "type": "query_records",
+       "label": "The right records are found (2 marks)",
+       "fail": "The result has {got}.",
+       "name": "Honey sales",
+       "where": {
+        "Region": "<>\"East\"",
+        "Honey_Name": "Like \"*Honey*\""
+       }
+      },
+      {
+       "type": "query_format",
+       "label": "Order_Value shows £ and 2 decimal places (1 mark)",
+       "fail": "It looks like {got}.",
+       "name": "Honey sales",
+       "field": "Order_Value",
+       "value": 138.24,
+       "is": "£138.24"
+      },
+      {
+       "type": "report_title",
+       "label": "The title is exact (1 mark)",
+       "fail": "The title is {got}.",
+       "name": "Honey Sales with Discount",
+       "is": "Honey Sales with Discount"
+      },
+      {
+       "type": "report_sorted",
+       "label": "The report is sorted by Order_Value, biggest first (1 mark)",
+       "fail": "The report is {got}.",
+       "name": "Honey Sales with Discount",
+       "by": [
+        [
+         "Order_Value",
+         "desc"
+        ]
+       ]
+      },
+      {
+       "type": "report_calc",
+       "label": "The average is at the end, with its label and 1 decimal place (1 mark)",
+       "fail": "I found: {got}.",
+       "name": "Honey Sales with Discount",
+       "how": "Avg",
+       "field": "Jars",
+       "words": [
+        "Average number of jars"
+       ],
+       "shows": "17.2"
+      },
+      {
+       "type": "report_text",
+       "label": "Your details are on every page (1 mark)",
+       "fail": "I found: {got}.",
+       "name": "Honey Sales with Discount",
+       "has": [
+        "Kai Moreno",
+        "ZZ999",
+        "0123"
+       ],
+       "in": [
+        "ph",
+        "pf"
+       ]
+      },
+      {
+       "type": "report_fits",
+       "label": "One page wide (1 mark)",
+       "fail": "The report is {got}.",
+       "name": "Honey Sales with Discount"
+      },
+      {
+       "type": "report_fields",
+       "label": "The report has all the fields of the query, in the same order",
+       "fail": "The report has: {got}.",
+       "name": "Honey Sales with Discount",
+       "is": [
+        "OrderID",
+        "Shop_Name",
+        "Region",
+        "Honey_Name",
+        "Jars",
+        "Jar_Price",
+        "Order_Value"
+       ],
+       "order": true
+      },
+      {
+       "type": "report_size",
+       "label": "Nothing is cut off",
+       "fail": "{got}.",
+       "name": "Honey Sales with Discount",
+       "fields": [
+        "OrderID",
+        "Shop_Name",
+        "Region",
+        "Honey_Name",
+        "Jars",
+        "Jar_Price",
+        "Order_Value"
+       ]
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved",
+       "fail": "The report is {got}.",
+       "name": "Honey Sales with Discount"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Shops]",
+      "[Add table Orders]",
+      "[Add table Honeys]",
+      "[Add field OrderID from Orders]",
+      "[Add field Shop_Name from Shops]",
+      "[Add field Region from Shops]",
+      "[Add field Honey_Name from Honeys]",
+      "[Add field Jars from Orders]",
+      "[Add field Jar_Price from Honeys]",
+      "[Add calculated field Order_Value: [Jars]*[Jar_Price]*0.9]",
+      "Column Region: Criteria = <>East",
+      "Column Honey_Name: Criteria = *Honey*",
+      "Column Order_Value: Format = £#,##0.00",
+      "[Run]",
+      "[Save Query1 as Honey sales]",
+      "[Report Wizard: Honey sales; OrderID, Shop_Name, Region, Honey_Name, Jars, Jar_Price, Order_Value; Sort = Order_Value (desc); Layout = Tabular; Landscape; Honey Sales with Discount]",
+      "[Go to Design View]",
+      "[Label in Page Footer: Kai Moreno ZZ999 0123]",
+      "[Text Box in Report Footer: Average number of jars; =Avg([Jars]); Fixed; 1]",
+      "[Save Honey Sales with Discount]"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Part 3: labels (10 marks)",
+     "html": "<p>Every shop in the <strong>North</strong> gets a box of samples. Make the labels for the boxes.</p><ol><li>Make a query called <strong>North shops</strong> that finds only the shops with the <strong>Region North</strong>.</li><li>Make labels from this query, with <strong>two</strong> labels across the page.</li><li>The lines are: <strong>Clover Hill Honey</strong>; Shop_Name; Street; Town, a comma, a space, Postcode; <strong>Kai Moreno ZZ999 0123</strong>.</li><li>Only the <strong>first</strong> line is <strong>bold</strong>, with the size <strong>16</strong> or more. The other lines are plain and smaller.</li><li>Sort the labels by <strong>Shop_Name</strong>. Save them as <strong>Sample labels</strong>.</li></ol>",
+     "base": {
+      "file": "clover-hill",
+      "tables": [
+       {
+        "name": "Shops",
+        "fields": [
+         [
+          "ShopID",
+          "text"
+         ],
+         [
+          "Shop_Name",
+          "text"
+         ],
+         [
+          "Contact",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Town",
+          "text"
+         ],
+         [
+          "Postcode",
+          "text"
+         ],
+         [
+          "Region",
+          "text"
+         ]
+        ],
+        "key": "ShopID",
+        "rows": [
+         [
+          "SH1",
+          "Corner Pantry",
+          "Nia Webb",
+          "4 Mill Street",
+          "Ashcombe",
+          "YA2 6TT",
+          "North"
+         ],
+         [
+          "SH2",
+          "Green Basket",
+          "Raj Patel",
+          "18 Bridge Road",
+          "Fernley",
+          "YF1 3KD",
+          "South"
+         ],
+         [
+          "SH3",
+          "Teapot Cafe",
+          "Lucy Dorn",
+          "7 Station Way",
+          "Ashcombe",
+          "YA2 9PL",
+          "North"
+         ],
+         [
+          "SH4",
+          "Village Stores",
+          "Ivan Kolt",
+          "31 High Street",
+          "Peverell",
+          "YP7 1BN",
+          "East"
+         ],
+         [
+          "SH5",
+          "Honey Pot",
+          "Amal Nasser",
+          "2 Orchard Lane",
+          "Fernley",
+          "YF1 8SW",
+          "South"
+         ],
+         [
+          "SH6",
+          "Farm Kitchen",
+          "Beth Rowe",
+          "Long Barn",
+          "Thornby",
+          "YT4 5QG",
+          "North"
+         ]
+        ]
+       },
+       {
+        "name": "Honeys",
+        "fields": [
+         [
+          "HoneyID",
+          "text"
+         ],
+         [
+          "Honey_Name",
+          "text"
+         ],
+         [
+          "Jar_Grams",
+          "number"
+         ],
+         [
+          "Jar_Price",
+          "money"
+         ],
+         [
+          "Organic",
+          "yesno"
+         ]
+        ],
+        "key": "HoneyID",
+        "rows": [
+         [
+          "HN1",
+          "Wildflower Honey",
+          340,
+          6.4,
+          true
+         ],
+         [
+          "HN2",
+          "Heather Honey",
+          340,
+          8.2,
+          true
+         ],
+         [
+          "HN3",
+          "Lime Blossom",
+          227,
+          5.5,
+          false
+         ],
+         [
+          "HN4",
+          "Set Honey",
+          454,
+          7.6,
+          false
+         ],
+         [
+          "HN5",
+          "Honeycomb",
+          200,
+          9.8,
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Orders",
+        "fields": [
+         [
+          "OrderID",
+          "text"
+         ],
+         [
+          "ShopID",
+          "text"
+         ],
+         [
+          "HoneyID",
+          "text"
+         ],
+         [
+          "Order_Date",
+          "date"
+         ],
+         [
+          "Jars",
+          "number"
+         ],
+         [
+          "Delivered",
+          "yesno"
+         ]
+        ],
+        "key": "OrderID",
+        "rows": [
+         [
+          "HO01",
+          "SH1",
+          "HN1",
+          "2027-08-02",
+          24,
+          true
+         ],
+         [
+          "HO02",
+          "SH3",
+          "HN5",
+          "2027-08-03",
+          6,
+          true
+         ],
+         [
+          "HO03",
+          "SH2",
+          "HN4",
+          "2027-08-05",
+          18,
+          true
+         ],
+         [
+          "HO04",
+          "SH5",
+          "HN2",
+          "2027-08-09",
+          30,
+          false
+         ],
+         [
+          "HO05",
+          "SH6",
+          "HN1",
+          "2027-08-10",
+          12,
+          true
+         ],
+         [
+          "HO06",
+          "SH4",
+          "HN3",
+          "2027-08-12",
+          20,
+          false
+         ],
+         [
+          "HO07",
+          "SH1",
+          "HN2",
+          "2027-08-16",
+          15,
+          false
+         ],
+         [
+          "HO08",
+          "SH5",
+          "HN1",
+          "2027-08-17",
+          36,
+          true
+         ],
+         [
+          "HO09",
+          "SH3",
+          "HN4",
+          "2027-08-19",
+          10,
+          false
+         ],
+         [
+          "HO10",
+          "SH2",
+          "HN5",
+          "2027-08-23",
+          8,
+          false
+         ],
+         [
+          "HO11",
+          "SH6",
+          "HN2",
+          "2027-08-24",
+          14,
+          true
+         ],
+         [
+          "HO12",
+          "SH4",
+          "HN1",
+          "2027-08-26",
+          25,
+          false
+         ],
+         [
+          "HO13",
+          "SH6",
+          "HN4",
+          "2027-08-30",
+          16,
+          false
+         ]
+        ]
+       }
+      ],
+      "relate": true,
+      "relations": [
+       [
+        "Shops",
+        "ShopID",
+        "Orders",
+        "ShopID",
+        true
+       ],
+       [
+        "Honeys",
+        "HoneyID",
+        "Orders",
+        "HoneyID",
+        true
+       ]
+      ],
+      "query": true,
+      "report": true,
+      "labels": true,
+      "open": ""
+     },
+     "hint": "Put all the fields that you need in the query. After the wizard, open Design View and change line 1.",
+     "checks": [
+      {
+       "type": "query_records",
+       "label": "The query finds only the shops in the North (2 marks)",
+       "fail": "The query finds {got}.",
+       "name": "North shops",
+       "where": {
+        "Region": "\"North\""
+       }
+      },
+      {
+       "type": "report_of",
+       "label": "The labels come from the query (1 mark)",
+       "fail": "The data comes from {got}.",
+       "name": "Sample labels",
+       "is": "North shops"
+      },
+      {
+       "type": "label_size",
+       "label": "Two labels across (1 mark)",
+       "fail": "The labels are {got}.",
+       "name": "Sample labels",
+       "across": 2
+      },
+      {
+       "type": "label_lines",
+       "label": "The five lines are right (3 marks)",
+       "fail": "I found: {got}.",
+       "name": "Sample labels",
+       "is": [
+        "Clover Hill Honey",
+        "{Shop_Name}",
+        "{Street}",
+        "{Town}, {Postcode}",
+        "Kai Moreno ZZ999 0123"
+       ]
+      },
+      {
+       "type": "label_look",
+       "label": "Only line 1 is bold and big (1 mark)",
+       "fail": "{got}.",
+       "name": "Sample labels",
+       "line": 1,
+       "min": 16
+      },
+      {
+       "type": "report_sorted",
+       "label": "Sorted by Shop_Name (1 mark)",
+       "fail": "The labels are {got}.",
+       "name": "Sample labels",
+       "by": [
+        [
+         "Shop_Name"
+        ]
+       ]
+      },
+      {
+       "type": "label_fits",
+       "label": "All the text fits (1 mark)",
+       "fail": "This does not fit: {got}.",
+       "name": "Sample labels"
+      },
+      {
+       "type": "report_saved",
+       "label": "The labels are saved",
+       "fail": "The labels are {got}.",
+       "name": "Sample labels"
+      }
+     ],
+     "solution": [
+      "[Create a query in Design View]",
+      "[Add table Shops]",
+      "[Add field Shop_Name from Shops]",
+      "[Add field Street from Shops]",
+      "[Add field Town from Shops]",
+      "[Add field Postcode from Shops]",
+      "[Add field Region from Shops]",
+      "Column Region: Criteria = North",
+      "[Run]",
+      "[Save Query1 as North shops]",
+      "[Label Wizard: North shops; 2 across; Clover Hill Honey | {Shop_Name} | {Street} | {Town}, {Postcode} | Kai Moreno ZZ999 0123; Sort = Shop_Name; Sample labels]",
+      "[Go to Design View]",
+      "Label line 1: Bold = Yes, Font Size = 16",
+      "[Save Sample labels]"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Your score",
+     "html": "<p>Add up your marks from your <strong>first</strong> Submit of each part. The paper has 30.</p><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Marks</th><th scope=\"col\">What to do next</th></tr></thead><tbody><tr><td>26 to 30</td><td>Very good. Do the same paper in Access with the practice file.</td></tr><tr><td>18 to 25</td><td>Good. Read the notes for the parts where you lost marks.</td></tr><tr><td>0 to 17</td><td>Do the lessons for these parts again.</td></tr></tbody></table></div><p>Part 1 is Sections 2 and 3, part 2 is Sections 4 to 6, and part 3 is Section 7. These bands are only a guide. They are not exam grades.</p>"
+    }
+   ]
+  },
+  {
+   "id": "final-quiz-and-certificate",
+   "title": "Final Quiz and Certificate",
+   "summary": "Eight questions about the whole course, your certificate and what to learn next.",
+   "certificate": true,
+   "certificate_text": "and completed exam-style tasks with tables, queries, calculated fields, reports, labels and forms.",
+   "certificate_note": "This is a certificate of Compute Lounge. It is not an exam certificate, and it is not from Microsoft or from an exam board.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "The dates in a file look like 25/06/2027. Which date order do you choose?",
+     "options": [
+      "DMY",
+      "MDY",
+      "YMD",
+      "MYD"
+     ],
+     "answer": 0,
+     "explain": "25 cannot be a month, so the day is first.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Weight_kg must show 1 decimal place. What do you set?",
+     "options": [
+      "Format Fixed and Decimal Places 1",
+      "Field Size Long Integer",
+      "Format Percent",
+      "Decimal Places 1 only"
+     ],
+     "answer": 0,
+     "explain": "Decimal Places needs a Format.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which field is on the many side of a relationship?",
+     "options": [
+      "The foreign key",
+      "The primary key",
+      "The first field",
+      "The longest field"
+     ],
+     "answer": 0,
+     "explain": "The foreign key can repeat.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Kind is Lamp or Vase, and Price is under 20. Where does <20 go?",
+     "options": [
+      "In both criteria rows",
+      "In the first row only",
+      "In the second row only",
+      "In the row Sort"
+     ],
+     "answer": 0,
+     "explain": "The AND rule is needed in every row.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which calculated field takes 20% off?",
+     "options": [
+      "Sale: [Price]*0.8",
+      "Sale: [Price]*0.2",
+      "Sale: [Price]*20%",
+      "Sale = [Price]-20"
+     ],
+     "answer": 0,
+     "explain": "You still pay 80%, which is 0.8.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does an average for the whole report go?",
+     "options": [
+      "In the report footer",
+      "In the page footer",
+      "In the page header",
+      "In the detail"
+     ],
+     "answer": 0,
+     "explain": "It comes once, after the last record.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Your labels show MeiLin. What is missing?",
+     "options": [
+      "A space in the prototype",
+      "A second record",
+      "The sort",
+      "A bold line"
+     ],
+     "answer": 0,
+     "explain": "Type the space between the two fields.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Only one of four answers is possible, and the field is a Number field. Which control fits?",
+     "options": [
+      "Radio buttons",
+      "Four text boxes",
+      "A label",
+      "A page footer"
+     ],
+     "answer": 0,
+     "explain": "In an option group, only one button can be on.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What next?",
+     "html": "<p>Well done! You have finished <strong>Access for IGCSE ICT</strong>.</p><ul><li><strong>More exam practice:</strong> see <a href=\"../data-manipulation/index.html\">Unit 18 Data Manipulation</a>.</li><li><strong>In real Access:</strong> do both practice papers again with the practice files of this section.</li><li><a href=\"../sql-course/index.html\"><strong>SQL Basic</strong></a>: ask a database questions by typing code.</li><li><a href=\"../excel-course/index.html\"><strong>Excel Basic</strong></a>: add up numbers and make charts.</li></ul><p>Click <strong>Finish lesson</strong> to get your certificate.</p>"
+    }
+   ]
+  }
+ ]
+}
