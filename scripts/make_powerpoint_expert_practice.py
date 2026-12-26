@@ -33,7 +33,7 @@ def art(slide, p):   # an object that js/powerpoint-expert.js draws: a picture o
 import io  # noqa: E402
 
 P.io = io
-for key in ("thlogo", "kflogo", "townmap", "trailmap", "beanphoto", "canphoto", "cupphoto", "bagphoto", "bottlephoto", *(f"ic_{k}" for k in ("cup", "bean", "van", "shop", "clock", "leaf", "paper", "can", "jar"))):
+for key in ("thlogo", "kflogo", "cameo", "inkart", "townmap", "trailmap", "beanphoto", "canphoto", "cupphoto", "bagphoto", "bottlephoto", *(f"ic_{k}" for k in ("cup", "bean", "van", "shop", "clock", "leaf", "paper", "can", "jar"))):
     P.OWN[key] = art
 
 
