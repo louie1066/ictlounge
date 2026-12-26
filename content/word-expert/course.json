@@ -320,7 +320,23 @@
   {
    "number": 11,
    "title": "Macros and VBA",
-   "summary": "Record a macro, read it, change it, and write your own small program."
+   "summary": "Record a macro, read it, change it, and write your own small program.",
+   "picture": {
+    "src": "word-expert/section-11-macros-and-vba.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A red record button, a page with three steps, and a code window"
+   },
+   "file": "section-11.json",
+   "notes": "notes-11.json",
+   "practice": {
+    "file": "word-expert/plant-list.docx",
+    "answer": "word-expert/section-11-model-answer.docx",
+    "text": "Practice the project of this section in Word: open the list, press Alt + F11, insert a module, and paste the code from the text file. No file has a macro inside. The model answer shows the finished list and the code.",
+    "data": [
+     "word-expert/plant-macros.txt"
+    ]
+   }
   },
   {
    "number": 12,

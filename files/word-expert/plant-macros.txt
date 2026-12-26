@@ -1,0 +1,19 @@
+﻿Option Explicit
+
+Sub ListLook()
+  Selection.HomeKey Unit:=wdStory
+  Selection.EndKey Unit:=wdLine, Extend:=wdExtend
+  Selection.Font.Size = 14
+  Selection.Font.Color = wdColorGren
+End Sub
+
+Sub SoldOut()
+  Dim d As Document
+  Dim p As Paragraph
+  Set d = ActiveDocument
+  For Each p In d.Paragraphs
+    If InStr(p.Range.Text, "sold") > 0 Then
+      ' Write your line here
+    End If
+  Next p
+End Sub

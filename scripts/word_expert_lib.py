@@ -7,7 +7,7 @@ from make_word_expert_diagrams import ALT
 B = A.B
 WC = B.WC = B.ROOT / "content" / "word-expert"
 WC.mkdir(parents=True, exist_ok=True)
-A.NODE = A.NODE.replace('require("./js/word-advanced.js");', 'require("./js/word-advanced.js");require("./js/word-expert.js");') + (
+A.NODE = A.NODE.replace('require("./js/word-advanced.js");', 'require("./js/word-advanced.js");require("./js/word-expert.js");require("./js/word-vba.js");') + (
     'const X=M_.X,lk=(w,words,set)=>{const i=at(w),k=p[i].t.indexOf(words);if(k<0)throw Error("not in the line: "+words);const ls=W.unpack(p[i]);for(let n=k;n<k+words.length;n++)ls[n]=W.changeLook(ls[n],set);delete p[i].m;const m=K.pack(ls);if(m)p[i].m=m;},'
     'pf=(w,set)=>{(Array.isArray(w)?w:[w]).forEach(x=>{const i=at(x);p[i].f=W.changePara(p[i].f||"",set);});},txt=(w,t)=>{const i=at(w),l=W.unpack(p[i])[0]||"";p[i].t=t;delete p[i].m;if(l)p[i].m=[[t.length,l]];},go=q=>{if(!q)throw Error("no page");const s=q.styles||p.styles;p=q;if(s)K.withStyles(p,s);};')
 FOLDERS = ["Documents", "Shared"]

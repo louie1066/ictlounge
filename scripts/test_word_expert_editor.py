@@ -131,6 +131,25 @@ JOBS[10] = [("envelopes", 5, env10("dl", GRH, "x:omit")), ("envelopes", 6, ["c:r
             ("check-for-errors", 5, chk10("Last_Name")), ("check-for-errors", 6, [*chk10("Address"), *cel(3, 5, "HT2 9SS")]),
             ("merge-to-email", 7, eml("No water on Monday")), ("merge-to-email", 8, [*cel(1, 6, "d.ng@mail.example"), *eml("Water"), "B:Close"]),
             ("section-10-quiz-and-project", 6, [*chk10("First_Name"), *cel(4, 5, "WH2 1QS"), "c:dups", "x:r3", "B:OK", *env10("dl", "Old Mill Puppet Theatre\n1 Mill Lane\nLittle Marrow"), "sel:Dear", "k:Control+End", *["k:Backspace"] * 9, "c:adblock", *FIN("THEATRE ENVELOPES")])]
+import json as _json
+S11 = _json.load(open("content/word-expert/section-11.json"))
+def src11(les, step):   # the code of the solution, as a learner types it
+    st = next(l for l in S11["lessons"] if l["id"] == les)["steps"][step]; m = st["finish"]["jobs"]["mods"]; return next(iter(next(iter(m.values())).values()))
+def recm(name, *do, **f): return ["c:recm", f"f:n={name}", *[f"f:{k}={v}" for k, v in f.items()], "B:OK", *do, "c:recm"]
+def viewm(name, *a): return ["c:viewm", f"js:(()=>{{const s=document.querySelector('.pc-step.is-current [data-k=mac]');s.value=[...s.options].find(o=>o.text.startsWith({name!r}+' ')).value}})()", *a]
+RUNM, DELM = ["b:Run"], ["B:Delete", "B:Cancel"]
+def key11(w): return ["c:rk", f"b:{w}"]
+def typ(t): return ["c:rt", f"f:t={t}", "B:OK"]
+def ide(les, step, *subs): return ["c:vbe", "f:code=" + src11(les, step), *[x for s in subs for x in (f"js:(()=>{{const t=document.querySelector('.pc-step.is-current [data-k=code]'),i=t.value.indexOf('Sub {s}(');t.setSelectionRange(i,i)}})()", "b:Run (F5)")], "B:Close"]
+def orgm(f, *a, to="", m="", second=""): return ["c:macorg", f"f:fa={f}", *([f"f:fz={to}"] if to else []), *([f"f:la={m}"] if m else []), *a]
+JOBS[11] = [("what-a-macro-is", 5, ["c:trust", "f:f0=yes", "f:f1=no", "f:f2=no", "B:OK"]), ("what-a-macro-is", 6, ["c:trust", "f:f0=yes", "f:f1=no", "f:f2=no", "f:f3=ask", "B:OK"]),
+            ("record-your-first-macro", 7, [*viewm("Sign", *DELM), "p:0", *recm("Sign", "js:document.querySelector('.pc-step.is-current .wd-page[contenteditable]').focus()", "k:Control+End", "k:Enter", "t:Lena Berg, Gannet Row Homes")]), ("record-your-first-macro", 8, recm("BigTitle", *key11("Ctrl + Home"), *key11("Shift + End"), "c:rb", "c:rs", "B:18")),
+            ("name-shortcut-button-place", 7, [*viewm("Head", *DELM), *recm("Head", *key11("Ctrl + Home"), "c:rst", "B:Heading 1", a="key", k="Ctrl+Alt+H")]), ("name-shortcut-button-place", 8, [*recm("Footer1", *key11("Ctrl + End"), *key11("Enter"), *typ("Gannet Row Homes, 3 Harbour Road"), a="btn", s="company.dotm", d="Adds the address"), "js:document.querySelector('.pc-step.is-current .wd-macb').click()"]),
+            ("read-the-code", 5, [*viewm("M3", *DELM), *viewm("M1", *RUNM)]), ("read-the-code", 6, [*viewm("Alpha", *RUNM), *viewm("Beta", *RUNM)]),
+            ("edit-a-macro", 7, ide("edit-a-macro", 7, "Thanks")), ("edit-a-macro", 8, ide("edit-a-macro", 8, "Title")),
+            ("copy-a-macro", 7, [*orgm("Normal.dotm", "b:Rename", "f:n=LetterMacros", "B:OK", m="NewMacros"), *orgm("Normal.dotm", "b:Copy", "B:Close", to="company.dotm", m="LetterMacros")]), ("copy-a-macro", 8, [*orgm("Document1.docm", "B:Delete", "f:la=NewMacros", "b:Rename", "f:n=Letters", "B:OK", m="OldTests"), *orgm("Document1.docm", "b:Copy", "B:Close", to="Normal.dotm", m="Letters")]),
+            ("beyond-recording", 5, ide("beyond-recording", 5, "SecondBold")), ("beyond-recording", 6, ide("beyond-recording", 6, "Finish")[:-1] + ["B:OK"]), ("for-each-and-if", 5, ide("for-each-and-if", 5, "Heads")), ("for-each-and-if", 6, ide("for-each-and-if", 6, "Money")[:-1] + ["B:OK"]),
+            ("section-11-quiz-and-project", 6, [*ide("section-11-quiz-and-project", 6, "ListLook", "SoldOut"), "sel:Fern", "k:End", "k:Delete", "sel:Ivy", "k:End", "k:Delete", "sel:Old apple", "k:End", "k:Delete", "c:recm", "f:n=Bye", "f:a=key", "f:k=Ctrl+Alt+B", "B:OK", *key11("Ctrl + End"), *key11("Enter"), *typ("Fern Hollow, open every day"), "c:recm", *save("SPRING LIST")])]
 # next section
 ONLY = next((x[1:] for x in argv if x.startswith("=")), "")
 async def main():

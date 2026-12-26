@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A macro can have a button or a shortcut, and it lives in Normal.dotm, in a template or in one document</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Name, start, place</text>
+  <rect x="24" y="62" width="592" height="76" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="94" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Name:  RentTable</text>
+  <text x="42" y="122" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">no space, starts with a letter</text>
+  <rect x="24" y="154" width="284" height="100" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="42" y="186" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Button</text>
+  <text x="42" y="214" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">on the Quick Access</text>
+  <text x="42" y="241" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Toolbar</text>
+  <rect x="332" y="154" width="284" height="100" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="350" y="186" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Keyboard</text>
+  <text x="350" y="214" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">for example</text>
+  <text x="350" y="241" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Ctrl + Alt + R</text>
+  <rect x="24" y="274" width="200" height="50" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="124.0" y="306.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Normal.dotm</text>
+  <path d="M232 299L268 299" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="280" y="306" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">all my documents, on my computer</text>
+  <rect x="24" y="336" width="200" height="50" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="124.0" y="368.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">company.dotm</text>
+  <path d="M232 361L268 361" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="280" y="368" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">all documents with this template</text>
+  <rect x="24" y="398" width="200" height="50" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="124.0" y="430.0" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">report.docm</text>
+  <path d="M232 423L268 423" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="280" y="430" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">only this one document</text>
+</svg>

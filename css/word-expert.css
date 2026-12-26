@@ -53,3 +53,7 @@
 .wd-x9 { background: #e8edf3; border-radius: 2px; } .wd-x9.is-code { background: #fef3c7; font-size: 0.85em; } .wd-x9.is-locked { border-bottom: 2px solid #b45309; }
 .wd-page .wd-fd.wd-cc.is-pic { display: inline-block; width: 6em; height: 4.5em; vertical-align: bottom; background: #ffffff var(--ccpic) center / contain no-repeat; }
 .is-design .wd-cc { outline: 2px dashed #7c3aed; outline-offset: 1px; }
+/* Macros: the recorder and the editor */
+.wd-vbe-wrap { width: 100%; } .wd-vbe { font: 0.95rem/1.45 Consolas, "DejaVu Sans Mono", Menlo, monospace; tab-size: 2; overflow: auto; background: #ffffff; color: #1f1f1f; }
+.wd-bb-see.is-bad { border-left-color: #b91c1c; background: #fef2f2; }
+.is-recording { outline: 3px solid #b91c1c; outline-offset: 2px; } .wd-rb.is-rec { background: #b91c1c; color: #ffffff; } .wd-macbar { display: inline-flex; flex-wrap: wrap; gap: 0.35rem; }

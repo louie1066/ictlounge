@@ -464,6 +464,26 @@ def section_10():
     V.finished_letters(f, "Theatre envelopes (model answer)", "section-10-model-answer.docx")
 
 
+def section_11():
+    d, f = step(11, "section-11-quiz-and-project")
+    X.build(page_of(d), "Plant list", "plant-list.docx")
+    old, new = (x["jobs"]["mods"]["Normal.dotm"]["NewMacros"] for x in (d, f))
+    (Path(__file__).resolve().parent.parent / "files" / "word-expert" / "plant-macros.txt").write_text(old.replace("\n", "\r\n"), encoding="utf-8-sig")
+    print("wrote plant-macros.txt")
+
+    def listing(doc, pairs):
+        from docx.shared import Pt
+        doc.add_page_break()
+        doc.add_heading("The finished code", 2)
+        doc.add_paragraph("This is only text. No macro is inside this file.")
+        for l in new.split("\n"):
+            p = doc.add_paragraph()
+            p.paragraph_format.space_after = Pt(0)
+            r = p.add_run(l)
+            r.font.name, r.font.size = "Consolas", Pt(10)
+    X.build(page_of(f), "Plant list (model answer)", "section-11-model-answer.docx", listing)
+
+
 def protect(doc, kind):
     """Restrict Editing with no password."""
     X.protect_forms(doc)

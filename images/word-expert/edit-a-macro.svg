@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Change one number in the code, and the macro does something else</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One number, a new macro</text>
+  <rect x="24" y="66" width="280" height="170" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <text x="40" y="100" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="21" fill="#fde68a" xml:space="preserve">Sub Big()</text>
+  <text x="40" y="136" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="21" fill="#e2e8f0" xml:space="preserve">  Selection.Font _</text>
+  <text x="40" y="172" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="21" fill="#e2e8f0" xml:space="preserve">    .Size = 14</text>
+  <text x="40" y="208" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="21" fill="#fde68a" xml:space="preserve">End Sub</text>
+  <path d="M312 150L342 150" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="350" y="66" width="270" height="170" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="2"/>
+  <text x="366" y="100" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="21" fill="#fde68a" xml:space="preserve">Sub Big()</text>
+  <text x="366" y="136" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="21" fill="#e2e8f0" xml:space="preserve">  Selection.Font _</text>
+  <text x="366" y="172" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="21" fill="#e2e8f0" xml:space="preserve">    .Size = 24</text>
+  <text x="366" y="208" font-family="Consolas, DejaVu Sans Mono, monospace" font-size="21" fill="#fde68a" xml:space="preserve">End Sub</text>
+  <text x="164" y="268" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">Rent</text>
+  <text x="485" y="276" font-size="42" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Rent</text>
+  <rect x="24" y="300" width="284" height="164" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="42" y="332" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">F5</text>
+  <text x="42" y="360" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">runs the macro with</text>
+  <text x="42" y="387" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">the cursor in it.</text>
+  <text x="42" y="414" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Test it on a copy.</text>
+  <rect x="332" y="300" width="284" height="164" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="350" y="332" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">An error?</text>
+  <text x="350" y="360" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Word marks the line.</text>
+  <text x="350" y="387" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Look for a missing dot</text>
+  <text x="350" y="414" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">or a wrong letter.</text>
+</svg>
