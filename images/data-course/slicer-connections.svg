@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>One slicer for Rider with two arrows. Both arrows go to charts: trips for each station and trips for each day. One click changes both</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One slicer, two connections</text>
+  <rect x="24" y="130" width="170" height="190" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="109" y="164" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Rider</text>
+  <rect x="40" y="180" width="138" height="54" rx="6" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="109" y="214" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Member</text>
+  <rect x="40" y="246" width="138" height="54" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="109" y="280" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Visitor</text>
+  <path d="M200 190H236V140H268" fill="none" stroke="#c2410c" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M200 260H236V310H268" fill="none" stroke="#c2410c" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="276" y="58" width="340" height="160" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M300 74V184H590" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="311.6" y="89.4" width="49.3" height="94.6" fill="#1d4ed8"/>
+  <text x="336.2" y="83.4" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">74</text>
+  <text x="336.25" y="205" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Harbour</text>
+  <rect x="384.1" y="132.9" width="49.3" height="51.1" fill="#1d4ed8"/>
+  <text x="408.8" y="126.9" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">40</text>
+  <text x="408.75" y="205" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Castle</text>
+  <rect x="456.6" y="94.5" width="49.3" height="89.5" fill="#1d4ed8"/>
+  <text x="481.2" y="88.5" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">70</text>
+  <text x="481.25" y="205" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Market</text>
+  <rect x="529.1" y="148.2" width="49.3" height="35.8" fill="#1d4ed8"/>
+  <text x="553.8" y="142.2" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">28</text>
+  <text x="553.75" y="205" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Park</text>
+  <rect x="276" y="230" width="340" height="164" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M300 246V358H590" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+  <rect x="315.5" y="261.7" width="65.7" height="96.3" fill="#1d4ed8"/>
+  <text x="348.3" y="255.7" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">92</text>
+  <text x="348.33333333333337" y="379" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Fri</text>
+  <rect x="412.1" y="288.9" width="65.7" height="69.1" fill="#1d4ed8"/>
+  <text x="445.0" y="282.9" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">66</text>
+  <text x="445.0" y="379" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Sat</text>
+  <rect x="508.8" y="301.5" width="65.7" height="56.5" fill="#1d4ed8"/>
+  <text x="541.7" y="295.5" font-size="17" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">54</text>
+  <text x="541.6666666666667" y="379" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Sun</text>
+  <rect x="24" y="412" width="592" height="46" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="320" y="442" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One click changes both charts</text>
+</svg>

@@ -12,7 +12,7 @@
   "<strong>Learn:</strong> each lesson explains one idea in short steps, with a diagram. Many steps have a small spreadsheet to try.",
   "<strong>Check:</strong> answer quick quiz questions, predict what a sheet will show and fill in the gaps as you go.",
   "<strong>Practise:</strong> each task gives you a spreadsheet with the Excel buttons you need. <strong>Submit</strong> checks your work and tells you what to fix.",
-  "<strong>One story:</strong> most lessons use made-up data from Saltmarsh Bikes, a small bike-hire company. No real people are in the data.",
+  "<strong>One story:</strong> most lessons use made-up data from Saltmarsh Bikes, a small bike-hire company. No real people are in the data. Each lesson has its own numbers, so do not compare one lesson with another.",
   "<strong>Save:</strong> your progress and your sheets are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Reset sheet</strong> brings back the starting cells."
  ],
  "should_know": {
@@ -231,12 +231,36 @@
   {
    "number": 8,
    "title": "Build a Dashboard",
-   "summary": "Plan one page for one reader, with big numbers, charts and one slicer that controls them all."
+   "summary": "Plan one page for one reader, with big numbers, charts and one slicer that controls them all.",
+   "picture": {
+    "src": "data-course/section-8-build-a-dashboard.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A dashboard with three big numbers at the top, two charts and a row of slicer buttons"
+   },
+   "file": "section-8.json",
+   "notes": "notes-8.json",
+   "practice": {
+    "file": "data-course/section-8-practice.xlsx",
+    "answer": "data-course/section-8-model-answer.xlsx"
+   }
   },
   {
    "number": 9,
    "title": "Final Project: Should We Open on Sundays?",
-   "summary": "Clean a list, find the answers, build a dashboard and write a short report. Then take the final quiz and get your certificate."
+   "summary": "Clean a list, find the answers, build a dashboard and write a short report. Then take the final quiz and get your certificate.",
+   "picture": {
+    "src": "data-course/section-9-final-project.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A sign that says Sunday with a question mark, a chart and a certificate"
+   },
+   "file": "section-9.json",
+   "notes": "notes-9.json",
+   "practice": {
+    "file": "data-course/section-9-practice.xlsx",
+    "answer": "data-course/section-9-model-answer.xlsx"
+   }
   }
  ]
 }
