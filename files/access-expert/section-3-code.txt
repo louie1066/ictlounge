@@ -1,0 +1,29 @@
+Project, part 1: the rush jobs
+SELECT PrintID, Product,
+Copies, Price
+FROM Prints
+WHERE Rush = True
+And Copies >= 50
+ORDER BY Copies DESC;
+
+
+Project, part 2: the best clients
+SELECT Client,
+Sum(Price) AS Spent
+FROM Clients INNER JOIN Prints
+ON Clients.ClientID
+= Prints.ClientID
+WHERE Ordered Between
+#1-Feb-2027# And #28-Feb-2027#
+GROUP BY Client
+HAVING Sum(Price) > 100
+ORDER BY Sum(Price) DESC;
+
+
+Project, part 3: the smallest orders
+SELECT TOP 3 Client,
+Product, Price
+FROM Clients INNER JOIN Prints
+ON Clients.ClientID
+= Prints.ClientID
+ORDER BY Price;
