@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A page of 19.8 cm inside its margins. Two columns of 9 cm and a space of 0.5 cm need 18.5 cm, so they fit</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="70" y="40" width="500" height="330" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="90" y="62" width="218" height="60" rx="4" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="199" y="100" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">record 1</text>
+  <rect x="90" y="136" width="218" height="60" rx="4" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="199" y="174" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">record 2</text>
+  <rect x="90" y="210" width="218" height="60" rx="4" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="199" y="248" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">record 3</text>
+  <rect x="90" y="284" width="218" height="60" rx="4" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="199" y="322" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">record 4</text>
+  <rect x="332" y="62" width="218" height="60" rx="4" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="441" y="100" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">record 5</text>
+  <rect x="332" y="136" width="218" height="60" rx="4" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="441" y="174" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">record 6</text>
+  <rect x="332" y="210" width="218" height="60" rx="4" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="441" y="248" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">record 7</text>
+  <rect x="332" y="284" width="218" height="60" rx="4" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="441" y="322" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">record 8</text>
+  <path d="M90 392H308M332 392H550" stroke="#a4373a" stroke-width="4"/>
+  <text x="199" y="420" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">9 cm</text>
+  <text x="441" y="420" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">9 cm</text>
+  <text x="320" y="420" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">0.5</text>
+  <text x="320" y="462" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">9 + 0.5 + 9 = 18.5 cm. The page has 19.8 cm.</text>
+</svg>
