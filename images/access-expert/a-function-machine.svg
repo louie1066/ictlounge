@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A machine with the name WithTax. The price 100 goes in, and 110 comes out. A query uses the machine for every record</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="20" y="60" width="120" height="80" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="80.0" y="110.5" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">100</text>
+  <path d="M146 100H196" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="206" y="30" width="228" height="140" rx="14" fill="#f6dfe0" stroke="#a4373a" stroke-width="5"/>
+  <text x="320" y="92" font-size="29" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">WithTax</text>
+  <text x="320" y="126" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Price * 1.1</text>
+  <path d="M440 100H490" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="500" y="60" width="120" height="80" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="560.0" y="110.5" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">110</text>
+  <rect x="60" y="206" width="520" height="120" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <rect x="66" y="249" width="508" height="34" rx="3" fill="#fff1b8" stroke="#fff1b8" stroke-width="0"/>
+  <text x="76" y="238.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Function WithTax(Price)</text>
+  <text x="76" y="272.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  WithTax = Price * 1.1</text>
+  <text x="76" y="306.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">End Function</text>
+  <text x="320" y="356" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">In a query:</text>
+  <text x="320" y="390" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Final: WithTax([Cost])</text>
+</svg>

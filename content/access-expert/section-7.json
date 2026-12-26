@@ -1,0 +1,3915 @@
+{
+ "lessons": [
+  {
+   "id": "dlookup-dcount-dsum",
+   "title": "Look Up One Value: DLookup, DCount, DSum *",
+   "summary": "Ask a table one short question from your code.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three short questions",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "DLookup",
+       "say": "Finds one value in a table: DLookup(field, table, condition)."
+      },
+      {
+       "word": "DCount",
+       "say": "Counts records. DCount(\"*\", \"Jobs\") counts all jobs."
+      },
+      {
+       "word": "DSum",
+       "say": "Adds up a field of many records."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "DLookup",
+       "say": "Finds one value in a table: DLookup(field, table, condition)"
+      },
+      {
+       "code": "DCount",
+       "say": "Counts records. DCount(\"*\", \"Jobs\") counts all jobs"
+      },
+      {
+       "code": "DSum",
+       "say": "Adds up a field of many records"
+      }
+     ],
+     "remember": [
+      "The condition of DLookup is a text, as in DoCmd. When nothing fits, the answer is Null."
+     ],
+     "image": {
+      "src": "access-expert/three-questions.svg",
+      "alt": "The table Jobs with four rows. DLookup points at one cell, DCount counts the rows, DSum adds up the column Cost",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>All three have the same form: <strong>what</strong>, <strong>where from</strong>, <strong>which records</strong>. Each one is a text in quotation marks.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does DCount(\"*\", \"Jobs\", \"Paid = False\") give?",
+     "options": [
+      "The number of jobs that are not paid",
+      "The cost of the jobs that are not paid",
+      "The first job that is not paid",
+      "A list of all the unpaid jobs"
+     ],
+     "answer": 0,
+     "explain": "DCount counts records. DSum adds up a field.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake: DLookup(\"Engineer\", \"Engineers\", \"EngineerID=\" & Me.EngineerID)",
+     "options": [
+      "The ID is text and needs single quotes",
+      "Engineer must be Engineers",
+      "DLookup needs four arguments",
+      "The & must be a +"
+     ],
+     "answer": 0,
+     "explain": "EngineerID is text, such as E1. The condition must be EngineerID='E1'.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Fill the gaps. The code finds the town of the customer on the form.",
+     "code": [
+      "Town = [[DLookup]]( _",
+      "\"Town\", [[\"Customers\"]], _",
+      "\"CustomerID=[[']]\" & Me.CustomerID & \"'\")"
+     ],
+     "extra": [
+      "DCount",
+      "\"Town\"",
+      "#"
+     ],
+     "explain": "The field, the table, and then the condition with single quotes for text."
+    },
+    {
+     "type": "code",
+     "title": "Work out the cost",
+     "html": "<p>On <strong>Job form</strong>, write the event <strong>After Update</strong> of the control <strong>Hours</strong>: the cost is the hours times the <strong>Hour_Rate</strong> of the engineer. The rate is in the table <strong>Engineers</strong>. EngineerID is text.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Engineers",
+        "fields": [
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Engineer",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Mobile",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Hour_Rate",
+          "money"
+         ]
+        ],
+        "key": "EngineerID",
+        "rows": [
+         [
+          "E1",
+          "Ros Kelly",
+          "555 0201",
+          48
+         ],
+         [
+          "E2",
+          "Dan Ferro",
+          "555 0202",
+          52
+         ],
+         [
+          "E3",
+          "Amy Tran",
+          "555 0203",
+          48
+         ],
+         [
+          "E4",
+          "Joel Banks",
+          "555 0204",
+          45
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Engineers",
+        "EngineerID",
+        "Jobs",
+        "EngineerID",
+        true
+       ]
+      ],
+      "open": "Job form",
+      "forms": [
+       {
+        "name": "Job form",
+        "of": "Jobs",
+        "title": "Jobs",
+        "controls": [
+         "JobID",
+         "CustomerID",
+         "Kind",
+         "Hours",
+         "Cost",
+         [
+          "Paid",
+          {
+           "kind": "check"
+          }
+         ],
+         "EngineerID"
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "builder",
+        "codeview",
+        "codeend",
+        "compile",
+        "backup"
+       ]
+      }
+     },
+     "hint": "Put the rate into a variable first: Dim r As Currency, r = DLookup(\"Hour_Rate\", \"Engineers\", ...).",
+     "checks": [
+      {
+       "type": "x_try",
+       "label": "2 hours of Ros Kelly cost 96",
+       "fail": "I find: {got}.",
+       "do": [
+        "[Close Job form]",
+        "[Open Job form]",
+        "Box Hours: Value = 2",
+        "[Save Record]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Cost FROM Jobs WHERE JobID=1",
+         "is": "$96.00"
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "2 hours of Dan Ferro cost 104",
+       "fail": "I find: {got}.",
+       "do": [
+        "[Close Job form]",
+        "[Open Job form]",
+        "[Next Record]",
+        "Box Hours: Value = 2",
+        "[Save Record]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Cost FROM Jobs WHERE JobID=2",
+         "is": "$104.00"
+        }
+       ]
+      },
+      {
+       "type": "x_text",
+       "label": "The rate comes from the table",
+       "fail": "Use DLookup, and do not type the rate.",
+       "at": "F:Job form",
+       "has": [
+        "dlookup\\s*\\("
+       ]
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Code Builder: Control = Hours; Event = After Update]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nPrivate Sub Hours_AfterUpdate()\n    Dim r As Currency\n    r = DLookup(\"Hour_Rate\", _\n        \"Engineers\", _\n        \"EngineerID='\" & _\n        Me.EngineerID & \"'\")\n    Me.Cost = Me.Hours * r\nEnd Sub"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "null-and-nz",
+   "title": "Empty Values: Null and Nz *",
+   "summary": "Stop the most common mistake in database code.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Nothing is not zero",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Null",
+       "say": "Nothing was typed. Null is not 0 and not an empty text."
+      },
+      {
+       "word": "Nz",
+       "say": "Gives another value in place of Null: Nz(value, 0)."
+      },
+      {
+       "word": "IsNull",
+       "say": "Asks if a value is Null. The answer is True or False."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Null",
+       "say": "Nothing was typed. Null is not 0 and not an empty text"
+      },
+      {
+       "code": "Nz",
+       "say": "Gives another value in place of Null: Nz(value, 0)"
+      },
+      {
+       "code": "IsNull",
+       "say": "Asks if a value is Null. The answer is True or False"
+      }
+     ],
+     "remember": [
+      "x = Null is never true. Use IsNull(x) to ask, and Nz(x, 0) to calculate."
+     ],
+     "image": {
+      "src": "access-expert/null-is-an-empty-card.svg",
+      "alt": "Three phone cards. The first has a number. The second has an empty text. The third was never filled in: that is Null. Null and 5 together is Null again",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>A String, a Long and a Currency variable cannot hold Null. You get <strong>Run-time error '94': Invalid use of Null</strong>. Two ways out: use Nz, or make the variable a <strong>Variant</strong>.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Phone is Null. Which message shows: If Me.Phone = Null Then MsgBox \"A\" Else MsgBox \"B\"",
+     "options": [
+      "B",
+      "A",
+      "Both",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "A comparison with Null is never true. Use IsNull(Me.Phone).",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Deposit is Null and Cost is 80. What is Cost - Deposit?",
+     "options": [
+      "Null",
+      "80",
+      "0",
+      "-80"
+     ],
+     "answer": 0,
+     "explain": "Null spreads through the whole calculation. Cost - Nz(Deposit, 0) gives 80.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Repair the code",
+     "html": "<p>The button <strong>cmdPhone</strong> shows the phone number of the customer. For some customers it stops with an error. Click it for <strong>C103</strong> to see the error. Then change the code: customers with no phone get the message <strong>No phone number.</strong></p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Customer form",
+      "forms": [
+       {
+        "name": "Customer form",
+        "of": "Customers",
+        "title": "Customers",
+        "controls": [
+         "CustomerID",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Phone",
+         [
+          "cmdPhone",
+          {
+           "kind": "button",
+           "label": "Phone",
+           "events": {
+            "On Click": {
+             "v": 1
+            }
+           }
+          }
+         ]
+        ],
+        "code": "Option Compare Database\nOption Explicit\n\nPrivate Sub cmdPhone_Click()\n    Dim p As String\n    p = Me.Phone\n    MsgBox \"Call \" & p\nEnd Sub\n"
+       }
+      ],
+      "lab": {
+       "tools": [
+        "builder",
+        "codeview",
+        "codeend",
+        "compile",
+        "backup"
+       ]
+      }
+     },
+     "hint": "p = Nz(Me.Phone, \"\"), and then If p = \"\" Then. Or: If IsNull(Me.Phone) Then.",
+     "checks": [
+      {
+       "type": "x_try",
+       "label": "C103 has no phone: your message shows",
+       "fail": "For C103, I see: {got}",
+       "do": [
+        "[Close Customer form]",
+        "[Open Customer form]",
+        "[Next Record]",
+        "[Next Record]",
+        "[Click cmdPhone]"
+       ],
+       "then": [
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "message",
+         "is": {
+          "m": [
+           "No phone number.",
+           "No phone number"
+          ]
+         },
+         "last": true
+        }
+       ],
+       "stop": true
+      },
+      {
+       "type": "x_try",
+       "label": "C101 still shows: Call 555 0141",
+       "fail": "For C101, I see: {got}",
+       "do": [
+        "[Close Customer form]",
+        "[Open Customer form]",
+        "[Click cmdPhone]"
+       ],
+       "then": [
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "message",
+         "is": {
+          "m": "Call 555 0141"
+         },
+         "last": true
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[View Code]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nPrivate Sub cmdPhone_Click()\n    If IsNull(Me.Phone) Then\n        MsgBox \"No phone number.\"\n    Else\n        MsgBox \"Call \" & Me.Phone\n    End If\nEnd Sub"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "How much does a customer owe?",
+     "html": "<p>Write a function <strong>Owes</strong> in a module with the name <strong>Money</strong>. Its argument is the number of a customer, <strong>Cust As String</strong>. It gives back the sum of the costs of the jobs that are <strong>not paid</strong>. For a customer who owes nothing, it gives <strong>0</strong>.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Jobs",
+      "lab": {
+       "tools": [
+        "newmod",
+        "savec",
+        "runsub",
+        "compile",
+        "immediate"
+       ]
+      }
+     },
+     "hint": "Owes = Nz(DSum(\"Cost\", \"Jobs\", \"Paid = False And CustomerID='\" & Cust & \"'\"), 0)",
+     "checks": [
+      {
+       "type": "x_call",
+       "label": "C102 owes 365, and C105 owes 320",
+       "fail": "{got}",
+       "fn": "Owes",
+       "cases": [
+        [
+         [
+          "C102"
+         ],
+         365
+        ],
+        [
+         [
+          "C105"
+         ],
+         320
+        ]
+       ]
+      },
+      {
+       "type": "x_call",
+       "label": "C101 and C110 owe 0",
+       "fail": "{got}",
+       "fn": "Owes",
+       "cases": [
+        [
+         [
+          "C101"
+         ],
+         0
+        ],
+        [
+         [
+          "C110"
+         ],
+         0
+        ]
+       ]
+      },
+      {
+       "type": "x_at",
+       "label": "The module is saved as Money",
+       "fail": "It is not there yet.",
+       "at": "C:Money"
+      }
+     ],
+     "solution": [
+      "[Create Module]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nFunction Owes(Cust As String) _\n    As Currency\n    Owes = Nz(DSum(\"Cost\", _\n        \"Jobs\", _\n        \"Paid = False And \" & _\n        \"CustomerID='\" & _\n        Cust & \"'\"), 0)\nEnd Function",
+      "[Save As: Name = Money]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-search-form",
+   "title": "A Search Form *",
+   "summary": "One box, two buttons, and your users find everybody.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Type a part of the word",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Unbound box",
+       "say": "A box with an empty Control Source. What you type there is not saved in a table."
+      },
+      {
+       "word": "Filter",
+       "say": "The condition that a form uses to choose its records. FilterOn = True turns it on."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Unbound box",
+       "say": "A box with an empty Control Source. What you type there is not saved in a table"
+      },
+      {
+       "code": "Filter",
+       "say": "The condition that a form uses to choose its records. FilterOn = True turns it on"
+      }
+     ],
+     "remember": [
+      "Set Filter first, then FilterOn = True. An empty search box should show all records."
+     ],
+     "image": {
+      "src": "access-expert/a-search-form.svg",
+      "alt": "A form with a search box with the letters mill and two buttons, Find and Show all. Only the two customers in Millbeck are left",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Write <strong>Me.txtFind</strong> in the code. The letters <strong>txt</strong> and <strong>cmd</strong> at the beginning are a habit of many programmers: text box and command button.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "The box txtFind is empty, and the code builds Town Like '**'. What do you see?",
+     "options": [
+      "All customers with a town",
+      "No customers",
+      "An error",
+      "Only customers with no town"
+     ],
+     "answer": 0,
+     "explain": "Two stars fit every text. Records with Null in Town do not show.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "The code sets Me.Filter but not Me.FilterOn. What happens?",
+     "options": [
+      "Nothing changes on the form",
+      "The form filters its records",
+      "The records are deleted",
+      "The form closes"
+     ],
+     "answer": 0,
+     "explain": "Filter only keeps the condition. FilterOn = True uses it.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Find by town",
+     "html": "<p>Write the code for the two buttons of <strong>Customer form</strong>:</p><ol><li><strong>cmdFind</strong> shows the customers whose <strong>Town</strong> has the letters of <strong>txtFind</strong> in it, at any place.</li><li><strong>cmdAll</strong> empties the box and shows all customers again.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Customer form",
+      "forms": [
+       {
+        "name": "Customer form",
+        "of": "Customers",
+        "title": "Customers",
+        "controls": [
+         "CustomerID",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Phone",
+         [
+          "txtFind",
+          {
+           "source": "",
+           "label": "Search"
+          }
+         ],
+         [
+          "cmdFind",
+          {
+           "kind": "button",
+           "label": "Find"
+          }
+         ],
+         [
+          "cmdAll",
+          {
+           "kind": "button",
+           "label": "Show all"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "builder",
+        "codeview",
+        "codeend",
+        "compile",
+        "backup"
+       ]
+      }
+     },
+     "hint": "Me.Filter = \"Town Like '*\" & Me.txtFind & \"*'\". For cmdAll: Me.FilterOn = False.",
+     "checks": [
+      {
+       "type": "x_try",
+       "label": "mill finds C103 and C108",
+       "fail": "For mill, I see: {got}",
+       "do": [
+        "[Close Customer form]",
+        "[Open Customer form]",
+        "Box txtFind: Value = mill",
+        "[Click cmdFind]"
+       ],
+       "then": [
+        {
+         "type": "x_form",
+         "name": "Customer form",
+         "field": "CustomerID",
+         "is": "C103, C108"
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "end finds C105 and C109",
+       "fail": "For end, I see: {got}",
+       "do": [
+        "[Close Customer form]",
+        "[Open Customer form]",
+        "Box txtFind: Value = end",
+        "[Click cmdFind]"
+       ],
+       "then": [
+        {
+         "type": "x_form",
+         "name": "Customer form",
+         "field": "CustomerID",
+         "is": "C105, C109"
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "Show all brings back all 10 customers",
+       "fail": "After Show all, I see: {got}",
+       "do": [
+        "[Close Customer form]",
+        "[Open Customer form]",
+        "Box txtFind: Value = mill",
+        "[Click cmdFind]",
+        "[Click cmdAll]"
+       ],
+       "then": [
+        {
+         "type": "x_form",
+         "name": "Customer form",
+         "field": "CustomerID",
+         "is": "C101, C102, C103, C104, C105, C106, C107, C108, C109, C110"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Code Builder: Control = cmdFind; Event = On Click]",
+      "[Close Code]",
+      "[Code Builder: Control = cmdAll; Event = On Click]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nPrivate Sub cmdFind_Click()\n    Me.Filter = \"Town Like '*\" _\n        & Me.txtFind & \"*'\"\n    Me.FilterOn = True\nEnd Sub\n\nPrivate Sub cmdAll_Click()\n    Me.txtFind = Null\n    Me.FilterOn = False\nEnd Sub"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "change-data-from-code",
+   "title": "Change Data from Code *",
+   "summary": "One click changes many records. Do it with care.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Ask, run, tell",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><p><strong>Back up first.</strong> Code can change a thousand records in one second, and there is no Undo.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Execute",
+       "say": "Runs an action query from code, with no question from Access."
+      },
+      {
+       "word": "dbFailOnError",
+       "say": "Tells Execute to stop with an error when something goes wrong."
+      },
+      {
+       "word": "RecordsAffected",
+       "say": "How many records the last Execute changed."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Execute",
+       "say": "Runs an action query from code, with no question from Access"
+      },
+      {
+       "code": "dbFailOnError",
+       "say": "Tells Execute to stop with an error when something goes wrong"
+      },
+      {
+       "code": "RecordsAffected",
+       "say": "How many records the last Execute changed"
+      }
+     ],
+     "remember": [
+      "Back up first. Ask the user, run Execute with dbFailOnError, and say how many records changed."
+     ],
+     "image": {
+      "src": "access-expert/ask-run-tell.svg",
+      "alt": "Three steps: ask the user, run the change, tell the number of records. A shield says: back up first",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Begin with <strong>Dim db As DAO.Database</strong> and <strong>Set db = CurrentDb</strong>. Use <strong>Set</strong> for objects, such as a database or a list of records.</p><p><strong>DoCmd.RunSQL</strong> does the same work, but Access asks its own question. Never turn these warnings off with SetWarnings: when the code stops, they stay off.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Execute runs with no dbFailOnError, and a record is locked by a colleague. What do you see?",
+     "options": [
+      "Nothing, and the record is not changed",
+      "A clear error message",
+      "The code waits for the colleague",
+      "The database closes"
+     ],
+     "answer": 0,
+     "explain": "That is why you always write dbFailOnError.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you ask with MsgBox before the change?",
+     "options": [
+      "A wrong click must not change data",
+      "Execute needs an answer to run",
+      "It makes the code faster",
+      "Access does not allow code without it"
+     ],
+     "answer": 0,
+     "explain": "Execute asks nothing. So your code must ask.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Everything is paid",
+     "html": "<p>Do this job in the right order:</p><ol><li><strong>Back up</strong> the database.</li><li>Write the code for the button <strong>cmdPaid</strong> on <strong>Customer form</strong>. It asks <strong>Mark all jobs as paid?</strong> with Yes and No.</li><li>After Yes, all jobs of this customer get <strong>Paid = True</strong>, if they are not paid yet. Then a message shows the number, such as <strong>Jobs changed: 1</strong>.</li><li>After No, nothing happens.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ]
+      ],
+      "open": "Customer form",
+      "forms": [
+       {
+        "name": "Customer form",
+        "of": "Customers",
+        "title": "Customers",
+        "controls": [
+         "CustomerID",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Phone",
+         [
+          "cmdPaid",
+          {
+           "kind": "button",
+           "label": "All paid"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "builder",
+        "codeview",
+        "codeend",
+        "compile",
+        "backup"
+       ]
+      }
+     },
+     "hint": "\"UPDATE Jobs SET Paid = True WHERE Paid = False And CustomerID='\" & Me.CustomerID & \"'\"",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "You made a backup first",
+       "fail": "Back up {got}. Use Reset database, and begin with the backup.",
+       "what": "backup",
+       "is": {},
+       "before": "action"
+      },
+      {
+       "type": "x_try",
+       "label": "Yes for C102: one job changes, and the message says so",
+       "fail": "After Yes for C102, I find: {got}",
+       "do": [
+        "[Close Customer form]",
+        "[Open Customer form]",
+        "[Next Record]",
+        "[Click cmdPaid] and answer: Yes"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got} jobs that are not paid",
+         "sql": "SELECT Count(*) FROM Jobs WHERE Not Paid",
+         "is": "3"
+        },
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "message",
+         "is": {
+          "m": "Jobs changed: 1"
+         },
+         "last": true
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "No changes nothing",
+       "fail": "After No, I find: {got}",
+       "do": [
+        "[Close Customer form]",
+        "[Open Customer form]",
+        "[Next Record]",
+        "[Click cmdPaid] and answer: No"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got} jobs that are not paid",
+         "sql": "SELECT Count(*) FROM Jobs WHERE Not Paid",
+         "is": "4"
+        }
+       ]
+      },
+      {
+       "type": "x_text",
+       "label": "Execute stops when there is an error",
+       "fail": "Write dbFailOnError after the SQL.",
+       "at": "F:Customer form",
+       "has": [
+        "execute[\\s\\S]*dbfailonerror"
+       ]
+      }
+     ],
+     "solution": [
+      "[Back Up Database]",
+      "[Layout View]",
+      "[Code Builder: Control = cmdPaid; Event = On Click]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nPrivate Sub cmdPaid_Click()\n    Dim db As DAO.Database\n    Dim s As String\n    If MsgBox(\"Mark all jobs\" & _\n        \" as paid?\", vbYesNo) _\n        = vbNo Then Exit Sub\n    s = \"UPDATE Jobs \" & _\n        \"SET Paid = True \" & _\n        \"WHERE Paid = False \" & _\n        \"And CustomerID='\" & _\n        Me.CustomerID & \"'\"\n    Set db = CurrentDb\n    db.Execute s, dbFailOnError\n    MsgBox \"Jobs changed: \" & _\n        db.RecordsAffected\nEnd Sub"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "loop-through-records",
+   "title": "Loop through Records *",
+   "summary": "Read a list from the first record to the last one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One record at a time",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Recordset",
+       "say": "A list of records that code can read, one after the other."
+      },
+      {
+       "word": "EOF",
+       "say": "End of file. It is True when there is no record left."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Recordset",
+       "say": "A list of records that code can read, one after the other"
+      },
+      {
+       "code": "EOF",
+       "say": "End of file. It is True when there is no record left"
+      }
+     ],
+     "remember": [
+      "Every loop through records needs MoveNext. Without it, the loop never ends."
+     ],
+     "image": {
+      "src": "access-expert/loop-through-records.svg",
+      "alt": "A finger points at the first record. MoveNext moves it down one record at a time. After the last record comes EOF, and the loop ends",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Open the list with <strong>Set rs = CurrentDb.OpenRecordset(\"SELECT ...\")</strong>, and close it at the end with <strong>rs.Close</strong>. For the value of a field, write <strong>rs!Cost</strong>.</p><p><strong>Do you need a loop?</strong> To add up or change records, a query or DSum is shorter and faster. Use a loop when each record needs its own work, such as one line of text.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "The SELECT finds no records. How many times does Do Until rs.EOF run?",
+     "options": [
+      "Never",
+      "Once",
+      "Until you stop it",
+      "It gives an error"
+     ],
+     "answer": 0,
+     "explain": "EOF is True from the start, so the loop does not begin.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You must raise every hour rate by 2. What is the best tool?",
+     "options": [
+      "An UPDATE query",
+      "A loop with a recordset",
+      "A search form",
+      "DLookup"
+     ],
+     "answer": 0,
+     "explain": "One UPDATE does it for all records at once.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "The loop that never ends",
+     "html": "<p>The Sub <strong>CountParts</strong> adds up the quantity of all parts. Run it, and read the message. Then repair the loop, so that it shows <strong>Parts: 16</strong>.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Parts_Used",
+        "fields": [
+         [
+          "PartUseID",
+          "auto"
+         ],
+         [
+          "JobID",
+          "number"
+         ],
+         [
+          "Part_Name",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Quantity",
+          "number"
+         ],
+         [
+          "Price",
+          "money"
+         ]
+        ],
+        "key": "PartUseID",
+        "rows": [
+         [
+          1,
+          2,
+          "Pump",
+          1,
+          74
+         ],
+         [
+          2,
+          3,
+          "Seal",
+          2,
+          6
+         ],
+         [
+          3,
+          5,
+          "Control board",
+          1,
+          128
+         ],
+         [
+          4,
+          5,
+          "Seal",
+          3,
+          6
+         ],
+         [
+          5,
+          6,
+          "Valve",
+          1,
+          31
+         ],
+         [
+          6,
+          8,
+          "Fan",
+          1,
+          58
+         ],
+         [
+          7,
+          9,
+          "Valve",
+          2,
+          31
+         ],
+         [
+          8,
+          11,
+          "Heat exchanger",
+          1,
+          160
+         ],
+         [
+          9,
+          11,
+          "Seal",
+          4,
+          6
+         ]
+        ]
+       }
+      ],
+      "open": "Lists",
+      "modules": [
+       {
+        "name": "Lists",
+        "code": "Option Compare Database\nOption Explicit\n\nSub CountParts()\n    Dim rs As DAO.Recordset\n    Dim n As Long\n    Set rs = CurrentDb. _\n        OpenRecordset(\"Parts_Used\")\n    Do Until rs.EOF\n        n = n + rs!Quantity\n    Loop\n    rs.Close\n    MsgBox \"Parts: \" & n\nEnd Sub"
+       }
+      ],
+      "lab": {
+       "tools": [
+        "runsub",
+        "compile",
+        "into"
+       ]
+      }
+     },
+     "hint": "One line is missing before Loop.",
+     "checks": [
+      {
+       "type": "x_try",
+       "label": "It shows: Parts: 16",
+       "fail": "I see: {got}",
+       "do": [
+        "[Open Lists]",
+        "[Run Sub]"
+       ],
+       "then": [
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "message",
+         "is": {
+          "m": "Parts: 16"
+         },
+         "last": true
+        }
+       ]
+      },
+      {
+       "type": "x_text",
+       "label": "The loop goes to the next record",
+       "fail": "Add the line rs.MoveNext.",
+       "at": "C:Lists",
+       "has": [
+        "rs\\.movenext[\\s\\S]*loop"
+       ]
+      }
+     ],
+     "solution": [
+      "Code:\nOption Compare Database\nOption Explicit\n\nSub CountParts()\n    Dim rs As DAO.Recordset\n    Dim n As Long\n    Set rs = CurrentDb. _\n        OpenRecordset(\"Parts_Used\")\n    Do Until rs.EOF\n        n = n + rs!Quantity\n        rs.MoveNext\n    Loop\n    rs.Close\n    MsgBox \"Parts: \" & n\nEnd Sub"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "A list in one line",
+     "html": "<p>Write a function <strong>Job_List</strong> in the module <strong>Lists</strong>. Its argument is <strong>Cust As String</strong>. It gives back the JobIDs of this customer in one text, in order, each one with <strong>a comma and a space</strong> after it. For C104, the answer is <strong>3, 12, </strong>.</p><p>A customer with no jobs gives an empty text.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Jobs",
+      "lab": {
+       "tools": [
+        "newmod",
+        "savec",
+        "runsub",
+        "compile",
+        "immediate"
+       ]
+      }
+     },
+     "hint": "Inside the loop: Job_List = Job_List & rs!JobID & \", \". The SELECT needs WHERE and ORDER BY.",
+     "checks": [
+      {
+       "type": "x_call",
+       "label": "C104 and C105 have the right lists",
+       "fail": "{got}",
+       "fn": "Job_List",
+       "cases": [
+        [
+         [
+          "C104"
+         ],
+         "3, 12, "
+        ],
+        [
+         [
+          "C105"
+         ],
+         "5, 10, "
+        ]
+       ]
+      },
+      {
+       "type": "x_call",
+       "label": "C110 has no jobs, and there is no error",
+       "fail": "{got}",
+       "fn": "Job_List",
+       "cases": [
+        [
+         [
+          "C110"
+         ],
+         ""
+        ]
+       ]
+      },
+      {
+       "type": "x_text",
+       "label": "It uses a loop and closes the recordset",
+       "fail": "I do not see the loop, MoveNext or rs.Close.",
+       "at": "C:Lists",
+       "has": [
+        "do\\s+(until|while)",
+        "movenext",
+        "\\.close"
+       ]
+      }
+     ],
+     "solution": [
+      "[Create Module]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nFunction Job_List( _\n    Cust As String) As String\n    Dim rs As DAO.Recordset\n    Set rs = CurrentDb. _\n        OpenRecordset(\"SELECT\" & _\n        \" JobID FROM Jobs\" & _\n        \" WHERE CustomerID='\" & _\n        Cust & \"'\" & _\n        \" ORDER BY JobID\")\n    Do Until rs.EOF\n        Job_List = Job_List & _\n            rs!JobID & \", \"\n        rs.MoveNext\n    Loop\n    rs.Close\nEnd Function",
+      "[Save As: Name = Lists]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "handle-errors",
+   "title": "Handle Errors: On Error GoTo *",
+   "summary": "Mistakes will happen. Decide what your users see.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A second road",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Run-time error",
+       "say": "A mistake that happens while the code runs, such as dividing by 0."
+      },
+      {
+       "word": "Error handler",
+       "say": "The part of the code that runs after a mistake."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Run-time error",
+       "say": "A mistake that happens while the code runs, such as dividing by 0"
+      },
+      {
+       "code": "Error handler",
+       "say": "The part of the code that runs after a mistake"
+      }
+     ],
+     "remember": [
+      "Write Exit Sub before the handler. Without it, the error message shows every time."
+     ],
+     "image": {
+      "src": "access-expert/error-handler-road.svg",
+      "alt": "The code runs down the main road to Exit Sub. When a mistake happens, it jumps to the label Oops, shows a friendly message, and ends",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>A name with a colon, such as <strong>Oops:</strong>, is a <strong>label</strong>: a place in the code. In the handler, <strong>Err.Number</strong> and <strong>Err.Description</strong> tell you what happened.</p><p>Do not hide mistakes. On Error Resume Next jumps over every mistake and says nothing. Then wrong data can stay for months.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "The Sub has a handler, but no Exit Sub before it. No mistake happens. What do you see?",
+     "options": [
+      "The error message, with number 0",
+      "Nothing, all is well",
+      "A compile error",
+      "The code runs again"
+     ],
+     "answer": 0,
+     "explain": "The code walks on into the handler. Write Exit Sub before the label.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which message helps the user most?",
+     "options": [
+      "This number is used already. Choose another one.",
+      "Run-time error 3022 has occurred in this module.",
+      "Something went wrong with the database today.",
+      "Error! Error! Please contact the developer now."
+     ],
+     "answer": 0,
+     "explain": "It says what is wrong and what to do next.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "A friendly answer",
+     "html": "<p>On <strong>Engineer form</strong>, the user types a number and a name in the two empty boxes. Write the code for <strong>cmdAdd</strong>:</p><ol><li>It adds the engineer to the table <strong>Engineers</strong> (EngineerID and Engineer) with Execute, and shows <strong>Added.</strong></li><li>When the number is used already (<strong>error 3022</strong>), it shows <strong>This number is used already.</strong></li><li>For all other mistakes, it shows <strong>Err.Description</strong>.</li></ol><p>Back up first.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Engineers",
+        "fields": [
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Engineer",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Mobile",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Hour_Rate",
+          "money"
+         ]
+        ],
+        "key": "EngineerID",
+        "rows": [
+         [
+          "E1",
+          "Ros Kelly",
+          "555 0201",
+          48
+         ],
+         [
+          "E2",
+          "Dan Ferro",
+          "555 0202",
+          52
+         ],
+         [
+          "E3",
+          "Amy Tran",
+          "555 0203",
+          48
+         ],
+         [
+          "E4",
+          "Joel Banks",
+          "555 0204",
+          45
+         ]
+        ]
+       }
+      ],
+      "open": "Engineer form",
+      "forms": [
+       {
+        "name": "Engineer form",
+        "of": "Engineers",
+        "title": "Engineers",
+        "controls": [
+         "EngineerID",
+         "Engineer",
+         "Mobile",
+         [
+          "txtID",
+          {
+           "source": "",
+           "label": "New number"
+          }
+         ],
+         [
+          "txtName",
+          {
+           "source": "",
+           "label": "New name"
+          }
+         ],
+         [
+          "cmdAdd",
+          {
+           "kind": "button",
+           "label": "Add engineer"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "builder",
+        "codeview",
+        "codeend",
+        "compile",
+        "backup"
+       ]
+      }
+     },
+     "hint": "\"INSERT INTO Engineers (EngineerID, Engineer) VALUES ('\" & Me.txtID & \"', '\" & Me.txtName & \"')\", and dbFailOnError. In the handler: If Err.Number = 3022 Then.",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "You made a backup first",
+       "fail": "Back up {got}. Use Reset database, and begin with the backup.",
+       "what": "backup",
+       "is": {},
+       "before": "action"
+      },
+      {
+       "type": "x_try",
+       "label": "E7 is added, and one message shows",
+       "fail": "When I add E7, I find: {got}",
+       "do": [
+        "[Close Engineer form]",
+        "[Open Engineer form]",
+        "Box txtID: Value = E7",
+        "Box txtName: Value = Lena Orr",
+        "[Click cmdAdd]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got}",
+         "sql": "SELECT Engineer FROM Engineers WHERE EngineerID='E7'",
+         "is": "Lena Orr"
+        },
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "message",
+         "is": {
+          "m": [
+           "Added.",
+           "Added"
+          ]
+         },
+         "last": true
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "E1 is used already: your message shows",
+       "fail": "When I add E1, I see: {got}",
+       "do": [
+        "[Close Engineer form]",
+        "[Open Engineer form]",
+        "Box txtID: Value = E1",
+        "Box txtName: Value = Lena Orr",
+        "[Click cmdAdd]"
+       ],
+       "then": [
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "message",
+         "is": {
+          "m": [
+           "This number is used already.",
+           "This number is used already"
+          ]
+         },
+         "last": true
+        },
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got} engineers",
+         "sql": "SELECT Count(*) FROM Engineers",
+         "is": "4"
+        }
+       ],
+       "stop": true
+      },
+      {
+       "type": "x_text",
+       "label": "The Sub ends before the handler",
+       "fail": "Write Exit Sub before the label.",
+       "at": "F:Engineer form",
+       "has": [
+        "on\\s+error\\s+goto",
+        "exit\\s+sub",
+        "err\\.description"
+       ]
+      }
+     ],
+     "solution": [
+      "[Back Up Database]",
+      "[Layout View]",
+      "[Code Builder: Control = cmdAdd; Event = On Click]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nPrivate Sub cmdAdd_Click()\n    On Error GoTo Oops\n    Dim s As String\n    s = \"INSERT INTO Engineers\" & _\n        \" (EngineerID, Engineer)\" & _\n        \" VALUES ('\" & Me.txtID & _\n        \"', '\" & Me.txtName & \"')\"\n    CurrentDb.Execute s, _\n        dbFailOnError\n    MsgBox \"Added.\"\n    Exit Sub\nOops:\n    If Err.Number = 3022 Then\n        MsgBox \"This number \" & _\n            \"is used already.\"\n    Else\n        MsgBox Err.Description\n    End If\nEnd Sub"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "safe-sql",
+   "title": "Safe SQL: Names Like O'Neil, and Why You Never Trust Typed Text *",
+   "summary": "One small sign can break your search, or your whole table.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "When text becomes a command",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "SQL injection",
+       "say": "When typed text becomes part of the SQL and changes what it does."
+      },
+      {
+       "word": "Parameter",
+       "say": "A named gap in the SQL. The value goes in later, and it stays a value."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "SQL injection",
+       "say": "When typed text becomes part of the SQL and changes what it does"
+      },
+      {
+       "code": "Parameter",
+       "say": "A named gap in the SQL. The value goes in later, and it stays a value"
+      }
+     ],
+     "remember": [
+      "Never put typed text straight into SQL. Use a parameter. At least, double every single quote."
+     ],
+     "image": {
+      "src": "access-expert/typed-text-in-sql.svg",
+      "alt": "Two ways to use the name O'Neil. Glued into the SQL, the quote ends the text too soon and gives an error. As a parameter, the name stays a value",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Somebody types <strong>x' OR 'a'='a</strong> into a search box. Glued into the SQL, it becomes <strong>WHERE Last_Name='x' OR 'a'='a'</strong>. That is true for every record. In a DELETE, the whole table is empty.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "A gap with a name",
+     "html": "<p>The SQL begins with <strong>PARAMETERS</strong>, a name and a type. The code fills the gap:</p><pre class=\"acx-code\">Set qd = CurrentDb. _\n  CreateQueryDef(\"\", s)\nqd.Parameters(\"pName\") = Nm\nSet rs = qd.OpenRecordset()</pre><p>The first argument <strong>\"\"</strong> means: do not save this query.</p><p>A form filter has no parameters. There you double each single quote: <strong>Replace(text, \"'\", \"''\")</strong>. O'Neil becomes O''Neil, and Access reads one quote.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Replace(\"O'Hara\", \"'\", \"''\") give?",
+     "options": [
+      "O''Hara",
+      "OHara",
+      "O'Hara",
+      "O\"Hara"
+     ],
+     "answer": 0,
+     "explain": "Every single quote becomes two single quotes.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A colleague says: \"Only our staff use the search box, so it is safe.\" What is wrong?",
+     "options": [
+      "O'Neil still breaks it, and mistakes happen",
+      "Nothing, it is true for a small office",
+      "Staff cannot use search boxes",
+      "Access checks the text by itself"
+     ],
+     "answer": 0,
+     "explain": "The problem is not only bad people. A normal name is enough.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Find O'Neil",
+     "html": "<p>The button <strong>cmdFind</strong> searches for a <strong>last name</strong>. Type O'Neil in the box, and click <strong>Find</strong> to see the error. Then repair the code: use <strong>Replace</strong>.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Customer form",
+      "forms": [
+       {
+        "name": "Customer form",
+        "of": "Customers",
+        "title": "Customers",
+        "controls": [
+         "CustomerID",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Phone",
+         [
+          "txtFind",
+          {
+           "source": "",
+           "label": "Last name"
+          }
+         ],
+         [
+          "cmdFind",
+          {
+           "kind": "button",
+           "label": "Find",
+           "events": {
+            "On Click": {
+             "v": 1
+            }
+           }
+          }
+         ]
+        ],
+        "code": "Option Compare Database\nOption Explicit\n\nPrivate Sub cmdFind_Click()\n    Dim n As String\n    n = Nz(Me.txtFind, \"\")\n    Me.Filter = \"Last_Name='\" _\n        & n & \"'\"\n    Me.FilterOn = True\nEnd Sub\n"
+       }
+      ],
+      "lab": {
+       "tools": [
+        "builder",
+        "codeview",
+        "codeend",
+        "compile",
+        "backup"
+       ]
+      }
+     },
+     "hint": "n = Replace(n, \"'\", \"''\") on a new line, before Me.Filter.",
+     "checks": [
+      {
+       "type": "x_try",
+       "label": "O'Neil finds C103",
+       "fail": "For O'Neil, I see: {got}",
+       "do": [
+        "[Close Customer form]",
+        "[Open Customer form]",
+        "Box txtFind: Value = O'Neil",
+        "[Click cmdFind]"
+       ],
+       "then": [
+        {
+         "type": "x_form",
+         "name": "Customer form",
+         "field": "CustomerID",
+         "is": "C103"
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "Holt still finds C105",
+       "fail": "For Holt, I see: {got}",
+       "do": [
+        "[Close Customer form]",
+        "[Open Customer form]",
+        "Box txtFind: Value = Holt",
+        "[Click cmdFind]"
+       ],
+       "then": [
+        {
+         "type": "x_form",
+         "name": "Customer form",
+         "field": "CustomerID",
+         "is": "C105"
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "x' OR 'a'='a finds nobody",
+       "fail": "For x' OR 'a'='a, I see: {got}",
+       "do": [
+        "[Close Customer form]",
+        "[Open Customer form]",
+        "Box txtFind: Value = x' OR 'a'='a",
+        "[Click cmdFind]"
+       ],
+       "then": [
+        {
+         "type": "x_form",
+         "name": "Customer form",
+         "field": "CustomerID",
+         "is": ""
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[View Code]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nPrivate Sub cmdFind_Click()\n    Dim n As String\n    n = Nz(Me.txtFind, \"\")\n    n = Replace(n, \"'\", \"''\")\n    Me.Filter = \"Last_Name='\" _\n        & n & \"'\"\n    Me.FilterOn = True\nEnd Sub"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Use a parameter",
+     "html": "<p>The function <strong>Count_Name</strong> counts the customers with a last name. It glues the name into the SQL. Change it: use a <strong>parameter</strong> with the name <strong>pName</strong>. The first lines are there.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Safe",
+      "modules": [
+       {
+        "name": "Safe",
+        "code": "Option Compare Database\nOption Explicit\n\nFunction Count_Name(Nm As String)\n    Dim qd As DAO.QueryDef\n    Dim rs As DAO.Recordset\n    Dim s As String\n    s = \"SELECT Count(*) AS N \" & _\n        \"FROM Customers WHERE \" & _\n        \"Last_Name='\" & Nm & \"'\"\n    Set rs = CurrentDb. _\n        OpenRecordset(s)\n    Count_Name = rs!N\n    rs.Close\nEnd Function"
+       }
+      ],
+      "lab": {
+       "tools": [
+        "compile",
+        "immediate"
+       ]
+      }
+     },
+     "hint": "s = \"PARAMETERS pName Text ( 255 ); SELECT ... WHERE Last_Name = pName\". Then the four lines of this lesson.",
+     "checks": [
+      {
+       "type": "x_call",
+       "label": "Aziz gives 1, and Smith gives 0",
+       "fail": "{got}",
+       "fn": "Count_Name",
+       "cases": [
+        [
+         [
+          "Aziz"
+         ],
+         1
+        ],
+        [
+         [
+          "Smith"
+         ],
+         0
+        ]
+       ]
+      },
+      {
+       "type": "x_call",
+       "label": "O'Neil gives 1",
+       "fail": "{got}",
+       "fn": "Count_Name",
+       "cases": [
+        [
+         [
+          "O'Neil"
+         ],
+         1
+        ]
+       ]
+      },
+      {
+       "type": "x_call",
+       "label": "x' OR 'a'='a gives 0",
+       "fail": "{got}",
+       "fn": "Count_Name",
+       "cases": [
+        [
+         [
+          "x' OR 'a'='a"
+         ],
+         0
+        ]
+       ]
+      },
+      {
+       "type": "x_text",
+       "label": "It uses a parameter",
+       "fail": "I do not see PARAMETERS and qd.Parameters.",
+       "at": "C:Safe",
+       "has": [
+        "parameters\\s+pname",
+        "\\.parameters\\s*\\("
+       ]
+      }
+     ],
+     "solution": [
+      "Code:\nOption Compare Database\nOption Explicit\n\nFunction Count_Name(Nm As String)\n    Dim qd As DAO.QueryDef\n    Dim rs As DAO.Recordset\n    Dim s As String\n    s = \"PARAMETERS pName \" & _\n        \"Text ( 255 ); \" & _\n        \"SELECT Count(*) AS N \" & _\n        \"FROM Customers WHERE \" & _\n        \"Last_Name = pName\"\n    Set qd = CurrentDb. _\n        CreateQueryDef(\"\", s)\n    qd.Parameters(\"pName\") = Nm\n    Set rs = qd.OpenRecordset()\n    Count_Name = rs!N\n    rs.Close\nEnd Function"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "clear-view-window-cleaners",
+   "title": "Quiz and Project: Clear View Window Cleaners",
+   "summary": "Answer the section quiz, then write three buttons for a window cleaner.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "DLookup finds no record. What does it give back?",
+     "options": [
+      "Null",
+      "0",
+      "An error",
+      "An empty text"
+     ],
+     "answer": 0,
+     "explain": "Use Nz when you need a number or a text.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line must stand inside every Do Until rs.EOF loop?",
+     "options": [
+      "rs.MoveNext",
+      "rs.Close",
+      "Exit Sub",
+      "Set rs = Nothing"
+     ],
+     "answer": 0,
+     "explain": "Without it, the code reads the same record for ever.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is a parameter safer than gluing text into SQL?",
+     "options": [
+      "The value can never become a command",
+      "The query runs without an error",
+      "The SQL has fewer letters",
+      "Nobody can see the value"
+     ],
+     "answer": 0,
+     "explain": "Access reads the SQL first, and puts the value in later.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does Exit Sub belong?",
+     "options": [
+      "Before the label of the handler",
+      "After the label of the handler",
+      "In the first line of the Sub",
+      "After End Sub"
+     ],
+     "answer": 0,
+     "explain": "Without a mistake, the code must stop before the handler.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: a safe search",
+     "html": "<p>Write the code for <strong>cmdFind</strong> on <strong>Client form</strong>. It shows the clients whose <strong>Client</strong> name has the letters of <strong>txtFind</strong> in it. It must also work for <strong>O'Hara</strong>. When the box is empty, it shows all clients.</p>",
+     "base": {
+      "file": "clear-view",
+      "tables": [
+       {
+        "name": "Clients",
+        "fields": [
+         [
+          "ClientID",
+          "auto"
+         ],
+         [
+          "Client",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Phone",
+          "text"
+         ],
+         [
+          "Price",
+          "money"
+         ]
+        ],
+        "key": "ClientID",
+        "rows": [
+         [
+          1,
+          "Ms O'Hara",
+          "2 Kite Lane",
+          "555 0311",
+          24
+         ],
+         [
+          2,
+          "Corner Bakery",
+          "10 Mill Street",
+          null,
+          36
+         ],
+         [
+          3,
+          "Mr Stone",
+          "5 Kite Lane",
+          "555 0344",
+          18
+         ],
+         [
+          4,
+          "Dr Stonehouse",
+          "31 Hill Road",
+          "555 0350",
+          42
+         ]
+        ]
+       },
+       {
+        "name": "Visits",
+        "fields": [
+         [
+          "VisitID",
+          "auto"
+         ],
+         [
+          "ClientID",
+          "number"
+         ],
+         [
+          "Visit_Date",
+          "date"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "VisitID",
+        "rows": [
+         [
+          1,
+          1,
+          "2027-02-01",
+          true
+         ],
+         [
+          2,
+          2,
+          "2027-02-02",
+          false
+         ],
+         [
+          3,
+          3,
+          "2027-02-02",
+          true
+         ],
+         [
+          4,
+          1,
+          "2027-03-01",
+          false
+         ],
+         [
+          5,
+          2,
+          "2027-03-02",
+          false
+         ],
+         [
+          6,
+          4,
+          "2027-03-03",
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Clients",
+        "ClientID",
+        "Visits",
+        "ClientID",
+        true
+       ]
+      ],
+      "open": "Client form",
+      "forms": [
+       {
+        "name": "Client form",
+        "of": "Clients",
+        "title": "Clients",
+        "controls": [
+         "ClientID",
+         "Client",
+         "Street",
+         "Phone",
+         "Price",
+         [
+          "txtFind",
+          {
+           "source": "",
+           "label": "Search"
+          }
+         ],
+         [
+          "cmdFind",
+          {
+           "kind": "button",
+           "label": "Find"
+          }
+         ],
+         [
+          "cmdNext",
+          {
+           "kind": "button",
+           "label": "Plan next visit"
+          }
+         ],
+         [
+          "cmdOwed",
+          {
+           "kind": "button",
+           "label": "Money owed"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "builder",
+        "codeview",
+        "codeend",
+        "compile",
+        "backup"
+       ],
+       "today": "2027-03-05"
+      }
+     },
+     "hint": "Nz, then Replace, then Me.Filter = \"Client Like '*\" & n & \"*'\".",
+     "checks": [
+      {
+       "type": "x_try",
+       "label": "stone finds the clients 3 and 4",
+       "fail": "For stone, I see: {got}",
+       "do": [
+        "[Close Client form]",
+        "[Open Client form]",
+        "Box txtFind: Value = stone",
+        "[Click cmdFind]"
+       ],
+       "then": [
+        {
+         "type": "x_form",
+         "name": "Client form",
+         "field": "ClientID",
+         "is": "3, 4"
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "O'Hara finds client 1",
+       "fail": "For O'Hara, I see: {got}",
+       "do": [
+        "[Close Client form]",
+        "[Open Client form]",
+        "Box txtFind: Value = O'Hara",
+        "[Click cmdFind]"
+       ],
+       "then": [
+        {
+         "type": "x_form",
+         "name": "Client form",
+         "field": "ClientID",
+         "is": "1"
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "An empty box shows all clients",
+       "fail": "For an empty box, I see: {got}",
+       "do": [
+        "[Close Client form]",
+        "[Open Client form]",
+        "[Click cmdFind]"
+       ],
+       "then": [
+        {
+         "type": "x_form",
+         "name": "Client form",
+         "field": "ClientID",
+         "is": "1, 2, 3, 4"
+        }
+       ]
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Code Builder: Control = cmdFind; Event = On Click]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nPrivate Sub cmdFind_Click()\n    Dim n As String\n    n = Nz(Me.txtFind, \"\")\n    n = Replace(n, \"'\", \"''\")\n    Me.Filter = \"Client Like '*\" _\n        & n & \"*'\"\n    Me.FilterOn = True\nEnd Sub"
+     ],
+     "practice": true,
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: plan the next visit",
+     "html": "<p><strong>Back up</strong> first. Then write the code for <strong>cmdNext</strong>. It adds a visit for this client, <strong>28 days</strong> after the client's last visit, and shows <strong>Visit planned.</strong> Use DMax for the last date.</p>",
+     "base": {
+      "file": "clear-view",
+      "tables": [
+       {
+        "name": "Clients",
+        "fields": [
+         [
+          "ClientID",
+          "auto"
+         ],
+         [
+          "Client",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Phone",
+          "text"
+         ],
+         [
+          "Price",
+          "money"
+         ]
+        ],
+        "key": "ClientID",
+        "rows": [
+         [
+          1,
+          "Ms O'Hara",
+          "2 Kite Lane",
+          "555 0311",
+          24
+         ],
+         [
+          2,
+          "Corner Bakery",
+          "10 Mill Street",
+          null,
+          36
+         ],
+         [
+          3,
+          "Mr Stone",
+          "5 Kite Lane",
+          "555 0344",
+          18
+         ],
+         [
+          4,
+          "Dr Stonehouse",
+          "31 Hill Road",
+          "555 0350",
+          42
+         ]
+        ]
+       },
+       {
+        "name": "Visits",
+        "fields": [
+         [
+          "VisitID",
+          "auto"
+         ],
+         [
+          "ClientID",
+          "number"
+         ],
+         [
+          "Visit_Date",
+          "date"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "VisitID",
+        "rows": [
+         [
+          1,
+          1,
+          "2027-02-01",
+          true
+         ],
+         [
+          2,
+          2,
+          "2027-02-02",
+          false
+         ],
+         [
+          3,
+          3,
+          "2027-02-02",
+          true
+         ],
+         [
+          4,
+          1,
+          "2027-03-01",
+          false
+         ],
+         [
+          5,
+          2,
+          "2027-03-02",
+          false
+         ],
+         [
+          6,
+          4,
+          "2027-03-03",
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Clients",
+        "ClientID",
+        "Visits",
+        "ClientID",
+        true
+       ]
+      ],
+      "open": "Client form",
+      "forms": [
+       {
+        "name": "Client form",
+        "of": "Clients",
+        "title": "Clients",
+        "controls": [
+         "ClientID",
+         "Client",
+         "Street",
+         "Phone",
+         "Price",
+         [
+          "txtFind",
+          {
+           "source": "",
+           "label": "Search"
+          }
+         ],
+         [
+          "cmdFind",
+          {
+           "kind": "button",
+           "label": "Find"
+          }
+         ],
+         [
+          "cmdNext",
+          {
+           "kind": "button",
+           "label": "Plan next visit"
+          }
+         ],
+         [
+          "cmdOwed",
+          {
+           "kind": "button",
+           "label": "Money owed"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "builder",
+        "codeview",
+        "codeend",
+        "compile",
+        "backup"
+       ],
+       "today": "2027-03-05"
+      }
+     },
+     "hint": "Dim d As Date, d = DMax(\"Visit_Date\", \"Visits\", \"ClientID=\" & Me.ClientID) + 28. A date in SQL: \"#\" & Format(d, \"yyyy-mm-dd\") & \"#\".",
+     "checks": [
+      {
+       "type": "x_did",
+       "label": "You made a backup first",
+       "fail": "Back up {got}. Use Reset database, and begin with the backup.",
+       "what": "backup",
+       "is": {},
+       "before": "action"
+      },
+      {
+       "type": "x_try",
+       "label": "Client 1 gets a visit on 29 March 2027",
+       "fail": "For client 1, I find: {got}",
+       "do": [
+        "[Close Client form]",
+        "[Open Client form]",
+        "[Click cmdNext]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got} visits on 29 March",
+         "sql": "SELECT Count(*) FROM Visits WHERE ClientID=1 AND Visit_Date=#2027-03-29#",
+         "is": "1"
+        },
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "message",
+         "is": {
+          "m": [
+           "Visit planned.",
+           "Visit planned"
+          ]
+         },
+         "last": true
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "Client 3 gets a visit on 2 March 2027",
+       "fail": "For client 3, I find: {got}",
+       "do": [
+        "[Close Client form]",
+        "[Open Client form]",
+        "[Next Record]",
+        "[Next Record]",
+        "[Click cmdNext]"
+       ],
+       "then": [
+        {
+         "type": "x_data",
+         "label": "",
+         "fail": "{got} visits on 2 March",
+         "sql": "SELECT Count(*) FROM Visits WHERE ClientID=3 AND Visit_Date=#2027-03-02#",
+         "is": "1"
+        }
+       ]
+      },
+      {
+       "type": "x_text",
+       "label": "Execute stops when there is an error",
+       "fail": "Write dbFailOnError.",
+       "at": "F:Client form",
+       "has": [
+        "dbfailonerror"
+       ]
+      }
+     ],
+     "solution": [
+      "[Back Up Database]",
+      "[Layout View]",
+      "[Code Builder: Control = cmdNext; Event = On Click]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nPrivate Sub cmdNext_Click()\n    Dim d As Date\n    Dim s As String\n    d = DMax(\"Visit_Date\", _\n        \"Visits\", \"ClientID=\" & _\n        Me.ClientID) + 28\n    s = \"INSERT INTO Visits\" & _\n        \" (ClientID, Visit_Date)\" & _\n        \" VALUES (\" & Me.ClientID & _\n        \", #\" & Format(d, _\n        \"yyyy-mm-dd\") & \"#)\"\n    CurrentDb.Execute s, _\n        dbFailOnError\n    MsgBox \"Visit planned.\"\nEnd Sub"
+     ],
+     "practice": true,
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 3: money owed",
+     "html": "<p>Write the code for <strong>cmdOwed</strong>. It counts the visits of this client that are <strong>not paid</strong>, and shows the money: visits times <strong>Price</strong>, such as <strong>Owed: 72</strong>. Add an error handler that shows <strong>Err.Description</strong>.</p>",
+     "base": {
+      "file": "clear-view",
+      "tables": [
+       {
+        "name": "Clients",
+        "fields": [
+         [
+          "ClientID",
+          "auto"
+         ],
+         [
+          "Client",
+          "text"
+         ],
+         [
+          "Street",
+          "text"
+         ],
+         [
+          "Phone",
+          "text"
+         ],
+         [
+          "Price",
+          "money"
+         ]
+        ],
+        "key": "ClientID",
+        "rows": [
+         [
+          1,
+          "Ms O'Hara",
+          "2 Kite Lane",
+          "555 0311",
+          24
+         ],
+         [
+          2,
+          "Corner Bakery",
+          "10 Mill Street",
+          null,
+          36
+         ],
+         [
+          3,
+          "Mr Stone",
+          "5 Kite Lane",
+          "555 0344",
+          18
+         ],
+         [
+          4,
+          "Dr Stonehouse",
+          "31 Hill Road",
+          "555 0350",
+          42
+         ]
+        ]
+       },
+       {
+        "name": "Visits",
+        "fields": [
+         [
+          "VisitID",
+          "auto"
+         ],
+         [
+          "ClientID",
+          "number"
+         ],
+         [
+          "Visit_Date",
+          "date"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "VisitID",
+        "rows": [
+         [
+          1,
+          1,
+          "2027-02-01",
+          true
+         ],
+         [
+          2,
+          2,
+          "2027-02-02",
+          false
+         ],
+         [
+          3,
+          3,
+          "2027-02-02",
+          true
+         ],
+         [
+          4,
+          1,
+          "2027-03-01",
+          false
+         ],
+         [
+          5,
+          2,
+          "2027-03-02",
+          false
+         ],
+         [
+          6,
+          4,
+          "2027-03-03",
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Clients",
+        "ClientID",
+        "Visits",
+        "ClientID",
+        true
+       ]
+      ],
+      "open": "Client form",
+      "forms": [
+       {
+        "name": "Client form",
+        "of": "Clients",
+        "title": "Clients",
+        "controls": [
+         "ClientID",
+         "Client",
+         "Street",
+         "Phone",
+         "Price",
+         [
+          "txtFind",
+          {
+           "source": "",
+           "label": "Search"
+          }
+         ],
+         [
+          "cmdFind",
+          {
+           "kind": "button",
+           "label": "Find"
+          }
+         ],
+         [
+          "cmdNext",
+          {
+           "kind": "button",
+           "label": "Plan next visit"
+          }
+         ],
+         [
+          "cmdOwed",
+          {
+           "kind": "button",
+           "label": "Money owed"
+          }
+         ]
+        ]
+       }
+      ],
+      "lab": {
+       "tools": [
+        "builder",
+        "codeview",
+        "codeend",
+        "compile",
+        "backup"
+       ],
+       "today": "2027-03-05"
+      }
+     },
+     "hint": "DCount(\"*\", \"Visits\", \"Paid = False And ClientID=\" & Me.ClientID) * Me.Price",
+     "checks": [
+      {
+       "type": "x_try",
+       "label": "Client 2 owes 72",
+       "fail": "For client 2, I see: {got}",
+       "do": [
+        "[Close Client form]",
+        "[Open Client form]",
+        "[Next Record]",
+        "[Click cmdOwed]"
+       ],
+       "then": [
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "message",
+         "is": {
+          "m": "Owed: 72"
+         },
+         "last": true
+        }
+       ]
+      },
+      {
+       "type": "x_try",
+       "label": "Client 4 owes 0",
+       "fail": "For client 4, I see: {got}",
+       "do": [
+        "[Close Client form]",
+        "[Open Client form]",
+        "[Last Record]",
+        "[Click cmdOwed]"
+       ],
+       "then": [
+        {
+         "type": "x_did",
+         "label": "",
+         "fail": "{got}",
+         "what": "message",
+         "is": {
+          "m": "Owed: 0"
+         },
+         "last": true
+        }
+       ]
+      },
+      {
+       "type": "x_text",
+       "label": "There is an error handler",
+       "fail": "I do not see On Error GoTo, Exit Sub and Err.Description.",
+       "at": "F:Client form",
+       "has": [
+        "on\\s+error\\s+goto",
+        "exit\\s+sub",
+        "err\\.description"
+       ]
+      }
+     ],
+     "solution": [
+      "[Layout View]",
+      "[Code Builder: Control = cmdOwed; Event = On Click]",
+      "Code:\nOption Compare Database\nOption Explicit\n\nPrivate Sub cmdOwed_Click()\n    On Error GoTo Oops\n    Dim n As Long\n    n = DCount(\"*\", \"Visits\", _\n        \"Paid = False And \" & _\n        \"ClientID=\" & Me.ClientID)\n    MsgBox \"Owed: \" & n * Me.Price\n    Exit Sub\nOops:\n    MsgBox Err.Description\nEnd Sub"
+     ],
+     "practice": true,
+     "project": true
+    }
+   ]
+  }
+ ]
+}

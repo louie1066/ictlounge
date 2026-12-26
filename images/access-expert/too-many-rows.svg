@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Job 5 costs 320 and has two parts. After the join with Parts_Used it is there twice, so the sum is 640</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="120" y="34" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Jobs</text>
+  <rect x="20" y="48" width="90" height="44" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="29" y="77.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">JobID</text>
+  <rect x="110" y="48" width="110" height="44" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="211" y="77.56" font-size="21" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Cost</text>
+  <rect x="20" y="92" width="90" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="29" y="121.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">5</text>
+  <rect x="110" y="92" width="110" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="211" y="121.56" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">$320.00</text>
+  <text x="120" y="176" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Parts_Used</text>
+  <rect x="20" y="190" width="90" height="44" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="29" y="219.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">JobID</text>
+  <rect x="110" y="190" width="170" height="44" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="119" y="219.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Part_Name</text>
+  <rect x="20" y="234" width="90" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="29" y="263.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">5</text>
+  <rect x="110" y="234" width="170" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="119" y="263.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Control board</text>
+  <rect x="20" y="278" width="90" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="29" y="307.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">5</text>
+  <rect x="110" y="278" width="170" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="119" y="307.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Seal</text>
+  <path d="M240 92H318" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M298 256L330 200" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="476" y="34" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">after the join</text>
+  <rect x="330" y="48" width="80" height="48" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="339" y="79.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">JobID</text>
+  <rect x="410" y="48" width="106" height="48" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="507" y="79.2" font-size="20" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">Cost</text>
+  <rect x="516" y="48" width="118" height="48" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="525" y="79.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Part</text>
+  <rect x="330" y="96" width="80" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="339" y="127.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">5</text>
+  <rect x="410" y="96" width="106" height="48" rx="0" fill="#fecaca" stroke="#64748b" stroke-width="2"/>
+  <text x="507" y="127.2" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">$320.00</text>
+  <rect x="516" y="96" width="118" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="525" y="127.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Control b.</text>
+  <rect x="330" y="144" width="80" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="339" y="175.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">5</text>
+  <rect x="410" y="144" width="106" height="48" rx="0" fill="#fecaca" stroke="#64748b" stroke-width="2"/>
+  <text x="507" y="175.2" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">$320.00</text>
+  <rect x="516" y="144" width="118" height="48" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="525" y="175.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Seal</text>
+  <rect x="330" y="230" width="304" height="92" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="482.0" y="270.55" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sum = $640.00</text>
+  <text x="482.0" y="299.55" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">The job cost only $320.00</text>
+  <text x="320" y="390" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">First add the parts of each job.</text>
+  <text x="320" y="420" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Then join: one row for each job.</text>
+</svg>

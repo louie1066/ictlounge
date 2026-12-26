@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three pairs of conditions. The left ones stop the index: Year of Job_Date equals 2027, Like star end, Cost times 2 greater than 400. The right ones use it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="160" y="34" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Stops the index</text>
+  <text x="480" y="34" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Uses the index</text>
+  <rect x="16" y="52" width="288" height="84" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="32" y="84.1" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Year(Job_Date)</text>
+  <text x="32" y="117.1" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">= 2027</text>
+  <path d="M275 49L297 71M297 49L275 71" stroke="#b91c1c" stroke-width="7" stroke-linecap="round"/>
+  <rect x="336" y="52" width="288" height="84" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="352" y="84.1" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Job_Date Between</text>
+  <text x="352" y="117.1" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">#1/1/2027# And ...</text>
+  <path d="M594 60L603.0 69.6L618 50.4" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="178" width="288" height="84" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="32" y="210.1" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Town Like</text>
+  <text x="32" y="243.1" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"*end"</text>
+  <path d="M275 175L297 197M297 175L275 197" stroke="#b91c1c" stroke-width="7" stroke-linecap="round"/>
+  <rect x="336" y="178" width="288" height="84" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="352" y="210.1" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Town Like</text>
+  <text x="352" y="243.1" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Carr*"</text>
+  <path d="M594 186L603.0 195.6L618 176.4" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="16" y="304" width="288" height="51" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="32" y="336.1" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Cost * 2 &gt; 400</text>
+  <path d="M275 301L297 323M297 301L275 323" stroke="#b91c1c" stroke-width="7" stroke-linecap="round"/>
+  <rect x="336" y="304" width="288" height="51" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <text x="352" y="336.1" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Cost &gt; 200</text>
+  <path d="M594 312L603.0 321.6L618 302.4" fill="none" stroke="#15803d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="440" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The field stands alone on its side</text>
+</svg>
