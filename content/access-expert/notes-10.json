@@ -1,0 +1,247 @@
+{
+ "title": "Section 10 Notes: Keep It Fast and Safe",
+ "summary": "Notes for Access Expert Section 10: indexes, slow queries, Compact and Repair, a backup plan, documentation and a monthly check.",
+ "concepts": [
+  {
+   "id": "indexes",
+   "lesson": "indexes",
+   "title": "Indexes",
+   "intro": "<p>Make searching fast.</p>",
+   "terms": [
+    {
+     "term": "Index",
+     "say": "A sorted list of the values of a field. It shows Access where each record is."
+    },
+    {
+     "term": "Duplicates OK",
+     "say": "The kind of index for a field with the same value in many records."
+    }
+   ],
+   "steps": [
+    "Find the fields that you search, sort and join.",
+    "Open the table in Design View.",
+    "Set Indexed to Yes (Duplicates OK).",
+    "Test the query again."
+   ],
+   "images": [
+    {
+     "src": "access-expert/an-index-is-a-sorted-list.svg",
+     "alt": "On the left a sorted list of names with record numbers. It points at record 5 of the table Customers. Without the list, Access reads every record",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "An index on every field",
+     "why": "Adding records gets slow.",
+     "right": "Only the fields that you search"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Index the fields that you search, sort and join. Do not index every field: each new record gets slower."
+   ]
+  },
+  {
+   "id": "slow-queries",
+   "lesson": "slow-queries",
+   "title": "Slow queries",
+   "intro": "<p>Let the query use the index.</p>",
+   "terms": [
+    {
+     "term": "Full scan",
+     "say": "When Access must read every record of a table to find the answer."
+    },
+    {
+     "term": "Performance Analyzer",
+     "say": "A tool that looks at your tables and queries, and suggests changes such as a new index."
+    }
+   ],
+   "steps": [
+    "Look for functions around a field.",
+    "Look for a star at the start of Like.",
+    "Write the condition again.",
+    "Ask the Performance Analyzer."
+   ],
+   "images": [
+    {
+     "src": "access-expert/index-or-no-index.svg",
+     "alt": "Three pairs of conditions. The left ones stop the index: Year of Job_Date equals 2027, Like star end, Cost times 2 greater than 400. The right ones use it",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Year(Job_Date) = 2027",
+     "why": "Access must read every record.",
+     "right": "Job_Date Between two dates"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Leave the field alone on its side of the condition. A function around it, or a star at the start, stops the index."
+   ]
+  },
+  {
+   "id": "compact-and-repair",
+   "lesson": "compact-and-repair",
+   "title": "Compact",
+   "intro": "<p>Make the file small and healthy.</p>",
+   "terms": [
+    {
+     "term": "Compact",
+     "say": "To make the file small again. Deleted records leave empty space in the file."
+    },
+    {
+     "term": "Repair",
+     "say": "To correct small damage in the file. Access does it together with compact."
+    }
+   ],
+   "steps": [
+    "Back up the file.",
+    "Ask everybody to close it.",
+    "Open the back end.",
+    "File > Info > Compact & Repair Database."
+   ],
+   "images": [
+    {
+     "src": "access-expert/compact-the-file.svg",
+     "alt": "Before: a file with 9 blocks, 5 of them empty, 96 megabytes. After compact: the 4 full blocks stand together, 34 megabytes",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Compacting only the front end",
+     "why": "The data grows in the back end.",
+     "right": "Open the back end, and compact it"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Back up, ask everybody to close the file, and then compact the back end."
+   ]
+  },
+  {
+   "id": "a-backup-plan",
+   "lesson": "a-backup-plan",
+   "title": "Backup plan",
+   "intro": "<p>Be ready for the bad day.</p>",
+   "terms": [
+    {
+     "term": "Backup plan",
+     "say": "A rule that says when, where and how long you keep backups."
+    },
+    {
+     "term": "Restore",
+     "say": "To bring lost data back from a backup."
+    }
+   ],
+   "steps": [
+    "Decide when, where and how long.",
+    "Keep one copy in another building.",
+    "Test a restore each month."
+   ],
+   "images": [
+    {
+     "src": "access-expert/a-backup-plan.svg",
+     "alt": "A plan: each evening on the backup disk, each Friday a copy in another building, each month a restore test",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Only one backup, always the same file",
+     "why": "The mistake is in the backup too.",
+     "right": "Keep 14 days"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "A backup that you never tested is only a hope. Restore one table each month to see that it works."
+   ]
+  },
+  {
+   "id": "document-your-database",
+   "lesson": "document-your-database",
+   "title": "Documents",
+   "intro": "<p>Help the next person.</p>",
+   "terms": [
+    {
+     "term": "Database Documenter",
+     "say": "A tool that writes a list of all the fields, settings and links of an object."
+    },
+    {
+     "term": "Object Dependencies",
+     "say": "A list that shows which objects need this one, and which ones it needs."
+    }
+   ],
+   "steps": [
+    "Give each table a description.",
+    "Save the Documenter list as a PDF.",
+    "Look at Object Dependencies before you delete.",
+    "Write one page: files, people, password."
+   ],
+   "images": [
+    {
+     "src": "access-expert/what-depends-on-what.svg",
+     "alt": "The table Jobs in the middle. The query Open jobs and the form Job form depend on it. The report Open list depends on the query. The query Old test has no object that needs it",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Deleting a query because the list is empty",
+     "why": "Macros and code can still use it.",
+     "right": "Search the code too"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Before you delete an object, look at Object Dependencies. Then search the macros and the code too."
+   ]
+  },
+  {
+   "id": "a-monthly-check",
+   "lesson": "a-monthly-check",
+   "title": "Monthly check",
+   "intro": "<p>Find problems early.</p>",
+   "terms": [
+    {
+     "term": "Database server",
+     "say": "A program such as SQL Server that keeps the data for many users at once."
+    }
+   ],
+   "steps": [
+    "Test a backup.",
+    "Compact, and write down the size.",
+    "Refresh the links.",
+    "Look at slow queries and old records."
+   ],
+   "images": [
+    {
+     "src": "access-expert/monthly-check.svg",
+     "alt": "A list with five ticks: backup and restore test, compact, links, slow queries, old records and old users. Under it: time for a database server when there are more than about 20 users, people at home, or a file near 2 gigabytes",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Waiting until it is slow for everybody",
+     "why": "Then there is no time to repair it calmly.",
+     "right": "Fifteen minutes each month"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Do the same short check every month, and write down the size of the file."
+   ]
+  }
+ ]
+}

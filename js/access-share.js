@@ -5,7 +5,7 @@
                     "files": [{"n": "boiler-care_be.accdb", "at": "Office server", "v": 1, "mb": 4, "web": true, "macros": true}],
                     "rights": {"Office server": {"Office": "Change"}}, "groups": ["Office", "Engineers"]},
            "people": true (Ana and Ben each have their own windows, but the same tables), "next": [{"say": "...", "drop": {"n", "at"}, "to": "...", "sql": ["UPDATE ..."]}] what the button "Next Day" does,
-           "big": {"Jobs": 40000} the number of records that "Count Records Read" counts with}
+           "big": {"Jobs": [40000, 4]} "Count Records Read" says 40,000 records, and 4 for each record of the answer}
    A linked table: "link": "access", "file": "boiler-care_be.accdb", "place": "Office server" in "tables".
    Lines: "[Split Database: File name = boiler-care_be.accdb; Save in = Office server]", "[Linked Table Manager: Do = Relink; Tables = Jobs, Customers; New place = Office server]", "[Move File: File = a.accdb (Ana's PC); To = Office server]", "[Copy File: ...]",
      "[Make ACCDE: File name = a.accde; Save in = Office server]", "[Open File: File = a.accde (Ana's PC)]", "[Save a New Version]", "[Ana's Computer]", "[Ben's Computer]", "Form: Record Locks = Edited Record", "[Save Record] and answer: Drop Changes",
@@ -171,7 +171,7 @@
 
   /* ---------- Speed and care ---------- */
   Lab.under = (function (next) { return function (st) { return (next ? next(st) : "") + (st.rep ? '<div class="acx-imm"><p><strong>' + esc(st.rep.t) + "</strong></p><ul>" + st.rep.l.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul></div>" : ""); }; }(Lab.under));
-  function indexed(t, i) { var f = t.f[i]; return !!(f.ix && !/^no$/i.test(f.ix)) || t.k && same(t.k.split(";")[0], f.n); }
+  function indexed(t, i) { var f = t.f[i]; return !!(f.ix && !/^no$/i.test(f.ix)) || !!t.k && same(t.k.split(";")[0], f.n) || /^(id|key|code|num)|(id|key|code|num)$/i.test(f.n); }   // Access makes an index for the key and for these names by itself
   function uses(q, st) {   // the fields of the conditions and joins of a query -> [{t, i, how: "find" or "all"}]
     var out = [], from = [];
     function src(s) { if (!s) { return; } if (Array.isArray(s)) { s.forEach(src); return; } if (s.k === "tab") { var t = Lab.tab(st, s.n); if (t) { from.push({ a: s.as || s.n, t: t }); } } else { src(s.a); src(s.b); src(s.l); src(s.r); if (s.on) { walk(s.on, true); } } }
@@ -192,9 +192,9 @@
     var q = S.parse(sql), u, t, big, r, hit;
     if (!q || q.bad || q.k !== "select") { return null; }
     u = uses(q, st); t = u.from[0] && u.from[0].t; if (!t) { return null; }
-    big = (Lab.spec().big || {})[t.n] || t.r.length; r = S.run(sql, Lab.db(st)); if (r.bad) { return null; }
+    big = [].concat((Lab.spec().big || {})[t.n] || [t.r.length, 1]); r = S.run(sql, Lab.db(st)); if (r.bad) { return null; }
     hit = u.some(function (x) { return x.t === t && x.how === "find" && indexed(t, x.i); });
-    return { all: big, n: hit ? Math.max(1, Math.round(r.r.length / t.r.length * big)) : big, hit: hit };
+    return { all: big[0], n: hit ? Math.max(1, r.r.length * (big[1] || 1)) : big[0], hit: hit };
   };
   cmd("count", "Count Records Read", "total", { on: Lab.on("Q"), tip: "Only on this page. Access does not show this number", go: function (st) { var q = Lab.cur(st, "Q"), r = Lab.reads(st, q.sql); if (!r) { return bad("Save and run the query first."); } Lab.did(st, "count", { n: q.n, hit: r.hit, reads: r.n }); return "Access reads " + r.n.toLocaleString("en-US") + " of " + r.all.toLocaleString("en-US") + " records. " + (r.hit ? "It uses an index." : "It uses no index."); } });
   cmd("perf", "Performance Analyzer", "wizard", { on: function (st) { return !!st.Q.length; }, tip: "Database Tools > Analyze > Performance Analyzer", f: function (st) { return [{ k: "Objects", t: "ticks", o: st.T.concat(st.Q).map(function (x) { return x.n; }) }]; }, go: function (st, v) {
