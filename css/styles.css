@@ -11987,3 +11987,9 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
   .figure-group > .lesson-figure.lesson-figure--even.lesson-figure--top:not(:only-child) img { object-position: 50% 0; }
   .figure-group > .lesson-figure.lesson-figure--even.lesson-figure--upper:not(:only-child) img { object-position: 50% 30%; }
 }
+/* Four pictures under one heading (class lesson-figure--four): two rows of two on tablet and desktop, so no picture is left on its own. */
+@media (min-width: 768px) {
+  .figure-group.figure-group:has(> .lesson-figure--four) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* A wide labelled diagram (class lesson-figure--clear) starts below a floated picture and keeps the full width. */
+  .figure-group:has(> .lesson-figure--clear) { clear: both; }
+}
