@@ -119,12 +119,12 @@ def examples():
     both = B(0, 0, 800, 470, "#0f766e") + win(330, 40, 420, 230, "", "#1f2933", folder(110, 90, 1.7) + folder(270, 90, 1.7)) + B(50, 150, 440, 270, "#05070d") + code(76, 220, "$ ls", 56, "#4ade80") + code(76, 300, "music", 56) + code(76, 380, "$ _", 56, "#4ade80")
     dos = B(0, 0, 800, 470, "#05070d") + code(50, 120, "C:\\>dir", 84) + code(50, 250, "GAMES", 84, "#cbd5e1") + code(50, 380, "C:\\>_", 84)
     phone = R(-46, -88, 92, 168, "#1f2933", 12) + B(-38, -74, 76, 136, "#38bdf8", 3) + "".join(R(-30 + (i % 3)*22, -62 + (i//3)*28, 16, 16, c, 4, "none", 0) for i, c in enumerate(("#fbbf24", "#22c55e", "#f472b6", "#ffffff", "#a78bfa", "#ef4444", "#facc15", "#1d4ed8", "#ffffff"))) + C(0, 71, 5, "#9ca3af", "none", 0)
-    cards = [(laptop(small), "Windows", "GUI", "#dbe7f7"), (laptop(top), "Mac OS X", "GUI", "#dbe7f7"), (phone, "Android", "GUI", "#dbe7f7"), (laptop(dos), "MS-DOS", "CLI", "#e5e7eb"), (laptop(both), "Linux", "CLI and GUI", "#fde68a")]
+    cards = [(laptop(small), "Windows", "GUI", "#dbe7f7"), (laptop(top), "macOS", "GUI", "#dbe7f7"), (phone, "Android", "GUI", "#dbe7f7"), (laptop(dos), "MS-DOS", "CLI", "#e5e7eb"), (laptop(both), "Linux", "CLI and GUI", "#fde68a")]
     body = ""
     for i, (art, name, kind, fill) in enumerate(cards):
         x, y = (200 + i*400, 10) if i < 3 else (400 + (i - 3)*400, 330)
         body += B(x - 190, y, 380, 310, fill, 16) + G(x, y + 114, 1.1, art) + mid(x, y + 248, name, 40, INK, True) + mid(x, y + 290, kind, 34)
-    save("os-examples", 1200, 650, body)
+    save("os-examples-2", 1200, 650, body)
 
 # ---------- 10. Touch screen gestures ----------
 def hand():   # hand with one finger pointing up; the fingertip is at 0,0

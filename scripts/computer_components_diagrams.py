@@ -144,8 +144,16 @@ def part_set(name, fill, items, cols=3):
         for j, t in enumerate(label): body += mid(x, 264 + r*290 - (len(label) - 1 - j)*34, t, 31, INK, True)
     save(name, 800, h, body)
 
+def part_set_wide(name, fill, items):   # seven or eight parts, four in the top row, in the 4:3 shape used for picture rows
+    body = B(0, 0, 1060, 795, fill, 12)
+    for i, (art, label, s) in enumerate(items):
+        r = i//4; n = min(4, len(items) - r*4); x = 530 + (i % 4 - (n - 1)/2)*260; y = 14 + r*390
+        body += B(x - 122, y, 244, 376, "#ffffff", 16) + G(x, y + 150, s, art())
+        for j, t in enumerate(label): body += mid(x, y + 344 - (len(label) - 1 - j)*38, t, 33, INK, True)
+    save(name, 1060, 795, body)
+
 if __name__ == "__main__":
     for draw in (system_bus, binary_text, pixels, cores, speeds, volatile, boot, settings, plugs, sound_speakers, peripherals): draw()
     part_set("peripherals", "#dbe7f7", [(keyboard, ["Keyboard"], 1.4), (mouse, ["Mouse"], 1.4), (webcam, ["Webcam"], 1.4), (scanner, ["Scanner"], 1.4), (printer, ["Printer"], 1.4), (speakers, ["Speakers"], 1.4)])
-    part_set("essential-hardware", "#cde8c4", [(motherboard, ["Motherboard"], 1.4), (cpu, ["CPU"], 1.5), (ram, ["RAM"], 1.4), (rom, ["ROM"], 1.4), (hdd, ["Secondary", "storage"], 1.1), (monitor, ["Screen"], 1.4), (graphics, ["Graphics card"], 1.4)])
+    part_set_wide("essential-hardware-2", "#cde8c4", [(motherboard, ["Motherboard"], 1.4), (cpu, ["CPU"], 1.5), (ram, ["RAM"], 1.4), (rom, ["ROM"], 1.4), (hdd, ["Secondary", "storage"], 1.1), (monitor, ["Screen"], 1.4), (graphics, ["Graphics card"], 1.4)])
     part_set("non-essential-hardware", "#f8cda4", [(sound, ["Sound card"], 1.4), (stick, ["Memory stick"], 1.4), (speakers, ["Speakers"], 1.4), (printer, ["Printer"], 1.4), (microphone, ["Microphone"], 1.4), (scanner, ["Scanner"], 1.4)])
