@@ -575,6 +575,86 @@ def bend(el, r, kind, c):   # the geometry of an elbow or a curved connector, as
 SLIDE.append(connectors)
 
 
+# Section 5: combo charts, the secondary axis, gap width, pictures in columns, the plot area and the chart area
+AREA = {"pyellow": "FFF6CC", "pblue": "DBEAFE", "pgreen": "DCFCE7", "pgrey": "E5E7EB"}
+CNS = 'xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'
+ART = {"berry": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="58" r="38" fill="#ea580c"/><path d="M50 22L30 8L46 10L50 0L56 10L72 8Z" fill="#166534"/><circle cx="36" cy="48" r="7" fill="#fdba74"/></svg>',
+       "drop": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 4C70 40 86 56 86 78A36 36 0 0 1 14 78C14 56 30 40 50 4Z" fill="#0369a1" transform="scale(1 0.86)"/></svg>',
+       "fishy": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 60" preserveAspectRatio="none"><g transform="scale(1 0.6)"><path d="M4 50C24 6 66 6 78 44L98 14V86L78 56C66 94 24 94 4 50Z" fill="#c2570c"/><circle cx="24" cy="40" r="5" fill="#ffffff"/></g></svg>'}
+
+
+def chart_looks(o, p, s, d, all_):
+    a = p.get("ad") or {}
+    if not p.get("chart") or not a:
+        return
+    ch = o.chart
+    space = ch._chartSpace
+    plot = space.find(".//" + qn("c:plotArea"))
+    bars = plot.find(qn("c:barChart"))
+    x = lambda xml: etree.fromstring(xml.replace("CNS", CNS))   # noqa: E731
+    ser = bars.findall(qn("c:ser"))
+
+    def look(se, xml, after=("c:tx",)):   # spPr of a series
+        old = se.find(qn("c:spPr"))
+        if old is not None:
+            se.remove(old)
+        se.find(qn("c:tx")).addnext(x(f"<c:spPr CNS>{xml}</c:spPr>"))
+    if "gw" in a or "ov" in a:
+        ch.plots[0].gap_width = int(a.get("gw", 219))
+        ch.plots[0].overlap = int(a.get("ov", -27))
+    if a.get("gr") == "off":
+        ch.value_axis.has_major_gridlines = False
+    if a.get("hl"):
+        look(ser[0], '<a:solidFill><a:srgbClr val="94A3B8"/></a:solidFill>')
+        spot = ser[0].find(qn("c:invertIfNegative"))
+        (spot if spot is not None else ser[0].find(qn("c:spPr"))).addnext(x(f'<c:dPt CNS><c:idx val="{int(a["hl"]) - 1}"/><c:invertIfNegative val="0"/><c:bubble3D val="0"/><c:spPr><a:solidFill><a:srgbClr val="C2410C"/></a:solidFill></c:spPr></c:dPt>'))
+    if a.get("pf"):
+        _, rid = ch.part.get_or_add_image_part(png(ART[a["pf"]], 300)) if hasattr(ch.part, "get_or_add_image_part") else (None, image_of(ch.part, png(ART[a["pf"]], 300)))
+        look(ser[0], f'<a:blipFill><a:blip r:embed="{rid}"/><a:stretch><a:fillRect/></a:stretch></a:blipFill>')
+        spot = ser[0].find(qn("c:invertIfNegative"))
+        (spot if spot is not None else ser[0].find(qn("c:spPr"))).addnext(x(f'<c:pictureOptions CNS><c:pictureFormat val="{"stackScale" if a.get("pm") == "scale" else a.get("pm", "stretch")}"/>{"<c:pictureStackUnit val='1'/>" if a.get("pm") == "scale" else ""}</c:pictureOptions>'))
+    second = a.get("a2") == "s"
+    if a.get("s2") == "line" or second:
+        two = ser[1]
+        bars.remove(two)
+        inv = two.find(qn("c:invertIfNegative"))
+        line = a.get("s2") == "line"
+        ids = ["50010", "50020"] if second else [e.get("val") for e in bars.findall(qn("c:axId"))]
+        ax = "".join(f'<c:axId val="{i}"/>' for i in ids)
+        if line:
+            if inv is not None:
+                two.remove(inv)
+            look(two, '<a:ln w="34925" cap="rnd"><a:solidFill><a:srgbClr val="C2570C"/></a:solidFill><a:round/></a:ln>')
+            two.find(qn("c:spPr")).addnext(x('<c:marker CNS><c:symbol val="circle"/><c:size val="8"/><c:spPr><a:solidFill><a:srgbClr val="C2570C"/></a:solidFill></c:spPr></c:marker>'))
+            two.append(x('<c:smooth CNS val="0"/>'))
+            g = x(f'<c:lineChart CNS><c:grouping val="standard"/><c:varyColors val="0"/><c:marker val="1"/>{ax}</c:lineChart>')
+        else:
+            g = x(f'<c:barChart CNS><c:barDir val="col"/><c:grouping val="clustered"/><c:varyColors val="0"/><c:gapWidth val="{int(a.get("gw", 219))}"/>{ax}</c:barChart>')
+        g.find(qn("c:varyColors")).addnext(two)
+        bars.addnext(g)
+        if second:
+            title = f'<c:title><c:tx><c:rich><a:bodyPr rot="-5400000" vert="horz"/><a:lstStyle/><a:p><a:pPr><a:defRPr/></a:pPr><a:r><a:rPr lang="en-GB"/><a:t>{a["x2"]}</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title>' if a.get("x2") else ""
+            last = plot.findall(qn("c:valAx"))[-1]
+            v = x(f'<c:valAx CNS><c:axId val="50020"/><c:scaling><c:orientation val="minMax"/><c:min val="0"/></c:scaling><c:delete val="0"/><c:axPos val="r"/>{title}<c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:crossAx val="50010"/><c:crosses val="max"/><c:crossBetween val="between"/></c:valAx>')
+            c = x('<c:catAx CNS><c:axId val="50010"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="1"/><c:axPos val="b"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:crossAx val="50020"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx>')
+            last.addnext(v)
+            v.addnext(c)
+    fill = lambda col: f'<c:spPr CNS><a:solidFill><a:srgbClr val="{col}"/></a:solidFill></c:spPr>'   # noqa: E731
+    if a.get("pb"):
+        plot.append(x(fill(AREA[a["pb"]])))
+    if a.get("cb"):
+        space.find(qn("c:chart")).addnext(x(fill(AREA[a["cb"]])))
+
+
+def image_of(part, blob):
+    from pptx.parts.image import Image, ImagePart
+    ip = ImagePart.new(part.package, Image.from_file(blob))
+    return part.relate_to(ip, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image")
+
+
+OBJECT.append(chart_looks)
+
+
 def main(n):
     data = json.loads(subprocess.run(["node", "scripts/dump_powerpoint_advanced.js", str(n)], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
     title = data["title"].replace("Project: ", "")

@@ -259,6 +259,52 @@ def section_4():
     write("three-connectors", "Three kinds of connector between the same two boxes. Straight: the shortest way. Elbow: tidy corners. Curved: a soft bend. Use one kind in the whole flowchart", p + [text(320, 436, "Use one kind in the whole flowchart.", size=21, bold=True)])
 
 
+def bars(x, y, w, h, vals, fill="#156082", gap=0.5, one=None):   # columns that stand on the line y + h
+    band = w / len(vals)
+    b = band / (1 + gap)
+    return [rect(x + i * band + (band - b) / 2, y + h - v * h, b, v * h, (one[1] if one and one[0] == i else fill), INK, 2, 0) for i, v in enumerate(vals)] + [path(f"M{x} {y + h}H{x + w}", "none", INK, 3)]
+
+
+def curve(x, y, w, h, vals, col="#c2570c", sw=5):
+    pts = [(x + w / len(vals) * (i + 0.5), y + h - v * h) for i, v in enumerate(vals)]
+    return [path("M" + "L".join(f"{a} {b}" for a, b in pts), "none", col, sw)] + [circle(a, b, 7, col, "#fff", 2) for a, b in pts]
+
+
+def berry(x, y, s=1):
+    return f'<g transform="translate({x} {y}) scale({s})">' + circle(50, 58, 38, "#ea580c", INK, 3) + path("M50 22L30 8L46 10L50 0L56 10L72 8Z", "#166534", INK, 2) + circle(36, 48, 7, "#fdba74", "none", 0) + "</g>"
+
+
+def section_5():
+    cover("section-5-charts-that-make-a-point", "A chart with four grey columns and one orange column, and a line above them", [
+        rect(20, 20, 440, 300, "#ffffff", LINE, 3), *bars(60, 60, 360, 220, [0.35, 0.45, 0.9, 0.5], "#94a3b8", 0.6, (2, "#c2410c")), *curve(60, 40, 360, 200, [0.55, 0.62, 0.95, 0.7], "#156082", 6)])
+    p = [head("Two series, two questions"), rect(20, 56, 600, 300), *bars(80, 80, 470, 220, [0.35, 0.5, 0.85, 0.6]), *curve(80, 80, 470, 220, [0.55, 0.62, 0.95, 0.75])]
+    p += [text(80 + 117.5 * (i + 0.5), 332, m, size=20) for i, m in enumerate(["May", "June", "July", "Aug"])] + [rect(60, 380, 26, 26, "#156082"), left(98, 401, "Columns: how many visitors?", 21), path("M56 434H90", "none", "#c2570c", 6), left(98, 441, "Line: how does the heat change?", 21)]
+    write("combo-chart", "A combo chart for May to August. The columns show how many visitors came. The line shows how the heat changes. Both are highest in July", p)
+    pair("one-axis-or-two", "On the left one axis from 0 to 900: the line for the temperature is flat at the bottom. On the right the temperature has its own axis from 0 to 30 on the right side, and the line goes up and down", "The line needs its own axis",
+         ("One axis", ["Visitors: hundreds", "Heat: only 15 to 28", "The line looks flat"], lambda x, y: [rect(x, y, 260, 170), left(x + 4, y + 24, "900", 17), left(x + 18, y + 152, "0", 17), *bars(x + 40, y + 16, 210, 134, [0.4, 0.55, 0.9]), *curve(x + 40, y + 16, 210, 134, [0.05, 0.06, 0.08])]),
+         ("Secondary axis", ["Its own numbers", "on the right", "Now you see it"], lambda x, y: [rect(x, y, 260, 170), left(x + 4, y + 24, "900", 17), left(x + 18, y + 152, "0", 17), text(x + 243, y + 24, "30", size=17), text(x + 243, y + 152, "0", size=17), *bars(x + 40, y + 16, 180, 134, [0.4, 0.55, 0.9]), *curve(x + 40, y + 16, 180, 134, [0.5, 0.65, 0.93])]))
+    p = [head("Gap Width and Series Overlap")]
+    for k, (n, g) in enumerate([("Gap Width 300%", 3), ("Gap Width 50%", 0.5)]):
+        x = 20 + k * 308
+        p += [box(x, 56, 292, 176, COLS[k]), *bars(x + 20, 76, 252, 110, [0.5, 0.9, 0.7], gap=g), text(x + 146, 220, n, size=20, bold=True)]
+    for k, (n, lap) in enumerate([("Overlap 0%", 0), ("Overlap 40%", 0.4)]):
+        x = 20 + k * 308
+        p += [box(x, 246, 292, 176, COLS[k + 2])]
+        for i, (a, b) in enumerate([(0.5, 0.8), (0.9, 0.6)]):
+            q = x + 34 + i * 126
+            p += [rect(q, 376 - 110 * a, 44, 110 * a, "#156082", INK, 2, 0), rect(q + 44 * (1 - lap), 376 - 110 * b, 44, 110 * b, "#c2570c", INK, 2, 0)]
+        p += [path(f"M{x + 20} 376H{x + 272}", "none", INK, 3), text(x + 146, 410, n, size=20, bold=True)]
+    write("gap-and-overlap", "Four small charts. Gap Width 300 percent: thin columns with wide gaps. Gap Width 50 percent: wide columns with small gaps. Overlap 0 percent: the two series touch. Overlap 40 percent: the second series is partly in front of the first", p + [text(320, 458, "A small gap makes wide columns.", size=21, bold=True)])
+    pair("stretch-or-stack", "On the left Stretch: one long, pulled berry fills each column. On the right Stack and Scale: small round berries stand on each other, five in the first column and three in the second", "A picture in a column",
+         ("Stretch", ["One picture", "is pulled long"], lambda x, y: [rect(x, y, 260, 170), f'<g transform="translate({x + 50} {y + 14}) scale(0.5 1.5)">' + berry(0, 0) + "</g>", f'<g transform="translate({x + 160} {y + 72}) scale(0.5 0.9)">' + berry(0, 0) + "</g>", path(f"M{x + 14} {y + 162}H{x + 246}", "none", INK, 3)]),
+         ("Stack and Scale", ["One picture is 1", "People can count them"], lambda x, y: [rect(x, y, 260, 170), *[berry(x + 60, y + 128 - i * 29, 0.33) for i in range(5)], *[berry(x + 170, y + 128 - i * 29, 0.33) for i in range(3)], path(f"M{x + 14} {y + 162}H{x + 246}", "none", INK, 3)]))
+    p = [head("Plot Area and Chart Area"), rect(60, 60, 520, 290, "#dbeafe", BLUE[1], 4), text(320, 96, "Berries each week", size=21, bold=True), rect(120, 116, 430, 180, "#fff6cc", AMBER[1], 4), *bars(130, 136, 410, 160, [0.5, 0.75, 0.95])] + [text(130 + 136.6 * (i + 0.5), 328, f"Week {i + 1}", size=19) for i in range(3)]
+    write("chart-areas", "A chart with two coloured areas. The Chart Area, blue, is the whole box with the title and the words. The Plot Area, yellow, is only the part with the columns", p + [rect(70, 376, 26, 26, "#dbeafe", BLUE[1], 3), left(110, 397, "Chart Area: the whole box", 21), rect(70, 418, 26, 26, "#fff6cc", AMBER[1], 3), left(110, 439, "Plot Area: only the part with the columns", 21)])
+    pair("one-chart-one-message", "On the left a chart with the title Visitors, four colours and many lines. On the right the same numbers with the title Friday is our quiet day. All columns are grey and Friday is orange", "One chart, one message",
+         ("Before", ["What should I see?", "Four colours,", "no message"], lambda x, y: [rect(x, y, 260, 170), text(x + 130, y + 24, "Visitors", size=18)] + [path(f"M{x + 14} {y + 44 + i * 18}H{x + 246}", "none", "#94a3b8", 1) for i in range(7)] + [r for i, (v, c) in enumerate(zip([0.8, 0.9, 0.75, 0.3], ["#156082", "#c2570c", "#2e7d32", "#7b3fa0"])) for r in [rect(x + 26 + i * 56, y + 160 - v * 110, 38, v * 110, c, INK, 1, 0)]]),
+         ("After", ["The title says it", "One colour", "shows it"], lambda x, y: [rect(x, y, 260, 170), text(x + 130, y + 24, "Friday is our quiet day", size=18, bold=True), *bars(x + 14, y + 50, 232, 110, [0.8, 0.9, 0.75, 0.3], "#94a3b8", 0.4, (3, "#c2410c"))]))
+
+
 for _n in range(1, 12):
     if f"section_{_n}" in globals():
         globals()[f"section_{_n}"]()

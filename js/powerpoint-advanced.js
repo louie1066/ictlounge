@@ -20,7 +20,8 @@
       Lines: "[Format Painter, slide 1: from Rectangle 2 to Oval 3]", "[Set as Default Shape: Rectangle 2, slide 1]", "[Distribute on slide 1: Horizontally, Align to Slide]", "[Save as Picture, slide 1: Fish 1 as fish.png]". Checks: "spread" ("of", "way": h or v), "defshape" ("is"), "savedpic" ("t", "n").
    4. SmartArt and flowcharts (Section 4). Object {"pic": "smart", "ad": {"sk": "hier", "si": [["Boss", 0], ["Cook", 1]], "sc": colours, "ss": style}}. New shapes: diamond (Decision) and term (Terminator). A line or an arrow: "cn": {"a": [2, "b"], "b": [3, "t"]} is joined to shape 2 at the bottom and to shape 3 at the top, "cs" its type.
       Lines: "[Insert SmartArt, slide 2: Basic Process; Pick / Wash / Press]", "[Text Pane, slide 2: Boss / - Cook / - Waiter]", "[Convert to SmartArt, slide 2: Basic Cycle]", "[Convert SmartArt to text, slide 2]", "[Connect, slide 2: Rectangle 2 bottom to Decision 3 top, Elbow]", "[Change Arrow 5, slide 2: ... to ..., Straight]".
-      Checks: "smart": "slide", "sk", "items": [["Boss", 0], ...] or ["Pick", ...], "sc", "ss", "none"; "joined": "links": [[of, of, type], ...], "max". */
+      Checks: "smart": "slide", "sk", "items": [["Boss", 0], ...] or ["Pick", ...], "sc", "ss", "none"; "joined": "links": [[of, of, type], ...], "max".
+   5. Charts (Section 5), for a column chart: "s2" the second series is a line, "a2" it uses the secondary axis, "x2" the title of that axis, "gw" Gap Width, "ov" Series Overlap, "pf" and "pm" a picture in the columns, "hl" one column with another colour, "pb" and "cb" the colours of the plot area and the chart area, "gr" gridlines. Lines and checks: "[Set Chart 1, slide 2: ...]" and "adv". */
 (function () {
   "use strict";
   var ROOT = typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}, NODE = typeof module !== "undefined" && typeof require === "function";
@@ -798,6 +799,72 @@
     if (!bad && c.max && cons.length > c.max) { bad = "There are " + cons.length + " connectors. " + c.max + " are enough"; }
     return bad;
   };
+
+  /* ---------- 5. Charts ---------- */
+  function isCol(p) { return p.chart === "column"; }
+  function twoUp(p) { return isCol(p) && p.data[0].length > 2; }
+  var AREA = { pyellow: ["Pale Yellow", "#fff6cc"], pblue: ["Pale Blue", "#dbeafe"], pgreen: ["Pale Green", "#dcfce7"], pgrey: ["Light Grey", "#e5e7eb"] }, ART = {
+    berry: ["Berry", 1, '<circle cx="50" cy="58" r="38" fill="#ea580c"/><path d="M50 22L30 8L46 10L50 0L56 10L72 8Z" fill="#166534"/><circle cx="36" cy="48" r="7" fill="#fdba74"/>'],
+    drop: ["Water drop", 1.25, '<path d="M50 4C70 40 86 56 86 78A36 36 0 0 1 14 78C14 56 30 40 50 4Z" fill="#0369a1" transform="scale(1 0.86)"/>'],
+    fishy: ["Fish", 0.6, '<path d="M4 50C24 6 66 6 78 44L98 14V86L78 56C66 94 24 94 4 50Z" fill="#c2570c"/><circle cx="24" cy="40" r="5" fill="#ffffff"/>'] };
+  function firsts(o) { var r = {}; Object.keys(o).forEach(function (k) { r[k] = o[k][0]; }); return r; }
+  set("object", "s2", "Second series", { fits: twoUp, v: { col: "Clustered Column", line: "Line" }, d: "col" });
+  set("object", "a2", "Axis of the second series", { fits: twoUp, v: { p: "Primary Axis", s: "Secondary Axis" }, d: "p" });
+  set("object", "x2", "Title of the secondary axis", { fits: function (p) { return twoUp(p) && p.ad && p.ad.a2 === "s"; }, text: 40 });
+  set("object", "gw", "Gap Width", { fits: isCol, num: [0, 500, 10, "%"], d: 219 });
+  set("object", "ov", "Series Overlap", { fits: twoUp, num: [-100, 100, 10, "%"], d: -27 });
+  set("object", "pf", "Picture in the columns", { fits: isCol, v: firsts(ART) });
+  set("object", "pm", "How to fill", { fits: function (p) { return isCol(p) && p.ad && p.ad.pf; }, v: { stretch: "Stretch", stack: "Stack", scale: "Stack and Scale with 1" }, d: "stretch" });
+  set("object", "hl", "Colour one column", { fits: isCol, v: { 1: "Column 1", 2: "Column 2", 3: "Column 3", 4: "Column 4", 5: "Column 5", 6: "Column 6" } });
+  set("object", "pb", "Plot Area fill", { fits: isCol, v: firsts(AREA) });
+  set("object", "cb", "Chart Area fill", { fits: isCol, v: firsts(AREA) });
+  set("object", "gr", "Chart gridlines", { fits: isCol, v: { on: "on", off: "off" }, d: "on" });
+  var PLOTKEYS = ["s2", "a2", "gw", "ov", "pf", "hl", "pb", "gr", "cb"];
+  old.isPlot = M.isPlot; old.plot = M.plot;
+  function mine(o) { return isCol(o) && o.ad && PLOTKEYS.some(function (k) { return o.ad[k] !== undefined; }); }
+  M.isPlot = function (o) { return old.isPlot(o) || mine(o); };
+  M.plot = function (k) {   // k: see plot() in js/powerpoint-igcse.js
+    var o = k.o, a = o.ad;
+    if (!mine(o)) { return old.plot(k); }
+    var one = function (l) { return k.nums.map(function (r) { return r.filter(function (v, j) { return l(j); }); }); }, second = a.a2 === "s" && k.nums[0].length > 1, line = a.s2 === "line", A = M.axisOf(o, one(function (j) { return j !== 1 || !second; })), B = second ? M.axisOf({ chart: "column", data: o.data }, one(function (j) { return j === 1; })) : A;
+    var em = k.em, wide = function (l) { return Math.max.apply(null, l.map(function (t) { return k.wide(String(t), em); })); }, x0 = (o.vt ? 0.95 : 0.25) + wide(A.marks) + 0.15, x1 = k.w - (second ? 0.35 + wide(B.marks) + (a.x2 ? 0.8 : 0) : 0.2), top = k.top + (o.lab ? 0.85 : 0.35), end = k.end, lowY = end - 0.12, band, under, out = k.out;
+    if (o.ct) { end -= 0.85; }
+    band = (x1 - x0) / k.rows.length; under = k.under(band);
+    end -= Math.max.apply(null, under.map(function (l) { return l.length; })) * 0.76 + 0.1;
+    var up = function (v, S) { return end - (Math.max(S.lo, Math.min(S.hi, v)) - S.lo) / (S.hi - S.lo) * (end - top); }, path = function (cls, d, more) { out.push('<path class="' + cls + '" d="' + d + '"' + (more || "") + "/>"); };
+    if (a.cb) { out.unshift('<rect width="' + N(o.w) + '" height="' + N(o.h) + '" fill="' + AREA[a.cb][1] + '"/>'); }
+    if (a.pb) { out.push('<rect x="' + N(x0) + '" y="' + N(top) + '" width="' + N(x1 - x0) + '" height="' + N(end - top) + '" fill="' + AREA[a.pb][1] + '"/>'); }
+    A.marks.forEach(function (v, i) { if (!i || a.gr !== "off") { path("ppt-gridline" + (i ? "" : " is-axis"), "M" + N(x0) + " " + N(up(v, A)) + "H" + N(x1)); } k.txt(x0 - 0.15, up(v, A) + em * 0.36, String(v), "end"); });
+    if (second) { B.marks.forEach(function (v) { k.txt(x1 + 0.15, up(v, B) + em * 0.36, String(v), "start"); }); }
+    var cols = k.names.map(function (x, j) { return j; }).filter(function (j) { return !(line && j === 1); }), n = cols.length, gap = (a.gw === undefined ? 219 : a.gw) / 100, lap = (a.ov === undefined ? -27 : a.ov) / 100, bar = band / (gap + n - (n - 1) * lap), pts = [];
+    k.nums.forEach(function (r, i) {
+      cols.forEach(function (j, z) {
+        var v = r[j], S = j === 1 ? B : A, x = x0 + band * i + bar * gap / 2 + z * bar * (1 - lap), y, h, art = a.pf && j === 0 && ART[a.pf], t, high, box = second && j === 1 ? bar : bar;
+        if (v === null) { return; }
+        y = up(v, S); h = end - y;
+        if (art && h > 0.01) {
+          high = a.pm === "stack" ? bar * art[1] : a.pm === "scale" ? h / Math.max(1, v - S.lo) : h;
+          out.push('<svg x="' + N(x) + '" y="' + N(y) + '" width="' + N(bar) + '" height="' + N(h) + '" viewBox="0 0 ' + N(bar) + " " + N(h) + '" preserveAspectRatio="none" style="overflow:hidden">');
+          for (t = h; t > 0.01 && high > 0.1; t -= high) { out.push('<svg x="0" y="' + N(t - high) + '" width="' + N(bar) + '" height="' + N(high) + '" viewBox="0 0 100 100" preserveAspectRatio="' + (a.pm === "scale" ? "xMidYMid meet" : "none") + '">' + art[2] + "</svg>"); }
+          out.push("</svg>");
+        } else if (h > 0.004) { out.push('<rect class="ppt-c' + (j + 1) + '" x="' + N(x) + '" y="' + N(y) + '" width="' + N(box) + '" height="' + N(h) + '"' + (a.hl && j === 0 ? ' style="fill:' + (Number(a.hl) === i + 1 ? "#c2410c" : "#94a3b8") + '"' : "") + "/>"); }
+        if (o.lab) { k.txt(x + bar / 2, y - 0.2, N(v), "middle"); }
+      });
+      if (line && r[1] !== null && r[1] !== undefined) { pts.push([x0 + band * (i + 0.5), up(r[1], B), r[1]]); }
+      under[i].forEach(function (t, j) { k.txt(x0 + band * (i + 0.5), end + 0.72 + j * 0.76, t, "middle"); });
+    });
+    if (pts.length) {
+      path("ppa-serline", "M" + pts.map(function (p) { return N(p[0]) + " " + N(p[1]); }).join("L"));
+      pts.forEach(function (p) { out.push('<circle class="ppt-c2" cx="' + N(p[0]) + '" cy="' + N(p[1]) + '" r="0.16"/>'); if (o.lab) { k.txt(p[0], p[1] - 0.35, N(p[2]), "middle"); } });
+    }
+    if (o.ct) { k.txt((x0 + x1) / 2, lowY, k.cut(o.ct, x1 - x0, em), "middle"); }
+    [[o.vt, 0.75, -90], [second && a.x2, k.w - 0.3, -90]].forEach(function (t) { if (t[0]) { var y = N((top + end) / 2); out.push('<text x="' + N(t[1]) + '" y="' + y + '" font-size="' + N(em) + '" text-anchor="middle" transform="rotate(' + t[2] + " " + N(t[1]) + " " + y + ')">' + esc(k.cut(t[0], end - top + 1.2, em)) + "</text>"); } });
+  };
+  old.axisWords = M.axisWords;
+  M.axisWords = function (o) { var a = o.ad || {}; return old.axisWords(o) + (a.s2 === "line" ? "; the second series is a line" : "") + (a.a2 === "s" ? "; the second series uses the secondary axis" + (a.x2 ? ", " + a.x2 : "") : "") + (a.hl ? "; column " + a.hl + " has another colour" : ""); };
+  pane("combo", "Combo Chart", "Change Chart Type: Combo", { on: "object", fits: twoUp, keys: ["s2", "a2", "x2"], none: "Open a slide with a column chart that has two series." });
+  pane("series", "Format Series", "Format Data Series", { on: "object", fits: isCol, keys: ["gw", "ov", "pf", "pm", "hl"], none: "There is no column chart on this slide." });
+  pane("areas", "Format Areas", "Format Plot Area and Chart Area", { on: "object", fits: isCol, keys: ["pb", "cb", "gr"], none: "There is no column chart on this slide." });
 
   M.adv = { own: own, OWN: OWN, COLS: COLS, SET: SET, PANES: PANES, set: set, pane: pane, sectionsOf: sectionsOf, setObj: setObj, setSlide: setSlide, get: get, smartLay: smartLay, routeOf: routeOf };
   if (NODE) { module.exports = M; }

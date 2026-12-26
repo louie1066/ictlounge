@@ -61,3 +61,7 @@
 .ppa-sa.is-three { background-image: linear-gradient(rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 45%, rgba(0, 0, 0, 0.3)); box-shadow: 0.25cqw 0.35cqw 0.5cqw rgba(0, 0, 0, 0.45); } .ppa-sa.is-pale.is-three { background-image: none; }
 .ppa-textpane { display: grid; gap: 0.35rem; border: 1px solid var(--border, #94a3b8); padding: 0.6rem; }
 .ppa-tline { display: flex; } .ppa-tline input { flex: 1; min-width: 0; padding: 0 0.6rem; min-height: 2.5rem; font-size: 1rem; box-sizing: border-box; } .ppa-tline.is-on { box-shadow: -4px 0 0 #b7472a; }
+
+/* 5. Charts */
+.ppa-serline { fill: none; stroke: var(--ppt-c2, #c2570c); stroke-width: 0.11; stroke-linejoin: round; stroke-linecap: round; }
+.ppt-chart[class*="ppa-cb-"] { color: #1f2937; }
