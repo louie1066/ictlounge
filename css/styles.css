@@ -12012,3 +12012,10 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 }
 :root { --list-num-bg: #c74a0b; --list-num-text: #ffffff; }
 :root[data-theme="dark"] { --list-num-bg: #ffa66b; --list-num-text: #0f172a; }
+
+/* Sub-headings inside the Computer Skills list (More courses, Explore the Site and Jump to cards, 27 Dec 2026). */
+.unit-box .unit-list > li.unit-sub, .unit-box .unit-list > li.unit-sub:hover,
+.explore-row .unit-list > li.unit-sub, .explore-row .unit-list > li.unit-sub:hover {
+  list-style: none; margin: 0; padding: 10px 4px 4px; background: none; border: 0; box-shadow: none;
+  font-weight: 700; font-size: 0.85rem; line-height: 1.25; color: var(--title); cursor: default;
+}
