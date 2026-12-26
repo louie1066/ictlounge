@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The list says 330 but the PivotTable still says 300. After Refresh, both say 330</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The PivotTable keeps a copy</text>
+  <text x="24" y="88" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Before Refresh</text>
+  <rect x="24" y="100" width="240" height="100" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="144" y="141.3" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The list</text>
+  <text x="144" y="173.3" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">330 trips</text>
+  <path d="M270 150H370" fill="none" stroke="#94a3b8" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="376" y="100" width="240" height="100" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="496" y="141.3" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The PivotTable</text>
+  <text x="496" y="173.3" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">300 trips</text>
+  <text x="320" y="138" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">old copy</text>
+  <text x="24" y="256" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">After Refresh</text>
+  <rect x="24" y="268" width="240" height="100" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="144" y="309.4" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The list</text>
+  <text x="144" y="341.4" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">330 trips</text>
+  <path d="M270 318H370" fill="none" stroke="#15803d" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="376" y="268" width="240" height="100" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="496" y="309.4" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The PivotTable</text>
+  <text x="496" y="341.4" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">330 trips</text>
+  <text x="320" y="306" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Refresh</text>
+  <rect x="24" y="412" width="592" height="46" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="320" y="442" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Change the list, then Refresh</text>
+</svg>

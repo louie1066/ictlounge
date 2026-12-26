@@ -1,0 +1,2557 @@
+{
+ "lessons": [
+  {
+   "id": "your-first-pivottable",
+   "title": "Your First PivotTable",
+   "summary": "Turn a list of trips into a small table with one row for each station.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A summary in a few clicks",
+     "html": "<p>In Section 3 you wrote a formula for each station. There is a faster way.</p><!--term--><p>Look at the list and at the PivotTable under it. The list has 12 trips. How many rows does the PivotTable have? What is the number for Harbour?</p>",
+     "terms": [
+      {
+       "word": "PivotTable",
+       "say": "A small table that Excel makes from a long list. It counts or adds up for each group.",
+       "eg": "Trips for each station"
+      }
+     ],
+     "image": {
+      "src": "data-course/list-to-pivottable.svg",
+      "alt": "A list of 12 trips goes through an arrow and becomes a small table with the total minutes for four stations: Castle 40, Harbour 120, Market 80 and Park 50",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Rider",
+       "C1": "Part",
+       "D1": "Minutes",
+       "A2": "Harbour",
+       "B2": "Visitor",
+       "C2": "Weekend",
+       "D2": "40",
+       "A3": "Harbour",
+       "B3": "Member",
+       "C3": "Weekday",
+       "D3": "12",
+       "A4": "Castle",
+       "B4": "Member",
+       "C4": "Weekday",
+       "D4": "10",
+       "A5": "Harbour",
+       "B5": "Visitor",
+       "C5": "Weekend",
+       "D5": "38",
+       "A6": "Market",
+       "B6": "Member",
+       "C6": "Weekend",
+       "D6": "14",
+       "A7": "Park",
+       "B7": "Visitor",
+       "C7": "Weekend",
+       "D7": "50",
+       "A8": "Market",
+       "B8": "Member",
+       "C8": "Weekday",
+       "D8": "16",
+       "A9": "Harbour",
+       "B9": "Member",
+       "C9": "Weekday",
+       "D9": "14",
+       "A10": "Castle",
+       "B10": "Visitor",
+       "C10": "Weekend",
+       "D10": "30",
+       "A11": "Market",
+       "B11": "Visitor",
+       "C11": "Weekend",
+       "D11": "36",
+       "A12": "Harbour",
+       "B12": "Member",
+       "C12": "Weekday",
+       "D12": "16",
+       "A13": "Market",
+       "B13": "Member",
+       "C13": "Weekday",
+       "D13": "14"
+      },
+      "cols": 5,
+      "rows": 14,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 72,
+       "C": 84,
+       "D": 76
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D13",
+        "rows": [
+         "Station"
+        ],
+        "values": [
+         "Sum of Minutes"
+        ]
+       }
+      }
+     },
+     "after": "<p>There is one row for each station, and one for the total. Harbour has <strong>120</strong> minutes. Excel added up its five trips for you.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Two boxes to fill",
+     "html": "<p>You make a PivotTable with boxes. You put a field in each box.</p><!--term--><!--term--><p>Now you try:</p><ol><li>Click <strong>PivotTable</strong> and then <strong>OK</strong>.</li><li>Put <strong>Rider</strong> in the <strong>Rows</strong> box.</li><li>Put <strong>Minutes</strong> in the <strong>Values</strong> box.</li></ol>",
+     "terms": [
+      {
+       "word": "Rows",
+       "say": "The box for the field that makes one line for each group.",
+       "eg": "Station in Rows"
+      },
+      {
+       "word": "Values",
+       "say": "The box for the field that you want to count or add up.",
+       "eg": "Sum of Minutes in Values"
+      }
+     ],
+     "image": {
+      "src": "data-course/rows-and-values.svg",
+      "alt": "The PivotTable Fields list. Station goes in the Rows box and Sum of Minutes goes in the Values box. The PivotTable gets one line for each station",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Rider",
+       "C1": "Part",
+       "D1": "Minutes",
+       "A2": "Harbour",
+       "B2": "Visitor",
+       "C2": "Weekend",
+       "D2": "40",
+       "A3": "Harbour",
+       "B3": "Member",
+       "C3": "Weekday",
+       "D3": "12",
+       "A4": "Castle",
+       "B4": "Member",
+       "C4": "Weekday",
+       "D4": "10",
+       "A5": "Harbour",
+       "B5": "Visitor",
+       "C5": "Weekend",
+       "D5": "38",
+       "A6": "Market",
+       "B6": "Member",
+       "C6": "Weekend",
+       "D6": "14",
+       "A7": "Park",
+       "B7": "Visitor",
+       "C7": "Weekend",
+       "D7": "50",
+       "A8": "Market",
+       "B8": "Member",
+       "C8": "Weekday",
+       "D8": "16",
+       "A9": "Harbour",
+       "B9": "Member",
+       "C9": "Weekday",
+       "D9": "14",
+       "A10": "Castle",
+       "B10": "Visitor",
+       "C10": "Weekend",
+       "D10": "30",
+       "A11": "Market",
+       "B11": "Visitor",
+       "C11": "Weekend",
+       "D11": "36",
+       "A12": "Harbour",
+       "B12": "Member",
+       "C12": "Weekday",
+       "D12": "16",
+       "A13": "Market",
+       "B13": "Member",
+       "C13": "Weekday",
+       "D13": "14"
+      },
+      "cols": 5,
+      "rows": 14,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 72,
+       "C": 84,
+       "D": 76
+      },
+      "adv": [
+       "pivot"
+      ]
+     },
+     "after": "<p>Members rode for <strong>96</strong> minutes and visitors for <strong>194</strong> minutes. The total is 290.</p>",
+     "excel": {
+      "path": "Insert > Tables > PivotTable",
+      "note": "Click a cell in the list first. <strong>Google Sheets:</strong> Insert &gt; Pivot table. Then use the Add buttons for Rows, Columns and Values."
+     },
+     "remember": [
+      "Put the groups in Rows and the number in Values.",
+      "A PivotTable never changes your list. Try things, you cannot break it."
+     ],
+     "cheat": [
+      {
+       "code": "Insert > PivotTable",
+       "say": "Make a summary from a list"
+      },
+      {
+       "code": "Rows",
+       "say": "One line for each group"
+      },
+      {
+       "code": "Values",
+       "say": "The number to count or add up"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to know the total sales for each month. Where do the fields go?",
+     "options": [
+      "Month in Rows, Sales in Values",
+      "Sales in Rows, Month in Values",
+      "Both in Rows",
+      "Both in Values"
+     ],
+     "answer": 0,
+     "explain": "The groups go in Rows. The number goes in Values.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Imagine a PivotTable with Fruit in Rows and Sum of Kilos in Values. What does it show for Apple?",
+     "options": [
+      "11",
+      "3",
+      "2",
+      "19"
+     ],
+     "answer": 0,
+     "explain": "The two Apple rows are 3 and 8. Together they are 11.",
+     "pos": 0,
+     "sheet": {
+      "cells": {
+       "A1": "Fruit",
+       "B1": "Kilos",
+       "A2": "Apple",
+       "B2": "3",
+       "A3": "Pear",
+       "B3": "6",
+       "A4": "Apple",
+       "B4": "8",
+       "A5": "Fig",
+       "B5": "2"
+      },
+      "cols": 2,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "title": "Predict the result"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the bake sale",
+     "html": "<p>Each row is one sale. How much money did each <strong>class</strong> make?</p><p>Make a PivotTable with <strong>Class</strong> in Rows and <strong>Money</strong> in Values.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Class",
+       "B1": "Cake",
+       "C1": "Money",
+       "A2": "7A",
+       "B2": "Lemon",
+       "C2": "6",
+       "A3": "7B",
+       "B3": "Carrot",
+       "C3": "9",
+       "A4": "7A",
+       "B4": "Carrot",
+       "C4": "12",
+       "A5": "7C",
+       "B5": "Lemon",
+       "C5": "8",
+       "A6": "7B",
+       "B6": "Lemon",
+       "C6": "5",
+       "A7": "7C",
+       "B7": "Carrot",
+       "C7": "7",
+       "A8": "7A",
+       "B8": "Lemon",
+       "C8": "4"
+      },
+      "cols": 4,
+      "rows": 9,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 72,
+       "C": 72
+      },
+      "adv": [
+       "pivot"
+      ]
+     },
+     "hint": "Click PivotTable and OK. Then put Class in Rows and Money in Values.",
+     "checks": [
+      {
+       "type": "pivot_fields",
+       "cell": "A1",
+       "label": "Class is in Rows, and nothing is in Columns or Filters",
+       "fail": "{got}.",
+       "is": {
+        "rows": [
+         "Class"
+        ],
+        "cols": [],
+        "flt": []
+       }
+      },
+      {
+       "type": "pivot_values",
+       "cell": "A1",
+       "label": "Values shows the Sum of Money",
+       "fail": "{got}.",
+       "is": [
+        "Sum of Money"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "Class 7A made 22",
+       "fail": "{got}.",
+       "at": {
+        "Class": "7A"
+       },
+       "val": "Sum of Money",
+       "is": 22
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The Grand Total is 51",
+       "fail": "{got}.",
+       "at": {},
+       "val": "Sum of Money",
+       "is": 51
+      }
+     ],
+     "solution": [
+      "Pivot table from A1:C8",
+      "Pivot rows: Class",
+      "Pivot values: Sum of Money"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rows-and-columns-together",
+   "title": "Rows and Columns Together",
+   "summary": "Compare two fields at the same time, with one down the side and one across the top.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Add a second field",
+     "html": "<p><strong>Question:</strong> at which stations do visitors ride the most?</p><p>That question needs two fields: Station and Rider.</p><!--term--><p>Put <strong>Rider</strong> in the <strong>Columns</strong> box. Look at the new table.</p>",
+     "terms": [
+      {
+       "word": "Columns",
+       "say": "The box for a second field. Its groups go across the top.",
+       "eg": "Rider in Columns"
+      }
+     ],
+     "image": {
+      "src": "data-course/rows-and-columns.svg",
+      "alt": "A PivotTable with stations down the side and riders across the top. The cell where Harbour and Visitor meet shows 78",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Rider",
+       "C1": "Part",
+       "D1": "Minutes",
+       "A2": "Harbour",
+       "B2": "Visitor",
+       "C2": "Weekend",
+       "D2": "40",
+       "A3": "Harbour",
+       "B3": "Member",
+       "C3": "Weekday",
+       "D3": "12",
+       "A4": "Castle",
+       "B4": "Member",
+       "C4": "Weekday",
+       "D4": "10",
+       "A5": "Harbour",
+       "B5": "Visitor",
+       "C5": "Weekend",
+       "D5": "38",
+       "A6": "Market",
+       "B6": "Member",
+       "C6": "Weekend",
+       "D6": "14",
+       "A7": "Park",
+       "B7": "Visitor",
+       "C7": "Weekend",
+       "D7": "50",
+       "A8": "Market",
+       "B8": "Member",
+       "C8": "Weekday",
+       "D8": "16",
+       "A9": "Harbour",
+       "B9": "Member",
+       "C9": "Weekday",
+       "D9": "14",
+       "A10": "Castle",
+       "B10": "Visitor",
+       "C10": "Weekend",
+       "D10": "30",
+       "A11": "Market",
+       "B11": "Visitor",
+       "C11": "Weekend",
+       "D11": "36",
+       "A12": "Harbour",
+       "B12": "Member",
+       "C12": "Weekday",
+       "D12": "16",
+       "A13": "Market",
+       "B13": "Member",
+       "C13": "Weekday",
+       "D13": "14"
+      },
+      "cols": 5,
+      "rows": 14,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 72,
+       "C": 84,
+       "D": 76
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D13",
+        "rows": [
+         "Station"
+        ],
+        "values": [
+         "Sum of Minutes"
+        ]
+       }
+      }
+     },
+     "after": "<p>Find the row <strong>Harbour</strong> and the column <strong>Visitor</strong>. They meet at <strong>78</strong>. Visitors ride the most from Harbour.</p>",
+     "cheat": [
+      {
+       "code": "Columns",
+       "say": "A second field, across the top"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In that table, the cell for Park and Member is empty. What does it mean?",
+     "options": [
+      "No member started a trip at Park",
+      "The PivotTable is broken",
+      "Members rode for less than a minute",
+      "The data is missing by mistake"
+     ],
+     "answer": 0,
+     "explain": "There are no rows with Park and Member in the list, so there is nothing to add up.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Swap them",
+     "html": "<p>The same numbers can look better the other way round. Move <strong>Station</strong> to <strong>Columns</strong> and <strong>Rider</strong> to <strong>Rows</strong>.</p><p>Which one is easier to read?</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Rider",
+       "C1": "Part",
+       "D1": "Minutes",
+       "A2": "Harbour",
+       "B2": "Visitor",
+       "C2": "Weekend",
+       "D2": "40",
+       "A3": "Harbour",
+       "B3": "Member",
+       "C3": "Weekday",
+       "D3": "12",
+       "A4": "Castle",
+       "B4": "Member",
+       "C4": "Weekday",
+       "D4": "10",
+       "A5": "Harbour",
+       "B5": "Visitor",
+       "C5": "Weekend",
+       "D5": "38",
+       "A6": "Market",
+       "B6": "Member",
+       "C6": "Weekend",
+       "D6": "14",
+       "A7": "Park",
+       "B7": "Visitor",
+       "C7": "Weekend",
+       "D7": "50",
+       "A8": "Market",
+       "B8": "Member",
+       "C8": "Weekday",
+       "D8": "16",
+       "A9": "Harbour",
+       "B9": "Member",
+       "C9": "Weekday",
+       "D9": "14",
+       "A10": "Castle",
+       "B10": "Visitor",
+       "C10": "Weekend",
+       "D10": "30",
+       "A11": "Market",
+       "B11": "Visitor",
+       "C11": "Weekend",
+       "D11": "36",
+       "A12": "Harbour",
+       "B12": "Member",
+       "C12": "Weekday",
+       "D12": "16",
+       "A13": "Market",
+       "B13": "Member",
+       "C13": "Weekday",
+       "D13": "14"
+      },
+      "cols": 5,
+      "rows": 14,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 72,
+       "C": 84,
+       "D": 76
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D13",
+        "rows": [
+         "Station"
+        ],
+        "cols": [
+         "Rider"
+        ],
+        "values": [
+         "Sum of Minutes"
+        ]
+       }
+      }
+     },
+     "after": "<p>The numbers did not change. Many people find a tall table easier to read than a wide one, above all on a phone.</p>",
+     "remember": [
+      "Rows go down, Columns go across. Put the longer list of groups in Rows.",
+      "An empty cell means that there are no rows for these two groups."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You have 31 days and 2 kinds of rider. What is the best layout?",
+     "options": [
+      "Days in Rows, riders in Columns",
+      "Riders in Rows, days in Columns",
+      "Days in Values",
+      "Everything in Columns"
+     ],
+     "answer": 0,
+     "explain": "31 rows are easy to scroll. 31 columns do not fit on the screen.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the library",
+     "html": "<p>When do people borrow which kind of book? Make a PivotTable:</p><ul><li><strong>Kind</strong> in Rows</li><li><strong>Time</strong> in Columns</li><li><strong>Loans</strong> in Values</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Kind",
+       "B1": "Time",
+       "C1": "Loans",
+       "A2": "Comic",
+       "B2": "Morning",
+       "C2": "4",
+       "A3": "Novel",
+       "B3": "Morning",
+       "C3": "9",
+       "A4": "Comic",
+       "B4": "Afternoon",
+       "C4": "15",
+       "A5": "Science",
+       "B5": "Afternoon",
+       "C5": "6",
+       "A6": "Novel",
+       "B6": "Afternoon",
+       "C6": "7",
+       "A7": "Comic",
+       "B7": "Afternoon",
+       "C7": "8",
+       "A8": "Science",
+       "B8": "Morning",
+       "C8": "5"
+      },
+      "cols": 4,
+      "rows": 9,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 88,
+       "C": 68
+      },
+      "adv": [
+       "pivot"
+      ]
+     },
+     "hint": "Insert the PivotTable first. Then fill three boxes: Rows, Columns and Values.",
+     "checks": [
+      {
+       "type": "pivot_fields",
+       "cell": "A1",
+       "label": "Kind is in Rows and Time is in Columns",
+       "fail": "{got}.",
+       "is": {
+        "rows": [
+         "Kind"
+        ],
+        "cols": [
+         "Time"
+        ],
+        "flt": []
+       }
+      },
+      {
+       "type": "pivot_values",
+       "cell": "A1",
+       "label": "Values shows the Sum of Loans",
+       "fail": "{got}.",
+       "is": [
+        "Sum of Loans"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "23 comics went out in the afternoon",
+       "fail": "{got}.",
+       "at": {
+        "Kind": "Comic",
+        "Time": "Afternoon"
+       },
+       "val": "Sum of Loans",
+       "is": 23
+      }
+     ],
+     "solution": [
+      "Pivot table from A1:C8",
+      "Pivot rows: Kind",
+      "Pivot columns: Time",
+      "Pivot values: Sum of Loans"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sum-count-or-average",
+   "title": "Sum, Count or Average?",
+   "summary": "Choose the calculation that answers your question, and learn why Excel sometimes says Count.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Same list, three questions",
+     "html": "<ul><li>How many minutes did visitors ride in total? That is <strong>Sum</strong>.</li><li>How many trips did they make? That is <strong>Count</strong>.</li><li>How long is one trip? That is <strong>Average</strong>.</li></ul><!--term--><p>Open <strong>Value Field Settings</strong> and choose <strong>Average</strong>.</p>",
+     "terms": [
+      {
+       "word": "Value Field Settings",
+       "say": "The box where you choose Sum, Count or Average.",
+       "eg": "Average of Minutes"
+      }
+     ],
+     "image": {
+      "src": "data-course/sum-count-average.svg",
+      "alt": "Three questions for the same five visitor trips. Sum: 194 minutes in total. Count: 5 trips. Average: 38.8 minutes for one trip",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Rider",
+       "C1": "Part",
+       "D1": "Minutes",
+       "A2": "Harbour",
+       "B2": "Visitor",
+       "C2": "Weekend",
+       "D2": "40",
+       "A3": "Harbour",
+       "B3": "Member",
+       "C3": "Weekday",
+       "D3": "12",
+       "A4": "Castle",
+       "B4": "Member",
+       "C4": "Weekday",
+       "D4": "10",
+       "A5": "Harbour",
+       "B5": "Visitor",
+       "C5": "Weekend",
+       "D5": "38",
+       "A6": "Market",
+       "B6": "Member",
+       "C6": "Weekend",
+       "D6": "14",
+       "A7": "Park",
+       "B7": "Visitor",
+       "C7": "Weekend",
+       "D7": "50",
+       "A8": "Market",
+       "B8": "Member",
+       "C8": "Weekday",
+       "D8": "16",
+       "A9": "Harbour",
+       "B9": "Member",
+       "C9": "Weekday",
+       "D9": "14",
+       "A10": "Castle",
+       "B10": "Visitor",
+       "C10": "Weekend",
+       "D10": "30",
+       "A11": "Market",
+       "B11": "Visitor",
+       "C11": "Weekend",
+       "D11": "36",
+       "A12": "Harbour",
+       "B12": "Member",
+       "C12": "Weekday",
+       "D12": "16",
+       "A13": "Market",
+       "B13": "Member",
+       "C13": "Weekday",
+       "D13": "14"
+      },
+      "cols": 5,
+      "rows": 14,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 72,
+       "C": 84,
+       "D": 76
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D13",
+        "rows": [
+         "Rider"
+        ],
+        "values": [
+         "Sum of Minutes"
+        ]
+       }
+      }
+     },
+     "after": "<p>A visitor trip takes <strong>38.8</strong> minutes on average. A member trip takes about <strong>13.7</strong> minutes.</p>",
+     "excel": {
+      "mouse": "Right-click a number in the PivotTable and choose <strong>Value Field Settings</strong>.",
+      "note": "<strong>Google Sheets:</strong> choose the calculation in the menu under <strong>Summarize by</strong>."
+     },
+     "remember": [
+      "Sum answers “how much?”, Count answers “how many?” and Average answers “how much for one?”."
+     ],
+     "cheat": [
+      {
+       "code": "Value Field Settings > Average",
+       "say": "Show the average for each group"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The manager asks: “At which station do most trips start?” Which calculation do you use?",
+     "options": [
+      "Count of trips",
+      "Sum of minutes",
+      "Average of minutes",
+      "The longest trip"
+     ],
+     "answer": 0,
+     "explain": "Most trips means: how many. A station with a few very long trips can have a big Sum, but not many trips.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Excel says Count. Why?",
+     "html": "<p>This PivotTable should add up the minutes, but it says <strong>Count of Minutes</strong>. Look at the list. Which cell is the problem?</p><p>Excel sees text in the column, so it thinks that it cannot add it up. Fix the cell: type <strong>18</strong> in <strong>B3</strong>. Then click <strong>Refresh</strong> and change Count to <strong>Sum</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Minutes",
+       "A2": "Mon",
+       "B2": "22",
+       "A3": "Mon",
+       "B3": "18 min",
+       "A4": "Tue",
+       "B4": "25",
+       "A5": "Tue",
+       "B5": "31"
+      },
+      "cols": 3,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "widths": {
+       "A": 64,
+       "B": 84
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:B5",
+        "rows": [
+         "Day"
+        ],
+        "values": [
+         "Count of Minutes"
+        ]
+       }
+      },
+      "target": [
+       "B3"
+      ]
+     },
+     "after": "<p>Now Monday has <strong>40</strong> minutes and Tuesday has <strong>56</strong>. One small word in a cell can change the whole table. That is why you clean the data first.</p>",
+     "remember": [
+      "If you see Count but you want Sum, look for text in the number column."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A PivotTable shows the Average of Minutes. What is it for Mon?",
+     "options": [
+      "15",
+      "30",
+      "2",
+      "20"
+     ],
+     "answer": 0,
+     "explain": "Mon has 10 and 20. Together they are 30, and 30 / 2 = 15.",
+     "pos": 3,
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Minutes",
+       "A2": "Mon",
+       "B2": "10",
+       "A3": "Mon",
+       "B3": "20",
+       "A4": "Tue",
+       "B4": "20"
+      },
+      "cols": 2,
+      "rows": 4,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "title": "Predict the result"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the swimming club",
+     "html": "<p>Which team has the best <strong>average</strong> time? (In swimming, a small number is better!)</p><ul><li>Make a PivotTable with <strong>Team</strong> in Rows and the <strong>Average of Seconds</strong> in Values.</li><li>Type the name of the best team in <strong>E2</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Swimmer",
+       "B1": "Team",
+       "C1": "Seconds",
+       "A2": "Ana",
+       "B2": "Seals",
+       "C2": "36",
+       "A3": "Ben",
+       "B3": "Otters",
+       "C3": "31",
+       "A4": "Cai",
+       "B4": "Seals",
+       "C4": "34",
+       "A5": "Dee",
+       "B5": "Otters",
+       "C5": "41",
+       "A6": "Eli",
+       "B6": "Rays",
+       "C6": "35",
+       "A7": "Fay",
+       "B7": "Rays",
+       "C7": "33",
+       "A8": "Gus",
+       "B8": "Otters",
+       "C8": "39",
+       "E1": "Best team"
+      },
+      "cols": 5,
+      "rows": 9,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "E1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 72,
+       "C": 80,
+       "D": 20,
+       "E": 92
+      },
+      "adv": [
+       "pivot"
+      ],
+      "target": [
+       "E2"
+      ]
+     },
+     "hint": "Open Value Field Settings and choose Average. The fastest swimmer is an Otter, but which team has the smallest average?",
+     "checks": [
+      {
+       "type": "pivot_fields",
+       "cell": "A1",
+       "label": "Team is in Rows",
+       "fail": "{got}.",
+       "is": {
+        "rows": [
+         "Team"
+        ],
+        "cols": [],
+        "flt": []
+       }
+      },
+      {
+       "type": "pivot_values",
+       "cell": "A1",
+       "label": "Values shows the Average of Seconds",
+       "fail": "{got}.",
+       "is": [
+        "Average of Seconds"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The Otters have an average of 37",
+       "fail": "{got}.",
+       "at": {
+        "Team": "Otters"
+       },
+       "val": "Average of Seconds",
+       "is": 37
+      },
+      {
+       "type": "text",
+       "cell": "E2",
+       "label": "E2 has the team with the best average",
+       "fail": "E2 should say Rays. It has {got}.",
+       "is": "Rays"
+      }
+     ],
+     "solution": [
+      "Pivot table from A1:C8",
+      "Pivot rows: Team",
+      "Pivot values: Average of Seconds",
+      "E2: Rays"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "show-values-as-a-percentage",
+   "title": "Show Values as a Percentage",
+   "summary": "Show each group as a part of all the data, or as a part of its own row.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A part of everything",
+     "html": "<p>Harbour has 400 trips. Is that a lot? You need the total to know.</p><!--term--><p>Right-click a number, choose <strong>Show Values As</strong> and then <strong>% of Grand Total</strong>. On a phone, tap a number and use the button.</p>",
+     "terms": [
+      {
+       "word": "Show Values As",
+       "say": "Shows each number as a percentage of a total.",
+       "eg": "40% of all trips"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Season",
+       "C1": "Trips",
+       "A2": "Harbour",
+       "B2": "Summer",
+       "C2": "300",
+       "A3": "Castle",
+       "B3": "Summer",
+       "C3": "90",
+       "A4": "Market",
+       "B4": "Summer",
+       "C4": "130",
+       "A5": "Park",
+       "B5": "Summer",
+       "C5": "180",
+       "A6": "Harbour",
+       "B6": "Winter",
+       "C6": "100",
+       "A7": "Castle",
+       "B7": "Winter",
+       "C7": "60",
+       "A8": "Market",
+       "B8": "Winter",
+       "C8": "120",
+       "A9": "Park",
+       "B9": "Winter",
+       "C9": "20"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 80,
+       "C": 64
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C9",
+        "rows": [
+         "Station"
+        ],
+        "values": [
+         "Sum of Trips"
+        ]
+       }
+      }
+     },
+     "after": "<p>Harbour has <strong>40%</strong> of all the trips. The four percentages together make 100%.</p>",
+     "excel": {
+      "path": "Right-click a number > Show Values As > % of Grand Total",
+      "note": "<strong>Google Sheets:</strong> in the Values part of the pivot table editor, open the menu under <strong>Show as</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Show Values As > % of Grand Total",
+       "say": "Each number as a part of everything"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which question does % of Grand Total answer?",
+     "options": [
+      "How big is this group's part of all the data?",
+      "How much did this group grow since the last month?",
+      "How long is one trip?",
+      "Which row was added last?"
+     ],
+     "answer": 0,
+     "explain": "It divides each number by the total of the whole table.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "A part of the row",
+     "html": "<p>A different question: <strong>which station depends most on the summer?</strong></p><p>Now you want the summer trips of a station as a part of <strong>that station's</strong> trips. Choose <strong>Show Values As</strong> and then <strong>% of Row Total</strong>.</p>",
+     "image": {
+      "src": "data-course/percent-of-what.svg",
+      "alt": "Two tables of the same trips. In % of Grand Total, all the cells together make 100%. In % of Row Total, each row makes 100%: Harbour 75% and 25%, Park 90% and 10%",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Season",
+       "C1": "Trips",
+       "A2": "Harbour",
+       "B2": "Summer",
+       "C2": "300",
+       "A3": "Castle",
+       "B3": "Summer",
+       "C3": "90",
+       "A4": "Market",
+       "B4": "Summer",
+       "C4": "130",
+       "A5": "Park",
+       "B5": "Summer",
+       "C5": "180",
+       "A6": "Harbour",
+       "B6": "Winter",
+       "C6": "100",
+       "A7": "Castle",
+       "B7": "Winter",
+       "C7": "60",
+       "A8": "Market",
+       "B8": "Winter",
+       "C8": "120",
+       "A9": "Park",
+       "B9": "Winter",
+       "C9": "20"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 80,
+       "C": 64
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C9",
+        "rows": [
+         "Station"
+        ],
+        "cols": [
+         "Season"
+        ],
+        "values": [
+         "Sum of Trips"
+        ]
+       }
+      }
+     },
+     "after": "<p>At Park, <strong>90%</strong> of the trips are in summer. At Market, it is only <strong>52%</strong>. In winter, the company can close some of the bike stands at Park.</p>",
+     "remember": [
+      "Always say what the percentage is a part of: all the trips, or the trips of one station."
+     ],
+     "cheat": [
+      {
+       "code": "Show Values As > % of Row Total",
+       "say": "Each number as a part of its row"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Park: 90% summer, 10% winter. Market: 52% summer, 48% winter. Can you say that Park has more summer trips than Market?",
+     "options": [
+      "No, a percentage does not tell you the number of trips",
+      "Yes, 90 is more than 52",
+      "Yes, because the two numbers in each row make 100% together",
+      "No, Market is always bigger"
+     ],
+     "answer": 0,
+     "explain": "90% of a small number can be less than 52% of a big number. Always look at the numbers too. Here Park really has more summer trips, 180 and not 130, but the percentages do not show that.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: how do pupils come to school?",
+     "html": "<p>Make a PivotTable that shows the part of each way to travel.</p><ul><li><strong>Way</strong> in Rows</li><li><strong>Sum of Pupils</strong> in Values</li><li>show it as <strong>% of Grand Total</strong></li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Year",
+       "B1": "Way",
+       "C1": "Pupils",
+       "A2": "Year 7",
+       "B2": "Walk",
+       "C2": "30",
+       "A3": "Year 7",
+       "B3": "Bus",
+       "C3": "50",
+       "A4": "Year 7",
+       "B4": "Bike",
+       "C4": "20",
+       "A5": "Year 8",
+       "B5": "Walk",
+       "C5": "40",
+       "A6": "Year 8",
+       "B6": "Bus",
+       "C6": "40",
+       "A7": "Year 8",
+       "B7": "Bike",
+       "C7": "20"
+      },
+      "cols": 4,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 68,
+       "C": 68
+      },
+      "adv": [
+       "pivot"
+      ]
+     },
+     "hint": "First make the PivotTable with the Sum of Pupils. Then right-click a number and choose Show Values As.",
+     "checks": [
+      {
+       "type": "pivot_fields",
+       "cell": "A1",
+       "label": "Way is in Rows",
+       "fail": "{got}.",
+       "is": {
+        "rows": [
+         "Way"
+        ],
+        "cols": [],
+        "flt": []
+       }
+      },
+      {
+       "type": "pivot_as",
+       "cell": "A1",
+       "label": "Values shows a part of the Grand Total",
+       "fail": "{got}.",
+       "val": "Sum of Pupils",
+       "is": "% of Grand Total"
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "45% come by bus",
+       "fail": "{got}.",
+       "at": {
+        "Way": "Bus"
+       },
+       "val": "Sum of Pupils",
+       "is": 0.45
+      }
+     ],
+     "solution": [
+      "Pivot table from A1:C7",
+      "Pivot rows: Way",
+      "Pivot values: Sum of Pupils",
+      "Show Sum of Pupils as % of Grand Total"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "filters-and-slicers",
+   "title": "Filters and Slicers",
+   "summary": "Look at one part of the data with a click, and always show which part it is.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Buttons for your data",
+     "html": "<p><strong>Question:</strong> is Harbour also the busiest station for members?</p><!--term--><p>There is a slicer for <strong>Rider</strong> here. Click <strong>Member</strong>. What happens to the PivotTable?</p>",
+     "terms": [
+      {
+       "word": "Slicer",
+       "say": "A box with one button for each group. Click a button to filter the PivotTable.",
+       "eg": "Member | Visitor"
+      }
+     ],
+     "image": {
+      "src": "data-course/slicer-buttons.svg",
+      "alt": "A slicer with the buttons Member and Visitor. Member is on, and the PivotTable beside it shows only the trips of members",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Rider",
+       "C1": "Part",
+       "D1": "Minutes",
+       "A2": "Harbour",
+       "B2": "Visitor",
+       "C2": "Weekend",
+       "D2": "40",
+       "A3": "Harbour",
+       "B3": "Member",
+       "C3": "Weekday",
+       "D3": "12",
+       "A4": "Castle",
+       "B4": "Member",
+       "C4": "Weekday",
+       "D4": "10",
+       "A5": "Harbour",
+       "B5": "Visitor",
+       "C5": "Weekend",
+       "D5": "38",
+       "A6": "Market",
+       "B6": "Member",
+       "C6": "Weekend",
+       "D6": "14",
+       "A7": "Park",
+       "B7": "Visitor",
+       "C7": "Weekend",
+       "D7": "50",
+       "A8": "Market",
+       "B8": "Member",
+       "C8": "Weekday",
+       "D8": "16",
+       "A9": "Harbour",
+       "B9": "Member",
+       "C9": "Weekday",
+       "D9": "14",
+       "A10": "Castle",
+       "B10": "Visitor",
+       "C10": "Weekend",
+       "D10": "30",
+       "A11": "Market",
+       "B11": "Visitor",
+       "C11": "Weekend",
+       "D11": "36",
+       "A12": "Harbour",
+       "B12": "Member",
+       "C12": "Weekday",
+       "D12": "16",
+       "A13": "Market",
+       "B13": "Member",
+       "C13": "Weekday",
+       "D13": "14"
+      },
+      "cols": 5,
+      "rows": 14,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 72,
+       "C": 84,
+       "D": 76
+      },
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D13",
+        "rows": [
+         "Station"
+        ],
+        "values": [
+         "Count of Minutes"
+        ],
+        "then": [
+         "Slicer Rider"
+        ]
+       }
+      }
+     },
+     "after": "<p>For members, Harbour and Market have <strong>3</strong> trips each. Park is gone, because no member started there.</p>",
+     "excel": {
+      "path": "PivotTable Analyze > Filter > Insert Slicer",
+      "note": "To choose two buttons, hold <strong>Ctrl</strong> (Mac: <strong>Command</strong>). <strong>Google Sheets:</strong> Data &gt; Add a slicer."
+     },
+     "cheat": [
+      {
+       "code": "PivotTable Analyze > Insert Slicer",
+       "say": "Filter buttons that everyone can see"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does a slicer do to the list of trips?",
+     "options": [
+      "Nothing. It only filters the PivotTable",
+      "It deletes the other rows",
+      "It sorts the rows",
+      "It adds a new column with the name of the button"
+     ],
+     "answer": 0,
+     "explain": "Your list is safe. Click Clear Filters to see all the data again.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Another way: the Filters box",
+     "html": "<p>You can also put a field in the <strong>Filters</strong> box. You get a small menu above the PivotTable.</p><p>Put <strong>Part</strong> in <strong>Filters</strong> and show only <strong>Weekend</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Rider",
+       "C1": "Part",
+       "D1": "Minutes",
+       "A2": "Harbour",
+       "B2": "Visitor",
+       "C2": "Weekend",
+       "D2": "40",
+       "A3": "Harbour",
+       "B3": "Member",
+       "C3": "Weekday",
+       "D3": "12",
+       "A4": "Castle",
+       "B4": "Member",
+       "C4": "Weekday",
+       "D4": "10",
+       "A5": "Harbour",
+       "B5": "Visitor",
+       "C5": "Weekend",
+       "D5": "38",
+       "A6": "Market",
+       "B6": "Member",
+       "C6": "Weekend",
+       "D6": "14",
+       "A7": "Park",
+       "B7": "Visitor",
+       "C7": "Weekend",
+       "D7": "50",
+       "A8": "Market",
+       "B8": "Member",
+       "C8": "Weekday",
+       "D8": "16",
+       "A9": "Harbour",
+       "B9": "Member",
+       "C9": "Weekday",
+       "D9": "14",
+       "A10": "Castle",
+       "B10": "Visitor",
+       "C10": "Weekend",
+       "D10": "30",
+       "A11": "Market",
+       "B11": "Visitor",
+       "C11": "Weekend",
+       "D11": "36",
+       "A12": "Harbour",
+       "B12": "Member",
+       "C12": "Weekday",
+       "D12": "16",
+       "A13": "Market",
+       "B13": "Member",
+       "C13": "Weekday",
+       "D13": "14"
+      },
+      "cols": 5,
+      "rows": 14,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 72,
+       "C": 84,
+       "D": 76
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D13",
+        "rows": [
+         "Station"
+        ],
+        "values": [
+         "Count of Minutes"
+        ]
+       }
+      }
+     },
+     "after": "<p>At the weekend, Harbour and Market have <strong>2</strong> trips each, and Castle and Park have <strong>1</strong>. A slicer does the same job, but it is easier to see which part is on.</p>",
+     "remember": [
+      "Before you read a PivotTable, check the filter. Is a part of the data hidden?"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A friend shows you a PivotTable: “We had only 6 trips!” You know that there were 12. What do you check first?",
+     "options": [
+      "Is a filter or a slicer on?",
+      "Is the computer slow?",
+      "Is the list sorted from A to Z?",
+      "Is the file name right?"
+     ],
+     "answer": 0,
+     "explain": "A filter that nobody sees is a common mistake. The numbers are right, but only for a part of the data.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the cinema",
+     "html": "<p>How many tickets did each film sell on <strong>Saturday</strong>?</p><ul><li>Make a PivotTable with <strong>Film</strong> in Rows and <strong>Sum of Tickets</strong> in Values.</li><li>Add a slicer for <strong>Day</strong> and show only <strong>Sat</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Film",
+       "B1": "Day",
+       "C1": "Tickets",
+       "A2": "Moon",
+       "B2": "Fri",
+       "C2": "30",
+       "A3": "River",
+       "B3": "Fri",
+       "C3": "45",
+       "A4": "Moon",
+       "B4": "Sat",
+       "C4": "70",
+       "A5": "River",
+       "B5": "Sat",
+       "C5": "40",
+       "A6": "Robot",
+       "B6": "Sat",
+       "C6": "55",
+       "A7": "Robot",
+       "B7": "Fri",
+       "C7": "20",
+       "A8": "Moon",
+       "B8": "Sat",
+       "C8": "25"
+      },
+      "cols": 4,
+      "rows": 9,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 60,
+       "C": 72
+      },
+      "adv": [
+       "pivot",
+       "slicer"
+      ]
+     },
+     "hint": "Make the PivotTable first. Then click Slicer, tick Day and click the Sat button.",
+     "checks": [
+      {
+       "type": "pivot_fields",
+       "cell": "A1",
+       "label": "Film is in Rows",
+       "fail": "{got}.",
+       "is": {
+        "rows": [
+         "Film"
+        ],
+        "cols": []
+       }
+      },
+      {
+       "type": "pivot_slicer",
+       "cell": "A1",
+       "label": "The slicer for Day shows only Sat",
+       "fail": "{got}.",
+       "field": "Day",
+       "is": [
+        "Sat"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "Moon sold 95 tickets on Saturday",
+       "fail": "{got}.",
+       "at": {
+        "Film": "Moon"
+       },
+       "val": "Sum of Tickets",
+       "is": 95
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The Grand Total for Saturday is 190",
+       "fail": "{got}.",
+       "at": {},
+       "val": "Sum of Tickets",
+       "is": 190
+      }
+     ],
+     "solution": [
+      "Pivot table from A1:C8",
+      "Pivot rows: Film",
+      "Pivot values: Sum of Tickets",
+      "Slicer Day",
+      "Slicer Day shows Sat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "refresh-and-check-the-total",
+   "title": "Refresh, and Check the Total",
+   "summary": "Update the PivotTable when the list changes, and prove that no rows are missing.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Old numbers",
+     "html": "<p>A PivotTable keeps a copy of the list. When the list changes, it can still show the old numbers.</p><!--term--><p>Somebody made a mistake: Harbour had <strong>330</strong> summer trips. Type <strong>330</strong> in <strong>C2</strong>. Look at the PivotTable. Then click <strong>Refresh</strong>.</p>",
+     "terms": [
+      {
+       "word": "Refresh",
+       "say": "Tells the PivotTable to read the list again.",
+       "eg": "PivotTable Analyze > Refresh"
+      }
+     ],
+     "image": {
+      "src": "data-course/refresh-the-copy.svg",
+      "alt": "The list says 330 but the PivotTable still says 300. After Refresh, both say 330",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Season",
+       "C1": "Trips",
+       "A2": "Harbour",
+       "B2": "Summer",
+       "C2": "300",
+       "A3": "Castle",
+       "B3": "Summer",
+       "C3": "90",
+       "A4": "Market",
+       "B4": "Summer",
+       "C4": "130",
+       "A5": "Park",
+       "B5": "Summer",
+       "C5": "180",
+       "A6": "Harbour",
+       "B6": "Winter",
+       "C6": "100",
+       "A7": "Castle",
+       "B7": "Winter",
+       "C7": "60",
+       "A8": "Market",
+       "B8": "Winter",
+       "C8": "120",
+       "A9": "Park",
+       "B9": "Winter",
+       "C9": "20"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 80,
+       "C": 64
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C9",
+        "rows": [
+         "Station"
+        ],
+        "values": [
+         "Sum of Trips"
+        ]
+       }
+      },
+      "target": [
+       "C2"
+      ]
+     },
+     "after": "<p>Harbour changes from 400 to <strong>430</strong> only after you click Refresh.</p>",
+     "excel": {
+      "path": "PivotTable Analyze > Data > Refresh",
+      "win": "Alt + F5",
+      "note": "You can also right-click the PivotTable and choose Refresh. Some newer versions refresh by themselves. <strong>Google Sheets</strong> updates a pivot table by itself."
+     },
+     "cheat": [
+      {
+       "code": "PivotTable Analyze > Refresh",
+       "say": "Read the list again"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Are all the rows in it?",
+     "html": "<p>Eight rows are in this PivotTable. Then somebody added two new rows at the bottom of the list, for the station <strong>Pier</strong>.</p><!--term--><p>Compare the Grand Total with <strong>F2</strong>, a SUM of the whole list. Are they the same?</p><p>Click <strong>Change Data Source</strong>, type <strong>A1:C11</strong> and click <strong>OK</strong>.</p>",
+     "terms": [
+      {
+       "word": "Grand Total",
+       "say": "The number at the end of a PivotTable, for all the groups together.",
+       "eg": "Grand Total: 1000"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Season",
+       "C1": "Trips",
+       "A2": "Harbour",
+       "B2": "Summer",
+       "C2": "300",
+       "A3": "Castle",
+       "B3": "Summer",
+       "C3": "90",
+       "A4": "Market",
+       "B4": "Summer",
+       "C4": "130",
+       "A5": "Park",
+       "B5": "Summer",
+       "C5": "180",
+       "A6": "Harbour",
+       "B6": "Winter",
+       "C6": "100",
+       "A7": "Castle",
+       "B7": "Winter",
+       "C7": "60",
+       "A8": "Market",
+       "B8": "Winter",
+       "C8": "120",
+       "A9": "Park",
+       "B9": "Winter",
+       "C9": "20",
+       "A10": "Pier",
+       "B10": "Summer",
+       "C10": "70",
+       "A11": "Pier",
+       "B11": "Winter",
+       "C11": "30",
+       "E1": "Check",
+       "E2": "SUM",
+       "F2": "=SUM(C2:C11)"
+      },
+      "cols": 6,
+      "rows": 12,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "E1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 80,
+       "C": 64,
+       "D": 20,
+       "E": 76,
+       "F": 64
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C9",
+        "rows": [
+         "Station"
+        ],
+        "values": [
+         "Sum of Trips"
+        ]
+       }
+      }
+     },
+     "after": "<p>The Grand Total was 1000, but the list has <strong>1100</strong> trips. After the change, both show 1100, and Pier is in the table.</p>",
+     "excel": {
+      "path": "PivotTable Analyze > Data > Change Data Source",
+      "note": "Make your list an <strong>Excel table</strong> first (Ctrl + T, Mac: Command + T). Then new rows are included each time you refresh."
+     },
+     "remember": [
+      "After a change in the list, choose Refresh.",
+      "Compare the Grand Total with a SUM of the list. They must be the same."
+     ],
+     "cheat": [
+      {
+       "code": "Change Data Source",
+       "say": "Include new rows"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The SUM of your list is 5,400. The Grand Total says 5,150. What can be the reason?",
+     "options": [
+      "New rows are not in the data source, or a filter is on",
+      "The SUM is always bigger",
+      "PivotTables round the numbers, so the total is always smaller",
+      "The Rows box has the wrong field"
+     ],
+     "answer": 0,
+     "explain": "Rows are missing in the PivotTable. Check the data source, the filters and Refresh.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "If a field moves from Rows to Columns, the Grand Total changes.",
+     "options": [
+      "False",
+      "True"
+     ],
+     "answer": 0,
+     "explain": "The groups only move to another place. All the rows are still in the table."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the plant shop",
+     "html": "<p>The owner corrected the list this morning and added a sale. The PivotTable is out of date.</p><ul><li>Make the PivotTable use the <strong>whole list</strong>.</li><li>In <strong>F2</strong>, add up the whole Sold column to check the Grand Total.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Plant",
+       "B1": "Seller",
+       "C1": "Sold",
+       "A2": "Fern",
+       "B2": "Ivo",
+       "C2": "5",
+       "A3": "Cactus",
+       "B3": "Nia",
+       "C3": "8",
+       "A4": "Fern",
+       "B4": "Nia",
+       "C4": "9",
+       "A5": "Mint",
+       "B5": "Ivo",
+       "C5": "4",
+       "A6": "Mint",
+       "B6": "Nia",
+       "C6": "6",
+       "E2": "SUM"
+      },
+      "cols": 6,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 68,
+       "C": 60,
+       "D": 20,
+       "E": 68,
+       "F": 60
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C5",
+        "rows": [
+         "Plant"
+        ],
+        "values": [
+         "Sum of Sold"
+        ],
+        "old": {
+         "C4": "7"
+        }
+       }
+      },
+      "target": [
+       "F2"
+      ]
+     },
+     "hint": "Click Change Data Source and type A1:C6. In F2, type =SUM(C2:C6).",
+     "checks": [
+      {
+       "type": "pivot_source",
+       "cell": "A1",
+       "label": "The data source is the whole list",
+       "fail": "{got}.",
+       "is": "A1:C6"
+      },
+      {
+       "type": "pivot_fresh",
+       "cell": "A1",
+       "label": "The PivotTable is up to date",
+       "fail": "{got}."
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The Grand Total is 32",
+       "fail": "{got}.",
+       "at": {},
+       "val": "Sum of Sold",
+       "is": 32
+      },
+      {
+       "type": "value",
+       "cell": "F2",
+       "label": "F2 shows 32",
+       "fail": "F2 should show 32. It shows {got}. Use a formula.",
+       "is": 32,
+       "formula": true
+      },
+      {
+       "type": "uses_function",
+       "cell": "F2",
+       "label": "F2 uses SUM",
+       "fail": "Use the SUM function in F2.",
+       "name": "SUM"
+      }
+     ],
+     "solution": [
+      "Pivot source A1:C6",
+      "F2: =SUM(C2:C6)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-year-of-trips",
+   "title": "Quiz and Project: A Year of Trips",
+   "summary": "Check the section with a quiz, then find out when the company needs extra staff.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 5 in a nutshell",
+     "html": "<ul><li>The groups go in <strong>Rows</strong>, and the number goes in <strong>Values</strong>.</li><li>Put a second field in <strong>Columns</strong> to compare two things.</li><li>Choose <strong>Sum</strong>, <strong>Count</strong> or <strong>Average</strong> for your question.</li><li><strong>Show Values As</strong> gives percentages. Say what they are a part of.</li><li>A <strong>slicer</strong> shows one part of the data.</li><li><strong>Refresh</strong>, and check the <strong>Grand Total</strong>.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which calculation shows how long one normal trip is?",
+     "options": [
+      "Average",
+      "Sum",
+      "Count",
+      "% of Grand Total"
+     ],
+     "answer": 0,
+     "explain": "The average is the total divided by the number of trips.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A PivotTable shows the wrong total after you fixed a cell in the list. What do you do?",
+     "options": [
+      "Click Refresh",
+      "Make a new list",
+      "Delete the PivotTable",
+      "Change the font"
+     ],
+     "answer": 0,
+     "explain": "The PivotTable still has the old copy of the list.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to compare boys and girls in each year group. Which layout works?",
+     "options": [
+      "Year group in Rows, boys and girls in Columns",
+      "Both fields in Values, and nothing in Rows or Columns",
+      "Year group in Values",
+      "Only one field in Rows"
+     ],
+     "answer": 0,
+     "explain": "Each year group gets a line, and the two numbers are side by side.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A PivotTable can change the numbers in your list.",
+     "options": [
+      "False",
+      "True"
+     ],
+     "answer": 0,
+     "explain": "It only reads the list. That is why it is safe to try things."
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: the busiest month",
+     "html": "<p><strong>A year of trips.</strong> The manager asks: “<strong>When do we need extra staff?</strong>” The list has the trips of members and visitors for each month of last year.</p><ul><li>Make a PivotTable with <strong>Month</strong> in Rows, <strong>Rider</strong> in Columns and <strong>Sum of Trips</strong> in Values.</li><li>Look at the Grand Total column. Type the busiest month in <strong>F2</strong>, such as <strong>Mar</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Rider",
+       "C1": "Trips",
+       "A2": "Jan",
+       "B2": "Member",
+       "C2": "210",
+       "A3": "Jan",
+       "B3": "Visitor",
+       "C3": "20",
+       "A4": "Feb",
+       "B4": "Member",
+       "C4": "215",
+       "A5": "Feb",
+       "B5": "Visitor",
+       "C5": "35",
+       "A6": "Mar",
+       "B6": "Member",
+       "C6": "240",
+       "A7": "Mar",
+       "B7": "Visitor",
+       "C7": "80",
+       "A8": "Apr",
+       "B8": "Member",
+       "C8": "250",
+       "A9": "Apr",
+       "B9": "Visitor",
+       "C9": "140",
+       "A10": "May",
+       "B10": "Member",
+       "C10": "260",
+       "A11": "May",
+       "B11": "Visitor",
+       "C11": "190",
+       "A12": "Jun",
+       "B12": "Member",
+       "C12": "265",
+       "A13": "Jun",
+       "B13": "Visitor",
+       "C13": "280",
+       "A14": "Jul",
+       "B14": "Member",
+       "C14": "230",
+       "A15": "Jul",
+       "B15": "Visitor",
+       "C15": "420",
+       "A16": "Aug",
+       "B16": "Member",
+       "C16": "204",
+       "A17": "Aug",
+       "B17": "Visitor",
+       "C17": "476",
+       "A18": "Sep",
+       "B18": "Member",
+       "C18": "270",
+       "A19": "Sep",
+       "B19": "Visitor",
+       "C19": "210",
+       "A20": "Oct",
+       "B20": "Member",
+       "C20": "255",
+       "A21": "Oct",
+       "B21": "Visitor",
+       "C21": "95",
+       "A22": "Nov",
+       "B22": "Member",
+       "C22": "225",
+       "A23": "Nov",
+       "B23": "Visitor",
+       "C23": "30",
+       "A24": "Dec",
+       "B24": "Member",
+       "C24": "176",
+       "A25": "Dec",
+       "B25": "Visitor",
+       "C25": "24",
+       "E1": "Answers",
+       "E2": "Busiest month"
+      },
+      "cols": 6,
+      "rows": 26,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "E1"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 76,
+       "C": 64,
+       "D": 20,
+       "E": 120,
+       "F": 76
+      },
+      "adv": [
+       "pivot"
+      ],
+      "target": [
+       "F2"
+      ]
+     },
+     "hint": "Three boxes: Month in Rows, Rider in Columns and Trips in Values. Then find the biggest number in the Grand Total column.",
+     "checks": [
+      {
+       "type": "pivot_fields",
+       "cell": "A1",
+       "label": "Month is in Rows and Rider is in Columns",
+       "fail": "{got}.",
+       "is": {
+        "rows": [
+         "Month"
+        ],
+        "cols": [
+         "Rider"
+        ],
+        "flt": []
+       }
+      },
+      {
+       "type": "pivot_values",
+       "cell": "A1",
+       "label": "Values shows the Sum of Trips",
+       "fail": "{got}.",
+       "is": [
+        "Sum of Trips"
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "August has 680 trips",
+       "fail": "{got}.",
+       "at": {
+        "Month": "Aug"
+       },
+       "val": "Sum of Trips",
+       "is": 680
+      },
+      {
+       "type": "text",
+       "cell": "F2",
+       "label": "F2 has the busiest month",
+       "fail": "F2 should say Aug. It has {got}.",
+       "is": "Aug"
+      }
+     ],
+     "solution": [
+      "Pivot table from A1:C25",
+      "Pivot rows: Month",
+      "Pivot columns: Rider",
+      "Pivot values: Sum of Trips",
+      "F2: Aug"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: who comes in summer?",
+     "html": "<p>Who makes August so busy?</p><ul><li>Show the trips as <strong>% of Row Total</strong>.</li><li>What part of the August trips are from <strong>visitors</strong>? Type it in <strong>F3</strong> with the % sign, such as <strong>25%</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Rider",
+       "C1": "Trips",
+       "A2": "Jan",
+       "B2": "Member",
+       "C2": "210",
+       "A3": "Jan",
+       "B3": "Visitor",
+       "C3": "20",
+       "A4": "Feb",
+       "B4": "Member",
+       "C4": "215",
+       "A5": "Feb",
+       "B5": "Visitor",
+       "C5": "35",
+       "A6": "Mar",
+       "B6": "Member",
+       "C6": "240",
+       "A7": "Mar",
+       "B7": "Visitor",
+       "C7": "80",
+       "A8": "Apr",
+       "B8": "Member",
+       "C8": "250",
+       "A9": "Apr",
+       "B9": "Visitor",
+       "C9": "140",
+       "A10": "May",
+       "B10": "Member",
+       "C10": "260",
+       "A11": "May",
+       "B11": "Visitor",
+       "C11": "190",
+       "A12": "Jun",
+       "B12": "Member",
+       "C12": "265",
+       "A13": "Jun",
+       "B13": "Visitor",
+       "C13": "280",
+       "A14": "Jul",
+       "B14": "Member",
+       "C14": "230",
+       "A15": "Jul",
+       "B15": "Visitor",
+       "C15": "420",
+       "A16": "Aug",
+       "B16": "Member",
+       "C16": "204",
+       "A17": "Aug",
+       "B17": "Visitor",
+       "C17": "476",
+       "A18": "Sep",
+       "B18": "Member",
+       "C18": "270",
+       "A19": "Sep",
+       "B19": "Visitor",
+       "C19": "210",
+       "A20": "Oct",
+       "B20": "Member",
+       "C20": "255",
+       "A21": "Oct",
+       "B21": "Visitor",
+       "C21": "95",
+       "A22": "Nov",
+       "B22": "Member",
+       "C22": "225",
+       "A23": "Nov",
+       "B23": "Visitor",
+       "C23": "30",
+       "A24": "Dec",
+       "B24": "Member",
+       "C24": "176",
+       "A25": "Dec",
+       "B25": "Visitor",
+       "C25": "24",
+       "E1": "Answers",
+       "E2": "Busiest month",
+       "F2": "Aug",
+       "E3": "Visitors in Aug"
+      },
+      "cols": 6,
+      "rows": 26,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "E1"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 76,
+       "C": 64,
+       "D": 20,
+       "E": 120,
+       "F": 76
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C25",
+        "rows": [
+         "Month"
+        ],
+        "cols": [
+         "Rider"
+        ],
+        "values": [
+         "Sum of Trips"
+        ]
+       }
+      },
+      "target": [
+       "F3"
+      ]
+     },
+     "hint": "Right-click a number and choose Show Values As > % of Row Total. Then find the row Aug and the column Visitor.",
+     "checks": [
+      {
+       "type": "pivot_as",
+       "cell": "A1",
+       "label": "The numbers are a part of the row total",
+       "fail": "{got}.",
+       "val": "Sum of Trips",
+       "is": "% of Row Total"
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "The PivotTable shows the part of visitors in August",
+       "fail": "{got}.",
+       "at": {
+        "Month": "Aug",
+        "Rider": "Visitor"
+       },
+       "val": "Sum of Trips",
+       "is": 0.7
+      },
+      {
+       "type": "value",
+       "cell": "F3",
+       "label": "F3 shows the part of visitors in August",
+       "fail": "F3 should show 0.7. It shows {got}.",
+       "is": 0.7,
+       "tol": 0.001
+      }
+     ],
+     "solution": [
+      "Show Sum of Trips as % of Row Total",
+      "F3: 70%"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 3: only the visitors",
+     "html": "<p>The extra staff will help visitors. When do they come?</p><ul><li>Add a slicer for <strong>Rider</strong> and show only <strong>Visitor</strong>.</li><li>Show the trips as <strong>% of Grand Total</strong>.</li><li>Which three months have the biggest parts? Type their names in <strong>F4</strong>, <strong>F5</strong> and <strong>F6</strong>, with the biggest first.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Month",
+       "B1": "Rider",
+       "C1": "Trips",
+       "A2": "Jan",
+       "B2": "Member",
+       "C2": "210",
+       "A3": "Jan",
+       "B3": "Visitor",
+       "C3": "20",
+       "A4": "Feb",
+       "B4": "Member",
+       "C4": "215",
+       "A5": "Feb",
+       "B5": "Visitor",
+       "C5": "35",
+       "A6": "Mar",
+       "B6": "Member",
+       "C6": "240",
+       "A7": "Mar",
+       "B7": "Visitor",
+       "C7": "80",
+       "A8": "Apr",
+       "B8": "Member",
+       "C8": "250",
+       "A9": "Apr",
+       "B9": "Visitor",
+       "C9": "140",
+       "A10": "May",
+       "B10": "Member",
+       "C10": "260",
+       "A11": "May",
+       "B11": "Visitor",
+       "C11": "190",
+       "A12": "Jun",
+       "B12": "Member",
+       "C12": "265",
+       "A13": "Jun",
+       "B13": "Visitor",
+       "C13": "280",
+       "A14": "Jul",
+       "B14": "Member",
+       "C14": "230",
+       "A15": "Jul",
+       "B15": "Visitor",
+       "C15": "420",
+       "A16": "Aug",
+       "B16": "Member",
+       "C16": "204",
+       "A17": "Aug",
+       "B17": "Visitor",
+       "C17": "476",
+       "A18": "Sep",
+       "B18": "Member",
+       "C18": "270",
+       "A19": "Sep",
+       "B19": "Visitor",
+       "C19": "210",
+       "A20": "Oct",
+       "B20": "Member",
+       "C20": "255",
+       "A21": "Oct",
+       "B21": "Visitor",
+       "C21": "95",
+       "A22": "Nov",
+       "B22": "Member",
+       "C22": "225",
+       "A23": "Nov",
+       "B23": "Visitor",
+       "C23": "30",
+       "A24": "Dec",
+       "B24": "Member",
+       "C24": "176",
+       "A25": "Dec",
+       "B25": "Visitor",
+       "C25": "24",
+       "E1": "Answers",
+       "E4": "Biggest part",
+       "E5": "Second",
+       "E6": "Third"
+      },
+      "cols": 6,
+      "rows": 26,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "E1",
+       "E1"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 76,
+       "C": 64,
+       "D": 20,
+       "E": 120,
+       "F": 76
+      },
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C25",
+        "rows": [
+         "Month"
+        ],
+        "values": [
+         "Sum of Trips"
+        ]
+       }
+      },
+      "target": [
+       "F4",
+       "F5",
+       "F6"
+      ]
+     },
+     "hint": "Click Slicer, tick Rider and click Visitor. Then use Show Values As > % of Grand Total.",
+     "checks": [
+      {
+       "type": "pivot_slicer",
+       "cell": "A1",
+       "label": "The slicer shows only Visitor",
+       "fail": "{got}.",
+       "field": "Rider",
+       "is": [
+        "Visitor"
+       ]
+      },
+      {
+       "type": "pivot_as",
+       "cell": "A1",
+       "label": "The numbers are a part of the Grand Total",
+       "fail": "{got}.",
+       "val": "Sum of Trips",
+       "is": "% of Grand Total"
+      },
+      {
+       "type": "text",
+       "cell": "F4",
+       "label": "F4 has the month with the biggest part",
+       "fail": "F4 should say Aug. It has {got}.",
+       "is": "Aug"
+      },
+      {
+       "type": "text",
+       "cell": "F5",
+       "label": "F5 has the second month",
+       "fail": "F5 should say Jul. It has {got}.",
+       "is": "Jul"
+      },
+      {
+       "type": "text",
+       "cell": "F6",
+       "label": "F6 has the third month",
+       "fail": "F6 should say Jun. It has {got}.",
+       "is": "Jun"
+      }
+     ],
+     "solution": [
+      "Slicer Rider",
+      "Slicer Rider shows Visitor",
+      "Show Sum of Trips as % of Grand Total",
+      "F4: Aug",
+      "F5: Jul",
+      "F6: Jun"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Excel",
+     "html": "<p>The practice file has 1,200 trips of a whole year, with the date, the station, the rider and the minutes.</p><ol><li>Make the list an Excel table and insert a PivotTable.</li><li>Count the trips for each month and station.</li><li>Add a slicer for the rider.</li><li>Check the Grand Total. Then compare your numbers with the model answer.</li></ol>",
+     "after": "<p>A sentence for the manager: “We need extra staff in June, July and August. More than half of all visitor trips are in these three months, and in August 7 of 10 trips are by visitors.”</p>",
+     "practice": true
+    }
+   ]
+  }
+ ]
+}
