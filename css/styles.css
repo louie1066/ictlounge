@@ -4474,20 +4474,25 @@ html.js .carousel-btn { display: flex; }
 .lesson-table--kw:has(> thead > tr > th:first-child:nth-last-child(2)) td:last-child { width: 70%; }
 
 /* ---------- In-lesson activities (CS lessons, js/activity.js) ----------
-   A green-edged panel with numbered questions. Typed answers use a short text box; choice questions reuse the
+   A purple-edged panel with numbered questions. Typed answers use a short text box; choice questions reuse the
    unit test option rows (.quiz-option). After marking, each question gets the same green / red feedback box
    as the unit tests, and the score card reuses the green progress bar. */
-.activity { margin: 32px 0; padding: 8px 20px 22px; border: 1px solid var(--border); border-radius: 6px; }
+.activity { margin: 32px 0; padding: 12px 16px; background: var(--surface); border: 2px solid var(--panel-purple-border); border-left-width: 8px; border-radius: 4px; }   /* same card as .xl-selfcheck, "Check what you know" (Mark, 26 Dec 2026) */
 .activity-title { margin-top: 16px; color: var(--title); }
 .activity-intro { margin: 8px 0 16px; }
 .lesson .lesson-card ol.activity-list { list-style: none; margin: 0; padding: 0; counter-reset: act; }
-.activity-q { counter-increment: act; border-top: 1px solid var(--border); padding: 16px 0; scroll-margin-top: 140px; }
-.activity-q:first-child { border-top: 0; }
+.activity-q { counter-increment: act; padding: 10px 0; scroll-margin-top: 140px; }
 /* Yellow box for an unanswered question: it grows 12px into the margin on each side, so the text does not move. */
-.activity-q.is-unanswered { background: var(--panel-yellow-bg); margin: 0 -12px; padding: 16px 12px; }
+.activity-q.is-unanswered { background: var(--panel-yellow-bg); margin: 0 -12px; padding: 10px 12px; }
 .activity-ask { display: block; font-weight: 700; color: var(--title); margin-bottom: 10px; }
-/* Activity questions are numbered "Question n of N" (.quiz-num) like the unit tests, so no a) b) counter. */
-.activity-ask .quiz-ask { margin-top: 6px; }
+/* Question numbers in a purple circle, as in "Check what you know": activities and unit tests. "Question n of N" (.quiz-num) stays for screen readers only. */
+.activity-list .quiz-num, .quiz-q .quiz-num { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.quiz-set { counter-reset: act; }
+.quiz-set .quiz-q { counter-increment: act; }
+.activity-list .quiz-ask, .quiz-q .quiz-ask { position: relative; margin-top: 0; padding-left: 38px; min-height: 28px; line-height: 28px; }
+.activity-list .quiz-ask::before, .quiz-q .quiz-ask::before { content: counter(act); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; text-align: center; letter-spacing: 0;
+  background: var(--panel-purple-border); color: var(--surface); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.lesson .activity ul.quiz-options > li { margin: 0; }
 .activity-q .quiz-kind { margin: 4px 0 10px; }
 .activity-ask code, .activity-sum { font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 1.05em; letter-spacing: 0.12em; }
 .activity-q fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -4510,15 +4515,13 @@ html.js .carousel-btn { display: flex; }
 .activity .quiz-button[hidden] { display: none; }
 /* Activity drop-down (.activity-drop): the title row opens and closes the questions, with a + / minus at the
    right like the key words box. Open on tablet and desktop; js/activity.js closes it on phones. */
-.activity-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 12px 14px;
-  background: var(--current-row); border: 1px solid var(--btn-extra-border); color: var(--title);
-  border-radius: 8px; cursor: pointer; list-style: none; }
-.activity-summary:hover { border-color: var(--text); }
+.activity-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin: -12px -16px; padding: 14px 16px;
+  background: var(--panel-purple-bg); color: var(--title); cursor: pointer; list-style: none; }
+.activity-drop[open] > .activity-summary { margin-bottom: 14px; }
 .activity-summary::-webkit-details-marker { display: none; }
-.activity-summary .activity-title { margin: 0; color: var(--title); }
+.activity-summary .activity-title { margin: 0; font-size: 1.15rem; color: var(--title); }
 .activity-count { color: var(--text); font-size: 0.9rem; }
-.activity-summary:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
-.activity:has(> .activity-drop:not([open])) { padding-bottom: 8px; }
+.activity-summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 /* An activity box starts below any picture floated beside the text above it. */
 .activity { clear: both; margin: 28px 0; }
 /* An 8-bit register value such as 0000 1101 stays on one line in narrow lesson tables. */
@@ -10897,7 +10900,8 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
 .nt-working > summary { padding-left: 40px; --sign-x: 14px; }
 .pc-given-html > summary, .hc-schema > summary, .cc-more > summary, .vc-details > summary { padding-left: 26px; }
 .keywords > summary, .news-year > summary, .news-more > summary { padding-right: 28px; }
-.activity-summary { padding-right: 42px; --sign-x: 14px; }
+.activity-summary { padding-right: 48px; --sign-x: 18px; }
+.activity-summary::before, .activity-summary::after { color: var(--link); }
 .lead + .clamp-toggle { min-width: 44px; --sign-x: 14px; }
 .xl-selfcheck > summary { padding-right: 48px; }
 /* The other boxed drop-downs (more shades, database tables) use the same purple as .nt-working and .xl-selfcheck. */
