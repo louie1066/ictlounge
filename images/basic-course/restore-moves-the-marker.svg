@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two DATA lines, 100 with meteor and alien, and 110 with boss and ship. A marker shows what READ takes next. RESTORE 110 moves the marker to boss.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">RESTORE moves the marker</text>
+  <rect x="24" y="110" width="210" height="66" rx="8" fill="#0b1220"/>
+  <text x="38" y="150.0" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">RESTORE</tspan><tspan fill="#f8fafc"> 100</tspan></text>
+  <path d="M240 142H282" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="322" y="127" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">100</text>
+  <rect x="356" y="94" width="124" height="50" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><text x="418" y="127" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">meteor</text>
+  <rect x="488" y="94" width="124" height="50" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/><text x="550" y="127" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">alien</text>
+  <text x="322" y="193" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">110</text>
+  <rect x="356" y="160" width="124" height="50" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/><text x="418" y="193" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">boss</text>
+  <rect x="488" y="160" width="124" height="50" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/><text x="550" y="193" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ship</text>
+  <rect x="24" y="302" width="210" height="66" rx="8" fill="#0b1220"/>
+  <text x="38" y="342.0" font-size="26" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">RESTORE</tspan><tspan fill="#f8fafc"> 110</tspan></text>
+  <path d="M240 334H282" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="322" y="319" font-size="24" text-anchor="middle" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">100</text>
+  <rect x="356" y="286" width="124" height="50" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/><text x="418" y="319" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">meteor</text>
+  <rect x="488" y="286" width="124" height="50" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/><text x="550" y="319" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">alien</text>
+  <text x="322" y="385" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">110</text>
+  <rect x="356" y="352" width="124" height="50" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><text x="418" y="385" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">boss</text>
+  <rect x="488" y="352" width="124" height="50" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/><text x="550" y="385" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ship</text>
+  <text x="320" y="466" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">Green: the value that READ takes next</text>
+</svg>

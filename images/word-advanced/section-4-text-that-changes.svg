@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>One question, has Ana paid, leads to two different sentences in two letters</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="20" y="26" width="210" height="62" rx="9" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="125" y="65" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Owed &gt; 0 ?</text>
+  <path d="M80 96L80 144" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M172 96L296 144" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="44" y="128" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">yes</text>
+  <text x="262" y="116" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">no</text>
+  <rect x="20" y="152" width="208" height="166" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <text x="38" y="186" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Dear Ben,</text>
+  <path d="M38 206L141.2 206" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="34" y="222" width="180" height="66" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="46" y="248" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Please pay</text>
+  <text x="46" y="274" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">£40.00.</text>
+  <rect x="250" y="152" width="208" height="166" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <text x="268" y="186" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Dear Ana,</text>
+  <path d="M268 206L371.2 206" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="264" y="222" width="180" height="66" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="276" y="248" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">You have paid.</text>
+  <text x="276" y="274" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Thank you!</text>
+</svg>

@@ -1,0 +1,2301 @@
+{
+ "title": "Section 6 Notes: Long Documents",
+ "summary": "Notes for Word for A-Level IT Section 6: heading levels, numbered headings, cross-references, footnotes and endnotes, a custom contents list, first, odd and even pages, and page numbers in parts, with practice tasks.",
+ "concepts": [
+  {
+   "id": "plan-with-headings",
+   "lesson": "plan-with-headings",
+   "title": "Plan with headings",
+   "intro": "<p>Write the headings first. Each one gets the style of its level.</p>",
+   "terms": [
+    {
+     "term": "Heading 3",
+     "say": "The style for a part of a Heading 2. It is the third level."
+    },
+    {
+     "term": "Outline",
+     "say": "The plan of a document: all its headings, with their levels."
+    }
+   ],
+   "steps": [
+    "Type all the headings.",
+    "Give chapters <strong>Heading 1</strong>, parts <strong>Heading 2</strong>, and parts of parts <strong>Heading 3</strong>.",
+    "Open the <strong>Navigation pane</strong> and read the plan."
+   ],
+   "word": {
+    "win": "Ctrl + Alt + 1, 2 or 3",
+    "mac": "Command + Option + 1, 2 or 3",
+    "note": "These keys give the styles Heading 1, 2 and 3. <strong>View &gt; Navigation Pane</strong> shows the outline. You can drag a heading there, and all its text moves too."
+   },
+   "images": [
+    {
+     "src": "word-advanced/heading-levels.svg",
+     "alt": "A plan of a handbook. Level 1 is On the land. Level 2 is What to wear and Moving the boats. Level 3 is With a trolley and By hand",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Three levels",
+    "intro": "<p><strong>On the water</strong> is level 1, <strong>Weather</strong> level 2 and <strong>Strong wind</strong> level 3.</p>",
+    "doc": {
+     "paras": [
+      "On the water",
+      "Never sail alone. Tell the teacher when you leave the jetty and when you are back.",
+      "Weather",
+      "We do not sail when the wind is stronger than force 5.",
+      "Strong wind",
+      "Take down the sail and go back."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "styles",
+      "nav"
+     ],
+     "page": {
+      "flow": true,
+      "size": "a5",
+      "margins": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ]
+     }
+    },
+    "explain": [
+     "Strong wind is a part of Weather."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Bold text as a heading",
+     "why": "Word does not know that it is a heading.",
+     "right": "Use a heading style"
+    },
+    {
+     "wrong": "Heading 3 right under Heading 1",
+     "why": "A level is missing.",
+     "right": "Use Heading 2"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Give the levels",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       "On the water",
+       "Never sail alone. Tell the teacher when you leave the jetty and when you are back.",
+       "Weather",
+       "We do not sail when the wind is stronger than force 5.",
+       "Strong wind",
+       "Take down the sail and go back."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "styles",
+       "nav"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "On the water",
+        "m": [
+         [
+          12,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Never sail alone. Tell the teacher when you leave the jetty and when you are back."
+       },
+       {
+        "t": "Weather",
+        "m": [
+         [
+          7,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4"
+       },
+       {
+        "t": "We do not sail when the wind is stronger than force 5."
+       },
+       {
+        "t": "Strong wind",
+        "m": [
+         [
+          11,
+          "s:14 c:teal"
+         ]
+        ],
+        "f": "st:h3 sb:8 sa:4"
+       },
+       {
+        "t": "Take down the sail and go back."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "explain": "<ol><li>Styles: Heading 1, Heading 2 and Heading 3.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Write the headings first. Then write the text under them.",
+    "Never miss a level: Heading 3 comes under Heading 2."
+   ]
+  },
+  {
+   "id": "numbered-headings",
+   "lesson": "numbered-headings",
+   "title": "Numbered headings",
+   "intro": "<p>A <strong>multilevel list</strong> is linked to the heading styles.</p>",
+   "terms": [
+    {
+     "term": "Multilevel list",
+     "say": "A list with numbers for each level, such as 1, 1.1 and 1.1.1."
+    }
+   ],
+   "steps": [
+    "Use the heading styles.",
+    "Click in the first <strong>Heading 1</strong>.",
+    "Click <strong>Multilevel List</strong> and choose the picture with <strong>1 Heading 1</strong>."
+   ],
+   "word": {
+    "path": "Home > Paragraph > Multilevel List",
+    "note": "Click in the first Heading 1. Then choose the picture with <strong>1 Heading 1, 1.1 Heading 2, 1.1.1 Heading 3</strong>. Pictures without the word Heading do not number your headings."
+   },
+   "images": [
+    {
+     "src": "word-advanced/numbered-headings.svg",
+     "alt": "Before: typed numbers are wrong when a new chapter is added. After: Word counts the headings again by itself",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One click",
+    "intro": "<p>Number the headings of this handbook.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Welcome",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      "This handbook is for everybody who sails with us: members, teachers and visitors. Please read it before your first lesson.",
+      {
+       "t": "On the land",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "What to wear",
+       "look": "s:16 c:teal",
+       "f": "st:h2 sb:8 sa:4"
+      },
+      "Wear a life jacket on the jetty, even on a calm day. Choose shoes that can get wet.",
+      {
+       "t": "On the water",
+       "look": "s:20 c:teal",
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "Weather",
+       "look": "s:16 c:teal",
+       "f": "st:h2 sb:8 sa:4"
+      },
+      "We do not sail when the wind is stronger than force 5.",
+      {
+       "t": "Signals",
+       "look": "s:16 c:teal",
+       "f": "st:h2 sb:8 sa:4"
+      },
+      "One long whistle means stop. Three short whistles mean: come back to the jetty."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "styles",
+      "multi"
+     ],
+     "page": {
+      "flow": true,
+      "size": "a5",
+      "margins": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ]
+     }
+    },
+    "explain": [
+     "Signals is 3.2: the second part of chapter 3."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing 2.1 yourself",
+     "why": "It is wrong after the next change.",
+     "right": "Multilevel List"
+    },
+    {
+     "wrong": "The button Numbering",
+     "why": "It does not know levels of headings.",
+     "right": "Multilevel List"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Number them",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Welcome",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       "This handbook is for everybody who sails with us: members, teachers and visitors. Please read it before your first lesson.",
+       {
+        "t": "On the land",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "What to wear",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "Wear a life jacket on the jetty, even on a calm day. Choose shoes that can get wet.",
+       {
+        "t": "On the water",
+        "look": "s:20 c:teal",
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Weather",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "We do not sail when the wind is stronger than force 5.",
+       {
+        "t": "Signals",
+        "look": "s:16 c:teal",
+        "f": "st:h2 sb:8 sa:4"
+       },
+       "One long whistle means stop. Three short whistles mean: come back to the jetty."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "styles",
+       "multi"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Welcome",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "This handbook is for everybody who sails with us: members, teachers and visitors. Please read it before your first lesson."
+       },
+       {
+        "t": "On the land",
+        "m": [
+         [
+          11,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "What to wear",
+        "m": [
+         [
+          12,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4 hn"
+       },
+       {
+        "t": "Wear a life jacket on the jetty, even on a calm day. Choose shoes that can get wet."
+       },
+       {
+        "t": "On the water",
+        "m": [
+         [
+          12,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "Weather",
+        "m": [
+         [
+          7,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4 hn"
+       },
+       {
+        "t": "We do not sail when the wind is stronger than force 5."
+       },
+       {
+        "t": "Signals",
+        "m": [
+         [
+          7,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4 hn"
+       },
+       {
+        "t": "One long whistle means stop. Three short whistles mean: come back to the jetty."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 c:teal",
+        "f": "sb:18 sa:4 hn"
+       },
+       "h2": {
+        "l": "s:16 c:teal",
+        "f": "sb:8 sa:4 hn"
+       },
+       "h3": {
+        "l": "s:14 c:teal",
+        "f": "sb:8 sa:4 hn"
+       }
+      }
+     },
+     "explain": "<ol><li>Multilevel List > 1 Heading 1, 1.1 Heading 2, 1.1.1 Heading 3.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Do not type numbers. Use Multilevel List, and Word counts for you."
+   ]
+  },
+  {
+   "id": "cross-references",
+   "lesson": "cross-references",
+   "title": "Cross-references",
+   "intro": "<p>A <strong>cross-reference</strong> is a field. It shows the text, the number or the page of another place.</p>",
+   "terms": [
+    {
+     "term": "Cross-reference",
+     "say": "A field that names another place in the document, such as “see 3.2”."
+    },
+    {
+     "term": "Update Field",
+     "say": "Tells Word to look again and show the new result. The key is F9."
+    }
+   ],
+   "steps": [
+    "Click where the reference goes.",
+    "Click <strong>Cross-reference</strong> and choose the type.",
+    "Choose what it shows, and which heading or figure.",
+    "After changes, update all fields."
+   ],
+   "word": {
+    "path": "References > Captions > Cross-reference (also Insert > Links)",
+    "note": "<strong>F9</strong> updates the selected field. <kbd>Ctrl</kbd> + <kbd>A</kbd> and then <kbd>F9</kbd> updates all of them. On a Mac: <kbd>Command</kbd> + <kbd>A</kbd>, then <kbd>F9</kbd> (perhaps with <kbd>Fn</kbd>)."
+   },
+   "images": [
+    {
+     "src": "word-advanced/cross-reference.svg",
+     "alt": "The words see 3.2 on page 5 are two fields. They look at the heading. After a change, they are old until you press F9",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Send the reader to a heading",
+    "intro": "<p>In the place of <strong>PLACE</strong>, show the number of <strong>Weather</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Welcome",
+       "m": [
+        [
+         7,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4 hn"
+      },
+      {
+       "t": "Before you sail, read PLACE."
+      },
+      {
+       "t": "On the water",
+       "m": [
+        [
+         12,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4 hn"
+      },
+      {
+       "t": "Weather",
+       "m": [
+        [
+         7,
+         "s:16 c:teal"
+        ]
+       ],
+       "f": "st:h2 sb:8 sa:4 hn"
+      },
+      {
+       "t": "We do not sail when the wind is stronger than force 5."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "xref",
+      "styles",
+      "multi"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "styles": {
+      "h1": {
+       "l": "s:20 c:teal",
+       "f": "sb:18 sa:4 hn"
+      },
+      "h2": {
+       "l": "s:16 c:teal",
+       "f": "sb:8 sa:4 hn"
+      },
+      "h3": {
+       "l": "s:14 c:teal",
+       "f": "sb:8 sa:4 hn"
+      }
+     }
+    },
+    "explain": [
+     "The line says: Before you sail, read 2.1."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Enter at the start of a heading",
+     "why": "The reference moves to the new line above it.",
+     "right": "Press Enter at the end of the paragraph before"
+    },
+    {
+     "wrong": "Only looking at the screen",
+     "why": "The fields are old until you update them.",
+     "right": "Ctrl + A, then F9"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Insert the number",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Welcome",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "Before you sail, read PLACE."
+       },
+       {
+        "t": "On the water",
+        "m": [
+         [
+          12,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "Weather",
+        "m": [
+         [
+          7,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4 hn"
+       },
+       {
+        "t": "We do not sail when the wind is stronger than force 5."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "xref",
+       "styles",
+       "multi"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 c:teal",
+        "f": "sb:18 sa:4 hn"
+       },
+       "h2": {
+        "l": "s:16 c:teal",
+        "f": "sb:8 sa:4 hn"
+       },
+       "h3": {
+        "l": "s:14 c:teal",
+        "f": "sb:8 sa:4 hn"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Welcome",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "Before you sail, read ￼.",
+        "m": [
+         [
+          22,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.6;0.1;line;0,0,0,0;REF%20_Ref1%20%5Cr%20%5Ch;%3D2.1"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "On the water",
+        "m": [
+         [
+          12,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "Weather",
+        "m": [
+         [
+          7,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4 hn rf:1"
+       },
+       {
+        "t": "We do not sail when the wind is stronger than force 5."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 c:teal",
+        "f": "sb:18 sa:4 hn"
+       },
+       "h2": {
+        "l": "s:16 c:teal",
+        "f": "sb:8 sa:4 hn"
+       },
+       "h3": {
+        "l": "s:14 c:teal",
+        "f": "sb:8 sa:4 hn"
+       }
+      }
+     },
+     "explain": "<ol><li>Select PLACE. Cross-reference: Heading, Heading number, 2.1 Weather.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Use a cross-reference for every “see 3.2” and “on page 5”.",
+    "At the end, press Ctrl + A and then F9."
+   ]
+  },
+  {
+   "id": "footnotes-and-endnotes",
+   "lesson": "footnotes-and-endnotes",
+   "title": "Footnotes and endnotes",
+   "intro": "<p>Use a note for something that only some readers need.</p>",
+   "terms": [
+    {
+     "term": "Footnote",
+     "say": "A short extra note at the foot of the same page."
+    },
+    {
+     "term": "Endnote",
+     "say": "A short extra note at the end of the document."
+    },
+    {
+     "term": "Reference mark",
+     "say": "The small number in the text that belongs to a note."
+    }
+   ],
+   "steps": [
+    "Click right after the word or the full stop.",
+    "Click <strong>Insert Footnote</strong> or <strong>Insert Endnote</strong>.",
+    "Type the note."
+   ],
+   "word": {
+    "path": "References > Footnotes > Insert Footnote or Insert Endnote",
+    "win": "Ctrl + Alt + F",
+    "note": "These keys make a footnote. For an endnote: <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>D</kbd>. Word jumps to the place of the note, and you type there. On our page, you type the note in a box."
+   },
+   "images": [
+    {
+     "src": "word-advanced/footnotes-endnotes.svg",
+     "alt": "On the left, a footnote: the text is at the foot of the same page. On the right, an endnote: the text is at the end of the document",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "What is a buoy?",
+    "intro": "<p>After <strong>red buoy.</strong>, add the footnote <strong>A buoy is a ball that floats on the water.</strong></p>",
+    "doc": {
+     "paras": [
+      "The race starts at the red buoy. It has two rounds."
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "notes"
+     ],
+     "page": {
+      "flow": true,
+      "size": "a5",
+      "margins": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ]
+     }
+    },
+    "explain": [
+     "Word writes 1 in the text and at the foot of the page."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Deleting only the text of the note",
+     "why": "The number stays.",
+     "right": "Delete the number in the text: the note goes too"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Add the footnote",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       "The race starts at the red buoy. It has two rounds."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "notes"
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ]
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "The race starts at the red buoy.￼ It has two rounds.",
+        "m": [
+         [
+          32,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.2;0.1;line;0,0,0,0;NOTE%20foot%201%20%22A%20buoy%20is%20a%20ball%20that%20floats%20on%20the%20water.%22"
+         ],
+         [
+          19,
+          ""
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "explain": "<ol><li>Click after red buoy. Insert Footnote and type the text.</li></ol>"
+    }
+   ],
+   "remember": [
+    "A footnote is at the foot of the page. An endnote is at the end of the document.",
+    "Put the number after the full stop. Word counts the notes."
+   ]
+  },
+  {
+   "id": "contents-list-your-way",
+   "lesson": "contents-list-your-way",
+   "title": "A contents list your way",
+   "intro": "<p>In <strong>Custom Table of Contents</strong>, you choose the levels and the <strong>tab leader</strong>.</p>",
+   "terms": [
+    {
+     "term": "Tab leader",
+     "say": "The dots or the line between the words and the page number."
+    }
+   ],
+   "steps": [
+    "Click where the list goes.",
+    "Click <strong>Table of Contents</strong> &gt; <strong>Custom Table of Contents</strong>.",
+    "Choose the tab leader and the levels.",
+    "Update the entire table at the end."
+   ],
+   "word": {
+    "path": "References > Table of Contents > Custom Table of Contents",
+    "note": "<strong>Show levels</strong> is the number of heading levels. <strong>Tab leader</strong> is the dots. Word asks if you want to replace the list that is there: click <strong>Yes</strong>."
+   },
+   "images": [
+    {
+     "src": "word-advanced/contents-list-settings.svg",
+     "alt": "The same contents list with two levels and dots, and with one level and no dots",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two levels",
+    "intro": "<p>Make a list with dots and two levels on the empty line.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Safety Handbook",
+       "m": [
+        [
+         15,
+         "s:28"
+        ]
+       ],
+       "f": "st:title ls:1 sa:4"
+      },
+      {
+       "t": ""
+      },
+      {
+       "t": "\f"
+      },
+      {
+       "t": "Welcome",
+       "m": [
+        [
+         7,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4 hn"
+      },
+      {
+       "t": "This handbook is for everybody who sails with us: members, teachers and visitors. Please read it before your first lesson."
+      },
+      {
+       "t": "On the land",
+       "m": [
+        [
+         11,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4 hn"
+      },
+      {
+       "t": "What to wear",
+       "m": [
+        [
+         12,
+         "s:16 c:teal"
+        ]
+       ],
+       "f": "st:h2 sb:8 sa:4 hn"
+      },
+      {
+       "t": "Wear a life jacket on the jetty, even on a calm day. Choose shoes that can get wet."
+      },
+      {
+       "t": "Moving the boats",
+       "m": [
+        [
+         16,
+         "s:16 c:teal"
+        ]
+       ],
+       "f": "st:h2 sb:8 sa:4 hn"
+      },
+      {
+       "t": "A boat is heavy. Ask for help before you move one."
+      },
+      {
+       "t": "With a trolley",
+       "m": [
+        [
+         14,
+         "s:14 c:teal"
+        ]
+       ],
+       "f": "st:h3 sb:8 sa:4 hn"
+      },
+      {
+       "t": "Two people push the trolley. One person walks in front and looks out for others."
+      },
+      {
+       "t": "By hand",
+       "m": [
+        [
+         7,
+         "s:14 c:teal"
+        ]
+       ],
+       "f": "st:h3 sb:8 sa:4 hn"
+      },
+      {
+       "t": "Four people lift the boat together. One of them counts to three."
+      },
+      {
+       "t": "On the water",
+       "m": [
+        [
+         12,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4 hn"
+      },
+      {
+       "t": "Never sail alone. Tell the teacher when you leave the jetty and when you are back."
+      },
+      {
+       "t": "Weather",
+       "m": [
+        [
+         7,
+         "s:16 c:teal"
+        ]
+       ],
+       "f": "st:h2 sb:8 sa:4 hn"
+      },
+      {
+       "t": "We do not sail when the wind is stronger than force 5."
+      },
+      {
+       "t": "Signals",
+       "m": [
+        [
+         7,
+         "s:16 c:teal"
+        ]
+       ],
+       "f": "st:h2 sb:8 sa:4 hn"
+      },
+      {
+       "t": "One long whistle means stop. Three short whistles mean: come back to the jetty."
+      },
+      {
+       "t": "After sailing",
+       "m": [
+        [
+         13,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4 hn"
+      },
+      {
+       "t": "Wash the boat with clean water. Hang up the sail so that it can dry."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "toc"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "styles": {
+      "h1": {
+       "l": "s:20 c:teal",
+       "f": "sb:18 sa:4 hn"
+      },
+      "h2": {
+       "l": "s:16 c:teal",
+       "f": "sb:8 sa:4 hn"
+      },
+      "h3": {
+       "l": "s:14 c:teal",
+       "f": "sb:8 sa:4 hn"
+      }
+     }
+    },
+    "explain": [
+     "With a trolley and By hand are level 3, so they are not in the list."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing in the list",
+     "why": "It is gone after the next update.",
+     "right": "Change the heading, then update"
+    },
+    {
+     "wrong": "Page numbers only",
+     "why": "New headings are missing.",
+     "right": "Update entire table"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make the list",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Safety Handbook",
+        "m": [
+         [
+          15,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Welcome",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "This handbook is for everybody who sails with us: members, teachers and visitors. Please read it before your first lesson."
+       },
+       {
+        "t": "On the land",
+        "m": [
+         [
+          11,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "What to wear",
+        "m": [
+         [
+          12,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4 hn"
+       },
+       {
+        "t": "Wear a life jacket on the jetty, even on a calm day. Choose shoes that can get wet."
+       },
+       {
+        "t": "Moving the boats",
+        "m": [
+         [
+          16,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4 hn"
+       },
+       {
+        "t": "A boat is heavy. Ask for help before you move one."
+       },
+       {
+        "t": "With a trolley",
+        "m": [
+         [
+          14,
+          "s:14 c:teal"
+         ]
+        ],
+        "f": "st:h3 sb:8 sa:4 hn"
+       },
+       {
+        "t": "Two people push the trolley. One person walks in front and looks out for others."
+       },
+       {
+        "t": "By hand",
+        "m": [
+         [
+          7,
+          "s:14 c:teal"
+         ]
+        ],
+        "f": "st:h3 sb:8 sa:4 hn"
+       },
+       {
+        "t": "Four people lift the boat together. One of them counts to three."
+       },
+       {
+        "t": "On the water",
+        "m": [
+         [
+          12,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "Never sail alone. Tell the teacher when you leave the jetty and when you are back."
+       },
+       {
+        "t": "Weather",
+        "m": [
+         [
+          7,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4 hn"
+       },
+       {
+        "t": "We do not sail when the wind is stronger than force 5."
+       },
+       {
+        "t": "Signals",
+        "m": [
+         [
+          7,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4 hn"
+       },
+       {
+        "t": "One long whistle means stop. Three short whistles mean: come back to the jetty."
+       },
+       {
+        "t": "After sailing",
+        "m": [
+         [
+          13,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "Wash the boat with clean water. Hang up the sail so that it can dry."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "toc"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 c:teal",
+        "f": "sb:18 sa:4 hn"
+       },
+       "h2": {
+        "l": "s:16 c:teal",
+        "f": "sb:8 sa:4 hn"
+       },
+       "h3": {
+        "l": "s:14 c:teal",
+        "f": "sb:8 sa:4 hn"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Safety Handbook",
+        "m": [
+         [
+          15,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Contents",
+        "m": [
+         [
+          8,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:toct sb:12 sa:4 tl:2d"
+       },
+       {
+        "t": "1 Welcome\t2",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "2 On the land\t2",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "2.1 What to wear\t2",
+        "f": "st:toc2 sa:6 in:1"
+       },
+       {
+        "t": "2.2 Moving the boats\t2",
+        "f": "st:toc2 sa:6 in:1"
+       },
+       {
+        "t": "3 On the water\t3",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "3.1 Weather\t3",
+        "f": "st:toc2 sa:6 in:1"
+       },
+       {
+        "t": "3.2 Signals\t3",
+        "f": "st:toc2 sa:6 in:1"
+       },
+       {
+        "t": "4 After sailing\t3",
+        "f": "st:toc1 sa:6"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Welcome",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "This handbook is for everybody who sails with us: members, teachers and visitors. Please read it before your first lesson."
+       },
+       {
+        "t": "On the land",
+        "m": [
+         [
+          11,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "What to wear",
+        "m": [
+         [
+          12,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4 hn"
+       },
+       {
+        "t": "Wear a life jacket on the jetty, even on a calm day. Choose shoes that can get wet."
+       },
+       {
+        "t": "Moving the boats",
+        "m": [
+         [
+          16,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4 hn"
+       },
+       {
+        "t": "A boat is heavy. Ask for help before you move one."
+       },
+       {
+        "t": "With a trolley",
+        "m": [
+         [
+          14,
+          "s:14 c:teal"
+         ]
+        ],
+        "f": "st:h3 sb:8 sa:4 hn"
+       },
+       {
+        "t": "Two people push the trolley. One person walks in front and looks out for others."
+       },
+       {
+        "t": "By hand",
+        "m": [
+         [
+          7,
+          "s:14 c:teal"
+         ]
+        ],
+        "f": "st:h3 sb:8 sa:4 hn"
+       },
+       {
+        "t": "Four people lift the boat together. One of them counts to three."
+       },
+       {
+        "t": "On the water",
+        "m": [
+         [
+          12,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "Never sail alone. Tell the teacher when you leave the jetty and when you are back."
+       },
+       {
+        "t": "Weather",
+        "m": [
+         [
+          7,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4 hn"
+       },
+       {
+        "t": "We do not sail when the wind is stronger than force 5."
+       },
+       {
+        "t": "Signals",
+        "m": [
+         [
+          7,
+          "s:16 c:teal"
+         ]
+        ],
+        "f": "st:h2 sb:8 sa:4 hn"
+       },
+       {
+        "t": "One long whistle means stop. Three short whistles mean: come back to the jetty."
+       },
+       {
+        "t": "After sailing",
+        "m": [
+         [
+          13,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 hn"
+       },
+       {
+        "t": "Wash the boat with clean water. Hang up the sail so that it can dry."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "h1": {
+        "l": "s:20 c:teal",
+        "f": "sb:18 sa:4 hn"
+       },
+       "h2": {
+        "l": "s:16 c:teal",
+        "f": "sb:8 sa:4 hn"
+       },
+       "h3": {
+        "l": "s:14 c:teal",
+        "f": "sb:8 sa:4 hn"
+       }
+      }
+     },
+     "explain": "<ol><li>Custom Table of Contents: dots, 2 levels.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Choose the levels and the dots in Custom Table of Contents.",
+    "Update the entire table when a heading is new or has new words."
+   ]
+  },
+  {
+   "id": "first-odd-and-even-pages",
+   "lesson": "first-odd-and-even-pages",
+   "title": "First, odd and even pages",
+   "intro": "<p>Two tick boxes give some pages their own header and footer.</p>",
+   "terms": [
+    {
+     "term": "Different First Page",
+     "say": "Gives the first page its own header and footer."
+    },
+    {
+     "term": "Different Odd &amp; Even Pages",
+     "say": "Gives left and right pages their own headers and footers."
+    }
+   ],
+   "steps": [
+    "Double-click the header.",
+    "Tick <strong>Different First Page</strong> or <strong>Different Odd &amp; Even Pages</strong>.",
+    "Click <strong>Next</strong> to go to the next header.",
+    "Fill in each one, or leave it empty."
+   ],
+   "word": {
+    "path": "Double-click the header. Then Header & Footer > Options",
+    "note": "<strong>Next</strong> and <strong>Previous</strong> in the group Navigation go to the other headers. Word writes their name beside them, such as <strong>First Page Header</strong>."
+   },
+   "images": [
+    {
+     "src": "word-advanced/first-odd-even.svg",
+     "alt": "Four pages: the first has no header, page 2 has its number on the left, page 3 on the right, page 4 on the left",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A clean title page",
+    "intro": "<p>Take the header and the number away from page 1 only.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Safety Handbook",
+       "m": [
+        [
+         15,
+         "s:28"
+        ]
+       ],
+       "f": "st:title ls:1 sa:4"
+      },
+      {
+       "t": "Otter Bay Sailing School"
+      },
+      {
+       "t": "\f"
+      },
+      {
+       "t": "Welcome",
+       "m": [
+        [
+         7,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "This handbook is for everybody who sails with us: members, teachers and visitors. Please read it before your first lesson."
+      },
+      {
+       "t": "\f"
+      },
+      {
+       "t": "On the land",
+       "m": [
+        [
+         11,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "Wear a life jacket on the jetty, even on a calm day. Choose shoes that can get wet."
+      },
+      {
+       "t": "\f"
+      },
+      {
+       "t": "On the water",
+       "m": [
+        [
+         12,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "Never sail alone. Tell the teacher when you leave the jetty and when you are back."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "hf",
+      "hfopts"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "\t\tSafety Handbook",
+       "left"
+      ],
+      "f": [
+       "\t{PAGE}",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     }
+    },
+    "explain": [
+     "Pages 2 to 4 do not change."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Deleting the header on page 1",
+     "why": "It is gone on all pages.",
+     "right": "Different First Page"
+    },
+    {
+     "wrong": "Only one of two footers",
+     "why": "Every second page has no number.",
+     "right": "Fill in the odd and the even footer"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Clean page 1",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Safety Handbook",
+        "m": [
+         [
+          15,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Otter Bay Sailing School"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Welcome",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "This handbook is for everybody who sails with us: members, teachers and visitors. Please read it before your first lesson."
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "On the land",
+        "m": [
+         [
+          11,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Wear a life jacket on the jetty, even on a calm day. Choose shoes that can get wet."
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "On the water",
+        "m": [
+         [
+          12,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Never sail alone. Tell the teacher when you leave the jetty and when you are back."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "hf",
+       "hfopts"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "\t\tSafety Handbook",
+        "left"
+       ],
+       "f": [
+        "\t{PAGE}",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Safety Handbook",
+        "m": [
+         [
+          15,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Otter Bay Sailing School"
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Welcome",
+        "m": [
+         [
+          7,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "This handbook is for everybody who sails with us: members, teachers and visitors. Please read it before your first lesson."
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "On the land",
+        "m": [
+         [
+          11,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Wear a life jacket on the jetty, even on a calm day. Choose shoes that can get wet."
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "On the water",
+        "m": [
+         [
+          12,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Never sail alone. Tell the teacher when you leave the jetty and when you are back."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "\t\tSafety Handbook",
+        "left"
+       ],
+       "f": [
+        "\t{PAGE}",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": "",
+       "df": true,
+       "h1": [
+        "",
+        "left"
+       ],
+       "f1": [
+        "",
+        "left"
+       ]
+      }
+     },
+     "explain": "<ol><li>Edit Header on page 1. Click Different First Page.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Use Different First Page for a clean title page.",
+    "For paper with two printed sides, put the page number on the outside edge."
+   ]
+  },
+  {
+   "id": "page-numbers-in-parts",
+   "lesson": "page-numbers-in-parts",
+   "title": "Page numbers in parts",
+   "intro": "<p>Each section can have its own <strong>number format</strong> and its own start.</p>",
+   "terms": [
+    {
+     "term": "Number format",
+     "say": "The kind of number: 1, 2, 3 or i, ii, iii or a, b, c."
+    },
+    {
+     "term": "Start at",
+     "say": "The number of the first page in a section."
+    }
+   ],
+   "steps": [
+    "Insert a <strong>next page section break</strong>.",
+    "Open the footer in section 1: <strong>Format Page Numbers</strong>, i, ii, iii.",
+    "Open the footer in section 2: 1, 2, 3 and <strong>Start at 1</strong>.",
+    "Update the contents list."
+   ],
+   "word": {
+    "path": "Header & Footer > Page Number > Format Page Numbers",
+    "note": "If the two sections also need <strong>different words</strong> in the header, turn off <strong>Link to Previous</strong> first. For different numbers alone, you do not need that."
+   },
+   "images": [
+    {
+     "src": "word-advanced/page-numbers-in-parts.svg",
+     "alt": "Section 1 with the contents list has the pages i and ii. After a next page section break, section 2 starts again at 1",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "i, ii and then 1",
+    "intro": "<p>The section break is there. Set the numbers of both sections.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Safety Handbook",
+       "m": [
+        [
+         15,
+         "s:28"
+        ]
+       ],
+       "f": "st:title ls:1 sa:4"
+      },
+      {
+       "t": "Before you start",
+       "m": [
+        [
+         16,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "This part tells you how to use the handbook."
+      },
+      {
+       "t": "\f"
+      },
+      {
+       "t": "Words you need",
+       "m": [
+        [
+         14,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "A jetty is a long platform where boats stop."
+      },
+      {
+       "t": " ",
+       "f": "sx:1,1.25,,0;0;1.8,1.8,1.8,1.8;0"
+      },
+      {
+       "t": "On the land",
+       "m": [
+        [
+         11,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "Wear a life jacket on the jetty, even on a calm day. Choose shoes that can get wet."
+      },
+      {
+       "t": "\f"
+      },
+      {
+       "t": "On the water",
+       "m": [
+        [
+         12,
+         "s:20 c:teal"
+        ]
+       ],
+       "f": "st:h1 sb:18 sa:4"
+      },
+      {
+       "t": "Never sail alone. Tell the teacher when you leave the jetty and when you are back."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "hf",
+      "hfopts",
+      "numfmt"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "\t{PAGE}",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     }
+    },
+    "explain": [
+     "Before you start is page i.",
+     "On the land is page 1."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A page break in place of a section break",
+     "why": "Both parts have the same kind of numbers.",
+     "right": "Section break (next page)"
+    },
+    {
+     "wrong": "Continue from previous section",
+     "why": "The report starts at 3.",
+     "right": "Start at 1"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Two kinds of numbers",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Safety Handbook",
+        "m": [
+         [
+          15,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Before you start",
+        "m": [
+         [
+          16,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "This part tells you how to use the handbook."
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Words you need",
+        "m": [
+         [
+          14,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "A jetty is a long platform where boats stop."
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;1.8,1.8,1.8,1.8;0"
+       },
+       {
+        "t": "On the land",
+        "m": [
+         [
+          11,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Wear a life jacket on the jetty, even on a calm day. Choose shoes that can get wet."
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "On the water",
+        "m": [
+         [
+          12,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Never sail alone. Tell the teacher when you leave the jetty and when you are back."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "hf",
+       "hfopts",
+       "numfmt"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "\t{PAGE}",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Safety Handbook",
+        "m": [
+         [
+          15,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Before you start",
+        "m": [
+         [
+          16,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "This part tells you how to use the handbook."
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "Words you need",
+        "m": [
+         [
+          14,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "A jetty is a long platform where boats stop."
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;1.8,1.8,1.8,1.8;0 pn:i_"
+       },
+       {
+        "t": "On the land",
+        "m": [
+         [
+          11,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Wear a life jacket on the jetty, even on a calm day. Choose shoes that can get wet."
+       },
+       {
+        "t": "\f"
+       },
+       {
+        "t": "On the water",
+        "m": [
+         [
+          12,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "Never sail alone. Tell the teacher when you leave the jetty and when you are back."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "\t{PAGE}",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": "",
+       "pn": "1_1"
+      }
+     },
+     "explain": "<ol><li>Section 1: i, ii, iii.</li><li>Section 2: 1, 2, 3 and Start at 1.</li></ol>"
+    }
+   ],
+   "remember": [
+    "First a Next Page section break. Then Format Page Numbers in each section.",
+    "Section 1: i, ii, iii. Section 2: 1, 2, 3 and Start at 1."
+   ]
+  }
+ ]
+}

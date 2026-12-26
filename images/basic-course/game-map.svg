@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A map of the finished program. Lines 10 to 159 load the pictures. Lines 160 to 295 start a new game. Lines 300 to 710 are the game loop. Lines 800 to 975 are the pictures. Lines 1000 to 1940 are hits, catches and power-ups. Lines 2000 to 2780 are waves, the boss and the best score. Lines 3000 to 3075 are the boss picture. Line 4000 is the title.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The map of your game</text>
+  <text x="24" y="89" font-size="22" text-anchor="start" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">10 to 159</text>
+  <rect x="212" y="60" width="404" height="42" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="414" y="89" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Load the pictures</text>
+  <text x="24" y="139" font-size="22" text-anchor="start" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">160 to 295</text>
+  <rect x="212" y="110" width="404" height="42" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="414" y="139" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Start a new game</text>
+  <text x="24" y="189" font-size="22" text-anchor="start" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">300 to 710</text>
+  <rect x="212" y="160" width="404" height="42" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="414" y="189" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The game loop</text>
+  <text x="24" y="239" font-size="22" text-anchor="start" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">800 to 975</text>
+  <rect x="212" y="210" width="404" height="42" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="414" y="239" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">DATA: five pictures</text>
+  <text x="24" y="289" font-size="22" text-anchor="start" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1000 to 1940</text>
+  <rect x="212" y="260" width="404" height="42" rx="8" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="414" y="289" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Hits, catches, power-ups, the end</text>
+  <text x="24" y="339" font-size="22" text-anchor="start" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">2000 to 2780</text>
+  <rect x="212" y="310" width="404" height="42" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="414" y="339" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Waves, boss, best score</text>
+  <text x="24" y="389" font-size="22" text-anchor="start" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">3000 to 3075</text>
+  <rect x="212" y="360" width="404" height="42" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="3"/>
+  <text x="414" y="389" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">DATA: the boss</text>
+  <text x="24" y="439" font-size="22" text-anchor="start" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">4000 to 4120</text>
+  <rect x="212" y="410" width="404" height="42" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="414" y="439" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The title screen</text>
+</svg>

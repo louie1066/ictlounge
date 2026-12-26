@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four steps in a circle: test the game, see what is wrong, find the line, fix one thing. Then test again.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One bug at a time</text>
+  <rect x="40" y="80" width="240" height="112" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="160" y="126" font-size="29" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1. Test</text>
+  <text x="160" y="164" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Play one part.</text>
+  <rect x="360" y="80" width="240" height="112" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="480" y="126" font-size="29" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2. Look</text>
+  <text x="480" y="164" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">What is wrong?</text>
+  <rect x="360" y="292" width="240" height="112" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="480" y="338" font-size="29" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3. Find</text>
+  <text x="480" y="376" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Which line does it?</text>
+  <rect x="40" y="292" width="240" height="112" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="160" y="338" font-size="29" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4. Fix</text>
+  <text x="160" y="376" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Change one thing.</text>
+  <path d="M284 136H352" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <path d="M480 196V284" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <path d="M356 348H288" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <path d="M160 288V200" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <text x="320" y="456" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After each fix, test again.</text>
+</svg>
