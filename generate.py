@@ -6976,8 +6976,9 @@ PPT_SHAPES = {"text": ("Text Box", (0, 0, 1, 1)), "rect": ("Rectangle", (0, 0, 1
 PPT_PAINTS = {"teal": "#156082", "deep": "#0a3041", "white": "#ffffff", "paleyellow": "#fff6cc", "paleblue": "#dbeafe", "palegreen": "#dcfce7", "grey": "#a6a6a6", "yellow": "#ffff00", "red": "#ff0000", "darkred": "#7f1d1d",
               "darkgreen": "#14532d", "darkblue": "#002060", "purple": "#7030a0", "black": "#000000", "orange": "#ffc000", "blue": "#0070c0", "green": "#00b050"}   # as PAINTS there
 # PowerPoint for IGCSE ICT Section 3 (see part 3 at the top of js/powerpoint-igcse.js): more shapes, as SHAPES there, more keys of shapes, pictures and tables, and the keys of its checks
-PPT_MORE_SHAPES = {"line": ("Line", (0, 0, 1, 1)), "arrow": ("Arrow", (0, 0, 1, 1)), "crect": ("Rectangular Callout", (0, 0, 1, 1)), "cround": ("Rounded Callout", (0.03, 0.03, 0.97, 0.97)), "coval": ("Oval Callout", (0.146, 0.146, 0.854, 0.854))}
-PPT_MORE_KEYS = {"lk", "alt", "deco", "fx", "fy", "hd", "tx", "ty"}
+PPT_MORE_SHAPES = {"line": ("Line", (0, 0, 1, 1)), "arrow": ("Arrow", (0, 0, 1, 1)), "crect": ("Rectangular Callout", (0, 0, 1, 1)), "cround": ("Rounded Callout", (0.03, 0.03, 0.97, 0.97)), "coval": ("Oval Callout", (0.146, 0.146, 0.854, 0.854)),
+                   "sunny": ("Sun", (0.3, 0.3, 0.7, 0.7)), "abprev": ("Action Button Back", (0, 0, 1, 1)), "abnext": ("Action Button Next", (0, 0, 1, 1)), "abfirst": ("Action Button Beginning", (0, 0, 1, 1)), "ablast": ("Action Button End", (0, 0, 1, 1)), "abhome": ("Action Button Home", (0, 0, 1, 1)), "abblank": ("Action Button Blank", (0, 0, 1, 1))}
+PPT_MORE_KEYS = {"lk", "alt", "deco", "fx", "fy", "hd", "tx", "ty", "ln", "lt"}
 PPT_MORE_CHECKS = {"exact": {"of", "w", "h", "x", "y", "says", "fill", "line", "wt", "whole", "straight"}, "points": {"of", "to", "at", "part", "from"}, "tidy": set(), "alttext": {"of", "is", "min", "deco"}, "cells": {"of", "is", "shade", "valign"},
                    "plot": {"kind", "cells", "title", "cat", "val", "min", "max", "unit", "labels", "place", "legend", "pull", "side", "full"}}
 # Section 4 (part 4 there): more kinds of chart, more keys of a chart, and data files to copy from ("sheets" in a deck)
@@ -6989,7 +6990,11 @@ PPT_MEDIA = {"marblerun": ("marble-run.mp4", "video"), "windturbine": ("wind-tur
              "spinningwheel": ("spinning-wheel.gif", "gif"), "hotchocolate": ("hot-chocolate.gif", "gif"), "wheelstill": ("spinning-wheel.png", "still"), "chocolatestill": ("hot-chocolate.png", "still")}
 PPT_MORE_CHECKS |= {"media": {"of", "start", "hide", "side", "corner"}, "hidden": {"slides"}, "moving": {"of", "is", "by"}}
 PPT_WHOLE_CHECKS = {"tidy", "hidden", "moving"}   # these need no "slide"
-SLIDE_CHECK_TYPES |= {"media", "hidden", "moving"}
+# Section 6 (part 6 there): links, on words ("ln:s3" in a look) and on objects ("ln"). The checks link and tested
+PPT_LINK = r"(?:s\d{1,3}|next|prev|first|last|end|[fw]\.[\w.%-]+|m\.[\w.%-]+(?:![\w.%-]*)?)(?:~[\w.%-]+)?"
+PPT_MORE_CHECKS |= {"link": {"words", "of", "to", "file", "mail", "subject", "tip", "gone"}, "tested": set()}
+PPT_WHOLE_CHECKS |= {"tested"}
+SLIDE_CHECK_TYPES |= {"media", "hidden", "moving", "link", "tested"}
 PPT_SHAPE_KEYS = {"gone", "words", "fill", "line", "wt", "min_size", "contrast", "fits", "round", "inside", "clear", "apart", "min_w", "max_w", "side", "front_of", "behind", "near", "on"}
 # From Section 7: table (a table on slide "slide" is as asked, with any of PPT_TABLE_KEYS, see badTable in js/powerpoint-course.js). "cells": the words of every cell; "any": the rows under the first one can be in any order.
 PPT_TSTYLES = {"medium": "Medium", "light": "Light", "dark": "Dark", "grid": "Table Grid"}   # as TSTYLES there
@@ -7006,7 +7011,7 @@ PPT_MOVE_KEYS = {"transition": {"is", "min", "max", "to", "none", "same"}, "anim
 # for Rehearse Timings), print (Print was clicked with the layout "is": full, three or notes) and pdf (a PDF of the slides as they are now: "name", "folder")
 PPT_END_KEYS = {"notes": {"min", "max", "has"}, "number": {"title", "is"}, "footer": {"title", "is", "has"}, "reading": {"order"}, "access": set(), "presenter": {"black", "jump"}, "rehearse": set(), "print": {"is"}, "pdf": {"name", "folder"}}
 PPT_CHART_KEYS = {"gone", "kind", "cells", "max_cats", "title", "labels", "alt", "inside", "clear", "apart"}
-PPT_LOOK = re.compile(r"(b|i|u|f:(aptos|arial|calibri|comic|georgia|impact|times|verdana)|s:(10|12|14|16|18|20|24|28|32|36|40|44|48|54|60)|c:(auto|white|darkred|red|orange|yellow|lightgreen|green|lightblue|blue|darkblue|purple|lightgrey))")
+PPT_LOOK = re.compile(r"(b|i|u|f:(aptos|arial|calibri|comic|georgia|impact|times|verdana)|s:(10|12|14|16|18|20|24|28|32|36|40|44|48|54|60)|c:(auto|white|darkred|red|orange|yellow|lightgreen|green|lightblue|blue|darkblue|purple|lightgrey)|ln:[\w.%~!-]+)")
 PPT_LINE = re.compile(r"(al:(left|center|right|justify)|ls:(1\.5|2|2\.5|3)|lv:[12]|li:none)")
 PPT_SKIN = re.compile(r"(?:th:(harbour|meadow|sunset))? ?(?:v:([2-4]))? ?(?:bg:(white|paleyellow|paleblue|palegreen|grey|yellow|red|darkred|darkgreen|darkblue|purple|black))? ?(?:fo:(aptos|georgia|verdana|impact|arial))?")   # Section 4: a theme and a background, as changeSkin() in js/powerpoint-course.js writes them
 # PowerPoint for IGCSE ICT Section 2: "master" in a deck, the look of the slide master as one short text (see the top of js/powerpoint-igcse.js). The checks: master ("want": such a text) and follows ("slides", or all)
@@ -7159,8 +7164,11 @@ def ppt_deck_problem(deck):
             if p.get("lp", "in") not in {"pie": ("in", "ctr", "fit"), "stack": ("in",), "sbar": ("in",)}.get(p["chart"], ("in", "ctr")) or p.get("lg", "r") not in ("r", "t") or (p.keys() & {"lc", "ex"}) and p["chart"] != "pie" \
                     or "lc" in p and p.get("lab", "") != {"n": "", "nv": "value", "np": "percent", "vp": "percent", "nvp": "percent"}.get(p["lc"]) or "ex" in p and (len(p["ex"]) != len(t) - 1 or not any(p["ex"]) or any(not isinstance(v, int) or not 0 <= v <= 100 for v in p["ex"])):
                 return f"slide {n} has a chart with labels, a legend or a sector that js/powerpoint-igcse.js does not know: {p}"
-        if any(p.get("pic") not in PPT_PICS | PPT_MEDIA or not {"x", "y", "w", "h"} <= set(p) or set(p) - {"pic", "x", "y", "w", "h", "crop", "alt", "deco", "box", "grp", "lk", "st", "hs"} for p in s.get("pics", []) if "shape" not in p and "table" not in p and "chart" not in p):
+        if any(p.get("pic") not in PPT_PICS | PPT_MEDIA or not {"x", "y", "w", "h"} <= set(p) or set(p) - {"pic", "x", "y", "w", "h", "crop", "alt", "deco", "box", "grp", "lk", "st", "hs", "ln"} for p in s.get("pics", []) if "shape" not in p and "table" not in p and "chart" not in p):
             return f'slide {n} has a picture that needs a "pic" from {", ".join(PPT_PICS)}, and "x", "y", "w" and "h" in cm'
+        for ln in [p["ln"] for p in s.get("pics", []) if "ln" in p] + re.findall(r"\bln:([^\s\"]+)", json.dumps([s.get(b, "") for b in PPT_LAYOUTS[s["layout"]]])):
+            if not re.fullmatch(PPT_LINK, ln):
+                return f"slide {n} has a link that js/powerpoint-igcse.js does not know: {ln}"
         for line in (x for b in PPT_LAYOUTS[s["layout"]] for x in ppt_lines(s.get(b, ""))):   # the formats of Section 3
             looks = [look for _, look in line["m"]]
             if any(not PPT_LOOK.fullmatch(w) for look in looks for w in look.split()) or any(not PPT_LINE.fullmatch(w) for w in line["f"].split()):
@@ -7251,7 +7259,7 @@ def load_pycourse(slug):
                     if check["type"] in ("master", "follows", "room") and course["lang"] == "slides" and (set(check) - {"type", "label", "fail", "want" if check["type"] == "master" else "slides" if check["type"] == "follows" else "type"} or check["type"] == "master" and not (check.get("want") and PPT_MASTER.fullmatch(check["want"]))
                                                                                                 or slug != "powerpoint-igcse" or "{got}" not in check["fail"]):
                         sys.exit(f"{where}: a {check['type']} check needs {{got}} in its fail message and a \"want\" as a master text, and only js/powerpoint-igcse.js knows it")
-                    if check["type"] in PPT_MORE_CHECKS and course["lang"] == "slides" and (set(check) - {"type", "label", "fail", "slide"} - PPT_MORE_CHECKS[check["type"]] or check["type"] not in PPT_WHOLE_CHECKS and not check.get("slide") or check["type"] not in ("tidy", "cells", "plot", "hidden") and not check.get("of")
+                    if check["type"] in PPT_MORE_CHECKS and course["lang"] == "slides" and (set(check) - {"type", "label", "fail", "slide"} - PPT_MORE_CHECKS[check["type"]] or check["type"] not in PPT_WHOLE_CHECKS and not check.get("slide") or check["type"] not in ("tidy", "cells", "plot", "hidden", "tested") and not check.get("of") and not check.get("words")
                                                                                              or slug != "powerpoint-igcse" or "{got}" not in check["fail"]):
                         sys.exit(f"{where}: a {check['type']} check needs {{got}} in its fail message, \"slide\", \"of\" and only its own keys, and only js/powerpoint-igcse.js knows it")
                     if check["type"] == "chart" and course["lang"] == "slides" and not (check.get("slide") and set(check) - {"type", "label", "fail", "slide"} <= PPT_CHART_KEYS):
@@ -8130,7 +8138,7 @@ def ppt_parts(line):
     out, at = "", 0
     for n, look in line["m"] or [[len(line["t"]), ""]]:
         bit = esc(line["t"][at:at + n])
-        cls = " ".join(("ppt-" if w.startswith("s:") else "wd-") + w.replace(":", "-") for w in look.split())
+        cls = " ".join("wd-ln" if w.startswith("ln:") else ("ppt-" if w.startswith("s:") else "wd-") + w.replace(":", "-") for w in look.split())
         out, at = out + (f'<span class="{cls}">{bit}</span>' if cls else bit), at + n
     return out
 
@@ -8172,8 +8180,25 @@ def ppt_outline(kind, w, h):
     return "M" + "L".join(f"{n(x)} {n(y)}" for x, y in points) + "Z"
 
 
+def ppt_button_path(k, w, h):
+    """The sun and the action buttons, as buttonPath() in js/powerpoint-igcse.js."""
+    n = lambda v: f"{math.floor(v * 100 + 0.5) / 100 + 0:g}"   # noqa: E731
+    p = lambda *l: "M" + "L".join(f"{n(a)} {n(b)}" for a, b in l) + "Z"   # noqa: E731
+    x, y, g = w / 2, h / 2, min(w, h) * 0.28
+    if k == "sunny":
+        out = f"M{n(w * 0.25)} {n(y)}A{n(w / 4)} {n(h / 4)} 0 1 1 {n(w * 0.75)} {n(y)}A{n(w / 4)} {n(h / 4)} 0 1 1 {n(w * 0.25)} {n(y)}Z"
+        return out + "".join(p(*((x + w * r * math.sin(a), y - h * r * math.cos(a)) for a, r in ((i * math.pi / 4, 0.5), (i * math.pi / 4 + 0.24, 0.31), (i * math.pi / 4 - 0.24, 0.31)))) for i in range(8))
+    sign = {"abnext": p((x - g, y - g), (x - g, y + g), (x + g, y)), "abprev": p((x + g, y - g), (x - g, y), (x + g, y + g)),
+            "abfirst": p((x + g, y - g), (x - g * 0.6, y), (x + g, y + g)) + p((x - g, y - g), (x - g, y + g), (x - g * 0.7, y + g), (x - g * 0.7, y - g)),
+            "ablast": p((x - g, y - g), (x - g, y + g), (x + g * 0.6, y)) + p((x + g * 0.7, y - g), (x + g * 0.7, y + g), (x + g, y + g), (x + g, y - g)),
+            "abhome": p((x, y - g), (x - g, y), (x - g * 0.7, y), (x - g * 0.7, y + g), (x + g * 0.7, y + g), (x + g * 0.7, y), (x + g, y))}.get(k, "")
+    return p((0, 0), (w, 0), (w, h), (0, h)) + sign
+
+
 def ppt_more_outline(o):
     """The drawing of a line, an arrow or a callout, in cm, as outline() and linePath() in js/powerpoint-igcse.js."""
+    if o["shape"] == "sunny" or o["shape"].startswith("ab"):
+        return ppt_button_path(o["shape"], o["w"], o["h"])
     n = lambda v: f"{math.floor(v * 100 + 0.5) / 100:g}"
     kind, w, h = o["shape"], o["w"], o["h"]
     if kind in ("line", "arrow"):
@@ -8574,6 +8599,11 @@ def ppt_chart_html(o):
             f'<svg viewBox="0 0 {o["w"]:g} {h:g}"{said}>{"".join(out)}</svg></span>')
 
 
+def ppt_linked(p, html):
+    """An object with a link has a small sign, as linkedPic() in js/powerpoint-igcse.js."""
+    return html if "ln" not in p else html.replace('class="ppt-otext"', 'class="ppt-otext is-linked"', 1) if p.get("lt") else html.replace('class="ppt-pic', 'class="ppt-pic is-linked', 1)
+
+
 def ppt_foot_html(slide, n):
     """The footer and the number of a slide (Section 9): the same as footHtml() in js/powerpoint-course.js."""
     return (f'<span class="ppt-foot">{esc(slide["footer"])}</span>' if slide.get("footer") else "") + (f'<span class="ppt-foot is-number">{n}</span>' if slide.get("number") else "")
@@ -8588,7 +8618,7 @@ def ppt_slide_html(slide, n):
         empty = not "".join(x["t"] for x in lines).strip()
         text = "".join(f'<span class="ppt-line{"" if x["t"].strip() else " is-empty"}{ppt_line_class(x["f"], b.startswith("body") and slide["layout"] != "section")}">{ppt_parts(x) or "<br>"}</span>' for x in lines)
         out += f'<span class="ppt-box ppt-box-{b} ppt-in-{slide["layout"]}{" is-empty" if empty else ""}">' + ("" if empty else f'<span class="ppt-text">{text}</span>') + "</span>"
-    return out + "".join(ppt_shape_html(p) if "shape" in p else ppt_table_html(p) if "table" in p else ppt_chart_html(p) if "chart" in p else ppt_pic_html(p) for p in slide.get("pics", [])) + ppt_foot_html(slide, n)
+    return out + "".join(ppt_linked(p, ppt_shape_html(p)) if "shape" in p else ppt_table_html(p) if "table" in p else ppt_chart_html(p) if "chart" in p else ppt_linked(p, ppt_pic_html(p)) for p in slide.get("pics", [])) + ppt_foot_html(slide, n)
 
 
 def pc_deck_static(deck, caption=""):

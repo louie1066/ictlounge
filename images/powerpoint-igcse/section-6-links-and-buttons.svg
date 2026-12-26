@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A slide with a blue link and a home button. An arrow goes from the link to another slide</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="14" y="24" width="270" height="190" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="5"/>
+  <text x="32" y="66" font-size="27" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Our courses</text>
+  <text x="32" y="112" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Try the <tspan fill="#0563c1" text-decoration="underline" font-weight="700">bread course</tspan></text>
+  <text x="32" y="146" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">or bake a cake</text>
+  <rect x="212" y="146" width="52" height="52" fill="#156082"/><path d="M238.0 157.44L223.44 172.0h4.368v14.560000000000002h20.384v-14.560000000000002h4.368z" fill="#ffffff"/>
+  <path d="M238 106l0 30l8 -7l7 15l8 -4l-7 -14l11 -1z" fill="#ffffff" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M150 218V268H232" fill="none" stroke="#475569" stroke-width="5"/>
+  <path d="M230 268H278" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="290" y="196" width="176" height="126" rx="3" fill="#ffffff" stroke="#475569" stroke-width="4"/>
+  <text x="306" y="236" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Bread</text>
+  <text x="306" y="272" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Four evenings</text>
+</svg>

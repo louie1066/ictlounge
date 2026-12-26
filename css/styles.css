@@ -9924,6 +9924,12 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .ppt-thumb-n.is-cut { color: var(--text-muted); background: linear-gradient(to bottom right, transparent 44%, currentColor 44%, currentColor 56%, transparent 56%) 0 0 / 1.15em 1.35em no-repeat; } .ppt-thumb.is-hiddenslide .ppt-slide { opacity: 0.45; }
 .ppt-static-n.is-cut::after { content: " (hidden)"; } .ppt-static-item:has(.ppt-static-n.is-cut) .ppt-slide { opacity: 0.5; }
 
+/* PowerPoint for IGCSE ICT Section 6: links (js/powerpoint-igcse.js, part 6). The blue of a link is dark enough on a white or a pale slide */
+.ppt-line .wd-ln, .wd-page .wd-ln, .ppt-otext.is-linked { color: #0563c1 !important; text-decoration: underline; } .ppt-shape .ppt-otext.is-linked { color: #ffffff !important; } .ppt-sh-text .ppt-otext.is-linked { color: #0563c1 !important; }
+.ppt-pic.is-linked:not(.ppt-clip)::before { content: "\1F517"; position: absolute; right: 0; top: 0; z-index: 1; padding: 0.1em 0.25em; font-size: 1.7cqw; line-height: 1.3; background: #ffffff; border-radius: 0 0 0 0.3em; } .ppt-show .ppt-pic.is-linked::before, .ppt-peek .ppt-pic.is-linked::before { content: none; }
+.ppt-show [data-ln] { cursor: pointer; } .ppt-show [data-ln]:focus-visible { outline: 0.4cqw solid #1d4ed8; outline-offset: 0.2cqw; }
+.lesson .ppt-linkwhat, .ppt-linkwhat { margin: 0 0 8px; font-weight: 700; } .ppt-linktabs { margin-bottom: 10px; } .ppt-linktip { flex: 1 0 100%; } .wd-form .wd-field[hidden] { display: none; }
+
 /* ---------- PowerPoint for IGCSE ICT (25 Dec 2026): the Insert Outline box (js/powerpoint-igcse.js), and .ppt-file: the words of a text file with an arrow for each tab, or with its style names ---------- */
 .lesson .ppt-files-where, .ppt-files-where { margin: 0 0 8px; color: var(--text); }
 .ppt-fromoutline { grid-column: 1 / -1; justify-self: start; }

@@ -435,8 +435,42 @@ async def main():
                 else:
                     for w in m[4].split(", "): v = re.match(r"([\d.]+) cm (.+)$", w); await cm3(SIDE[v[2]], v[1])
                 return True
+            # PowerPoint for IGCSE ICT, Section 6: links and action buttons
+            KINDS.update({"Sun": "sunny", **{"Action Button " + k: "ab" + v for k, v in (("Back", "prev"), ("Next", "next"), ("Beginning", "first"), ("End", "last"), ("Home", "home"), ("Blank", "blank"))}} if "link" in tools else {})
+            async def spot6(i, what):   # selects the words (in quotes) or the object
+                await go(i)
+                if what[0] != '"': await (pick_obj([what]) if what[-1].isdigit() else pick_pic(i, what)); return
+                await press(CUR + ".ppt-slide.is-live .ppt-box-body"); await select(pg, None, what[1:-1], False)
+            async def link_line(l):
+                opt = lambda k, v: pg.select_option(CUR + f"[data-link={k}]", v)   # noqa: E731
+                m = re.match(r'\[Remove Link (.+), slide (\d+)\]$', l)
+                if m: await spot6(int(m[2]) - 1, m[1]); await press(CUR + ".ppt-rb-unlink"); return True
+                if l == "[Test all the links]":
+                    for i in range(len(want)):
+                        k = 0
+                        while True:
+                            await go(i); await press(CUR + ".ppt-rb-here"); q = pg.locator(".ppt-show .wd-ln, .ppt-show .is-linked")
+                            if k < await q.count(): await (q.nth(k).tap() if phone else q.nth(k).click())
+                            else: k = -1
+                            await pg.wait_for_timeout(60)
+                            await (press(".ppt-show-btn >> text=End Show") if phone and await pg.locator(".ppt-show-btn >> text=End Show").count() else pg.keyboard.press("Escape")); await pg.wait_for_timeout(120)
+                            if k < 0: break
+                            k += 1
+                    return True
+                m = re.match(r"\[(Link|Action) (.+), slide (\d+): (.+?)(?:, ScreenTip (.+))?\]$", l)
+                if not m: return False
+                await spot6(int(m[3]) - 1, m[2]); await press(CUR + (".ppt-rb-link" if m[1] == "Link" else ".ppt-rb-action")); to = m[4]
+                if m[1] == "Action":
+                    if to.startswith("slide "): await opt("to", "slide"); await opt("n", to[6:])
+                    else: await opt("to", {"First Slide": "first", "Last Slide": "last", "Next Slide": "next", "Previous Slide": "prev"}[to])
+                elif to.startswith("file "): await press(CUR + "[data-kind=file]"); await opt("file", to[5:])
+                elif to.startswith("email "):
+                    a, _, su = to[6:].partition(", subject "); await press(CUR + "[data-kind=mail]"); await pg.fill(CUR + "[data-link=mail]", a); await pg.fill(CUR + "[data-link=subject]", su)
+                else: await opt("to", "s" + to[6:] if to.startswith("slide ") else {"First Slide": "first", "Last Slide": "last"}[to])
+                if m[5]: await pg.fill(CUR + "[data-link=tip]", m[5])
+                await press(CUR + ".ppt-link-ok"); return True
             for l in extra:
-                if await clip_line(l) or await more_line(l) or await chart_line(l) or await table_line(l) or await shape_line(l): continue
+                if "link" in tools and await link_line(l) or await clip_line(l) or await more_line(l) or await chart_line(l) or await table_line(l) or await shape_line(l): continue
                 m = re.match(r"\[(Insert|Delete|Picture|Alt text) (.+?)(?: on slide | from slide |, slide )(\d+)(?:: (.+))?\]$", l)   # Section 5
                 if m:
                     i, name = int(m[3]) - 1, m[2]

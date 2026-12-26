@@ -340,6 +340,80 @@ def section_5():
         basic.save(d, name)
 
 
+REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
+
+
+def go_to(part, where, tip=""):
+    """What a link needs: (r:id, action). where: a slide, "first" or an address (a file name, mailto: ...)."""
+    x = {} if not tip else {"tooltip": tip}
+    if where == "first":
+        return {"rid": "", "action": "ppaction://hlinkshowjump?jump=firstslide", **x}
+    if isinstance(where, str):
+        return {"rid": part.relate_to(where, REL + "hyperlink", is_external=True), **x}
+    return {"rid": part.relate_to(where.part, REL + "slide"), "action": "ppaction://hlinksldjump", **x}
+
+
+def hlink(el, g):
+    h = etree.SubElement(el, qn("a:hlinkClick"))
+    h.set(qn("r:id"), g["rid"])
+    for k in ("action", "tooltip"):
+        if k in g:
+            h.set(k, g[k])
+
+
+def link_words(s, words, where):
+    """These words of the slide become a link, as Insert > Link makes it: they get a run of their own."""
+    for p in (p for q in s.placeholders for p in q.text_frame.paragraphs):
+        if words not in "".join(r.text for r in p.runs):
+            continue
+        r = p.runs[0]
+        before, after = r.text.split(words, 1)
+        for t in (before, words, after):
+            if not t:
+                continue
+            n = p.add_run()
+            n.text = t
+            n._r.get_or_add_rPr().set("lang", "en-GB")
+            if t == words:
+                hlink(n._r.get_or_add_rPr(), go_to(s.part, where))
+        r._r.getparent().remove(r._r)
+        return
+    raise SystemExit("these words are not on the slide: " + words)
+
+
+def price_list():
+    """price-list.pdf: one page with made-up prices, printed by Chrome (needs playwright)."""
+    from playwright.sync_api import sync_playwright
+    rows = "".join(f"<tr><td>{a}<td>{b}<td>{c}" for a, b, c in (("Bread course", "4 evenings", "48.00"), ("Soups and stews", "2 evenings", "26.00"), ("Cakes", "1 evening", "15.00"), ("Groups of six or more", "any course", "10% less")))
+    with sync_playwright() as p:
+        b = p.chromium.launch(executable_path="/usr/bin/google-chrome")
+        pg = b.new_page()
+        pg.set_content('<html lang="en"><title>Copper Kettle Cooking School: price list</title><style>body{font:16pt Arial,sans-serif;margin:2cm}h1{font-size:26pt;color:#7c2d12}td,th{padding:10px 24px 10px 0;border-bottom:1px solid #999;text-align:left}</style>'
+                       f'<h1>Copper Kettle Cooking School</h1><h2>Full price list</h2><table><tr><th>Course<th>How long<th>Price{rows}</table><p>This is a made-up price list for a practice task.</p>')
+        pg.pdf(path=str(OUT / "price-list.pdf"), format="A4", tagged=True)
+        b.close()
+
+
+def section_6():
+    """The exam task Copper Kettle Cooking School: the six slides, and the same slides with real links and a sun that is an action button."""
+    from make_powerpoint_igcse_section6 import APPLE, KETTLE
+    from pptx.enum.shapes import MSO_SHAPE
+    price_list()
+    for name, title, done in (("section-6-practice.pptx", "Copper Kettle Cooking School (practice)", False), ("section-6-model-answer.pptx", "Copper Kettle Cooking School (model answer)", True)):
+        d = new_deck(title)
+        l = [add(d, TITLE if n == 0 else CONTENT, g["title"], [g["subtitle"]] if n == 0 else g["body"]) for n, g in enumerate(KETTLE)]
+        basic.picture(l[0], "apple", APPLE["x"], APPLE["y"], APPLE["w"], alt=APPLE["alt"])
+        if done:
+            link_words(l[1], "bread course", l[2])
+            link_words(l[3], "full price list", "price-list.pdf")
+            link_words(l[4], "Email the school", "mailto:hello@copperkettle.example?subject=Course%20question")
+            hlink(l[0].shapes[-1]._element.nvPicPr.cNvPr, go_to(l[0].part, l[1], "See our courses"))
+            o = l[5].shapes.add_shape(MSO_SHAPE.SUN, Cm(28.5), Cm(14), Cm(4), Cm(4))
+            o._element.find(qn("p:style")).find(qn("a:effectRef")).set("idx", "0")
+            hlink(o._element.nvSpPr.cNvPr, go_to(l[5].part, "first"))
+        basic.save(d, name)
+
+
 if __name__ == "__main__":
     for n in sys.argv[1:]:
         globals()[f"section_{n}"]()
