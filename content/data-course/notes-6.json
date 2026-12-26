@@ -1,0 +1,1062 @@
+{
+ "title": "Section 6 Notes: Charts That Tell the Truth",
+ "summary": "Notes for Data Analysis Basic Section 6: choosing a chart, columns and lines, histograms, scatter charts and correlation, misleading charts, and headline titles.",
+ "concepts": [
+  {
+   "id": "choose-the-right-chart",
+   "lesson": "choose-the-right-chart",
+   "title": "Three charts to know",
+   "intro": "<p>The question tells you which chart to draw.</p>",
+   "terms": [
+    {
+     "term": "Column chart",
+     "say": "Compares groups. The taller the column, the bigger the number.",
+     "eg": "Trips for each station"
+    },
+    {
+     "term": "Line chart",
+     "say": "Shows how a number changes over time.",
+     "eg": "Trips for each month"
+    },
+    {
+     "term": "Pie chart",
+     "say": "Shows the parts of one whole. It works for a few parts only.",
+     "eg": "Members 70%, visitors 30%"
+    }
+   ],
+   "steps": [
+    "Say your question.",
+    "Compare groups? Use columns.",
+    "Change over time? Use a line.",
+    "A few parts of one whole? Use a pie."
+   ],
+   "images": [
+    {
+     "src": "data-course/question-to-chart.svg",
+     "alt": "Three questions and their charts. Compare groups: a column chart. Follow time: a line chart. Parts of a whole: a pie chart",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Insert > Charts",
+    "note": "Select the cells first, with the headings. <strong>Google Sheets:</strong> Insert &gt; Chart. Then choose the type in the panel on the right."
+   },
+   "example": {
+    "title": "Fruit in the kitchen",
+    "intro": "<p>Click <strong>Pie</strong> and then <strong>Column</strong>. What does each chart tell you?</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Fruit",
+      "B1": "Kilos",
+      "A2": "Apple",
+      "B2": "30",
+      "A3": "Pear",
+      "B3": "18",
+      "A4": "Fig",
+      "B4": "7"
+     },
+     "cols": 3,
+     "rows": 5,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 84,
+      "B": 76,
+      "C": 60
+     },
+     "charts": true,
+     "chart": {
+      "type": "column",
+      "range": "A1:B4",
+      "title": "Kilos of fruit",
+      "x": null,
+      "y": null,
+      "legend": false,
+      "labels": false
+     }
+    },
+    "explain": [
+     "Columns: Apple is first.",
+     "Pie: more than half of the fruit is apples."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A pie with 12 parts",
+     "why": "The parts are too thin to compare.",
+     "right": "A column chart"
+    },
+    {
+     "wrong": "A line between names of people",
+     "why": "There is nothing between two people.",
+     "right": "A column chart"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Favourite colours",
+     "task": "<p>Draw the best chart to <strong>compare</strong> the votes in A1:B5.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Colour",
+       "B1": "Votes",
+       "A2": "Blue",
+       "B2": "14",
+       "A3": "Red",
+       "B3": "9",
+       "A4": "Green",
+       "B4": "6",
+       "A5": "Pink",
+       "B5": "5"
+      },
+      "cols": 3,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 60
+      },
+      "charts": true
+     },
+     "solution": {
+      "cols": 3,
+      "rows": 6,
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 60
+      },
+      "charts": true,
+      "cells": {
+       "A1": "Colour",
+       "B1": "Votes",
+       "A2": "Blue",
+       "B2": "14",
+       "A3": "Red",
+       "B3": "9",
+       "A4": "Green",
+       "B4": "6",
+       "A5": "Pink",
+       "B5": "5"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "chart": {
+       "type": "column",
+       "range": "A1:B5",
+       "title": "Votes",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "explain": "<p>You compare groups, so use columns.</p>"
+    }
+   ],
+   "remember": [
+    "Choose the question first, then the chart.",
+    "Compare: columns. Time: a line. Parts of a whole: a pie with 2 to 5 parts."
+   ]
+  },
+  {
+   "id": "compare-with-bars-follow-time-with-lines",
+   "lesson": "compare-with-bars-follow-time-with-lines",
+   "title": "Columns and lines",
+   "intro": "<p>Both show numbers, but a line tells a story over time.</p>",
+   "terms": [],
+   "steps": [
+    "No order in the groups? Put the biggest first.",
+    "Time? Keep the order, and use a line.",
+    "Long names? Use a bar chart."
+   ],
+   "images": [
+    {
+     "src": "data-course/order-the-bars.svg",
+     "alt": "Two column charts of the same data. On the left, the stations are in A to Z order. On the right, the biggest station comes first, so the order is clear",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A week of steps",
+    "intro": "<p>Click <strong>Line</strong>. Is it easier to follow the week?</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Day",
+      "B1": "Steps",
+      "A2": "Mon",
+      "B2": "6200",
+      "A3": "Tue",
+      "B3": "7100",
+      "A4": "Wed",
+      "B4": "4300",
+      "A5": "Thu",
+      "B5": "8000",
+      "A6": "Fri",
+      "B6": "9400"
+     },
+     "cols": 3,
+     "rows": 7,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 84,
+      "B": 76,
+      "C": 60
+     },
+     "charts": true,
+     "chart": {
+      "type": "column",
+      "range": "A1:B6",
+      "title": "Steps",
+      "x": null,
+      "y": null,
+      "legend": false,
+      "labels": false
+     }
+    },
+    "explain": [
+     "The days are in time order, so a line works well."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Months from biggest to smallest",
+     "why": "Nobody can follow the year.",
+     "right": "Jan, Feb, Mar and so on"
+    },
+    {
+     "wrong": "A line for five shops",
+     "why": "The shops have no order.",
+     "right": "A column chart"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Water in the river",
+     "task": "<p>Draw the best chart to show how the river <strong>changed</strong>. Use A1:B6.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Metres",
+       "A2": "Day 1",
+       "B2": "1.2",
+       "A3": "Day 2",
+       "B3": "1.4",
+       "A4": "Day 3",
+       "B4": "2.1",
+       "A5": "Day 4",
+       "B5": "2.6",
+       "A6": "Day 5",
+       "B6": "2.0"
+      },
+      "cols": 3,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 60
+      },
+      "charts": true
+     },
+     "solution": {
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 60
+      },
+      "charts": true,
+      "cells": {
+       "A1": "Day",
+       "B1": "Metres",
+       "A2": "Day 1",
+       "B2": "1.2",
+       "A3": "Day 2",
+       "B3": "1.4",
+       "A4": "Day 3",
+       "B4": "2.1",
+       "A5": "Day 4",
+       "B5": "2.6",
+       "A6": "Day 5",
+       "B6": "2.0"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "chart": {
+       "type": "line",
+       "range": "A1:B6",
+       "title": "Metres",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "explain": "<p>Days are time, so use a line.</p>"
+    }
+   ],
+   "remember": [
+    "Put the columns in order, with the biggest first. Months stay in time order.",
+    "Use a line only when the order on the bottom axis has a meaning, such as time."
+   ]
+  },
+  {
+   "id": "see-the-shape-histograms",
+   "lesson": "see-the-shape-histograms",
+   "title": "Histograms",
+   "intro": "<p>A histogram counts how many values are in each bin.</p>",
+   "terms": [
+    {
+     "term": "Histogram",
+     "say": "Shows how many values are in each part of a range. You see the shape of the data.",
+     "eg": "How many trips took 10 to 20 minutes?"
+    },
+    {
+     "term": "Bin",
+     "say": "One part of the range in a histogram. Each column is one bin.",
+     "eg": "10 to 20 minutes"
+    }
+   ],
+   "steps": [
+    "Select one column of numbers.",
+    "Insert a histogram.",
+    "Try a few bin widths.",
+    "Look for hills, gaps and values far away."
+   ],
+   "images": [
+    {
+     "src": "data-course/histogram-two-hills.svg",
+     "alt": "A histogram of 20 trips with two hills. 11 trips are from 8 to 18 minutes and 6 trips are from 38 to 48 minutes. The mean, 24.8, is in the empty part between them",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Insert > Charts > Insert Statistic Chart > Histogram",
+    "mouse": "Right-click the numbers on the bottom axis and choose <strong>Format Axis</strong> to change the bin width.",
+    "note": "<strong>Google Sheets:</strong> Insert &gt; Chart &gt; Histogram chart. Set the bucket size under Customize."
+   },
+   "example": {
+    "title": "Ages at a swimming pool",
+    "intro": "<p>Try a bin width of <strong>10</strong> and then <strong>20</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Age",
+      "A2": "6",
+      "A3": "8",
+      "A4": "9",
+      "A5": "10",
+      "A6": "11",
+      "A7": "7",
+      "A8": "34",
+      "A9": "38",
+      "A10": "41",
+      "A11": "36",
+      "A12": "39",
+      "A13": "8",
+      "A14": "12",
+      "A15": "35"
+     },
+     "cols": 3,
+     "rows": 15,
+     "bold": [
+      "A1"
+     ],
+     "widths": {
+      "A": 84,
+      "B": 24,
+      "C": 84
+     },
+     "adv": [
+      "datacharts"
+     ],
+     "state": {
+      "expchart": [
+       "Histogram of A1:A15",
+       "Bins: width 10"
+      ]
+     }
+    },
+    "explain": [
+     "There are two hills: children and adults.",
+     "With a width of 20, you see it less clearly."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A histogram of names",
+     "why": "It needs numbers.",
+     "right": "Count the names and use columns"
+    },
+    {
+     "wrong": "Reading a column as the biggest value",
+     "why": "The height is a count.",
+     "right": "“8 people are in this bin”"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "How long is a song?",
+     "task": "<p>Draw a histogram of A1:A11 with a bin width of <strong>30</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Seconds",
+       "A2": "150",
+       "A3": "162",
+       "A4": "175",
+       "A5": "181",
+       "A6": "190",
+       "A7": "204",
+       "A8": "210",
+       "A9": "215",
+       "A10": "238",
+       "A11": "290"
+      },
+      "cols": 3,
+      "rows": 11,
+      "bold": [
+       "A1"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 24,
+       "C": 84
+      },
+      "adv": [
+       "datacharts"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Seconds",
+       "A2": "150",
+       "A3": "162",
+       "A4": "175",
+       "A5": "181",
+       "A6": "190",
+       "A7": "204",
+       "A8": "210",
+       "A9": "215",
+       "A10": "238",
+       "A11": "290"
+      },
+      "cols": 3,
+      "rows": 11,
+      "bold": [
+       "A1"
+      ],
+      "widths": {
+       "A": 84,
+       "B": 24,
+       "C": 84
+      },
+      "adv": [
+       "datacharts"
+      ],
+      "state": {
+       "expchart": [
+        "Histogram of A1:A11",
+        "Bins: width 30"
+       ]
+      }
+     },
+     "explain": "<p>Most of the songs are from 150 to 210 seconds.</p>"
+    }
+   ],
+   "remember": [
+    "A histogram shows what the mean hides.",
+    "Try two or three bin widths before you decide."
+   ]
+  },
+  {
+   "id": "two-numbers-together-scatter-charts",
+   "lesson": "two-numbers-together-scatter-charts",
+   "title": "Scatter charts",
+   "intro": "<p>One dot shows two numbers of one thing.</p>",
+   "terms": [
+    {
+     "term": "Scatter chart",
+     "say": "Shows two numbers for each thing as one dot. You see if they go together.",
+     "eg": "Temperature and trips"
+    },
+    {
+     "term": "Trendline",
+     "say": "A line through the middle of the dots. It shows the direction.",
+     "eg": "Warmer days, more trips"
+    },
+    {
+     "term": "Correlation",
+     "say": "Two numbers that change together. It does not prove that one causes the other.",
+     "eg": "Ice cream sales and bike trips"
+    }
+   ],
+   "steps": [
+    "Put the two numbers side by side.",
+    "Insert a scatter chart.",
+    "Add a trendline.",
+    "Say: they go together. Do not say: one causes the other."
+   ],
+   "images": [
+    {
+     "src": "data-course/scatter-one-dot.svg",
+     "alt": "A scatter chart. One dot is one day: 21 degrees across and 310 trips up. The dots go up from left to right",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "data-course/correlation-third-thing.svg",
+     "alt": "Warm weather has an arrow to ice cream sales and an arrow to bike trips. Between ice cream and bike trips there is only a dotted line: they go together, but one does not cause the other",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Insert > Charts > Insert Scatter (X, Y) or Bubble Chart > Scatter",
+    "mouse": "Click the chart, then the <strong>+</strong> beside it, and tick <strong>Trendline</strong>.",
+    "note": "The first column goes across and the second column goes up. <strong>Google Sheets:</strong> Insert &gt; Chart &gt; Scatter chart. The trendline is under Customize &gt; Series."
+   },
+   "example": {
+    "title": "Weight and price of parcels",
+    "intro": "<p>Turn the trendline on.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Kilos",
+      "B1": "Price",
+      "A2": "1",
+      "B2": "4",
+      "A3": "2",
+      "B3": "5",
+      "A4": "3",
+      "B4": "7",
+      "A5": "5",
+      "B5": "9",
+      "A6": "8",
+      "B6": "14",
+      "A7": "10",
+      "B7": "16"
+     },
+     "cols": 3,
+     "rows": 8,
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "widths": {
+      "A": 72,
+      "B": 72,
+      "C": 60
+     },
+     "adv": [
+      "datacharts"
+     ],
+     "state": {
+      "expchart": [
+       "Scatter chart of A1:B7"
+      ]
+     }
+    },
+    "explain": [
+     "The dots go up. Heavier parcels cost more."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“Umbrellas cause rain”",
+     "why": "The rain comes first.",
+     "right": "“People carry umbrellas on wet days”"
+    },
+    {
+     "wrong": "A scatter chart of names and numbers",
+     "why": "It needs two numbers.",
+     "right": "A column chart"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Screen time and sleep",
+     "task": "<p>Draw a scatter chart of A1:B7 with a trendline.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Screen",
+       "B1": "Sleep",
+       "A2": "1",
+       "B2": "9.2",
+       "A3": "2",
+       "B3": "9",
+       "A4": "3",
+       "B4": "8.4",
+       "A5": "4",
+       "B5": "8",
+       "A6": "5",
+       "B6": "7.1",
+       "A7": "6",
+       "B7": "7"
+      },
+      "cols": 3,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 72,
+       "C": 60
+      },
+      "adv": [
+       "datacharts"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Screen",
+       "B1": "Sleep",
+       "A2": "1",
+       "B2": "9.2",
+       "A3": "2",
+       "B3": "9",
+       "A4": "3",
+       "B4": "8.4",
+       "A5": "4",
+       "B5": "8",
+       "A6": "5",
+       "B6": "7.1",
+       "A7": "6",
+       "B7": "7"
+      },
+      "cols": 3,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 72,
+       "C": 60
+      },
+      "adv": [
+       "datacharts"
+      ],
+      "state": {
+       "expchart": [
+        "Scatter chart of A1:B7",
+        "Trendline: on"
+       ]
+      }
+     },
+     "explain": "<p>The line goes down: more hours of screen time go together with less sleep. The chart does not prove the reason.</p>"
+    }
+   ],
+   "remember": [
+    "Each dot is one record. Look for the direction and for dots that are far away.",
+    "Correlation is not cause. Ask: what else could be the reason?"
+   ]
+  },
+  {
+   "id": "charts-that-mislead",
+   "lesson": "charts-that-mislead",
+   "title": "Misleading charts",
+   "intro": "<p>A chart can have true numbers and still give a wrong idea.</p>",
+   "terms": [
+    {
+     "term": "Zero line",
+     "say": "The place where the number axis starts. In a column chart, it must be 0.",
+     "eg": "The axis goes from 0 to 120"
+    }
+   ],
+   "steps": [
+    "Where does the axis start?",
+    "Are all the months and groups there?",
+    "Do the parts of the pie make 100%?",
+    "Does the title fit the numbers?"
+   ],
+   "images": [
+    {
+     "src": "data-course/cut-axis.svg",
+     "alt": "Two column charts of 96 and 100. The left one starts at 94, so the second column is three times as high. The right one starts at 0, and the columns are almost the same",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "data-course/pie-over-100.svg",
+     "alt": "A pie chart with 60%, 45% and 40% has a red cross: together it is 145%. A column chart with the same numbers has a green tick",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Only the good weeks",
+    "intro": "<p>The chart uses only the last two weeks. Select <strong>A1:B6</strong> and click <strong>Line</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Week",
+      "B1": "Visitors",
+      "A2": "Week 1",
+      "B2": "80",
+      "A3": "Week 2",
+      "B3": "66",
+      "A4": "Week 3",
+      "B4": "51",
+      "A5": "Week 4",
+      "B5": "40",
+      "A6": "Week 5",
+      "B6": "46"
+     },
+     "cols": 3,
+     "rows": 7,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 84,
+      "B": 76,
+      "C": 60
+     },
+     "charts": true,
+     "chart": {
+      "type": "line",
+      "range": "A5:B6",
+      "title": "We are growing!",
+      "x": null,
+      "y": null,
+      "legend": false,
+      "labels": false
+     }
+    },
+    "explain": [
+     "The number of visitors fell from 80 to 46."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A column axis from 90 to 100",
+     "why": "Small differences look very big.",
+     "right": "Start at 0"
+    },
+    {
+     "wrong": "A pie of 60%, 45% and 40%",
+     "why": "The parts make 145%.",
+     "right": "A column chart"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "All the days",
+     "task": "<p>The chart leaves out two days. Draw a <strong>column</strong> chart of the whole list, A1:B6.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Late",
+       "A2": "Mon",
+       "B2": "9",
+       "A3": "Tue",
+       "B3": "8",
+       "A4": "Wed",
+       "B4": "2",
+       "A5": "Thu",
+       "B5": "1",
+       "A6": "Fri",
+       "B6": "2"
+      },
+      "cols": 3,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 60
+      },
+      "charts": true,
+      "chart": {
+       "type": "column",
+       "range": "A4:B6",
+       "title": "Nobody is late!",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "solution": {
+      "cols": 3,
+      "rows": 7,
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 60
+      },
+      "charts": true,
+      "cells": {
+       "A1": "Day",
+       "B1": "Late",
+       "A2": "Mon",
+       "B2": "9",
+       "A3": "Tue",
+       "B3": "8",
+       "A4": "Wed",
+       "B4": "2",
+       "A5": "Thu",
+       "B5": "1",
+       "A6": "Fri",
+       "B6": "2"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "chart": {
+       "type": "column",
+       "range": "A1:B6",
+       "title": "Most people are late on Monday and Tuesday",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "explain": "<p>Monday and Tuesday have the most late people. They were missing.</p>"
+    }
+   ],
+   "remember": [
+    "Look at the numbers on the axis before you look at the picture.",
+    "Ask what is missing: which months, which groups, how many people?"
+   ]
+  },
+  {
+   "id": "a-title-that-says-what-you-found",
+   "lesson": "a-title-that-says-what-you-found",
+   "title": "Titles, names and units",
+   "intro": "<p>A reader looks at the title first.</p>",
+   "terms": [
+    {
+     "term": "Headline title",
+     "say": "A chart title that says what you found.",
+     "eg": "“Park has the most trips for each bike”"
+    }
+   ],
+   "steps": [
+    "Write your finding as a short sentence.",
+    "Check it with the numbers.",
+    "Add the unit to the axis.",
+    "Write names beside lines, so that colour is not the only help."
+   ],
+   "images": [
+    {
+     "src": "data-course/label-or-headline.svg",
+     "alt": "The same column chart twice. The title Trips per station only names the data. The title Harbour has twice as many trips as Castle says what you found",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Chart Design > Chart Layouts > Add Chart Element",
+    "mouse": "Double-click the title and type a new one.",
+    "note": "<strong>Google Sheets:</strong> double-click the chart, then Customize &gt; Chart &amp; axis titles."
+   },
+   "example": {
+    "title": "From label to headline",
+    "intro": "<p>Change the title to <strong>Apples are more than half of our fruit</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Fruit",
+      "B1": "Kilos",
+      "A2": "Apple",
+      "B2": "30",
+      "A3": "Pear",
+      "B3": "18",
+      "A4": "Fig",
+      "B4": "7"
+     },
+     "cols": 3,
+     "rows": 5,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 84,
+      "B": 76,
+      "C": 60
+     },
+     "charts": true,
+     "chart": {
+      "type": "pie",
+      "range": "A1:B4",
+      "title": "Fruit",
+      "x": null,
+      "y": null,
+      "legend": true,
+      "labels": false
+     }
+    },
+    "explain": [
+     "30 of 55 kilos is about 55%, so the headline is true."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“Chart 1”",
+     "why": "It says nothing.",
+     "right": "“Park is busiest on Sunday”"
+    },
+    {
+     "wrong": "“Sales exploded” for 100 and 104",
+     "why": "The word is too strong.",
+     "right": "“Sales grew by 4%”"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Say it in the title",
+     "task": "<p>Give the chart the title <strong>Bus B is late twice as often as Bus A</strong> and the vertical axis title <strong>Late days</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Bus",
+       "B1": "Late",
+       "A2": "Bus A",
+       "B2": "6",
+       "A3": "Bus B",
+       "B3": "12"
+      },
+      "cols": 3,
+      "rows": 4,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 60
+      },
+      "charts": true,
+      "chart": {
+       "type": "column",
+       "range": "A1:B3",
+       "title": "Buses",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "solution": {
+      "cols": 3,
+      "rows": 4,
+      "widths": {
+       "A": 84,
+       "B": 76,
+       "C": 60
+      },
+      "charts": true,
+      "cells": {
+       "A1": "Bus",
+       "B1": "Late",
+       "A2": "Bus A",
+       "B2": "6",
+       "A3": "Bus B",
+       "B3": "12"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "chart": {
+       "type": "column",
+       "range": "A1:B3",
+       "title": "Bus B is late twice as often as Bus A",
+       "x": null,
+       "y": "Late days",
+       "legend": false,
+       "labels": false
+      }
+     },
+     "explain": "<p>12 is twice 6, so the headline is true.</p>"
+    }
+   ],
+   "remember": [
+    "Say one thing in one chart, and say it in the title.",
+    "Every chart needs units, such as minutes or trips."
+   ]
+  }
+ ]
+}

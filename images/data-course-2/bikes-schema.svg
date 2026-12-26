@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The schema of the bikes database: six tables with their columns. trips is in the middle. Its station_id leads to stations, its bike_id leads to bikes and its member_id leads to members. repairs also has a bike_id, and the home_station_id of members leads to stations. weather has one row for each day.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The schema of the bikes database</text>
+  <rect x="16" y="58" width="180" height="167" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <path d="M16 92V66Q16 58 24 58H188Q196 58 196 66V92Z" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="106.0" y="83" font-size="20" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">stations</text>
+  <text x="28" y="114" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">station_id</text>
+  <text x="28" y="139" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <text x="28" y="164" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bikes</text>
+  <text x="28" y="189" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">area</text>
+  <text x="28" y="214" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">opened</text>
+  <rect x="230" y="58" width="180" height="217" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <path d="M230 92V66Q230 58 238 58H402Q410 58 410 66V92Z" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="320.0" y="83" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">trips</text>
+  <text x="242" y="114" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">trip_id</text>
+  <text x="242" y="139" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">station_id</text>
+  <text x="242" y="164" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bike_id</text>
+  <text x="242" y="189" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">member_id</text>
+  <text x="242" y="214" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">rider</text>
+  <text x="242" y="239" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">trip_date</text>
+  <text x="242" y="264" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">minutes</text>
+  <rect x="444" y="58" width="180" height="117" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <path d="M444 92V66Q444 58 452 58H616Q624 58 624 66V92Z" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="534.0" y="83" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bikes</text>
+  <text x="456" y="114" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bike_id</text>
+  <text x="456" y="139" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">colour</text>
+  <text x="456" y="164" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bought</text>
+  <rect x="16" y="260" width="180" height="167" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <path d="M16 294V268Q16 260 24 260H188Q196 260 196 268V294Z" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="106.0" y="285" font-size="20" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">members</text>
+  <text x="28" y="316" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">member_id</text>
+  <text x="28" y="341" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">plan</text>
+  <text x="28" y="366" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">home_station_id</text>
+  <text x="28" y="391" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">joined</text>
+  <text x="28" y="416" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">left_on</text>
+  <rect x="444" y="214" width="180" height="167" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <path d="M444 248V222Q444 214 452 214H616Q624 214 624 222V248Z" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="534.0" y="239" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">repairs</text>
+  <text x="456" y="270" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">repair_id</text>
+  <text x="456" y="295" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bike_id</text>
+  <text x="456" y="320" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">repair_date</text>
+  <text x="456" y="345" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">problem</text>
+  <text x="456" y="370" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">cost</text>
+  <rect x="230" y="306" width="180" height="117" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <path d="M230 340V314Q230 306 238 306H402Q410 306 410 314V340Z" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="320.0" y="331" font-size="20" text-anchor="middle" fill="#475569" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">weather</text>
+  <text x="242" y="362" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">weather_date</text>
+  <text x="242" y="387" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">rain_mm</text>
+  <text x="242" y="412" font-size="17" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">max_temp</text>
+  <path d="M228 137H204" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M412 160H428V108H438" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M228 186H214V280H202" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M534 212V180" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M106 258V231" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="16" y="436" width="608" height="38" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="462" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">An arrow goes from a foreign key to its table.</text>
+</svg>

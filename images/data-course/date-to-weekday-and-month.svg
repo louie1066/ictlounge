@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The date 06/06/2026 goes into TEXT. With dddd it gives Saturday, with ddd Sat, and with mmmm June</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A date knows its weekday</text>
+  <rect x="200" y="60" width="240" height="62" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="101" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">06/06/2026</text>
+  <path d="M320 122V150H119V176" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="24" y="182" width="190" height="60" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="119" y="220" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">"dddd"</text>
+  <path d="M119 244V282" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="24" y="288" width="190" height="76" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="119" y="335" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Saturday</text>
+  <path d="M320 122V150H320V176" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="225" y="182" width="190" height="60" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="320" y="220" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">"ddd"</text>
+  <path d="M320 244V282" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="225" y="288" width="190" height="76" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="335" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sat</text>
+  <path d="M320 122V150H521V176" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="426" y="182" width="190" height="60" rx="8" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="521" y="220" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">"mmmm"</text>
+  <path d="M521 244V282" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="426" y="288" width="190" height="76" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="521" y="335" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">June</text>
+  <rect x="24" y="412" width="592" height="46" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="320" y="442" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=TEXT(A2,"dddd")</text>
+</svg>
