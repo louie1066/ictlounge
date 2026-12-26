@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>One button with two steps. At the start the text is hidden. Click 1 plays Appear: the text is there. Click 2 plays Disappear: it is hidden again</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One button, two steps</text>
+  <rect x="20" y="58" width="600" height="120" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="40" y="102" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">At the start</text>
+  <text x="40" y="138" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The text is hidden</text>
+  <rect x="330" y="70" width="270" height="96" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2" />
+  <rect x="344" y="94" width="100" height="40" rx="10" fill="#156082" stroke="#1e293b" stroke-width="2" /><text x="394.0" y="120.33333333333333" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">More</text>
+  <rect x="20" y="194" width="600" height="120" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="40" y="238" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Click 1: Appear</text>
+  <text x="40" y="274" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The text is there</text>
+  <rect x="330" y="206" width="270" height="96" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2" />
+  <rect x="344" y="230" width="100" height="40" rx="10" fill="#156082" stroke="#1e293b" stroke-width="2" /><text x="394.0" y="256.3333333333333" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">More</text>
+  <rect x="458" y="220" width="128" height="60" rx="3" fill="#fde68a" stroke="#1e293b" stroke-width="2" />
+  <text x="522" y="257" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">8 kinds</text>
+  <path d="M436 268L436 302L445 294L451 308L458 305L452 291L464 291Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" /><path d="M422 264L431 269M433 253L435 263M446 256L441 265" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="20" y="330" width="600" height="120" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="40" y="374" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Click 2: Disappear</text>
+  <text x="40" y="410" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">It is hidden again</text>
+  <rect x="330" y="342" width="270" height="96" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2" />
+  <rect x="344" y="366" width="100" height="40" rx="10" fill="#156082" stroke="#1e293b" stroke-width="2" /><text x="394.0" y="392.3333333333333" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">More</text>
+  <path d="M436 404L436 438L445 430L451 444L458 441L452 427L464 427Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" /><path d="M422 400L431 405M433 389L435 399M446 392L441 401" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

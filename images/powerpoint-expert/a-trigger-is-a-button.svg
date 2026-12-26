@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The same slide before and after a click. Before: a button with the words How much? After the click on the button, the price 3.20 appears</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A trigger is a button on the slide</text>
+  <rect x="20" y="58" width="292" height="404" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="166" y="92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Before the click</text>
+  <rect x="36" y="108" width="260" height="160" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="4" />
+  <text x="166.0" y="134" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Cold brew</text>
+  <rect x="96" y="158" width="140" height="40" rx="10" fill="#156082" stroke="#1e293b" stroke-width="2" /><text x="166.0" y="184.33333333333334" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">How much?</text>
+  <path d="M226 194L226 228L235 220L241 234L248 231L242 217L254 217Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" /><path d="M212 190L221 195M223 179L225 189M236 182L231 191" fill="none" stroke="#c2410c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="166" y="310" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">The price is there,</text>
+  <text x="166" y="337" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">but nobody sees it</text>
+  <rect x="328" y="58" width="292" height="404" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="474" y="92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After the click</text>
+  <rect x="344" y="108" width="260" height="160" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="4" />
+  <text x="474.0" y="134" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Cold brew</text>
+  <rect x="404" y="158" width="140" height="40" rx="10" fill="#156082" stroke="#1e293b" stroke-width="2" /><text x="474.0" y="184.33333333333334" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">How much?</text>
+  <text x="474" y="246" font-size="36" text-anchor="middle" fill="#c2410c" font-weight="700" xml:space="preserve">3.20</text>
+  <text x="474" y="310" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Only a click on the</text>
+  <text x="474" y="337" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">button shows it</text>
+</svg>

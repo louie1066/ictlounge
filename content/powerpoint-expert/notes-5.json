@@ -1,0 +1,1570 @@
+{
+ "title": "Section 5 Notes: Interactive Slides",
+ "summary": "Detailed notes for PowerPoint Expert Section 5: triggers, show and hide, tabs, clickable maps, quizzes with replies, bookmarks and public screens.",
+ "concepts": [
+  {
+   "id": "n-a-button-that-shows-something",
+   "lesson": "a-button-that-shows-something",
+   "title": "A Button That Shows Something",
+   "intro": "<p>A trigger is a button on the slide. When you click it, another object appears, moves or goes away.</p>",
+   "terms": [
+    {
+     "term": "Trigger",
+     "say": "A button on the slide. A click on it plays an effect."
+    },
+    {
+     "term": "Interactive",
+     "say": "The people who watch can click and choose."
+    }
+   ],
+   "steps": [
+    "Draw the button and the object.",
+    "Give the object an effect.",
+    "Choose <strong>Animations</strong> &gt; <strong>Trigger</strong> &gt; <strong>On Click of</strong>.",
+    "Choose the button.",
+    "Test it in the slide show."
+   ],
+   "powerpoint": {
+    "path": "Animations > Trigger > On Click of",
+    "note": "First give the object an effect, such as <strong>Appear</strong>. Then choose the button in the list <strong>On Click of</strong>. A small flash ⚡ shows that there is a trigger."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/a-trigger-is-a-button.svg",
+     "alt": "The same slide before and after a click. Before: a button with the words How much? After the click on the button, the price 3.20 appears",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Try the button",
+    "intro": "<p>Start the show and click the button.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Cold brew",
+       "pics": [
+        {
+         "shape": "round",
+         "id": 1,
+         "x": 12.9,
+         "y": 5.5,
+         "w": 8,
+         "h": 2.4,
+         "text": "How much?",
+         "fill": "teal",
+         "line": "deep",
+         "ts": 20,
+         "b": true
+        },
+        {
+         "shape": "rect",
+         "id": 2,
+         "x": 11.9,
+         "y": 10,
+         "w": 10,
+         "h": 4,
+         "text": "3.20",
+         "fill": "paleyellow",
+         "line": "deep",
+         "ts": 48,
+         "tc": "black"
+        }
+       ],
+       "ad": {
+        "tg": [
+         {
+          "o": "Rounded Rectangle 1",
+          "w": "Rectangle 2",
+          "t": "zoom",
+          "s": "click"
+         }
+        ]
+       }
+      }
+     ],
+     "tools": [
+      "show",
+      "place"
+     ],
+     "adv": [
+      "trigger"
+     ]
+    },
+    "explain": [
+     "The price is hidden at the start.",
+     "The button plays Zoom.",
+     "A click beside the button does not show the price."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Giving the effect to the button",
+     "why": "Then the button appears, and not the text.",
+     "right": "Select the text first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The price",
+     "task": "<p>A click on <strong>How much?</strong> shows the price with <strong>Appear</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Cold brew",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 12.9,
+          "y": 5.5,
+          "w": 8,
+          "h": 2.4,
+          "text": "How much?",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 11.9,
+          "y": 10,
+          "w": 10,
+          "h": 4,
+          "text": "3.20",
+          "fill": "paleyellow",
+          "line": "deep",
+          "ts": 48,
+          "tc": "black"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "place"
+      ],
+      "adv": [
+       "trigger"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Cold brew",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 12.9,
+          "y": 5.5,
+          "w": 8,
+          "h": 2.4,
+          "text": "How much?",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 11.9,
+          "y": 10,
+          "w": 10,
+          "h": 4,
+          "text": "3.20",
+          "fill": "paleyellow",
+          "line": "deep",
+          "ts": 48,
+          "tc": "black"
+         }
+        ],
+        "ad": {
+         "tg": [
+          {
+           "o": "Rounded Rectangle 1",
+           "w": "Rectangle 2",
+           "t": "appear",
+           "s": "click"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "explain": "<p>The effect belongs to Rectangle 2.</p>"
+    }
+   ],
+   "remember": [
+    "The trigger is the button. The effect belongs to the other object.",
+    "Without a click on the button, the effect never plays."
+   ]
+  },
+  {
+   "id": "n-show-and-hide",
+   "lesson": "show-and-hide",
+   "title": "Show and Hide with One Button",
+   "intro": "<p>An object can have two effects with one trigger: the first click shows it, and the second click hides it.</p>",
+   "terms": [],
+   "steps": [
+    "Give the object an entrance effect with the trigger.",
+    "Select the object again.",
+    "Choose <strong>Add Animation</strong> and an exit effect.",
+    "Choose the same trigger.",
+    "Test three clicks."
+   ],
+   "powerpoint": {
+    "path": "Animations > Add Animation",
+    "note": "For the second step, select the object again and choose <strong>Add Animation</strong> &gt; <strong>Exit</strong> &gt; <strong>Disappear</strong>. Give it the same trigger. Do not use the big list of effects: it replaces the first one."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/show-and-hide.svg",
+     "alt": "One button with two steps. At the start the text is hidden. Click 1 plays Appear: the text is there. Click 2 plays Disappear: it is hidden again",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Click three times",
+    "intro": "<p>There, away, there again.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Station Road",
+       "pics": [
+        {
+         "shape": "round",
+         "id": 1,
+         "x": 3,
+         "y": 6,
+         "w": 8,
+         "h": 2.4,
+         "text": "Opening hours",
+         "fill": "teal",
+         "line": "deep",
+         "ts": 20,
+         "b": true
+        },
+        {
+         "shape": "rect",
+         "id": 2,
+         "x": 13,
+         "y": 5.4,
+         "w": 17,
+         "h": 7,
+         "text": "Monday to Friday 7:00 to 18:00\nSaturday 8:00 to 16:00",
+         "fill": "paleyellow",
+         "line": "deep",
+         "ts": 24,
+         "tc": "black"
+        }
+       ],
+       "ad": {
+        "tg": [
+         {
+          "o": "Rounded Rectangle 1",
+          "w": "Rectangle 2",
+          "t": "fade",
+          "s": "click"
+         },
+         {
+          "o": "Rounded Rectangle 1",
+          "w": "Rectangle 2",
+          "t": "out",
+          "s": "click"
+         }
+        ]
+       }
+      }
+     ],
+     "tools": [
+      "show",
+      "place"
+     ],
+     "adv": [
+      "trigger"
+     ]
+    },
+    "explain": [
+     "Click 1: Fade.",
+     "Click 2: Fade Out.",
+     "Click 3 starts again."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Choosing the exit effect in the big list",
+     "why": "It replaces the entrance effect.",
+     "right": "Use Add Animation"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Away with it",
+     "task": "<p>The box is there at the start. A click on the button hides it with <strong>Disappear</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Station Road",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 2.4,
+          "text": "Opening hours",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 13,
+          "y": 5.4,
+          "w": 17,
+          "h": 7,
+          "text": "Monday to Friday 7:00 to 18:00\nSaturday 8:00 to 16:00",
+          "fill": "paleyellow",
+          "line": "deep",
+          "ts": 24,
+          "tc": "black"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "place"
+      ],
+      "adv": [
+       "trigger"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Station Road",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 2.4,
+          "text": "Opening hours",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 13,
+          "y": 5.4,
+          "w": 17,
+          "h": 7,
+          "text": "Monday to Friday 7:00 to 18:00\nSaturday 8:00 to 16:00",
+          "fill": "paleyellow",
+          "line": "deep",
+          "ts": 24,
+          "tc": "black"
+         }
+        ],
+        "ad": {
+         "tg": [
+          {
+           "o": "Rounded Rectangle 1",
+           "w": "Rectangle 2",
+           "t": "gone",
+           "s": "click"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "explain": "<p>One effect is enough.</p>"
+    }
+   ],
+   "remember": [
+    "One button can have two steps: Appear and then Disappear.",
+    "The first effect decides if the object is there at the start."
+   ]
+  },
+  {
+   "id": "n-tabs-and-a-clickable-map",
+   "lesson": "tabs-and-a-clickable-map",
+   "title": "Tabs and a Clickable Map",
+   "intro": "<p>Tabs change a part of the slide with triggers. A clickable map uses see-through shapes with links to other slides.</p>",
+   "terms": [
+    {
+     "term": "Tab",
+     "say": "A small label that shows its own page when you click it."
+    },
+    {
+     "term": "Hot spot",
+     "say": "A see-through shape over a part of a picture. You can click it."
+    }
+   ],
+   "steps": [
+    "Put the pages of the tabs on top of each other.",
+    "Each tab: Appear for its page, Disappear With Previous for the others.",
+    "For a map, draw a shape over each place.",
+    "Give the shape a link and 100% transparency.",
+    "Put a button for the way back on each slide."
+   ],
+   "powerpoint": {
+    "path": "Insert > Shapes, then Insert > Link",
+    "note": "Draw a rectangle over the place. Choose <strong>Place in This Document</strong> and the slide. Then <strong>Format Shape</strong> &gt; <strong>Fill</strong> &gt; <strong>Transparency</strong> 100% and <strong>No line</strong>. Do not use <strong>No fill</strong>: then a click in the middle does nothing."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/tabs-and-a-clickable-map.svg",
+     "alt": "Left: three tabs, Mild, Strong and Iced. A click on Strong shows its page and hides the others. Right: a town map. A transparent shape lies over each cafe, and a click opens its slide",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Click your café",
+    "intro": "<p>Start the show and go to Harbour and back.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Where are you?",
+       "pics": [
+        {
+         "pic": "townmap",
+         "x": 5,
+         "y": 4.9,
+         "w": 24,
+         "h": 13.5,
+         "alt": "A town map with our cafes Station Road, Harbour and Mill Lane"
+        },
+        {
+         "shape": "rect",
+         "id": 1,
+         "x": 6.2,
+         "y": 5.2,
+         "w": 5,
+         "h": 4.2,
+         "text": "",
+         "fill": "teal",
+         "line": "",
+         "ad": {
+          "tr": 100
+         },
+         "ln": "s2"
+        },
+        {
+         "shape": "rect",
+         "id": 2,
+         "x": 14.6,
+         "y": 9.1,
+         "w": 5,
+         "h": 4.2,
+         "text": "",
+         "fill": "teal",
+         "line": "",
+         "ad": {
+          "tr": 100
+         },
+         "ln": "s3"
+        },
+        {
+         "shape": "rect",
+         "id": 3,
+         "x": 22.7,
+         "y": 5.2,
+         "w": 5,
+         "h": 4.2,
+         "text": "",
+         "fill": "teal",
+         "line": "",
+         "ad": {
+          "tr": 100
+         },
+         "ln": "s4"
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Station Road",
+       "body": [
+        "Open from 7:00",
+        "Next to the station"
+       ],
+       "pics": [
+        {
+         "shape": "abhome",
+         "id": 1,
+         "x": 30,
+         "y": 16,
+         "w": 2.4,
+         "h": 2.4,
+         "text": "",
+         "fill": "teal",
+         "line": "deep",
+         "ln": "first"
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Harbour",
+       "body": [
+        "Open from 8:00",
+        "Tables by the water"
+       ],
+       "pics": [
+        {
+         "shape": "abhome",
+         "id": 1,
+         "x": 30,
+         "y": 16,
+         "w": 2.4,
+         "h": 2.4,
+         "text": "",
+         "fill": "teal",
+         "line": "deep",
+         "ln": "first"
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Mill Lane",
+       "body": [
+        "Open from 7:30",
+        "With a garden"
+       ],
+       "pics": [
+        {
+         "shape": "abhome",
+         "id": 1,
+         "x": 30,
+         "y": 16,
+         "w": 2.4,
+         "h": 2.4,
+         "text": "",
+         "fill": "teal",
+         "line": "deep",
+         "ln": "first"
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "show"
+     ]
+    },
+    "explain": [
+     "Three see-through shapes lie on the map.",
+     "Each one has a link to a slide.",
+     "The house goes to the first slide."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Forgetting the way back",
+     "why": "People are lost on slide 3.",
+     "right": "Add a Home button to every slide"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One more link",
+     "task": "<p>Give <strong>Rectangle 1</strong> a link to <strong>slide 2</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Where are you?",
+        "pics": [
+         {
+          "pic": "townmap",
+          "x": 5,
+          "y": 4.9,
+          "w": 24,
+          "h": 13.5,
+          "alt": "A town map with our cafes Station Road, Harbour and Mill Lane"
+         },
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 6.2,
+          "y": 5.2,
+          "w": 5,
+          "h": 4.2,
+          "text": "",
+          "fill": "teal",
+          "line": "",
+          "ad": {
+           "tr": 100
+          }
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Station Road",
+        "body": [
+         "Open from 7:00",
+         "Next to the station"
+        ],
+        "pics": [
+         {
+          "shape": "abhome",
+          "id": 1,
+          "x": 30,
+          "y": 16,
+          "w": 2.4,
+          "h": 2.4,
+          "text": "",
+          "fill": "teal",
+          "line": "deep",
+          "ln": "first"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "link",
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Where are you?",
+        "pics": [
+         {
+          "pic": "townmap",
+          "x": 5,
+          "y": 4.9,
+          "w": 24,
+          "h": 13.5,
+          "alt": "A town map with our cafes Station Road, Harbour and Mill Lane"
+         },
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 6.2,
+          "y": 5.2,
+          "w": 5,
+          "h": 4.2,
+          "text": "",
+          "fill": "teal",
+          "line": "",
+          "ad": {
+           "tr": 100
+          },
+          "ln": "s2"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Station Road",
+        "body": [
+         "Open from 7:00",
+         "Next to the station"
+        ],
+        "pics": [
+         {
+          "shape": "abhome",
+          "id": 1,
+          "x": 30,
+          "y": 16,
+          "w": 2.4,
+          "h": 2.4,
+          "text": "",
+          "fill": "teal",
+          "line": "deep",
+          "ln": "first"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The shape lies over Station Road.</p>"
+    }
+   ],
+   "remember": [
+    "Tabs: one page comes, and the others go away.",
+    "A hot spot is a shape with 100% transparency and a link."
+   ]
+  },
+  {
+   "id": "n-a-quiz-that-answers-back",
+   "lesson": "a-quiz-that-answers-back",
+   "title": "A Quiz That Answers Back",
+   "intro": "<p>In a quiz slide, each answer is a button, and each button shows its own reply.</p>",
+   "terms": [
+    {
+     "term": "Reply",
+     "say": "The words that tell people if their answer is right, and why."
+    }
+   ],
+   "steps": [
+    "Write the question and the answers.",
+    "Write a reply for each answer.",
+    "Give the objects clear names in the Selection Pane.",
+    "Give each reply an effect and its trigger.",
+    "Turn off <strong>On Mouse Click</strong> for this slide."
+   ],
+   "powerpoint": {
+    "path": "Home > Select > Selection Pane",
+    "note": "Give each object a clear name, such as <strong>Button Peru</strong> and <strong>Reply Peru</strong>. The list <strong>On Click of</strong> shows these names."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/a-quiz-that-answers-back.svg",
+     "alt": "A question: where does our coffee grow? A click on Norway shows: too cold, try again. A click on Peru shows: yes, high in the hills. A click on London shows: only in our cups",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Three answers",
+    "intro": "<p>Start the show and try them all.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Where does our coffee grow?",
+       "pics": [
+        {
+         "shape": "round",
+         "id": 1,
+         "x": 3,
+         "y": 5.5,
+         "w": 8,
+         "h": 2.4,
+         "text": "Norway",
+         "fill": "teal",
+         "line": "deep",
+         "ts": 20,
+         "b": true
+        },
+        {
+         "shape": "round",
+         "id": 2,
+         "x": 3,
+         "y": 9,
+         "w": 8,
+         "h": 2.4,
+         "text": "Peru",
+         "fill": "teal",
+         "line": "deep",
+         "ts": 20,
+         "b": true
+        },
+        {
+         "shape": "round",
+         "id": 3,
+         "x": 3,
+         "y": 12.5,
+         "w": 8,
+         "h": 2.4,
+         "text": "London",
+         "fill": "teal",
+         "line": "deep",
+         "ts": 20,
+         "b": true
+        },
+        {
+         "shape": "rect",
+         "id": 4,
+         "x": 13,
+         "y": 5.2,
+         "w": 17,
+         "h": 3,
+         "text": "Too cold. Try again.",
+         "fill": "paleyellow",
+         "line": "deep",
+         "ts": 20,
+         "tc": "black"
+        },
+        {
+         "shape": "rect",
+         "id": 5,
+         "x": 13,
+         "y": 8.7,
+         "w": 17,
+         "h": 3,
+         "text": "Yes! High in the hills.",
+         "fill": "palegreen",
+         "line": "deep",
+         "ts": 20,
+         "tc": "black"
+        },
+        {
+         "shape": "rect",
+         "id": 6,
+         "x": 13,
+         "y": 12.2,
+         "w": 17,
+         "h": 3,
+         "text": "Only in our cups. Try again.",
+         "fill": "paleyellow",
+         "line": "deep",
+         "ts": 20,
+         "tc": "black"
+        }
+       ],
+       "ad": {
+        "tg": [
+         {
+          "o": "Rounded Rectangle 1",
+          "w": "Rectangle 4",
+          "t": "appear",
+          "s": "click"
+         },
+         {
+          "o": "Rounded Rectangle 2",
+          "w": "Rectangle 5",
+          "t": "appear",
+          "s": "click"
+         },
+         {
+          "o": "Rounded Rectangle 3",
+          "w": "Rectangle 6",
+          "t": "appear",
+          "s": "click"
+         }
+        ]
+       }
+      }
+     ],
+     "tools": [
+      "show",
+      "place"
+     ],
+     "adv": [
+      "trigger"
+     ]
+    },
+    "explain": [
+     "Norway: a reason and a second chance.",
+     "Peru: right, with a reason.",
+     "London: a little joke, but it still helps."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Only one reply for all wrong answers",
+     "why": "People do not learn why.",
+     "right": "Write one reason for each"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One reply",
+     "task": "<p>A click on <strong>65 degrees</strong> shows the green reply with <strong>Zoom</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How hot is the best milk foam?",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 2.4,
+          "text": "65 degrees",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 3,
+          "y": 10.5,
+          "w": 8,
+          "h": 2.4,
+          "text": "100 degrees",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 13,
+          "y": 5.6,
+          "w": 17,
+          "h": 3.2,
+          "text": "Right! Sweet and soft.",
+          "fill": "palegreen",
+          "line": "deep",
+          "ts": 20,
+          "tc": "black"
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 13,
+          "y": 10.1,
+          "w": 17,
+          "h": 3.2,
+          "text": "Too hot: the milk burns.",
+          "fill": "paleyellow",
+          "line": "deep",
+          "ts": 20,
+          "tc": "black"
+         }
+        ],
+        "ad": {
+         "tg": [
+          {
+           "o": "Rounded Rectangle 2",
+           "w": "Rectangle 4",
+           "t": "appear",
+           "s": "click"
+          }
+         ]
+        }
+       }
+      ],
+      "tools": [
+       "show",
+       "place"
+      ],
+      "adv": [
+       "trigger"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How hot is the best milk foam?",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 3,
+          "y": 6,
+          "w": 8,
+          "h": 2.4,
+          "text": "65 degrees",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 3,
+          "y": 10.5,
+          "w": 8,
+          "h": 2.4,
+          "text": "100 degrees",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 13,
+          "y": 5.6,
+          "w": 17,
+          "h": 3.2,
+          "text": "Right! Sweet and soft.",
+          "fill": "palegreen",
+          "line": "deep",
+          "ts": 20,
+          "tc": "black"
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 13,
+          "y": 10.1,
+          "w": 17,
+          "h": 3.2,
+          "text": "Too hot: the milk burns.",
+          "fill": "paleyellow",
+          "line": "deep",
+          "ts": 20,
+          "tc": "black"
+         }
+        ],
+        "ad": {
+         "tg": [
+          {
+           "o": "Rounded Rectangle 2",
+           "w": "Rectangle 4",
+           "t": "appear",
+           "s": "click"
+          },
+          {
+           "o": "Rounded Rectangle 1",
+           "w": "Rectangle 3",
+           "t": "zoom",
+           "s": "click"
+          }
+         ]
+        }
+       }
+      ]
+     },
+     "explain": "<p>The trigger is Rounded Rectangle 1.</p>"
+    }
+   ],
+   "remember": [
+    "Every answer needs a reply.",
+    "A reply to a wrong answer helps. It does not laugh."
+   ]
+  },
+  {
+   "id": "n-start-at-a-bookmark",
+   "lesson": "start-at-a-bookmark",
+   "title": "Start Something at a Bookmark",
+   "intro": "<p>A bookmark marks one moment of a video. An effect with the trigger On Bookmark starts at this moment.</p>",
+   "terms": [
+    {
+     "term": "Bookmark",
+     "say": "A mark at one moment of a video or a sound."
+    }
+   ],
+   "steps": [
+    "Trim the video first.",
+    "Play it and pause at the right moment.",
+    "Choose <strong>Playback</strong> &gt; <strong>Add Bookmark</strong>.",
+    "Give the text an effect.",
+    "Choose <strong>Trigger</strong> &gt; <strong>On Bookmark</strong>."
+   ],
+   "powerpoint": {
+    "path": "Playback > Add Bookmark",
+    "note": "Click the video, play it to the right moment and pause. Choose <strong>Add Bookmark</strong>. Then give the text an effect and choose <strong>Animations</strong> &gt; <strong>Trigger</strong> &gt; <strong>On Bookmark</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/a-bookmark-in-a-video.svg",
+     "alt": "A video of a coffee roaster at 13 seconds. There is a yellow bookmark on the time line. When the video gets there, the words Now you hear the first crack appear",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two moments",
+    "intro": "<p>Start the show and click the video.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "How we roast",
+       "pics": [
+        {
+         "pic": "roastvideo",
+         "x": 3,
+         "y": 5,
+         "w": 18,
+         "h": 10.1,
+         "alt": "A video of 20 seconds: green coffee beans get brown",
+         "ad": {
+          "bk": [
+           5,
+           16
+          ]
+         }
+        },
+        {
+         "shape": "rect",
+         "id": 1,
+         "x": 22,
+         "y": 5.5,
+         "w": 10,
+         "h": 3.4,
+         "text": "Still green",
+         "fill": "palegreen",
+         "line": "deep",
+         "ts": 20,
+         "tc": "black"
+        },
+        {
+         "shape": "rect",
+         "id": 2,
+         "x": 22,
+         "y": 10,
+         "w": 10,
+         "h": 3.4,
+         "text": "Ready!",
+         "fill": "paleyellow",
+         "line": "deep",
+         "ts": 20,
+         "tc": "black"
+        }
+       ],
+       "ad": {
+        "tg": [
+         {
+          "o": "Bookmark 1",
+          "w": "Rectangle 1",
+          "t": "fade",
+          "s": "click"
+         },
+         {
+          "o": "Bookmark 2",
+          "w": "Rectangle 2",
+          "t": "fade",
+          "s": "click"
+         }
+        ]
+       }
+      }
+     ],
+     "tools": [
+      "show",
+      "place"
+     ],
+     "adv": [
+      "bookmark",
+      "trigger"
+     ]
+    },
+    "explain": [
+     "Bookmark 1 is at second 5.",
+     "Bookmark 2 is at second 16.",
+     "Each one has its own text."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Using a Delay and not a bookmark",
+     "why": "When the video starts late, the words come at the wrong moment.",
+     "right": "Use a bookmark"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A bookmark",
+     "task": "<p>Add a bookmark at <strong>10</strong> seconds.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Half way",
+        "pics": [
+         {
+          "pic": "roastvideo",
+          "x": 3,
+          "y": 5,
+          "w": 18,
+          "h": 10.1,
+          "alt": "A video of 20 seconds: green coffee beans get brown"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "show"
+      ],
+      "adv": [
+       "bookmark"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Half way",
+        "pics": [
+         {
+          "pic": "roastvideo",
+          "x": 3,
+          "y": 5,
+          "w": 18,
+          "h": 10.1,
+          "alt": "A video of 20 seconds: green coffee beans get brown",
+          "ad": {
+           "bk": [
+            10
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Type 10, then click the button.</p>"
+    }
+   ],
+   "remember": [
+    "First the bookmark, then the trigger.",
+    "On Bookmark does not need a click."
+   ]
+  },
+  {
+   "id": "n-a-public-screen",
+   "lesson": "a-public-screen",
+   "title": "A Screen That Works without You",
+   "intro": "<p>A public screen runs as a kiosk show. Only buttons and links work, so every slide needs a way back.</p>",
+   "terms": [
+    {
+     "term": "Kiosk",
+     "say": "A screen in a public place that people use without help."
+    }
+   ],
+   "steps": [
+    "Make a start slide with big buttons.",
+    "Give each button a link.",
+    "Put a Home button on every other slide.",
+    "Choose <strong>Slide Show</strong> &gt; <strong>Set Up Slide Show</strong> &gt; <strong>Browsed at a kiosk</strong>.",
+    "Test every way."
+   ],
+   "powerpoint": {
+    "path": "Slide Show > Set Up Slide Show > Browsed at a kiosk (full screen)",
+    "note": "To stop the show, press <kbd>Esc</kbd>. On a public screen, put the keyboard away."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/a-screen-that-works-alone.svg",
+     "alt": "A start slide with two buttons, Menu and Map. Each button goes to a slide, and each of these slides has a Home button back to the start. In a kiosk show, clicks beside a button do nothing",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A small public screen",
+    "intro": "<p>Start it and visit both slides.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Welcome to Thimble Hill",
+       "pics": [
+        {
+         "shape": "round",
+         "id": 1,
+         "x": 6,
+         "y": 8,
+         "w": 9,
+         "h": 4,
+         "text": "Menu",
+         "fill": "teal",
+         "line": "deep",
+         "ts": 20,
+         "b": true,
+         "ln": "s2"
+        },
+        {
+         "shape": "round",
+         "id": 2,
+         "x": 19,
+         "y": 8,
+         "w": 9,
+         "h": 4,
+         "text": "Where we are",
+         "fill": "teal",
+         "line": "deep",
+         "ts": 20,
+         "b": true,
+         "ln": "s3"
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Menu",
+       "body": [
+        "Coffee from 2.40",
+        "Cake from 3.10"
+       ],
+       "pics": [
+        {
+         "shape": "abhome",
+         "id": 9,
+         "x": 30,
+         "y": 16,
+         "w": 2.4,
+         "h": 2.4,
+         "text": "",
+         "fill": "teal",
+         "line": "deep",
+         "ln": "first"
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Where we are",
+       "body": [
+        "Six cafés in the town"
+       ],
+       "pics": [
+        {
+         "shape": "abhome",
+         "id": 9,
+         "x": 30,
+         "y": 16,
+         "w": 2.4,
+         "h": 2.4,
+         "text": "",
+         "fill": "teal",
+         "line": "deep",
+         "ln": "first"
+        }
+       ]
+      }
+     ],
+     "setup": {
+      "t": "kiosk",
+      "lp": true
+     },
+     "tools": [
+      "show",
+      "setup"
+     ]
+    },
+    "explain": [
+     "Two big buttons on the start slide.",
+     "A house on each other slide.",
+     "<kbd>Esc</kbd> ends the show."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Small text links",
+     "why": "Nobody can hit them with a finger.",
+     "right": "Use big buttons with clear words"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make it a kiosk",
+     "task": "<p>Choose <strong>Browsed at a kiosk</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Welcome to Thimble Hill",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 6,
+          "y": 8,
+          "w": 9,
+          "h": 4,
+          "text": "Menu",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true,
+          "ln": "s2"
+         },
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 19,
+          "y": 8,
+          "w": 9,
+          "h": 4,
+          "text": "Where we are",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true,
+          "ln": "s3"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Menu",
+        "body": [
+         "Coffee from 2.40",
+         "Cake from 3.10"
+        ],
+        "pics": [
+         {
+          "shape": "abhome",
+          "id": 9,
+          "x": 30,
+          "y": 16,
+          "w": 2.4,
+          "h": 2.4,
+          "text": "",
+          "fill": "teal",
+          "line": "deep",
+          "ln": "first"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Where we are",
+        "body": [
+         "Six cafés in the town"
+        ],
+        "pics": [
+         {
+          "shape": "abhome",
+          "id": 9,
+          "x": 30,
+          "y": 16,
+          "w": 2.4,
+          "h": 2.4,
+          "text": "",
+          "fill": "teal",
+          "line": "deep",
+          "ln": "first"
+         }
+        ]
+       }
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      },
+      "tools": [
+       "show",
+       "setup",
+       "link",
+       "action",
+       "place",
+       "shape"
+      ],
+      "shapes": [
+       "abhome",
+       "round"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Welcome to Thimble Hill",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 6,
+          "y": 8,
+          "w": 9,
+          "h": 4,
+          "text": "Menu",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true,
+          "ln": "s2"
+         },
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 19,
+          "y": 8,
+          "w": 9,
+          "h": 4,
+          "text": "Where we are",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true,
+          "ln": "s3"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Menu",
+        "body": [
+         "Coffee from 2.40",
+         "Cake from 3.10"
+        ],
+        "pics": [
+         {
+          "shape": "abhome",
+          "id": 9,
+          "x": 30,
+          "y": 16,
+          "w": 2.4,
+          "h": 2.4,
+          "text": "",
+          "fill": "teal",
+          "line": "deep",
+          "ln": "first"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Where we are",
+        "body": [
+         "Six cafés in the town"
+        ],
+        "pics": [
+         {
+          "shape": "abhome",
+          "id": 9,
+          "x": 30,
+          "y": 16,
+          "w": 2.4,
+          "h": 2.4,
+          "text": "",
+          "fill": "teal",
+          "line": "deep",
+          "ln": "first"
+         }
+        ]
+       }
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "explain": "<p>The slides look the same. Only the show is different.</p>"
+    }
+   ],
+   "remember": [
+    "In a kiosk show, only buttons and links work.",
+    "Every slide needs a way back to the start."
+   ]
+  }
+ ]
+}

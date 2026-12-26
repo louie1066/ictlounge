@@ -239,6 +239,41 @@ def section_4():
     write("a-dashboard-on-one-slide", "A dashboard with the title May was good, but we lost time. Three tiles: cups 31 thousand, on target; wait 7 minutes, off target; rating 4.4, watch it. Under them one chart with the waiting time from January to May", p)
 
 
+def hand(x, y):   # a mouse arrow that clicks
+    return path(f"M{x} {y}L{x} {y + 34}L{x + 9} {y + 26}L{x + 15} {y + 40}L{x + 22} {y + 37}L{x + 16} {y + 23}L{x + 28} {y + 23}Z", "#ffffff", INK, 2.5) + path(f"M{x - 14} {y - 4}L{x - 5} {y + 1}M{x - 3} {y - 15}L{x - 1} {y - 5}M{x + 10} {y - 12}L{x + 5} {y - 3}", "none", "#c2410c", 3)
+
+
+def btn(x, y, w, h, t, fill="#156082", size=19):
+    return rect(x, y, w, h, fill, INK, 2, 10) + text(x + w / 2, y + h / 2 + size / 3, t, size=size, bold=True, fill="#ffffff" if fill != "#ffffff" else INK)
+
+
+def section_5():
+    cover("section-5-interactive-slides", "A slide with three buttons. A click on one of them shows an answer", [*slide(20, 30, 440, 230, "Which coffee do you like?", True, 24), btn(44, 96, 120, 50, "Mild"), btn(180, 96, 120, 50, "Strong", "#c2410c"), btn(316, 96, 120, 50, "Iced"), hand(278, 142), rect(100, 184, 280, 52, "#fde68a", INK, 2, 8), text(240, 217, "Try our Evening Roast", size=21, bold=True), text(240, 304, "One click, one answer", size=22, bold=True)])
+    pair("a-trigger-is-a-button", "The same slide before and after a click. Before: a button with the words How much? After the click on the button, the price 3.20 appears", "A trigger is a button on the slide", ("Before the click", ["The price is there,", "but nobody sees it"], lambda x, y: [*slide(x, y, 260, 160, "Cold brew", True), btn(x + 60, y + 50, 140, 40, "How much?"), hand(x + 190, y + 86)]),
+         ("After the click", ["Only a click on the", "button shows it"], lambda x, y: [*slide(x, y, 260, 160, "Cold brew", True), btn(x + 60, y + 50, 140, 40, "How much?"), text(x + 130, y + 138, "3.20", size=36, bold=True, fill="#c2410c")]))
+    p = [head("One button, two steps")]
+    for k, (t, on, w) in enumerate([("At the start", False, "The text is hidden"), ("Click 1: Appear", True, "The text is there"), ("Click 2: Disappear", False, "It is hidden again")]):
+        y = 58 + k * 136
+        p += [box(20, y, 600, 120, COLS[k]), left(40, y + 44, t, 22, bold=True), left(40, y + 80, w, 20), *slide(330, y + 12, 270, 96), btn(344, y + 36, 100, 40, "More")] + ([rect(458, y + 26, 128, 60, "#fde68a", INK, 2), text(522, y + 63, "8 kinds", size=20, bold=True)] if on else []) + ([hand(436, y + 74)] if k else [])
+    write("show-and-hide", "One button with two steps. At the start the text is hidden. Click 1 plays Appear: the text is there. Click 2 plays Disappear: it is hidden again", p)
+    tabs = lambda x, y, on: [q for k, t in enumerate(("Mild", "Strong", "Iced")) for q in (rect(x + 10 + k * 80, y + 16, 78, 34, "#fde68a" if k == on else "#e2e8f0", INK, 2), text(x + 49 + k * 80, y + 39, t, size=18, bold=k == on))] + [rect(x + 10, y + 50, 238, 96, "#fde68a", INK, 2), text(x + 129, y + 104, ("Morning Roast", "Evening Roast", "Cold brew")[on], size=21, bold=True)]
+    pair("tabs-and-a-clickable-map", "Left: three tabs, Mild, Strong and Iced. A click on Strong shows its page and hides the others. Right: a town map. A transparent shape lies over each cafe, and a click opens its slide", "Two ways to let people choose", ("Tabs", ["One click shows one page", "and hides the others"], lambda x, y: [*slide(x, y, 260, 160), *tabs(x, y, 1), hand(x + 162, y + 50)]),
+         ("A clickable map", ["A see-through shape lies", "over each place. It has", "a link to a slide"], lambda x, y: [rect(x, y, 260, 160, "#dcfce7", LINE), path(f"M{x + 9} {y + 60}H{x + 251}M{x + 90} {y + 9}V{y + 151}", "none", "#ffffff", 14), *[q for dx, dy in ((16, 14), (120, 86), (180, 14)) for q in (rect(x + dx + 8, y + dy + 14, 44, 24, "#b45309", INK, 2), rect(x + dx, y + dy, 62, 50, "none", "#c2410c", 3, 3, 'stroke-dasharray="6 4"'))], hand(x + 150, y + 112)]))
+    p = [head("Every answer has its own reply"), box(20, 58, 600, 70, BLUE), text(320, 102, "Where does our coffee grow?", size=25, bold=True)]
+    for k, (a, r, ok) in enumerate([("Norway", "Too cold. Try again.", False), ("Peru", "Yes! High in the hills.", True), ("London", "Only in our cups.", False)]):
+        y = 146 + k * 104
+        p += [btn(40, y, 170, 60, a, "#156082", 23), arrow(f"M216 {y + 30}H284", width=5), box(294, y - 6, 326, 74, GREEN if ok else RED), text(326, y + 40, "\u2713" if ok else "\u2717", size=28, bold=True), left(352, y + 38, r, 22)]
+    write("a-quiz-that-answers-back", "A question: where does our coffee grow? A click on Norway shows: too cold, try again. A click on Peru shows: yes, high in the hills. A click on London shows: only in our cups", p)
+    p = [head("A bookmark acts at the right moment"), rect(60, 60, 520, 210, "#e2e8f0"), circle(320, 160, 84, "#94a3b8", INK, 3), circle(320, 160, 70, "#f8fafc", INK, 1), *[f'<ellipse cx="{320 + dx}" cy="{160 + dy}" rx="15" ry="10" fill="#6b3a1a" stroke="{INK}"/>' for dx, dy in ((-30, 20), (0, 34), (30, 18), (-14, 0), (18, -8))]]
+    p += [rect(60, 270, 520, 38, "#1f2937", INK, 0, 0), rect(80, 286, 420, 8, "#64748b", "#64748b", 0), rect(80, 286, 270, 8, "#f59e0b", "#f59e0b", 0), circle(350, 290, 11, "#fde047", INK, 2), text(544, 297, "0:13", size=20, fill="#ffffff"), arrow("M350 304V346", width=5), left(372, 340, "Bookmark 1, at 0:13", 21, bold=True), box(120, 354, 400, 60, AMBER), text(320, 392, "Now you hear the first crack", size=23, bold=True), text(320, 450, "The words come when the video gets there.", size=21)]
+    write("a-bookmark-in-a-video", "A video of a coffee roaster at 13 seconds. There is a yellow bookmark on the time line. When the video gets there, the words Now you hear the first crack appear", p)
+    p = [head("A screen that works without you"), *slide(210, 62, 220, 110, "Start", True, 24), btn(236, 112, 78, 40, "Menu", "#156082", 18), btn(326, 112, 84, 40, "Map", "#156082", 18)]
+    for x, t in ((40, "Menu"), (380, "Map")):
+        p += [*slide(x, 250, 220, 110, t, False, 24), btn(x + 128, 306, 78, 38, "Home", "#c2410c", 18)]
+    p += [arrow("M250 178L170 244", width=5), arrow("M390 178L470 244", width=5), arrow("M110 244L200 130", width=3), arrow("M530 244L440 130", width=3), *lines(320, 404, ["Kiosk: clicks beside a button do nothing.", "Every slide has a way back to the start."], 21, 32, "middle")]
+    write("a-screen-that-works-alone", "A start slide with two buttons, Menu and Map. Each button goes to a slide, and each of these slides has a Home button back to the start. In a kiosk show, clicks beside a button do nothing", p)
+
+
 for _n in range(1, 12):
     if f"section_{_n}" in globals():
         globals()[f"section_{_n}"]()
