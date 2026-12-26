@@ -63,11 +63,11 @@
     {
      "type": "learn",
      "title": "Draw the first one",
-     "html": "<p><strong>Question:</strong> which station has the most trips per day?</p><p>That is a comparison of groups. Drag from <strong>A1</strong> to <strong>B5</strong>. Then click <strong>Column</strong>.</p><p>Now try <strong>Pie</strong> with the same cells. Which chart makes it easier to compare Castle and Park?</p>",
+     "html": "<p><strong>Question:</strong> which station had the most trips in April?</p><p>That is a comparison of groups. Drag from <strong>A1</strong> to <strong>B5</strong>. Then click <strong>Column</strong>.</p><p>Now try <strong>Pie</strong> with the same cells. Which chart makes it easier to compare Castle and Park?</p>",
      "sheet": {
       "cells": {
        "A1": "Station",
-       "B1": "Trips per day",
+       "B1": "Trips in April",
        "A2": "Harbour",
        "B2": "160",
        "A3": "Market",
@@ -75,7 +75,7 @@
        "A4": "Castle",
        "B4": "73",
        "A5": "Park",
-       "B5": "61"
+       "B5": "59"
       },
       "cols": 3,
       "rows": 6,
@@ -1095,7 +1095,7 @@
     {
      "type": "learn",
      "title": "Units and names",
-     "html": "<p>The chart below shows 160 and 73. But 160 what? Trips, minutes, people?</p><ol><li>Add the vertical axis title <strong>Trips per day</strong>.</li><li>Change the title to <strong>Harbour has twice as many trips as Castle</strong>.</li></ol>",
+     "html": "<p>The chart below shows 160 and 73. But 160 what? Trips, minutes, people?</p><ol><li>Add the vertical axis title <strong>Trips in April</strong>.</li><li>Change the title to <strong>Harbour has twice as many trips as Castle</strong>.</li></ol>",
      "sheet": {
       "cells": {
        "A1": "Station",
@@ -1107,7 +1107,7 @@
        "A4": "Castle",
        "B4": "73",
        "A5": "Park",
-       "B5": "61"
+       "B5": "59"
       },
       "cols": 3,
       "rows": 6,

@@ -53,7 +53,7 @@ S.lesson("what-happened-and-why", "What Happened, and Why?", "Describe a change 
         after="In weeks 3 and 4, there were about **45** trips fewer than before. In week 5, the number went back up."),
     learn("Why did it happen?", """
         {T}
-        Now you need more data. Here are three ideas from the team: the weather was bad, the price went up, or bikes were broken. The table shows one more fact for each week. Which idea fits?""",
+        Now you need more data. Here are three ideas from the team: the weather was bad, the price went up, or bikes were broken. The table shows three more facts for each week. Which idea fits?""",
         ["Diagnostic analysis"], sheet(table(["Week", "Trips", "Broken bikes", "Rain days", "Price"], [[*WK[0], 2, 3], [*WK[1], 3, 3], [*WK[2], 2, 3], [*WK[3], 1, 3], [*WK[4], 4, 3]]), 5, 7, widths=(76, 64, 108, 84, 60)), ("describe-then-diagnose", "First what happened: trips fell from 205 to 160. Then three ideas: rain, no; price, no; broken bikes, yes, from 2 to 12"),
         after="The price did not change, and there was not more rain in weeks 3 and 4. But the **broken bikes** went from 2 to 12. This idea fits the data. Next, talk to the repair team to be sure.", remember=2),
     quiz("\u201cWe sold 300 tickets in May and 240 in June.\u201d What kind of analysis is this?", ["Descriptive", "Diagnostic", "Neither: there is no chart", "Both"], "It says what happened. It gives no reason."),
