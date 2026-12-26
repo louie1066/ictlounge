@@ -6961,7 +6961,7 @@ WORD_FORMAT_KEYS = {"bold", "italic", "underline", "font", "size", "size_min", "
 # PHP Basic tasks (G.PhpRun.mark in js/php-run.js, where each check is explained): what each check needs. "with" runs the page again with other
 # values and holds inner checks. "has", "count", "attr", "style" and "computed" read the HTML that PHP sent, as in HTML_CHECK_TYPES.
 PHP_CHECK_NEEDS = {"runs": (), "shows": ("text", "texts", "lacks"), "from_php": ("selector",), "in_html": ("selector",), "uses": ("word", "any"), "comment": (),
-                   "code_has": ("pattern",), "code_lacks": ("pattern",), "var": ("name",), "call": ("fn",), "table": ("table",), "with": ("checks",), "submit": ("checks",),
+                   "code_has": ("pattern",), "code_lacks": ("pattern",), "var": ("name",), "call": ("fn",), "table": ("table",), "goes": ("to", "never"), "path": ("do",), "with": ("checks",), "submit": ("checks",),
                    "has": ("selector",), "count": ("selector",), "attr": ("selector",), "style": ("selector",), "computed": ("selector",)}
 PHP_CHECK_TYPES = set(PHP_CHECK_NEEDS)
 SQL_CHECK_TYPES = {"result_equals", "columns_are", "row_count", "uses", "runs", "table_state", "refuses", "trigger_works", "schema_has", "view_has", "index_has"}

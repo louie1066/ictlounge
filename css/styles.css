@@ -10490,6 +10490,7 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .hc-dbbar { display: flex; flex-wrap: wrap; gap: 6px; }
 .hc-dbbtn { min-height: 40px; padding: 4px 10px; font: inherit; font-weight: 700; color: var(--text); background: var(--bg); border: 2px solid var(--border); border-radius: 8px; cursor: pointer; }
 .hc-dbbtn[aria-pressed="true"] { color: #ffffff; background: #1d5fa6; border-color: #1d5fa6; }
+.hc-dbreset { margin-top: 12px; font-weight: 400; border-style: dashed; }
 .hc-dbbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .hc-dbbox .hc-sqlnote { margin: 8px 2px; }
 .hc-dbrows { overflow-x: auto; overflow-wrap: normal; font-size: 0.95rem; }

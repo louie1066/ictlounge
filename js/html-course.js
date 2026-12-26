@@ -1403,19 +1403,31 @@
       return webOn;
     }
     // Shows where the pretend browser is: the address, Back, and the values that were sent with POST
-    function drawWeb() {
+    // sent: the visit that the browser started with. went: the redirects after it, from header("Location: ...")
+    function drawWeb(sent0, went) {
+      var from = sent0 || webAt;
+      went = went || [];
       webAddr.value = webAt.file + (webAt.query ? "?" + webAt.query : "");
       webBack.disabled = !webPast.length;
-      webPost.hidden = webAt.method !== "POST";
+      webPost.hidden = from.method !== "POST" && !went.length;
       webPost.textContent = "";
       if (webPost.hidden) { return; }
-      webPost.appendChild(el("strong", null, "Sent with POST: "));
-      var sent = Array.from(new URLSearchParams(webAt.body));
-      if (!sent.length) { webPost.appendChild(document.createTextNode("nothing")); }
+      var sent = Array.from(new URLSearchParams(from.body));
+      if (from.method === "POST") {
+        webPost.appendChild(el("strong", null, "Sent with POST: "));
+        if (!sent.length) { webPost.appendChild(document.createTextNode("nothing")); }
+      }
       sent.forEach(function (f, k) {
         var v = f[1].replace(/\s+/g, " ");
         webPost.appendChild(document.createTextNode(k ? ", " : ""));
-        webPost.appendChild(el("code", null, f[0] + "=" + (v.length > 30 ? v.slice(0, 28) + "…" : v)));
+        webPost.appendChild(el("code", null, f[0] + "=" + (/^(password|pass|pin|token)$/i.test(f[0]) ? "•••" : v.length > 30 ? v.slice(0, 28) + "…" : v)));
+      });
+      went.forEach(function (w, k) {
+        if (k || from.method === "POST") { webPost.appendChild(el("br")); }
+        webPost.appendChild(el("strong", null, "Sent on: "));
+        webPost.appendChild(el("code", null, w.from));
+        webPost.appendChild(document.createTextNode(" told the browser to open "));
+        webPost.appendChild(el("code", null, w.to));
       });
     }
     // Opens a page of the pretend website, as a link or a form does. stay: Back and Reload do not add to the list of visited pages
@@ -1998,9 +2010,19 @@
         if (r.ended !== "engine") {
           hasRun = true;
           runNext(false);
+          if (webOn && r.at) { var began = webAt; webAt = r.at; drawWeb(began, r.went); }   // where the browser is after any redirects
           PR.show(frame, r.html, webOn ? heard : null);
           if (r.html) { mdHtml.innerHTML = colourHtml(r.html); } else { mdHtml.textContent = "(nothing was sent)"; }
-          if (dbBox && !r.ended && !r.missing) { PR.showDb(dbBox, r.db); }
+          if (dbBox && !r.ended && !r.missing) {
+            PR.showDb(dbBox, r.db);
+            if (webOn && r.db && r.db.length) {   // changes stay from page to page, so there is a way back to the start
+              var again = el("button", "hc-dbbtn hc-dbreset", "Reset database");
+              again.type = "button";
+              again.addEventListener("click", function () { if (!phpBusy) { startPhp(function (r2) { phpSaid(r2, showHelp()); if (!r2.ended) { say("The database is as it was at the start."); } }, { file: webAt.file, query: webAt.query, method: "GET", body: "" }); } });
+              var tables = dbBox.querySelector(".hc-dbbar");
+              if (tables) { tables.after(again); } else { dbBox.appendChild(again); }
+            }
+          }
         }
         done(r);
       }
@@ -2015,8 +2037,9 @@
       var r = phpLast || { errors: [] }, site = getSite(), list = [], tips = false, open = webOn && webAt ? webAt.file : mainName;   // open: the page that ran
       if (r.ended) { if (r.ended !== "stopped" && r.ended !== "engine") { list = [{ line: 0, html: PR.ENDED[r.ended] }].concat(PR.tips(site[open], undefined, true, site).slice(0, 2)).map(inOpen); } }
       else if (r.missing) { list = [{ line: 0, html: "This site has no file with the name <code>" + escapeHtml(r.missing) + "</code>. Check the address, or the <code>action</code> of the form." }]; }
+      else if (r.round) { list = [{ line: 0, html: "The pages send the browser round and round. Send it on only inside an <code>if</code>, such as after a form was sent." }]; }
       else if (r.errors.length) { list = PR.help(r.errors, site, r.db); }
-      else { list = PR.tips(site[open], r.html, false, site, webOn && webAt, r.db).slice(0, 3).map(inOpen); tips = true; }
+      else { list = PR.tips(site[open], r.html, false, site, webOn && webAt, r.db).map(inOpen); (r.went || []).slice(0, 1).forEach(function (w) { if (w.from !== open) { list = PR.tips(site[w.from], undefined, false, site, null, r.db).map(function (p) { p.file = p.file || w.from; return p; }).concat(list); } }); list = list.slice(0, 3); tips = true; }
       function inOpen(p) { p.file = p.file || open; return p; }
       helpList.textContent = "";
       errorLines = tips ? [] : list.filter(function (p) { return (p.file || mainName) === cur; }).map(function (p) { return p.line; }).filter(Boolean);
