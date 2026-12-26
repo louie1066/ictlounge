@@ -54,13 +54,17 @@ async def main():
                 if m: text = [m[1], [], m[2]]; rows.append(text)
                 elif l.strip(): rows.append(l.strip())
             for l in rows:
+                reply = None
+                if isinstance(l, str) and "] and answer: " in l: l, reply = l.split(" and answer: ", 1)
                 if isinstance(l, list):
                     if l[2]: await pg.click(CUR + f'[data-do="[Open {q(l[2])}]"]')
                     await pg.fill(CUR + f'[data-text="{l[0]}"]', "\n".join(l[1]).rstrip()); continue
                 m = re.match(r"^\[([^:\]]+?)(?:: (.*))?\]$", l, re.S)
                 direct = pg.locator(CUR + f'.acc-app [data-do="{q(l)}"]')
                 if l.startswith("[Open "): await pane(pg)
-                if await direct.count(): await direct.first.click(); await pg.wait_for_timeout(20)
+                if await direct.count():
+                    await direct.first.click(); await pg.wait_for_timeout(20)
+                    if reply: await pg.click(CUR + f'.acc-dialog [data-a="{q(reply)}"]')
                 elif m:
                     btn = pg.locator(CUR + ".wd-ribbon [data-cmd], " + CUR + ".acc-sheet [data-cmd]")
                     want = await btn.evaluate_all("(l,t)=>l.findIndex(x=>window.AccessLab.CMD[x.dataset.cmd].label===t)", m[1])
