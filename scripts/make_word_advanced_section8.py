@@ -35,7 +35,7 @@ LISTW = {"path": "Developer > Controls > Drop-Down List Content Control, then Pr
 PROTW = {"path": "Developer > Protect > Restrict Editing (also Review > Protect)", "note": "Tick <strong>Allow only this type of editing in the document</strong>, choose <strong>Filling in forms</strong> and click <strong>Yes, Start Enforcing Protection</strong>. The password is optional. If you forget it, Word cannot tell you."}
 SAVE8 = {"folders": ["Documents", TPL], "name": "Document1"}
 NOTICE = ["! Otter Bay Sailing School", "Notice for all members", "On [DATE], there is no sailing because of [REASON].", "We are sorry. Call the office if you have a question.", "Mina Okoro, office"]
-LETTER = ["Otter Bay Sailing School, 1 Harbor Road", "[DATE]", "Dear [NAME],", "Thank you for your booking. Your course is [COURSE].", "Please be on the jetty 15 minutes before the start.", "Mina Okoro, office"]
+LETTER = ["Otter Bay Sailing School, 1 Harbour Road", "[DATE]", "Dear [NAME],", "Thank you for your booking. Your course is [COURSE].", "Please be on the jetty 15 minutes before the start.", "Mina Okoro, office"]
 
 
 def tp(*lines, tools=(), js="", save=SAVE8, **more):
@@ -53,8 +53,8 @@ def swap(d, *pairs):
 
 def lessons():
     out = []
-    old = tp("Otter Bay Sailing School, 1 Harbor Road", "3 May 2027", "Dear Mr Cole,", "Thank you for your booking, Ms Silva. Your course is Windsurfing.", "Please be on the jetty 15 minutes before the start.", "Mina Okoro, office", save=None)
-    one = tp("Otter Bay Sailing School, 1 Harbor Road", "3 May 2027", "Dear Ms Silva,", "Thank you for your booking. Your course is Dinghy Sailing.", "Please be on the jetty 15 minutes before the start.", "Mina Okoro, office", save=None)
+    old = tp("Otter Bay Sailing School, 1 Harbour Road", "3 May 2027", "Dear Mr Cole,", "Thank you for your booking, Ms Silva. Your course is Windsurfing.", "Please be on the jetty 15 minutes before the start.", "Mina Okoro, office", save=None)
+    one = tp("Otter Bay Sailing School, 1 Harbour Road", "3 May 2027", "Dear Ms Silva,", "Thank you for your booking. Your course is Dinghy Sailing.", "Please be on the jetty 15 minutes before the start.", "Mina Okoro, office", save=None)
     out.append(lesson("what-a-template-is", "What a Template Is", "Why companies do not start each letter with an empty page.",
         learn("The same letter, again and again", "<p>This section is <strong>not in the A Level IT exam</strong>. It helps you at work and in a club.</p><p>The sailing school writes a booking letter to somebody every day. Mina opens the letter from yesterday and types over it. One day, she forgets to change a name.</p><p>A <strong>template</strong> is safer. It has everything that stays the same, and a <strong>placeholder</strong> for everything that changes.</p><!--term--><!--term-->", terms=[term("Template"), term("Placeholder")], image=img("template-idea"), word=IDEAW),
         quiz("What is the best reason for a template?", ["New documents start with the right text and look", "The file is very small", "Nobody can print it", "Word checks the spelling"], "Everybody in the company starts from the same page."),
