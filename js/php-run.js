@@ -494,7 +494,8 @@
   function formTips(code, files, html, visit) {
     var list = [], open = visit && visit.file || "index.php", seen = {}, m, re = /<(input|textarea|select)\b/gi, tag;
     readsIn(codeOf(code)).forEach(function (r) {
-      var why = !seen[r.from + r.key] && notSent(r, open, files);
+      var inAddress = r.from === "$_GET" && visit && new URLSearchParams(visit.query || "").has(r.key);   // game.php?id=3, typed or from a link
+      var why = !seen[r.from + r.key] && !inAddress && notSent(r, open, files);
       seen[r.from + r.key] = true;
       if (why) { list.push({ line: r.line, html: why }); }
     });
@@ -627,6 +628,44 @@
     }
     return best;
   }
+  // The places for values in some SQL: ["?", "?"] or [":genre", ":max"]. Text in quote marks does not count
+  function holders(sql) { return sql.v.replace(/'[^']*'/g, "").match(/\?|:[a-z_]\w*/gi) || []; }
+  // Mistakes with prepared queries that give no error, only a wrong or empty page
+  function sqlTips(sig) {
+    var list = [];
+    function tip(k, html) { list.push({ line: k.line, html: html }); }
+    sig.forEach(function (k, i) {
+      if (!/^(query|prepare)$/i.test(k.v) || (sig[i - 1] || {}).v !== "->" || (sig[i + 1] || {}).v !== "(") { return; }
+      var sql = sqlOf(sig, k.line), want = sql ? holders(sql) : [], name, next, j, m;
+      if (/^query$/i.test(k.v)) {
+        if (want.length) { tip(k, chip("query()") + " cannot fill in " + chip(want[0]) + ". Use " + chip("prepare()") + " and then " + chip("execute()") + "."); }
+        return;
+      }
+      if (sql && (m = /ORDER\s+BY\s+(\?|:\w+)/i.exec(sql.v))) { tip(sql, chip(m[1]) + " stands for a value, not for the name of a column, so this does not sort. Write the column name in the SQL."); }
+      if (sql && /\bSET\b(?:(?!\bWHERE\b)[\s\S])*\bAND\b/i.test(sql.v)) { tip(sql, "Between two columns after " + chip("SET") + ", write a comma, not " + chip("AND") + "."); }
+      if (sql && /^.\s*(UPDATE|DELETE)\b/i.test(sql.v) && !/\bWHERE\b/i.test(sql.v)) { tip(sql, "There is no " + chip("WHERE") + ", so this " + (/^.\s*U/i.test(sql.v) ? "changes" : "deletes") + " every row in the table."); }
+      if ((sig[i - 3] || {}).v !== "=" || (sig[i - 4] || {}).t !== "var") { return; }
+      name = sig[i - 4].v;   // $stmt = $db->prepare(...)
+      for (next = i; next < sig.length && !(sig[next].v === name && (sig[next + 1] || {}).v === "->" && /^execute$/i.test((sig[next + 2] || {}).v)); next++) { /* to $stmt->execute */ }
+      if (next === sig.length) { tip(k, "This query is ready, but it never runs. Add " + chip(name + "->execute(...);") + " before you take the rows."); return; }
+      j = next + 4;   // the first token in the round brackets
+      if (!want.length || !sig[j]) { return; }
+      if (sig[j].v !== "[" && sig[j].v !== ")") { return; }   // the values are in a variable
+      var keys = [], count = 0, deep = 0, full = false;
+      if (sig[j].v === "[") {
+        for (j++; j < sig.length && (deep || sig[j].v !== "]"); j++) {
+          if (/^[(\[]$/.test(sig[j].v)) { deep++; } else if (/^[)\]]$/.test(sig[j].v)) { deep--; }
+          if (!deep && sig[j].v === ",") { count += full ? 1 : 0; full = false; } else { full = true; }
+          if (!deep && sig[j].t === "str" && (sig[j + 1] || {}).v === "=>") { keys.push(sig[j].v.slice(1, -1).replace(/^:/, "")); }
+        }
+        count += full ? 1 : 0;
+      }
+      if (want[0] === "?") { if (count < want.length) { tip(sig[next], "The SQL has " + want.length + " question mark" + (want.length === 1 ? "" : "s") + ", but " + chip("execute()") + " gets " + (count || "no") + " value" + (count === 1 ? "" : "s") + "."); } return; }
+      m = want.filter(function (w) { return keys.indexOf(w.slice(1)) === -1; })[0];
+      if (m) { tip(sig[next], "The SQL has " + chip(m) + ", but " + chip("execute()") + " gets no value with this name. Add " + chip("\"" + m.slice(1) + "\" => ...") + "."); }
+    });
+    return list;
+  }
   // db as js/sql-run.js wants it: only the tables of the file that the code opened
   function schemaOf(db, name) {
     var tables = [];
@@ -663,6 +702,7 @@
     }
     if (/undefined function PDO\(\)/i.test(text)) { return say("The word " + chip("new") + " is missing. Write " + chip("new PDO(...)") + "."); }
     if ((m = /Class "(\w+)" not found/.exec(text)) && nearest(m[1], ["PDO"])) { return say("PHP does not know " + chip(m[1]) + ". Did you mean " + chip("PDO") + "? The last letter is O, not zero."); }
+    if ((m = /Undefined constant "(P\w*D_\w+)"/.exec(text))) { return say("PHP does not know " + chip(m[1]) + ". Did you mean " + chip("PASSWORD_DEFAULT") + "?"); }
     if (/Undefined constant/.test(text) && here.some(function (k, i) { return /^sqlite$/i.test(k.v) && k.t === "id" && (here[i + 1] || {}).v === ":"; })) { return say("The address of the database is text, so it needs quote marks: " + chip("\"sqlite:shop.db\"") + "."); }
     if (/could not find driver|must be a valid data source name/.test(text)) { return say("PHP cannot read the address of the database. It starts with " + chip("sqlite:") + " and then the file name, such as " + chip("\"sqlite:shop.db\"") + "."); }
     if (/unable to open database file/.test(text)) { return say("PHP cannot open this database file. Check the name after " + chip("sqlite:") + "."); }
@@ -670,6 +710,8 @@
     if (/file is not a database/.test(text)) { return say("This file is not a database. Check the name after " + chip("sqlite:") + "."); }
     if ((m = /Call to undefined method (PDO|PDOStatement)::(\w+)\(\)/.exec(text))) {
       own = owner(m[2]);
+      if (own && m[2] === "execute") { return say(chip("execute()") + " belongs to a prepared query. First write " + chip("$stmt = $db->prepare($sql);") + " and then " + chip("$stmt->execute(...)") + "."); }
+      if (own && m[2] === "rowCount") { return say(chip("rowCount()") + " belongs to the prepared query, not to the database. Write " + chip("$stmt->rowCount()") + "."); }
       if (own) { return say(own === "PDO" ? chip(m[2] + "()") + " belongs to the database, not to the result. Write " + chip("$db->" + m[2] + "()") + "." : chip(m[2] + "()") + " belongs to the result of a query, not to the database. Keep the result first, such as " + chip("$result = $db->query($sql);")); }
       name = nearest(m[2], DB_WORDS[m[1]]) || nearest(m[2], DB_WORDS.PDO.concat(DB_WORDS.PDOStatement));
       return say((m[1] === "PDO" ? "A database" : "A result") + " has no method " + chip(m[2] + "()") + "." + (name ? " Did you mean " + chip(name + "()") + "?" : " Check the spelling."));
@@ -686,6 +728,9 @@
       list = sig.filter(function (k, i) { return k.t === "var" && (sig[i + 1] || {}).v === "="; }).map(function (k) { return k.v; });
       name = m[2] === "null" && list.indexOf(at.v) === -1 && nearest(at.v, list);
       if (name) { return say("The variable " + chip(at.v) + " has no value yet. Did you mean " + chip(name) + "?"); }
+      if (m[2] === "true" && own !== "PDO") { return say(chip("execute()") + " gives back only true. The rows are in the prepared query, so write " + chip("$stmt->" + m[1] + "()") + "."); }
+      if (own === "PDOStatement" && m[2] === "null" && at.v !== "$stmt" && sig.some(function (k, i) { return k.v === "$stmt" && (sig[i + 1] || {}).v === "="; })) { return say("The rows are in the prepared query. Write " + chip("$stmt->" + m[1] + "()") + "."); }
+      if (m[1] === "execute") { return say(chip(at.v) + " is " + kind(m[2]) + ", not a prepared query. First write " + chip("$stmt = $db->prepare($sql);") + " and then " + chip("$stmt->execute(...)") + "."); }
       return say(own === "PDO" ? chip(at.v) + " is not an open database. First write " + chip(at.v + " = new PDO(...);") : chip(at.v) + " is " + kind(m[2]) + ", not the result of a query. Keep the result first, such as " + chip("$result = $db->query($sql);"));
     }
     if (/array offset on null/.test(text) && !sig.some(function (k) { return k.v === "fetch" || k.v === "fetchAll"; }) && sig.some(function (k, i) { return k.v === "query" && (sig[i - 1] || {}).v === "->"; }) &&
@@ -723,13 +768,40 @@
       name = nearest(m[1], list);
       if (name) { return say("The row has no column " + chip(m[1]) + ". Did you mean " + chip(name) + "?"); }
     }
-    if (/Invalid parameter number|column index out of range/.test(text)) { return say("The values do not match the names in the SQL. Each name, such as " + chip(":id") + ", needs one value with the same name."); }
+    if (/headers (already|have already been) sent/.test(text)) {
+      m = /(?:output started at|sent from) [^\s:]*?([\w-]+\.php)(?::| on line )(\d+)/.exec(text);
+      return say(chip(/session/i.test(text) ? "session_start()" : /cookie/i.test(text) || here.some(function (k) { return /^setcookie$/i.test(k.v); }) ? "setcookie()" : "header()") + " must come before anything is sent to the browser." + (m ? " Line " + m[2] + " of " + chip(m[1]) + " has already sent something: HTML, an " + chip("echo") + " or an empty line above " + chip("<?php") + "." : ""));
+    }
+    if (/Undefined (global )?variable \$_SESSION/.test(text)) { return say("There is no session yet. Write " + chip("session_start();") + " at the top, before you use " + chip("$_SESSION") + "."); }
+    if (/session is already active/.test(text)) { return say(chip("session_start()") + " runs two times. Keep only the first one."); }
+    if (/no active session|uninitialized session/i.test(text)) { return say("There is no session yet. Write " + chip("session_start();") + " at the top of this page too."); }
+    if (/UNIQUE constraint failed: (\S+)/.test(text)) { return say("This value is already in the table. The column " + chip(/failed: (\S+)/.exec(text)[1].replace(/^\w+\./, "")) + " cannot have the same value two times."); }
+    if ((m = /NOT NULL constraint failed: \w+\.(\w+)/.exec(text))) { return say("The column " + chip(m[1]) + " must have a value, but it gets none. Check the column names, " + chip("VALUES") + " and the array in " + chip("execute()") + "."); }
+    if (/Invalid parameter number|column index out of range/.test(text)) {
+      sql = sqlOf(sig, line);
+      if (sql && (m = /'[^']*?(:[a-z]\w*|\?)[^']*'/i.exec(sql.v))) {   // '?' or '%:find%'
+        at = sql.line + sql.v.slice(0, m.index).split("\n").length - 1;
+        return say(/%/.test(m[0]) ? "In quote marks, " + chip(m[1]) + " is only text. Write " + chip("LIKE " + m[1]) + " in the SQL, and put the " + chip("%") + " signs in the value: " + chip("\"%$q%\"") + "." : "Delete the quote marks around " + chip(m[1]) + ". In quote marks, it is only text and not a place for a value.", at);
+      }
+      if (sql && !holders(sql).length) { return say("The SQL has no place for a value. Write " + chip("?") + ", or a name such as " + chip(":id") + ", where the value goes."); }
+      if (sql && holders(sql)[0] === "?") { return say("The number of values is wrong. Each " + chip("?") + " in the SQL needs one value in the array, in the same order."); }
+      return say("The values do not match the names in the SQL. Each name, such as " + chip(":id") + ", needs one value with the same name.");
+    }
+    if (/^Attempt to read property|^Warning: Attempt to read property/.test(text) && (at = here.filter(function (k, i) { return k.t === "str" && (here[i + 1] || {}).v === "->"; })[0])) { return say("Between a name and its value, write " + chip("=>") + ", not " + chip("->") + ": " + chip(at.v + " => ...") + "."); }
     if (/PDOStatement::execute\(\).*must be of type/.test(text)) { return say("Give " + chip("execute()") + " an array, even for one value: " + chip("execute([\"id\" => $id])") + "."); }
     if (/PDO::(query|exec|prepare)\(\).*(must not be empty|expects at least 1)/.test(text)) { return say("There is no SQL here. Write a query as text in the brackets."); }
     if ((m = /^PDOException: SQLSTATE\[\w+\]: (?:General error|Integrity constraint violation|[\w ]+): \d+ ([\s\S]*)$/.exec(text))) {
       name = emptyFile(sig, db);
       if (name && /no such table/.test(m[1])) { name.file = err.file; return name; }
       sql = sqlOf(sig, line);
+      if ((at = /^near "(:\w+|\?)": syntax error/.exec(m[1]))) { return say(chip(at[1]) + " cannot stand for a name or a word of SQL. It can only stand for a value, such as a text or a number."); }
+      // SQL stopped at text that is not in the code, and a variable is in quote marks: its value, such as Kid's, has a quote mark
+      at = /^near "([\s\S]*)": syntax error|^unrecognized token: "([\s\S]*)"/.exec(m[1]);
+      own = sql && /'[^'$]*\{?(\$\w+)[^']*'/.exec(sql.v);
+      at = at && (at[1] || at[2]);
+      if (at && own && (/^\w+$/.test(at) ? sql.v.split(/\W+/).indexOf(at) : sql.v.indexOf(at)) === -1) {
+        return say("The value in " + chip(own[1]) + " has a quote mark in it. The quote mark ends the text too early, and SQL cannot read the rest. This is why joining a value into SQL is not safe.");
+      }
       if (sql && G.SqlRun && G.SqlRun.explain) {   // the same sentences as in the SQL courses
         own = dsnOf(sig);
         at = G.SqlRun.explain({ message: m[1] }, sql.v.slice(1, sql.closed ? -1 : undefined), schemaOf(db, own && (db || []).some(function (f) { return f.file === own.name; }) ? own.name : ""));
@@ -823,6 +895,10 @@
     var text = msg.replace(/^Uncaught /, "");
     var site = files || {}, ours;
     if (!files) { site[err.file] = code; }
+    if ((m = /no such table: (\w+)/.exec(text))) {   // a ready file, such as staff.php, makes this table
+      var maker = Object.keys(site).filter(function (n) { return n !== err.file && new RegExp("EXISTS\\s+" + m[1] + "\\b", "i").test(site[n]); })[0];
+      if (maker && code.indexOf(maker) === -1) { return out("The file " + chip(maker) + " makes the table " + chip(m[1]) + ". Load it first: " + chip("require \"" + maker + "\";") + "."); }
+    }
     ours = dbErrors(text, err, codeOf(site[err.file]), db);
     if (ours) { return ours; }
     ours = formErrors(text, err, site);
@@ -990,7 +1066,25 @@
         }
       }
     });
+    toks.forEach(function (k, i) {   // header("Location: ...") with no exit after it
+      if (!/^header$/i.test(k.v) || k.t !== "id" || !toks[i + 2]) { return; }
+      var to = toks[i + 2];
+      if (to.t === "var") { to = toks.filter(function (x, n) { return n > 1 && n < i && x.t === "str" && toks[n - 1].v === "=" && toks[n - 2].v === toks[i + 2].v; }).pop() || to; }   // header($to)
+      if (!/^["']\s*Location\b/i.test(to.v)) { return; }
+      if (!/^["']\s*Location:/i.test(to.v)) { list.push({ line: k.line, html: "The word " + chip("Location") + " needs a colon straight after it: " + chip("\"Location: index.php\"") + "." }); return; }
+      for (var j = i + 2; j < toks.length && toks[j].v !== ";"; j++) { /* to the end of the line */ }
+      do { j++; } while (toks[j] && toks[j].t === "com");
+      if (!toks[j] || !/^(exit|die)$/i.test(toks[j].v)) { list.push({ line: k.line, html: "Write " + chip("exit;") + " after " + chip("header(...)") + ". Without it, PHP goes on with the rest of the page." }); }
+    });
     list = list.concat(functionTips(code, files), files ? formTips(code, files, html, visit) : []);
+    if (db) { list = sqlTips(codeOf(code)).concat(list); }
+    var calls = codeOf(code), named = function (n) { return calls.filter(function (k, i) { return k.v === n && k.t === "id" && (calls[i + 1] || {}).v === "("; })[0]; };
+    var box = calls.filter(function (k) { return /^\$_?session$/i.test(k.v); })[0];
+    if (box && box.v !== "$_SESSION") { list.unshift({ line: box.line, html: "Write " + chip("$_SESSION") + ": an underscore, and then capital letters." }); }
+    else if (box && !named("session_start") && !/^(tools|db)\.php$/.test((visit || {}).file || "")) { list.unshift({ line: box.line, html: "This page uses " + chip("$_SESSION") + ", but it never starts the session, so nothing is kept. Write " + chip("session_start();") + " under " + chip("<?php") + "." }); }
+    if ((m = named("password_verify")) && /^\$(h|hash)$/i.test((calls[calls.indexOf(m) + 2] || {}).v)) { list.push({ line: m.line, html: "The typed password comes first, and then the hash: " + chip("password_verify($pw, $hash)") + "." }); }
+    if (named("token_ok") && !named("token") && /<form/i.test(code)) { list.push({ line: named("token_ok").line, html: "This page checks the token, but its form does not send one. Add a hidden field with " + chip("name=\"token\"") + " and " + chip("value=\"<?= token() ?>\"") + "." }); }
+    if ((m = calls.filter(function (k, i) { return /^===?$/.test(k.v) && [calls[i - 1], calls[i + 1]].some(function (x) { return x && /^\$(pw|pass|password)$/i.test(x.v); }) && [calls[i - 1], calls[i + 1]].some(function (x) { return x && /^(\$hash|\$h|\])$/i.test(x.v); }); })[0])) { list.push({ line: m.line, html: "A password and its hash are never the same text. Use " + chip("password_verify($pw, $hash)") + "." }); }
     if ((m = db && emptyFile(codeOf(code), db))) { list.unshift(m); }
     var code2 = toks.filter(function (k) { return k.t !== "com" && k.t !== "html"; }), empty = {};   // a result that fetchAll() has already emptied
     code2.forEach(function (k, i) {
@@ -1189,7 +1283,7 @@
       else if (d.type === "flood") { kill("flood", d.html); }
       else if (d.type === "done") {
         if (d.broken) { kill(/Out of memory/.test(d.log) ? "memory" : "crash", d.html); return; }
-        finish({ html: tidy(d.html), errors: readLog(d.log), ended: "", ms: d.ms, db: d.db || null });
+        finish({ html: tidy(d.html), errors: readLog(d.log), ended: "", ms: d.ms, db: d.db || null, headers: d.headers || [], status: d.status });
       }
     };
     worker.postMessage({ op: "load", module: module, db: !!dbFiles });
@@ -1212,15 +1306,51 @@
   G.PhpRun.busy = function () { return !!waiting; };
   // job: { files: { "index.php": code }, main, query, body, method, keep }. query and body are the raw text of a form ("game=Maze&qty=2");
   // get and post: the same as objects ({ game: "Maze" })
+  // The pretend browser: it follows header("Location: ...") and keeps cookies. The result is the last page, with "at": where the browser is now, and
+  // "went": [{ from, to, status }] for each redirect. A run without "keep" starts with no cookies, as a new visitor
   // cb({ html, errors, ended: "" | "time" | "stopped" | "flood" | "memory" | "crash" | "engine", message, ms, db })
   // db: what is in the database files after the run (READ in js/php-worker.js), or null
   G.PhpRun.run = function (job, cb) {
+    if (!job.keep) { jar = {}; }
+    var went = [], errors = [];
+    function open(j) {
+      return one(j, function (r) {
+        var at = { file: j.main || "index.php", query: j.query || fromObject(j.get), body: j.body || fromObject(j.post), method: j.method || "GET" }, to = null;
+        (r.headers || []).forEach(function (h) {
+          var m = /^(Location|Set-Cookie):\s*([\s\S]*)$/i.exec(h);
+          if (m && m[1].toLowerCase() === "location") { to = m[2].trim(); } else if (m) { keepCookie(m[2]); }
+        });
+        r.at = at;
+        r.went = went;
+        r.cookies = jar;
+        r.errors = errors.concat(r.errors);   // a mistake on a page that then sends the browser away must not get lost
+        if (to === null || r.ended || !/^30[1237]$/.test(String(r.status))) { cb(r); return; }
+        var next = address(to, at);
+        if (!next) { next = { file: at.file, query: at.query, method: "GET", body: "" }; }
+        if (next.outside) { r.html = "<p>This page sends the browser to another website. The pretend browser opens only the pages of this example.</p>"; cb(r); return; }
+        went.push({ from: at.file, to: next.file + (next.query ? "?" + next.query : ""), status: Number(r.status) });
+        errors = r.errors;
+        if (went.length > 10) { r.html = "<h1>Too many redirects</h1><p>The pages send the browser round and round.</p>"; r.round = true; cb(r); return; }
+        if (!has(j.files, next.file)) { r.html = "<h1>Not Found</h1><p>The server has no file with the name " + esc(next.file) + ".</p>"; r.missing = next.file; r.at = next; cb(r); return; }
+        open({ files: j.files, main: next.file, query: next.query, method: "GET", keep: true });
+      });
+    }
+    return open(job);
+  };
+  var jar = {};
+  function keepCookie(text) {   // "name=value; expires=...; Max-Age=60; path=/"
+    var parts = text.split(";"), eq = parts[0].indexOf("="), name = parts[0].slice(0, eq).trim(), value = parts[0].slice(eq + 1).trim(), age = /;\s*max-age=(-?\d+)/i.exec(text), end = /;\s*expires=([^;]+)/i.exec(text);
+    if (!name) { return; }
+    if (age ? Number(age[1]) <= 0 : end && Date.parse(end[1]) <= Date.now()) { delete jar[name]; return; }
+    try { jar[name] = decodeURIComponent(value.replace(/\+/g, " ")); } catch (e) { jar[name] = value; }
+  }
+  function one(job, cb) {
     if (waiting) { return false; }
     var id = nextId++;
-    waiting = { id: id, cb: cb, sent: false, msg: { op: "run", id: id, files: job.files, main: job.main || "index.php", query: job.query || fromObject(job.get), body: job.body || fromObject(job.post), method: job.method || "GET", keep: !!job.keep } };
+    waiting = { id: id, cb: cb, sent: false, msg: { op: "run", id: id, files: job.files, main: job.main || "index.php", query: job.query || fromObject(job.get), body: job.body || fromObject(job.post), method: job.method || "GET", keep: !!job.keep, cookies: jar } };
     if (state.state === "ready" && worker) { send(); } else { load(); }
     return true;
-  };
+  }
   G.PhpRun.stop = function () {
     if (!waiting) { return; }
     if (waiting.sent) { kill("stopped"); } else { finish({ html: "", errors: [], ended: "stopped", ms: 0 }); }   // still downloading: let that go on
@@ -1294,8 +1424,13 @@
        submit: { fill: { game: "Maze" }, open: "index.php?x=1" (optional), checks: [...] }: opens the page, fills in the learner's own form by
          the names of its boxes, sends it with its own method and action, then every inner check must pass on the answer page
          first: [{ who: "Ana" }] (optional): sends the form with these values before that. Files that the page saves stay between the sends
+       path: { do: [{ open: "login.php", fill: { name: "Ana" } }, { open: "staff.php" }, { fill: {...} }, { post: "delete.php", send: { id: 3 } }], checks: [...] }: one visitor
+         who goes from page to page. Saved data and cookies stay. fill: fills in and sends a form of the page that is open. post: sends values straight to a page, as an
+         attacker can. The inner checks look at the last page
+       goes: { to: "index.php" }: the page sent the browser there with header("Location: ..."). "to" can have a query ("game.php?id=3"), or be only the file. Best inside "submit"
+         never: true (no "to"): the page did not send the browser anywhere
        table: { table: "games", count (optional), row: { title: "Lava Maze", price: 9.99 } (optional), lacks: true (optional: no row like that),
-         db (optional: the file name) }: the database after the run. In "submit" and "with" it is the database after that visit
+         match: { hash: "^\\$2y" } (optional: patterns for the same row), db (optional: the file name) }: the database after the run. In "submit" and "with" it is the database after that visit
      Every check that looks at one file takes "file" (default: the main file) */
   G.PhpRun.mark = function (checks, job, r, runChecks, callback) {
     var main = job.main || "index.php", out = [], n = 0;
@@ -1308,20 +1443,36 @@
         cb(v);
       });
     }
+    // Fills in the first form on this page that has all these boxes. Gives the visit that Send makes, or null
+    function filled(d, fill) {
+      var names = Object.keys(fill), fields = [], form = Array.prototype.filter.call(pageOf(d.html).querySelectorAll("form"), function (f) {
+        return names.every(function (n) { return f.elements.namedItem(n); });
+      })[0];
+      if (!form || !d.at) { return null; }
+      Array.prototype.forEach.call(form.elements, function (x) {
+        if (!x.name || x.disabled || /^(submit|button|reset|image|file)$/.test(x.type) || /^(checkbox|radio)$/.test(x.type) && !x.checked) { return; }
+        fields.push([x.name, names.indexOf(x.name) === -1 ? x.value : fill[x.name]]);
+      });
+      return sending(d.at, form.getAttribute("method") || "get", form.getAttribute("action") || "", fields);
+    }
     function one(c, done) {
-      if (r.ended && /^(var|call|with|submit)$/.test(c.type)) { done(false); return; }   // the page never ends: do not wait for it again
+      if (r.ended && /^(var|call|with|submit|path)$/.test(c.type)) { done(false); return; }   // the page never ends: do not wait for it again
       var code = String(job.files[c.file || main] || ""), toks = scan(code), typed, k;
       switch (c.type) {
       case "table":
         var found = null;
         (r.db || []).forEach(function (f) { if (!c.db || f.file === c.db) { f.tables.forEach(function (t) { if (t.name.toLowerCase() === c.table.toLowerCase()) { found = found || t; } }); } });
-        k = found && c.row ? found.rows.some(function (row) {
-          return Object.keys(c.row).every(function (col) {
+        k = found && (c.row || c.match) ? found.rows.some(function (row) {
+          return Object.keys(c.match || {}).every(function (col) { return new RegExp(c.match[col]).test(String(row[found.columns.indexOf(col)])); }) && Object.keys(c.row || {}).every(function (col) {
             var v = row[found.columns.indexOf(col)], want = c.row[col];
             return found.columns.indexOf(col) !== -1 && (want === null || v === null ? v === want : typeof want === "number" ? v !== "" && Math.abs(Number(v) - want) < 1e-6 : loose(v) === loose(want));
           });
         }) : true;
         done(!!found && (c.count == null || Number(found.count) === c.count) && (c.lacks ? !k : k));
+        return;
+      case "goes":
+        var trips = r.went || [];
+        done(c.never ? !trips.length : trips.some(function (t) { return t.to === c.to || c.to.indexOf("?") === -1 && t.to.split("?")[0] === c.to; }));
         return;
       case "runs": done(!r.errors.length && !r.ended); return;
       case "shows":
@@ -1361,20 +1512,27 @@
         if (to && !has(job.files, to.file)) { done(false); return; }
         again(next, function (d) { G.PhpRun.mark(c.checks, next, d, runChecks, function (marks) { done(marks.every(function (m) { return m.ok; })); }); });
         return;
+      case "path":
+        var todo = [], last = null, begun = false;
+        (c["do"] || []).forEach(function (s) { if (s.open || s.post) { todo.push({ open: s.open, post: s.post, send: s.send }); } if (s.fill) { todo.push({ fill: s.fill }); } });
+        (function next() {
+          if (!todo.length) { G.PhpRun.mark(c.checks, { files: job.files, main: last.at.file, query: last.at.query }, last, runChecks, function (marks) { done(marks.every(function (m) { return m.ok; })); }); return; }
+          var s = todo.shift(), to = s.fill ? last && filled(last, s.fill) : address(s.open || s.post);
+          if (s.post) { to.method = "POST"; to.body = fromObject(s.send); }
+          if (!to || to.outside || !has(job.files, to.file)) { done(false); return; }
+          again({ files: job.files, main: to.file, query: to.query, body: to.body, method: to.method, keep: begun }, function (d) {
+            begun = true;
+            last = d;
+            if (!d.at || d.ended) { done(false); return; }
+            next();
+          });
+        }());
+        return;
       case "submit":
         var at = address(c.open || main), fills = (c.first || []).concat([c.fill || {}]);
         (function send(n) {   // the first page starts with no saved files, and every page after it keeps them
           again({ files: job.files, main: at.file, query: at.query, keep: n > 0 }, function (d) {
-            var fill = fills[n], names = Object.keys(fill), form = Array.prototype.filter.call(pageOf(d.html).querySelectorAll("form"), function (f) {
-              return names.every(function (n) { return f.elements.namedItem(n); });
-            })[0];
-            if (!form) { done(false); return; }
-            var fields = [];
-            Array.prototype.forEach.call(form.elements, function (x) {
-              if (!x.name || x.disabled || /^(submit|button|reset|image|file)$/.test(x.type) || /^(checkbox|radio)$/.test(x.type) && !x.checked) { return; }
-              fields.push([x.name, names.indexOf(x.name) === -1 ? x.value : fill[x.name]]);
-            });
-            var to = sending(at, form.getAttribute("method") || "get", form.getAttribute("action") || "", fields);
+            var to = filled(d, fills[n]);
             if (!to || to.outside || !has(job.files, to.file)) { done(false); return; }
             var answer = { files: job.files, main: to.file, query: to.query, body: to.body, method: to.method, keep: true };
             again(answer, function (d2) {

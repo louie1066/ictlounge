@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>Three ways to write the same logic. A AND B is A dot B, or A with a pointed hat sign and B. A OR B is A plus B, or A with a V sign and B. NOT A is A with a line above it, or a small hook sign and A. A XOR B is A, a plus sign in a circle, and B.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>Three ways to write the same logic. A AND B is A dot B, or A with a pointed hat sign and B. A OR B is A plus B, or A with a V sign and B. NOT A is A with a line above it, or a small hook sign and A. A XOR B is A, a plus sign in a circle, and B.</title><defs><filter id="fexamnotation-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="fexamnotation-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient><linearGradient id="fexamnotation-carddcfce7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2fef6"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient><linearGradient id="fexamnotation-cardfef3c7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffaea"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient><linearGradient id="fexamnotation-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three ways to write the same logic</text>
   <text x="122" y="88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Words</text>
   <text x="328" y="88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Signs</text>
   <text x="524" y="88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Other signs</text>
-  <rect x="16" y="102" width="608" height="84" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="16" y="102" width="608" height="84" rx="12" fill="url(#fexamnotation-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#fexamnotation-s)"/>
   <text x="122" y="155" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">A AND B</text>
   <text x="328" y="157" font-size="38" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A . B</text>
   <text x="524" y="157" font-size="38" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A ∧ B</text>
-  <rect x="16" y="194" width="608" height="84" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="16" y="194" width="608" height="84" rx="12" fill="url(#fexamnotation-carddcfce7)" stroke="#15803d" stroke-width="3" filter="url(#fexamnotation-s)"/>
   <text x="122" y="247" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">A OR B</text>
   <text x="328" y="249" font-size="38" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A + B</text>
   <text x="524" y="249" font-size="38" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A ∨ B</text>
-  <rect x="16" y="286" width="608" height="84" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="16" y="286" width="608" height="84" rx="12" fill="url(#fexamnotation-cardfef3c7)" stroke="#b45309" stroke-width="3" filter="url(#fexamnotation-s)"/>
   <text x="122" y="339" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">NOT A</text>
   <text x="328" y="341" font-size="38" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
   <text x="524" y="341" font-size="38" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">¬A</text>
   <path d="M313 305H343" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
-  <rect x="16" y="378" width="608" height="84" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="16" y="378" width="608" height="84" rx="12" fill="url(#fexamnotation-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#fexamnotation-s)"/>
   <text x="122" y="431" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">A XOR B</text>
   <text x="328" y="433" font-size="38" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A ⊕ B</text>
   <text x="524" y="433" font-size="38" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">–</text>
-</svg>
+<!-- finished --></svg>

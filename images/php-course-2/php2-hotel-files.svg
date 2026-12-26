@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four pages that a browser opens and four helper files that the pages load</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Eight small files</text>
+  <text x="34" y="86" font-size="22" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Pages: a browser opens them</text>
+  <rect x="16" y="98" width="296" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="32" y="142" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">index.php</text>
+  <text x="296" y="141" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">the board</text>
+  <rect x="328" y="98" width="296" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="344" y="142" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">login.php</text>
+  <text x="608" y="141" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">log in</text>
+  <rect x="16" y="180" width="296" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="32" y="224" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">logout.php</text>
+  <text x="296" y="223" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">log out</text>
+  <rect x="328" y="180" width="296" height="70" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="344" y="224" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">delete.php</text>
+  <text x="608" y="223" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">delete a post</text>
+  <text x="34" y="300" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Helpers: the pages load them</text>
+  <rect x="16" y="312" width="296" height="66" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="32" y="354" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">db.php</text>
+  <text x="296" y="353" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">opens hotel.db</text>
+  <rect x="328" y="312" width="296" height="66" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="344" y="354" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">tables.php</text>
+  <text x="608" y="353" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">the table</text>
+  <rect x="16" y="390" width="296" height="66" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="32" y="432" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">staff.php</text>
+  <text x="296" y="431" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">the staff</text>
+  <rect x="328" y="390" width="296" height="66" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="344" y="432" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">tools.php</text>
+  <text x="608" y="431" font-size="20" text-anchor="end" fill="#1e293b" xml:space="preserve">e(), go() ...</text>
+</svg>

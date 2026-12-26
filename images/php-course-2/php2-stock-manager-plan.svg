@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>index.php links to add.php, edit.php and delete.php, and they all go back to it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Stock manager: four pages</text>
+  <rect x="200" y="66" width="240" height="90" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="320" y="104" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">index.php</text>
+  <text x="320" y="136" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">the list</text>
+  <rect x="16" y="236" width="192" height="100" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="112" y="276" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">add.php</text>
+  <text x="112" y="310" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">a new game</text>
+  <rect x="224" y="236" width="192" height="100" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="276" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">edit.php</text>
+  <text x="320" y="310" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">price and stock</text>
+  <rect x="432" y="236" width="192" height="100" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="528" y="276" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">delete.php</text>
+  <text x="528" y="310" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">ask, then delete</text>
+  <path d="M250 160L130 230" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M320 160V230" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M390 160L510 230" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="352" y="206" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">?id=3</text>
+  <rect x="40" y="366" width="560" height="92" rx="12" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="320" y="404" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Each page saves with POST</text>
+  <text x="320" y="438" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">and then goes back to index.php.</text>
+</svg>
