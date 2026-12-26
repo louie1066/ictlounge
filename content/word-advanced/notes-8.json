@@ -1,0 +1,907 @@
+{
+ "title": "Section 8 Notes: Templates and Forms",
+ "summary": "Notes for Word for A-Level IT Section 8: what a template is, saving a .dotx file, new documents from a template, text, date, list and tick box controls, and a protected form, with practice tasks.",
+ "concepts": [
+  {
+   "id": "what-a-template-is",
+   "lesson": "what-a-template-is",
+   "title": "What a template is",
+   "intro": "<p>A <strong>template</strong> has the text and the look that stay the same. <strong>Placeholders</strong> show what changes.</p>",
+   "terms": [
+    {
+     "term": "Template",
+     "say": "A file that new documents are made from. The new document starts with everything that is in it."
+    },
+    {
+     "term": "Placeholder",
+     "say": "A word that you replace later, such as [NAME]."
+    }
+   ],
+   "steps": [
+    "Take a good document.",
+    "Find everything that changes: names, dates, prices.",
+    "Replace it with placeholders such as <strong>[NAME]</strong>."
+   ],
+   "word": {
+    "path": "File > New",
+    "note": "Word has many ready templates, such as letters and calendars. Look at the preview first. A template from the internet can be unsafe if its name ends in <strong>.dotm</strong>: it has macros."
+   },
+   "images": [
+    {
+     "src": "word-advanced/template-idea.svg",
+     "alt": "One template gives three new documents. The template itself does not change",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two placeholders",
+    "intro": "<p>Replace <strong>Ben</strong> with <strong>[NAME]</strong> and <strong>4 July</strong> with <strong>[DATE]</strong>.</p>",
+    "doc": {
+     "paras": [
+      "Otter Bay Sailing School",
+      "Dear Ben,",
+      "Your boat is ready on 4 July."
+     ],
+     "tools": [
+      "select",
+      "alt"
+     ]
+    },
+    "explain": [
+     "The name of the school stays."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing over an old letter",
+     "why": "An old name can stay in it.",
+     "right": "Use a template"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make placeholders",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       "Otter Bay Sailing School",
+       "Dear Ben,",
+       "Your boat is ready on 4 July."
+      ],
+      "tools": [
+       "select",
+       "alt"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Otter Bay Sailing School"
+       },
+       {
+        "t": "Dear [NAME],"
+       },
+       {
+        "t": "Your boat is ready on [DATE]."
+       }
+      ]
+     },
+     "explain": "<ol><li>Replace Ben with [NAME] and 4 July with [DATE].</li></ol>"
+    }
+   ],
+   "remember": [
+    "Make a template for a document that you write again and again. Put placeholders where the text changes."
+   ]
+  },
+  {
+   "id": "save-your-own-template",
+   "lesson": "save-your-own-template",
+   "title": "Save a template",
+   "intro": "<p>A template is a <strong>.dotx</strong> file in the folder <strong>Custom Office Templates</strong>.</p>",
+   "terms": [
+    {
+     "term": ".dotx",
+     "say": "The file type of a Word template. A normal document is a .docx file."
+    },
+    {
+     "term": "Custom Office Templates",
+     "say": "The folder where Word looks for your own templates."
+    }
+   ],
+   "steps": [
+    "Click <strong>Save As</strong>.",
+    "Choose the type <strong>Word Template (*.dotx)</strong>.",
+    "Look at the folder.",
+    "Type a name and click <strong>Save</strong>."
+   ],
+   "word": {
+    "path": "File > Save As > Save as type: Word Template (*.dotx)",
+    "mac": "File > Save as Template",
+    "note": "The folder is <strong>Documents &gt; Custom Office Templates</strong>. If your school or company has another folder for templates, ask for its name."
+   },
+   "images": [
+    {
+     "src": "word-advanced/save-a-template.svg",
+     "alt": "Save As with the type Word Template dotx. Word goes to the folder Custom Office Templates by itself",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The notice",
+    "intro": "<p>Save this page as the template <strong>CLOSED</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Otter Bay Sailing School",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "Notice for all members",
+      "On [DATE], there is no sailing because of [REASON].",
+      "We are sorry. Call the office if you have a question.",
+      "Mina Okoro, office"
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "template",
+      "save"
+     ],
+     "save": {
+      "folders": [
+       "Documents",
+       "Custom Office Templates"
+      ],
+      "name": "Document1"
+     }
+    },
+    "explain": [
+     "Word goes to the folder for templates by itself."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Save in place of Save As",
+     "why": "The file stays a .docx.",
+     "right": "Save As, then the type"
+    },
+    {
+     "wrong": "Another folder",
+     "why": "It is not under New > Personal.",
+     "right": "Custom Office Templates"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Save it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Otter Bay Sailing School",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Notice for all members",
+       "On [DATE], there is no sailing because of [REASON].",
+       "We are sorry. Call the office if you have a question.",
+       "Mina Okoro, office"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "template",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Custom Office Templates"
+       ],
+       "name": "Document1"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Otter Bay Sailing School",
+        "m": [
+         [
+          24,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Notice for all members"
+       },
+       {
+        "t": "On [DATE], there is no sailing because of [REASON]."
+       },
+       {
+        "t": "We are sorry. Call the office if you have a question."
+       },
+       {
+        "t": "Mina Okoro, office"
+       }
+      ],
+      "saved": {
+       "name": "CLOSED",
+       "folder": "Custom Office Templates",
+       "type": "dotx"
+      },
+      "jobs": {
+       "tpls": {
+        "CLOSED": {
+         "paras": [
+          {
+           "t": "Otter Bay Sailing School",
+           "m": [
+            [
+             24,
+             "s:28"
+            ]
+           ],
+           "f": "st:title ls:1 sa:4"
+          },
+          {
+           "t": "Notice for all members"
+          },
+          {
+           "t": "On [DATE], there is no sailing because of [REASON]."
+          },
+          {
+           "t": "We are sorry. Call the office if you have a question."
+          },
+          {
+           "t": "Mina Okoro, office"
+          }
+         ],
+         "styles": null,
+         "folder": "Custom Office Templates"
+        }
+       }
+      }
+     },
+     "explain": "<ol><li>Click Save As. File name: CLOSED. Save as type: Word Template (*.dotx). Folder: Custom Office Templates. Click Save.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Choose the type Word Template (*.dotx) first. Then Word goes to the right folder by itself."
+   ]
+  },
+  {
+   "id": "use-and-change-a-template",
+   "lesson": "use-and-change-a-template",
+   "title": "Use and change a template",
+   "intro": "<p><strong>New</strong> makes a document. <strong>Open</strong> opens the template itself.</p>",
+   "terms": [
+    {
+     "term": "Personal",
+     "say": "The place under File > New where your own templates are."
+    }
+   ],
+   "steps": [
+    "To write: <strong>File &gt; New &gt; Personal</strong>, fill in, save as .docx.",
+    "To change the template: <strong>File &gt; Open</strong>, choose the .dotx, change it, save it."
+   ],
+   "word": {
+    "path": "File > New > Personal",
+    "note": "On some computers, <strong>Personal</strong> is called <strong>Custom</strong>. You see it only when you have saved a template. A double-click on a .dotx file in the folder also makes a new document."
+   },
+   "images": [
+    {
+     "src": "word-advanced/new-from-template.svg",
+     "alt": "File, New, Personal makes a new document without a name. File, Open opens the template itself",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A notice for 8 June",
+    "intro": "<p>Make a new document from NOTICE. Date: <strong>8 June</strong>. Reason: <strong>a storm</strong>.</p>",
+    "doc": {
+     "paras": [
+      ""
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "template",
+      "save"
+     ],
+     "save": {
+      "folders": [
+       "Documents",
+       "Custom Office Templates"
+      ],
+      "name": "Document1"
+     },
+     "templates": {
+      "NOTICE": {
+       "paras": [
+        {
+         "t": "Otter Bay Sailing School",
+         "look": "s:28",
+         "f": "st:title ls:1 sa:4"
+        },
+        "Notice for all members",
+        "On [DATE], there is no sailing because of [REASON].",
+        "We are sorry. Call the office if you have a question.",
+        "Mina Okoro, office"
+       ]
+      }
+     }
+    },
+    "explain": [
+     "The template still has [DATE] and [REASON]."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Opening the template to write a letter",
+     "why": "The template has your names in it now.",
+     "right": "File > New"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Write the notice",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       ""
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "template",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Custom Office Templates"
+       ],
+       "name": "Document1"
+      },
+      "templates": {
+       "NOTICE": {
+        "paras": [
+         {
+          "t": "Otter Bay Sailing School",
+          "look": "s:28",
+          "f": "st:title ls:1 sa:4"
+         },
+         "Notice for all members",
+         "On [DATE], there is no sailing because of [REASON].",
+         "We are sorry. Call the office if you have a question.",
+         "Mina Okoro, office"
+        ]
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Otter Bay Sailing School",
+        "m": [
+         [
+          24,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Notice for all members"
+       },
+       {
+        "t": "On 8 June, there is no sailing because of a storm."
+       },
+       {
+        "t": "We are sorry. Call the office if you have a question."
+       },
+       {
+        "t": "Mina Okoro, office"
+       }
+      ],
+      "jobs": {
+       "from": "NOTICE"
+      }
+     },
+     "explain": "<ol><li>Click New > Personal: NOTICE.</li><li>Replace [DATE] with 8 June and [REASON] with a storm.</li></ol>"
+    }
+   ],
+   "remember": [
+    "New > Personal makes a new document. Open changes the template itself."
+   ]
+  },
+  {
+   "id": "text-boxes-and-dates",
+   "lesson": "text-boxes-and-dates",
+   "title": "Text boxes and dates",
+   "intro": "<p>A <strong>content control</strong> is a place for an answer.</p>",
+   "terms": [
+    {
+     "term": "Content control",
+     "say": "A place for an answer in a form, such as a text box, a list or a tick box."
+    },
+    {
+     "term": "Developer tab",
+     "say": "The tab with the tools for forms. You must turn it on first."
+    },
+    {
+     "term": "Date picker",
+     "say": "A control with a small calendar. Every date has the same format."
+    }
+   ],
+   "steps": [
+    "Turn on the <strong>Developer</strong> tab.",
+    "Click where the answer goes.",
+    "Click <strong>Plain Text</strong> or <strong>Date Picker</strong>.",
+    "Click <strong>Properties</strong> and type a title."
+   ],
+   "word": {
+    "path": "Developer > Controls > Plain Text Content Control, Date Picker Content Control",
+    "note": "No Developer tab? <strong>File &gt; Options &gt; Customize Ribbon</strong>, then tick <strong>Developer</strong>. On a Mac: <strong>Word &gt; Preferences &gt; Ribbon &amp; Toolbar</strong>. In Word, you type the answer in the control. On our page, a click opens a box."
+   },
+   "images": [
+    {
+     "src": "word-advanced/text-and-date-controls.svg",
+     "alt": "A line of underscores moves when you type. A text control keeps its place, and a date picker gives every date the same format",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A library card",
+    "intro": "<p>Add a text control <strong>Name</strong> and a date picker <strong>Birthday</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Library Card",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "Name: ",
+      "Birthday: "
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "cc",
+      "dev"
+     ]
+    },
+    "explain": [
+     "Test both: click them and answer."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Name: ________",
+     "why": "The line moves when people type.",
+     "right": "A text control"
+    },
+    {
+     "wrong": "No title",
+     "why": "People who use a screen reader do not hear what to type.",
+     "right": "Properties > Title"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two controls",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Library Card",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Name: ",
+       "Birthday: "
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cc",
+       "dev"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Library Card",
+        "m": [
+         [
+          12,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Name: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Name%22"
+         ]
+        ]
+       },
+       {
+        "t": "Birthday: ￼",
+        "m": [
+         [
+          10,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.1;0.1;line;0,0,0,0;CC%20date%20%22Birthday%22%20%22dd%2FMM%2Fyyyy%22"
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<ol><li>Plain Text with the title Name.</li><li>Date Picker with the title Birthday.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Use a text control for a free answer and a date picker for a date. Give each one a title."
+   ]
+  },
+  {
+   "id": "lists-and-tick-boxes",
+   "lesson": "lists-and-tick-boxes",
+   "title": "Lists and tick boxes",
+   "intro": "<p>A <strong>list</strong> gives one answer. A <strong>check box</strong> is yes or no.</p>",
+   "terms": [
+    {
+     "term": "Drop-down list",
+     "say": "A control where people choose one answer from a list."
+    },
+    {
+     "term": "Check box",
+     "say": "A small box for yes or no. A click puts a mark in it."
+    },
+    {
+     "term": "Properties",
+     "say": "The settings of a control: its title, the items of a list, or the format of a date."
+    }
+   ],
+   "steps": [
+    "Insert a <strong>Drop-Down List</strong>.",
+    "Click <strong>Properties</strong>: a title and the items.",
+    "Insert a <strong>Check Box</strong> with a title."
+   ],
+   "word": {
+    "path": "Developer > Controls > Drop-Down List Content Control, then Properties",
+    "note": "In Word, click <strong>Add</strong> for each item and type its <strong>Display Name</strong>. A mark in a check box is an <strong>X</strong>."
+   },
+   "images": [
+    {
+     "src": "word-advanced/list-and-tick-controls.svg",
+     "alt": "A drop-down list for one of several answers, and a tick box for yes or no",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "T-shirts",
+    "intro": "<p>A list <strong>Size</strong> with <strong>S</strong>, <strong>M</strong> and <strong>L</strong>, and a check box <strong>Paid</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "T-shirt Order",
+       "look": "s:28",
+       "f": "st:title ls:1 sa:4"
+      },
+      "Size: ",
+      "I pay today. "
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "cc",
+      "dev"
+     ]
+    },
+    "explain": [
+     "People cannot type a size that you do not have."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Check boxes for S, M and L",
+     "why": "People can tick two sizes.",
+     "right": "A drop-down list"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The order form",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "T-shirt Order",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Size: ",
+       "I pay today. "
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cc",
+       "dev"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "T-shirt Order",
+        "m": [
+         [
+          13,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Size: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;3.2;0.1;line;0,0,0,0;CC%20drop%20%22Size%22%20%22S%7CM%7CL%22"
+         ]
+        ]
+       },
+       {
+        "t": "I pay today. ￼",
+        "m": [
+         [
+          13,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.5;0.1;line;0,0,0,0;CC%20check%20%22Paid%22"
+         ]
+        ]
+       }
+      ]
+     },
+     "explain": "<ol><li>Drop-Down List: Size, with S, M and L.</li><li>Check Box: Paid.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Use a list when people choose one thing. Use check boxes for yes or no."
+   ]
+  },
+  {
+   "id": "protect-a-form",
+   "lesson": "protect-a-form",
+   "title": "Protect a form",
+   "intro": "<p>With <strong>Filling in forms</strong>, only the answers can change.</p>",
+   "terms": [
+    {
+     "term": "Restrict Editing",
+     "say": "Locks a document, so that people can do only one kind of thing."
+    },
+    {
+     "term": "Filling in forms",
+     "say": "The kind of protection where only the answers can change."
+    }
+   ],
+   "steps": [
+    "Test the form.",
+    "Click <strong>Restrict Editing</strong>.",
+    "Choose <strong>Filling in forms</strong>.",
+    "Click <strong>Yes, Start Enforcing Protection</strong>."
+   ],
+   "word": {
+    "path": "Developer > Protect > Restrict Editing (also Review > Protect)",
+    "note": "Tick <strong>Allow only this type of editing in the document</strong>, choose <strong>Filling in forms</strong> and click <strong>Yes, Start Enforcing Protection</strong>. The password is optional. If you forget it, Word cannot tell you."
+   },
+   "images": [
+    {
+     "src": "word-advanced/protect-a-form.svg",
+     "alt": "In a protected form only the answers can change. The questions are locked",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Lock the questions",
+    "intro": "<p>Protect the form without a password. Then choose size <strong>M</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "T-shirt Order",
+       "m": [
+        [
+         13,
+         "s:28"
+        ]
+       ],
+       "f": "st:title ls:1 sa:4"
+      },
+      {
+       "t": "Size: ￼",
+       "m": [
+        [
+         6,
+         ""
+        ],
+        [
+         1,
+         "p:fd;3.2;0.1;line;0,0,0,0;CC%20drop%20%22Size%22%20%22S%7CM%7CL%22"
+        ]
+       ]
+      },
+      {
+       "t": "I pay today. ￼",
+       "m": [
+        [
+         13,
+         ""
+        ],
+        [
+         1,
+         "p:fd;0.5;0.1;line;0,0,0,0;CC%20check%20%22Paid%22"
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "cc",
+      "protect"
+     ]
+    },
+    "explain": [
+     "You can choose M, but you cannot delete the word Size."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "No changes (Read only)",
+     "why": "Nobody can answer.",
+     "right": "Filling in forms"
+    },
+    {
+     "wrong": "Protecting too early",
+     "why": "You cannot correct the form.",
+     "right": "Stop Protection first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Protect and answer",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "T-shirt Order",
+        "m": [
+         [
+          13,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Size: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;3.2;0.1;line;0,0,0,0;CC%20drop%20%22Size%22%20%22S%7CM%7CL%22"
+         ]
+        ]
+       },
+       {
+        "t": "I pay today. ￼",
+        "m": [
+         [
+          13,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.5;0.1;line;0,0,0,0;CC%20check%20%22Paid%22"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cc",
+       "protect"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "T-shirt Order",
+        "m": [
+         [
+          13,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Size: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.5;0.1;line;0,0,0,0;CC%20drop%20%22Size%22%20%22S%7CM%7CL%22;%3DM"
+         ]
+        ]
+       },
+       {
+        "t": "I pay today. ￼",
+        "m": [
+         [
+          13,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.5;0.1;line;0,0,0,0;CC%20check%20%22Paid%22"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "prot": {
+        "k": "forms",
+        "pw": ""
+       }
+      }
+     },
+     "explain": "<ol><li>Restrict Editing > Filling in forms > Yes, Start Enforcing Protection.</li><li>Click the list and choose M.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Restrict Editing > Filling in forms > Yes, Start Enforcing Protection. Then test your form."
+   ]
+  }
+ ]
+}

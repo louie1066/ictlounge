@@ -1,0 +1,2418 @@
+{
+ "title": "Section 2 Notes: Fields That Look Right",
+ "summary": "Notes for Word for A-Level IT Section 2: repair a list, addresses and greetings, field codes, the date switch, the number switch, today's date and document properties, with practice tasks.",
+ "concepts": [
+  {
+   "id": "make-or-repair-a-list",
+   "lesson": "make-or-repair-a-list",
+   "title": "Make or repair a list",
+   "intro": "<p>Before a merge, look at the list as a computer does: one row of names, then one row for each person, and nothing else.</p>",
+   "terms": [
+    {
+     "term": "Type a New List",
+     "say": "Makes a small list inside Word, when you have no other file."
+    },
+    {
+     "term": "New Entry",
+     "say": "The button that adds an empty record to a list in Word."
+    }
+   ],
+   "steps": [
+    "Delete titles and empty rows above the field names.",
+    "Give every column its own name.",
+    "Split names and addresses into separate fields.",
+    "Look for empty cells and typing mistakes.",
+    "Save and close the workbook."
+   ],
+   "word": {
+    "path": "Mailings > Select Recipients > Type a New List",
+    "note": "<strong>Customize Columns</strong> changes the field names. When you click <strong>OK</strong>, Word saves the list as a small database file (.mdb)."
+   },
+   "images": [
+    {
+     "src": "word-advanced/repair-the-list.svg",
+     "alt": "Four problems in a list: a title above the names, a whole name in one field, two records in one row, and an empty row",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Find the mistakes in the data",
+    "intro": "<p>Click <strong>Edit Recipient List</strong>, then <strong>Edit</strong>. You can change a cell, add a record or add a column.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "See you at the concert."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "recip",
+      "editlist"
+     ],
+     "lists": {
+      "choir.xlsx": {
+       "f": [
+        "Title",
+        "First_Name",
+        "Last_Name",
+        "Address",
+        "Town",
+        "Postcode",
+        "Joined",
+        "Fee"
+       ],
+       "r": [
+        [
+         "Ms",
+         "Rosa",
+         "Bell",
+         "5 Low Road",
+         "Fernley",
+         "FY1 5LR",
+         "2026-09-07",
+         12.5
+        ],
+        [
+         "Mr",
+         "Amir",
+         "Khan",
+         "20 Park View",
+         "Stow",
+         "SW9 2PV",
+         "2027-01-11",
+         9
+        ],
+        [
+         "Mrs",
+         "June",
+         "Park",
+         "3 Bank Lane",
+         "Fernley",
+         "FY1 3BL",
+         "2025-02-03",
+         1250
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "choir.xlsx"
+     }
+    },
+    "explain": [
+     "<strong>New Entry</strong> adds a record.",
+     "<strong>Add a Column</strong> adds a field. Type its name in the first row."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Merging first and repairing later",
+     "why": "All the finished letters have the mistake.",
+     "right": "Repair the list first"
+    },
+    {
+     "wrong": "Correcting the names in the finished letters",
+     "why": "The list still has the mistake, and the next letters too.",
+     "right": "Correct the list and merge again"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A new singer",
+     "task": "<p>Add a record: <strong>Mr Otto Weiss</strong>. The other fields can stay empty.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "See you at the concert."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "editlist"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 2PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "See you at the concert."
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 2PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ],
+         [
+          "Mr",
+          "Otto",
+          "Weiss",
+          "",
+          "",
+          "",
+          "",
+          ""
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click Edit Recipient List, then Edit.</li><li>Click New Entry. Type Mr, Otto and Weiss. Click OK.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "A wrong postcode",
+     "task": "<p>The postcode of Amir is <strong>SW9 4PV</strong>. Correct it.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "See you at the concert."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "editlist"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 2PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "See you at the concert."
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 4PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click Edit Recipient List, then Edit. Change SW9 2PV to SW9 4PV. Click OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Repair the list first, and the letter after it.",
+    "Every part that you want to use alone needs its own field."
+   ]
+  },
+  {
+   "id": "addresses-and-greetings",
+   "lesson": "addresses-and-greetings",
+   "title": "Addresses and greetings",
+   "intro": "<p>An <strong>Address Block</strong> and a <strong>Greeting Line</strong> are ready-made groups of fields. With single fields, you decide about every line, space and comma yourself.</p>",
+   "terms": [
+    {
+     "term": "Address Block",
+     "say": "One field that gives the name and the whole address."
+    },
+    {
+     "term": "Greeting Line",
+     "say": "One field that gives a greeting, such as Dear Mr Cole,"
+    },
+    {
+     "term": "Match Fields",
+     "say": "The box where you show Word which of your fields is the town, the last name and so on."
+    }
+   ],
+   "steps": [
+    "Click where the address goes.",
+    "Click <strong>Address Block</strong> and look at the preview in the box.",
+    "If something is missing, click <strong>Match Fields</strong>.",
+    "Click <strong>Greeting Line</strong> for the line with Dear.",
+    "Preview the letters."
+   ],
+   "word": {
+    "path": "Mailings > Address Block",
+    "note": "The box shows a preview. If a part is missing, click <strong>Match Fields</strong> and choose your own field for it."
+   },
+   "images": [
+    {
+     "src": "word-advanced/address-block-or-fields.svg",
+     "alt": "Left: four single fields on four lines. Right: one Address Block. Both give the same address",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One click for an address",
+    "intro": "<p>Select <strong>NAMEANDADDRESS</strong> and click <strong>Address Block</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "NAMEANDADDRESS"
+      },
+      {
+       "t": "Dear singer,"
+      },
+      {
+       "t": "The concert is in June."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "blocks"
+     ],
+     "lists": {
+      "choir.xlsx": {
+       "f": [
+        "Title",
+        "First_Name",
+        "Last_Name",
+        "Address",
+        "Town",
+        "Postcode",
+        "Joined",
+        "Fee"
+       ],
+       "r": [
+        [
+         "Ms",
+         "Rosa",
+         "Bell",
+         "5 Low Road",
+         "Fernley",
+         "FY1 5LR",
+         "2026-09-07",
+         12.5
+        ],
+        [
+         "Mr",
+         "Amir",
+         "Khan",
+         "20 Park View",
+         "Stow",
+         "SW9 2PV",
+         "2027-01-11",
+         9
+        ],
+        [
+         "Mrs",
+         "June",
+         "Park",
+         "3 Bank Lane",
+         "Fernley",
+         "FY1 3BL",
+         "2025-02-03",
+         1250
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "choir.xlsx"
+     }
+    },
+    "explain": [
+     "The preview shows the name, the street, the town and the postcode on four lines."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Using an Address Block when a task shows single fields",
+     "why": "The lines may not be the same as in the task.",
+     "right": "Insert the fields one by one"
+    },
+    {
+     "wrong": "Writing Dear Mr/Mrs",
+     "why": "It looks as if you do not know the person.",
+     "right": "Use the field Title"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Address Block",
+     "task": "<p>Put an Address Block in the place of <strong>NAMEANDADDRESS</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "NAMEANDADDRESS"
+       },
+       {
+        "t": "Dear singer,"
+       },
+       {
+        "t": "The concert is in June."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "blocks"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 2PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;ADDRESSBLOCK"
+         ]
+        ]
+       },
+       {
+        "t": "Dear singer,"
+       },
+       {
+        "t": "The concert is in June."
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 2PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Select NAMEANDADDRESS and click Address Block.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "A friendly greeting",
+     "task": "<p>Change the greeting to <strong>Dear Rosa,</strong> with the first name of each singer.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "NAMEANDADDRESS"
+       },
+       {
+        "t": "Dear singer,"
+       },
+       {
+        "t": "The concert is in June."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "blocks"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 2PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "NAMEANDADDRESS"
+       },
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The concert is in June."
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 2PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Select singer. Click Insert Merge Field and choose First_Name.</li></ol><p>You can also use Greeting Line with the name Joshua.</p>"
+    }
+   ],
+   "remember": [
+    "Address Block is fast. Single fields give you control.",
+    "If a task shows the fields one by one, insert them one by one."
+   ]
+  },
+  {
+   "id": "the-code-of-a-merge-field",
+   "lesson": "the-code-of-a-merge-field",
+   "title": "The code of a merge field",
+   "intro": "<p>Every field has a <strong>code</strong>. It has the kind of field, the name of the data and sometimes a <strong>switch</strong>. You need the code for dates, numbers and rules.</p>",
+   "terms": [
+    {
+     "term": "Switch",
+     "say": "An extra instruction in a field code. It starts with \\."
+    },
+    {
+     "term": "Toggle Field Codes",
+     "say": "Shows the code of one field, or hides it again."
+    }
+   ],
+   "steps": [
+    "Press <kbd>Alt</kbd> + <kbd>F9</kbd> to see all the codes.",
+    "Click inside the code and change it.",
+    "Keep the { } and the quotation marks.",
+    "Press <kbd>F9</kbd> to update the field.",
+    "Press <kbd>Alt</kbd> + <kbd>F9</kbd> again."
+   ],
+   "word": {
+    "win": "Alt + F9 (all codes), Shift + F9 (one code), F9 (update)",
+    "mac": "Option + F9 and Shift + F9",
+    "mouse": "Right-click a field > Toggle Field Codes",
+    "note": "On many laptops, hold the <kbd>Fn</kbd> key too. On our page, use <strong>Field codes</strong> and <strong>Edit Field</strong>."
+   },
+   "images": [
+    {
+     "src": "word-advanced/field-code-parts.svg",
+     "alt": "The code MERGEFIELD Start_Date with the switch backslash at and the format d MMMM yyyy in quotation marks, with a label for each part",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Look behind the fields",
+    "intro": "<p>Click <strong>Field codes</strong>. Then click a field and <strong>Edit Field</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Voice test for ￼ in ￼",
+       "m": [
+        [
+         15,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         4,
+         ""
+        ],
+        [
+         1,
+         "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "codes"
+     ],
+     "lists": {
+      "choir.xlsx": {
+       "f": [
+        "Title",
+        "First_Name",
+        "Last_Name",
+        "Address",
+        "Town",
+        "Postcode",
+        "Joined",
+        "Fee"
+       ],
+       "r": [
+        [
+         "Ms",
+         "Rosa",
+         "Bell",
+         "5 Low Road",
+         "Fernley",
+         "FY1 5LR",
+         "2026-09-07",
+         12.5
+        ],
+        [
+         "Mr",
+         "Amir",
+         "Khan",
+         "20 Park View",
+         "Stow",
+         "SW9 2PV",
+         "2027-01-11",
+         9
+        ],
+        [
+         "Mrs",
+         "June",
+         "Park",
+         "3 Bank Lane",
+         "Fernley",
+         "FY1 3BL",
+         "2025-02-03",
+         1250
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "choir.xlsx"
+     }
+    },
+    "explain": [
+     "The code of «Town» is { MERGEFIELD Town }."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing { } on the keyboard",
+     "why": "Word sees only text.",
+     "right": "Press Ctrl + F9 for the special brackets"
+    },
+    {
+     "wrong": "Leaving the codes on before you print",
+     "why": "It is hard to check the letter.",
+     "right": "Press Alt + F9 to hide them"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Another field",
+     "task": "<p>Change the code of <strong>First_Name</strong> to <strong>Last_Name</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Voice test for ￼ in ￼",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          4,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "codes"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 2PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Voice test for ￼ in ￼",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          4,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 2PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click the field, then Edit Field. The code is: MERGEFIELD Last_Name</li></ol>"
+    }
+   ],
+   "remember": [
+    "Press Alt + F9 to see all the codes.",
+    "Change only the part that you need, and keep the { } and the quotation marks."
+   ]
+  },
+  {
+   "id": "dates-that-look-right",
+   "lesson": "dates-that-look-right",
+   "title": "Dates that look right",
+   "intro": "<p>Word takes a date from the list, but not its format. The <strong>date switch \\@</strong> tells Word how to write it. Use d for the day, capital M for the month and y for the year.</p>",
+   "terms": [
+    {
+     "term": "Date switch",
+     "say": "\\@ tells Word how to write a date."
+    },
+    {
+     "term": "Date format",
+     "say": "The letters that show how a date looks, such as d MMMM yyyy."
+    }
+   ],
+   "steps": [
+    "Insert the merge field.",
+    "Open its code.",
+    "Type a space after the field name, then <strong>\\@</strong> and a space.",
+    "Type the format between quotation marks.",
+    "Update the field and look at the preview."
+   ],
+   "word": {
+    "win": "Shift + F9, then type the switch",
+    "mac": "Shift + F9",
+    "note": "Example: { MERGEFIELD Start_Date \\@ \"d MMMM yyyy\" }. Then press <kbd>F9</kbd>. The format of the cell in Excel does not come with the data."
+   },
+   "images": [
+    {
+     "src": "word-advanced/date-letters.svg",
+     "alt": "A table of date letters with examples: d is 5, dd is 05, dddd is Saturday, MM is 06, MMM is Jun, MMMM is June, yy is 27, yyyy is 2027",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "From 9/7/2026 to 7 September 2026",
+    "intro": "<p>Add <strong>\\@ \"d MMMM yyyy\"</strong> to the field <strong>Joined</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "￼ joined the choir on ￼.",
+       "m": [
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         21,
+         ""
+        ],
+        [
+         1,
+         "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Joined"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "codes"
+     ],
+     "lists": {
+      "choir.xlsx": {
+       "f": [
+        "Title",
+        "First_Name",
+        "Last_Name",
+        "Address",
+        "Town",
+        "Postcode",
+        "Joined",
+        "Fee"
+       ],
+       "r": [
+        [
+         "Ms",
+         "Rosa",
+         "Bell",
+         "5 Low Road",
+         "Fernley",
+         "FY1 5LR",
+         "2026-09-07",
+         12.5
+        ],
+        [
+         "Mr",
+         "Amir",
+         "Khan",
+         "20 Park View",
+         "Stow",
+         "SW9 2PV",
+         "2027-01-11",
+         9
+        ],
+        [
+         "Mrs",
+         "June",
+         "Park",
+         "3 Bank Lane",
+         "Fernley",
+         "FY1 3BL",
+         "2025-02-03",
+         1250
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "choir.xlsx"
+     }
+    },
+    "explain": [
+     "The code is { MERGEFIELD Joined \\@ \"d MMMM yyyy\" }.",
+     "One d: no 0 in front of 7.",
+     "Four M: the whole name of the month."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "\\@ \"dd/mm/yyyy\"",
+     "why": "Small m is for minutes, so the month shows 00.",
+     "right": "\\@ \"dd/MM/yyyy\""
+    },
+    {
+     "wrong": "Changing the format in Excel",
+     "why": "Word does not take it.",
+     "right": "Put the format in the field"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Numbers only",
+     "task": "<p>Show the date like <strong>07/09/2026</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "￼ joined the choir on ￼.",
+        "m": [
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Joined"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "codes"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 2PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼ joined the choir on ￼.",
+        "m": [
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Joined%20%5C%40%20%22dd%2FMM%2Fyyyy%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 2PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click the field, then Edit Field. The code is: MERGEFIELD Joined \\@ \"dd/MM/yyyy\"</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Only the year",
+     "task": "<p>Show only the year, so that the line says: Rosa joined the choir on <strong>2026</strong>. Then change <strong>on</strong> to <strong>in</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "￼ joined the choir on ￼.",
+        "m": [
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Joined"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "codes"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 2PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼ joined the choir in ￼.",
+        "m": [
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          21,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Joined%20%5C%40%20%22yyyy%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 2PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Add \\@ \"yyyy\" to the code of Joined. Change the word on to in.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Use \\@ and the format in quotation marks.",
+    "Capital M is for the month. Small m is for minutes."
+   ]
+  },
+  {
+   "id": "money-and-numbers",
+   "lesson": "money-and-numbers",
+   "title": "Money and numbers",
+   "intro": "<p>The <strong>number switch \\#</strong> gives a number its format: decimal places, a comma for thousands and a sign such as £.</p>",
+   "terms": [
+    {
+     "term": "Number switch",
+     "say": "\\# tells Word how to write a number."
+    },
+    {
+     "term": "Decimal places",
+     "say": "The digits after the decimal point. Money has two."
+    }
+   ],
+   "steps": [
+    "Open the code of the field.",
+    "Type a space, <strong>\\#</strong> and a space after the name.",
+    "Type the format between quotation marks, such as £0.00.",
+    "Delete a £ that is typed in front of the field.",
+    "Check the biggest and the smallest number."
+   ],
+   "word": {
+    "win": "Shift + F9, then type the switch",
+    "mac": "Shift + F9",
+    "note": "Example: { MERGEFIELD Fee \\# \"£0.00\" }. Then press <kbd>F9</kbd>. The format of the cell in Excel does not come with the data."
+   },
+   "images": [
+    {
+     "src": "word-advanced/number-pictures.svg",
+     "alt": "Number formats: 0.00 gives 85.00, pound sign 0.00 gives 85.00 pounds, comma format gives 1,250.50, and 0 gives 1251",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A price with pence",
+    "intro": "<p>Add <strong>\\# \"£0.00\"</strong> to the field <strong>Fee</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "￼ pays ￼.",
+       "m": [
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         6,
+         ""
+        ],
+        [
+         1,
+         "p:fd;1;0.1;line;0,0,0,0;MERGEFIELD%20Fee"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "codes"
+     ],
+     "lists": {
+      "choir.xlsx": {
+       "f": [
+        "Title",
+        "First_Name",
+        "Last_Name",
+        "Address",
+        "Town",
+        "Postcode",
+        "Joined",
+        "Fee"
+       ],
+       "r": [
+        [
+         "Ms",
+         "Rosa",
+         "Bell",
+         "5 Low Road",
+         "Fernley",
+         "FY1 5LR",
+         "2026-09-07",
+         12.5
+        ],
+        [
+         "Mr",
+         "Amir",
+         "Khan",
+         "20 Park View",
+         "Stow",
+         "SW9 2PV",
+         "2027-01-11",
+         9
+        ],
+        [
+         "Mrs",
+         "June",
+         "Park",
+         "3 Bank Lane",
+         "Fernley",
+         "FY1 3BL",
+         "2025-02-03",
+         1250
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "choir.xlsx"
+     }
+    },
+    "explain": [
+     "12.5 becomes £12.50 and 9 becomes £9.00."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "\\@ \"0.00\"",
+     "why": "\\@ is for dates.",
+     "right": "\\# \"0.00\""
+    },
+    {
+     "wrong": "£«Fee» with £ in the format too",
+     "why": "The letter shows ££9.00.",
+     "right": "Use one of them"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Pounds and pence",
+     "task": "<p>Show the fee like <strong>£12.50</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "￼ pays ￼.",
+        "m": [
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1;0.1;line;0,0,0,0;MERGEFIELD%20Fee"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "codes"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 2PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼ pays ￼.",
+        "m": [
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1;0.1;line;0,0,0,0;MERGEFIELD%20Fee%20%5C%23%20%22%C2%A30.00%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 2PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click the field, then Edit Field. The code is: MERGEFIELD Fee \\# \"£0.00\"</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Thousands",
+     "task": "<p>June pays 1250. Show it as <strong>£1,250</strong>, with no decimal places.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "￼ pays ￼.",
+        "m": [
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1;0.1;line;0,0,0,0;MERGEFIELD%20Fee"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "codes"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 2PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼ pays ￼.",
+        "m": [
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1;0.1;line;0,0,0,0;MERGEFIELD%20Fee%20%5C%23%20%22%C2%A3%23%2C%23%230%22"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 2PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click the field, then Edit Field. The code is: MERGEFIELD Fee \\# \"£#,##0\"</li></ol><p>But now 12.5 is shown as £13. Use this format only for whole pounds.</p>"
+    }
+   ],
+   "remember": [
+    "Use \\# and the format in quotation marks.",
+    "For money, type £0.00: the pound sign is part of the format."
+   ]
+  },
+  {
+   "id": "today-and-document-properties",
+   "lesson": "today-and-document-properties",
+   "title": "Today's date and document properties",
+   "intro": "<p>A <strong>date field</strong> shows today. A <strong>document property</strong> shows a fact about the file. Both are the same in every letter.</p>",
+   "terms": [
+    {
+     "term": "Date field",
+     "say": "A field that always shows the date of today."
+    },
+    {
+     "term": "Document property",
+     "say": "A fact that is saved with the file, such as its title or its author."
+    }
+   ],
+   "steps": [
+    "Click where the date goes.",
+    "Click <strong>Insert</strong> &gt; <strong>Date &amp; Time</strong> and choose the format.",
+    "Tick <strong>Update automatically</strong> and click <strong>OK</strong>.",
+    "For a property, click <strong>Quick Parts</strong> &gt; <strong>Document Property</strong>."
+   ],
+   "word": {
+    "path": "Insert > Date & Time",
+    "note": "Tick <strong>Update automatically</strong> to insert a field. For a property, use <strong>Insert</strong> &gt; <strong>Quick Parts</strong> &gt; <strong>Document Property</strong>, or <strong>Quick Parts</strong> &gt; <strong>Field</strong> &gt; <strong>DocProperty</strong>."
+   },
+   "images": [
+    {
+     "src": "word-advanced/today-and-properties.svg",
+     "alt": "A letter with today's date at the top, and the company name and author at the bottom, which come from the document properties",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Date and author",
+    "intro": "<p>Put a date field in the place of <strong>TODAY</strong> and the property <strong>Author</strong> in the place of <strong>WRITER</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "TODAY"
+      },
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "WRITER"
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "props",
+      "codes"
+     ],
+     "lists": {
+      "choir.xlsx": {
+       "f": [
+        "Title",
+        "First_Name",
+        "Last_Name",
+        "Address",
+        "Town",
+        "Postcode",
+        "Joined",
+        "Fee"
+       ],
+       "r": [
+        [
+         "Ms",
+         "Rosa",
+         "Bell",
+         "5 Low Road",
+         "Fernley",
+         "FY1 5LR",
+         "2026-09-07",
+         12.5
+        ],
+        [
+         "Mr",
+         "Amir",
+         "Khan",
+         "20 Park View",
+         "Stow",
+         "SW9 2PV",
+         "2027-01-11",
+         9
+        ],
+        [
+         "Mrs",
+         "June",
+         "Park",
+         "3 Bank Lane",
+         "Fernley",
+         "FY1 3BL",
+         "2025-02-03",
+         1250
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "choir.xlsx"
+     }
+    },
+    "explain": [
+     "With <strong>Field codes</strong> you see DATE and DOCPROPERTY Author."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Leaving out the tick at Update automatically",
+     "why": "The date is only text.",
+     "right": "Tick it when a task asks for a field"
+    },
+    {
+     "wrong": "Using a date field in a contract",
+     "why": "The date changes when you open it.",
+     "right": "Type the date"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Today",
+     "task": "<p>Put today's date in the place of <strong>TODAY</strong>, as a field with the format <strong>d MMMM yyyy</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "TODAY"
+       },
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "WRITER"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "props",
+       "codes"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 2PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;DATE%20%5C%40%20%22d%20MMMM%20yyyy%22"
+         ]
+        ]
+       },
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "WRITER"
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Joined",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Rosa",
+          "Bell",
+          "5 Low Road",
+          "Fernley",
+          "FY1 5LR",
+          "2026-09-07",
+          12.5
+         ],
+         [
+          "Mr",
+          "Amir",
+          "Khan",
+          "20 Park View",
+          "Stow",
+          "SW9 2PV",
+          "2027-01-11",
+          9
+         ],
+         [
+          "Mrs",
+          "June",
+          "Park",
+          "3 Bank Lane",
+          "Fernley",
+          "FY1 3BL",
+          "2025-02-03",
+          1250
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Select TODAY. Click Date & Time, choose the format, tick Update automatically and click OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "A date from Date &amp; Time with a tick changes every day.",
+    "Document properties are the same in every letter."
+   ]
+  }
+ ]
+}

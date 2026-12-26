@@ -110,6 +110,20 @@ with sync_playwright() as p:
         chk(ENDED.search(pg.locator(".bs-status").first.inner_text()), "notes Try it", pg.locator(".bs-status").first.inner_text())
         pg.close()
 
+    # 2b. the last lesson: the certificate takes the name and prints only the certificate, and the finished game can be downloaded
+    if any(l.get("certificate") for l in LES):
+        pg = page([l["id"] for l in LES if l.get("certificate")][-1] + ".html")
+        pg.evaluate("window.print=()=>{window.printed=document.body.classList.contains('lc-print-cert')&&document.querySelector('.lc-print-copy').innerText}")
+        pg.evaluate(SHOW + ";document.querySelector('[data-pc-done]').hidden=false")
+        pg.locator("[data-lc-cert-input]").fill("Ada")
+        pg.locator("[data-lc-cert-print]").click()
+        words = pg.evaluate("window.printed||''")
+        chk("Ada" in words and "Star Rescue" in words, "certificate", words)
+        with pg.expect_download() as d:
+            pg.locator("a[download]").click()
+        chk("STAR RESCUE" in open(d.value.path(), encoding="utf-8").read(), "the finished game downloads")
+        pg.close()
+
     # 3. a mistake shows the yellow box, Show me selects the line, an endless loop stops, Save downloads, work is kept
     pg = page("your-first-program.html")
     pg.evaluate(SHOW)
