@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Five lines of code with a red dot at line 4. The code stops there, and a small window shows the values of the variables i and Total</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="60" y="30" width="380" height="188" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <rect x="66" y="141" width="368" height="34" rx="3" fill="#fff1b8" stroke="#fff1b8" stroke-width="0"/>
+  <text x="76" y="62.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Dim i As Long</text>
+  <text x="76" y="96.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Dim Total As Long</text>
+  <text x="76" y="130.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">For i = 1 To 3</text>
+  <text x="76" y="164.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  Total = Total + i</text>
+  <text x="76" y="198.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Next i</text>
+  <circle cx="34" cy="158" r="15" fill="#b91c1c"/>
+  <rect x="462" y="50" width="160" height="140" rx="8" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M462 88V58q0-8 8-8H614q8 0 8 8V88z" fill="#a4373a"/>
+  <text x="476" y="77" font-size="20" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Locals</text>
+  <text x="482" y="124" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">i = 2</text>
+  <text x="482" y="160" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Total = 1</text>
+  <text x="320" y="280" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">F9: put a red dot. F5: run. F8: one line on</text>
+  <text x="320" y="320" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">The yellow line is the next line to run</text>
+</svg>

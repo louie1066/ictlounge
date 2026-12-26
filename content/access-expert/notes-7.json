@@ -1,0 +1,304 @@
+{
+ "title": "Section 7 Notes: VBA That Works with Data",
+ "summary": "Notes for Access Expert Section 7: DLookup, Null and Nz, a search form, Execute, recordsets, error handlers and safe SQL.",
+ "concepts": [
+  {
+   "id": "dlookup-dcount-dsum",
+   "lesson": "dlookup-dcount-dsum",
+   "title": "DLookup, DCount, DSum",
+   "intro": "<p>Ask a table one question.</p>",
+   "terms": [
+    {
+     "term": "DLookup",
+     "say": "Finds one value in a table: DLookup(field, table, condition)."
+    },
+    {
+     "term": "DCount",
+     "say": "Counts records. DCount(\"*\", \"Jobs\") counts all jobs."
+    },
+    {
+     "term": "DSum",
+     "say": "Adds up a field of many records."
+    }
+   ],
+   "steps": [
+    "Write the field as a text.",
+    "Write the table as a text.",
+    "Build the condition, with quotes for text."
+   ],
+   "images": [
+    {
+     "src": "access-expert/three-questions.svg",
+     "alt": "The table Jobs with four rows. DLookup points at one cell, DCount counts the rows, DSum adds up the column Cost",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "DLookup(\"Town\", \"Customers\") with no condition",
+     "why": "You get the town of any record.",
+     "right": "Add a condition with the key"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "The condition of DLookup is a text, as in DoCmd. When nothing fits, the answer is Null."
+   ]
+  },
+  {
+   "id": "null-and-nz",
+   "lesson": "null-and-nz",
+   "title": "Null",
+   "intro": "<p>Work with empty fields.</p>",
+   "terms": [
+    {
+     "term": "Null",
+     "say": "Nothing was typed. Null is not 0 and not an empty text."
+    },
+    {
+     "term": "Nz",
+     "say": "Gives another value in place of Null: Nz(value, 0)."
+    },
+    {
+     "term": "IsNull",
+     "say": "Asks if a value is Null. The answer is True or False."
+    }
+   ],
+   "steps": [
+    "Ask with IsNull.",
+    "Calculate with Nz(value, 0).",
+    "Test your code with an empty field."
+   ],
+   "images": [
+    {
+     "src": "access-expert/null-is-an-empty-card.svg",
+     "alt": "Three phone cards. The first has a number. The second has an empty text. The third was never filled in: that is Null. Null and 5 together is Null again",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "If Me.Phone = Null",
+     "why": "It is never true.",
+     "right": "If IsNull(Me.Phone)"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "x = Null is never true. Use IsNull(x) to ask, and Nz(x, 0) to calculate."
+   ]
+  },
+  {
+   "id": "a-search-form",
+   "lesson": "a-search-form",
+   "title": "A search form",
+   "intro": "<p>Find records by a part of a word.</p>",
+   "terms": [
+    {
+     "term": "Unbound box",
+     "say": "A box with an empty Control Source. What you type there is not saved in a table."
+    },
+    {
+     "term": "Filter",
+     "say": "The condition that a form uses to choose its records. FilterOn = True turns it on."
+    }
+   ],
+   "steps": [
+    "Add a text box with no Control Source.",
+    "Add a button.",
+    "Build the condition with Like and stars.",
+    "Set Filter, and then FilterOn."
+   ],
+   "images": [
+    {
+     "src": "access-expert/a-search-form.svg",
+     "alt": "A form with a search box with the letters mill and two buttons, Find and Show all. Only the two customers in Millbeck are left",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Me.Filter = \"Town Like *mill*\"",
+     "why": "The text has no quotes.",
+     "right": "\"Town Like '*mill*'\""
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Set Filter first, then FilterOn = True. An empty search box should show all records."
+   ]
+  },
+  {
+   "id": "change-data-from-code",
+   "lesson": "change-data-from-code",
+   "title": "Execute",
+   "intro": "<p>Change many records with one click.</p>",
+   "terms": [
+    {
+     "term": "Execute",
+     "say": "Runs an action query from code, with no question from Access."
+    },
+    {
+     "term": "dbFailOnError",
+     "say": "Tells Execute to stop with an error when something goes wrong."
+    },
+    {
+     "term": "RecordsAffected",
+     "say": "How many records the last Execute changed."
+    }
+   ],
+   "steps": [
+    "Back up the database.",
+    "Ask with MsgBox and vbYesNo.",
+    "Run the SQL with dbFailOnError.",
+    "Show how many records changed."
+   ],
+   "images": [
+    {
+     "src": "access-expert/ask-run-tell.svg",
+     "alt": "Three steps: ask the user, run the change, tell the number of records. A shield says: back up first",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "db.Execute s",
+     "why": "Mistakes stay silent.",
+     "right": "db.Execute s, dbFailOnError"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Back up first. Ask the user, run Execute with dbFailOnError, and say how many records changed."
+   ]
+  },
+  {
+   "id": "loop-through-records",
+   "lesson": "loop-through-records",
+   "title": "Recordsets",
+   "intro": "<p>Read records one by one.</p>",
+   "terms": [
+    {
+     "term": "Recordset",
+     "say": "A list of records that code can read, one after the other."
+    },
+    {
+     "term": "EOF",
+     "say": "End of file. It is True when there is no record left."
+    }
+   ],
+   "steps": [
+    "Open the recordset.",
+    "Do Until rs.EOF.",
+    "Work with rs!Field.",
+    "rs.MoveNext, and Loop.",
+    "Close the recordset."
+   ],
+   "images": [
+    {
+     "src": "access-expert/loop-through-records.svg",
+     "alt": "A finger points at the first record. MoveNext moves it down one record at a time. After the last record comes EOF, and the loop ends",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "A loop with no MoveNext",
+     "why": "It never ends. Press Ctrl + Break in Access.",
+     "right": "rs.MoveNext before Loop"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Every loop through records needs MoveNext. Without it, the loop never ends."
+   ]
+  },
+  {
+   "id": "handle-errors",
+   "lesson": "handle-errors",
+   "title": "Error handlers",
+   "intro": "<p>Say what went wrong in your own words.</p>",
+   "terms": [
+    {
+     "term": "Run-time error",
+     "say": "A mistake that happens while the code runs, such as dividing by 0."
+    },
+    {
+     "term": "Error handler",
+     "say": "The part of the code that runs after a mistake."
+    }
+   ],
+   "steps": [
+    "Write On Error GoTo and a label at the top.",
+    "Write Exit Sub before the label.",
+    "Look at Err.Number.",
+    "Show a message that helps."
+   ],
+   "images": [
+    {
+     "src": "access-expert/error-handler-road.svg",
+     "alt": "The code runs down the main road to Exit Sub. When a mistake happens, it jumps to the label Oops, shows a friendly message, and ends",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "On Error Resume Next for a whole Sub",
+     "why": "Mistakes are hidden.",
+     "right": "On Error GoTo, with a message"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Write Exit Sub before the handler. Without it, the error message shows every time."
+   ]
+  },
+  {
+   "id": "safe-sql",
+   "lesson": "safe-sql",
+   "title": "Safe SQL",
+   "intro": "<p>Keep typed text a value.</p>",
+   "terms": [
+    {
+     "term": "SQL injection",
+     "say": "When typed text becomes part of the SQL and changes what it does."
+    },
+    {
+     "term": "Parameter",
+     "say": "A named gap in the SQL. The value goes in later, and it stays a value."
+    }
+   ],
+   "steps": [
+    "Begin the SQL with PARAMETERS.",
+    "Make a QueryDef with no name.",
+    "Give the value to the parameter.",
+    "In a filter, double the single quotes."
+   ],
+   "images": [
+    {
+     "src": "access-expert/typed-text-in-sql.svg",
+     "alt": "Two ways to use the name O'Neil. Glued into the SQL, the quote ends the text too soon and gives an error. As a parameter, the name stays a value",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "\"Last_Name='\" & Me.txtFind & \"'\"",
+     "why": "O'Neil breaks it.",
+     "right": "A parameter, or Replace"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Never put typed text straight into SQL. Use a parameter. At least, double every single quote."
+   ]
+  }
+ ]
+}

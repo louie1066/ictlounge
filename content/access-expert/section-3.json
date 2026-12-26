@@ -1,0 +1,3100 @@
+{
+ "lessons": [
+  {
+   "id": "see-the-sql",
+   "title": "See the SQL behind a Query *",
+   "summary": "Every query that you made in Design View is SQL. Look at it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "You have written SQL for years",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term--><p>When you drag a field into the grid, Access writes a line of SQL for you. In SQL View you can read it, change it, and send it to a colleague as text.</p>",
+     "terms": [
+      {
+       "word": "SQL",
+       "say": "The language of databases. Every Access query is saved as SQL."
+      },
+      {
+       "word": "SQL View",
+       "say": "The view of a query where you read and write its SQL."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "SQL",
+       "say": "The language of databases. Every Access query is saved as SQL"
+      },
+      {
+       "code": "SQL View",
+       "say": "The view of a query where you read and write its SQL"
+      }
+     ],
+     "remember": [
+      "Design View and SQL View are two pictures of the same query. Change one, and the other changes too."
+     ],
+     "image": {
+      "src": "access-expert/design-and-sql.svg",
+      "alt": "The same query twice. The design grid has the fields Kind and Cost, a sort and a criterion. The SQL has SELECT, FROM, WHERE and ORDER BY",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Query Design > Results > View > SQL View",
+      "note": "In Microsoft 365 you can also right-click the query in the list on the left. Its SQL editor has colours and line numbers. It needs a trusted database (Section 9)."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The parts of a query",
+     "html": "<!--term--><p>The clauses always come in this order. You can leave out most of them, but not SELECT.</p>",
+     "terms": [
+      {
+       "word": "Clause",
+       "say": "One part of a query that starts with its own word, such as WHERE."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Clause",
+       "say": "One part of a query that starts with its own word, such as WHERE"
+      }
+     ],
+     "image": {
+      "src": "access-expert/order-of-clauses.svg",
+      "alt": "Six clauses in their order: SELECT fields, FROM tables, WHERE records, GROUP BY groups, HAVING groups, ORDER BY sort",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Access puts many round brackets in the SQL that it writes. They do no harm. When you write SQL yourself, you can leave most of them out.</p><p>Do you want to learn the whole language? Our course <a href=\"../sql-course/index.html\">SQL Basic</a> starts at the beginning. Its SQL is almost the same. This section shows how Access does it.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which clause becomes longer when you type a value in the row Criteria?",
+     "options": [
+      "WHERE",
+      "SELECT",
+      "FROM",
+      "ORDER BY"
+     ],
+     "answer": 0,
+     "explain": "Criteria choose records, and that is the job of WHERE.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake: SELECT Town ORDER BY Town FROM Customers;",
+     "options": [
+      "FROM must come before ORDER BY",
+      "Town is there twice",
+      "ORDER BY needs DESC",
+      "SELECT needs a *"
+     ],
+     "answer": 0,
+     "explain": "The order is SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Watch the SQL change",
+     "html": "<p>The query <strong>Town list</strong> is open in Design View.</p><ol><li>Under <strong>Town</strong>, set the criteria to <strong>Thornby</strong>.</li><li>Sort <strong>Last_Name</strong> in ascending order.</li><li>Go to <strong>SQL View</strong> and read the two new clauses.</li></ol><p>Then type the answers under the database.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Town list",
+      "queries": [
+       {
+        "name": "Town list",
+        "sql": "SELECT Customers.First_Name, Customers.Last_Name, Customers.Town\nFROM Customers;"
+       }
+      ],
+      "lab": {
+       "tools": [
+        "run"
+       ],
+       "view": "design",
+       "ask": [
+        [
+         "crit",
+         "Which clause has the town?"
+        ],
+        [
+         "sort",
+         "Which clause has the sort? (two words)"
+        ]
+       ]
+      }
+     },
+     "hint": "Type Thornby in the row Criteria. Access adds the quotation marks.",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "The query shows the customers of Thornby, sorted",
+       "fail": "I found {got}.",
+       "name": "Town list",
+       "sql": "SELECT First_Name, Last_Name, Town FROM Customers WHERE Town='Thornby' ORDER BY Last_Name",
+       "order": true
+      },
+      {
+       "type": "x_at",
+       "label": "The query is in SQL View",
+       "fail": "It is in the view {got}.",
+       "at": "view",
+       "is": "sql"
+      },
+      {
+       "type": "x_ans",
+       "label": "The clause with the town",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "crit",
+       "is": [
+        "where",
+        "the where clause"
+       ]
+      },
+      {
+       "type": "x_ans",
+       "label": "The clause with the sort",
+       "fail": "Your answer is {got}. Look again.",
+       "id": "sort",
+       "is": [
+        "order by",
+        "the order by clause"
+       ]
+      }
+     ],
+     "solution": [
+      "Column Town: Criteria = Thornby",
+      "Column Last_Name: Sort = Ascending",
+      "[SQL View]",
+      "Answer: crit = WHERE",
+      "Answer: sort = ORDER BY"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "select-where-order-by",
+   "title": "SELECT, WHERE and ORDER BY the Access Way *",
+   "summary": "Write a query yourself, with the signs that Access uses.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three kinds of values",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "SELECT",
+       "say": "Starts the query, and says which fields to show."
+      },
+      {
+       "word": "WHERE",
+       "say": "Chooses records. It comes after FROM."
+      },
+      {
+       "word": "Wildcard",
+       "say": "A sign that stands for other letters. In Access, * is any text and ? is one letter."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "SELECT",
+       "say": "Starts the query, and says which fields to show"
+      },
+      {
+       "code": "WHERE",
+       "say": "Chooses records. It comes after FROM"
+      },
+      {
+       "code": "Wildcard",
+       "say": "A sign that stands for other letters. In Access, * is any text and ? is one letter"
+      }
+     ],
+     "remember": [
+      "Text goes in quotation marks, a date goes in # signs, and a number has nothing around it."
+     ],
+     "image": {
+      "src": "access-expert/quotes-and-hashes.svg",
+      "alt": "Three conditions. Text has quotation marks, a date has hash signs, a number has nothing around it",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>A name with a space, such as First Name, needs square brackets: <strong>[First Name]</strong>.</p><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">You want</th><th scope=\"col\">Write in Access</th></tr></thead><tbody><tr><td>starts with B</td><td>Like \"B*\"</td></tr><tr><td>ends in ing</td><td>Like \"*ing\"</td></tr><tr><td>from 80 to 150</td><td>Between 80 And 150</td></tr><tr><td>one of two towns</td><td>In (\"Thornby\", \"Millbeck\")</td></tr><tr><td>the field is empty</td><td>Is Null</td></tr><tr><td>paid</td><td>Paid = True</td></tr></tbody></table></div>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict the result: WHERE Last_Name Like \"M*\"",
+     "options": [
+      "Marsh and Mori",
+      "Only Marsh",
+      "Every name with an m in it",
+      "No records"
+     ],
+     "answer": 0,
+     "explain": "The star comes after M, so the name must start with M.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which condition finds the customers with no phone number?",
+     "options": [
+      "Phone Is Null",
+      "Phone = Null",
+      "Phone = \"\"",
+      "Phone Like Null"
+     ],
+     "answer": 0,
+     "explain": "Nothing is equal to Null, not even Null. Use Is Null.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You write #3/2/2027# in SQL. Which day can Access read?",
+     "options": [
+      "2 March, as in the United States",
+      "3 February, as in Europe",
+      "It asks you each time",
+      "It shows an error"
+     ],
+     "answer": 0,
+     "explain": "In SQL, Access reads month / day. Write #2-Mar-2027# and nobody can read it wrong.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Fill the gaps: customers of Eastmoor, sorted by name.",
+     "code": [
+      "SELECT First_Name, Last_Name",
+      "[[FROM]] Customers",
+      "[[WHERE]] Town = [[\"Eastmoor\"]]",
+      "[[ORDER BY]] Last_Name;"
+     ],
+     "extra": [
+      "Eastmoor",
+      "GROUP BY",
+      "SORT"
+     ],
+     "explain": "The town is text, so it needs quotation marks. The sort is always last."
+    },
+    {
+     "type": "code",
+     "title": "The big repairs of January",
+     "html": "<p>Make a new query in SQL View. It shows <strong>JobID</strong>, <strong>Job_Date</strong> and <strong>Cost</strong> from <strong>Jobs</strong>, only for jobs:</p><ul><li>with the kind <strong>Repair</strong>,</li><li>with a cost of <strong>more than 140</strong>,</li><li>from <strong>1 January to 31 January 2027</strong>.</li></ul><p>The most expensive job comes first. Save it as <strong>January repairs</strong>.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Jobs",
+      "lab": {
+       "tools": [
+        "run",
+        "saveq",
+        "newq"
+       ]
+      }
+     },
+     "hint": "Three conditions with And between them. For the dates, use Between #1-Jan-2027# And #31-Jan-2027#.",
+     "checks": [
+      {
+       "type": "x_at",
+       "label": "There is a query January repairs",
+       "fail": "It is not there yet.",
+       "at": "Q:January repairs"
+      },
+      {
+       "type": "x_same",
+       "label": "It shows the right jobs, the most expensive one first",
+       "fail": "I found {got}.",
+       "name": "January repairs",
+       "sql": "SELECT JobID, Job_Date, Cost FROM Jobs WHERE Kind='Repair' AND Cost>140 AND Job_Date Between #1-Jan-2027# And #31-Jan-2027# ORDER BY Cost DESC",
+       "order": true,
+       "names": true
+      }
+     ],
+     "solution": [
+      "[New Query in SQL View]",
+      "SQL:\nSELECT JobID, Job_Date, Cost\nFROM Jobs\nWHERE Kind = \"Repair\"\nAnd Cost > 140\nAnd Job_Date Between\n#1-Jan-2027# And #31-Jan-2027#\nORDER BY Cost DESC;",
+      "[Run]",
+      "[Save As: Name = January repairs]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Names and wildcards",
+     "html": "<p>Make a query on <strong>Customers</strong> that shows one new field, <strong>Full_Name</strong>: the first name, a space and the last name. Also show <strong>Phone</strong>. Use only customers whose last name has an <strong>o</strong> in it and who <strong>have a phone number</strong>. Save it as <strong>O names</strong>.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Customers",
+      "lab": {
+       "tools": [
+        "run",
+        "saveq",
+        "newq"
+       ]
+      }
+     },
+     "hint": "First_Name & \" \" & Last_Name AS Full_Name. For the phone: Phone Is Not Null.",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "It shows the right names and numbers",
+       "fail": "I found {got}.",
+       "name": "O names",
+       "sql": "SELECT First_Name & ' ' & Last_Name AS Full_Name, Phone FROM Customers WHERE Last_Name Like '*o*' AND Phone Is Not Null",
+       "names": true
+      }
+     ],
+     "solution": [
+      "[New Query in SQL View]",
+      "SQL:\nSELECT First_Name & \" \"\n& Last_Name AS Full_Name, Phone\nFROM Customers\nWHERE Last_Name Like \"*o*\"\nAnd Phone Is Not Null;",
+      "[Run]",
+      "[Save As: Name = O names]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "group-by-and-having",
+   "title": "GROUP BY and HAVING *",
+   "summary": "Write a query with totals, and choose records and groups.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Totals in SQL",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term--><p>In Design View you clicked Totals. In SQL, the same query has GROUP BY. Every field in SELECT must be in GROUP BY, or inside a function such as Sum, Avg, Count, Min or Max.</p>",
+     "terms": [
+      {
+       "word": "GROUP BY",
+       "say": "Puts records with the same value in one group."
+      },
+      {
+       "word": "HAVING",
+       "say": "Chooses groups after the total is worked out."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "GROUP BY",
+       "say": "Puts records with the same value in one group"
+      },
+      {
+       "code": "HAVING",
+       "say": "Chooses groups after the total is worked out"
+      }
+     ],
+     "remember": [
+      "WHERE chooses records before the total. HAVING chooses groups after it."
+     ],
+     "image": {
+      "src": "access-expert/where-and-having-sql.svg",
+      "alt": "Twelve jobs. WHERE keeps the repairs, GROUP BY makes one line for each customer, HAVING keeps only the sums over 300",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake: SELECT Kind, Paid, Sum(Cost) FROM Jobs GROUP BY Kind;",
+     "options": [
+      "Paid is not in GROUP BY",
+      "Sum must be in GROUP BY",
+      "Kind must not be in SELECT",
+      "WHERE is missing"
+     ],
+     "answer": 0,
+     "explain": "Access says: your query does not include Paid as part of an aggregate function.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You want only customers with 2 jobs or more. Which clause do you need?",
+     "options": [
+      "HAVING Count(*) >= 2",
+      "WHERE Count(*) >= 2",
+      "GROUP BY 2",
+      "TOP 2"
+     ],
+     "answer": 0,
+     "explain": "You can count only after the groups are made.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Only jobs of engineer E1 count in the total. Where does this condition go?",
+     "options": [
+      "In WHERE",
+      "In HAVING",
+      "In GROUP BY",
+      "In ORDER BY"
+     ],
+     "answer": 0,
+     "explain": "It chooses records, and it comes before the total.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Customers who spend most on repairs",
+     "html": "<p>From <strong>Jobs</strong>, show for each <strong>CustomerID</strong> the <strong>number</strong> of repairs, called <strong>Repairs</strong>, and their <strong>total cost</strong>, called <strong>Total_Cost</strong>. Use only jobs of the kind <strong>Repair</strong>. Keep only customers with a total of <strong>more than 200</strong>. The biggest total comes first. Save it as <strong>Repair totals</strong>.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Jobs",
+      "lab": {
+       "tools": [
+        "run",
+        "saveq",
+        "newq"
+       ]
+      }
+     },
+     "hint": "Count(*) AS Repairs. In ORDER BY, write Sum(Cost) again, because Access cannot use a new name there.",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "It shows the right customers and totals, the biggest first",
+       "fail": "I found {got}.",
+       "name": "Repair totals",
+       "sql": "SELECT CustomerID, Count(*) AS Repairs, Sum(Cost) AS Total_Cost FROM Jobs WHERE Kind='Repair' GROUP BY CustomerID HAVING Sum(Cost)>200 ORDER BY Sum(Cost) DESC",
+       "order": true,
+       "names": true
+      },
+      {
+       "type": "x_text",
+       "label": "Repair is in WHERE, and the total is in HAVING",
+       "fail": "One of the two conditions is in the wrong clause.",
+       "at": "Q:Repair totals",
+       "has": [
+        "where[\\s\\S]*kind[\\s\\S]*group",
+        "having[\\s\\S]*sum"
+       ]
+      }
+     ],
+     "solution": [
+      "[New Query in SQL View]",
+      "SQL:\nSELECT CustomerID,\nCount(*) AS Repairs,\nSum(Cost) AS Total_Cost\nFROM Jobs\nWHERE Kind = \"Repair\"\nGROUP BY CustomerID\nHAVING Sum(Cost) > 200\nORDER BY Sum(Cost) DESC;",
+      "[Run]",
+      "[Save As: Name = Repair totals]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "top-and-distinct",
+   "title": "TOP and DISTINCT *",
+   "summary": "Show the best three, or each value only once.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Shorter lists",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "TOP",
+       "say": "Keeps only the first records of the sorted list, such as the first 3."
+      },
+      {
+       "word": "DISTINCT",
+       "say": "Shows each different value only once."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "TOP",
+       "say": "Keeps only the first records of the sorted list, such as the first 3"
+      },
+      {
+       "code": "DISTINCT",
+       "say": "Shows each different value only once"
+      }
+     ],
+     "remember": [
+      "TOP needs ORDER BY. Without a sort, the first records have no meaning."
+     ],
+     "after": "<div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">SQL</th><th scope=\"col\">What you get</th></tr></thead><tbody><tr><td>SELECT TOP 3 ... ORDER BY Cost DESC</td><td>the 3 most expensive jobs</td></tr><tr><td>SELECT TOP 10 PERCENT ...</td><td>one tenth of the records</td></tr><tr><td>SELECT DISTINCT Town ...</td><td>each town once</td></tr></tbody></table></div><p>Access keeps records that are equal to the last one. Your TOP 3 can show 4 records, when number 3 and number 4 have the same cost.</p>",
+     "access": {
+      "path": "Query Design > Query Setup > Return",
+      "note": "In Design View, Return is the same as TOP. For DISTINCT, open the Property Sheet of the query and set <strong>Unique Values</strong> to Yes."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Costs: 90, 80, 70, 70, 60. How many records does SELECT TOP 3 ... ORDER BY Cost DESC show in Access?",
+     "options": [
+      "4",
+      "3",
+      "5",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "The third and the fourth are both 70, so Access shows both.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "SELECT DISTINCT Town, Last_Name FROM Customers. What is shown once?",
+     "options": [
+      "Each pair of town and name",
+      "Each town",
+      "Each last name",
+      "Each customer number"
+     ],
+     "answer": 0,
+     "explain": "DISTINCT looks at all the fields in SELECT together.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Find the mistake: SELECT TOP 5 Last_Name FROM Customers;",
+     "options": [
+      "There is no ORDER BY",
+      "TOP needs PERCENT",
+      "5 must be in quotation marks",
+      "DISTINCT is missing"
+     ],
+     "answer": 0,
+     "explain": "The query runs, but the five records are not the “top” of anything.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Two short lists",
+     "html": "<p>Make two queries:</p><ol><li><strong>Top three jobs</strong>: JobID, CustomerID and Cost of the <strong>3 most expensive</strong> jobs.</li><li><strong>Active customers</strong>: each <strong>CustomerID</strong> that has a job, only <strong>once</strong>. Sort them.</li></ol>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "open": "Jobs",
+      "lab": {
+       "tools": [
+        "run",
+        "saveq",
+        "newq"
+       ]
+      }
+     },
+     "hint": "TOP 3 goes straight after SELECT. So does DISTINCT.",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "Top three jobs is right",
+       "fail": "I found {got}.",
+       "name": "Top three jobs",
+       "sql": "SELECT TOP 3 JobID, CustomerID, Cost FROM Jobs ORDER BY Cost DESC",
+       "order": true
+      },
+      {
+       "type": "x_text",
+       "label": "It uses TOP",
+       "fail": "The word TOP is not there.",
+       "at": "Q:Top three jobs",
+       "has": [
+        "\\btop\\s+3\\b"
+       ]
+      },
+      {
+       "type": "x_same",
+       "label": "Active customers is right",
+       "fail": "I found {got}.",
+       "name": "Active customers",
+       "sql": "SELECT DISTINCT CustomerID FROM Jobs ORDER BY CustomerID",
+       "order": true
+      },
+      {
+       "type": "x_text",
+       "label": "It uses DISTINCT",
+       "fail": "The word DISTINCT is not there.",
+       "at": "Q:Active customers",
+       "has": [
+        "\\bdistinct\\b"
+       ]
+      }
+     ],
+     "solution": [
+      "[New Query in SQL View]",
+      "SQL:\nSELECT TOP 3 JobID,\nCustomerID, Cost\nFROM Jobs\nORDER BY Cost DESC;",
+      "[Run]",
+      "[Save As: Name = Top three jobs]",
+      "[New Query in SQL View]",
+      "SQL:\nSELECT DISTINCT CustomerID\nFROM Jobs\nORDER BY CustomerID;",
+      "[Run]",
+      "[Save As: Name = Active customers]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inner-join",
+   "title": "INNER JOIN with Two and Three Tables *",
+   "summary": "Write the line between two tables as SQL.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The line has a name",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "INNER JOIN",
+       "say": "Puts two tables together. Only records with a match in both tables show."
+      },
+      {
+       "word": "ON",
+       "say": "Says which two fields of a join must be the same."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "INNER JOIN",
+       "say": "Puts two tables together. Only records with a match in both tables show"
+      },
+      {
+       "code": "ON",
+       "say": "Says which two fields of a join must be the same"
+      }
+     ],
+     "image": {
+      "src": "access-expert/inner-join-on.svg",
+      "alt": "Customers and Jobs with a line between the two CustomerID fields. The ON part of the SQL names both ends of the line",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>When a field is in both tables, such as CustomerID, write the table in front: <strong>Customers.CustomerID</strong>. If not, Access says that the field could refer to more than one table.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Three tables, and short names",
+     "html": "<!--term--><p>Long names make long lines. With AS you give a table a short name for this query.</p>",
+     "terms": [
+      {
+       "word": "Table alias",
+       "say": "A short name for a table in one query, such as c for Customers."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Table alias",
+       "say": "A short name for a table in one query, such as c for Customers"
+      }
+     ],
+     "remember": [
+      "Every join needs ON. With three tables, put round brackets around the first join."
+     ],
+     "image": {
+      "src": "access-expert/three-tables-brackets.svg",
+      "alt": "The first join, Customers and Jobs, stands in round brackets. Then the third table Engineers is joined to it",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What happens when you write FROM Customers, Jobs with no join?",
+     "options": [
+      "Every customer is put beside every job",
+      "Access finds the join itself",
+      "Access shows an error",
+      "Only one table shows"
+     ],
+     "answer": 0,
+     "explain": "10 customers and 12 jobs give 120 records. This is almost never what you want.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Yuki Mori has no jobs. Is she in the result of Customers INNER JOIN Jobs?",
+     "options": [
+      "No, she has no match",
+      "Yes, with an empty job",
+      "Yes, once for each job",
+      "Only with DISTINCT"
+     ],
+     "answer": 0,
+     "explain": "An inner join shows only records with a match. Section 4 shows how to keep her.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Fill the gaps in this join.",
+     "code": [
+      "SELECT c.Last_Name, j.Kind",
+      "FROM Customers AS c",
+      "[[INNER JOIN]] Jobs [[AS]] j",
+      "[[ON]] c.CustomerID =",
+      "[[j]].CustomerID;"
+     ],
+     "extra": [
+      "WHERE",
+      "Jobs",
+      "WITH"
+     ],
+     "explain": "After AS j, the table is called j in the whole query."
+    },
+    {
+     "type": "code",
+     "title": "Who did what, and for whom?",
+     "html": "<p>Make a query with <strong>three tables</strong>. It shows <strong>JobID</strong>, <strong>Last_Name</strong> (from Customers), <strong>Engineer</strong> (from Engineers) and <strong>Cost</strong>. Use only jobs that are <strong>not paid</strong>, and sort by <strong>Last_Name</strong>. Save it as <strong>Open bills</strong>.</p>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Engineers",
+        "fields": [
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Engineer",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Mobile",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Hour_Rate",
+          "money"
+         ]
+        ],
+        "key": "EngineerID",
+        "rows": [
+         [
+          "E1",
+          "Ros Kelly",
+          "555 0201",
+          48
+         ],
+         [
+          "E2",
+          "Dan Ferro",
+          "555 0202",
+          52
+         ],
+         [
+          "E3",
+          "Amy Tran",
+          "555 0203",
+          48
+         ],
+         [
+          "E4",
+          "Joel Banks",
+          "555 0204",
+          45
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ],
+       [
+        "Engineers",
+        "EngineerID",
+        "Jobs",
+        "EngineerID",
+        true
+       ]
+      ],
+      "open": "Jobs",
+      "lab": {
+       "tools": [
+        "run",
+        "saveq",
+        "newq"
+       ]
+      }
+     },
+     "hint": "FROM (Customers INNER JOIN Jobs ON ...) INNER JOIN Engineers ON ... The brackets go around the first join.",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "It shows the right jobs with the right names",
+       "fail": "I found {got}.",
+       "name": "Open bills",
+       "sql": "SELECT JobID, Last_Name, Engineer, Cost FROM (Customers INNER JOIN Jobs ON Customers.CustomerID=Jobs.CustomerID) INNER JOIN Engineers ON Jobs.EngineerID=Engineers.EngineerID WHERE Not Paid ORDER BY Last_Name",
+       "names": true
+      },
+      {
+       "type": "x_text",
+       "label": "It joins the tables with ON, and sorts by Last_Name",
+       "fail": "Use INNER JOIN with ON, and ORDER BY Last_Name.",
+       "at": "Q:Open bills",
+       "has": [
+        "join[\\s\\S]*\\bon\\b[\\s\\S]*join[\\s\\S]*\\bon\\b",
+        "order\\s+by[\\s\\S]*last_name"
+       ]
+      }
+     ],
+     "solution": [
+      "[New Query in SQL View]",
+      "SQL:\nSELECT JobID, Last_Name,\nEngineer, Cost\nFROM (Customers AS c\nINNER JOIN Jobs AS j\nON c.CustomerID = j.CustomerID)\nINNER JOIN Engineers AS e\nON j.EngineerID = e.EngineerID\nWHERE Paid = False\nORDER BY Last_Name;",
+      "[Run]",
+      "[Save As: Name = Open bills]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fix-the-sql",
+   "title": "Read the Error and Fix the SQL *",
+   "summary": "Know what the messages of Access mean.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What Access wants to tell you",
+     "html": "<p class=\"acx-beyond\"><strong>Beyond the exam:</strong> MO-500 does not ask for this. You need it at work.</p><!--term--><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Message</th><th scope=\"col\">What to look for</th></tr></thead><tbody><tr><td>Syntax error (missing operator)</td><td>a comma, And, or a sign that is not there</td></tr><tr><td>Enter Parameter Value</td><td>a field name with a spelling mistake, or text with no quotation marks</td></tr><tr><td>Data type mismatch</td><td>quotation marks around a number or a date</td></tr><tr><td>could refer to more than one table</td><td>the table name in front of the field</td></tr><tr><td>not part of an aggregate function</td><td>a field that is not in GROUP BY</td></tr><tr><td>cannot find the input table</td><td>the spelling of the table</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "Syntax error",
+       "say": "A mistake in how the SQL is written, so Access cannot read it."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Syntax error",
+       "say": "A mistake in how the SQL is written, so Access cannot read it"
+      }
+     ],
+     "remember": [
+      "Read the message, look at the line, and change one thing at a time."
+     ],
+     "image": {
+      "src": "access-expert/read-the-message.svg",
+      "alt": "A query with a missing comma, the message of Access under it, and the corrected line",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Access asks: Enter Parameter Value Twon. What is wrong?",
+     "options": [
+      "The field Town is spelled wrong",
+      "The query needs a password",
+      "The table is empty",
+      "The town is not in the list"
+     ],
+     "answer": 0,
+     "explain": "Access does not know the name Twon, so it asks you for its value.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "WHERE Cost > \"100\" gives “Data type mismatch”. How do you correct it?",
+     "options": [
+      "Take the quotation marks away",
+      "Use single quotation marks",
+      "Put # around 100",
+      "Use Like"
+     ],
+     "answer": 0,
+     "explain": "Cost is a number, so 100 must be a number too.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Three broken queries",
+     "html": "<p>A colleague wrote three queries, and none of them runs. Open each one, click <strong>Run</strong>, read the message, and correct the SQL.</p><ul><li><strong>A Thornby</strong> must show the customers of Thornby.</li><li><strong>B Dear jobs</strong> must show the jobs over 150, with the last name.</li><li><strong>C By engineer</strong> must show the number of jobs for each engineer and kind.</li></ul>",
+     "base": {
+      "file": "boiler-care",
+      "tables": [
+       {
+        "name": "Customers",
+        "fields": [
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Phone",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Care_Plan",
+          "yesno"
+         ]
+        ],
+        "key": "CustomerID",
+        "rows": [
+         [
+          "C101",
+          "Hanna",
+          "Weiss",
+          "Thornby",
+          "555 0141",
+          true
+         ],
+         [
+          "C102",
+          "Leo",
+          "Marsh",
+          "Eastmoor",
+          "555 0126",
+          false
+         ],
+         [
+          "C103",
+          "Siobhan",
+          "O'Neil",
+          "Millbeck",
+          null,
+          true
+         ],
+         [
+          "C104",
+          "Tariq",
+          "Aziz",
+          "Thornby",
+          "555 0177",
+          false
+         ],
+         [
+          "C105",
+          "Grace",
+          "Holt",
+          "Carr End",
+          "555 0119",
+          true
+         ],
+         [
+          "C106",
+          "Pavel",
+          "Dvorak",
+          "Eastmoor",
+          "555 0163",
+          false
+         ],
+         [
+          "C107",
+          "Nina",
+          "Costa",
+          "Thornby",
+          "555 0104",
+          true
+         ],
+         [
+          "C108",
+          "Owen",
+          "Pryce",
+          "Millbeck",
+          "555 0188",
+          false
+         ],
+         [
+          "C109",
+          "Yuki",
+          "Mori",
+          "Carr End",
+          null,
+          false
+         ],
+         [
+          "C110",
+          "Ada",
+          "Quinn",
+          "Thornby",
+          "555 0132",
+          true
+         ]
+        ]
+       },
+       {
+        "name": "Jobs",
+        "fields": [
+         [
+          "JobID",
+          "auto"
+         ],
+         [
+          "CustomerID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "EngineerID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Job_Date",
+          "date"
+         ],
+         [
+          "Kind",
+          "text",
+          {
+           "size": 10
+          }
+         ],
+         [
+          "Hours",
+          "number",
+          {
+           "size": "Double"
+          }
+         ],
+         [
+          "Cost",
+          "money"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": "JobID",
+        "rows": [
+         [
+          1,
+          "C101",
+          "E1",
+          "2027-01-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          2,
+          "C102",
+          "E2",
+          "2027-01-12",
+          "Repair",
+          3,
+          210,
+          true
+         ],
+         [
+          3,
+          "C104",
+          "E1",
+          "2027-01-14",
+          "Repair",
+          2,
+          146,
+          false
+         ],
+         [
+          4,
+          "C107",
+          "E3",
+          "2027-01-18",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          5,
+          "C105",
+          "E2",
+          "2027-01-20",
+          "Repair",
+          4.5,
+          320,
+          false
+         ],
+         [
+          6,
+          "C101",
+          "E3",
+          "2027-01-26",
+          "Repair",
+          1.5,
+          118,
+          true
+         ],
+         [
+          7,
+          "C103",
+          "E1",
+          "2027-02-02",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          8,
+          "C108",
+          "E2",
+          "2027-02-04",
+          "Repair",
+          2.5,
+          184,
+          false
+         ],
+         [
+          9,
+          "C107",
+          "E1",
+          "2027-02-09",
+          "Repair",
+          2,
+          152,
+          true
+         ],
+         [
+          10,
+          "C105",
+          "E3",
+          "2027-02-11",
+          "Service",
+          1,
+          85,
+          true
+         ],
+         [
+          11,
+          "C102",
+          "E1",
+          "2027-02-16",
+          "Repair",
+          5,
+          365,
+          false
+         ],
+         [
+          12,
+          "C104",
+          "E2",
+          "2027-02-22",
+          "Service",
+          1,
+          85,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Customers",
+        "CustomerID",
+        "Jobs",
+        "CustomerID",
+        true
+       ]
+      ],
+      "open": "A Thornby",
+      "queries": [
+       {
+        "name": "A Thornby",
+        "sql": "SELECT First_Name Last_Name\nFROM Customers\nWHERE Town = Thornby;"
+       },
+       {
+        "name": "B Dear jobs",
+        "sql": "SELECT JobID, CustomerID,\nLast_Name, Cost\nFROM Customers INNER JOIN Jobs\nON Customers.CustomerID\n= Jobs.CustomerID\nWHERE Cost > \"150\";"
+       },
+       {
+        "name": "C By engineer",
+        "sql": "SELECT EngineerID, Kind,\nCount(*) AS Jobs_Done\nFROM Jobs\nGROUP BY EngineerID;"
+       }
+      ],
+      "lab": {
+       "tools": [
+        "run"
+       ],
+       "view": "sql"
+      }
+     },
+     "hint": "A has two mistakes and B has two mistakes. Correct one, run it again, and read the next message.",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "A Thornby works",
+       "fail": "I found {got}.",
+       "name": "A Thornby",
+       "sql": "SELECT First_Name, Last_Name FROM Customers WHERE Town='Thornby'"
+      },
+      {
+       "type": "x_same",
+       "label": "B Dear jobs works",
+       "fail": "I found {got}.",
+       "name": "B Dear jobs",
+       "sql": "SELECT JobID, Customers.CustomerID, Last_Name, Cost FROM Customers INNER JOIN Jobs ON Customers.CustomerID=Jobs.CustomerID WHERE Cost>150"
+      },
+      {
+       "type": "x_same",
+       "label": "C By engineer works",
+       "fail": "I found {got}.",
+       "name": "C By engineer",
+       "sql": "SELECT EngineerID, Kind, Count(*) FROM Jobs GROUP BY EngineerID, Kind"
+      }
+     ],
+     "solution": [
+      "SQL:\nSELECT First_Name, Last_Name\nFROM Customers\nWHERE Town = \"Thornby\";",
+      "[Run]",
+      "[Open B Dear jobs]",
+      "[SQL View]",
+      "SQL:\nSELECT JobID, Jobs.CustomerID,\nLast_Name, Cost\nFROM Customers INNER JOIN Jobs\nON Customers.CustomerID\n= Jobs.CustomerID\nWHERE Cost > 150;",
+      "[Run]",
+      "[Open C By engineer]",
+      "[SQL View]",
+      "SQL:\nSELECT EngineerID, Kind,\nCount(*) AS Jobs_Done\nFROM Jobs\nGROUP BY EngineerID, Kind;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "inky-thumb-print-shop",
+   "title": "Quiz and Project: Inky Thumb Print Shop",
+   "summary": "Answer the section quiz, then write three queries for a print shop.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "You change a criterion in Design View. What happens to the SQL?",
+     "options": [
+      "It changes too",
+      "It stays the same",
+      "It is deleted",
+      "Access asks you to save it"
+     ],
+     "answer": 0,
+     "explain": "Both views show the same query.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line chooses groups?",
+     "options": [
+      "HAVING Sum(Price) > 100",
+      "WHERE Price > 100",
+      "ORDER BY Price",
+      "SELECT Sum(Price)"
+     ],
+     "answer": 0,
+     "explain": "HAVING works with the total of each group.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which condition finds products that end in “s”?",
+     "options": [
+      "Product Like \"*s\"",
+      "Product Like \"s*\"",
+      "Product = \"*s\"",
+      "Product Like \"%s\""
+     ],
+     "answer": 0,
+     "explain": "The star stands for all the letters before the s.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A query joins three tables and gives a syntax error. What do you check first?",
+     "options": [
+      "The brackets around the first join",
+      "The quotation marks around ON",
+      "The number of fields",
+      "The word TOP"
+     ],
+     "answer": 0,
+     "explain": "Access needs them when there is more than one join.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: the rush jobs",
+     "html": "<p>Show <strong>PrintID</strong>, <strong>Product</strong>, <strong>Copies</strong> and <strong>Price</strong> from <strong>Prints</strong>, only for <strong>rush</strong> orders with <strong>50 copies or more</strong>. Sort by <strong>Copies</strong>, the most first. Save it as <strong>Rush jobs</strong>.</p>",
+     "base": {
+      "file": "inky-thumb",
+      "tables": [
+       {
+        "name": "Clients",
+        "fields": [
+         [
+          "ClientID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "Client",
+          "text"
+         ],
+         [
+          "Area",
+          "text"
+         ]
+        ],
+        "key": "ClientID",
+        "rows": [
+         [
+          "K1",
+          "Blue Door Cafe",
+          "East"
+         ],
+         [
+          "K2",
+          "Dr Okoro",
+          "North"
+         ],
+         [
+          "K3",
+          "Pine School",
+          "East"
+         ],
+         [
+          "K4",
+          "Tram Museum",
+          "West"
+         ],
+         [
+          "K5",
+          "Yoga Loft",
+          "North"
+         ]
+        ]
+       },
+       {
+        "name": "Prints",
+        "fields": [
+         [
+          "PrintID",
+          "auto"
+         ],
+         [
+          "ClientID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "Product",
+          "text"
+         ],
+         [
+          "Ordered",
+          "date"
+         ],
+         [
+          "Copies",
+          "number"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Rush",
+          "yesno"
+         ]
+        ],
+        "key": "PrintID",
+        "rows": [
+         [
+          1,
+          "K1",
+          "Menus",
+          "2027-02-01",
+          200,
+          64,
+          false
+         ],
+         [
+          2,
+          "K3",
+          "Posters",
+          "2027-02-03",
+          60,
+          90,
+          true
+         ],
+         [
+          3,
+          "K2",
+          "Cards",
+          "2027-02-04",
+          500,
+          45,
+          false
+         ],
+         [
+          4,
+          "K1",
+          "Posters",
+          "2027-02-09",
+          25,
+          40,
+          true
+         ],
+         [
+          5,
+          "K4",
+          "Leaflets",
+          "2027-02-12",
+          2000,
+          180,
+          false
+         ],
+         [
+          6,
+          "K3",
+          "Leaflets",
+          "2027-02-16",
+          1500,
+          140,
+          false
+         ],
+         [
+          7,
+          "K5",
+          "Cards",
+          "2027-02-18",
+          250,
+          28,
+          true
+         ],
+         [
+          8,
+          "K4",
+          "Posters",
+          "2027-02-22",
+          80,
+          120,
+          false
+         ],
+         [
+          9,
+          "K1",
+          "Cards",
+          "2027-03-01",
+          1000,
+          75,
+          false
+         ],
+         [
+          10,
+          "K3",
+          "Menus",
+          "2027-03-02",
+          100,
+          38,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Clients",
+        "ClientID",
+        "Prints",
+        "ClientID",
+        true
+       ]
+      ],
+      "open": "Prints",
+      "lab": {
+       "tools": [
+        "run",
+        "saveq",
+        "newq"
+       ],
+       "today": "2027-03-05"
+      }
+     },
+     "hint": "Rush is a Yes/No field: Rush = True.",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "It shows the right orders in the right order",
+       "fail": "I found {got}.",
+       "name": "Rush jobs",
+       "sql": "SELECT PrintID, Product, Copies, Price FROM Prints WHERE Rush AND Copies>=50 ORDER BY Copies DESC",
+       "order": true,
+       "names": true
+      }
+     ],
+     "solution": [
+      "[New Query in SQL View]",
+      "SQL:\nSELECT PrintID, Product,\nCopies, Price\nFROM Prints\nWHERE Rush = True\nAnd Copies >= 50\nORDER BY Copies DESC;",
+      "[Run]",
+      "[Save As: Name = Rush jobs]"
+     ],
+     "practice": true,
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: the best clients",
+     "html": "<p>With both tables, show each <strong>Client</strong> and the total of <strong>Price</strong>, called <strong>Spent</strong>. Use only orders from <strong>February 2027</strong>. Keep only clients who spent <strong>more than 100</strong>. The biggest total comes first. Save it as <strong>Best clients</strong>.</p>",
+     "base": {
+      "file": "inky-thumb",
+      "tables": [
+       {
+        "name": "Clients",
+        "fields": [
+         [
+          "ClientID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "Client",
+          "text"
+         ],
+         [
+          "Area",
+          "text"
+         ]
+        ],
+        "key": "ClientID",
+        "rows": [
+         [
+          "K1",
+          "Blue Door Cafe",
+          "East"
+         ],
+         [
+          "K2",
+          "Dr Okoro",
+          "North"
+         ],
+         [
+          "K3",
+          "Pine School",
+          "East"
+         ],
+         [
+          "K4",
+          "Tram Museum",
+          "West"
+         ],
+         [
+          "K5",
+          "Yoga Loft",
+          "North"
+         ]
+        ]
+       },
+       {
+        "name": "Prints",
+        "fields": [
+         [
+          "PrintID",
+          "auto"
+         ],
+         [
+          "ClientID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "Product",
+          "text"
+         ],
+         [
+          "Ordered",
+          "date"
+         ],
+         [
+          "Copies",
+          "number"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Rush",
+          "yesno"
+         ]
+        ],
+        "key": "PrintID",
+        "rows": [
+         [
+          1,
+          "K1",
+          "Menus",
+          "2027-02-01",
+          200,
+          64,
+          false
+         ],
+         [
+          2,
+          "K3",
+          "Posters",
+          "2027-02-03",
+          60,
+          90,
+          true
+         ],
+         [
+          3,
+          "K2",
+          "Cards",
+          "2027-02-04",
+          500,
+          45,
+          false
+         ],
+         [
+          4,
+          "K1",
+          "Posters",
+          "2027-02-09",
+          25,
+          40,
+          true
+         ],
+         [
+          5,
+          "K4",
+          "Leaflets",
+          "2027-02-12",
+          2000,
+          180,
+          false
+         ],
+         [
+          6,
+          "K3",
+          "Leaflets",
+          "2027-02-16",
+          1500,
+          140,
+          false
+         ],
+         [
+          7,
+          "K5",
+          "Cards",
+          "2027-02-18",
+          250,
+          28,
+          true
+         ],
+         [
+          8,
+          "K4",
+          "Posters",
+          "2027-02-22",
+          80,
+          120,
+          false
+         ],
+         [
+          9,
+          "K1",
+          "Cards",
+          "2027-03-01",
+          1000,
+          75,
+          false
+         ],
+         [
+          10,
+          "K3",
+          "Menus",
+          "2027-03-02",
+          100,
+          38,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Clients",
+        "ClientID",
+        "Prints",
+        "ClientID",
+        true
+       ]
+      ],
+      "open": "Clients",
+      "lab": {
+       "tools": [
+        "run",
+        "saveq",
+        "newq"
+       ],
+       "today": "2027-03-05"
+      }
+     },
+     "hint": "The date belongs in WHERE, and the total in HAVING.",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "It shows the right clients and totals",
+       "fail": "I found {got}.",
+       "name": "Best clients",
+       "sql": "SELECT Client, Sum(Price) AS Spent FROM Clients INNER JOIN Prints ON Clients.ClientID=Prints.ClientID WHERE Ordered Between #1-Feb-2027# And #28-Feb-2027# GROUP BY Client HAVING Sum(Price)>100 ORDER BY Sum(Price) DESC",
+       "order": true,
+       "names": true
+      }
+     ],
+     "solution": [
+      "[New Query in SQL View]",
+      "SQL:\nSELECT Client,\nSum(Price) AS Spent\nFROM Clients INNER JOIN Prints\nON Clients.ClientID\n= Prints.ClientID\nWHERE Ordered Between\n#1-Feb-2027# And #28-Feb-2027#\nGROUP BY Client\nHAVING Sum(Price) > 100\nORDER BY Sum(Price) DESC;",
+      "[Run]",
+      "[Save As: Name = Best clients]"
+     ],
+     "practice": true,
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 3: the smallest orders",
+     "html": "<p>Show <strong>Client</strong>, <strong>Product</strong> and <strong>Price</strong> of the <strong>3 cheapest</strong> orders, the cheapest first. Save it as <strong>Small orders</strong>.</p>",
+     "base": {
+      "file": "inky-thumb",
+      "tables": [
+       {
+        "name": "Clients",
+        "fields": [
+         [
+          "ClientID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "Client",
+          "text"
+         ],
+         [
+          "Area",
+          "text"
+         ]
+        ],
+        "key": "ClientID",
+        "rows": [
+         [
+          "K1",
+          "Blue Door Cafe",
+          "East"
+         ],
+         [
+          "K2",
+          "Dr Okoro",
+          "North"
+         ],
+         [
+          "K3",
+          "Pine School",
+          "East"
+         ],
+         [
+          "K4",
+          "Tram Museum",
+          "West"
+         ],
+         [
+          "K5",
+          "Yoga Loft",
+          "North"
+         ]
+        ]
+       },
+       {
+        "name": "Prints",
+        "fields": [
+         [
+          "PrintID",
+          "auto"
+         ],
+         [
+          "ClientID",
+          "text",
+          {
+           "size": 3
+          }
+         ],
+         [
+          "Product",
+          "text"
+         ],
+         [
+          "Ordered",
+          "date"
+         ],
+         [
+          "Copies",
+          "number"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Rush",
+          "yesno"
+         ]
+        ],
+        "key": "PrintID",
+        "rows": [
+         [
+          1,
+          "K1",
+          "Menus",
+          "2027-02-01",
+          200,
+          64,
+          false
+         ],
+         [
+          2,
+          "K3",
+          "Posters",
+          "2027-02-03",
+          60,
+          90,
+          true
+         ],
+         [
+          3,
+          "K2",
+          "Cards",
+          "2027-02-04",
+          500,
+          45,
+          false
+         ],
+         [
+          4,
+          "K1",
+          "Posters",
+          "2027-02-09",
+          25,
+          40,
+          true
+         ],
+         [
+          5,
+          "K4",
+          "Leaflets",
+          "2027-02-12",
+          2000,
+          180,
+          false
+         ],
+         [
+          6,
+          "K3",
+          "Leaflets",
+          "2027-02-16",
+          1500,
+          140,
+          false
+         ],
+         [
+          7,
+          "K5",
+          "Cards",
+          "2027-02-18",
+          250,
+          28,
+          true
+         ],
+         [
+          8,
+          "K4",
+          "Posters",
+          "2027-02-22",
+          80,
+          120,
+          false
+         ],
+         [
+          9,
+          "K1",
+          "Cards",
+          "2027-03-01",
+          1000,
+          75,
+          false
+         ],
+         [
+          10,
+          "K3",
+          "Menus",
+          "2027-03-02",
+          100,
+          38,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Clients",
+        "ClientID",
+        "Prints",
+        "ClientID",
+        true
+       ]
+      ],
+      "open": "Clients",
+      "lab": {
+       "tools": [
+        "run",
+        "saveq",
+        "newq"
+       ],
+       "today": "2027-03-05"
+      }
+     },
+     "hint": "TOP 3 with a sort from small to big.",
+     "checks": [
+      {
+       "type": "x_same",
+       "label": "It shows the three cheapest orders",
+       "fail": "I found {got}.",
+       "name": "Small orders",
+       "sql": "SELECT TOP 3 Client, Product, Price FROM Clients INNER JOIN Prints ON Clients.ClientID=Prints.ClientID ORDER BY Price",
+       "order": true,
+       "names": true
+      },
+      {
+       "type": "x_text",
+       "label": "It uses TOP",
+       "fail": "The word TOP is not there.",
+       "at": "Q:Small orders",
+       "has": [
+        "\\btop\\s+3\\b"
+       ]
+      }
+     ],
+     "solution": [
+      "[New Query in SQL View]",
+      "SQL:\nSELECT TOP 3 Client,\nProduct, Price\nFROM Clients INNER JOIN Prints\nON Clients.ClientID\n= Prints.ClientID\nORDER BY Price;",
+      "[Run]",
+      "[Save As: Name = Small orders]"
+     ],
+     "practice": true,
+     "project": true
+    }
+   ]
+  }
+ ]
+}

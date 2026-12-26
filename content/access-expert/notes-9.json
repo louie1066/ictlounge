@@ -1,0 +1,251 @@
+{
+ "title": "Section 9 Notes: Keep Data Secure",
+ "summary": "Notes for Access Expert Section 9: personal data, trust, passwords, folder rights, startup options and a change log.",
+ "concepts": [
+  {
+   "id": "what-can-go-wrong",
+   "lesson": "what-can-go-wrong",
+   "title": "Personal data",
+   "intro": "<p>Protect the people in your tables.</p>",
+   "terms": [
+    {
+     "term": "Personal data",
+     "say": "Facts about a person who can be recognised, such as a name, an address or a phone number."
+    },
+    {
+     "term": "Access right",
+     "say": "What a person is allowed to do with a file or a folder."
+    }
+   ],
+   "steps": [
+    "Ask for each field: do we need it?",
+    "Decide how long you keep records.",
+    "Decide who can see them.",
+    "Delete old records, after a backup."
+   ],
+   "images": [
+    {
+     "src": "access-expert/three-rules-for-personal-data.svg",
+     "alt": "Three rules for personal data: collect less, keep it for a shorter time, show it to fewer people",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Keeping everything, just in case",
+     "why": "More data means more harm when it gets lost.",
+     "right": "Delete what you do not need"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Collect only the data you need, keep it only as long as you need it, and show it only to people who need it."
+   ]
+  },
+  {
+   "id": "trust",
+   "lesson": "trust",
+   "title": "Trust",
+   "intro": "<p>Decide which files may run code.</p>",
+   "terms": [
+    {
+     "term": "Security warning",
+     "say": "The yellow bar. Access switched off macros and code until you click Enable Content."
+    },
+    {
+     "term": "Blocked macros",
+     "say": "The red bar. The file came from the internet, so its macros and code do not run."
+    },
+    {
+     "term": "Trusted location",
+     "say": "A folder whose files Access trusts. Their macros and code run at once."
+    }
+   ],
+   "steps": [
+    "Look at the bar.",
+    "Red: do not use the file.",
+    "Yellow: enable only files that you know.",
+    "Put your own front end in a trusted location."
+   ],
+   "images": [
+    {
+     "src": "access-expert/red-yellow-or-no-bar.svg",
+     "alt": "Three files. A file from the internet gets a red bar and its macros are blocked. A file from your own folder gets a yellow bar with a button. A file in a trusted location gets no bar",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Enabling all macros in the Trust Center",
+     "why": "Every strange file can run its code.",
+     "right": "One small trusted folder"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Click Enable Content only when you know the file and the person who made it. Never trust the Downloads folder."
+   ]
+  },
+  {
+   "id": "encrypt-with-a-password",
+   "lesson": "encrypt-with-a-password",
+   "title": "Encryption",
+   "intro": "<p>Make a stolen file useless.</p>",
+   "terms": [
+    {
+     "term": "Encrypt",
+     "say": "To mix up the data in a file, so that nobody can read it without the password."
+    },
+    {
+     "term": "Exclusive",
+     "say": "Open for you alone. Nobody else can open the file at that time."
+    }
+   ],
+   "steps": [
+    "Back up the file.",
+    "Open it with Open Exclusive.",
+    "File > Info > Encrypt with Password.",
+    "Link the tables again with the password."
+   ],
+   "images": [
+    {
+     "src": "access-expert/encrypt-both-files.svg",
+     "alt": "The front end and the back end both have a lock. The links of the front end know the password of the back end. A key lies in a safe",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "A password that only one person knows",
+     "why": "When this person leaves, the data is lost.",
+     "right": "Write it down, and keep it in a safe place"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Write the password down in a safe place. If you lose it, nobody can open the file, not even Microsoft."
+   ]
+  },
+  {
+   "id": "hiding-is-not-security",
+   "lesson": "hiding-is-not-security",
+   "title": "Folder rights",
+   "intro": "<p>Decide who can open the file.</p>",
+   "terms": [
+    {
+     "term": "Folder rights",
+     "say": "The Windows settings that say who can open, change or delete the files of a folder."
+    }
+   ],
+   "steps": [
+    "Make groups, such as Office and Engineers.",
+    "Give Change only to people who use the database.",
+    "Give all others a PDF report."
+   ],
+   "images": [
+    {
+     "src": "access-expert/who-can-open-the-folder.svg",
+     "alt": "Two folders. The folder Database is for the office only. The folder Reports has PDF files, and engineers can read them. A hidden table is only behind a curtain",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Hiding a table with salaries",
+     "why": "Everybody can show it again.",
+     "right": "Put it in another file, in another folder"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Hiding a table does not protect it. Folder rights and encryption do."
+   ]
+  },
+  {
+   "id": "lock-the-design",
+   "lesson": "lock-the-design",
+   "title": "A simple start",
+   "intro": "<p>Stop mistakes.</p>",
+   "terms": [
+    {
+     "term": "Startup options",
+     "say": "Settings that work when the file opens, such as which form shows first."
+    },
+    {
+     "term": "Bypass",
+     "say": "To hold down Shift while the file opens. Then the startup options do not work."
+    }
+   ],
+   "steps": [
+    "File > Options > Current Database.",
+    "Choose a Display Form, and turn off the Navigation Pane.",
+    "Close and reopen.",
+    "Make the ACCDE file."
+   ],
+   "images": [
+    {
+     "src": "access-expert/a-simple-start.svg",
+     "alt": "On the left Access with all its objects. On the right the same file with startup options: only the start form with two buttons",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Thinking that the options are a lock",
+     "why": "Shift jumps over them.",
+     "right": "An ACCDE file and folder rights"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Startup options keep people from making mistakes. They do not keep out a person who wants to get in."
+   ]
+  },
+  {
+   "id": "a-change-log",
+   "lesson": "a-change-log",
+   "title": "Change log",
+   "intro": "<p>Know who changed what.</p>",
+   "terms": [
+    {
+     "term": "Change log",
+     "say": "A table that keeps who changed what, and when."
+    },
+    {
+     "term": "OldValue",
+     "say": "The value of a box before the change: Me.Cost.OldValue."
+    }
+   ],
+   "steps": [
+    "Make a table for the log.",
+    "Compare the box with its OldValue in BeforeUpdate.",
+    "Add a row with Execute.",
+    "Tell your colleagues."
+   ],
+   "images": [
+    {
+     "src": "access-expert/a-change-log.svg",
+     "alt": "The cost of job 5 changes from 320 to 230. The table Change_Log gets a new row with the job, the old cost, the new cost, the person and the time",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Me.Cost <> Me.Cost.OldValue, when one is Null",
+     "why": "The test is never true.",
+     "right": "Nz around both"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "A change log shows what happened. Tell your colleagues that it is there."
+   ]
+  }
+ ]
+}

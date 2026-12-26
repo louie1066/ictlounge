@@ -1,0 +1,50 @@
+' Project, part 1: the price of a guest
+Option Compare Database
+Option Explicit
+
+Function Price_Per_Guest( _
+    Menu As Variant) As Currency
+    Select Case Menu
+        Case "Buffet"
+            Price_Per_Guest = 18
+        Case "Barbecue"
+            Price_Per_Guest = 22
+        Case "Three courses"
+            Price_Per_Guest = 35
+        Case Else
+            Price_Per_Guest = 0
+    End Select
+End Function
+
+
+Project, part 1: the price of a guest
+SELECT Client, Guests *
+Price_Per_Guest(Menu) AS Total
+FROM Events;
+
+
+' Project, part 2: no deposit, no confirmation
+Option Compare Database
+Option Explicit
+
+Private Sub Form_BeforeUpdate( _
+    Cancel As Integer)
+    If Me.Confirmed = True And _
+        Nz(Me.Deposit, 0) = 0 Then
+        MsgBox "Ask for the " & _
+            "deposit first."
+        Cancel = True
+    End If
+End Sub
+
+
+' Project, part 3: the same menu
+Option Compare Database
+Option Explicit
+
+Private Sub cmdSame_Click()
+    Dim m As String
+    m = Me.Menu
+    DoCmd.OpenForm "Event form", _
+        , , "Menu='" & m & "'"
+End Sub
