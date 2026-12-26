@@ -3074,8 +3074,9 @@ select,
 }
 
 /* ---------- Desktop lesson layout: white cards, floated single pictures, quick links (1024px and up) ---------- */
-/* Phones and tablets do not use these rules: the lesson body stays one column on the page background. */
-@media (min-width: 1024px) {
+/* Phones do not use these rules: the lesson body stays one column on the page background.
+   26 Dec 2026 (Mark): the white cards also show on tablets (768px and up). The floated pictures and quick links stay desktop only. */
+@media (min-width: 768px) {
   /* Each section of a lesson (generate.py, wrap_cards) sits in its own white card with a small gap. */
   .lesson-card {
     background: var(--surface);
@@ -3092,7 +3093,8 @@ select,
     margin-top: 0;
     padding-top: 0;
   }
-
+}
+@media (min-width: 1024px) {
   /* A single picture (not is-wide) floats to the right of the text. Wide pictures and groups stay full width. */
   .figure-group:has(> .lesson-figure:only-child:not(.is-wide)) {
     float: right;
@@ -3196,9 +3198,10 @@ select,
   .unit-list li { font-size: 0.9rem; }
 }
 
-/* Desktop: the "In this unit" card has the same border and corner rounding as the course menu card above it. */
-@media (min-width: 1024px) {
+/* Desktop and tablet: the "In this unit" card is white, with the same border and corner rounding as the course menu card above it. */
+@media (min-width: 768px) {
   .unit-box {
+    background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
   }
@@ -3206,8 +3209,10 @@ select,
 
 /* Desktop: a smaller gap between the header and the first card on every page, and the "In this unit" heading
    uses the same blue as the course menu heading above it. (2026-12-14: was lesson pages only.) */
-@media (min-width: 1024px) {
+@media (min-width: 768px) {
   main { padding-top: 12px; }
+}
+@media (min-width: 1024px) {
   .unit-box-title { color: var(--info-heading); }
 }
 
@@ -3232,13 +3237,14 @@ select,
 /* Desktop: "End of the topic" has no dividing line above it. Its card holds the end block, the pager and a breadcrumb.
    The "In this unit" card is white. The breadcrumb under the layout is for phones, so it is hidden here. */
 @media (min-width: 1024px) {
-  .lesson-end { border-top: 0; padding-top: 0; margin-top: 0; }
-  .lesson-crumb--page { display: none; }
-  .unit-box { background: var(--surface); }
   main:has(.lesson-layout) { padding-bottom: 24px; }
 }
-/* Phones and tablets: the breadcrumb inside the end card is not shown (the page breadcrumb below the layout is). */
-@media (max-width: 1023.98px) {
+@media (min-width: 768px) {   /* tablets too: the end block is a white card */
+  .lesson-end { border-top: 0; padding-top: 0; margin-top: 0; }
+  .lesson-crumb--page { display: none; }
+}
+/* Phones: the breadcrumb inside the end card is not shown (the page breadcrumb below the layout is). */
+@media (max-width: 767.98px) {
   .lesson-crumb--card { display: none; }
 }
 
@@ -3269,8 +3275,9 @@ select,
 
 /* ---------- v286: course pages on desktop (1024px and up): one white card, tinted unit cards inside ---------- */
 /* generate.py course_content() wraps the breadcrumb, title and unit sections in .course-card. Phones and tablets
-   keep the plain page. The unit cards (and their drop-down lesson lists) are tinted so they stand out on the white. */
-@media (min-width: 1024px) {
+   keep the plain page. The unit cards (and their drop-down lesson lists) are tinted so they stand out on the white.
+   26 Dec 2026 (Mark): tablets (768px and up) have the white card too. */
+@media (min-width: 768px) {
   .course-card {
     background: var(--surface);
     border: 1px solid #d0d1d5; /* same card edge as the lesson cards */
@@ -6360,7 +6367,7 @@ html.js .share { display: block; }
   html.js .nav-group-panel--tools.is-open,
   html.js .nav-group-panel--mega.is-open { display: block; }
   html.js .nav-tool-cols { display: block; columns: 13.25rem; column-gap: 20px; }
-  html.js .nav-tool-group { display: block; break-inside: avoid; margin: 0 0 16px; }
+  html.js .nav-tool-group { display: block; break-inside: avoid; margin: 0; padding: 0 0 16px; }   /* padding, not margin: Safari carries a margin over to the top of the next column */
   html.js .nav-tool-heading { margin-bottom: 6px; padding-left: 8px; }
   html.js .nav-tool {
     display: flex;
@@ -6456,7 +6463,6 @@ html.js .share { display: block; }
   .nav-row > .nav-group > .nav-group-btn { padding: 9px 9px; font-size: 0.88rem; }
   .nav-row > .nav-chip::after,
   .nav-row > .nav-group > .nav-group-btn::after { left: 9px; right: 9px; }
-}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -6923,10 +6929,18 @@ body:has(.pc-toolbar--float) .pc-cheat-fab { display: none; }
   html.js .nav-split-list--tools .nav-tool-group { display: contents; }
   /* PDF Tools: headings for each PDF group, in one column list like the course units. */
   html.js .nav-split-list--pdf.is-active { display: block; columns: 16rem 2; column-gap: 24px; }
-  html.js .nav-split-list--pdf .nav-tool-group { display: block; break-inside: avoid; margin: 0 0 16px; }
+  html.js .nav-split-list--pdf .nav-tool-group { display: block; break-inside: avoid; }
   html.js .nav-split-list--tools:not(.nav-split-list--pdf) .nav-tool-heading { display: none; }
   /* Coding Courses and Blog: the cards on the right sit in one column, one under another. */
   html.js .nav-split-list--stack.is-active { grid-template-columns: minmax(0, 24rem); }
+}
+
+/* 26 Dec 2026 (Mark), tablets: the groups in the Coding Courses, Computer Skills and Blog panels sit in a grid, so the headings
+   and links of each row line up. The wrappers add no box of their own. Courses and Tools have long lists, so they keep columns. */
+@media (min-width: 768px) and (max-width: 1023.98px) {
+  html.js :is(#nav-group-python, #nav-group-skills, #nav-group-blog) > .nav-tool-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; columns: auto; }
+  html.js #nav-group-python > .nav-tool-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html.js :is(#nav-group-python, #nav-group-skills, #nav-group-blog) :is(.nav-split-lists, .nav-split-list) { display: contents; }
 }
 
 /* ---------- Python Course: section notes (python-course/section-N-notes.html) and the "Section notes" buttons ---------- */
