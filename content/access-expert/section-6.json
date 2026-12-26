@@ -82,13 +82,13 @@
      "type": "quiz",
      "ask": "Which one can only VBA do, and not a macro?",
      "options": [
-      "Go through 500 records one by one",
-      "Open a form",
+      "Write a new function",
+      "Open a form and a report",
       "Show a message",
       "Go to a new record"
      ],
      "answer": 0,
-     "explain": "Loops through records need code. You learn this in Section 7.",
+     "explain": "A macro has a fixed list of actions. In Lesson 4, you write a function of your own.",
      "pos": 0
     },
     {
@@ -492,7 +492,7 @@
       "MsgBox \"Town: \" [[&]] Town"
      ],
      "extra": [
-      "+ Dim",
+      "Set",
       "Is",
       "Thornby"
      ],
