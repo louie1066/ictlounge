@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>Coloured dots are sorted into three groups. Below each group stands a column, and the tallest column belongs to the biggest group</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <circle cx="48" cy="36" r="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="76" cy="36" r="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="104" cy="36" r="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="132" cy="36" r="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="48" cy="64" r="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="76" cy="64" r="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="104" cy="64" r="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="132" cy="64" r="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="44" y="116" width="92" height="136" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="198" cy="36" r="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <circle cx="226" cy="36" r="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <circle cx="254" cy="36" r="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <circle cx="282" cy="36" r="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <circle cx="198" cy="64" r="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <rect x="194" y="167" width="92" height="85" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <circle cx="348" cy="36" r="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <circle cx="376" cy="36" r="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <circle cx="404" cy="36" r="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <rect x="344" y="201" width="92" height="51" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <path d="M20 254H460" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="14" y="280" width="452" height="44" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="240" y="309" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">GROUP BY, HAVING, CASE</text>
+</svg>

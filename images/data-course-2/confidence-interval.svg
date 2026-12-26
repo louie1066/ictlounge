@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A confidence interval. The sample says 62 percent. The margin of error is 4.8 percent. The interval goes from 57.2 to 66.8 percent.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">An answer with its margin</text>
+  <path d="M60 190H580" stroke="#475569" stroke-width="2"/>
+  <path d="M60 190v9" stroke="#475569" stroke-width="2"/>
+  <text x="60.0" y="222" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">50%</text>
+  <path d="M164 190v9" stroke="#475569" stroke-width="2"/>
+  <text x="164.0" y="222" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">55%</text>
+  <path d="M268 190v9" stroke="#475569" stroke-width="2"/>
+  <text x="268.0" y="222" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">60%</text>
+  <path d="M372 190v9" stroke="#475569" stroke-width="2"/>
+  <text x="372.0" y="222" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">65%</text>
+  <path d="M476 190v9" stroke="#475569" stroke-width="2"/>
+  <text x="476.0" y="222" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">70%</text>
+  <path d="M580 190v9" stroke="#475569" stroke-width="2"/>
+  <text x="580.0" y="222" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">75%</text>
+  <path d="M211 140H409M211 122V158M409 122V158" stroke="#6d28d9" stroke-width="5"/>
+  <circle cx="310" cy="140" r="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="4"/>
+  <text x="310" y="108" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">62%</text>
+  <text x="210" y="108" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">57.2%</text>
+  <text x="410" y="108" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">66.8%</text>
+  <rect x="16" y="248.0" width="608" height="44.666666666666664" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="32" y="277.3333333333333" font-size="20" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Answer</text>
+  <text x="206" y="277.3333333333333" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">248 of 400 people: 62%</text>
+  <rect x="16" y="302.6666666666667" width="608" height="44.666666666666664" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="32" y="332.0" font-size="20" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">Margin of error</text>
+  <text x="206" y="332.0" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">1.96 * SQRT(0.62 * 0.38 / 400) = 4.8%</text>
+  <rect x="16" y="357.3333333333333" width="608" height="44.666666666666664" rx="10" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="32" y="386.66666666666663" font-size="20" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">Interval</text>
+  <text x="206" y="386.66666666666663" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">62 - 4.8 = 57.2 to 62 + 4.8 = 66.8</text>
+  <rect x="16" y="416" width="608" height="50" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="448" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The truth is probably in this range.</text>
+</svg>

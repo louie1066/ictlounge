@@ -1,0 +1,1727 @@
+{
+ "lessons": [
+  {
+   "id": "profile-a-table-first",
+   "title": "Profile a Table First",
+   "summary": "Ask a new table four questions, and find its problems before they find you.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A list with a story",
+     "html": "<p>People can sign up for Saltmarsh Bikes on a website or on a paper form. Somebody typed all the forms into one table, <strong>signups</strong>. Now the manager asks: “How many people signed up at Harbour?”</p><p>It looks easy. Look at the table first.</p><ul><li>This database is small: 68 rows. The e-mail addresses are invented.</li></ul>",
+     "code": [
+      "SELECT *",
+      "FROM signups",
+      "LIMIT 20;"
+     ],
+     "after": "<ul><li>Try it and press Run. Can you see three different problems?</li><li>Look at the spelling of the stations, the dates and the fees.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "The four questions of a profile",
+     "html": "<p>A <strong>profile</strong> is a quick check of a table. Ask four questions about each column that you need:</p><ol><li>How many <strong>rows</strong> are there?</li><li>How many <strong>gaps</strong> are there?</li><li>Which <strong>different values</strong> are there?</li><li>What are the <strong>smallest</strong> and the <strong>largest</strong> value?</li></ol><!--term-->",
+     "terms": [
+      {
+       "word": "Profile",
+       "say": "A quick check of a table: how many rows, which values and how many gaps.",
+       "eg": "68 rows, 9 with no plan",
+       "mark": "9 with no plan"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/profile-a-table.svg",
+      "alt": "A profile of the signups table in four questions. How many rows? 68. How many gaps? 9 people with no plan. Which values? 12 spellings of 3 stations. Smallest and largest? The dates are written in two ways.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT COUNT(*) AS all_rows,",
+      "  COUNT(plan) AS with_plan,",
+      "  MIN(joined) AS first_one,",
+      "  MAX(joined) AS last_one",
+      "FROM signups;"
+     ],
+     "after": "<ul><li>Try it and press Run: 68 rows, but only 59 with a plan.</li><li>The “first” date is 01/04/2026 and the “last” is 31/03/2026. That cannot be right. MIN and MAX compare these dates as text, letter by letter.</li></ul>",
+     "cheat": [
+      {
+       "code": "COUNT(*), COUNT(plan)",
+       "say": "All the rows, and the rows where plan is not NULL."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A table has 68 rows, and COUNT(plan) gives 59. What do you know?",
+     "options": [
+      "9 rows have no plan (NULL)",
+      "9 rows are there twice",
+      "9 plans are spelled wrong",
+      "There are 59 different plans"
+     ],
+     "answer": 0,
+     "explain": "COUNT with a column name leaves out NULL. 68 - 59 = 9."
+    },
+    {
+     "type": "learn",
+     "title": "Which values are there?",
+     "html": "<p>GROUP BY is the best tool to look at a text column. You see each different value, and how many rows have it.</p>",
+     "code": [
+      "SELECT station,",
+      "  COUNT(*) AS n",
+      "FROM signups",
+      "GROUP BY station",
+      "ORDER BY station;"
+     ],
+     "after": "<ul><li>Try it and press Run: 12 rows, but the company has only 3 stations in this list.</li><li>Some names look the same twice. One of them has a space at the start or at the end that you cannot see.</li></ul>",
+     "cheat": [
+      {
+       "code": "SELECT station, COUNT(*)\nFROM signups\nGROUP BY station;",
+       "say": "Shows every different value and how often it comes."
+      }
+     ],
+     "remember": [
+      "Look at the data before you use it: rows, gaps, different values, smallest and largest.",
+      "A query on dirty data gives no error. It only gives a wrong answer.",
+      "Do not fix anything yet. First write down what is wrong."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: how many people signed up at Harbour, says this query? Choose, then run it to check.",
+     "options": [
+      "11",
+      "28",
+      "68",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "It counts only the rows with exactly “Harbour”. The other 17 rows for Harbour have spaces, other capitals or another spelling. There is no error, so nobody notices.",
+     "predict": true,
+     "code": [
+      "SELECT COUNT(*)",
+      "FROM signups",
+      "WHERE station = 'Harbour';"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? If a query runs without an error, the data is clean.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "SQL does what you ask. It cannot know that Harbor and Harbour are the same place."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the profile of the fee column.",
+     "code": [
+      "SELECT [[fee]], COUNT(*)",
+      "FROM signups",
+      "[[GROUP BY]] fee;"
+     ],
+     "extra": [
+      "ORDER BY",
+      "plan",
+      "WHERE"
+     ],
+     "explain": "There are four values: 25, 40, £25 and £40. Two of them have a pound sign."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: profile the plan",
+     "html": "<p>Show every different value of <code>plan</code> with the number of rows, called <code>n</code>.</p><ul><li>How many groups look empty?</li></ul>",
+     "starter": [
+      "-- Values of plan"
+     ],
+     "hint": "SELECT plan, COUNT(*) AS n FROM signups GROUP BY plan;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the four values of plan with their counts",
+       "fail": "Group by <code>plan</code> and count the rows."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT plan, COUNT(*) AS n",
+      "FROM signups",
+      "GROUP BY plan;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: gaps in the desk list",
+     "html": "<p>There is another table, <strong>desk_list</strong>. Show the number of rows (<code>all_rows</code>) and the number of rows with a plan (<code>with_plan</code>).</p>",
+     "starter": [
+      "-- Profile of desk_list"
+     ],
+     "hint": "COUNT(*) AS all_rows, COUNT(plan) AS with_plan",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "all_rows",
+        "with_plan"
+       ],
+       "label": "Shows the columns all_rows, with_plan in that order",
+       "fail": "Show exactly these columns, in this order: <code>all_rows, with_plan</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the number of rows and of rows with a plan",
+       "fail": "Count all the rows, and count <code>plan</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT COUNT(*) AS all_rows,",
+      "  COUNT(plan) AS with_plan",
+      "FROM desk_list;"
+     ]
+    }
+   ],
+   "db": "bikes-messy"
+  },
+  {
+   "id": "null-and-coalesce",
+   "title": "NULL and COALESCE",
+   "summary": "Give gaps a clear name, and catch the gaps that only look empty.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A clear name for a gap",
+     "html": "<p>In a report, an empty box is confusing. Did somebody forget it, or is it a mistake? Write “Not given”.</p><p><strong>COALESCE</strong> gives the first value that is not NULL. If plan has a value, you see the plan. If not, you see the second value. Say it like “co-a-less”.</p><!--term-->",
+     "terms": [
+      {
+       "word": "COALESCE",
+       "say": "Gives the first value that is not NULL.",
+       "eg": "COALESCE(plan, 'Not given')",
+       "mark": "COALESCE"
+      }
+     ],
+     "code": [
+      "SELECT email,",
+      "  COALESCE(plan, 'Not given')",
+      "    AS plan",
+      "FROM signups;"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>Look at row 14, quickotter. The plan is still empty! The next step explains why.</li></ul>",
+     "cheat": [
+      {
+       "code": "COALESCE(plan, 'Not given')",
+       "say": "Shows the plan, or Not given if it is NULL."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Two kinds of nothing",
+     "html": "<p>Some boxes are <strong>NULL</strong>: there is no value. Others have an <strong>empty text</strong>, <code>''</code>: somebody opened the box and typed nothing.</p><!--term--><p>They look the same on a form. For SQL, they are different: <code>''</code> is a value, so COALESCE leaves it alone.</p><p><strong>NULLIF</strong> repairs this. <code>NULLIF(plan, '')</code> means: if the plan is an empty text, give me NULL.</p><!--term--><p>Then COALESCE can do its job.</p>",
+     "terms": [
+      {
+       "word": "Empty text",
+       "say": "A text with no letters in it. It looks empty, but it is not NULL.",
+       "eg": "plan = ''",
+       "mark": "''"
+      },
+      {
+       "word": "NULLIF",
+       "say": "Gives NULL if two values are the same. If not, it gives the first value.",
+       "eg": "NULLIF(plan, '')",
+       "mark": "NULLIF"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/empty-or-null.svg",
+      "alt": "NULL and empty text are different. NULL: there is no value, and IS NULL finds it. Two quotes with nothing between them: a text with no letters, and IS NULL does not find it. NULLIF turns the empty text into NULL. COALESCE turns NULL into Not given.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT",
+      "  COALESCE(NULLIF(plan, ''),",
+      "    'Not given') AS plan2,",
+      "  COUNT(*) AS n",
+      "FROM signups",
+      "GROUP BY plan2;"
+     ],
+     "after": "<ul><li>Try it and press Run: 13 rows are Not given, 9 with NULL and 4 with an empty text.</li></ul>",
+     "cheat": [
+      {
+       "code": "COALESCE(NULLIF(plan, ''),\n  'Not given')",
+       "say": "Catches both kinds of gap."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does COALESCE(NULL, NULL, 'x', 'y') give?",
+     "options": [
+      "x",
+      "y",
+      "NULL",
+      "It stops with an error"
+     ],
+     "answer": 0,
+     "explain": "It takes the first value that is not NULL, from left to right."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: how many rows will this query count? Choose, then run it to check.",
+     "options": [
+      "9",
+      "13",
+      "4",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "IS NULL finds the 9 real NULLs. The 4 rows with an empty text are not NULL.",
+     "predict": true,
+     "code": [
+      "SELECT COUNT(*)",
+      "FROM signups",
+      "WHERE plan IS NULL;"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Do not guess",
+     "html": "<p>The fee is 25 for Basic and 40 for Plus. So could you fill the empty plans from the fee? Perhaps. But then your report mixes facts with guesses.</p><p>If you fill gaps, do three things: write the rule in the cleaning log, put the result in a <strong>new</strong> column, and tell the reader how many rows you filled.</p><p>And never put 0 in place of an unknown number. It would pull the average down.</p>",
+     "code": [
+      "SELECT fee, plan,",
+      "  COUNT(*) AS n",
+      "FROM signups",
+      "GROUP BY fee, plan;"
+     ],
+     "after": "<ul><li>Try it and press Run. Rows with no plan have a fee of 25 or 40, so a guess is possible. But the manager must decide this, not you alone.</li></ul>",
+     "remember": [
+      "COALESCE changes what you see. It does not change the table.",
+      "<code>''</code> is not NULL. Turn it into NULL first with <code>NULLIF(plan, '')</code>.",
+      "Never fill a gap with a guess. Write “Not given”."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? COALESCE changes the values in the table.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It changes only what the query shows. The raw data stays as it was."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query so that NULL and empty text both become “Unknown”.",
+     "code": [
+      "SELECT signup_id,",
+      "  [[COALESCE]](",
+      "    [[NULLIF]](plan, ''),",
+      "    'Unknown') AS plan",
+      "FROM signups;"
+     ],
+     "extra": [
+      "COUNT",
+      "IS NULL",
+      "REPLACE"
+     ],
+     "explain": "NULLIF works first, inside. Then COALESCE gives NULL a name."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the desk list",
+     "html": "<p>In <strong>desk_list</strong>, some people have no plan (NULL). Show the <code>email</code> and the <code>plan</code>, with <code>NOT GIVEN</code> for the gaps.</p>",
+     "starter": [
+      "SELECT email, plan",
+      "FROM desk_list;"
+     ],
+     "hint": "COALESCE(plan, 'NOT GIVEN') AS plan",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows every person, with NOT GIVEN for the gaps",
+       "fail": "Use <code>COALESCE</code> with the exact text <code>NOT GIVEN</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses COALESCE",
+       "fail": "Use <code>COALESCE</code> in your query.",
+       "min": 1,
+       "word": "COALESCE"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT email,",
+      "  COALESCE(plan, 'NOT GIVEN')",
+      "    AS plan",
+      "FROM desk_list;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: three groups, not four",
+     "html": "<p>This report should have <strong>three</strong> groups: Basic, Plus and Not given. It has four. Fix it.</p>",
+     "starter": [
+      "SELECT",
+      "  COALESCE(plan, 'Not given')",
+      "    AS plan2,",
+      "  COUNT(*) AS n",
+      "FROM signups",
+      "GROUP BY plan2;"
+     ],
+     "hint": "Put NULLIF(plan, '') inside COALESCE, in place of plan.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows exactly three groups",
+       "fail": "Turn the empty text into NULL first, with <code>NULLIF</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses NULLIF",
+       "fail": "Use <code>NULLIF</code> in your query.",
+       "min": 1,
+       "word": "NULLIF"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  COALESCE(NULLIF(plan, ''),",
+      "    'Not given') AS plan2,",
+      "  COUNT(*) AS n",
+      "FROM signups",
+      "GROUP BY plan2;"
+     ]
+    }
+   ],
+   "db": "bikes-messy"
+  },
+  {
+   "id": "trim-lower-and-replace",
+   "title": "TRIM, LOWER and REPLACE",
+   "summary": "Turn 12 spellings into 3 station names, one small step at a time.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Spaces and capitals",
+     "html": "<p>You know TRIM and PROPER from Excel. SQL has <strong>TRIM</strong> for the spaces at both ends.</p><!--term--><p><strong>LOWER</strong> turns all the letters into small ones, so <code>HARBOUR</code> and <code>Harbour</code> become equal. (This database has no PROPER.)</p><!--term--><p>You can put one function inside the other. SQL works from the inside out: first TRIM, then LOWER.</p>",
+     "terms": [
+      {
+       "word": "TRIM",
+       "say": "Takes out the spaces at the start and the end.",
+       "eg": "TRIM(' Harbour')",
+       "mark": "TRIM"
+      },
+      {
+       "word": "LOWER",
+       "say": "Turns all the letters into small letters.",
+       "eg": "LOWER('HARBOUR')",
+       "mark": "LOWER"
+      }
+     ],
+     "code": [
+      "SELECT",
+      "  LOWER(TRIM(station))",
+      "    AS place,",
+      "  COUNT(*) AS n",
+      "FROM signups",
+      "GROUP BY place;"
+     ],
+     "after": "<ul><li>Try it and press Run: 12 groups become 4.</li><li>One mistake is left: harbor and harbour.</li></ul>",
+     "cheat": [
+      {
+       "code": "LOWER(TRIM(station))",
+       "say": "No spaces at the ends, and small letters only."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does LOWER(TRIM(' Station Road ')) give?",
+     "options": [
+      "station road",
+      "stationroad",
+      "Station Road",
+      "STATION ROAD"
+     ],
+     "answer": 0,
+     "explain": "TRIM takes out the spaces at the ends only. The space between the words stays."
+    },
+    {
+     "type": "learn",
+     "title": "One spelling for one thing",
+     "html": "<p><strong>REPLACE</strong> changes one piece of text into another. It needs three parts: the text, what to look for, and what to write.</p><!--term--><p>Here it changes <code>harbor</code> into <code>harbour</code>. Does it break the names that are already right? No: <code>harbour</code> does not have the letters h-a-r-b-o-r in a row.</p>",
+     "terms": [
+      {
+       "word": "REPLACE",
+       "say": "Changes one piece of text into another.",
+       "eg": "REPLACE(fee, '£', '')",
+       "mark": "REPLACE"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/clean-text.svg",
+      "alt": "Cleaning a station name from the inside out. The raw text is a space, then HARBOR. TRIM takes out the space. LOWER gives harbor in small letters. REPLACE changes harbor into harbour.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT",
+      "  REPLACE(LOWER(",
+      "    TRIM(station)),",
+      "    'harbor', 'harbour')",
+      "    AS place,",
+      "  COUNT(*) AS n",
+      "FROM signups",
+      "GROUP BY place;"
+     ],
+     "after": "<ul><li>Try it and press Run: 3 groups. Harbour has 28 rows, not 11.</li></ul>",
+     "cheat": [
+      {
+       "code": "REPLACE(name, 'harbor',\n  'harbour')",
+       "say": "Changes the first spelling into the second."
+      }
+     ],
+     "remember": [
+      "Work from the inside out: <code>REPLACE(LOWER(TRIM(station)), 'harbor', 'harbour')</code>.",
+      "Clean the text before you use GROUP BY, WHERE or JOIN.",
+      "Count the groups before and after. It shows what your cleaning did."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does REPLACE come after LOWER here?",
+     "options": [
+      "Then it must look for only one spelling, harbor",
+      "SQL does not allow another order",
+      "REPLACE takes out spaces",
+      "It makes the query faster"
+     ],
+     "answer": 0,
+     "explain": "REPLACE sees capitals. Before LOWER, you would need to change Harbor, HARBOR and harbor one by one."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what will this query show? Choose, then run it to check.",
+     "options": [
+      "28",
+      "11",
+      "23",
+      "68"
+     ],
+     "answer": 0,
+     "explain": "The condition cleans each value before it compares. Now all the spellings of Harbour are found.",
+     "predict": true,
+     "code": [
+      "SELECT COUNT(*)",
+      "FROM signups",
+      "WHERE REPLACE(LOWER(",
+      "    TRIM(station)),",
+      "    'harbor', 'harbour')",
+      "  = 'harbour';"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? REPLACE(fee, '£', '') takes the pound sign out of the text.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "It changes the sign into an empty text, so nothing is left in its place."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query so that every fee has no pound sign.",
+     "code": [
+      "SELECT signup_id,",
+      "  [[REPLACE]](fee, [['£']], '')",
+      "    AS fee",
+      "FROM signups;"
+     ],
+     "extra": [
+      "TRIM",
+      "'25'",
+      "COALESCE"
+     ],
+     "explain": "First the text, then what to look for, then what to write in its place."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: clean e-mail addresses",
+     "html": "<p>In <strong>desk_list</strong>, some addresses have capitals or a space at the start. Show the <code>desk_id</code> and the clean address, called <code>email</code>, in small letters with no spaces at the ends.</p>",
+     "starter": [
+      "SELECT desk_id, email",
+      "FROM desk_list;"
+     ],
+     "hint": "LOWER(TRIM(email)) AS email",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows every address in small letters with no spaces at the ends",
+       "fail": "Use <code>TRIM</code> inside <code>LOWER</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses TRIM",
+       "fail": "Use <code>TRIM</code> in your query.",
+       "min": 1,
+       "word": "TRIM"
+      },
+      {
+       "type": "uses",
+       "label": "Uses LOWER",
+       "fail": "Use <code>LOWER</code> in your query.",
+       "min": 1,
+       "word": "LOWER"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT desk_id,",
+      "  LOWER(TRIM(email))",
+      "    AS email",
+      "FROM desk_list;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: sign-ups for each station",
+     "html": "<p>Show the clean name of each station, called <code>place</code>, and the number of sign-ups (<code>n</code>), but only for sign-ups with a <strong>real plan</strong>: Basic or Plus.</p><ul><li><code>plan &lt;&gt; ''</code> means “plan is not an empty text”. A NULL does not pass this test either.</li></ul>",
+     "starter": [
+      "-- Real plans only"
+     ],
+     "hint": "Copy the cleaning of station from the lesson. Add WHERE plan <> '' before GROUP BY.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Counts the sign-ups with a real plan for 3 stations",
+       "fail": "Clean <code>station</code> with TRIM, LOWER and REPLACE, and leave out rows with no plan."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  REPLACE(LOWER(",
+      "    TRIM(station)),",
+      "    'harbor', 'harbour')",
+      "    AS place,",
+      "  COUNT(*) AS n",
+      "FROM signups",
+      "WHERE plan <> ''",
+      "GROUP BY place;"
+     ]
+    }
+   ],
+   "db": "bikes-messy"
+  },
+  {
+   "id": "find-duplicates",
+   "title": "Find Duplicates",
+   "summary": "Find people who are in the list twice, and choose which row to keep.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The same person twice?",
+     "html": "<p>The table has 68 sign-ups. Are they 68 people? Look for an e-mail address that comes more than once. Such a row is a <strong>duplicate</strong>.</p><!--term--><p>Group by the e-mail, and keep the groups with more than one row.</p>",
+     "terms": [
+      {
+       "word": "Duplicate",
+       "say": "A row that is in the list more than once by mistake.",
+       "eg": "The same e-mail in rows 10 and 32",
+       "mark": "rows 10 and 32"
+      }
+     ],
+     "code": [
+      "SELECT email, COUNT(*) AS n",
+      "FROM signups",
+      "GROUP BY email",
+      "HAVING COUNT(*) > 1;"
+     ],
+     "after": "<ul><li>Try it and press Run: 0 rows. So there are no duplicates?</li><li>Be careful. You have not cleaned the key yet.</li></ul>",
+     "cheat": [
+      {
+       "code": "GROUP BY email\nHAVING COUNT(*) > 1",
+       "say": "Finds values that come more than once."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Clean the key first",
+     "html": "<p><code>calmotter@mail.example</code> and <code>CALMOTTER@MAIL.EXAMPLE</code> are the same address. With LOWER and TRIM, they become equal.</p>",
+     "image": {
+      "src": "data-course-2/find-duplicates.svg",
+      "alt": "Finding duplicates. Rows 10 and 32 have the same e-mail address, but one is in capital letters. After LOWER and TRIM the two are equal. GROUP BY puts them together, and HAVING COUNT(*) greater than 1 finds them.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT",
+      "  LOWER(TRIM(email)) AS who,",
+      "  COUNT(*) AS n",
+      "FROM signups",
+      "GROUP BY who",
+      "HAVING COUNT(*) > 1;"
+     ],
+     "after": "<ul><li>Try it and press Run: 8 people are in the list twice.</li></ul>",
+     "cheat": [
+      {
+       "code": "GROUP BY LOWER(TRIM(email))\nHAVING COUNT(*) > 1",
+       "say": "Finds duplicates even with other capitals or spaces."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "There are 68 rows, and 8 people are in the list twice. How many different people are there?",
+     "options": [
+      "60",
+      "68",
+      "52",
+      "76"
+     ],
+     "answer": 0,
+     "explain": "8 of the 68 rows are extra: 68 - 8 = 60."
+    },
+    {
+     "type": "learn",
+     "title": "Which row do you keep?",
+     "html": "<p>Look at the two rows of one person before you decide. In row 10, calmotter has no plan. In row 32, the plan is Plus. If you always keep the first row, you lose the plan.</p><p>MIN and MAX help here. With text, MAX gives the last value in A to Z order, and it leaves out NULL. So <code>MAX(plan)</code> finds the plan if one of the rows has it.</p>",
+     "code": [
+      "SELECT",
+      "  LOWER(TRIM(email)) AS who,",
+      "  MIN(signup_id) AS first_id,",
+      "  MAX(plan) AS plan,",
+      "  COUNT(*) AS n",
+      "FROM signups",
+      "GROUP BY who",
+      "ORDER BY n DESC;"
+     ],
+     "after": "<ul><li>Try it and press Run: 60 rows, one for each person. calmotter has the plan Plus.</li><li>Write the rule in your cleaning log: “One row for each e-mail. We kept the first number, and the plan if one row had it.”</li></ul>",
+     "cheat": [
+      {
+       "code": "MIN(signup_id)",
+       "say": "Keeps the first row of each person."
+      }
+     ],
+     "remember": [
+      "Clean the key first. If not, the same person looks like two people.",
+      "<code>HAVING COUNT(*) &gt; 1</code> finds the duplicates.",
+      "Decide which row to keep, and write the rule in your cleaning log."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? Two rows with the same name are always the same person.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Two people can share a name. Use a key that belongs to one person only, such as an e-mail address or a member number."
+    },
+    {
+     "type": "quiz",
+     "ask": "Two rows have the same e-mail. In one, the plan is NULL. In the other, it is Basic. What does MAX(plan) give for this group?",
+     "options": [
+      "Basic",
+      "NULL",
+      "2",
+      "It stops with an error"
+     ],
+     "answer": 0,
+     "explain": "MAX leaves out NULL, so only Basic is left."
+    },
+    {
+     "type": "fill",
+     "ask": "Count the different people in one query. Complete it.",
+     "code": [
+      "SELECT COUNT([[DISTINCT]]",
+      "    LOWER([[TRIM]](email)))",
+      "    AS people",
+      "FROM signups;"
+     ],
+     "extra": [
+      "UNIQUE",
+      "GROUP BY",
+      "MAX"
+     ],
+     "explain": "DISTINCT counts each clean address once. The answer is 60."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: who is in the list twice?",
+     "html": "<p>Show only the people with <strong>two</strong> rows: the clean address (<code>who</code>), and the first and the second number (<code>first_id</code> and <code>second_id</code>).</p><ul><li>MIN gives the first number and MAX gives the second.</li></ul>",
+     "starter": [
+      "-- People with two rows"
+     ],
+     "hint": "MIN(signup_id) AS first_id, MAX(signup_id) AS second_id, and HAVING COUNT(*) > 1 at the end.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "who",
+        "first_id",
+        "second_id"
+       ],
+       "label": "Shows the columns who, first_id, second_id in that order",
+       "fail": "Show exactly these columns, in this order: <code>who, first_id, second_id</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows 8 people with both of their numbers",
+       "fail": "Group by the clean address and keep the groups with more than one row."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  LOWER(TRIM(email)) AS who,",
+      "  MIN(signup_id) AS first_id,",
+      "  MAX(signup_id) AS second_id",
+      "FROM signups",
+      "GROUP BY who",
+      "HAVING COUNT(*) > 1;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: too many people",
+     "html": "<p>This query should count the different people in <strong>desk_list</strong> and <strong>not</strong> count anybody twice, but an address with a space at the start could still be counted again. Clean the key completely.</p><ul><li>Call the answer <code>people</code>, and add a second column, <code>all_rows</code>, with the number of rows.</li></ul>",
+     "starter": [
+      "SELECT COUNT(DISTINCT",
+      "    LOWER(email)) AS people",
+      "FROM desk_list;"
+     ],
+     "hint": "LOWER(TRIM(email)), then a comma and COUNT(*) AS all_rows.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "people",
+        "all_rows"
+       ],
+       "label": "Shows the columns people, all_rows in that order",
+       "fail": "Show exactly these columns, in this order: <code>people, all_rows</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the number of different people and of rows",
+       "fail": "Use <code>TRIM</code> too, and add <code>COUNT(*) AS all_rows</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses TRIM",
+       "fail": "Use <code>TRIM</code> in your query.",
+       "min": 1,
+       "word": "TRIM"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT COUNT(DISTINCT",
+      "    LOWER(TRIM(email)))",
+      "    AS people,",
+      "  COUNT(*) AS all_rows",
+      "FROM desk_list;"
+     ]
+    }
+   ],
+   "db": "bikes-messy"
+  },
+  {
+   "id": "fix-types-and-dates",
+   "title": "Fix Types and Dates",
+   "summary": "Turn text into real numbers and real dates, and see what goes wrong if you do not.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A sum that is too small",
+     "html": "<p>How much money did the sign-ups bring in? The column fee is <strong>text</strong>, because some fees have a pound sign.</p><p>SQL still tries to add them up. It reads <code>25</code> as 25. But <code>£25</code> starts with a sign, so SQL counts it as <strong>0</strong>, with no warning.</p><p>First take out the sign with REPLACE. Then <strong>CAST</strong> turns the text into a number. INTEGER means a whole number.</p><!--term-->",
+     "terms": [
+      {
+       "word": "CAST",
+       "say": "Turns a value into another data type.",
+       "eg": "CAST('25' AS INTEGER)",
+       "mark": "CAST"
+      }
+     ],
+     "code": [
+      "SELECT SUM(fee) AS wrong,",
+      "  SUM(CAST(",
+      "    REPLACE(fee, '£', '')",
+      "    AS INTEGER)) AS right_sum",
+      "FROM signups;"
+     ],
+     "after": "<ul><li>Try it and press Run: 1,515 and 2,195. The first answer has lost 680 pounds.</li></ul>",
+     "cheat": [
+      {
+       "code": "CAST(REPLACE(fee, '£', '')\n  AS INTEGER)",
+       "say": "Takes out the pound sign and makes a real number."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does SQLite do with '£40' in a SUM?",
+     "options": [
+      "It counts it as 0",
+      "It stops with an error",
+      "It counts it as 40",
+      "It leaves the row out of COUNT(*) too"
+     ],
+     "answer": 0,
+     "explain": "The text does not start with a digit, so its number is 0. There is no error, and that makes it dangerous."
+    },
+    {
+     "type": "learn",
+     "title": "Dates in two styles",
+     "html": "<p>The website writes <code>2026-05-17</code>. The paper forms have <code>18/06/2026</code>, with the day first. SQL can work with the first style only.</p><p>How do you find the others? They have a slash. <strong>LIKE</strong> compares a text with a pattern, and <code>%</code> stands for any letters.</p><!--term-->",
+     "terms": [
+      {
+       "word": "LIKE",
+       "say": "Compares a text with a pattern. The sign % stands for any letters.",
+       "eg": "joined LIKE '%/%'",
+       "mark": "'%/%'"
+      }
+     ],
+     "code": [
+      "SELECT signup_id, joined",
+      "FROM signups",
+      "WHERE joined LIKE '%/%';"
+     ],
+     "after": "<ul><li>Try it and press Run: 24 dates with a slash.</li><li>In these rows, strftime gives NULL. A report for each month would lose them all.</li></ul>",
+     "cheat": [
+      {
+       "code": "joined LIKE '%/%'",
+       "say": "True if there is a slash anywhere in the text."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Cut and join",
+     "html": "<p><strong>SUBSTR</strong> takes a piece out of a text. You say where to start and how many letters to take.</p><!--term--><p>The sign <code>||</code> joins pieces of text. So take the year, the month and the day, and put them together with hyphens.</p>",
+     "terms": [
+      {
+       "word": "SUBSTR",
+       "say": "Takes a piece out of a text: from which place, and how many letters.",
+       "eg": "SUBSTR('18/06/2026', 7, 4)",
+       "mark": "7, 4"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/text-to-date.svg",
+      "alt": "Turning a date round with SUBSTR. The text is 18/06/2026. Letters 7 to 10 are the year 2026, letters 4 and 5 are the month 06, letters 1 and 2 are the day 18. Joined with two bars and hyphens they give 2026-06-18.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT joined,",
+      "  SUBSTR(joined, 7, 4)",
+      "    || '-' ||",
+      "    SUBSTR(joined, 4, 2)",
+      "    || '-' ||",
+      "    SUBSTR(joined, 1, 2)",
+      "    AS good_date",
+      "FROM signups",
+      "WHERE joined LIKE '%/%';"
+     ],
+     "after": "<ul><li>Try it and press Run: 18/06/2026 becomes 2026-06-18.</li></ul>",
+     "cheat": [
+      {
+       "code": "SUBSTR(joined, 7, 4)",
+       "say": "Four letters, starting at letter 7: the year."
+      },
+      {
+       "code": "a || '-' || b",
+       "say": "Joins two texts with a hyphen between them."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does SUBSTR('05/09/2026', 4, 2) give?",
+     "options": [
+      "09",
+      "05",
+      "/0",
+      "2026"
+     ],
+     "answer": 0,
+     "explain": "Start at letter 4 and take 2 letters: 0 and 9. That is the month."
+    },
+    {
+     "type": "learn",
+     "title": "Fix only the rows that need it",
+     "html": "<p>The other 44 dates are already right. CASE chooses: if there is a slash, turn the date round. If not, leave it as it is.</p>",
+     "code": [
+      "SELECT signup_id,",
+      "  CASE",
+      "    WHEN joined LIKE '%/%'",
+      "    THEN SUBSTR(joined, 7, 4)",
+      "      || '-' ||",
+      "      SUBSTR(joined, 4, 2)",
+      "      || '-' ||",
+      "      SUBSTR(joined, 1, 2)",
+      "    ELSE joined",
+      "  END AS joined",
+      "FROM signups;"
+     ],
+     "after": "<ul><li>Try it and press Run: every date is year-month-day now.</li><li>Is <code>05/09/2026</code> 5 September or May 9? In the USA, the month comes first. Ask the person who made the list. Never guess.</li></ul>",
+     "remember": [
+      "A number stored as text can give a wrong SUM without an error.",
+      "Take out signs such as £ first. Then use CAST.",
+      "Write dates as year-month-day. Then they sort and compare correctly."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? Dates written as year-month-day sort correctly, even when they are text.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "The biggest part comes first, so A to Z order is also time order."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query for the average fee as a real number.",
+     "code": [
+      "SELECT AVG([[CAST]](",
+      "    [[REPLACE]](fee, '£', '')",
+      "    AS [[INTEGER]])) AS avg_fee",
+      "FROM signups;"
+     ],
+     "extra": [
+      "SUBSTR",
+      "TEXT",
+      "LIKE"
+     ],
+     "explain": "Take out the sign, then change the type, then work out the average."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: money for each plan",
+     "html": "<p>For the plans <strong>Basic</strong> and <strong>Plus</strong> (<code>plan &lt;&gt; ''</code>), show the <code>plan</code> and the total of the fees as a real number, called <code>money</code>.</p>",
+     "starter": [
+      "SELECT plan,",
+      "  SUM(fee) AS money",
+      "FROM signups",
+      "WHERE plan <> ''",
+      "GROUP BY plan;"
+     ],
+     "hint": "SUM(CAST(REPLACE(fee, '£', '') AS INTEGER)) AS money",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the right total for both plans",
+       "fail": "Take out the pound sign and use <code>CAST</code> inside <code>SUM</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses CAST",
+       "fail": "Use <code>CAST</code> in your query.",
+       "min": 1,
+       "word": "CAST"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT plan,",
+      "  SUM(CAST(",
+      "    REPLACE(fee, '£', '')",
+      "    AS INTEGER)) AS money",
+      "FROM signups",
+      "WHERE plan <> ''",
+      "GROUP BY plan;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: dates of the desk list",
+     "html": "<p>All the dates in <strong>desk_list</strong> have the day first. Show the <code>desk_id</code> and the date as year-month-day, called <code>joined</code>.</p>",
+     "starter": [
+      "SELECT desk_id, joined",
+      "FROM desk_list;"
+     ],
+     "hint": "The year is SUBSTR(joined, 7, 4), the month is SUBSTR(joined, 4, 2) and the day is SUBSTR(joined, 1, 2).",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows all the dates as year-month-day",
+       "fail": "Join the year, the month and the day with <code>|| '-' ||</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses SUBSTR",
+       "fail": "Use <code>SUBSTR</code> in your query.",
+       "min": 1,
+       "word": "SUBSTR"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT desk_id,",
+      "  SUBSTR(joined, 7, 4)",
+      "    || '-' ||",
+      "    SUBSTR(joined, 4, 2)",
+      "    || '-' ||",
+      "    SUBSTR(joined, 1, 2)",
+      "    AS joined",
+      "FROM desk_list;"
+     ]
+    }
+   ],
+   "db": "bikes-messy"
+  },
+  {
+   "id": "save-the-clean-version",
+   "title": "Save the Clean Version as a View",
+   "summary": "Keep your cleaning query under a name, and put two lists together.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A query with a name",
+     "html": "<p>Your cleaning is long. Do you want to copy it into every report? If you find a mistake later, you must repair every copy.</p><p>Save it as a <strong>view</strong>. A view is a query with a name, and you use it like a table.</p><!--term--><p><code>DROP VIEW IF EXISTS</code> takes away the old version first, so that you can run the code again.</p>",
+     "terms": [
+      {
+       "word": "View",
+       "say": "A query with a name. You use it like a table.",
+       "eg": "SELECT * FROM signups_clean",
+       "mark": "signups_clean"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/raw-and-view.svg",
+      "alt": "A view between the raw table and your reports. The raw table signups never changes. The view signups_clean holds the cleaning query. Every report reads from the view. A new row in signups also shows, clean, in the view.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "DROP VIEW IF EXISTS",
+      "  signups_clean;",
+      "CREATE VIEW",
+      "  signups_clean AS",
+      "SELECT signup_id,",
+      "  LOWER(TRIM(email)) AS email,",
+      "  REPLACE(LOWER(",
+      "    TRIM(station)),",
+      "    'harbor', 'harbour')",
+      "    AS station,",
+      "  COALESCE(NULLIF(plan, ''),",
+      "    'Not given') AS plan,",
+      "  CAST(REPLACE(fee, '£', '')",
+      "    AS INTEGER) AS fee,",
+      "  CASE",
+      "    WHEN joined LIKE '%/%'",
+      "    THEN SUBSTR(joined, 7, 4)",
+      "      || '-' ||",
+      "      SUBSTR(joined, 4, 2)",
+      "      || '-' ||",
+      "      SUBSTR(joined, 1, 2)",
+      "    ELSE joined",
+      "  END AS joined",
+      "FROM signups;",
+      "SELECT * FROM signups_clean;"
+     ],
+     "after": "<ul><li>Try it and press Run. Everything from this section is in one place.</li><li>The raw table <strong>signups</strong> has not changed. A view stores the query, not the rows.</li></ul>",
+     "cheat": [
+      {
+       "code": "CREATE VIEW name AS\nSELECT ...;",
+       "say": "Saves a query under a name."
+      },
+      {
+       "code": "DROP VIEW IF EXISTS name;",
+       "say": "Takes the old view away, if there is one."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A new row is added to signups, with the station “ HARBOR”. What does the view signups_clean show?",
+     "options": [
+      "The new row, already clean",
+      "Nothing new, until you make the view again",
+      "The new row, still dirty",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "Each time you ask the view, SQL runs the cleaning query on the raw table as it is now."
+    },
+    {
+     "type": "learn",
+     "title": "Reports become short",
+     "html": "<p>With the view, a report is easy to write and easy to read. Look at this one: sign-ups and money for each month.</p><p>Without the view, 24 rows would be lost, and the money would be wrong.</p>",
+     "code": [
+      "DROP VIEW IF EXISTS",
+      "  signups_clean;",
+      "CREATE VIEW",
+      "  signups_clean AS",
+      "SELECT signup_id,",
+      "  LOWER(TRIM(email)) AS email,",
+      "  REPLACE(LOWER(",
+      "    TRIM(station)),",
+      "    'harbor', 'harbour')",
+      "    AS station,",
+      "  COALESCE(NULLIF(plan, ''),",
+      "    'Not given') AS plan,",
+      "  CAST(REPLACE(fee, '£', '')",
+      "    AS INTEGER) AS fee,",
+      "  CASE",
+      "    WHEN joined LIKE '%/%'",
+      "    THEN SUBSTR(joined, 7, 4)",
+      "      || '-' ||",
+      "      SUBSTR(joined, 4, 2)",
+      "      || '-' ||",
+      "      SUBSTR(joined, 1, 2)",
+      "    ELSE joined",
+      "  END AS joined",
+      "FROM signups;",
+      "SELECT",
+      "  strftime('%Y-%m', joined)",
+      "    AS month,",
+      "  COUNT(*) AS signups,",
+      "  SUM(fee) AS money",
+      "FROM signups_clean",
+      "GROUP BY month;"
+     ],
+     "after": "<ul><li>Try it and press Run: four months, from March to June 2026.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? If you drop a view, you lose the data in the raw table.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The view is only a saved query. The table and its rows stay."
+    },
+    {
+     "type": "learn",
+     "title": "Two lists, one result",
+     "html": "<p>Sometimes the data comes from two systems. There is a <strong>web_list</strong> and a <strong>desk_list</strong>, and both have people in them.</p><p>A JOIN puts tables side by side. Here you want one <strong>under</strong> the other. This is <strong>UNION ALL</strong>.</p><!--term--><p>Both queries need the same columns in the same order. It is a good idea to add a column that says where each row comes from.</p>",
+     "terms": [
+      {
+       "word": "UNION ALL",
+       "say": "Puts the rows of one query under the rows of another.",
+       "eg": "web_list, then desk_list",
+       "mark": "then"
+      }
+     ],
+     "code": [
+      "SELECT email,",
+      "  'web' AS source",
+      "FROM web_list",
+      "UNION ALL",
+      "SELECT LOWER(TRIM(email)),",
+      "  'desk'",
+      "FROM desk_list;"
+     ],
+     "after": "<ul><li>Try it and press Run: 30 rows from the web and 24 from the desk, 54 together.</li><li>Some people are in both lists. UNION ALL keeps them all, and that is what you want here: first keep everything, then look for duplicates.</li></ul>",
+     "cheat": [
+      {
+       "code": "SELECT ... FROM a\nUNION ALL\nSELECT ... FROM b;",
+       "say": "Puts the rows of b under the rows of a."
+      }
+     ],
+     "remember": [
+      "A view keeps the query, not the rows. If the raw table changes, the view changes too.",
+      "The raw table stays as it was. You can always go back.",
+      "UNION ALL needs the same number of columns, in the same order, in both queries."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The first query has the columns email, plan. The second has plan, email. What does UNION ALL do?",
+     "options": [
+      "It mixes plans and e-mails in the same column",
+      "It puts the columns in the right order",
+      "It stops with an error",
+      "It leaves out the second query"
+     ],
+     "answer": 0,
+     "explain": "UNION ALL looks at the place of a column, not at its name. There is no error, so check it yourself."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the code that saves the clean plan as a view.",
+     "code": [
+      "DROP VIEW IF EXISTS plans;",
+      "[[CREATE VIEW]] plans [[AS]]",
+      "SELECT signup_id,",
+      "  NULLIF(plan, '') AS plan",
+      "[[FROM]] signups;"
+     ],
+     "extra": [
+      "CREATE TABLE",
+      "UNION ALL",
+      "ON"
+     ],
+     "explain": "CREATE VIEW, a name, AS, and then an ordinary query."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a view for the desk list",
+     "html": "<p>Make a view <strong>desk_clean</strong> with two columns: the clean <code>email</code> (small letters, no spaces at the ends) and the <code>plan</code>, with <code>NOT GIVEN</code> for the gaps. Then show the whole view.</p>",
+     "starter": [
+      "DROP VIEW IF EXISTS",
+      "  desk_clean;",
+      "CREATE VIEW desk_clean AS",
+      "SELECT email, plan",
+      "FROM desk_list;",
+      "SELECT * FROM desk_clean;"
+     ],
+     "hint": "Change only the SELECT inside the view: LOWER(TRIM(email)) AS email, COALESCE(plan, 'NOT GIVEN') AS plan.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the clean desk list from the view",
+       "fail": "Clean both columns inside the view, and end with <code>SELECT * FROM desk_clean;</code>."
+      },
+      {
+       "type": "view_has",
+       "view": "desk_clean",
+       "columns": [
+        "email",
+        "plan"
+       ],
+       "label": "desk_clean is a view with the right columns",
+       "fail": "Make the view <code>desk_clean</code> with these columns: <code>email, plan</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP VIEW IF EXISTS",
+      "  desk_clean;",
+      "CREATE VIEW desk_clean AS",
+      "SELECT LOWER(TRIM(email))",
+      "    AS email,",
+      "  COALESCE(plan, 'NOT GIVEN')",
+      "    AS plan",
+      "FROM desk_list;",
+      "SELECT * FROM desk_clean;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: both lists",
+     "html": "<p>Put <strong>web_list</strong> and <strong>desk_list</strong> together. Show the clean <code>email</code> and the <code>joined</code> date as it is, with the web first. You should get 54 rows.</p>",
+     "starter": [
+      "SELECT email, joined",
+      "FROM web_list;"
+     ],
+     "hint": "Take out the first semicolon. Add UNION ALL and a second SELECT with LOWER(TRIM(email)), joined.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows all 54 rows from the two lists",
+       "fail": "Use <code>UNION ALL</code>, and clean the e-mails of the desk list."
+      },
+      {
+       "type": "uses",
+       "label": "Uses UNION ALL",
+       "fail": "Use <code>UNION ALL</code> in your query.",
+       "min": 1,
+       "word": "UNION ALL"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT email, joined",
+      "FROM web_list",
+      "UNION ALL",
+      "SELECT LOWER(TRIM(email)),",
+      "  joined",
+      "FROM desk_list;"
+     ]
+    }
+   ],
+   "db": "bikes-messy"
+  },
+  {
+   "id": "two-systems-one-list",
+   "title": "Quiz and Project: Two Systems, One List",
+   "summary": "Check what you know, then join the website list and the desk list without counting anybody twice.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 4 in a nutshell",
+     "html": "<ul><li><strong>Profile</strong> a table first: rows, gaps, values, smallest and largest.</li><li><strong>COALESCE</strong> gives gaps a name. <strong>NULLIF</strong> catches empty texts.</li><li><strong>TRIM</strong>, <strong>LOWER</strong> and <strong>REPLACE</strong> turn many spellings into one.</li><li>Clean the key, then use **HAVING COUNT(*) &gt; 1** to find duplicates.</li><li><strong>CAST</strong> makes numbers, and <strong>SUBSTR</strong> with <code>||</code> turns dates round.</li><li>A <strong>view</strong> saves the cleaning, and <strong>UNION ALL</strong> puts two lists together.</li></ul><p>First answer six quiz questions. Then do the project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you do first with a new table?",
+     "options": [
+      "Look at it: rows, gaps and different values",
+      "Delete the empty rows",
+      "Join it with another table",
+      "Make a chart"
+     ],
+     "answer": 0,
+     "explain": "You must know the problems before you can fix them."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one turns ' CASTLE' into castle?",
+     "options": [
+      "LOWER(TRIM(' CASTLE'))",
+      "TRIM(' CASTLE')",
+      "REPLACE(' CASTLE', 'c')",
+      "COALESCE(' CASTLE', 'castle')"
+     ],
+     "answer": 0,
+     "explain": "TRIM takes out the space, and LOWER makes small letters."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? WHERE plan IS NULL also finds plans that are an empty text ''.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "An empty text is a value. Use NULLIF(plan, '') first."
+    },
+    {
+     "type": "quiz",
+     "ask": "A search for duplicates finds nothing. What should you check?",
+     "options": [
+      "Capitals and spaces in the key",
+      "The number of columns",
+      "The size of the file",
+      "The order of the rows"
+     ],
+     "answer": 0,
+     "explain": "ANNA@ and anna@ look different to SQL. Clean the key first."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does SUBSTR('23/11/2026', 1, 2) give?",
+     "options": [
+      "23",
+      "11",
+      "20",
+      "2026"
+     ],
+     "answer": 0,
+     "explain": "Start at letter 1 and take 2 letters. That is the day."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one puts the rows of two lists under each other?",
+     "options": [
+      "UNION ALL",
+      "JOIN",
+      "LEFT JOIN",
+      "GROUP BY"
+     ],
+     "answer": 0,
+     "explain": "JOIN puts rows side by side. UNION ALL puts them one under the other."
+    },
+    {
+     "type": "code",
+     "title": "Two Systems, One List 1 of 6: a profile (1 mark)",
+     "html": "<p>Saltmarsh Bikes has two lists of new people: <strong>web_list</strong> from the website (already clean) and <strong>desk_list</strong> from the desk. The manager asks: “How many new people do we have?”</p><p>Start with the desk list. Show the number of rows (<code>all_rows</code>), the rows with a plan (<code>with_plan</code>), and the number of different clean addresses (<code>people</code>).</p>",
+     "starter": [
+      "-- Profile of desk_list"
+     ],
+     "hint": "COUNT(*), COUNT(plan) and COUNT(DISTINCT LOWER(TRIM(email)))",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "all_rows",
+        "with_plan",
+        "people"
+       ],
+       "label": "Shows the columns all_rows, with_plan, people in that order",
+       "fail": "Show exactly these columns, in this order: <code>all_rows, with_plan, people</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the three numbers for the desk list",
+       "fail": "Count the rows, the plans, and the different clean addresses."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT COUNT(*) AS all_rows,",
+      "  COUNT(plan) AS with_plan,",
+      "  COUNT(DISTINCT",
+      "    LOWER(TRIM(email)))",
+      "    AS people",
+      "FROM desk_list;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Two Systems, One List 2 of 6: clean the desk list (3 marks)",
+     "html": "<p>Show the desk list with three clean columns:</p><ul><li><code>email</code>: small letters, no spaces at the ends</li><li><code>plan</code>: small letters, and <code>not given</code> for the gaps</li><li><code>joined</code>: year-month-day</li></ul>",
+     "starter": [
+      "-- Clean desk list"
+     ],
+     "hint": "LOWER(TRIM(email)), then COALESCE(LOWER(plan), 'not given'), then the three SUBSTR pieces: 7, 4 and 4, 2 and 1, 2.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "email",
+        "plan",
+        "joined"
+       ],
+       "label": "Shows the columns email, plan, joined in that order",
+       "fail": "Show exactly these columns, in this order: <code>email, plan, joined</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows all 24 rows, clean",
+       "fail": "Check the three columns one by one: small letters, <code>not given</code>, and dates such as 2026-09-12."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT LOWER(TRIM(email))",
+      "    AS email,",
+      "  COALESCE(LOWER(plan),",
+      "    'not given') AS plan,",
+      "  SUBSTR(joined, 7, 4)",
+      "    || '-' ||",
+      "    SUBSTR(joined, 4, 2)",
+      "    || '-' ||",
+      "    SUBSTR(joined, 1, 2)",
+      "    AS joined",
+      "FROM desk_list;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Two Systems, One List 3 of 6: who is in both? (2 marks)",
+     "html": "<p>How many people are in <strong>both</strong> lists? Join the two tables on the clean address and count the rows. Call the number <code>in_both</code>.</p>",
+     "starter": [
+      "-- In both lists"
+     ],
+     "hint": "FROM web_list w JOIN desk_list d ON w.email = LOWER(TRIM(d.email))",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Counts the people who are in both lists",
+       "fail": "Compare <code>w.email</code> with the <strong>clean</strong> address of the desk list."
+      },
+      {
+       "type": "uses",
+       "label": "Uses JOIN",
+       "fail": "Use <code>JOIN</code> in your query.",
+       "min": 1,
+       "word": "JOIN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT COUNT(*) AS in_both",
+      "FROM web_list w",
+      "JOIN desk_list d",
+      "  ON w.email",
+      "    = LOWER(TRIM(d.email));"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Two Systems, One List 4 of 6: one list (2 marks)",
+     "html": "<p>Make a view <strong>all_new</strong> with the columns <code>email</code> and <code>source</code>. Put the web list first (<code>'web'</code>), then the desk list (<code>'desk'</code>) with clean addresses. Then show the whole view.</p>",
+     "starter": [
+      "DROP VIEW IF EXISTS all_new;",
+      "CREATE VIEW all_new AS"
+     ],
+     "hint": "SELECT email, 'web' AS source FROM web_list UNION ALL SELECT LOWER(TRIM(email)), 'desk' FROM desk_list; then SELECT * FROM all_new;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 54 rows with their source",
+       "fail": "Use <code>UNION ALL</code> inside the view, and end with <code>SELECT * FROM all_new;</code>."
+      },
+      {
+       "type": "view_has",
+       "view": "all_new",
+       "columns": [
+        "email",
+        "source"
+       ],
+       "label": "all_new is a view with the right columns",
+       "fail": "Make the view <code>all_new</code> with these columns: <code>email, source</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses UNION ALL",
+       "fail": "Use <code>UNION ALL</code> in your query.",
+       "min": 1,
+       "word": "UNION ALL"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP VIEW IF EXISTS all_new;",
+      "CREATE VIEW all_new AS",
+      "SELECT email,",
+      "  'web' AS source",
+      "FROM web_list",
+      "UNION ALL",
+      "SELECT LOWER(TRIM(email)),",
+      "  'desk'",
+      "FROM desk_list;",
+      "SELECT * FROM all_new;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Two Systems, One List 5 of 6: how many people? (1 mark)",
+     "html": "<p>Now use your view, and count the <strong>different</strong> people. Call the number <code>people</code>.</p><ul><li>Submit starts with a fresh database, so keep the code that makes the view.</li></ul>",
+     "starter": [
+      "DROP VIEW IF EXISTS all_new;",
+      "CREATE VIEW all_new AS",
+      "SELECT email,",
+      "  'web' AS source",
+      "FROM web_list",
+      "UNION ALL",
+      "SELECT LOWER(TRIM(email)),",
+      "  'desk'",
+      "FROM desk_list;",
+      "-- Your query:"
+     ],
+     "hint": "SELECT COUNT(DISTINCT email) AS people FROM all_new;",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "people"
+       ],
+       "label": "Shows the columns people in that order",
+       "fail": "Show exactly these columns, in this order: <code>people</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Counts each person once",
+       "fail": "Use <code>COUNT(DISTINCT email)</code> on the view."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "DROP VIEW IF EXISTS all_new;",
+      "CREATE VIEW all_new AS",
+      "SELECT email,",
+      "  'web' AS source",
+      "FROM web_list",
+      "UNION ALL",
+      "SELECT LOWER(TRIM(email)),",
+      "  'desk'",
+      "FROM desk_list;",
+      "SELECT",
+      "  COUNT(DISTINCT email)",
+      "    AS people",
+      "FROM all_new;"
+     ],
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Two Systems, One List, step 6 of 6 (1 mark). Which sentence can you send to the manager?",
+     "options": [
+      "The two lists have 54 rows, but only 44 new people, because 10 people are in both lists. 3 people at the desk gave no plan.",
+      "We have 54 new people.",
+      "We have 44 new people, and 10 of them gave no plan.",
+      "We have 51 new people, because 3 are in both lists."
+     ],
+     "answer": 0,
+     "explain": "30 + 24 = 54 rows, and 10 people are counted twice: 54 - 10 = 44. Without cleaning, only 3 of the 10 would be found.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done!",
+     "html": "<p>You have joined two messy lists and found the true number of people. Add up your marks: the project has 10.</p><p>In Section 5, your questions get harder. You will learn to answer them in small, named steps.</p>"
+    }
+   ],
+   "db": "bikes-messy"
+  }
+ ]
+}

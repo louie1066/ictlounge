@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>GROUP BY puts equal values together. Six trips have the riders Member, Visitor, Member, Member, Visitor and Member. GROUP BY rider makes two groups, and COUNT(*) gives two summary rows: Member 4 and Visitor 2.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One summary row for each group</text>
+  <text x="127.0" y="84" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">trips</text>
+  <rect x="24" y="96" width="206" height="266" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="25" y="97" width="204" height="37" fill="#f1f5f9"/>
+  <text x="32" y="121.84" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">trip_id</text>
+  <text x="128" y="121.84" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">rider</text>
+  <text x="32" y="159.84" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="122" y="136" width="106" height="34" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="128" y="159.84" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Member</text>
+  <text x="32" y="197.84" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <rect x="122" y="174" width="106" height="34" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="128" y="197.84" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Visitor</text>
+  <text x="32" y="235.84" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="122" y="212" width="106" height="34" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="128" y="235.84" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Member</text>
+  <text x="32" y="273.84000000000003" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="122" y="250" width="106" height="34" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="128" y="273.84000000000003" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Member</text>
+  <text x="32" y="311.84000000000003" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">5</text>
+  <rect x="122" y="288" width="106" height="34" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="128" y="311.84000000000003" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Visitor</text>
+  <text x="32" y="349.84000000000003" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">6</text>
+  <rect x="122" y="326" width="106" height="34" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="128" y="349.84000000000003" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Member</text>
+  <path d="M120 96V362" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M24 134H230" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M24 172H230" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M24 210H230" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M24 248H230" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M24 286H230" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M24 324H230" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M240 230H292" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="300" y="84" width="316" height="101.5" rx="10" fill="#0b1220"/>
+  <text x="312.0 323.4 334.8 346.2 357.6 369.0 380.4 391.8 403.2 414.6 426.0 437.4 448.8 460.2 471.6 483.0 494.4 505.8 517.2 528.6 540.0 551.4" y="112.52" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">SELECT</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">rider</tspan><tspan fill="#e2e8f0">,</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#93c5fd">COUNT</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#e2e8f0">*</tspan><tspan fill="#e2e8f0">)</tspan></text>
+  <text x="312.0 323.4 334.8 346.2 357.6 369.0 380.4 391.8 403.2 414.6" y="141.01999999999998" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">FROM</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">trips</tspan></text>
+  <text x="312.0 323.4 334.8 346.2 357.6 369.0 380.4 391.8 403.2 414.6 426.0 437.4 448.8 460.2 471.6" y="169.51999999999998" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">GROUP BY</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">rider</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <text x="458.0" y="234" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two summary rows</text>
+  <rect x="340" y="246" width="236" height="126" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="341" y="247" width="234" height="41" fill="#f1f5f9"/>
+  <text x="348" y="274.56" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">rider</text>
+  <text x="468" y="274.56" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">COUNT(*)</text>
+  <rect x="342" y="290" width="116" height="38" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="348" y="316.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Member</text>
+  <rect x="462" y="290" width="112" height="38" rx="4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="468" y="316.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <rect x="342" y="332" width="116" height="38" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="348" y="358.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Visitor</text>
+  <rect x="462" y="332" width="112" height="38" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="468" y="358.56" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <path d="M460 246V372" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M340 288H576" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M340 330H576" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="16" y="416" width="608" height="50" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="448" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Put equal values together. Then count each group.</text>
+</svg>

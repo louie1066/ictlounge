@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>Three steps, 1, 2 and 3, lead up to a line chart with a smooth trend line</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="20" y="190" width="62" height="62" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="51" y="222" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">1</text>
+  <rect x="82" y="138" width="62" height="114" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="113" y="170" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">2</text>
+  <rect x="144" y="86" width="62" height="166" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="175" y="118" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">3</text>
+  <path d="M226 40V252H460" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M240 220 L263 190 L286 214 L309 160 L332 188 L355 130 L378 156 L401 92 L424 120 L447 60" fill="none" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M240 214C320 200 360 140 447 80" fill="none" stroke="#b91c1c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="14" y="280" width="452" height="44" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="240" y="309" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">WITH, RANK, LAG, OVER</text>
+</svg>

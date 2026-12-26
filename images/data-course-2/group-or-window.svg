@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>GROUP BY or a window. Four stations have 40, 35, 35 and 20 bikes. GROUP BY area would give one row for each area. A window keeps all four rows and adds a column with the place: 1, 2, 2, 4.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A window keeps every row</text>
+  <text x="104.0" y="88" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4 rows</text>
+  <rect x="24" y="100" width="160" height="220" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="25" y="101" width="158" height="43" fill="#f1f5f9"/>
+  <text x="32" y="129.92000000000002" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <text x="112" y="129.92000000000002" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bikes</text>
+  <text x="32" y="173.92000000000002" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">A</text>
+  <text x="112" y="173.92000000000002" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">40</text>
+  <text x="32" y="217.92000000000002" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">B</text>
+  <text x="112" y="217.92000000000002" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">35</text>
+  <text x="32" y="261.92" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">C</text>
+  <text x="112" y="261.92" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">35</text>
+  <text x="32" y="305.92" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">D</text>
+  <text x="112" y="305.92" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">20</text>
+  <path d="M104 100V320" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M24 144H184" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M24 188H184" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M24 232H184" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M24 276H184" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M192 210H238" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="366.0" y="88" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">RANK(): still 4 rows</text>
+  <rect x="246" y="100" width="240" height="220" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="247" y="101" width="238" height="43" fill="#f1f5f9"/>
+  <text x="254" y="129.92000000000002" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <text x="334" y="129.92000000000002" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bikes</text>
+  <text x="414" y="129.92000000000002" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">place</text>
+  <text x="254" y="173.92000000000002" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">A</text>
+  <text x="334" y="173.92000000000002" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">40</text>
+  <rect x="408" y="146" width="76" height="40" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="414" y="173.92000000000002" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="254" y="217.92000000000002" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">B</text>
+  <text x="334" y="217.92000000000002" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">35</text>
+  <rect x="408" y="190" width="76" height="40" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="414" y="217.92000000000002" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="254" y="261.92" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">C</text>
+  <text x="334" y="261.92" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">35</text>
+  <rect x="408" y="234" width="76" height="40" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="414" y="261.92" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="254" y="305.92" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">D</text>
+  <text x="334" y="305.92" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">20</text>
+  <rect x="408" y="278" width="76" height="40" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="414" y="305.92" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">4</text>
+  <path d="M326 100V320" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M406 100V320" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M246 144H486" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M246 188H486" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M246 232H486" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M246 276H486" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="500" y="100" width="124" height="220" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="562.0" y="155.5" font-size="20" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">Equal</text>
+  <text x="562.0" y="181.5" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">B and C</text>
+  <text x="562.0" y="207.5" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">share</text>
+  <text x="562.0" y="233.5" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">place 2.</text>
+  <text x="562.0" y="259.5" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">Place 3</text>
+  <text x="562.0" y="285.5" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">is empty.</text>
+  <rect x="110" y="340" width="420" height="44.5" rx="10" fill="#0b1220"/>
+  <text x="122.0 133.4 144.8 156.2 167.6 179.0 190.4 201.8 213.2 224.6 236.0 247.4 258.8 270.2 281.6 293.0 304.4 315.8 327.2 338.6 350.0 361.4 372.8 384.2 395.6 407.0 418.4 429.8 441.2 452.6 464.0 475.4 486.8" y="368.52" font-size="19" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">RANK</tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#e2e8f0">)</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#93c5fd">OVER</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">(</tspan><tspan fill="#93c5fd">ORDER BY</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#e2e8f0">bikes</tspan><tspan fill="#e2e8f0"> </tspan><tspan fill="#93c5fd">DESC</tspan><tspan fill="#e2e8f0">)</tspan></text>
+  <rect x="16" y="416" width="608" height="50" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="448" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">GROUP BY makes groups. OVER adds a column.</text>
+</svg>

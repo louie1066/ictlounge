@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A list with badly written station names goes through a filter and comes out as a clean list with a tick</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="20" y="28" width="140" height="44" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="90" y="57" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"> harbour</text>
+  <rect x="20" y="84" width="140" height="44" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="90" y="113" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">HARBOUR</text>
+  <rect x="20" y="140" width="140" height="44" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="90" y="169" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Harbor</text>
+  <rect x="20" y="196" width="140" height="44" rx="6" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <text x="90" y="225" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">castle </text>
+  <polygon points="186.0,70.0 290.0,70.0 252.0,140.0 252.0,196.0 224.0,196.0 224.0,140.0" fill="#fef3c7" stroke="#b45309" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M164 134H184" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M270 164H314" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="322" y="100" width="138" height="44" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="384" y="129" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">Harbour</text>
+  <circle cx="446" cy="100" r="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M441.5 100.5L445.0 104.5L451.0 96.0" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="322" y="156" width="138" height="44" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="384" y="185" font-size="19" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">Castle</text>
+  <circle cx="446" cy="156" r="10" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M441.5 156.5L445.0 160.5L451.0 152.0" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="14" y="280" width="452" height="44" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="240" y="309" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">TRIM, LOWER, COALESCE</text>
+</svg>

@@ -123,5 +123,24 @@ def section_1():
     (OUT / f"{SECTIONS[0][2]}.svg").write_text(p.svg(), encoding="utf-8")
 
 
+def sections(only=()):
+    """Sections 2 to 10: the diagrams are in PICS of each section script, the section pictures in data_course2_covers.py"""
+    from importlib import import_module
+    from make_data_course2_course import SECTIONS
+    from data_course2_covers import COVERS
+    for n in range(2, 11):
+        if (only and n not in only) or not (ROOT / "scripts" / f"make_data_course2_section{n}.py").exists():
+            continue
+        for name, (alt, parts) in import_module(f"make_data_course2_section{n}").PICS.items():
+            write(name, alt, parts)
+        p = sp.Pic(SECTIONS[n - 1][3])
+        COVERS[n](p)
+        (OUT / f"{SECTIONS[n - 1][2]}.svg").write_text(p.svg(), encoding="utf-8")
+
+
 if __name__ == "__main__":
-    section_1()
+    import sys
+    numbers = [int(a) for a in sys.argv[1:]]   # python3 scripts/make_data_course2_pics.py 4 5 draws only these sections
+    if not numbers or 1 in numbers:
+        section_1()
+    sections(numbers)

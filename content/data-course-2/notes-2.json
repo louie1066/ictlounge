@@ -1,0 +1,594 @@
+{
+ "title": "Section 2 notes: Group and Compare",
+ "summary": "Step-by-step notes for Section 2: GROUP BY, HAVING and WHERE, totals by month, your own groups with CASE and shares of a total, with diagrams, examples, common mistakes and practice tasks on 100,000 bike trips.",
+ "concepts": [
+  {
+   "id": "grouping",
+   "lesson": "group-by",
+   "title": "GROUP BY",
+   "intro": "<p><strong>GROUP BY</strong> puts rows with the same value together and gives one <strong>summary row</strong> for each group. COUNT, SUM and AVG then work inside each group.</p>",
+   "terms": [
+    {
+     "term": "GROUP BY",
+     "say": "Puts rows with the same value together."
+    },
+    {
+     "term": "Summary row",
+     "say": "One row that sums up a whole group."
+    }
+   ],
+   "steps": [
+    "Find the words “for each” or “per” in the question. The word after them is your group.",
+    "Write this column in SELECT and in GROUP BY.",
+    "Add COUNT, SUM or AVG, with a clear name.",
+    "Sort the groups with ORDER BY, and check that the counts add up."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/group-by.svg",
+     "alt": "GROUP BY puts equal values together. Six trips have the riders Member, Visitor, Member, Member, Visitor and Member. GROUP BY rider makes two groups, and COUNT(*) gives two summary rows: Member 4 and Visitor 2."
+    }
+   ],
+   "example": {
+    "title": "repairs in each group",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change COUNT(*) to AVG(cost).</p>",
+    "code": [
+     "SELECT problem, COUNT(*)",
+     "FROM repairs",
+     "GROUP BY problem;"
+    ],
+    "explain": [
+     "Six kinds of problem, so six rows.",
+     "The counts add up to 1,500."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT COUNT(*)\nFROM trips\nGROUP BY station_id;",
+     "why": "You see ten numbers, but not which station each one belongs to.",
+     "right": "SELECT station_id, COUNT(*)\nFROM trips\nGROUP BY station_id;"
+    },
+    {
+     "wrong": "A missing group means 0 rows were counted as 0",
+     "why": "A group with no rows does not show at all.",
+     "right": "Compare with the full list of stations."
+    }
+   ],
+   "remember": [
+    "Look for the words “for each” or “per” in a question. They tell you to use GROUP BY.",
+    "In SELECT, use only the grouped column and aggregate functions.",
+    "A group with no rows does not show. Northgate has no trips, so it is not in the list."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Bikes of each colour",
+     "task": "<p>How many bikes are there of each colour?</p>",
+     "starter": [
+      "-- Bikes of each colour"
+     ],
+     "solution": [
+      "SELECT colour, COUNT(*)",
+      "FROM bikes",
+      "GROUP BY colour;"
+     ],
+     "explain": "<ul><li>123 red and 122 blue bikes.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Average minutes for each station",
+     "task": "<p>Show each station_id with its average minutes, longest average first.</p>",
+     "starter": [
+      "-- Average minutes"
+     ],
+     "solution": [
+      "SELECT station_id,",
+      "  AVG(minutes) AS avg_minutes",
+      "FROM trips",
+      "GROUP BY station_id",
+      "ORDER BY avg_minutes DESC;"
+     ],
+     "explain": "<ul><li>Harbour is first, with about 30 minutes.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Busiest days",
+     "task": "<p>Show the 5 dates with the most trips, with the number of trips.</p>",
+     "starter": [
+      "-- 5 busiest days"
+     ],
+     "solution": [
+      "SELECT trip_date,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "GROUP BY trip_date",
+      "ORDER BY trips DESC",
+      "LIMIT 5;"
+     ],
+     "explain": "<ul><li>15 August 2026 is far ahead of all the other days. It was a festival day.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "having",
+   "lesson": "having-or-where",
+   "title": "HAVING or WHERE?",
+   "intro": "<p><strong>WHERE</strong> tests one row at a time, before grouping. <strong>HAVING</strong> tests a whole group, after grouping.</p>",
+   "terms": [
+    {
+     "term": "HAVING",
+     "say": "Keeps only the groups that pass a test."
+    }
+   ],
+   "steps": [
+    "Ask: is my test about one row or about a group?",
+    "One row: write it in WHERE, before GROUP BY.",
+    "A count, a total or an average: write it in HAVING, after GROUP BY."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/where-and-having.svg",
+     "alt": "WHERE filters rows, and HAVING filters groups. 100,000 trips go in. WHERE rider = 'Member' leaves 61,396 trips. GROUP BY station_id makes 10 groups. HAVING COUNT(*) > 9000 leaves 2 groups: stations 1 and 6."
+    },
+    {
+     "src": "data-course-2/query-order.svg",
+     "alt": "The order of the parts of a query: 1 SELECT, 2 FROM, 3 WHERE filters rows, 4 GROUP BY makes groups, 5 HAVING filters groups, 6 ORDER BY sorts, 7 LIMIT keeps the first rows."
+    }
+   ],
+   "example": {
+    "title": "both in one query",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then change 30 to 40.</p>",
+    "code": [
+     "SELECT problem, COUNT(*)",
+     "FROM repairs",
+     "WHERE cost > 30",
+     "GROUP BY problem",
+     "HAVING COUNT(*) > 20;"
+    ],
+    "explain": [
+     "WHERE keeps the expensive repairs.",
+     "HAVING keeps the problems with more than 20 of them."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT bike_id\nFROM repairs\nWHERE COUNT(*) > 10\nGROUP BY bike_id;",
+     "why": "COUNT cannot be in WHERE. There are no groups yet.",
+     "right": "SELECT bike_id\nFROM repairs\nGROUP BY bike_id\nHAVING COUNT(*) > 10;"
+    },
+    {
+     "wrong": "SELECT rider, COUNT(*)\nFROM trips\nGROUP BY rider\nWHERE station_id = 1;",
+     "why": "WHERE comes before GROUP BY.",
+     "right": "SELECT rider, COUNT(*)\nFROM trips\nWHERE station_id = 1\nGROUP BY rider;"
+    }
+   ],
+   "remember": [
+    "WHERE filters rows before grouping. HAVING filters groups after.",
+    "COUNT and SUM cannot go in WHERE. Put them in HAVING.",
+    "Write the parts in this order: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Big problems",
+     "task": "<p>Show the problems with more than 200 repairs, and the number.</p>",
+     "starter": [
+      "-- More than 200 repairs"
+     ],
+     "solution": [
+      "SELECT problem, COUNT(*)",
+      "FROM repairs",
+      "GROUP BY problem",
+      "HAVING COUNT(*) > 200;"
+     ],
+     "explain": "<ul><li>Flat tyre, Brakes and Chain.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Long average",
+     "task": "<p>Which stations have an average of more than 28 minutes? Show station_id and the average.</p>",
+     "starter": [
+      "-- Average over 28"
+     ],
+     "solution": [
+      "SELECT station_id,",
+      "  AVG(minutes)",
+      "FROM trips",
+      "GROUP BY station_id",
+      "HAVING AVG(minutes) > 28;"
+     ],
+     "explain": "<ul><li>Stations 1 (Harbour) and 10 (Beach).</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Very busy summer days",
+     "task": "<p>In August 2026, which dates had more than 220 trips? Show the date and the number.</p>",
+     "starter": [
+      "-- Busy days in August 2026"
+     ],
+     "solution": [
+      "SELECT trip_date, COUNT(*)",
+      "FROM trips",
+      "WHERE",
+      "  trip_date >= '2026-08-01'",
+      "  AND",
+      "  trip_date < '2026-09-01'",
+      "GROUP BY trip_date",
+      "HAVING COUNT(*) > 220;"
+     ],
+     "explain": "<ul><li>Two date conditions in WHERE, and the test on the count in HAVING.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "months",
+   "lesson": "totals-by-month",
+   "title": "Totals by month",
+   "intro": "<p><strong>strftime</strong> picks a part of a date. Group by <code>'%Y-%m'</code> to follow the months. Look out for a <strong>part year</strong> before you compare.</p>",
+   "terms": [
+    {
+     "term": "strftime",
+     "say": "Picks out one part of a date, such as the year or month."
+    },
+    {
+     "term": "Part year",
+     "say": "A year with some months missing."
+    }
+   ],
+   "steps": [
+    "Write strftime with '%Y-%m' and the date column. Call it month.",
+    "Group by month and sort by month.",
+    "Look at the first and the last month. Are they complete?",
+    "Compare the same months of two years."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/month-from-date.svg",
+     "alt": "strftime picks a part of the date 2026-11-30. The code %Y gives 2026, %m gives 11, and %Y-%m gives 2026-11."
+    },
+    {
+     "src": "data-course-2/part-year.svg",
+     "alt": "Compare the same months. All the trips: 51,500 in 2025 and 48,500 in 2026, but 2026 has no December. January to November only: 48,422 in 2025 and 48,500 in 2026."
+    }
+   ],
+   "example": {
+    "title": "new members in each year",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT",
+     "  strftime('%Y', joined)",
+     "    AS year,",
+     "  COUNT(*) AS people",
+     "FROM members",
+     "GROUP BY year;"
+    ],
+    "explain": [
+     "The number of people who joined in each year.",
+     "2022 starts in June, so it is a part year."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "strftime('%m', trip_date)",
+     "why": "This puts January 2025 and January 2026 in one group.",
+     "right": "strftime('%Y-%m', trip_date)"
+    },
+    {
+     "wrong": "“2026 had fewer trips than 2025.”",
+     "why": "2026 has no December in the data.",
+     "right": "“From January to November, both years had about the same number of trips.”"
+    }
+   ],
+   "remember": [
+    "Use <code>'%Y-%m'</code> to group by month. <code>'%m'</code> alone mixes the years together.",
+    "Check for part years before you compare totals. Compare the same months in both years."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Repairs in each year",
+     "task": "<p>Show the year and the number of repairs.</p>",
+     "starter": [
+      "-- Repairs in each year"
+     ],
+     "solution": [
+      "SELECT",
+      "  strftime('%Y', repair_date)",
+      "    AS year,",
+      "  COUNT(*) AS repairs",
+      "FROM repairs",
+      "GROUP BY year;"
+     ],
+     "explain": "<ul><li>Remember that 2026 is a part year.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The warmest months",
+     "task": "<p>Show each month (year and month) with its average max_temp. Put the warmest first and keep 3.</p>",
+     "starter": [
+      "-- 3 warmest months"
+     ],
+     "solution": [
+      "SELECT",
+      "  strftime('%Y-%m',",
+      "    weather_date) AS month,",
+      "  AVG(max_temp) AS temp",
+      "FROM weather",
+      "GROUP BY month",
+      "ORDER BY temp DESC",
+      "LIMIT 3;"
+     ],
+     "explain": "<ul><li>All three are summer months.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Visitors in each month",
+     "task": "<p>Count the trips of visitors for each month of 2026, in time order.</p>",
+     "starter": [
+      "-- Visitors in 2026"
+     ],
+     "solution": [
+      "SELECT",
+      "  strftime('%Y-%m', trip_date)",
+      "    AS month,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "WHERE rider = 'Visitor'",
+      "  AND",
+      "  trip_date >= '2026-01-01'",
+      "GROUP BY month",
+      "ORDER BY month;"
+     ],
+     "explain": "<ul><li>Visitors come mostly in summer.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "case",
+   "lesson": "make-groups-with-case",
+   "title": "Make groups with CASE",
+   "intro": "<p><strong>CASE</strong> gives each row a value that depends on tests. Use it to make groups, such as Short, Medium and Long.</p>",
+   "terms": [
+    {
+     "term": "CASE",
+     "say": "Chooses a value for each row. It finishes with END."
+    },
+    {
+     "term": "WHEN ... THEN",
+     "say": "A test, and the value to show if it is true."
+    },
+    {
+     "term": "ELSE",
+     "say": "The value to show if no test is true."
+    },
+    {
+     "term": "IS NULL",
+     "say": "Is true when a value is empty."
+    }
+   ],
+   "steps": [
+    "Write down the groups and the boundaries.",
+    "Test for empty values first, with IS NULL.",
+    "Write one WHEN and THEN for each group, smallest boundary first.",
+    "Write ELSE for the rest, and END AS with a name.",
+    "Group by the new name."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/case-tests.svg",
+     "alt": "How CASE chooses. Test 1: is minutes empty? Yes gives Unknown. Test 2: under 15? Yes gives Short. Test 3: under 30? Yes gives Medium. If no test is true, ELSE gives Long. A trip of exactly 15 minutes is Medium, and a trip of exactly 30 is Long."
+    }
+   ],
+   "example": {
+    "title": "warm and cold days",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then add a group Hot for 25 or more.</p>",
+    "code": [
+     "SELECT CASE",
+     "    WHEN max_temp < 10",
+     "      THEN 'Cold'",
+     "    ELSE 'Warm'",
+     "  END AS feel,",
+     "  COUNT(*) AS days",
+     "FROM weather",
+     "GROUP BY feel;"
+    ],
+    "explain": [
+     "Every day is in one of the two groups.",
+     "For Hot, put the new WHEN before ELSE."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WHEN minutes = NULL",
+     "why": "This is never true.",
+     "right": "WHEN minutes IS NULL"
+    },
+    {
+     "wrong": "CASE ... with no END",
+     "why": "SQL does not know where the CASE stops, so it gives an error.",
+     "right": "CASE ... END AS length"
+    }
+   ],
+   "remember": [
+    "SQL checks the WHEN lines from top to bottom and stops at the first true one.",
+    "An empty value goes to ELSE. Test for IS NULL first.",
+    "Check what happens exactly on the boundary."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Big and small stations",
+     "task": "<p>Show each station name with a column size: Big for 25 bikes or more, Small for the others.</p>",
+     "starter": [
+      "-- Big or small"
+     ],
+     "solution": [
+      "SELECT name, CASE",
+      "    WHEN bikes >= 25",
+      "      THEN 'Big'",
+      "    ELSE 'Small'",
+      "  END AS size",
+      "FROM stations;"
+     ],
+     "explain": "<ul><li>Market has exactly 25 bikes, so it is Big.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Rain groups",
+     "task": "<p>Count the days that are Dry (0 mm), Light (under 5 mm) and Heavy (the rest).</p>",
+     "starter": [
+      "-- Rain groups"
+     ],
+     "solution": [
+      "SELECT CASE",
+      "    WHEN rain_mm = 0",
+      "      THEN 'Dry'",
+      "    WHEN rain_mm < 5",
+      "      THEN 'Light'",
+      "    ELSE 'Heavy'",
+      "  END AS rain,",
+      "  COUNT(*) AS days",
+      "FROM weather",
+      "GROUP BY rain;"
+     ],
+     "explain": "<ul><li>The three numbers add up to 699.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Weekend or weekday",
+     "task": "<p>strftime('%w', trip_date) gives the day of the week as text: '0' is Sunday and '6' is Saturday. Count the trips on Weekend and Weekday.</p>",
+     "starter": [
+      "-- Weekend or weekday"
+     ],
+     "solution": [
+      "SELECT CASE",
+      "    WHEN strftime('%w',",
+      "      trip_date) = '0'",
+      "      THEN 'Weekend'",
+      "    WHEN strftime('%w',",
+      "      trip_date) = '6'",
+      "      THEN 'Weekend'",
+      "    ELSE 'Weekday'",
+      "  END AS part,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "GROUP BY part;"
+     ],
+     "explain": "<ul><li>There are five weekdays and two weekend days, so compare trips per day, not totals.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "shares",
+   "lesson": "share-of-the-total",
+   "title": "Share of the total",
+   "intro": "<p>A <strong>share</strong> is one part divided by the whole, as a percentage. Multiply by 100.0 before you divide.</p>",
+   "terms": [
+    {
+     "term": "Share of the total",
+     "say": "One part divided by the whole, as a percentage."
+    },
+    {
+     "term": "ROUND",
+     "say": "Rounds a number to the digits you choose."
+    },
+    {
+     "term": "Integer division",
+     "say": "Dividing two whole numbers. SQL drops the part after the point."
+    }
+   ],
+   "steps": [
+    "Decide what the whole is: all the rows, or the rows of one group.",
+    "Count the part, multiply by 100.0, and divide by the whole.",
+    "Round the answer.",
+    "Add up the shares, or check one with a calculator."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/share-of-total.svg",
+     "alt": "How to work out a share. Harbour has 21,842 of 100,000 trips. 21842 / 100000 with whole numbers gives 0. 21842 times 100.0 divided by 100000 gives 21.842, and ROUND makes it 21.8 percent."
+    }
+   ],
+   "example": {
+    "title": "share of each rider",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then take out the .0 and run it again.</p>",
+    "code": [
+     "SELECT rider,",
+     "  ROUND(COUNT(*) * 100.0",
+     "    / 100000, 1) AS share",
+     "FROM trips",
+     "GROUP BY rider;"
+    ],
+    "explain": [
+     "Members 61.4 percent, visitors 38.6 percent.",
+     "Without .0, SQL shows 61 and 38. The decimals are lost."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "COUNT(*) / 100000 * 100",
+     "why": "Integer division gives 0.",
+     "right": "COUNT(*) * 100.0 / 100000"
+    },
+    {
+     "wrong": "“55 percent are visitors”",
+     "why": "The reader does not know the whole.",
+     "right": "“55 percent of the trips from Harbour are by visitors.”"
+    }
+   ],
+   "remember": [
+    "Multiply by 100.0 before you divide, not by 100. The .0 keeps the part after the point.",
+    "Always say what the percentage is a part of: all the trips, or the trips of one station.",
+    "Add up the shares. They should make about 100. Rounding can give 99.9 or 100.1."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A calculator",
+     "task": "<p>Use SQL to work out 45 of 180 as a percentage.</p>",
+     "starter": [
+      "-- 45 of 180"
+     ],
+     "solution": [
+      "SELECT 45 * 100.0 / 180;"
+     ],
+     "explain": "<ul><li>25 percent.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Share of the bikes",
+     "task": "<p>The stations have 255 bikes together. Show each station name with its share of the bikes, with 1 decimal place.</p>",
+     "starter": [
+      "-- Share of the bikes"
+     ],
+     "solution": [
+      "SELECT name,",
+      "  ROUND(bikes * 100.0",
+      "    / 255, 1) AS share",
+      "FROM stations;"
+     ],
+     "explain": "<ul><li>No GROUP BY is needed: each station is one row already.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Long trips",
+     "task": "<p>For each rider, show the percentage of trips that took more than 60 minutes. Divide by COUNT(*).</p>",
+     "starter": [
+      "-- Share of long trips"
+     ],
+     "solution": [
+      "SELECT rider,",
+      "  ROUND(SUM(CASE",
+      "    WHEN minutes > 60",
+      "    THEN 1 ELSE 0 END)",
+      "    * 100.0 / COUNT(*), 1)",
+      "    AS long_share",
+      "FROM trips",
+      "GROUP BY rider;"
+     ],
+     "explain": "<ul><li>Almost no members ride longer than an hour, but about 13 percent of the visitors’ trips do.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

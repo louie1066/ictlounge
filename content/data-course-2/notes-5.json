@@ -1,0 +1,654 @@
+{
+ "title": "Section 5 notes: Questions in Steps",
+ "summary": "Step-by-step notes for Section 5: subqueries, named steps with WITH, ranking with windows, running totals, moving averages and LAG, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "subqueries",
+   "lesson": "a-query-inside-a-query",
+   "title": "Subqueries",
+   "intro": "<p>A <strong>subquery</strong> is a query in brackets inside another query. It runs first, and the <strong>outer query</strong> uses its answer.</p>",
+   "terms": [
+    {
+     "term": "Subquery",
+     "say": "A query in brackets inside another query."
+    },
+    {
+     "term": "Outer query",
+     "say": "The main query. It uses the subquery's answer."
+    }
+   ],
+   "steps": [
+    "Write the small query and run it alone.",
+    "Put it in brackets, with no semicolon.",
+    "After =, &gt; or /, it must give one value. After IN, it can give a list."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/subquery.svg",
+     "alt": "A subquery works first. The query in brackets counts all the trips and gives 100000. This number goes into the outer query, which divides the 21,842 trips of Harbour by it and gives 21.8 percent."
+    }
+   ],
+   "example": {
+    "title": "warmer than average",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT COUNT(*)",
+     "FROM weather",
+     "WHERE max_temp >",
+     "  (SELECT AVG(max_temp)",
+     "    FROM weather);"
+    ],
+    "explain": [
+     "The number of days that were warmer than the average day."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WHERE cost > AVG(cost)",
+     "why": "AVG cannot be in WHERE.",
+     "right": "WHERE cost >\n  (SELECT AVG(cost)\n    FROM repairs)"
+    },
+    {
+     "wrong": "= (SELECT ...) with many rows",
+     "why": "SQLite takes only the first value, and other databases stop with an error.",
+     "right": "IN (SELECT ...)"
+    }
+   ],
+   "remember": [
+    "The subquery runs first. Its answer goes into the outer query.",
+    "After <code>&gt;</code>, <code>=</code> or <code>/</code>, the subquery must give one value only.",
+    "A subquery finds the total by itself, so your query is still right when new data arrives."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The longest trip",
+     "task": "<p>Show everything about the longest trip. Use a subquery with MAX.</p>",
+     "starter": [
+      "-- The longest trip"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM trips",
+      "WHERE minutes =",
+      "  (SELECT MAX(minutes)",
+      "    FROM trips);"
+     ],
+     "explain": "<ul><li>It started at station 3 in July 2026. You will solve this mystery in Section 6.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Share of the repair bill",
+     "task": "<p>Show each problem and its share of the total cost, with 1 decimal place.</p>",
+     "starter": [
+      "-- Share of the bill"
+     ],
+     "solution": [
+      "SELECT problem,",
+      "  ROUND(SUM(cost) * 100.0 /",
+      "    (SELECT SUM(cost)",
+      "      FROM repairs), 1)",
+      "    AS share",
+      "FROM repairs",
+      "GROUP BY problem;"
+     ],
+     "explain": "<ul><li>Brakes take more than a quarter of the money.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Rainy trips",
+     "task": "<p>Count the trips on days with more than 15 mm of rain. Use IN and a subquery on weather.</p>",
+     "starter": [
+      "-- Trips in heavy rain"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM trips",
+      "WHERE trip_date IN",
+      "  (SELECT weather_date",
+      "    FROM weather",
+      "    WHERE rain_mm > 15);"
+     ],
+     "explain": "<ul><li>The subquery gives the list of very wet days.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "steps",
+   "lesson": "name-your-steps-with",
+   "title": "Named steps with WITH",
+   "intro": "<p><strong>WITH</strong> gives a query a name. The main query can use this <strong>named step</strong> like a table.</p>",
+   "terms": [
+    {
+     "term": "WITH",
+     "say": "Gives a query a name, so the main query can use it like a table."
+    },
+    {
+     "term": "Named step",
+     "say": "A query in brackets with a name, written before the main query."
+    }
+   ],
+   "steps": [
+    "Say your question in small steps.",
+    "Write the first step and test it alone.",
+    "Add the next step after a comma.",
+    "Write the main query at the end."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/named-steps.svg",
+     "alt": "A question in two named steps. Step 1, monthly, counts the trips of each month and gives 23 rows. The main query then uses monthly like a table and works out the average month: 4,348 trips."
+    }
+   ],
+   "example": {
+    "title": "an average station",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "WITH totals AS (",
+     "  SELECT station_id,",
+     "    COUNT(*) AS trips",
+     "  FROM trips",
+     "  GROUP BY station_id)",
+     "SELECT AVG(trips),",
+     "  MIN(trips), MAX(trips)",
+     "FROM totals;"
+    ],
+    "explain": [
+     "An average station has 10,000 trips, but they go from 4,644 to 21,842."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WITH a AS (...), SELECT ...",
+     "why": "There is a comma after the last step.",
+     "right": "WITH a AS (...) SELECT ..."
+    },
+    {
+     "wrong": "AVG(COUNT(*))",
+     "why": "SQL cannot do two aggregate steps at once.",
+     "right": "Count in a step, then use AVG on the step."
+    }
+   ],
+   "remember": [
+    "One step, one job. Give each step a clear name.",
+    "Test a step alone: <code>SELECT * FROM monthly;</code>",
+    "Write WITH once. Put a comma between the steps, and none after the last."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Trips of an average member",
+     "task": "<p>Count the trips of each member in a step. Then show the average.</p>",
+     "starter": [
+      "-- Trips of a member"
+     ],
+     "solution": [
+      "WITH per_member AS (",
+      "  SELECT member_id,",
+      "    COUNT(*) AS n",
+      "  FROM trips",
+      "  WHERE member_id",
+      "    IS NOT NULL",
+      "  GROUP BY member_id)",
+      "SELECT AVG(n)",
+      "FROM per_member;"
+     ],
+     "explain": "<ul><li>About 31 trips in almost two years.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Wet and dry days",
+     "task": "<p>In a step, count the trips of each day. Join the weather, and show the average trips of dry days (rain_mm = 0) and wet days.</p>",
+     "starter": [
+      "-- Trips on dry and wet days"
+     ],
+     "solution": [
+      "WITH daily AS (",
+      "  SELECT trip_date,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY trip_date)",
+      "SELECT CASE",
+      "    WHEN rain_mm = 0",
+      "      THEN 'Dry'",
+      "    ELSE 'Wet'",
+      "  END AS kind,",
+      "  AVG(trips) AS avg_trips",
+      "FROM daily",
+      "JOIN weather",
+      "  ON weather_date = trip_date",
+      "GROUP BY kind;"
+     ],
+     "explain": "<ul><li>About 159 trips on a dry day and 108 on a wet day.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Trips and repairs of each bike",
+     "task": "<p>Make a step with the trips of each bike and a step with its repairs. Show the 5 bikes with the most repairs, with both numbers.</p>",
+     "starter": [
+      "-- Two steps, one join"
+     ],
+     "solution": [
+      "WITH t AS (",
+      "  SELECT bike_id,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY bike_id),",
+      "r AS (",
+      "  SELECT bike_id,",
+      "    COUNT(*) AS repairs",
+      "  FROM repairs",
+      "  GROUP BY bike_id)",
+      "SELECT t.bike_id, trips,",
+      "  repairs",
+      "FROM t",
+      "JOIN r",
+      "  ON r.bike_id = t.bike_id",
+      "ORDER BY repairs DESC",
+      "LIMIT 5;"
+     ],
+     "explain": "<ul><li>Each step has one row for each bike, so nothing is counted twice.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "ranks",
+   "lesson": "rank-with-windows",
+   "title": "Ranking with windows",
+   "intro": "<p>A <strong>window function</strong> adds a column and keeps every row. <strong>RANK()</strong> gives the place, and <strong>PARTITION BY</strong> starts again in every group.</p>",
+   "terms": [
+    {
+     "term": "Window function",
+     "say": "Works out a value from many rows, but keeps every row."
+    },
+    {
+     "term": "RANK()",
+     "say": "Gives equal rows the same place, then skips places."
+    },
+    {
+     "term": "PARTITION BY",
+     "say": "Splits the rows into groups for the window, but keeps every row."
+    }
+   ],
+   "steps": [
+    "Make a step with the numbers that you want to rank.",
+    "Add RANK() OVER (ORDER BY ... DESC).",
+    "For a ranking in each group, add PARTITION BY.",
+    "To keep the top places, filter the ranked step in the main query."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/group-or-window.svg",
+     "alt": "GROUP BY or a window. Four stations have 40, 35, 35 and 20 bikes. GROUP BY area would give one row for each area. A window keeps all four rows and adds a column with the place: 1, 2, 2, 4."
+    }
+   ],
+   "example": {
+    "title": "stations by bikes",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then add PARTITION BY area.</p>",
+    "code": [
+     "SELECT name, bikes,",
+     "  RANK() OVER (",
+     "    ORDER BY bikes DESC)",
+     "    AS place",
+     "FROM stations;"
+    ],
+    "explain": [
+     "Harbour is first with 40 bikes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WHERE RANK() OVER (...) = 1",
+     "why": "The places do not exist yet when WHERE works.",
+     "right": "Rank in a named step, then use WHERE place = 1."
+    },
+    {
+     "wrong": "LIMIT 1 for each group",
+     "why": "LIMIT works on the whole result.",
+     "right": "PARTITION BY and place = 1"
+    }
+   ],
+   "remember": [
+    "GROUP BY makes one row for each group. A window keeps every row.",
+    "ORDER BY inside OVER decides who is first.",
+    "To keep the top places, rank in a named step. Then use WHERE on the step."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The coldest days",
+     "task": "<p>Rank the days by max_temp, the coldest first. Show 10 rows.</p>",
+     "starter": [
+      "-- Coldest days"
+     ],
+     "solution": [
+      "SELECT weather_date,",
+      "  max_temp,",
+      "  RANK() OVER (",
+      "    ORDER BY max_temp)",
+      "    AS place",
+      "FROM weather",
+      "LIMIT 10;"
+     ],
+     "explain": "<ul><li>Days with the same temperature share a place.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The top 3 days of each year",
+     "task": "<p>Show the 3 wettest days of 2025 and of 2026.</p>",
+     "starter": [
+      "-- 3 wettest days each year"
+     ],
+     "solution": [
+      "WITH ranked AS (",
+      "  SELECT weather_date,",
+      "    rain_mm,",
+      "    RANK() OVER (",
+      "      PARTITION BY strftime(",
+      "        '%Y', weather_date)",
+      "      ORDER BY rain_mm DESC)",
+      "      AS place",
+      "  FROM weather)",
+      "SELECT *",
+      "FROM ranked",
+      "WHERE place <= 3;"
+     ],
+     "explain": "<ul><li>PARTITION BY can use a function such as strftime.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The best customer of each station",
+     "task": "<p>For each home station, find the member with the most trips. Show home_station_id, member_id and the trips.</p>",
+     "starter": [
+      "-- Best member of each home"
+     ],
+     "solution": [
+      "WITH counts AS (",
+      "  SELECT m.home_station_id,",
+      "    m.member_id,",
+      "    COUNT(*) AS trips",
+      "  FROM trips t",
+      "  JOIN members m",
+      "    ON m.member_id",
+      "      = t.member_id",
+      "  GROUP BY m.member_id),",
+      "ranked AS (",
+      "  SELECT *, RANK() OVER (",
+      "    PARTITION BY",
+      "      home_station_id",
+      "    ORDER BY trips DESC)",
+      "    AS place",
+      "  FROM counts)",
+      "SELECT home_station_id,",
+      "  member_id, trips",
+      "FROM ranked",
+      "WHERE place = 1;"
+     ],
+     "explain": "<ul><li>Count, rank, keep: three steps.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "moving",
+   "lesson": "running-totals-and-moving-averages",
+   "title": "Running totals and moving averages",
+   "intro": "<p>A <strong>running total</strong> adds up from the first row to this one. A <strong>moving average</strong> uses this row and a few rows before it.</p>",
+   "terms": [
+    {
+     "term": "Running total",
+     "say": "A total that grows with each row."
+    },
+    {
+     "term": "Moving average",
+     "say": "The average of this row and a few rows before it."
+    }
+   ],
+   "steps": [
+    "Make a step with one row for each day or month.",
+    "For a running total: SUM(...) OVER (ORDER BY ...).",
+    "For a moving average: AVG(...) OVER, with ROWS BETWEEN 6 PRECEDING AND CURRENT ROW for 7 days."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/moving-average.svg",
+     "alt": "The trips of each day in August 2026 as a thin blue line that jumps up and down, with a very high point on 15 August, the festival day. A thick red line shows the moving average of 7 days. It is much smoother."
+    }
+   ],
+   "example": {
+    "title": "rain so far in November 2026",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT weather_date, rain_mm,",
+     "  SUM(rain_mm) OVER (",
+     "    ORDER BY weather_date)",
+     "    AS so_far",
+     "FROM weather",
+     "WHERE weather_date",
+     "    >= '2026-11-01';"
+    ],
+    "explain": [
+     "The last row has the rain of the whole month."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SUM(trips) OVER ()",
+     "why": "Without ORDER BY, every row shows the total of all the rows.",
+     "right": "SUM(trips) OVER (ORDER BY month)"
+    },
+    {
+     "wrong": "7 PRECEDING for 7 days",
+     "why": "This uses 8 rows, because the current row counts too.",
+     "right": "6 PRECEDING AND CURRENT ROW"
+    }
+   ],
+   "remember": [
+    "A running total answers “how much so far?”",
+    "A moving average shows the trend and hides the ups and downs of single days.",
+    "The first rows of a moving average use fewer days. Do not trust them too much."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Repair costs so far",
+     "task": "<p>Show repair_date, cost and the running total of the cost, in the order of repair_id.</p>",
+     "starter": [
+      "-- Costs so far"
+     ],
+     "solution": [
+      "SELECT repair_date, cost,",
+      "  SUM(cost) OVER (",
+      "    ORDER BY repair_id)",
+      "    AS so_far",
+      "FROM repairs;"
+     ],
+     "explain": "<ul><li>The last number is the whole bill.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Average temperature of 7 days",
+     "task": "<p>Show weather_date, max_temp and the 7-day moving average.</p>",
+     "starter": [
+      "-- 7-day average"
+     ],
+     "solution": [
+      "SELECT weather_date,",
+      "  max_temp,",
+      "  AVG(max_temp) OVER (",
+      "    ORDER BY weather_date",
+      "    ROWS BETWEEN 6 PRECEDING",
+      "      AND CURRENT ROW)",
+      "    AS avg_7",
+      "FROM weather;"
+     ],
+     "explain": "<ul><li>The average moves slowly from winter to summer.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A new total each year",
+     "task": "<p>Show the trips of each month and a running total that starts again in January. Use PARTITION BY with the year.</p>",
+     "starter": [
+      "-- Running total each year"
+     ],
+     "solution": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y', trip_date)",
+      "      AS year,",
+      "    strftime('%m', trip_date)",
+      "      AS month,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY year, month)",
+      "SELECT year, month, trips,",
+      "  SUM(trips) OVER (",
+      "    PARTITION BY year",
+      "    ORDER BY month) AS so_far",
+      "FROM monthly;"
+     ],
+     "explain": "<ul><li>51,500 at the end of 2025, and 48,500 in November 2026.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "lag",
+   "lesson": "this-month-and-last-month",
+   "title": "LAG and percentage change",
+   "intro": "<p><strong>LAG</strong> brings a value from an earlier row into this row. Then you can work out the change, as a number or as a percentage.</p>",
+   "terms": [
+    {
+     "term": "LAG()",
+     "say": "Gets a value from an earlier row."
+    },
+    {
+     "term": "Percentage change",
+     "say": "How much a number grew or fell, compared with where it started."
+    }
+   ],
+   "steps": [
+    "Make a step with one row for each month.",
+    "Add LAG(...) OVER (ORDER BY month) AS old.",
+    "Work out new - old, or (new - old) * 100.0 / old.",
+    "If there are seasons, use LAG(..., 12)."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/lag.svg",
+     "alt": "LAG brings down the value from the row above. October 2026 has 4,458 trips and November has 3,644. In the row of November, LAG gives 4,458, so the change is minus 814."
+    },
+    {
+     "src": "data-course-2/same-month-last-year.svg",
+     "alt": "Two lines for the trips of each month, one for 2025 and one for 2026. Both rise in summer and fall in winter, and they are close together. November 2026 is far below October 2026, but almost the same as November 2025."
+    }
+   ],
+   "example": {
+    "title": "change of the rain",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT weather_date, rain_mm,",
+     "  rain_mm - LAG(rain_mm)",
+     "    OVER (",
+     "    ORDER BY weather_date)",
+     "    AS change",
+     "FROM weather;"
+    ],
+    "explain": [
+     "A minus sign means less rain than the day before."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "(new - old) * 100.0 / new",
+     "why": "The start is the old number.",
+     "right": "(new - old) * 100.0 / old"
+    },
+    {
+     "wrong": "“Trips fell 18% in November. We must act!”",
+     "why": "They fall every autumn.",
+     "right": "Compare with November of last year."
+    }
+   ],
+   "remember": [
+    "LAG looks at the row before. The first row has nothing before it, so it gets NULL.",
+    "In a percentage change, always divide by the old number.",
+    "If the data has seasons, compare with the same month of last year: <code>LAG(trips, 12)</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Yesterday and today",
+     "task": "<p>Show trip_date, the trips, and the trips of the day before. Use the step daily.</p>",
+     "starter": [
+      "-- Trips and the day before"
+     ],
+     "solution": [
+      "WITH daily AS (",
+      "  SELECT trip_date,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY trip_date)",
+      "SELECT trip_date, trips,",
+      "  LAG(trips) OVER (",
+      "    ORDER BY trip_date)",
+      "    AS day_before",
+      "FROM daily;"
+     ],
+     "explain": "<ul><li>The first day has NULL.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "The biggest jump",
+     "task": "<p>Which day had the biggest rise from the day before? Show one row.</p>",
+     "starter": [
+      "-- Biggest rise"
+     ],
+     "solution": [
+      "WITH daily AS (",
+      "  SELECT trip_date,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY trip_date)",
+      "SELECT trip_date,",
+      "  trips - LAG(trips) OVER (",
+      "    ORDER BY trip_date)",
+      "    AS rise",
+      "FROM daily",
+      "ORDER BY rise DESC",
+      "LIMIT 1;"
+     ],
+     "explain": "<ul><li>The festival day, 15 August 2026.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Harbour, year by year",
+     "task": "<p>For Harbour (station 1), show each month of 2026 with the percentage change from the same month of 2025.</p>",
+     "starter": [
+      "-- Harbour and last year"
+     ],
+     "solution": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      trip_date) AS month,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  WHERE station_id = 1",
+      "  GROUP BY month),",
+      "pair AS (",
+      "  SELECT month, trips,",
+      "    LAG(trips, 12) OVER (",
+      "      ORDER BY month) AS old",
+      "  FROM monthly)",
+      "SELECT month,",
+      "  ROUND((trips - old)",
+      "    * 100.0 / old, 1)",
+      "    AS percent",
+      "FROM pair",
+      "WHERE old IS NOT NULL;"
+     ],
+     "explain": "<ul><li>Harbour grew in most months of 2026.</li></ul>"
+    }
+   ]
+  }
+ ]
+}
