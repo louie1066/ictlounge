@@ -1,0 +1,3204 @@
+{
+ "title": "Section 5 Notes: Tables the Exam Way",
+ "summary": "Notes for Word for IGCSE ICT Section 5: tables from .csv files, sorting, adding and splitting cells, borders, row height, vertical alignment, AutoFit, table styles and the space below, with pages to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "a-table-from-a-csv-file",
+   "lesson": "a-table-from-a-csv-file",
+   "title": "A table from a .csv file",
+   "intro": "<p>A <strong>.csv file</strong> is a text file. Each line is a row, and the commas divide the row into cells. In Word, first insert the text, then convert it to a table.</p>",
+   "terms": [
+    {
+     "term": ".csv file",
+     "say": "A text file with table data. Commas stand between the cells."
+    },
+    {
+     "term": "Text from File",
+     "say": "Puts the text of another file into your document."
+    },
+    {
+     "term": "Convert Text to Table",
+     "say": "Makes a table from lines of text with commas or tabs."
+    },
+    {
+     "term": "Separator",
+     "say": "The sign between two pieces of data, such as a comma."
+    }
+   ],
+   "steps": [
+    "Click where the table goes.",
+    "Click <strong>Insert</strong> &gt; <strong>Object</strong> (arrow) &gt; <strong>Text from File</strong>. Choose <strong>All Files</strong> and the .csv file.",
+    "Select all the new lines.",
+    "Click <strong>Insert</strong> &gt; <strong>Table</strong> &gt; <strong>Convert Text to Table</strong>.",
+    "Check the columns and the separator. Click <strong>OK</strong>."
+   ],
+   "word": {
+    "path": "Insert > Object (arrow) > Text from File",
+    "note": "Choose <strong>All Files</strong> to see a .csv file. If a box asks about the file type, click <strong>OK</strong>. Then select the lines and click <strong>Insert</strong> &gt; <strong>Table</strong> &gt; <strong>Convert Text to Table</strong>. You can also open the file in Excel, copy the cells and paste them in Word."
+   },
+   "images": [
+    {
+     "src": "word-igcse/csv-to-table.svg",
+     "alt": "A csv file has one row on each line, with commas between the cells. Text from File puts it on the page, and Convert Text to Table makes a table with three columns",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The cafe menu",
+    "intro": "<p>Put <strong>cafe.csv</strong> on the empty line and make it a table.</p>",
+    "doc": {
+     "paras": [
+      "The menu of the clock cafe:",
+      "",
+      "We close when the cake is gone."
+     ],
+     "tools": [
+      "insfile",
+      "totable",
+      "select"
+     ],
+     "files": [
+      {
+       "name": "cafe.csv",
+       "paras": [
+        "Drink,Size,Price",
+        "Hot chocolate,small,2.40",
+        "Lemon tea,big,2.10",
+        "Apple juice,small,1.95",
+        "Hot chocolate,big,3.10"
+       ]
+      }
+     ]
+    },
+    "explain": [
+     "Click on the empty line.",
+     "Click <strong>Text from File</strong> and <strong>cafe.csv</strong>.",
+     "Click <strong>Convert Text to Table</strong>, then <strong>OK</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing the data",
+     "why": "It is slow, and a wrong number loses marks.",
+     "right": "Insert the file"
+    },
+    {
+     "wrong": "Selecting the line above too",
+     "why": "It becomes a row of the table.",
+     "right": "Select only the lines with data"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Semicolons",
+     "task": "<p>In this text, <strong>semicolons</strong> divide the data. Convert it to a table with three columns.</p>",
+     "starter": {
+      "paras": [
+       "Drink;Size;Price",
+       "Hot chocolate;small;2.40",
+       "Lemon tea;big;2.10",
+       "Apple juice;small;1.95",
+       "Hot chocolate;big;3.10"
+      ],
+      "tools": [
+       "totable",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Size",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Apple juice",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1.95",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "3.10",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       }
+      ]
+     },
+     "explain": "<ol><li>Click Select All.</li><li>Convert Text to Table: 3 columns, separate at Semicolons.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "From a file",
+     "task": "<p>Insert <strong>cafe.csv</strong> between the two sentences and convert it to a table.</p>",
+     "starter": {
+      "paras": [
+       "The menu of the clock cafe:",
+       "",
+       "We close when the cake is gone."
+      ],
+      "tools": [
+       "insfile",
+       "totable",
+       "select"
+      ],
+      "files": [
+       {
+        "name": "cafe.csv",
+        "paras": [
+         "Drink,Size,Price",
+         "Hot chocolate,small,2.40",
+         "Lemon tea,big,2.10",
+         "Apple juice,small,1.95",
+         "Hot chocolate,big,3.10"
+        ]
+       }
+      ]
+     },
+     "solution": {
+      "paras": [
+       "The menu of the clock cafe:",
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Size",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Apple juice",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1.95",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "3.10",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       "We close when the cake is gone."
+      ]
+     },
+     "explain": "<ol><li>Click on the empty line. Text from File: cafe.csv.</li><li>Convert Text to Table: 3 columns, Commas.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Insert the file as text, then convert the text to a table.",
+    "Check the number of columns before you click OK."
+   ]
+  },
+  {
+   "id": "sort-a-table-and-keep-rows-together",
+   "lesson": "sort-a-table-and-keep-rows-together",
+   "title": "Sort a table and keep rows together",
+   "intro": "<p><strong>Sort</strong> moves whole rows, so every price stays with its drink. If two rows are equal in the first column, the second sort (<strong>Then by</strong>) decides.</p>",
+   "terms": [
+    {
+     "term": "Row data",
+     "say": "All the facts in one row. They belong together."
+    },
+    {
+     "term": "Then by",
+     "say": "The second sort. It is used when two rows are equal."
+    }
+   ],
+   "steps": [
+    "Click in the table.",
+    "Click <strong>Table Layout</strong> &gt; <strong>Sort</strong>.",
+    "Choose <strong>Header row</strong>.",
+    "Choose the column, the type and the order.",
+    "If the task has a second sort, fill in <strong>Then by</strong>. Click <strong>OK</strong>."
+   ],
+   "word": {
+    "path": "Table Layout > Sort",
+    "note": "At the bottom of the box, choose <strong>Header row</strong>."
+   },
+   "images": [
+    {
+     "src": "word-igcse/sort-whole-rows.svg",
+     "alt": "A table of clocks before and after a sort by year. Every row stays together: the name, the room and the year of a clock move as one",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "From cheap to expensive",
+    "intro": "<p>Sort the menu by <strong>Price</strong>, as numbers, in ascending order.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Drink",
+       "f": "ls:1 sa:0",
+       "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+      },
+      {
+       "t": "Size",
+       "f": "ls:1 sa:0",
+       "c": "0,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Price",
+       "f": "ls:1 sa:0",
+       "c": "0,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Hot chocolate",
+       "f": "ls:1 sa:0",
+       "c": "1,0,1,1;none;tlbr"
+      },
+      {
+       "t": "small",
+       "f": "ls:1 sa:0",
+       "c": "1,1,1,1;none;tlbr"
+      },
+      {
+       "t": "2.40",
+       "f": "ls:1 sa:0",
+       "c": "1,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Lemon tea",
+       "f": "ls:1 sa:0",
+       "c": "2,0,1,1;none;tlbr"
+      },
+      {
+       "t": "big",
+       "f": "ls:1 sa:0",
+       "c": "2,1,1,1;none;tlbr"
+      },
+      {
+       "t": "2.10",
+       "f": "ls:1 sa:0",
+       "c": "2,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Apple juice",
+       "f": "ls:1 sa:0",
+       "c": "3,0,1,1;none;tlbr"
+      },
+      {
+       "t": "small",
+       "f": "ls:1 sa:0",
+       "c": "3,1,1,1;none;tlbr"
+      },
+      {
+       "t": "1.95",
+       "f": "ls:1 sa:0",
+       "c": "3,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Hot chocolate",
+       "f": "ls:1 sa:0",
+       "c": "4,0,1,1;none;tlbr"
+      },
+      {
+       "t": "big",
+       "f": "ls:1 sa:0",
+       "c": "4,1,1,1;none;tlbr"
+      },
+      {
+       "t": "3.10",
+       "f": "ls:1 sa:0",
+       "c": "4,2,1,1;none;tlbr"
+      },
+      ""
+     ],
+     "tools": [
+      "sort",
+      "select"
+     ]
+    },
+    "explain": [
+     "Click in the table and click <strong>Sort</strong>.",
+     "Sort by <strong>Price</strong>, <strong>Number</strong>, <strong>Ascending</strong>.",
+     "Check: Apple juice is first."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "No tick at Header row",
+     "why": "The headings move into the table.",
+     "right": "Tick Header row"
+    },
+    {
+     "wrong": "Type: Text for numbers",
+     "why": "12 comes before 9.",
+     "right": "Type: Number"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Expensive first",
+     "task": "<p>Sort by <strong>Price</strong>, as numbers, in <strong>descending</strong> order.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Size",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Apple juice",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1.95",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "3.10",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "sort",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Size",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "3.10",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Apple juice",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1.95",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "explain": "<ol><li>Sort by Price, Number, Descending, with a header row.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Drink, then size",
+     "task": "<p>Sort by <strong>Drink</strong>, then by <strong>Size</strong>. Both are text and ascending.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Size",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Apple juice",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1.95",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "3.10",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "sort",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Size",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Apple juice",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1.95",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "3.10",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "explain": "<ol><li>Sort by Drink, Text, Ascending. Then by Size, Text, Ascending.</li></ol><p>Hot chocolate is there twice: <strong>big</strong> comes before <strong>small</strong>.</p>"
+    }
+   ],
+   "remember": [
+    "Click in the table and use Sort. Never cut and paste one column.",
+    "Tick Header row, so that the top row stays at the top."
+   ]
+  },
+  {
+   "id": "add-delete-and-split-in-the-right-place",
+   "lesson": "add-delete-and-split-in-the-right-place",
+   "title": "Add, delete and split in the right place",
+   "intro": "<p>All these buttons work from the cell with your cursor. So the first step is always: click in the right cell.</p>",
+   "terms": [],
+   "steps": [
+    "Click in the cell beside the new row or column.",
+    "Click <strong>Insert Above</strong>, <strong>Below</strong>, <strong>Left</strong> or <strong>Right</strong>.",
+    "To take something away: <strong>Delete</strong> &gt; <strong>Delete Columns</strong> or <strong>Delete Rows</strong>.",
+    "To divide a cell: <strong>Split Cells</strong>, then the number of columns and rows."
+   ],
+   "word": {
+    "path": "Table Layout > Insert Above, Below, Left or Right",
+    "mouse": "Right-click a cell, then click Insert, Delete Cells or Split Cells",
+    "note": "<strong>Split Cells</strong> asks for the number of columns and rows."
+   },
+   "images": [
+    {
+     "src": "word-igcse/rows-columns-split.svg",
+     "alt": "Left, a new row is added below the Night tour row. Right, one cell is split into two columns, and the other rows do not change",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Try it",
+    "intro": "<p>Add a row, split a cell and delete a column. <strong>Reset</strong> brings the table back.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Drink",
+       "f": "ls:1 sa:0",
+       "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+      },
+      {
+       "t": "Size",
+       "f": "ls:1 sa:0",
+       "c": "0,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Price",
+       "f": "ls:1 sa:0",
+       "c": "0,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Hot chocolate",
+       "f": "ls:1 sa:0",
+       "c": "1,0,1,1;none;tlbr"
+      },
+      {
+       "t": "small",
+       "f": "ls:1 sa:0",
+       "c": "1,1,1,1;none;tlbr"
+      },
+      {
+       "t": "2.40",
+       "f": "ls:1 sa:0",
+       "c": "1,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Lemon tea",
+       "f": "ls:1 sa:0",
+       "c": "2,0,1,1;none;tlbr"
+      },
+      {
+       "t": "big",
+       "f": "ls:1 sa:0",
+       "c": "2,1,1,1;none;tlbr"
+      },
+      {
+       "t": "2.10",
+       "f": "ls:1 sa:0",
+       "c": "2,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Apple juice",
+       "f": "ls:1 sa:0",
+       "c": "3,0,1,1;none;tlbr"
+      },
+      {
+       "t": "small",
+       "f": "ls:1 sa:0",
+       "c": "3,1,1,1;none;tlbr"
+      },
+      {
+       "t": "1.95",
+       "f": "ls:1 sa:0",
+       "c": "3,2,1,1;none;tlbr"
+      },
+      ""
+     ],
+     "tools": [
+      "rows",
+      "splitcells",
+      "select"
+     ]
+    },
+    "explain": [
+     "Click in <strong>Lemon tea</strong> and click <strong>Insert Below</strong>.",
+     "Click in <strong>big</strong> and click <strong>Split Cells</strong>.",
+     "Click in <strong>Price</strong> and click <strong>Delete</strong> &gt; <strong>Delete Columns</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Pressing the Delete key to remove a row",
+     "why": "Only the words go.",
+     "right": "Delete > Delete Rows"
+    },
+    {
+     "wrong": "Splitting with the cursor in the wrong cell",
+     "why": "The table has cells that nobody asked for.",
+     "right": "Undo, then click first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One more drink",
+     "task": "<p>Insert a row directly under <strong>Hot chocolate</strong>: <strong>Water</strong>, <strong>small</strong>, <strong>0.50</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Size",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Apple juice",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1.95",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "rows",
+       "splitcells",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Size",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Water",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "0.50",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Apple juice",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1.95",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "explain": "<ol><li>Click in Hot chocolate. Insert Below. Type the data.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two prices",
+     "task": "<p>Delete the column <strong>Size</strong>. Then split the cell <strong>2.40</strong> into two columns and type <strong>3.10</strong> in the new cell.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Size",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Apple juice",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1.95",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "rows",
+       "splitcells",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,2.6,2.6"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,2;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "3.10",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,2;none;tlbr"
+       },
+       {
+        "t": "Apple juice",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1.95",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,2;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "explain": "<ol><li>Click in Size. Delete Columns.</li><li>Click in 2.40. Split Cells: 2 columns, 1 row. Type 3.10.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Click in the right cell first, then insert, delete or split.",
+    "Read your new text again. It must match the task letter by letter."
+   ]
+  },
+  {
+   "id": "borders-thick-thin-and-hidden",
+   "lesson": "borders-thick-thin-and-hidden",
+   "title": "Borders: thick, thin and hidden",
+   "intro": "<p>The <strong>outside</strong> lines go around the table. The <strong>inside</strong> lines are between the cells. Each can have its own weight, or no line at all.</p>",
+   "terms": [
+    {
+     "term": "Line weight",
+     "say": "How thick a line is, in points."
+    },
+    {
+     "term": "Gridlines",
+     "say": "Light lines that show hidden borders. They do not print."
+    }
+   ],
+   "steps": [
+    "Click in the table, or select the cells.",
+    "Open <strong>Borders and Shading</strong>.",
+    "Choose the width of the line and the sides it belongs to.",
+    "Check <strong>Apply to</strong>: <strong>Table</strong> or <strong>Cell</strong>.",
+    "Click <strong>OK</strong> and look at Print Preview."
+   ],
+   "word": {
+    "path": "Table Design > Borders (arrow) > Borders and Shading",
+    "note": "For two weights, click <strong>Custom</strong>: click the outside lines in the preview with one width, and the inside lines with the other. See hidden lines with <strong>Table Layout</strong> &gt; <strong>View Gridlines</strong>."
+   },
+   "images": [
+    {
+     "src": "word-igcse/borders-of-a-table.svg",
+     "alt": "Three tables. The first has a thick line outside and thin lines inside. The second has only the outside line. The third has no lines, only light dotted gridlines that do not print",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Thick outside",
+    "intro": "<p>Set outside lines of <strong>4.5 pt</strong> and inside lines of <strong>1 pt</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Drink",
+       "f": "ls:1 sa:0",
+       "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+      },
+      {
+       "t": "Size",
+       "f": "ls:1 sa:0",
+       "c": "0,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Price",
+       "f": "ls:1 sa:0",
+       "c": "0,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Hot chocolate",
+       "f": "ls:1 sa:0",
+       "c": "1,0,1,1;none;tlbr"
+      },
+      {
+       "t": "small",
+       "f": "ls:1 sa:0",
+       "c": "1,1,1,1;none;tlbr"
+      },
+      {
+       "t": "2.40",
+       "f": "ls:1 sa:0",
+       "c": "1,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Lemon tea",
+       "f": "ls:1 sa:0",
+       "c": "2,0,1,1;none;tlbr"
+      },
+      {
+       "t": "big",
+       "f": "ls:1 sa:0",
+       "c": "2,1,1,1;none;tlbr"
+      },
+      {
+       "t": "2.10",
+       "f": "ls:1 sa:0",
+       "c": "2,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Apple juice",
+       "f": "ls:1 sa:0",
+       "c": "3,0,1,1;none;tlbr"
+      },
+      {
+       "t": "small",
+       "f": "ls:1 sa:0",
+       "c": "3,1,1,1;none;tlbr"
+      },
+      {
+       "t": "1.95",
+       "f": "ls:1 sa:0",
+       "c": "3,2,1,1;none;tlbr"
+      },
+      ""
+     ],
+     "tools": [
+      "lines",
+      "design",
+      "select"
+     ]
+    },
+    "explain": [
+     "Click in the table.",
+     "Click <strong>Borders and Shading</strong>.",
+     "Choose <strong>4.5 pt</strong> and <strong>1 pt</strong>. Click <strong>OK</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Apply to: Cell",
+     "why": "Only one cell gets the line.",
+     "right": "Apply to: Table"
+    },
+    {
+     "wrong": "Thinking that dotted lines are borders",
+     "why": "Gridlines are not printed.",
+     "right": "Look at Print Preview"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Hide them all",
+     "task": "<p>Hide <strong>all</strong> the lines of the table.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Size",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Apple juice",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1.95",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "lines",
+       "design",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Size",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;"
+       },
+       {
+        "t": "Apple juice",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;"
+       },
+       {
+        "t": "1.95",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;"
+       },
+       ""
+      ]
+     },
+     "explain": "<ol><li>Borders and Shading: Table, No line and No line.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Thick box, shaded top",
+     "task": "<p>Outside lines <strong>3 pt</strong>, inside lines <strong>1 pt</strong>, and <strong>Light Yellow</strong> shading for the header row.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Size",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Apple juice",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1.95",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "lines",
+       "design",
+       "select"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0 bw:3,3,1,1",
+        "c": "0,0,1,1;lightyellow;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Size",
+        "f": "ls:1 sa:0 bw:3,1,1,1",
+        "c": "0,1,1,1;lightyellow;tlbr"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0 bw:3,1,1,3",
+        "c": "0,2,1,1;lightyellow;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0 bw:1,3,1,1",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0 bw:1,1,1,1",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0 bw:1,1,1,3",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0 bw:1,3,1,1",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0 bw:1,1,1,1",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0 bw:1,1,1,3",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Apple juice",
+        "f": "ls:1 sa:0 bw:1,3,3,1",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0 bw:1,1,3,1",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1.95",
+        "f": "ls:1 sa:0 bw:1,1,3,3",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "explain": "<ol><li>Borders and Shading: Table, 3 pt and 1 pt.</li><li>Select the top row. Shading: Light Yellow.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Set the outside and the inside lines, and apply them to the whole table.",
+    "Hidden lines are not printed, so check them in Print Preview."
+   ]
+  },
+  {
+   "id": "row-height-alignment-and-turned-text",
+   "lesson": "row-height-alignment-and-turned-text",
+   "title": "Row height, alignment and turned text",
+   "intro": "<p>A cell has two alignments: <strong>horizontal</strong> (left, center, right) and <strong>vertical</strong> (top, center, bottom). You see the vertical one only if the row is higher than its text.</p>",
+   "terms": [
+    {
+     "term": "Row height",
+     "say": "How tall a row is, in centimeters."
+    },
+    {
+     "term": "Vertical alignment",
+     "say": "Where the text is in a cell: top, center or bottom."
+    },
+    {
+     "term": "Text direction",
+     "say": "Turns the text of a cell so that it reads up or down."
+    }
+   ],
+   "steps": [
+    "Select the rows or cells.",
+    "Type the height at <strong>Table Layout</strong> &gt; <strong>Height</strong>.",
+    "Click one of the nine <strong>Alignment</strong> buttons.",
+    "To turn the text, click <strong>Text Direction</strong> until it is right."
+   ],
+   "word": {
+    "path": "Table Layout > Height, Alignment and Text Direction",
+    "note": "The <strong>Alignment</strong> group has nine buttons, one for each place in the cell. Each click on <strong>Text Direction</strong> turns the text by 90 degrees."
+   },
+   "images": [
+    {
+     "src": "word-igcse/inside-a-cell.svg",
+     "alt": "A table row that is 2 centimeters high. The text of one cell is at the top, of one in the middle and of one at the bottom. The first cell of the table has text that reads up",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Tall rows",
+    "intro": "<p>Make all the rows <strong>1.4 cm</strong> high, then try the vertical alignments.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Drink",
+       "f": "ls:1 sa:0",
+       "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+      },
+      {
+       "t": "Size",
+       "f": "ls:1 sa:0",
+       "c": "0,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Price",
+       "f": "ls:1 sa:0",
+       "c": "0,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Hot chocolate",
+       "f": "ls:1 sa:0",
+       "c": "1,0,1,1;none;tlbr"
+      },
+      {
+       "t": "small",
+       "f": "ls:1 sa:0",
+       "c": "1,1,1,1;none;tlbr"
+      },
+      {
+       "t": "2.40",
+       "f": "ls:1 sa:0",
+       "c": "1,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Lemon tea",
+       "f": "ls:1 sa:0",
+       "c": "2,0,1,1;none;tlbr"
+      },
+      {
+       "t": "big",
+       "f": "ls:1 sa:0",
+       "c": "2,1,1,1;none;tlbr"
+      },
+      {
+       "t": "2.10",
+       "f": "ls:1 sa:0",
+       "c": "2,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Apple juice",
+       "f": "ls:1 sa:0",
+       "c": "3,0,1,1;none;tlbr"
+      },
+      {
+       "t": "small",
+       "f": "ls:1 sa:0",
+       "c": "3,1,1,1;none;tlbr"
+      },
+      {
+       "t": "1.95",
+       "f": "ls:1 sa:0",
+       "c": "3,2,1,1;none;tlbr"
+      },
+      ""
+     ],
+     "tools": [
+      "cells",
+      "align",
+      "select",
+      "rows"
+     ]
+    },
+    "explain": [
+     "Click <strong>Row Height</strong>, choose <strong>All rows</strong> and type <strong>1.4</strong>.",
+     "Click <strong>Select</strong> &gt; <strong>Select Table</strong>.",
+     "Try <strong>Bottom</strong> and <strong>Center</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Pressing Enter to make a row taller",
+     "why": "The height is not exact.",
+     "right": "Type the height"
+    },
+    {
+     "wrong": "Only one alignment",
+     "why": "The task said horizontally and vertically.",
+     "right": "Two settings, or the middle button in Word"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A high header row",
+     "task": "<p>Make the header row <strong>2 cm</strong> high, with its text at the <strong>bottom</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Size",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Apple juice",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1.95",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "cells",
+       "align",
+       "select",
+       "rows"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0 rh:2 va:b",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Size",
+        "f": "ls:1 sa:0 rh:2 va:b",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0 rh:2 va:b",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Apple juice",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1.95",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "explain": "<ol><li>Click in the top row. Select Row. Row Height: 2, Selected rows.</li><li>Vertical Alignment: Bottom.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "In the middle",
+     "task": "<p>All the rows are <strong>1.2 cm</strong> high. The text of all the cells is centered <strong>vertically</strong>, and in the header row also <strong>horizontally</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Size",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Apple juice",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1.95",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "cells",
+       "align",
+       "select",
+       "rows"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0 rh:1.2 va:m al:center",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Size",
+        "f": "ls:1 sa:0 rh:1.2 va:m al:center",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0 rh:1.2 va:m al:center",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0 rh:1.2 va:m",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0 rh:1.2 va:m",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0 rh:1.2 va:m",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0 rh:1.2 va:m",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "big",
+        "f": "ls:1 sa:0 rh:1.2 va:m",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0 rh:1.2 va:m",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Apple juice",
+        "f": "ls:1 sa:0 rh:1.2 va:m",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "small",
+        "f": "ls:1 sa:0 rh:1.2 va:m",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "1.95",
+        "f": "ls:1 sa:0 rh:1.2 va:m",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ]
+     },
+     "explain": "<ol><li>Row Height: All rows, 1.2.</li><li>Select Table. Vertical Alignment: Center.</li><li>Select the top row. Click Center.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Select the cells first, then change the height or the alignment.",
+    "Vertical is up and down. Horizontal is left and right."
+   ]
+  },
+  {
+   "id": "make-the-table-fit-its-column",
+   "lesson": "make-the-table-fit-its-column",
+   "title": "Make the table fit its column",
+   "intro": "<p>In a page with columns, a table must stay inside its own column. <strong>AutoFit Window</strong> makes it exactly as wide as the text. Or type the widths yourself: together they must not be more than the column.</p>",
+   "terms": [
+    {
+     "term": "AutoFit Window",
+     "say": "Makes the table exactly as wide as the text around it."
+    }
+   ],
+   "steps": [
+    "Click in the table.",
+    "Click <strong>Table Layout</strong> &gt; <strong>AutoFit</strong> &gt; <strong>AutoFit Window</strong>.",
+    "Look for words that are cut in two.",
+    "If you find one, make that column wider and another one narrower."
+   ],
+   "word": {
+    "path": "Table Layout > AutoFit > AutoFit Window",
+    "note": "In columns, <strong>AutoFit Window</strong> uses the width of the text column."
+   },
+   "images": [
+    {
+     "src": "word-igcse/fit-the-column.svg",
+     "alt": "Two pages with two columns of text. On the left page, the table is wider than its column and goes over the edge of the paper. On the right page, AutoFit Window makes the table as wide as the column",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Make it fit",
+    "intro": "<p>The menu is 12 cm wide, and its column is 7.9 cm wide. Make it fit.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Clock Cafe",
+       "look": "b f:georgia s:24",
+       "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+      },
+      {
+       "t": " ",
+       "f": "sx:1,1.25,,0;0;2,2,2,2;0"
+      },
+      {
+       "t": "Sit under the station clock and drink something warm. The cakes are fresh every morning at nine.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "Drink",
+       "f": "ls:1 sa:0",
+       "c": "0,0,1,1;none;tlbr;1;7,5"
+      },
+      {
+       "t": "Price",
+       "f": "ls:1 sa:0",
+       "c": "0,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Hot chocolate",
+       "f": "ls:1 sa:0",
+       "c": "1,0,1,1;none;tlbr"
+      },
+      {
+       "t": "2.40",
+       "f": "ls:1 sa:0",
+       "c": "1,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Lemon tea",
+       "f": "ls:1 sa:0",
+       "c": "2,0,1,1;none;tlbr"
+      },
+      {
+       "t": "2.10",
+       "f": "ls:1 sa:0",
+       "c": "2,1,1,1;none;tlbr"
+      },
+      {
+       "t": "On rainy days, the second cup is free.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "The clock in the cafe is five minutes fast, so that nobody misses the last bus.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": " ",
+       "f": "sx:2,1.2,,0;0;2,2,2,2;0"
+      },
+      {
+       "t": "Book your place at the front door before six.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      }
+     ],
+     "page": {
+      "flow": true,
+      "margins": [
+       2,
+       2,
+       2,
+       2
+      ]
+     },
+     "tools": [
+      "fit",
+      "width",
+      "select",
+      "print"
+     ],
+     "styles": {
+      "x-LC-Title": {
+       "l": "b f:georgia s:24",
+       "f": "al:center ls:1 sb:0 sa:12"
+      },
+      "x-LC-Body": {
+       "l": "f:calibri s:11",
+       "f": "al:justify ls:1.2 sa:6"
+      }
+     }
+    },
+    "explain": [
+     "Click in the table.",
+     "Click <strong>AutoFit</strong> &gt; <strong>AutoFit Window</strong>.",
+     "Try <strong>AutoFit Contents</strong> too."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Making the letters smaller",
+     "why": "The style of the table is wrong then.",
+     "right": "Change the widths"
+    },
+    {
+     "wrong": "Dragging the lines by eye",
+     "why": "The width is never exact.",
+     "right": "AutoFit Window, or type the numbers"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "As wide as the text",
+     "task": "<p>Make the table exactly as wide as the text column.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Clock Cafe",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "Sit under the station clock and drink something warm. The cakes are fresh every morning at nine.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;7,5"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "On rainy days, the second cup is free.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The clock in the cafe is five minutes fast, so that nobody misses the last bus.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:2,1.2,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "Book your place at the front door before six.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "tools": [
+       "fit",
+       "width",
+       "select",
+       "print"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Clock Cafe",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "Sit under the station clock and drink something warm. The cakes are fresh every morning at nine.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;4.61,3.29"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "On rainy days, the second cup is free.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The clock in the cafe is five minutes fast, so that nobody misses the last bus.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:2,1.2,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "Book your place at the front door before six.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "explain": "<ol><li>Click in the table. AutoFit: AutoFit Window.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Exact widths",
+     "task": "<p>Make the first column <strong>5 cm</strong> and the second column <strong>2.5 cm</strong> wide.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Clock Cafe",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "Sit under the station clock and drink something warm. The cakes are fresh every morning at nine.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;7,5"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "On rainy days, the second cup is free.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The clock in the cafe is five minutes fast, so that nobody misses the last bus.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:2,1.2,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "Book your place at the front door before six.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "tools": [
+       "fit",
+       "width",
+       "select",
+       "print"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Clock Cafe",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "Sit under the station clock and drink something warm. The cakes are fresh every morning at nine.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Drink",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5,2.5"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Hot chocolate",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2.40",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Lemon tea",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2.10",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "On rainy days, the second cup is free.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The clock in the cafe is five minutes fast, so that nobody misses the last bus.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:2,1.2,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "Book your place at the front door before six.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        2,
+        2,
+        2,
+        2
+       ]
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     },
+     "explain": "<ol><li>Click in Drink. Width: 5.</li><li>Click in Price. Width: 2.5.</li></ol>"
+    }
+   ],
+   "remember": [
+    "A table must not be wider than its column.",
+    "Look for words that are cut in two after you make a table narrow."
+   ]
+  },
+  {
+   "id": "table-style-and-space-below",
+   "lesson": "table-style-and-space-below",
+   "title": "Table style and space below",
+   "intro": "<p>A house style can have a style for tables, such as <strong>LC-Table</strong>. Select the whole table first, so that every cell gets it.</p><p>The space below a table is the setting <strong>Before</strong> on the paragraph under it.</p>",
+   "terms": [],
+   "steps": [
+    "Select the whole table.",
+    "Choose the style in the <strong>Styles</strong> list.",
+    "Click in the paragraph under the table.",
+    "Open the <strong>Paragraph</strong> box and type the space at <strong>Before</strong>."
+   ],
+   "word": {
+    "path": "Home > Styles (small arrow)",
+    "note": "Select the whole table with the small square at its top left corner. In Word, <strong>Table Design</strong> has table styles too. A task with a style name means a style in the <strong>Styles</strong> list."
+   },
+   "images": [
+    {
+     "src": "word-igcse/space-below-a-table.svg",
+     "alt": "A table with a paragraph below it. A double arrow between them shows 12 points. The space is set as Before on the paragraph under the table",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Style and space",
+    "intro": "<p>Give the table the style <strong>LC-Table</strong>. Then set <strong>10 pt</strong> below it.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Tickets and Times",
+       "look": "b f:georgia s:24",
+       "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+      },
+      {
+       "t": "Buy your ticket at the front door. The ticket machine is a clock too, so please wait until it has finished chiming.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "Day",
+       "f": "ls:1 sa:0",
+       "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+      },
+      {
+       "t": "Opens",
+       "f": "ls:1 sa:0",
+       "c": "0,1,1,1;none;tlbr"
+      },
+      {
+       "t": "Closes",
+       "f": "ls:1 sa:0",
+       "c": "0,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Monday",
+       "f": "ls:1 sa:0",
+       "c": "1,0,1,1;none;tlbr"
+      },
+      {
+       "t": "10:00",
+       "f": "ls:1 sa:0",
+       "c": "1,1,1,1;none;tlbr"
+      },
+      {
+       "t": "17:00",
+       "f": "ls:1 sa:0",
+       "c": "1,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Friday",
+       "f": "ls:1 sa:0",
+       "c": "2,0,1,1;none;tlbr"
+      },
+      {
+       "t": "12:00",
+       "f": "ls:1 sa:0",
+       "c": "2,1,1,1;none;tlbr"
+      },
+      {
+       "t": "21:00",
+       "f": "ls:1 sa:0",
+       "c": "2,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Sunday",
+       "f": "ls:1 sa:0",
+       "c": "3,0,1,1;none;tlbr"
+      },
+      {
+       "t": "11:00",
+       "f": "ls:1 sa:0",
+       "c": "3,1,1,1;none;tlbr"
+      },
+      {
+       "t": "16:00",
+       "f": "ls:1 sa:0",
+       "c": "3,2,1,1;none;tlbr"
+      },
+      {
+       "t": "Children under five do not need a ticket. Clocks do not need a ticket.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      },
+      {
+       "t": "Groups",
+       "look": "b i f:arial s:14",
+       "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+      },
+      {
+       "t": "Write to us two weeks before your visit.",
+       "look": "f:calibri s:11",
+       "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+      }
+     ],
+     "tools": [
+      "styles",
+      "para",
+      "design",
+      "select"
+     ],
+     "styles": {
+      "x-LC-Title": {
+       "l": "b f:georgia s:24",
+       "f": "al:center ls:1 sb:0 sa:12"
+      },
+      "x-LC-Body": {
+       "l": "f:calibri s:11",
+       "f": "al:justify ls:1.2 sa:6"
+      },
+      "x-LC-Subhead": {
+       "l": "b i f:arial s:14",
+       "f": "ls:1 sb:12 sa:6"
+      },
+      "x-LC-Table": {
+       "l": "f:calibri s:10",
+       "f": "ls:1 sa:0"
+      }
+     }
+    },
+    "explain": [
+     "Click in the table. <strong>Select</strong> &gt; <strong>Select Table</strong>.",
+     "<strong>Styles</strong> &gt; <strong>LC-Table</strong>.",
+     "Click under the table. <strong>Paragraph box</strong>, <strong>Before</strong>: <strong>10</strong>."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "An empty line under the table",
+     "why": "It is not an exact space, and it can start a new page.",
+     "right": "Before, on the next paragraph"
+    },
+    {
+     "wrong": "The style in one cell only",
+     "why": "The other cells look different.",
+     "right": "Select Table first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The style",
+     "task": "<p>Apply the style <strong>LC-Table</strong> to every cell.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Tickets and Times",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Buy your ticket at the front door. The ticket machine is a clock too, so please wait until it has finished chiming.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Opens",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Closes",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "17:00",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "21:00",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sunday",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "11:00",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "16:00",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Children under five do not need a ticket. Clocks do not need a ticket.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Groups",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Write to us two weeks before your visit.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "tools": [
+       "styles",
+       "para",
+       "design",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Table": {
+        "l": "f:calibri s:10",
+        "f": "ls:1 sa:0"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Tickets and Times",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Buy your ticket at the front door. The ticket machine is a clock too, so please wait until it has finished chiming.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Day",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Opens",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Closes",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "17:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "21:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sunday",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "11:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "16:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Children under five do not need a ticket. Clocks do not need a ticket.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Groups",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Write to us two weeks before your visit.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Table": {
+        "l": "f:calibri s:10",
+        "f": "ls:1 sa:0"
+       }
+      }
+     },
+     "explain": "<ol><li>Select Table. Styles: LC-Table.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "The space",
+     "task": "<p>Set <strong>18 pt</strong> of space below the table. Do not change any other paragraph.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Tickets and Times",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Buy your ticket at the front door. The ticket machine is a clock too, so please wait until it has finished chiming.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Day",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Opens",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Closes",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "17:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "21:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sunday",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "11:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "16:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Children under five do not need a ticket. Clocks do not need a ticket.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Groups",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Write to us two weeks before your visit.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "tools": [
+       "styles",
+       "para",
+       "design",
+       "select"
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Table": {
+        "l": "f:calibri s:10",
+        "f": "ls:1 sa:0"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Tickets and Times",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Buy your ticket at the front door. The ticket machine is a clock too, so please wait until it has finished chiming.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Day",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Opens",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Closes",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "17:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "12:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "21:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Sunday",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "11:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "16:00",
+        "look": "f:calibri s:10",
+        "f": "st:x-LC-Table ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Children under five do not need a ticket. Clocks do not need a ticket.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6 sb:18"
+       },
+       {
+        "t": "Groups",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Write to us two weeks before your visit.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Table": {
+        "l": "f:calibri s:10",
+        "f": "ls:1 sa:0"
+       }
+      }
+     },
+     "explain": "<ol><li>Click in Children under five. Paragraph box: Before 18.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Select the whole table before you apply the table style.",
+    "Set the space below a table as Before on the next paragraph."
+   ]
+  }
+ ]
+}

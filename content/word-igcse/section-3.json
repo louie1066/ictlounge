@@ -1,0 +1,3818 @@
+{
+ "lessons": [
+  {
+   "id": "which-break-and-why",
+   "title": "Page, Section and Column Breaks",
+   "summary": "Choose the right break, and say why.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Three kinds of breaks",
+     "html": "<p>You know the page break. There are two more kinds.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Section",
+       "say": "A part of a document with its own page settings, such as columns or margins."
+      },
+      {
+       "word": "Section break",
+       "say": "A mark that ends one section and starts the next one."
+      },
+      {
+       "word": "Column break",
+       "say": "Moves the text after it to the top of the next column."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/which-break.svg",
+      "alt": "Four kinds of breaks. Page: the rest starts on a new page, with the same layout. Column: the rest starts at the top of the next column. Section, Next Page: a new page and a new layout, such as landscape. Section, Continuous: the same page, but a new layout, such as two columns. If the layout changes, use a section break. If only the place changes, use a page or column break",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Why do you need sections? Without them, a setting such as two columns changes the <strong>whole</strong> document.</p>",
+     "word": {
+      "path": "Layout > Breaks",
+      "note": "The page break and the column break are at the top of the list. The section breaks are under them. Click <strong>¶</strong> on the Home tab to see every break."
+     },
+     "cheat": [
+      {
+       "code": "Layout > Breaks",
+       "say": "Page, column and section breaks"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Page 4 needs to be landscape, and the other pages portrait. Which break do you use?",
+     "options": [
+      "A next page section break",
+      "A page break",
+      "A column break",
+      "A continuous section break"
+     ],
+     "answer": 0,
+     "explain": "The layout changes, so you need a section. It also needs a new page."
+    },
+    {
+     "type": "learn",
+     "title": "See the breaks",
+     "html": "<p>This page has breaks already. You just cannot see them.</p><ol><li>Click <strong>¶</strong>. How many section breaks are there?</li><li>Click at the start of <strong>A clock comes home</strong> and press <kbd>Backspace</kbd>. What happens to the text above?</li><li>Click <strong>Undo</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:2,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "Write to us",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Do you have a story about a clock? Send it to the museum, and we may print it next month.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "after": "<p>When you delete a section break, the text above it gets the layout of the section <strong>below</strong>. So the title went into two columns too.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: purpose of a break",
+      "note": "Theory questions can ask what a break is for. Name what changes: the page, the column or the layout."
+     },
+     "cheat": [
+      {
+       "code": "Backspace after a break",
+       "say": "Deletes the break"
+      }
+     ],
+     "remember": [
+      "If the layout changes, use a section break.",
+      "If only the place of the text changes, use a page break or a column break."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The text after a column break moves. Where does it go?",
+     "options": [
+      "To the top of the next column",
+      "To the next page",
+      "To the end of the document",
+      "Into the footer"
+     ],
+     "answer": 0,
+     "explain": "If there is no next column on the page, it goes to the first column of the next page."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "New layout, same page: a",
+      "[[continuous]] section break.",
+      "Same layout, new page: a",
+      "[[page]] break."
+     ],
+     "extra": [
+      "column",
+      "footer"
+     ],
+     "explain": "A section break is needed only when the layout changes."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong break",
+     "html": "<p><strong>Write to us</strong> should be on page 2, with the same layout. Somebody used a <strong>column break</strong> and pressed <kbd>Enter</kbd> a few times.</p><ol><li>Take away the column break and the empty lines.</li><li>Put a <strong>page break</strong> above <strong>Write to us</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       " ",
+       "",
+       "",
+       {
+        "t": "Write to us",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Do you have a story about a clock? Send it to the museum, and we may print it next month.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ],
+      "marks": true
+     },
+     "hint": "Click ¶ to see the marks. Click at the start of Write to us and press Backspace until everything above it is gone.",
+     "checks": [
+      {
+       "type": "break_before",
+       "label": "There is a page break above “Write to us”",
+       "fail": "“Write to us” {got}. Click at the start of it, then use Breaks.",
+       "with": "Write to us",
+       "brk": "page"
+      },
+      {
+       "type": "breaks",
+       "label": "There is no column break left",
+       "fail": "There is still {got} column break. Click after it and press Backspace.",
+       "brk": "col",
+       "is": 0
+      },
+      {
+       "type": "no_blank_lines",
+       "label": "There are no empty lines between the paragraphs",
+       "fail": "Your page has {got} empty line(s). Click on the empty line and press Backspace."
+      }
+     ],
+     "solution": [
+      "Click at the start of Write to us. Press Backspace until the empty lines and the column break are gone.",
+      "Click at the start of “Write to us”. Click Breaks, then Page."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       "\f",
+       {
+        "t": "Write to us",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Do you have a story about a clock? Send it to the museum, and we may print it next month.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three breaks",
+     "html": "<p>Put the right break in each place.</p><ol><li><strong>A clock comes home</strong>: a new section starts here, on the <strong>same</strong> page.</li><li><strong>The night of the bells</strong>: a new <strong>page</strong>, with the same layout.</li><li><strong>Write to us</strong>: a new section on a <strong>new page</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Write to us",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Do you have a story about a clock? Send it to the museum, and we may print it next month.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "hint": "Always click at the start of the line first.",
+     "checks": [
+      {
+       "type": "break_before",
+       "label": "There is a continuous section break above “A clock comes home”",
+       "fail": "“A clock comes home” {got}. Click at the start of it, then use Breaks.",
+       "with": "A clock comes home",
+       "brk": "cont"
+      },
+      {
+       "type": "break_before",
+       "label": "There is a page break above “The night of the bells”",
+       "fail": "“The night of the bells” {got}. Click at the start of it, then use Breaks.",
+       "with": "The night of the bells",
+       "brk": "page"
+      },
+      {
+       "type": "break_before",
+       "label": "There is a next page section break above “Write to us”",
+       "fail": "“Write to us” {got}. Click at the start of it, then use Breaks.",
+       "with": "Write to us",
+       "brk": "next"
+      },
+      {
+       "type": "text",
+       "label": "All the stories are still there",
+       "fail": "Some text is missing. Click Undo.",
+       "has": "and we may print it next month"
+      }
+     ],
+     "solution": [
+      "Click at the start of “A clock comes home”. Click Breaks, then Section Breaks: Continuous.",
+      "Click at the start of “The night of the bells”. Click Breaks, then Page.",
+      "Click at the start of “Write to us”. Click Breaks, then Section Breaks: Next Page."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       "\f",
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "Write to us",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Do you have a story about a clock? Send it to the museum, and we may print it next month.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "a-continuous-section-break",
+   "title": "A Continuous Section Break",
+   "summary": "Change the layout in the middle of a page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A title over two columns",
+     "html": "<p>In a newspaper, the title goes across the page, and the stories are in columns under it. For this, the page needs two sections.</p><!--term--><!--term--><ol><li>Click at the start of <strong>A clock comes home</strong>.</li><li>Click <strong>Breaks</strong> &gt; <strong>Section Breaks: Continuous</strong>.</li><li>Click <strong>Columns</strong> &gt; <strong>Two</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Continuous section break",
+       "say": "Starts a new section on the same page."
+      },
+      {
+       "word": "Next page section break",
+       "say": "Starts a new section on a new page."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/sections-of-a-page.svg",
+      "alt": "One page with three sections. Section 1 has the title in one column. Section 2 has two columns. Section 3 has one column again. A continuous section break stands between them",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Who stopped the tower clock?",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "For two days, the tower clock stopped at four in the morning. Imani climbed up with a lamp and found the reason: a spider had made her web between two wheels. The spider now lives in the garden, and the clock is right again.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "after": "<p>The title and the first paragraph stay in one column, because they are in another section.</p>",
+     "word": {
+      "path": "Layout > Breaks > Continuous",
+      "note": "Click at the start of the first paragraph of the new section before you do this."
+     },
+     "cheat": [
+      {
+       "code": "Breaks > Continuous",
+       "say": "New layout on the same page"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You click Two Columns, and the title goes into a column too. What did you forget?",
+     "options": [
+      "A section break under the title",
+      "A page break above the title",
+      "A bigger font for the title",
+      "A header with the title"
+     ],
+     "answer": 0,
+     "explain": "Without a section break, the whole document is one section."
+    },
+    {
+     "type": "learn",
+     "title": "Back to one column",
+     "html": "<p>The last part should go across the page again. So it needs one more section.</p><ol><li>Click at the start of <strong>Write to us</strong>.</li><li>Add a <strong>continuous</strong> section break.</li><li>Click <strong>Columns</strong> &gt; <strong>One</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Who stopped the tower clock?",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "For two days, the tower clock stopped at four in the morning. Imani climbed up with a lamp and found the reason: a spider had made her web between two wheels. The spider now lives in the garden, and the clock is right again.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Write to us",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Do you have a story about a clock? Send it to the museum, and we may print it next month.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "cols": 2
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "after": "<p>Did you see it? As soon as a continuous break ends the section, Word makes the two columns the <strong>same length</strong>.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: where the columns start",
+      "note": "Read the task carefully: the title and the first paragraph are often <strong>not</strong> in columns."
+     },
+     "cheat": [
+      {
+       "code": "Continuous break after columns",
+       "say": "Makes the columns the same length"
+      }
+     ],
+     "remember": [
+      "A continuous section break changes the layout on the same page.",
+      "Turn on Show/Hide to see your breaks."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A page has a title, then two columns, then one wide paragraph at the end. How many sections does it have?",
+     "options": [
+      "3",
+      "1",
+      "2",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "One column, two columns, one column: the layout changes twice, so there are two breaks and three sections."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "A [[continuous]] break stays on",
+      "the same page.",
+      "To see breaks, click",
+      "[[Show/Hide]]."
+     ],
+     "extra": [
+      "next page",
+      "Columns"
+     ],
+     "explain": "Two breaks make three sections."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the title is in a column",
+     "html": "<p>The title and the first paragraph should go across the page. The stories should stay in <strong>two</strong> columns.</p><p>Correct the layout.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "cols": 2
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "hint": "Put a continuous break at the start of A clock comes home. Then click in the title and choose Columns, One.",
+     "checks": [
+      {
+       "type": "break_before",
+       "label": "There is a continuous section break above “A clock comes home”",
+       "fail": "“A clock comes home” {got}. Click at the start of it, then use Breaks.",
+       "with": "A clock comes home",
+       "brk": "cont"
+      },
+      {
+       "type": "section",
+       "label": "The title is in one column",
+       "fail": "The part with “Museum News” {got}. Click in the title. Then choose Columns, One.",
+       "with": "Museum News",
+       "is": {
+        "cols": 1
+       }
+      },
+      {
+       "type": "section",
+       "label": "The stories are in two columns",
+       "fail": "The part with “A clock comes home” {got}. Click in a story. Then choose Columns, Two.",
+       "with": "A clock comes home",
+       "is": {
+        "cols": 2
+       }
+      }
+     ],
+     "solution": [
+      "Click at the start of “A clock comes home”. Click Breaks, then Section Breaks: Continuous.",
+      "Click in the title. Click Columns, One."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "cols": 2
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: one, two, one",
+     "html": "<p>Give this page three sections.</p><ul><li>The title and the first paragraph: <strong>one</strong> column</li><li>The three stories: <strong>two</strong> columns</li><li><strong>Write to us</strong> and its text: <strong>one</strong> column</li></ul>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Who stopped the tower clock?",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "For two days, the tower clock stopped at four in the morning. Imani climbed up with a lamp and found the reason: a spider had made her web between two wheels. The spider now lives in the garden, and the clock is right again.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Write to us",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Do you have a story about a clock? Send it to the museum, and we may print it next month.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "hint": "First add both continuous breaks. Then click in a story and choose Two.",
+     "checks": [
+      {
+       "type": "break_before",
+       "label": "There is a continuous section break above “A clock comes home”",
+       "fail": "“A clock comes home” {got}. Click at the start of it, then use Breaks.",
+       "with": "A clock comes home",
+       "brk": "cont"
+      },
+      {
+       "type": "break_before",
+       "label": "There is a continuous section break above “Write to us”",
+       "fail": "“Write to us” {got}. Click at the start of it, then use Breaks.",
+       "with": "Write to us",
+       "brk": "cont"
+      },
+      {
+       "type": "section",
+       "label": "The title is in one column",
+       "fail": "The part with “Museum News” {got}. Click in it and choose Columns, One.",
+       "with": "Museum News",
+       "is": {
+        "cols": 1
+       }
+      },
+      {
+       "type": "section",
+       "label": "The stories are in two columns",
+       "fail": "The part with “The night of the bells” {got}. Click in a story and choose Columns, Two.",
+       "with": "The night of the bells",
+       "is": {
+        "cols": 2
+       }
+      },
+      {
+       "type": "section",
+       "label": "The last part is in one column",
+       "fail": "The part with “Write to us” {got}. Click in it and choose Columns, One.",
+       "with": "Write to us",
+       "is": {
+        "cols": 1
+       }
+      },
+      {
+       "type": "text",
+       "label": "All the stories are still there",
+       "fail": "Some text is missing. Click Undo.",
+       "has": "and we may print it next month"
+      }
+     ],
+     "solution": [
+      "Click at the start of “A clock comes home”. Click Breaks, then Section Breaks: Continuous.",
+      "Click at the start of “Write to us”. Click Breaks, then Section Breaks: Continuous.",
+      "Click in a story. Click Columns, Two."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Who stopped the tower clock?",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "For two days, the tower clock stopped at four in the morning. Imani climbed up with a lamp and found the reason: a spider had made her web between two wheels. The spider now lives in the garden, and the clock is right again.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:2,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "Write to us",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Do you have a story about a clock? Send it to the museum, and we may print it next month.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "two-columns-with-exact-spacing",
+   "title": "Two Columns with Exact Spacing",
+   "summary": "Set the number of columns and the space between them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "More Columns",
+     "html": "<p>The button <strong>Two</strong> always makes the same space between the columns: 1.25 cm. An exam task gives you another number.</p><!--term--><!--term--><ol><li>Click in a story.</li><li>Click <strong>Columns</strong> &gt; <strong>More Columns</strong>.</li><li>Type <strong>2</strong> columns and <strong>3</strong> cm at <strong>Spacing</strong>. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Columns",
+       "say": "Strips of text side by side, as in a newspaper."
+      },
+      {
+       "word": "Spacing (columns)",
+       "say": "The empty space between two columns."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/space-between-columns.svg",
+      "alt": "Two columns of 7 centimeters with 2 centimeters between them. The spacing is the empty space in the middle. The Columns box has fields for the number, the width and the spacing",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "after": "<p>The columns got narrower, because the space between them is bigger.</p>",
+     "word": {
+      "path": "Layout > Columns > More Columns",
+      "note": "If you select the text first, <strong>Apply to</strong> says <strong>Selected text</strong>. Then Word adds the section breaks for you."
+     },
+     "cheat": [
+      {
+       "code": "Columns > More Columns",
+       "say": "Exact number, width and spacing"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The text area is 16 cm wide. You need two equal columns with 2 cm between them. How wide is each column?",
+     "options": [
+      "7 cm",
+      "8 cm",
+      "6 cm",
+      "9 cm"
+     ],
+     "answer": 0,
+     "explain": "16 - 2 = 14, and half of 14 is 7. Word works this out for you."
+    },
+    {
+     "type": "learn",
+     "title": "A faster way: select first",
+     "html": "<p>If you <strong>select</strong> the text first, Word adds the section breaks by itself.</p><ol><li>Select from <strong>A clock comes home</strong> to the end of the story about the bells.</li><li>Click <strong>Columns</strong> &gt; <strong>More Columns</strong>. Look at <strong>Apply to</strong>: it says <strong>Selected text</strong>.</li><li>Type <strong>2</strong> columns and <strong>1</strong> cm. Click <strong>OK</strong>.</li><li>Click <strong>¶</strong> to see the two breaks.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Write to us",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Do you have a story about a clock? Send it to the museum, and we may print it next month.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "after": "<p>Both ways are fine. Selecting is faster, but check the breaks at the end.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: exact spacing",
+      "note": "The space between columns is often worth a mark of its own. Read the number and the unit: 1 cm is not the same as 1.25 cm."
+     },
+     "cheat": [
+      {
+       "code": "Select, then Columns",
+       "say": "Word adds the section breaks"
+      }
+     ],
+     "remember": [
+      "Use More Columns to type the exact spacing.",
+      "Check Apply to before you click OK."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You change the spacing from 1 cm to 2 cm. The columns stay equal. What happens to their width?",
+     "options": [
+      "They get narrower",
+      "They get wider",
+      "They stay the same",
+      "One column disappears"
+     ],
+     "answer": 0,
+     "explain": "The margins do not move, so the extra space has to come from the columns."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The gap between columns is",
+      "the [[spacing]].",
+      "For exact numbers, click",
+      "[[More Columns]]."
+     ],
+     "extra": [
+      "margin",
+      "Three"
+     ],
+     "explain": "Check the unit: centimeters."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: almost right",
+     "html": "<p>The task asked for two columns with <strong>1 cm</strong> between them and <strong>no line</strong> between the columns. Look at this page.</p><p>Correct the settings of the columns.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Who stopped the tower clock?",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "For two days, the tower clock stopped at four in the morning. Imani climbed up with a lamp and found the reason: a spider had made her web between two wheels. The spider now lives in the garden, and the clock is right again.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "sx": "2,1.25,,1;0;2.54,2.54,2.54,2.54;0"
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "hint": "Click in a story, then Columns, More Columns.",
+     "checks": [
+      {
+       "type": "section",
+       "label": "The stories are in two columns, 1 cm apart, with no line",
+       "fail": "The part with “A clock comes home” {got}. Use More Columns.",
+       "with": "A clock comes home",
+       "is": {
+        "cols": 2,
+        "gap": 1,
+        "line": false
+       }
+      },
+      {
+       "type": "section",
+       "label": "The title is still in one column",
+       "fail": "The part with “Museum News” {got}. Click Undo.",
+       "with": "Museum News",
+       "is": {
+        "cols": 1
+       }
+      }
+     ],
+     "solution": [
+      "Click in a story. More Columns: Spacing 1, no tick at Line between. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Who stopped the tower clock?",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "For two days, the tower clock stopped at four in the morning. Imani climbed up with a lamp and found the reason: a spider had made her web between two wheels. The spider now lives in the garden, and the clock is right again.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "sx": "2,1,,0;0;2.54,2.54,2.54,2.54;0",
+       "margins": [
+        2.54,
+        2.54,
+        2.54,
+        2.54
+       ],
+       "orient": "portrait"
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: columns for the stories",
+     "html": "<p>Set the text <strong>from A clock comes home to the end</strong> of the document in <strong>two columns</strong> of the same width, with <strong>2 cm</strong> between them. The title and the first paragraph stay in one column.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Who stopped the tower clock?",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "For two days, the tower clock stopped at four in the morning. Imani climbed up with a lamp and found the reason: a spider had made her web between two wheels. The spider now lives in the garden, and the clock is right again.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Write to us",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Do you have a story about a clock? Send it to the museum, and we may print it next month.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "hint": "Select from A clock comes home to the end, or add a continuous break first. Then use More Columns.",
+     "checks": [
+      {
+       "type": "section",
+       "label": "The title is in one column",
+       "fail": "The part with “Museum News” {got}. Click in it and choose Columns, One.",
+       "with": "Museum News",
+       "is": {
+        "cols": 1
+       }
+      },
+      {
+       "type": "section",
+       "label": "The first paragraph is in one column",
+       "fail": "The part with “Every month” {got}. The break should be at the start of A clock comes home.",
+       "with": "Every month",
+       "is": {
+        "cols": 1
+       }
+      },
+      {
+       "type": "section",
+       "label": "The stories are in two equal columns, 2 cm apart",
+       "fail": "The part with “A clock comes home” {got}. Use More Columns.",
+       "with": "A clock comes home",
+       "is": {
+        "cols": 2,
+        "gap": 2,
+        "widths": []
+       }
+      },
+      {
+       "type": "section",
+       "label": "The last part is in the same two columns",
+       "fail": "The part with “Write to us” {got}. The columns go on to the end of the document.",
+       "with": "Write to us",
+       "is": {
+        "cols": 2,
+        "gap": 2
+       }
+      },
+      {
+       "type": "text",
+       "label": "All the stories are still there",
+       "fail": "Some text is missing. Click Undo.",
+       "has": "and we may print it next month"
+      }
+     ],
+     "solution": [
+      "Click at the start of “A clock comes home”. Click Breaks, then Section Breaks: Continuous.",
+      "Click in a story. More Columns: 2 columns, Spacing 2. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Who stopped the tower clock?",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "For two days, the tower clock stopped at four in the morning. Imani climbed up with a lamp and found the reason: a spider had made her web between two wheels. The spider now lives in the garden, and the clock is right again.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Write to us",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Do you have a story about a clock? Send it to the museum, and we may print it next month.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "sx": "2,2,,0;0;2.54,2.54,2.54,2.54;0",
+       "margins": [
+        2.54,
+        2.54,
+        2.54,
+        2.54
+       ],
+       "orient": "portrait"
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "three-columns-and-column-breaks",
+   "title": "Three Columns, Widths and Column Breaks",
+   "summary": "Make columns of different widths, and choose where a column ends.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Columns of different widths",
+     "html": "<p>Columns do not have to be the same width.</p><!--term--><!--term--><ol><li>Click in a story and click <strong>Columns</strong> &gt; <strong>More Columns</strong>.</li><li>Take away the tick at <strong>Equal column width</strong>.</li><li>Type <strong>9.5</strong> for column 1, <strong>5</strong> for column 2 and <strong>1.4</strong> for the spacing. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Equal column width",
+       "say": "The tick box that makes all columns the same width. Clear it to type your own widths."
+      },
+      {
+       "word": "Line between",
+       "say": "The tick box that draws a line between the columns."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/unequal-columns.svg",
+      "alt": "Left, two columns with different widths, 10 centimeters and 5 centimeters, with 1 centimeter between them. The widths and the spacing together must be the width of the text, 16 centimeters. Right, a column break moves the heading to the top of the second column",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Who stopped the tower clock?",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "For two days, the tower clock stopped at four in the morning. Imani climbed up with a lamp and found the reason: a spider had made her web between two wheels. The spider now lives in the garden, and the clock is right again.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "cols": 2
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "after": "<p>9.5 + 1.4 + 5 = 15.9 cm. That is just enough, because the text area is 15.92 cm wide.</p>",
+     "word": {
+      "path": "Layout > Columns > More Columns",
+      "note": "Clear <strong>Equal column width</strong>, then type each width. For a column break: <strong>Layout</strong> &gt; <strong>Breaks</strong> &gt; <strong>Column</strong>, or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Enter</kbd>."
+     },
+     "cheat": [
+      {
+       "code": "Equal column width off",
+       "say": "Type a width for each column"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The text area is 16 cm. Which columns fit exactly?",
+     "options": [
+      "10 cm and 5 cm, with 1 cm between",
+      "10 cm and 6 cm, with 1 cm between",
+      "9 cm and 9 cm, with 1 cm between",
+      "12 cm and 5 cm, with 1 cm between"
+     ],
+     "answer": 0,
+     "explain": "10 + 1 + 5 = 16. The others are too wide."
+    },
+    {
+     "type": "learn",
+     "title": "Start at the top of the next column",
+     "html": "<p>A subheading at the bottom of a column looks lost. A column break moves it up to the next column.</p><ol><li>Click at the start of <strong>The night of the bells</strong>.</li><li>Click <strong>Breaks</strong> &gt; <strong>Column</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Who stopped the tower clock?",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "For two days, the tower clock stopped at four in the morning. Imani climbed up with a lamp and found the reason: a spider had made her web between two wheels. The spider now lives in the garden, and the clock is right again.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "cols": 3,
+       "gap": 1
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "after": "<p>Now the first story has a column of its own. Try it with the next story too.</p>",
+     "word": {
+      "path": "Layout > Breaks",
+      "note": "The page break and the column break are at the top of the list. The section breaks are under them. Click <strong>¶</strong> on the Home tab to see every break."
+     },
+     "cheat": [
+      {
+       "code": "Breaks > Column",
+       "say": "The rest starts in the next column"
+      }
+     ],
+     "remember": [
+      "The widths and the spacing together must fit between the margins.",
+      "Use a column break to start a part at the top of the next column."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You press Enter ten times to push a heading into the next column. Then somebody adds a line above it. What happens?",
+     "options": [
+      "The heading moves down again",
+      "The heading stays at the top",
+      "The new line disappears",
+      "The page gets a third column"
+     ],
+     "answer": 0,
+     "explain": "Empty lines move with the text. A column break always starts the next column."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "For your own widths, clear",
+      "[[Equal column width]].",
+      "To end a column early, use a",
+      "[[column break]]."
+     ],
+     "extra": [
+      "Line between",
+      "page number"
+     ],
+     "explain": "Add the widths and the spaces: they must fit."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: pushed with empty lines",
+     "html": "<p>Somebody pressed <kbd>Enter</kbd> to move <strong>The night of the bells</strong> to the second column.</p><ol><li>Delete the empty lines.</li><li>Use a <strong>column break</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       "",
+       "",
+       "",
+       "",
+       "",
+       "",
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Who stopped the tower clock?",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "For two days, the tower clock stopped at four in the morning. Imani climbed up with a lamp and found the reason: a spider had made her web between two wheels. The spider now lives in the garden, and the clock is right again.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "cols": 2
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ],
+      "marks": true
+     },
+     "hint": "Click at the start of the heading and press Backspace until it is under the story. Then use Breaks, Column.",
+     "checks": [
+      {
+       "type": "no_blank_lines",
+       "label": "There are no empty lines between the paragraphs",
+       "fail": "Your page has {got} empty line(s). Click on the empty line and press Backspace."
+      },
+      {
+       "type": "break_before",
+       "label": "There is a column break above “The night of the bells”",
+       "fail": "“The night of the bells” {got}. Click at the start of it, then use Breaks.",
+       "with": "The night of the bells",
+       "brk": "col"
+      },
+      {
+       "type": "section",
+       "label": "The stories are still in two columns",
+       "fail": "The part with “The night of the bells” {got}. Click Undo.",
+       "with": "The night of the bells",
+       "is": {
+        "cols": 2
+       }
+      }
+     ],
+     "solution": [
+      "Click at the start of the heading. Press Backspace until the empty lines are gone.",
+      "Click at the start of “The night of the bells”. Click Breaks, then Column."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       " ",
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Who stopped the tower clock?",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "For two days, the tower clock stopped at four in the morning. Imani climbed up with a lamp and found the reason: a spider had made her web between two wheels. The spider now lives in the garden, and the clock is right again.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "cols": 2
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three stories, three columns",
+     "html": "<p>Change the section with the stories.</p><ol><li><strong>Three</strong> equal columns, with <strong>0.8 cm</strong> between them and a <strong>line</strong> between the columns.</li><li>Each story starts at the top of its own column. Use <strong>column breaks</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Who stopped the tower clock?",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "For two days, the tower clock stopped at four in the morning. Imani climbed up with a lamp and found the reason: a spider had made her web between two wheels. The spider now lives in the garden, and the clock is right again.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "hint": "You need two column breaks: above the second story and above the third one.",
+     "checks": [
+      {
+       "type": "section",
+       "label": "There are three columns, 0.8 cm apart, with a line",
+       "fail": "The part with “A clock comes home” {got}. Use More Columns.",
+       "with": "A clock comes home",
+       "is": {
+        "cols": 3,
+        "gap": 0.8,
+        "line": true,
+        "widths": []
+       }
+      },
+      {
+       "type": "break_before",
+       "label": "There is a column break above “The night of the bells”",
+       "fail": "“The night of the bells” {got}. Click at the start of it, then use Breaks.",
+       "with": "The night of the bells",
+       "brk": "col"
+      },
+      {
+       "type": "break_before",
+       "label": "There is a column break above “Who stopped”",
+       "fail": "“Who stopped” {got}. Click at the start of it, then use Breaks.",
+       "with": "Who stopped",
+       "brk": "col"
+      },
+      {
+       "type": "section",
+       "label": "The title is still in one column",
+       "fail": "The part with “Museum News” {got}. Click Undo.",
+       "with": "Museum News",
+       "is": {
+        "cols": 1
+       }
+      }
+     ],
+     "solution": [
+      "Click in a story. More Columns: 3 columns, Spacing 0.8, tick Line between. Click OK.",
+      "Click at the start of “The night of the bells”. Click Breaks, then Column.",
+      "Click at the start of “Who stopped”. Click Breaks, then Column."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Museum News",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "Every month we tell you what is new in the old station. This month there are three stories, and one of them is about a spider.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "A clock comes home",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "In 1938, a sailor took a small brass clock from the station to his ship. Last week his granddaughter brought it back. It had been around the world twice, and it was only nine minutes slow.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       " ",
+       {
+        "t": "The night of the bells",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "On the first Friday of next month, all the clocks in the long hall will strike ten together. Bring a cushion. After the bells there is hot chocolate in the old ticket office.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       " ",
+       {
+        "t": "Who stopped the tower clock?",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "For two days, the tower clock stopped at four in the morning. Imani climbed up with a lamp and found the reason: a spider had made her web between two wheels. The spider now lives in the garden, and the clock is right again.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "sx": "3,0.8,,1;0;2.54,2.54,2.54,2.54;0",
+       "margins": [
+        2.54,
+        2.54,
+        2.54,
+        2.54
+       ],
+       "orient": "portrait"
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "one-landscape-page",
+   "title": "One Landscape Page in a Portrait Document",
+   "summary": "Turn one page and leave the others as they are.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A page of its own",
+     "html": "<p>If you click <strong>Landscape</strong> in a document with one section, every page turns. So the wide page needs a section of its own.</p><!--term--><ol><li>Click at the start of <strong>Visitors in each month</strong>. Click <strong>Breaks</strong> &gt; <strong>Section Breaks: Next Page</strong>.</li><li>Do the same at <strong>What we plan</strong>.</li><li>Click in <strong>Visitors in each month</strong> and click <strong>Orientation</strong> &gt; <strong>Landscape</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Apply to",
+       "say": "The list where you choose which part of the document gets the setting."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/one-landscape-page.svg",
+      "alt": "Three pages. Page 1 is portrait, page 2 is landscape with a wide table, page 3 is portrait again. A next page section break stands before and after the landscape page",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Clock Report",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "This report has the numbers of the year. More people came than ever before.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Visitors in each month",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Here is the wide table with twelve months. It needs a lot of room, so this page should be landscape.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "What we plan",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Next year we want to open the tower. It has eighty-one steps and one very loud bell.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "footer": "\tPage {PAGE} of {NUMPAGES}"
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "after": "<p>Only page 2 turned. The page numbers still go on: 1, 2, 3.</p>",
+     "word": {
+      "path": "Layout > Orientation > Landscape",
+      "note": "Click in the wide section first. Orientation changes only the section where your cursor is."
+     },
+     "cheat": [
+      {
+       "code": "Next Page break, twice",
+       "say": "One before and one after the wide page"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "How many section breaks do you need for one landscape page in the middle of a portrait document?",
+     "options": [
+      "2",
+      "1",
+      "3",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "One before the wide page and one after it."
+    },
+    {
+     "type": "learn",
+     "title": "What if it is the last page?",
+     "html": "<p>If the wide page is the last page, one break is enough.</p><ol><li>Add a <strong>next page</strong> section break at <strong>What we plan</strong>.</li><li>Your cursor is in the new section. Click <strong>Orientation</strong> &gt; <strong>Landscape</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Clock Report",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "This report has the numbers of the year. More people came than ever before.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Visitors in each month",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Here is the wide table with twelve months. It needs a lot of room, so this page should be landscape.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "What we plan",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Next year we want to open the tower. It has eighty-one steps and one very loud bell.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "after": "<p>The first page is still portrait, because it is in section 1.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: one landscape page",
+      "note": "At the end, look at all the pages in the small view. Only the page that the task names should be landscape."
+     },
+     "cheat": [
+      {
+       "code": "Orientation",
+       "say": "Turns only the section with the cursor"
+      }
+     ],
+     "remember": [
+      "Put a next page section break before and after the landscape page.",
+      "Click in the wide section first, then change the orientation."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A document has 5 pages and one section. You click in page 3 and choose Landscape. Which pages turn?",
+     "options": [
+      "All five pages",
+      "Only page 3",
+      "Pages 3 to 5",
+      "Pages 1 to 3"
+     ],
+     "answer": 0,
+     "explain": "Orientation belongs to a section, and here all the pages are in the same one."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Before you turn a page, give it",
+      "its own [[section]].",
+      "Use a [[next page]] section",
+      "break."
+     ],
+     "extra": [
+      "column",
+      "continuous"
+     ],
+     "explain": "A page cannot be half portrait and half landscape."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: two pages turned",
+     "html": "<p>Only <strong>Visitors in each month</strong> should be landscape. The last page turned too, because a break is missing.</p><p>Add the break, and turn <strong>What we plan</strong> back to portrait.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Clock Report",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "This report has the numbers of the year. More people came than ever before.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "Visitors in each month",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Here is the wide table with twelve months. It needs a lot of room, so this page should be landscape.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "What we plan",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Next year we want to open the tower. It has eighty-one steps and one very loud bell.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "sx": "1,1.25,,0;1;2.54,2.54,2.54,2.54;0",
+       "orient": "landscape"
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "hint": "Click at the start of What we plan and add a next page section break. Then choose Orientation, Portrait.",
+     "checks": [
+      {
+       "type": "break_before",
+       "label": "There is a next page section break above “What we plan”",
+       "fail": "“What we plan” {got}. Click at the start of it, then use Breaks.",
+       "with": "What we plan",
+       "brk": "next"
+      },
+      {
+       "type": "section",
+       "label": "The page with the table is landscape",
+       "fail": "The part with “Visitors in each month” {got}. Click in it, then Orientation, Landscape.",
+       "with": "Visitors in each month",
+       "is": {
+        "orient": "landscape"
+       }
+      },
+      {
+       "type": "section",
+       "label": "The last page is portrait",
+       "fail": "The part with “What we plan” {got}. Click in it, then Orientation, Portrait.",
+       "with": "What we plan",
+       "is": {
+        "orient": "portrait"
+       }
+      },
+      {
+       "type": "section",
+       "label": "The first page is portrait",
+       "fail": "The part with “Clock Report” {got}. Click Undo.",
+       "with": "Clock Report",
+       "is": {
+        "orient": "portrait"
+       }
+      }
+     ],
+     "solution": [
+      "Click at the start of “What we plan”. Click Breaks, then Section Breaks: Next Page.",
+      "Your cursor is in the last section. Click Orientation, Portrait."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Clock Report",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "This report has the numbers of the year. More people came than ever before.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "Visitors in each month",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Here is the wide table with twelve months. It needs a lot of room, so this page should be landscape.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;1;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "What we plan",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Next year we want to open the tower. It has eighty-one steps and one very loud bell.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "sx": "1,1.25,,0;0;2.54,2.54,2.54,2.54;0",
+       "orient": "portrait",
+       "margins": [
+        2.54,
+        2.54,
+        2.54,
+        2.54
+       ]
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: turn page 2",
+     "html": "<p>Put <strong>Visitors in each month</strong> and its text on a <strong>landscape</strong> page of their own. The pages before and after it stay portrait. The document should have <strong>3 pages</strong>.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Clock Report",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "This report has the numbers of the year. More people came than ever before.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Visitors in each month",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Here is the wide table with twelve months. It needs a lot of room, so this page should be landscape.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "What we plan",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Next year we want to open the tower. It has eighty-one steps and one very loud bell.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "header": "Sam Reed",
+       "footer": "\tPage {PAGE} of {NUMPAGES}"
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "hint": "Add both breaks first.",
+     "checks": [
+      {
+       "type": "break_before",
+       "label": "There is a next page section break above “Visitors in each month”",
+       "fail": "“Visitors in each month” {got}. Click at the start of it, then use Breaks.",
+       "with": "Visitors in each month",
+       "brk": "next"
+      },
+      {
+       "type": "break_before",
+       "label": "There is a next page section break above “What we plan”",
+       "fail": "“What we plan” {got}. Click at the start of it, then use Breaks.",
+       "with": "What we plan",
+       "brk": "next"
+      },
+      {
+       "type": "section",
+       "label": "The page with the table is landscape",
+       "fail": "The part with “Visitors in each month” {got}. Click in it, then Orientation, Landscape.",
+       "with": "Visitors in each month",
+       "is": {
+        "orient": "landscape"
+       }
+      },
+      {
+       "type": "section",
+       "label": "The first page is portrait",
+       "fail": "The part with “Clock Report” {got}. Click in it, then Orientation, Portrait.",
+       "with": "Clock Report",
+       "is": {
+        "orient": "portrait"
+       }
+      },
+      {
+       "type": "section",
+       "label": "The last page is portrait",
+       "fail": "The part with “What we plan” {got}. Click in it, then Orientation, Portrait.",
+       "with": "What we plan",
+       "is": {
+        "orient": "portrait"
+       }
+      },
+      {
+       "type": "page",
+       "label": "There are 3 pages",
+       "fail": "Your document {got}. It should have 3 pages.",
+       "is": {
+        "pages": 3
+       }
+      }
+     ],
+     "solution": [
+      "Click at the start of “Visitors in each month”. Click Breaks, then Section Breaks: Next Page.",
+      "Click at the start of “What we plan”. Click Breaks, then Section Breaks: Next Page.",
+      "Click in Visitors in each month. Click Orientation, Landscape."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Clock Report",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "This report has the numbers of the year. More people came than ever before.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "Visitors in each month",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Here is the wide table with twelve months. It needs a lot of room, so this page should be landscape.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;1;2.54,2.54,2.54,2.54;0"
+       },
+       {
+        "t": "What we plan",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Next year we want to open the tower. It has eighty-one steps and one very loud bell.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "header": "Sam Reed",
+       "footer": "\tPage {PAGE} of {NUMPAGES}"
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "custom-margins-and-the-gutter",
+   "title": "Custom Margins and the Gutter",
+   "summary": "Set exact margins, and leave room for the join of a booklet.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Exact margins",
+     "html": "<p>The ready-made margins, such as Narrow, are only a start. Tasks give you exact numbers.</p><ol><li>Click <strong>Margins</strong> &gt; <strong>Custom Margins</strong>.</li><li>Type <strong>3</strong> at Top and Bottom, and <strong>2</strong> at Left and Right. Click <strong>OK</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "The Station Cookbook",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "These recipes come from the kitchen of the old station cafe. The cook wrote them on the backs of train tickets.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Platform soup",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Cook two onions, four carrots and a cup of red lentils in a liter of water. After twenty minutes, add salt, pepper and the juice of a lemon.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "after": "<p>If a document has more than one section, look at <strong>Apply to</strong>. It says if the margins change in this section or in the whole document.</p>",
+     "word": {
+      "path": "Layout > Margins > Custom Margins",
+      "note": "Type the number in each box. Word adds <strong>cm</strong> for you."
+     },
+     "cheat": [
+      {
+       "code": "Custom Margins",
+       "say": "Exact margins in cm"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A document has three sections. The task says: set all margins to 2 cm. What do you choose at Apply to?",
+     "options": [
+      "Whole document",
+      "This section",
+      "Selected text",
+      "This page"
+     ],
+     "answer": 0,
+     "explain": "Otherwise only one of the three sections changes."
+    },
+    {
+     "type": "learn",
+     "title": "Room for the join",
+     "html": "<p>A cookbook has many pages, and they are joined at one side.</p><!--term--><!--term--><ol><li>Click <strong>Margins</strong> &gt; <strong>Custom Margins</strong>.</li><li>Type <strong>1.5</strong> at <strong>Gutter</strong>. Click <strong>OK</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Gutter",
+       "say": "Extra space at the edge where the pages are joined."
+      },
+      {
+       "word": "Binding",
+       "say": "Joining the pages of a document at one side, with staples, rings or glue."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/margins-and-gutter.svg",
+      "alt": "Two pages of a booklet that are joined at the left. Without a gutter, some letters disappear in the join. With a gutter of 1 centimeter there is extra space at the edge where the pages are joined",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "The Station Cookbook",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "These recipes come from the kitchen of the old station cafe. The cook wrote them on the backs of train tickets.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Platform soup",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Cook two onions, four carrots and a cup of red lentils in a liter of water. After twenty minutes, add salt, pepper and the juice of a lemon.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "after": "<p>The left margin is still 2.54 cm, but the text moved 1.5 cm more to the right.</p>",
+     "word": {
+      "path": "Layout > Margins > Custom Margins",
+      "note": "<strong>Gutter</strong> is beside the margins. Leave <strong>Gutter position</strong> at <strong>Left</strong>, unless the task says something else."
+     },
+     "cheat": [
+      {
+       "code": "Gutter",
+       "say": "Extra space for the join"
+      }
+     ],
+     "remember": [
+      "Type exact margins in Custom Margins.",
+      "The gutter is extra. Word adds it to the margin at the join."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The left margin is 2 cm and the gutter is 1 cm. How far is the text from the left edge of the paper?",
+     "options": [
+      "3 cm",
+      "2 cm",
+      "1 cm",
+      "4 cm"
+     ],
+     "answer": 0,
+     "explain": "The gutter is added to the margin: 2 + 1 = 3."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The [[gutter]] is extra space for",
+      "the join.",
+      "Word adds it to the",
+      "[[margin]]."
+     ],
+     "extra": [
+      "header",
+      "column"
+     ],
+     "explain": "Staples, rings and glue all need some room."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a margin in place of a gutter",
+     "html": "<p>The task asked for a left margin of <strong>2 cm</strong> and a gutter of <strong>1 cm</strong>. Somebody made the left margin 3 cm and left the gutter at 0.</p><p>The text is in the right place, but the settings are wrong. Correct them.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "The Station Cookbook",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "These recipes come from the kitchen of the old station cafe. The cook wrote them on the backs of train tickets.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Platform soup",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Cook two onions, four carrots and a cup of red lentils in a liter of water. After twenty minutes, add salt, pepper and the juice of a lemon.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        2,
+        2,
+        3,
+        2
+       ]
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "hint": "Open Custom Margins. Change Left and Gutter.",
+     "checks": [
+      {
+       "type": "margins_are",
+       "label": "All margins are 2 cm, and the gutter is 1 cm",
+       "fail": "Your page {got}. Open Custom Margins.",
+       "is": [
+        2,
+        2,
+        2,
+        2
+       ],
+       "gutter": 1
+      }
+     ],
+     "solution": [
+      "Click Margins, then Custom Margins. Top 2, Bottom 2, Left 2, Right 2, Gutter 1. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "The Station Cookbook",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "These recipes come from the kitchen of the old station cafe. The cook wrote them on the backs of train tickets.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Platform soup",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Cook two onions, four carrots and a cup of red lentils in a liter of water. After twenty minutes, add salt, pepper and the juice of a lemon.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        2,
+        2,
+        2,
+        2
+       ],
+       "gutter": 1
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a booklet",
+     "html": "<p>Set up the page for a small booklet.</p><ol><li>Page size: <strong>A5</strong></li><li>Top and bottom margins: <strong>1.8 cm</strong></li><li>Left and right margins: <strong>1.5 cm</strong></li><li>Gutter: <strong>0.7 cm</strong></li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "The Station Cookbook",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "These recipes come from the kitchen of the old station cafe. The cook wrote them on the backs of train tickets.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Platform soup",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Cook two onions, four carrots and a cup of red lentils in a liter of water. After twenty minutes, add salt, pepper and the juice of a lemon.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select"
+      ]
+     },
+     "hint": "Size is a button of its own. The other numbers are in Custom Margins.",
+     "checks": [
+      {
+       "type": "page",
+       "label": "The page size is A5",
+       "fail": "Your document {got}. Click Size, then A5.",
+       "is": {
+        "size": "a5"
+       }
+      },
+      {
+       "type": "margins_are",
+       "label": "The margins are 1.8, 1.8, 1.5 and 1.5 cm, and the gutter is 0.7 cm",
+       "fail": "Your page {got}. Open Custom Margins.",
+       "is": [
+        1.8,
+        1.8,
+        1.5,
+        1.5
+       ],
+       "gutter": 0.7
+      }
+     ],
+     "solution": [
+      "Click Size, then A5.",
+      "Click Margins, then Custom Margins. Top 1.8, Bottom 1.8, Left 1.5, Right 1.5, Gutter 0.7. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "The Station Cookbook",
+        "look": "b f:georgia s:24",
+        "f": "st:x-LC-Title al:center ls:1 sb:0 sa:12"
+       },
+       {
+        "t": "These recipes come from the kitchen of the old station cafe. The cook wrote them on the backs of train tickets.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       },
+       {
+        "t": "Platform soup",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LC-Subhead ls:1 sb:12 sa:6"
+       },
+       {
+        "t": "Cook two onions, four carrots and a cup of red lentils in a liter of water. After twenty minutes, add salt, pepper and the juice of a lemon.",
+        "look": "f:calibri s:11",
+        "f": "st:x-LC-Body al:justify ls:1.2 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "size": "a5",
+       "margins": [
+        1.8,
+        1.8,
+        1.5,
+        1.5
+       ],
+       "gutter": 0.7
+      },
+      "styles": {
+       "x-LC-Title": {
+        "l": "b f:georgia s:24",
+        "f": "al:center ls:1 sb:0 sa:12"
+       },
+       "x-LC-Subhead": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:6"
+       },
+       "x-LC-Body": {
+        "l": "f:calibri s:11",
+        "f": "al:justify ls:1.2 sa:6"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-3-quiz-and-exam-task",
+   "title": "Section 3 Quiz and Exam Task",
+   "summary": "Check what you know, then lay out a newsletter about bees on a roof.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You have finished the first six lessons. Now you can:</p><ul><li>choose between a page, column and section break</li><li>change the layout in the middle of a page</li><li>make two or three columns with exact spacing and widths</li><li>turn one page to landscape</li><li>set exact margins and a gutter</li></ul><p>This lesson has a short quiz and an exam-style task.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a section?",
+     "options": [
+      "A part of a document with its own page settings",
+      "A paragraph with a style",
+      "The space between two columns",
+      "The last page of a document"
+     ],
+     "answer": 0,
+     "explain": "Columns, margins and orientation belong to a section."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which break lets you have one column and two columns on the same page?",
+     "options": [
+      "A continuous section break",
+      "A page break",
+      "A next page section break",
+      "A column break"
+     ],
+     "answer": 0,
+     "explain": "Continuous means that the page goes on."
+    },
+    {
+     "type": "quiz",
+     "ask": "A page break is enough to turn one page to landscape.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. The layout changes, so you need section breaks."
+    },
+    {
+     "type": "quiz",
+     "ask": "You select three paragraphs and use More Columns. What does Word add?",
+     "options": [
+      "Section breaks before and after the text",
+      "A page number on each page",
+      "A line around the paragraphs",
+      "Two empty paragraphs"
+     ],
+     "answer": 0,
+     "explain": "So only the selected text is in columns."
+    },
+    {
+     "type": "quiz",
+     "ask": "The gutter is the space between two columns.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. That is the spacing. The gutter is extra space where the pages are joined."
+    },
+    {
+     "type": "quiz",
+     "ask": "Two equal columns with 1 cm between them, in a text area of 15 cm. How wide is each column?",
+     "options": [
+      "7 cm",
+      "7.5 cm",
+      "8 cm",
+      "6.5 cm"
+     ],
+     "answer": 0,
+     "explain": "15 - 1 = 14, and 14 / 2 = 7."
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do you type 1.8 cm for the top margin?",
+     "options": [
+      "Layout, Margins, Custom Margins",
+      "Insert, Header, Edit Header",
+      "Home, Paragraph, Before",
+      "Layout, Columns, More Columns"
+     ],
+     "answer": 0,
+     "explain": "The gutter is in the same box."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "A [[column break]] ends a",
+      "column early.",
+      "The space between columns is",
+      "called [[spacing]]."
+     ],
+     "extra": [
+      "gutter",
+      "footer"
+     ],
+     "explain": "Do not press Enter again and again."
+    },
+    {
+     "type": "code",
+     "title": "Exam task: Rooftop Bees",
+     "html": "<p>You work for a library with bees on its roof. Lay out the newsletter. The styles are ready: do not change them.</p><ol><li>Set all four margins to <strong>2 cm</strong>, and the gutter to <strong>0 cm</strong>. <em>(1 mark)</em></li><li>Set the text from <strong>How it started</strong> to the end of the paragraph under <strong>Honey for sale</strong> in <strong>two columns</strong> of the same width, with <strong>1.5 cm</strong> between them. <em>(3 marks)</em></li><li>The title and the first paragraph stay in <strong>one</strong> column on the same page. <em>(1 mark)</em></li><li>Start <strong>Meet the bees</strong> at the top of the second column. <em>(1 mark)</em></li><li>Put <strong>Plan of the roof</strong> and its text on a new page. This page is <strong>landscape</strong>, in <strong>one</strong> column. <em>(3 marks)</em></li><li>Save the document as <strong>BEES3</strong>, a <strong>Word Document</strong>, in the folder <strong>Paper 2</strong>. <em>(1 mark)</em></li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Rooftop Bees",
+        "look": "b f:arial s:26",
+        "f": "st:x-RB-Title ls:1 sa:10"
+       },
+       {
+        "t": "Sixty thousand bees live on the roof of Marlow Library. This newsletter tells you how they are, and how you can meet them.",
+        "look": "f:times s:12",
+        "f": "st:x-RB-Text al:justify ls:1.15 sa:6"
+       },
+       {
+        "t": "How it started",
+        "look": "b f:arial s:13",
+        "f": "st:x-RB-Head ls:1 sb:8 sa:4"
+       },
+       {
+        "t": "Three years ago, a swarm of bees sat down on the bicycle of a librarian. She did not run away. She called a beekeeper, and he brought a wooden box. The bees moved in the same afternoon.",
+        "look": "f:times s:12",
+        "f": "st:x-RB-Text al:justify ls:1.15 sa:6"
+       },
+       {
+        "t": "A year on the roof",
+        "look": "b f:arial s:13",
+        "f": "st:x-RB-Head ls:1 sb:8 sa:4"
+       },
+       {
+        "t": "In spring the bees visit the cherry trees in Station Road. In summer they fly to the park, two kilometers away. In winter they sit close together in the hive and keep each other warm.",
+        "look": "f:times s:12",
+        "f": "st:x-RB-Text al:justify ls:1.15 sa:6"
+       },
+       {
+        "t": "Meet the bees",
+        "look": "b f:arial s:13",
+        "f": "st:x-RB-Head ls:1 sb:8 sa:4"
+       },
+       {
+        "t": "You can visit the roof on the last Saturday of every month. We give you a white suit and a hat with a net. Move slowly, speak quietly, and do not wear perfume.",
+        "look": "f:times s:12",
+        "f": "st:x-RB-Text al:justify ls:1.15 sa:6"
+       },
+       {
+        "t": "Honey for sale",
+        "look": "b f:arial s:13",
+        "f": "st:x-RB-Head ls:1 sb:8 sa:4"
+       },
+       {
+        "t": "Last year the bees made ninety jars of honey. You can buy a jar at the desk on the ground floor. The money pays for new hives.",
+        "look": "f:times s:12",
+        "f": "st:x-RB-Text al:justify ls:1.15 sa:6"
+       },
+       {
+        "t": "Plan of the roof",
+        "look": "b f:arial s:13",
+        "f": "st:x-RB-Head ls:1 sb:8 sa:4"
+       },
+       {
+        "t": "The plan shows the six hives, the water bowls and the path for visitors. Please stay on the path, because the bees fly in front of the hives.",
+        "look": "f:times s:12",
+        "f": "st:x-RB-Text al:justify ls:1.15 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": "wide",
+       "footer": "Sam Reed\t\tPage {PAGE} of {NUMPAGES}"
+      },
+      "styles": {
+       "x-RB-Title": {
+        "l": "b f:arial s:26",
+        "f": "ls:1 sa:10"
+       },
+       "x-RB-Head": {
+        "l": "b f:arial s:13",
+        "f": "ls:1 sb:8 sa:4"
+       },
+       "x-RB-Text": {
+        "l": "f:times s:12",
+        "f": "al:justify ls:1.15 sa:6"
+       }
+      },
+      "tools": [
+       "breaks",
+       "cols",
+       "setup",
+       "select",
+       "save",
+       "print"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Document1"
+      }
+     },
+     "hint": "Do the margins first. Then add the two section breaks: a continuous one at How it started, and a next page one at Plan of the roof. Now click in each section and change its layout.",
+     "checks": [
+      {
+       "type": "section",
+       "label": "The margins of page 1 are 2 cm",
+       "fail": "The part with “Rooftop Bees” {got}. Open Custom Margins and choose Whole document.",
+       "with": "Rooftop Bees",
+       "is": {
+        "margins": [
+         2,
+         2,
+         2,
+         2
+        ],
+        "gutter": 0
+       }
+      },
+      {
+       "type": "section",
+       "label": "The margins of the last page are 2 cm",
+       "fail": "The part with “Plan of the roof” {got}. Open Custom Margins and choose Whole document.",
+       "with": "Plan of the roof",
+       "is": {
+        "margins": [
+         2,
+         2,
+         2,
+         2
+        ]
+       }
+      },
+      {
+       "type": "section",
+       "label": "The title is in one column",
+       "fail": "The part with “Rooftop Bees” {got}. Click in it and choose Columns, One.",
+       "with": "Rooftop Bees",
+       "is": {
+        "cols": 1
+       }
+      },
+      {
+       "type": "break_before",
+       "label": "There is a continuous section break above “How it started”",
+       "fail": "“How it started” {got}. Click at the start of it, then use Breaks.",
+       "with": "How it started",
+       "brk": "cont"
+      },
+      {
+       "type": "section",
+       "label": "The four stories are in two equal columns, 1.5 cm apart",
+       "fail": "The part with “How it started” {got}. Use More Columns.",
+       "with": "How it started",
+       "is": {
+        "cols": 2,
+        "gap": 1.5,
+        "widths": [],
+        "orient": "portrait"
+       }
+      },
+      {
+       "type": "section",
+       "label": "Honey for sale is in the same columns",
+       "fail": "The part with “Honey for sale” {got}. The columns go on to the end of this story.",
+       "with": "Honey for sale",
+       "is": {
+        "cols": 2,
+        "gap": 1.5
+       }
+      },
+      {
+       "type": "break_before",
+       "label": "There is a column break above “Meet the bees”",
+       "fail": "“Meet the bees” {got}. Click at the start of it, then use Breaks.",
+       "with": "Meet the bees",
+       "brk": "col"
+      },
+      {
+       "type": "break_before",
+       "label": "There is a next page section break above “Plan of the roof”",
+       "fail": "“Plan of the roof” {got}. Click at the start of it, then use Breaks.",
+       "with": "Plan of the roof",
+       "brk": "next"
+      },
+      {
+       "type": "section",
+       "label": "The plan is on a landscape page, in one column",
+       "fail": "The part with “Plan of the roof” {got}. Click in it. Then use Orientation and Columns.",
+       "with": "Plan of the roof",
+       "is": {
+        "cols": 1,
+        "orient": "landscape"
+       }
+      },
+      {
+       "type": "page",
+       "label": "There are 2 pages",
+       "fail": "Your document {got}. It should have 2 pages.",
+       "is": {
+        "pages": 2
+       }
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as BEES3.docx in Paper 2",
+       "fail": "Your file {got}. Click Save As, type BEES3 exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "BEES3",
+       "file_type": "docx",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Margins, Custom Margins: 2 in all four boxes, Gutter 0. Click OK.",
+      "Click at the start of “How it started”. Click Breaks, then Section Breaks: Continuous.",
+      "Click at the start of “Plan of the roof”. Click Breaks, then Section Breaks: Next Page.",
+      "Click in How it started. More Columns: 2 columns, Spacing 1.5, Apply to: This section.",
+      "Click at the start of “Meet the bees”. Click Breaks, then Column.",
+      "Click in Plan of the roof. Click Orientation, Landscape.",
+      "Click Save As. File name: BEES3. Save as type: Word Document (*.docx). Folder: Paper 2. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Rooftop Bees",
+        "look": "b f:arial s:26",
+        "f": "st:x-RB-Title ls:1 sa:10"
+       },
+       {
+        "t": "Sixty thousand bees live on the roof of Marlow Library. This newsletter tells you how they are, and how you can meet them.",
+        "look": "f:times s:12",
+        "f": "st:x-RB-Text al:justify ls:1.15 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "How it started",
+        "look": "b f:arial s:13",
+        "f": "st:x-RB-Head ls:1 sb:8 sa:4"
+       },
+       {
+        "t": "Three years ago, a swarm of bees sat down on the bicycle of a librarian. She did not run away. She called a beekeeper, and he brought a wooden box. The bees moved in the same afternoon.",
+        "look": "f:times s:12",
+        "f": "st:x-RB-Text al:justify ls:1.15 sa:6"
+       },
+       {
+        "t": "A year on the roof",
+        "look": "b f:arial s:13",
+        "f": "st:x-RB-Head ls:1 sb:8 sa:4"
+       },
+       {
+        "t": "In spring the bees visit the cherry trees in Station Road. In summer they fly to the park, two kilometers away. In winter they sit close together in the hive and keep each other warm.",
+        "look": "f:times s:12",
+        "f": "st:x-RB-Text al:justify ls:1.15 sa:6"
+       },
+       " ",
+       {
+        "t": "Meet the bees",
+        "look": "b f:arial s:13",
+        "f": "st:x-RB-Head ls:1 sb:8 sa:4"
+       },
+       {
+        "t": "You can visit the roof on the last Saturday of every month. We give you a white suit and a hat with a net. Move slowly, speak quietly, and do not wear perfume.",
+        "look": "f:times s:12",
+        "f": "st:x-RB-Text al:justify ls:1.15 sa:6"
+       },
+       {
+        "t": "Honey for sale",
+        "look": "b f:arial s:13",
+        "f": "st:x-RB-Head ls:1 sb:8 sa:4"
+       },
+       {
+        "t": "Last year the bees made ninety jars of honey. You can buy a jar at the desk on the ground floor. The money pays for new hives.",
+        "look": "f:times s:12",
+        "f": "st:x-RB-Text al:justify ls:1.15 sa:6"
+       },
+       {
+        "t": " ",
+        "f": "sx:2,1.5,,0;0;2,2,2,2;0"
+       },
+       {
+        "t": "Plan of the roof",
+        "look": "b f:arial s:13",
+        "f": "st:x-RB-Head ls:1 sb:8 sa:4"
+       },
+       {
+        "t": "The plan shows the six hives, the water bowls and the path for visitors. Please stay on the path, because the bees fly in front of the hives.",
+        "look": "f:times s:12",
+        "f": "st:x-RB-Text al:justify ls:1.15 sa:6"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        2.0,
+        2.0,
+        2.0,
+        2.0
+       ],
+       "footer": "Sam Reed\t\tPage {PAGE} of {NUMPAGES}",
+       "sx": "1,1.25,,0;1;2,2,2,2;0",
+       "orient": "landscape"
+      },
+      "styles": {
+       "x-RB-Title": {
+        "l": "b f:arial s:26",
+        "f": "ls:1 sa:10"
+       },
+       "x-RB-Head": {
+        "l": "b f:arial s:13",
+        "f": "ls:1 sb:8 sa:4"
+       },
+       "x-RB-Text": {
+        "l": "f:times s:12",
+        "f": "al:justify ls:1.15 sa:6"
+       }
+      },
+      "saved": {
+       "name": "BEES3",
+       "folder": "Paper 2",
+       "type": "docx"
+      }
+     },
+     "project": true,
+     "word": {
+      "exam": true,
+      "title": "Exam tip: exact names",
+      "note": "File names are checked letter by letter. If the task shows capital letters, type capital letters."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Word",
+     "html": "<p>Do the same task in the real program.</p><ol><li>Download the practice file and open it in Word. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Do the six steps of the exam task above.</li><li>Click <strong>¶</strong> and look for your three breaks.</li><li>Click <strong>File</strong> &gt; <strong>Print</strong> and look at both pages.</li></ol>",
+     "practice": true,
+     "after": "<p>Compare your pages with the model answer.</p>"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A blue link with the words Buy a ticket. The words are the text to display. Under them, in a box, is the address, which the reader does not see. Right-click shows Edit Hyperlink, Open Hyperlink and Remove Hyperlink</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The words and the address are two things</text>
+  <rect x="24" y="62" width="330" height="210" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="50" y="120" font-size="30" text-anchor="start" fill="#0563c1" xml:space="preserve">Buy a ticket</text>
+  <path d="M50 127L216 127" stroke="#0563c1" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="120" y="162" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">text to display</text>
+  <rect x="44" y="188" width="290" height="58" rx="4" fill="#dbeafe" stroke="#185abd" stroke-width="2"/>
+  <text x="56" y="212" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">address:</text>
+  <text x="56" y="236" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">https://larkmere-clocks.example</text>
+  <rect x="376" y="62" width="240" height="210" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="394" y="94" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Right-click the link:</text>
+  <rect x="390" y="108" width="212" height="44" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+  <text x="404" y="137" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Edit Hyperlink</text>
+  <rect x="390" y="160" width="212" height="44" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+  <text x="404" y="189" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Open Hyperlink</text>
+  <rect x="390" y="212" width="212" height="44" rx="3" fill="#f1f5f9" stroke="#475569" stroke-width="1"/>
+  <text x="404" y="241" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Remove Hyperlink</text>
+  <rect x="24" y="296" width="592" height="164" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="42" y="328" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Test every link</text>
+  <text x="42" y="356" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Hold Ctrl and click it. Does it go to the right place?</text>
+  <text x="42" y="383" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Wrong place: Edit Hyperlink. Change only the address.</text>
+  <text x="42" y="410" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Not a link any more: Remove Hyperlink. The words stay.</text>
+</svg>

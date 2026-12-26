@@ -687,13 +687,15 @@
       });
     };
     if (title) { txt(w / 2, 1, cutTo(title, w - 0.4, CT_BIG), "middle", CT_BIG); top = TITLE_CM; }
-    if (o.leg) {   // the legend is at the bottom, in the middle
+    if (o.leg && MORE && o.lg) { var left = MORE.legend({ o: o, out: out, txt: txt, names: names, w: w, top: top, end: end, cut: cutTo, wide: textWide, em: CT }); w = left.w; top = left.top; }   // on the right or at the top: js/powerpoint-igcse.js
+    else if (o.leg) {   // the legend is at the bottom, in the middle
       var lines = [[]], long = [0];
       names.forEach(function (t, i) { t = cutTo(t, w - 1.6, CT); var k = lines.length - 1, a = 1.1 + textWide(t, CT); if (lines[k].length && long[k] + a > w - 0.2) { lines.push([]); long.push(0); k++; } lines[k].push([t, i, a]); long[k] += a; });
       end -= lines.length * 0.85 + 0.1;
       lines.forEach(function (l, k) { var x = (w - long[k]) / 2, y = end + 0.7 + k * 0.85; l.forEach(function (e) { out.push('<rect class="ppt-c' + (e[1] + 1) + '" x="' + cm2(x) + '" y="' + cm2(y - 0.42) + '" width="0.42" height="0.42"/>'); txt(x + 0.58, y, e[0], "start"); x += e[2]; }); });
     }
     if (!most) { txt(w / 2, (top + end) / 2, "No numbers yet", "middle"); }
+    else if (MORE && MORE.isPie(o)) { MORE.pie({ o: o, out: out, txt: txt, nums: nums, names: names, w: w, top: top, end: end, cut: cutTo, wide: textWide, em: CT }); }   // names on the labels, their place, a sector pulled out
     else if (pie) {
       var sum = all.reduce(function (a, b) { return a + b; }, 0), said = nums.map(function (r) { return !o.lab || !r[0] ? "" : o.lab === "percent" ? Math.round(r[0] / sum * 100) + "%" : numText(r[0]); }), side = o.lab ? Math.max.apply(null, said.map(function (t) { return textWide(t, CT); })) + 0.4 : 0.2;
       var R = Math.max(0.5, Math.min(w / 2 - side, (end - top) / 2 - (o.lab ? 0.85 : 0.1))), cx = w / 2, cy = (top + end) / 2, from = 0, spot = function (a, q) { return [cx + q * Math.sin(a), cy - q * Math.cos(a)]; };
@@ -706,7 +708,7 @@
         from = to;
       });
     } else if (MORE && MORE.isPlot(o)) {   // bar and stacked charts, axis titles and a scale of your own: js/powerpoint-igcse.js draws the rest
-      MORE.plot({ o: o, out: out, txt: txt, nums: nums, rows: rows, names: names, top: top, end: end, cut: cutTo, wide: textWide, em: CT, under: catLines });
+      MORE.plot({ o: o, w: w, out: out, txt: txt, nums: nums, rows: rows, names: names, top: top, end: end, cut: cutTo, wide: textWide, em: CT, under: catLines });
     } else {
       var raw = most / 5, p = Math.pow(10, Math.floor(Math.log10(raw) + 1e-9)), f = raw / p, step = (f <= 1.0001 ? 1 : f <= 2.0001 ? 2 : f <= 5.0001 ? 5 : 10) * p, high = Math.ceil(most / step - 1e-9), marks = [], k;
       for (k = 0; k <= high; k++) { marks.push(numText(k * step)); }
@@ -726,7 +728,7 @@
         under[i].forEach(function (t, j) { txt(x0 + band * (i + 0.5), end + 0.72 + j * 0.76, t, "middle"); });
       });
     }
-    return '<svg viewBox="0 0 ' + w + " " + h + '"' + (o.deco ? ' aria-hidden="true"' : ' role="img" aria-label="' + escHtml(chartWords(o)) + '"') + ">" + out.join("") + "</svg>";
+    return '<svg viewBox="0 0 ' + o.w + " " + h + '"' + (o.deco ? ' aria-hidden="true"' : ' role="img" aria-label="' + escHtml(chartWords(o)) + '"') + ">" + out.join("") + "</svg>";
   }
   function badChart(o, s, c) {   // what is wrong with a chart, or "". c: a chart check. Its place is checked by badShape()
     var l = o.data, high = l.length, wide = l[0].length, bad = "", t = chartTitle(o), W2 = { "": "no data labels", value: "data labels with the numbers", percent: "data labels with percentages" };
@@ -2246,7 +2248,7 @@
         var c = chosen(), all = els();
         spread(p).forEach(function (o, n) { var x = all[c[n]]; x.style.cssText = spotStyle(o); if (o.table) { x.innerHTML = tableInside(o); } else if (o.chart) { x.innerHTML = chartInside(o); } else if (o.shape) { x.innerHTML = shapeInside(o); } else { x.firstChild.style.cssText = insideStyle(o); } });
         frame.style.cssText = spotStyle(p);
-        if (MORE) { MORE.dress(frame, p); }
+        if (MORE) { MORE.dress(frame, p); if (PIE) { PIE.mark(); } }
         if (!p.pic) { return; }
         ghost.style.cssText = insideStyle(p);
         if (ghost.getAttribute("src") !== picSrc(p.pic)) { ghost.src = picSrc(p.pic); }
@@ -2287,7 +2289,7 @@
       }
       function pulled(o, d, dx, dy, keep) {   // the picture o after its handle d was dragged. A corner keeps the proportions. With a shape it does that only while Shift is down (keep)
         var west = /w/.test(d), north = /n/.test(d), w = o.w + (west ? -dx : /e/.test(d) ? dx : 0), h = o.h + (north ? -dy : /s/.test(d) ? dy : 0), k;
-        if (MORE && (d === "tip" || isLine(o))) { return picWith(o, MORE.pulled(o, d, dx, dy, keep)); }
+        if (MORE && (d === "tip" || d === "sector" || isLine(o))) { return picWith(o, MORE.pulled(o, d, dx, dy, keep)); }
         if (d.length === 2 && ((MORE ? MORE.lockOf(o) : o.pic) || keep)) { k = Math.max(1 / Math.min(o.w, o.h), Math.min(60 / Math.max(o.w, o.h), (w * o.w + h * o.h) / (o.w * o.w + o.h * o.h))); w = o.w * k; h = o.h * k; }
         w = Math.max(1, w);
         h = Math.max(1, h);
@@ -2320,9 +2322,10 @@
         if (!h || !at()) { return; }
         if (!h.on && yes && !h.d && tbl()) { cellAt(h.x, h.y); typeIn(); return; }   // a click in a table: the cursor goes into that cell
         if (!h.on && yes && !h.d && h.again >= 0 && hasPic("celems") && cht() && chartTitle(cht()) && (h.y - frame.getBoundingClientRect().top) / frame.clientHeight * cht().h < TITLE_CM) { titleBox(); return; }   // a click on the title of the selected chart
+        if (!h.on && yes && h.again >= 0 && PIE && (!h.d || h.d === "sector") && PIE.tap(h)) { return; }   // a click on a sector of the selected pie
         if (!h.on) { if (yes && h.again >= 0) { again(h.again); } return; }
         if (!yes) { place(h.o); return; }
-        put(h.now, h.d === "tip" ? "The tip has moved." : h.d ? cropping ? "Cropped. Click Crop again when you are ready." : size(h.now) : h.now.pic ? "The picture has moved." : h.now.many ? "The objects have moved." : objName(h.now) + " has moved.");
+        put(h.now, h.d === "tip" ? "The tip has moved." : h.d === "sector" ? PIE.words(h.now) : h.d ? cropping ? "Cropped. Click Crop again when you are ready." : size(h.now) : h.now.pic ? "The picture has moved." : h.now.many ? "The objects have moved." : objName(h.now) + " has moved.");
       }
       function again(i) {   // a click on an object that was selected already: the cursor goes into a shape, one object of a group is selected, or the others are let go
         var c = chosen();
@@ -2427,11 +2430,11 @@
           add("ctitle", "ppt-pb-ctitle", "Chart Title", "Chart Title: type the heading of the chart", titleBox);
           menuButton("celems", "Chart Elements", function () {
             var c = cht(), set = function (label, on, change, words) { return { label: label, on: on, go: function () { put(picWith(cht(), change), words); } }; };
-            return [["", [set("Chart Title", function (o) { return !!chartTitle(o); }, { title: chartTitle(c) ? "" : null }, "The chart title is " + (chartTitle(c) ? "off." : "on.")), set("Legend", function (o) { return o.leg; }, { leg: !c.leg }, "The legend is " + (c.leg ? "off." : "on."))]],
-              ["Data Labels", [["", "None"], ["value", "Value"]].concat(c.chart === "pie" ? [["percent", "Percentage"]] : []).map(function (x) { return set(x[1], function (o) { return o.lab === x[0]; }, { lab: x[0] }, "Data labels: " + x[1] + "."); })]];
+            return [["", [set("Chart Title", function (o) { return !!chartTitle(o); }, { title: chartTitle(c) ? "" : null }, "The chart title is " + (chartTitle(c) ? "off." : "on.")), set("Legend", function (o) { return o.leg; }, { leg: !c.leg }, "The legend is " + (c.leg ? "off." : "on."))]]
+            ].concat(MORE && hasPic("clabels") ? [] : [["Data Labels", [["", "None"], ["value", "Value"]].concat(c.chart === "pie" ? [["percent", "Percentage"]] : []).map(function (x) { return set(x[1], function (o) { return o.lab === x[0]; }, { lab: x[0] }, "Data labels: " + x[1] + "."); })]]);
           });
         }
-        if (MORE) { MORE.chartTools({ has: hasPic, add: add, chart: cht, put: put, "with": picWith, elx: elx, button: button, open: openBox, close: closeText, box: textBox, say: say, small: function () { return small; }, back: function () { if (at()) { frame.focus({ preventScroll: true }); } } }); }
+        if (MORE) { var PIE = MORE.chartTools({ where: function () { return here().id; }, el: function () { return els()[chosen()[0]]; }, has: hasPic, add: add, chart: cht, put: put, "with": picWith, elx: elx, button: button, open: openBox, close: closeText, box: textBox, say: say, small: function () { return small; }, back: function () { if (at()) { frame.focus({ preventScroll: true }); } } }); }
         if (hasPic("alt")) { add("alt4", "ppt-pb-alt", "Alt Text", "Alt Text", altBox); }
         sizeButtons("chart");
         placeButtons("chart");
@@ -2969,7 +2972,7 @@
           d = e.target.getAttribute("data-h") || "";
           i = (draws || tabled || charted) && !cropping && !d && (h || x) ? under(e) : -1;
           if (i >= 0 && more1) { e.preventDefault(); toggle(i); }
-          else if (h && at() && (i < 0 || chosen().indexOf(i) >= 0)) { e.preventDefault(); if (typing) { endType(); show(); i = -1; } frame.focus({ preventScroll: true }); start1(e, d); hold.again = i; }
+          else if (h && at() && (i < 0 || chosen().indexOf(i) >= 0)) { e.preventDefault(); if (typing) { endType(); show(); i = -1; } frame.focus({ preventScroll: true }); start1(e, d || PIE && PIE.grab(e) || ""); hold.again = i; }
           else if (h && i >= 0) { e.preventDefault(); select(i); start1(e, ""); }
           else if (x && e.pointerType !== "touch") { e.preventDefault(); select(Number(x.getAttribute("data-pic"))); start1(e, ""); }   // a finger may be scrolling the page, so it selects with a tap first
           else if (!x) { leave(); if (small) { drawPanel(); } }
@@ -4208,7 +4211,7 @@
     });
   }
   var api = { colour: escHtml, editor: makeEditor, buildDeck: buildDeck, runChecks: runChecks, parseSolution: parseSolution, startSlides: startSlides, startSaved: startSaved, startAt: startAt,
-    readEdits: readEdits, writeEdits: writeEdits, deckText: deckText, withLayout: withLayout, sameDeck: sameDeck, whereChanged: whereChanged, slideHtml: slideHtml, LAYOUTS: LAYOUTS, SIZES: SIZES, formatsOf: formatsOf, toPage: toPage, fromPage: fromPage, THEMES: THEMES, BACKS: BACKS, PAIRS: PAIRS, skinClass: skinClass, picSrc: picSrc, readSkin: readSkin, changeSkin: changeSkin, PICS: PICS, AREAS: AREAS, isStretched: isStretched, insertPic: insertPic, SHAPES: SHAPES, numOf: numOf, chartTitle: chartTitle, PAINTS: PAINTS, WEIGHTS: WEIGHTS, insertShape: insertShape, objName: objName, wordsFit: wordsFit, alignObjs: alignObjs, spaceObjs: spaceObjs, groupObjs: groupObjs, TSTYLES: TSTYLES, insertTable: insertTable, editTable: editTable, rowHeights: rowHeights, CHARTS: CHARTS, SAMPLES: SAMPLES, insertChart: insertChart, chartTitle: chartTitle, TRANS: TRANS, ANIMS: ANIMS, PRINTS: PRINTS, movesOf: movesOf, clicksOf: clicksOf, withAn: withAn, turned: turned, issuesOf: issuesOf, readLater: readLater, footForNew: footForNew, withExtra: withExtra, copyObjs: copyObjs, withPics: withPics };
+    readEdits: readEdits, writeEdits: writeEdits, deckText: deckText, withLayout: withLayout, sameDeck: sameDeck, whereChanged: whereChanged, slideHtml: slideHtml, LAYOUTS: LAYOUTS, SIZES: SIZES, formatsOf: formatsOf, toPage: toPage, fromPage: fromPage, THEMES: THEMES, BACKS: BACKS, PAIRS: PAIRS, skinClass: skinClass, picSrc: picSrc, readSkin: readSkin, changeSkin: changeSkin, PICS: PICS, AREAS: AREAS, isStretched: isStretched, insertPic: insertPic, SHAPES: SHAPES, numOf: numOf, chartTitle: chartTitle, chartInside: chartInside, PAINTS: PAINTS, WEIGHTS: WEIGHTS, insertShape: insertShape, objName: objName, wordsFit: wordsFit, alignObjs: alignObjs, spaceObjs: spaceObjs, groupObjs: groupObjs, TSTYLES: TSTYLES, insertTable: insertTable, editTable: editTable, rowHeights: rowHeights, CHARTS: CHARTS, SAMPLES: SAMPLES, insertChart: insertChart, chartTitle: chartTitle, TRANS: TRANS, ANIMS: ANIMS, PRINTS: PRINTS, movesOf: movesOf, clicksOf: clicksOf, withAn: withAn, turned: turned, issuesOf: issuesOf, readLater: readLater, footForNew: footForNew, withExtra: withExtra, copyObjs: copyObjs, withPics: withPics };
   if (typeof window !== "undefined") { window.PowerPointCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (DOC) {   // last: js/powerpoint-igcse.js needs window.PowerPointCourse to draw the examples

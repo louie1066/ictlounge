@@ -56,9 +56,8 @@ HIDDEN_COURSES = {"igcse-cs",
                   "logic-course-2", "flowchart-course-2",
                   # Tobbo parts 3 and 4, and every Excel course except Excel Basic (25 Dec 2026)
                   "blocks-course-3", "blocks-course-4", "excel-igcse", "excel-advanced", "excel-expert",
-                  # PowerPoint Intermediate (26 Dec 2026)
-                  "powerpoint-igcse",
-                  "access-igcse", "access-advanced"}
+                  # PowerPoint, Word and Access Intermediate (26 Dec 2026)
+                  "powerpoint-igcse", "word-igcse", "access-igcse", "access-advanced"}
 HIDDEN_LIST_PAGE = "hidden-courses.html"   # Mark's private list of the hidden courses; nothing links to it
 SHOWN_COURSES = [key for key in CATEGORIES if key not in HIDDEN_COURSES]
 # The header and phone menu. Each course lists its sections and each section lists its topics (units).
@@ -993,6 +992,8 @@ SKILLS_CARDS = {
                      "M4 4h16v16H4zM4 9h16M10 4v16M15 11.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"),
     "word-course": ("Word Basic", "Word processing for beginners",
                     "M6 3h9l4 4v14H6zM15 3v4h4M9 11h7M9 14.5h7M9 18h4"),
+    "word-igcse": ("Word Intermediate (for IGCSE ICT)", "Exam-style documents (Unit 17)",
+                   "M6 3h9l4 4v14H6zM15 3v4h4M9 10h3M9 13h3M9 16h3M13.5 14.5l1.5 1.5 2.5-3"),
     "powerpoint-course": ("PowerPoint Basic", "Presentations for beginners",
                           "M3 4h18v12H3zM12 16v4M8 20h8M7 8h6M7 11.5h9"),
     "powerpoint-igcse": ("PowerPoint Intermediate (for IGCSE ICT)", "Exam-style presentations (Unit 19)",
@@ -1006,7 +1007,7 @@ SKILLS_CARDS = {
 }
 SKILLS_GROUPS = [
     ("Spreadsheets", ("excel-course", "excel-igcse", "excel-advanced", "excel-expert"), "Excel"),
-    ("Word Processing", ("word-course",), "Word"),
+    ("Word Processing", ("word-course", "word-igcse"), "Word"),
     ("Presentations", ("powerpoint-course", "powerpoint-igcse"), "PowerPoint"),
     ("Databases", ("access-course", "access-igcse", "access-advanced"), "Access"),
 ]
@@ -1015,7 +1016,7 @@ SOON_ICON = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM12 7v5l3 2"
 
 def skills_groups():
     """[(heading, program, [(key, label, blurb, icon, built), ...]), ...]: a heading with no built course gets one "Coming soon" card."""
-    built = {"excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3}
+    built = {"excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3}
     out = []
     for heading, keys, program in SKILLS_GROUPS:
         cards = [(key,) + SKILLS_CARDS[key] + (bool(built.get(key)),) for key in keys if key not in HIDDEN_COURSES]
@@ -2533,6 +2534,7 @@ HOME_COURSE_LINES = {
     "excel-advanced": "Several sheets, protection and grid formulas, for A-Level IT and adults.",
     "excel-expert": "Excel Tables and expert tools for people who use Excel at work.",
     "word-course": "New to Word? Type on a page like Word's, with instant checks.",
+    "word-igcse": "House styles, columns and tables, with tasks in the style of the exam.",
     "powerpoint-course": "New to PowerPoint? Make slides and run the show, with instant checks.",
     "powerpoint-igcse": "Text files, master slides and charts, with tasks in the style of the exam.",
     "access-course": "New to databases? Work in tables like Access has, with instant checks.",
@@ -2583,7 +2585,7 @@ def home_course_list(lesson_counts):
     built = {card[0]: (card[0], card[1], card[3]) for card in python_courses()}
     science = [(sub, [built[k] for k in keys if k in built]) for sub, keys in dict(COURSE_SUBGROUPS)["Computer Science"]]
     science = [(sub, items) for sub, items in science if items]
-    office = [(key, SKILLS_CARDS[key][0], SKILLS_CARDS[key][2]) for key, course in (("excel-course", EXCELCOURSE), ("excel-igcse", EXCELCOURSE2), ("excel-advanced", EXCELCOURSE3), ("excel-expert", EXCELCOURSE4), ("word-course", WORDCOURSE), ("powerpoint-course", PPTCOURSE), ("powerpoint-igcse", PPTCOURSE2), ("access-course", ACCESSCOURSE), ("access-igcse", ACCESSCOURSE2), ("access-advanced", ACCESSCOURSE3)) if course and key not in HIDDEN_COURSES]
+    office = [(key, SKILLS_CARDS[key][0], SKILLS_CARDS[key][2]) for key, course in (("excel-course", EXCELCOURSE), ("excel-igcse", EXCELCOURSE2), ("excel-advanced", EXCELCOURSE3), ("excel-expert", EXCELCOURSE4), ("word-course", WORDCOURSE), ("word-igcse", WORDCOURSE2), ("powerpoint-course", PPTCOURSE), ("powerpoint-igcse", PPTCOURSE2), ("access-course", ACCESSCOURSE), ("access-igcse", ACCESSCOURSE2), ("access-advanced", ACCESSCOURSE3)) if course and key not in HIDDEN_COURSES]
     by_key = {row[0]: row for row in office}
     skills = [(program, [by_key[k] for k in keys if k in by_key]) for _, keys, program in SKILLS_GROUPS]
     skills = [(program, items) for program, items in skills if items]
@@ -2610,7 +2612,7 @@ def home_content(lessons=(), news=()):
     summaries = sum(1 for i in lessons if i.get("migrated") and i.get("is_summary"))
     stepped = {"python-course": PYCOURSE, "python-course-2": PYCOURSE2, "html-course": HTMLCOURSE, "css-course": CSSCOURSE,
                "html-course-2": HTMLCOURSE2, "markdown-course": MDCOURSE, "js-course": JSCOURSE, "sql-course": SQLCOURSE, "sql-course-2": SQLCOURSE2, "sql-course-3": SQLCOURSE3, "php-course": PHPCOURSE, "php-course-2": PHPCOURSE2, "logo-course": LOGOCOURSE,
-               "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3}
+               "logo-course-2": LOGOCOURSE2, "logic-course": LOGICCOURSE, "logic-course-2": LOGICCOURSE2, "flowchart-course": FLOWCOURSE, "flowchart-course-2": FLOWCOURSE2, "basic-course": BASICCOURSE, "excel-course": EXCELCOURSE, "excel-igcse": EXCELCOURSE2, "excel-advanced": EXCELCOURSE3, "excel-expert": EXCELCOURSE4, "word-course": WORDCOURSE, "word-igcse": WORDCOURSE2, "powerpoint-course": PPTCOURSE, "powerpoint-igcse": PPTCOURSE2, "access-course": ACCESSCOURSE, "access-igcse": ACCESSCOURSE2, "access-advanced": ACCESSCOURSE3}
     puzzles = {"blocks-course": BLOCKSCOURSE, "blocks-course-2": BLOCKSCOURSE2, "blocks-course-3": BLOCKSCOURSE3, "blocks-course-4": BLOCKSCOURSE4}
     count = {key: sum(len(s.get("lessons", [])) for s in course.get("sections", [])) for key, course in stepped.items() if course}
     labels = {key: plural(n, "lesson") if n else "Coming soon" for key, n in count.items()}
@@ -2933,6 +2935,7 @@ FOOTER_EXPLORE = [
         ("Excel Advanced", "excel-advanced/index.html"),
         ("Excel Expert", "excel-expert/index.html"),
         ("Word Basic", "word-course/index.html"),
+        ("Word for IGCSE ICT", "word-igcse/index.html"),
         ("PowerPoint Basic", "powerpoint-course/index.html"),
         ("PowerPoint for IGCSE ICT", "powerpoint-igcse/index.html"),
         ("Access Basic", "access-course/index.html"),
@@ -3181,7 +3184,7 @@ def search_records(guides, lessons=(), preview=False, news=()):
     for course in PYCOURSES:
         if not course:
             continue
-        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "markdown-course": "Markdown Basic, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "logic-course": "Logic Gates Basic, ", "logic-course-2": "Logic Gates Advanced, ", "flowchart-course": "Flowcharts Basic, ", "flowchart-course-2": "Flowcharts Advanced, ", "basic-course": "Code Like It's 1982, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "excel-expert": "Excel Expert, ", "word-course": "Word Basic, ", "powerpoint-course": "PowerPoint Basic, ", "powerpoint-igcse": "PowerPoint for IGCSE ICT, ", "access-course": "Access Basic, ", "access-igcse": "Access for IGCSE ICT, ", "access-advanced": "Access Advanced, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, ", "php-course": "PHP Basic, ", "php-course-2": "PHP and SQL, "}.get(course["slug"], "")
+        folder, where = course["slug"], {"python-course": "Python Basic, ", "python-course-2": "Python Intermediate, ", "html-course": "HTML Basic, ", "css-course": "CSS Basic, ", "html-course-2": "HTML and CSS Advanced, ", "markdown-course": "Markdown Basic, ", "js-course": "JavaScript Basic, ", "logo-course": "Logo Basic, ", "logo-course-2": "Logo Intermediate, ", "logic-course": "Logic Gates Basic, ", "logic-course-2": "Logic Gates Advanced, ", "flowchart-course": "Flowcharts Basic, ", "flowchart-course-2": "Flowcharts Advanced, ", "basic-course": "Code Like It's 1982, ", "excel-course": "Excel Basic, ", "excel-igcse": "Excel for IGCSE ICT, ", "excel-advanced": "Excel Advanced, ", "excel-expert": "Excel Expert, ", "word-course": "Word Basic, ", "word-igcse": "Word for IGCSE ICT, ", "powerpoint-course": "PowerPoint Basic, ", "powerpoint-igcse": "PowerPoint for IGCSE ICT, ", "access-course": "Access Basic, ", "access-igcse": "Access for IGCSE ICT, ", "access-advanced": "Access Advanced, ", "sql-course": "SQL Basic, ", "sql-course-2": "SQL Intermediate, ", "sql-course-3": "SQL Advanced, ", "php-course": "PHP Basic, ", "php-course-2": "PHP and SQL, "}.get(course["slug"], "")
         records.append(record("Course", "python-course", course["crumb"], f"{folder}/index.html", course["intro"]))
         for section, lesson in pc_lessons(course):
             records.append(record("Course", "python-course", lesson["title"], f"{folder}/{lesson['id']}.html", lesson["summary"],
@@ -6720,6 +6723,10 @@ PPTCOURSE = {}
 # presentation task of IGCSE ICT (0417) Paper 2. Its pages also load js/powerpoint-igcse.js: a deck can have "files" to import with Slides from Outline (see ppt_file_problem()), a
 # step or a notes topic can show a "file", and the check "source" compares the slides with the file.
 PPTCOURSE2 = {}
+# Word for IGCSE ICT "Documents the Exam Way" (/word-igcse/, 26 Dec 2026): the same player and page as Word Basic, with original data and tasks in the style of the document task of
+# IGCSE ICT (0417) Paper 2. Its pages also load js/word-igcse.js (see the content format at its top). A task has "finish" (the finished page) and "solution" (the steps in words);
+# a quiz can show a page with "view". scripts/word_igcse_lib.py writes them, and scripts/test_word_igcse_tasks.js tests every task.
+WORDCOURSE2 = {}
 # Access Basic "Databases for Beginners" (/access-course/, 24 Dec 2026): the same lesson player with "lang" "database". Code steps are databases to work in
 # (js/access-course.js): "base" gives the starting tables, "solution" is a list of steps, and checks are the BASE_CHECK_TYPES below. Learn steps can show a
 # "base" to try, questions show its tables, and any step can have an "access" box.
@@ -6766,7 +6773,7 @@ FLOWCOURSE2 = {}
 # js/basic-course.js the editor and the checks (BASIC_CHECK_TYPES below). "typein": true on a code step: the learner types one line at a time, as in 1982.
 # course.json "game" puts the finished game (content/basic-course/star-rescue.bas) on the start page.
 BASICCOURSE = {}
-PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PHPCOURSE, PHPCOURSE2, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, PPTCOURSE, PPTCOURSE2, ACCESSCOURSE, ACCESSCOURSE2, ACCESSCOURSE3, LOGICCOURSE, LOGICCOURSE2, FLOWCOURSE, FLOWCOURSE2, BASICCOURSE]
+PYCOURSES = [LOGOCOURSE, LOGOCOURSE2, HTMLCOURSE, CSSCOURSE, HTMLCOURSE2, MDCOURSE, JSCOURSE, SQLCOURSE, SQLCOURSE2, SQLCOURSE3, PHPCOURSE, PHPCOURSE2, PYCOURSE, PYCOURSE2, EXCELCOURSE, EXCELCOURSE2, EXCELCOURSE3, EXCELCOURSE4, WORDCOURSE, WORDCOURSE2, PPTCOURSE, PPTCOURSE2, ACCESSCOURSE, ACCESSCOURSE2, ACCESSCOURSE3, LOGICCOURSE, LOGICCOURSE2, FLOWCOURSE, FLOWCOURSE2, BASICCOURSE]
 PC_COURSE_SETUP = {
     "python-course": {"nav": "python-course", "crumb": "Python Basic", "store": "computelounge-pycourse-v1",
                       "app": "computelounge-python-course", "script_course": "", "lang": "python"},
@@ -6816,6 +6823,8 @@ PC_COURSE_SETUP = {
                            "app": "computelounge-flowchart-course-2", "script_course": "flowchart-course-2", "lang": "flow"},
     "word-course": {"nav": "word-course", "crumb": "Word Basic", "store": "computelounge-wordcourse-v1",
                     "app": "computelounge-word-course", "script_course": "word-course", "lang": "word"},
+    "word-igcse": {"nav": "word-igcse", "crumb": "Word for IGCSE ICT", "store": "computelounge-wordcourse2-v1",
+                   "app": "computelounge-word-igcse", "script_course": "word-igcse", "lang": "word"},
     "powerpoint-course": {"nav": "powerpoint-course", "crumb": "PowerPoint Basic", "store": "computelounge-powerpointcourse-v1",
                           "app": "computelounge-powerpoint-course", "script_course": "powerpoint-course", "lang": "slides"},
     "powerpoint-igcse": {"nav": "powerpoint-igcse", "crumb": "PowerPoint for IGCSE ICT", "store": "computelounge-powerpointcourse2-v1",
@@ -6932,6 +6941,7 @@ SHEET_FORMAT_KEYS = {"bold", "italic", "size", "font_colour", "fill", "align", "
 WORD_CHECK_TYPES = {"text", "paragraphs", "words", "no_blank_lines", "no_space_padding", "saved", "no_extra_spaces", "plain_look", "selected",
                     "format", "only", "contrast", "fonts", "paragraph", "style_look", "heading_order", "picture", "pictures", "caption", "table", "tables",
                     "page", "page_break", "page_breaks", "contents", "printed", "pdf"}
+WORD_MORE_CHECKS = {"header_part", "file", "opened", "margins_are", "evidence", "previewed", "style_def", "style_used", "section", "break_before", "breaks", "para", "order", "table_is", "pic_is", "bookmark", "link", "tried", "flows"}   # only for Word for IGCSE ICT: MORE.checks in js/word-igcse.js
 WORD_PAGE_KEYS = {"size", "orient", "margins", "header", "header_align", "footer", "footer_align", "number", "pages"}
 WORD_PARA_KEYS = {"align", "line", "before", "after", "indent", "first", "tab", "tabs", "list", "level", "style"}
 WORD_STYLES = {"Normal", "Heading 1", "Heading 2", "Title", "Caption"}
@@ -6979,10 +6989,11 @@ PPT_PAINTS = {"teal": "#156082", "deep": "#0a3041", "white": "#ffffff", "paleyel
 PPT_MORE_SHAPES = {"line": ("Line", (0, 0, 1, 1)), "arrow": ("Arrow", (0, 0, 1, 1)), "crect": ("Rectangular Callout", (0, 0, 1, 1)), "cround": ("Rounded Callout", (0.03, 0.03, 0.97, 0.97)), "coval": ("Oval Callout", (0.146, 0.146, 0.854, 0.854))}
 PPT_MORE_KEYS = {"lk", "alt", "deco", "fx", "fy", "hd", "tx", "ty"}
 PPT_MORE_CHECKS = {"exact": {"of", "w", "h", "x", "y", "says", "fill", "line", "wt", "whole", "straight"}, "points": {"of", "to", "at", "part", "from"}, "tidy": set(), "alttext": {"of", "is", "min", "deco"}, "cells": {"of", "is", "shade", "valign"},
-                   "plot": {"kind", "cells", "title", "cat", "val", "min", "max", "unit"}}
+                   "plot": {"kind", "cells", "title", "cat", "val", "min", "max", "unit", "labels", "place", "legend", "pull", "side", "full"}}
 # Section 4 (part 4 there): more kinds of chart, more keys of a chart, and data files to copy from ("sheets" in a deck)
 PPT_MORE_CHARTS = {"column": "Clustered Column", "stack": "Stacked Column", "bar": "Clustered Bar", "sbar": "Stacked Bar", "pie": "Pie"}   # as CHARTS there
-PPT_CHART_MORE_KEYS = {"ct", "vt", "mn", "mx", "mu", "lk"}
+PPT_CHART_MORE_KEYS = {"ct", "vt", "mn", "mx", "mu", "lk", "lc", "lp", "lg", "ex"}
+PPT_LABEL_PLACES = {"out": "Outside End", "in": "Inside End", "ctr": "Center", "fit": "Best Fit"}   # as PLACES there. A place that is the usual one is left out of the deck
 PPT_SHAPE_KEYS = {"gone", "words", "fill", "line", "wt", "min_size", "contrast", "fits", "round", "inside", "clear", "apart", "min_w", "max_w", "side", "front_of", "behind", "near", "on"}
 # From Section 7: table (a table on slide "slide" is as asked, with any of PPT_TABLE_KEYS, see badTable in js/powerpoint-course.js). "cells": the words of every cell; "any": the rows under the first one can be in any order.
 PPT_TSTYLES = {"medium": "Medium", "light": "Light", "dark": "Dark", "grid": "Table Grid"}   # as TSTYLES there
@@ -7032,7 +7043,7 @@ BASE_TYPES = {"text": "Short Text", "long": "Long Text", "number": "Number", "mo
 BASE_FORMATS = {"number": ["", "Fixed", "Standard"], "money": ["", "Currency", "Fixed", "Standard"], "date": ["", "Long Date", "Medium Date"]}   # the same as FORMATS in js/access-course.js
 BASIC_CHECK_TYPES = {"valid", "output_has", "output_lacks", "order", "output_lines", "line", "no_line", "typed", "code_has", "code_lacks", "again",
                      "at", "colour", "notes", "lasts", "picture", "drawn", "endless"}   # listed at the top of js/basic-course.js
-PC_CHECK_TYPES_BY_LANG = {"basic": BASIC_CHECK_TYPES, "database": BASE_CHECK_TYPES, "logic": LOGIC_CHECK_TYPES, "flow": FLOW_CHECK_TYPES, "md": MD_CHECK_TYPES, "html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "php": PHP_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES, "slides": SLIDE_CHECK_TYPES}
+PC_CHECK_TYPES_BY_LANG = {"basic": BASIC_CHECK_TYPES, "database": BASE_CHECK_TYPES, "logic": LOGIC_CHECK_TYPES, "flow": FLOW_CHECK_TYPES, "md": MD_CHECK_TYPES, "html": HTML_CHECK_TYPES, "logo": LOGO_CHECK_TYPES, "js": JS_CHECK_TYPES, "php": PHP_CHECK_TYPES, "sheet": SHEET_CHECK_TYPES, "sql": SQL_CHECK_TYPES, "word": WORD_CHECK_TYPES | WORD_MORE_CHECKS, "slides": SLIDE_CHECK_TYPES}
 PC_TASK_NOUN = {"html": "page", "md": "page", "php": "page", "logo": "drawing", "js": "code", "sheet": "sheet", "sql": "query", "word": "page", "slides": "slides", "database": "database", "logic": "circuit", "flow": "flowchart"}
 PC_LANG_LABEL = {"html": "HTML", "md": "Markdown", "logo": "Logo", "js": "JavaScript", "php": "PHP", "sql": "SQL", "basic": "BASIC"}   # the label over the code when pseudocode sits beside it   # "Submit checks that your page / drawing / program:"
 PC_TEST_KINDS = ("normal", "abnormal", "extreme", "boundary")   # the four kinds of test data in the IGCSE syllabus
@@ -7152,6 +7163,9 @@ def ppt_deck_problem(deck):
             if p["chart"] not in PPT_CHARTS | PPT_MORE_CHARTS or not t or not 2 <= len(t) <= 7 or not 2 <= len(t[0]) <= 4 or any(len(r) != len(t[0]) or any(not isinstance(c, str) for c in r) for r in t) or not {"id", "x", "y", "w", "h"} <= set(p) \
                     or set(p) - {"chart", "id", "x", "y", "w", "h", "data", "title", "lab", "leg", "alt", "deco", "box", "grp"} - PPT_CHART_MORE_KEYS or p.get("lab", "") not in ("", "value", "percent") or p.get("lab") == "percent" and p["chart"] != "pie" or p["w"] < 6 or p["h"] < 5:
                 return f"slide {n} has a chart that js/powerpoint-course.js does not know: {p}"
+            if p.get("lp", "in") not in {"pie": ("in", "ctr", "fit"), "stack": ("in",), "sbar": ("in",)}.get(p["chart"], ("in", "ctr")) or p.get("lg", "r") not in ("r", "t") or (p.keys() & {"lc", "ex"}) and p["chart"] != "pie" \
+                    or "lc" in p and p.get("lab", "") != {"n": "", "nv": "value", "np": "percent", "vp": "percent", "nvp": "percent"}.get(p["lc"]) or "ex" in p and (len(p["ex"]) != len(t) - 1 or not any(p["ex"]) or any(not isinstance(v, int) or not 0 <= v <= 100 for v in p["ex"])):
+                return f"slide {n} has a chart with labels, a legend or a sector that js/powerpoint-igcse.js does not know: {p}"
         if any(p.get("pic") not in PPT_PICS or not {"x", "y", "w", "h"} <= set(p) or set(p) - {"pic", "x", "y", "w", "h", "crop", "alt", "deco", "box", "grp", "lk"} for p in s.get("pics", []) if "shape" not in p and "table" not in p and "chart" not in p):
             return f'slide {n} has a picture that needs a "pic" from {", ".join(PPT_PICS)}, and "x", "y", "w" and "h" in cm'
         for line in (x for b in PPT_LAYOUTS[s["layout"]] for x in ppt_lines(s.get(b, ""))):   # the formats of Section 3
@@ -7250,6 +7264,8 @@ def load_pycourse(slug):
                     if check["type"] == "chart" and course["lang"] == "slides" and not (check.get("slide") and set(check) - {"type", "label", "fail", "slide"} <= PPT_CHART_KEYS):
                         sys.exit(f"{where}: a chart check needs \"slide\" and some of {', '.join(sorted(PPT_CHART_KEYS))}")
                     if course["lang"] == "word":
+                        if check["type"] in WORD_MORE_CHECKS and (slug != "word-igcse" or "{got}" not in check["fail"]):
+                            sys.exit(f"{where}: a {check['type']} check needs {{got}} in its fail message, and only js/word-igcse.js knows it")
                         if check["type"] == "text" and sum(k in check for k in ("is", "has", "lacks")) != 1:
                             sys.exit(f"{where}: a text check needs one of \"is\", \"has\" or \"lacks\"")
                         if check["type"] in ("paragraphs", "words") and not any(k in check for k in ("is", "min", "max")):
@@ -7555,7 +7571,9 @@ def load_pycourse(slug):
                         sys.exit(f"{where}: \"doc\" needs \"paras\": a list of paragraphs (text, or {{\"t\": text, \"lock\": true}})")
                     if step["type"] == "code" and not (step.get("doc") and step.get("checks") and step.get("solution")):
                         sys.exit(f"{where}: a Word task needs \"doc\", \"checks\" and \"solution\" (the finished page, one line for each paragraph)")
-                    if step.get("word") and not any(step["word"].get(k) for k in ("path", "win", "mouse")):
+                    if step["type"] == "code" and slug == "word-igcse" and not pc_doc_ok(step.get("finish")):
+                        sys.exit(f"{where}: a task of Word for IGCSE ICT needs \"finish\": the finished page")
+                    if step.get("word") and not (any(step["word"].get(k) for k in ("path", "win", "mouse")) or step["word"].get("exam") and step["word"].get("note")):
                         sys.exit(f"{where}: a \"word\" box needs a ribbon \"path\", a Windows shortcut \"win\" or a \"mouse\" line")
                 if course["lang"] == "slides":   # PowerPoint Basic: slides to work on
                     if "deck" in step and ppt_deck_problem(step["deck"]):
@@ -8002,7 +8020,9 @@ def word_list_marks(paras):
 
 def word_pic(look):
     """A picture on a Word Basic page, from its look ("p:frog;8;6;line;0,0,0,0;alt"): the same HTML as picHtml() in js/word-course.js."""
-    name, w, h, wrap, crop, alt = look[2:].split(";")
+    name, w, h, wrap, crop, alt = look[2:].split(";")[:6]
+    if name not in WORD_PICS:   # Word for IGCSE ICT: its page draws the pictures itself. This is only for a browser with no JavaScript
+        return f'<img src="../images/word-igcse/pic-{name}.svg" alt="{esc(unquote(alt))}" width="{round(float(w) * 38)}" height="{round(float(h) * 38)}">' if (ROOT / "images" / "word-igcse" / f"pic-{name}.svg").exists() else ""
     left, top, right, bottom = (float(x) for x in crop.split(","))
     a, b = 1 - (left + right) / 100, 1 - (top + bottom) / 100
     alt = "" if alt == "%" else unquote(alt) or f"{WORD_PICS[name]} (this picture has no alt text)"
@@ -8082,9 +8102,15 @@ def pc_doc_static(doc, caption=""):
     return f'<div class="wd-static"{label}><div class="wd-static-page{" has-table" if grid else ""}"{f' style="min-width:{grid[1]}rem"' if grid else ""}>{paras}</div></div>'
 
 
+def pc_doc_view(doc, caption):
+    """A page of Word for IGCSE ICT to look at, not to type on: js/word-igcse.js draws it. Without scripts, only its words show."""
+    words = "".join(f'<p class="wd-p">{esc(p if isinstance(p, str) else p["t"]).replace(chr(10), "<br>")}</p>' for p in doc["paras"] if (p if isinstance(p, str) else p["t"]).strip())
+    return f'<div class="wd-view" role="group" aria-label="{esc(caption)}" data-wd-view="{esc(json.dumps(doc))}"><div class="wd-static"><div class="wd-static-page">{words}</div></div></div>'
+
+
 def pc_doc(doc):
     """An example page in a lesson or notes page: js/word-course.js turns it into a page to type on (nothing is saved)."""
-    return (f'<div class="wd-example" data-wd-doc="{esc(json.dumps(doc))}">{pc_doc_static(doc, "Example page")}'
+    return (f'<div class="wd-example" data-wd-doc="{esc(json.dumps(doc))}">{pc_doc_static({**doc, "page": None} if (doc.get("page") or {}).get("flow") else doc, "Example page")}'
             '<noscript><p class="tool-noscript">The practice page needs JavaScript. Turn JavaScript on in your browser and reload the page.</p></noscript></div>\n')
 
 
@@ -8273,13 +8299,83 @@ def ppt_axis(o, nums):
 
 def ppt_is_plot(o):
     """A chart with parts that only PowerPoint for IGCSE ICT has. As isPlot() in js/powerpoint-igcse.js."""
-    return o["chart"] != "pie" and (o["chart"] != "column" or any(o.get(k) not in (None, "") for k in ("ct", "vt", "mn", "mx", "mu")))
+    return o["chart"] != "pie" and (o["chart"] != "column" or any(o.get(k) not in (None, "") for k in ("ct", "vt", "mn", "mx", "mu", "lp", "lg")))
 
 
-def ppt_plot(o, out, txt, nums, rows, names, top, end, cut, wide, em, cat_lines):
+def ppt_legend(o, out, txt, names, w, top, end, cut, wide, em):
+    """A legend on the right or at the top. As legend() in js/powerpoint-igcse.js: what is left for the chart (width, top)."""
+    num = lambda v: f"{math.floor(v * 100 + 0.5) / 100:g}"   # noqa: E731
+
+    def one(i, x, y, t):
+        out.append(f'<rect class="ppt-c{i + 1}" x="{num(x)}" y="{num(y - 0.42)}" width="0.42" height="0.42"/>')
+        txt(x + 0.58, y, t, "start")
+    if o["lg"] == "r":
+        words = [cut(t, w * 0.4, em) for t in names]
+        long = 0.58 + max(wide(t, em) for t in words)
+        y = (top + end - len(words) * 0.85) / 2 + 0.6
+        for i, t in enumerate(words):
+            one(i, w - 0.2 - long, y + i * 0.85, t)
+        return w - long - 0.5, top
+    rows, sizes = [[]], [0]
+    for i, t in enumerate(names):
+        t = cut(t, w - 1.6, em)
+        a = 1.1 + wide(t, em)
+        if rows[-1] and sizes[-1] + a > w - 0.2:
+            rows.append([])
+            sizes.append(0)
+        rows[-1].append((t, i, a))
+        sizes[-1] += a
+    for n, line in enumerate(rows):
+        x = (w - sizes[n]) / 2
+        for t, i, a in line:
+            one(i, x, top + 0.6 + n * 0.85, t)
+            x += a
+    return w, top + len(rows) * 0.85 + 0.1
+
+
+def ppt_is_pie(o):
+    """A pie with parts that only PowerPoint for IGCSE ICT has. As isPie() in js/powerpoint-igcse.js."""
+    return o["chart"] == "pie" and any(o.get(k) for k in ("lc", "lp", "lg", "ex"))
+
+
+def ppt_pie(o, out, txt, nums, names, w, top, end, cut, wide, em):
+    """The sectors and their labels. As pie() in js/powerpoint-igcse.js, with the same names."""
+    num = lambda v: f"{math.floor(v * 100 + 0.5) / 100:g}"   # noqa: E731
+    says, at, lh = o.get("lc") or {"value": "v", "percent": "p"}.get(o.get("lab", ""), ""), o.get("lp", "out"), em * 1.2
+    ex, vals = [v / 100 for v in o.get("ex", [0] * len(nums))], [r[0] or 0 for r in nums]
+    total, start, said = sum(vals), 0, []
+    for i, v in enumerate(vals):
+        parts = [num(v)] * ("v" in says) + [f"{math.floor(v / total * 100 + 0.5)}%"] * ("p" in says)
+        said.append([t for t in (cut(names[i].strip(), w * 0.3, em) if "n" in says else "", ", ".join(parts)) if t] if v and says else [])
+    wides, rows, outside = [max([0, *(wide(t, em) for t in x)]) for x in said], max(len(x) for x in said), bool(says) and at in ("out", "fit")
+    r = max(0.5, min(w / 2 - (max(wides) + 0.4 if outside else 0.2), (end - top) / 2 - (rows * lh + 0.25 if outside else 0.1)) / (1 + max(ex)))
+    cx, cy = w / 2, (top + end) / 2
+    for i, v in enumerate(vals):
+        if not v:
+            continue
+        to = start + v / total * 2 * math.pi
+        mid = (start + to) / 2
+        sx, sy = math.sin(mid), -math.cos(mid)
+        x, y, high = cx + ex[i] * r * sx, cy + ex[i] * r * sy, len(said[i]) * lh
+        p = lambda a: f"{num(x + r * math.sin(a))} {num(y - r * math.cos(a))}"   # noqa: E731, B023
+        out.append(f'<circle class="ppt-c{i + 1}" cx="{num(cx)}" cy="{num(cy)}" r="{num(r)}"/>' if v == total else
+                   f'<path class="ppt-slice ppt-c{i + 1}" d="M{num(x)} {num(y)}L{p(start)}A{num(r)} {num(r)} 0 {int(to - start > math.pi)} 1 {p(to)}Z"/>')
+        deep = r - abs(sx) * wides[i] / 2 - abs(sy) * high / 2 - 0.2
+        room = deep > 0 and (to - start) * deep > max(high, abs(sy) * wides[i]) + 0.2
+        for j, t in enumerate(said[i]):
+            if at == "out" or at == "fit" and not room:
+                txt(x + (r + 0.25) * sx, y + (r + 0.25) * sy - high * (1 - sy) / 2 + (j + 0.75) * lh, t, "start" if sx > 0.2 else "end" if sx < -0.2 else "middle")
+                continue
+            q = r * 0.55 if at == "ctr" else max(deep, r * 0.4)
+            out.append(f'<text class="ppt-inlab" x="{num(x + q * sx)}" y="{num(y + q * sy - high / 2 + (j + 0.75) * lh)}" font-size="{num(em)}" text-anchor="middle">{esc(t)}</text>')
+        start = to
+
+
+def ppt_plot(o, w, out, txt, nums, rows, names, top, end, cut, wide, em, cat_lines):
     """The axes, the bars and the axis titles of a chart. As plot() in js/powerpoint-igcse.js, with the same names."""
     num = lambda v: f"{math.floor(v * 100 + 0.5) / 100:g}"   # noqa: E731
-    w, side, pile, lab = o["w"], o["chart"] in ("bar", "sbar"), o["chart"] in ("stack", "sbar"), o.get("lab", "")
+    outside = o.get("lp", "ctr" if o["chart"] in ("stack", "sbar") else "out") == "out"
+    side, pile, lab = o["chart"] in ("bar", "sbar"), o["chart"] in ("stack", "sbar"), o.get("lab", "")
     lo, hi, _, steps = ppt_axis(o, nums)
     marks, count = [f"{v:g}" if v < 1e6 else str(int(v)) for v in steps], len(names)
     low, tall = (o.get("vt"), o.get("ct")) if side else (o.get("ct"), o.get("vt"))
@@ -8301,7 +8397,7 @@ def ppt_plot(o, out, txt, nums, rows, names, top, end, cut, wide, em, cat_lines)
         room = min(w * 0.38, max(wide(r[0].strip(), em) for r in rows))
         cats = [cut(r[0].strip(), room + 0.01, em) for r in rows]
         x0 += room + 0.15
-        x1 -= max(wide("" if v is None else num(v), em) for r in nums for v in r) + 0.2 if lab and not pile else wide(marks[-1], em) / 2
+        x1 -= max(wide("" if v is None else num(v), em) for r in nums for v in r) + 0.2 if lab and outside else wide(marks[-1], em) / 2
         end -= 0.86
         top += 0.2
         along = lambda v: x0 + (fit(v) - lo) / (hi - lo) * (x1 - x0)   # noqa: E731
@@ -8318,17 +8414,17 @@ def ppt_plot(o, out, txt, nums, rows, names, top, end, cut, wide, em, cat_lines)
                 a, b, y1 = along(total if pile else lo), along(total + v if pile else v), foot - thick * (1 if pile else j + 1)
                 total += v
                 rect(j, a, y1, b - a, thick * (1 if pile or count == 1 else 0.92))
-                if lab and not pile:
+                if lab and outside:
                     txt(b + 0.15, y1 + thick / 2 + em * 0.36, num(v), "start")
                 elif lab and b - a > wide(num(v), em):
-                    in_lab((a + b) / 2, y1 + thick / 2 + em * 0.36, v)
+                    in_lab(b - wide(num(v), em) / 2 - 0.12 if o.get("lp") == "in" else (a + b) / 2, y1 + thick / 2 + em * 0.36, v)
             txt(x0 - 0.15, end - band * (i + 0.5) + em * 0.36, cats[i], "end")
     else:
         x0 += max(wide(t, em) for t in marks) + 0.15
         band = (x1 - x0) / len(rows)
         bar, under = band * 0.66 / (1 if pile else count), cat_lines(band)
         end -= max(len(x) for x in under) * 0.76 + 0.1
-        top += 0.85 if lab and not pile else 0.35
+        top += 0.85 if lab and outside else 0.35
         up = lambda v: end - (fit(v) - lo) / (hi - lo) * (end - top)   # noqa: E731
         for i, v in enumerate(steps):
             grid(i, f"M{num(x0)} {num(up(v))}H{num(x1)}")
@@ -8341,10 +8437,10 @@ def ppt_plot(o, out, txt, nums, rows, names, top, end, cut, wide, em, cat_lines)
                 a, b, left = up(total if pile else lo), up(total + v if pile else v), x0 + band * (i + 0.17) + (0 if pile else bar * j)
                 total += v
                 rect(j, left, b, bar * (1 if pile or count == 1 else 0.92), a - b)
-                if lab and not pile:
+                if lab and outside:
                     txt(left + bar / 2, b - 0.2, num(v), "middle")
                 elif lab and a - b > em:
-                    in_lab(left + bar / 2, (a + b) / 2 + em * 0.36, v)
+                    in_lab(left + bar / 2, b + em * 0.95 if o.get("lp") == "in" else (a + b) / 2 + em * 0.36, v)
             for j, t in enumerate(under[i]):
                 txt(x0 + band * (i + 0.5), end + 0.72 + j * 0.76, t, "middle")
     if low:
@@ -8356,11 +8452,14 @@ def ppt_plot(o, out, txt, nums, rows, names, top, end, cut, wide, em, cat_lines)
 
 def ppt_axis_words(o, nums):
     """What a screen reader says about the axes. As axisWords() in js/powerpoint-igcse.js."""
+    names = [r[0].strip() for r in o["data"][1:]]
+    more = (f'; data labels: {PPT_LABEL_PLACES[o["lp"]]}' if o.get("lp") and (o.get("lab") or o.get("lc")) else "") + (f'; legend: {"Right" if o["lg"] == "r" else "Top"}' if o.get("lg") and o.get("leg", True) else "") \
+        + ("; pulled out: " + ", ".join(f"{t} {v}%" for t, v in zip(names, o["ex"]) if v) if o.get("ex") else "")
     if not ppt_is_plot(o):
-        return ""
+        return more
     num = lambda v: f"{math.floor(v * 100 + 0.5) / 100:g}"   # noqa: E731
     lo, hi, step, _ = ppt_axis(o, nums)
-    return (f'; title of the category axis: {o["ct"]}' if o.get("ct") else "") + (f'; title of the value axis: {o["vt"]}' if o.get("vt") else "") + (f"; value axis from {num(lo)} to {num(hi)} in steps of {num(step)}" if any(k in o for k in ("mn", "mx", "mu")) else "")
+    return more + (f'; title of the category axis: {o["ct"]}' if o.get("ct") else "") + (f'; title of the value axis: {o["vt"]}' if o.get("vt") else "") + (f"; value axis from {num(lo)} to {num(hi)} in steps of {num(step)}" if any(k in o for k in ("mn", "mx", "mu")) else "")
 
 
 def ppt_chart_html(o):
@@ -8403,7 +8502,9 @@ def ppt_chart_html(o):
     if title:
         txt(w / 2, 1, cut(title, w - 0.4, big), "middle", big)
         top = 1.45
-    if o.get("leg", True):
+    if o.get("leg", True) and o.get("lg"):
+        w, top = ppt_legend(o, out, txt, names, w, top, end, cut, wide, ct)
+    elif o.get("leg", True):
         lines, long = [[]], [0]
         for i, t in enumerate(names, 1):
             t = cut(t, w - 1.6, ct)
@@ -8422,6 +8523,8 @@ def ppt_chart_html(o):
                 x += a
     if not most:
         txt(w / 2, (top + end) / 2, "No numbers yet", "middle")
+    elif ppt_is_pie(o):
+        ppt_pie(o, out, txt, nums, names, w, top, end, cut, wide, ct)
     elif pie:
         total = sum(values)
         said = ["" if not lab or not r[0] else f"{math.floor(r[0] / total * 100 + 0.5)}%" if lab == "percent" else n(r[0]) for r in nums]
@@ -8439,7 +8542,7 @@ def ppt_chart_html(o):
                 txt(mx, my + ct * 0.36 * (1 - math.cos(mid)), said[i - 1], "start" if math.sin(mid) > 0.2 else "end" if math.sin(mid) < -0.2 else "middle")
             start = to
     elif ppt_is_plot(o):
-        ppt_plot(o, out, txt, nums, rows, names, top, end, cut, wide, ct, cat_lines)
+        ppt_plot(o, w, out, txt, nums, rows, names, top, end, cut, wide, ct, cat_lines)
     else:
         raw = most / 5
         p = 10 ** math.floor(math.log10(raw) + 1e-9)
@@ -8471,8 +8574,8 @@ def ppt_chart_html(o):
     words = o.get("alt") or f'{(PPT_MORE_CHARTS | PPT_CHARTS)[o["chart"]]} chart{", " + title if title else ""}: ' + "; ".join(
         (r[0].strip() or "no name") + " " + ", ".join((f"{s} " if len(series) > 1 else "") + (r[i].strip() or "nothing") for i, s in enumerate(series, 1)) for r in rows) + ppt_axis_words(o, nums)
     said = ' aria-hidden="true"' if o.get("deco") else f' role="img" aria-label="{esc(words)}"'
-    return (f'<span class="ppt-pic ppt-chart" style="left:{o["x"] / 33.87 * 100:.2f}%;top:{o["y"] / 19.05 * 100:.2f}%;width:{w / 33.87 * 100:.2f}%;height:{h / 19.05 * 100:.2f}%">'
-            f'<svg viewBox="0 0 {w:g} {h:g}"{said}>{"".join(out)}</svg></span>')
+    return (f'<span class="ppt-pic ppt-chart" style="left:{o["x"] / 33.87 * 100:.2f}%;top:{o["y"] / 19.05 * 100:.2f}%;width:{o["w"] / 33.87 * 100:.2f}%;height:{h / 19.05 * 100:.2f}%">'
+            f'<svg viewBox="0 0 {o["w"]:g} {h:g}"{said}>{"".join(out)}</svg></span>')
 
 
 def ppt_foot_html(slide, n):
@@ -8712,9 +8815,9 @@ def pc_data_files(pr):
 
 def pc_practice_set(pr, intro):
     ext = pr.get("file", "").rsplit(".", 1)[-1]   # no file: a task on paper (Access Advanced, Section 1)
-    text = f'<p>{esc(pr["text"])}</p>' if intro and not ext else (f'<p>Download the practice file and {"import it into Access" if ext == "csv" else "open it in " + ("Word" if ext == "docx" else "PowerPoint" if ext == "pptx" else "Access" if ext == "accdb" else "Excel")}. {esc(pr.get("text", "It has the same task as the project, so you can try it in the real program."))} '
+    text = f'<p>{esc(pr["text"])}</p>' if intro and not ext else (f'<p>Download the practice file and {"import it into Access" if ext == "csv" else "open it in " + ("Word" if ext in ("docx", "rtf") else "PowerPoint" if ext == "pptx" else "Access" if ext == "accdb" else "Excel")}. {esc(pr.get("text", "It has the same task as the project, so you can try it in the real program."))} '
             f'Then compare your work with the model answer.</p>' if intro else "")
-    more = "".join(f'<a class="quiz-button" href="../files/{esc(d)}" download>{"Source workbook" if d.endswith(".xlsx") else "Picture" if d.endswith(".png") else "Files to join" if d.endswith(".zip") else "Text file"} ({esc(d.rsplit("/", 1)[-1])})</a>' for d in pc_data_files(pr))   # a file to import (Excel Advanced, Section 6), or a list of them (PowerPoint for IGCSE ICT)
+    more = "".join(f'<a class="quiz-button" href="../files/{esc(d)}" download>{"Source workbook" if d.endswith(".xlsx") else "Picture" if d.endswith(".png") else "Files to join" if d.endswith(".zip") else "Data file" if d.startswith("powerpoint-") and d.endswith(".csv") else "Model answer 2" if "model-answer-2" in d else "Word file" if d.endswith(".docx") else "Text file"} ({esc(d.rsplit("/", 1)[-1])})</a>' for d in pc_data_files(pr))   # a file to import (Excel Advanced, Section 6), or a list of them (PowerPoint for IGCSE ICT)
     more += f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["code"])}" download>{esc(pr.get("code_name", "VBA code"))} (.txt)</a>' if pr.get("code") else ""   # Excel Expert, Section 9: the macros as text, because Windows blocks macros in downloaded files
     pack = pr.get("pack") if intro else None   # a free lesson pack with more practice (Excel Advanced, Section 6): {"file", "title", "text"}
     if pack and not (ROOT / "files" / pack["file"]).exists():
@@ -8766,6 +8869,19 @@ def pc_before_you_start(course):
     return out
 
 
+def pc_booklet_card(course):
+    """Word for IGCSE ICT: "More exam practice" (course.json "booklets": {"intro", "items": [{"unit", "text"}]}). Until the details of a booklet are filled in
+    (content/units/<unit>-booklet.json), its button goes to the unit page."""
+    if not course.get("booklets"):
+        return ""
+    links = ""
+    for item in course["booklets"]["items"]:
+        b = json.loads((ROOT / "content" / "units" / f'{item["unit"]}-booklet.json').read_text(encoding="utf-8"))
+        ready = bool(b["price"] or b["shop_url"] or b["etsy_url"])
+        links += f'<li>{item["text"]} <a href="../igcse-ict/{item["unit"]}.html{"#booklet" if ready else ""}">{"Get the booklet" if ready else "Go to the unit page"}</a></li>'
+    return f'<h2 class="section-title" id="more-exam-practice">More exam practice</h2><p>{course["booklets"]["intro"]}</p><ul class="pc-how">{links}</ul>'
+
+
 def pc_trademark(course):
     """A small line at the foot of every page of a course (course.json "trademark"), such as the Microsoft trademark notice."""
     return f'<p class="xl-trademark">{esc(course["trademark"])}</p>\n' if course.get("trademark") else ""
@@ -8814,6 +8930,7 @@ def pc_step_html(lesson, number, step):
         body += pc_vba(step.get("vbacode"))
         body += pc_sheet_table(step["sheet"], "Spreadsheet for this question") if step.get("sheet") else ""   # Excel Basic: the sheet the question is about
         body += pc_doc_static(step["doc"], "Page for this question") if step.get("doc") else ""   # Word Basic
+        body += pc_doc_view(step["view"], "Page for this question") if step.get("view") else ""   # Word for IGCSE ICT
         body += ppt_file_html(step.get("file"))
         body += pc_deck_static(step["deck"], "Slides for this question") if step.get("deck") else ""   # PowerPoint Basic
         body += pc_base_static(step["base"]) if step.get("base") else ""   # Access Basic
@@ -8916,6 +9033,8 @@ def pc_step_html(lesson, number, step):
             task["vba"], task["starter"] = step["vba"], ""
         if step.get("doc"):   # Word Basic: the starting page; the learner's work is saved as JSON (js/word-course.js)
             task["doc"], task["starter"] = step["doc"], ""
+            if step.get("finish"):   # Word for IGCSE ICT: the finished page, for "Copy it into my editor"
+                task["finish"] = step["finish"]
         if step.get("deck"):   # PowerPoint Basic: the starting slides; the learner's work is saved as JSON (js/powerpoint-course.js)
             task["deck"], task["starter"] = step["deck"], ""
         if step.get("base"):   # Access Basic: the starting database; the learner's work is saved as JSON (js/access-course.js)
@@ -9189,7 +9308,7 @@ def pycourse_index_content(course):
         '<li><strong>Code:</strong> write your own programs in the editor. <strong>Submit</strong> checks them for you, and if there is a mistake it explains it in plain English.</li>'
         '<li><strong>Save:</strong> your progress and your code are kept in this browser (see <a href="#your-progress">Your progress</a> below). Use <strong>Save</strong> to keep a copy of a program on your computer, and <strong>Upload</strong> to open it again. <strong>Reset code</strong> brings back the starter code if you want to start again.</li>')
         + '</ul>'
-        + pc_before_you_start(course) +   # Excel for IGCSE ICT: what to know first, and a short self-check
+        + pc_before_you_start(course) + pc_booklet_card(course) +   # Excel for IGCSE ICT: what to know first, and a short self-check
         # Save progress / Load progress: js/py-course.js downloads the progress as a file and reads it back
         '<h2 class="section-title" id="your-progress">Your progress</h2>'
         '<aside class="callout callout-red pc-progress-warning"><p><strong>Warning:</strong> your progress and your ' + ("circuits" if course["lang"] == "logic" else "flowcharts" if course["lang"] == "flow" else "code") + ' are saved only in this web browser, on this device. '
@@ -9300,7 +9419,7 @@ def pc_notes_concept(section, concept, number):
             f'<h4 class="pc-practice-title"><span class="pc-level">{esc(t["level"])}</span> {esc(t["title"])}</h4>{t["task"]}'
             f'<p class="pc-tiles-label">Try it here:</p>{pc_doc(t["starter"])}'
             f'<details class="pc-solution"><summary><span class="pc-sol-show">Click to show a solution</span><span class="pc-sol-hide">Click to hide the solution</span></summary>'
-            f'{pc_doc_static(t["solution"], "Solution")}{t.get("explain", "")}</details></div>' for t in concept["practice"])
+            f'{(pc_doc_view if section["course"]["slug"] == "word-igcse" else pc_doc_static)(t["solution"], "Solution")}{t.get("explain", "")}</details></div>' for t in concept["practice"])
         out.append('<h3 class="section-divider">Practice tasks</h3><p class="pc-practice-intro">Each task has its own small page to type on. '
                    'Try it yourself before you look at the solution.</p>' + tasks)
     elif concept.get("practice") and section["course"]["lang"] == "slides":   # PowerPoint Basic: each task starts with slides; the solution is slides too
@@ -9479,7 +9598,8 @@ def pc_scripts(course, start=False):
               "".join(f'<script src="../js/flowchart-{name}.js" defer></script>\n  ' for name in ("core", "scenes", "board")) if course["lang"] == "flow" else
               '<script src="../js/word-course.js" defer></script>\n  ' + ('<script src="../js/powerpoint-igcse.js" defer></script>\n  ' if course["slug"] == "powerpoint-igcse" else "") if course["lang"] == "slides" else
               '<script src="../js/access-igcse.js" defer></script>\n  ' if course["slug"] == "access-igcse" else
-              "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in ACC3_SCRIPTS) if course["slug"] == "access-advanced" else "")   # SQL Basic: SQLite in a worker
+              "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in ACC3_SCRIPTS) if course["slug"] == "access-advanced" else
+              '<script src="../js/word-igcse.js" defer></script>\n  ' if course["slug"] == "word-igcse" else "")   # SQL Basic: SQLite in a worker
     quiz = '<script src="../js/self-check.js" defer></script>\n  ' if start and course.get("selfcheck") else ""
     return f'{runner}<script src="../js/{helper}" defer></script>\n  <script src="../js/py-course.js"{mark} defer></script>\n  {quiz}'
 
@@ -9532,7 +9652,7 @@ def fill_site_stats(out_dir):
     stats = {
         "pages": f"{len(pages):,}", "words": f"{words:,}", "chars": f"{chars:,}", "images": f"{len(images):,}",
         "lessons": f"{len(lesson_list):,} (" + ", ".join(f"{n} {c}" for c, n in sorted(by_course.items())) + ")",
-        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('markdown-course', 0) + sections.get('js-course', 0) + sections.get('php-course', 0) + sections.get('php-course-2', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('blocks-course-4', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('excel-expert', 0) + sections.get('word-course', 0) + sections.get('powerpoint-course', 0) + sections.get('powerpoint-igcse', 0) + sections.get('access-course', 0) + sections.get('access-igcse', 0) + sections.get('access-advanced', 0) + sections.get('logic-course', 0) + sections.get('logic-course-2', 0) + sections.get('flowchart-course', 0) + sections.get('flowchart-course-2', 0) + sections.get('basic-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0) + sections.get('sql-course-3', 0):,}",
+        "courses": f"{sections.get('python-course', 0) + sections.get('python-course-2', 0) + sections.get('html-course', 0) + sections.get('css-course', 0) + sections.get('html-course-2', 0) + sections.get('markdown-course', 0) + sections.get('js-course', 0) + sections.get('php-course', 0) + sections.get('php-course-2', 0) + sections.get('logo-course', 0) + sections.get('logo-course-2', 0) + sections.get('blocks-course', 0) + sections.get('blocks-course-2', 0) + sections.get('blocks-course-3', 0) + sections.get('blocks-course-4', 0) + sections.get('excel-course', 0) + sections.get('excel-igcse', 0) + sections.get('excel-advanced', 0) + sections.get('excel-expert', 0) + sections.get('word-course', 0) + sections.get('word-igcse', 0) + sections.get('powerpoint-course', 0) + sections.get('powerpoint-igcse', 0) + sections.get('access-course', 0) + sections.get('access-igcse', 0) + sections.get('access-advanced', 0) + sections.get('logic-course', 0) + sections.get('logic-course-2', 0) + sections.get('flowchart-course', 0) + sections.get('flowchart-course-2', 0) + sections.get('basic-course', 0) + sections.get('sql-course', 0) + sections.get('sql-course-2', 0) + sections.get('sql-course-3', 0):,}",
         "blog": f"{sections.get('blog', 0):,}", "news": f"{sections.get('news', 0):,}",
         "gaming": f"{sections.get('gaming', 0):,}", "tools": f"{sections.get('tools', 0):,}",
         "questions": f"{questions:,}", "keywords": f"{key_words:,}",
@@ -9594,6 +9714,7 @@ def main():
     EXCELCOURSE3.update(load_pycourse("excel-advanced"))
     EXCELCOURSE4.update(load_pycourse("excel-expert"))
     WORDCOURSE.update(load_pycourse("word-course"))
+    WORDCOURSE2.update(load_pycourse("word-igcse"))
     PPTCOURSE.update(load_pycourse("powerpoint-course"))
     PPTCOURSE2.update(load_pycourse("powerpoint-igcse"))
     ACCESSCOURSE.update(load_pycourse("access-course"))

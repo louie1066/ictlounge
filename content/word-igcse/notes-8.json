@@ -1,0 +1,596 @@
+{
+ "title": "Section 8 Notes: Practice Papers",
+ "summary": "Notes for Word for IGCSE ICT Section 8: a time plan for the document task, what to show in the Evidence Document, and which button to use for which step, with pages to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "plan-your-time-and-collect-evidence",
+   "lesson": "plan-your-time-and-collect-evidence",
+   "title": "Plan your time and collect evidence",
+   "intro": "<p>Count about <strong>two minutes for each mark</strong>. For 25 marks: 5 minutes to read, 35 minutes to work and 10 minutes to check.</p><p>Paste a screenshot into your <strong>Evidence Document</strong> for everything that a printed page does not show:</p><ul><li>the settings of a style</li><li>the number of replacements</li><li>field codes, bookmarks and link addresses, if the task asks for them</li></ul>",
+   "terms": [
+    {
+     "term": "Time plan",
+     "say": "How many minutes you want to use for each part."
+    },
+    {
+     "term": "Mark scheme",
+     "say": "The list that says what earns each mark."
+    }
+   ],
+   "steps": [
+    "Open the Evidence Document. Add your name and numbers.",
+    "Read the whole task and underline names and numbers.",
+    "Do the steps in order and tick them. Save after every step.",
+    "Mark a difficult step and go on.",
+    "At the end, compare every step with your document."
+   ],
+   "word": {
+    "exam": true,
+    "title": "Exam tip: the last ten minutes",
+    "note": "Do not add anything new at the end. Compare every step of the task with your document, one by one."
+   },
+   "images": [
+    {
+     "src": "word-igcse/time-plan.svg",
+     "alt": "A time bar for 25 marks and 50 minutes: 5 minutes to read, 35 minutes to do the steps in order, and 10 minutes to check. Stuck for three minutes? Mark the step and go on",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "word-igcse/evidence-document.svg",
+     "alt": "An Evidence Document with a name and numbers in the header, two screenshots with a step number each, and notes: show the whole box, make it big enough to read, one screenshot for each step that asks for it",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two pieces of evidence",
+    "intro": "<p>Take a screenshot of the settings of <strong>BT-Head</strong>, and one of a replace.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Boat Trips",
+       "look": "b f:georgia s:20",
+       "f": "st:x-BT-Head al:center ls:1 sa:10"
+      },
+      "The boat leaves at ten. Wait for the boat at the old bridge. If you miss the boat, take the tram.",
+      "Dogs are welcome on the boat."
+     ],
+     "page": {
+      "flow": true
+     },
+     "styles": {
+      "x-BT-Head": {
+       "l": "b f:georgia s:20",
+       "f": "al:center ls:1 sa:10"
+      }
+     },
+     "tools": [
+      "find",
+      "snip",
+      "setup",
+      "styles",
+      "save",
+      "select"
+     ],
+     "save": {
+      "folders": [
+       "Documents",
+       "Paper 2"
+      ],
+      "name": "Document1"
+     }
+    },
+    "explain": [
+     "Click <strong>Modify Style</strong> and <strong>BT-Head</strong>, then <strong>Screenshot</strong>. Click <strong>Cancel</strong>.",
+     "Open <strong>Replace</strong> and replace <strong>tram</strong> with <strong>bus</strong>.",
+     "Click <strong>Screenshot</strong> while the number shows."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Screenshots at the end",
+     "why": "The boxes with the numbers are gone.",
+     "right": "Take each one during its step"
+    },
+    {
+     "wrong": "Twenty minutes for one mark",
+     "why": "Three easy steps are not done.",
+     "right": "Mark it and go on"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One screenshot",
+     "task": "<p>Take a screenshot of the settings of the style <strong>BT-Head</strong>. Do not change it.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Boat Trips",
+        "look": "b f:georgia s:20",
+        "f": "st:x-BT-Head al:center ls:1 sa:10"
+       },
+       "The boat leaves at ten. Wait for the boat at the old bridge. If you miss the boat, take the tram.",
+       "Dogs are welcome on the boat."
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-BT-Head": {
+        "l": "b f:georgia s:20",
+        "f": "al:center ls:1 sa:10"
+       }
+      },
+      "tools": [
+       "find",
+       "snip",
+       "setup",
+       "styles",
+       "save",
+       "select"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Document1"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Boat Trips",
+        "look": "b f:georgia s:20",
+        "f": "st:x-BT-Head al:center ls:1 sa:10"
+       },
+       "The boat leaves at ten. Wait for the boat at the old bridge. If you miss the boat, take the tram.",
+       "Dogs are welcome on the boat."
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-BT-Head": {
+        "l": "b f:georgia s:20",
+        "f": "al:center ls:1 sa:10"
+       }
+      },
+      "jobs": {
+       "snips": [
+        "Modify Style: BT-Head"
+       ]
+      }
+     },
+     "explain": "<ol><li>Modify Style, BT-Head. Click Screenshot, then Cancel.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Three steps, six minutes",
+     "task": "<p>Replace every <strong>boat</strong> in small letters with <strong>ferry</strong>, with a screenshot of the number. Set all margins to <strong>1.5 cm</strong>. Save as <strong>FERRY</strong> in <strong>Paper 2</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Boat Trips",
+        "look": "b f:georgia s:20",
+        "f": "st:x-BT-Head al:center ls:1 sa:10"
+       },
+       "The boat leaves at ten. Wait for the boat at the old bridge. If you miss the boat, take the tram.",
+       "Dogs are welcome on the boat."
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-BT-Head": {
+        "l": "b f:georgia s:20",
+        "f": "al:center ls:1 sa:10"
+       }
+      },
+      "tools": [
+       "find",
+       "snip",
+       "setup",
+       "styles",
+       "save",
+       "select"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Document1"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Boat Trips",
+        "look": "b f:georgia s:20",
+        "f": "st:x-BT-Head al:center ls:1 sa:10"
+       },
+       {
+        "t": "The ferry leaves at ten. Wait for the ferry at the old bridge. If you miss the ferry, take the tram."
+       },
+       {
+        "t": "Dogs are welcome on the ferry."
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        1.5,
+        1.5,
+        1.5,
+        1.5
+       ]
+      },
+      "styles": {
+       "x-BT-Head": {
+        "l": "b f:georgia s:20",
+        "f": "al:center ls:1 sa:10"
+       }
+      },
+      "saved": {
+       "name": "FERRY",
+       "folder": "Paper 2",
+       "type": "docx"
+      },
+      "jobs": {
+       "snips": [
+        "Find and Replace: 4 changes"
+       ]
+      }
+     },
+     "explain": "<ol><li>Click Replace. Find what: boat. Replace with: ferry. Tick Match case. Click Replace All.</li><li>Click Screenshot while the message shows 4 changes.</li><li>Click Margins, then Custom Margins. Top 1.5, Bottom 1.5, Left 1.5, Right 1.5. Click OK.</li><li>Click Save As. File name: FERRY. Save as type: Word Document (*.docx). Folder: Paper 2. Click Save.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Read the whole task before you start.",
+    "Save after every step, and take each screenshot before you click OK."
+   ]
+  },
+  {
+   "id": "practice-paper-1-lantern-walk",
+   "lesson": "practice-paper-1-lantern-walk",
+   "title": "Which button for which step?",
+   "intro": "<table class=\"lesson-table\"><thead><tr><th scope=\"col\">The task says</th><th scope=\"col\">Open this</th><th scope=\"col\">Notes</th></tr></thead><tbody><tr><th scope=\"row\">automated file name, date, page number</th><td>Header &amp; Footer &gt; Document Info, Date &amp; Time, Page Number</td><td><a href=\"section-1-notes.html\">Section 1</a></td></tr><tr><th scope=\"row\">create or edit a style</th><td>Styles &gt; New Style or Modify Style</td><td><a href=\"section-2-notes.html\">Section 2</a></td></tr><tr><th scope=\"row\">columns, landscape page, gutter</th><td>Layout &gt; Breaks, Columns, Margins</td><td><a href=\"section-3-notes.html\">Section 3</a></td></tr><tr><th scope=\"row\">spacing, indents, tab stops, lists</th><td>Paragraph box, Tabs, Bullets, Numbering</td><td><a href=\"section-4-notes.html\">Section 4</a></td></tr><tr><th scope=\"row\">table from a file, sort, borders, fit</th><td>Insert &gt; Object, Table Layout, Table Design</td><td><a href=\"section-5-notes.html\">Section 5</a></td></tr><tr><th scope=\"row\">size, wrap, position, brightness, flip</th><td>Picture Format</td><td><a href=\"section-6-notes.html\">Section 6</a></td></tr><tr><th scope=\"row\">bookmark, link, widows, blank pages</th><td>Insert &gt; Bookmark or Link, Paragraph box</td><td><a href=\"section-7-notes.html\">Section 7</a></td></tr></tbody></table>",
+   "terms": [],
+   "steps": [
+    "Do the steps in the order of the task.",
+    "Create or change styles before you format other things.",
+    "Add section breaks before you change columns or orientation.",
+    "Insert rows before you sort.",
+    "Proofread and save at the end."
+   ],
+   "word": {
+    "exam": true,
+    "title": "Exam tip: small steps, many marks",
+    "note": "A step with four settings can have four marks. If you cannot do one of them, do the other three."
+   },
+   "images": [
+    {
+     "src": "word-igcse/time-plan.svg",
+     "alt": "A time bar for 25 marks and 50 minutes: 5 minutes to read, 35 minutes to do the steps in order, and 10 minutes to check. Stuck for three minutes? Mark the step and go on",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Your own small paper",
+    "intro": "<p>All the buttons are here. Make this page as good as you can.</p>",
+    "doc": {
+     "paras": [
+      "Boat Trips",
+      "The boat leaves at ten. Wait for the boat at the old bridge. If you miss the boat, take the tram.",
+      "Dogs are welcome on the boat."
+     ],
+     "page": {
+      "flow": true
+     },
+     "tools": [
+      "open",
+      "save",
+      "snip",
+      "select",
+      "find",
+      "biu",
+      "font",
+      "case",
+      "setup",
+      "hf",
+      "styles",
+      "para",
+      "bullets",
+      "indent",
+      "tabs",
+      "breaks",
+      "cols",
+      "insfile",
+      "totable",
+      "rows",
+      "sort",
+      "lines",
+      "design",
+      "fit",
+      "pic",
+      "picsize",
+      "rotate",
+      "picwrap",
+      "position",
+      "corrections",
+      "alt",
+      "bookmark",
+      "link",
+      "print"
+     ],
+     "pics": [
+      "tram",
+      "watch"
+     ],
+     "files": [
+      {
+       "name": "times.csv",
+       "paras": [
+        "Trip,Time",
+        "Morning,10:00",
+        "Evening,18:00"
+       ]
+      }
+     ],
+     "linkfiles": [],
+     "save": {
+      "folders": [
+       "Documents",
+       "Paper 2"
+      ],
+      "name": "Document1"
+     }
+    },
+    "explain": [
+     "Try a table from <strong>times.csv</strong>.",
+     "Try a picture with Square text wrap.",
+     "Try a footer with the page number."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Columns before the section break",
+     "why": "The title goes into a column.",
+     "right": "First the break, then the columns"
+    },
+    {
+     "wrong": "Formatting by hand before the styles",
+     "why": "The style changes it again.",
+     "right": "Styles first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A table",
+     "task": "<p>Add an empty line at the end. Insert <strong>times.csv</strong> there and make it a table with 2 columns.</p>",
+     "starter": {
+      "paras": [
+       "Boat Trips",
+       "The boat leaves at ten. Wait for the boat at the old bridge. If you miss the boat, take the tram.",
+       "Dogs are welcome on the boat."
+      ],
+      "page": {
+       "flow": true
+      },
+      "tools": [
+       "open",
+       "save",
+       "snip",
+       "select",
+       "find",
+       "biu",
+       "font",
+       "case",
+       "setup",
+       "hf",
+       "styles",
+       "para",
+       "bullets",
+       "indent",
+       "tabs",
+       "breaks",
+       "cols",
+       "insfile",
+       "totable",
+       "rows",
+       "sort",
+       "lines",
+       "design",
+       "fit",
+       "pic",
+       "picsize",
+       "rotate",
+       "picwrap",
+       "position",
+       "corrections",
+       "alt",
+       "bookmark",
+       "link",
+       "print"
+      ],
+      "pics": [
+       "tram",
+       "watch"
+      ],
+      "files": [
+       {
+        "name": "times.csv",
+        "paras": [
+         "Trip,Time",
+         "Morning,10:00",
+         "Evening,18:00"
+        ]
+       }
+      ],
+      "linkfiles": [],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Document1"
+      }
+     },
+     "solution": {
+      "paras": [
+       "Boat Trips",
+       "The boat leaves at ten. Wait for the boat at the old bridge. If you miss the boat, take the tram.",
+       "Dogs are welcome on the boat.",
+       {
+        "t": "Trip",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;7.96,7.96"
+       },
+       {
+        "t": "Time",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Morning",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Evening",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "18:00",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "page": {
+       "flow": true
+      }
+     },
+     "explain": "<ol><li>Click at the end and press Enter. Text from File: times.csv.</li><li>Convert Text to Table: 2 columns, Commas.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "A picture and margins",
+     "task": "<p>Set all margins to <strong>2 cm</strong>. At the start of the paragraph <strong>The boat leaves</strong>, insert <strong>tram.png</strong>, <strong>4.5 cm</strong> wide, <strong>Square</strong>, aligned <strong>right</strong> relative to the <strong>margin</strong>.</p>",
+     "starter": {
+      "paras": [
+       "Boat Trips",
+       "The boat leaves at ten. Wait for the boat at the old bridge. If you miss the boat, take the tram.",
+       "Dogs are welcome on the boat."
+      ],
+      "page": {
+       "flow": true
+      },
+      "tools": [
+       "open",
+       "save",
+       "snip",
+       "select",
+       "find",
+       "biu",
+       "font",
+       "case",
+       "setup",
+       "hf",
+       "styles",
+       "para",
+       "bullets",
+       "indent",
+       "tabs",
+       "breaks",
+       "cols",
+       "insfile",
+       "totable",
+       "rows",
+       "sort",
+       "lines",
+       "design",
+       "fit",
+       "pic",
+       "picsize",
+       "rotate",
+       "picwrap",
+       "position",
+       "corrections",
+       "alt",
+       "bookmark",
+       "link",
+       "print"
+      ],
+      "pics": [
+       "tram",
+       "watch"
+      ],
+      "files": [
+       {
+        "name": "times.csv",
+        "paras": [
+         "Trip,Time",
+         "Morning,10:00",
+         "Evening,18:00"
+        ]
+       }
+      ],
+      "linkfiles": [],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Document1"
+      }
+     },
+     "solution": {
+      "paras": [
+       "Boat Trips",
+       {
+        "t": "￼The boat leaves at ten. Wait for the boat at the old bridge. If you miss the boat, take the tram.",
+        "m": [
+         [
+          1,
+          "p:tram;4.5;3;right;0,0,0,0;;hr:margin"
+         ],
+         [
+          97,
+          ""
+         ]
+        ]
+       },
+       "Dogs are welcome on the boat."
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        2,
+        2,
+        2,
+        2
+       ]
+      }
+     },
+     "explain": "<ol><li>Click Margins, then Custom Margins. Top 2, Bottom 2, Left 2, Right 2. Click OK.</li><li>Click at the start of The boat leaves. Pictures: tram.png. Size: Width 4.5.</li><li>Wrap Text: Square. Position: Right, relative to Margin.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Read the whole task before you start.",
+    "Save after every step, and take each screenshot before you click OK."
+   ]
+  }
+ ]
+}

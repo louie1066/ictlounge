@@ -1,0 +1,2232 @@
+{
+ "lessons": [
+  {
+   "id": "plan-your-time-and-collect-evidence",
+   "title": "Plan Your Time and Collect Evidence",
+   "summary": "Know how long you have, and what the examiner needs to see.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two minutes for each mark",
+     "html": "<p>In the practical exam, count about <strong>two minutes for each mark</strong>. A document task with 25 marks takes about 50 minutes.</p><!--term--><!--term--><ol><li><strong>Read</strong> the whole task first: 5 minutes.</li><li><strong>Do</strong> the steps in order: 35 minutes.</li><li><strong>Check</strong> every step against the task: 10 minutes.</li></ol><p>Your teacher tells you the exact time and marks of your own exam.</p>",
+     "terms": [
+      {
+       "word": "Time plan",
+       "say": "How many minutes you want to use for each part."
+      },
+      {
+       "word": "Mark scheme",
+       "say": "The list that says what earns each mark."
+      }
+     ],
+     "image": {
+      "src": "word-igcse/time-plan.svg",
+      "alt": "A time bar for 25 marks and 50 minutes: 5 minutes to read, 35 minutes to do the steps in order, and 10 minutes to check. Stuck for three minutes? Mark the step and go on",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>If a step takes too long, mark it on the paper and go on. The next step can be easy.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: small steps, many marks",
+      "note": "A step with four settings can have four marks. If you cannot do one of them, do the other three."
+     },
+     "cheat": [
+      {
+       "code": "2 minutes for 1 mark",
+       "say": "How long a step can take"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A step has 4 marks. About how long can it take?",
+     "options": [
+      "8 minutes",
+      "2 minutes",
+      "4 minutes",
+      "20 minutes"
+     ],
+     "answer": 0,
+     "explain": "Two minutes for each mark: 4 x 2 = 8."
+    },
+    {
+     "type": "learn",
+     "title": "Show what you did",
+     "html": "<p>The examiner sees your printed document or its PDF. Some things do not show there: the settings of a style, the number of replacements, the field codes. For these, you need a screenshot.</p><ol><li>Open an <strong>Evidence Document</strong> before you start. Put your name and numbers in its header.</li><li>Paste each screenshot under its step number.</li><li>Make it big enough to read.</li></ol>",
+     "image": {
+      "src": "word-igcse/evidence-document.svg",
+      "alt": "An Evidence Document with a name and numbers in the header, two screenshots with a step number each, and notes: show the whole box, make it big enough to read, one screenshot for each step that asks for it",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>A cropped or tiny screenshot can lose the mark, even if your work is right.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: the last ten minutes",
+      "note": "Do not add anything new at the end. Compare every step of the task with your document, one by one."
+     },
+     "cheat": [
+      {
+       "code": "Windows + Shift + S",
+       "say": "A screenshot of one box"
+      }
+     ],
+     "remember": [
+      "Read the whole task before you start.",
+      "Save after every step, and take each screenshot before you click OK."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You have 6 minutes left. One step with 1 mark is not finished, and you have not checked the document. What is the better plan?",
+     "options": [
+      "Check the document first, then try the step",
+      "Try the step until the time is over",
+      "Start the document again",
+      "Print and leave"
+     ],
+     "answer": 0,
+     "explain": "A check can find two or three lost marks. The step has only one."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "First [[read]] the whole task.",
+      "Take a screenshot [[before]] you",
+      "click OK."
+     ],
+     "extra": [
+      "after",
+      "print"
+     ],
+     "explain": "After OK, the box with the settings is gone."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: no evidence",
+     "html": "<p>The style <strong>CN-Head</strong> is right, but the task also asked for a <strong>screenshot</strong> of its settings, and for the file name <strong>NEWS1</strong>. The file is called <strong>news 1</strong>.</p><ol><li>Open Modify Style for CN-Head and take a screenshot.</li><li>Save the document as <strong>NEWS1</strong> in the folder <strong>Paper 2</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Clock News",
+        "look": "b f:georgia s:20",
+        "f": "st:x-CN-Head al:center ls:1 sa:10"
+       },
+       "The museum has a new clock. It is made of glass, and you can see every wheel. The clock is in the long hall.",
+       "Come and see it on Sunday. The clock strikes at noon."
+      ],
+      "styles": {
+       "x-CN-Head": {
+        "l": "b f:georgia s:20",
+        "f": "al:center ls:1 sa:10"
+       }
+      },
+      "tools": [
+       "styles",
+       "snip",
+       "save",
+       "select"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "news 1"
+      }
+     },
+     "hint": "Click Screenshot while the box is open. Then click Cancel or OK.",
+     "checks": [
+      {
+       "type": "evidence",
+       "label": "A screenshot shows the settings of CN-Head",
+       "fail": "Your evidence {got}. Open the box, then click Screenshot before you click OK.",
+       "has": "Modify Style: CN-Head"
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as NEWS1.docx in Paper 2",
+       "fail": "Your file {got}. Click Save As, type NEWS1 exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "NEWS1",
+       "file_type": "docx",
+       "folder": "Paper 2"
+      },
+      {
+       "type": "style_def",
+       "label": "The style CN-Head matches the table",
+       "fail": "The style CN-Head {got}. Use Modify Style and compare every setting with the table.",
+       "style": "CN-Head",
+       "is": {
+        "font": "Georgia",
+        "size": 20,
+        "bold": true,
+        "italic": false,
+        "underline": false,
+        "caps": false,
+        "align": "center",
+        "line": 1.0,
+        "before": 0.0,
+        "after": 10.0
+       }
+      }
+     ],
+     "solution": [
+      "Modify Style, CN-Head. Click Screenshot, then Cancel.",
+      "Click Save As. File name: NEWS1. Save as type: Word Document (*.docx). Folder: Paper 2. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Clock News",
+        "look": "b f:georgia s:20",
+        "f": "st:x-CN-Head al:center ls:1 sa:10"
+       },
+       "The museum has a new clock. It is made of glass, and you can see every wheel. The clock is in the long hall.",
+       "Come and see it on Sunday. The clock strikes at noon."
+      ],
+      "styles": {
+       "x-CN-Head": {
+        "l": "b f:georgia s:20",
+        "f": "al:center ls:1 sa:10"
+       }
+      },
+      "saved": {
+       "name": "NEWS1",
+       "folder": "Paper 2",
+       "type": "docx"
+      },
+      "jobs": {
+       "snips": [
+        "Modify Style: CN-Head"
+       ]
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three steps in six minutes",
+     "html": "<p>This is a short exam with <strong>3 marks</strong>. Look at the time when you start. Can you finish in 6 minutes?</p><ol><li>Replace every <strong>clock</strong> in small letters with <strong>watch</strong>, and take a <strong>screenshot</strong> of the number.</li><li>Set all four margins to <strong>3 cm</strong>.</li><li>Save the document as <strong>NEWS2</strong> in the folder <strong>Paper 2</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Clock News",
+        "look": "b f:georgia s:20",
+        "f": "st:x-CN-Head al:center ls:1 sa:10"
+       },
+       "The museum has a new clock. It is made of glass, and you can see every wheel. The clock is in the long hall.",
+       "Come and see it on Sunday. The clock strikes at noon."
+      ],
+      "page": {
+       "flow": true
+      },
+      "styles": {
+       "x-CN-Head": {
+        "l": "b f:georgia s:20",
+        "f": "al:center ls:1 sa:10"
+       }
+      },
+      "tools": [
+       "find",
+       "snip",
+       "setup",
+       "save",
+       "select"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Document1"
+      }
+     },
+     "hint": "Tick Match case, so that the title Clock News stays. Save at the end.",
+     "checks": [
+      {
+       "type": "text",
+       "label": "Every clock in small letters is a watch",
+       "fail": "Use Replace All.",
+       "lacks": "clock is"
+      },
+      {
+       "type": "text",
+       "label": "The title did not change",
+       "fail": "Tick Match case.",
+       "has": "Clock News"
+      },
+      {
+       "type": "text",
+       "label": "The last sentence has watch",
+       "fail": "Use Replace All.",
+       "has": "The watch strikes"
+      },
+      {
+       "type": "evidence",
+       "label": "A screenshot shows the 3 changes",
+       "fail": "Your evidence {got}. Open the box, then click Screenshot before you click OK.",
+       "has": "Find and Replace: 3"
+      },
+      {
+       "type": "margins_are",
+       "label": "All margins are 3 cm",
+       "fail": "Your page {got}. Open Custom Margins.",
+       "is": [
+        3,
+        3,
+        3,
+        3
+       ]
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as NEWS2.docx in Paper 2",
+       "fail": "Your file {got}. Click Save As, type NEWS2 exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "NEWS2",
+       "file_type": "docx",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Click Replace. Find what: clock. Replace with: watch. Tick Match case. Click Replace All.",
+      "Click Screenshot while the message shows 3 changes.",
+      "Click Margins, then Custom Margins. Top 3, Bottom 3, Left 3, Right 3. Click OK.",
+      "Click Save As. File name: NEWS2. Save as type: Word Document (*.docx). Folder: Paper 2. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Clock News",
+        "look": "b f:georgia s:20",
+        "f": "st:x-CN-Head al:center ls:1 sa:10"
+       },
+       {
+        "t": "The museum has a new watch. It is made of glass, and you can see every wheel. The watch is in the long hall."
+       },
+       {
+        "t": "Come and see it on Sunday. The watch strikes at noon."
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        3,
+        3,
+        3,
+        3
+       ]
+      },
+      "styles": {
+       "x-CN-Head": {
+        "l": "b f:georgia s:20",
+        "f": "al:center ls:1 sa:10"
+       }
+      },
+      "saved": {
+       "name": "NEWS2",
+       "folder": "Paper 2",
+       "type": "docx"
+      },
+      "jobs": {
+       "snips": [
+        "Find and Replace: 3 changes"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "practice-paper-1-lantern-walk",
+   "title": "Practice Paper 1: Moonlit Lantern Walk",
+   "summary": "A full document task with 25 marks: styles, columns, a list, a table and a picture.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Before you start",
+     "html": "<p>This paper is like the document task in the exam. It has <strong>25 marks</strong>.</p><ol><li>Look at the time and write it down.</li><li>Read all the steps. They are above the page.</li><li>Click <strong>Full screen</strong> to have more room.</li><li>Click <strong>Submit</strong> only at the end. It tells you which steps are right.</li></ol><p>Your work is saved in this browser. You can stop and come back.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: no help today",
+      "note": "Try the paper without the hint and without your notes. Afterwards, open the notes for each step that was wrong."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Practice paper 1: Moonlit Lantern Walk",
+     "html": "<p>You work for a village club. Finish the page for its lantern walk. There are <strong>25 marks</strong>. Try to finish in <strong>50 minutes</strong>.</p><ol><li>Open <strong>lantern.rtf</strong>. Save it as a <strong>Word Document</strong> called <strong>LANTERN WALK</strong> in the folder <strong>Paper 2</strong>. <em>(1 mark)</em></li><li>Set all four margins to <strong>2 cm</strong> and the gutter to <strong>0.5 cm</strong>. <em>(2 marks)</em></li><li>Header: <strong>Sam Reed</strong> on the left and <strong>ZZ999</strong> on the right. Footer: the <strong>automated file name</strong> on the left and <strong>Page X of Y</strong> on the right. <em>(3 marks)</em></li><li>Replace every <strong>torch</strong> with <strong>lantern</strong>. Take a <strong>screenshot</strong> that shows the number of changes. <em>(2 marks)</em></li><li>Create these two styles, based on Normal. Give <strong>LW-Head</strong> to the title and <strong>LW-Sub</strong> to the four headings: The walk, What to bring, The stalls, Make your own. <em>(4 marks)</em><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Style name</th><th scope=\"col\">Font</th><th scope=\"col\">Size</th><th scope=\"col\">Alignment</th><th scope=\"col\">Enhancement</th><th scope=\"col\">Line spacing</th><th scope=\"col\">Space before</th><th scope=\"col\">Space after</th></tr></thead><tbody><tr><th scope=\"row\">LW-Head</th><td>serif (Georgia)</td><td>26 pt</td><td>centered</td><td>bold</td><td>1</td><td>0 pt</td><td>6 pt</td></tr><tr><th scope=\"row\">LW-Sub</th><td>sans serif (Arial)</td><td>14 pt</td><td>left</td><td>bold, italic</td><td>1</td><td>12 pt</td><td>4 pt</td></tr></tbody></table></div></li><li>Put everything from <strong>The walk</strong> to the end of <strong>Make your own</strong> in <strong>two columns</strong> with <strong>1 cm</strong> between them. The title lines and the last paragraph (More about the walk) go across the page. <em>(2 marks)</em></li><li>The four things under <strong>What to bring</strong>: a list with <strong>square</strong> bullets, the bullet at <strong>0.5 cm</strong> and the text at <strong>1.2 cm</strong>. <em>(2 marks)</em></li><li>On the empty line under <strong>The stalls</strong>, insert <strong>stalls.csv</strong> as a table with 3 columns. Lines: <strong>1.5 pt</strong> outside, <strong>0.5 pt</strong> inside. Shade the header row <strong>Light Grey</strong>. The table fits in its column, with <strong>12 pt</strong> of space below it. <em>(4 marks)</em></li><li>At the start of the paragraph <strong>Every year</strong>, insert <strong>lantern.png</strong>. Width <strong>3 cm</strong>, keep the aspect ratio. Text wrap <strong>Square</strong>, aligned <strong>right</strong> relative to the <strong>column</strong>, top level with the first line. Brightness <strong>+20%</strong>, and add alt text. <em>(3 marks)</em></li><li>Make the <strong>2</strong> in <strong>m2</strong> a superscript, and the second line of the page (Ashby Wood, last Saturday in October) <strong>italic</strong>. <em>(1 mark)</em></li><li>In the last paragraph, make <strong>web page</strong> a link to <strong>https://ashby-owls.example/walk</strong> <em>(1 mark)</em></li><li>Look at the whole page, then <strong>save</strong> again.</li></ol>",
+     "doc": {
+      "paras": [
+       ""
+      ],
+      "page": {
+       "flow": true
+      },
+      "tools": [
+       "open",
+       "save",
+       "snip",
+       "select",
+       "find",
+       "biu",
+       "font",
+       "case",
+       "setup",
+       "hf",
+       "styles",
+       "para",
+       "bullets",
+       "indent",
+       "tabs",
+       "breaks",
+       "cols",
+       "insfile",
+       "totable",
+       "rows",
+       "sort",
+       "lines",
+       "design",
+       "fit",
+       "pic",
+       "picsize",
+       "rotate",
+       "picwrap",
+       "position",
+       "corrections",
+       "alt",
+       "bookmark",
+       "link",
+       "print"
+      ],
+      "pics": [
+       "lantern",
+       "tower",
+       "tram"
+      ],
+      "files": [
+       {
+        "name": "lantern.rtf",
+        "paras": [
+         "Moonlit Lantern Walk",
+         "Ashby Wood, last Saturday in October",
+         "The walk",
+         "Every year, two hundred people walk through Ashby Wood in the dark. Nobody brings a phone light. You carry a torch of your own, made of paper, glass or an old jam jar. The path is two kilometers long and quite flat. It goes past the old mill and over a small bridge, and it ends at the owl hospital. If you are quiet, you can hear the owls. They are used to visitors, but they do not like songs. The first group starts at seven, and the last one at half past eight. A guide walks in front of each group, and another one counts the people at the end.",
+         "What to bring",
+         "Warm gloves",
+         "Strong shoes",
+         "A torch with a safe light",
+         "A cup for the soup",
+         "The stalls",
+         "At the start of the walk there are four stalls. This is what they sell:",
+         "",
+         "The money helps the owl hospital. Last year it paid for a new roof and 40 m2 of garden for the young owls. A torch costs less if you bring your own jar.",
+         "Make your own",
+         "The day before the walk, you can make a torch in the village hall. We have paper, wire and glue. Children need an adult, and adults need some patience. The best torch wins a cake.",
+         "More about the walk is on our web page. If it rains hard, we walk one week later."
+        ]
+       },
+       {
+        "name": "stalls.csv",
+        "paras": [
+         "Stall,Sells,Price",
+         "Red tent,paper lanterns,3.50",
+         "Blue tent,hot soup,2.80",
+         "Green tent,jar lanterns,6.00",
+         "Old cart,roast chestnuts,3.20"
+        ]
+       }
+      ],
+      "linkfiles": [],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Document1"
+      }
+     },
+     "hint": "Do the steps in order. The two section breaks come before the columns. If a check fails at the end, repair it and click Save again.",
+     "checks": [
+      {
+       "type": "opened",
+       "label": "The source file is lantern.rtf",
+       "fail": "The file {got}. Click Open and choose lantern.rtf.",
+       "is": "lantern.rtf"
+      },
+      {
+       "type": "margins_are",
+       "label": "All margins are 2 cm and the gutter is 0.5 cm",
+       "fail": "Your page {got}. Open Custom Margins.",
+       "is": [
+        2,
+        2,
+        2,
+        2
+       ],
+       "gutter": 0.5
+      },
+      {
+       "type": "header_part",
+       "label": "The header has the name and the number",
+       "fail": "Your document {got}. Check the left and the right box.",
+       "on": "header",
+       "is": {
+        "left": "Sam Reed",
+        "right": "ZZ999"
+       }
+      },
+      {
+       "type": "header_part",
+       "label": "The footer has the file name and Page X of Y as fields",
+       "fail": "Your document {got}. Use Document Info and Page Number.",
+       "on": "footer",
+       "is": {
+        "left": "{FILENAME}",
+        "right": "Page {PAGE} of {NUMPAGES}"
+       }
+      },
+      {
+       "type": "text",
+       "label": "Every torch is a lantern",
+       "fail": "Use Replace All.",
+       "lacks": "torch"
+      },
+      {
+       "type": "evidence",
+       "label": "A screenshot shows the 5 changes",
+       "fail": "Your evidence {got}. Open the box, then click Screenshot before you click OK.",
+       "has": "Find and Replace: 5"
+      },
+      {
+       "type": "style_def",
+       "label": "The style LW-Head matches the table",
+       "fail": "The style LW-Head {got}. Use Modify Style and compare every setting with the table.",
+       "style": "LW-Head",
+       "is": {
+        "font": "Georgia",
+        "size": 26,
+        "bold": true,
+        "italic": false,
+        "underline": false,
+        "caps": false,
+        "align": "center",
+        "line": 1.0,
+        "before": 0.0,
+        "after": 6.0
+       },
+       "base": "Normal"
+      },
+      {
+       "type": "style_def",
+       "label": "The style LW-Sub matches the table",
+       "fail": "The style LW-Sub {got}. Use Modify Style and compare every setting with the table.",
+       "style": "LW-Sub",
+       "is": {
+        "font": "Arial",
+        "size": 14,
+        "bold": true,
+        "italic": true,
+        "underline": false,
+        "caps": false,
+        "align": "left",
+        "line": 1.0,
+        "before": 12.0,
+        "after": 4.0
+       },
+       "base": "Normal"
+      },
+      {
+       "type": "style_used",
+       "label": "The title has LW-Head",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "LW-Head",
+       "on": [
+        "Moonlit Lantern Walk"
+       ],
+       "only": true
+      },
+      {
+       "type": "style_used",
+       "label": "The four headings have LW-Sub",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "LW-Sub",
+       "on": [
+        "The walk",
+        "What to bring",
+        "The stalls",
+        "Make your own"
+       ],
+       "only": true
+      },
+      {
+       "type": "section",
+       "label": "The middle part has two columns, 1 cm apart",
+       "fail": "The part with “Every year” {got}. Click in it and open More Columns.",
+       "with": "Every year",
+       "is": {
+        "cols": 2,
+        "gap": 1
+       }
+      },
+      {
+       "type": "section",
+       "label": "The title is not in columns",
+       "fail": "The part with “Moonlit Lantern Walk” {got}. Add a continuous section break at The walk.",
+       "with": "Moonlit Lantern Walk",
+       "is": {
+        "cols": 1
+       }
+      },
+      {
+       "type": "section",
+       "label": "The last paragraph is not in columns",
+       "fail": "The part with “More about” {got}. Add a continuous section break at More about the walk.",
+       "with": "More about",
+       "is": {
+        "cols": 1
+       }
+      },
+      {
+       "type": "breaks",
+       "label": "There is no new page in the middle",
+       "fail": "Your document has {got}. Use Continuous, not Next Page.",
+       "brk": "next",
+       "is": 0
+      },
+      {
+       "type": "para",
+       "label": "The list has square bullets at 0.5 cm, with the text at 1.2 cm",
+       "fail": "{got}. Use Bullets and Adjust List Indents.",
+       "on": [
+        "Warm gloves",
+        "Strong shoes",
+        "A lantern with",
+        "A cup"
+       ],
+       "is": {
+        "bullet": "square",
+        "bullet_at": 0.5,
+        "text_at": 1.2
+       }
+      },
+      {
+       "type": "table",
+       "label": "The table has the data of stalls.csv",
+       "fail": "Your table {got}. Insert the file and convert the text to a table.",
+       "is": {
+        "cells": [
+         [
+          "Stall",
+          "Sells",
+          "Price"
+         ],
+         [
+          "Red tent",
+          "paper lanterns",
+          "3.50"
+         ],
+         [
+          "Blue tent",
+          "hot soup",
+          "2.80"
+         ],
+         [
+          "Green tent",
+          "jar lanterns",
+          "6.00"
+         ],
+         [
+          "Old cart",
+          "roast chestnuts",
+          "3.20"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "table_is",
+       "label": "The lines are 1.5 pt outside and 0.5 pt inside",
+       "fail": "Your table {got}. Use Borders and Shading.",
+       "is": {
+        "out": 1.5,
+        "in": 0.5
+       }
+      },
+      {
+       "type": "table",
+       "label": "Only the header row is shaded",
+       "fail": "Your table {got}. Select the top row and use Shading.",
+       "is": {
+        "head_shaded": true,
+        "body_shaded": false
+       }
+      },
+      {
+       "type": "table_is",
+       "label": "The table fits in its column, with 12 pt below it",
+       "fail": "Your table {got}. Use AutoFit Window, and Before 12 on the next paragraph.",
+       "is": {
+        "room": true,
+        "after": 12
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "lantern.png is in the right paragraph, 3 cm wide and not stretched",
+       "fail": "The picture {got}. Click at the start of Every year. Then use Size.",
+       "name": "lantern",
+       "is": {
+        "in": "Every year",
+        "at_start": true,
+        "width": 3,
+        "stretched": false
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "It is Square, on the right of the column, level with the first line",
+       "fail": "The picture {got}. Use Wrap Text and Position.",
+       "name": "lantern",
+       "is": {
+        "wrap": "square",
+        "side": "right",
+        "rel": "column",
+        "below": 0
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "It has brightness +20% and alt text",
+       "fail": "The picture {got}. Use Corrections and Alt Text.",
+       "name": "lantern",
+       "is": {
+        "brightness": 20,
+        "contrast": 0,
+        "alt": true
+       }
+      },
+      {
+       "type": "format",
+       "label": "The 2 in m2 is a superscript",
+       "fail": "The 2 is {got}.",
+       "words": "m2",
+       "part": "2",
+       "is": {
+        "script": "sup"
+       }
+      },
+      {
+       "type": "format",
+       "label": "The second line is italic",
+       "fail": "The second line is {got}.",
+       "words": "Ashby Wood, last Saturday in October",
+       "is": {
+        "italic": true
+       }
+      },
+      {
+       "type": "link",
+       "label": "“web page” links to https://ashby-owls.example/walk",
+       "fail": "“web page” {got}. Click in the words, or select exactly these words, and use Link.",
+       "words": "web page",
+       "is": {
+        "to": "w",
+        "at": "https://ashby-owls.example/walk"
+       }
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as LANTERN WALK.docx in Paper 2",
+       "fail": "Your file {got}. Click Save As, type LANTERN WALK exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "LANTERN WALK",
+       "file_type": "docx",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Click Open and choose lantern.rtf.",
+      "Click Save As. File name: LANTERN WALK. Save as type: Word Document (*.docx). Folder: Paper 2. Click Save.",
+      "Click Margins, then Custom Margins. Top 2, Bottom 2, Left 2, Right 2, Gutter 0.5. Click OK.",
+      "Header: left Sam Reed, center empty, right ZZ999.",
+      "Footer. Left: Document Info, File Name. Right: Page Number, Current Position: Page X of Y.",
+      "Click Replace. Find what: torch. Replace with: lantern. Click Replace All.",
+      "Click Screenshot while the message shows 5 changes.",
+      "Click in the title. New Style: LW-Head, based on Normal. Georgia, 26 pt, Bold, center, line spacing 1, 0 pt before, 6 pt after.",
+      "Click in The walk. New Style: LW-Sub, based on Normal. Arial, 14 pt, Bold and Italic, left, line spacing 1, 12 pt before, 4 pt after. Give the other three headings the same style.",
+      "Click at the start of “The walk”. Click Breaks, then Section Breaks: Continuous.",
+      "Click at the start of “More about”. Click Breaks, then Section Breaks: Continuous.",
+      "Click in the text between the breaks. More Columns: 2 columns, Spacing 1.",
+      "Select the four things. Bullets: square. Adjust List Indents: 0.5 and 1.2.",
+      "Click on the empty line. Text from File: stalls.csv. Convert Text to Table: 3 columns, Commas.",
+      "Borders and Shading: Table, 1.5 pt and 0.5 pt. Select the top row. Shading: Light Grey.",
+      "AutoFit: AutoFit Window. Look for words that are cut in two, and make that column wider.",
+      "Click in The money helps. Paragraph box: Before 12.",
+      "Click at the start of Every year. Pictures: lantern.png. Size: Width 3.",
+      "Wrap Text: Square. Position: Right, relative to Column, 0 cm below the paragraph.",
+      "Corrections: Brightness 20. Alt Text: An orange paper lantern on a branch at night.",
+      "Select the 2 in m2. Click Superscript.",
+      "Select the second line. Click Italic.",
+      "Select web page. Link to: Web Page, https://ashby-owls.example/walk",
+      "Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Moonlit Lantern Walk",
+        "look": "b f:georgia s:26",
+        "f": "st:x-LW-Head al:center ls:1 sb:0 sa:6"
+       },
+       {
+        "t": "Ashby Wood, last Saturday in October",
+        "m": [
+         [
+          36,
+          "i"
+         ]
+        ]
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2,2,2,2;0.5"
+       },
+       {
+        "t": "The walk",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LW-Sub ls:1 sb:12 sa:4"
+       },
+       {
+        "t": "￼Every year, two hundred people walk through Ashby Wood in the dark. Nobody brings a phone light. You carry a lantern of your own, made of paper, glass or an old jam jar. The path is two kilometers long and quite flat. It goes past the old mill and over a small bridge, and it ends at the owl hospital. If you are quiet, you can hear the owls. They are used to visitors, but they do not like songs. The first group starts at seven, and the last one at half past eight. A guide walks in front of each group, and another one counts the people at the end.",
+        "m": [
+         [
+          1,
+          "p:lantern;3;4.2;right;0,0,0,0;An%20orange%20paper%20lantern%20on%20a%20branch%20at%20night;br:20~hr:column"
+         ],
+         [
+          551,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "What to bring",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LW-Sub ls:1 sb:12 sa:4"
+       },
+       {
+        "t": "Warm gloves",
+        "f": "li:bullet bu:square bp:0.5 tp:1.2"
+       },
+       {
+        "t": "Strong shoes",
+        "f": "li:bullet bu:square bp:0.5 tp:1.2"
+       },
+       {
+        "t": "A lantern with a safe light",
+        "f": "li:bullet bu:square bp:0.5 tp:1.2"
+       },
+       {
+        "t": "A cup for the soup",
+        "f": "li:bullet bu:square bp:0.5 tp:1.2"
+       },
+       {
+        "t": "The stalls",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LW-Sub ls:1 sb:12 sa:4"
+       },
+       "At the start of the walk there are four stalls. This is what they sell:",
+       {
+        "t": "Stall",
+        "f": "ls:1 sa:0 bw:1.5,1.5,0.5,0.5",
+        "c": "0,0,1,1;lightgrey;tlbr;1;2.4,3.2,2.15"
+       },
+       {
+        "t": "Sells",
+        "f": "ls:1 sa:0 bw:1.5,0.5,0.5,0.5",
+        "c": "0,1,1,1;lightgrey;tlbr"
+       },
+       {
+        "t": "Price",
+        "f": "ls:1 sa:0 bw:1.5,0.5,0.5,1.5",
+        "c": "0,2,1,1;lightgrey;tlbr"
+       },
+       {
+        "t": "Red tent",
+        "f": "ls:1 sa:0 bw:0.5,1.5,0.5,0.5",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "paper lanterns",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "3.50",
+        "f": "ls:1 sa:0 bw:0.5,0.5,0.5,1.5",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Blue tent",
+        "f": "ls:1 sa:0 bw:0.5,1.5,0.5,0.5",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "hot soup",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "2.80",
+        "f": "ls:1 sa:0 bw:0.5,0.5,0.5,1.5",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Green tent",
+        "f": "ls:1 sa:0 bw:0.5,1.5,0.5,0.5",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "jar lanterns",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "6.00",
+        "f": "ls:1 sa:0 bw:0.5,0.5,0.5,1.5",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Old cart",
+        "f": "ls:1 sa:0 bw:0.5,1.5,1.5,0.5",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "roast chestnuts",
+        "f": "ls:1 sa:0 bw:0.5,0.5,1.5,0.5",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "3.20",
+        "f": "ls:1 sa:0 bw:0.5,0.5,1.5,1.5",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       {
+        "t": "The money helps the owl hospital. Last year it paid for a new roof and 40 m2 of garden for the young owls. A lantern costs less if you bring your own jar.",
+        "m": [
+         [
+          75,
+          ""
+         ],
+         [
+          1,
+          "sup"
+         ],
+         [
+          78,
+          ""
+         ]
+        ],
+        "f": "sb:12"
+       },
+       {
+        "t": "Make your own",
+        "look": "b i f:arial s:14",
+        "f": "st:x-LW-Sub ls:1 sb:12 sa:4"
+       },
+       {
+        "t": "The day before the walk, you can make a lantern in the village hall. We have paper, wire and glue. Children need an adult, and adults need some patience. The best lantern wins a cake."
+       },
+       {
+        "t": " ",
+        "f": "sx:2,1,,0;0;2,2,2,2;0.5"
+       },
+       {
+        "t": "More about the walk is on our web page. If it rains hard, we walk one week later.",
+        "m": [
+         [
+          30,
+          ""
+         ],
+         [
+          8,
+          "lk:w,https%3A%2F%2Fashby-owls.example%2Fwalk"
+         ],
+         [
+          43,
+          ""
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        2,
+        2,
+        2,
+        2
+       ],
+       "gutter": 0.5,
+       "header": "Sam Reed\t\tZZ999",
+       "footer": "{FILENAME}\t\tPage {PAGE} of {NUMPAGES}"
+      },
+      "styles": {
+       "x-LW-Head": {
+        "l": "b f:georgia s:26",
+        "f": "al:center ls:1 sb:0 sa:6"
+       },
+       "x-LW-Sub": {
+        "l": "b i f:arial s:14",
+        "f": "ls:1 sb:12 sa:4"
+       }
+      },
+      "saved": {
+       "name": "LANTERN WALK",
+       "folder": "Paper 2",
+       "type": "docx"
+      },
+      "jobs": {
+       "opened": "lantern.rtf",
+       "snips": [
+        "Find and Replace: 5 changes"
+       ]
+      }
+     },
+     "project": true,
+     "word": {
+      "exam": true,
+      "title": "Exam tip: exact names",
+      "note": "File names are checked letter by letter. If the task shows capital letters, type capital letters."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Word",
+     "html": "<p>Do the same paper in the real program, with a clock beside you.</p><ol><li>Download <strong>lantern.rtf</strong>, <strong>stalls.csv</strong> and <strong>lantern.png</strong>. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Open a new document for your evidence. Put your name in its header.</li><li>Do all the steps in 50 minutes.</li></ol>",
+     "practice": true,
+     "after": "<p>Compare your document with the first model answer. Give yourself the marks, step by step.</p>"
+    }
+   ]
+  },
+  {
+   "id": "practice-paper-2-snail-race-day",
+   "title": "Practice Paper 2: Snail Race Day",
+   "summary": "Another full task with 25 marks: proofreading, a sorted table, a landscape page and links.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Before you start",
+     "html": "<p>This paper has <strong>25 marks</strong> too, with other skills. The source file has styles already.</p><ol><li>Look at the result of paper 1. Which steps were wrong? Read their notes first.</li><li>Look at the time and write it down.</li><li>Read all the steps, then begin.</li></ol>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: one step changes another",
+      "note": "If you add text or change a style, pages can move. That is why you look at all the pages at the end."
+     }
+    },
+    {
+     "type": "code",
+     "title": "Practice paper 2: Snail Race Day",
+     "html": "<p>You help with a small village festival. Finish its information sheet. There are <strong>25 marks</strong>. Try to finish in <strong>50 minutes</strong>.</p><ol><li>Open <strong>snails.docx</strong>. Save it as a <strong>Word Document</strong> called <strong>RACEDAY</strong> in the folder <strong>Paper 2</strong>. <em>(1 mark)</em></li><li>Set all four margins to <strong>2.5 cm</strong>. <em>(1 mark)</em></li><li>Footer: the <strong>automated date</strong> on the left and the <strong>automated file name</strong> on the right. <em>(2 marks)</em></li><li>Repair the <strong>two</strong> spelling mistakes in the first paragraph. <em>(2 marks)</em></li><li>Replace every <strong>competitor</strong> with <strong>racer</strong>, also in <strong>competitors</strong>. <em>(1 mark)</em></li><li>Change the style <strong>SD-Sub</strong> so that it matches this table. Take a <strong>screenshot</strong> of the box Modify Style. <em>(3 marks)</em><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Style name</th><th scope=\"col\">Font</th><th scope=\"col\">Size</th><th scope=\"col\">Alignment</th><th scope=\"col\">Enhancement</th><th scope=\"col\">Line spacing</th><th scope=\"col\">Space before</th><th scope=\"col\">Space after</th></tr></thead><tbody><tr><th scope=\"row\">SD-Sub</th><td>sans serif (Arial)</td><td>15 pt</td><td>left</td><td>bold</td><td>1</td><td>12 pt</td><td>4 pt</td></tr></tbody></table></div></li><li>Format the title: <strong>Georgia</strong>, <strong>26 pt</strong>, <strong>italic</strong>. Make the <strong>2</strong> in <strong>H2O</strong> a <strong>subscript</strong>. <em>(2 marks)</em></li><li>In the table of last year's results, insert a row: <strong>Pickle</strong>, <strong>Lucas</strong>, <strong>10.75</strong>. Then sort the table by <strong>Minutes</strong> in <strong>ascending</strong> order. Every row stays whole. <em>(2 marks)</em></li><li>The three prices: a <strong>decimal</strong> tab stop at <strong>7 cm</strong>. The four rules: a list that counts <strong>a, b, c</strong>. <em>(2 marks)</em></li><li>The heading <strong>Timetable</strong> and everything after it go on a new <strong>landscape</strong> page. The first page stays portrait. The timetable is as wide as the text. <em>(3 marks)</em></li><li>At the start of the paragraph <strong>Little Dene has</strong>, insert <strong>snail.png</strong>. Width <strong>5 cm</strong>, keep the aspect ratio. Flip it <strong>horizontally</strong> and turn it by <strong>10°</strong>. Text wrap <strong>Tight</strong>, aligned <strong>left</strong> relative to the <strong>column</strong>, top level with the first line. Add alt text. <em>(4 marks)</em></li><li>Add the bookmark <strong>Rules</strong> at the heading <strong>Rules</strong>. In the first paragraph, make the words <strong>the rules</strong> a link to it. <em>(2 marks)</em></li><li>Look at both pages, then <strong>save</strong> again.</li></ol>",
+     "doc": {
+      "paras": [
+       ""
+      ],
+      "page": {
+       "flow": true
+      },
+      "tools": [
+       "open",
+       "save",
+       "snip",
+       "select",
+       "find",
+       "biu",
+       "font",
+       "case",
+       "setup",
+       "hf",
+       "styles",
+       "para",
+       "bullets",
+       "indent",
+       "tabs",
+       "breaks",
+       "cols",
+       "insfile",
+       "totable",
+       "rows",
+       "sort",
+       "lines",
+       "design",
+       "fit",
+       "pic",
+       "picsize",
+       "rotate",
+       "picwrap",
+       "position",
+       "corrections",
+       "alt",
+       "bookmark",
+       "link",
+       "print"
+      ],
+      "pics": [
+       "snail",
+       "watch",
+       "balloon"
+      ],
+      "files": [
+       {
+        "name": "snails.docx",
+        "paras": [
+         {
+          "t": "Snail Race Day at Little Dene",
+          "look": "b s:22",
+          "f": "st:x-SD-Title al:center ls:1 sa:10"
+         },
+         {
+          "t": "Little Dene has the slowest race in the country. Thirty competitors crawl over a wet table, from the red circle in the middle to the edge. A competitor that falls asleep is out. The table is one meter wide, and a good competitor needs about ten minutes. We spray the table with H2O before each race, because dry snails do not move. Everybody can bring a snail, but please read the rules first. Some people train there snails for months. Others find a competitor under a stone on the way, wich is allowed.",
+          "look": "f:calibri s:12",
+          "f": "st:x-SD-Text al:justify ls:1.15 sa:6"
+         },
+         {
+          "t": "Last year's results",
+          "look": "f:arial s:12",
+          "f": "st:x-SD-Sub ls:1 sb:6 sa:0"
+         },
+         {
+          "t": "Snail",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+         },
+         {
+          "t": "Owner",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "0,1,1,1;none;tlbr"
+         },
+         {
+          "t": "Minutes",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "0,2,1,1;none;tlbr"
+         },
+         {
+          "t": "Turbo",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "1,0,1,1;none;tlbr"
+         },
+         {
+          "t": "Mira",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "1,1,1,1;none;tlbr"
+         },
+         {
+          "t": "14.5",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "1,2,1,1;none;tlbr"
+         },
+         {
+          "t": "Lady Slime",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "2,0,1,1;none;tlbr"
+         },
+         {
+          "t": "Theo",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "2,1,1,1;none;tlbr"
+         },
+         {
+          "t": "9",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "2,2,1,1;none;tlbr"
+         },
+         {
+          "t": "Number 7",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "3,0,1,1;none;tlbr"
+         },
+         {
+          "t": "Anna",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "3,1,1,1;none;tlbr"
+         },
+         {
+          "t": "11.25",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "3,2,1,1;none;tlbr"
+         },
+         {
+          "t": "Lightning",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "4,0,1,1;none;tlbr"
+         },
+         {
+          "t": "Omar",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "4,1,1,1;none;tlbr"
+         },
+         {
+          "t": "31",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "4,2,1,1;none;tlbr"
+         },
+         {
+          "t": "Prices",
+          "look": "f:arial s:12",
+          "f": "st:x-SD-Sub ls:1 sb:6 sa:0"
+         },
+         {
+          "t": "Adults\t2.50",
+          "look": "f:calibri s:12",
+          "f": "st:x-SD-Text ls:1.15 sa:0"
+         },
+         {
+          "t": "Children\t1",
+          "look": "f:calibri s:12",
+          "f": "st:x-SD-Text ls:1.15 sa:0"
+         },
+         {
+          "t": "Snails\t0.75",
+          "look": "f:calibri s:12",
+          "f": "st:x-SD-Text ls:1.15 sa:0"
+         },
+         {
+          "t": "Rules",
+          "look": "f:arial s:12",
+          "f": "st:x-SD-Sub ls:1 sb:6 sa:0"
+         },
+         {
+          "t": "Your snail has a number on its shell",
+          "look": "f:calibri s:12",
+          "f": "st:x-SD-Text ls:1.15 sa:0"
+         },
+         {
+          "t": "Do not touch the table",
+          "look": "f:calibri s:12",
+          "f": "st:x-SD-Text ls:1.15 sa:0"
+         },
+         {
+          "t": "Do not blow",
+          "look": "f:calibri s:12",
+          "f": "st:x-SD-Text ls:1.15 sa:0"
+         },
+         {
+          "t": "Take your snail home after the race",
+          "look": "f:calibri s:12",
+          "f": "st:x-SD-Text ls:1.15 sa:0"
+         },
+         {
+          "t": "Timetable",
+          "look": "f:arial s:12",
+          "f": "st:x-SD-Sub ls:1 sb:6 sa:0"
+         },
+         {
+          "t": "Time",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "0,0,1,1;none;tlbr;1;2,4,3.4,3,3"
+         },
+         {
+          "t": "Lawn",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "0,1,1,1;none;tlbr"
+         },
+         {
+          "t": "Tent",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "0,2,1,1;none;tlbr"
+         },
+         {
+          "t": "Pond",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "0,3,1,1;none;tlbr"
+         },
+         {
+          "t": "Cafe",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "0,4,1,1;none;tlbr"
+         },
+         {
+          "t": "10:00",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "1,0,1,1;none;tlbr"
+         },
+         {
+          "t": "Snails get their numbers",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "1,1,1,1;none;tlbr"
+         },
+         {
+          "t": "Shell painting",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "1,2,1,1;none;tlbr"
+         },
+         {
+          "t": "Frog talk",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "1,3,1,1;none;tlbr"
+         },
+         {
+          "t": "Tea and cake",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "1,4,1,1;none;tlbr"
+         },
+         {
+          "t": "11:30",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "2,0,1,1;none;tlbr"
+         },
+         {
+          "t": "First race",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "2,1,1,1;none;tlbr"
+         },
+         {
+          "t": "Snail quiz",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "2,2,1,1;none;tlbr"
+         },
+         {
+          "t": "Boat trip",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "2,3,1,1;none;tlbr"
+         },
+         {
+          "t": "Soup",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "2,4,1,1;none;tlbr"
+         },
+         {
+          "t": "14:00",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "3,0,1,1;none;tlbr"
+         },
+         {
+          "t": "Final race",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "3,1,1,1;none;tlbr"
+         },
+         {
+          "t": "Prizes",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "3,2,1,1;none;tlbr"
+         },
+         {
+          "t": "Quiet hour",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "3,3,1,1;none;tlbr"
+         },
+         {
+          "t": "More cake",
+          "look": "f:calibri s:12",
+          "f": "ls:1 sa:0",
+          "c": "3,4,1,1;none;tlbr"
+         },
+         {
+          "t": "The cafe stays open until the last snail has finished.",
+          "look": "f:calibri s:12",
+          "f": "st:x-SD-Text al:justify ls:1.15 sa:6 sb:8"
+         }
+        ],
+        "styles": {
+         "x-SD-Title": {
+          "l": "b s:22",
+          "f": "al:center ls:1 sa:10"
+         },
+         "x-SD-Sub": {
+          "l": "f:arial s:12",
+          "f": "ls:1 sb:6 sa:0"
+         },
+         "x-SD-Text": {
+          "l": "f:calibri s:12",
+          "f": "al:justify ls:1.15 sa:6"
+         }
+        },
+        "page": {
+         "flow": true
+        }
+       }
+      ],
+      "linkfiles": [],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Document1"
+      }
+     },
+     "hint": "Do the steps in order. Sort the table after you insert the row. Add the section break before you change the orientation.",
+     "checks": [
+      {
+       "type": "opened",
+       "label": "The source file is snails.docx",
+       "fail": "The file {got}. Click Open and choose snails.docx.",
+       "is": "snails.docx"
+      },
+      {
+       "type": "section",
+       "label": "All margins are 2.5 cm on page 1",
+       "fail": "The part with “Little Dene has” {got}. Open Custom Margins.",
+       "with": "Little Dene has",
+       "is": {
+        "margins": [
+         2.5,
+         2.5,
+         2.5,
+         2.5
+        ]
+       }
+      },
+      {
+       "type": "header_part",
+       "label": "The footer has the date and the file name as fields",
+       "fail": "Your document {got}. Use Date & Time with the tick, and Document Info.",
+       "on": "footer",
+       "is": {
+        "left": "{DATE}",
+        "right": "{FILENAME}"
+       }
+      },
+      {
+       "type": "text",
+       "label": "The first spelling mistake is repaired",
+       "fail": "Read the sentence about training.",
+       "has": "train their snails"
+      },
+      {
+       "type": "text",
+       "label": "The second spelling mistake is repaired",
+       "fail": "Read the last sentence of the paragraph.",
+       "has": "which is allowed"
+      },
+      {
+       "type": "text",
+       "label": "Every competitor is a racer",
+       "fail": "Use Replace All.",
+       "lacks": "competitor"
+      },
+      {
+       "type": "style_def",
+       "label": "The style SD-Sub matches the table",
+       "fail": "The style SD-Sub {got}. Use Modify Style and compare every setting with the table.",
+       "style": "SD-Sub",
+       "is": {
+        "font": "Arial",
+        "size": 15,
+        "bold": true,
+        "italic": false,
+        "underline": false,
+        "caps": false,
+        "align": "left",
+        "line": 1.0,
+        "before": 12.0,
+        "after": 4.0
+       }
+      },
+      {
+       "type": "style_used",
+       "label": "The four headings have the style SD-Sub",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "SD-Sub",
+       "on": [
+        "Last year",
+        "Prices",
+        "Rules",
+        "Timetable"
+       ],
+       "only": true
+      },
+      {
+       "type": "evidence",
+       "label": "A screenshot shows the settings of SD-Sub",
+       "fail": "Your evidence {got}. Open the box, then click Screenshot before you click OK.",
+       "has": "Modify Style: SD-Sub"
+      },
+      {
+       "type": "format",
+       "label": "The title is Georgia, 26 pt, italic",
+       "fail": "The title is {got}.",
+       "para": 1,
+       "is": {
+        "font": "Georgia",
+        "size": 26,
+        "italic": true
+       }
+      },
+      {
+       "type": "format",
+       "label": "The 2 in H2O is a subscript",
+       "fail": "The 2 is {got}.",
+       "words": "H2O",
+       "part": "2",
+       "is": {
+        "script": "sub"
+       }
+      },
+      {
+       "type": "table",
+       "label": "The results have the new row and the right order",
+       "fail": "Your table {got}. Insert the row, then sort by Minutes as numbers.",
+       "is": {
+        "cells": [
+         [
+          "Snail",
+          "Owner",
+          "Minutes"
+         ],
+         [
+          "Lady Slime",
+          "Theo",
+          "9"
+         ],
+         [
+          "Pickle",
+          "Lucas",
+          "10.75"
+         ],
+         [
+          "Number 7",
+          "Anna",
+          "11.25"
+         ],
+         [
+          "Turbo",
+          "Mira",
+          "14.5"
+         ],
+         [
+          "Lightning",
+          "Omar",
+          "31"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "para",
+       "label": "The prices have a decimal tab stop at 7 cm",
+       "fail": "{got}. Select the three lines and use Tabs.",
+       "on": [
+        "Adults",
+        "Children",
+        "Snails"
+       ],
+       "is": {
+        "tabs": [
+         [
+          "d",
+          7
+         ]
+        ]
+       }
+      },
+      {
+       "type": "para",
+       "label": "The rules count a, b, c, d",
+       "fail": "{got}. Use Numbering.",
+       "on": [
+        "Your snail has a number on its shell",
+        "Do not touch the table",
+        "Do not blow",
+        "Take your snail home after the race"
+       ],
+       "is": {
+        "number": "abc"
+       }
+      },
+      {
+       "type": "break_before",
+       "label": "There is a next page section break above “Timetable”",
+       "fail": "“Timetable” {got}. Click at the start of it, then use Breaks.",
+       "with": "Timetable",
+       "brk": "next"
+      },
+      {
+       "type": "section",
+       "label": "The timetable is on a landscape page",
+       "fail": "The part with “Timetable” {got}. Click in it and use Orientation.",
+       "with": "Timetable",
+       "is": {
+        "land": true
+       }
+      },
+      {
+       "type": "section",
+       "label": "The first page is still portrait",
+       "fail": "The part with “Little Dene has” {got}. Click in page 1 and use Orientation.",
+       "with": "Little Dene has",
+       "is": {
+        "land": false
+       }
+      },
+      {
+       "type": "table_is",
+       "label": "The timetable is as wide as the text",
+       "fail": "Your table {got}. Use AutoFit Window.",
+       "is": {
+        "room": "full"
+       },
+       "n": 2
+      },
+      {
+       "type": "flows",
+       "label": "There are two pages, and none is empty",
+       "fail": "Your document {got}. Look for an extra break.",
+       "is": {
+        "pages": 2,
+        "blank": 0
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "snail.png is in the right paragraph, 5 cm wide and not stretched",
+       "fail": "The picture {got}. Click at the start of Little Dene has. Then use Size.",
+       "name": "snail",
+       "is": {
+        "in": "Little Dene",
+        "at_start": true,
+        "width": 5,
+        "stretched": false
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "It is flipped horizontally and turned by 10°",
+       "fail": "The picture {got}. Use Rotate and the Size box.",
+       "name": "snail",
+       "is": {
+        "flip": "h",
+        "rotate": 10
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "It is Tight, at the left of the column, level with the first line",
+       "fail": "The picture {got}. Use Wrap Text and Position.",
+       "name": "snail",
+       "is": {
+        "wrap": "tight",
+        "side": "left",
+        "rel": "column",
+        "below": 0
+       }
+      },
+      {
+       "type": "pic_is",
+       "label": "It has alt text",
+       "fail": "The picture {got}. Use Alt Text.",
+       "name": "snail",
+       "is": {
+        "alt": true
+       }
+      },
+      {
+       "type": "bookmark",
+       "label": "The bookmark Rules is at “Rules”",
+       "fail": "The bookmark {got}. Select the words, click Bookmark, type Rules and click Add.",
+       "name": "Rules",
+       "on": "Rules"
+      },
+      {
+       "type": "link",
+       "label": "“the rules” links to the bookmark Rules",
+       "fail": "“the rules” {got}. Click in the words, or select exactly these words, and use Link.",
+       "words": "the rules",
+       "is": {
+        "to": "b",
+        "at": "Rules"
+       }
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as RACEDAY.docx in Paper 2",
+       "fail": "Your file {got}. Click Save As, type RACEDAY exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "RACEDAY",
+       "file_type": "docx",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Click Open and choose snails.docx.",
+      "Click Save As. File name: RACEDAY. Save as type: Word Document (*.docx). Folder: Paper 2. Click Save.",
+      "Click Margins, then Custom Margins. Top 2.5, Bottom 2.5, Left 2.5, Right 2.5. Click OK.",
+      "Footer. Left: Date & Time with the tick. Right: Document Info, File Name.",
+      "Change there snails to their snails, and wich to which.",
+      "Replace: competitor with racer. Click Replace All.",
+      "Modify Style, SD-Sub: Arial, 15 pt, Bold, left, line spacing 1, 12 pt before, 4 pt after. Click Screenshot, then OK.",
+      "Select the title. Georgia, 26, Italic.",
+      "Select the 2 in H2O. Click Subscript.",
+      "Click in Turbo. Insert Below. Type Pickle, Lucas, 10.75. Sort by Minutes, Number, Ascending, with a header row.",
+      "Select the three prices. Tabs: 7, Decimal, Set.",
+      "Select the four rules. Numbering: a, b, c.",
+      "Click at the start of “Timetable”. Click Breaks, then Section Breaks: Next Page.",
+      "Click in Timetable. Orientation: Landscape.",
+      "Click in the timetable. AutoFit: AutoFit Window.",
+      "Click at the start of Little Dene has. Pictures: snail.png. Size: Width 5, Rotation 10.",
+      "Rotate: Flip Horizontal. Wrap Text: Tight.",
+      "Position: Left, relative to Column, 0 cm below the paragraph. Alt Text: A yellow snail with the number 7.",
+      "Select the heading Rules. Bookmark: Rules, Add.",
+      "Select the rules in the first paragraph. Link to: Place in This Document, Rules.",
+      "Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Snail Race Day at Little Dene",
+        "m": [
+         [
+          29,
+          "b s:26 f:georgia i"
+         ]
+        ],
+        "f": "st:x-SD-Title al:center ls:1 sa:10"
+       },
+       {
+        "t": "￼Little Dene has the slowest race in the country. Thirty racers crawl over a wet table, from the red circle in the middle to the edge. A racer that falls asleep is out. The table is one meter wide, and a good racer needs about ten minutes. We spray the table with H2O before each race, because dry snails do not move. Everybody can bring a snail, but please read the rules first. Some people train their snails for months. Others find a racer under a stone on the way, which is allowed.",
+        "m": [
+         [
+          1,
+          "p:snail;5;3.1;left;0,0,0,0;A%20yellow%20snail%20with%20the%20number%207;fh~hr:column~k:tight~r:10"
+         ],
+         [
+          264,
+          "f:calibri s:12"
+         ],
+         [
+          1,
+          "f:calibri s:12 sub"
+         ],
+         [
+          97,
+          "f:calibri s:12"
+         ],
+         [
+          9,
+          "f:calibri s:12 lk:b,Rules"
+         ],
+         [
+          114,
+          "f:calibri s:12"
+         ]
+        ],
+        "f": "st:x-SD-Text al:justify ls:1.15 sa:6"
+       },
+       {
+        "t": "Last year's results",
+        "look": "b f:arial s:15",
+        "f": "st:x-SD-Sub ls:1 sb:12 sa:4"
+       },
+       {
+        "t": "Snail",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;5.3,5.3,5.3"
+       },
+       {
+        "t": "Owner",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Minutes",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Lady Slime",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Theo",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "9",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Pickle",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Lucas",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "10.75",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Number 7",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Anna",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "11.25",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Turbo",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "4,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Mira",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "4,1,1,1;none;tlbr"
+       },
+       {
+        "t": "14.5",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "4,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Lightning",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "5,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Omar",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "5,1,1,1;none;tlbr"
+       },
+       {
+        "t": "31",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "5,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Prices",
+        "look": "b f:arial s:15",
+        "f": "st:x-SD-Sub ls:1 sb:12 sa:4"
+       },
+       {
+        "t": "Adults\t2.50",
+        "look": "f:calibri s:12",
+        "f": "st:x-SD-Text ls:1.15 sa:0 tb:d7"
+       },
+       {
+        "t": "Children\t1",
+        "look": "f:calibri s:12",
+        "f": "st:x-SD-Text ls:1.15 sa:0 tb:d7"
+       },
+       {
+        "t": "Snails\t0.75",
+        "look": "f:calibri s:12",
+        "f": "st:x-SD-Text ls:1.15 sa:0 tb:d7"
+       },
+       {
+        "t": "Rules",
+        "m": [
+         [
+          5,
+          "b f:arial s:15 bm:Rules"
+         ]
+        ],
+        "f": "st:x-SD-Sub ls:1 sb:12 sa:4"
+       },
+       {
+        "t": "Your snail has a number on its shell",
+        "look": "f:calibri s:12",
+        "f": "st:x-SD-Text ls:1.15 sa:0 li:number nu:abc"
+       },
+       {
+        "t": "Do not touch the table",
+        "look": "f:calibri s:12",
+        "f": "st:x-SD-Text ls:1.15 sa:0 li:number nu:abc"
+       },
+       {
+        "t": "Do not blow",
+        "look": "f:calibri s:12",
+        "f": "st:x-SD-Text ls:1.15 sa:0 li:number nu:abc"
+       },
+       {
+        "t": "Take your snail home after the race",
+        "look": "f:calibri s:12",
+        "f": "st:x-SD-Text ls:1.15 sa:0 li:number nu:abc"
+       },
+       {
+        "t": " ",
+        "f": "sx:1,1.25,,0;0;2.5,2.5,2.5,2.5;0"
+       },
+       {
+        "t": "Timetable",
+        "look": "b f:arial s:15",
+        "f": "st:x-SD-Sub ls:1 sb:12 sa:4"
+       },
+       {
+        "t": "Time",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;1;3.2,6.4,5.4,4.8,4.8"
+       },
+       {
+        "t": "Lawn",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Tent",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Pond",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "0,3,1,1;none;tlbr"
+       },
+       {
+        "t": "Cafe",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "0,4,1,1;none;tlbr"
+       },
+       {
+        "t": "10:00",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Snails get their numbers",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Shell painting",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Frog talk",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "1,3,1,1;none;tlbr"
+       },
+       {
+        "t": "Tea and cake",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "1,4,1,1;none;tlbr"
+       },
+       {
+        "t": "11:30",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "First race",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Snail quiz",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Boat trip",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "2,3,1,1;none;tlbr"
+       },
+       {
+        "t": "Soup",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "2,4,1,1;none;tlbr"
+       },
+       {
+        "t": "14:00",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "Final race",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Prizes",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Quiet hour",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "3,3,1,1;none;tlbr"
+       },
+       {
+        "t": "More cake",
+        "look": "f:calibri s:12",
+        "f": "ls:1 sa:0",
+        "c": "3,4,1,1;none;tlbr"
+       },
+       {
+        "t": "The cafe stays open until the last snail has finished.",
+        "look": "f:calibri s:12",
+        "f": "st:x-SD-Text al:justify ls:1.15 sa:6 sb:8"
+       }
+      ],
+      "page": {
+       "flow": true,
+       "margins": [
+        2.5,
+        2.5,
+        2.5,
+        2.5
+       ],
+       "footer": "{DATE}\t\t{FILENAME}",
+       "sx": "1,1.25,,0;1;2.5,2.5,2.5,2.5;0",
+       "orient": "landscape"
+      },
+      "styles": {
+       "x-SD-Title": {
+        "l": "b s:22",
+        "f": "al:center ls:1 sa:10"
+       },
+       "x-SD-Sub": {
+        "l": "b f:arial s:15",
+        "f": "ls:1 sb:12 sa:4"
+       },
+       "x-SD-Text": {
+        "l": "f:calibri s:12",
+        "f": "al:justify ls:1.15 sa:6"
+       }
+      },
+      "saved": {
+       "name": "RACEDAY",
+       "folder": "Paper 2",
+       "type": "docx"
+      },
+      "jobs": {
+       "opened": "snails.docx",
+       "snips": [
+        "Modify Style: SD-Sub"
+       ]
+      }
+     },
+     "project": true,
+     "word": {
+      "exam": true,
+      "title": "Exam tip: exact names",
+      "note": "File names are checked letter by letter. If the task shows capital letters, type capital letters."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Word",
+     "html": "<p>Do the same paper in the real program, with a clock beside you.</p><ol><li>Download <strong>snails.docx</strong> and <strong>snail.png</strong>. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Open a new document for your evidence. Put your name in its header.</li><li>Do all the steps in 50 minutes.</li></ol>",
+     "practice": true,
+     "after": "<p>Compare your document with the second model answer. Was it faster than paper 1?</p>"
+    }
+   ]
+  },
+  {
+   "id": "final-quiz-and-certificate",
+   "title": "Final Quiz and Certificate",
+   "summary": "Check what you learned in the whole course, and print your certificate.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Look how far you have come",
+     "html": "<p>You can do a whole document task now, from the source file to the last check:</p><ul><li>open, save and add fields to the header and footer</li><li>create and change styles that match a table</li><li>divide a page into sections and columns</li><li>set exact spacing, tab stops and lists</li><li>make, sort and format tables</li><li>place, turn and correct pictures</li><li>add links, and proofread your work</li></ul><p>Answer eight questions about the whole course.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "The footer must show the file name, and it must change if you rename the file. What do you insert?",
+     "options": [
+      "A field, with Document Info > File Name",
+      "The name, typed by hand",
+      "A screenshot of the name",
+      "A bookmark"
+     ],
+     "answer": 0,
+     "explain": "A field gets its text from the document."
+    },
+    {
+     "type": "quiz",
+     "ask": "You change the size in the style LC-Subhead. What happens to the headings with this style?",
+     "options": [
+      "They all change",
+      "Only the first one changes",
+      "Nothing happens",
+      "They lose the style"
+     ],
+     "answer": 0,
+     "explain": "That is why a house style saves time."
+    },
+    {
+     "type": "quiz",
+     "ask": "The title goes across the page, and the text under it is in two columns. What is between them?",
+     "options": [
+      "A continuous section break",
+      "A page break",
+      "A column break",
+      "An empty line"
+     ],
+     "answer": 0,
+     "explain": "The new section has its own number of columns on the same page."
+    },
+    {
+     "type": "quiz",
+     "ask": "In a table sort, you select one column and cut and paste it.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Use Sort, so that every row stays whole."
+    },
+    {
+     "type": "quiz",
+     "ask": "Prices of 2.50, 14.75 and 0.8 must line up at the point. What do you set?",
+     "options": [
+      "A decimal tab stop",
+      "A right indent",
+      "A hanging indent",
+      "A bigger font"
+     ],
+     "answer": 0,
+     "explain": "The points are then at the same place."
+    },
+    {
+     "type": "quiz",
+     "ask": "An image must have no text at its sides. Which text wrap do you choose?",
+     "options": [
+      "Top and Bottom",
+      "Square",
+      "Tight",
+      "Behind Text"
+     ],
+     "answer": 0,
+     "explain": "The text is only above and below it."
+    },
+    {
+     "type": "quiz",
+     "ask": "Keep with next keeps a heading on the same page as its text.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. It works for the rows of a table, too."
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do you set 12 pt of space below a table?",
+     "options": [
+      "Before, on the paragraph under the table",
+      "After, in the last row",
+      "In Row Height",
+      "In Borders and Shading"
+     ],
+     "answer": 0,
+     "explain": "A table has no setting for the space below it."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "For each mark, count about",
+      "[[two]] minutes.",
+      "Style settings do not show in",
+      "print, so take a [[screenshot]]."
+     ],
+     "extra": [
+      "ten",
+      "break"
+     ],
+     "explain": "Paste it into your Evidence Document."
+    },
+    {
+     "type": "learn",
+     "title": "More exam practice",
+     "html": "<p>Our step by step booklets have more tasks in the style of the exam. They use Microsoft Word.</p><ul><li><a href=\"../igcse-ict/document-production.html\"><strong>Unit 17, Document Production</strong></a>: page layout, styles, lists and tables.</li><li><a href=\"../igcse-ict/images.html\"><strong>Unit 12, Images</strong></a>: place, resize, crop, rotate and flip pictures.</li><li><a href=\"../igcse-ict/proofing.html\"><strong>Unit 15, Proofing</strong></a>: spelling, layout checks and corrections.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "What next?",
+     "html": "<p>Well done! You can now make a document that matches a task exactly. Choose what to learn next:</p><ul><li><a href=\"../powerpoint-igcse/index.html\"><strong>PowerPoint Intermediate (for IGCSE ICT)</strong></a>: turn text files into slides, with exam-style tasks.</li><li><a href=\"../excel-course/index.html\"><strong>Excel Basic</strong></a>: spreadsheets for beginners. Add up numbers and make charts.</li><li><a href=\"../access-course/index.html\"><strong>Access Basic</strong></a>: databases for beginners. Keep lists in order and find things in them.</li><li><a href=\"../html-course/index.html\"><strong>HTML Basic</strong></a>: build your first web pages.</li></ul><p>Click <strong>Finish lesson</strong> to get your certificate.</p>"
+    }
+   ],
+   "certificate": true,
+   "certificate_text": "and finished two exam-style papers with styles, columns, tables, pictures and links."
+  }
+ ]
+}

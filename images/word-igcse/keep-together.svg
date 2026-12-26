@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Before: a heading is at the bottom of page 1 and its text is on page 2. After: with Keep with next, the heading moves to page 2 with its text</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A heading belongs to its text</text>
+  <text x="156" y="72" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">before</text>
+  <rect x="24" y="86" width="126" height="170" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="162" y="86" width="126" height="170" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M38 112L136 112" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M38 136L136 136" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M38 160L136 160" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M38 184L96.8 184" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <text x="38" y="240" font-size="21" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Prices</text>
+  <path d="M176 116L274 116" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M176 140L274 140" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M176 164L274 164" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M176 188L234.8 188" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <rect x="352" y="86" width="126" height="170" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="490" y="86" width="126" height="170" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M366 112L464 112" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M366 136L464 136" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M366 160L464 160" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M366 184L424.8 184" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <text x="504" y="120" font-size="21" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Prices</text>
+  <path d="M504 146L602 146" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M504 170L602 170" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M504 194L602 194" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M504 218L562.8 218" stroke="#94a3b8" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <text x="484" y="72" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">after: Keep with next</text>
+  <path d="M298 170H342" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="24" y="280" width="288" height="180" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="312" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Keep with next</text>
+  <text x="42" y="340" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Stays on the same page</text>
+  <text x="42" y="367" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">as the next paragraph.</text>
+  <text x="42" y="394" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">For headings, and for</text>
+  <text x="42" y="421" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">the rows of a table.</text>
+  <rect x="328" y="280" width="288" height="180" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="346" y="312" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Keep lines together</text>
+  <text x="346" y="340" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">One paragraph is not</text>
+  <text x="346" y="367" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">split into two parts.</text>
+  <text x="346" y="394" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+  <text x="346" y="421" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+</svg>

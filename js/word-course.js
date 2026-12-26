@@ -71,6 +71,8 @@
 (function () {
   "use strict";
 
+  var MORE = (typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}).WordMore || null;   // js/word-igcse.js, on the pages of Word for IGCSE ICT only
+
   /* ---------- 1. The document as data ---------- */
 
   function clean(t) { return String(t == null ? "" : t).replace(/\u00a0/g, " ").replace(/[\u200b\ufeff]/g, "").replace(/\r\n?/g, "\n"); }
@@ -126,6 +128,7 @@
       else if (/^c:/.test(x) && COLOURS[v]) { o.c = v; }
       else if (/^h:/.test(x) && HIGHLIGHTS[v]) { o.h = v; }
       else if (/^p:/.test(x) && readPic(v)) { o.pic = writePic(readPic(v)); }
+      else if (MORE) { MORE.readLook(o, x); }
     });
     return o;
   }
@@ -138,6 +141,7 @@
     if (o.c && !(own && o.c === "auto")) { out.push("c:" + o.c); }
     if (o.h && !(own && o.h === "none")) { out.push("h:" + o.h); }
     if (o.v) { out.push(o.v); }
+    if (MORE) { MORE.writeLook(o, out); }
     if (o.pic) { out.push("p:" + o.pic); }
     return out.join(" ");
   }
@@ -154,7 +158,7 @@
   }
   function changeLook(l, set) {   // set: {b: true, s: 16, v: ""...}. {clear: true} leaves only the highlight, as Word does
     var o = readLook(l);
-    if (set.clear) { return writeLook({ h: o.h, pic: o.pic }); }
+    if (set.clear) { return writeLook({ h: o.h, pic: o.pic, lk: o.lk, bm: o.bm }); }
     Object.keys(set).forEach(function (k) { o[k] = set[k]; });
     return writeLook(o);
   }
@@ -216,9 +220,11 @@
 
   function readPara(f) {   // "al:center sa:12" -> every paragraph format, with the page's own where f says nothing
     var o = { st: "", al: "left", ls: 1.15, sb: 0, sa: 8, in: 0, first: false, ts: 0, li: "", lv: 0 };
+    if (MORE) { MORE.paraStart(o); }
     String(f || "").split(" ").forEach(function (x) {
       var k = x.slice(0, 2), v = x.slice(3);
       if (x === "first") { o.first = true; }
+      else if (MORE && MORE.readPara(o, k, v, x)) { return; }
       else if (k === "st" && STYLES[v] && v !== "normal") { o.st = v; }
       else if (k === "al" && ALIGN[v] || k === "li" && (v === "bullet" || v === "number")) { o[k] = v; }
       else if (k === "ls" && LINES.indexOf(Number(v)) >= 0 || (k === "sb" || k === "sa") && (GAPS.indexOf(Number(v)) >= 0 || v === "4" || v === "10") || k === "ts" && STOPS.indexOf(Number(v)) >= 0 ||
@@ -237,6 +243,7 @@
     if (o.first && !o.li) { out.push("first"); }
     if (o.ts) { out.push("ts:" + o.ts); }
     if (o.li) { out.push("li:" + o.li); if (o.lv) { out.push("lv:" + o.lv); } }
+    if (MORE) { MORE.writePara(o, out); }
     return out.join(" ");
   }
   function withPara(q, f) { f = f ? writePara(readPara(f)) : ""; if (f) { q.f = f; } return q; }   // gives paragraph q the format f
@@ -254,6 +261,7 @@
   }
   function paraClass(f) { return f ? " " + f.split(" ").map(function (x) { return "wd-" + x.replace(/[:.]/g, "-"); }).join(" ") : ""; }   // the classes in css/styles.css
   function listMarks(paras) {   // the bullet or number in front of each paragraph, or "". A list ends at the first paragraph that is not in it
+    if (MORE) { return MORE.listMarks(paras); }
     var n = [0, 0, 0];
     return paras.map(function (p) {
       var o = readPara(p.f), v = o.lv;
@@ -274,11 +282,13 @@
   var LOOK0 = { base: "", b: false, i: false, u: false, f: "aptos", s: 12, c: "auto", h: "none", v: "" };
   function withStyles(list, styles) {   // styles: {h1: {l, f}}, or nothing
     var keep = {};
+    if (MORE) { MORE.ownStyles(styles); }
     Object.keys(STYLES).forEach(function (k) {
       var d = styles && styles[k];
       if (!d || typeof d !== "object") { return; }
-      d = { l: tidy(String(d.l || "")), f: changePara(String(d.f || ""), { st: "" }) };
-      if (d.l !== STYLES[k].l || d.f !== STYLES[k].f) { keep[k] = d; }
+      d = { l: tidy(String(d.l || "")), f: changePara(String(d.f || ""), { st: "" }), base: d.base };
+      if (!d.base) { delete d.base; }
+      if (d.l !== STYLES[k].l || d.f !== STYLES[k].f || STYLES[k].own) { keep[k] = d; }
     });
     if (styles && styles.page) { var g = readSetup(styles.page); if (JSON.stringify(g) !== JSON.stringify(readSetup({}))) { keep.page = g; } }   // paper, margins, header and footer: part 1g
     if (Object.keys(keep).length) { list.styles = keep; } else { delete list.styles; }
@@ -334,9 +344,9 @@
     if (!d) { return null; }
     if (c.length !== 4 || c.some(function (n) { return !(n >= 0 && n < 95); }) || c[0] + c[2] > 95 || c[1] + c[3] > 95) { c = [0, 0, 0, 0]; }
     if (x[5] && x[5] !== "%") { try { alt = decodeURIComponent(x[5]); } catch (e) { alt = ""; } }
-    return { name: x[0], w: cm1(Number(x[1]) > 0 ? Math.min(PAGE_CM, Number(x[1])) : d[1]), h: cm1(Number(x[2]) > 0 ? Math.min(TALL_CM, Number(x[2])) : d[2]), wrap: WRAPS[x[3]] ? x[3] : "line", crop: c, alt: alt, deco: x[5] === "%" };
+    return { name: x[0], w: cm1(Number(x[1]) > 0 ? Math.min(PAGE_CM, Number(x[1])) : d[1]), h: cm1(Number(x[2]) > 0 ? Math.min(TALL_CM, Number(x[2])) : d[2]), wrap: WRAPS[x[3]] ? x[3] : "line", crop: c, alt: alt, deco: x[5] === "%", x: x[6] || "" };
   }
-  function writePic(o) { return [o.name, cm1(o.w), cm1(o.h), o.wrap, o.crop.map(cm1).join(","), o.deco ? "%" : encodeURIComponent(o.alt)].join(";"); }
+  function writePic(o) { return [o.name, cm1(o.w), cm1(o.h), o.wrap, o.crop.map(cm1).join(","), o.deco ? "%" : encodeURIComponent(o.alt)].join(";") + (o.x ? ";" + o.x : ""); }   // x: more settings, for js/word-igcse.js
   function newPic(name) { return { name: name, w: PICS[name][1], h: PICS[name][2], wrap: "line", crop: [0, 0, 0, 0], alt: "", deco: false }; }
   function picIn(l) { var p = readLook(l).pic; return p ? readPic(p) : null; }   // a look -> its picture
   function withPic(l, o) { return changeLook(l, { pic: o ? writePic(o) : "" }); }
@@ -718,7 +728,8 @@
     var named = MARGINS[x.margins] || (Array.isArray(x.margins) || Array.isArray(x.m) ? null : MARGINS.normal), m = named ? [named[1], named[1], named[2], named[2]] : (x.m || x.margins).map(Number);
     var line = function (t, al) { return [String(t || "").replace(/[\n\f\u000b\ufffc]/g, " ").slice(0, 80), SPOTS[al] ? al : "left"]; }, h = x.h || [x.header, x.header_align], f = x.f || [x.footer, x.footer_align];
     if (m.length !== 4 || m.some(function (v) { return !(v >= 0 && v <= 8); })) { m = [2.54, 2.54, 2.54, 2.54]; }
-    return { size: PAPER[x.size] ? x.size : "a4", land: x.land === true || x.orient === "landscape", m: m, h: line(h[0], h[1]), f: line(f[0], f[1]), n: /^(top|bottom) (left|center|right)$/.test(x.n || x.number || "") ? x.n || x.number : "" };
+    var g = { size: PAPER[x.size] ? x.size : "a4", land: x.land === true || x.orient === "landscape", m: m, h: line(h[0], h[1]), f: line(f[0], f[1]), n: /^(top|bottom) (left|center|right)$/.test(x.n || x.number || "") ? x.n || x.number : "" };
+    return MORE ? MORE.readSetup(g, x) : g;
   }
   function withSetup(styles, g) { var o = {}; Object.keys(styles || {}).forEach(function (k) { o[k] = styles[k]; }); o.page = g; return o; }
   function setupOf(paras) { return readSetup((paras.styles && paras.styles.page) || {}); }
@@ -727,11 +738,12 @@
   function textWidth(g) { return Math.max(2, paperCm(g).w - g.m[2] - g.m[3]); }
   function marginName(g) { return Object.keys(MARGINS).filter(function (k) { var x = MARGINS[k]; return g.m[0] === x[1] && g.m[1] === x[1] && g.m[2] === x[2] && g.m[3] === x[2]; })[0] || ""; }
   function isToc(p) { return /(^| )st:toc/.test(p.f || ""); }
-  function isBrk(p) { return p.t.indexOf(BRK) >= 0; }
+  function isBrk(p) { return p.t.indexOf(BRK) >= 0 || !!MORE && MORE.isBreak(p); }
 
   /* Which page each paragraph is on: {of: [page, counted from 0], n: how many pages}. Worked out from the letters (textCm), not from the screen, so that every browser and
      every phone gives the same page numbers. Pages end between paragraphs or table rows, and a heading stays with the text under it. */
   function pagesOf(paras) {
+    if (MORE && setupOf(paras).flow) { return MORE.pagesOf(paras); }
     var g = setupOf(paras), room = Math.max(3, paperCm(g).h - g.m[0] - g.m[1]), wide = textWidth(g), blocks = [], of = [], page = 0, y = 0, after = 0, wait = false, list = tables(paras);
     function tall(p, w) {   // the height of the lines of a paragraph, in cm
       var o = readPara(p.f), looks = unpack(p), at = 0, h = 0, size = readLook(styleDef(paras, styleOf(p)).l).s || 12;
@@ -984,10 +996,12 @@
     var locks = function (l) { return l.filter(function (p) { return p.k; }).map(function (p) { return p.t; }).join("\n"); };
     if (locks(list) !== locks(start)) { return null; }
     var s = e.s && typeof e.s === "object" && e.s.name ? { name: String(e.s.name), folder: String(e.s.folder || ""), text: String(e.s.text || "") } : null;
+    if (s && e.s.type) { s.type = String(e.s.type); }
     return { paras: withStyles(checkTables(list), e.st), saved: s, jobs: e.j && typeof e.j === "object" ? e.j : {} };
   }
   function startSaved(doc) {   // "save": {"saved": {"name", "folder"}}: the page starts as a file that is already saved
     var s = doc && doc.save && doc.save.saved;
+    if (s && MORE) { return { name: s.name, folder: s.folder, type: s.type || "docx", text: MORE.stamp(startParas(doc)) }; }
     return s ? { name: s.name, folder: s.folder, text: textOf(startParas(doc)) } : null;
   }
   function writeEdits(paras, saved, start, first, jobs) {   // first: what was saved at the start (startSaved). jobs: {print, pdf} (Section 8)
@@ -1147,6 +1161,9 @@
         var pick = String((ex && ex.selected) || "");
         ok = norm(pick) === norm(c.is);
         got = pick.trim() ? "\u201c" + short(pick.trim().replace(/\n/g, " ")) + "\u201d is selected" : "nothing is selected";
+      } else if (MORE && MORE.checks[c.type]) {   // the checks of js/word-igcse.js: what is wrong, in words, or ""
+        got = MORE.checks[c.type](c, paras, ex || {});
+        ok = !got;
       } else if (c.type === "saved") {
         if (!saved) { got = "is not saved yet"; }
         else if ("folder" in c && loose(saved.folder) !== loose(c.folder)) { got = "is in the folder " + saved.folder; }
@@ -1345,7 +1362,7 @@
   }
   function readNode(n) {
     if (n.nodeType === 3) { return clean(n.data); }
-    if (isPic(n)) { return n.hasAttribute("data-brk") ? BRK : PIC; }
+    if (isPic(n)) { return n.hasAttribute("data-brk") ? n.getAttribute("data-brk") || BRK : PIC; }
     if (isBreak(n)) { return n.hasAttribute("data-lb") ? "\u000b" : ""; }
     var t = "";
     for (var c = n.firstChild; c; c = c.nextSibling) { t += readNode(c); }
@@ -1407,7 +1424,7 @@
     var android = /Android/i.test(navigator.userAgent);
     var has = function (t) { return (cfg.tools || []).indexOf(t) >= 0; }, hits = [], hit = null, ignored = {}, spells = !!(cfg.spell || cfg.grammar);
     var tableAny = ["table", "rows", "width", "merge", "design"].some(has) || start.some(function (p) { return p.c; });
-    var tabKey = has("indent") || has("tab") || has("list") || tableAny, leaving = false;   // the Tab key works on the page, until Esc is pressed
+    var tabKey = has("indent") || has("tab") || has("list") || tableAny || !!MORE && (has("tabs") || has("bullets")), leaving = false;   // the Tab key works on the page, until Esc is pressed
 
     // --- The window: title bar, buttons, page, status bar
     var root = elx("div", "wd" + (o.task ? " wd--task" : ""));
@@ -1448,7 +1465,8 @@
     }
     if (has("text")) { ribbonButton("wd-rb-text", "Keep Text Only", "", "Paste, Keep Text Only (Ctrl + Shift + V)", function () { pasteButton(true); }); }
     if (has("find")) { ribbonButton("wd-rb-find", "Replace", "", "Find and Replace (Ctrl + H)", function () { if (composing) { finish(); } openFind(); }); }
-    var navBtn = null, fontBar = fontButtons(), boxDone = null, picTools = pictureTools(), tabTools = tableTools(), pgTools = pageTools();   // boxDone: finishes an open Alt Text box when the learner clicks Submit
+    var env = MORE ? moreEnv() : null;
+    var navBtn = null, fontBar = fontButtons(), boxDone = null, picTools = pictureTools(), tabTools = tableTools(), pgTools = env && cfg.page && cfg.page.flow ? MORE.pageTools(env) : pageTools(), exTools = env ? MORE.tools(env) : null;   // boxDone: finishes an open Alt Text box when the learner clicks Submit
     if (spells) { ribbonButton("wd-rb-spell", "Check spelling", "", "Check spelling and grammar (F7)", function () { if (composing) { finish(); } spellNext(sel.a, true); }); }
 
     var saveBox = elx("div", "wd-savebox");
@@ -1478,7 +1496,7 @@
     var navBox = elx("nav", "wd-nav"), main = has("nav") ? elx("div", "wd-main") : desk;   // the Navigation pane sits beside the page (above it on phones)
     if (has("nav")) { navBox.setAttribute("aria-label", "Navigation pane"); navBox.hidden = !cfg.navopen; main.appendChild(navBox); main.appendChild(desk); }
     if (picTools.bar) { desk.appendChild(picTools.frame); }
-    [titleBar, ribbon, picTools.bar, tabTools.bar, pgTools.bar, saveBox, toolBox, pgTools.strip, main, bar].filter(Boolean).forEach(function (x) { app.appendChild(x); });
+    [titleBar, ribbon, exTools && exTools.bar, picTools.bar, tabTools.bar, pgTools.bar, saveBox, toolBox, pgTools.strip, main, bar].filter(Boolean).forEach(function (x) { app.appendChild(x); });
     if (web) { root.appendChild(web); }
     root.appendChild(app);
 
@@ -1514,6 +1532,7 @@
     // --- Drawing. Only paragraphs that look different are drawn again, so a phone keyboard is not disturbed while it is writing a word
     var picQueue = [];
     function picHtml(o) {
+      if (MORE) { return MORE.picHtml(o); }
       var s = picStyle(o), alt = (o.deco ? "" : o.alt || PICS[o.name][0] + " (this picture has no alt text)").replace(/[<>]/g, " ").replace(/&/g, "&amp;").replace(/"/g, "&quot;");
       return '<span class="wd-pic wd-pic-' + o.wrap + '" data-pic="' + o.name + '" contenteditable="false" style="' + s[0] + '"><img src="' + PIC_DIR + o.name + '.svg" alt="' + alt + '" draggable="false" style="' + s[1] + '"></span>';
     }
@@ -1535,7 +1554,7 @@
       return k < 0 ? lineHtml(t, null) : '<span class="wd-toc-t">' + escHtml(t.slice(0, k)) + '</span><span class="wd-toc-dots">\t</span><span>' + escHtml(t.slice(k + 1)) + "</span>";
     }
     function bitHtml(bit) { if (bit.indexOf(BRK) >= 0) { return bit.split(BRK).map(bitHtml).join('<span class="wd-brk" data-brk="" contenteditable="false"></span>'); } return picTools.bar ? wordHtml(bit).replace(/\ufffc/g, function () { var o = picQueue.shift(); return o ? picHtml(o) : ""; }) : wordHtml(bit); }
-    function wordHtml(bit) { return marks ? escHtml(bit).replace(/ /g, '<span class="wd-sp"> </span>').replace(/\t/g, '<span class="wd-tab">\t</span>') : escHtml(bit); }
+    function wordHtml(bit) { return MORE ? (marks ? escHtml(bit).replace(/ /g, '<span class="wd-sp"> </span>') : escHtml(bit)).replace(/\t/g, '<span class="wd-tabx' + (marks ? " wd-tab" : "") + '">\t</span>') : marks ? escHtml(bit).replace(/ /g, '<span class="wd-sp"> </span>').replace(/\t/g, '<span class="wd-tab">\t</span>') : escHtml(bit); }
     function paint() {   // the classes for each paragraph: looks, spelling marks and found words. null where there are none
       var all = paras.map(function (p) { return p.m ? unpack(p).map(lookClass) : null; });
       var add = function (h, cls) {
@@ -1557,6 +1576,7 @@
       picTools.show();
       tabTools.show();
       pgTools.show();
+      if (exTools) { exTools.show(); }
     }
     function showCount() {
       var n = countWords(paras), some = has("select") && sel.a !== sel.b ? countWords([{ t: spans(sel.a, sel.b).map(function (x) { return text().slice(x.a, x.b); }).join(" ") }]) : 0;
@@ -1567,7 +1587,7 @@
       var grid = tableStyles(paras);
       picQueue = pictures(paras).map(function (x) { return x.pic; });
       paras.forEach(function (p, i) {
-        var node = page.childNodes[i], want = isToc(p) && p.t.indexOf("\t") >= 0 ? tocHtml(p.t) : lineHtml(p.t, cl[i]), cls = "wd-p" + (isBrk(p) ? " wd-brkline" : "") + (p.k ? " is-locked" : "") + (p.t === "" ? " is-empty" : "") + paraClass(p.f) + (list[i] && list[i + 1] ? " wd-tight" : "") + (p.c ? cellClass(p) : "");
+        var node = page.childNodes[i], want = MORE && MORE.isBreak(p) ? MORE.breakHtml(p) : isToc(p) && p.t.indexOf("\t") >= 0 ? tocHtml(p.t) : lineHtml(p.t, cl[i]), cls = "wd-p" + (isBrk(p) ? " wd-brkline" : "") + (p.k ? " is-locked" : "") + (p.t === "" ? " is-empty" : "") + paraClass(p.f) + (list[i] && list[i + 1] ? " wd-tight" : "") + (p.c ? cellClass(p) : "");
         if (!node || node.nodeName !== "P") {
           var fresh = elx("p");
           if (node) { page.replaceChild(fresh, node); } else { page.appendChild(fresh); }
@@ -1576,7 +1596,7 @@
         if (node.innerHTML !== want) { node.innerHTML = want; }
         if (node.className !== cls) { node.className = cls; }
         if ((node.getAttribute("data-mark") || "") !== list[i]) { if (list[i]) { node.setAttribute("data-mark", list[i]); } else { node.removeAttribute("data-mark"); } }
-        var css = grid.css[i] + pgTools.top(i);
+        var css = MORE ? MORE.paraCss(p, i, paras, grid.css[i], pgTools.any) : grid.css[i] + pgTools.top(i);
         if ((node.getAttribute("style") || "") !== css) { if (css) { node.setAttribute("style", css); } else { node.removeAttribute("style"); } }
       });
       page.classList.toggle("has-table", grid.any);
@@ -1584,6 +1604,7 @@
       while (page.childNodes.length > paras.length) { page.removeChild(page.lastChild); }
     }
     function drawTitle() {
+      if (env && MORE.title(env, fileName, saveState)) { return; }
       fileName.textContent = (saved ? saved.name + ".docx" : (cfg.save && cfg.save.name) || "Document1") + " - Word";
       saveState.textContent = !cfg.save ? "" : !saved ? "Not saved yet" : isCloud(saved.folder) ? "AutoSave: On. Saved to " + saved.folder : saved.text === text() ? "Saved to " + saved.folder : "Changes not saved";
       saveState.classList.toggle("is-off", !!cfg.save && (!saved || saved.text !== text()));
@@ -1927,7 +1948,8 @@
       var f = find(paras, sel.a), l = unpack(paras[f.i]);
       if (sel.a !== sel.b && l[f.o] === undefined && paras[f.i + 1]) { return unpack(paras[f.i + 1])[0] || ""; }
       if (!l.length) { return styleDef(paras, styleOf(paras[f.i])).l; }
-      return (sel.a !== sel.b ? l[f.o] : l[f.o - 1] !== undefined ? l[f.o - 1] : l[f.o]) || "";
+      var got = (sel.a !== sel.b ? l[f.o] : l[f.o - 1] !== undefined ? l[f.o - 1] : l[f.o]) || "";
+      return MORE && sel.a === sel.b ? MORE.typed(got, l[f.o]) : got;
     }
     function block() { return tableAny ? blockOf(paras, sel) : null; }   // the selected cells, when there are two or more
     function spans(a, b) {   // the text a button works on: from a to b, or the selected cells one by one
@@ -2250,7 +2272,7 @@
           items().forEach(function (x) {
             var b = elx("button", "wd-opt");
             b.type = "button";
-            if (x.pic) { var i = elx("img"); i.src = PIC_DIR + x.pic + ".svg"; i.alt = ""; b.appendChild(i); }
+            if (x.pic) { var i = elx("img"); i.src = MORE ? MORE.picSrc(x.pic) : PIC_DIR + x.pic + ".svg"; i.alt = ""; b.appendChild(i); }
             b.appendChild(elx("span", null, x.label));
             if ("on" in x) { b.setAttribute("aria-pressed", x.on ? "true" : "false"); }
             b.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
@@ -2375,7 +2397,9 @@
         frame.hidden = !n || !n.getBoundingClientRect().width;
         if (frame.hidden) { return; }
         frame.className = "wd-frame" + (cropping ? " is-crop" : has("size") && !herePara().k ? " is-size" : "");
-        if (cropping && ghost.getAttribute("src") !== PIC_DIR + o.name + ".svg") { ghost.src = bright.src = PIC_DIR + o.name + ".svg"; }
+        var file = MORE ? MORE.picSrc(o.name) : PIC_DIR + o.name + ".svg";
+        if (cropping && ghost.getAttribute("src") !== file) { ghost.src = bright.src = file; }
+        if (MORE && MORE.turned(o)) { MORE.frameTurned(frame, n, desk); return; }
         measure(o, n);
         place(o);
       }
@@ -2458,7 +2482,7 @@
         window.addEventListener("resize", layout);
         if (window.ResizeObserver) { new ResizeObserver(function () { if (!busy) { layout(); } }).observe(page); }
       }
-      return { bar: tab, frame: frame, show: show, at: at, leave: leave, listen: listen, closed: function () { if (open && B[open] && B[open].hasAttribute("aria-expanded")) { B[open].setAttribute("aria-expanded", "false"); } open = ""; } };
+      return { bar: tab, frame: frame, show: show, at: at, set: set, choose: choose, leave: leave, listen: listen, closed: function () { if (open && B[open] && B[open].hasAttribute("aria-expanded")) { B[open].setAttribute("aria-expanded", "false"); } open = ""; } };
     }
 
     // --- Tables (Section 7). The buttons work on the cell the cursor is in, or on the selected cells
@@ -3391,6 +3415,7 @@
       if (picTools.bar) { picTools.closed(); }
       tabTools.closed();
       pgTools.closed();
+      if (exTools) { exTools.closed(); }
       boxDone = null;
       toolBox.hidden = true;
       toolBox.textContent = "";
@@ -3404,6 +3429,7 @@
       if (picTools.bar) { picTools.closed(); }
       tabTools.closed();
       pgTools.closed();
+      if (exTools) { exTools.closed(); }
       boxDone = null;
       toolBox.textContent = "";
       toolBox.hidden = false;
@@ -3568,6 +3594,7 @@
     // --- Saving: the Save As box (a practice one: nothing is written to the learner's computer)
     function doSave() {
       if (composing) { finish(); }
+      if (env && cfg.save) { MORE.save(env, false); return; }
       if (!cfg.save) { say("This page keeps your work by itself, so there is nothing to save here. In Word, Ctrl + S saves your document."); return; }
       if (saved) { saved.text = text(); changed(); say("Saved again as " + saved.name + ".docx in " + saved.folder + "."); return; }
       openSave();
@@ -3630,8 +3657,17 @@
       name.select();
     }
     if (cfg.save) {
-      ribbonButton("wd-rb-saveas", "Save As", "", "Save As: choose a new name or folder", function () { if (composing) { finish(); } openSave(); });
+      ribbonButton("wd-rb-saveas", "Save As", "", "Save As: choose a new name or folder", function () { if (composing) { finish(); } if (env) { MORE.save(env, true); } else { openSave(); } });
       ribbon.insertBefore(ribbon.lastChild, undoBtn);
+    }
+
+    // --- What js/word-igcse.js can use of this page
+    function moreEnv() {
+      return { cfg: cfg, has: has, mount: mount, get root() { return root; }, get app() { return app; }, get page() { return page; }, get desk() { return desk; }, get toolBox() { return toolBox; }, get pageEl() { return pageEl; }, get ribbon() { return ribbon; },
+        get paras() { return paras; }, set paras(v) { paras = v; }, get sel() { return sel; }, set sel(v) { sel = v; }, get saved() { return saved; }, set saved(v) { saved = v; }, get jobs() { return jobs; },
+        get marks() { return marks; }, get composing() { return composing; }, get pics() { return picTools; }, get tabs() { return tabTools; }, get start() { return start; }, set lastKind(v) { lastKind = v; }, elx: elx, ribbonButton: ribbonButton, toolStart: toolStart, toolButton: toolButton, shutTool: shutTool, say: say, ready: ready, touched: touched, applyPara: applyPara,
+        applyLook: applyLook, reach: reach, lookHere: lookHere, herePara: herePara, swapKeep: swapKeep, change: change, edit: edit, changed: changed, draw: draw, showSel: showSel, follow: follow, move: move, pick: pick, block: block,
+        text: text, finish: finish, focused: focused, readSel: readSel, touchy: touchy, lineHtml: lineHtml, paint: paint, goTo: goTo, setHits: function (l, h) { hits = l; hit = h; } };
     }
 
     // --- Starting, saved work and Reset
@@ -3667,13 +3703,13 @@
       paras: function () { return paras; }, saved: function () { return saved; },
       jobs: function () { return jobs; },
       edits: function () { return writeEdits(paras, saved, start, startSaved(cfg), jobs); }, setEdits: setAll,
-      apply: function (solution) {   // the help ladder's "Copy it into my editor"
-        var s = parseSolution(solution, start);
+      apply: function (solution) {   // the help ladder's "Copy it into my editor". js/word-igcse.js: the finished page itself
+        var s = MORE && solution && solution.paras ? MORE.finished(solution) : parseSolution(solution, start);
         undo.push({ p: paras, a: sel.a, b: sel.b });
         redo = [];
         paras = s.paras;
-        if (s.save) { saved = { name: s.save.name, folder: s.save.folder, text: textOf(paras) }; }
-        else if (saved) { saved.text = textOf(paras); }
+        if (s.save) { saved = { name: s.save.name, folder: s.save.folder, text: MORE ? MORE.stamp(paras) : textOf(paras) }; if (s.save.type) { saved.type = s.save.type; } }
+        else if (saved) { saved.text = MORE ? MORE.stamp(paras) : textOf(paras); }
         jobs = s.jobs;
         pgTools.leave();
         sel = { a: text().length, b: text().length };
@@ -3770,7 +3806,7 @@
       box.wdPage = {
         get: function () { return pg.edits(); },
         set: function (v) { pg.setEdits(v); keep(pg.edits(), true); },
-        solve: function (solution) { pg.apply(solution); keep(pg.edits(), true); }
+        solve: function (solution) { pg.apply(task.finish || solution); keep(pg.edits(), true); }
       };
     }
 
@@ -3810,7 +3846,7 @@
       holder.classList.add("is-live");
     });
   }
-  if (DOC) {
+  if (DOC && !MORE) {   // with js/word-igcse.js: at the end of this file
     if (DOC.readyState === "loading") { DOC.addEventListener("DOMContentLoaded", initExamples); } else { initExamples(); }
   }
 
@@ -3857,6 +3893,14 @@
     tables: tables, newTable: newTable, putTable: putTable, tableParas: tableParas, blockIn: blockIn, insertRow: insertRow, insertCol: insertCol, deleteLines: deleteLines, mergeCells: mergeCells,
     splitCell: splitCell, setBorders: setBorders, autoFit: autoFit, setWidth: setWidth, SHADES: SHADES,
     BRK: BRK, setupOf: setupOf, setPage: setPage, pagesOf: pagesOf, buildToc: buildToc, tocNumbers: tocNumbers, badToc: badToc, tocLines: tocLines, readPages: readPages, isToc: isToc };
+  if (MORE) {
+    api.k = { LOOK0: LOOK0, BASE: BASE, para: para, copy: copy, find: find, withStyles: withStyles, withPara: withPara, writePara: writePara, readLook: readLook, writeLook: writeLook, styleDef: styleDef, restyle: restyle, reform: reform, STYLES_BY_NAME: STYLES_BY_NAME,
+      loose: loose, plain: plain, short: short, words: words, worded: worded, elx: elx, escHtml: escHtml, lineIcon: lineIcon, lookClass: lookClass, FONTS: FONTS, SIZES: SIZES, COLOURS: COLOURS, ALIGN: ALIGN, PAPER: PAPER, MARGINS: MARGINS, paperCm: paperCm, readSetup: readSetup, withSetup: withSetup,
+      readCell: readCell, tableAt: tableAt, cellAt: cellAt, sortCells: sortCells, newCell: newCell, placeOfPara: placeOfPara, placeOfCell: placeOfCell, picIn: picIn, withPic: withPic, wholePic: wholePic, picStyle: picStyle, WRAPS: WRAPS, badName: badName, bareName: bareName, badFormat: badFormat, lettersIn: lettersIn, partsOf: partsOf,
+      isBrk: isBrk, pdfText: pdfText, readPages: readPages, pack: pack, checkTables: checkTables, sameText: same, needCm: needCm, colNeeds: colNeeds, UI: DOC, PIC_DIR: PIC_DIR, headings: headings, restyleAll: giveStyle, isCaption: isCaption, putTable: putTable, readPic: readPic, blockOf: blockOf };
+    MORE.init(api);
+    if (DOC) { if (DOC.readyState === "loading") { DOC.addEventListener("DOMContentLoaded", initExamples); } else { initExamples(); } }
+  }
   if (typeof window !== "undefined") { window.WordCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());

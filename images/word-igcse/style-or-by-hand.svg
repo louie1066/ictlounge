@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two paragraphs that look the same. The first has the style LC-Subhead. The second is Normal text that somebody made bold by hand. After the style changes to dark red, only the first one changes</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">They look the same, but ...</text>
+  <text x="170" y="80" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Before</text>
+  <text x="480" y="80" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">After the style changes</text>
+  <rect x="24" y="94" width="290" height="170" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="326" y="94" width="290" height="170" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <text x="40" y="134" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The long hall</text>
+  <path d="M40 158L298 158" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M40 174L194.79999999999998 174" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="40" y="214" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The workshop</text>
+  <path d="M40 238L298 238" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M40 254L194.79999999999998 254" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="342" y="134" font-size="25" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">The long hall</text>
+  <path d="M342 158L600 158" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M342 174L496.79999999999995 174" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="342" y="214" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The workshop</text>
+  <path d="M342 238L600 238" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M342 254L496.79999999999995 254" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="24" y="286" width="592" height="78" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="42" y="318" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The long hall has the style LC-Subhead</text>
+  <text x="42" y="346" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">It changes with the style.</text>
+  <rect x="24" y="378" width="592" height="78" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="42" y="410" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">The workshop is Normal text, made bold by hand</text>
+  <text x="42" y="438" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The style cannot change it. It earns no marks.</text>
+</svg>

@@ -192,6 +192,68 @@ def section_3():
         basic.save(d, name)
 
 
+def exam_chart(s, idx, x, kind, rows, title, **kw):
+    """A real chart in the empty box number idx of a Two Content slide, with everything that the exam task asks for. The settings are the ones that PowerPoint itself writes."""
+    from pptx.enum.chart import XL_LABEL_POSITION
+    from pptx.util import Pt
+    f = basic.fill_box(s, idx, basic.chart7(s, kind, [[("" if not r and not c else float(v) if r and c else v) for c, v in enumerate(row)] for r, row in enumerate(rows)], title, alt=kw["alt"], legend=kw.get("legend", False)))
+    f.left, f.top, f.width, f.height = Cm(x), Cm(5.07), Cm(14.39), Cm(12.09)
+    c, p = f.chart, f.chart.plots[0]
+    r = c.chart_title.text_frame.paragraphs[0].runs[0].font   # 20 pt, so that the longer title fits on one line
+    r.size, r.bold = Pt(20), False
+    p.has_data_labels = True
+    d = p.data_labels
+    d.position = XL_LABEL_POSITION.OUTSIDE_END
+    if kind == "pie":
+        d.show_category_name, d.show_percentage, d.show_value, d.show_legend_key = True, True, False, False
+        d.number_format, d.number_format_is_linked = "0%", False
+        lab = d._element
+        sep = etree.SubElement(lab, qn("c:separator"))   # name and percentage on two lines
+        sep.text = "\n"
+        lab.remove(sep)
+        lab.find(qn("c:showBubbleSize")).addnext(sep)
+        dpt = p.series[0].points[kw["out"]].format   # makes the c:dPt of this sector
+        dpt.fill.solid()
+        dpt.fill.fore_color.theme_color = kw["colour"]
+        e = etree.Element(qn("c:explosion"), val="15")
+        q = p.series[0]._element.find(qn("c:dPt"))
+        (q.find(qn("c:bubble3D")) if q.find(qn("c:bubble3D")) is not None else q.find(qn("c:idx"))).addnext(e)
+        area = c._chartSpace.find(".//" + qn("c:plotArea"))   # the pie gets a place of its own, big enough that the labels of the two small sectors do not touch
+        for old in area.findall(qn("c:layout")):
+            area.remove(old)
+        lay = etree.Element(qn("c:layout"))
+        box = etree.SubElement(lay, qn("c:manualLayout"))
+        for tag, v in (("layoutTarget", "inner"), ("xMode", "edge"), ("yMode", "edge"), ("x", "0.26"), ("y", "0.31"), ("w", "0.46"), ("h", "0.55")):
+            etree.SubElement(box, qn("c:" + tag), val=v)
+        area.insert(0, lay)
+        return
+    d.show_value = True
+    v = c.value_axis
+    v.minimum_scale, v.maximum_scale, v.major_unit = kw["scale"]
+    for axis, words in ((v, kw["vt"]), (c.category_axis, kw["ct"])):
+        axis.has_title = True
+        axis.axis_title.text_frame.text = words
+        r = axis.axis_title.text_frame.paragraphs[0].runs[0].font
+        r.size, r.bold = Pt(18), False
+
+
+def section_4():
+    """The exam task Cloud Nine Balloon Festival: the two data files, the five slides, and the same slides with both charts."""
+    from make_powerpoint_igcse_section4 import CLOUD, FILES, FLY, WAY
+    from pptx.enum.dml import MSO_THEME_COLOR
+    for f in FILES:
+        (OUT / f["name"]).write_text("".join(",".join(r) + "\n" for r in f["rows"]), encoding="ascii", newline="\r\n")
+    for name, title, done in (("section-4-practice.pptx", "Cloud Nine Balloon Festival (practice)", False), ("section-4-model-answer.pptx", "Cloud Nine Balloon Festival (model answer)", True)):
+        d = new_deck(title)
+        for n, g in enumerate(CLOUD, 1):
+            s = add(d, {"title": TITLE, "content": CONTENT, "two": basic.TWO}[g["layout"]], g["title"], [g["subtitle"]] if n == 1 else g.get("body", []), g.get("body2", ()))
+            if n == 2 and done:
+                exam_chart(s, 1, 2.33, "column", FLY, "Balloon flights each day", legend=True, scale=(0, 48, 8), ct="Day", vt="Number of Flights", alt="Column chart: most flights are on Saturday, and there are more flights in the morning than in the evening")
+            if n == 3 and done:
+                exam_chart(s, 2, 17.14, "pie", WAY, "How visitors came on Saturday", out=0, colour=MSO_THEME_COLOR.ACCENT_1, alt="Pie chart: 40% of the visitors came by car, and this sector is pulled out")
+        basic.save(d, name)
+
+
 if __name__ == "__main__":
     for n in sys.argv[1:]:
         globals()[f"section_{n}"]()

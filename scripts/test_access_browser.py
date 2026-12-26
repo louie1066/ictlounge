@@ -300,7 +300,7 @@ async def main():
                     pg.set_default_timeout(8000)
                     try: await by_hand(pg, st, w < 768)
                     except Exception as e:   # say which step it was, take a picture and go on with the next task
-                        ok(False, tid + ": cannot do " + pg.now, " ".join(str(e).split())[:260] + " | " + await pg.locator(CUR + ".wd-status").inner_text()); await pg.screenshot(path=f"/tmp/stuck-{tid.replace(' ', '')}.png"); await pg.context.close(); continue
+                        ok(False, tid + ": cannot do " + pg.now, " ".join(str(e).split())[:900] + " | " + await pg.locator(CUR + ".wd-status").inner_text()); await pg.screenshot(path=f"/tmp/stuck-{tid.replace(' ', '')}.png"); await pg.context.close(); continue
                     ok(await submit(pg), tid + ": passes by hand", " ; ".join(await pg.locator(CUR + ".pc-check-msg").all_inner_texts()))
                     if SHOTS and st.get("project"): await pg.screenshot(path=SHOTS / f"project-{w}.png", full_page=True)
                     ok(await pg.evaluate(f"!!JSON.parse(localStorage.getItem('{KEY}')).code['{les['id']}-{i + 1}']"), tid + ": the work is kept")
