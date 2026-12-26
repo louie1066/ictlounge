@@ -96,10 +96,10 @@ S1 = [
         learn("Try it: grow a line into a solid", "<p>Move the sliders and read what happens.</p>" + steps("Change only <strong>Length</strong>. This is 1D.", "Add some <strong>Width</strong>. Now it is flat: 2D.", "Add some <strong>Height</strong>. Now it is solid: 3D."), demo="dims"),
         quiz("How many numbers do you need to describe the size of a cardboard box?", ["3", "1", "2", "6"], "A box is 3D. You need its length, its width and its height."),
         learn("1D, 2D and 3D images", "<p>Images have dimensions too.</p>"
-              + table(["Image", "What it is", "Example"], ["1D", "Information along one line", "The barcode on a packet. The scanner reads it from side to side."],
+              + table(["Image", "What it is", "Example"], ["1D", "A line", "A straight line. It has length, but no width or height. (We draw it a little thick, so you can see it.)"],
                       ["2D", "A flat picture", "A photo, a drawing or a QR code. It goes across and down."], ["3D", "A model of a solid object", "A game character or a CAD design. You can turn it round and see the back."]),
-              image=pic("images-1d-2d-3d.svg", "Three images side by side. 1D: a barcode, read along one line. 2D: a flat photo of a mug, which goes across and down. 3D: a model of a mug with an arrow round it, to show that it can turn."),
-              cheat=cheat(("1D image", "Read along one line: a barcode"), ("2D image", "Flat: a photo"), ("3D model", "Solid: you can see every side"))),
+              image=pic("line-photo-model.svg", "Three images side by side. 1D: a straight line with its length marked. 2D: a flat photo of a mug, which goes across and down. 3D: a model of a mug with an arrow round it, to show that it can turn."),
+              cheat=cheat(("1D image", "A line: it only has length"), ("2D image", "Flat: a photo"), ("3D model", "Solid: you can see every side"))),
         learn("A 3D model on a flat screen", "<p>Your screen is flat, so it can only show 2D pictures. How can it show a 3D model?</p><p>The computer stores the <strong>whole</strong> object, even the parts that you cannot see. It then draws a new 2D picture each time you turn the model.</p>"
               "<p>A photo is different. Turn a photo over and you do not see the back of the mug. You see the back of the paper!</p>",
               remember=["1D is a line, 2D is flat and 3D is solid.", "A 3D model holds the shape of every side, not only the side that you see."]),
