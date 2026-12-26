@@ -3397,7 +3397,7 @@
   },
   {
    "id": "section-9-quiz-and-project",
-   "title": "Quiz and Project: Cloudbase Gliding Club",
+   "title": "Quiz and Project: Thistledown Gliding Club",
    "summary": "Six quick questions, then you build a form for incidents at a gliding club.",
    "steps": [
     {
@@ -3471,7 +3471,7 @@
     {
      "type": "code",
      "title": "Project: an incident form",
-     "html": "<p><strong>17 marks.</strong> When something goes wrong at the airfield, the club needs a clear form.</p><ol><li>The header shows the heading: <strong>StyleRef</strong>, Heading 1. (1)</li><li>Property <strong>FormNo</strong> with the value <strong>CG-12</strong>, and a field for it after Form number. (3)</li><li><strong>Glider</strong>: drop-down list, items <strong>Red Kite, Swift, Heron</strong>. It cannot be deleted. (3)</li><li><strong>Place</strong>: combo box, items <strong>Runway, Hangar</strong>, prompt <strong>Choose or type a place</strong>. (3)</li><li><strong>Photo</strong>: picture control. (1)</li><li><strong>Witness</strong> and <strong>Phone</strong>: one repeating section with 2 empty items. (3)</li><li><strong>Rule</strong>: both locks. (2)</li><li>Save as <strong>INCIDENT FORM</strong> in <strong>Shared</strong>. (1)</li></ol><p>The title of each control is the word at the start of its line.</p>",
+     "html": "<p><strong>17 marks.</strong> When something goes wrong at the airfield, the club needs a clear form.</p><ol><li>The header shows the heading: <strong>StyleRef</strong>, Heading 1. (1)</li><li>Property <strong>FormNo</strong> with the value <strong>TG-12</strong>, and a field for it after Form number. (3)</li><li><strong>Glider</strong>: drop-down list, items <strong>Red Kite, Swift, Heron</strong>. It cannot be deleted. (3)</li><li><strong>Place</strong>: combo box, items <strong>Runway, Hangar</strong>, prompt <strong>Choose or type a place</strong>. (3)</li><li><strong>Photo</strong>: picture control. (1)</li><li><strong>Witness</strong> and <strong>Phone</strong>: one repeating section with 2 empty items. (3)</li><li><strong>Rule</strong>: both locks. (2)</li><li>Save as <strong>INCIDENT FORM</strong> in <strong>Shared</strong>. (1)</li></ol><p>The title of each control is the word at the start of its line.</p>",
      "doc": {
       "paras": [
        {
@@ -3610,7 +3610,7 @@
        "at": "Form number",
        "code": "DOCPROPERTY FormNo",
        "fresh": true,
-       "val": "CG-12"
+       "val": "TG-12"
       },
       {
        "type": "cc",
@@ -3692,7 +3692,7 @@
      ],
      "solution": [
       "Click Field in the Header. StyleRef, Heading 1. Click OK.",
-      "Click Advanced Properties. Name: FormNo. Value: CG-12. Click Add / Modify. Click after Form number:. Insert the field DocProperty > FormNo.",
+      "Click Advanced Properties. Name: FormNo. Value: TG-12. Click Add / Modify. Click after Form number:. Insert the field DocProperty > FormNo.",
       "Click after Glider:. Click Drop-Down List. Click Properties. Title: Glider. Tick cannot be deleted. Items: Red Kite, Swift, Heron. Click OK.",
       "Click after Place:. Click Combo Box. Click Properties. Title: Place. Items: Runway, Hangar. Click OK. Click Design Mode, click the control and type: Choose or type a place. Click Design Mode again.",
       "Click after Photo:. Click Picture. Click Properties. Title: Photo. Click OK.",
@@ -3721,7 +3721,7 @@
          ],
          [
           1,
-          "p:fd;1.1;0.1;line;0,0,0,0;X9%200%20DOCPROPERTY%20FormNo;%3DCG-12"
+          "p:fd;1.1;0.1;line;0,0,0,0;X9%200%20DOCPROPERTY%20FormNo;%3DTG-12"
          ]
         ]
        },
@@ -3870,7 +3870,7 @@
       "jobs": {
        "props": {
         "Author": "Lena Berg",
-        "FormNo": "CG-12"
+        "FormNo": "TG-12"
        },
        "rep": {
         "t": "Witness"
