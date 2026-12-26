@@ -444,6 +444,61 @@ def section_7():
         basic.save(d, name)
 
 
+def master_line(d, x, y, w, colour, pt):
+    """A straight line on the slide master, behind the words of every layout."""
+    n = max(s.shape_id for s in d.slide_master.shapes) + 1
+    d.slide_master.shapes._spTree.append(etree.fromstring(
+        f'<p:cxnSp {NSP}><p:nvCxnSpPr><p:cNvPr id="{n}" name="Line"/><p:cNvCxnSpPr/><p:nvPr userDrawn="1"/></p:nvCxnSpPr><p:spPr><a:xfrm><a:off x="{Cm(x)}" y="{Cm(y)}"/><a:ext cx="{Cm(w)}" cy="0"/></a:xfrm><a:prstGeom prst="line"><a:avLst/></a:prstGeom>'
+        f'<a:ln w="{round(pt * 12700)}"><a:solidFill><a:srgbClr val="{colour}"/></a:solidFill></a:ln></p:spPr></p:cxnSp>'))
+
+
+def section_8():
+    """The empty start of both practice papers, their text and data files, and the two finished presentations."""
+    from make_powerpoint_igcse_section1 import bare
+    from make_powerpoint_igcse_section8 import CAR, CAVE, COLD, HILL, ICE, KIDS, RIDE, RIDES, VISITS
+    from pptx.enum.dml import MSO_THEME_COLOR
+    from pptx.enum.shapes import MSO_SHAPE
+    txt(ICE)
+    rtf(HILL["name"], [(int(p[0][-1]), p[1]) for p in HILL["paras"]])
+    for name, data in (("ice-visitors.csv", VISITS), ("cable-rides.csv", RIDES)):
+        (OUT / name).write_text("".join(",".join(r) + "\n" for r in data), encoding="ascii", newline="\r\n")
+    d = new_deck("Practice papers (start)")
+    d.slides.add_slide(d.slide_layouts[TITLE])
+    basic.save(d, "section-8-practice.pptx")
+
+    def start(title, slides):
+        d = new_deck(title)
+        footer_places(d)
+        out = []
+        for n, g in enumerate(slides):
+            points = [g["subtitle"]] if n == 0 else g["body"]
+            s = add(d, {"title": TITLE, "content": CONTENT, "two": basic.TWO}[g["layout"]], bare(g["title"][0]) if isinstance(g["title"], list) else g["title"], [bare(p) for p in points])
+            sub(s, *[k for k, p in enumerate(points) if isinstance(p, dict) and p.get("f")])
+            out.append(s)
+        return d, out
+    d, s = start("Frost Hollow Ice Cave (model answer)", CAVE)
+    master_line(d, 2.33, 17.4, 29.21, "002060", 3)
+    exam_chart(s[2], 2, 17.14, "pie", KIDS, "Children in the cave", out=0, colour=MSO_THEME_COLOR.ACCENT_1, alt="Pie chart: 55% of the children come in winter, and this sector is pulled out")
+    s[1].notes_slide.notes_text_frame.text = COLD
+    s[4]._element.set("show", "0")   # hidden
+    link_words(s[5], "safety rules", s[3])
+    for x in s:
+        basic.foot9(x, "Sam Lee ZZ999 9999")
+    basic.save(d, "section-8-model-answer.pptx")
+    d, s = start("Kite Hill Cable Car (model answer)", CAR)
+    r = d.slide_master._element.find(qn("p:txStyles")).find(qn("p:titleStyle")).find(qn("a:lvl1pPr")).find(qn("a:defRPr")).find(qn("a:solidFill"))
+    for c in list(r):
+        r.remove(c)
+    etree.SubElement(r, qn("a:srgbClr"), val="002060")
+    exam_chart(s[2], 2, 17.14, "column", RIDE, "Passengers at the weekend", legend=True, scale=(0, 350, 50), ct="Day", vt="Number of Passengers", alt="Column chart: most passengers ride on Saturday, and on each day more people go up than down")
+    o = s[5].shapes.add_shape(MSO_SHAPE.STAR_5_POINT, Cm(29), Cm(14), Cm(3), Cm(3))
+    o._element.find(qn("p:style")).find(qn("a:effectRef")).set("idx", "0")
+    hlink(o._element.nvSpPr.cNvPr, go_to(s[5].part, s[4]))
+    for x in s:
+        basic.foot9(x)
+    basic.save(d, "section-8-model-answer-2.pptx")
+
+
 if __name__ == "__main__":
     for n in sys.argv[1:]:
         globals()[f"section_{n}"]()
