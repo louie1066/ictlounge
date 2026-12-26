@@ -1,0 +1,348 @@
+{
+ "title": "Section 11 Notes: Work Assignments and Certificate",
+ "summary": "Detailed notes for PowerPoint Expert Section 11: how work is marked, and how to give feedback that helps.",
+ "concepts": [
+  {
+   "id": "n-how-your-work-is-marked",
+   "lesson": "how-your-work-is-marked",
+   "title": "How Your Work Is Marked: the Checklist",
+   "intro": "<p>Five questions decide if a presentation is good. Use them before you start and at the end.</p>",
+   "terms": [
+    {
+     "term": "Assignment",
+     "say": "A job with a clear task, a time and marks."
+    },
+    {
+     "term": "Criterion",
+     "say": "One of the questions that decide your marks. Two or more are called criteria."
+    }
+   ],
+   "steps": [
+    "Read the brief two times.",
+    "Look at the five questions.",
+    "Write the titles first.",
+    "Finish the slides.",
+    "Ask the five questions again.",
+    "Save the file, close it and open it again."
+   ],
+   "powerpoint": {
+    "path": "View > Outline View",
+    "note": "PowerPoint has no button that gives you marks. Read only the titles here. Then run <strong>Review</strong> &gt; <strong>Check Accessibility</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/how-your-work-is-marked.svg",
+     "alt": "Five questions, 5 marks for each. 1 The job: is it what the client asked for? 2 The story: do the titles tell it, and is the answer first? 3 The slides: clear, calm, and in the right colours? 4 For all: titles, alt text, strong colours, permission? 5 The file: tested, with a good name, in the right place?",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Five answers for three slides",
+    "intro": "<p>Open <strong>Marks</strong>. Do you agree?</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "A new machine saves two hours a day",
+       "subtitle": "For the managers"
+      },
+      {
+       "layout": "content",
+       "title": "Time",
+       "body": [
+        "The old machine is slow",
+        "The new one makes 60 cups an hour"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "We ask you to say yes",
+       "body": [
+        "It costs 4,200"
+       ],
+       "pics": [
+        {
+         "pic": "cupphoto",
+         "x": 19,
+         "y": 7,
+         "w": 12,
+         "h": 8,
+         "alt": ""
+        }
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "form:mark"
+     ],
+     "ad": {
+      "fm": {
+       "mark": {
+        "title": "Five questions for these slides",
+        "label": "Marks",
+        "f": [
+         [
+          "job",
+          "The job: do the managers get an answer?",
+          [
+           "Yes",
+           "Not yet"
+          ]
+         ],
+         [
+          "story",
+          "The story: do the titles tell it?",
+          [
+           "Yes",
+           "Not yet"
+          ]
+         ],
+         [
+          "design",
+          "The slides: are they clear and calm?",
+          [
+           "Yes",
+           "Not yet"
+          ]
+         ],
+         [
+          "all",
+          "For all: is there alt text for the picture?",
+          [
+           "Yes",
+           "Not yet"
+          ]
+         ],
+         [
+          "file",
+          "The file: does it have a good name?",
+          [
+           "Yes",
+           "Not yet"
+          ]
+         ]
+        ]
+       }
+      },
+      "fv": {
+       "mark": {
+        "job": "Yes",
+        "story": "Not yet",
+        "design": "Yes",
+        "all": "Not yet",
+        "file": "Yes"
+       }
+      }
+     }
+    },
+    "explain": [
+     "Slide 1 gives the answer.",
+     "The title of slide 2 is only a topic.",
+     "The picture has no alt text."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Starting with the design",
+     "why": "You change everything again when the story is ready.",
+     "right": "Titles first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A title that says it",
+     "task": "<p>Change the title <strong>Time</strong> to <strong>We save two hours a day</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Time",
+        "body": [
+         "The old machine is slow"
+        ]
+       }
+      ],
+      "tools": []
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "We save two hours a day",
+        "body": [
+         "The old machine is slow"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Now people know the point before they read the text.</p>"
+    }
+   ],
+   "remember": [
+    "The job comes first, and then the design.",
+    "Look at the five questions before you start, not only at the end."
+   ]
+  },
+  {
+   "id": "n-give-feedback",
+   "lesson": "give-feedback",
+   "title": "Give Feedback Like a Professional",
+   "intro": "<p>Feedback helps when a person can do something with it. It has four parts.</p>",
+   "terms": [
+    {
+     "term": "Strength",
+     "say": "Something that is already good. Say it first."
+    },
+    {
+     "term": "Action point",
+     "say": "One clear thing to change, with the place where it is."
+    }
+   ],
+   "steps": [
+    "Watch the whole presentation first.",
+    "Say one thing that is good, and why.",
+    "Say on which slide something is not clear.",
+    "Say how to repair it.",
+    "Stop after three points."
+   ],
+   "powerpoint": {
+    "path": "Review > New Comment",
+    "note": "Click the thing that you mean, and then write your comment. It stays at this place."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/feedback-in-four-parts.svg",
+     "alt": "Good feedback has four parts. What is good: your titles tell the story. Where: on slide 3. What is not clear yet: I do not see the date. How to repair it: write it in the last line. Not: it is boring, nobody can repair this. Talk about the slide, not about the person",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Three sentences",
+    "intro": "<p>Open <strong>Sort Feedback</strong>. Which ones help?</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "More guests come by bike",
+       "subtitle": "Nadia, for the team"
+      },
+      {
+       "layout": "content",
+       "title": "Bikes",
+       "body": [
+        "In May, 80 guests came by bike",
+        "Last year it was 45"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "We need a place for bikes",
+       "body": [
+        "Buy a stand for 10 bikes",
+        "It costs 240"
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "form:fb"
+     ],
+     "ad": {
+      "fm": {
+       "fb": {
+        "title": "Does this feedback help?",
+        "label": "Sort Feedback",
+        "f": [
+         [
+          "a",
+          "It is boring.",
+          [
+           "This helps",
+           "This does not help"
+          ]
+         ],
+         [
+          "b",
+          "Slide 1 has the answer. That is great.",
+          [
+           "This helps",
+           "This does not help"
+          ]
+         ],
+         [
+          "c",
+          "I do not find a date on slide 3. Can you add one?",
+          [
+           "This helps",
+           "This does not help"
+          ]
+         ]
+        ]
+       }
+      },
+      "fv": {
+       "fb": {
+        "a": "This does not help",
+        "b": "This helps",
+        "c": "This helps"
+       }
+      }
+     }
+    },
+    "explain": [
+     "Boring: nobody can repair this.",
+     "The answer comes first: keep it.",
+     "The date is missing: a clear action point."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "You did it wrong",
+     "why": "The person feels bad and learns nothing.",
+     "right": "On slide 2, I do not understand the title yet"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Repair it yourself",
+     "task": "<p>Change the title of slide 2 from a topic to a point: <strong>Nearly two times more guests come by bike</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Bikes",
+        "body": [
+         "In May, 80 guests came by bike",
+         "Last year it was 45"
+        ]
+       }
+      ],
+      "tools": []
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Nearly two times more guests come by bike",
+        "body": [
+         "In May, 80 guests came by bike",
+         "Last year it was 45"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>45 to 80 is nearly two times.</p>"
+    }
+   ],
+   "remember": [
+    "What is good, where, what is not clear, how to repair it.",
+    "Talk about the slide, not about the person."
+   ]
+  }
+ ]
+}
