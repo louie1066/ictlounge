@@ -1,0 +1,1100 @@
+{
+ "lessons": [
+  {
+   "id": "plan-the-work-and-clean-the-data",
+   "title": "Plan the Work and Clean the Data",
+   "summary": "Read what the manager wants, make a plan, and get a list that you can trust.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A real question from the manager",
+     "html": "<p>Saltmarsh Bikes has a small shop at Harbour. It sells helmets, maps and drinks. You can take a bike on any day, but the <strong>shop</strong> is closed on Sundays.</p><p>In June, the shop opened on four Sundays as a test. The manager writes: “<strong>Should we open the shop on Sundays? I need to decide by Friday.</strong>”</p><!--term-->",
+     "terms": [
+      {
+       "word": "Brief",
+       "say": "A short text that says what the reader wants to know, and why.",
+       "eg": "Should the shop open on Sundays?"
+      }
+     ],
+     "image": {
+      "src": "data-course/final-project-steps.svg",
+      "alt": "Four steps with arrows: read the brief and plan, clean the data, find the answers, and report with a dashboard and a recommendation",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The plan",
+     "html": "<p>Write the plan before you open the list:</p><ol><li><strong>Reader:</strong> the manager. <strong>Decision:</strong> open on Sundays or not.</li><li><strong>Question 1:</strong> how many customers come on a Sunday, compared with the other days?</li><li><strong>Question 2:</strong> does a Sunday earn more than it costs?</li><li><strong>Question 3:</strong> do the Sunday customers come <strong>instead of</strong> on Saturday?</li><li><strong>Data:</strong> the shop's sales list for June, and the cost of a day.</li></ol>",
+     "remember": [
+      "Read the brief again before you start and again before you finish.",
+      "Clean a copy of the list, and write down each change."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is question 3 in the plan?",
+     "options": [
+      "If people only move from Saturday to Sunday, the shop does not win new customers",
+      "Saturday is a better day for a holiday",
+      "A plan must always have at least three questions, or the manager will not read it",
+      "The list has a column for it"
+     ],
+     "answer": 0,
+     "explain": "Then the shop would pay for one more day and sell the same things.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "The manager's question is about June. Which data do you NOT need?",
+     "options": [
+      "The home addresses of the customers",
+      "The number of customers each day",
+      "The money that the shop earned each day",
+      "The cost of opening for a day"
+     ],
+     "answer": 0,
+     "explain": "Remember Section 7: collect only what the question needs.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Final project, part 1: clean the list",
+     "html": "<p>Here are the first two weeks. This is already a <strong>copy</strong> of the raw list. It has three problems:</p><ul><li>The same day has two names: <strong>Sun</strong> and <strong>Sunday</strong>. Change it to <strong>Sun</strong>.</li><li>One row is there twice. Look at the ID. Remove the copy.</li><li>One number of customers is stored as <strong>text</strong>. Type it again as a number. Do this last.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "ID",
+       "B1": "Day",
+       "C1": "Customers",
+       "D1": "Earned",
+       "A2": "D1",
+       "B2": "Mon",
+       "C2": "14",
+       "D2": "110",
+       "A3": "D2",
+       "B3": "Wed",
+       "C3": "18",
+       "D3": "150",
+       "A4": "D3",
+       "B4": "Sat",
+       "C4": "48",
+       "D4": "420",
+       "A5": "D4",
+       "B5": "Sunday",
+       "C5": "28",
+       "D5": "220",
+       "A6": "D3",
+       "B6": "Sat",
+       "C6": "48",
+       "D6": "420",
+       "A7": "D5",
+       "B7": "Mon",
+       "C7": "12",
+       "D7": "95",
+       "A8": "D6",
+       "B8": "Wed",
+       "C8": "20",
+       "D8": "170",
+       "A9": "D7",
+       "B9": "Sat",
+       "C9": "52",
+       "D9": "460",
+       "A10": "D8",
+       "B10": "Sunday",
+       "C10": "'31",
+       "D10": "250"
+      },
+      "cols": 4,
+      "rows": 10,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 56,
+       "B": 80,
+       "C": 92,
+       "D": 72
+      },
+      "adv": [
+       "replace",
+       "dups"
+      ]
+     },
+     "hint": "Select B2:B10 and use Replace. Click a cell in the table and use Remove Duplicates. Then type 31 in C9.",
+     "checks": [
+      {
+       "type": "values",
+       "cell": "B2:B9",
+       "label": "Every day has one name",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Mon"
+        ],
+        [
+         "Wed"
+        ],
+        [
+         "Sat"
+        ],
+        [
+         "Sun"
+        ],
+        [
+         "Mon"
+        ],
+        [
+         "Wed"
+        ],
+        [
+         "Sat"
+        ],
+        [
+         "Sun"
+        ]
+       ],
+       "exact": true
+      },
+      {
+       "type": "values",
+       "cell": "A2:A9",
+       "label": "There are eight different rows",
+       "fail": "{got}.",
+       "is": [
+        [
+         "D1"
+        ],
+        [
+         "D2"
+        ],
+        [
+         "D3"
+        ],
+        [
+         "D4"
+        ],
+        [
+         "D5"
+        ],
+        [
+         "D6"
+        ],
+        [
+         "D7"
+        ],
+        [
+         "D8"
+        ]
+       ]
+      },
+      {
+       "type": "text",
+       "cell": "A10",
+       "label": "The copy of D3 is gone",
+       "fail": "A10 should say . It has {got}.",
+       "is": ""
+      },
+      {
+       "type": "value",
+       "cell": "C9",
+       "label": "The last number of customers is a real number",
+       "fail": "C9 should show 31. It shows {got}.",
+       "is": 31
+      }
+     ],
+     "solution": [
+      "Replace \"Sunday\" with \"Sun\" in B2:B10 (whole cell)",
+      "Remove duplicates A1:D10 by all",
+      "C9: 31"
+     ],
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you write in the cleaning log?",
+     "options": [
+      "Each change: where, what and why",
+      "Only the name of the file",
+      "The answer for the manager",
+      "Nothing, because the list is clean now"
+     ],
+     "answer": 0,
+     "explain": "Then somebody else can check your work.",
+     "pos": 3
+    }
+   ]
+  },
+  {
+   "id": "find-the-answers",
+   "title": "Find the Answers",
+   "summary": "Compare the days fairly, work out what is left after the costs, and test one more idea.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Look first",
+     "html": "<p>The clean list has 16 days: four weeks with a Monday, a Wednesday, a Saturday and a Sunday. <strong>Earned</strong> is the money that is left after the shop paid for the goods.</p><p>Look at the Sundays in the chart. What do you see?</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Sunday",
+       "B1": "Customers",
+       "A2": "Week 1",
+       "B2": "28",
+       "A3": "Week 2",
+       "B3": "31",
+       "A4": "Week 3",
+       "B4": "34",
+       "A5": "Week 4",
+       "B5": "39"
+      },
+      "cols": 3,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 80,
+       "B": 92,
+       "C": 60
+      },
+      "charts": true,
+      "chart": {
+       "type": "line",
+       "range": "A1:B5",
+       "title": "Customers on the four Sundays",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "after": "<p>It goes up every week: 28, 31, 34 and 39. Perhaps more people heard about the new day. Four points are not many, so be careful with this.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "The shop opened on 26 days in June, and only 4 of them were Sundays. How do you compare Sundays with other days?",
+     "options": [
+      "With the mean for one day",
+      "With the total of all days",
+      "With the best day",
+      "With the first week only"
+     ],
+     "answer": 0,
+     "explain": "A total of 4 days and a total of 22 days are not a fair comparison.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Final project, part 2: a normal day",
+     "html": "<p>Fill in the table with <strong>AVERAGEIFS</strong>. Lock the ranges with $ and fill down.</p><ul><li><strong>G2 to G5</strong>: the mean number of customers for each day</li><li><strong>H2 to H5</strong>: the mean money earned for each day</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Week",
+       "B1": "Day",
+       "C1": "Customers",
+       "D1": "Earned",
+       "A2": "Week 1",
+       "B2": "Mon",
+       "C2": "14",
+       "D2": "110",
+       "A3": "Week 1",
+       "B3": "Wed",
+       "C3": "18",
+       "D3": "150",
+       "A4": "Week 1",
+       "B4": "Sat",
+       "C4": "48",
+       "D4": "420",
+       "A5": "Week 1",
+       "B5": "Sun",
+       "C5": "28",
+       "D5": "220",
+       "A6": "Week 2",
+       "B6": "Mon",
+       "C6": "12",
+       "D6": "95",
+       "A7": "Week 2",
+       "B7": "Wed",
+       "C7": "20",
+       "D7": "170",
+       "A8": "Week 2",
+       "B8": "Sat",
+       "C8": "52",
+       "D8": "460",
+       "A9": "Week 2",
+       "B9": "Sun",
+       "C9": "31",
+       "D9": "250",
+       "A10": "Week 3",
+       "B10": "Mon",
+       "C10": "15",
+       "D10": "120",
+       "A11": "Week 3",
+       "B11": "Wed",
+       "C11": "17",
+       "D11": "140",
+       "A12": "Week 3",
+       "B12": "Sat",
+       "C12": "45",
+       "D12": "400",
+       "A13": "Week 3",
+       "B13": "Sun",
+       "C13": "34",
+       "D13": "270",
+       "A14": "Week 4",
+       "B14": "Mon",
+       "C14": "11",
+       "D14": "75",
+       "A15": "Week 4",
+       "B15": "Wed",
+       "C15": "21",
+       "D15": "180",
+       "A16": "Week 4",
+       "B16": "Sat",
+       "C16": "55",
+       "D16": "480",
+       "A17": "Week 4",
+       "B17": "Sun",
+       "C17": "39",
+       "D17": "300",
+       "F1": "Day",
+       "G1": "Customers",
+       "H1": "Earned",
+       "F2": "Mon",
+       "F3": "Wed",
+       "F4": "Sat",
+       "F5": "Sun"
+      },
+      "cols": 8,
+      "rows": 17,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "F1": {
+        "b": true
+       },
+       "G1": {
+        "b": true
+       },
+       "H1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 76,
+       "B": 60,
+       "C": 92,
+       "D": 72,
+       "E": 20,
+       "F": 56,
+       "G": 92,
+       "H": 72
+      },
+      "fill": true,
+      "target": [
+       "G2",
+       "G3",
+       "G4",
+       "G5",
+       "H2",
+       "H3",
+       "H4",
+       "H5"
+      ]
+     },
+     "hint": "G2: =AVERAGEIFS($C$2:$C$17,$B$2:$B$17,F2). H2 is the same with column D.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "G2",
+       "label": "G2 shows 13",
+       "fail": "G2 should show 13. It shows {got}. Use a formula.",
+       "is": 13,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "G4",
+       "label": "G4 shows 50",
+       "fail": "G4 should show 50. It shows {got}. Use a formula.",
+       "is": 50,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "G5",
+       "label": "A Sunday has 33 customers",
+       "fail": "G5 should show 33. It shows {got}. Use a formula.",
+       "is": 33,
+       "formula": true
+      },
+      {
+       "type": "uses_function",
+       "cell": "G5",
+       "label": "G5 uses AVERAGEIFS",
+       "fail": "Use the AVERAGEIFS function in G5.",
+       "name": "AVERAGEIFS"
+      },
+      {
+       "type": "value",
+       "cell": "H2",
+       "label": "H2 shows 100",
+       "fail": "H2 should show 100. It shows {got}. Use a formula.",
+       "is": 100,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "H5",
+       "label": "A Sunday earns 260",
+       "fail": "H5 should show 260. It shows {got}. Use a formula.",
+       "is": 260,
+       "formula": true
+      },
+      {
+       "type": "uses_function",
+       "cell": "H5",
+       "label": "H5 uses AVERAGEIFS",
+       "fail": "Use the AVERAGEIFS function in H5.",
+       "name": "AVERAGEIFS"
+      }
+     ],
+     "solution": [
+      "G2: =AVERAGEIFS($C$2:$C$17,$B$2:$B$17,F2)",
+      "G3: =AVERAGEIFS($C$2:$C$17,$B$2:$B$17,F3)",
+      "G4: =AVERAGEIFS($C$2:$C$17,$B$2:$B$17,F4)",
+      "G5: =AVERAGEIFS($C$2:$C$17,$B$2:$B$17,F5)",
+      "H2: =AVERAGEIFS($D$2:$D$17,$B$2:$B$17,F2)",
+      "H3: =AVERAGEIFS($D$2:$D$17,$B$2:$B$17,F3)",
+      "H4: =AVERAGEIFS($D$2:$D$17,$B$2:$B$17,F4)",
+      "H5: =AVERAGEIFS($D$2:$D$17,$B$2:$B$17,F5)"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Final project, part 3: is it worth it?",
+     "html": "<p>To open the shop costs money for people and light. A Sunday costs more, because people get extra pay.</p><ul><li><strong>D2 to D5</strong>: what is left after the cost of the day</li><li><strong>B7</strong>: how many times bigger is the Sunday result than the Monday result? Divide the two.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Earned",
+       "C1": "Cost",
+       "D1": "Left",
+       "A2": "Mon",
+       "B2": "100",
+       "C2": "80",
+       "A3": "Wed",
+       "B3": "160",
+       "C3": "80",
+       "A4": "Sat",
+       "B4": "440",
+       "C4": "160",
+       "A5": "Sun",
+       "B5": "260",
+       "C5": "120",
+       "A7": "Sun / Mon"
+      },
+      "cols": 5,
+      "rows": 8,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "A7": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 72,
+       "C": 60,
+       "D": 64,
+       "E": 40
+      },
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "D5",
+       "B7"
+      ]
+     },
+     "hint": "D2: =B2-C2. B7: =D5/D2.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D2",
+       "label": "A Monday leaves 20",
+       "fail": "D2 should show 20. It shows {got}. Use a formula.",
+       "is": 20,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "D3",
+       "label": "D3 shows 80",
+       "fail": "D3 should show 80. It shows {got}. Use a formula.",
+       "is": 80,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "D4",
+       "label": "D4 shows 280",
+       "fail": "D4 should show 280. It shows {got}. Use a formula.",
+       "is": 280,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "D5",
+       "label": "A Sunday leaves 140",
+       "fail": "D5 should show 140. It shows {got}. Use a formula.",
+       "is": 140,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "B7",
+       "label": "The Sunday result is 7 times the Monday result",
+       "fail": "B7 should show 7. It shows {got}. Use a formula.",
+       "is": 7,
+       "formula": true
+      },
+      {
+       "type": "uses_refs",
+       "cell": "B7",
+       "label": "B7 uses cells, not typed numbers",
+       "fail": "Use cell references in B7, not typed numbers."
+      }
+     ],
+     "solution": [
+      "D2: =B2-C2",
+      "D3: =B3-C3",
+      "D4: =B4-C4",
+      "D5: =B5-C5",
+      "B7: =D5/D2"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Did Saturday lose customers?",
+     "html": "<p>Now question 3. In May, the shop was closed on Sundays. In June, it was open. Look at the <strong>Saturdays</strong> in both months.</p><p>Type <strong>=C2-B2</strong> in <strong>D2</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "May mean",
+       "C1": "June mean",
+       "D1": "Change",
+       "A2": "Sat",
+       "B2": "49",
+       "C2": "50"
+      },
+      "cols": 4,
+      "rows": 3,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 56,
+       "B": 88,
+       "C": 92,
+       "D": 72
+      },
+      "target": [
+       "D2"
+      ]
+     },
+     "after": "<p>Saturday did not lose customers: 49 in May and <strong>50</strong> in June. So most of the Sunday customers are new.</p>",
+     "remember": [
+      "Compare days with the mean, not with the total.",
+      "Money that comes in is not the same as money that is left."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which sentence is honest?",
+     "options": [
+      "“In our test of 4 Sundays, each Sunday left about 140”",
+      "“Every Sunday will always leave 140”",
+      "“Sunday is the best day of the week for every shop in the city”",
+      "“People love Sundays because of the weather”"
+     ],
+     "answer": 0,
+     "explain": "It says what the data shows and how much data there is. Saturday leaves more, and you have no data about the weather.",
+     "pos": 3
+    }
+   ]
+  },
+  {
+   "id": "build-the-dashboard-and-write-the-report",
+   "title": "Build the Dashboard and Write the Report",
+   "summary": "Show the answer with one chart, write four honest sentences, and make your own version in Excel.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One chart for the decision",
+     "html": "<p>What does the manager need to see? A normal day, for each day of the week. So the chart shows the <strong>average</strong> money earned for each day.</p><p>The headline is the answer: <strong>Sunday earns more than Monday and Wednesday</strong>.</p>",
+     "image": {
+      "src": "data-course/sunday-dashboard.svg",
+      "alt": "A dashboard. Headline: Open on Sundays. Three big numbers: 33 customers, 260 earned, 140 left after the costs. A column chart shows the money earned: Monday 100, Wednesday 160, Saturday 440 and Sunday 260",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "code",
+     "title": "Final project, part 4: the dashboard",
+     "html": "<ul><li>Make a PivotTable from <strong>A1:D17</strong> with <strong>Day</strong> in Rows and the <strong>Average of Earned</strong> in Values.</li><li>Make a <strong>column</strong> chart from it with the title <strong>Sunday earns more than Monday and Wednesday</strong>.</li><li>Add a slicer for <strong>Week</strong>, so that the manager can look at each week.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Week",
+       "B1": "Day",
+       "C1": "Customers",
+       "D1": "Earned",
+       "A2": "Week 1",
+       "B2": "Mon",
+       "C2": "14",
+       "D2": "110",
+       "A3": "Week 1",
+       "B3": "Wed",
+       "C3": "18",
+       "D3": "150",
+       "A4": "Week 1",
+       "B4": "Sat",
+       "C4": "48",
+       "D4": "420",
+       "A5": "Week 1",
+       "B5": "Sun",
+       "C5": "28",
+       "D5": "220",
+       "A6": "Week 2",
+       "B6": "Mon",
+       "C6": "12",
+       "D6": "95",
+       "A7": "Week 2",
+       "B7": "Wed",
+       "C7": "20",
+       "D7": "170",
+       "A8": "Week 2",
+       "B8": "Sat",
+       "C8": "52",
+       "D8": "460",
+       "A9": "Week 2",
+       "B9": "Sun",
+       "C9": "31",
+       "D9": "250",
+       "A10": "Week 3",
+       "B10": "Mon",
+       "C10": "15",
+       "D10": "120",
+       "A11": "Week 3",
+       "B11": "Wed",
+       "C11": "17",
+       "D11": "140",
+       "A12": "Week 3",
+       "B12": "Sat",
+       "C12": "45",
+       "D12": "400",
+       "A13": "Week 3",
+       "B13": "Sun",
+       "C13": "34",
+       "D13": "270",
+       "A14": "Week 4",
+       "B14": "Mon",
+       "C14": "11",
+       "D14": "75",
+       "A15": "Week 4",
+       "B15": "Wed",
+       "C15": "21",
+       "D15": "180",
+       "A16": "Week 4",
+       "B16": "Sat",
+       "C16": "55",
+       "D16": "480",
+       "A17": "Week 4",
+       "B17": "Sun",
+       "C17": "39",
+       "D17": "300"
+      },
+      "cols": 5,
+      "rows": 18,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 60,
+       "C": 92,
+       "D": 72,
+       "E": 60
+      },
+      "adv": [
+       "pivot",
+       "slicer"
+      ]
+     },
+     "hint": "First the PivotTable. Change Sum to Average in Value Field Settings. Then click PivotChart, and at the end Slicer.",
+     "checks": [
+      {
+       "type": "pivot_fields",
+       "cell": "A1",
+       "label": "Day is in Rows",
+       "fail": "{got}.",
+       "is": {
+        "rows": [
+         "Day"
+        ],
+        "cols": []
+       }
+      },
+      {
+       "type": "pivot_values",
+       "cell": "A1",
+       "label": "Values shows the Average of Earned",
+       "fail": "{got}.",
+       "is": [
+        "Average of Earned"
+       ]
+      },
+      {
+       "type": "pivot_chart",
+       "cell": "A1",
+       "label": "There is a column chart with the right title",
+       "fail": "{got}.",
+       "kind": "column",
+       "title": "Sunday earns more than Monday and Wednesday"
+      },
+      {
+       "type": "pivot_slicer",
+       "cell": "A1",
+       "label": "There is a slicer for Week, and all the weeks are on",
+       "fail": "{got}.",
+       "field": "Week",
+       "is": "all"
+      }
+     ],
+     "solution": [
+      "Pivot table from A1:D17",
+      "Pivot rows: Day",
+      "Pivot values: Average of Earned",
+      "Pivot chart: Column",
+      "Pivot chart title: Sunday earns more than Monday and Wednesday",
+      "Slicer Week"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Four sentences are enough",
+     "html": "<!--term--><!--term--><ol><li><strong>Answer:</strong> Yes, open the shop on Sundays.</li><li><strong>Evidence:</strong> A Sunday had 33 customers and left 140 after the costs. That is seven times a Monday. Saturday did not lose customers.</li><li><strong>Limits:</strong> We tested only four Sundays, and all of them were in June.</li><li><strong>Next step:</strong> Open every Sunday in July and August. Then look at the numbers again.</li></ol>",
+     "terms": [
+      {
+       "word": "Recommendation",
+       "say": "Your advice after the analysis. It says what to do.",
+       "eg": "Open on Sundays from July"
+      },
+      {
+       "word": "Limits",
+       "say": "What your data cannot tell you. An honest report says it.",
+       "eg": "We tested only 4 Sundays"
+      }
+     ],
+     "remember": [
+      "Put the answer first. Then give the evidence, the limits and the next step.",
+      "A short report that people read is better than a long one that nobody reads."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you put the answer in the first sentence?",
+     "options": [
+      "The reader is busy and wants to know it now",
+      "It is easier to write",
+      "The numbers are not important in a short report",
+      "The rest is not true"
+     ],
+     "answer": 0,
+     "explain": "If the manager reads only one sentence, it must be this one.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Final project, part 5: the report",
+     "html": "<p>Put the report in order. In <strong>B1 to B4</strong>, type the letter of the right sentence.</p><p><strong>A</strong> We tested only four Sundays, and all of them were in June.</p><p><strong>B</strong> Open every Sunday in July and August, and check the numbers again in September.</p><p><strong>C</strong> Yes, we should open the shop on Sundays.</p><p><strong>D</strong> A Sunday left 140 after the costs, and a Monday left 20.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "1. Answer",
+       "A2": "2. Evidence",
+       "A3": "3. Limits",
+       "A4": "4. Next step"
+      },
+      "cols": 3,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "A2": {
+        "b": true
+       },
+       "A3": {
+        "b": true
+       },
+       "A4": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 108,
+       "B": 60,
+       "C": 60
+      },
+      "target": [
+       "B1",
+       "B2",
+       "B3",
+       "B4"
+      ]
+     },
+     "hint": "Which sentence says yes? Which one has numbers from the analysis? Which one is honest about the data?",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "B1",
+       "label": "The answer comes first",
+       "fail": "B1 should say C. It has {got}.",
+       "is": "C"
+      },
+      {
+       "type": "text",
+       "cell": "B2",
+       "label": "The evidence has the numbers",
+       "fail": "B2 should say D. It has {got}.",
+       "is": "D"
+      },
+      {
+       "type": "text",
+       "cell": "B3",
+       "label": "The limits say what we do not know",
+       "fail": "B3 should say A. It has {got}.",
+       "is": "A"
+      },
+      {
+       "type": "text",
+       "cell": "B4",
+       "label": "The next step says what to do",
+       "fail": "B4 should say B. It has {got}.",
+       "is": "B"
+      }
+     ],
+     "solution": [
+      "B1: C",
+      "B2: D",
+      "B3: A",
+      "B4: B"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Your own version in Excel",
+     "html": "<p>The practice file is the full project: three months of the shop, with real problems in the list. It has every open day, so the numbers are not the same as in this lesson.</p><ol><li><strong>Plan:</strong> fill in the Plan sheet.</li><li><strong>Clean:</strong> copy the Raw sheet, clean the copy and write a log.</li><li><strong>Analyse:</strong> a PivotTable for each question.</li><li><strong>Dashboard:</strong> a headline, three key numbers, two charts and one slicer.</li><li><strong>Report:</strong> four sentences.</li></ol><p>Give yourself a mark out of 20 with the Check sheet. Then look at the model answer.</p>",
+     "after": "<p>There is more than one good dashboard. But the numbers must be the same as in the model answer.</p>",
+     "practice": true
+    }
+   ]
+  },
+  {
+   "id": "data-analysis-final-quiz",
+   "title": "Final Quiz, Certificate and What Next",
+   "summary": "Check what you learned in all nine sections, then print your certificate.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>Well done! You can now:</p><ul><li>ask a clear question and find the data for it;</li><li>clean a list without losing the original;</li><li>summarise with formulas, XLOOKUP and PivotTables;</li><li>choose an honest chart and give it a headline;</li><li>look after data about people;</li><li>build a dashboard and write a short report.</li></ul><p>Answer the final quiz, then print your certificate.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does one row in a list of bike trips stand for?",
+     "options": [
+      "One trip",
+      "One field",
+      "All the trips of a day",
+      "One kind of fact"
+     ],
+     "answer": 0,
+     "explain": "One row is one record. (Section 1)",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Two rows in a list are exactly the same, with the same ID. What are they?",
+     "options": [
+      "A duplicate",
+      "An outlier",
+      "A missing value",
+      "A header"
+     ],
+     "answer": 0,
+     "explain": "Remove one of them. (Section 2)",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "The trips are 10, 12, 13, 14 and 90 minutes. Which number shows a normal trip best?",
+     "options": [
+      "The median, 13",
+      "The mean, 27.8",
+      "The largest, 90",
+      "The range, 80"
+     ],
+     "answer": 0,
+     "explain": "The trip of 90 minutes pulls the mean up. (Section 3)",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "XLOOKUP shows #N/A. What does it mean?",
+     "options": [
+      "The value is not in the lookup table",
+      "The number is zero",
+      "The file is broken",
+      "The column is too narrow to show the value"
+     ],
+     "answer": 0,
+     "explain": "Check the spelling of the key. (Section 4)",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "You want the number of trips for each station and each month. Which tool is the fastest?",
+     "options": [
+      "A PivotTable",
+      "A pie chart",
+      "Find and Replace",
+      "A new list, typed by hand"
+     ],
+     "answer": 0,
+     "explain": "Put one field in Rows and one in Columns. (Section 5)",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "A column chart starts at 90 and not at 0. What happens?",
+     "options": [
+      "Small differences look big",
+      "The numbers in the cells change too",
+      "The chart gets smaller",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "The columns are cut off. (Section 6)",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "“The trips will probably go up by 10% next month.” What kind of analysis is this?",
+     "options": [
+      "Predictive",
+      "Descriptive",
+      "Diagnostic",
+      "Prescriptive"
+     ],
+     "answer": 0,
+     "explain": "It says what will probably happen. (Section 7)",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you do first when you build a dashboard?",
+     "options": [
+      "Decide who reads it and what they will decide",
+      "Choose the colours",
+      "Draw six charts",
+      "Write the source note and choose the size of the font"
+     ],
+     "answer": 0,
+     "explain": "The reader and the decision tell you what to show. (Section 8)",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the formula: add up the trips in column D where the station in column A is Park.",
+     "code": [
+      "=[[SUMIFS]](D2:D25,[[A2:A25]],[[\"Park\"]])"
+     ],
+     "extra": [
+      "COUNTIFS",
+      "Park"
+     ],
+     "explain": "First the numbers to add, then the range to look in, then the word in quotes."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the formula: the change from last month (B2) to this month (C2), as a part of last month.",
+     "code": [
+      "=([[C2]]-[[B2]])/[[B2]]"
+     ],
+     "extra": [
+      "C3",
+      "100"
+     ],
+     "explain": "New minus old, divided by old."
+    },
+    {
+     "type": "learn",
+     "title": "What next?",
+     "html": "<p>You have finished Data Analysis Basic. Here is where to go next:</p><ul><li><a href=\"../sql-course/\">SQL Basic</a>: ask questions to a database with thousands of rows. Data analysts use SQL almost every day.</li><li><a href=\"../python-course/\">Python Basic</a>: learn to program. Later you can use Python for large data sets.</li><li><a href=\"../excel-course/\">Excel Basic</a>: go back to any part of Excel that you want to practise.</li></ul><p>Meanwhile, analyse something from your own life: your screen time, your steps or the bus that is always late. Start with a question.</p>"
+    }
+   ],
+   "certificate": true,
+   "certificate_text": "and answered a real question with data: cleaning a list, comparing with formulas and PivotTables, building a dashboard and writing a report."
+  }
+ ]
+}

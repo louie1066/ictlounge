@@ -1,0 +1,853 @@
+{
+ "title": "Section 9 Notes: Final Project: Should We Open on Sundays?",
+ "summary": "Notes for Data Analysis Basic Section 9, the final project: planning from a brief, cleaning, comparing days fairly, a dashboard, and a report with four sentences.",
+ "concepts": [
+  {
+   "id": "plan-the-work-and-clean-the-data",
+   "lesson": "plan-the-work-and-clean-the-data",
+   "title": "Plan and clean",
+   "intro": "<p>A good plan saves work, and clean data saves you from wrong answers.</p>",
+   "terms": [
+    {
+     "term": "Brief",
+     "say": "A short text that says what the reader wants to know, and why.",
+     "eg": "Should the shop open on Sundays?"
+    }
+   ],
+   "steps": [
+    "Read the brief. Who decides what?",
+    "Write two or three questions.",
+    "Make a copy of the list.",
+    "Fix names, copies, text and gaps.",
+    "Write a log."
+   ],
+   "images": [
+    {
+     "src": "data-course/final-project-steps.svg",
+     "alt": "Four steps with arrows: read the brief and plan, clean the data, find the answers, and report with a dashboard and a recommendation",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A question for each step",
+    "intro": "<p>This is the plan of the project in a table.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Part",
+      "B1": "In this project",
+      "A2": "Decision",
+      "B2": "Open on Sundays?",
+      "A3": "Question 1",
+      "B3": "How many customers?",
+      "A4": "Question 2",
+      "B4": "More than it costs?",
+      "A5": "Question 3",
+      "B5": "Fewer on Saturday?"
+     },
+     "cols": 2,
+     "rows": 6,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 92,
+      "B": 176
+     }
+    },
+    "explain": [
+     "Every question helps with the decision."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Starting with a chart",
+     "why": "You do not know yet what the reader needs.",
+     "right": "Start with the brief"
+    },
+    {
+     "wrong": "Changing the raw list",
+     "why": "You cannot go back.",
+     "right": "Work on a copy"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One more spelling",
+     "task": "<p>In <strong>B2 to B4</strong>, one day has another name. Change it to <strong>Sat</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "ID",
+       "B1": "Day",
+       "A2": "D1",
+       "B2": "Sat",
+       "A3": "D2",
+       "B3": "Saturday",
+       "A4": "D3",
+       "B4": "Sat"
+      },
+      "cols": 3,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 56,
+       "B": 84,
+       "C": 60
+      },
+      "open": [
+       "B3"
+      ],
+      "target": [
+       "B3"
+      ]
+     },
+     "solution": {
+      "cols": 3,
+      "rows": 5,
+      "widths": {
+       "A": 56,
+       "B": 84,
+       "C": 60
+      },
+      "open": [
+       "B3"
+      ],
+      "cells": {
+       "A1": "ID",
+       "B1": "Day",
+       "A2": "D1",
+       "B2": "Sat",
+       "A3": "D2",
+       "B3": "Sat",
+       "A4": "D3",
+       "B4": "Sat"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>Now a formula that counts Sat finds all three rows.</p>"
+    }
+   ],
+   "remember": [
+    "Read the brief again before you start and again before you finish.",
+    "Clean a copy of the list, and write down each change."
+   ]
+  },
+  {
+   "id": "find-the-answers",
+   "lesson": "find-the-answers",
+   "title": "From numbers to an answer",
+   "intro": "<p>Use a fair comparison and take the costs away.</p>",
+   "terms": [],
+   "steps": [
+    "Work out the mean for one day.",
+    "Take away the cost.",
+    "Test another explanation.",
+    "Say how much data you have."
+   ],
+   "images": [],
+   "example": {
+    "title": "One more hour",
+    "intro": "<p>Should the shop close at 18:00 or at 19:00? Look at <strong>D2</strong> and <strong>D3</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Close at",
+      "B1": "Earned",
+      "C1": "Cost",
+      "D1": "Left",
+      "A2": "18:00",
+      "B2": "440",
+      "C2": "160",
+      "D2": "=B2-C2",
+      "A3": "19:00",
+      "B3": "455",
+      "C3": "180",
+      "D3": "=B3-C3"
+     },
+     "cols": 4,
+     "rows": 4,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      },
+      "D1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 80,
+      "B": 68,
+      "C": 60,
+      "D": 60
+     }
+    },
+    "explain": [
+     "With one more hour, the shop earns more but keeps less: 275 and not 280."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“Sunday earns 260, so we win 260”",
+     "why": "The cost is missing.",
+     "right": "“260 - 120 = 140”"
+    },
+    {
+     "wrong": "Comparing 4 Sundays with 22 other days",
+     "why": "More days always make a bigger total.",
+     "right": "Compare the mean of one day"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "The rainy day",
+     "task": "<p>In <strong>C2</strong> and <strong>C3</strong>, work out the money earned for each customer.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Customers",
+       "C1": "Per customer",
+       "D1": "Earned",
+       "A2": "Dry",
+       "B2": "40",
+       "D2": "320",
+       "A3": "Rainy",
+       "B3": "15",
+       "D3": "150"
+      },
+      "cols": 4,
+      "rows": 4,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 64,
+       "B": 88,
+       "C": 104,
+       "D": 72
+      },
+      "fill": true,
+      "target": [
+       "C2",
+       "C3"
+      ]
+     },
+     "solution": {
+      "cols": 4,
+      "rows": 4,
+      "widths": {
+       "A": 64,
+       "B": 88,
+       "C": 104,
+       "D": 72
+      },
+      "fill": true,
+      "cells": {
+       "A1": "Day",
+       "B1": "Customers",
+       "C1": "Per customer",
+       "D1": "Earned",
+       "A2": "Dry",
+       "B2": "40",
+       "D2": "320",
+       "A3": "Rainy",
+       "B3": "15",
+       "D3": "150",
+       "C2": "=D2/B2",
+       "C3": "=D3/B3"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>8 on a dry day and 10 on a rainy day. Fewer people came, but each one spent more.</p>"
+    }
+   ],
+   "remember": [
+    "Compare days with the mean, not with the total.",
+    "Money that comes in is not the same as money that is left."
+   ]
+  },
+  {
+   "id": "build-the-dashboard-and-write-the-report",
+   "lesson": "build-the-dashboard-and-write-the-report",
+   "title": "Show it and say it",
+   "intro": "<p>The dashboard shows the answer. The report says it in words.</p>",
+   "terms": [
+    {
+     "term": "Recommendation",
+     "say": "Your advice after the analysis. It says what to do.",
+     "eg": "Open on Sundays from July"
+    },
+    {
+     "term": "Limits",
+     "say": "What your data cannot tell you. An honest report says it.",
+     "eg": "We tested only 4 Sundays"
+    }
+   ],
+   "steps": [
+    "Headline: the answer.",
+    "Three key numbers.",
+    "One chart for each question.",
+    "Four sentences: answer, evidence, limits, next step."
+   ],
+   "images": [
+    {
+     "src": "data-course/sunday-dashboard.svg",
+     "alt": "A dashboard. Headline: Open on Sundays. Three big numbers: 33 customers, 260 earned, 140 left after the costs. A column chart shows the money earned: Monday 100, Wednesday 160, Saturday 440 and Sunday 260",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Average for each day",
+    "intro": "<p>The PivotTable shows a normal day.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Week",
+      "B1": "Day",
+      "C1": "Customers",
+      "D1": "Earned",
+      "A2": "Week 1",
+      "B2": "Mon",
+      "C2": "14",
+      "D2": "110",
+      "A3": "Week 1",
+      "B3": "Wed",
+      "C3": "18",
+      "D3": "150",
+      "A4": "Week 1",
+      "B4": "Sat",
+      "C4": "48",
+      "D4": "420",
+      "A5": "Week 1",
+      "B5": "Sun",
+      "C5": "28",
+      "D5": "220",
+      "A6": "Week 2",
+      "B6": "Mon",
+      "C6": "12",
+      "D6": "95",
+      "A7": "Week 2",
+      "B7": "Wed",
+      "C7": "20",
+      "D7": "170",
+      "A8": "Week 2",
+      "B8": "Sat",
+      "C8": "52",
+      "D8": "460",
+      "A9": "Week 2",
+      "B9": "Sun",
+      "C9": "31",
+      "D9": "250",
+      "A10": "Week 3",
+      "B10": "Mon",
+      "C10": "15",
+      "D10": "120",
+      "A11": "Week 3",
+      "B11": "Wed",
+      "C11": "17",
+      "D11": "140",
+      "A12": "Week 3",
+      "B12": "Sat",
+      "C12": "45",
+      "D12": "400",
+      "A13": "Week 3",
+      "B13": "Sun",
+      "C13": "34",
+      "D13": "270",
+      "A14": "Week 4",
+      "B14": "Mon",
+      "C14": "11",
+      "D14": "75",
+      "A15": "Week 4",
+      "B15": "Wed",
+      "C15": "21",
+      "D15": "180",
+      "A16": "Week 4",
+      "B16": "Sat",
+      "C16": "55",
+      "D16": "480",
+      "A17": "Week 4",
+      "B17": "Sun",
+      "C17": "39",
+      "D17": "300"
+     },
+     "cols": 5,
+     "rows": 18,
+     "bold": [
+      "A1",
+      "B1",
+      "C1",
+      "D1"
+     ],
+     "widths": {
+      "A": 76,
+      "B": 60,
+      "C": 92,
+      "D": 72,
+      "E": 60
+     },
+     "adv": [
+      "pivot"
+     ],
+     "state": {
+      "pivot": {
+       "from": "A1:D17",
+       "rows": [
+        "Day"
+       ],
+       "values": [
+        "Average of Earned"
+       ]
+      }
+     }
+    },
+    "explain": [
+     "Sat 440, Sun 260, Wed 160 and Mon 100."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“Here is some data about June”",
+     "why": "It gives no answer.",
+     "right": "“Yes, open on Sundays”"
+    },
+    {
+     "wrong": "Hiding the limits",
+     "why": "The reader finds out later and does not trust you.",
+     "right": "“We tested only four Sundays”"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Customers on a normal day",
+     "task": "<p>Change the PivotTable so that it shows the <strong>average</strong> number of <strong>customers</strong> for each day.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Week",
+       "B1": "Day",
+       "C1": "Customers",
+       "D1": "Earned",
+       "A2": "Week 1",
+       "B2": "Mon",
+       "C2": "14",
+       "D2": "110",
+       "A3": "Week 1",
+       "B3": "Wed",
+       "C3": "18",
+       "D3": "150",
+       "A4": "Week 1",
+       "B4": "Sat",
+       "C4": "48",
+       "D4": "420",
+       "A5": "Week 1",
+       "B5": "Sun",
+       "C5": "28",
+       "D5": "220",
+       "A6": "Week 2",
+       "B6": "Mon",
+       "C6": "12",
+       "D6": "95",
+       "A7": "Week 2",
+       "B7": "Wed",
+       "C7": "20",
+       "D7": "170",
+       "A8": "Week 2",
+       "B8": "Sat",
+       "C8": "52",
+       "D8": "460",
+       "A9": "Week 2",
+       "B9": "Sun",
+       "C9": "31",
+       "D9": "250",
+       "A10": "Week 3",
+       "B10": "Mon",
+       "C10": "15",
+       "D10": "120",
+       "A11": "Week 3",
+       "B11": "Wed",
+       "C11": "17",
+       "D11": "140",
+       "A12": "Week 3",
+       "B12": "Sat",
+       "C12": "45",
+       "D12": "400",
+       "A13": "Week 3",
+       "B13": "Sun",
+       "C13": "34",
+       "D13": "270",
+       "A14": "Week 4",
+       "B14": "Mon",
+       "C14": "11",
+       "D14": "75",
+       "A15": "Week 4",
+       "B15": "Wed",
+       "C15": "21",
+       "D15": "180",
+       "A16": "Week 4",
+       "B16": "Sat",
+       "C16": "55",
+       "D16": "480",
+       "A17": "Week 4",
+       "B17": "Sun",
+       "C17": "39",
+       "D17": "300"
+      },
+      "cols": 5,
+      "rows": 18,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 60,
+       "C": 92,
+       "D": 72,
+       "E": 60
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D17",
+        "rows": [
+         "Day"
+        ],
+        "values": [
+         "Average of Earned"
+        ]
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Week",
+       "B1": "Day",
+       "C1": "Customers",
+       "D1": "Earned",
+       "A2": "Week 1",
+       "B2": "Mon",
+       "C2": "14",
+       "D2": "110",
+       "A3": "Week 1",
+       "B3": "Wed",
+       "C3": "18",
+       "D3": "150",
+       "A4": "Week 1",
+       "B4": "Sat",
+       "C4": "48",
+       "D4": "420",
+       "A5": "Week 1",
+       "B5": "Sun",
+       "C5": "28",
+       "D5": "220",
+       "A6": "Week 2",
+       "B6": "Mon",
+       "C6": "12",
+       "D6": "95",
+       "A7": "Week 2",
+       "B7": "Wed",
+       "C7": "20",
+       "D7": "170",
+       "A8": "Week 2",
+       "B8": "Sat",
+       "C8": "52",
+       "D8": "460",
+       "A9": "Week 2",
+       "B9": "Sun",
+       "C9": "31",
+       "D9": "250",
+       "A10": "Week 3",
+       "B10": "Mon",
+       "C10": "15",
+       "D10": "120",
+       "A11": "Week 3",
+       "B11": "Wed",
+       "C11": "17",
+       "D11": "140",
+       "A12": "Week 3",
+       "B12": "Sat",
+       "C12": "45",
+       "D12": "400",
+       "A13": "Week 3",
+       "B13": "Sun",
+       "C13": "34",
+       "D13": "270",
+       "A14": "Week 4",
+       "B14": "Mon",
+       "C14": "11",
+       "D14": "75",
+       "A15": "Week 4",
+       "B15": "Wed",
+       "C15": "21",
+       "D15": "180",
+       "A16": "Week 4",
+       "B16": "Sat",
+       "C16": "55",
+       "D16": "480",
+       "A17": "Week 4",
+       "B17": "Sun",
+       "C17": "39",
+       "D17": "300"
+      },
+      "cols": 5,
+      "rows": 18,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 60,
+       "C": 92,
+       "D": 72,
+       "E": 60
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D17",
+        "rows": [
+         "Day"
+        ],
+        "cols": [],
+        "filters": [],
+        "then": [
+         "Pivot values: Average of Customers"
+        ]
+       }
+      }
+     },
+     "explain": "<p>Sat 50, Sun 33, Wed 19 and Mon 13.</p>"
+    }
+   ],
+   "remember": [
+    "Put the answer first. Then give the evidence, the limits and the next step.",
+    "A short report that people read is better than a long one that nobody reads."
+   ]
+  },
+  {
+   "id": "data-analysis-final-quiz",
+   "lesson": "data-analysis-final-quiz",
+   "title": "The whole course on one page",
+   "intro": "<p>These are the steps of every analysis.</p>",
+   "terms": [],
+   "steps": [
+    "Ask a clear question.",
+    "Collect only what you need.",
+    "Clean a copy.",
+    "Analyse with formulas and PivotTables.",
+    "Share one honest chart and one clear sentence.",
+    "Act, and then ask again."
+   ],
+   "images": [],
+   "example": {
+    "title": "A small analysis",
+    "intro": "<p>Which bus is late more often? Look at the formulas in column F.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Day",
+      "B1": "Bus",
+      "C1": "Late",
+      "A2": "Mon",
+      "B2": "A",
+      "C2": "4",
+      "A3": "Mon",
+      "B3": "B",
+      "C3": "0",
+      "A4": "Tue",
+      "B4": "A",
+      "C4": "6",
+      "A5": "Tue",
+      "B5": "B",
+      "C5": "1",
+      "A6": "Wed",
+      "B6": "A",
+      "C6": "5",
+      "A7": "Wed",
+      "B7": "B",
+      "C7": "2",
+      "E1": "Bus",
+      "F1": "Mean",
+      "E2": "A",
+      "F2": "=AVERAGEIFS(C2:C7,B2:B7,E2)",
+      "E3": "B",
+      "F3": "=AVERAGEIFS(C2:C7,B2:B7,E3)"
+     },
+     "cols": 6,
+     "rows": 8,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      },
+      "E1": {
+       "b": true
+      },
+      "F1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 60,
+      "B": 52,
+      "C": 60,
+      "D": 20,
+      "E": 52,
+      "F": 64
+     }
+    },
+    "explain": [
+     "Bus A is 5 minutes late on average, and bus B 1 minute.",
+     "Sentence: take bus B if you must be on time."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Stopping after the number",
+     "why": "Nobody knows what to do with it.",
+     "right": "Finish with a sentence that answers the question"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Your last formula",
+     "task": "<p>In <strong>E2</strong>, work out the mean of the rows where the class is <strong>7A</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Class",
+       "B1": "Marks",
+       "A2": "7A",
+       "B2": "60",
+       "A3": "7B",
+       "B3": "72",
+       "A4": "7A",
+       "B4": "80",
+       "A5": "7B",
+       "B5": "64",
+       "D2": "7A"
+      },
+      "cols": 5,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 60,
+       "B": 60,
+       "C": 20,
+       "D": 56,
+       "E": 64
+      },
+      "target": [
+       "E2"
+      ]
+     },
+     "solution": {
+      "cols": 5,
+      "rows": 6,
+      "widths": {
+       "A": 60,
+       "B": 60,
+       "C": 20,
+       "D": 56,
+       "E": 64
+      },
+      "cells": {
+       "A1": "Class",
+       "B1": "Marks",
+       "A2": "7A",
+       "B2": "60",
+       "A3": "7B",
+       "B3": "72",
+       "A4": "7A",
+       "B4": "80",
+       "A5": "7B",
+       "B5": "64",
+       "D2": "7A",
+       "E2": "=AVERAGEIFS(B2:B5,A2:A5,D2)"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>60 and 80 have a mean of 70.</p>"
+    }
+   ],
+   "remember": []
+  }
+ ]
+}
