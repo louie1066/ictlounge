@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Joined: one text arrives. Prepared: first the SQL, then the value</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One text, or two parts?</text>
+  <rect x="16" y="62" width="608" height="150" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="34" y="96" font-size="22" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">Joined</text>
+  <rect x="32" y="108" width="390" height="50" rx="8" fill="#0b1220"/>
+  <text x="116.2 130.1 143.9 157.8 171.6 185.5 199.3 213.2 227.0 240.8 254.7 268.5 282.4 296.2 310.1 323.9" y="140.82" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">genre = </tspan><tspan fill="#fcd34d">'Racing'</tspan></text>
+  <path d="M428 133H476" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M484 102V166A59.0 16 0 0 0 602 166V102" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <ellipse cx="543.0" cy="102" rx="59.0" ry="16" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="543" y="146" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">?</text>
+  <text x="34" y="192" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">One text. The value can change the query.</text>
+  <rect x="16" y="230" width="608" height="222" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="34" y="264" font-size="22" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Prepared</text>
+  <rect x="32" y="276" width="390" height="50" rx="8" fill="#0b1220"/>
+  <text x="164.7 178.5 192.4 206.2 220.1 233.9 247.8 261.6 275.5" y="308.82" font-size="23" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">genre = </tspan><tspan fill="#fcd34d">?</tspan></text>
+  <path d="M428 301H476" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="452" y="288" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
+  <rect x="32" y="344" width="390" height="50" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="227" y="377" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Racing</text>
+  <path d="M428 369H476" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="452" y="356" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2</text>
+  <path d="M484 290V378A59.0 16 0 0 0 602 378V290" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <ellipse cx="543.0" cy="290" rx="59.0" ry="16" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="543" y="344" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OK</text>
+  <text x="34" y="432" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Two parts. The value is only data.</text>
+</svg>

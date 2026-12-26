@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A search box with the word dash. The word goes through a shield with a question mark, and then to a database. It gives 6 games.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="14" y="40" width="170" height="196" rx="8" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <path d="M15.5 62V49a7.5 7.5 0 0 1 7.5 -7.5H175a7.5 7.5 0 0 1 7.5 7.5V62Z" fill="#e2e8f0" stroke="none"/>
+  <path d="M14 62H184" stroke="#475569" stroke-width="2"/>
+  <circle cx="28" cy="51.0" r="4.5" fill="#ef4444"/>
+  <circle cx="44" cy="51.0" r="4.5" fill="#f59e0b"/>
+  <circle cx="60" cy="51.0" r="4.5" fill="#22c55e"/>
+  <rect x="28" y="80" width="142" height="42" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+  <text x="42" y="109" font-size="24" text-anchor="start" fill="#1e293b">dash</text>
+  <rect x="28" y="138" width="142" height="42" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="99" y="167" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">Search</text>
+  <path d="M190 138H212" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M264 74L310 92V144Q310 184 264 206Q218 184 218 144V92Z" fill="#dcfce7" stroke="#15803d" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="264" y="158" font-size="50" text-anchor="middle" fill="#15803d" font-weight="700">?</text>
+  <path d="M316 138H338" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <path d="M346 78V200A60.0 14 0 0 0 466 200V78" fill="#ede9fe" stroke="#6d28d9" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="406.0" cy="78" rx="60.0" ry="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="406" y="148" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">6 games</text>
+  <text x="240" y="304" font-size="24" text-anchor="middle" fill="#475569" font-weight="700">Any word is safe in a search</text>
+</svg>
