@@ -143,9 +143,9 @@ def gestures():
            ("Rotate", dot(-44, 48) + dot(44, -8) + P("M-60 0 A62 62 0 0 1 4 -44", s=b, sw=8) + P("M28 -44 L2 -60 V-28 Z", b, "none", 0) + P("M60 40 A62 62 0 0 1 -4 84", s=b, sw=8) + P("M-28 84 L-2 68 V100 Z", b, "none", 0))]
     body = ""
     for i, (name, art) in enumerate(one + two):
-        x, y = 130 + (i % 5)*260, 10 + (i//5)*330
-        body += B(x - 122, y, 244, 318, "#eef4fb", 14) + f'<g transform="translate({x} {y + 74})">{(G(0, 8, 1.0, hand()) if i < 7 else "")}{art if i < 7 else G(0, 58, 1.15, art)}</g>' + mid(x, y + 298, name, 29, INK, True)
-    save("gestures", 1300, 668, body)
+        x, y = 133 + (i % 4)*265 + (265 if i > 7 else 0), 10 + (i//4)*330
+        body += B(x - 127, y, 254, 318, "#eef4fb", 14) + f'<g transform="translate({x} {y + 74})">{(G(0, 8, 1.0, hand()) if i < 7 else "")}{art if i < 7 else G(0, 58, 1.15, art)}</g>' + mid(x, y + 298, name, 31, INK, True)
+    save("gestures", 1061, 998, body)
 
 # ---------- 11. Moving your body to control a computer ----------
 def kinetic():
