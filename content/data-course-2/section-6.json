@@ -1300,7 +1300,7 @@
     },
     {
      "type": "quiz",
-     "ask": "A battery lasts 60 minutes on average, with a standard deviation of 5. The data is normal. Between which times are about 95% of the batteries empty?",
+     "ask": "A battery lasts 60 minutes on average, with a standard deviation of 5. The data is normal. Between which times do about 95% of the batteries run out?",
      "options": [
       "50 and 70 minutes",
       "55 and 65 minutes",
@@ -1946,13 +1946,13 @@
      "type": "quiz",
      "ask": "A Normal Trip, step 5 of 5 (1 mark). Which sentence can you send to the manager?",
      "options": [
-      "Half of the visitor trips take 29 to 50 minutes. With a limit of 60 minutes, about 87% of the visitors pay the normal price. We left out 8 trips with a broken lock.",
+      "Half of the visitor trips take 29 to 50 minutes. With a limit of 60 minutes, about 87% of these trips have the normal price. We left out 8 trips with a broken lock.",
       "The average visitor trip takes 41 minutes, so a limit of 41 minutes is fair for almost everybody.",
       "The longest visitor trip took 1,326 minutes, so the limit must be 1,326 minutes.",
       "Trips are normal, so 95% take 41 minutes."
      ],
      "answer": 0,
-     "explain": "With a limit at the mean, more than 40 of 100 visitors would pay extra. The quartiles and the shares show what is usual, and the report says what was left out.",
+     "explain": "With a limit at the mean, more than 40 of 100 visitor trips would cost extra. The quartiles and the shares show what is usual, and the report says what was left out.",
      "project": true
     },
     {

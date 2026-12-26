@@ -48,7 +48,7 @@
      "DELETE FROM new_trips;",
      "INSERT INTO new_trips",
      "SELECT date_id, station_id,",
-     "  'Member', minutes",
+     "  'Unknown', minutes",
      "FROM fact_trips",
      "WHERE date_id = '2026-11-30';",
      "SELECT COUNT(*)",

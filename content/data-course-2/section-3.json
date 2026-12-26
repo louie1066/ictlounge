@@ -746,7 +746,7 @@
       "  ON s.station_id",
       "    = t.station_id;"
      ],
-     "after": "<ul><li>Try it and press Run.</li><li>Then ask only the stations table: <code>SELECT SUM(bikes) FROM stations;</code></li></ul>"
+     "after": "<ul><li>Try it and press Run.</li><li>Then ask only the stations table: <code>SELECT SUM(bikes) FROM stations;</code></li><li>You know 245 bikes from the bikes table. The other 10 stand at Northgate, the new station with no trips yet.</li></ul>"
     },
     {
      "type": "quiz",
@@ -799,7 +799,7 @@
     {
      "type": "learn",
      "title": "Two lists of many",
-     "html": "<p>It gets worse when <strong>both</strong> tables have many rows for one key. Bike 10 has 3 repairs and 399 trips. If you join repairs with trips, each repair meets each trip: 3 x 399 = 1,197 rows.</p><p>For all the bikes, the repair bill looks like 12.5 million. It is really about 30,838.</p><p>Do not join two “many” tables to add something up. Use one query for each table.</p>",
+     "html": "<p>It gets worse when <strong>both</strong> tables have many rows for one key. Bike 10 has 3 repairs and 399 trips. If you join repairs with trips, each repair meets each trip: 3 x 399 = 1,197 rows.</p><p>For all the bikes, the repair bill looks like 12.6 million. It is really about 30,838.</p><p>Do not join two “many” tables to add something up. Use one query for each table.</p>",
      "code": [
       "SELECT COUNT(*), SUM(r.cost)",
       "FROM repairs r",
@@ -1663,7 +1663,7 @@
       "Bikes from 2023 have the biggest bill, but only because there are more of them. Per bike, each year costs about 120 to 133, so selling the oldest bikes would not save much.",
       "Bikes from 2023 have the biggest bill, so we should sell all the bikes from 2023.",
       "The oldest bikes cost the most per bike, so we should sell the bikes from 2022.",
-      "The bill is 12.5 million, so we should close the workshop."
+      "The bill is 12.6 million, so we should close the workshop."
      ],
      "answer": 0,
      "explain": "The totals were not a fair comparison. Per bike, 2022 costs 119.61, 2023 costs 128.03 and 2024 costs 132.67. The oldest bikes are even a little cheaper.",

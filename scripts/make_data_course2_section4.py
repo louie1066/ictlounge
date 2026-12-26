@@ -63,7 +63,7 @@ It looks easy. Look at the table first.
 4. What are the **smallest** and the **largest** value?
 @""", [T["Profile"]], "SELECT COUNT(*) AS all_rows,\n  COUNT(plan) AS with_plan,\n  MIN(joined) AS first_one,\n  MAX(joined) AS last_one\nFROM signups;", ["Try it and press Run: 68 rows, but only 59 with a plan.", "The “first” date is 01/04/2026 and the “last” is 31/03/2026. That cannot be right. MIN and MAX compare these dates as text, letter by letter."], [("COUNT(*), COUNT(plan)", "All the rows, and the rows where plan is not NULL.")], image=P("profile-a-table")),
   quiz("A table has 68 rows, and COUNT(plan) gives 59. What do you know?", "9 rows have no plan (NULL)", "9 rows are there twice", "9 plans are spelled wrong", "There are 59 different plans", why="COUNT with a column name leaves out NULL. 68 - 59 = 9."),
-  learn("Which values are there?", """GROUP BY is the best tool to look at a text column. You see each different value, and how many rows have it.""", code="SELECT station,\n  COUNT(*) AS n\nFROM signups\nGROUP BY station\nORDER BY station;", after=["Try it and press Run: 12 rows, but the company has only 3 stations in this list.", "Some names look the same twice. One of them has a space at the start or at the end that you cannot see."], cheat=[("SELECT station, COUNT(*)\nFROM signups\nGROUP BY station;", "Shows every different value and how often it comes.")], remember=REM[1]),
+  learn("Which values are there?", """GROUP BY is the best tool to look at a text column. You see each different value, and how many rows have it.""", code="SELECT station,\n  COUNT(*) AS n\nFROM signups\nGROUP BY station\nORDER BY station;", after=["Try it and press Run: 12 rows, but there are only 3 stations in this list.", "Some names look the same twice. One of them has a space at the start or at the end that you cannot see."], cheat=[("SELECT station, COUNT(*)\nFROM signups\nGROUP BY station;", "Shows every different value and how often it comes.")], remember=REM[1]),
   quiz("Predict: how many people signed up at Harbour, says this query? Choose, then run it to check.", "11", "28", "68", "0", why="It counts only the rows with exactly “Harbour”. The other 17 rows for Harbour have spaces, other capitals or another spelling. There is no error, so nobody notices.", code="SELECT COUNT(*)\nFROM signups\nWHERE station = 'Harbour';"),
   tf("If a query runs without an error, the data is clean.", False, "SQL does what you ask. It cannot know that Harbor and Harbour are the same place."),
   gaps("Complete the profile of the fee column.", "SELECT [[fee]], COUNT(*)\nFROM signups\n[[GROUP BY]] fee;", ["ORDER BY", "plan", "WHERE"], "There are four values: 25, 40, £25 and £40. Two of them have a pound sign."),
@@ -162,7 +162,7 @@ lesson("two-systems-one-list", "Quiz and Project: Two Systems, One List", "Check
   learn("Section 4 in a nutshell", """- **Profile** a table first: rows, gaps, values, smallest and largest.
 - **COALESCE** gives gaps a name. **NULLIF** catches empty texts.
 - **TRIM**, **LOWER** and **REPLACE** turn many spellings into one.
-- Clean the key, then use **HAVING COUNT(*) > 1** to find duplicates.
+- Clean the key, then use `HAVING COUNT(*) > 1` to find duplicates.
 - **CAST** makes numbers, and **SUBSTR** with `||` turns dates round.
 - A **view** saves the cleaning, and **UNION ALL** puts two lists together.
 First answer six quiz questions. Then do the project."""),
