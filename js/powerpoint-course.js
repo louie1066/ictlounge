@@ -3949,7 +3949,7 @@
      done(at, far, more): the last slide on the screen, and the furthest one. more: {bl: the black screen was used, ju: the slides that they jumped to, times: the time on each slide}. */
   function openShow(slides, from, done, view) {
     var at = from, far = from, over = false, ended = false, wasFull = false, clicks = [], done1 = 0;   // clicks: what the clicks on this slide bring (Section 8). done1: how many have come
-    var MP = MORE ? MORE.player({ elx: elx, button: button, images: IMAGES, calm: calm, note: function (t) { note.textContent = t; } }, slides) : null;   // plays video, sound and animated images
+    var MP = MORE ? MORE.player({ elx: elx, button: button, images: IMAGES, calm: calm, note: function (t) { note.classList.add("is-shown"); note.textContent = t; } }, slides) : null;   // plays video, sound and animated images
     function near(i, d) { do { i += d; } while (slides[i] && slides[i].ex.hd); return slides[i] ? i : -1; }   // the next slide, or the one before, that is not hidden. -1: there is none
     if (!from && slides[0].ex.hd) { at = far = Math.max(0, near(0, 1)); }
     var scene = elx("div", "ppt-scene"), note = elx("p", "ppt-show-note" + (calm() ? " is-shown" : ""));
