@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A letter with the fields Title and Last_Name and a list with three people are merged into three finished letters</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One letter + one list = many letters</text>
+  <text x="130" y="78" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">master document</text>
+  <rect x="24" y="90" width="212" height="160" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <text x="42" y="124" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Dear</text>
+  <rect x="90" y="106" width="60" height="26" rx="4" fill="#dbe3ee"/>
+  <text x="95" y="124" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">«Title»</text>
+  <rect x="42" y="136" width="118" height="26" rx="4" fill="#dbe3ee"/>
+  <text x="47" y="154" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">«Last_Name»</text>
+  <text x="161" y="154" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">,</text>
+  <path d="M42 180L218 180" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M42 198L218 198" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M42 216L147.6 216" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <text x="130" y="284" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">data source</text>
+  <rect x="24" y="296" width="66" height="34" rx="0" fill="#dbeafe" stroke="#185abd" stroke-width="2"/>
+  <text x="31" y="321" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Title</text>
+  <rect x="90" y="296" width="146" height="34" rx="0" fill="#dbeafe" stroke="#185abd" stroke-width="2"/>
+  <text x="97" y="321" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Last_Name</text>
+  <rect x="24" y="330" width="66" height="34" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="31" y="355" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Ms</text>
+  <rect x="90" y="330" width="146" height="34" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="97" y="355" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Silva</text>
+  <rect x="24" y="364" width="66" height="34" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="31" y="389" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Mr</text>
+  <rect x="90" y="364" width="146" height="34" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="97" y="389" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Cole</text>
+  <rect x="24" y="398" width="66" height="34" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="31" y="423" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Dr</text>
+  <rect x="90" y="398" width="146" height="34" rx="0" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="97" y="423" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Adeyemi</text>
+  <path d="M248 180L312 220" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M248 340L312 280" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="300" y="254" font-size="21" text-anchor="middle" fill="#185abd" font-weight="700" xml:space="preserve">merge</text>
+  <text x="490" y="78" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">merged document</text>
+  <rect x="364" y="92" width="236" height="112" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="382" y="126" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Dear Ms Silva,</text>
+  <path d="M382 150L578 150" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M382 168L578 168" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M382 186L499.6 186" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="378" y="214" width="236" height="112" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="396" y="248" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Dear Mr Cole,</text>
+  <path d="M396 272L592 272" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M396 290L592 290" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M396 308L513.6 308" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="392" y="336" width="236" height="112" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="410" y="370" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Dear Dr Adeyemi,</text>
+  <path d="M410 394L606 394" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M410 412L606 412" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M410 430L527.6 430" stroke="#94a3b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>

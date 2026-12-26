@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Without spaces the result is DearMsSilva. With spaces and a comma typed between the fields the result is Dear Ms Silva, with a comma</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">You type the spaces and the comma</text>
+  <text x="320" y="88" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">no spaces typed</text>
+  <text x="70" y="130" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Dear</text>
+  <rect x="120" y="108" width="74" height="30" rx="4" fill="#dbe3ee"/>
+  <text x="125" y="130" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">«Title»</text>
+  <rect x="196" y="108" width="142" height="30" rx="4" fill="#dbe3ee"/>
+  <text x="201" y="130" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">«Last_Name»</text>
+  <path d="M364 122L412 122" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="428" y="130" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">DearMsSilva</text>
+  <path d="M592 112l16 16m0 -16l-16 16" fill="none" stroke="#b91c1c" stroke-width="5" stroke-linecap="round"/>
+  <path d="M24 164L616 164" stroke="#cbd5e1" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="320" y="202" font-size="20" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">spaces and a comma typed</text>
+  <text x="34" y="246" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Dear</text>
+  <rect x="85" y="226" width="12" height="26" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <rect x="101" y="224" width="74" height="30" rx="4" fill="#dbe3ee"/>
+  <text x="106" y="246" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">«Title»</text>
+  <rect x="179" y="226" width="12" height="26" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <rect x="195" y="224" width="142" height="30" rx="4" fill="#dbe3ee"/>
+  <text x="200" y="246" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">«Last_Name»</text>
+  <rect x="341" y="224" width="16" height="32" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="346" y="246" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">,</text>
+  <path d="M366 238L402 238" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="412" y="246" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Dear Ms Silva,</text>
+  <path d="M584 240l8 9l15 -19" fill="none" stroke="#15803d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="24" y="286" width="592" height="172" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="318" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Word puts in only the data</text>
+  <text x="42" y="346" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">«First_Name» «Last_Name»   one space between them</text>
+  <text x="42" y="373" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">«Town», «Postcode»   a comma and a space</text>
+  <text x="42" y="400" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">£«Fee»   the £ is text that you type</text>
+  <text x="42" y="427" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve"></text>
+</svg>

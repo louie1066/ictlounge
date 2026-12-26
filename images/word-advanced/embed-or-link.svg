@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Embedded: the table is a copy inside the document. Linked: the table shows what is in the workbook, also after a change</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Embedded or linked?</text>
+  <rect x="24" y="60" width="280" height="272" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="92" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Embedded</text>
+  <rect x="336" y="60" width="280" height="272" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="354" y="92" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Linked</text>
+  <rect x="48" y="106" width="100" height="88" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="98" y="142" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Excel</text>
+  <text x="98" y="174" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">9 → 12</text>
+  <rect x="180" y="106" width="100" height="130" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <text x="230" y="150" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Word</text>
+  <text x="230" y="192" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">9</text>
+  <rect x="360" y="106" width="100" height="88" rx="7" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="410" y="142" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Excel</text>
+  <text x="410" y="174" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">9 → 12</text>
+  <rect x="492" y="106" width="100" height="130" rx="3" fill="#ffffff" stroke="#185abd" stroke-width="4"/>
+  <text x="542" y="150" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Word</text>
+  <text x="542" y="192" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">12</text>
+  <path d="M464 150L488 150" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="164" y="270" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">a copy inside the letter</text>
+  <text x="164" y="302" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">It does not change.</text>
+  <text x="476" y="270" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">a link to the workbook</text>
+  <text x="476" y="302" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">It can be updated.</text>
+  <rect x="24" y="350" width="592" height="108" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="42" y="382" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Which one?</text>
+  <text x="42" y="410" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">You send the file to other people: embed it.</text>
+  <text x="42" y="437" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The numbers will change and you have the workbook: link it.</text>
+</svg>
