@@ -17,3 +17,13 @@
 /* 5. Interactive slides */
 .ppx-tg { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin: 0.2rem 0; }
 .ppx-tg .ppa-btn { flex: none; }
+
+/* 6. Work as a team */
+.ppx-face { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; height: 1.5em; margin-right: 0.35rem; border-radius: 50%; color: #ffffff; font-style: normal; font-weight: 700; font-size: 0.85em; }
+.ppx-people { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
+.ppx-unread { position: absolute; z-index: 5; left: 2%; top: 3%; width: 7%; aspect-ratio: 1; border-radius: 50%; background: #0ea5e9; border: 1px solid #ffffff; }
+.ppt-slide.is-live > .ppx-unread { display: none; }
+.ppx-frame { position: absolute; z-index: 3; border: 2px solid #0891b2; pointer-events: none; } .ppx-frame b { position: absolute; right: 0; top: 0; padding: 0 0.4em; background: #0e7490; color: #ffffff; font-size: 0.75rem; }
+.ppx-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.8rem; }
+.ppx-side { padding: 0.6rem; border: 1px solid #64748b; } .ppx-side.is-on { outline: 3px solid #166534; } .ppx-side p { margin: 0 0 0.4rem; }
+.ppx-version { margin: 0.4rem 0; padding-left: 1.4rem; } .ppx-version li { margin-bottom: 0.5rem; }

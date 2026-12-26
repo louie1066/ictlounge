@@ -17,7 +17,9 @@
    4. Data stories (Section 4). Objects: "wfall" (Waterfall chart): "wd" [[name, number], ...], "wq" the names of the totals, "wtt" its title; "slope" (Slope chart): "sd" [[name, before, after], ...], "sy" the two years, "hs" the line with a colour, "sn" names beside the lines; "kpi1" to "kpi4" (KPI 1, ...): "kl", "kn", "kt", "ks".
       Presentation: "wfd" the numbers for a new waterfall chart. Lines: "[Insert Waterfall Chart, slide 1]", "[Waterfall data, slide 1: Rent = -8]", "[Set Waterfall chart, slide 1: Totals Start + Profit]", "[Insert a Tile, slide 1]". Checks: "adv", "wfall" and "fromzero".
    5. Interactive slides (Section 5). Slide: "tg" the triggers, see part 5. Object "roastvideo" (Roast video, 20 seconds): "bk" the bookmarks in seconds.
-      Lines: "[Trigger, slide 1: Rounded Rectangle 1 > Text Box 3: Appear, With Previous]" (button > object), "[Remove trigger 2, slide 1]", "[Add Bookmark, slide 1: 12 seconds]". Checks: "clicked": "press", "show", "hide"; "bookmarks": "at". */
+      Lines: "[Trigger, slide 1: Rounded Rectangle 1 > Text Box 3: Appear, With Previous]" (button > object), "[Remove trigger 2, slide 1]", "[Add Bookmark, slide 1: 12 seconds]". Checks: "clicked": "press", "show", "hide"; "bookmarks": "at".
+   6. Work as a team (Section 6), see part 6. Slide: "rv" changes by others, "rd" they are read. Presentation: "cf" and "cx" conflicts, "vh" and "vr" versions, "ppl" the people of the form view "people".
+      Lines: "[Set slide 2: Read on]", "[Resolve conflict 1: Changes by Others]", "[Restore version: Monday 16:40]", "[Copy slide 3 of version Monday 16:40 after slide 2]", "[Delete slide 4 at the end of the work]". Checks: "read", "settled", "restored", "cleanname". */
 (function () {
   "use strict";
   var ROOT = typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}, NODE = typeof module !== "undefined" && typeof require === "function";
@@ -34,7 +36,7 @@
   /* More solution lines: STEPS for the slides, DIDS for the presentation, as in js/powerpoint-advanced.js */
   var STEPS = [], DIDS = [];
   old.slideStep = M.slideStep; old.didStep = M.didStep;
-  M.slideStep = function (l) { var hit = null; STEPS.some(function (f) { hit = f(l); return !!hit; }); return hit || old.slideStep(l); };
+  M.slideStep = function (l) { var hit = null; STEPS.some(function (f) { hit = f(l); return !!hit; }); if (hit) { DIDS.some(function (f) { hit.did = f(l); return !!hit.did; }); } return hit || old.slideStep(l); };   // did: a line that changes the slides and the presentation
   M.didStep = function (l) { var hit = null; DIDS.some(function (f) { hit = f(l); return !!hit; }); return hit || old.didStep(l); };
   function didAd(did, change) { return { ad: Object.assign({}, did.ad, change) }; }
 
@@ -815,6 +817,116 @@
     if ((m = /^\[Add Bookmark, slide (\d+): (\d+) seconds\]$/.exec(l))) { return here(m[1], function (s) { return ppt().withPics(s, s.pics.map(function (p) { return p.pic === "roastvideo" ? A.setObj(p, { bk: ((p.ad || {}).bk || []).concat([Number(m[2])]).sort(function (x, y) { return x - y; }) }) : p; })); }); }
     if ((m = /^\[Remove Bookmark, slide (\d+): (\d+) seconds\]$/.exec(l))) { return here(m[1], function (s) { return ppt().withPics(s, s.pics.map(function (p) { return p.pic === "roastvideo" ? A.setObj(p, { bk: p.ad.bk.filter(function (t) { return t !== Number(m[2]); }) }) : p; })); }); }
     return null;
+  });
+
+  /* ---------- 6. Work as a team ---------- */
+  var TEAM = { Rosa: "#c2410c", Emil: "#1d4ed8", Nadia: "#7e22ce", Tom: "#166534", Mina: "#a16207", You: "#0f766e" };
+  function face(who) { return '<i class="ppx-face" style="background:' + (TEAM[who] || "#475569") + '">' + esc(who.charAt(0)) + "</i>"; }
+  VIEW.people = function (v, ad) {   // who can do what: the answers of the form with the names of the people as keys
+    var W = { "Can edit": "\u270E edit", "Can view": "\u25CB view", "No access": "\u2717 nothing" };
+    return '<div class="ppx-people">' + Object.keys(TEAM).filter(function (n) { return n in v || (get(ad, "ppl") || []).indexOf(n) >= 0; }).map(function (n) { return "<p>" + face(n) + "<strong>" + n + "</strong> " + (W[v[n]] || "?") + "</p>"; }).join("") + "</div>";
+  };
+  set("deck", "ppl", "People", { free: true });
+
+  /* Changes by others: "rv" of a slide: [{by: name, w: Title, Content or an object, t: what changed, no: it is not shown in PowerPoint}]. "rd": the learner has seen them */
+  set("slide", "rv", "Changes", { free: true });
+  set("slide", "rd", "Read", { tick: true });
+  function rvOf(s) { return get(s.ex.ad, "rv") || []; }
+  old.slideMark = M.slideMark;
+  M.slideMark = function (s) { var l = rvOf(s); return old.slideMark(s) + (l.some(function (r) { return !r.no; }) && !get(s.ex.ad, "rd") ? '<span class="ppx-unread" aria-hidden="true"></span>' : ""); };
+  old.deckLook6 = M.deckLook;
+  M.deckLook = function (root, st, slideEl, s) {   // a turquoise frame around what others have changed
+    old.deckLook6(root, st, slideEl, s);
+    Array.prototype.forEach.call(slideEl.querySelectorAll(":scope > .ppx-frame"), function (e) { e.remove(); });
+    if (get(s.ex.ad, "rd")) { return; }
+    rvOf(s).filter(function (r) { return !r.no; }).forEach(function (r) {
+      var p = s.pics[namesOf(s).indexOf(r.w)], b = p ? [p.x, p.y, p.w, p.h] : r.w === "Title" ? [2.33, 1.01, 29.21, 3.68] : [2.33, 5.07, 29.21, 12];
+      slideEl.insertAdjacentHTML("beforeend", '<span class="ppx-frame" aria-hidden="true" style="left:' + r2(b[0] / 33.87 * 100) + "%;top:" + r2(b[1] / 19.05 * 100) + "%;width:" + r2(b[2] / 33.87 * 100) + "%;height:" + r2(b[3] / 19.05 * 100) + '%"><b>' + esc(r.by) + "</b></span>");
+    });
+  };
+  pane("changes", "Changes", "What others have changed", {
+    on: "slide", hint: "A blue dot beside a slide means: there is something new. The frame shows where.",
+    draw: function (a, body) {
+      var s = a.here(), l = rvOf(s), i = a.st().at, ul;
+      if (!l.length) { body.appendChild(a.elx("p", "ppa-hint", "Nobody has changed this slide.")); return; }
+      ul = a.elx("ul", "ppa-list ppa-wide"); l.filter(function (r) { return !r.no; }).forEach(function (r) { var li = a.elx("li"); li.innerHTML = face(r.by) + " " + esc(r.by) + ": " + esc(r.t); ul.appendChild(li); }); body.appendChild(ul);
+      if (l.some(function (r) { return r.no; })) { body.appendChild(a.elx("p", "ppa-hint", "There may be more: PowerPoint does not mark new notes, deleted shapes, comments and animations.")); }
+      a.control(body, "rd", get(s.ex.ad, "rd"), function (v) { a.slide(i, { rd: v }, v ? "The mark of slide " + (i + 1) + " is gone." : "The mark is back."); });
+    }
+  });
+  M.checks.read = function (c, st) { var k = c.slides.filter(function (n) { return !st.slides[n - 1] || !get(st.slides[n - 1].ex.ad, "rd"); })[0]; return k ? "You have not looked at the changes on slide " + k + " yet" : ""; };
+
+  /* Conflicts: "cf": [{slide: number, by: name, box: title or body, line: number, mine: words, theirs: words}], "cx": what the learner chose: {0: "mine"} */
+  set("deck", "cf", "Conflicts", { free: true });
+  set("deck", "cx", "Choices", { free: true });
+  function setLine(s, box, line, t) { var l; if (!line) { return ppt().withText(s, box, t); } l = (s.text[box] || "").split("\n"); l[line - 1] = t; return ppt().withText(s, box, l.join("\n")); }
+  function settle(slides, c, who) { return slides.map(function (s, i) { return i === c.slide - 1 ? setLine(s, c.box, c.line, who === "mine" ? c.mine : c.theirs) : s; }); }
+  pane("conflicts", "Resolve Conflicts", "Resolve conflicts", {
+    on: "deck", draw: function (a, body) {
+      var l = get(a.deck(), "cf") || [], r = copy(get(a.deck(), "cx") || {}), cfg = a.kit.cfg, k = Math.min(cfg._cf || 0, l.length - 1), c = l[k], row, box;
+      if (!c) { body.appendChild(a.elx("p", "ppa-hint", "There are no conflicts.")); return; }
+      body.appendChild(a.elx("p", "ppa-hint", "Conflict " + (k + 1) + " of " + l.length + ", slide " + c.slide + ". Two people changed the same thing. Which one stays?"));
+      box = a.elx("div", "ppa-wide ppx-two");
+      [["mine", "My Changes", "You", c.mine], ["theirs", "Changes by Others", c.by, c.theirs]].forEach(function (x) {
+        var d = a.elx("div", "ppx-side" + (r[k] === x[0] ? " is-on" : "")), b;
+        d.innerHTML = "<p>" + face(x[2]) + " <strong>" + esc(x[2]) + "</strong></p><p>" + esc(x[3]) + "</p>"; box.appendChild(d);
+        b = a.btn(d, x[1], function () { r[k] = x[0]; a.kit.did({ ad: Object.assign({}, (a.st().did || {}).ad, { cx: r }) }); a.putSlides(settle(a.st().slides, c, x[0]), "Slide " + c.slide + " has the words of " + (x[2] === "You" ? "you" : x[2]) + " now."); }, "cf" + x[0]);
+        b.setAttribute("aria-pressed", String(r[k] === x[0]));
+      });
+      body.appendChild(box); row = a.row(body);
+      [["Previous", -1], ["Next", 1]].forEach(function (x) { var b = a.btn(row, x[0], function () { cfg._cf = k + x[1]; a.again(); }, "cfgo" + x[0]); b.disabled = !l[k + x[1]]; });
+    }
+  });
+  M.checks.settled = function (c, st) {   // "want": ["mine", "theirs"] one for each conflict, "why": [what to say when it is wrong]
+    var ad = deckAd(st), l = get(ad, "cf") || [], r = get(ad, "cx") || {}, k = l.map(function (x, i) { return i; }).filter(function (i) { return !r[i]; })[0], bad;
+    if (k !== undefined) { return "Conflict " + (k + 1) + " is still open"; }
+    bad = c.want.map(function (w, i) { return i; }).filter(function (i) { return c.want[i] !== "any" && r[i] !== c.want[i]; })[0];
+    return bad === undefined ? "" : "Conflict " + (bad + 1) + ": " + ((c.why || [])[bad] || "the other version is the right one");
+  };
+
+  /* Version History: "vh": [[time, name, [slides]], ...], the newest first. "vr": the time of the version that was restored */
+  set("deck", "vh", "Versions", { free: true });
+  set("deck", "vr", "Restored version", { text: 40 });
+  function fromVersion(list, k) { return ppt().startSlides({ slides: k === undefined ? list : [list[k]] }).map(function (s) { return Object.assign({}, s, { from: -1 }); }); }
+  function shortSlide(s) { var t = typeof s.title === "string" ? s.title : "", b = [].concat(s.body || []).map(function (x) { return typeof x === "string" ? x : x.t; }); return "<strong>" + esc(t) + "</strong>" + (b.length ? "<br>" + b.map(esc).join("<br>") : ""); }
+  pane("versions", "Version History", "Version History", {
+    on: "deck", hint: "Click a version to open it. Your file does not change until you restore it.",
+    draw: function (a, body) {
+      var l = get(a.deck(), "vh") || [], cfg = a.kit.cfg, k = cfg._vh, row, ol;
+      l.forEach(function (v, i) { var b = a.btn(a.row(body), "", function () { cfg._vh = i; a.again(); }, "vh" + i); b.innerHTML = face(v[1]) + " " + esc(v[0]) + ", " + esc(v[1]); b.setAttribute("aria-pressed", String(k === i)); if (k === i) { b.classList.add("ppx-on"); } });
+      if (k === undefined || !l[k]) { return; }
+      ol = a.elx("ol", "ppa-wide ppx-version");
+      l[k][2].forEach(function (s, i) { var li = a.elx("li"); li.innerHTML = shortSlide(s) + " "; a.btn(li, "Copy This Slide", function () { var at = a.st().at, z = a.st().slides; a.kit.setSlides(z.slice(0, at + 1).concat(fromVersion(l[k][2], i), z.slice(at + 1))); a.kit.goTo(at + 1); a.say("The old slide is in your file, after the slide that was open."); a.again(); }, "vc" + i).setAttribute("aria-label", "Copy slide " + (i + 1) + " into the file of today"); ol.appendChild(li); });
+      body.appendChild(ol); row = a.row(body);
+      a.btn(row, "Restore", function () { a.kit.did({ ad: Object.assign({}, (a.st().did || {}).ad, { vr: l[k][0] }) }); a.putSlides(fromVersion(l[k][2]), "The whole file is as it was: " + l[k][0] + "."); }, "vrestore");
+    }
+  });
+  M.checks.restored = function (c, st) { var v = get(deckAd(st), "vr"); return c.is === null ? v ? "You restored the whole file. Copy only one slide" : "" : v === c.is ? "" : v ? "You restored the version " + v + ". It should be " + c.is : "You have not restored a version yet"; };
+
+  M.checks.cleanname = function (c, st) { var n = tidy(answers(deckAd(st), "name").n); return !n ? "There is no file name yet" : /\s/.test(n) ? "The name \u201c" + n + "\u201d has a space in it" : /final|new|neu/i.test(n) ? "Take the words final and new out of the name" : ""; };   // the form "name", field "n"
+
+  /* Two files side by side */
+  pane("sidebyside", "Arrange All", "View > Arrange All", {
+    on: "deck", hint: "Your file is on the left. The other copy is on the right. Read them line by line.",
+    draw: function (a, body) {
+      var op = get(a.deck(), "op") || {}, n = Object.keys(op)[0], d = a.elx("div", "ppa-wide ppx-two"), side = function (name, l) { return '<div class="ppx-side"><p><strong>' + esc(name) + '</strong></p><ol class="ppx-version">' + l.map(function (s) { return "<li>" + shortSlide(s) + "</li>"; }).join("") + "</ol></div>"; };
+      if (!n) { return; }
+      d.innerHTML = side("Your file", a.st().slides.map(function (s) { return { title: s.text.title || "", body: (s.text.body || "").split("\n").filter(Boolean) }; })) + side(n, op[n]);
+      body.appendChild(d);
+    }
+  });
+  STEPS.push(function (l) {
+    var m;
+    if ((m = /^\[Resolve conflict (\d+): (My Changes|Changes by Others)\]$/.exec(l))) { return function (slides, ad) { return settle(slides, get(ad, "cf")[m[1] - 1], m[2] === "My Changes" ? "mine" : "theirs"); }; }
+    if ((m = /^\[Restore version: (.+)\]$/.exec(l))) { return function (slides, ad) { return fromVersion(get(ad, "vh").filter(function (v) { return v[0] === m[1]; })[0][2]); }; }
+    if ((m = /^\[Copy slide (\d+) of version (.+) after slide (\d+)\]$/.exec(l))) { return function (slides, ad) { return slides.slice(0, Number(m[3])).concat(fromVersion(get(ad, "vh").filter(function (v) { return v[0] === m[2]; })[0][2], m[1] - 1), slides.slice(Number(m[3]))); }; }
+    if ((m = /^\[Delete slide (\d+) at the end of the work\]$/.exec(l))) { return function (slides) { return slides.filter(function (s, i) { return i !== m[1] - 1; }); }; }
+    return null;
+  });
+  DIDS.push(function (l) {
+    var m = /^\[Resolve conflict (\d+): (My Changes|Changes by Others)\]$/.exec(l), v = /^\[Restore version: (.+)\]$/.exec(l);
+    if (v) { return function (slides, did) { return didAd(did, { vr: v[1] }); }; }
+    return m && function (slides, did) { var r = copy((did.ad || {}).cx || {}); r[m[1] - 1] = m[2] === "My Changes" ? "mine" : "theirs"; return didAd(did, { cx: r }); };
   });
 
   M.exp = { STEPS: STEPS, DIDS: DIDS, VIEW: VIEW, didAd: didAd, deckAd: deckAd, esc: esc, tidy: tidy, low: low, count: count, has: has, copy: copy, ppt: ppt, svgBox: svgBox, piece: piece, rule: rule, ratio: ratio, eachLook: eachLook, flat: flat, lineOf: lineOf, photoArt: photoArt, ICONS: ICONS, PHOTO: PHOTO, putOwn: putOwn, named: named, here: here, INKS: INKS, hexOf: hexOf, r2: r2 };

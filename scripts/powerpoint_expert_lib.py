@@ -57,3 +57,7 @@ def titles_of(slides):
 
 def note(intro, steps, box_, img_, example, wrong, practices, tip_=None):   # the notes topic of a lesson, see Section.lesson()
     return {"intro": f"<p>{intro}</p>", "steps": steps, "box": box_, "img": img_, "example": example, "wrong": wrong, "practice": practices, **({"tip": tip_} if tip_ else {})}
+
+
+def real(html, see):   # an optional step in the real program: every click, and what the learner should see
+    return learn("Optional: try it in PowerPoint", html, after=f"<p><strong>What you should see:</strong> {see}</p>")

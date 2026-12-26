@@ -274,6 +274,43 @@ def section_5():
     write("a-screen-that-works-alone", "A start slide with two buttons, Menu and Map. Each button goes to a slide, and each of these slides has a Home button back to the start. In a kiosk show, clicks beside a button do nothing", p)
 
 
+def who(x, y, n, col, size=20):   # a person with the name under it
+    return [person(x, y, col), text(x, y + 72, n, size=size, bold=True)]
+
+
+def section_6():
+    RO, EM, TO = "#c2410c", "#1d4ed8", "#166534"
+    cover("section-6-work-as-a-team", "Three people work in one shared presentation", [*slide(130, 100, 220, 140, "One file", True, 24), rect(156, 152, 80, 60, "#bfdbfe", "#0891b2", 3), rect(250, 152, 74, 60, "#fde68a"), *who(60, 60, "Rosa", RO), *who(420, 60, "Emil", EM), *who(60, 210, "Tom", TO), arrow("M90 90L126 118", width=5), arrow("M390 90L354 118", width=5), arrow("M90 232L126 214", width=5), text(240, 304, "One file, many people", size=22, bold=True)])
+    p = [head("One file for everybody"), *slide(220, 70, 200, 124, "Report", True, 24), text(320, 146, "OneDrive or", size=19), text(320, 172, "SharePoint", size=19)]
+    for k, (n, col, r, w) in enumerate([("Rosa", RO, "Can edit", ["writes and changes", "slides"]), ("Emil", EM, "Can view", ["reads only"]), ("Tom", TO, "No access", ["cannot open it"])]):
+        x = 16 + k * 206
+        p += [arrow(f"M320 200L{x + 98} 236", width=4), box(x, 242, 196, 212, COLS[k]), *who(x + 98, 272, n, col), text(x + 98, 378, r, size=22, bold=True), *lines(x + 98, 408, w, 19, 26, "middle")]
+    write("one-shared-file", "One report on OneDrive or SharePoint. Rosa can edit: she writes and changes slides. Emil can view: he only reads. Tom has no access: he cannot open it", p)
+    p = [head("Who changed what?"), rect(20, 60, 140, 400, "#f1f5f9")]
+    for k in range(3):
+        p += [*slide(40, 78 + k * 124, 104, 64, "", k == 1), text(90, 164 + k * 124, f"Slide {k + 1}", size=18)] + ([circle(40, 78 + k * 124, 10, "#0ea5e9", "#ffffff", 2)] if k else [])
+    p += [*slide(180, 60, 440, 248, "Prices", True, 26), rect(204, 118, 250, 60, "#ffffff", "#0891b2", 5), text(320, 156, "Coffee 2.60", size=24), rect(404, 100, 54, 28, "#0e7490", "#0e7490", 0), text(431, 120, "Emil", size=18, bold=True, fill="#ffffff"), text(320, 232, "Cake 3.10", size=24), *lines(190, 350, ["Blue dot: something is new here.", "Frame and name: this changed, and who did it.", "Not marked: notes, deleted shapes, comments", "and animations."], 20, 31)]
+    write("who-changed-what", "A list of three slides. Slides 2 and 3 have a blue dot: something is new. On slide 2 there is a frame with the name Emil around Coffee 2.60. Not marked are notes, deleted shapes, comments and animations", p)
+    p = [head("Two people, one sentence"), box(140, 56, 360, 62, BLUE), text(320, 95, "The price is 2.40", size=24, bold=True)]
+    for x, n, col, t, b in ((20, "You", "#0f766e", "The price is 2.50", "My Changes"), (340, "Emil", EM, "The price is 2.60", "Changes by Others")):
+        p += [arrow(f"M{250 if x < 100 else 390} 122L{x + 140} 156", width=4), box(x, 162, 280, 150, COLS[1 if x < 100 else 2]), *who(x + 44, 196, n, col), text(x + 172, 226, t, size=21, bold=True), rect(x + 78, 256, 190, 40, "#ffffff", INK, 2, 6), text(x + 173, 282, b, size=19)]
+    p += [arrow("M160 318L260 354", width=4), arrow("M480 318L380 354", width=4), box(140, 360, 360, 94, GREEN), *lines(320, 398, ["Only one can stay.", "You choose, or you call Emil."], 22, 32, "middle", bold=True)]
+    write("two-people-one-sentence", "The sentence The price is 2.40 is changed by two people. You write 2.50, Emil writes 2.60. PowerPoint asks: My Changes or Changes by Others. Only one can stay. You choose, or you call Emil", p)
+    p = [head("Version History: go back safely"), path("M110 90V400", "none", INK, 5)]
+    for k, (t, n, s, c) in enumerate([("Now", "You", "Slide 3 is gone. Oh no!", RED), ("Today 10:05", "Tom", "Slide 3 was deleted here", AMBER), ("Monday 16:40", "Rosa", "Slide 3 is still good", GREEN)]):
+        y = 62 + k * 122
+        p += [circle(110, y + 50, 14, "#fde047"), box(150, y, 470, 104, c), left(172, y + 42, f"{t}, {n}", 23, bold=True), left(172, y + 78, s, 21)]
+    p += [arrow("M70 356C14 300 14 180 70 116", width=5), text(320, 462, "Copy one slide from Monday, or restore the whole file.", size=21, bold=True)]
+    write("version-history", "A time line with three versions. Now: slide 3 is gone. Today 10:05, Tom: slide 3 was deleted here. Monday 16:40, Rosa: slide 3 is still good. Copy one slide from Monday, or restore the whole file", p)
+    pair("two-copies-of-one-file", "Two copies of one report. Rosa changed slide 2, Emil changed slide 4. With Reuse Slides, the good slides come together in one file", "Two copies become one", ("Two copies", ["Each copy has something", "good. Neither has it all"], lambda x, y: [text(x + 60, y + 18, "Rosa", size=20, bold=True), text(x + 196, y + 18, "Emil", size=20, bold=True), *[q for c in (0, 1) for r in range(4) for q in (rect(x + 14 + c * 136, y + 28 + r * 34, 92, 28, "#fde68a" if (c, r) == (0, 1) else "#bbf7d0" if (c, r) == (1, 3) else "#ffffff"), text(x + 60 + c * 136, y + 48 + r * 34, str(r + 1), size=18))]]),
+         ("One file", ["1. Arrange All: compare", "2. Reuse Slides: bring", "the good slides over"], lambda x, y: [text(x + 130, y + 18, "Final", size=20, bold=True), *[q for r in range(4) for q in (rect(x + 60, y + 28 + r * 34, 140, 28, "#fde68a" if r == 1 else "#bbf7d0" if r == 3 else "#ffffff"), text(x + 130, y + 48 + r * 34, str(r + 1), size=18))]]))
+    p = [head("Names that everybody understands"), box(20, 60, 600, 96, RED), left(44, 96, "\u2717  report_new_FINAL2.pptx", 23), left(44, 132, "Which one is the newest? Nobody knows.", 20), box(20, 170, 600, 96, GREEN), left(44, 206, "\u2713  2026-05-12_cafe-report_v03.pptx", 23, bold=True), left(44, 242, "date  +  topic  +  version", 20)]
+    for k, (a, b) in enumerate([("Draft", "v01, v02"), ("Check", "comments"), ("Sign-off", "Rosa says yes"), ("Library", "good slides")]):
+        x = 14 + k * 156
+        p += [box(x, 300, 126, 120, COLS[k]), text(x + 63, 350, a, size=22, bold=True), text(x + 63, 388, b, size=18)] + ([arrow(f"M{x + 128} 360H{x + 152}", width=4)] if k < 3 else [])
+    write("names-library-and-sign-off", "A bad file name: report_new_FINAL2. Nobody knows which one is the newest. A good file name: 2026-05-12_cafe-report_v03, with date, topic and version. Then four steps: draft, check, sign-off when Rosa says yes, and a library with good slides", p)
+
+
 for _n in range(1, 12):
     if f"section_{_n}" in globals():
         globals()[f"section_{_n}"]()

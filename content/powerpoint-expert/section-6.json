@@ -1,0 +1,2958 @@
+{
+ "lessons": [
+  {
+   "id": "one-shared-file",
+   "title": "One Shared File",
+   "summary": "Put the file in one place, and decide who may edit and who may view.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Five people, five copies",
+     "html": "<p>You send a file to four people. They send four files back. Now you have five versions and a long evening. Share <strong>one</strong> file, and this never happens.</p><!--term--><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Shared file",
+       "say": "One file on the internet that several people can open."
+      },
+      {
+       "word": "Can edit",
+       "say": "The person may change the file."
+      },
+      {
+       "word": "Can view",
+       "say": "The person may only read the file."
+      },
+      {
+       "word": "Coauthoring",
+       "say": "Several people change the same file at the same time."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/one-shared-file.svg",
+      "alt": "One report on OneDrive or SharePoint. Rosa can edit: she writes and changes slides. Emil can view: he only reads. Tom has no access: he cannot open it",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Share > Share",
+      "note": "Save the file on <strong>OneDrive</strong> or <strong>SharePoint</strong> first. Type the name, and choose <strong>Can edit</strong> or <strong>Can view</strong>. To take the rights away again: <strong>Share</strong> &gt; <strong>Manage Access</strong>."
+     },
+     "cheat": [
+      {
+       "code": "OneDrive or SharePoint",
+       "say": "The file must be there"
+      },
+      {
+       "code": "Can edit / Can view",
+       "say": "What a person may do"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The client should read the report, but not change it. Which right do you choose?",
+     "options": [
+      "Can view",
+      "Can edit",
+      "No access",
+      "Owner"
+     ],
+     "answer": 0,
+     "explain": "With Can view, people read and nothing can go wrong.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Give the rights",
+     "html": "<p>Rosa writes the report with you. Emil only wants to read it. Tom left the company.</p><p>Try it: open <strong>Share</strong> and choose a right for each of them.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our cafés in May",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Prices in June",
+        "body": [
+         "Coffee 2.50",
+         "Cake 3.10"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "New opening hours",
+        "body": [
+         "Station Road opens at 6:30"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Next steps",
+        "body": [
+         "Rosa: tell the staff"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:share"
+      ],
+      "ad": {
+       "ppl": [
+        "Rosa",
+        "Emil",
+        "Tom"
+       ],
+       "fm": {
+        "share": {
+         "title": "Share",
+         "label": "Share",
+         "hint": "Who may do what?",
+         "view": "people",
+         "f": [
+          [
+           "Rosa",
+           "Rosa",
+           [
+            "Can edit",
+            "Can view",
+            "No access"
+           ]
+          ],
+          [
+           "Emil",
+           "Emil",
+           [
+            "Can edit",
+            "Can view",
+            "No access"
+           ]
+          ],
+          [
+           "Tom",
+           "Tom",
+           [
+            "Can edit",
+            "Can view",
+            "No access"
+           ]
+          ]
+         ]
+        }
+       }
+      }
+     },
+     "after": "<p>Look at this list again every few months. People change their jobs.</p>",
+     "remember": [
+      "Share one file. Do not send copies.",
+      "Give each person only the rights that they need."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You choose “Anyone with the link can edit”. Who can change your slides?",
+     "options": [
+      "Everybody who gets the link, even from somebody else",
+      "Only the people you know",
+      "Only you",
+      "Nobody"
+     ],
+     "answer": 0,
+     "explain": "A link can be sent on. For work files, choose people by name.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "1. Save it on [[OneDrive]].",
+      "2. Click [[Share]].",
+      "3. Type the [[name]].",
+      "4. Can edit or Can [[view]]"
+     ],
+     "extra": [
+      "paper",
+      "Print"
+     ],
+     "explain": "At work, the shared place is often called SharePoint or Teams."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: too many rights",
+     "html": "<p>Tom does not work here any more, but he can still change the report. Emil only reads it.</p><ol><li>Tom gets <strong>No access</strong>.</li><li>Emil gets <strong>Can view</strong>.</li><li>Rosa still writes, so do not change her right.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our cafés in May",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Prices in June",
+        "body": [
+         "Coffee 2.50",
+         "Cake 3.10"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "New opening hours",
+        "body": [
+         "Station Road opens at 6:30"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Next steps",
+        "body": [
+         "Rosa: tell the staff"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:share"
+      ],
+      "ad": {
+       "ppl": [
+        "Rosa",
+        "Emil",
+        "Tom"
+       ],
+       "fm": {
+        "share": {
+         "title": "Share",
+         "label": "Share",
+         "hint": "Everybody can edit. Is this right?",
+         "view": "people",
+         "f": [
+          [
+           "Rosa",
+           "Rosa",
+           [
+            "Can edit",
+            "Can view",
+            "No access"
+           ]
+          ],
+          [
+           "Emil",
+           "Emil",
+           [
+            "Can edit",
+            "Can view",
+            "No access"
+           ]
+          ],
+          [
+           "Tom",
+           "Tom",
+           [
+            "Can edit",
+            "Can view",
+            "No access"
+           ]
+          ]
+         ]
+        }
+       },
+       "fv": {
+        "share": {
+         "Rosa": "Can edit",
+         "Emil": "Can edit",
+         "Tom": "Can edit"
+        }
+       }
+      }
+     },
+     "hint": "Open Share and change two of the three lists.",
+     "checks": [
+      {
+       "type": "form",
+       "label": "Tom cannot open the file",
+       "fail": "{got}.",
+       "of": "share",
+       "want": {
+        "Tom": "No access"
+       }
+      },
+      {
+       "type": "form",
+       "label": "Emil can only read",
+       "fail": "{got}.",
+       "of": "share",
+       "want": {
+        "Emil": "Can view"
+       }
+      },
+      {
+       "type": "form",
+       "label": "Rosa can still edit",
+       "fail": "{got}.",
+       "of": "share",
+       "want": {
+        "Rosa": "Can edit"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Our cafés in May",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Prices in June",
+      "- Coffee 2.50",
+      "- Cake 3.10",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: New opening hours",
+      "- Station Road opens at 6:30",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Next steps",
+      "- Rosa: tell the staff",
+      "[Form share: Tom = No access; Emil = Can view]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a talk for the bank",
+     "html": "<p>Five people get the file <strong>bank-talk</strong>.</p><ol><li><strong>Rosa</strong> and <strong>Nadia</strong> write the slides.</li><li><strong>Emil</strong> checks the numbers and corrects them himself.</li><li><strong>Mina</strong> from the bank reads the slides before the meeting.</li><li><strong>Tom</strong> has nothing to do with it.</li><li>Save as <strong>bank-talk</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "A loan for our new oven",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "What we need",
+        "body": [
+         "40,000 for five years"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:share"
+      ],
+      "ad": {
+       "ppl": [
+        "Rosa",
+        "Nadia",
+        "Emil",
+        "Mina",
+        "Tom"
+       ],
+       "fm": {
+        "share": {
+         "title": "Share",
+         "label": "Share",
+         "hint": "Who needs what? Read the task again.",
+         "view": "people",
+         "f": [
+          [
+           "Rosa",
+           "Rosa",
+           [
+            "Can edit",
+            "Can view",
+            "No access"
+           ]
+          ],
+          [
+           "Nadia",
+           "Nadia",
+           [
+            "Can edit",
+            "Can view",
+            "No access"
+           ]
+          ],
+          [
+           "Emil",
+           "Emil",
+           [
+            "Can edit",
+            "Can view",
+            "No access"
+           ]
+          ],
+          [
+           "Mina",
+           "Mina",
+           [
+            "Can edit",
+            "Can view",
+            "No access"
+           ]
+          ],
+          [
+           "Tom",
+           "Tom",
+           [
+            "Can edit",
+            "Can view",
+            "No access"
+           ]
+          ]
+         ]
+        }
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Who changes something in the file? These people need Can edit.",
+     "checks": [
+      {
+       "type": "form",
+       "label": "Rosa, Nadia and Emil can edit",
+       "fail": "{got}.",
+       "of": "share",
+       "want": {
+        "Rosa": "Can edit",
+        "Nadia": "Can edit",
+        "Emil": "Can edit"
+       }
+      },
+      {
+       "type": "form",
+       "label": "Mina can only read",
+       "fail": "{got}.",
+       "of": "share",
+       "want": {
+        "Mina": "Can view"
+       }
+      },
+      {
+       "type": "form",
+       "label": "Tom has no access",
+       "fail": "{got}.",
+       "of": "share",
+       "want": {
+        "Tom": "No access"
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as bank-talk in the Work folder",
+       "fail": "Save the presentation as bank-talk in the Work folder. Now the file {got}.",
+       "name": "bank-talk",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: A loan for our new oven",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What we need",
+      "- 40,000 for five years",
+      "[Form share: Rosa = Can edit; Nadia = Can edit; Emil = Can edit; Mina = Can view; Tom = No access]",
+      "[Save as bank-talk in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: one owner",
+      "note": "One person is the owner of the file. This person decides at the end, and cleans up. Write the name on slide 1 or in the notes."
+     }
+    }
+   ]
+  },
+  {
+   "id": "who-changed-what",
+   "title": "Who Changed What?",
+   "summary": "Find what other people changed while you were away.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Good morning, what is new?",
+     "html": "<p>You come back to the file on Monday. Three people worked on it at the weekend. You do not have to read all the slides again. PowerPoint shows you what is new.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Unread changes",
+       "say": "Changes that other people made, and that you have not seen yet."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/who-changed-what.svg",
+      "alt": "A list of three slides. Slides 2 and 3 have a blue dot: something is new. On slide 2 there is a frame with the name Emil around Coffee 2.60. Not marked are notes, deleted shapes, comments and animations",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Review > Show Changes",
+      "note": "Slides with something new have a blue dot in the list. Click the slide: a frame shows what is new. This works in Microsoft 365, when all the people use it or PowerPoint for the web."
+     },
+     "cheat": [
+      {
+       "code": "Blue dot",
+       "say": "This slide has something new"
+      },
+      {
+       "code": "Frame",
+       "say": "This part changed"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A slide has a blue dot in the list. What does this mean?",
+     "options": [
+      "Somebody changed it, and you have not seen it yet",
+      "The slide is hidden",
+      "The slide has a video",
+      "There is a mistake"
+     ],
+     "answer": 0,
+     "explain": "When you have looked at the slide, the mark goes away.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Follow the dots",
+     "html": "<p>Try it: click slide 2 and open <strong>Changes</strong>. Who changed something, and what? Tick <strong>Read</strong>. Then do the same on slide 4.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our cafés in May",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Prices in June",
+        "body": [
+         "Coffee 2.60",
+         "Cake 3.10"
+        ],
+        "ad": {
+         "rv": [
+          {
+           "by": "Emil",
+           "w": "Content",
+           "t": "He changed the price of coffee from 2.50 to 2.60"
+          }
+         ]
+        }
+       },
+       {
+        "layout": "content",
+        "title": "New opening hours",
+        "body": [
+         "Station Road opens at 6:30"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Next steps for everybody",
+        "body": [
+         "Rosa: tell the staff"
+        ],
+        "ad": {
+         "rv": [
+          {
+           "by": "Rosa",
+           "w": "Title",
+           "t": "She wrote a new title"
+          },
+          {
+           "by": "Rosa",
+           "w": "Content",
+           "t": "new notes",
+           "no": true
+          }
+         ]
+        }
+       }
+      ],
+      "at": 2,
+      "tools": [
+       "show"
+      ],
+      "adv": [
+       "changes"
+      ]
+     },
+     "after": "<p>In PowerPoint you do not need a tick. The mark goes away after you have opened the slide.</p>",
+     "remember": [
+      "Look at the blue dots before you start to work.",
+      "PowerPoint does not mark everything. Tell your team about big changes."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Emil deletes a picture and writes new notes. Does PowerPoint mark this for you?",
+     "options": [
+      "No, so Emil should tell the team",
+      "Yes, with two blue dots",
+      "Yes, by email",
+      "Only on Mondays"
+     ],
+     "answer": 0,
+     "explain": "PowerPoint does not mark notes, deleted shapes, comments and animations.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules.",
+     "code": [
+      "Blue dot: [[new]] change",
+      "Frame: [[what]] changed",
+      "Notes are [[not]] marked.",
+      "Tell your [[team]]."
+     ],
+     "extra": [
+      "old",
+      "always"
+     ],
+     "explain": "A short message in the team chat is enough: “I deleted slide 7.”"
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a wrong price",
+     "html": "<p>The new price of coffee is <strong>2.50</strong>. Emil wrote something else.</p><ol><li>Find the change of Emil and correct the price in the first line to <strong>Coffee 2.50</strong>.</li><li>Tick <strong>Read</strong> on slide 2.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our cafés in May",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Prices in June",
+        "body": [
+         "Coffee 2.60",
+         "Cake 3.10"
+        ],
+        "ad": {
+         "rv": [
+          {
+           "by": "Emil",
+           "w": "Content",
+           "t": "He changed the price of coffee from 2.50 to 2.60"
+          }
+         ]
+        }
+       },
+       {
+        "layout": "content",
+        "title": "New opening hours",
+        "body": [
+         "Station Road opens at 6:30"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Next steps for everybody",
+        "body": [
+         "Rosa: tell the staff"
+        ],
+        "ad": {
+         "rv": [
+          {
+           "by": "Rosa",
+           "w": "Title",
+           "t": "She wrote a new title"
+          },
+          {
+           "by": "Rosa",
+           "w": "Content",
+           "t": "new notes",
+           "no": true
+          }
+         ]
+        }
+       }
+      ],
+      "tools": [
+       "show"
+      ],
+      "adv": [
+       "changes"
+      ]
+     },
+     "hint": "The blue dots show you where to look.",
+     "checks": [
+      {
+       "type": "text",
+       "label": "Coffee is 2.50 again",
+       "fail": "Now it is {got}.",
+       "slide": 2,
+       "box": "body",
+       "line": 1,
+       "is": "Coffee 2.50"
+      },
+      {
+       "type": "read",
+       "label": "You have looked at slide 2",
+       "fail": "{got}.",
+       "slides": [
+        2
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Our cafés in May",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Prices in June",
+      "- Coffee 2.50",
+      "- Cake 3.10",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: New opening hours",
+      "- Station Road opens at 6:30",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Next steps for everybody",
+      "- Rosa: tell the staff",
+      "[Set slide 2: Read on]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: Monday morning",
+     "html": "<ol><li>Look at the changes on slides 2 and 4, and tick <strong>Read</strong> on both.</li><li>Open <strong>Questions</strong> and answer the three questions.</li><li>Save as <strong>may-report</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our cafés in May",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Prices in June",
+        "body": [
+         "Coffee 2.60",
+         "Cake 3.10"
+        ],
+        "ad": {
+         "rv": [
+          {
+           "by": "Emil",
+           "w": "Content",
+           "t": "He changed the price of coffee from 2.50 to 2.60"
+          }
+         ]
+        }
+       },
+       {
+        "layout": "content",
+        "title": "New opening hours",
+        "body": [
+         "Station Road opens at 6:30"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Next steps for everybody",
+        "body": [
+         "Rosa: tell the staff"
+        ],
+        "ad": {
+         "rv": [
+          {
+           "by": "Rosa",
+           "w": "Title",
+           "t": "She wrote a new title"
+          },
+          {
+           "by": "Rosa",
+           "w": "Content",
+           "t": "new notes",
+           "no": true
+          }
+         ]
+        }
+       }
+      ],
+      "tools": [
+       "show"
+      ],
+      "adv": [
+       "changes",
+       "form:look"
+      ],
+      "ad": {
+       "fm": {
+        "look": {
+         "title": "What do you know now?",
+         "label": "Questions",
+         "f": [
+          [
+           "who",
+           "Who changed the price?",
+           [
+            "Emil",
+            "Rosa",
+            "Tom"
+           ]
+          ],
+          [
+           "old",
+           "What was the price before?",
+           [
+            "2.40",
+            "2.50",
+            "2.60"
+           ]
+          ],
+          [
+           "title",
+           "Who wrote the new title on slide 4?",
+           [
+            "Emil",
+            "Rosa",
+            "Tom"
+           ]
+          ]
+         ]
+        }
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "The box Changes says who did what.",
+     "checks": [
+      {
+       "type": "read",
+       "label": "You have looked at both slides",
+       "fail": "{got}.",
+       "slides": [
+        2,
+        4
+       ]
+      },
+      {
+       "type": "form",
+       "label": "The three answers are right",
+       "fail": "{got}.",
+       "of": "look",
+       "want": {
+        "who": "Emil",
+        "old": "2.50",
+        "title": "Rosa"
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as may-report in the Work folder",
+       "fail": "Save the presentation as may-report in the Work folder. Now the file {got}.",
+       "name": "may-report",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Our cafés in May",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Prices in June",
+      "- Coffee 2.60",
+      "- Cake 3.10",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: New opening hours",
+      "- Station Road opens at 6:30",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Next steps for everybody",
+      "- Rosa: tell the staff",
+      "[Set slide 2: Read on]",
+      "[Set slide 4: Read on]",
+      "[Form look: who = Emil; old = 2.50; title = Rosa]",
+      "[Save as may-report in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: a change log",
+      "note": "For a big project, keep one hidden slide with three columns: date, name, change. Everybody writes one line. After two months, it saves you hours."
+     }
+    }
+   ]
+  },
+  {
+   "id": "when-two-people-change-the-same-thing",
+   "title": "When Two People Change the Same Thing",
+   "summary": "Solve a conflict and keep the right version.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Only one can stay",
+     "html": "<p>You had no internet on the train, and you changed the price. At the same time, Emil changed it too. When your computer is online again, PowerPoint asks: which one is right?</p><!--term-->",
+     "terms": [
+      {
+       "word": "Conflict",
+       "say": "Two people have changed the same thing in different ways."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/two-people-one-sentence.svg",
+      "alt": "The sentence The price is 2.40 is changed by two people. You write 2.50, Emil writes 2.60. PowerPoint asks: My Changes or Changes by Others. Only one can stay. You choose, or you call Emil",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Save > Resolve Conflicts",
+      "note": "You see <strong>My Changes</strong> and <strong>Changes by Others</strong> side by side. Choose one, click <strong>Next</strong>, and at the end <strong>Done</strong>."
+     },
+     "cheat": [
+      {
+       "code": "My Changes",
+       "say": "Your version stays"
+      },
+      {
+       "code": "Changes by Others",
+       "say": "The version of the other person stays"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You change slide 2, and Emil changes slide 5 at the same time. Is this a conflict?",
+     "options": [
+      "No, PowerPoint puts both together",
+      "Yes, always",
+      "Yes, and one of you loses everything",
+      "Only if you use a Mac"
+     ],
+     "answer": 0,
+     "explain": "A conflict needs the same thing in the same place.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Two conflicts",
+     "html": "<p>Try it: open <strong>Resolve Conflicts</strong>. For the first conflict, you do not know the price. The rule says: ask. Emil answers: “2.60, the boss said it today.”</p><p>Choose the right one, click <strong>Next</strong>, and decide about the title.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Prices in June",
+        "body": [
+         "Coffee 2.40",
+         "Cake 3.10"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Opening hours",
+        "body": [
+         "Station Road only"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "conflicts"
+      ],
+      "ad": {
+       "cf": [
+        {
+         "slide": 1,
+         "by": "Emil",
+         "box": "body",
+         "line": 1,
+         "mine": "Coffee 2.50",
+         "theirs": "Coffee 2.60"
+        },
+        {
+         "slide": 2,
+         "by": "Rosa",
+         "box": "title",
+         "mine": "Opening hours",
+         "theirs": "We open at 6:30 from June"
+        }
+       ]
+      }
+     },
+     "after": "<p>Good words are better than your own words. The title of Rosa says more, so take it.</p>",
+     "remember": [
+      "Before you choose, ask the other person.",
+      "Work on different slides, and there are fewer conflicts."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You always click My Changes, because it is faster. What happens?",
+     "options": [
+      "The work of the others is lost",
+      "Everybody is happy",
+      "Both versions stay",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "Every time, the change of another person goes away. Look at both first.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules.",
+     "code": [
+      "Two versions: [[conflict]]",
+      "Not sure? [[Ask]] first.",
+      "Work on [[different]] slides.",
+      "Then click [[Done]]."
+     ],
+     "extra": [
+      "Delete",
+      "same"
+     ],
+     "explain": "Many teams write a name on each slide: this person works on it."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: an old price",
+     "html": "<p>You chose your own price too fast. A message from Emil says: <strong>Coffee is 2.60. The boss said it today.</strong></p><ol><li>Open <strong>Resolve Conflicts</strong> and choose the right version for conflict 1.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Prices in June",
+        "body": [
+         "Coffee 2.50",
+         "Cake 3.10"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "conflicts"
+      ],
+      "ad": {
+       "cf": [
+        {
+         "slide": 1,
+         "by": "Emil",
+         "box": "body",
+         "line": 1,
+         "mine": "Coffee 2.50",
+         "theirs": "Coffee 2.60"
+        }
+       ],
+       "cx": {
+        "0": "mine"
+       }
+      }
+     },
+     "hint": "You can still change your choice.",
+     "checks": [
+      {
+       "type": "settled",
+       "label": "The conflict has the right answer",
+       "fail": "{got}.",
+       "slide": 1,
+       "want": [
+        "theirs"
+       ],
+       "why": [
+        "the boss said 2.60"
+       ]
+      },
+      {
+       "type": "text",
+       "label": "The slide says 2.60",
+       "fail": "Now it is {got}.",
+       "slide": 1,
+       "box": "body",
+       "line": 1,
+       "is": "Coffee 2.60"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Prices in June",
+      "- Coffee 2.50",
+      "- Cake 3.10",
+      "[Resolve conflict 1: Changes by Others]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the oven",
+     "html": "<p>You know this:</p><ul><li>The price with delivery is the right one.</li><li>A title should say what to do.</li></ul><ol><li>Solve both conflicts.</li><li>Save as <strong>oven</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "A new oven",
+        "subtitle": "For the bakery"
+       },
+       {
+        "layout": "content",
+        "title": "What it costs",
+        "body": [
+         "The oven costs a lot",
+         "We pay in three parts"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Next step",
+        "body": [
+         "Delivery takes four weeks"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "conflicts"
+      ],
+      "ad": {
+       "cf": [
+        {
+         "slide": 2,
+         "by": "Emil",
+         "box": "body",
+         "line": 1,
+         "mine": "The oven costs 8,000",
+         "theirs": "The oven costs 8,900 with delivery"
+        },
+        {
+         "slide": 3,
+         "by": "Nadia",
+         "box": "title",
+         "mine": "Order the oven before 1 July",
+         "theirs": "Oven"
+        }
+       ]
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "After the first conflict, click Next.",
+     "checks": [
+      {
+       "type": "settled",
+       "label": "Both conflicts have the right answer",
+       "fail": "{got}.",
+       "slide": 2,
+       "want": [
+        "theirs",
+        "mine"
+       ],
+       "why": [
+        "the price must include the delivery",
+        "“Oven” does not say what to do"
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as oven in the Work folder",
+       "fail": "Save the presentation as oven in the Work folder. Now the file {got}.",
+       "name": "oven",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: A new oven",
+      "Subtitle: For the bakery",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What it costs",
+      "- The oven costs a lot",
+      "- We pay in three parts",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Next step",
+      "- Delivery takes four weeks",
+      "[Resolve conflict 1: Changes by Others]",
+      "[Resolve conflict 2: My Changes]",
+      "[Save as oven in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: divide the work",
+      "note": "Before you start, write a name in the notes of each slide. Two people on two slides never have a conflict."
+     }
+    }
+   ]
+  },
+  {
+   "id": "version-history",
+   "title": "Version History: Go Back Safely",
+   "summary": "Bring back a lost slide, or the whole file.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Who deleted my slide?",
+     "html": "<p>Slide 3 is gone. You need it in ten minutes. Do not write it again. PowerPoint has kept the older versions of your file.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Version History",
+       "say": "A list of older versions of the file, with time and name."
+      },
+      {
+       "word": "Restore",
+       "say": "To make an older version the newest one again."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/version-history.svg",
+      "alt": "A time line with three versions. Now: slide 3 is gone. Today 10:05, Tom: slide 3 was deleted here. Monday 16:40, Rosa: slide 3 is still good. Copy one slide from Monday, or restore the whole file",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "File > Info > Version History",
+      "note": "You can also click the file name at the top of the window. The file must be on OneDrive or SharePoint. An older version opens in its own window. Click <strong>Restore</strong>, or copy a slide from it."
+     },
+     "cheat": [
+      {
+       "code": "Version History",
+       "say": "Older versions with time and name"
+      },
+      {
+       "code": "Copy one slide",
+       "say": "The rest of the file stays new"
+      },
+      {
+       "code": "Restore",
+       "say": "The whole file goes back"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Only one slide is missing. The other slides have new and good changes. What do you do?",
+     "options": [
+      "Open the old version and copy this one slide",
+      "Restore the old version",
+      "Start again",
+      "Ask everybody to stop working"
+     ],
+     "answer": 0,
+     "explain": "Restore would take away the new changes too.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Look into the past",
+     "html": "<p>Try it: open <strong>Version History</strong>. Click the three versions. In which one is the slide <strong>Our farms</strong>?</p><p>Open slide 2 of your file. Then click <strong>Copy This Slide</strong> beside Our farms.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Where our coffee grows",
+        "subtitle": "A talk for schools"
+       },
+       {
+        "layout": "content",
+        "title": "How a coffee plant grows",
+        "body": [
+         "Three years to the first beans"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Your questions",
+        "body": []
+       }
+      ],
+      "at": 2,
+      "ad": {
+       "vh": [
+        [
+         "Today 10:05",
+         "Tom",
+         [
+          {
+           "layout": "title",
+           "title": "Where our coffee grows",
+           "subtitle": "A talk for schools"
+          },
+          {
+           "layout": "content",
+           "title": "How a coffee plant grows",
+           "body": [
+            "Three years to the first beans"
+           ]
+          },
+          {
+           "layout": "content",
+           "title": "Your questions",
+           "body": []
+          }
+         ]
+        ],
+        [
+         "Monday 16:40",
+         "Rosa",
+         [
+          {
+           "layout": "title",
+           "title": "Where our coffee grows",
+           "subtitle": "A talk for schools"
+          },
+          {
+           "layout": "content",
+           "title": "How a coffee plant grows",
+           "body": [
+            "Three years to the first beans"
+           ]
+          },
+          {
+           "layout": "content",
+           "title": "Our farms",
+           "body": [
+            "Two farms in Peru",
+            "One farm in Rwanda"
+           ]
+          },
+          {
+           "layout": "content",
+           "title": "Your questions",
+           "body": []
+          }
+         ]
+        ],
+        [
+         "Friday 9:10",
+         "Rosa",
+         [
+          {
+           "layout": "title",
+           "title": "Where our coffee grows",
+           "subtitle": "A talk for schools"
+          },
+          {
+           "layout": "content",
+           "title": "How a coffee plant grows",
+           "body": [
+            "Three years to the first beans"
+           ]
+          }
+         ]
+        ]
+       ]
+      },
+      "tools": [
+       "new",
+       "delete",
+       "move"
+      ],
+      "adv": [
+       "versions"
+      ]
+     },
+     "after": "<p>The slide is back, and nothing else has changed.</p>",
+     "remember": [
+      "You can go back. So stay calm.",
+      "Copy one slide if only one slide is broken. Restore the file if everything is broken."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Optional: try it in PowerPoint",
+     "html": "<p>You need a file on OneDrive or SharePoint.</p><ol><li>Open a presentation that you have changed on several days.</li><li>Click the file name at the top of the window, then <strong>Version History</strong>.</li><li>Click an older version. It opens in its own window.</li><li>Select one slide in the list, press <kbd>Ctrl</kbd> + <kbd>C</kbd>, and paste it into your file with <kbd>Ctrl</kbd> + <kbd>V</kbd>. Then undo it.</li></ol>",
+     "after": "<p><strong>What you should see:</strong> A list of dates and names. The old version has the button <strong>Restore</strong> at the top. If the list is empty, the file is only on your computer.</p>"
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You restore the version of Monday. Then you see that this was wrong. Can you go back?",
+     "options": [
+      "Yes, the version before is in the list too",
+      "No, it is gone for ever",
+      "Only with a password",
+      "Only on Mondays"
+     ],
+     "answer": 0,
+     "explain": "Restoring makes a new version. The others stay in the list.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the choice.",
+     "code": [
+      "One slide is lost: [[copy]] it.",
+      "All is broken: [[restore]] it.",
+      "Find it: File > [[Info]]",
+      "The file is on [[OneDrive]]."
+     ],
+     "extra": [
+      "print",
+      "paper"
+     ],
+     "explain": "Version History needs a file on OneDrive or SharePoint."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a broken file",
+     "html": "<p>Tom’s cat walked over the keyboard this morning, and AutoSave saved everything.</p><ol><li>Find the last good version.</li><li><strong>Restore</strong> it.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "asdf",
+        "subtitle": ""
+       },
+       {
+        "layout": "content",
+        "title": "How a coffee plant grows",
+        "body": [
+         "xxxx"
+        ]
+       }
+      ],
+      "ad": {
+       "vh": [
+        [
+         "Today 8:30",
+         "Tom",
+         [
+          {
+           "layout": "title",
+           "title": "asdf",
+           "subtitle": ""
+          },
+          {
+           "layout": "content",
+           "title": "How a coffee plant grows",
+           "body": [
+            "xxxx"
+           ]
+          }
+         ]
+        ],
+        [
+         "Monday 16:40",
+         "Rosa",
+         [
+          {
+           "layout": "title",
+           "title": "Where our coffee grows",
+           "subtitle": "A talk for schools"
+          },
+          {
+           "layout": "content",
+           "title": "How a coffee plant grows",
+           "body": [
+            "Three years to the first beans"
+           ]
+          },
+          {
+           "layout": "content",
+           "title": "Our farms",
+           "body": [
+            "Two farms in Peru",
+            "One farm in Rwanda"
+           ]
+          },
+          {
+           "layout": "content",
+           "title": "Your questions",
+           "body": []
+          }
+         ]
+        ],
+        [
+         "Friday 9:10",
+         "Rosa",
+         [
+          {
+           "layout": "title",
+           "title": "Where our coffee grows",
+           "subtitle": "A talk for schools"
+          },
+          {
+           "layout": "content",
+           "title": "How a coffee plant grows",
+           "body": [
+            "Three years to the first beans"
+           ]
+          }
+         ]
+        ]
+       ]
+      },
+      "tools": [
+       "new",
+       "delete",
+       "move"
+      ],
+      "adv": [
+       "versions"
+      ]
+     },
+     "hint": "Friday has only two slides. Which version has all four?",
+     "checks": [
+      {
+       "type": "restored",
+       "label": "The version of Monday is back",
+       "fail": "{got}.",
+       "slide": 1,
+       "is": "Monday 16:40"
+      },
+      {
+       "type": "order",
+       "label": "All four slides are there",
+       "fail": "The titles of the slides are not the ones the task asks for. Look at the list again.",
+       "is": [
+        "Where our coffee grows",
+        "How a coffee plant grows",
+        "Our farms",
+        "Your questions"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: asdf",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: How a coffee plant grows",
+      "- xxxx",
+      "[Restore version: Monday 16:40]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: bring one slide back",
+     "html": "<p>You wrote a new title on slide 2 today. This title must stay.</p><ol><li>Copy only the slide <strong>Our farms</strong> from <strong>Monday 16:40</strong>.</li><li>It comes after <strong>Coffee needs patience</strong>. So open this slide first.</li><li>Do not restore the whole file.</li><li>Save as <strong>school-talk</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Where our coffee grows",
+        "subtitle": "A talk for schools"
+       },
+       {
+        "layout": "content",
+        "title": "Coffee needs patience",
+        "body": [
+         "Three years to the first beans"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Your questions",
+        "body": []
+       }
+      ],
+      "ad": {
+       "vh": [
+        [
+         "Today 10:05",
+         "Tom",
+         [
+          {
+           "layout": "title",
+           "title": "Where our coffee grows",
+           "subtitle": "A talk for schools"
+          },
+          {
+           "layout": "content",
+           "title": "How a coffee plant grows",
+           "body": [
+            "Three years to the first beans"
+           ]
+          },
+          {
+           "layout": "content",
+           "title": "Your questions",
+           "body": []
+          }
+         ]
+        ],
+        [
+         "Monday 16:40",
+         "Rosa",
+         [
+          {
+           "layout": "title",
+           "title": "Where our coffee grows",
+           "subtitle": "A talk for schools"
+          },
+          {
+           "layout": "content",
+           "title": "How a coffee plant grows",
+           "body": [
+            "Three years to the first beans"
+           ]
+          },
+          {
+           "layout": "content",
+           "title": "Our farms",
+           "body": [
+            "Two farms in Peru",
+            "One farm in Rwanda"
+           ]
+          },
+          {
+           "layout": "content",
+           "title": "Your questions",
+           "body": []
+          }
+         ]
+        ],
+        [
+         "Friday 9:10",
+         "Rosa",
+         [
+          {
+           "layout": "title",
+           "title": "Where our coffee grows",
+           "subtitle": "A talk for schools"
+          },
+          {
+           "layout": "content",
+           "title": "How a coffee plant grows",
+           "body": [
+            "Three years to the first beans"
+           ]
+          }
+         ]
+        ]
+       ]
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      },
+      "tools": [
+       "new",
+       "delete",
+       "move"
+      ],
+      "adv": [
+       "versions"
+      ]
+     },
+     "hint": "Click slide 2 in the list. Then open Version History.",
+     "checks": [
+      {
+       "type": "order",
+       "label": "The slide is back in its place, and the new title is still there",
+       "fail": "The titles of the slides are not the ones the task asks for. Look at the list again.",
+       "is": [
+        "Where our coffee grows",
+        "Coffee needs patience",
+        "Our farms",
+        "Your questions"
+       ]
+      },
+      {
+       "type": "restored",
+       "label": "The rest of the file is new",
+       "fail": "{got}.",
+       "slide": 1,
+       "is": null
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as school-talk in the Work folder",
+       "fail": "Save the presentation as school-talk in the Work folder. Now the file {got}.",
+       "name": "school-talk",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Where our coffee grows",
+      "Subtitle: A talk for schools",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Coffee needs patience",
+      "- Three years to the first beans",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Your questions",
+      "[Copy slide 3 of version Monday 16:40 after slide 2]",
+      "[Save as school-talk in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: name your milestones",
+      "note": "Before a big change, save a copy with a clear name, such as <strong>v05-before-new-design</strong>. You find it faster than a time in a long list."
+     }
+    }
+   ]
+  },
+  {
+   "id": "two-copies-of-one-file",
+   "title": "Two Copies of One File",
+   "summary": "Compare two copies and make one good file from them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "It happens to everybody",
+     "html": "<p>Emil did not get the link, so he worked on an old copy. Now you have two files, and both have something good. The old button <strong>Compare</strong> is gone. But you do not need it.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Arrange All",
+       "say": "The command that shows two files side by side."
+      },
+      {
+       "word": "Reuse Slides",
+       "say": "The command that copies slides from another file."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/two-copies-of-one-file.svg",
+      "alt": "Two copies of one report. Rosa changed slide 2, Emil changed slide 4. With Reuse Slides, the good slides come together in one file",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "View > Arrange All, and Home > New Slide > Reuse Slides",
+      "note": "The old command <strong>Compare</strong> is no longer in Microsoft 365. Put both windows side by side, and copy the slides that you need."
+     },
+     "cheat": [
+      {
+       "code": "View > Arrange All",
+       "say": "Both files side by side"
+      },
+      {
+       "code": "Reuse Slides",
+       "say": "Bring slides from the other file"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which file do you use as the final one?",
+     "options": [
+      "The one with more good slides, and bring the rest over",
+      "The one with the longer name",
+      "Both, one after the other",
+      "A new empty one"
+     ],
+     "answer": 0,
+     "explain": "This way you have the least work.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Side by side",
+     "html": "<p>Try it: open <strong>Arrange All</strong> and compare the two files. Which slide do you not have? Which slide is different?</p><p>Then open the last slide, choose <strong>Reuse Slides</strong> and bring the missing one over.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our cafés in May",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Prices go up by 10 cents",
+        "body": [
+         "Coffee 2.60",
+         "Cake 3.20"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "New opening hours",
+        "body": [
+         "Station Road opens at 6:30"
+        ]
+       }
+      ],
+      "at": 3,
+      "ad": {
+       "op": {
+        "report-emil.pptx": [
+         {
+          "layout": "title",
+          "title": "Our cafés in May",
+          "subtitle": "Thimble Hill Coffee Roasters"
+         },
+         {
+          "layout": "content",
+          "title": "Prices in June",
+          "body": [
+           "Coffee 2.50",
+           "Cake 3.10"
+          ]
+         },
+         {
+          "layout": "content",
+          "title": "New opening hours",
+          "body": [
+           "Station Road opens at 6:30"
+          ]
+         },
+         {
+          "layout": "content",
+          "title": "Emil: we need a second oven",
+          "body": [
+           "Bread is empty at eleven",
+           "An oven costs 8,900"
+          ]
+         }
+        ]
+       }
+      },
+      "tools": [
+       "delete",
+       "move"
+      ],
+      "adv": [
+       "sidebyside",
+       "reuse"
+      ]
+     },
+     "after": "<p>Emil’s slide has your colours at once, because you did not keep the source formatting.</p>",
+     "remember": [
+      "Compare first, then bring the good slides over.",
+      "At the end, delete the second copy."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "In both files, slide 2 is different. What do you do?",
+     "options": [
+      "Bring the other one over, compare, and keep the better one",
+      "Delete both",
+      "Keep both in the final version",
+      "Send both to the client"
+     ],
+     "answer": 0,
+     "explain": "Put them one after the other. Then it is easy to decide.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "1. View > [[Arrange]] All",
+      "2. Find what is [[different]].",
+      "3. [[Reuse]] Slides",
+      "4. Delete the [[second]] copy."
+     ],
+     "extra": [
+      "Print",
+      "newest"
+     ],
+     "explain": "The last step is important. Otherwise, somebody works on the old copy again."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a slide is missing",
+     "html": "<p>Somebody says that the file is complete. It is not: the idea of Emil is not in it.</p><ol><li>Compare the two files.</li><li>Bring the slide <strong>Emil: we need a second oven</strong> to the end of your file.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our cafés in May",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Prices go up by 10 cents",
+        "body": [
+         "Coffee 2.60",
+         "Cake 3.20"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "New opening hours",
+        "body": [
+         "Station Road opens at 6:30"
+        ]
+       }
+      ],
+      "ad": {
+       "op": {
+        "report-emil.pptx": [
+         {
+          "layout": "title",
+          "title": "Our cafés in May",
+          "subtitle": "Thimble Hill Coffee Roasters"
+         },
+         {
+          "layout": "content",
+          "title": "Prices in June",
+          "body": [
+           "Coffee 2.50",
+           "Cake 3.10"
+          ]
+         },
+         {
+          "layout": "content",
+          "title": "New opening hours",
+          "body": [
+           "Station Road opens at 6:30"
+          ]
+         },
+         {
+          "layout": "content",
+          "title": "Emil: we need a second oven",
+          "body": [
+           "Bread is empty at eleven",
+           "An oven costs 8,900"
+          ]
+         }
+        ]
+       }
+      },
+      "at": 3,
+      "tools": [
+       "delete",
+       "move"
+      ],
+      "adv": [
+       "sidebyside",
+       "reuse"
+      ]
+     },
+     "hint": "The new slide comes after the slide that is open. Open slide 3.",
+     "checks": [
+      {
+       "type": "order",
+       "label": "The slide of Emil is at the end",
+       "fail": "The titles of the slides are not the ones the task asks for. Look at the list again.",
+       "is": [
+        "Our cafés in May",
+        "Prices go up by 10 cents",
+        "New opening hours",
+        "Emil: we need a second oven"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Our cafés in May",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Prices go up by 10 cents",
+      "- Coffee 2.60",
+      "- Cake 3.20",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: New opening hours",
+      "- Station Road opens at 6:30",
+      "[Reuse Slides after slide 3: report-emil.pptx, slides 4]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: one summer menu",
+     "html": "<ol><li>Compare your file with the file of Nadia.</li><li>Her slide <strong>Cold drinks</strong> is better: it has two drinks. Bring it over, after your slide <strong>Cold drinks</strong>.</li><li>Delete your old slide <strong>Cold drinks</strong>.</li><li>Bring her slide <strong>Ice cream</strong> to the end.</li><li>Save as <strong>summer-menu</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Summer menu",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Cold drinks",
+        "body": [
+         "Cold brew"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Cakes",
+        "body": [
+         "Plum cake"
+        ]
+       }
+      ],
+      "ad": {
+       "op": {
+        "menu-nadia.pptx": [
+         {
+          "layout": "title",
+          "title": "Summer menu",
+          "subtitle": "Draft"
+         },
+         {
+          "layout": "content",
+          "title": "Cold drinks",
+          "body": [
+           "Cold brew",
+           "Iced tea with mint"
+          ]
+         },
+         {
+          "layout": "content",
+          "title": "Ice cream",
+          "body": [
+           "Hazelnut",
+           "Lemon"
+          ]
+         }
+        ]
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      },
+      "tools": [
+       "delete",
+       "move"
+      ],
+      "adv": [
+       "sidebyside",
+       "reuse"
+      ]
+     },
+     "hint": "Open your slide Cold drinks first. After the new one is there, delete the old one.",
+     "checks": [
+      {
+       "type": "order",
+       "label": "The four slides are there in the right order",
+       "fail": "The titles of the slides are not the ones the task asks for. Look at the list again.",
+       "is": [
+        "Summer menu",
+        "Cold drinks",
+        "Cakes",
+        "Ice cream"
+       ]
+      },
+      {
+       "type": "text",
+       "label": "Slide 2 has both cold drinks",
+       "fail": "Now it is {got}.",
+       "slide": 2,
+       "box": "body",
+       "line": 2,
+       "is": "Iced tea with mint"
+      },
+      {
+       "type": "text",
+       "label": "Slide 1 is still yours",
+       "fail": "Now it is {got}.",
+       "slide": 1,
+       "box": "subtitle",
+       "is": "Thimble Hill Coffee Roasters"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as summer-menu in the Work folder",
+       "fail": "Save the presentation as summer-menu in the Work folder. Now the file {got}.",
+       "name": "summer-menu",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Summer menu",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Cold drinks",
+      "- Cold brew",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Cakes",
+      "- Plum cake",
+      "[Reuse Slides after slide 3: menu-nadia.pptx, slides 3]",
+      "[Reuse Slides after slide 2: menu-nadia.pptx, slides 2]",
+      "[Delete slide 2 at the end of the work]",
+      "[Save as summer-menu in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: close the second file",
+      "note": "Rename the second copy to <strong>OLD-do-not-use</strong> on the same day, or delete it. Send the link to the shared file to everybody."
+     }
+    }
+   ]
+  },
+  {
+   "id": "names-library-and-sign-off",
+   "title": "File Names, a Slide Library and Sign-off",
+   "summary": "Bring order to your files, and finish a project properly.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "report_new_FINAL2_really",
+     "html": "<p>Everybody has such a file. In a team, it costs hours. A simple pattern for the names, one folder with good slides, and a clear yes at the end: that is all you need.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Version number",
+       "say": "A number in the file name, such as v03, that says how new a file is."
+      },
+      {
+       "word": "Slide library",
+       "say": "A folder with finished slides that everybody may use."
+      },
+      {
+       "word": "Final version",
+       "say": "The version after the sign-off. Nobody changes it any more."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/names-library-and-sign-off.svg",
+      "alt": "A bad file name: report_new_FINAL2. Nobody knows which one is the newest. A good file name: 2026-05-12_cafe-report_v03, with date, topic and version. Then four steps: draft, check, sign-off when Rosa says yes, and a library with good slides",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "File > Save a Copy",
+      "note": "Use the same pattern for all the files of a project. For the sign-off, save a PDF too: nobody can change it by accident."
+     },
+     "cheat": [
+      {
+       "code": "2026-05-12_cafe-report_v03",
+       "say": "Date, topic, version"
+      },
+      {
+       "code": "Year first",
+       "say": "The computer then sorts the files by date"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does the year come first in the date?",
+     "options": [
+      "Then the files are in the right order in the folder",
+      "Because it looks nice",
+      "PowerPoint needs it",
+      "To make the name longer"
+     ],
+     "answer": 0,
+     "explain": "2026-05-12 comes after 2026-04-30. With 12-05-2026, the order is wrong.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Three small habits",
+     "html": "<p>Try it: open <strong>File Name</strong> and write a name for the third version of this talk. Then open <strong>Sign-off</strong> and answer the questions.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our cafés in May",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Prices in June",
+        "body": [
+         "Coffee 2.50",
+         "Cake 3.10"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:name",
+       "form:signoff"
+      ],
+      "ad": {
+       "fm": {
+        "name": {
+         "title": "The name of the file",
+         "label": "File Name",
+         "hint": "Pattern: date_topic_version, for example 2026-05-12_cafe-report_v03",
+         "f": [
+          [
+           "n",
+           "File name",
+           "text",
+           60
+          ]
+         ]
+        },
+        "signoff": {
+         "title": "Sign-off",
+         "label": "Sign-off",
+         "f": [
+          [
+           "who",
+           "Who says yes?",
+           [
+            "Rosa, the owner",
+            "Tom, an intern",
+            "Nobody"
+           ]
+          ],
+          [
+           "how",
+           "How does this person say yes?",
+           [
+            "In writing, with the version number",
+            "With a smile",
+            "They say nothing"
+           ]
+          ],
+          [
+           "then",
+           "What happens after the yes?",
+           [
+            "We save a PDF and stop changing",
+            "Everybody makes a last small change",
+            "We start again"
+           ]
+          ]
+         ]
+        }
+       }
+      }
+     },
+     "after": "<p>The date of today, a short topic and v03. No spaces, no “new” and no “final”.</p>",
+     "remember": [
+      "Date, topic, version: then everybody finds the newest file.",
+      "After the sign-off, nobody changes the file."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Your team makes the same slide “Who we are” again and again. What helps?",
+     "options": [
+      "A slide library: one good slide in a shared folder",
+      "A longer meeting",
+      "Bigger screens",
+      "A new font"
+     ],
+     "answer": 0,
+     "explain": "It is a normal PowerPoint file. Everybody takes slides from it with Reuse Slides.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the pattern.",
+     "code": [
+      "[[2026]]-05-12_menu_v02",
+      "Next version: v[[03]]",
+      "No [[spaces]] in the name",
+      "After the sign-off: save a [[PDF]]"
+     ],
+     "extra": [
+      "FINAL",
+      "2"
+     ],
+     "explain": "With v03 and not v3, version 10 still comes after version 9."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: which one is new?",
+     "html": "<p>The file is called <strong>menu new FINAL2</strong>. It is from <strong>3 June 2026</strong>, the topic is <strong>menu</strong>, and it is version <strong>4</strong>.</p><ol><li>Open <strong>File Name</strong> and write a better name with the pattern.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Menu",
+        "body": [
+         "Coffee",
+         "Cake"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:name"
+      ],
+      "ad": {
+       "fm": {
+        "name": {
+         "title": "The name of the file",
+         "label": "File Name",
+         "hint": "Pattern: date_topic_version, for example 2026-05-12_cafe-report_v03",
+         "f": [
+          [
+           "n",
+           "File name",
+           "text",
+           60
+          ]
+         ]
+        },
+        "signoff": {
+         "title": "Sign-off",
+         "label": "Sign-off",
+         "f": [
+          [
+           "who",
+           "Who says yes?",
+           [
+            "Rosa, the owner",
+            "Tom, an intern",
+            "Nobody"
+           ]
+          ],
+          [
+           "how",
+           "How does this person say yes?",
+           [
+            "In writing, with the version number",
+            "With a smile",
+            "They say nothing"
+           ]
+          ],
+          [
+           "then",
+           "What happens after the yes?",
+           [
+            "We save a PDF and stop changing",
+            "Everybody makes a last small change",
+            "We start again"
+           ]
+          ]
+         ]
+        }
+       },
+       "fv": {
+        "name": {
+         "n": "menu new FINAL2"
+        }
+       }
+      }
+     },
+     "hint": "Year, month, day. June is month 06.",
+     "checks": [
+      {
+       "type": "form",
+       "label": "The name has the date with the year first",
+       "fail": "{got}.",
+       "of": "name",
+       "words": {
+        "n": [
+         "2026-06-03"
+        ]
+       }
+      },
+      {
+       "type": "form",
+       "label": "The name has the topic and the version",
+       "fail": "{got}.",
+       "of": "name",
+       "words": {
+        "n": [
+         "menu",
+         "v04"
+        ]
+       }
+      },
+      {
+       "type": "cleanname",
+       "label": "There are no spaces, and the word final is gone",
+       "fail": "{got}.",
+       "slide": 1
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Menu",
+      "- Coffee",
+      "- Cake",
+      "[Form name: n = 2026-06-03_menu_v04]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: finish the project",
+     "html": "<p>The talk for the bank is ready. It is <strong>12 May 2026</strong>, and this is version <strong>5</strong>.</p><ol><li>Open <strong>File Name</strong>. The topic is <strong>bank-talk</strong>.</li><li>Open <strong>Sign-off</strong> and answer the three questions.</li><li>Save the file as <strong>2026-05-12_bank-talk_v05</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "A loan for our new oven",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "What we need",
+        "body": [
+         "40,000 for five years"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:name",
+       "form:signoff"
+      ],
+      "ad": {
+       "fm": {
+        "name": {
+         "title": "The name of the file",
+         "label": "File Name",
+         "hint": "Pattern: date_topic_version, for example 2026-05-12_cafe-report_v03",
+         "f": [
+          [
+           "n",
+           "File name",
+           "text",
+           60
+          ]
+         ]
+        },
+        "signoff": {
+         "title": "Sign-off",
+         "label": "Sign-off",
+         "f": [
+          [
+           "who",
+           "Who says yes?",
+           [
+            "Rosa, the owner",
+            "Tom, an intern",
+            "Nobody"
+           ]
+          ],
+          [
+           "how",
+           "How does this person say yes?",
+           [
+            "In writing, with the version number",
+            "With a smile",
+            "They say nothing"
+           ]
+          ],
+          [
+           "then",
+           "What happens after the yes?",
+           [
+            "We save a PDF and stop changing",
+            "Everybody makes a last small change",
+            "We start again"
+           ]
+          ]
+         ]
+        }
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Use an underscore _ between the parts, and a hyphen - inside a part.",
+     "checks": [
+      {
+       "type": "form",
+       "label": "The name follows the pattern",
+       "fail": "{got}.",
+       "of": "name",
+       "words": {
+        "n": [
+         "2026-05-12",
+         "bank-talk",
+         "v05"
+        ]
+       }
+      },
+      {
+       "type": "cleanname",
+       "label": "The name has no spaces",
+       "fail": "{got}.",
+       "slide": 1
+      },
+      {
+       "type": "form",
+       "label": "The sign-off is clear",
+       "fail": "{got}.",
+       "of": "signoff",
+       "want": {
+        "who": "Rosa, the owner",
+        "how": "In writing, with the version number",
+        "then": "We save a PDF and stop changing"
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as 2026-05-12_bank-talk_v05 in the Work folder",
+       "fail": "Save the presentation as 2026-05-12_bank-talk_v05 in the Work folder. Now the file {got}.",
+       "name": "2026-05-12_bank-talk_v05",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: A loan for our new oven",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What we need",
+      "- 40,000 for five years",
+      "[Form name: n = 2026-05-12_bank-talk_v05]",
+      "[Form signoff: who = Rosa, the owner; how = In writing, with the version number; then = We save a PDF and stop changing]",
+      "[Save as 2026-05-12_bank-talk_v05 in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: ask for a clear yes",
+      "note": "Write: <strong>Please check version 05. Is it ready for Friday? Yes or no.</strong> “Looks good” is not a sign-off."
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-6-quiz-and-project",
+   "title": "Section 6 Quiz and Project",
+   "summary": "Test yourself, then bring order to the plan of a wedding.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>Now you can:</p><ul><li>share one file and give the right rights</li><li>find what others changed</li><li>solve a conflict</li><li>bring back an old slide</li><li>make one file from two copies</li><li>name files and get a sign-off</li></ul><p>This lesson has a short quiz and a project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Where must a file be, so that several people can work in it at the same time?",
+     "options": [
+      "On OneDrive or SharePoint",
+      "On a USB stick",
+      "In an email",
+      "On paper"
+     ],
+     "answer": 0,
+     "explain": "All the people open the same file there.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a conflict?",
+     "options": [
+      "Two people changed the same thing in different ways",
+      "Two people like different colours",
+      "Two files have the same size",
+      "The internet is slow"
+     ],
+     "answer": 0,
+     "explain": "Only one version can stay, so somebody must choose.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "PowerPoint marks every change, also new notes.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. It does not mark notes, deleted shapes, comments and animations."
+    },
+    {
+     "type": "quiz",
+     "ask": "After a Restore, you can still go back to the version before it.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. It stays in the list."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which file name is best?",
+     "options": [
+      "2026-07-01_wedding_v02",
+      "wedding FINAL new",
+      "aaa",
+      "01.07.26 wedding"
+     ],
+     "answer": 0,
+     "explain": "It has the date with the year first, the topic and the version.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "The client says: “Looks nice!” Is this a sign-off?",
+     "options": [
+      "No, ask for a clear yes to this version",
+      "Yes, start printing",
+      "Yes, if it is Friday",
+      "No, clients never decide"
+     ],
+     "answer": 0,
+     "explain": "A sign-off names the version and says yes.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the table.",
+     "code": [
+      "Read only: Can [[view]]",
+      "Two versions: [[conflict]]",
+      "The past: Version [[History]]",
+      "Slides for all: slide [[library]]",
+      "The clear yes: [[sign-off]]"
+     ],
+     "extra": [
+      "edit",
+      "footer"
+     ],
+     "explain": "Five words from this section."
+    },
+    {
+     "type": "code",
+     "title": "Project: Bluebell Wedding Planners",
+     "html": "<p>Three people work on the plan of a wedding. It is your job to bring order.</p><ol><li>Open <strong>Share</strong>: give <strong>Mina</strong>, <strong>Tom</strong> and <strong>Ida</strong> the right rights. [3]</li><li>Look at the change on slide 2 and tick <strong>Read</strong>. [1]</li><li>Solve the conflict on slide 3. Ida, the bride, knows how many guests come. [2]</li><li>The slide <strong>If it rains</strong> was deleted. Copy it from <strong>Sunday 18:15</strong> and put it after <strong>The day</strong>. Do not restore the whole file. [3]</li><li>It is 1 July 2026 and version 6. Save the file as <strong>2026-07-01_wedding_v06</strong> in the <strong>Work</strong> folder. [3]</li></ol><p>12 marks.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "The wedding of Ida and Noah",
+        "subtitle": "Bluebell Wedding Planners"
+       },
+       {
+        "layout": "content",
+        "title": "The day",
+        "body": [
+         "14:00 Ceremony in the garden",
+         "15:30 Coffee and cake"
+        ],
+        "ad": {
+         "rv": [
+          {
+           "by": "Mina",
+           "w": "Content",
+           "t": "She changed the time of the ceremony from 13:00 to 14:00"
+          }
+         ]
+        }
+       },
+       {
+        "layout": "content",
+        "title": "The dinner",
+        "body": [
+         "60 guests"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Next steps",
+        "body": [
+         "Send the plan to Ida"
+        ]
+       }
+      ],
+      "tools": [
+       "delete",
+       "move"
+      ],
+      "adv": [
+       "form:share",
+       "changes",
+       "conflicts",
+       "versions"
+      ],
+      "ad": {
+       "ppl": [
+        "Mina",
+        "Tom",
+        "Ida"
+       ],
+       "fm": {
+        "share": {
+         "title": "Share",
+         "label": "Share",
+         "hint": "Mina plans with you. Tom is only for the music and reads the plan. Ida is the bride: she reads it too.",
+         "view": "people",
+         "f": [
+          [
+           "Mina",
+           "Mina",
+           [
+            "Can edit",
+            "Can view",
+            "No access"
+           ]
+          ],
+          [
+           "Tom",
+           "Tom",
+           [
+            "Can edit",
+            "Can view",
+            "No access"
+           ]
+          ],
+          [
+           "Ida",
+           "Ida",
+           [
+            "Can edit",
+            "Can view",
+            "No access"
+           ]
+          ]
+         ]
+        }
+       },
+       "fv": {
+        "share": {
+         "Mina": "Can edit",
+         "Tom": "Can edit"
+        }
+       },
+       "cf": [
+        {
+         "slide": 3,
+         "by": "Mina",
+         "box": "body",
+         "line": 1,
+         "mine": "60 guests",
+         "theirs": "72 guests: Ida called on Sunday"
+        }
+       ],
+       "vh": [
+        [
+         "Today 9:20",
+         "Tom",
+         [
+          {
+           "layout": "title",
+           "title": "The wedding of Ida and Noah",
+           "subtitle": "Bluebell Wedding Planners"
+          },
+          {
+           "layout": "content",
+           "title": "The day",
+           "body": [
+            "14:00 Ceremony in the garden",
+            "15:30 Coffee and cake"
+           ]
+          },
+          {
+           "layout": "content",
+           "title": "The dinner",
+           "body": [
+            "60 guests"
+           ]
+          },
+          {
+           "layout": "content",
+           "title": "Next steps",
+           "body": [
+            "Send the plan to Ida"
+           ]
+          }
+         ]
+        ],
+        [
+         "Sunday 18:15",
+         "Mina",
+         [
+          {
+           "layout": "title",
+           "title": "The wedding of Ida and Noah",
+           "subtitle": "Bluebell Wedding Planners"
+          },
+          {
+           "layout": "content",
+           "title": "The day",
+           "body": [
+            "13:00 Ceremony in the garden",
+            "15:30 Coffee and cake"
+           ]
+          },
+          {
+           "layout": "content",
+           "title": "If it rains",
+           "body": [
+            "We use the glass house",
+            "It has room for 80 people"
+           ]
+          },
+          {
+           "layout": "content",
+           "title": "The dinner",
+           "body": [
+            "60 guests"
+           ]
+          },
+          {
+           "layout": "content",
+           "title": "Next steps",
+           "body": [
+            "Send the plan to Ida"
+           ]
+          }
+         ]
+        ]
+       ]
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Solve the conflict before you bring the slide back. Then the numbers of the slides are still the same.",
+     "checks": [
+      {
+       "type": "form",
+       "label": "Mina can edit",
+       "fail": "{got}.",
+       "of": "share",
+       "want": {
+        "Mina": "Can edit"
+       }
+      },
+      {
+       "type": "form",
+       "label": "Tom can only read",
+       "fail": "{got}.",
+       "of": "share",
+       "want": {
+        "Tom": "Can view"
+       }
+      },
+      {
+       "type": "form",
+       "label": "Ida can only read",
+       "fail": "{got}.",
+       "of": "share",
+       "want": {
+        "Ida": "Can view"
+       }
+      },
+      {
+       "type": "read",
+       "label": "You have looked at slide 2",
+       "fail": "{got}.",
+       "slides": [
+        2
+       ]
+      },
+      {
+       "type": "settled",
+       "label": "The dinner is for 72 guests",
+       "fail": "{got}.",
+       "slide": 3,
+       "want": [
+        "theirs"
+       ],
+       "why": [
+        "Ida called on Sunday: 72 guests"
+       ]
+      },
+      {
+       "type": "order",
+       "label": "If it rains is back after The day",
+       "fail": "The titles of the slides are not the ones the task asks for. Look at the list again.",
+       "is": [
+        "The wedding of Ida and Noah",
+        "The day",
+        "If it rains",
+        "The dinner",
+        "Next steps"
+       ]
+      },
+      {
+       "type": "text",
+       "label": "The new time of the ceremony is still there",
+       "fail": "Now it is {got}.",
+       "slide": 2,
+       "box": "body",
+       "line": 1,
+       "is": "14:00 Ceremony in the garden"
+      },
+      {
+       "type": "restored",
+       "label": "You did not restore the whole file",
+       "fail": "{got}.",
+       "slide": 1,
+       "is": null
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as 2026-07-01_wedding_v06 in the Work folder",
+       "fail": "Save the presentation as 2026-07-01_wedding_v06 in the Work folder. Now the file {got}.",
+       "name": "2026-07-01_wedding_v06",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: The wedding of Ida and Noah",
+      "Subtitle: Bluebell Wedding Planners",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: The day",
+      "- 14:00 Ceremony in the garden",
+      "- 15:30 Coffee and cake",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: The dinner",
+      "- 60 guests",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Next steps",
+      "- Send the plan to Ida",
+      "[Form share: Mina = Can edit; Tom = Can view; Ida = Can view]",
+      "[Set slide 2: Read on]",
+      "[Resolve conflict 1: Changes by Others]",
+      "[Copy slide 3 of version Sunday 18:15 after slide 2]",
+      "[Save as 2026-07-01_wedding_v06 in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: tell the team",
+      "note": "At the end, write one message to everybody: what is new, what is still open, and where the file is."
+     },
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "html": "<p>Do the project with a friend, or with two computers.</p><ol><li>Download the practice file. Save it on your <strong>OneDrive</strong> and open it from there.</li><li>Click <strong>Share</strong> and send it to a friend with <strong>Can edit</strong>.</li><li>Both change something on different slides. Look for the blue dots.</li><li>Delete a slide, save, and bring it back with <strong>Version History</strong>.</li><li>The notes of slide 1 have the rights and the open question about the guests.</li></ol>",
+     "after": "<p>Without a friend, you can do steps 1 and 4 alone. Compare your slides with the model answer.</p>",
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

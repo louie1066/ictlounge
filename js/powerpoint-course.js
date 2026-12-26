@@ -1309,7 +1309,7 @@
       else if ((m = /^\[(Notes) of slide (\d+): (.+)\]$/.exec(l) || /^\[(Slide numbers|Footer)(: .+?)(, not on the title slide)?\]$/.exec(l) || /^\[(Reading order) of slide (\d+): (.+)\]$/.exec(l))) { extras.push(m); }
       else if (MORE && MORE.isStep(l)) { return; }   // it only tells the learner what to do
       else if (MORE && (m = MORE.masterStep(l))) { masters.push(m); }
-      else if (MORE && (m = MORE.slideStep(l))) { after.push(m); }   // clips, hidden slides and links
+      else if (MORE && (m = MORE.slideStep(l))) { after.push(m); if (m.did) { ends.push(m.did); } }   // clips, hidden slides and links
       else if (MORE && (m = MORE.didStep(l))) { ends.push(m); }
       else if (l.trim()) { throw new Error("A solution line that is not understood: " + l); }
     });

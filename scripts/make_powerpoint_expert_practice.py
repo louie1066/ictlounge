@@ -236,6 +236,18 @@ def object_links(d, data, slides):   # links on shapes: to a slide of this prese
 P.DECK.append(object_links)
 
 
+def team_notes(d, data, slides):   # what PowerPoint keeps on OneDrive and not in the file: changes, conflicts and versions, in the notes of slide 1
+    ad, done = data["ad"], (data.get("did") or {}).get("ad", {})
+    out = [f"Conflict on slide {c['slide']}: you wrote \u201c{c['mine']}\u201d, {c['by']} wrote \u201c{c['theirs']}\u201d." for c in ad.get("cf", []) if not done.get("cx")]
+    out += [f"Change on slide {i + 1}: {r['t']}." for i, s in enumerate(data["slides"]) for r in ((s.get("ex") or {}).get("ad") or {}).get("rv", [])]
+    if out:
+        tf = slides[0].notes_slide.notes_text_frame
+        tf.text = "\n".join(([tf.text] if tf.text else []) + out)
+
+
+P.DECK.append(team_notes)
+
+
 def lock(o, p, slide, d, s):   # Lock in the Selection Pane sets all the locks of the object
     if not (p.get("ad") or {}).get("lk"):
         return
