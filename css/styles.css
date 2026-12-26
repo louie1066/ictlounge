@@ -6464,7 +6464,6 @@ html.js .share { display: block; }
   .nav-row > .nav-chip::after,
   .nav-row > .nav-group > .nav-group-btn::after { left: 9px; right: 9px; }
 }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html.js .nav-group-panel.is-open { animation: none; }
