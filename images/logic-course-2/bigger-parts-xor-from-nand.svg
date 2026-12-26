@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>The expression X = (A NAND (A NAND B)) NAND (B NAND (A NAND B)) on two lines, with a line under each pair of brackets. Gate 1 is P = A NAND B. Gate 2 is Q = A NAND P. Gate 3 is R = B NAND P. Gate 4 is X = Q NAND R. The last gate gives X.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>The expression X = (A NAND (A NAND B)) NAND (B NAND (A NAND B)) on two lines, with a line under each pair of brackets. Gate 1 is P = A NAND B. Gate 2 is Q = A NAND P. Gate 3 is R = B NAND P. Gate 4 is X = Q NAND R. The last gate gives X.</title><defs><filter id="frtsxorfromnand-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="frtsxorfromnand-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient><linearGradient id="frtsxorfromnand-badge6d28d9" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#844adf"/><stop offset="60%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#6224c3"/></linearGradient><linearGradient id="frtsxorfromnand-cardfef3c7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffaea"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient><linearGradient id="frtsxorfromnand-badgeb45309" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c06f30"/><stop offset="60%" stop-color="#b45309"/><stop offset="100%" stop-color="#a24b08"/></linearGradient><linearGradient id="frtsxorfromnand-carddcfce7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2fef6"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient><linearGradient id="frtsxorfromnand-badge15803d" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3a945c"/><stop offset="60%" stop-color="#15803d"/><stop offset="100%" stop-color="#137337"/></linearGradient><linearGradient id="frtsxorfromnand-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient><linearGradient id="frtsxorfromnand-badge1d4ed8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#416ade"/><stop offset="60%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1a46c2"/></linearGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What each pair of brackets does</text>
   <text x="26.0" y="100" font-size="35" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" textLength="483" xml:space="preserve">X = (A NAND (A NAND B))</text>
@@ -13,20 +13,20 @@
   <text x="488" y="284" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">P again</text>
   <path d="M217 292v9H612v-9" fill="none" stroke="#15803d" stroke-width="4" stroke-linejoin="round"/>
   <text x="414" y="324" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">R</text>
-  <rect x="16" y="340" width="300" height="56" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
-  <circle cx="44" cy="368" r="15" fill="#6d28d9"/>
+  <rect x="16" y="340" width="300" height="56" rx="12" fill="url(#frtsxorfromnand-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#frtsxorfromnand-s)"/>
+  <circle cx="44" cy="368" r="15" fill="url(#frtsxorfromnand-badge6d28d9)"/>
   <text x="44" y="376" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
   <text x="70" y="376.0" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">P = A NAND B</text>
-  <rect x="324" y="340" width="300" height="56" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
-  <circle cx="352" cy="368" r="15" fill="#b45309"/>
+  <rect x="324" y="340" width="300" height="56" rx="12" fill="url(#frtsxorfromnand-cardfef3c7)" stroke="#b45309" stroke-width="3" filter="url(#frtsxorfromnand-s)"/>
+  <circle cx="352" cy="368" r="15" fill="url(#frtsxorfromnand-badgeb45309)"/>
   <text x="352" y="376" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
   <text x="378" y="376.0" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Q = A NAND P</text>
-  <rect x="16" y="404" width="300" height="56" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
-  <circle cx="44" cy="432" r="15" fill="#15803d"/>
+  <rect x="16" y="404" width="300" height="56" rx="12" fill="url(#frtsxorfromnand-carddcfce7)" stroke="#15803d" stroke-width="3" filter="url(#frtsxorfromnand-s)"/>
+  <circle cx="44" cy="432" r="15" fill="url(#frtsxorfromnand-badge15803d)"/>
   <text x="44" y="440" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
   <text x="70" y="440.0" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">R = B NAND P</text>
-  <rect x="324" y="404" width="300" height="56" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
-  <circle cx="352" cy="432" r="15" fill="#1d4ed8"/>
+  <rect x="324" y="404" width="300" height="56" rx="12" fill="url(#frtsxorfromnand-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#frtsxorfromnand-s)"/>
+  <circle cx="352" cy="432" r="15" fill="url(#frtsxorfromnand-badge1d4ed8)"/>
   <text x="352" y="440" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">4</text>
   <text x="378" y="440.0" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">X = Q NAND R</text>
-</svg>
+<!-- finished --></svg>

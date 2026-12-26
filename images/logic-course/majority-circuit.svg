@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>The majority circuit with five gates. Three AND gates check the pairs: A and B give P, B and C give Q, A and C give R. Two OR gates join P, Q and R to give X.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>The majority circuit with five gates. Three AND gates check the pairs: A and B give P, B and C give Q, A and C give R. Two OR gates join P, Q and R to give X.</title><defs><filter id="fajoritycircuit-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><radialGradient id="fajoritycircuit-ball1e293b" cx=".5" cy=".5" r=".62" fx=".34" fy=".28"><stop offset="0%" stop-color="#545c6a"/><stop offset="45%" stop-color="#1e293b"/><stop offset="100%" stop-color="#192230"/></radialGradient><linearGradient id="fajoritycircuit-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient><linearGradient id="fajoritycircuit-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Check the pairs, then join them</text>
-  <path d="M94.0 81.4H120.6V112.1H147.1" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
-  <path d="M94.0 81.4H120.6V296.4H147.1" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
-  <path d="M94.0 173.5H133.8V142.8H147.1" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
-  <path d="M94.0 173.5H133.8V204.2H147.1" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
-  <path d="M94.0 265.7H107.3V235.0H147.1" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
-  <path d="M94.0 265.7H107.3V327.1H147.1" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
-  <path d="M241.8 127.4H255.7V158.2H283.4" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
-  <path d="M241.8 219.6H269.6V188.9H283.4" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
-  <path d="M378.2 173.5H392.0V250.3H419.8" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
-  <path d="M241.8 311.8H378.2H405.9V281.0H419.8" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
+  <path d="M94.0 81.4H120.6V114.6H147.1" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
+  <path d="M94.0 81.4H120.6V299.0H147.1" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
+  <path d="M94.0 173.5H133.8V140.2H147.1" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
+  <path d="M94.0 173.5H133.8V206.8H147.1" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
+  <path d="M94.0 265.7H107.3V232.4H147.1" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
+  <path d="M94.0 265.7H107.3V324.6H147.1" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
+  <path d="M241.8 127.4H255.7V160.7H283.4" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
+  <path d="M241.8 219.6H269.6V186.3H283.4" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
+  <path d="M378.2 173.5H392.0V252.9H419.8" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
+  <path d="M241.8 311.8H378.2H405.9V278.5H419.8" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
   <path d="M514.5 265.7H549.7" stroke="#1e293b" stroke-width="3.6" fill="none" stroke-linejoin="round"/>
-  <circle cx="120.6" cy="112.1" r="6.8" fill="#1e293b"/>
-  <circle cx="133.8" cy="173.5" r="6.8" fill="#1e293b"/>
-  <circle cx="107.3" cy="265.7" r="6.8" fill="#1e293b"/>
+  <circle cx="120.6" cy="114.6" r="6.8" fill="url(#fajoritycircuit-ball1e293b)"/>
+  <circle cx="133.8" cy="173.5" r="6.8" fill="url(#fajoritycircuit-ball1e293b)"/>
+  <circle cx="107.3" cy="265.7" r="6.8" fill="url(#fajoritycircuit-ball1e293b)"/>
   <text x="73.5" y="91.8" font-size="29" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
   <text x="73.5" y="184.0" font-size="29" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
   <text x="73.5" y="276.1" font-size="29" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
@@ -25,36 +25,36 @@
   <path d="M147.1 142.8H156.3" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M230.1 127.4H242.4" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(137.9 89.0) scale(1.536)" fill="#ffffff" stroke="#1e293b" stroke-width="2.34" stroke-linejoin="round"/>
-  <text x="190.128" y="132.6624" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <text x="191.7" y="134.4" font-size="19.2" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
   <path d="M147.1 204.2H156.3" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M147.1 235.0H156.3" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M230.1 219.6H242.4" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(137.9 181.2) scale(1.536)" fill="#ffffff" stroke="#1e293b" stroke-width="2.34" stroke-linejoin="round"/>
-  <text x="190.128" y="224.8224" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <text x="191.7" y="226.5" font-size="19.2" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
   <path d="M283.4 158.2H296.5" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M283.4 188.9H296.5" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M369.5 173.5H378.7" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M10 5Q24 25 10 45Q42 45 62 25Q42 5 10 5Z" transform="translate(274.2 135.1) scale(1.536)" fill="#ffffff" stroke="#1e293b" stroke-width="2.34" stroke-linejoin="round"/>
-  <text x="327.984" y="178.74239999999998" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
+  <text x="329.5" y="180.7" font-size="20.0" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
   <path d="M147.1 296.4H156.3" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M147.1 327.1H156.3" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M230.1 311.8H242.4" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(137.9 273.4) scale(1.536)" fill="#ffffff" stroke="#1e293b" stroke-width="2.34" stroke-linejoin="round"/>
-  <text x="190.128" y="316.9824" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <text x="191.7" y="318.7" font-size="19.2" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
   <path d="M419.8 250.3H432.8" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M419.8 281.0H432.8" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M505.8 265.7H515.0" stroke="#1e293b" stroke-width="3.6" fill="none"/>
   <path d="M10 5Q24 25 10 45Q42 45 62 25Q42 5 10 5Z" transform="translate(410.5 227.3) scale(1.536)" fill="#ffffff" stroke="#1e293b" stroke-width="2.34" stroke-linejoin="round"/>
-  <text x="464.304" y="270.9024" font-size="15" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
-  <text x="239.3" y="157.9" font-size="29" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">P</text>
-  <text x="239.3" y="250.1" font-size="29" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Q</text>
-  <text x="239.3" y="342.2" font-size="29" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">R</text>
-  <rect x="14" y="366" width="200" height="44" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <text x="465.8" y="272.9" font-size="20.0" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
+  <text stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke" x="244.7" y="117.0" font-size="29" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">P</text>
+  <text stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke" x="244.7" y="249.2" font-size="29" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Q</text>
+  <text stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke" x="244.7" y="341.3" font-size="29" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">R</text>
+  <rect x="14" y="366" width="200" height="44" rx="12" fill="url(#fajoritycircuit-cardede9fe)" stroke="#6d28d9" stroke-width="2" filter="url(#fajoritycircuit-s)"/>
   <text x="114" y="396" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">P = A AND B</text>
-  <rect x="220" y="366" width="200" height="44" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <rect x="220" y="366" width="200" height="44" rx="12" fill="url(#fajoritycircuit-cardede9fe)" stroke="#6d28d9" stroke-width="2" filter="url(#fajoritycircuit-s)"/>
   <text x="320" y="396" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Q = B AND C</text>
-  <rect x="426" y="366" width="200" height="44" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+  <rect x="426" y="366" width="200" height="44" rx="12" fill="url(#fajoritycircuit-cardede9fe)" stroke="#6d28d9" stroke-width="2" filter="url(#fajoritycircuit-s)"/>
   <text x="526" y="396" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">R = A AND C</text>
-  <rect x="14" y="418" width="612" height="48" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="14" y="418" width="612" height="48" rx="12" fill="url(#fajoritycircuit-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#fajoritycircuit-s)"/>
   <text x="320" y="451" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X = (P OR Q) OR R</text>
-</svg>
+<!-- finished --></svg>

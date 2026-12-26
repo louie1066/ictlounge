@@ -29,7 +29,7 @@ p.rect(66, 286, 116, 40, GREEN, 20)
 p.text(124, 313, "STOP", 19, True)
 p.line("M216 126H232V306H184")
 p.text(222, 116, "No", 18, True, anchor="start")
-p.raw(f'<svg x="250" y="68" width="220" height="204" viewBox="106 10 140 130" font-family="Arial, Helvetica, sans-serif">{art}</svg>')
+p.raw(f'<svg x="250" y="68" width="220" height="204" viewBox="100 1 150 139" font-family="Arial, Helvetica, sans-serif">{art}</svg>')
 p.rect(250, 68, 220, 204, ("none", INK), 2)
 c.add(1, "section-1-everyday-flowcharts.svg", p)
 
@@ -76,7 +76,7 @@ c.add(3, "section-3-programs-that-decide.svg", p)
 p = Pic("A countdown program with a loop: OUTPUT Count, Count \u2190 Count - 1, then Count = 0? The No arrow goes back up to the output, and the Yes arrow goes on. Beside it, a rocket lifts off")
 js4 = """const S=require('./js/flowchart-scenes.js').SCENES.rocket;
 const g=S.see({v:()=>0,last:'Lift off!',outs:['5','4','3','2','1','Lift off!'],ins:[],did:[],answers:{},now:'STOP'});
-console.log(S.art.replace(/<g data-when="([^"]*)">/g,(m,r)=>r.split(' ').every(f=>f[0]=='!'?!g.flags[f.slice(1)]:g.flags[f])?'<g>':'<g display="none">').replace(/<g data-slot="(\\w+)"><\\/g>/g,(m,k)=>'<g>'+(g.slots[k]||'')+'</g>').replace(/ class="lbs-go" style="[^"]*"/g,' transform="translate(0 -18)"').replace(/ class="[^"]*"/g,''))"""
+console.log(S.art.replace(/<g data-when="([^"]*)">/g,(m,r)=>r.split(' ').every(f=>f[0]=='!'?!g.flags[f.slice(1)]:g.flags[f])?'<g>':'<g display="none">').replace(/<g data-slot="(\\w+)"><\\/g>/g,(m,k)=>'<g>'+(g.slots[k]||'')+'</g>').replace(/ class="lbs-go" style="[^"]*"/g,' transform="translate(0 -11)"').replace(/ class="[^"]*"/g,''))"""
 art = subprocess.run(["node", "-e", js4], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
 p.line("M138 4V26")
 p.raw(f'<path d="M64 28H232L212 80H44Z" fill="{SKY[0]}" stroke="{SKY[1]}" stroke-width="2.5" stroke-linejoin="round"/>')

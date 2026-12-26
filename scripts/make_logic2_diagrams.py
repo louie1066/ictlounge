@@ -31,18 +31,18 @@ def ring(x, y, r=22):
 
 def car(x, y, colour):
     """A car from above, 70 x 112, with its top left corner at x, y."""
-    return (f'<rect x="{x}" y="{y}" width="70" height="112" rx="20" fill="{colour}" stroke="{INK}" stroke-width="3"/><path d="M{x + 11} {y + 36}q24 -12 48 0l-6 14h-36zM{x + 14} {y + 88}h42l4 11q-25 8 -50 0z" fill="#475569"/>'
-            f'<circle cx="{x + 14}" cy="{y + 9}" r="5" fill="#fef9c3"/><circle cx="{x + 56}" cy="{y + 9}" r="5" fill="#fef9c3"/>')
+    return D.car_top(x, y, colour)
 
 
 def bus(x, y, front_open):
     """A bus from the side, 270 x 130. The front door is on the right."""
     def door(dx, is_open):
-        leaf = f'<rect x="{x + dx}" y="{y + 38}" width="40" height="76" fill="{"#1e293b" if is_open else "#7dd3fc"}" stroke="{INK}" stroke-width="3"/>'
-        return leaf + (f'<path d="M{x + dx + 4} {y + 114}h32v9h-32z" fill="#facc15"/>' if is_open else f'<path d="M{x + dx + 20} {y + 38}v76" stroke="{INK}" stroke-width="3"/>')
-    windows = "".join(f'<rect x="{x + dx}" y="{y + 28}" width="34" height="34" rx="4" fill="#e0f2fe" stroke="{INK}" stroke-width="2.5"/>' for dx in (74, 116, 158))
-    return [f'<rect x="{x}" y="{y}" width="270" height="118" rx="16" fill="#ef4444" stroke="{INK}" stroke-width="3.5"/>', windows, door(20, False), door(208, front_open),
-            f'<circle cx="{x + 90}" cy="{y + 118}" r="18" fill="{INK}"/><circle cx="{x + 180}" cy="{y + 118}" r="18" fill="{INK}"/><circle cx="{x + 90}" cy="{y + 118}" r="7" fill="#cbd5e1"/><circle cx="{x + 180}" cy="{y + 118}" r="7" fill="#cbd5e1"/>']
+        leaf = f'<rect x="{x + dx}" y="{y + 34}" width="40" height="80" rx="3" fill="{"#1e293b" if is_open else "#7dd3fc"}" stroke="{INK}" stroke-width="3"/>'
+        return leaf + (f'<path d="M{x + dx + 3} {y + 62}h34M{x + dx + 28} {y + 62}v34" stroke="#facc15" stroke-width="3"/><path d="M{x + dx} {y + 114}h40v10h-40z" fill="#facc15" stroke="{INK}" stroke-width="2"/>' if is_open else f'<path d="M{x + dx + 20} {y + 34}v80" stroke="{INK}" stroke-width="3"/><path d="M{x + dx + 5} {y + 60}l9 -18M{x + dx + 26} {y + 60}l9 -18" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>')
+    windows = "".join(f'<rect x="{x + dx}" y="{y + 26}" width="35" height="36" rx="5" fill="#bae6fd" stroke="{INK}" stroke-width="2.5"/><path d="M{x + dx + 7} {y + 54}l10 -20" stroke="#ffffff" stroke-width="4" stroke-linecap="round" opacity=".8"/>' for dx in (72, 114, 156))
+    wheel = lambda a: f'<circle cx="{x + a}" cy="{y + 118}" r="19" fill="#1e293b" stroke="#0f172a" stroke-width="3"/><circle cx="{x + a}" cy="{y + 118}" r="9" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/><circle cx="{x + a}" cy="{y + 118}" r="3" fill="#475569"/>'
+    return [f'<ellipse cx="{x + 135}" cy="{y + 137}" rx="132" ry="6" fill="#0f172a" opacity=".18"/><rect x="{x}" y="{y}" width="270" height="118" rx="16" fill="#ef4444" stroke="{INK}" stroke-width="3.5"/><path d="M{x + 12} {y + 11}H{x + 258}" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".45"/><path d="M{x + 64} {y + 80}H{x + 204}" stroke="#fef3c7" stroke-width="7"/>', windows, door(20, False), door(208, front_open),
+            f'<path d="M{x + 254} {y + 84}h14v12h-14a6 6 0 0 1 0 -12z" fill="#fde047" stroke="{INK}" stroke-width="2"/><path d="M{x + 2} {y + 84}h8v14h-8z" fill="#7f1d1d"/>', wheel(90), wheel(180)]
 
 
 def cup(x, y, liquid, on=True):
@@ -372,7 +372,7 @@ def staged(expr, x, y, s, stage=3, numbers=False, tags=False, size=30, steps=Non
             k = gates.index(p)
             parts += gate(p["type"], px, py, 1.2 * s, name=not numbers, sw=3.5, lead=6)[0]
             if numbers:
-                parts += number(px + {"NOT": 24, "XOR": 41, "OR": 34, "NOR": 32, "AND": 31, "NAND": 30}[p["type"]] * s, py, k + 1, BLUE if k == len(gates) - 1 else PURPLE, 15)
+                parts += number(px + {"NOT": 24, "XOR": 41, "OR": 34, "NOR": 32, "AND": 31, "NAND": 30}[p["type"]] * s, py, k + 1, BLUE if k == len(gates) - 1 else PURPLE, max(11, min(15, round(13 * s))) if p["type"] == "NOT" else 15)
             if tags and k < 2:
                 parts.append(text(round(px + 79 * s), round(py - 12), "PQ"[k], size=28, bold=True, fill=PURPLE[1]))
     where["dots"] = [(X(d["x"]), Y(d["y"])) for d in m["dots"]]
@@ -396,7 +396,8 @@ def three_pages(n, short, p, last, q):
                 cell, value = done[2 * (r * 6 + c)], done[2 * (r * 6 + c) + 1]
                 if r and c >= 3:
                     cell = re.sub(r'fill="[^"]+"', f'fill="{"#fef3c7" if c == 3 + k else "#ffffff" if c > 3 + k else "#ede9fe"}"', cell, count=1)
-                parts += [cell, value if not r or c <= 3 + k else ""]
+                parts += [cell, value.split("<path")[0] if not r or c <= 3 + k else ""]
+        parts.append(D.frame(x, y, 6 * cw, 9 * rh, rh))
     write(f"threes-table-{short}", f"s3-table-{n}", parts + [text(320, 473, "Yellow boxes show what you write in each step.", size=21, bold=True, fill=PURPLE[1])])
 
     s, drop = 1.06, 12 if p.startswith("NOT") else 0   # a gate in the top row needs more room above it
@@ -511,7 +512,8 @@ def section_3b():
                 cell, value = done[2 * (r * 5 + c)], done[2 * (r * 5 + c) + 1]
                 if r and c >= 2:
                     cell = re.sub(r'fill="[^"]+"', f'fill="{"#fef3c7" if c == 2 + k else "#ffffff" if c > 2 + k else "#ede9fe"}"', cell, count=1)
-                parts += [cell, value if not r or c <= 2 + k else ""]
+                parts += [cell, value.split("<path")[0] if not r or c <= 2 + k else ""]
+        parts.append(D.frame(x, y, 5 * 40, 5 * 46, 46))
     write("threes-table-rows", "s3-table-5", parts + [text(320, 458, "Yellow boxes show what you write in each step.", size=21, bold=True, fill=PURPLE[1])])
 
     s = 1.16
@@ -585,7 +587,7 @@ def numbered(expr, x, y, s, gates, stage=9, numbers=True, size=28, outs=("X",), 
             k = [e for e, _ in gates].index(p["says"])
             parts += gate(p["type"], px, py, 1.2 * s, name=not numbers, sw=3.5, lead=6)[0]
             if numbers:
-                parts += number(px + {"NOT": 24, "XOR": 41, "OR": 34, "NOR": 32, "AND": 31, "NAND": 30}[p["type"]] * s, py, k + 1, BLUE if any(w["from"] == p["id"] and w["to"] in outs for w in m["wires"]) else PURPLE, r)
+                parts += number(px + {"NOT": 24, "XOR": 41, "OR": 34, "NOR": 32, "AND": 31, "NAND": 30}[p["type"]] * s, py, k + 1, BLUE if any(w["from"] == p["id"] and w["to"] in outs for w in m["wires"]) else PURPLE, max(11, min(r, round(12.5 * s))) if p["type"] == "NOT" else r)
     return parts, right, where, dots
 
 
@@ -1022,8 +1024,10 @@ def section_5b():
     for k, (letter, what) in enumerate((("E", "an enemy is near"), ("K", "a knight waits"), ("N", "it is night"))):
         parts += [mono(40, 122 + k * 31, f"{letter} = 1", 24, anchor="start"), text(134, 122 + k * 31, what, size=23, anchor="start")]
     stone = f'fill="#a8a29e" stroke="{INK}" stroke-width="3.5" stroke-linejoin="round"'
-    parts.append(f'<rect x="400" y="170" width="206" height="18" fill="#0284c7"/><path d="M500 188V98h14v-12h16v12h14v-24h14v-10h16v10h16v-10h16V188z" {stone}/><path d="M512 170v-26q0 -16 16 -16t16 16v26z" fill="#292524"/>'
-                 f'<path d="M500 168H408" stroke="{INK}" stroke-width="13" stroke-linecap="round"/><path d="M500 168H408" stroke="#b45309" stroke-width="8" stroke-linecap="round"/><path d="M414 162L506 126" stroke="{INK}" stroke-width="3"/>')
+    brick = '<path d="M506 112h12M528 112h12M544 96h14M566 90h16M590 104h12M548 118h16M578 122h14M504 128h8M550 142h14M574 150h18M592 134h10M550 166h16M582 172h18" stroke="#78716c" stroke-width="2.5" stroke-linecap="round"/>'
+    parts.append(f'<rect x="396" y="170" width="210" height="18" rx="3" fill="#0284c7"/><path d="M404 176q7 -5 14 0t14 0M446 181q7 -5 14 0t14 0" fill="none" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round"/><path d="M574 66V48" stroke="{INK}" stroke-width="3"/><path d="M574 47l-22 6l22 7z" fill="#dc2626" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>'
+                 f'<path d="M500 188V98h14v-12h16v12h14v-24h14v-10h16v10h16v-10h16V188z" {stone}/>{brick}<path d="M568 100v-8q0 -7 7 -7t7 7v8z" fill="#292524"/><path d="M509 170v-26q0 -18 18 -18t18 18v26z" fill="#d6d3d1" stroke="{INK}" stroke-width="2"/><path d="M513 170v-25q0 -15 14 -15t14 15v25z" fill="#292524"/><path d="M520 133v37M527 130v40M534 133v37M514 146h26M514 158h26" stroke="#78716c" stroke-width="1.8"/>'
+                 f'<path d="M500 168H408" stroke="{INK}" stroke-width="13" stroke-linecap="round"/><path d="M500 168H408" stroke="#b45309" stroke-width="8" stroke-linecap="round"/><path d="M426 164v8M444 164v8M462 164v8M480 164v8" stroke="#7c2d12" stroke-width="2"/><path d="M414 162L506 126" stroke="{INK}" stroke-width="3" stroke-dasharray="5 3"/>')
     parts += [box(16, 210, 608, 152, PURPLE), text(34, 242, "2. Change each part", size=24, bold=True, anchor="start", fill=PURPLE[1]),
               text(34, 274, "A knight waits", size=23, anchor="start"), text(34, 300, "and no enemy is near", size=23, anchor="start"), arrow("M286 280H326", color=PURPLE[1], width=4), mono(606, 289, "K AND (NOT E)", 27, anchor="end"),
               text(34, 342, "Neither an enemy nor night", size=23, anchor="start"), arrow("M338 334H378", color=PURPLE[1], width=4), mono(606, 343, "E NOR N", 27, anchor="end"),

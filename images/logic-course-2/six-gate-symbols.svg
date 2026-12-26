@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>The symbols of the six gates with their names. AND: flat back, no circle. NAND: flat back and a small circle. OR: curved back, no circle. NOR: curved back and a small circle. XOR: curved back with an extra line. NOT: a triangle and a small circle.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>The symbols of the six gates with their names. AND: flat back, no circle. NAND: flat back and a small circle. OR: curved back, no circle. NOR: curved back and a small circle. XOR: curved back with an extra line. NOT: a triangle and a small circle.</title><defs><filter id="fsixgatesymbols-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="fsixgatesymbols-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient><linearGradient id="fsixgatesymbols-carddcfce7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2fef6"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient><linearGradient id="fsixgatesymbols-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient><linearGradient id="fsixgatesymbols-cardfef3c7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffaea"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Six gates, six symbols</text>
-  <rect x="16" y="60" width="300" height="126" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="16" y="60" width="300" height="126" rx="12" fill="url(#fsixgatesymbols-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#fsixgatesymbols-s)"/>
   <path d="M24.0 104.5H48.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M24.0 139.5H48.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M132.5 122.0H160.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
@@ -11,7 +11,7 @@
   <text x="234" y="100" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">AND</text>
   <text x="234" y="133" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Flat back</text>
   <text x="234" y="161" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No circle</text>
-  <rect x="324" y="60" width="300" height="126" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="324" y="60" width="300" height="126" rx="12" fill="url(#fsixgatesymbols-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#fsixgatesymbols-s)"/>
   <path d="M332.0 104.5H353.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M332.0 139.5H353.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M447.5 122.0H468.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
@@ -20,7 +20,7 @@
   <text x="542" y="100" font-size="28" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">NAND</text>
   <text x="542" y="133" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Flat back</text>
   <text x="542" y="161" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Small circle</text>
-  <rect x="16" y="196" width="300" height="126" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="16" y="196" width="300" height="126" rx="12" fill="url(#fsixgatesymbols-carddcfce7)" stroke="#15803d" stroke-width="3" filter="url(#fsixgatesymbols-s)"/>
   <path d="M24.0 240.5H52.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M24.0 275.5H52.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M136.0 258.0H160.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
@@ -28,7 +28,7 @@
   <text x="234" y="236" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">OR</text>
   <text x="234" y="269" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Curved back</text>
   <text x="234" y="297" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">No circle</text>
-  <rect x="324" y="196" width="300" height="126" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="324" y="196" width="300" height="126" rx="12" fill="url(#fsixgatesymbols-carddcfce7)" stroke="#15803d" stroke-width="3" filter="url(#fsixgatesymbols-s)"/>
   <path d="M332.0 240.5H359.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M332.0 275.5H359.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M447.5 258.0H468.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
@@ -37,7 +37,7 @@
   <text x="542" y="236" font-size="28" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">NOR</text>
   <text x="542" y="269" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Curved back</text>
   <text x="542" y="297" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Small circle</text>
-  <rect x="16" y="332" width="300" height="126" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="16" y="332" width="300" height="126" rx="12" fill="url(#fsixgatesymbols-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#fsixgatesymbols-s)"/>
   <path d="M24.0 376.5H52.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M24.0 411.5H52.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M139.5 394.0H160.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
@@ -45,7 +45,7 @@
   <text x="234" y="372" font-size="28" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">XOR</text>
   <text x="234" y="405" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Curved back</text>
   <text x="234" y="433" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Extra line</text>
-  <rect x="324" y="332" width="300" height="126" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="324" y="332" width="300" height="126" rx="12" fill="url(#fsixgatesymbols-cardfef3c7)" stroke="#b45309" stroke-width="3" filter="url(#fsixgatesymbols-s)"/>
   <path d="M332.0 394.0H360.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M440.5 394.0H468.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(335.5 350.2) scale(1.75)" fill="#ffffff" stroke="#1e293b" stroke-width="2.00" stroke-linejoin="round"/>
@@ -53,4 +53,4 @@
   <text x="542" y="372" font-size="28" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">NOT</text>
   <text x="542" y="405" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Triangle</text>
   <text x="542" y="433" font-size="21" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Small circle</text>
-</svg>
+<!-- finished --></svg>
