@@ -996,7 +996,7 @@
     // SQL Basic, Intermediate and Advanced (data-course="sql-course", "sql-course-2" and "sql-course-3", run by js/sql-run.js and js/sql-worker.js): works like console mode, with the code in
     // query.sql and a Result panel (a table) in place of the console, a Tables panel and a Reset database button. Each editor has
     // its own database, made from opts.db or task.db (default shop-small) and kept between runs until Reset database.
-    var SQLC = /^sql-course(-[23])?$/.test(kit.course) && !!window.SqlRun, SR = window.SqlRun;
+    var SQLC = /^(sql-course(-[23])?|data-course-2)$/.test(kit.course) && !!window.SqlRun, SR = window.SqlRun;
     if (SQLC) { JSC = true; }   // every console-mode part of the editor is shared; the SQL parts below check SQLC first
     var PAGEJS = JSC && !SQLC && !!(opts.files && Object.keys(opts.files).length);
     // Markdown Basic (data-course="markdown-course", read by js/md-run.js): the code is page.md. Run turns it into a page for the same
@@ -1665,7 +1665,7 @@
       }
       var p = el("p", "hc-sqldata-text" + (st.state === "error" ? " is-err" : ""));
       if (st.state === "error") { p.textContent = st.message; }
-      else { p.innerHTML = "<strong>Big data set:</strong> this lesson searches the shop's big data: 1,000 games, 20,000 customers and 100,000 orders."; }
+      else { p.innerHTML = "<strong>Big data set:</strong> " + SR.dataAbout(dbName); }
       dataBox.appendChild(p);
       var go = el("button", "quiz-button hc-sqldata-go", st.state === "error" ? "Try again" : "Download the data set (" + SR.dataLabel(dbName) + ")");
       go.type = "button";

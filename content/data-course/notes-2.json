@@ -1,0 +1,1177 @@
+{
+ "title": "Section 2 Notes: Clean the Data",
+ "summary": "Notes for Data Analysis Basic Section 2: dirty data, cleaning logs, TRIM and PROPER, Find and Replace, duplicates, missing values and numbers stored as text.",
+ "concepts": [
+  {
+   "id": "why-dirty-data",
+   "lesson": "why-dirty-data",
+   "title": "Dirty data",
+   "intro": "<p>Small mistakes change your answers, and Excel does not warn you.</p>",
+   "terms": [
+    {
+     "term": "Dirty data",
+     "say": "Data with mistakes in it, such as spelling mistakes, gaps or rows that are there twice.",
+     "eg": "Harbour, Harbor, harbour"
+    },
+    {
+     "term": "Data cleaning",
+     "say": "Finding the mistakes in data and fixing them.",
+     "eg": "Harbor becomes Harbour"
+    }
+   ],
+   "steps": [
+    "Count each different spelling.",
+    "Compare the count with what you can see.",
+    "Fix the cell, then look at the total again."
+   ],
+   "images": [
+    {
+     "src": "data-course/dirty-data-count.svg",
+     "alt": "A list with Harbour, Harbor, Harbour with a space at the end, and harbour. Excel counts 3, but the right answer is 5",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "data-course/five-problems.svg",
+     "alt": "Five boxes with an example each: spaces, different names, duplicates, gaps, and numbers stored as text",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Animals in the forest",
+    "intro": "<p><strong>E1</strong> should be 2. Fix the wrong word in column B.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Animal",
+      "B1": "Zone",
+      "C1": "Meals",
+      "A2": "Otter",
+      "B2": "Lake",
+      "C2": "6",
+      "A3": "Fox",
+      "B3": "Forest",
+      "C3": "4",
+      "A4": "otter",
+      "B4": "Lake",
+      "C4": "5",
+      "A5": "Deer",
+      "B5": "Forrest",
+      "C5": "7",
+      "D1": "Forest",
+      "E1": "=COUNTIF(B2:B5,\"Forest\")"
+     },
+     "cols": 5,
+     "rows": 5,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      },
+      "D1": {
+       "b": true
+      },
+      "E1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 76,
+      "B": 80,
+      "C": 68,
+      "D": 76,
+      "E": 52
+     },
+     "open": [
+      "B2",
+      "B3",
+      "B4",
+      "B5"
+     ]
+    },
+    "explain": [
+     "Deer has Forrest with two r's.",
+     "After you fix it, COUNTIF finds 2."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Trusting a total because there is no error",
+     "why": "Dirty data gives a wrong number, not an error.",
+     "right": "Check the words first"
+    },
+    {
+     "wrong": "Fixing only the first mistake",
+     "why": "There can be more than one.",
+     "right": "Check every different spelling"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The lake",
+     "task": "<p>Two animals live at the <strong>Lake</strong>, but <strong>E1</strong> shows 1. Fix the cell with the space.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Animal",
+       "B1": "Zone",
+       "A2": "Otter",
+       "B2": "Lake",
+       "A3": "Fox",
+       "B3": "Forest",
+       "A4": "Duck",
+       "B4": "Lake ",
+       "D1": "Lake",
+       "E1": "=COUNTIF(B2:B4,\"Lake\")"
+      },
+      "cols": 5,
+      "rows": 4,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "E1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 76,
+       "B": 80,
+       "C": 24,
+       "D": 60,
+       "E": 52
+      },
+      "open": [
+       "B2",
+       "B3",
+       "B4"
+      ]
+     },
+     "solution": {
+      "cols": 5,
+      "rows": 4,
+      "widths": {
+       "A": 76,
+       "B": 80,
+       "C": 24,
+       "D": 60,
+       "E": 52
+      },
+      "open": [
+       "B2",
+       "B3",
+       "B4"
+      ],
+      "cells": {
+       "A1": "Animal",
+       "B1": "Zone",
+       "A2": "Otter",
+       "B2": "Lake",
+       "A3": "Fox",
+       "B3": "Forest",
+       "A4": "Duck",
+       "B4": "Lake",
+       "D1": "Lake",
+       "E1": "=COUNTIF(B2:B4,\"Lake\")"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "E1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>B4 had a space at the end. Now E1 shows 2.</p>"
+    }
+   ],
+   "remember": [
+    "Dirty data gives wrong answers without any warning.",
+    "Count each spelling before you trust a total."
+   ]
+  },
+  {
+   "id": "keep-the-original",
+   "lesson": "keep-the-original",
+   "title": "Raw data and the cleaning log",
+   "intro": "<p>Keep the first version, and write down what you change.</p>",
+   "terms": [
+    {
+     "term": "Raw data",
+     "say": "The data as it was when you got it, before you changed anything.",
+     "eg": "Trips (original)"
+    },
+    {
+     "term": "Cleaning log",
+     "say": "A list of every change you made, and why.",
+     "eg": "Row 7: Harbor changed to Harbour"
+    }
+   ],
+   "steps": [
+    "Copy the sheet.",
+    "Name the two sheets Raw and Clean.",
+    "Change only Clean.",
+    "Write where, what and why in the log."
+   ],
+   "images": [
+    {
+     "src": "data-course/raw-and-clean-copy.svg",
+     "alt": "Two sheet tabs. Raw is locked and never changes. Clean is a copy that you work on. A cleaning log lists each change",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "mouse": "Right-click the sheet tab, choose <strong>Move or Copy</strong>, tick <strong>Create a copy</strong> and click <strong>OK</strong>.",
+    "note": "Double-click the new tab to give it a name, such as Clean. <strong>Google Sheets:</strong> click the arrow on the tab, then Duplicate."
+   },
+   "example": {
+    "title": "A short log",
+    "intro": "<p>Each line tells another person exactly what you did.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Where",
+      "B1": "What",
+      "C1": "Why",
+      "A2": "B5",
+      "B2": "Forrest to Forest",
+      "C2": "Spelling",
+      "A3": "A4",
+      "B3": "otter to Otter",
+      "C3": "Capital letter"
+     },
+     "cols": 3,
+     "rows": 3,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      },
+      "C1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 64,
+      "B": 150,
+      "C": 120
+     }
+    },
+    "explain": [
+     "The log has one line for each change.",
+     "Anyone can check it against the raw data."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Cleaning the only copy",
+     "why": "You cannot go back.",
+     "right": "Make a copy first"
+    },
+    {
+     "wrong": "“Fixed the list” in the log",
+     "why": "Nobody can check it.",
+     "right": "“B5: Forrest to Forest, spelling”"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fill in the log",
+     "task": "<p>Column B is the clean version of column A. In <strong>D2</strong>, type the row number of the change.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Raw",
+       "B1": "Clean",
+       "A2": "Lake",
+       "B2": "Lake",
+       "A3": "Forest",
+       "B3": "Forest",
+       "A4": "Lak",
+       "B4": "Lake",
+       "D1": "Row"
+      },
+      "cols": 4,
+      "rows": 4,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 80,
+       "B": 80,
+       "C": 24,
+       "D": 60
+      },
+      "target": [
+       "D2"
+      ]
+     },
+     "solution": {
+      "cols": 4,
+      "rows": 4,
+      "widths": {
+       "A": 80,
+       "B": 80,
+       "C": 24,
+       "D": 60
+      },
+      "cells": {
+       "A1": "Raw",
+       "B1": "Clean",
+       "A2": "Lake",
+       "B2": "Lake",
+       "A3": "Forest",
+       "B3": "Forest",
+       "A4": "Lak",
+       "B4": "Lake",
+       "D1": "Row",
+       "D2": "4"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>Lak in row 4 changed to Lake.</p>"
+    }
+   ],
+   "remember": [
+    "Never clean the only copy of your data.",
+    "Write down every change, so that other people can check it."
+   ]
+  },
+  {
+   "id": "trim-and-proper",
+   "lesson": "trim-and-proper",
+   "title": "TRIM and PROPER",
+   "intro": "<p>Use formulas to tidy a whole column in one go.</p>",
+   "terms": [
+    {
+     "term": "Extra space",
+     "say": "A space before, after or between words that should not be there.",
+     "eg": "\"Castle \""
+    },
+    {
+     "term": "TRIM",
+     "say": "Takes out extra spaces. One space stays between words.",
+     "eg": "=TRIM(A2)",
+     "mark": "TRIM"
+    },
+    {
+     "term": "PROPER",
+     "say": "Gives every word a capital letter and makes the other letters small.",
+     "eg": "=PROPER(A2)",
+     "mark": "PROPER"
+    }
+   ],
+   "steps": [
+    "Make a new column beside the old one.",
+    "Type =PROPER(TRIM(A2)) in the first row.",
+    "Fill it down.",
+    "Read the result and fix special names by hand."
+   ],
+   "images": [
+    {
+     "src": "data-course/trim-removes-spaces.svg",
+     "alt": "Red boxes show the extra spaces. Two spaces before Old and two between Old and Market become one space between the words",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Formulas > Function Library > Text > TRIM or PROPER",
+    "note": "TRIM and PROPER are the same in Google Sheets. <strong>Google Sheets</strong> can also trim without a formula: Data &gt; Data cleanup &gt; Trim whitespace."
+   },
+   "example": {
+    "title": "Tidy the zoo",
+    "intro": "<p>Type <strong>=PROPER(TRIM(A2))</strong> in B2 and fill it down.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Animal",
+      "B1": "Clean",
+      "A2": " red panda",
+      "A3": "SEA  LION",
+      "A4": "owl "
+     },
+     "cols": 2,
+     "rows": 4,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 110,
+      "B": 110
+     },
+     "fill": true,
+     "target": [
+      "B2",
+      "B3",
+      "B4"
+     ]
+    },
+    "explain": [
+     "The names become Red Panda, Sea Lion and Owl."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "=TRIM(A2) for ANA",
+     "why": "TRIM does not change capitals.",
+     "right": "=PROPER(TRIM(A2))"
+    },
+    {
+     "wrong": "=PROPER(\"john's\")",
+     "why": "It gives John'S, with a big S.",
+     "right": "Fix words with ' by hand"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "The guest list",
+     "task": "<p>Show the tidy names in <strong>B2 to B4</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Name",
+       "B1": "Clean name",
+       "A2": "LEO BANKS",
+       "A3": " zoe  hart",
+       "A4": "max ray "
+      },
+      "cols": 2,
+      "rows": 4,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 110,
+       "B": 110
+      },
+      "fill": true,
+      "target": [
+       "B2",
+       "B3",
+       "B4"
+      ]
+     },
+     "solution": {
+      "cols": 2,
+      "rows": 4,
+      "widths": {
+       "A": 110,
+       "B": 110
+      },
+      "fill": true,
+      "cells": {
+       "A1": "Name",
+       "B1": "Clean name",
+       "A2": "LEO BANKS",
+       "A3": " zoe  hart",
+       "A4": "max ray ",
+       "B2": "=PROPER(TRIM(A2))",
+       "B3": "=PROPER(TRIM(A3))",
+       "B4": "=PROPER(TRIM(A4))"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>The names are Leo Banks, Zoe Hart and Max Ray.</p>"
+    }
+   ],
+   "remember": [
+    "Clean in a new column. Then you can compare it with the old one.",
+    "PROPER does not know every name. Check names such as McKay."
+   ]
+  },
+  {
+   "id": "one-name-for-one-thing",
+   "lesson": "one-name-for-one-thing",
+   "title": "Find and Replace",
+   "intro": "<p>Give each thing one name in the whole column.</p>",
+   "terms": [
+    {
+     "term": "Find and Replace",
+     "say": "Changes one word into another everywhere in the cells you select.",
+     "eg": "Find Harbor, replace with Harbour"
+    }
+   ],
+   "steps": [
+    "Sort the column or open the filter menu to see each spelling.",
+    "Choose the right name.",
+    "Select the column.",
+    "Replace each wrong name with the right one.",
+    "Check the filter menu again."
+   ],
+   "images": [
+    {
+     "src": "data-course/match-entire-cell.svg",
+     "alt": "Replace N with No. Without Match entire cell contents, Nora becomes Noora. With it, only the cell that holds N changes",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Home > Editing > Find & Select > Replace",
+    "win": "Ctrl + H",
+    "mac": "Control + H",
+    "note": "Select the column first. <strong>Match entire cell contents</strong> is under Options. <strong>Google Sheets:</strong> Edit &gt; Find and replace."
+   },
+   "example": {
+    "title": "Transport to school",
+    "intro": "<p>Replace <strong>Bicycle</strong> with <strong>Bike</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Pupil",
+      "B1": "Travel",
+      "A2": "Ana",
+      "B2": "Bike",
+      "A3": "Ben",
+      "B3": "Bus",
+      "A4": "Cai",
+      "B4": "Bicycle",
+      "A5": "Dee",
+      "B5": "Bus"
+     },
+     "cols": 2,
+     "rows": 5,
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "widths": {
+      "A": 76,
+      "B": 90
+     },
+     "adv": [
+      "replace"
+     ]
+    },
+    "explain": [
+     "Now there are only two kinds: Bike and Bus."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Replacing in the whole sheet",
+     "why": "It can change cells that were right.",
+     "right": "Select the column first"
+    },
+    {
+     "wrong": "Replacing N with No",
+     "why": "It changes every n in longer words.",
+     "right": "Tick Match entire cell contents"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Yes or no",
+     "task": "<p>Column B should hold only <strong>Yes</strong> and <strong>No</strong>. Replace <strong>Y</strong> with Yes.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Guest",
+       "B1": "Coming",
+       "A2": "Ana",
+       "B2": "Yes",
+       "A3": "Yusuf",
+       "B3": "Y",
+       "A4": "Cai",
+       "B4": "No",
+       "A5": "Dee",
+       "B5": "Y"
+      },
+      "cols": 2,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 80
+      },
+      "adv": [
+       "replace"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Guest",
+       "B1": "Coming",
+       "A2": "Ana",
+       "B2": "Yes",
+       "A3": "Yusuf",
+       "B3": "Yes",
+       "A4": "Cai",
+       "B4": "No",
+       "A5": "Dee",
+       "B5": "Yes"
+      },
+      "cols": 2,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 80
+      },
+      "adv": [
+       "replace"
+      ]
+     },
+     "explain": "<p>Tick Match entire cell contents. Then the Y in Yes and in Yusuf does not change.</p>"
+    }
+   ],
+   "remember": [
+    "One thing should have one name in the whole column.",
+    "Select the column first, so that you do not change other cells."
+   ]
+  },
+  {
+   "id": "find-duplicates",
+   "lesson": "find-duplicates",
+   "title": "Duplicates",
+   "intro": "<p>Remove copies of the same record, but keep records that only look alike.</p>",
+   "terms": [
+    {
+     "term": "Duplicate",
+     "say": "A row that is in the list more than once by mistake.",
+     "eg": "Trip 104 is there twice"
+    },
+    {
+     "term": "ID",
+     "say": "A number or code that belongs to only one record.",
+     "eg": "Trip 104",
+     "mark": "104"
+    }
+   ],
+   "steps": [
+    "Look for an ID column.",
+    "Click a cell in the table.",
+    "Choose Data > Remove Duplicates.",
+    "Tick the columns that must be the same.",
+    "Write in the log how many rows you removed."
+   ],
+   "images": [
+    {
+     "src": "data-course/duplicate-or-not.svg",
+     "alt": "Two pairs of rows. Trip 104 twice is a duplicate. Trip 102 and trip 103 have the same station and minutes, but different numbers, so both are real",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "data-course/same-name-two-people.svg",
+     "alt": "Two members called Ana Silva with different birthdays. Compare only the name and one is deleted. Compare the name and the birthday and both stay",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Data > Data Tools > Remove Duplicates",
+    "note": "Click a cell in the table first. Tick the columns that must be the same. Excel keeps the first row and deletes the others. <strong>Google Sheets:</strong> Data &gt; Data cleanup &gt; Remove duplicates."
+   },
+   "example": {
+    "title": "Library loans",
+    "intro": "<p>Remove the copy. Loan 2 and loan 3 are different, so both must stay.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Loan",
+      "B1": "Book",
+      "A2": "1",
+      "B2": "Atlas",
+      "A3": "2",
+      "B3": "Comic",
+      "A4": "3",
+      "B4": "Comic",
+      "A5": "1",
+      "B5": "Atlas"
+     },
+     "cols": 2,
+     "rows": 5,
+     "bold": [
+      "A1",
+      "B1"
+     ],
+     "widths": {
+      "A": 68,
+      "B": 84
+     },
+     "adv": [
+      "dups"
+     ]
+    },
+    "explain": [
+     "Three loans are left."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Ticking only Name",
+     "why": "Different people with the same name are deleted.",
+     "right": "Tick the ID, or several columns"
+    },
+    {
+     "wrong": "Deleting every row that looks alike",
+     "why": "Two people can buy the same thing.",
+     "right": "Compare the ID"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Tickets",
+     "task": "<p>One ticket is in the list twice. Remove the copy.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Ticket",
+       "B1": "Seat",
+       "A2": "T1",
+       "B2": "A4",
+       "A3": "T2",
+       "B3": "A5",
+       "A4": "T3",
+       "B4": "B1",
+       "A5": "T2",
+       "B5": "A5"
+      },
+      "cols": 2,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 68
+      },
+      "adv": [
+       "dups"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Ticket",
+       "B1": "Seat",
+       "A2": "T1",
+       "B2": "A4",
+       "A3": "T2",
+       "B3": "A5",
+       "A4": "T3",
+       "B4": "B1",
+       "A5": "",
+       "B5": ""
+      },
+      "cols": 2,
+      "rows": 5,
+      "bold": [
+       "A1",
+       "B1"
+      ],
+      "widths": {
+       "A": 76,
+       "B": 68
+      },
+      "adv": [
+       "dups"
+      ]
+     },
+     "explain": "<p>Ticket T2 was there twice. The first one stays.</p>"
+    }
+   ],
+   "remember": [
+    "Look at the ID to decide if two rows are the same record.",
+    "Two people can have the same name, so check more than one column."
+   ]
+  },
+  {
+   "id": "missing-values",
+   "lesson": "missing-values",
+   "title": "Missing values",
+   "intro": "<p>An empty cell means that you do not know.</p>",
+   "terms": [
+    {
+     "term": "Missing value",
+     "say": "An empty cell where there should be a fact.",
+     "eg": "Minutes: (empty)"
+    }
+   ],
+   "steps": [
+    "Count the empty cells with COUNTBLANK.",
+    "Try to find the real value.",
+    "If you cannot, leave the cell empty.",
+    "Say how many values are missing."
+   ],
+   "images": [
+    {
+     "src": "data-course/empty-or-zero.svg",
+     "alt": "Two panels. With empty cells the average is 80 divided by 4, which is 20. With zeros it is 80 divided by 6, which is about 13",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Home > Editing > Find & Select > Go To Special > Blanks",
+    "note": "This selects every empty cell in the range, so that you can see them. <strong>Google Sheets:</strong> turn on a filter and tick only (Blanks)."
+   },
+   "example": {
+    "title": "Shoe sizes",
+    "intro": "<p>Type <strong>0</strong> in the empty cell and look at the average. Then clear it again.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Name",
+      "B1": "Size",
+      "A2": "Ana",
+      "B2": "38",
+      "A3": "Ben",
+      "A4": "Cai",
+      "B4": "42",
+      "A5": "Dee",
+      "B5": "40",
+      "A6": "Average",
+      "B6": "=AVERAGE(B2:B5)"
+     },
+     "cols": 2,
+     "rows": 6,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 84,
+      "B": 72
+     },
+     "target": [
+      "B3"
+     ]
+    },
+    "explain": [
+     "The average is 40 without the zero.",
+     "It is 30 with the zero. Nobody has a shoe size of 0."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "0 for “I do not know”",
+     "why": "It pulls the average down.",
+     "right": "Leave the cell empty"
+    },
+    {
+     "wrong": "Filling a gap with a guess",
+     "why": "The reader thinks it is a fact.",
+     "right": "Say that it is missing"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count the gaps",
+     "task": "<p>Count the empty cells in B2 to B6. Put the formula in <strong>B7</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Sales",
+       "A2": "Mon",
+       "B2": "5",
+       "A3": "Tue",
+       "A4": "Wed",
+       "B4": "8",
+       "A5": "Thu",
+       "A6": "Fri",
+       "B6": "9",
+       "A7": "Missing"
+      },
+      "cols": 2,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 72
+      },
+      "target": [
+       "B7"
+      ]
+     },
+     "solution": {
+      "cols": 2,
+      "rows": 7,
+      "widths": {
+       "A": 84,
+       "B": 72
+      },
+      "cells": {
+       "A1": "Day",
+       "B1": "Sales",
+       "A2": "Mon",
+       "B2": "5",
+       "A3": "Tue",
+       "A4": "Wed",
+       "B4": "8",
+       "A5": "Thu",
+       "A6": "Fri",
+       "B6": "9",
+       "A7": "Missing",
+       "B7": "=COUNTBLANK(B2:B6)"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>Two days are missing.</p>"
+    }
+   ],
+   "remember": [
+    "An empty cell means “we do not know”. Zero is a real number.",
+    "Do not guess a missing value. Say how many are missing."
+   ]
+  },
+  {
+   "id": "numbers-and-dates-as-text",
+   "lesson": "numbers-and-dates-as-text",
+   "title": "Numbers and dates stored as text",
+   "intro": "<p>Excel can only calculate with real numbers and real dates.</p>",
+   "terms": [
+    {
+     "term": "Number stored as text",
+     "say": "A number that Excel treats as a word, so it does not add it.",
+     "eg": "'25",
+     "mark": "'"
+    },
+    {
+     "term": "Date format",
+     "say": "The order of day, month and year in a date.",
+     "eg": "03/05/2026 or 05/03/2026"
+    }
+   ],
+   "steps": [
+    "Look for numbers on the left side of a cell.",
+    "Take the units out of the cells.",
+    "Type the number again, or use Convert to Number.",
+    "Check that dates have the same order of day and month."
+   ],
+   "images": [
+    {
+     "src": "data-course/text-left-number-right.svg",
+     "alt": "A column where 12, 18 and 30 line up on the right, and 40 and 25 min line up on the left. SUM gives 60. After cleaning, SUM gives 125",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "data-course/day-first-month-first.svg",
+     "alt": "The date 03/05/2026 is 3 May when the day comes first and March 5 when the month comes first. Writing 3 May 2026 is clear for everyone",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "mouse": "Click a cell with a small green triangle, click the warning sign beside it and choose <strong>Convert to Number</strong>.",
+    "note": "<strong>Google Sheets:</strong> select the cells and choose Format &gt; Number &gt; Number."
+   },
+   "example": {
+    "title": "The market stall",
+    "intro": "<p>Fix <strong>B3</strong> and watch the total.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Fruit",
+      "B1": "Kilos",
+      "A2": "Apples",
+      "B2": "12",
+      "A3": "Pears",
+      "B3": "8 kg",
+      "A4": "Plums",
+      "B4": "5",
+      "A5": "Total",
+      "B5": "=SUM(B2:B4)"
+     },
+     "cols": 2,
+     "rows": 5,
+     "fmt": {
+      "A1": {
+       "b": true
+      },
+      "B1": {
+       "b": true
+      }
+     },
+     "widths": {
+      "A": 84,
+      "B": 76
+     },
+     "open": [
+      "B2",
+      "B3",
+      "B4"
+     ]
+    },
+    "explain": [
+     "With 8 kg the total is 17.",
+     "With 8 the total is 25."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "25 min in a cell",
+     "why": "It is text, so SUM leaves it out.",
+     "right": "25, with Minutes in the heading"
+    },
+    {
+     "wrong": "03/05/2026 in a report for the USA",
+     "why": "The reader may think of March 5.",
+     "right": "3 May 2026"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two wrong numbers",
+     "task": "<p>The total should be <strong>30</strong>. Fix the two numbers that are text.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Eggs",
+       "A2": "Mon",
+       "B2": "'7",
+       "A3": "Tue",
+       "B3": "9",
+       "A4": "Wed",
+       "B4": "6 eggs",
+       "A5": "Thu",
+       "B5": "8",
+       "A6": "Total",
+       "B6": "=SUM(B2:B5)"
+      },
+      "cols": 2,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 76
+      },
+      "open": [
+       "B2",
+       "B3",
+       "B4",
+       "B5"
+      ]
+     },
+     "solution": {
+      "cols": 2,
+      "rows": 6,
+      "widths": {
+       "A": 84,
+       "B": 76
+      },
+      "open": [
+       "B2",
+       "B3",
+       "B4",
+       "B5"
+      ],
+      "cells": {
+       "A1": "Day",
+       "B1": "Eggs",
+       "A2": "Mon",
+       "B2": "7",
+       "A3": "Tue",
+       "B3": "9",
+       "A4": "Wed",
+       "B4": "6",
+       "A5": "Thu",
+       "B5": "8",
+       "A6": "Total",
+       "B6": "=SUM(B2:B5)"
+      },
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      }
+     },
+     "explain": "<p>Type 7 in B2 and 6 in B4. 7 + 9 + 6 + 8 = 30.</p>"
+    }
+   ],
+   "remember": [
+    "Text lines up on the left and numbers line up on the right.",
+    "Write the month as a word if other countries will read your dates."
+   ]
+  }
+ ]
+}

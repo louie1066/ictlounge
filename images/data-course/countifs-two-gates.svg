@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Eight trips go through two gates. The first gate lets through Saturday, 5 trips. The second gate lets through Harbour, 3 trips</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A row must pass every test</text>
+  <rect x="24.0" y="110" width="125.5" height="240" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="86.75" y="223.5" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">8 trips</text>
+  <text x="86.75" y="250.5" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">all the rows</text>
+  <path d="M152.5 230.0H176.5" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="179.5" y="110" width="125.5" height="240" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="242.25" y="210.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is it Sat?</text>
+  <text x="242.25" y="237.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Yes: 5 trips</text>
+  <text x="242.25" y="264.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">No: 3 stop</text>
+  <path d="M308.0 230.0H332.0" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="335.0" y="110" width="125.5" height="240" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="397.75" y="210.0" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Harbour?</text>
+  <text x="397.75" y="237.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Yes: 3 trips</text>
+  <text x="397.75" y="264.0" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">No: 2 stop</text>
+  <path d="M463.5 230.0H487.5" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="490.5" y="110" width="125.5" height="240" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="553.25" y="223.5" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Answer</text>
+  <text x="553.25" y="250.5" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">3</text>
+  <rect x="24" y="412" width="592" height="46" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="320" y="442" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">=COUNTIFS(A2:A9,"Sat",B2:B9,"Harbour")</text>
+</svg>

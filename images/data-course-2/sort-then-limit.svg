@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Sort first, then keep the top. Five stations are listed as they are stored. ORDER BY bikes DESC puts the biggest number first: Harbour 40, Station Road 35, University 30, Market 25, Castle 20. LIMIT 3 then keeps only the first three rows.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Sort first, then keep the top</text>
+  <text x="99" y="84" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">As stored</text>
+  <rect x="8" y="98" width="182" height="252" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="9" y="99" width="180" height="41" fill="#f1f5f9"/>
+  <text x="16" y="126.56" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <text x="130" y="126.56" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bikes</text>
+  <text x="16" y="168.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Harbour</text>
+  <text x="130" y="168.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">40</text>
+  <text x="16" y="210.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Castle</text>
+  <text x="130" y="210.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">20</text>
+  <text x="16" y="252.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Market</text>
+  <text x="130" y="252.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">25</text>
+  <text x="16" y="294.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">University</text>
+  <text x="130" y="294.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">30</text>
+  <text x="16" y="336.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Station Road</text>
+  <text x="130" y="336.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">35</text>
+  <path d="M122 98V350" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M8 140H190" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M8 182H190" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M8 224H190" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M8 266H190" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M8 308H190" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="320" y="84" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ORDER BY</text>
+  <rect x="229" y="98" width="182" height="252" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="230" y="99" width="180" height="41" fill="#f1f5f9"/>
+  <text x="237" y="126.56" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <text x="351" y="126.56" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bikes</text>
+  <rect x="231" y="142" width="110" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="237" y="168.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Harbour</text>
+  <rect x="345" y="142" width="64" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="351" y="168.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">40</text>
+  <rect x="231" y="184" width="110" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="237" y="210.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Station Road</text>
+  <rect x="345" y="184" width="64" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="351" y="210.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">35</text>
+  <rect x="231" y="226" width="110" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="237" y="252.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">University</text>
+  <rect x="345" y="226" width="64" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="351" y="252.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">30</text>
+  <text x="237" y="294.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Market</text>
+  <text x="351" y="294.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">25</text>
+  <text x="237" y="336.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Castle</text>
+  <text x="351" y="336.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">20</text>
+  <path d="M343 98V350" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M229 140H411" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M229 182H411" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M229 224H411" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M229 266H411" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M229 308H411" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="541" y="84" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">LIMIT 3</text>
+  <rect x="450" y="98" width="182" height="168" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="451" y="99" width="180" height="41" fill="#f1f5f9"/>
+  <text x="458" y="126.56" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name</text>
+  <text x="572" y="126.56" font-size="17" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">bikes</text>
+  <rect x="452" y="142" width="110" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="458" y="168.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Harbour</text>
+  <rect x="566" y="142" width="64" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="572" y="168.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">40</text>
+  <rect x="452" y="184" width="110" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="458" y="210.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Station Road</text>
+  <rect x="566" y="184" width="64" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="572" y="210.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">35</text>
+  <rect x="452" y="226" width="110" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="458" y="252.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">University</text>
+  <rect x="566" y="226" width="64" height="38" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="572" y="252.56" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">30</text>
+  <path d="M564 98V266" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M450 140H632" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M450 182H632" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M450 224H632" stroke="#cbd5e1" stroke-width="1.5"/>
+  <path d="M194 224H221" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M415 224H442" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="100" y="368" width="440" height="44" rx="10" fill="#0b1220"/>
+  <text x="120.0 132.6 145.2 157.8 170.4 183.0 195.6 208.2 220.8 233.4 246.0 258.6 271.2 283.8 296.4 309.0 321.6 334.2 346.8 359.4 372.0 384.6 397.2 409.8 422.4 435.0 447.6 460.2" y="397.0" font-size="21" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#93c5fd">ORDER BY </tspan><tspan fill="#e2e8f0">bikes </tspan><tspan fill="#93c5fd">DESC </tspan><tspan fill="#93c5fd">LIMIT </tspan><tspan fill="#fca5a5">3</tspan><tspan fill="#e2e8f0">;</tspan></text>
+  <rect x="16" y="424" width="608" height="46" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="454" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">LIMIT keeps the first rows, so sort before it.</text>
+</svg>
