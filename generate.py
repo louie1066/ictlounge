@@ -460,14 +460,15 @@ SIDE_COLUMN = re.compile(r'<aside class="(lesson-side[^"]*)"[^>]*>\n')
 
 def add_explore_row(path, text):
     """Put a closed "Explore the Site" row at the top of a right-hand column (desktop only, css .explore-row).
-    Left out on course landing pages (course-side: the full Explore card is already there) and coding lessons (pc-side)."""
+    Left out on course landing pages (course-side: the full Explore card is already there) and coding lessons (pc-side),
+    except the 3D Design lessons, where Mark asked for it (26 Dec 2026)."""
     found = SIDE_COLUMN.search(text)
     if not found:
         return text
     classes = found.group(1).split()
-    if "course-side" in classes or ("pc-side" in classes and "pc-side--home" not in classes):
-        return text
     here = path.relative_to(OUT_DIR).as_posix()
+    if "course-side" in classes or ("pc-side" in classes and "pc-side--home" not in classes and not here.startswith("cad-course/")):
+        return text
     row = ('<details class="explore-row">\n<summary>Explore the Site</summary>\n'
            + explore_groups(here=here, root="../" * here.count("/")) + '\n</details>\n')
     return text[:found.end()] + row + text[found.end():]
