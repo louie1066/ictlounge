@@ -1,0 +1,1487 @@
+{
+ "lessons": [
+  {
+   "id": "structured-and-unstructured-data",
+   "title": "Structured and Unstructured Data",
+   "summary": "See what fits in a table and what does not, and turn messages into data that you can count.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Not everything is a table",
+     "html": "<p>The list of bike trips is easy to sort and count. But the company also has messages, photos and phone calls. That is data too!</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Structured data",
+       "say": "Data that fits in a table, with a field for each fact.",
+       "eg": "Date, station, minutes"
+      },
+      {
+       "word": "Unstructured data",
+       "say": "Data without a fixed form, such as text, photos and sound.",
+       "eg": "A customer's message"
+      }
+     ],
+     "image": {
+      "src": "data-course/structured-and-unstructured.svg",
+      "alt": "Two groups. Structured data: a table of trips, a price list, a list of members. Unstructured data: messages, photos, videos and phone calls",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Structured",
+       "say": "Fits in a table"
+      },
+      {
+       "code": "Unstructured",
+       "say": "Text, photos, sound, video"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is structured data?",
+     "options": [
+      "A list with the date and the price of each repair",
+      "A video that shows how the team repairs the broken bikes",
+      "A letter from a customer",
+      "A photo of a broken bike"
+     ],
+     "answer": 0,
+     "explain": "Each repair is a row, and date and price are fields.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Turn text into a table",
+     "html": "<p><strong>Question:</strong> what do people complain about?</p><p>You cannot count messages. So read each one and write the topic beside it: <strong>Bikes</strong>, <strong>Price</strong> or <strong>App</strong>. Fill in <strong>B3</strong>, <strong>B4</strong> and <strong>B5</strong>. Then look at the counts in <strong>E2 to E4</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Message",
+       "B1": "Topic",
+       "A2": "My bike had a flat tyre.",
+       "B2": "Bikes",
+       "A3": "The app did not open.",
+       "A4": "It costs too much for one hour.",
+       "A5": "The brakes were bad!",
+       "D1": "Topic",
+       "E1": "Count",
+       "D2": "Bikes",
+       "E2": "=COUNTIF(B2:B5,D2)",
+       "D3": "Price",
+       "E3": "=COUNTIF(B2:B5,D3)",
+       "D4": "App",
+       "E4": "=COUNTIF(B2:B5,D4)"
+      },
+      "cols": 5,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "E1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 236,
+       "B": 72,
+       "C": 20,
+       "D": 64,
+       "E": 60
+      },
+      "target": [
+       "B3",
+       "B4",
+       "B5"
+      ]
+     },
+     "after": "<p>The topics are App, Price and Bikes. <strong>Bikes</strong> has 2 messages, and the others have 1. Now you have structured data, and you can draw a chart.</p>",
+     "remember": [
+      "A spreadsheet needs structured data.",
+      "You can turn text into structured data: read it and write one fact in each column."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Two people read the same 100 messages and choose different topics for some of them. What helps?",
+     "options": [
+      "Write down clear rules for each topic",
+      "Use only one message",
+      "Choose the topics with a coin",
+      "Delete all the messages that are hard to read"
+     ],
+     "answer": 0,
+     "explain": "For example: “Bikes = something is broken”. With rules, two people get almost the same result.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: sort the data",
+     "html": "<p>In column B, type <strong>S</strong> for structured data or <strong>U</strong> for unstructured data.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Data",
+       "B1": "S or U",
+       "A2": "Photos of parked bikes",
+       "A3": "Temperature for each day",
+       "A4": "Recorded phone calls",
+       "A5": "Price list",
+       "A6": "Comments on a web page",
+       "A7": "Start and end time of each trip"
+      },
+      "cols": 3,
+      "rows": 8,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 236,
+       "B": 72,
+       "C": 60
+      },
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6",
+       "B7"
+      ]
+     },
+     "hint": "Ask: does it fit in a table with a field for each fact?",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "B2",
+       "label": "Row 2: the photos",
+       "fail": "B2 should say U. It has {got}.",
+       "is": "U"
+      },
+      {
+       "type": "text",
+       "cell": "B3",
+       "label": "Row 3: the temperatures",
+       "fail": "B3 should say S. It has {got}.",
+       "is": "S"
+      },
+      {
+       "type": "text",
+       "cell": "B4",
+       "label": "Row 4: the phone calls",
+       "fail": "B4 should say U. It has {got}.",
+       "is": "U"
+      },
+      {
+       "type": "text",
+       "cell": "B5",
+       "label": "Row 5: the price list",
+       "fail": "B5 should say S. It has {got}.",
+       "is": "S"
+      },
+      {
+       "type": "text",
+       "cell": "B6",
+       "label": "Row 6: the comments",
+       "fail": "B6 should say U. It has {got}.",
+       "is": "U"
+      },
+      {
+       "type": "text",
+       "cell": "B7",
+       "label": "Row 7: the start and end times",
+       "fail": "B7 should say S. It has {got}.",
+       "is": "S"
+      }
+     ],
+     "solution": [
+      "B2: U",
+      "B3: S",
+      "B4: U",
+      "B5: S",
+      "B6: U",
+      "B7: S"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "what-happened-and-why",
+   "title": "What Happened, and Why?",
+   "summary": "Describe a change with numbers, and look for a reason that the data supports.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What happened?",
+     "html": "<!--term--><p>Everything in Sections 1 to 6 was mostly this kind: counts, averages and charts.</p><p>Look at the trips for five weeks. Something happened. What was it, and when?</p>",
+     "terms": [
+      {
+       "word": "Descriptive analysis",
+       "say": "Answers: what happened?",
+       "eg": "Trips fell by 20% in June"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Week",
+       "B1": "Trips",
+       "A2": "Week 1",
+       "B2": "200",
+       "A3": "Week 2",
+       "B3": "205",
+       "A4": "Week 3",
+       "B4": "160",
+       "A5": "Week 4",
+       "B5": "155",
+       "A6": "Week 5",
+       "B6": "210"
+      },
+      "cols": 3,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 76,
+       "B": 72,
+       "C": 60
+      },
+      "charts": true,
+      "chart": {
+       "type": "line",
+       "range": "A1:B6",
+       "title": "Trips for each week",
+       "x": null,
+       "y": null,
+       "legend": false,
+       "labels": false
+      }
+     },
+     "after": "<p>In weeks 3 and 4, there were about <strong>45</strong> trips fewer than before. In week 5, the number went back up.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Why did it happen?",
+     "html": "<!--term--><p>Now you need more data. Here are three ideas from the team: the weather was bad, the price went up, or bikes were broken. The table shows one more fact for each week. Which idea fits?</p>",
+     "terms": [
+      {
+       "word": "Diagnostic analysis",
+       "say": "Answers: why did it happen?",
+       "eg": "12 bikes were broken"
+      }
+     ],
+     "image": {
+      "src": "data-course/describe-then-diagnose.svg",
+      "alt": "First what happened: trips fell from 205 to 160. Then three ideas: rain, no; price, no; broken bikes, yes, from 2 to 12",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Week",
+       "B1": "Trips",
+       "C1": "Broken bikes",
+       "D1": "Rain days",
+       "E1": "Price",
+       "A2": "Week 1",
+       "B2": "200",
+       "C2": "1",
+       "D2": "2",
+       "E2": "3",
+       "A3": "Week 2",
+       "B3": "205",
+       "C3": "2",
+       "D3": "3",
+       "E3": "3",
+       "A4": "Week 3",
+       "B4": "160",
+       "C4": "12",
+       "D4": "2",
+       "E4": "3",
+       "A5": "Week 4",
+       "B5": "155",
+       "C5": "14",
+       "D5": "1",
+       "E5": "3",
+       "A6": "Week 5",
+       "B6": "210",
+       "C6": "1",
+       "D6": "4",
+       "E6": "3"
+      },
+      "cols": 5,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "E1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 76,
+       "B": 64,
+       "C": 108,
+       "D": 84,
+       "E": 60
+      }
+     },
+     "after": "<p>The price did not change, and there was not more rain in weeks 3 and 4. But the <strong>broken bikes</strong> went from 2 to 12. This idea fits the data. Next, talk to the repair team to be sure.</p>",
+     "remember": [
+      "First say what happened. Only then ask why.",
+      "A reason is a guess until the data supports it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "“We sold 300 tickets in May and 240 in June.” What kind of analysis is this?",
+     "options": [
+      "Descriptive",
+      "Diagnostic",
+      "Neither: there is no chart",
+      "Both"
+     ],
+     "answer": 0,
+     "explain": "It says what happened. It gives no reason.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Sales fell in the same month as a new shop opened next door. What can you say?",
+     "options": [
+      "The new shop may be the reason. Look for more data",
+      "The new shop is the reason, because nothing else changed",
+      "The two things cannot be connected",
+      "Close the shop next door"
+     ],
+     "answer": 0,
+     "explain": "They happened together, but that is not proof. For example, did sales also fall in this month last year?",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the quiet week",
+     "html": "<p>A school canteen sold fewer meals in one week.</p><ul><li><strong>F2</strong>: by how many meals did the sales fall from <strong>week 2 to week 3</strong>? Use a formula. The answer is a positive number.</li><li><strong>F3</strong>: which column fits as the reason? Type <strong>Class trips</strong> or <strong>Price</strong>. In that column, something was different only in week 3.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Week",
+       "B1": "Meals",
+       "C1": "Class trips",
+       "D1": "Price",
+       "A2": "Week 1",
+       "B2": "410",
+       "C2": "0",
+       "D2": "3",
+       "A3": "Week 2",
+       "B3": "420",
+       "C3": "0",
+       "D3": "3",
+       "A4": "Week 3",
+       "B4": "290",
+       "C4": "4",
+       "D4": "3",
+       "A5": "Week 4",
+       "B5": "415",
+       "C5": "0",
+       "D5": "3",
+       "E2": "Fall",
+       "E3": "Reason"
+      },
+      "cols": 6,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "E2": {
+        "b": true
+       },
+       "E3": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 76,
+       "B": 64,
+       "C": 92,
+       "D": 60,
+       "E": 72,
+       "F": 92
+      },
+      "target": [
+       "F2",
+       "F3"
+      ]
+     },
+     "hint": "F2 is week 2 minus week 3: =B3-B4. Four classes were on a trip in week 3.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "F2",
+       "label": "The sales fell by 130 meals",
+       "fail": "F2 should show 130. It shows {got}. Use a formula.",
+       "is": 130,
+       "formula": true
+      },
+      {
+       "type": "text",
+       "cell": "F3",
+       "label": "F3 names the reason that fits the data",
+       "fail": "F3 should say Class trips. It has {got}.",
+       "is": "Class trips"
+      }
+     ],
+     "solution": [
+      "F2: =B3-B4",
+      "F3: Class trips"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "what-next-and-what-should-we-do",
+   "title": "What Next, and What Should We Do?",
+   "summary": "Make a careful prediction from a pattern, and use numbers to compare what you can do.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What will probably happen next?",
+     "html": "<!--term--><p>The trips go up by about 10 every week. Click <strong>B6</strong> and type <strong>=B5+(B5-B2)/3</strong>. This adds the average step of the last three weeks.</p>",
+     "terms": [
+      {
+       "word": "Predictive analysis",
+       "say": "Answers: what will probably happen next?",
+       "eg": "About 140 trips next week"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Week",
+       "B1": "Trips",
+       "A2": "Week 1",
+       "B2": "100",
+       "A3": "Week 2",
+       "B3": "112",
+       "A4": "Week 3",
+       "B4": "119",
+       "A5": "Week 4",
+       "B5": "130",
+       "A6": "Week 5"
+      },
+      "cols": 3,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 76,
+       "B": 72,
+       "C": 60
+      },
+      "target": [
+       "B6"
+      ]
+     },
+     "after": "<p>From 100 to 130 is 30 in three steps, so one step is <strong>10</strong>. The prediction for week 5 is about <strong>140</strong> trips. It is only a good guess: a storm can change it.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "The trips went up by 10 each week in April and May. Can you use this to predict December?",
+     "options": [
+      "No, December is far away and winter is different",
+      "Yes, count the weeks and add 10 trips for each of them",
+      "Yes, patterns never change",
+      "No, you can never predict anything"
+     ],
+     "answer": 0,
+     "explain": "The further away, the less certain. And cold weather breaks the pattern.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "What should we do?",
+     "html": "<!--term--><p>Next month will be busy. There are three plans. Which one is worth it?</p><p>Type <strong>=B2-C2</strong> in <strong>D2</strong> and fill it down.</p>",
+     "terms": [
+      {
+       "word": "Prescriptive analysis",
+       "say": "Answers: what should we do?",
+       "eg": "Repair the bikes first"
+      }
+     ],
+     "image": {
+      "src": "data-course/four-kinds-of-analysis.svg",
+      "alt": "Four steps going up. Descriptive: what happened? Diagnostic: why? Predictive: what next? Prescriptive: what should we do?",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Plan",
+       "B1": "Brings in",
+       "C1": "Costs",
+       "D1": "Left over",
+       "A2": "Buy 10 bikes",
+       "B2": "900",
+       "C2": "1500",
+       "A3": "Repair 12 bikes",
+       "B3": "1000",
+       "C3": "240",
+       "A4": "More adverts",
+       "B4": "400",
+       "C4": "300"
+      },
+      "cols": 4,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 124,
+       "B": 84,
+       "C": 64,
+       "D": 84
+      },
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4"
+      ]
+     },
+     "after": "<p>Repairing the bikes leaves <strong>760</strong>. Buying new bikes costs <strong>600</strong> more than it brings in this month. So the advice is: repair first.</p>",
+     "remember": [
+      "A prediction is never certain. Say “about” and “probably”.",
+      "Data gives advice. People make the decision."
+     ],
+     "cheat": [
+      {
+       "code": "Descriptive",
+       "say": "What happened?"
+      },
+      {
+       "code": "Diagnostic",
+       "say": "Why?"
+      },
+      {
+       "code": "Predictive",
+       "say": "What next?"
+      },
+      {
+       "code": "Prescriptive",
+       "say": "What should we do?"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "“Order 40 more sandwiches for Friday.” What kind of analysis gives this answer?",
+     "options": [
+      "Prescriptive",
+      "Descriptive",
+      "Diagnostic",
+      "Predictive"
+     ],
+     "answer": 0,
+     "explain": "It says what to do.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Put the four kinds in order, from “what happened” to “what should we do”.",
+     "options": [
+      "Descriptive, diagnostic, predictive, prescriptive",
+      "Predictive, descriptive, prescriptive, diagnostic",
+      "Diagnostic, prescriptive, descriptive, predictive",
+      "Prescriptive, predictive, diagnostic, descriptive"
+     ],
+     "answer": 0,
+     "explain": "Each step needs the one before it. You cannot give good advice if you do not know what happened.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: four sentences",
+     "html": "<p>In column B, type the kind of analysis: <strong>Descriptive</strong>, <strong>Diagnostic</strong>, <strong>Predictive</strong> or <strong>Prescriptive</strong>. Use each word once.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Sentence",
+       "B1": "Kind",
+       "A2": "Fewer people came because the bus was late.",
+       "A3": "Next Saturday we will have about 90 visitors.",
+       "A4": "We had 75 visitors last Saturday.",
+       "A5": "Open one hour earlier on Saturdays."
+      },
+      "cols": 2,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 320,
+       "B": 112
+      },
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5"
+      ]
+     },
+     "hint": "Look for “because” (why), “will” (what next), a past number (what happened) and an order (what to do).",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "B2",
+       "label": "Row 2 is right",
+       "fail": "B2 should say Diagnostic. It has {got}.",
+       "is": "Diagnostic"
+      },
+      {
+       "type": "text",
+       "cell": "B3",
+       "label": "Row 3 is right",
+       "fail": "B3 should say Predictive. It has {got}.",
+       "is": "Predictive"
+      },
+      {
+       "type": "text",
+       "cell": "B4",
+       "label": "Row 4 is right",
+       "fail": "B4 should say Descriptive. It has {got}.",
+       "is": "Descriptive"
+      },
+      {
+       "type": "text",
+       "cell": "B5",
+       "label": "Row 5 is right",
+       "fail": "B5 should say Prescriptive. It has {got}.",
+       "is": "Prescriptive"
+      }
+     ],
+     "solution": [
+      "B2: Diagnostic",
+      "B3: Predictive",
+      "B4: Descriptive",
+      "B5: Prescriptive"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "where-data-comes-from",
+   "title": "Where Data Comes From",
+   "summary": "Compare surveys, sensors, records and open data, and check if you can trust a source.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Collect it, or find it?",
+     "html": "<!--term--><!--term--><p>Your own data fits your question, but it takes time. Data from others is quick, but perhaps it is old, or it counts things in a different way.</p>",
+     "terms": [
+      {
+       "word": "Primary data",
+       "say": "Data that you collect yourself for your question.",
+       "eg": "Your own survey"
+      },
+      {
+       "word": "Secondary data",
+       "say": "Data that somebody else collected before.",
+       "eg": "Weather records"
+      }
+     ],
+     "image": {
+      "src": "data-course/four-sources.svg",
+      "alt": "Four sources of data. A survey asks people. A sensor measures, such as a counter on a bike path. A record is made when something happens, such as a sale. Open data is shared by others for everyone to use",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The manager wants to know how happy the riders are. Which source is best?",
+     "options": [
+      "A survey",
+      "A temperature sensor",
+      "The list of bikes",
+      "A map of the city"
+     ],
+     "answer": 0,
+     "explain": "Only the riders can tell you how they feel.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Good questions, good answers",
+     "html": "<p>A bad survey question gives bad data. Compare these two:</p><ul><li>“Do you love our great new bikes?”</li><li>“How comfortable was your bike? 1 = not at all, 5 = very”</li></ul><p>The first question <strong>pushes</strong> people to say yes. The second one is fair, and you can work out an average.</p>",
+     "image": {
+      "src": "data-course/fair-question.svg",
+      "alt": "A pushing question, Do you love our great new bikes, has a cross. A fair question, How comfortable was your bike, 1 to 5, has a tick",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Try your questions on one or two friends first. If they do not understand them, change the words.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which survey question is fair?",
+     "options": [
+      "“How often do you ride a bike in a normal week?”",
+      "“You like bikes, don't you?”",
+      "“Why are cars so bad?”",
+      "“Do you agree that everybody should ride?”"
+     ],
+     "answer": 0,
+     "explain": "It does not tell people what to think.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Can you trust it?",
+     "html": "<p>You find a table on the internet: “8 of 10 people prefer Zoom bikes”. Ask four questions:</p><ol><li><strong>Who</strong> made it? The company that sells Zoom bikes?</li><li><strong>When?</strong> Last month, or 15 years ago?</li><li><strong>How?</strong> How many people did they ask, and where?</li><li><strong>Why?</strong> To inform you, or to sell something?</li></ol>",
+     "remember": [
+      "Ask four questions about every data set: who made it, when, how and why?",
+      "Write the source under your chart."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A web page says “90% of dentists choose our toothpaste”. What do you want to know first?",
+     "options": [
+      "How many dentists they asked, and who paid for it",
+      "The colour of the toothpaste",
+      "How old the dentists are, and where they went to school",
+      "How long the web page is"
+     ],
+     "answer": 0,
+     "explain": "9 of 10 dentists is 90% too. If the company paid them, be careful.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: choose the source",
+     "html": "<p>In column B, type the best source for each question: <strong>Survey</strong>, <strong>Sensor</strong>, <strong>Records</strong> or <strong>Open data</strong>. Use each one once.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Question",
+       "B1": "Source",
+       "A2": "How many bikes pass this bridge every hour?",
+       "A3": "Why did you stop riding with us?",
+       "A4": "How many people live in our city?",
+       "A5": "How many repairs did we do last year?"
+      },
+      "cols": 2,
+      "rows": 6,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 316,
+       "B": 96
+      },
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5"
+      ]
+     },
+     "hint": "A counter on the bridge is a sensor. Only people can say why. City numbers are often shared by the government. The repair shop writes down every repair.",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "B2",
+       "label": "Row 2 is right",
+       "fail": "B2 should say Sensor. It has {got}.",
+       "is": "Sensor"
+      },
+      {
+       "type": "text",
+       "cell": "B3",
+       "label": "Row 3 is right",
+       "fail": "B3 should say Survey. It has {got}.",
+       "is": "Survey"
+      },
+      {
+       "type": "text",
+       "cell": "B4",
+       "label": "Row 4 is right",
+       "fail": "B4 should say Open data. It has {got}.",
+       "is": "Open data"
+      },
+      {
+       "type": "text",
+       "cell": "B5",
+       "label": "Row 5 is right",
+       "fail": "B5 should say Records. It has {got}.",
+       "is": "Records"
+      }
+     ],
+     "solution": [
+      "B2: Sensor",
+      "B3: Survey",
+      "B4: Open data",
+      "B5: Records"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "data-ethics",
+   "title": "Data Ethics: Privacy, Consent and Bias",
+   "summary": "Treat data about people with care, and notice when a group is missing.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "It is about people",
+     "html": "<p>Behind many rows there is a person. A list of trips can show where someone lives and when they are not at home.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Personal data",
+       "say": "Data about a person who can be recognised.",
+       "eg": "Name, phone number, photo"
+      },
+      {
+       "word": "Consent",
+       "say": "A person says yes after you explain what you collect and why.",
+       "eg": "“Yes, you may use my answers”"
+      }
+     ],
+     "image": {
+      "src": "data-course/only-what-you-need.svg",
+      "alt": "A form with six fields. Date, station and minutes have a tick: the question needs them. Name, phone number and home address have a cross: the question does not need them",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>The best way to protect data is not to collect it. Do you want to know the busiest station? Then you do not need any names.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to know how many pupils walk to school. What do you collect?",
+     "options": [
+      "The way to school, without names",
+      "Names, addresses and phone numbers",
+      "A photo of each pupil",
+      "The names of the parents"
+     ],
+     "answer": 0,
+     "explain": "The question is about a number. Nobody needs to know who said what.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "No name, but still not safe",
+     "html": "<p>A list has no names. But one row says: age 71, plays the harp, lives in Mill Street. In a small town, everybody knows who that is!</p><p>So take away details that you do not need, or make them wider. Write <strong>70 or over</strong> and not <strong>71</strong>.</p><p>Click <strong>B4</strong> and do it.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Rider",
+       "B1": "Age group",
+       "C1": "Minutes",
+       "A2": "R1",
+       "B2": "20 to 29",
+       "C2": "14",
+       "A3": "R2",
+       "B3": "30 to 39",
+       "C3": "22",
+       "A4": "R3",
+       "B4": "71",
+       "C4": "35"
+      },
+      "cols": 3,
+      "rows": 5,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 68,
+       "B": 108,
+       "C": 76
+      },
+      "open": [
+       "B4"
+      ],
+      "target": [
+       "B4"
+      ]
+     },
+     "after": "<p><strong>70 or over</strong> is still useful for the analysis, and it does not point at one person so clearly.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Who is missing?",
+     "html": "<p>The company asked 100 people: “Is our app easy to use?” and 94% said yes. The question was <strong>in the app</strong>.</p><!--term--><p>Who did not answer? The people who could not open the app!</p>",
+     "terms": [
+      {
+       "word": "Bias",
+       "say": "When the data does not show everybody fairly, so the answer leans to one side.",
+       "eg": "Asking only members"
+      }
+     ],
+     "image": {
+      "src": "data-course/who-is-missing.svg",
+      "alt": "Ten people. Seven who use the app are inside the survey circle and say that it is easy. Three who could not open the app are outside, and nobody asked them",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Collect only what your question needs.",
+      "Before you trust an answer, ask: who is missing from this data?"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A school asks about lunch, but only the pupils who eat in the canteen. What is the problem?",
+     "options": [
+      "The pupils who do not like the food are not asked",
+      "There are too many pupils, so nobody can count them",
+      "Lunch is not data",
+      "The answers are numbers"
+     ],
+     "answer": 0,
+     "explain": "They stay away because they do not like it. Their opinion is missing.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is a fair way to choose 50 riders for a survey?",
+     "options": [
+      "Pick 50 from the whole list by chance",
+      "Ask 50 friends",
+      "Ask the first 50 on a Sunday morning",
+      "Ask the 50 who ride the most"
+     ],
+     "answer": 0,
+     "explain": "Everybody has the same chance to be chosen.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: keep or remove?",
+     "html": "<p>A sports club wants to know: <strong>which day is the best for a new class?</strong> It has a form with six fields.</p><p>In column B, type <strong>Keep</strong> or <strong>Remove</strong> for each field. Keep only what the question needs.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Field",
+       "B1": "Keep or remove",
+       "A2": "Best day for you",
+       "A3": "Full name",
+       "A4": "Date of birth",
+       "A5": "Second best day",
+       "A6": "Phone number",
+       "A7": "Home address"
+      },
+      "cols": 3,
+      "rows": 8,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 148,
+       "B": 128,
+       "C": 60
+      },
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6",
+       "B7"
+      ]
+     },
+     "hint": "The question is only about days.",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "B2",
+       "label": "Row 2: the best day",
+       "fail": "B2 should say Keep. It has {got}.",
+       "is": "Keep"
+      },
+      {
+       "type": "text",
+       "cell": "B3",
+       "label": "Row 3: the name",
+       "fail": "B3 should say Remove. It has {got}.",
+       "is": "Remove"
+      },
+      {
+       "type": "text",
+       "cell": "B4",
+       "label": "Row 4: the date of birth",
+       "fail": "B4 should say Remove. It has {got}.",
+       "is": "Remove"
+      },
+      {
+       "type": "text",
+       "cell": "B5",
+       "label": "Row 5: the second best day",
+       "fail": "B5 should say Keep. It has {got}.",
+       "is": "Keep"
+      },
+      {
+       "type": "text",
+       "cell": "B6",
+       "label": "Row 6: the phone number",
+       "fail": "B6 should say Remove. It has {got}.",
+       "is": "Remove"
+      },
+      {
+       "type": "text",
+       "cell": "B7",
+       "label": "Row 7: the address",
+       "fail": "B7 should say Remove. It has {got}.",
+       "is": "Remove"
+      }
+     ],
+     "solution": [
+      "B2: Keep",
+      "B3: Remove",
+      "B4: Remove",
+      "B5: Keep",
+      "B6: Remove",
+      "B7: Remove"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "should-we-collect-this",
+   "title": "Quiz and Project: Should We Collect This?",
+   "summary": "Check the section with a quiz, then look at a survey plan before anybody uses it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 7 in a nutshell",
+     "html": "<ul><li><strong>Structured</strong> data fits in a table. <strong>Unstructured</strong> data does not.</li><li><strong>Descriptive:</strong> what happened? <strong>Diagnostic:</strong> why? <strong>Predictive:</strong> what next? <strong>Prescriptive:</strong> what should we do?</li><li>Data comes from surveys, sensors, records and open data.</li><li>Collect only what you need, and ask for <strong>consent</strong>.</li><li><strong>Bias:</strong> ask who is missing.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is unstructured data?",
+     "options": [
+      "An email",
+      "A table of prices",
+      "A list of dates",
+      "The ages of 20 people"
+     ],
+     "answer": 0,
+     "explain": "An email is free text. It has no field for each fact.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "“Trips fell because of the rain.” What kind of analysis is this?",
+     "options": [
+      "Diagnostic",
+      "Descriptive",
+      "Predictive",
+      "Prescriptive"
+     ],
+     "answer": 0,
+     "explain": "It gives a reason.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Consent means that people know what you collect and why, and then they say yes.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "They can also say no, or change their mind."
+    },
+    {
+     "type": "quiz",
+     "ask": "You use weather numbers from a public website for your report. What are they?",
+     "options": [
+      "Secondary data",
+      "Primary data",
+      "Unstructured data",
+      "Personal data"
+     ],
+     "answer": 0,
+     "explain": "Somebody else collected them.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: the form",
+     "html": "<p><strong>Should we collect this?</strong> Saltmarsh Bikes wants to ask riders: “<strong>Where should the new station be?</strong>” The plan has seven fields.</p><p>In column B, type <strong>Keep</strong> or <strong>Remove</strong>. Keep the fields that help to answer the question and do not point at one person.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Field",
+       "B1": "Keep or remove",
+       "A2": "Best place for a new station",
+       "A3": "Full name",
+       "A4": "Age group",
+       "A5": "Phone number",
+       "A6": "Rides per month",
+       "A7": "Photo of your face",
+       "A8": "Exact home address"
+      },
+      "cols": 3,
+      "rows": 9,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 204,
+       "B": 128,
+       "C": 60
+      },
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6",
+       "B7",
+       "B8"
+      ]
+     },
+     "hint": "Three fields help: the place, the age group and how often people ride. The others can show who the person is.",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "B2",
+       "label": "Row 2: the best place",
+       "fail": "B2 should say Keep. It has {got}.",
+       "is": "Keep"
+      },
+      {
+       "type": "text",
+       "cell": "B3",
+       "label": "Row 3: the name",
+       "fail": "B3 should say Remove. It has {got}.",
+       "is": "Remove"
+      },
+      {
+       "type": "text",
+       "cell": "B4",
+       "label": "Row 4: the age group",
+       "fail": "B4 should say Keep. It has {got}.",
+       "is": "Keep"
+      },
+      {
+       "type": "text",
+       "cell": "B5",
+       "label": "Row 5: the phone number",
+       "fail": "B5 should say Remove. It has {got}.",
+       "is": "Remove"
+      },
+      {
+       "type": "text",
+       "cell": "B6",
+       "label": "Row 6: rides per month",
+       "fail": "B6 should say Keep. It has {got}.",
+       "is": "Keep"
+      },
+      {
+       "type": "text",
+       "cell": "B7",
+       "label": "Row 7: the photo",
+       "fail": "B7 should say Remove. It has {got}.",
+       "is": "Remove"
+      },
+      {
+       "type": "text",
+       "cell": "B8",
+       "label": "Row 8: the address",
+       "fail": "B8 should say Remove. It has {got}.",
+       "is": "Remove"
+      }
+     ],
+     "solution": [
+      "B2: Keep",
+      "B3: Remove",
+      "B4: Keep",
+      "B5: Remove",
+      "B6: Keep",
+      "B7: Remove",
+      "B8: Remove"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: who answered?",
+     "html": "<p>100 people answered a test survey. The company has 1,000 riders. Do the answers show everybody fairly?</p><ul><li><strong>D2 to D4</strong>: the share of each group in the <strong>survey</strong>. Divide by the total in B5.</li><li><strong>E2 to E4</strong>: the share of each group of <strong>all riders</strong>. Divide by the total in C5.</li><li><strong>B7</strong>: which group is too <strong>big</strong> in the survey? Type its name, such as <strong>Under 25</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Age group",
+       "B1": "Survey",
+       "C1": "All riders",
+       "D1": "Share survey",
+       "E1": "Share riders",
+       "A2": "Under 25",
+       "B2": "10",
+       "C2": "200",
+       "A3": "25 to 59",
+       "B3": "70",
+       "C3": "500",
+       "A4": "60 or over",
+       "B4": "20",
+       "C4": "300",
+       "A5": "Total",
+       "B5": "=SUM(B2:B4)",
+       "C5": "=SUM(C2:C4)",
+       "A7": "Too big"
+      },
+      "cols": 5,
+      "rows": 8,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "E1": {
+        "b": true
+       },
+       "A5": {
+        "b": true
+       },
+       "A7": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 100,
+       "B": 80,
+       "C": 84,
+       "D": 104,
+       "E": 104
+      },
+      "fill": true,
+      "target": [
+       "D2",
+       "D3",
+       "D4",
+       "E2",
+       "E3",
+       "E4",
+       "B7"
+      ]
+     },
+     "hint": "D2: =B2/$B$5 and E2: =C2/$C$5. Fill both down. Which group has a bigger share in column D than in column E?",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "D2",
+       "label": "D2 shows 0.1",
+       "fail": "D2 should show 0.1. It shows {got}. Use a formula.",
+       "is": 0.1,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "D3",
+       "label": "D3 shows 0.7",
+       "fail": "D3 should show 0.7. It shows {got}. Use a formula.",
+       "is": 0.7,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "D4",
+       "label": "D4 shows 0.2",
+       "fail": "D4 should show 0.2. It shows {got}. Use a formula.",
+       "is": 0.2,
+       "formula": true
+      },
+      {
+       "type": "uses_refs",
+       "cell": "D3",
+       "label": "D3 uses cells, not typed numbers",
+       "fail": "Use cell references in D3, not typed numbers."
+      },
+      {
+       "type": "value",
+       "cell": "E2",
+       "label": "E2 shows 0.2",
+       "fail": "E2 should show 0.2. It shows {got}. Use a formula.",
+       "is": 0.2,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "E3",
+       "label": "E3 shows 0.5",
+       "fail": "E3 should show 0.5. It shows {got}. Use a formula.",
+       "is": 0.5,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "E4",
+       "label": "E4 shows 0.3",
+       "fail": "E4 should show 0.3. It shows {got}. Use a formula.",
+       "is": 0.3,
+       "formula": true
+      },
+      {
+       "type": "text",
+       "cell": "B7",
+       "label": "B7 names the group that is too big in the survey",
+       "fail": "B7 should say 25 to 59. It has {got}.",
+       "is": "25 to 59"
+      }
+     ],
+     "solution": [
+      "D2: =B2/$B$5",
+      "D3: =B3/$B$5",
+      "D4: =B4/$B$5",
+      "E2: =C2/$C$5",
+      "E3: =C3/$C$5",
+      "E4: =C4/$C$5",
+      "B7: 25 to 59"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 3: your advice",
+     "html": "<p>The manager wants to use the survey tomorrow. What do you say? Type the letter of the best answer in <strong>B1</strong>.</p><p><strong>A</strong> Use it. 100 answers are enough for every question.</p><p><strong>B</strong> Do not use it yet. Ask more people under 25 and over 59, without names, and tell them why you ask.</p><p><strong>C</strong> Use it, but ask for phone numbers too, so that we can call people.</p><p>Then type in <strong>B2</strong> how many people under 25 a fair survey of 100 riders should have. Look at the share of riders: <strong>20%</strong>.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Best answer",
+       "A2": "People under 25"
+      },
+      "cols": 3,
+      "rows": 3,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "A2": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 132,
+       "B": 72,
+       "C": 60
+      },
+      "target": [
+       "B1",
+       "B2"
+      ]
+     },
+     "hint": "Two groups are too small in the survey. 20% of 100 people is 20.",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "B1",
+       "label": "B1 has the letter of the best answer",
+       "fail": "B1 should say B. It has {got}.",
+       "is": "B"
+      },
+      {
+       "type": "value",
+       "cell": "B2",
+       "label": "B2 has the fair number of people under 25",
+       "fail": "B2 should show 20. It shows {got}.",
+       "is": 20
+      }
+     ],
+     "solution": [
+      "B1: B",
+      "B2: 20"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Excel",
+     "html": "<p>The practice file has a plan with 12 fields and the answers of 120 riders.</p><ol><li>Decide for each field: keep it, change it or remove it. Write the reason.</li><li>Compare the age groups in the survey with all riders.</li><li>Say who is missing.</li><li>Look at the model answer. Your reasons can be different.</li></ol>",
+     "after": "<p>A sentence for the manager: “Do not use this survey yet. People from 25 to 59 are 70% of the answers but only 50% of our riders, so the others are not heard.”</p>",
+     "practice": true
+    }
+   ]
+  }
+ ]
+}
