@@ -1,0 +1,1447 @@
+{
+ "title": "Section 4 Notes: Data Stories for Managers",
+ "summary": "Detailed notes for PowerPoint Expert Section 4: from numbers to decisions, waterfall charts, targets, slope charts, honest charts, clear tables and dashboards.",
+ "concepts": [
+  {
+   "id": "n-from-a-number-to-a-decision",
+   "lesson": "from-a-number-to-a-decision",
+   "title": "From a Number to a Decision",
+   "intro": "<p>A number becomes useful when you say why it matters and what to do.</p>",
+   "terms": [
+    {
+     "term": "Insight",
+     "say": "What a number means for the people in the room."
+    }
+   ],
+   "steps": [
+    "What? Write the number.",
+    "So what? Say why it matters to these people.",
+    "Now what? Say what they should do.",
+    "Use the decision as the title."
+   ],
+   "powerpoint": {
+    "path": "View > Notes",
+    "note": "PowerPoint has no button for this. Write the three answers in the <strong>Notes</strong> first. Then use <strong>Now what</strong> as the title of the slide."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/from-a-number-to-a-decision.svg",
+     "alt": "Three questions. What? The number: cold brew, 900 cups, two times more than last year. So what? Why it matters: we run out of it every day at two o'clock. Now what? What to do: buy a second machine before June",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Three points, three jobs",
+    "intro": "<p>What, So what and Now what.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Buy a second cold brew machine now",
+       "body": [
+        "We sell 900 cups a week, two times more than last year",
+        "It is empty every day at two o’clock",
+        "One machine costs 1,400 and is here in June"
+       ]
+      }
+     ],
+     "tools": [
+      "show"
+     ]
+    },
+    "explain": [
+     "Point 1 is the number.",
+     "Point 2 is the problem.",
+     "Point 3 is the way out, and the title says it too."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Showing a chart and waiting",
+     "why": "Everybody finds a different message.",
+     "right": "Say your message in the title"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The decision first",
+     "task": "<p>Change the title to <strong>Close one hour later on Friday</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Opening hours",
+        "body": [
+         "80 people come after six on Friday",
+         "They find a closed door"
+        ]
+       }
+      ],
+      "tools": []
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Close one hour later on Friday",
+        "body": [
+         "80 people come after six on Friday",
+         "They find a closed door"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Now the title says what to do.</p>"
+    }
+   ],
+   "remember": [
+    "A number alone is not a message.",
+    "What? So what? Now what?"
+   ]
+  },
+  {
+   "id": "n-a-waterfall-chart",
+   "lesson": "a-waterfall-chart",
+   "title": "A Waterfall Chart",
+   "intro": "<p>A waterfall chart shows how a start number becomes an end number. Every column between them is a step.</p>",
+   "terms": [
+    {
+     "term": "Waterfall chart",
+     "say": "A chart that shows step by step how one number becomes another."
+    },
+    {
+     "term": "Set as Total",
+     "say": "The command that makes a column start at 0 and show the whole amount."
+    }
+   ],
+   "steps": [
+    "Choose <strong>Insert</strong> &gt; <strong>Chart</strong> &gt; <strong>Waterfall</strong>.",
+    "Type the numbers, with a minus for decreases.",
+    "Right-click the first and the last column.",
+    "Choose <strong>Set as Total</strong>.",
+    "Say the biggest step in the title."
+   ],
+   "powerpoint": {
+    "path": "Insert > Chart > Waterfall",
+    "note": "Type the numbers in the worksheet, with a minus for each decrease. Click a column twice, so that only this one is selected. Right-click it and choose <strong>Set as Total</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/a-waterfall-chart.svg",
+     "alt": "A waterfall chart. Sales start at 120. Beans take away 45, staff 38 and rent 12. The last column is the total: profit 25. A total starts at 0, and the other columns start where the last one ended",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "From sales to profit",
+    "intro": "<p>Look for the biggest step.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Beans are our biggest cost",
+       "pics": [
+        {
+         "pic": "wfall",
+         "x": 2.33,
+         "y": 5.07,
+         "w": 29.2,
+         "h": 12.4,
+         "alt": "A waterfall chart from sales to profit",
+         "ad": {
+          "wd": [
+           [
+            "Sales",
+            120
+           ],
+           [
+            "Beans",
+            -45
+           ],
+           [
+            "Staff",
+            -38
+           ],
+           [
+            "Rent",
+            -12
+           ],
+           [
+            "Profit",
+            25
+           ]
+          ],
+          "wtt": "From sales to profit",
+          "wq": [
+           "Sales",
+           "Profit"
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "waterfall"
+     ]
+    },
+    "explain": [
+     "Sales and Profit start at 0.",
+     "Beans take the most: 45.",
+     "120 - 45 - 38 - 12 = 25."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Forgetting Set as Total",
+     "why": "The last column hangs in the air and doubles the sum.",
+     "right": "Right-click it and set it as a total"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A better title",
+     "task": "<p>Give the chart the title <strong>Profit in 2026</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Beans are our biggest cost",
+        "pics": [
+         {
+          "pic": "wfall",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.2,
+          "h": 12.4,
+          "alt": "A waterfall chart from sales to profit",
+          "ad": {
+           "wd": [
+            [
+             "Sales",
+             120
+            ],
+            [
+             "Beans",
+             -45
+            ],
+            [
+             "Staff",
+             -38
+            ],
+            [
+             "Rent",
+             -12
+            ],
+            [
+             "Profit",
+             25
+            ]
+           ],
+           "wq": [
+            "Sales",
+            "Profit"
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "waterfall"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Beans are our biggest cost",
+        "pics": [
+         {
+          "pic": "wfall",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.2,
+          "h": 12.4,
+          "alt": "A waterfall chart from sales to profit",
+          "ad": {
+           "wd": [
+            [
+             "Sales",
+             120
+            ],
+            [
+             "Beans",
+             -45
+            ],
+            [
+             "Staff",
+             -38
+            ],
+            [
+             "Rent",
+             -12
+            ],
+            [
+             "Profit",
+             25
+            ]
+           ],
+           "wq": [
+            "Sales",
+            "Profit"
+           ],
+           "wtt": "Profit in 2026"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The first box has the title.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The rent goes up",
+     "task": "<p>Change <strong>Rent</strong> to <strong>-15</strong> and <strong>Profit</strong> to <strong>22</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Beans are our biggest cost",
+        "pics": [
+         {
+          "pic": "wfall",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.2,
+          "h": 12.4,
+          "alt": "A waterfall chart from sales to profit",
+          "ad": {
+           "wd": [
+            [
+             "Sales",
+             120
+            ],
+            [
+             "Beans",
+             -45
+            ],
+            [
+             "Staff",
+             -38
+            ],
+            [
+             "Rent",
+             -12
+            ],
+            [
+             "Profit",
+             25
+            ]
+           ],
+           "wq": [
+            "Sales",
+            "Profit"
+           ],
+           "wtt": "Next year"
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "waterfall"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Beans are our biggest cost",
+        "pics": [
+         {
+          "pic": "wfall",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.2,
+          "h": 12.4,
+          "alt": "A waterfall chart from sales to profit",
+          "ad": {
+           "wd": [
+            [
+             "Sales",
+             120
+            ],
+            [
+             "Beans",
+             -45
+            ],
+            [
+             "Staff",
+             -38
+            ],
+            [
+             "Rent",
+             -15
+            ],
+            [
+             "Profit",
+             22
+            ]
+           ],
+           "wq": [
+            "Sales",
+            "Profit"
+           ],
+           "wtt": "Next year"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>120 - 45 - 38 - 15 = 22.</p>"
+    }
+   ],
+   "remember": [
+    "Set the first and the last column as totals.",
+    "The columns between them are steps."
+   ]
+  },
+  {
+   "id": "n-show-the-target",
+   "lesson": "show-the-target",
+   "title": "Show the Target in the Chart",
+   "intro": "<p>A target line shows at once if a result is good or bad.</p>",
+   "terms": [
+    {
+     "term": "Target",
+     "say": "The number that you want to reach."
+    }
+   ],
+   "steps": [
+    "Open <strong>Chart Design</strong> &gt; <strong>Edit Data</strong>.",
+    "Add a column with the target in each row.",
+    "Choose <strong>Change Chart Type</strong> &gt; <strong>Combo</strong>.",
+    "Set the target to <strong>Line</strong>.",
+    "Say in the title if you reached it."
+   ],
+   "powerpoint": {
+    "path": "Chart Design > Change Chart Type > Combo",
+    "note": "In <strong>Edit Data</strong>, add a column with the same target in each row. Then change this series to <strong>Line</strong> and turn off its markers."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/a-target-line.svg",
+     "alt": "The same columns for January to April twice. Without a target nobody knows if they are good. With a line at 500 you see that March and April are over the target",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Orders and target",
+    "intro": "<p>The line is the target.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "We are over the target since March",
+       "pics": [
+        {
+         "chart": "column",
+         "id": 1,
+         "x": 2.33,
+         "y": 5.07,
+         "w": 29.21,
+         "h": 12.6,
+         "data": [
+          [
+           "Month",
+           "Orders",
+           "Target"
+          ],
+          [
+           "January",
+           "380",
+           "500"
+          ],
+          [
+           "February",
+           "420",
+           "500"
+          ],
+          [
+           "March",
+           "510",
+           "500"
+          ],
+          [
+           "April",
+           "560",
+           "500"
+          ]
+         ],
+         "title": "Online orders",
+         "leg": true,
+         "ad": {
+          "s2": "line"
+         }
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "cdata",
+      "celems"
+     ],
+     "adv": [
+      "combo"
+     ]
+    },
+    "explain": [
+     "The line is straight at 500.",
+     "Two columns end over it.",
+     "The title says since when."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Saying the target only with your voice",
+     "why": "People who read the slides later do not know it.",
+     "right": "Put it in the chart"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A line",
+     "task": "<p>Show the target as a line.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Orders in the online shop",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Month",
+            "Orders",
+            "Target"
+           ],
+           [
+            "January",
+            "380",
+            "500"
+           ],
+           [
+            "February",
+            "420",
+            "500"
+           ],
+           [
+            "March",
+            "510",
+            "500"
+           ],
+           [
+            "April",
+            "560",
+            "500"
+           ]
+          ],
+          "title": "Orders",
+          "leg": true
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cdata",
+       "celems"
+      ],
+      "adv": [
+       "combo"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Orders in the online shop",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Month",
+            "Orders",
+            "Target"
+           ],
+           [
+            "January",
+            "380",
+            "500"
+           ],
+           [
+            "February",
+            "420",
+            "500"
+           ],
+           [
+            "March",
+            "510",
+            "500"
+           ],
+           [
+            "April",
+            "560",
+            "500"
+           ]
+          ],
+          "title": "Orders",
+          "leg": true,
+          "ad": {
+           "s2": "line"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The second series is the target.</p>"
+    }
+   ],
+   "remember": [
+    "Show the target in every chart about results.",
+    "A target line has another colour and a name."
+   ]
+  },
+  {
+   "id": "n-a-slope-chart",
+   "lesson": "a-slope-chart",
+   "title": "A Slope Chart: Before and After",
+   "intro": "<p>A slope chart has two moments. The line shows if a value went up or down.</p>",
+   "terms": [
+    {
+     "term": "Slope chart",
+     "say": "A line chart with only two moments: before and after."
+    },
+    {
+     "term": "Direct label",
+     "say": "A name beside the line, so that nobody needs a legend."
+    }
+   ],
+   "steps": [
+    "Insert a <strong>line chart</strong>.",
+    "Type two rows: before and after.",
+    "Make all the lines grey.",
+    "Give one line a strong colour.",
+    "Put the names beside the lines and delete the legend."
+   ],
+   "powerpoint": {
+    "path": "Insert > Chart > Line",
+    "note": "Use two rows, before and after, and one column for each name. If the lines look wrong, choose <strong>Chart Design</strong> &gt; <strong>Switch Row/Column</strong>. Click a line and choose its colour in <strong>Format</strong> &gt; <strong>Shape Outline</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/a-slope-chart.svg",
+     "alt": "A slope chart with two years, 2025 and 2026. Cold brew goes up from 40 to 90 and has a strong colour. Tea, juice and cocoa are grey",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One line speaks",
+    "intro": "<p>Change the highlight and read the title again.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Cold brew is our new number one",
+       "pics": [
+        {
+         "pic": "slope",
+         "x": 2.33,
+         "y": 5.07,
+         "w": 29.2,
+         "h": 12.4,
+         "alt": "A slope chart of four drinks in 2025 and 2026",
+         "ad": {
+          "sd": [
+           [
+            "Tea",
+            70,
+            62
+           ],
+           [
+            "Cold brew",
+            40,
+            90
+           ],
+           [
+            "Juice",
+            52,
+            50
+           ],
+           [
+            "Cocoa",
+            30,
+            33
+           ]
+          ],
+          "sy": [
+           "2025",
+           "2026"
+          ],
+          "wtt": "Cups each day",
+          "hs": "Cold brew",
+          "sn": true
+         }
+        }
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "slope"
+     ]
+    },
+    "explain": [
+     "Cold brew has the colour.",
+     "The names are beside the lines.",
+     "There is no legend."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A slope chart for twelve months",
+     "why": "It shows only the first and the last.",
+     "right": "Use a line chart"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Look at juice",
+     "task": "<p>Highlight <strong>Juice</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Juice stays the same",
+        "pics": [
+         {
+          "pic": "slope",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.2,
+          "h": 12.4,
+          "alt": "A slope chart of four drinks in 2025 and 2026",
+          "ad": {
+           "sd": [
+            [
+             "Tea",
+             70,
+             62
+            ],
+            [
+             "Cold brew",
+             40,
+             90
+            ],
+            [
+             "Juice",
+             52,
+             50
+            ],
+            [
+             "Cocoa",
+             30,
+             33
+            ]
+           ],
+           "sy": [
+            "2025",
+            "2026"
+           ],
+           "wtt": "Cups each day"
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "slope"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Juice stays the same",
+        "pics": [
+         {
+          "pic": "slope",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.2,
+          "h": 12.4,
+          "alt": "A slope chart of four drinks in 2025 and 2026",
+          "ad": {
+           "sd": [
+            [
+             "Tea",
+             70,
+             62
+            ],
+            [
+             "Cold brew",
+             40,
+             90
+            ],
+            [
+             "Juice",
+             52,
+             50
+            ],
+            [
+             "Cocoa",
+             30,
+             33
+            ]
+           ],
+           "sy": [
+            "2025",
+            "2026"
+           ],
+           "wtt": "Cups each day",
+           "hs": "Juice"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The colour follows the title.</p>"
+    }
+   ],
+   "remember": [
+    "Use a slope chart for two moments, not for twelve months.",
+    "Give a colour to one line only."
+   ]
+  },
+  {
+   "id": "n-honest-charts",
+   "lesson": "honest-charts",
+   "title": "Honest Charts",
+   "intro": "<p>A chart is honest when it shows the numbers as they are. Columns start at 0.</p>",
+   "terms": [
+    {
+     "term": "Truncated axis",
+     "say": "A value axis that does not start at 0. It makes small differences look big."
+    }
+   ],
+   "steps": [
+    "Double-click the value axis.",
+    "Type <strong>0</strong> for <strong>Minimum</strong>.",
+    "Show all the months, the bad ones too.",
+    "Write where the numbers come from.",
+    "Compare the title with the chart."
+   ],
+   "powerpoint": {
+    "path": "Format Axis > Axis Options > Bounds",
+    "note": "Double-click the numbers of the value axis. Type <strong>0</strong> for <strong>Minimum</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/honest-charts.svg",
+     "alt": "The numbers 96 and 100 in two charts. When the axis starts at 95, June looks five times bigger. When it starts at 0, both columns are nearly the same",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "From zero",
+    "intro": "<p>Change the minimum to 95 and look at the difference.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "A few more visitors each month",
+       "pics": [
+        {
+         "chart": "column",
+         "id": 1,
+         "x": 2.33,
+         "y": 5.07,
+         "w": 29.21,
+         "h": 12.6,
+         "data": [
+          [
+           "Month",
+           "Visitors"
+          ],
+          [
+           "March",
+           "96"
+          ],
+          [
+           "April",
+           "98"
+          ],
+          [
+           "May",
+           "100"
+          ],
+          [
+           "June",
+           "101"
+          ]
+         ],
+         "title": "Visitors each day",
+         "leg": false,
+         "mn": 0
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "cscale",
+      "celems",
+      "ctitles"
+     ]
+    },
+    "explain": [
+     "The columns have nearly the same height.",
+     "The title says: a few more.",
+     "Chart and title fit together."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Cutting the axis to look better",
+     "why": "When somebody sees it, they do not trust your other slides.",
+     "right": "Start at 0"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Start at 0",
+     "task": "<p>Change the minimum to <strong>0</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A few more visitors each month",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Month",
+            "Visitors"
+           ],
+           [
+            "March",
+            "96"
+           ],
+           [
+            "April",
+            "98"
+           ],
+           [
+            "May",
+            "100"
+           ],
+           [
+            "June",
+            "101"
+           ]
+          ],
+          "title": "Visitors each day",
+          "leg": false,
+          "mn": 80
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cscale",
+       "celems",
+       "ctitles"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A few more visitors each month",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Month",
+            "Visitors"
+           ],
+           [
+            "March",
+            "96"
+           ],
+           [
+            "April",
+            "98"
+           ],
+           [
+            "May",
+            "100"
+           ],
+           [
+            "June",
+            "101"
+           ]
+          ],
+          "title": "Visitors each day",
+          "leg": false,
+          "mn": 0
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>It is in Format Axis.</p>"
+    }
+   ],
+   "remember": [
+    "The axis of a column chart starts at 0.",
+    "The title says what is true, not what you wish."
+   ]
+  },
+  {
+   "id": "n-tables-full-of-numbers",
+   "lesson": "tables-full-of-numbers",
+   "title": "Tables Full of Numbers",
+   "intro": "<p>A good table helps people to compare. Numbers are right-aligned, short, and one row has a colour.</p>",
+   "terms": [
+    {
+     "term": "Decimals",
+     "say": "The figures after the point, such as 4.25."
+    }
+   ],
+   "steps": [
+    "Click in a column with numbers.",
+    "Choose <strong>Table Layout</strong> &gt; <strong>Align Right</strong>.",
+    "Delete decimals that nobody needs.",
+    "Give your most important row a pale colour.",
+    "Say in the title what the table shows."
+   ],
+   "powerpoint": {
+    "path": "Table Layout > Align Right",
+    "note": "Click above the column to select it. The colour of a row is in <strong>Table Design</strong> &gt; <strong>Shading</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/a-table-that-people-can-read.svg",
+     "alt": "The same table twice. On the left the numbers are in the centre and have many decimals. On the right they stand at the right, have few decimals, and the best row has a colour",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Ready for the meeting",
+    "intro": "<p>Where does your eye go first?</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Harbour sells the most",
+       "pics": [
+        {
+         "table": [
+          [
+           "Café",
+           "Cups a day",
+           "Per person"
+          ],
+          [
+           "Station Road",
+           "412",
+           "2.4"
+          ],
+          [
+           "Harbour",
+           "1250",
+           "3.1"
+          ],
+          [
+           "Mill Lane",
+           "85",
+           "1.9"
+          ]
+         ],
+         "id": 1,
+         "x": 3,
+         "y": 5.5,
+         "w": 26,
+         "ts": 24,
+         "al": "lrr",
+         "sh": [
+          [
+           "",
+           "",
+           ""
+          ],
+          [
+           "",
+           "",
+           ""
+          ],
+          [
+           "paleyellow",
+           "paleyellow",
+           "paleyellow"
+          ],
+          [
+           "",
+           "",
+           ""
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "cells",
+      "talign",
+      "tshade",
+      "tstyle"
+     ]
+    },
+    "explain": [
+     "The numbers end at the same place.",
+     "One decimal is enough.",
+     "The coloured row is the message of the title."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Many colours in a table",
+     "why": "People look for a meaning that is not there.",
+     "right": "Give a colour to one row"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One decimal",
+     "task": "<p>Change <strong>4.8333</strong> to <strong>4.8</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Happy guests",
+        "pics": [
+         {
+          "table": [
+           [
+            "Café",
+            "Stars"
+           ],
+           [
+            "Harbour",
+            "4.8333"
+           ]
+          ],
+          "id": 1,
+          "x": 5,
+          "y": 6,
+          "w": 18,
+          "ts": 24,
+          "al": "lr"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cells",
+       "talign",
+       "tshade",
+       "tstyle"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Happy guests",
+        "pics": [
+         {
+          "table": [
+           [
+            "Café",
+            "Stars"
+           ],
+           [
+            "Harbour",
+            "4.8"
+           ]
+          ],
+          "id": 1,
+          "x": 5,
+          "y": 6,
+          "w": 18,
+          "ts": 24,
+          "al": "lr"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Click in the cell and type.</p>"
+    }
+   ],
+   "remember": [
+    "Numbers stand at the right, so that people can compare them.",
+    "Use as few decimals as you can."
+   ]
+  },
+  {
+   "id": "n-a-dashboard-on-one-slide",
+   "lesson": "a-dashboard-on-one-slide",
+   "title": "A Dashboard on One Slide",
+   "intro": "<p>A dashboard shows the most important numbers on one page. Each tile has a name, a number, a target and a status.</p>",
+   "terms": [
+    {
+     "term": "Dashboard",
+     "say": "One page with the most important numbers."
+    },
+    {
+     "term": "KPI",
+     "say": "Key performance indicator: a number that shows how well something is going."
+    }
+   ],
+   "steps": [
+    "Choose three or four numbers.",
+    "Build one tile and group it.",
+    "Copy the tile and distribute the copies.",
+    "Add one chart with the reason.",
+    "Write the meaning in the title."
+   ],
+   "powerpoint": {
+    "path": "Insert > Shapes, then Shape Format > Group",
+    "note": "Make one tile from a rectangle and three text boxes. Group it, copy it three times, and use <strong>Align</strong> &gt; <strong>Distribute Horizontally</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/a-dashboard-on-one-slide.svg",
+     "alt": "A dashboard with the title May was good, but we lost time. Three tiles: cups 31 thousand, on target; wait 7 minutes, off target; rating 4.4, watch it. Under them one chart with the waiting time from January to May",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A page for May",
+    "intro": "<p>Look at it for ten seconds. What do you remember?</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "May was good, but people wait too long",
+       "pics": [
+        {
+         "pic": "kpi1",
+         "x": 2.33,
+         "y": 4.9,
+         "w": 6.9,
+         "h": 4.6,
+         "alt": "",
+         "ad": {
+          "kl": "Cups in May",
+          "kn": "31,000",
+          "kt": "Target: 30,000",
+          "ks": "good"
+         }
+        },
+        {
+         "pic": "kpi2",
+         "x": 9.76,
+         "y": 4.9,
+         "w": 6.9,
+         "h": 4.6,
+         "alt": "",
+         "ad": {
+          "kl": "Waiting time",
+          "kn": "7 min",
+          "kt": "Target: 5 min",
+          "ks": "bad"
+         }
+        },
+        {
+         "pic": "kpi3",
+         "x": 17.19,
+         "y": 4.9,
+         "w": 6.9,
+         "h": 4.6,
+         "alt": "",
+         "ad": {
+          "kl": "Stars",
+          "kn": "4.4",
+          "kt": "Target: 4.5",
+          "ks": "watch"
+         }
+        },
+        {
+         "chart": "column",
+         "id": 1,
+         "x": 2.33,
+         "y": 9.8,
+         "w": 29.21,
+         "h": 8.6,
+         "data": [
+          [
+           "Month",
+           "Minutes"
+          ],
+          [
+           "February",
+           "5"
+          ],
+          [
+           "March",
+           "5"
+          ],
+          [
+           "April",
+           "6"
+          ],
+          [
+           "May",
+           "7"
+          ]
+         ],
+         "title": "Waiting time in minutes",
+         "leg": false
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "show"
+     ],
+     "adv": [
+      "kpi"
+     ]
+    },
+    "explain": [
+     "Two numbers are fine or nearly fine.",
+     "One is off target.",
+     "The chart shows this one."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Only red and green",
+     "why": "Many people cannot see the difference, and a black and white print loses it.",
+     "right": "Add a sign and a word"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "New number",
+     "task": "<p>Change the number of <strong>KPI 1</strong> to <strong>4.7</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Stars in June",
+        "pics": [
+         {
+          "pic": "kpi1",
+          "x": 2.33,
+          "y": 4.9,
+          "w": 6.9,
+          "h": 4.6,
+          "alt": "",
+          "ad": {
+           "kl": "Stars",
+           "kn": "4.4",
+           "kt": "Target: 4.5",
+           "ks": "good"
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "kpi"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Stars in June",
+        "pics": [
+         {
+          "pic": "kpi1",
+          "x": 2.33,
+          "y": 4.9,
+          "w": 6.9,
+          "h": 4.6,
+          "alt": "",
+          "ad": {
+           "kl": "Stars",
+           "kn": "4.7",
+           "kt": "Target: 4.5",
+           "ks": "good"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The status fits now too.</p>"
+    }
+   ],
+   "remember": [
+    "Three or four numbers are enough.",
+    "Show the status with a sign and a word, not only with a colour."
+   ]
+  }
+ ]
+}

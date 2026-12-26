@@ -13,7 +13,9 @@
       Checks: "pairs": "bt" and "bs": the smallest contrast; "fonts": "only": [fonts]; "prompt": "lay", "in": Title or Text, "has": [words]; "brand": nothing is wrong.
    3. Own graphics (Section 3). Objects "fz1" to "fz8" are freeforms (Freeform 1, ...): "mg" the tree of Merge Shapes or "pts" the points [x, y, smooth] from 0 to 1, "zf" the fill, "zp" a photo in it. "letters" (Big letters): "lw" words. "beanphoto", "canphoto", "cupphoto", "bottlephoto": photos, "rb" Remove Background. "ic_cup" ... icons: "gst" style, "iw" line weight, "ico" colour; "icl" (presentation) the icons to insert.
       Lines: "[Merge, slide 1: Rectangle 1, Oval 2, Subtract]" (first shape, second shape), "[Edit Points, slide 1: Freeform 1, point 2 to 10, 4]" (also "add after 2 at 12, 3", "delete 3", "smooth 2"), "[Insert Icon, slide 1: Cup, 3, 8]", "[Look of Cup icon to all icons, slide 1]", "[Remove Background, slide 1: Cup photo; keep spoon; remove lamp]".
-      Checks: "merged", "corners", "iconset", "cutout", "altwords". */
+      Checks: "merged", "corners", "iconset", "cutout", "altwords".
+   4. Data stories (Section 4). Objects: "wfall" (Waterfall chart): "wd" [[name, number], ...], "wq" the names of the totals, "wtt" its title; "slope" (Slope chart): "sd" [[name, before, after], ...], "sy" the two years, "hs" the line with a colour, "sn" names beside the lines; "kpi1" to "kpi4" (KPI 1, ...): "kl", "kn", "kt", "ks".
+      Presentation: "wfd" the numbers for a new waterfall chart. Lines: "[Insert Waterfall Chart, slide 1]", "[Waterfall data, slide 1: Rent = -8]", "[Set Waterfall chart, slide 1: Totals Start + Profit]", "[Insert a Tile, slide 1]". Checks: "adv", "wfall" and "fromzero". */
 (function () {
   "use strict";
   var ROOT = typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}, NODE = typeof module !== "undefined" && typeof require === "function";
@@ -578,6 +580,110 @@
     if ((m = /^\[Description of (.+), slide (\d+): (.+)\]$/.exec(l))) { return here(m[2], function (s) { var i = named(s, m[1]); return ppt().withPics(s, s.pics.map(function (p, k) { return k === i ? ppt().picWith(p, { alt: m[3] }) : p; })); }); }   // after a merge
     if ((m = /^\[Look of (.+) to all icons, slide (\d+)\]$/.exec(l))) { return here(m[2], function (s) { return sameIcons(s, named(s, m[1])); }); }
     if ((m = /^\[Remove Background, slide (\d+): ([^;]+)((?:; (?:keep|remove) \w+)*)\]$/.exec(l))) { return here(m[1], function (s) { var i = named(s, m[2]), rb = { k: [], r: [] }; m[3].split("; ").slice(1).forEach(function (x) { rb[x.charAt(0)].push(x.split(" ")[1]); }); return ppt().withPics(s, s.pics.map(function (p, k) { return k === i ? A.setObj(p, { rb: rb }) : p; })); }); }
+    return null;
+  });
+
+  /* ---------- 4. Data stories ---------- */
+  function txt(x, y, t, how, size, more) { return '<text x="' + r2(x) + '" y="' + r2(y) + '" font-family="Arial, Helvetica, sans-serif" font-size="' + (size || 0.64) + '" text-anchor="' + (how || "middle") + '" fill="#1f2937"' + (more || "") + ">" + esc(t) + "</text>"; }
+  function box4(x, y, w, h, c) { return '<rect x="' + r2(x) + '" y="' + r2(y) + '" width="' + r2(w) + '" height="' + r2(Math.max(0.05, h)) + '" fill="' + c + '"/>'; }
+  function draw4(p, inner) { return '<svg viewBox="0 0 ' + p.w + " " + p.h + '" preserveAspectRatio="none"><rect width="' + p.w + '" height="' + p.h + '" fill="#ffffff"/>' + inner + "</svg>"; }
+  function signed(v) { return (v > 0 ? "+" : v < 0 ? "\u2212" : "") + Math.abs(v); }
+  function names4() { return { tell: function (v) { return v && v.length ? [].concat(v).join(" + ") : "none"; }, read: function (w) { return w.split(" + "); }, free: true }; }
+  set("deck", "wfd", "Numbers for the waterfall chart", { free: true });
+  set("object", "wd", "Data", { free: true });
+  set("object", "wq", "Totals", names4());
+  set("object", "wtt", "Heading of the chart", { fits: function (p) { return p.pic === "wfall" || p.pic === "slope"; }, text: 60 });
+  function bars4(p) {   // [{n, v, from, to, total}]: a total starts at 0 and shows its own number. Every other column starts where the last one ended
+    var at = 0, tot = get(p.ad, "wq") || [];
+    return (get(p.ad, "wd") || []).map(function (r) { var t = tot.indexOf(r[0]) >= 0, b = { n: r[0], v: r[1], total: t, from: t ? 0 : at, to: t ? r[1] : at + r[1] }; at = b.to; return b; });
+  }
+  A.own("wfall", "Waterfall chart", 29.2, 12.4, function (p) {
+    var l = bars4(p), most = Math.max.apply(null, [1].concat(l.map(function (b) { return Math.max(b.from, b.to); }))), w = p.w, h = p.h, band = (w - 0.6) / Math.max(1, l.length), top = 2.4, end = h - 2.1, up = function (v) { return end - v / most * (end - top); }, out = txt(w / 2, 0.95, get(p.ad, "wtt") || "Chart Title", "middle", 0.8), C = { up: "#156082", down: "#c2410c", tot: "#475569" };
+    l.forEach(function (b, i) {
+      var x = 0.3 + band * i + band * 0.18, bw = band * 0.64, y = up(Math.max(b.from, b.to));
+      out += box4(x, y, bw, up(Math.min(b.from, b.to)) - y, b.total ? C.tot : b.v < 0 ? C.down : C.up) + txt(x + bw / 2, y - 0.2, b.total ? b.v : signed(b.v), "middle", 0.66, ' font-weight="700"') + txt(x + bw / 2, end + 0.8, b.n, "middle", Math.min(0.64, band / Math.max(4, b.n.length) * 1.7));
+      if (i < l.length - 1) { out += '<path d="M' + r2(x + bw) + " " + r2(up(b.to)) + "H" + r2(x + band) + '" stroke="#64748b" stroke-width="0.05"/>'; }
+    });
+    out += '<path d="M0.3 ' + r2(end) + "H" + r2(w - 0.3) + '" stroke="#1f2937" stroke-width="0.06"/>';
+    [["Increase", C.up], ["Decrease", C.down], ["Total", C.tot]].forEach(function (g, i) { out += box4(w / 2 - 6.6 + i * 4.6, h - 0.75, 0.45, 0.45, g[1]) + txt(w / 2 - 5.95 + i * 4.6, h - 0.32, g[0], "start", 0.6); });
+    return draw4(p, out);
+  });
+  pane("waterfall", "Waterfall Chart", "Insert > Chart > Waterfall", {
+    on: "slide", draw: function (a, body) {
+      var s = a.here(), i = s.pics.map(function (p) { return p.pic; }).indexOf("wfall"), d = get(a.deck(), "wfd"), p = s.pics[i], n = a.st().at, tot;
+      if (i < 0) { if (!d) { body.appendChild(a.elx("p", "ppa-hint", "There is no waterfall chart on this slide.")); return; } a.btn(a.row(body), "Insert Waterfall Chart", function () { a.putSlides(a.st().slides.map(function (q, k) { return k === n ? putOwn(q, "wfall", { x: 2.33, y: 5.07, ad: { wd: d } }) : q; }), "The chart is on the slide, with the numbers of the worksheet."); }, "wfin"); return; }
+      tot = get(p.ad, "wq") || [];
+      a.control(body, "wtt", get(p.ad, "wtt"), function (v) { a.obj(i, { wtt: v }, "The chart has a new title."); });
+      body.appendChild(a.elx("p", "ppa-hint", "The numbers of the chart. In PowerPoint, right-click a column for Set as Total."));
+      get(p.ad, "wd").forEach(function (r, k) {
+        var el = a.field(body, r[0], a.input("number", r[1], { step: 1 })), box = a.elx("label", "ppa-tick"), c = a.input("checkbox", tot.indexOf(r[0]) >= 0);
+        el.setAttribute("data-set", "wv" + k); c.setAttribute("data-set", "wq" + k); box.appendChild(c); box.appendChild(a.elx("span", null, "Set " + r[0] + " as Total")); body.appendChild(box);
+        el.onchange = function () { a.obj(i, { wd: get(p.ad, "wd").map(function (q, j) { return j === k ? [q[0], Number(el.value) || 0] : q; }) }, r[0] + " is " + (Number(el.value) || 0) + " now."); };
+        c.onchange = function () { var l = get(p.ad, "wd").map(function (q) { return q[0]; }).filter(function (q) { return q === r[0] ? c.checked : tot.indexOf(q) >= 0; }); a.obj(i, { wq: l.length ? l : null }, r[0] + (c.checked ? " is a total now." : " is not a total now.")); };
+      });
+    }
+  });
+
+  /* Slope chart: a line chart with two points for each line */
+  set("object", "sd", "Lines", { free: true });
+  set("object", "sy", "Years", { free: true });
+  set("object", "hs", "Highlight", { fits: function (p) { return p.pic === "slope"; }, text: 30 });
+  set("object", "sn", "Names beside the lines", { fits: function (p) { return p.pic === "slope"; }, tick: true });
+  A.own("slope", "Slope chart", 29.2, 12.4, function (p) {
+    var l = get(p.ad, "sd") || [], hs = get(p.ad, "hs"), near4 = get(p.ad, "sn"), w = p.w, h = p.h, all = [].concat.apply([], l.map(function (r) { return [r[1], r[2]]; })), lo = Math.min.apply(null, all), hi = Math.max.apply(null, all), top = 2.8, end = h - (near4 ? 1 : 2), xa = w * 0.28, xb = w * 0.72, up = function (v) { return end - (v - lo) / Math.max(1, hi - lo) * (end - top); }, COL = ["#156082", "#c2410c", "#166534", "#7e22ce", "#a16207", "#0369a1"], y = get(p.ad, "sy") || ["", ""];
+    var out = txt(w / 2, 0.95, get(p.ad, "wtt") || "Chart Title", "middle", 0.8) + txt(xa, 2, y[0], "middle", 0.7, ' font-weight="700"') + txt(xb, 2, y[1], "middle", 0.7, ' font-weight="700"') + '<path d="M' + r2(xa) + " 2.3V" + r2(end + 0.3) + "M" + r2(xb) + " 2.3V" + r2(end + 0.3) + '" stroke="#cbd5e1" stroke-width="0.06"/>';
+    function places(k) { var o = l.map(function (r, i) { return [i, up(r[k])]; }).sort(function (a, b) { return a[1] - b[1]; }), z = {}; o.forEach(function (q, i) { if (i && q[1] - o[i - 1][1] < 0.75) { q[1] = o[i - 1][1] + 0.75; } z[q[0]] = q[1]; }); return z; }
+    var pa = places(1), pb = places(2);
+    l.forEach(function (r, i) {
+      var on = hs && low(hs) === low(r[0]), c = hs ? on ? "#c2410c" : "#94a3b8" : COL[i % 6], b = on ? ' font-weight="700"' : "";
+      out += '<path d="M' + r2(xa) + " " + r2(up(r[1])) + "L" + r2(xb) + " " + r2(up(r[2])) + '" stroke="' + c + '" stroke-width="' + (on ? 0.2 : 0.11) + '"/><circle cx="' + r2(xa) + '" cy="' + r2(up(r[1])) + '" r="0.2" fill="' + c + '"/><circle cx="' + r2(xb) + '" cy="' + r2(up(r[2])) + '" r="0.2" fill="' + c + '"/>';
+      out += txt(xa - 0.5, pa[i] + 0.22, near4 ? r[0] + "  " + r[1] : r[1], "end", 0.62, b) + txt(xb + 0.5, pb[i] + 0.22, near4 ? r[2] + "  " + r[0] : r[2], "start", 0.62, b);
+      if (!near4) { out += box4(1 + i * (w - 2) / l.length, h - 0.75, 0.45, 0.45, c) + txt(1.6 + i * (w - 2) / l.length, h - 0.32, r[0], "start", 0.58); }
+    });
+    return draw4(p, out);
+  });
+  pane("slope", "Slope Chart", "Format the slope chart", {
+    on: "object", fits: function (p) { return p.pic === "slope"; }, keys: ["wtt", "sn"], hint: "A slope chart is a line chart with two points for each line. One line has a strong colour, the others are grey.",
+    draw: function (a, body, i) { var p = a.here().pics[i], el; if (!p || p.pic !== "slope") { return; } el = a.field(body, "Highlight", a.select([["", "None: every line has its own colour"]].concat(get(p.ad, "sd").map(function (r) { return [r[0], r[0]]; })), get(p.ad, "hs"))); el.setAttribute("data-set", "hs"); el.onchange = function () { a.obj(i, { hs: el.value || null }, "Highlight: " + (el.value || "none") + "."); }; }
+  });
+
+  /* KPI tiles: one number, what it is compared with, and how it is going (a colour, a sign and a word) */
+  var STAT = { good: ["On target", "#166534", "M0.05 0.35L0.3 0.6L0.75 0.05"], watch: ["Watch it", "#a16207", "M0.4 0V0.4M0.4 0.6V0.68"], bad: ["Off target", "#b91c1c", "M0.1 0.05L0.7 0.65M0.7 0.05L0.1 0.65"] };
+  function isKpi(p) { return /^kpi\d$/.test(p.pic || ""); }
+  set("object", "kl", "What it measures", { fits: isKpi, text: 24 });
+  set("object", "kn", "Number", { fits: isKpi, text: 10 });
+  set("object", "kt", "Compared with", { fits: isKpi, text: 28 });
+  set("object", "ks", "Status", { fits: isKpi, v: { good: "On target", watch: "Watch it", bad: "Off target" } });
+  [1, 2, 3, 4].forEach(function (n) {
+    A.own("kpi" + n, "KPI " + n, 6.9, 4.6, function (p) {
+      var s = STAT[get(p.ad, "ks")], c = s ? s[1] : "#475569", w = p.w, h = p.h, line = function (y, t, z, b) { return '<text x="0.5" y="' + r2(y * h) + '" font-family="Arial, Helvetica, sans-serif" font-size="' + z + '"' + (b ? ' font-weight="700"' : "") + ' fill="#1f2937">' + esc(t) + "</text>"; };
+      return '<svg viewBox="0 0 ' + w + " " + h + '"><rect x="0.05" y="0.05" width="' + (w - 0.1) + '" height="' + (h - 0.1) + '" rx="0.2" fill="#f8fafc" stroke="' + c + '" stroke-width="0.1"/><rect x="0.05" y="0.05" width="' + (w - 0.1) + '" height="0.3" fill="' + c + '"/>' + line(0.25, get(p.ad, "kl") || "What?", 0.72) + line(0.56, get(p.ad, "kn") || "0", 1.35, true) + line(0.74, get(p.ad, "kt") || "", 0.66) + (s ? '<path transform="translate(0.5 ' + r2(h * 0.82) + ')" d="' + s[2] + '" stroke="' + c + '" stroke-width="0.14" fill="none" stroke-linecap="round"/><text x="1.6" y="' + r2(h * 0.94) + '" font-family="Arial, Helvetica, sans-serif" font-size="0.68" font-weight="700" fill="' + c + '">' + s[0] + "</text>" : "") + "</svg>";
+    });
+  });
+  function putKpi(s, more) { var k = [1, 2, 3, 4].filter(function (n) { return !s.pics.some(function (p) { return p.pic === "kpi" + n; }); })[0]; return k ? putOwn(s, "kpi" + k, { x: r2(2.33 + (k - 1) * 7.43), y: 4.9, ad: more || null }) : s; }
+  pane("kpi", "KPI Tile", "KPI tiles", {
+    on: "object", fits: isKpi, none: "There is no tile on this slide yet.", keys: ["kl", "kn", "kt", "ks"], hint: "In PowerPoint, a tile is a rectangle with three text boxes, grouped. Here one button makes it.",
+    draw: function (a, body) { if (a.here().pics.filter(isKpi).length < 4) { a.btn(a.row(body), "Insert a Tile", function () { var n = a.st().at; a.putSlides(a.st().slides.map(function (q, k) { return k === n ? putKpi(q) : q; }), "There is a new tile. Type its words."); }, "kpin"); } }
+  });
+  M.checks.wfall = function (c, st) {   // "data": the numbers, "totals": the names of the totals
+    var s = st.slides[c.slide - 1], p = s && s.pics.filter(function (q) { return q.pic === "wfall"; })[0], d = p && get(p.ad, "wd"), t = p && get(p.ad, "wq") || [], bad;
+    if (!p) { return "There is no waterfall chart on slide " + c.slide + " yet"; }
+    bad = (c.data || []).filter(function (r, i) { return !d[i] || d[i][1] !== r[1]; })[0];
+    if (bad) { return bad[0] + " is not " + bad[1]; }
+    bad = (c.totals || []).filter(function (n) { return t.indexOf(n) < 0; })[0];
+    if (bad) { return bad + " is not a total yet"; }
+    bad = c.totals && t.filter(function (n) { return c.totals.indexOf(n) < 0; })[0];
+    return bad ? bad + " is a step and not a total" : "";
+  };
+  M.checks.fromzero = function (c, st) {   // the value axis of the chart starts at 0
+    var s = st.slides[c.slide - 1], o = s && s.pics.filter(function (p) { return p.chart; })[0], x = o && M.axisOf(o);
+    return !o ? "There is no chart on slide " + c.slide : x.lo ? "The value axis starts at " + x.lo : "";
+  };
+  STEPS.push(function (l) {
+    var m;
+    if ((m = /^\[Insert Waterfall Chart, slide (\d+)\]$/.exec(l))) { return function (slides, ad) { return here(m[1], function (s) { return putOwn(s, "wfall", { x: 2.33, y: 5.07, ad: { wd: get(ad || {}, "wfd") } }); })(slides); }; }
+    if ((m = /^\[Waterfall data, slide (\d+): (.+) = (-?\d+)\]$/.exec(l))) { return here(m[1], function (s) { return ppt().withPics(s, s.pics.map(function (p) { return p.pic === "wfall" ? A.setObj(p, { wd: p.ad.wd.map(function (r) { return r[0] === m[2] ? [r[0], Number(m[3])] : r; }) }) : p; })); }); }
+    if ((m = /^\[Insert a Tile, slide (\d+)\]$/.exec(l))) { return here(m[1], function (s) { return putKpi(s); }); }
     return null;
   });
 
