@@ -1,0 +1,49 @@
+/* PowerPoint Expert only (powerpoint-expert/ pages): the boxes and objects of js/powerpoint-expert.js. It comes after css/powerpoint-advanced.css */
+.ppx-view svg { display: block; width: 100%; max-width: 34rem; height: auto; border: 1px solid var(--border, #94a3b8); }
+.ppx-view p { margin: 0.4rem 0; }
+
+/* 2. Brand templates */
+.ppx-dot { display: inline-block; width: 1em; height: 1em; margin-right: 0.4rem; border: 1px solid #475569; vertical-align: -0.1em; }
+.ppx-sample { padding: 0.8rem; font-size: 1.2rem; border: 1px solid #64748b; max-width: 24rem; }
+.ppt-slide.is-live .ppa-lk-true::after { content: ""; position: absolute; right: 2px; top: 2px; width: 14px; height: 16px; background: #1f2937; border: 1px solid #ffffff; clip-path: polygon(20% 40%, 20% 0, 80% 0, 80% 40%, 100% 40%, 100% 100%, 0 100%, 0 40%); pointer-events: none; }
+
+/* 3. Own graphics */
+.ppx-points svg { touch-action: none; }
+.ppx-points circle { cursor: move; }
+.ppx-cut [data-p] { cursor: pointer; }
+.ppx-gone { filter: sepia(1) saturate(8) hue-rotate(240deg) opacity(0.6); }
+.ppa-btn.ppx-on { outline: 3px solid #c2410c; outline-offset: 1px; }
+
+/* 5. Interactive slides */
+.ppx-tg { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin: 0.2rem 0; }
+.ppx-tg .ppa-btn { flex: none; }
+
+/* 6. Work as a team */
+.ppx-face { display: inline-flex; align-items: center; justify-content: center; width: 1.5em; height: 1.5em; margin-right: 0.35rem; border-radius: 50%; color: #ffffff; font-style: normal; font-weight: 700; font-size: 0.85em; }
+.ppx-people { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; }
+.ppx-unread { position: absolute; z-index: 5; left: 2%; top: 3%; width: 7%; aspect-ratio: 1; border-radius: 50%; background: #0ea5e9; border: 1px solid #ffffff; }
+.ppt-slide.is-live > .ppx-unread { display: none; }
+.ppx-frame { position: absolute; z-index: 3; border: 2px solid #0891b2; pointer-events: none; } .ppx-frame b { position: absolute; right: 0; top: 0; padding: 0 0.4em; background: #0e7490; color: #ffffff; font-size: 0.75rem; }
+.ppx-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.8rem; }
+.ppx-side { padding: 0.6rem; border: 1px solid #64748b; } .ppx-side.is-on { outline: 3px solid #166534; } .ppx-side p { margin: 0 0 0.4rem; }
+.ppx-version { margin: 0.4rem 0; padding-left: 1.4rem; } .ppx-version li { margin-bottom: 0.5rem; }
+
+/* 7. Present online and record */
+.ppx-tele { padding: 0.6rem; background: #111827; color: #ffffff; font-size: 1.05rem; line-height: 1.5; }
+
+/* 8. Designer and Copilot */
+.ppx-mini { position: relative; width: 100%; margin-bottom: 0.4rem; pointer-events: none; }
+
+/* 9. Macros and VBA (js/powerpoint-vba.js) */
+.ppx-code { display: flex; border: 1px solid #64748b; background: #ffffff; font-family: Consolas, "Courier New", monospace; font-size: 0.95rem; line-height: 1.5; }
+.ppx-lines { flex: none; padding: 0.5rem 0.4rem; background: #e2e8f0; color: #334155; text-align: right; user-select: none; } .ppx-lines span { display: block; } .ppx-lines .is-bad { background: #b91c1c; color: #ffffff; font-weight: 700; }
+.ppx-code textarea { flex: 1; min-width: 0; padding: 0.5rem; border: 0; font: inherit; color: #111827; background: #ffffff; resize: vertical; white-space: pre; overflow-x: auto; }
+.ppx-vbad { margin: 0.4rem 0; padding: 0.5rem 0.7rem; border-left: 5px solid #b91c1c; background: #fee2e2; color: #7f1d1d; }
+.ppx-vrow { align-items: flex-end; }
+
+/* 10. The final check */
+.ppx-level { padding: 0.5rem 0.7rem; border-left: 5px solid #b91c1c; background: #fef2f2; color: #1f2937; } .ppx-level-1 { border-color: #b45309; background: #fffbeb; } .ppx-level-2 { border-color: #1d4ed8; background: #eff6ff; } .ppx-level p { margin: 0 0 0.3rem; }
+.ppx-find { display: block; width: 100%; margin: 0.25rem 0; text-align: left; white-space: normal; }
+.ppx-vtt { font-family: Consolas, "Courier New", monospace; }
+.ppx-bars p { display: flex; align-items: center; gap: 0.5rem; margin: 0.25rem 0; } .ppx-bars span { flex: 0 0 34%; } .ppx-bars b { flex: none; height: 1.1rem; background: #b7472a; } .ppx-bars em { font-style: normal; white-space: nowrap; }
+.ppx-size { text-align: center; } .ppx-size svg { max-width: 100%; height: 15rem; border: 2px solid #334155; background: #ffffff; }

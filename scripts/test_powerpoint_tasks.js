@@ -3,6 +3,7 @@
 // Usage: node scripts/test_powerpoint_tasks.js content/powerpoint-course/section-1.json [notes-1.json]
 require("../js/powerpoint-igcse.js");   // before the editor: PowerPoint for IGCSE ICT (content/powerpoint-igcse) needs it, and PowerPoint Basic does not notice it
 if (process.argv[2].includes("powerpoint-advanced")) require("../js/powerpoint-advanced.js");   // PowerPoint Advanced only
+if (process.argv[2].includes("powerpoint-expert")) { require("../js/powerpoint-expert.js"); require("../js/powerpoint-vba.js"); }   // PowerPoint Expert only
 const P = require("../js/powerpoint-course.js"), fs = require("fs");
 let bad = 0, n = 0, letters = "";
 const say = (...a) => { bad++; console.log("PROBLEM:", ...a); };
@@ -32,7 +33,7 @@ console.log("quiz letters:", letters, "A B C D".split(" ").map(l => l + letters.
 if (process.argv[3]) for (const c of file(process.argv[3]).concepts) for (const p of c.practice) {
   n++;
   const s = P.startSlides(p.starter), e = P.startSlides(p.solution);
-  if (P.sameDeck(s, e) && !p.starter.save) say("the notes solution is the same as the start:", c.id, p.title);
+  if (P.sameDeck(s, e) && !p.starter.save && JSON.stringify(p.starter.ad) === JSON.stringify(p.solution.ad)) say("the notes solution is the same as the start:", c.id, p.title);
 }
 console.log(n, "tasks,", bad ? bad + " problems" : "all good");
 process.exit(bad ? 1 : 0);

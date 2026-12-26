@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The same slide on two computers. On your computer the title has the special font and fits on one line. On the other computer the font is missing, another font takes its place, and the title is too long for the slide</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The font is not there</text>
+  <rect x="20" y="58" width="292" height="370" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="166" y="92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Your computer</text>
+  <rect x="36" y="108" width="260" height="160" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="4" />
+  <text x="166" y="192" font-size="30" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" fill="#5b3216">Fresh coffee</text>
+  <text x="166" y="310" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">The font is installed,</text>
+  <text x="166" y="337" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">so the title fits</text>
+  <rect x="328" y="58" width="292" height="370" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="474" y="92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Another computer</text>
+  <rect x="344" y="108" width="260" height="160" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="4" />
+  <text x="474" y="184" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fresh cof-</text>
+  <text x="474" y="230" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">fee</text>
+  <text x="474" y="310" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">PowerPoint takes a</text>
+  <text x="474" y="337" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">different font, and the</text>
+  <text x="474" y="364" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">words need more space</text>
+  <text x="320" y="462" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Use fonts that everybody has, or embed them</text>
+</svg>

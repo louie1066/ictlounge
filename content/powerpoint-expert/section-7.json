@@ -1,0 +1,3161 @@
+{
+ "lessons": [
+  {
+   "id": "an-online-talk-is-different",
+   "title": "An Online Talk Is Different",
+   "summary": "Make slides for small screens and for people who are easily distracted.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "They can walk away",
+     "html": "<p>In a room, people stay because it is polite. Online, the next tab is only one click away. So an online talk needs more changes, bigger words and more questions.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Online talk",
+       "say": "A talk where the people are not in the same room."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/an-online-talk-is-different.svg",
+      "alt": "A talk in the room and a talk online. Screen: big, or small like a phone. Attention: longer, or shorter. Faces: you see them, or often no camera. Slides: few, or more but shorter. Questions: at the end, or every 5 minutes",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Transitions > Timing",
+      "note": "PowerPoint has no button for a good online talk. Check your slides on a phone: <strong>Slide Show</strong>, and look at the small screen from one metre."
+     },
+     "cheat": [
+      {
+       "code": "More slides, fewer words",
+       "say": "Something changes every minute"
+      },
+      {
+       "code": "A question every few minutes",
+       "say": "People wake up"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Some people watch your talk on a phone. What do they need?",
+     "options": [
+      "Few and very big words",
+      "More details on each slide",
+      "A dark room",
+      "A printed copy"
+     ],
+     "answer": 0,
+     "explain": "On a phone, 24 pt looks like the text on a medicine box.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "One slide becomes three",
+     "html": "<p>This slide is fine in a report. Online, nobody reads it.</p><p>Try it: make two or three slides from it. Each one has one idea and not more than six words in a line.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our coffee farms",
+        "body": [
+         "We buy from three farms in two countries, and we know all the families",
+         "Two farms are in Peru, at 1,800 metres above the sea",
+         "One farm is in Rwanda, near Lake Kivu",
+         "We pay 30 percent more than the usual price",
+         "The beans travel for six weeks on a ship"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ]
+     },
+     "after": "<p>The talk does not get longer. The same words come on more slides.</p>",
+     "remember": [
+      "One idea on a slide, and big words.",
+      "Ask a question every few minutes."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You ask “Are there any questions?” and nobody speaks. What works better online?",
+     "options": [
+      "Ask one easy question that people answer in the chat",
+      "Wait ten minutes, until somebody speaks",
+      "Speak louder",
+      "End the meeting"
+     ],
+     "answer": 0,
+     "explain": "“Which coffee do you drink in the morning? Write M for mild or S for strong.” Everybody can do this.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules.",
+     "code": [
+      "One [[idea]] on a slide",
+      "[[Big]] words for small screens",
+      "A [[question]] every few minutes",
+      "Something [[changes]] every minute"
+     ],
+     "extra": [
+      "sleeps",
+      "Small"
+     ],
+     "explain": "Change does not mean a big animation. A new slide is enough."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a slide for a report",
+     "html": "<p>This slide is too full for an online talk.</p><ol><li>Leave only the points about <strong>Peru</strong> and <strong>Rwanda</strong>. Each has not more than <strong>4 words</strong>.</li><li>Delete the other three points. You can say them.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our coffee farms",
+        "body": [
+         "We buy from three farms in two countries, and we know all the families",
+         "Two farms are in Peru, at 1,800 metres above the sea",
+         "One farm is in Rwanda, near Lake Kivu",
+         "We pay 30 percent more than the usual price",
+         "The beans travel for six weeks on a ship"
+        ]
+       }
+      ],
+      "tools": []
+     },
+     "hint": "Two farms in Peru: this has four words.",
+     "checks": [
+      {
+       "type": "says",
+       "label": "Point 1 is short and about Peru",
+       "fail": "{got}.",
+       "slide": 1,
+       "box": "body",
+       "has": [
+        "Peru"
+       ],
+       "min": 1,
+       "line": 1,
+       "max": 4
+      },
+      {
+       "type": "says",
+       "label": "Point 2 is short and about Rwanda",
+       "fail": "{got}.",
+       "slide": 1,
+       "box": "body",
+       "has": [
+        "Rwanda"
+       ],
+       "min": 1,
+       "line": 2,
+       "max": 4
+      },
+      {
+       "type": "says",
+       "label": "There are only two points",
+       "fail": "{got}.",
+       "slide": 1,
+       "box": "body",
+       "has": [
+        "Peru"
+       ],
+       "max": 8
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Our coffee farms",
+      "- Two farms in Peru",
+      "- One in Rwanda"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: wake them up",
+     "html": "<ol><li>Add a new slide after slide 1. Its title is a question for the audience. It has at least <strong>4 words</strong>, the word <strong>coffee</strong> and a question mark.</li><li>In its text, say what people should write in the <strong>chat</strong>. Use at least 3 words.</li><li>Save as <strong>online-farms</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Three farms, two countries",
+        "body": [
+         "Peru",
+         "Rwanda"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "We pay 30 percent more",
+        "body": [
+         "The farmers can plan"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Open slide 1. Then click New Slide.",
+     "checks": [
+      {
+       "type": "text",
+       "label": "Slide 1 is still the same",
+       "fail": "Now it is {got}.",
+       "slide": 1,
+       "box": "title",
+       "is": "Three farms, two countries"
+      },
+      {
+       "type": "says",
+       "label": "Slide 2 asks a question about coffee",
+       "fail": "{got}.",
+       "slide": 2,
+       "box": "title",
+       "has": [
+        "coffee",
+        "?"
+       ],
+       "min": 4
+      },
+      {
+       "type": "says",
+       "label": "Slide 2 tells people to use the chat",
+       "fail": "{got}.",
+       "slide": 2,
+       "box": "body",
+       "has": [
+        "chat"
+       ],
+       "min": 3
+      },
+      {
+       "type": "text",
+       "label": "Slide 3 is We pay 30 percent more",
+       "fail": "Now it is {got}.",
+       "slide": 3,
+       "box": "title",
+       "is": "We pay 30 percent more"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as online-farms in the Work folder",
+       "fail": "Save the presentation as online-farms in the Work folder. Now the file {got}.",
+       "name": "online-farms",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Three farms, two countries",
+      "- Peru",
+      "- Rwanda",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Which coffee do you like best?",
+      "- Write M or S in the chat",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: We pay 30 percent more",
+      "- The farmers can plan",
+      "[Save as online-farms in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: have a helper",
+      "note": "Ask a colleague to read the chat and to collect the questions. You cannot speak and read at the same time."
+     }
+    }
+   ]
+  },
+  {
+   "id": "powerpoint-live-in-teams",
+   "title": "PowerPoint Live in Teams",
+   "summary": "Share your slides in a meeting, and still see your notes and the people.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Can you see my mail?",
+     "html": "<p>You share your screen, and everybody reads your message from the doctor. This does not happen with PowerPoint Live. People see only the slides, and you see your notes, the chat and the faces.</p><!--term-->",
+     "terms": [
+      {
+       "word": "PowerPoint Live",
+       "say": "The way to show slides inside a Teams meeting, with your notes beside them."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/three-ways-to-share-slides.svg",
+      "alt": "Three ways to share slides in a meeting. Your whole screen: everybody sees your mail and your messages too, risky. One window: only PowerPoint, but you do not see your notes or the chat; it works. PowerPoint Live: you see the notes, the chat and the people; best",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Present in Teams (top right in PowerPoint)",
+      "note": "Or in Teams: <strong>Share</strong>, and choose the file under <strong>PowerPoint Live</strong>. Use only one video or sound on a slide, and no animation on the last slide. We checked this on 26 December 2026. Microsoft changes these windows often."
+     },
+     "cheat": [
+      {
+       "code": "Present in Teams",
+       "say": "Starts it from PowerPoint"
+      },
+      {
+       "code": "Turn off participant navigation",
+       "say": "Nobody runs ahead in your slides"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Your presentation has a surprise on slide 9. People should not see it before. What do you do?",
+     "options": [
+      "Turn off the navigation for participants",
+      "Speak faster",
+      "Share your whole screen with them",
+      "Hide the chat"
+     ],
+     "answer": 0,
+     "explain": "With PowerPoint Live, people can look at other slides, until you turn it off.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What do they see?",
+     "html": "<p>This is a drawing, not a real meeting.</p><p>Try it: open <strong>Share in Teams</strong>. Try all three ways and look at the picture. Then choose <strong>PowerPoint Live</strong> and try the places for your camera.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our new menu",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Cold drinks",
+        "body": [
+         "Cold brew 2.90",
+         "Iced tea 2.60"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What do you think?",
+        "body": [
+         "Write it in the chat"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:live"
+      ],
+      "ad": {
+       "fm": {
+        "live": {
+         "title": "Share in Teams",
+         "label": "Share in Teams",
+         "hint": "The picture shows what the people in the meeting see.",
+         "view": "teams",
+         "f": [
+          [
+           "way",
+           "What do you share?",
+           [
+            "Your whole screen",
+            "One window",
+            "PowerPoint Live"
+           ]
+          ],
+          [
+           "me",
+           "Where do people see you?",
+           [
+            "Not at all",
+            "Beside the slides",
+            "On the slide"
+           ]
+          ],
+          [
+           "nav",
+           "People can go through the slides on their own",
+           "tick"
+          ]
+         ]
+        }
+       }
+      }
+     },
+     "after": "<p>With PowerPoint Live, the slides also need less internet than a shared screen.</p>",
+     "remember": [
+      "Do not share your whole screen.",
+      "Test the slides in the meeting ten minutes before the start."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Optional: try it in PowerPoint",
+     "html": "<p>You need Teams. You can be alone in the meeting.</p><ol><li>In Teams, open <strong>Calendar</strong> &gt; <strong>Meet now</strong> and start the meeting.</li><li>Click <strong>Share</strong>. Choose a presentation under <strong>PowerPoint Live</strong>.</li><li>Look for your notes, the small slides and the laser pointer.</li><li>Click <strong>Stop sharing</strong>.</li></ol>",
+     "after": "<p><strong>What you should see:</strong> Your slide is big, and your notes are beside it. In some free versions of Teams, PowerPoint Live is missing. Then share the window of PowerPoint.</p>"
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Your last slide has an animation that starts with a click. In PowerPoint Live, people do not see it. Why?",
+     "options": [
+      "The presentation ends at the last slide, so put no animation there",
+      "Teams does not like colours",
+      "The file is too small",
+      "The people have old computers that cannot show an animation"
+     ],
+     "answer": 0,
+     "explain": "Microsoft says: avoid animations on the last slide.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the checklist.",
+     "code": [
+      "Share with PowerPoint [[Live]]",
+      "One [[video]] on a slide, not two",
+      "No [[animation]] on the last slide",
+      "Test it [[before]] the meeting."
+     ],
+     "extra": [
+      "Dead",
+      "after"
+     ],
+     "explain": "Two videos on one slide can play at the same time for the people."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: too much to see",
+     "html": "<p>The bank is in the meeting. You share your whole screen, and a mail comes in.</p><ol><li>Choose a way that shows only the slides, and shows <strong>you</strong> the notes and the chat.</li><li>People should see you <strong>beside</strong> the slides.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our new menu",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Cold drinks",
+        "body": [
+         "Cold brew 2.90",
+         "Iced tea 2.60"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What do you think?",
+        "body": [
+         "Write it in the chat"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:live"
+      ],
+      "ad": {
+       "fm": {
+        "live": {
+         "title": "Share in Teams",
+         "label": "Share in Teams",
+         "hint": "Look at the picture. What is wrong?",
+         "view": "teams",
+         "f": [
+          [
+           "way",
+           "What do you share?",
+           [
+            "Your whole screen",
+            "One window",
+            "PowerPoint Live"
+           ]
+          ],
+          [
+           "me",
+           "Where do people see you?",
+           [
+            "Not at all",
+            "Beside the slides",
+            "On the slide"
+           ]
+          ],
+          [
+           "nav",
+           "People can go through the slides on their own",
+           "tick"
+          ]
+         ]
+        }
+       },
+       "fv": {
+        "live": {
+         "way": "Your whole screen",
+         "me": "Not at all"
+        }
+       }
+      }
+     },
+     "hint": "Only one of the three ways has your notes and the chat.",
+     "checks": [
+      {
+       "type": "form",
+       "label": "You share with PowerPoint Live",
+       "fail": "{got}.",
+       "of": "live",
+       "want": {
+        "way": "PowerPoint Live"
+       }
+      },
+      {
+       "type": "form",
+       "label": "People see you beside the slides",
+       "fail": "{got}.",
+       "of": "live",
+       "want": {
+        "me": "Beside the slides"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Our new menu",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Cold drinks",
+      "- Cold brew 2.90",
+      "- Iced tea 2.60",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: What do you think?",
+      "- Write it in the chat",
+      "[Form live: way = PowerPoint Live; me = Beside the slides]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a quiz with a surprise",
+     "html": "<p>Your talk has a quiz. The answer is on the next slide. The slides are full, so there is no free place for your camera on them.</p><ol><li>Choose the best way to share.</li><li>Choose the best place for your camera.</li><li>Nobody may look at the answer too early.</li><li>Save as <strong>meeting</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our new menu",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Cold drinks",
+        "body": [
+         "Cold brew 2.90",
+         "Iced tea 2.60"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What do you think?",
+        "body": [
+         "Write it in the chat"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:live"
+      ],
+      "ad": {
+       "fm": {
+        "live": {
+         "title": "Share in Teams",
+         "label": "Share in Teams",
+         "hint": "Three choices for this meeting.",
+         "view": "teams",
+         "f": [
+          [
+           "way",
+           "What do you share?",
+           [
+            "Your whole screen",
+            "One window",
+            "PowerPoint Live"
+           ]
+          ],
+          [
+           "me",
+           "Where do people see you?",
+           [
+            "Not at all",
+            "Beside the slides",
+            "On the slide"
+           ]
+          ],
+          [
+           "nav",
+           "People can go through the slides on their own",
+           "tick"
+          ]
+         ]
+        }
+       },
+       "fv": {
+        "live": {
+         "nav": true
+        }
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Read the task again: full slides, and a secret answer.",
+     "checks": [
+      {
+       "type": "form",
+       "label": "You share with PowerPoint Live",
+       "fail": "{got}.",
+       "of": "live",
+       "want": {
+        "way": "PowerPoint Live"
+       }
+      },
+      {
+       "type": "form",
+       "label": "The camera is not on the slide",
+       "fail": "{got}.",
+       "of": "live",
+       "want": {
+        "me": "Beside the slides"
+       },
+       "why": {
+        "me": "people should see you, but the slides are full"
+       }
+      },
+      {
+       "type": "form",
+       "label": "Nobody can run ahead",
+       "fail": "{got}.",
+       "of": "live",
+       "want": {
+        "nav": false
+       },
+       "why": {
+        "nav": "people can still look at the answer"
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as meeting in the Work folder",
+       "fail": "Save the presentation as meeting in the Work folder. Now the file {got}.",
+       "name": "meeting",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Our new menu",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Cold drinks",
+      "- Cold brew 2.90",
+      "- Iced tea 2.60",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: What do you think?",
+      "- Write it in the chat",
+      "[Form live: way = PowerPoint Live; me = Beside the slides; nav = off]",
+      "[Save as meeting in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: ten minutes early",
+      "note": "Start the meeting early and open the slides. If the video or the font is wrong, you have time to repair it."
+     }
+    }
+   ]
+  },
+  {
+   "id": "your-camera-on-the-slide",
+   "title": "Put Your Camera on the Slide: Cameo",
+   "summary": "Give your face a good place on the slide.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "You and your slide together",
+     "html": "<p>In most meetings, you are a very small picture in a corner. With Cameo, you choose the place and the size. You are a part of the slide.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Cameo",
+       "say": "A place on the slide that shows the live picture of your camera."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/a-place-for-your-camera.svg",
+      "alt": "A slide with a camera in two places. On the left the camera covers the words. On the right it is in a free corner, and the words are free",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Insert > Cameo",
+      "note": "Choose <strong>This Slide</strong> or <strong>All Slides</strong>. The shape and the blur are on the tab <strong>Camera Format</strong>. You need Microsoft 365. We checked this on 26 December 2026. Microsoft changes these windows often."
+     },
+     "cheat": [
+      {
+       "code": "Insert > Cameo",
+       "say": "A place for your camera"
+      },
+      {
+       "code": "Blur",
+       "say": "The room behind you is not sharp"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A slide has a big table over the whole slide. Where do you put the camera?",
+     "options": [
+      "Nowhere: leave it out on this slide",
+      "In the middle",
+      "Over the last column of the table",
+      "Over the title"
+     ],
+     "answer": 0,
+     "explain": "People must read the table. On the next slide you are back.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Find a good place",
+     "html": "<p>This page never uses your camera. It shows a drawing.</p><p>Try it: open <strong>Cameo</strong> and click <strong>This Slide</strong>. Drag the camera to a free corner. Change its shape and turn on <strong>Blur the background</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Cold drinks in June",
+        "body": [
+         "Cold brew 2.90",
+         "Iced tea 2.60"
+        ]
+       }
+      ],
+      "tools": [
+       "place",
+       "size",
+       "exact"
+      ],
+      "adv": [
+       "cameo"
+      ]
+     },
+     "after": "<p>With the blur, nobody looks at your bookshelf.</p>",
+     "remember": [
+      "The camera never covers words.",
+      "Turn it off on slides with a big picture or a table."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Optional: try it in PowerPoint",
+     "html": "<p>You need Microsoft 365 and a camera.</p><ol><li>Open a slide with a free corner.</li><li>Choose <strong>Insert</strong> &gt; <strong>Cameo</strong> &gt; <strong>This Slide</strong>.</li><li>Click the camera sign in the middle of the new object. Now you see yourself.</li><li>Open <strong>Camera Format</strong> and try another shape and the blur.</li><li>Delete the object when you have finished.</li></ol>",
+     "after": "<p><strong>What you should see:</strong> Your own picture is in the place on the slide. If Windows asks if PowerPoint may use the camera, decide yourself. If the button is missing, your version does not have it.</p>"
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You use Cameo on all the slides in the same corner, but slide 4 has text there. What happens?",
+     "options": [
+      "The camera covers the text on slide 4",
+      "PowerPoint moves the text",
+      "The camera gets smaller by itself",
+      "Slide 4 is left out"
+     ],
+     "answer": 0,
+     "explain": "Look at every slide after you choose All Slides.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules.",
+     "code": [
+      "Insert > [[Cameo]]",
+      "Never cover [[words]].",
+      "[[Blur]] the room behind you.",
+      "Not on a slide with a [[table]]"
+     ],
+     "extra": [
+      "air",
+      "Print"
+     ],
+     "explain": "Light from the front is more important than an expensive camera."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: where is the price?",
+     "html": "<p>The camera covers the prices.</p><ol><li>Move the camera to a free place. It may not cover any words, and it must stay on the slide.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Cold drinks in June",
+        "body": [
+         "Cold brew 2.90",
+         "Iced tea 2.60"
+        ],
+        "pics": [
+         {
+          "pic": "cameo",
+          "x": 6,
+          "y": 5,
+          "w": 8,
+          "h": 8,
+          "alt": ""
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place",
+       "size",
+       "exact"
+      ],
+      "adv": [
+       "cameo"
+      ]
+     },
+     "hint": "The lower right corner is free.",
+     "checks": [
+      {
+       "type": "nocover",
+       "label": "The camera covers nothing",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "cameo"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Cold drinks in June",
+      "- Cold brew 2.90",
+      "- Iced tea 2.60",
+      "[Place Camera, slide 1: 24, 10, 8 x 8 cm]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: say hello",
+     "html": "<ol><li>Insert a camera on <strong>slide 1</strong> only.</li><li>Make it <strong>7 x 7 cm</strong> and put it into a free place.</li><li>Give it the shape <strong>Circle</strong> and turn on the blur.</li><li>Slide 2 has a big table, so it has no camera.</li><li>Save as <strong>hello</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Hello, I am Mina",
+        "body": [
+         "I work at Station Road"
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Our prices",
+        "pics": [
+         {
+          "table": [
+           [
+            "Drink",
+            "Small",
+            "Big"
+           ],
+           [
+            "Cold brew",
+            "2.90",
+            "3.60"
+           ],
+           [
+            "Iced tea",
+            "2.60",
+            "3.20"
+           ],
+           [
+            "Cocoa",
+            "2.70",
+            "3.30"
+           ]
+          ],
+          "id": 1,
+          "x": 2.3,
+          "y": 5,
+          "w": 29,
+          "ts": 28,
+          "al": "lrr"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place",
+       "size",
+       "exact"
+      ],
+      "adv": [
+       "cameo"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Open slide 1 before you open Cameo.",
+     "checks": [
+      {
+       "type": "nocover",
+       "label": "The camera on slide 1 covers nothing",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "cameo"
+       }
+      },
+      {
+       "type": "exact",
+       "label": "It is 7 x 7 cm",
+       "fail": "The camera {got}.",
+       "slide": 1,
+       "of": {
+        "pic": "cameo"
+       },
+       "w": 7,
+       "h": 7
+      },
+      {
+       "type": "adv",
+       "label": "It is a circle",
+       "fail": "{got}.",
+       "key": "cma",
+       "is": "circle",
+       "slide": 1,
+       "of": {
+        "pic": "cameo"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The background is blurred",
+       "fail": "{got}.",
+       "key": "cmb",
+       "is": true,
+       "slide": 1,
+       "of": {
+        "pic": "cameo"
+       }
+      },
+      {
+       "type": "nocover",
+       "label": "There is no camera on slide 2",
+       "fail": "{got}.",
+       "slide": 2,
+       "of": {
+        "pic": "cameo"
+       },
+       "gone": true
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as hello in the Work folder",
+       "fail": "Save the presentation as hello in the Work folder. Now the file {got}.",
+       "name": "hello",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Hello, I am Mina",
+      "- I work at Station Road",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: Our prices",
+      "[Insert Cameo, slide 1]",
+      "[Place Camera, slide 1: 25, 10, 7 x 7 cm]",
+      "[Set Camera, slide 1: Shape of the camera Circle; Blur the background on]",
+      "[Save as hello in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: look at the camera",
+      "note": "Put a small sticker beside your camera and look at it when you say important things. Then people feel that you look at them."
+     }
+    }
+   ]
+  },
+  {
+   "id": "live-captions-and-subtitles",
+   "title": "Live Captions and Subtitles",
+   "summary": "Let the computer write what you say, and help it to write the right words.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Everybody can follow",
+     "html": "<p>Some people cannot hear you. Some sit in a loud train. Some know your language only a little. Captions help all of them. PowerPoint writes them while you speak.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Live captions",
+       "say": "The words that you say, written on the screen at the same moment."
+      },
+      {
+       "word": "Subtitle Language",
+       "say": "The language of the written words. It can be another language than the one that you speak."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/live-captions.svg",
+      "alt": "You speak, the computer writes, people read. The caption says Welcome to Timbal Hill, but the name is wrong. So: speak slowly, one sentence at a time. Use a good microphone in a quiet room. Write names and numbers on the slide",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Slide Show > Always Use Subtitles",
+      "note": "The languages and the place are in <strong>Subtitle Settings</strong>. You need the internet, because the computer sends your voice to Microsoft. We checked this on 26 December 2026. Microsoft changes these windows often."
+     },
+     "cheat": [
+      {
+       "code": "Spoken Language",
+       "say": "What you speak"
+      },
+      {
+       "code": "Subtitle Language",
+       "say": "What people read"
+      },
+      {
+       "code": "Below Slide",
+       "say": "The words do not cover the slide"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You speak English, and your guests speak Spanish. What do you choose for the subtitle language?",
+     "options": [
+      "Spanish",
+      "English",
+      "Both languages at once",
+      "No subtitles"
+     ],
+     "answer": 0,
+     "explain": "The spoken language is English. The computer translates it.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Languages and places",
+     "html": "<p>This page does not listen to you. It shows an example.</p><p>Try it: open <strong>Subtitles</strong> and turn them on. Change the subtitle language. Then try the four positions. Which one does not cover the source at the bottom of the slide?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Where our coffee grows",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Two farms in Peru",
+        "body": [
+         "1,800 metres above the sea"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "subtitles"
+      ]
+     },
+     "after": "<p><strong>Below Slide</strong> and <strong>Above Slide</strong> make the slide a little smaller, but nothing is covered.</p>",
+     "remember": [
+      "Captions help everybody, not only people who cannot hear.",
+      "Write names and numbers on the slide."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Optional: try it in PowerPoint",
+     "html": "<p>You need the internet and a microphone. Your voice goes to Microsoft, which writes the words. If you do not want this, leave this step out.</p><ol><li>Open any presentation and choose <strong>Slide Show</strong> &gt; <strong>Subtitle Settings</strong>.</li><li>Choose your language twice.</li><li>Tick <strong>Always Use Subtitles</strong> and start the show.</li><li>Say three sentences. Say your own name too.</li></ol>",
+     "after": "<p><strong>What you should see:</strong> Your words appear after one or two seconds. Your name is often wrong.</p>"
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Which sentence is hardest for the computer?",
+     "options": [
+      "Mr Nguyen from Llanelli sold 1,413 bags",
+      "Good morning, everybody, and welcome",
+      "We open at eight",
+      "Thank you for coming"
+     ],
+     "answer": 0,
+     "explain": "Names, places and big numbers are often wrong. So write them on the slide too.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules.",
+     "code": [
+      "Speak [[slowly]].",
+      "Use a good [[microphone]].",
+      "Write [[names]] on the slide.",
+      "Best place: [[Below]] Slide"
+     ],
+     "extra": [
+      "fast",
+      "On"
+     ],
+     "explain": "Stop for a moment after each sentence. The people who read need this time."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: words over words",
+     "html": "<p>The subtitles cover the source at the bottom of the slides. And the guests speak <strong>German</strong>, not English.</p><ol><li>Choose a position that covers <strong>nothing</strong>.</li><li>Choose the right <strong>Subtitle Language</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Where our coffee grows",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Two farms in Peru",
+        "body": [
+         "1,800 metres above the sea"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "subtitles"
+      ],
+      "ad": {
+       "sbt": true
+      }
+     },
+     "hint": "Look at the picture in the box after each change.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The subtitles cover nothing",
+       "fail": "{got}.",
+       "key": "sbp",
+       "is": [
+        "below",
+        "above"
+       ]
+      },
+      {
+       "type": "adv",
+       "label": "People read German",
+       "fail": "{got}.",
+       "key": "sbo",
+       "is": "de"
+      },
+      {
+       "type": "adv",
+       "label": "You still speak English",
+       "fail": "{got}.",
+       "key": "sbl",
+       "is": "en"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Where our coffee grows",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Two farms in Peru",
+      "- 1,800 metres above the sea",
+      "[Set presentation: Position Below Slide; Subtitle Language German]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: correct the captions",
+     "html": "<p>These captions are from a recording. The computer made two mistakes.</p><ol><li>Line 1: the company is called <strong>Thimble Hill</strong>.</li><li>Line 2: coffee does not <strong>rose</strong>. What did the speaker say? Look at the name of the company again.</li><li>Turn on <strong>Always Use Subtitles</strong> for the next talk.</li><li>Save as <strong>captions</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Where our coffee grows",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Two farms in Peru",
+        "body": [
+         "1,800 metres above the sea"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "captions",
+       "subtitles"
+      ],
+      "ad": {
+       "cap": [
+        [
+         "0:00",
+         "0:03",
+         "Welcome to Timbal Hill."
+        ],
+        [
+         "0:03",
+         "0:07",
+         "We rose coffee every Monday."
+        ],
+        [
+         "0:07",
+         "0:11",
+         "Our beans come from Peru."
+        ]
+       ]
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Thimble Hill Coffee Roasters: what do they do with coffee?",
+     "checks": [
+      {
+       "type": "captext",
+       "label": "Line 1 has the right name",
+       "fail": "{got}.",
+       "slide": 1,
+       "lines": {
+        "1": [
+         "Thimble Hill"
+        ]
+       }
+      },
+      {
+       "type": "captext",
+       "label": "Line 2 has the right word",
+       "fail": "{got}.",
+       "slide": 1,
+       "lines": {
+        "2": [
+         "roast"
+        ]
+       },
+       "not": [
+        "rose"
+       ]
+      },
+      {
+       "type": "adv",
+       "label": "The subtitles are on",
+       "fail": "{got}.",
+       "key": "sbt",
+       "is": true
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as captions in the Work folder",
+       "fail": "Save the presentation as captions in the Work folder. Now the file {got}.",
+       "name": "captions",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Where our coffee grows",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Two farms in Peru",
+      "- 1,800 metres above the sea",
+      "[Caption 1: Welcome to Thimble Hill.]",
+      "[Caption 2: We roast coffee every Monday.]",
+      "[Set presentation: Always Use Subtitles on]",
+      "[Save as captions in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: a list of names",
+      "note": "Before a big talk, say all the difficult names once with the subtitles on. The names that are wrong go on the slides."
+     }
+    }
+   ]
+  },
+  {
+   "id": "ink-and-ink-replay",
+   "title": "Draw to Explain: Ink and Ink Replay",
+   "summary": "Draw on a slide, and let the drawing appear again in the show.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Look here!",
+     "html": "<p>In a room, you point with your hand. Online, nobody sees your hand. A red circle on the slide does the same job. With Ink Replay, it even draws itself.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Ink",
+       "say": "Lines that you draw on the slide with a pen, a mouse or a finger."
+      },
+      {
+       "word": "Ink Replay",
+       "say": "The effect that draws your ink again during the show."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/ink-replay.svg",
+      "alt": "Three steps. The slide: a chart, and where should I look? You draw: a circle around one column, here! Ink Replay: the circle draws itself in the show",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Draw > Pens, and Draw > Ink Replay",
+      "note": "No tab <strong>Draw</strong>? Right-click the ribbon, choose <strong>Customize the Ribbon</strong> and tick it. Select the ink before you click <strong>Ink Replay</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Draw",
+       "say": "The tab with the pens"
+      },
+      {
+       "code": "Ink Replay",
+       "say": "The drawing comes again, line by line"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to say that May was the best month. What do you draw?",
+     "options": [
+      "One circle around the column for May",
+      "A circle around each of the columns",
+      "A flower in the corner",
+      "A line under the title"
+     ],
+     "answer": 0,
+     "explain": "One mark for one message.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Take a pen",
+     "html": "<p>Try it: open <strong>Draw</strong> and draw a circle around the column for May. You can use the mouse or a finger. Or choose <strong>Rectangle 3</strong> and click <strong>Draw a Circle</strong>.</p><p>Turn on <strong>Ink Replay</strong> and start the show.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Which month was best?",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 5.0,
+          "y": 11,
+          "w": 4,
+          "h": 4,
+          "text": "",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 11.5,
+          "y": 9.8,
+          "w": 4,
+          "h": 5.2,
+          "text": "",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 18.0,
+          "y": 6.6,
+          "w": 4,
+          "h": 8.4,
+          "text": "",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 24.5,
+          "y": 10.2,
+          "w": 4,
+          "h": 4.8,
+          "text": "",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "text",
+          "id": 5,
+          "x": 5.0,
+          "y": 15.2,
+          "w": 4,
+          "h": 1.2,
+          "text": "March",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 6,
+          "x": 11.5,
+          "y": 15.2,
+          "w": 4,
+          "h": 1.2,
+          "text": "April",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 7,
+          "x": 18.0,
+          "y": 15.2,
+          "w": 4,
+          "h": 1.2,
+          "text": "May",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 8,
+          "x": 24.5,
+          "y": 15.2,
+          "w": 4,
+          "h": 1.2,
+          "text": "June",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "show"
+      ],
+      "adv": [
+       "ink"
+      ]
+     },
+     "after": "<p>In PowerPoint, Ink Replay is an animation. You find it in the Animation Pane, and you can change its time there.</p>",
+     "remember": [
+      "Draw one thing: the thing that people should look at.",
+      "Erase ink that you do not need any more."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You draw during a slide show and leave the show. PowerPoint asks: Keep or Discard? You choose Discard. What happens?",
+     "options": [
+      "The ink goes away, and the slide is clean",
+      "The slide is deleted",
+      "The ink stays, but only in the notes",
+      "The show starts again"
+     ],
+     "answer": 0,
+     "explain": "Keep puts the ink on the slide. Discard throws it away.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "1. Open the tab [[Draw]].",
+      "2. Choose a [[pen]].",
+      "3. Draw [[one]] circle.",
+      "4. Ink [[Replay]]"
+     ],
+     "extra": [
+      "ten",
+      "Print"
+     ],
+     "explain": "A highlighter is good for words. A pen is good for circles and arrows."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong month",
+     "html": "<p>The circle is around June, but the best month is May.</p><ol><li>Erase all the ink.</li><li>Draw a <strong>red</strong> circle around <strong>May</strong> (Rectangle 3).</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Which month was best?",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 5.0,
+          "y": 11,
+          "w": 4,
+          "h": 4,
+          "text": "",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 11.5,
+          "y": 9.8,
+          "w": 4,
+          "h": 5.2,
+          "text": "",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 18.0,
+          "y": 6.6,
+          "w": 4,
+          "h": 8.4,
+          "text": "",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 24.5,
+          "y": 10.2,
+          "w": 4,
+          "h": 4.8,
+          "text": "",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "text",
+          "id": 5,
+          "x": 5.0,
+          "y": 15.2,
+          "w": 4,
+          "h": 1.2,
+          "text": "March",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 6,
+          "x": 11.5,
+          "y": 15.2,
+          "w": 4,
+          "h": 1.2,
+          "text": "April",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 7,
+          "x": 18.0,
+          "y": 15.2,
+          "w": 4,
+          "h": 1.2,
+          "text": "May",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 8,
+          "x": 24.5,
+          "y": 15.2,
+          "w": 4,
+          "h": 1.2,
+          "text": "June",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "pic": "inkart",
+          "x": 23.9,
+          "y": 9.6,
+          "w": 5.2,
+          "h": 6,
+          "alt": "",
+          "ad": {
+           "ink": [
+            {
+             "c": "red",
+             "p": [
+              [
+               1.4,
+               0.0
+              ],
+              [
+               0.2,
+               1.25
+              ],
+              [
+               0,
+               3.12
+              ],
+              [
+               0.6,
+               5.37
+              ],
+              [
+               2.6,
+               6.0
+              ],
+              [
+               4.7,
+               5.25
+              ],
+              [
+               5.2,
+               3.12
+              ],
+              [
+               4.8,
+               1.0
+              ],
+              [
+               3,
+               0.06
+              ],
+              [
+               1.6,
+               0.12
+              ]
+             ]
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "show"
+      ],
+      "adv": [
+       "ink"
+      ]
+     },
+     "hint": "The eraser is the last button in the box.",
+     "checks": [
+      {
+       "type": "inked",
+       "label": "The red circle is around May",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": "Rectangle 3",
+       "col": "red"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Which month was best?",
+      "[Erase all ink, slide 1]",
+      "[Draw a circle around Rectangle 3, slide 1: Red]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a drawing that draws itself",
+     "html": "<ol><li>Draw a <strong>blue</strong> circle around <strong>April</strong> (Rectangle 2).</li><li>Turn on <strong>Ink Replay</strong>.</li><li>Change the title to a sentence that says why you look at April. Use the word <strong>April</strong> and at least <strong>4 words</strong>.</li><li>Save as <strong>april</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Which month was best?",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 5.0,
+          "y": 11,
+          "w": 4,
+          "h": 4,
+          "text": "",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 11.5,
+          "y": 9.8,
+          "w": 4,
+          "h": 5.2,
+          "text": "",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 18.0,
+          "y": 6.6,
+          "w": 4,
+          "h": 8.4,
+          "text": "",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 24.5,
+          "y": 10.2,
+          "w": 4,
+          "h": 4.8,
+          "text": "",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "text",
+          "id": 5,
+          "x": 5.0,
+          "y": 15.2,
+          "w": 4,
+          "h": 1.2,
+          "text": "March",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 6,
+          "x": 11.5,
+          "y": 15.2,
+          "w": 4,
+          "h": 1.2,
+          "text": "April",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 7,
+          "x": 18.0,
+          "y": 15.2,
+          "w": 4,
+          "h": 1.2,
+          "text": "May",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 8,
+          "x": 24.5,
+          "y": 15.2,
+          "w": 4,
+          "h": 1.2,
+          "text": "June",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "show"
+      ],
+      "adv": [
+       "ink"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Choose the colour first. Then draw.",
+     "checks": [
+      {
+       "type": "inked",
+       "label": "The blue circle is around April",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": "Rectangle 2",
+       "col": "blue"
+      },
+      {
+       "type": "inked",
+       "label": "Ink Replay is on",
+       "fail": "{got}.",
+       "slide": 1,
+       "replay": true
+      },
+      {
+       "type": "says",
+       "label": "The title says something about April",
+       "fail": "{got}.",
+       "slide": 1,
+       "box": "title",
+       "has": [
+        "April"
+       ],
+       "min": 4
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as april in the Work folder",
+       "fail": "Save the presentation as april in the Work folder. Now the file {got}.",
+       "name": "april",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: In April we got a new oven",
+      "[Draw a circle around Rectangle 2, slide 1: Blue]",
+      "[Set Ink, slide 1: Ink Replay on]",
+      "[Save as april in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: draw slowly",
+      "note": "When you draw live, say what you do: “I put a circle around May.” People who cannot see the screen well can follow too."
+     }
+    }
+   ]
+  },
+  {
+   "id": "record-a-whole-talk",
+   "title": "Record a Whole Talk",
+   "summary": "Record your voice slide by slide, with your notes on the screen.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Your talk works while you sleep",
+     "html": "<p>New staff start on every Monday. You do not want to give the same talk fifty times. Record it once. People can watch it when they have time.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Teleprompter",
+       "say": "Your notes in big letters near the camera, so that you can read and look at people."
+      },
+      {
+       "word": "Take",
+       "say": "One recording of one slide. You can make a new take if it is bad."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/record-slide-by-slide.svg",
+      "alt": "Record a talk in five steps. 1 Notes: write what you will say. 2 Record: one slide after the other. 3 Listen: voice, picture, mistakes. 4 Again: record only the bad slide. 5 Export: make one video",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Record > From Beginning",
+      "note": "Choose <strong>Views</strong> &gt; <strong>Teleprompter</strong> to read your notes. Turn the microphone and the camera on or off at the top. We checked this on 26 December 2026. Microsoft changes these windows often."
+     },
+     "cheat": [
+      {
+       "code": "Teleprompter",
+       "say": "Your notes in big letters"
+      },
+      {
+       "code": "Record again",
+       "say": "Only this slide, not the whole talk"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You make a mistake on slide 7 of 12. What do you do?",
+     "options": [
+      "Record slide 7 again",
+      "Start again with slide 1",
+      "Leave out slide 7",
+      "Say sorry on slide 8"
+     ],
+     "answer": 0,
+     "explain": "Every slide has its own recording.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "The practice window",
+     "html": "<p>This page records nothing. It only shows how the work goes.</p><p>Try it: open <strong>Record</strong>. Turn on the <strong>Microphone</strong> and click <strong>Record This Slide</strong>. How many seconds do you need for the notes? Click <strong>Next Slide</strong> and go on.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "How we roast",
+        "subtitle": "Thimble Hill Coffee Roasters",
+        "notes": "Hello and welcome. My name is Nadia. In three minutes I will show you how we roast coffee."
+       },
+       {
+        "layout": "content",
+        "title": "The roaster",
+        "body": [
+         "200 degrees",
+         "12 kilos of beans"
+        ],
+        "notes": "This is our roaster. It gets very hot, 200 degrees. We put 12 kilos of green beans into it."
+       },
+       {
+        "layout": "content",
+        "title": "Twelve minutes later",
+        "body": [
+         "The beans are brown"
+        ],
+        "notes": "After twelve minutes the beans are brown. Thank you for watching. Come and visit us on a Friday."
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "recorder"
+      ]
+     },
+     "after": "<p>We count about 140 words in a minute. This is a good speed for people who learn something new.</p>",
+     "remember": [
+      "Record slide by slide.",
+      "One bad slide does not destroy the whole recording."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You move to the next slide while you are still speaking. What happens to these words?",
+     "options": [
+      "They are cut off",
+      "They are on both slides",
+      "PowerPoint waits for you",
+      "They become text"
+     ],
+     "answer": 0,
+     "explain": "PowerPoint does not record between two slides. Finish the sentence, wait one second, and then click.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the checklist.",
+     "code": [
+      "Write your [[notes]] first.",
+      "Is the [[microphone]] on?",
+      "Record slide by [[slide]].",
+      "[[Stop]] before the next slide."
+     ],
+     "extra": [
+      "Sing",
+      "footer"
+     ],
+     "explain": "Make a test with one slide. Then listen to it."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a silent slide",
+     "html": "<p>All three slides are recorded. But on one of them, nobody hears you: the microphone was off.</p><ol><li>Find the slide.</li><li>Turn on the microphone and record <strong>only this slide</strong> again.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "How we roast",
+        "subtitle": "Thimble Hill Coffee Roasters",
+        "notes": "Hello and welcome. My name is Nadia. In three minutes I will show you how we roast coffee."
+       },
+       {
+        "layout": "content",
+        "title": "The roaster",
+        "body": [
+         "200 degrees",
+         "12 kilos of beans"
+        ],
+        "notes": "This is our roaster. It gets very hot, 200 degrees. We put 12 kilos of green beans into it."
+       },
+       {
+        "layout": "content",
+        "title": "Twelve minutes later",
+        "body": [
+         "The beans are brown"
+        ],
+        "notes": "After twelve minutes the beans are brown. Thank you for watching. Come and visit us on a Friday."
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "recorder"
+      ],
+      "ad": {
+       "rcd": {
+        "0": {
+         "t": 8,
+         "m": true,
+         "c": false
+        },
+        "1": {
+         "t": 8,
+         "m": false,
+         "c": false
+        },
+        "2": {
+         "t": 8,
+         "m": true,
+         "c": false
+        }
+       }
+      }
+     },
+     "hint": "Open Record on each slide. One of them says: no voice!",
+     "checks": [
+      {
+       "type": "recorded",
+       "label": "Every slide has your voice",
+       "fail": "{got}.",
+       "slide": 1,
+       "slides": [
+        1,
+        2,
+        3
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: How we roast",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: The roaster",
+      "- 200 degrees",
+      "- 12 kilos of beans",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Twelve minutes later",
+      "- The beans are brown",
+      "[Record slide 2]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: record the talk",
+     "html": "<p>Slide 1 shows your face. On the other slides, people should look at the slides.</p><ol><li>Record <strong>slide 1</strong> with the microphone <strong>and</strong> the camera.</li><li>Record slides <strong>2 and 3</strong> with the microphone, but <strong>without</strong> the camera.</li><li>Save as <strong>roasting-talk</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "How we roast",
+        "subtitle": "Thimble Hill Coffee Roasters",
+        "notes": "Hello and welcome. My name is Nadia. In three minutes I will show you how we roast coffee."
+       },
+       {
+        "layout": "content",
+        "title": "The roaster",
+        "body": [
+         "200 degrees",
+         "12 kilos of beans"
+        ],
+        "notes": "This is our roaster. It gets very hot, 200 degrees. We put 12 kilos of green beans into it."
+       },
+       {
+        "layout": "content",
+        "title": "Twelve minutes later",
+        "body": [
+         "The beans are brown"
+        ],
+        "notes": "After twelve minutes the beans are brown. Thank you for watching. Come and visit us on a Friday."
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "recorder"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Turn the camera off after slide 1.",
+     "checks": [
+      {
+       "type": "recorded",
+       "label": "Slide 1 has your voice and your face",
+       "fail": "{got}.",
+       "slide": 1,
+       "slides": [
+        1
+       ],
+       "cam": true
+      },
+      {
+       "type": "recorded",
+       "label": "Slides 2 and 3 have only your voice",
+       "fail": "{got}.",
+       "slide": 1,
+       "slides": [
+        2,
+        3
+       ],
+       "cam": false
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as roasting-talk in the Work folder",
+       "fail": "Save the presentation as roasting-talk in the Work folder. Now the file {got}.",
+       "name": "roasting-talk",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: How we roast",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: The roaster",
+      "- 200 degrees",
+      "- 12 kilos of beans",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Twelve minutes later",
+      "- The beans are brown",
+      "[Record slides 1, with camera]",
+      "[Record slides 2, 3]",
+      "[Save as roasting-talk in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: a blanket helps",
+      "note": "A small room with a carpet, curtains or a blanket sounds better than an empty office. Turn off the phone and the fan."
+     }
+    }
+   ]
+  },
+  {
+   "id": "check-and-export-the-recording",
+   "title": "Check and Export the Recording",
+   "summary": "Watch your recording, correct it, and make a video with the right size.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Not yet!",
+     "html": "<p>The last slide is recorded. Do not send the video now. Watch it once from the beginning to the end. You will find at least one thing.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Export",
+       "say": "To make another kind of file, such as a video."
+      },
+      {
+       "word": "Resolution",
+       "say": "How many points a video has. 1080p has more than 720p, so it is sharper."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/video-quality.svg",
+      "alt": "Four qualities for a video of five minutes. Ultra HD, 4K: about 380 megabytes, very big file. Full HD, 1080p: about 95, good for most talks. HD, 720p: about 48, for slow internet. Standard, 480p: about 22, small text is hard to read",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Record > Export",
+      "note": "Or <strong>File</strong> &gt; <strong>Export</strong> &gt; <strong>Create a Video</strong>. The usual video is an .mp4 file in Full HD (1080p)."
+     },
+     "cheat": [
+      {
+       "code": "Full HD (1080p)",
+       "say": "Good for most talks"
+      },
+      {
+       "code": ".mp4",
+       "say": "A video that every computer and phone can play"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "People have slow internet, and your slides have big words. Which quality is right?",
+     "options": [
+      "HD (720p)",
+      "Ultra HD (4K)",
+      "Standard (480p)",
+      "It is not possible"
+     ],
+     "answer": 0,
+     "explain": "It is half as big as Full HD, and big words are still sharp.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "How big is the file?",
+     "html": "<p>Try it: open <strong>Export</strong> and choose the four qualities. Read what the box says about the size.</p><p>Leave out the tick for the timings. What does the video lose?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "How we roast",
+        "subtitle": "Thimble Hill Coffee Roasters",
+        "notes": "Hello and welcome. My name is Nadia. In three minutes I will show you how we roast coffee."
+       },
+       {
+        "layout": "content",
+        "title": "The roaster",
+        "body": [
+         "200 degrees",
+         "12 kilos of beans"
+        ],
+        "notes": "This is our roaster. It gets very hot, 200 degrees. We put 12 kilos of green beans into it."
+       },
+       {
+        "layout": "content",
+        "title": "Twelve minutes later",
+        "body": [
+         "The beans are brown"
+        ],
+        "notes": "After twelve minutes the beans are brown. Thank you for watching. Come and visit us on a Friday."
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:film"
+      ],
+      "ad": {
+       "fm": {
+        "film": {
+         "title": "Export",
+         "label": "Export",
+         "view": "film",
+         "f": [
+          [
+           "q",
+           "Quality",
+           [
+            "Ultra HD (4K)",
+            "Full HD (1080p)",
+            "HD (720p)",
+            "Standard (480p)"
+           ]
+          ],
+          [
+           "t",
+           "Use Recorded Timings and Narrations",
+           "tick"
+          ],
+          [
+           "f",
+           "File type",
+           [
+            "MPEG-4 Video (*.mp4)",
+            "PowerPoint Show (*.ppsx)",
+            "PDF (*.pdf)"
+           ]
+          ]
+         ]
+        },
+        "chk": {
+         "title": "Before you send it",
+         "label": "Checklist",
+         "f": [
+          [
+           "sound",
+           "The voice is clear on every slide",
+           "tick"
+          ],
+          [
+           "names",
+           "The names in the captions are right",
+           "tick"
+          ],
+          [
+           "end",
+           "There is no silence at the end",
+           "tick"
+          ],
+          [
+           "who",
+           "I asked everybody who is in the video",
+           "tick"
+          ]
+         ]
+        }
+       }
+      }
+     },
+     "after": "<p>Without <strong>Use Recorded Timings and Narrations</strong>, there is no voice, and every slide stays for the same time.</p>",
+     "remember": [
+      "Watch the whole video before you send it.",
+      "Full HD (1080p) is right for most talks."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A colleague is in your video for five seconds. He left the company angry. May you send the video to clients?",
+     "options": [
+      "Ask him, or cut this part out",
+      "Yes, five seconds are nothing",
+      "Yes, if the sound is off",
+      "Yes, he is gone"
+     ],
+     "answer": 0,
+     "explain": "In many countries, you need the yes of the person. Asking is always right.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the last steps.",
+     "code": [
+      "1. [[Watch]] all of it.",
+      "2. Correct the [[captions]].",
+      "3. Quality: Full [[HD]]",
+      "4. File type: [[mp4]]"
+     ],
+     "extra": [
+      "docx",
+      "Print"
+     ],
+     "explain": "Then send it to one person first, and ask: can you hear me?"
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a video without a voice",
+     "html": "<p>The clients say: we see the slides, but nobody speaks. And the file is <strong>380 MB</strong>, so it does not go through the mail.</p><ol><li>Turn on the recorded timings and narrations.</li><li>Choose a smaller quality in which the text is still <strong>sharp</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "How we roast",
+        "subtitle": "Thimble Hill Coffee Roasters",
+        "notes": "Hello and welcome. My name is Nadia. In three minutes I will show you how we roast coffee."
+       },
+       {
+        "layout": "content",
+        "title": "The roaster",
+        "body": [
+         "200 degrees",
+         "12 kilos of beans"
+        ],
+        "notes": "This is our roaster. It gets very hot, 200 degrees. We put 12 kilos of green beans into it."
+       },
+       {
+        "layout": "content",
+        "title": "Twelve minutes later",
+        "body": [
+         "The beans are brown"
+        ],
+        "notes": "After twelve minutes the beans are brown. Thank you for watching. Come and visit us on a Friday."
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:film"
+      ],
+      "ad": {
+       "fm": {
+        "film": {
+         "title": "Export",
+         "label": "Export",
+         "view": "film",
+         "f": [
+          [
+           "q",
+           "Quality",
+           [
+            "Ultra HD (4K)",
+            "Full HD (1080p)",
+            "HD (720p)",
+            "Standard (480p)"
+           ]
+          ],
+          [
+           "t",
+           "Use Recorded Timings and Narrations",
+           "tick"
+          ],
+          [
+           "f",
+           "File type",
+           [
+            "MPEG-4 Video (*.mp4)",
+            "PowerPoint Show (*.ppsx)",
+            "PDF (*.pdf)"
+           ]
+          ]
+         ]
+        },
+        "chk": {
+         "title": "Before you send it",
+         "label": "Checklist",
+         "f": [
+          [
+           "sound",
+           "The voice is clear on every slide",
+           "tick"
+          ],
+          [
+           "names",
+           "The names in the captions are right",
+           "tick"
+          ],
+          [
+           "end",
+           "There is no silence at the end",
+           "tick"
+          ],
+          [
+           "who",
+           "I asked everybody who is in the video",
+           "tick"
+          ]
+         ]
+        }
+       },
+       "fv": {
+        "film": {
+         "q": "Ultra HD (4K)",
+         "f": "MPEG-4 Video (*.mp4)"
+        }
+       }
+      }
+     },
+     "hint": "Two qualities are right. Read the sentence under the size.",
+     "checks": [
+      {
+       "type": "form",
+       "label": "The video has your voice",
+       "fail": "{got}.",
+       "of": "film",
+       "want": {
+        "t": true
+       }
+      },
+      {
+       "type": "form",
+       "label": "The file is smaller, and the text is sharp",
+       "fail": "{got}.",
+       "of": "film",
+       "want": {
+        "q": [
+         "Full HD (1080p)",
+         "HD (720p)"
+        ]
+       }
+      },
+      {
+       "type": "form",
+       "label": "It is still a video",
+       "fail": "{got}.",
+       "of": "film",
+       "want": {
+        "f": "MPEG-4 Video (*.mp4)"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: How we roast",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: The roaster",
+      "- 200 degrees",
+      "- 12 kilos of beans",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Twelve minutes later",
+      "- The beans are brown",
+      "[Form film: t = on; q = Full HD (1080p)]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ready to send",
+     "html": "<ol><li>Open <strong>Captions</strong>. In line 2, the computer wrote a farm animal. Correct it: they talk about a <strong>roaster</strong>.</li><li>Export in <strong>Full HD (1080p)</strong>, with the voice, as an <strong>.mp4</strong> file.</li><li>Open <strong>Checklist</strong> and tick all four points.</li><li>Save as <strong>roasting-video</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "How we roast",
+        "subtitle": "Thimble Hill Coffee Roasters",
+        "notes": "Hello and welcome. My name is Nadia. In three minutes I will show you how we roast coffee."
+       },
+       {
+        "layout": "content",
+        "title": "The roaster",
+        "body": [
+         "200 degrees",
+         "12 kilos of beans"
+        ],
+        "notes": "This is our roaster. It gets very hot, 200 degrees. We put 12 kilos of green beans into it."
+       },
+       {
+        "layout": "content",
+        "title": "Twelve minutes later",
+        "body": [
+         "The beans are brown"
+        ],
+        "notes": "After twelve minutes the beans are brown. Thank you for watching. Come and visit us on a Friday."
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "captions",
+       "form:film",
+       "form:chk"
+      ],
+      "ad": {
+       "fm": {
+        "film": {
+         "title": "Export",
+         "label": "Export",
+         "view": "film",
+         "f": [
+          [
+           "q",
+           "Quality",
+           [
+            "Ultra HD (4K)",
+            "Full HD (1080p)",
+            "HD (720p)",
+            "Standard (480p)"
+           ]
+          ],
+          [
+           "t",
+           "Use Recorded Timings and Narrations",
+           "tick"
+          ],
+          [
+           "f",
+           "File type",
+           [
+            "MPEG-4 Video (*.mp4)",
+            "PowerPoint Show (*.ppsx)",
+            "PDF (*.pdf)"
+           ]
+          ]
+         ]
+        },
+        "chk": {
+         "title": "Before you send it",
+         "label": "Checklist",
+         "f": [
+          [
+           "sound",
+           "The voice is clear on every slide",
+           "tick"
+          ],
+          [
+           "names",
+           "The names in the captions are right",
+           "tick"
+          ],
+          [
+           "end",
+           "There is no silence at the end",
+           "tick"
+          ],
+          [
+           "who",
+           "I asked everybody who is in the video",
+           "tick"
+          ]
+         ]
+        }
+       },
+       "cap": [
+        [
+         "0:00",
+         "0:04",
+         "Hello, my name is Nadia."
+        ],
+        [
+         "0:04",
+         "0:09",
+         "This is our rooster. It gets very hot."
+        ],
+        [
+         "0:09",
+         "0:13",
+         "We put 12 kilos of green beans into it."
+        ]
+       ]
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "One letter is wrong in line 2.",
+     "checks": [
+      {
+       "type": "captext",
+       "label": "The captions are right",
+       "fail": "{got}.",
+       "slide": 1,
+       "lines": {
+        "2": [
+         "roaster"
+        ]
+       },
+       "not": [
+        "rooster"
+       ]
+      },
+      {
+       "type": "form",
+       "label": "The video has the right quality, a voice and the right type",
+       "fail": "{got}.",
+       "of": "film",
+       "want": {
+        "q": "Full HD (1080p)",
+        "t": true,
+        "f": "MPEG-4 Video (*.mp4)"
+       }
+      },
+      {
+       "type": "form",
+       "label": "You have checked everything",
+       "fail": "{got}.",
+       "of": "chk",
+       "want": {
+        "sound": true,
+        "names": true,
+        "end": true,
+        "who": true
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as roasting-video in the Work folder",
+       "fail": "Save the presentation as roasting-video in the Work folder. Now the file {got}.",
+       "name": "roasting-video",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: How we roast",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: The roaster",
+      "- 200 degrees",
+      "- 12 kilos of beans",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Twelve minutes later",
+      "- The beans are brown",
+      "[Caption 2: This is our roaster. It gets very hot.]",
+      "[Form film: q = Full HD (1080p); t = on; f = MPEG-4 Video (*.mp4)]",
+      "[Form chk: sound = on; names = on; end = on; who = on]",
+      "[Save as roasting-video in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: keep the .pptx",
+      "note": "Keep the presentation with the recording. Next year you change two slides, record them again and export a new video in ten minutes."
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-7-quiz-and-project",
+   "title": "Section 7 Quiz and Project",
+   "summary": "Test yourself, then get an online talk and a video ready.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>Now you can:</p><ul><li>make slides for an online talk</li><li>share them with PowerPoint Live</li><li>find a place for your camera</li><li>use and correct captions</li><li>draw with ink</li><li>record a talk and export a video</li></ul><p>This lesson has a short quiz and a project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the biggest danger when you share your whole screen?",
+     "options": [
+      "People see private messages",
+      "The slides get smaller",
+      "The colours change",
+      "The meeting gets shorter"
+     ],
+     "answer": 0,
+     "explain": "PowerPoint Live and One window do not show them.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which slide is a good place for Cameo?",
+     "options": [
+      "A slide with a title, two short points and a free corner",
+      "A slide with a big table that has eight full rows",
+      "A map over the whole slide",
+      "Every slide"
+     ],
+     "answer": 0,
+     "explain": "The camera must not cover anything important.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "With live captions, you can speak English while people read Spanish.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Choose English as the spoken language and Spanish as the subtitle language."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Ink Replay do?",
+     "options": [
+      "It draws your ink again in the show",
+      "It deletes the ink",
+      "It prints the ink on the last page",
+      "It plays a song"
+     ],
+     "answer": 0,
+     "explain": "Line by line, as you drew it.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "PowerPoint also records the words that you say between two slides.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. They are cut off. Finish the sentence, then go to the next slide."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which file can every phone play?",
+     "options": [
+      ".mp4",
+      ".pptx",
+      ".potx",
+      ".xlsx"
+     ],
+     "answer": 0,
+     "explain": "It is the usual file type for videos.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the table.",
+     "code": [
+      "Teams: PowerPoint [[Live]]",
+      "Camera on a slide: [[Cameo]]",
+      "Your notes: [[teleprompter]]",
+      "A drawing: [[ink]]",
+      "1080p: Full [[HD]]"
+     ],
+     "extra": [
+      "Dead",
+      "footer"
+     ],
+     "explain": "Five words from this section."
+    },
+    {
+     "type": "code",
+     "title": "Project: Sandpiper Language School",
+     "html": "<p>A language school shows its summer courses online. Later, the talk becomes a video.</p><ol><li>Slide 1: insert a camera in a place where it covers no words. [2]</li><li>Slide 3: draw a <strong>red</strong> circle around the column for <strong>2026</strong> (Rectangle 3) and turn on <strong>Ink Replay</strong>. [2]</li><li>Turn on the subtitles. The guests read <strong>Spanish</strong>, and nothing is covered. [2]</li><li>Record all three slides with your voice. [1]</li><li>Correct the captions: the school is <strong>Sandpiper</strong>, and it has summer <strong>courses</strong>. [2]</li><li>Open <strong>Export</strong>: Full HD, with the recorded timings, as an .mp4 file. [2]</li><li>Save as <strong>sandpiper</strong> in the <strong>Work</strong> folder. [1]</li></ol><p>12 marks.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Learn a language by the sea",
+        "subtitle": "Sandpiper Language School",
+        "notes": "Hello, I am Lena from Sandpiper. I will show you our summer courses in two minutes."
+       },
+       {
+        "layout": "content",
+        "title": "Courses in July",
+        "body": [
+         "Beginners: Monday",
+         "Talk and walk: Friday"
+        ],
+        "notes": "We have two courses in July. In Talk and walk we speak while we walk on the beach."
+       },
+       {
+        "layout": "only",
+        "title": "How our groups grew",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 6,
+          "y": 12,
+          "w": 4.5,
+          "h": 3,
+          "text": "",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 13,
+          "y": 10,
+          "w": 4.5,
+          "h": 5,
+          "text": "",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 20,
+          "y": 6,
+          "w": 4.5,
+          "h": 9,
+          "text": "",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "text",
+          "id": 4,
+          "x": 6,
+          "y": 15.2,
+          "w": 4.5,
+          "h": 1.2,
+          "text": "2024",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 5,
+          "x": 13,
+          "y": 15.2,
+          "w": 4.5,
+          "h": 1.2,
+          "text": "2025",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 6,
+          "x": 20,
+          "y": 15.2,
+          "w": 4.5,
+          "h": 1.2,
+          "text": "2026",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         }
+        ],
+        "notes": "In 2026 we had three times more students than in 2024. Thank you, and see you on the beach."
+       }
+      ],
+      "tools": [
+       "show",
+       "place",
+       "size",
+       "exact"
+      ],
+      "adv": [
+       "cameo",
+       "ink",
+       "subtitles",
+       "recorder",
+       "captions",
+       "form:film"
+      ],
+      "ad": {
+       "cap": [
+        [
+         "0:00",
+         "0:04",
+         "Hello, I am Lena from Sand Piper."
+        ],
+        [
+         "0:04",
+         "0:08",
+         "I will show you our summer curses."
+        ]
+       ],
+       "fm": {
+        "film": {
+         "title": "Export",
+         "label": "Export",
+         "view": "film",
+         "f": [
+          [
+           "q",
+           "Quality",
+           [
+            "Ultra HD (4K)",
+            "Full HD (1080p)",
+            "HD (720p)",
+            "Standard (480p)"
+           ]
+          ],
+          [
+           "t",
+           "Use Recorded Timings and Narrations",
+           "tick"
+          ],
+          [
+           "f",
+           "File type",
+           [
+            "MPEG-4 Video (*.mp4)",
+            "PowerPoint Show (*.ppsx)",
+            "PDF (*.pdf)"
+           ]
+          ]
+         ]
+        },
+        "live": {
+         "title": "Share in Teams",
+         "label": "Share in Teams",
+         "hint": "The talk is also a live meeting. A quiz answer is on slide 3.",
+         "view": "teams",
+         "f": [
+          [
+           "way",
+           "What do you share?",
+           [
+            "Your whole screen",
+            "One window",
+            "PowerPoint Live"
+           ]
+          ],
+          [
+           "me",
+           "Where do people see you?",
+           [
+            "Not at all",
+            "Beside the slides",
+            "On the slide"
+           ]
+          ],
+          [
+           "nav",
+           "People can go through the slides on their own",
+           "tick"
+          ]
+         ]
+        }
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Each button on the ribbon belongs to one step. Go from the first to the last.",
+     "checks": [
+      {
+       "type": "nocover",
+       "label": "The camera on slide 1 covers nothing",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "cameo"
+       }
+      },
+      {
+       "type": "inked",
+       "label": "The red circle is around 2026",
+       "fail": "{got}.",
+       "slide": 3,
+       "of": "Rectangle 3",
+       "col": "red"
+      },
+      {
+       "type": "inked",
+       "label": "Ink Replay is on",
+       "fail": "{got}.",
+       "slide": 3,
+       "replay": true
+      },
+      {
+       "type": "adv",
+       "label": "The guests read Spanish",
+       "fail": "{got}.",
+       "want": {
+        "sbt": true,
+        "sbo": "es"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The subtitles cover nothing",
+       "fail": "{got}.",
+       "key": "sbp",
+       "is": [
+        "below",
+        "above"
+       ]
+      },
+      {
+       "type": "recorded",
+       "label": "All three slides have your voice",
+       "fail": "{got}.",
+       "slide": 1,
+       "slides": [
+        1,
+        2,
+        3
+       ]
+      },
+      {
+       "type": "captext",
+       "label": "The name of the school is right",
+       "fail": "{got}.",
+       "slide": 1,
+       "lines": {
+        "1": [
+         "Sandpiper"
+        ]
+       }
+      },
+      {
+       "type": "captext",
+       "label": "The courses are right",
+       "fail": "{got}.",
+       "slide": 1,
+       "lines": {
+        "2": [
+         "courses"
+        ]
+       },
+       "not": [
+        "curses"
+       ]
+      },
+      {
+       "type": "form",
+       "label": "The video is ready for every phone",
+       "fail": "{got}.",
+       "of": "film",
+       "want": {
+        "q": "Full HD (1080p)",
+        "t": true,
+        "f": "MPEG-4 Video (*.mp4)"
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as sandpiper in the Work folder",
+       "fail": "Save the presentation as sandpiper in the Work folder. Now the file {got}.",
+       "name": "sandpiper",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Learn a language by the sea",
+      "Subtitle: Sandpiper Language School",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Courses in July",
+      "- Beginners: Monday",
+      "- Talk and walk: Friday",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: How our groups grew",
+      "[Insert Cameo, slide 1]",
+      "[Draw a circle around Rectangle 3, slide 3: Red]",
+      "[Set Ink, slide 3: Ink Replay on]",
+      "[Set presentation: Always Use Subtitles on; Subtitle Language Spanish; Position Below Slide]",
+      "[Record slides 1, 2, 3]",
+      "[Caption 1: Hello, I am Lena from Sandpiper.]",
+      "[Caption 2: I will show you our summer courses.]",
+      "[Form film: q = Full HD (1080p); t = on; f = MPEG-4 Video (*.mp4)]",
+      "[Save as sandpiper in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: one test person",
+      "note": "Send the video to one friend with a phone. If your friend asks nothing, it is ready."
+     },
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "html": "<p>Do the same project in the real program. You need a microphone. The camera is optional.</p><ol><li>Download the practice file and open it.</li><li>Slide 1: <strong>Insert</strong> &gt; <strong>Cameo</strong>, if you have it.</li><li>Slide 3: <strong>Draw</strong> a circle, select it, and click <strong>Ink Replay</strong>.</li><li><strong>Record</strong> &gt; <strong>From Beginning</strong>. The words are in the notes.</li><li>Export the video and watch it.</li></ol>",
+     "after": "<p>In the model answer, the circle is a picture, and a drawn person stands in for the camera. There is no recording in it, because this voice should be yours.</p>",
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

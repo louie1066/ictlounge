@@ -1,0 +1,1923 @@
+{
+ "title": "Section 3 Notes: Draw Your Own Graphics",
+ "summary": "Detailed notes for PowerPoint Expert Section 3: Merge Shapes, Edit Points, icon sets, cut-outs and road maps, with diagrams, slides to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "n-join-and-cut-shapes",
+   "lesson": "join-and-cut-shapes",
+   "title": "Join and Cut Shapes",
+   "intro": "<p>Merge Shapes makes one new shape from simple ones. Union joins them, Combine makes a hole where they overlap, and Subtract cuts the second out of the first.</p>",
+   "terms": [
+    {
+     "term": "Merge Shapes",
+     "say": "The command that makes one new shape from two or more shapes."
+    },
+    {
+     "term": "Union",
+     "say": "Merge Shapes: one shape from both."
+    },
+    {
+     "term": "Combine",
+     "say": "Merge Shapes: one shape, with a hole where the shapes overlap."
+    },
+    {
+     "term": "Subtract",
+     "say": "Merge Shapes: the second shape is cut out of the first."
+    }
+   ],
+   "steps": [
+    "Put the shapes on top of each other.",
+    "Click the main shape first.",
+    "Hold <kbd>Shift</kbd> and click the other shape.",
+    "Choose <strong>Shape Format</strong> &gt; <strong>Merge Shapes</strong>.",
+    "Choose Union, Combine or Subtract."
+   ],
+   "powerpoint": {
+    "path": "Shape Format > Merge Shapes",
+    "note": "Click the first shape. Hold <kbd>Shift</kbd> and click the second one. Then choose a command. Move the mouse over a command to see the result first."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/union-combine-subtract.svg",
+     "alt": "A square and a circle overlap. Union: one shape from both. Combine: a hole where they overlap. Subtract: the second shape is cut out of the first",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A ring",
+    "intro": "<p>Subtract the small circle from the big one.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "A ring",
+       "pics": [
+        {
+         "shape": "oval",
+         "id": 1,
+         "x": 11,
+         "y": 6,
+         "w": 10,
+         "h": 10,
+         "text": "",
+         "fill": "teal",
+         "line": ""
+        },
+        {
+         "shape": "oval",
+         "id": 2,
+         "x": 14,
+         "y": 9,
+         "w": 4,
+         "h": 4,
+         "text": "",
+         "fill": "orange",
+         "line": ""
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "place"
+     ],
+     "adv": [
+      "merge"
+     ]
+    },
+    "explain": [
+     "First shape: the big circle.",
+     "Second shape: the small one.",
+     "Subtract gives a ring."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Covering a part with a white shape",
+     "why": "It shows on every other background.",
+     "right": "Cut it out with Subtract"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One hill from two",
+     "task": "<p>Join the two ovals with <strong>Union</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Hills",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 1,
+          "x": 5,
+          "y": 8,
+          "w": 12,
+          "h": 7,
+          "text": "",
+          "fill": "green",
+          "line": ""
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 13,
+          "y": 6,
+          "w": 14,
+          "h": 9,
+          "text": "",
+          "fill": "green",
+          "line": ""
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "merge"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Hills",
+        "pics": [
+         {
+          "pic": "fz1",
+          "x": 5,
+          "y": 6,
+          "w": 22,
+          "h": 9,
+          "alt": "",
+          "ad": {
+           "zf": "green",
+           "mg": {
+            "w": 22,
+            "h": 9,
+            "op": "union",
+            "n": {
+             "o": "union",
+             "a": {
+              "s": "oval",
+              "x": 0,
+              "y": 2,
+              "w": 12,
+              "h": 7
+             },
+             "b": {
+              "s": "oval",
+              "x": 8,
+              "y": 0,
+              "w": 14,
+              "h": 9
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Now it is one object.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A moon",
+     "task": "<p>Make a moon: cut <strong>Oval 2</strong> out of <strong>Oval 1</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Good night",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 1,
+          "x": 11,
+          "y": 6,
+          "w": 10,
+          "h": 10,
+          "text": "",
+          "fill": "yellow",
+          "line": ""
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 15,
+          "y": 5,
+          "w": 9,
+          "h": 9,
+          "text": "",
+          "fill": "blue",
+          "line": ""
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "merge"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Good night",
+        "pics": [
+         {
+          "pic": "fz1",
+          "x": 11,
+          "y": 6,
+          "w": 10,
+          "h": 10,
+          "alt": "",
+          "ad": {
+           "zf": "yellow",
+           "mg": {
+            "w": 10,
+            "h": 10,
+            "op": "subtract",
+            "n": {
+             "o": "subtract",
+             "a": {
+              "s": "oval",
+              "x": 0,
+              "y": 0,
+              "w": 10,
+              "h": 10
+             },
+             "b": {
+              "s": "oval",
+              "x": 4,
+              "y": -1,
+              "w": 9,
+              "h": 9
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>First shape: the yellow one.</p>"
+    }
+   ],
+   "remember": [
+    "Select the main shape first. It gives its colour, and Subtract cuts the others out of it.",
+    "Merge Shapes is not in PowerPoint for the web."
+   ]
+  },
+  {
+   "id": "n-keep-and-split-shapes",
+   "lesson": "keep-and-split-shapes",
+   "title": "Keep and Split Shapes",
+   "intro": "<p>Intersect keeps only the overlap. Fragment breaks the shapes into pieces that you can move and colour.</p>",
+   "terms": [
+    {
+     "term": "Intersect",
+     "say": "Merge Shapes: only the part where the shapes overlap stays."
+    },
+    {
+     "term": "Fragment",
+     "say": "Merge Shapes: the shapes break into pieces."
+    }
+   ],
+   "steps": [
+    "Move the shapes until they overlap.",
+    "Select the first shape, then the second.",
+    "Choose <strong>Intersect</strong> to keep the middle.",
+    "Choose <strong>Fragment</strong> to get all the pieces.",
+    "Delete the pieces you do not need."
+   ],
+   "powerpoint": {
+    "path": "Shape Format > Merge Shapes > Intersect",
+    "note": "It also works with pictures and with text boxes. If the menu is grey, you have only one object selected."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/intersect-and-fragment.svg",
+     "alt": "A square and a circle overlap. Intersect: only the part where they overlap stays. Fragment: three pieces, and you can move or delete each one",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Half a circle",
+    "intro": "<p>Intersect the circle with the rectangle.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Half a circle",
+       "pics": [
+        {
+         "shape": "oval",
+         "id": 1,
+         "x": 10,
+         "y": 6,
+         "w": 10,
+         "h": 10,
+         "text": "",
+         "fill": "orange",
+         "line": ""
+        },
+        {
+         "shape": "rect",
+         "id": 2,
+         "x": 8,
+         "y": 6,
+         "w": 14,
+         "h": 5,
+         "text": "",
+         "fill": "blue",
+         "line": ""
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "place"
+     ],
+     "adv": [
+      "merge"
+     ]
+    },
+    "explain": [
+     "First: the circle.",
+     "Second: the rectangle.",
+     "The upper half stays."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Intersect without an overlap",
+     "why": "Everything goes away.",
+     "right": "Move the shapes together first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The upper half",
+     "task": "<p>Keep only the upper half of the circle with <strong>Intersect</strong>. The circle is the first shape.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Sunrise",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 1,
+          "x": 11,
+          "y": 6,
+          "w": 10,
+          "h": 10,
+          "text": "",
+          "fill": "yellow",
+          "line": ""
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 9,
+          "y": 6,
+          "w": 14,
+          "h": 5,
+          "text": "",
+          "fill": "blue",
+          "line": ""
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "merge"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Sunrise",
+        "pics": [
+         {
+          "pic": "fz1",
+          "x": 11,
+          "y": 6,
+          "w": 10,
+          "h": 5,
+          "alt": "",
+          "ad": {
+           "zf": "yellow",
+           "mg": {
+            "w": 10,
+            "h": 5,
+            "op": "intersect",
+            "n": {
+             "o": "intersect",
+             "a": {
+              "s": "oval",
+              "x": 0,
+              "y": 0,
+              "w": 10,
+              "h": 10
+             },
+             "b": {
+              "s": "rect",
+              "x": -2,
+              "y": 0,
+              "w": 14,
+              "h": 5
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>It has the colour of the first shape.</p>"
+    }
+   ],
+   "remember": [
+    "Intersect and Subtract need shapes that overlap.",
+    "After Fragment, delete the pieces that you do not need."
+   ]
+  },
+  {
+   "id": "n-pictures-inside-letters",
+   "lesson": "pictures-inside-letters",
+   "title": "Pictures inside Letters",
+   "intro": "<p>Put a picture into big letters with Intersect. Click the picture first and the text second.</p>",
+   "terms": [],
+   "steps": [
+    "Type a short word in a thick font, 150 pt or more.",
+    "Insert a picture that is larger than the word.",
+    "Click the picture, hold <kbd>Shift</kbd>, click the text box.",
+    "Choose <strong>Merge Shapes</strong> &gt; <strong>Intersect</strong>.",
+    "Write alt text with the word."
+   ],
+   "powerpoint": {
+    "path": "Insert > Text Box, then Merge Shapes",
+    "note": "Use a thick font, such as <strong>Arial Black</strong>, with 150 pt or more. Make the picture larger than the word. Click the picture first, then the text box."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/a-picture-inside-letters.svg",
+     "alt": "Select the picture of coffee beans first, then the big letters CAFE. Intersect gives the word CAFE filled with coffee beans",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The finished word",
+    "intro": "<p>Move it and make it larger. The picture stays inside.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "",
+       "pics": [
+        {
+         "pic": "fz1",
+         "x": 4,
+         "y": 6,
+         "w": 26,
+         "h": 9,
+         "alt": "The word CAFE, filled with coffee beans",
+         "ad": {
+          "mg": {
+           "w": 26,
+           "h": 9,
+           "op": "intersect",
+           "n": {
+            "o": "intersect",
+            "a": {
+             "s": "photo",
+             "x": -1.5,
+             "y": -1.2000000000000002,
+             "w": 29,
+             "h": 12
+            },
+            "b": {
+             "s": "abc",
+             "t": "CAFE",
+             "x": 0,
+             "y": 0,
+             "w": 26,
+             "h": 9
+            }
+           }
+          },
+          "zp": {
+           "k": "beanphoto",
+           "x": -0.06,
+           "y": -0.13,
+           "w": 1.12,
+           "h": 1.33
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "place",
+      "size"
+     ]
+    },
+    "explain": [
+     "It is one object.",
+     "The picture fills each letter.",
+     "The alt text says the word."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Putting a long sentence into it",
+     "why": "Nobody can read it.",
+     "right": "One short word"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "TEA",
+     "task": "<p>Change the word to <strong>TEA</strong> and give it the colour <strong>Green</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "",
+        "pics": [
+         {
+          "pic": "letters",
+          "x": 4,
+          "y": 6,
+          "w": 26,
+          "h": 9,
+          "alt": "",
+          "ad": {
+           "lw": "CAFE",
+           "zf": "orange"
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "freeform"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "",
+        "pics": [
+         {
+          "pic": "letters",
+          "x": 4,
+          "y": 6,
+          "w": 26,
+          "h": 9,
+          "alt": "",
+          "ad": {
+           "lw": "TEA",
+           "zf": "green"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Now it is still text.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "CAFE with beans",
+     "task": "<p>Put the photo into the letters.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "",
+        "pics": [
+         {
+          "pic": "beanphoto",
+          "x": 2.5,
+          "y": 4.8,
+          "w": 29,
+          "h": 12,
+          "alt": "Coffee beans"
+         },
+         {
+          "pic": "letters",
+          "x": 4,
+          "y": 6,
+          "w": 26,
+          "h": 9,
+          "alt": "",
+          "ad": {
+           "lw": "CAFE",
+           "zf": "orange"
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "merge"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "",
+        "pics": [
+         {
+          "pic": "fz1",
+          "x": 4,
+          "y": 6,
+          "w": 26,
+          "h": 9,
+          "alt": "The word CAFE, filled with coffee beans",
+          "ad": {
+           "mg": {
+            "w": 26,
+            "h": 9,
+            "op": "intersect",
+            "n": {
+             "o": "intersect",
+             "a": {
+              "s": "photo",
+              "x": -1.5,
+              "y": -1.2000000000000002,
+              "w": 29,
+              "h": 12
+             },
+             "b": {
+              "s": "abc",
+              "t": "CAFE",
+              "x": 0,
+              "y": 0,
+              "w": 26,
+              "h": 9
+             }
+            }
+           },
+           "zp": {
+            "k": "beanphoto",
+            "x": -0.06,
+            "y": -0.13,
+            "w": 1.12,
+            "h": 1.33
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>First shape: Bean photo.</p>"
+    }
+   ],
+   "remember": [
+    "Select the picture first, then the text.",
+    "After that, the letters are a picture. Give it alt text."
+   ]
+  },
+  {
+   "id": "n-edit-points",
+   "lesson": "edit-points",
+   "title": "Edit Points: Change Any Shape",
+   "intro": "<p>Edit Points shows the corners of a shape. You can move, add, delete and smooth them.</p>",
+   "terms": [
+    {
+     "term": "Edit Points",
+     "say": "The command that shows the corners of a shape, so that you can move them."
+    },
+    {
+     "term": "Freeform",
+     "say": "A shape that you draw or change yourself."
+    },
+    {
+     "term": "Smooth point",
+     "say": "A point where the line makes a curve."
+    }
+   ],
+   "steps": [
+    "Select the shape.",
+    "Choose <strong>Shape Format</strong> &gt; <strong>Edit Shape</strong> &gt; <strong>Edit Points</strong>.",
+    "Drag a black point.",
+    "Right-click a point to add, delete or smooth it.",
+    "Press <kbd>Esc</kbd>."
+   ],
+   "powerpoint": {
+    "path": "Shape Format > Edit Shape > Edit Points",
+    "note": "Drag a black point. Right-click a point for <strong>Add Point</strong>, <strong>Delete Point</strong> and <strong>Smooth Point</strong>. Press <kbd>Esc</kbd> to stop."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/edit-points.svg",
+     "alt": "A rectangle has four corner points. When you move the point at the top right down, you get a new shape. A smooth point makes a curve",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A hill",
+    "intro": "<p>The point at the top is smooth.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "A hill",
+       "pics": [
+        {
+         "pic": "fz1",
+         "x": 8,
+         "y": 6,
+         "w": 16,
+         "h": 8,
+         "alt": "A green hill",
+         "ad": {
+          "zf": "green",
+          "pts": [
+           [
+            0.5,
+            0,
+            1
+           ],
+           [
+            1,
+            1
+           ],
+           [
+            0,
+            1
+           ]
+          ]
+         }
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "place"
+     ],
+     "adv": [
+      "points"
+     ]
+    },
+    "explain": [
+     "Three points only.",
+     "Point 1 is smooth.",
+     "Make it a corner again: it becomes a triangle."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Adding many points",
+     "why": "The line gets bumps, and it is hard to repair.",
+     "right": "Use few points"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A sloping roof",
+     "task": "<p>Move <strong>point 1</strong> of the rectangle to <strong>9 cm</strong> from the top.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Roof",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 8,
+          "y": 6,
+          "w": 14,
+          "h": 8,
+          "text": "",
+          "fill": "red",
+          "line": ""
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "points"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Roof",
+        "pics": [
+         {
+          "pic": "fz1",
+          "x": 8,
+          "y": 6,
+          "w": 14,
+          "h": 8,
+          "alt": "",
+          "ad": {
+           "zf": "red",
+           "pts": [
+            [
+             0,
+             0.375
+            ],
+            [
+             1,
+             0
+            ],
+            [
+             1,
+             1
+            ],
+            [
+             0,
+             1
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Type 9 in the second box.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A round top",
+     "task": "<p>Make <strong>point 1</strong> of the triangle a smooth point.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A hill",
+        "pics": [
+         {
+          "shape": "tri",
+          "id": 1,
+          "x": 8,
+          "y": 6,
+          "w": 16,
+          "h": 8,
+          "text": "",
+          "fill": "green",
+          "line": ""
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "points"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A hill",
+        "pics": [
+         {
+          "pic": "fz1",
+          "x": 8,
+          "y": 6,
+          "w": 16,
+          "h": 8,
+          "alt": "",
+          "ad": {
+           "zf": "green",
+           "pts": [
+            [
+             0.5,
+             0,
+             1
+            ],
+            [
+             1,
+             1
+            ],
+            [
+             0,
+             1
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Point 1 is at the top.</p>"
+    }
+   ],
+   "remember": [
+    "Add points only where you need them.",
+    "Fewer points make a cleaner shape."
+   ]
+  },
+  {
+   "id": "n-an-icon-set",
+   "lesson": "an-icon-set",
+   "title": "An Icon Set That Belongs Together",
+   "intro": "<p>Icons belong together when style, line weight, colour and size are the same.</p>",
+   "terms": [
+    {
+     "term": "Icon set",
+     "say": "Icons with the same style, line weight, colour and size."
+    },
+    {
+     "term": "Line weight",
+     "say": "How thick a line is, in points."
+    },
+    {
+     "term": "SVG",
+     "say": "A picture made of lines and shapes. It stays sharp at every size."
+    }
+   ],
+   "steps": [
+    "Choose all the icons from one collection.",
+    "Select them together.",
+    "Set the fill, the outline and the weight.",
+    "Type the same height for all.",
+    "Write a word beside each one."
+   ],
+   "powerpoint": {
+    "path": "Insert > Icons",
+    "note": "Choose the icons from one collection. Select them all, and set <strong>Graphics Fill</strong>, <strong>Graphics Outline</strong> and the size on <strong>Graphics Format</strong>. The icon library is part of Microsoft 365."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/an-icon-set.svg",
+     "alt": "Two rows of icons. On the left every icon is different: thick, thin, solid, large, small and in other colours. On the right all have the same style, weight, colour and size",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A finished set",
+    "intro": "<p>Four icons, one look.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Our service",
+       "pics": [
+        {
+         "pic": "ic_cup",
+         "x": 4,
+         "y": 7,
+         "w": 4,
+         "h": 4,
+         "alt": "",
+         "ad": {
+          "ico": "blue"
+         }
+        },
+        {
+         "pic": "ic_van",
+         "x": 11,
+         "y": 7,
+         "w": 4,
+         "h": 4,
+         "alt": "",
+         "ad": {
+          "ico": "blue"
+         }
+        },
+        {
+         "pic": "ic_shop",
+         "x": 18,
+         "y": 7,
+         "w": 4,
+         "h": 4,
+         "alt": "",
+         "ad": {
+          "ico": "blue"
+         }
+        },
+        {
+         "pic": "ic_clock",
+         "x": 25,
+         "y": 7,
+         "w": 4,
+         "h": 4,
+         "alt": "",
+         "ad": {
+          "ico": "blue"
+         }
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "size"
+     ],
+     "adv": [
+      "icons"
+     ]
+    },
+    "explain": [
+     "All are line icons.",
+     "All have 2 pt and blue.",
+     "All are 4 x 4 cm."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Taking icons from an image search",
+     "why": "They have other styles, and often you may not use them.",
+     "right": "Use Insert > Icons, or a set with a free licence"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make it green",
+     "task": "<p>Give the van the colour <strong>Green</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "We deliver",
+        "pics": [
+         {
+          "pic": "ic_van",
+          "x": 14,
+          "y": 7,
+          "w": 5,
+          "h": 5,
+          "alt": ""
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "icons"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "We deliver",
+        "pics": [
+         {
+          "pic": "ic_van",
+          "x": 14,
+          "y": 7,
+          "w": 5,
+          "h": 5,
+          "alt": "",
+          "ad": {
+           "ico": "green"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The colour is in the box Icons.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two of a kind",
+     "task": "<p>Give the jar the look of the leaf.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Fresh and clean",
+        "pics": [
+         {
+          "pic": "ic_leaf",
+          "x": 8,
+          "y": 7,
+          "w": 5,
+          "h": 5,
+          "alt": "",
+          "ad": {
+           "ico": "green",
+           "iw": 3
+          }
+         },
+         {
+          "pic": "ic_jar",
+          "x": 19,
+          "y": 8,
+          "w": 3,
+          "h": 3,
+          "alt": "",
+          "ad": {
+           "gst": "solid",
+           "ico": "orange"
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "size"
+      ],
+      "adv": [
+       "icons"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Fresh and clean",
+        "pics": [
+         {
+          "pic": "ic_leaf",
+          "x": 8,
+          "y": 7,
+          "w": 5,
+          "h": 5,
+          "alt": "",
+          "ad": {
+           "ico": "green",
+           "iw": 3
+          }
+         },
+         {
+          "pic": "ic_jar",
+          "x": 19,
+          "y": 8,
+          "w": 5,
+          "h": 5,
+          "alt": "",
+          "ad": {
+           "ico": "green",
+           "iw": 3
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Choose the leaf, then give its look to all icons.</p>"
+    }
+   ],
+   "remember": [
+    "Use one icon set for the whole presentation.",
+    "An icon needs a word beside it."
+   ]
+  },
+  {
+   "id": "n-remove-the-background",
+   "lesson": "remove-the-background",
+   "title": "Remove the Background of a Photo",
+   "intro": "<p>Remove Background makes a cut-out. Purple parts go away. You correct the guess with two pens.</p>",
+   "terms": [
+    {
+     "term": "Remove Background",
+     "say": "The command that takes away the part of a photo behind the main thing."
+    },
+    {
+     "term": "Cut-out",
+     "say": "The main thing of a photo without its background."
+    }
+   ],
+   "steps": [
+    "Select the photo.",
+    "Choose <strong>Picture Format</strong> &gt; <strong>Remove Background</strong>.",
+    "Draw with <strong>Mark Areas to Keep</strong> over parts that must stay.",
+    "Draw with <strong>Mark Areas to Remove</strong> over parts that must go.",
+    "Choose <strong>Keep Changes</strong>."
+   ],
+   "powerpoint": {
+    "path": "Picture Format > Remove Background",
+    "note": "Use <strong>Mark Areas to Keep</strong> and <strong>Mark Areas to Remove</strong>. Draw a short line over the area. Then click <strong>Keep Changes</strong>. In some new versions, a window with other buttons opens."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/remove-background.svg",
+     "alt": "Three steps. The photo: wall, table, lamp, cup and spoon. First guess: purple goes away, but the spoon and the lamp are wrong. Corrected: keep the spoon, remove the lamp",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A good cut-out",
+    "intro": "<p>Only the cup and the spoon are left.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Take a break",
+       "pics": [
+        {
+         "pic": "cupphoto",
+         "x": 4,
+         "y": 5.5,
+         "w": 18,
+         "h": 12,
+         "alt": "A red cup of coffee with a spoon",
+         "ad": {
+          "rb": {
+           "k": [
+            "spoon"
+           ],
+           "r": [
+            "lamp"
+           ]
+          }
+         }
+        }
+       ],
+       "skin": "bg:paleyellow"
+      }
+     ],
+     "tools": [
+      "place",
+      "size"
+     ],
+     "adv": [
+      "removebg"
+     ]
+    },
+    "explain": [
+     "The background of the slide shows through.",
+     "The photo is still the same size.",
+     "Discard All Changes brings the wall back."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Taking the first guess",
+     "why": "Parts are missing, or bits of the wall are left.",
+     "right": "Zoom in and mark the areas"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Everything back",
+     "task": "<p>Bring the whole photo back.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our cup",
+        "pics": [
+         {
+          "pic": "cupphoto",
+          "x": 4,
+          "y": 5.5,
+          "w": 18,
+          "h": 12,
+          "alt": "A red cup of coffee with a spoon",
+          "ad": {
+           "rb": {
+            "k": [],
+            "r": []
+           }
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "removebg"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our cup",
+        "pics": [
+         {
+          "pic": "cupphoto",
+          "x": 4,
+          "y": 5.5,
+          "w": 18,
+          "h": 12,
+          "alt": "A red cup of coffee with a spoon"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Discard All Changes does it.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Only the cup",
+     "task": "<p>Remove the background. The cup and the spoon stay.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our cup",
+        "pics": [
+         {
+          "pic": "cupphoto",
+          "x": 4,
+          "y": 5.5,
+          "w": 18,
+          "h": 12,
+          "alt": "A red cup of coffee with a spoon"
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "removebg"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our cup",
+        "pics": [
+         {
+          "pic": "cupphoto",
+          "x": 4,
+          "y": 5.5,
+          "w": 18,
+          "h": 12,
+          "alt": "A red cup of coffee with a spoon",
+          "ad": {
+           "rb": {
+            "k": [
+             "spoon"
+            ],
+            "r": [
+             "lamp"
+            ]
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>One area to keep, one area to remove.</p>"
+    }
+   ],
+   "remember": [
+    "The first guess is never perfect. Look at the edges.",
+    "A cut-out needs a quiet background."
+   ]
+  },
+  {
+   "id": "n-a-road-map",
+   "lesson": "a-road-map",
+   "title": "A Road Map on One Slide",
+   "intro": "<p>A road map shows a plan on one page. Rows are teams, bars are jobs and diamonds are important days.</p>",
+   "terms": [
+    {
+     "term": "Road map",
+     "say": "A plan on one page: who does what, and when."
+    },
+    {
+     "term": "Milestone",
+     "say": "One important day in a plan. It is often shown as a diamond."
+    }
+   ],
+   "steps": [
+    "Write the months at the top, all with the same width.",
+    "Make one row for each team.",
+    "Draw a bar from the start to the end of each job.",
+    "Mark important days with a diamond.",
+    "Say the end in the title."
+   ],
+   "powerpoint": {
+    "path": "Insert > Shapes, and Shape Format > Size",
+    "note": "Draw one bar for each job. Type its place and width in the <strong>Format</strong> pane, so that it starts and ends at the right month."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/a-road-map.svg",
+     "alt": "A road map from January to April. Shop: build, January to February. Team: hire and train, February and March. Menu: test, March to April. A red diamond at the end of April is the opening day. A row is a team, a bar shows how long, a diamond is one important day",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A finished plan",
+    "intro": "<p>Three teams and four months.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Station Road opens on 26 April",
+       "pics": [
+        {
+         "shape": "rect",
+         "id": 1,
+         "x": 7,
+         "y": 5,
+         "w": 6.5,
+         "h": 1.4,
+         "text": "January",
+         "fill": "deep",
+         "line": "white",
+         "ts": 18
+        },
+        {
+         "shape": "rect",
+         "id": 2,
+         "x": 13.5,
+         "y": 5,
+         "w": 6.5,
+         "h": 1.4,
+         "text": "February",
+         "fill": "deep",
+         "line": "white",
+         "ts": 18
+        },
+        {
+         "shape": "rect",
+         "id": 3,
+         "x": 20,
+         "y": 5,
+         "w": 6.5,
+         "h": 1.4,
+         "text": "March",
+         "fill": "deep",
+         "line": "white",
+         "ts": 18
+        },
+        {
+         "shape": "rect",
+         "id": 4,
+         "x": 26.5,
+         "y": 5,
+         "w": 6.5,
+         "h": 1.4,
+         "text": "April",
+         "fill": "deep",
+         "line": "white",
+         "ts": 18
+        },
+        {
+         "shape": "text",
+         "id": 5,
+         "x": 1.6,
+         "y": 7.6,
+         "w": 5,
+         "h": 1.2,
+         "text": "Shop",
+         "fill": "",
+         "line": "",
+         "ts": 20
+        },
+        {
+         "shape": "text",
+         "id": 6,
+         "x": 1.6,
+         "y": 10.6,
+         "w": 5,
+         "h": 1.2,
+         "text": "Team",
+         "fill": "",
+         "line": "",
+         "ts": 20
+        },
+        {
+         "shape": "text",
+         "id": 7,
+         "x": 1.6,
+         "y": 13.6,
+         "w": 5,
+         "h": 1.2,
+         "text": "Menu",
+         "fill": "",
+         "line": "",
+         "ts": 20
+        },
+        {
+         "shape": "rect",
+         "id": 8,
+         "x": 7,
+         "y": 7.2,
+         "w": 13,
+         "h": 2,
+         "text": "Build and paint",
+         "fill": "paleblue",
+         "line": "deep",
+         "ts": 18,
+         "tc": "black"
+        },
+        {
+         "shape": "rect",
+         "id": 9,
+         "x": 13.5,
+         "y": 10.2,
+         "w": 13,
+         "h": 2,
+         "text": "Find and train people",
+         "fill": "palegreen",
+         "line": "deep",
+         "ts": 18,
+         "tc": "black"
+        },
+        {
+         "shape": "rect",
+         "id": 10,
+         "x": 20,
+         "y": 13.2,
+         "w": 9.75,
+         "h": 2,
+         "text": "Test the menu",
+         "fill": "paleyellow",
+         "line": "deep",
+         "ts": 18,
+         "tc": "black"
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "place",
+      "size",
+      "exact"
+     ]
+    },
+    "explain": [
+     "Shop: January and February.",
+     "Team: February and March.",
+     "Menu: March to the middle of April."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Bars with any length",
+     "why": "People read the length as time, so the picture is wrong.",
+     "right": "Type the width"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One month",
+     "task": "<p>The job <strong>Print</strong> takes only January. Make the bar <strong>6.5 cm</strong> wide.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "New menu",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 7,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "January",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 13.5,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "February",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 20,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "March",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 26.5,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "April",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 7,
+          "y": 7.2,
+          "w": 13,
+          "h": 2,
+          "text": "Print",
+          "fill": "paleblue",
+          "line": "deep",
+          "ts": 18,
+          "tc": "black"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "size",
+       "exact"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "New menu",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 7,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "January",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 13.5,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "February",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 20,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "March",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 26.5,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "April",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 7,
+          "y": 7.2,
+          "w": 6.5,
+          "h": 2,
+          "text": "Print",
+          "fill": "paleblue",
+          "line": "deep",
+          "ts": 18,
+          "tc": "black"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>One month is 6.5 cm.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Later",
+     "task": "<p>The job <strong>Print</strong> moves to April. Move the bar.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "New menu",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 7,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "January",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 13.5,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "February",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 20,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "March",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 26.5,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "April",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 7,
+          "y": 7.2,
+          "w": 6.5,
+          "h": 2,
+          "text": "Print",
+          "fill": "paleblue",
+          "line": "deep",
+          "ts": 18,
+          "tc": "black"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place",
+       "exact"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "New menu",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 7,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "January",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 13.5,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "February",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 20,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "March",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 26.5,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "April",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 26.5,
+          "y": 7.2,
+          "w": 6.5,
+          "h": 2,
+          "text": "Print",
+          "fill": "paleblue",
+          "line": "deep",
+          "ts": 18,
+          "tc": "black"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>April starts at 26.5 cm.</p>"
+    }
+   ],
+   "remember": [
+    "A road map shows weeks or months, not every day.",
+    "One row for each team, not more than five rows."
+   ]
+  }
+ ]
+}

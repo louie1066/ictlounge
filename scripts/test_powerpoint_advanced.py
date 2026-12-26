@@ -1,5 +1,5 @@
 """PowerPoint Advanced in Chrome. Needs a server: python3 -m http.server 8765 --directory build
-Run: python3 scripts/test_powerpoint_advanced.py 1 [shots]   Every lesson and notes page of a section at 390, 768, 1024 and 1280: no script errors, nothing wider than the page.
+Run: python3 scripts/test_powerpoint_advanced.py 1 [shots] [expert: PowerPoint Expert]   Every lesson and notes page of a section at 390, 768, 1024 and 1280: no script errors, nothing wider than the page.
 Every task: its solution, put in the editor of the page, passes Submit. "shots": pictures in /tmp/shots."""
 import json
 import sys
@@ -9,9 +9,10 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 n, shots = int(sys.argv[1]), "shots" in sys.argv
-data = json.loads((ROOT / f"content/powerpoint-advanced/section-{n}.json").read_text(encoding="utf-8"))["lessons"]
+course = "powerpoint-expert" if "expert" in sys.argv else "powerpoint-advanced"
+data = json.loads((ROOT / f"content/{course}/section-{n}.json").read_text(encoding="utf-8"))["lessons"]
 bad, good = [], 0
-URL = "http://localhost:8765/powerpoint-advanced/"
+URL = f"http://localhost:8765/{course}/"
 OUT = Path("/tmp/shots")
 OUT.mkdir(exist_ok=True)
 SHOW_ALL = "document.querySelectorAll('[data-pc-step]').forEach(s => { s.hidden = false; s.classList.add('is-current'); })"
@@ -22,7 +23,7 @@ with sync_playwright() as p:
         pg = b.new_page(viewport={"width": w, "height": 900})
         pg.on("pageerror", lambda e: bad.append(f"{w} script error: {e}"))
         for les in [*data, None]:
-            name = les["id"] if les else next(x.name[:-5] for x in (ROOT / "build/powerpoint-advanced").glob(f"section-{n}-notes*.html"))
+            name = les["id"] if les else next(x.name[:-5] for x in (ROOT / "build" / course).glob(f"section-{n}-notes*.html"))
             pg.goto(URL + name + ".html")
             pg.evaluate(SHOW_ALL)
             pg.wait_for_timeout(150)

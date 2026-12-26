@@ -1,0 +1,1504 @@
+{
+ "title": "Section 9 Notes: Macros and VBA",
+ "summary": "Detailed notes for PowerPoint Expert Section 9: safe macros, the Visual Basic Editor, slides and shapes in code, loops, conditions, new slides from a list, and buttons that run a macro.",
+ "concepts": [
+  {
+   "id": "n-what-a-macro-is",
+   "lesson": "what-a-macro-is",
+   "title": "What a Macro Is, and Staying Safe",
+   "intro": "<p>A macro is a small program inside a file. Good macros save time. Bad macros can do damage.</p>",
+   "terms": [
+    {
+     "term": "Macro",
+     "say": "A small program inside a file. It does several steps for you."
+    },
+    {
+     "term": "VBA",
+     "say": "The language of macros in Word, Excel, PowerPoint and Access. It means Visual Basic for Applications."
+    }
+   ],
+   "steps": [
+    "Ask: do I know who made this file?",
+    "Read the code, or ask the person.",
+    "Leave the setting on <strong>Disable all macros with notification</strong>.",
+    "If a file from the internet is blocked, leave it blocked.",
+    "Never let a message on a slide hurry you."
+   ],
+   "powerpoint": {
+    "path": "File > Options > Trust Center > Trust Center Settings > Macro Settings",
+    "note": "Leave it on <strong>Disable all macros with notification</strong>. Then PowerPoint asks you first. Never choose to enable all macros: then every file can run its code on your computer."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/what-a-macro-is.svg",
+     "alt": "By hand: 40 slides, 3 clicks on each, 120 clicks. With a macro: you write the steps once, run, 1 click. Stay safe. Yes: your own code, or code that you can read. Ask: a file from work. No: a macro from an email or the internet, do not turn it on",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A macro that counts",
+    "intro": "<p>Open <strong>Visual Basic</strong> and click <strong>Run</strong>.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Coffee for your office",
+       "subtitle": "Thimble Hill Coffee Roasters"
+      },
+      {
+       "layout": "content",
+       "title": "What you get",
+       "body": [
+        "Fresh beans every week",
+        "A machine and a grinder"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Prices",
+       "body": [
+        "Small office: 45 a week",
+        "Big office: 90 a week"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Call us",
+       "body": [
+        "Ask for Nadia"
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "vba"
+     ],
+     "ad": {
+      "vbc": "Sub CountSlides()\n    Dim n\n    n = ActivePresentation.Slides.Count\n    MsgBox \"Slides: \" & n\nEnd Sub"
+     }
+    },
+    "explain": [
+     "The macro is only five lines long.",
+     "It reads the number of slides.",
+     "It changes nothing."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Turning on all macros to get rid of the question",
+     "why": "Then bad files can run too.",
+     "right": "Keep the question"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Count again",
+     "task": "<p>Change the word <strong>Slides</strong> between the quotation marks to <strong>Number of slides</strong>, and run the macro.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Coffee for your office",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "What you get",
+        "body": [
+         "Fresh beans every week",
+         "A machine and a grinder"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Prices",
+        "body": [
+         "Small office: 45 a week",
+         "Big office: 90 a week"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "vba"
+      ],
+      "ad": {
+       "vbc": "Sub CountSlides()\n    Dim n\n    n = ActivePresentation.Slides.Count\n    MsgBox \"Slides: \" & n\nEnd Sub"
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Coffee for your office",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "What you get",
+        "body": [
+         "Fresh beans every week",
+         "A machine and a grinder"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Prices",
+        "body": [
+         "Small office: 45 a week",
+         "Big office: 90 a week"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "vba"
+      ],
+      "ad": {
+       "vbc": "Sub CountSlides()\n    Dim n\n    n = ActivePresentation.Slides.Count\n    MsgBox \"Number of slides: \" & n\nEnd Sub"
+      }
+     },
+     "explain": "<p>The line is now <code>MsgBox \"Number of slides: \" &amp; n</code>. The message says <strong>Number of slides: 3</strong>.</p>"
+    }
+   ],
+   "remember": [
+    "A macro can help you, and it can also hurt you.",
+    "Run only code that you can read, or that you trust."
+   ]
+  },
+  {
+   "id": "n-your-first-macro",
+   "lesson": "your-first-macro",
+   "title": "The Visual Basic Editor and Your First Macro",
+   "intro": "<p>Macros are written in the Visual Basic Editor. A macro starts with Sub and a name, and it ends with End Sub.</p>",
+   "terms": [
+    {
+     "term": "Visual Basic Editor",
+     "say": "The window where you read and write macros. Alt + F11 opens it."
+    },
+    {
+     "term": "Module",
+     "say": "A page for code inside your file."
+    },
+    {
+     "term": "Sub",
+     "say": "The first word of a macro. The macro ends with End Sub."
+    }
+   ],
+   "steps": [
+    "Press <strong>Alt + F11</strong>.",
+    "Choose <strong>Insert</strong> &gt; <strong>Module</strong>.",
+    "Type <strong>Sub</strong>, a name without spaces, and brackets.",
+    "Write your lines, and end with <strong>End Sub</strong>.",
+    "Press <strong>F5</strong>.",
+    "Save the file as <strong>.pptm</strong>."
+   ],
+   "powerpoint": {
+    "path": "View > Macros > Create",
+    "note": "Type a name and click <strong>Create</strong>. Or press <strong>Alt + F11</strong> and choose <strong>Insert</strong> &gt; <strong>Module</strong>. On a Mac: <strong>Tools</strong> &gt; <strong>Macro</strong> &gt; <strong>Visual Basic Editor</strong>. PowerPoint for the web cannot run macros."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/the-visual-basic-editor.svg",
+     "alt": "The Visual Basic Editor. On the left is the project with Module1. On the right is the code: Sub SayHello, MsgBox Hello, End Sub. Alt and F11 opens the editor. Insert, Module makes a new page for code. F5 runs the macro",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A comment and a message",
+    "intro": "<p>Run it. Which line do you not see?</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Good morning",
+       "body": [
+        "Today: a training for new staff"
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "vba"
+     ],
+     "ad": {
+      "vbc": "' My first macro\nSub SayHello()\n    MsgBox \"Hello!\"\nEnd Sub"
+     }
+    },
+    "explain": [
+     "Line 1 is a comment, only for people.",
+     "MsgBox shows the words.",
+     "End Sub ends the macro."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Sub Say Hello()",
+     "why": "A name cannot have a space.",
+     "right": "Sub SayHello()"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Good night",
+     "task": "<p>Change the message to <strong>Good night!</strong> and run it.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Good morning",
+        "body": [
+         "Today: a training for new staff"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "vba"
+      ],
+      "ad": {
+       "vbc": "Sub SayHello()\n    MsgBox \"Hello!\"\nEnd Sub"
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Good morning",
+        "body": [
+         "Today: a training for new staff"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "vba"
+      ],
+      "ad": {
+       "vbc": "Sub SayHello()\n    MsgBox \"Good night!\"\nEnd Sub"
+      }
+     },
+     "explain": "<p>The line is now <code>MsgBox \"Good night!\"</code>. Only the words between the quotation marks change.</p>"
+    }
+   ],
+   "remember": [
+    "Alt + F11 opens the editor. F5 runs the macro.",
+    "A file with macros is saved as .pptm."
+   ]
+  },
+  {
+   "id": "n-presentation-slides-shapes",
+   "lesson": "presentation-slides-shapes",
+   "title": "Presentation, Slides, Shapes",
+   "intro": "<p>Code finds things from the big to the small: presentation, slides, shapes, text. Short names make the lines easy to read.</p>",
+   "terms": [
+    {
+     "term": "Object",
+     "say": "A thing that code can work with, such as a slide or a shape."
+    },
+    {
+     "term": "Property",
+     "say": "Something that an object has, such as its text or its size."
+    },
+    {
+     "term": "Variable",
+     "say": "A name that keeps a value or an object for later."
+    }
+   ],
+   "steps": [
+    "Give the presentation a short name: <strong>Set a = ActivePresentation</strong>.",
+    "Take a slide: <strong>Set s = a.Slides(2)</strong>.",
+    "Take its title: <strong>s.Shapes.Title</strong>.",
+    "Read or write the words with <strong>.TextFrame.TextRange.Text</strong>."
+   ],
+   "powerpoint": {
+    "path": "Visual Basic Editor > View > Object Browser",
+    "note": "Here you find all objects and what they can do. For help, put the cursor on a word such as <strong>Slides</strong> and press <strong>F1</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/presentation-slides-shapes.svg",
+     "alt": "The presentation has slides, and each slide has shapes: title, text, pictures. In code: ActivePresentation, dot, Slides 1, dot, Shapes 2. That means: this file, slide 1, object 2 on it. The dot means: inside this, take",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Read the title of slide 1",
+    "intro": "<p>Read the lines from top to bottom. Then run it.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Coffee for your office",
+       "subtitle": "Thimble Hill Coffee Roasters"
+      },
+      {
+       "layout": "content",
+       "title": "What you get",
+       "body": [
+        "Fresh beans every week",
+        "A machine and a grinder"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Prices",
+       "body": [
+        "Small office: 45 a week",
+        "Big office: 90 a week"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Call us",
+       "body": [
+        "Ask for Nadia"
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "vba"
+     ],
+     "ad": {
+      "vbc": "Sub ReadTitle()\n    Dim a As Presentation\n    Set a = ActivePresentation\n    Dim s As Slide\n    Dim t As TextRange\n    Set s = a.Slides(1)\n    Set t = s.Shapes.Title _\n        .TextFrame.TextRange\n    MsgBox t.Text\nEnd Sub"
+     }
+    },
+    "explain": [
+     "Dim makes three names.",
+     "Set puts an object behind a name.",
+     "MsgBox shows the words."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "s = a.Slides(1)",
+     "why": "Error 91: a slide is an object.",
+     "right": "Set s = a.Slides(1)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The title of slide 3",
+     "task": "<p>Change one number, so that the message shows <strong>Prices</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Coffee for your office",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "What you get",
+        "body": [
+         "Fresh beans every week",
+         "A machine and a grinder"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Prices",
+        "body": [
+         "Small office: 45 a week",
+         "Big office: 90 a week"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Call us",
+        "body": [
+         "Ask for Nadia"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "vba"
+      ],
+      "ad": {
+       "vbc": "Sub ReadTitle()\n    Dim a As Presentation\n    Set a = ActivePresentation\n    Dim s As Slide\n    Dim t As TextRange\n    Set s = a.Slides(1)\n    Set t = s.Shapes.Title _\n        .TextFrame.TextRange\n    MsgBox t.Text\nEnd Sub"
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Coffee for your office",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "What you get",
+        "body": [
+         "Fresh beans every week",
+         "A machine and a grinder"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Prices",
+        "body": [
+         "Small office: 45 a week",
+         "Big office: 90 a week"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Call us",
+        "body": [
+         "Ask for Nadia"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "vba"
+      ],
+      "ad": {
+       "vbc": "Sub ReadTitle()\n    Dim a As Presentation\n    Set a = ActivePresentation\n    Dim s As Slide\n    Dim t As TextRange\n    Set s = a.Slides(3)\n    Set t = s.Shapes.Title _\n        .TextFrame.TextRange\n    MsgBox t.Text\nEnd Sub"
+      }
+     },
+     "explain": "<p>The line is now <code>Set s = a.Slides(3)</code>. Slides(3) is the third slide.</p>"
+    }
+   ],
+   "remember": [
+    "Go from the big thing to the small thing: presentation, slide, shape, text.",
+    "An object needs the word Set."
+   ]
+  },
+  {
+   "id": "n-for-each-slide",
+   "lesson": "for-each-slide",
+   "title": "Repeat: For Each Slide",
+   "intro": "<p>For Each takes every slide, one after the other. You write the steps only once.</p>",
+   "terms": [
+    {
+     "term": "Loop",
+     "say": "A part of the code that runs again and again."
+    },
+    {
+     "term": "For Each",
+     "say": "A loop that takes every thing in a group, one after the other."
+    }
+   ],
+   "steps": [
+    "Write <strong>For Each s In a.Slides</strong>.",
+    "Write the steps for one slide. Use <strong>s</strong>.",
+    "Write <strong>Next s</strong>.",
+    "Test it with a list first: <strong>Debug.Print</strong>.",
+    "Then let it change something."
+   ],
+   "powerpoint": {
+    "path": "View > Macros > Run",
+    "note": "You can also press <strong>Alt + F8</strong>, choose a macro and click <strong>Run</strong>. In the editor, click inside the macro and press <strong>F5</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/for-each-slide.svg",
+     "alt": "The code: For Each s In a.Slides, do something with slide s, Next s. The variable s is slide 1, then slide 2, and so on. You do not count: with 4 slides or 400, the code is the same. Next s means: take the next slide and do it again",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "List the titles",
+    "intro": "<p>Run it. The list shows every title.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Coffee for your office",
+       "subtitle": "Thimble Hill Coffee Roasters"
+      },
+      {
+       "layout": "content",
+       "title": "What you get",
+       "body": [
+        "Fresh beans every week",
+        "A machine and a grinder"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Prices",
+       "body": [
+        "Small office: 45 a week",
+        "Big office: 90 a week"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Call us",
+       "body": [
+        "Ask for Nadia"
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "vba"
+     ],
+     "ad": {
+      "vbc": "Sub ListTitles()\n    Dim a As Presentation\n    Set a = ActivePresentation\n    Dim s As Slide\n    Dim t As TextRange\n    For Each s In a.Slides\n        Set t = s.Shapes.Title _\n            .TextFrame.TextRange\n        Debug.Print t.Text\n    Next s\nEnd Sub"
+     }
+    },
+    "explain": [
+     "s is a different slide each time.",
+     "t is the text of its title.",
+     "Debug.Print writes one line for each slide."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Slides(1) inside the loop",
+     "why": "The loop runs, but it always takes slide 1.",
+     "right": "Use s"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Numbers, please",
+     "task": "<p>Change the code: the list shows the number of each slide and not its title.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Coffee for your office",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "What you get",
+        "body": [
+         "Fresh beans every week",
+         "A machine and a grinder"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Prices",
+        "body": [
+         "Small office: 45 a week",
+         "Big office: 90 a week"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Call us",
+        "body": [
+         "Ask for Nadia"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "vba"
+      ],
+      "ad": {
+       "vbc": "Sub ListTitles()\n    Dim a As Presentation\n    Set a = ActivePresentation\n    Dim s As Slide\n    Dim t As TextRange\n    For Each s In a.Slides\n        Set t = s.Shapes.Title _\n            .TextFrame.TextRange\n        Debug.Print t.Text\n    Next s\nEnd Sub"
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Coffee for your office",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "What you get",
+        "body": [
+         "Fresh beans every week",
+         "A machine and a grinder"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Prices",
+        "body": [
+         "Small office: 45 a week",
+         "Big office: 90 a week"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Call us",
+        "body": [
+         "Ask for Nadia"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "vba"
+      ],
+      "ad": {
+       "vbc": "Sub ListTitles()\n    Dim a As Presentation\n    Set a = ActivePresentation\n    Dim s As Slide\n    Dim t As TextRange\n    For Each s In a.Slides\n        Set t = s.Shapes.Title _\n            .TextFrame.TextRange\n        Debug.Print s.SlideIndex\n    Next s\nEnd Sub"
+      }
+     },
+     "explain": "<p>The line is now <code>Debug.Print s.SlideIndex</code>. It prints 1, 2, 3 and 4.</p>"
+    }
+   ],
+   "remember": [
+    "For Each does the same with every slide.",
+    "Inside the loop, use s and not a number."
+   ]
+  },
+  {
+   "id": "n-if-find-problems",
+   "lesson": "if-find-problems",
+   "title": "Decide: If",
+   "intro": "<p>If runs some lines only when a condition is true. In a loop, it finds the slides that have a problem.</p>",
+   "terms": [
+    {
+     "term": "Condition",
+     "say": "A question in the code. The answer is True or False."
+    },
+    {
+     "term": "If",
+     "say": "Runs some lines only when a condition is true."
+    }
+   ],
+   "steps": [
+    "Write the loop first.",
+    "Write the question: <strong>If ... Then</strong>.",
+    "Write what happens when it is true.",
+    "End with <strong>End If</strong>.",
+    "Run it, and check one slide by hand."
+   ],
+   "powerpoint": {
+    "path": "View > Macros > Run",
+    "note": "You can also press <strong>Alt + F8</strong>, choose a macro and click <strong>Run</strong>. In the editor, click inside the macro and press <strong>F5</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/if-then.svg",
+     "alt": "A question: is the title empty? True: say the number of the slide. False: do nothing. The code: If t.Text equals nothing Then, MsgBox s.SlideIndex, End If",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Slides with no title",
+    "intro": "<p>Run it. Then give slide 2 a title and run it again.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Our farms",
+       "body": [
+        "Two farms in Peru"
+       ],
+       "pics": [
+        {
+         "pic": "beanphoto",
+         "x": 22,
+         "y": 6,
+         "w": 9,
+         "h": 10,
+         "alt": ""
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "",
+       "body": [
+        "Coffee, tea and cake"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Our cup",
+       "body": [
+        "It is red"
+       ],
+       "pics": [
+        {
+         "pic": "cupphoto",
+         "x": 18,
+         "y": 6,
+         "w": 14,
+         "h": 10,
+         "alt": "A red cup of coffee"
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "",
+       "body": [
+        "Thank you"
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "vba"
+     ],
+     "ad": {
+      "vbc": "Sub FindEmpty()\n    Dim a As Presentation\n    Set a = ActivePresentation\n    Dim s As Slide\n    Dim t As TextRange\n    For Each s In a.Slides\n        Set t = s.Shapes.Title _\n            .TextFrame.TextRange\n        If t.Text = \"\" Then\n            Debug.Print \"Slide \" & s.SlideIndex\n        End If\n    Next s\nEnd Sub"
+     }
+    },
+    "explain": [
+     "The loop takes every slide.",
+     "The question is: is the title empty?",
+     "Only then, the number is printed."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "If without End If",
+     "why": "The code does not start: Block If without End If.",
+     "right": "One End If for each If block"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Pictures with no alt text",
+     "task": "<p>Run <strong>FindNoAlt</strong>. Then select the picture, write alt text, and run it again.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our farms",
+        "body": [
+         "Two farms in Peru"
+        ],
+        "pics": [
+         {
+          "pic": "beanphoto",
+          "x": 22,
+          "y": 6,
+          "w": 9,
+          "h": 10,
+          "alt": ""
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "",
+        "body": [
+         "Coffee, tea and cake"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Our cup",
+        "body": [
+         "It is red"
+        ],
+        "pics": [
+         {
+          "pic": "cupphoto",
+          "x": 18,
+          "y": 6,
+          "w": 14,
+          "h": 10,
+          "alt": "A red cup of coffee"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "",
+        "body": [
+         "Thank you"
+        ]
+       }
+      ],
+      "tools": [
+       "alt"
+      ],
+      "adv": [
+       "vba"
+      ],
+      "ad": {
+       "vbc": "Sub FindNoAlt()\n    Dim a As Presentation\n    Set a = ActivePresentation\n    Dim s As Slide\n    Dim p As Shape\n    For Each s In a.Slides\n        For Each p In s.Shapes\n            If p.Type = msoPicture Then\n                If p.AlternativeText = \"\" Then\n                    Debug.Print s.SlideIndex, p.Name\n                End If\n            End If\n        Next p\n    Next s\nEnd Sub"
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our farms",
+        "body": [
+         "Two farms in Peru"
+        ],
+        "pics": [
+         {
+          "pic": "beanphoto",
+          "x": 22,
+          "y": 6,
+          "w": 9,
+          "h": 10,
+          "alt": "Green coffee beans"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "",
+        "body": [
+         "Coffee, tea and cake"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Our cup",
+        "body": [
+         "It is red"
+        ],
+        "pics": [
+         {
+          "pic": "cupphoto",
+          "x": 18,
+          "y": 6,
+          "w": 14,
+          "h": 10,
+          "alt": "A red cup of coffee"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "",
+        "body": [
+         "Thank you"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "vba"
+      ],
+      "ad": {
+       "vbc": "Sub FindNoAlt()\n    Dim a As Presentation\n    Set a = ActivePresentation\n    Dim s As Slide\n    Dim p As Shape\n    For Each s In a.Slides\n        For Each p In s.Shapes\n            If p.Type = msoPicture Then\n                If p.AlternativeText = \"\" Then\n                    Debug.Print s.SlideIndex, p.Name\n                End If\n            End If\n        Next p\n    Next s\nEnd Sub"
+      }
+     },
+     "explain": "<p>Now the list is empty.</p>"
+    }
+   ],
+   "remember": [
+    "If asks a question. The lines inside run only when the answer is True.",
+    "Every If block needs End If."
+   ]
+  },
+  {
+   "id": "n-change-many-slides",
+   "lesson": "change-many-slides",
+   "title": "Change Many Slides, Then Compile",
+   "intro": "<p>A macro can give all titles the same look. Compile finds spelling mistakes before the code runs.</p>",
+   "terms": [
+    {
+     "term": "Compile",
+     "say": "To check the whole code for mistakes before you run it."
+    },
+    {
+     "term": "Option Explicit",
+     "say": "The first line of a module. With it, VBA finds names that you spelled wrong."
+    }
+   ],
+   "steps": [
+    "Write <strong>Option Explicit</strong> in line 1.",
+    "Loop through the slides.",
+    "Change the font inside <strong>With</strong> and <strong>End With</strong>.",
+    "Choose <strong>Debug</strong> &gt; <strong>Compile</strong>.",
+    "Save a copy of your file.",
+    "Run it, and look at the slides."
+   ],
+   "powerpoint": {
+    "path": "Visual Basic Editor > Debug > Compile VBAProject",
+    "note": "If nothing happens, the code has no mistakes of this kind. If there is one, the editor marks it."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/change-many-slides.svg",
+     "alt": "Three slides with titles in three sizes. A loop sets the size to 40, and all titles are the same. Then: 1 Compile: Debug, Compile finds mistakes in the code. 2 A copy: run it on a copy of your file first. 3 Look: check the slides yourself",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "From four sizes to one",
+    "intro": "<p>Compile first, then run it.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": [
+        {
+         "t": "Our coffee",
+         "look": "s:28"
+        }
+       ],
+       "body": [
+        "Six kinds"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": [
+        {
+         "t": "Our farms",
+         "look": "s:60"
+        }
+       ],
+       "body": [
+        "Peru and Rwanda"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": [
+        {
+         "t": "Our shops",
+         "look": "s:36"
+        }
+       ],
+       "body": [
+        "Six cafés"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": [
+        {
+         "t": "Contact",
+         "look": "s:20"
+        }
+       ],
+       "body": [
+        "Ask for Tom"
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "vba"
+     ],
+     "ad": {
+      "vbc": "Option Explicit\n\nSub SameTitles()\n    Dim a As Presentation\n    Set a = ActivePresentation\n    Dim s As Slide\n    Dim t As TextRange\n    For Each s In a.Slides\n        Set t = s.Shapes.Title _\n            .TextFrame.TextRange\n        t.Font.Size = 40\n        t.Font.Bold = True\n    Next s\nEnd Sub"
+     }
+    },
+    "explain": [
+     "Option Explicit is in line 1.",
+     "Every title gets size 40.",
+     "Every title is bold."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "t.Size = 40",
+     "why": "The text has no size. Its font has one.",
+     "right": "t.Font.Size = 40"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Smaller",
+     "task": "<p>All titles should have size <strong>32</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": [
+         {
+          "t": "Our coffee",
+          "look": "s:28"
+         }
+        ],
+        "body": [
+         "Six kinds"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": [
+         {
+          "t": "Our farms",
+          "look": "s:60"
+         }
+        ],
+        "body": [
+         "Peru and Rwanda"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": [
+         {
+          "t": "Our shops",
+          "look": "s:36"
+         }
+        ],
+        "body": [
+         "Six cafés"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": [
+         {
+          "t": "Contact",
+          "look": "s:20"
+         }
+        ],
+        "body": [
+         "Ask for Tom"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "vba"
+      ],
+      "ad": {
+       "vbc": "Option Explicit\n\nSub SameTitles()\n    Dim a As Presentation\n    Set a = ActivePresentation\n    Dim s As Slide\n    Dim t As TextRange\n    For Each s In a.Slides\n        Set t = s.Shapes.Title _\n            .TextFrame.TextRange\n        t.Font.Size = 40\n    Next s\nEnd Sub"
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": [
+         {
+          "t": "Our coffee",
+          "look": "s:32"
+         }
+        ],
+        "body": [
+         "Six kinds"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": [
+         {
+          "t": "Our farms",
+          "look": "s:32"
+         }
+        ],
+        "body": [
+         "Peru and Rwanda"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": [
+         {
+          "t": "Our shops",
+          "look": "s:32"
+         }
+        ],
+        "body": [
+         "Six cafés"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": [
+         {
+          "t": "Contact",
+          "look": "s:32"
+         }
+        ],
+        "body": [
+         "Ask for Tom"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "vba"
+      ],
+      "ad": {
+       "vbc": "Option Explicit\n\nSub SameTitles()\n    Dim a As Presentation\n    Set a = ActivePresentation\n    Dim s As Slide\n    Dim t As TextRange\n    For Each s In a.Slides\n        Set t = s.Shapes.Title _\n            .TextFrame.TextRange\n        t.Font.Size = 32\n    Next s\nEnd Sub"
+      }
+     },
+     "explain": "<p>The line is now <code>t.Font.Size = 32</code>. You change only one number.</p>"
+    }
+   ],
+   "remember": [
+    "Compile first. Then run it on a copy.",
+    "You cannot always undo what a macro did."
+   ]
+  },
+  {
+   "id": "n-slides-from-a-list",
+   "lesson": "slides-from-a-list",
+   "title": "Make Slides from a List",
+   "intro": "<p>A macro can make a new slide for every line in a list.</p>",
+   "terms": [
+    {
+     "term": "Array",
+     "say": "A list of values in the code."
+    },
+    {
+     "term": "Index",
+     "say": "The number of a thing in a group, such as slide 3."
+    }
+   ],
+   "steps": [
+    "Write the list with <strong>Array</strong>.",
+    "Take a layout: <strong>a.SlideMaster.CustomLayouts(2)</strong>.",
+    "Loop through the list.",
+    "Add a slide at <strong>a.Slides.Count + 1</strong>.",
+    "Write the word in the title.",
+    "Run it once."
+   ],
+   "powerpoint": {
+    "path": "View > Macros > Run",
+    "note": "You can also press <strong>Alt + F8</strong>, choose a macro and click <strong>Run</strong>. In the editor, click inside the macro and press <strong>F5</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/slides-from-a-list.svg",
+     "alt": "A list with Plain bread, Rye bread and Olive bread. A macro makes one slide for each line. The code: n equals Slides.Count plus 1, then AddSlide with n and lay. n is the place of the new slide, lay is its layout",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Three kinds of coffee",
+    "intro": "<p>Run it once, and look at the new slides.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Our coffee",
+       "subtitle": "Thimble Hill Coffee Roasters"
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "vba"
+     ],
+     "ad": {
+      "vbc": "Sub NewSlides()\n    Dim a As Presentation\n    Set a = ActivePresentation\n    Dim s As Slide\n    Dim lay As CustomLayout\n    Dim n As Long\n    Dim w As Variant\n    Set lay = a.SlideMaster _\n        .CustomLayouts(2)\n    For Each w In Array( _\n            \"House blend\", _\n            \"Peru\", _\n            \"Rwanda\")\n        n = a.Slides.Count + 1\n        Set s = a.Slides.AddSlide(n, lay)\n        s.Shapes(1).TextFrame _\n            .TextRange.Text = w\n    Next w\nEnd Sub"
+     }
+    },
+    "explain": [
+     "The list has three names.",
+     "Each round makes one slide.",
+     "Shapes(1) is the title of the new slide."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "AddSlide(a.Slides.Count, lay)",
+     "why": "The new slide stands before the last one.",
+     "right": "AddSlide(a.Slides.Count + 1, lay)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Two cafés",
+     "task": "<p>Change the list to <strong>Harbour</strong> and <strong>Mill Lane</strong>. Run it once.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our coffee",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "vba"
+      ],
+      "ad": {
+       "vbc": "Sub NewSlides()\n    Dim a As Presentation\n    Set a = ActivePresentation\n    Dim s As Slide\n    Dim lay As CustomLayout\n    Dim n As Long\n    Dim w As Variant\n    Set lay = a.SlideMaster _\n        .CustomLayouts(2)\n    For Each w In Array( _\n            \"House blend\", _\n            \"Peru\", _\n            \"Rwanda\")\n        n = a.Slides.Count + 1\n        Set s = a.Slides.AddSlide(n, lay)\n        s.Shapes(1).TextFrame _\n            .TextRange.Text = w\n    Next w\nEnd Sub"
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our coffee",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Harbour",
+        "body": []
+       },
+       {
+        "layout": "content",
+        "title": "Mill Lane",
+        "body": []
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "vba"
+      ],
+      "ad": {
+       "vbc": "Sub NewSlides()\n    Dim a As Presentation\n    Set a = ActivePresentation\n    Dim s As Slide\n    Dim lay As CustomLayout\n    Dim n As Long\n    Dim w As Variant\n    Set lay = a.SlideMaster _\n        .CustomLayouts(2)\n    For Each w In Array( _\n            \"Harbour\", _\n            \"Mill Lane\")\n        n = a.Slides.Count + 1\n        Set s = a.Slides.AddSlide(n, lay)\n        s.Shapes(1).TextFrame _\n            .TextRange.Text = w\n    Next w\nEnd Sub"
+      }
+     },
+     "explain": "<p>Two names, two slides.</p>"
+    }
+   ],
+   "remember": [
+    "One line in the list makes one slide.",
+    "Slides.Count + 1 is the place after the last slide."
+   ]
+  },
+  {
+   "id": "n-a-button-that-runs-a-macro",
+   "lesson": "a-button-that-runs-a-macro",
+   "title": "A Button That Runs a Macro",
+   "intro": "<p>In the slide show, a click on a shape can run a macro. A variable at the top of the module keeps the score.</p>",
+   "terms": [
+    {
+     "term": "Action",
+     "say": "What an object does in the slide show when you click it."
+    },
+    {
+     "term": "Module variable",
+     "say": "A variable at the top of the module. All macros can use it, and it keeps its value."
+    }
+   ],
+   "steps": [
+    "Write <strong>Dim score As Long</strong> in line 1.",
+    "Write a macro for the good answer: <strong>score = score + 1</strong>.",
+    "Write one for the wrong answer, and one that shows the score.",
+    "Select a button. Choose <strong>Insert</strong> &gt; <strong>Action</strong> &gt; <strong>Run macro</strong>.",
+    "Test every button in the slide show."
+   ],
+   "powerpoint": {
+    "path": "Insert > Action > Run macro",
+    "note": "First select the button. On the tab <strong>Mouse Click</strong>, choose <strong>Run macro</strong> and the name of the macro. It works only in the slide show."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/a-button-runs-a-macro.svg",
+     "alt": "A quiz slide with the question What makes bread rise? The button Salt runs the macro WrongAnswer: MsgBox Try again. The button Yeast runs GoodAnswer: score = score + 1. The button Score runs ShowScore: MsgBox score. The variable score is at the top of the code and keeps its number until you end the show",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A short coffee quiz",
+    "intro": "<p>Start the slide show and play.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Where does coffee grow?",
+       "pics": [
+        {
+         "shape": "round",
+         "id": 1,
+         "x": 2,
+         "y": 10,
+         "w": 9,
+         "h": 3,
+         "text": "On trees",
+         "fill": "teal",
+         "line": "deep",
+         "ts": 20,
+         "b": true,
+         "ad": {
+          "mac": "GoodAnswer"
+         }
+        },
+        {
+         "shape": "round",
+         "id": 2,
+         "x": 13,
+         "y": 10,
+         "w": 9,
+         "h": 3,
+         "text": "Under the sea",
+         "fill": "teal",
+         "line": "deep",
+         "ts": 20,
+         "b": true,
+         "ad": {
+          "mac": "WrongAnswer"
+         }
+        }
+       ]
+      },
+      {
+       "layout": "only",
+       "title": "How hot is good coffee water?",
+       "pics": [
+        {
+         "shape": "round",
+         "id": 1,
+         "x": 2,
+         "y": 10,
+         "w": 9,
+         "h": 3,
+         "text": "20 degrees",
+         "fill": "teal",
+         "line": "deep",
+         "ts": 20,
+         "b": true,
+         "ad": {
+          "mac": "WrongAnswer"
+         }
+        },
+        {
+         "shape": "round",
+         "id": 2,
+         "x": 13,
+         "y": 10,
+         "w": 9,
+         "h": 3,
+         "text": "93 degrees",
+         "fill": "teal",
+         "line": "deep",
+         "ts": 20,
+         "b": true,
+         "ad": {
+          "mac": "GoodAnswer"
+         }
+        }
+       ]
+      },
+      {
+       "layout": "only",
+       "title": "The end",
+       "pics": [
+        {
+         "shape": "round",
+         "id": 1,
+         "x": 2,
+         "y": 10,
+         "w": 9,
+         "h": 3,
+         "text": "My score",
+         "fill": "teal",
+         "line": "deep",
+         "ts": 20,
+         "b": true,
+         "ad": {
+          "mac": "ShowScore"
+         }
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "show"
+     ],
+     "adv": [
+      "vba",
+      "macroaction"
+     ],
+     "ad": {
+      "vbc": "Dim score As Long\n\nSub GoodAnswer()\n    score = score + 1\n    MsgBox \"Yes!\"\n    ActivePresentation.SlideShowWindow _\n        .View.Next\nEnd Sub\n\nSub WrongAnswer()\n    MsgBox \"No, sorry.\"\n    ActivePresentation.SlideShowWindow _\n        .View.Next\nEnd Sub\n\nSub ShowScore()\n    MsgBox \"Your score: \" & score\nEnd Sub"
+     }
+    },
+    "explain": [
+     "Each button runs a macro.",
+     "GoodAnswer adds one point.",
+     "ShowScore reads the same variable."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Dim score inside each Sub",
+     "why": "Every macro has its own new score, so the points are lost.",
+     "right": "Dim score at the top"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One button",
+     "task": "<p>The button <strong>My score</strong> should run <strong>ShowScore</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The end",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 2,
+          "y": 10,
+          "w": 9,
+          "h": 3,
+          "text": "My score",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "show"
+      ],
+      "adv": [
+       "vba",
+       "macroaction"
+      ],
+      "ad": {
+       "vbc": "Dim score As Long\n\nSub GoodAnswer()\n    score = score + 1\n    MsgBox \"Yes!\"\n    ActivePresentation.SlideShowWindow _\n        .View.Next\nEnd Sub\n\nSub WrongAnswer()\n    MsgBox \"No, sorry.\"\n    ActivePresentation.SlideShowWindow _\n        .View.Next\nEnd Sub\n\nSub ShowScore()\n    MsgBox \"Your score: \" & score\nEnd Sub"
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The end",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 2,
+          "y": 10,
+          "w": 9,
+          "h": 3,
+          "text": "My score",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true,
+          "ad": {
+           "mac": "ShowScore"
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "vba",
+       "macroaction"
+      ],
+      "ad": {
+       "vbc": "Dim score As Long\n\nSub GoodAnswer()\n    score = score + 1\n    MsgBox \"Yes!\"\n    ActivePresentation.SlideShowWindow _\n        .View.Next\nEnd Sub\n\nSub WrongAnswer()\n    MsgBox \"No, sorry.\"\n    ActivePresentation.SlideShowWindow _\n        .View.Next\nEnd Sub\n\nSub ShowScore()\n    MsgBox \"Your score: \" & score\nEnd Sub"
+      }
+     },
+     "explain": "<p>Select the button, and then open Action.</p>"
+    }
+   ],
+   "remember": [
+    "Insert > Action > Run macro makes a button.",
+    "A variable at the top of the module keeps the score."
+   ]
+  }
+ ]
+}

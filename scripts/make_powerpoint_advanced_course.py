@@ -44,6 +44,7 @@ course = {
         {"ask": "A link goes to the file prices.xlsx. You move that file to another folder. What happens?", "options": ["The link is broken", "The link repairs itself", "The file moves back", "Nothing changes"], "skill": "Link to a File", "href": I + "link-to-a-file.html"},
         {"ask": "Where can you type exact sizes and positions in cm?", "options": ["In the Format pane", "In the notes", "In the slide show", "In the footer"], "skill": "Exact Size and Position", "href": I + "exact-size-and-position.html"},
         {"ask": "Which setting starts the show again after the last slide?", "options": ["Loop continuously until 'Esc'", "Apply To All", "Hide Slide", "Rehearse Timings"], "skill": "A Looped On-Screen Carousel", "href": I + "a-looped-carousel.html"}]},
+    "next_course": {"href": "../powerpoint-expert/index.html", "label": "Next: PowerPoint Expert"},
     "sections": [],
 }
 built = 0

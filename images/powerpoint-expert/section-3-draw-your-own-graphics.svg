@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A square and a circle become a new shape, and there is a row of icons in the same style</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <path d="M50 40h70v70h-70Z" fill="#93c5fd"/><circle cx="120" cy="110" r="36" fill="#fcd34d"/><path d="M50 40h70v70h-70Z" fill="none" stroke="#1e293b" stroke-width="2"/><circle cx="120" cy="110" r="36" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <text x="100" y="180" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Two shapes</text>
+  <path d="M185 95H255" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <mask id="m3subtract30040"><path d="M291 31h200v200h-200Z" fill="#fff"/><circle cx="370" cy="110" r="36" fill="#000"/></mask><g mask="url(#m3subtract30040)"><path d="M300 40h70v70h-70Z" fill="#1f6b4a"/></g>
+  <text x="350" y="180" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">One new shape</text>
+  <g transform="translate(60 220) scale(3)" fill="none" stroke="#1f6b4a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8H16V14C16 18 13 19 9.500 19S3 18 3 14Z"/><path d="M16 9.500H18.500C21.500 9.500 21.500 14.500 18.500 14.500H16"/><path d="M7 2V5M12 2V5"/></g>
+  <g transform="translate(160 220) scale(3)" fill="none" stroke="#1f6b4a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5H14V16H2ZM14 9H19L22 12V16H14Z"/><circle fill="#ffffff" cx="7" cy="17.500" r="2.500"/><circle fill="#ffffff" cx="17.500" cy="17.500" r="2.500"/></g>
+  <g transform="translate(260 220) scale(3)" fill="none" stroke="#1f6b4a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10V21H20V10"/><path d="M2 10L4 3H20L22 10Z"/><path d="M10 21V14H14V21"/></g>
+  <g transform="translate(360 220) scale(3)" fill="none" stroke="#1f6b4a" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="9.500"/><path d="M12 6V12L16 14"/></g>
+</svg>

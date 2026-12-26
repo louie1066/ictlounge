@@ -1,0 +1,2584 @@
+{
+ "lessons": [
+  {
+   "id": "what-a-professional-does",
+   "title": "What a Professional Does",
+   "summary": "See the five steps from the first question to the finished talk.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Slides come third",
+     "html": "<p>At work, somebody asks you for slides. Many people open PowerPoint at once. A professional asks questions first and plans the story. The slides come third.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Client",
+       "say": "The person who asks you to make a presentation. At work, this can be your manager."
+      },
+      {
+       "word": "Deliverable",
+       "say": "Something you must hand over at the end, such as a slide file or a video."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/five-steps-of-a-professional.svg",
+      "alt": "The five steps of a professional, from top to bottom. 1 Brief: what is needed, and for whom. 2 Story: the main point and its reasons. 3 Design: the look of the company. 4 Check: facts, words, access for everyone. 5 Deliver: in the room, online or as a file",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "View > Notes",
+      "note": "Many people keep the brief in the notes of slide 1, or on a hidden first slide. Then everybody who works on the file can read it."
+     },
+     "cheat": [
+      {
+       "code": "Brief, Story, Design, Check, Deliver",
+       "say": "The five steps, in this order"
+      },
+      {
+       "code": "Deliverable",
+       "say": "What you hand over: slides, a video, a PDF"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Your manager says: “Please make some slides about our cafés.” What do you do first?",
+     "options": [
+      "Ask who will see them and why",
+      "Choose a nice theme",
+      "Open last year’s file and change the date",
+      "Look for photos of coffee"
+     ],
+     "answer": 0,
+     "explain": "Without a brief, you can make beautiful slides that nobody needs.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Our company: Thimble Hill Coffee Roasters",
+     "html": "<p>All the lessons use one made-up company. It roasts coffee, has six cafés and sells coffee online. You make its slides.</p><p>Try it: run the show. What does the company want to do? On which slide do you find out?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Early opening at Station Road",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Background",
+        "body": [
+         "We have six cafés",
+         "Station Road opens at 7:30"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Customers",
+        "body": [
+         "45 people a day come before 7:30",
+         "They find a closed door"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Money",
+        "body": [
+         "Extra sales are about 400 a week",
+         "Extra staff cost 120 a week"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Recommendation",
+        "body": [
+         "Open Station Road at 6:30"
+        ]
+       }
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "after": "<p>The answer is on the last slide. Busy people may stop before that. In this section you repair it.</p><p>This course uses the national standards for digital presentations of the UK as a guide. The certificate at the end is from Compute Lounge. It is not a Microsoft certificate.</p>",
+     "remember": [
+      "Do not start with slides.",
+      "Start with the brief and the story."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The client asks for a video and a PDF. Both of them are deliverables.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. A deliverable is everything that you must hand over. Ask for the list before you start."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the five steps.",
+     "code": [
+      "1. Get the [[brief]].",
+      "2. Plan the [[story]].",
+      "3. [[Design]] the slides.",
+      "4. [[Check]] everything.",
+      "5. [[Deliver]] it."
+     ],
+     "extra": [
+      "Print",
+      "Colour"
+     ],
+     "explain": "The sections of this course go in this order too."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the slides came first",
+     "html": "<p>Somebody started with a slide that has nothing to do with the job. The managers must decide about the <strong>opening time</strong>.</p><ol><li>Delete the slide that does not help them.</li><li>Leave the other slides as they are.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Early opening at Station Road",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Background",
+        "body": [
+         "We have six cafés",
+         "Station Road opens at 7:30"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Our new paper cups",
+        "body": [
+         "They are green",
+         "They have a lid"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Customers",
+        "body": [
+         "45 people a day come before 7:30",
+         "They find a closed door"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Money",
+        "body": [
+         "Extra sales are about 400 a week",
+         "Extra staff cost 120 a week"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Recommendation",
+        "body": [
+         "Open Station Road at 6:30"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ]
+     },
+     "hint": "Which slide says nothing about time, customers or money? Click it, then click Delete.",
+     "checks": [
+      {
+       "type": "order",
+       "label": "Only the slide about the cups is gone",
+       "fail": "The titles of the slides are not the ones the task asks for. Look at the list again.",
+       "is": [
+        "Early opening at Station Road",
+        "Background",
+        "Customers",
+        "Money",
+        "Recommendation"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Early opening at Station Road",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Background",
+      "- We have six cafés",
+      "- Station Road opens at 7:30",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Customers",
+      "- 45 people a day come before 7:30",
+      "- They find a closed door",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Money",
+      "- Extra sales are about 400 a week",
+      "- Extra staff cost 120 a week",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Recommendation",
+      "- Open Station Road at 6:30"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: write it down first",
+     "html": "<p>The client is <strong>Rosa</strong>. She needs a slide file and a PDF on <strong>Friday</strong>.</p><ol><li>In the notes of slide 1, write who the client is, what the deliverables are and when they must be ready. Use the words <strong>Rosa</strong>, <strong>PDF</strong> and <strong>Friday</strong>, and at least 6 words.</li><li>Save as <strong>early-opening</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Early opening at Station Road",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Background",
+        "body": [
+         "We have six cafés",
+         "Station Road opens at 7:30"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Customers",
+        "body": [
+         "45 people a day come before 7:30",
+         "They find a closed door"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Money",
+        "body": [
+         "Extra sales are about 400 a week",
+         "Extra staff cost 120 a week"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Recommendation",
+        "body": [
+         "Open Station Road at 6:30"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show",
+       "notes"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Click in the box under the slide and type one sentence.",
+     "checks": [
+      {
+       "type": "notes",
+       "label": "The notes of slide 1 have the client, the deliverables and the day",
+       "fail": "Slide 1 {got}.",
+       "slide": 1,
+       "min": 6,
+       "has": [
+        "Rosa",
+        "PDF",
+        "Friday"
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as early-opening in the Work folder",
+       "fail": "Save the presentation as early-opening in the Work folder. Now the file {got}.",
+       "name": "early-opening",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Early opening at Station Road",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Background",
+      "- We have six cafés",
+      "- Station Road opens at 7:30",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Customers",
+      "- 45 people a day come before 7:30",
+      "- They find a closed door",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Money",
+      "- Extra sales are about 400 a week",
+      "- Extra staff cost 120 a week",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Recommendation",
+      "- Open Station Road at 6:30",
+      "[Notes of slide 1: Client: Rosa. Slides and a PDF, ready on Friday]",
+      "[Save as early-opening in Work]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "get-a-clear-brief",
+   "title": "Get a Clear Brief",
+   "summary": "Ask six questions, and write the answers down.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Six short questions",
+     "html": "<p>A good brief fits on half a page. It saves days of work, because you do not have to guess.</p><!--term--><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Brief",
+       "say": "A short text that says what is needed, for whom, why and by when."
+      },
+      {
+       "word": "Stakeholder",
+       "say": "A person who cares about the result, because it changes something for them."
+      },
+      {
+       "word": "Constraint",
+       "say": "A limit that you must work with, such as time, money or a rule."
+      },
+      {
+       "word": "Sign-off",
+       "say": "The moment when the right person says yes to the final version."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/six-questions-for-a-brief.svg",
+      "alt": "Six questions for a clear brief. Who will watch or read it? What must they decide or do? Why does it matter now? How long is the talk? When must it be ready? Who says yes to the final version?",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "View > Notes",
+      "note": "Many people keep the brief in the notes of slide 1, or on a hidden first slide. Then everybody who works on the file can read it."
+     },
+     "cheat": [
+      {
+       "code": "Who, what, why, how long, when, who says yes",
+       "say": "The six questions of a brief"
+      },
+      {
+       "code": "Sign-off",
+       "say": "Ask at the start who gives it"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is a constraint?",
+     "options": [
+      "The talk may not be longer than 10 minutes",
+      "The managers like coffee",
+      "The slides have a blue theme",
+      "Rosa is the client, and she likes coffee"
+     ],
+     "answer": 0,
+     "explain": "A constraint is a limit. Time, money, rules and equipment are the usual ones.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Fill in a brief",
+     "html": "<p>Rosa sent this message:</p><blockquote><p>“The six café managers meet on Thursday. They must decide if Station Road opens earlier. People have complained since January. You have ten minutes. I want to see the final version on Wednesday.”</p></blockquote><p>Try it: open <strong>Brief</strong> and put her answers in the boxes. Which answer is missing in her message?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Early opening at Station Road",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Background",
+        "body": [
+         "We have six cafés",
+         "Station Road opens at 7:30"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:brief"
+      ],
+      "ad": {
+       "fm": {
+        "brief": {
+         "title": "The brief",
+         "label": "Brief",
+         "hint": "Read the message from Rosa. Write her answers here.",
+         "f": [
+          [
+           "who",
+           "Who will watch?",
+           "text",
+           60
+          ],
+          [
+           "dec",
+           "What must they decide?",
+           "text",
+           80
+          ],
+          [
+           "why",
+           "Why now?",
+           "text",
+           80
+          ],
+          [
+           "min",
+           "How long is the talk?",
+           [
+            "5 minutes",
+            "10 minutes",
+            "20 minutes",
+            "We do not know"
+           ]
+          ],
+          [
+           "day",
+           "Ready by",
+           "text",
+           30
+          ],
+          [
+           "ok",
+           "Who gives the sign-off?",
+           "text",
+           40
+          ]
+         ]
+        }
+       }
+      }
+     },
+     "after": "<p>Nothing is missing. Rosa sees the final version, so she gives the sign-off. If you are not sure, ask.</p>",
+     "remember": [
+      "Ask who will watch, what they must decide, and when you must finish.",
+      "Write the answers down and let the client check them."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Who is a stakeholder when a café opens one hour earlier?",
+     "options": [
+      "The people who work in that café",
+      "Only the client",
+      "Only the person who makes the slides",
+      "Everybody who drinks tea"
+     ],
+     "answer": 0,
+     "explain": "Their working day changes, so they care about the result. Ask them before you write the slides.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the questions.",
+     "code": [
+      "[[Who]] will watch?",
+      "What must they [[decide]]?",
+      "[[Why]] does it matter now?",
+      "[[When]] must it be ready?"
+     ],
+     "extra": [
+      "Colour",
+      "sing"
+     ],
+     "explain": "The answers are the start of every good presentation."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a brief with gaps",
+     "html": "<p>This brief is not ready. Rosa said: “The <strong>café managers</strong> meet on Thursday. You have <strong>ten minutes</strong>. Show me the final version.”</p><ol><li>Open <strong>Brief</strong>. Change <strong>Who will watch?</strong>, so that it names the right people.</li><li>Set the length of the talk.</li><li>Write who gives the sign-off.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Early opening at Station Road",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Background",
+        "body": [
+         "We have six cafés",
+         "Station Road opens at 7:30"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:brief"
+      ],
+      "ad": {
+       "fm": {
+        "brief": {
+         "title": "The brief",
+         "label": "Brief",
+         "hint": "Repair the answers that are not clear.",
+         "f": [
+          [
+           "who",
+           "Who will watch?",
+           "text",
+           60
+          ],
+          [
+           "dec",
+           "What must they decide?",
+           "text",
+           80
+          ],
+          [
+           "why",
+           "Why now?",
+           "text",
+           80
+          ],
+          [
+           "min",
+           "How long is the talk?",
+           [
+            "5 minutes",
+            "10 minutes",
+            "20 minutes",
+            "We do not know"
+           ]
+          ],
+          [
+           "day",
+           "Ready by",
+           "text",
+           30
+          ],
+          [
+           "ok",
+           "Who gives the sign-off?",
+           "text",
+           40
+          ]
+         ]
+        }
+       },
+       "fv": {
+        "brief": {
+         "who": "Everybody",
+         "dec": "Open Station Road earlier or not",
+         "why": "People have complained since January",
+         "min": "We do not know",
+         "day": "Wednesday"
+        }
+       }
+      }
+     },
+     "hint": "“Everybody” is never an audience. Look in the message for the right words.",
+     "checks": [
+      {
+       "type": "form",
+       "label": "The audience is clear",
+       "fail": "{got}.",
+       "of": "brief",
+       "words": {
+        "who": [
+         "managers"
+        ]
+       }
+      },
+      {
+       "type": "form",
+       "label": "The talk is 10 minutes long",
+       "fail": "{got}.",
+       "of": "brief",
+       "want": {
+        "min": "10 minutes"
+       }
+      },
+      {
+       "type": "form",
+       "label": "The brief names the person who says yes",
+       "fail": "{got}.",
+       "of": "brief",
+       "words": {
+        "ok": [
+         "Rosa"
+        ]
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Early opening at Station Road",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Background",
+      "- We have six cafés",
+      "- Station Road opens at 7:30",
+      "[Form brief: who = The six café managers; min = 10 minutes; ok = Rosa]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a brief for new cups",
+     "html": "<p>A new message from Rosa:</p><blockquote><p>“Our <strong>customers</strong> can bring their own cup from May. I need slides for the screen in the cafés, so that they <strong>bring a cup</strong>. We want less <strong>waste</strong>. It must be ready on <strong>20 April</strong>. <strong>Emil</strong> checks the final version.”</p></blockquote><ol><li>Fill in the brief. For the length, choose <strong>We do not know</strong>, because nobody speaks.</li><li>Save as <strong>cup-brief</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Bring your own cup",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:brief"
+      ],
+      "ad": {
+       "fm": {
+        "brief": {
+         "title": "The brief",
+         "label": "Brief",
+         "hint": "One short answer in each box.",
+         "f": [
+          [
+           "who",
+           "Who will watch?",
+           "text",
+           60
+          ],
+          [
+           "dec",
+           "What must they decide?",
+           "text",
+           80
+          ],
+          [
+           "why",
+           "Why now?",
+           "text",
+           80
+          ],
+          [
+           "min",
+           "How long is the talk?",
+           [
+            "5 minutes",
+            "10 minutes",
+            "20 minutes",
+            "We do not know"
+           ]
+          ],
+          [
+           "day",
+           "Ready by",
+           "text",
+           30
+          ],
+          [
+           "ok",
+           "Who gives the sign-off?",
+           "text",
+           40
+          ]
+         ]
+        }
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Each bold word in the message belongs in one box.",
+     "checks": [
+      {
+       "type": "form",
+       "label": "Who: the customers",
+       "fail": "{got}.",
+       "of": "brief",
+       "words": {
+        "who": [
+         "customers"
+        ]
+       }
+      },
+      {
+       "type": "form",
+       "label": "What: they bring a cup",
+       "fail": "{got}.",
+       "of": "brief",
+       "words": {
+        "dec": [
+         "cup"
+        ]
+       }
+      },
+      {
+       "type": "form",
+       "label": "Why: less waste",
+       "fail": "{got}.",
+       "of": "brief",
+       "words": {
+        "why": [
+         "waste"
+        ]
+       }
+      },
+      {
+       "type": "form",
+       "label": "There is no fixed length",
+       "fail": "{got}.",
+       "of": "brief",
+       "want": {
+        "min": "We do not know"
+       }
+      },
+      {
+       "type": "form",
+       "label": "Ready by 20 April",
+       "fail": "{got}.",
+       "of": "brief",
+       "words": {
+        "day": [
+         "20 April"
+        ]
+       }
+      },
+      {
+       "type": "form",
+       "label": "Emil gives the sign-off",
+       "fail": "{got}.",
+       "of": "brief",
+       "words": {
+        "ok": [
+         "Emil"
+        ]
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as cup-brief in the Work folder",
+       "fail": "Save the presentation as cup-brief in the Work folder. Now the file {got}.",
+       "name": "cup-brief",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Bring your own cup",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "[Form brief: who = Customers in the cafés; dec = Bring their own cup; why = Less waste; min = We do not know; day = 20 April; ok = Emil]",
+      "[Save as cup-brief in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: send it back",
+      "note": "Send the finished brief to the client and ask: <strong>Is this right?</strong> It takes two minutes, and it can save two days."
+     }
+    }
+   ]
+  },
+  {
+   "id": "answer-first",
+   "title": "Answer First",
+   "summary": "Put your main point at the top, and build it on reasons and facts.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Do not keep it a secret",
+     "html": "<p>In a story for fun, the end is a surprise. At work, people want the end first. Then they listen to your reasons.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Answer first",
+       "say": "To say your main point at the start, and give the reasons after it."
+      },
+      {
+       "word": "Pyramid structure",
+       "say": "One main point at the top, a few reasons under it, and facts under each reason."
+      },
+      {
+       "word": "Supporting fact",
+       "say": "A number or an example that shows why a reason is true."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/answer-first-pyramid.svg",
+      "alt": "A pyramid with three levels. At the top is the main point: open Station Road at 6:30. Under it are three reasons: people want it, it earns money, it is easy. Under each reason is a fact: 45 people come before 7:30 each day; 400 in sales and 120 in costs; two people want the early shift",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "View > Slide Sorter",
+      "note": "Drag the slide with your main point to the front. The first slides are what busy people remember."
+     },
+     "cheat": [
+      {
+       "code": "Main point, reasons, facts",
+       "say": "The pyramid, from top to bottom"
+      },
+      {
+       "code": "About three reasons",
+       "say": "More than that is hard to remember"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The manager must leave after two minutes. Why does “answer first” help?",
+     "options": [
+      "She has already heard the main point",
+      "The talk is over in two minutes",
+      "She can read the slides in the car",
+      "The reasons are not important"
+     ],
+     "answer": 0,
+     "explain": "If time is short, the most important thing has already been said.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Build the pyramid",
+     "html": "<p>Each reason needs a fact, or people will not believe it.</p><p>Try it: open <strong>Pyramid</strong> and choose the right fact for each reason. One fact supports nothing.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Early opening at Station Road",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:pyramid"
+      ],
+      "ad": {
+       "fm": {
+        "pyramid": {
+         "title": "The pyramid",
+         "label": "Pyramid",
+         "hint": "The main point is: open Station Road at 6:30. Which fact supports each reason?",
+         "f": [
+          [
+           "r1",
+           "Reason: people want it",
+           [
+            "45 people come before 7:30",
+            "Extra sales 400, extra costs 120",
+            "Nadia and Tom want the early shift",
+            "The café has a red door"
+           ]
+          ],
+          [
+           "r2",
+           "Reason: it earns money",
+           [
+            "Extra sales 400, extra costs 120",
+            "The café has a red door",
+            "45 people come before 7:30",
+            "Nadia and Tom want the early shift"
+           ]
+          ],
+          [
+           "r3",
+           "Reason: it is easy to do",
+           [
+            "The café has a red door",
+            "Nadia and Tom want the early shift",
+            "Extra sales 400, extra costs 120",
+            "45 people come before 7:30"
+           ]
+          ]
+         ]
+        }
+       }
+      }
+     },
+     "after": "<p>The red door is true, but it does not support any reason. Leave facts like this out.</p>",
+     "remember": [
+      "Say the answer first.",
+      "Then give about three reasons, with a fact for each one."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Your slides have the answer, then nine reasons. What happens?",
+     "options": [
+      "People forget most of them",
+      "People are sure that you are right",
+      "The talk gets shorter",
+      "PowerPoint groups them"
+     ],
+     "answer": 0,
+     "explain": "Choose the three strongest reasons. Keep the others for the questions.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the pyramid.",
+     "code": [
+      "Top: the main [[point]].",
+      "Middle: about [[three]] reasons.",
+      "Bottom: a [[fact]] for each one."
+     ],
+     "extra": [
+      "joke",
+      "twenty"
+     ],
+     "explain": "Read it from the top. Each level answers the question: why?"
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the answer is last",
+     "html": "<p>The managers wait four slides for the answer.</p><ol><li>Move <strong>Recommendation</strong>, so that it comes right after the title slide.</li><li>Leave the other slides in their order.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Early opening at Station Road",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Background",
+        "body": [
+         "We have six cafés",
+         "Station Road opens at 7:30"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Customers",
+        "body": [
+         "45 people a day come before 7:30",
+         "They find a closed door"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Money",
+        "body": [
+         "Extra sales are about 400 a week",
+         "Extra staff cost 120 a week"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Recommendation",
+        "body": [
+         "Open Station Road at 6:30"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ]
+     },
+     "hint": "Click the last slide. Then click Move up until it is slide 2.",
+     "checks": [
+      {
+       "type": "order",
+       "label": "The recommendation is slide 2",
+       "fail": "The titles of the slides are not the ones the task asks for. Look at the list again.",
+       "is": [
+        "Early opening at Station Road",
+        "Recommendation",
+        "Background",
+        "Customers",
+        "Money"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Early opening at Station Road",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Recommendation",
+      "- Open Station Road at 6:30",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Background",
+      "- We have six cafés",
+      "- Station Road opens at 7:30",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Customers",
+      "- 45 people a day come before 7:30",
+      "- They find a closed door",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Money",
+      "- Extra sales are about 400 a week",
+      "- Extra staff cost 120 a week"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a reason needs a fact",
+     "html": "<ol><li>Move the slide <strong>We should open Station Road at 6:30</strong> to slide 2.</li><li>The slide <strong>Two people want the early shift</strong> has no fact. Add the point <strong>Nadia and Tom said yes</strong>.</li><li>Delete the slide that is not a reason.</li><li>Save as <strong>answer-first</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Early opening at Station Road",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "45 people a day find a closed door",
+        "body": [
+         "They come before 7:30"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Opening early earns 280 a week",
+        "body": [
+         "Extra sales are about 400",
+         "Extra staff cost 120"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Two people want the early shift",
+        "body": []
+       },
+       {
+        "layout": "content",
+        "title": "The café has a red door",
+        "body": [
+         "It was painted in May"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "We should open Station Road at 6:30",
+        "body": [
+         "One hour earlier, five days a week"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "First delete, then move, then type. Ask of each slide: does it answer why?",
+     "checks": [
+      {
+       "type": "order",
+       "label": "The answer is slide 2, then three reasons",
+       "fail": "The titles of the slides are not the ones the task asks for. Look at the list again.",
+       "is": [
+        "Early opening at Station Road",
+        "We should open Station Road at 6:30",
+        "45 people a day find a closed door",
+        "Opening early earns 280 a week",
+        "Two people want the early shift"
+       ]
+      },
+      {
+       "type": "text",
+       "label": "The last reason has its fact",
+       "fail": "Now it is {got}.",
+       "slide": 5,
+       "box": "body",
+       "is": "Nadia and Tom said yes"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as answer-first in the Work folder",
+       "fail": "Save the presentation as answer-first in the Work folder. Now the file {got}.",
+       "name": "answer-first",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Early opening at Station Road",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: We should open Station Road at 6:30",
+      "- One hour earlier, five days a week",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: 45 people a day find a closed door",
+      "- They come before 7:30",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Opening early earns 280 a week",
+      "- Extra sales are about 400",
+      "- Extra staff cost 120",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Two people want the early shift",
+      "- Nadia and Tom said yes",
+      "[Save as answer-first in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: bad news too",
+      "note": "You can also put bad news first. Say it in one calm sentence. Then say why, and what you will do about it."
+     }
+    }
+   ]
+  },
+  {
+   "id": "titles-that-tell-the-story",
+   "title": "Titles That Tell the Story",
+   "summary": "Write titles that say the point, and read them as one text.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A title is a sentence",
+     "html": "<p>“Money” says what a slide is about. “Opening early earns 280 a week” says what it means. The second one does the work for the reader.</p><!--term--><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Storyline",
+       "say": "The order of your ideas, from the first slide to the last."
+      },
+      {
+       "word": "Action title",
+       "say": "A slide title that is a short sentence and says the point of the slide."
+      },
+      {
+       "word": "Topic title",
+       "say": "A slide title that only names the topic, such as “Sales”."
+      },
+      {
+       "word": "Outline View",
+       "say": "A view that shows only the titles and the text of your slides."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/titles-that-tell-the-story.svg",
+      "alt": "Two lists of slide titles. Topic titles: Background, Money, Staff. You learn nothing. Action titles: 45 people wait each morning, Opening early earns 280 a week, Two people want the early shift. You know the story",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "View > Outline View",
+      "note": "The titles and the text show on the left. You can type there and press <kbd>Tab</kbd> or <kbd>Shift</kbd> + <kbd>Tab</kbd> to change a level. <strong>View</strong> &gt; <strong>Normal</strong> brings the small slides back."
+     },
+     "cheat": [
+      {
+       "code": "Action title",
+       "say": "A short sentence with a verb"
+      },
+      {
+       "code": "View > Outline View",
+       "say": "Read only the titles and the text"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is an action title?",
+     "options": [
+      "Sales grew by a third in May",
+      "Sales in May",
+      "May",
+      "Our sales: an overview for May"
+     ],
+     "answer": 0,
+     "explain": "It is a sentence and it says what happened.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Read only the titles",
+     "html": "<p>Try it: open <strong>Storyline</strong>. You see all the titles under each other. Read them aloud. Then change slide 3 to <strong>45 people a day find a closed door</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Early opening at Station Road",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Recommendation",
+        "body": [
+         "Open one hour earlier, five days a week"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Customers",
+        "body": [
+         "45 people a day come before 7:30",
+         "They find a closed door"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Money",
+        "body": [
+         "Extra sales are about 400 a week",
+         "Extra staff cost 120 a week"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Staff",
+        "body": [
+         "Nadia and Tom want the early shift"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "storyline"
+      ]
+     },
+     "after": "<p>If you can understand the talk from the titles, the storyline is good. If there is a gap, a slide is missing or is in the wrong place.</p>",
+     "remember": [
+      "Read only the titles, from first to last.",
+      "They should tell the whole story."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A slide needs two action titles, because it has two points. What do you do?",
+     "options": [
+      "Make two slides",
+      "Write a title with three lines",
+      "Leave the title empty",
+      "Use a topic title"
+     ],
+     "answer": 0,
+     "explain": "One slide, one point. The title shows you at once when a slide has too much on it.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules for an action title.",
+     "code": [
+      "It is a short [[sentence]].",
+      "It has a [[verb]].",
+      "It says the [[point]].",
+      "It fits on one or two [[lines]]."
+     ],
+     "extra": [
+      "song",
+      "colour"
+     ],
+     "explain": "A number in the title makes it even stronger."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: titles that say nothing",
+     "html": "<p>Two titles only name a topic.</p><ol><li>Open <strong>Storyline</strong>.</li><li>Change <strong>Customers</strong> to <strong>45 people a day find a closed door</strong>.</li><li>Change <strong>Money</strong> to <strong>Opening early earns 280 a week</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Early opening at Station Road",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "We should open Station Road at 6:30",
+        "body": [
+         "One hour earlier, five days a week"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Customers",
+        "body": [
+         "45 people a day come before 7:30",
+         "They find a closed door"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Money",
+        "body": [
+         "Extra sales are about 400 a week",
+         "Extra staff cost 120 a week"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "storyline"
+      ]
+     },
+     "hint": "Click Storyline over the slide. You can also type in the title itself.",
+     "checks": [
+      {
+       "type": "text",
+       "label": "Slide 3 has an action title",
+       "fail": "Now it is {got}.",
+       "slide": 3,
+       "box": "title",
+       "is": "45 people a day find a closed door"
+      },
+      {
+       "type": "text",
+       "label": "Slide 4 has an action title",
+       "fail": "Now it is {got}.",
+       "slide": 4,
+       "box": "title",
+       "is": "Opening early earns 280 a week"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Early opening at Station Road",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: We should open Station Road at 6:30",
+      "- One hour earlier, five days a week",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: 45 people a day find a closed door",
+      "- 45 people a day come before 7:30",
+      "- They find a closed door",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Opening early earns 280 a week",
+      "- Extra sales are about 400 a week",
+      "- Extra staff cost 120 a week"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: write your own titles",
+     "html": "<p>Write a new title for slides <strong>2 to 5</strong>. Each one must be a short sentence with <strong>4 words or more</strong> that says the point of its slide.</p><ol><li>Slide 2 says what to do. Use the word <strong>open</strong>.</li><li>Slide 3 is about the <strong>people</strong> or <strong>customers</strong>.</li><li>Slide 4 is about the money. Use a number.</li><li>Slide 5 is about <strong>Nadia</strong>, <strong>Tom</strong> or the <strong>shift</strong>.</li><li>Save as <strong>storyline</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Early opening at Station Road",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Recommendation",
+        "body": [
+         "Open one hour earlier, five days a week"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Customers",
+        "body": [
+         "45 people a day come before 7:30",
+         "They find a closed door"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Money",
+        "body": [
+         "Extra sales are about 400 a week",
+         "Extra staff cost 120 a week"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Staff",
+        "body": [
+         "Nadia and Tom want the early shift"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ],
+      "adv": [
+       "storyline"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Read the points of the slide. Then finish this sentence: “This slide shows that …”. The end is your title.",
+     "checks": [
+      {
+       "type": "storyline",
+       "label": "Slides 2 to 5 have titles that are sentences",
+       "fail": "{got}.",
+       "slides": [
+        2,
+        3,
+        4,
+        5
+       ],
+       "min": 4,
+       "not": [
+        "Background",
+        "Customers",
+        "Money",
+        "Staff",
+        "Recommendation",
+        "Results",
+        "Sales",
+        "Overview"
+       ]
+      },
+      {
+       "type": "storyline",
+       "label": "Each title says the point of its slide",
+       "fail": "{got}.",
+       "slides": [
+        2,
+        3,
+        4,
+        5
+       ],
+       "min": 1,
+       "has": {
+        "2": [
+         "open"
+        ],
+        "3": [
+         [
+          "people",
+          "customer"
+         ]
+        ],
+        "4": [
+         [
+          "280",
+          "400",
+          "120"
+         ]
+        ],
+        "5": [
+         [
+          "shift",
+          "nadia",
+          "tom",
+          "two people"
+         ]
+        ]
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as storyline in the Work folder",
+       "fail": "Save the presentation as storyline in the Work folder. Now the file {got}.",
+       "name": "storyline",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Early opening at Station Road",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: We should open Station Road at 6:30",
+      "- Open one hour earlier, five days a week",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: 45 people a day find a closed door",
+      "- 45 people a day come before 7:30",
+      "- They find a closed door",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Opening early earns 280 a week",
+      "- Extra sales are about 400 a week",
+      "- Extra staff cost 120 a week",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Two people want the early shift",
+      "- Nadia and Tom want the early shift",
+      "[Save as storyline in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: the “so what” test",
+      "note": "Read your title and ask: <strong>So what?</strong> If you have an answer, that answer is the better title."
+     }
+    }
+   ]
+  },
+  {
+   "id": "a-talk-or-a-document",
+   "title": "A Talk, or a Document to Read?",
+   "summary": "Make the right version for listeners and for readers.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Will you be there?",
+     "html": "<p>In a talk, you are the main thing and the slides help. When you send the file, the slides are alone. So the two versions look different.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Presented deck",
+       "say": "Slides for a talk. They have few words, because you explain them."
+      },
+      {
+       "word": "Reading deck",
+       "say": "Slides that people read alone. They have full sentences, because nobody explains them."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/talk-or-document.svg",
+      "alt": "The same slide in two versions. For a talk: the title and three words, 45 people wait. For reading: the title and full sentences: Every day 45 people come before 7:30. They find a closed door and go to another cafe",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "File > Save a Copy",
+      "note": "Give the second file a clear name, such as <strong>early-opening-to-read</strong>. Change only the copy."
+     },
+     "cheat": [
+      {
+       "code": "Presented deck",
+       "say": "Few words, big text, you explain"
+      },
+      {
+       "code": "Reading deck",
+       "say": "Full sentences, sources, no animation"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You send the slides by email. Nobody gives a talk. What do the slides need?",
+     "options": [
+      "Full sentences that explain each point",
+      "More animations",
+      "Only pictures",
+      "Very big text and no sentences at all"
+     ],
+     "answer": 0,
+     "explain": "The reader cannot ask you, so the slide must say everything that matters.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Make it short",
+     "html": "<p>This slide was made for reading. Now somebody wants to present it.</p><p>Try it: turn each long point into a few words. Put the rest in the notes.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "45 people a day find a closed door",
+        "body": [
+         "Every morning about 45 people come to Station Road before 7:30, find that the door is still closed, and walk to another café on the other side of the street",
+         "Most of them are on their way to the train, so they cannot wait until we open"
+        ]
+       }
+      ],
+      "tools": [
+       "notes"
+      ]
+     },
+     "after": "<p>The words are not lost. In Presenter view, you see your notes and the audience does not.</p>",
+     "remember": [
+      "Few words for a talk. Full sentences for reading.",
+      "One file is rarely good for both."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You show a slide full of text and speak at the same time. What does the audience do?",
+     "options": [
+      "It reads and stops listening",
+      "It listens and never looks",
+      "It does both very well",
+      "It takes better notes"
+     ],
+     "answer": 0,
+     "explain": "People cannot read one text and hear another one at the same time.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the comparison.",
+     "code": [
+      "A talk: [[few]] words.",
+      "To read: full [[sentences]].",
+      "A talk: details in the [[notes]].",
+      "To read: no [[animations]]."
+     ],
+     "extra": [
+      "songs",
+      "many"
+     ],
+     "explain": "Animations do not run in a PDF, and a reader sees everything at once."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a wall of text in a talk",
+     "html": "<p>Rosa will <strong>present</strong> this slide.</p><ol><li>Make each of the two points <strong>6 words or shorter</strong>.</li><li>In the notes, write at least <strong>6 words</strong> about the people who wait. Use the word <strong>train</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Early opening at Station Road",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "45 people a day find a closed door",
+        "body": [
+         "Every morning about 45 people come to Station Road before 7:30, find that the door is still closed, and walk to another café on the other side of the street",
+         "Most of them are on their way to the train, so they cannot wait until we open"
+        ]
+       }
+      ],
+      "tools": [
+       "notes"
+      ],
+      "at": 2
+     },
+     "hint": "Which words are the most important? Keep only those: the number, the time, the problem.",
+     "checks": [
+      {
+       "type": "few_words",
+       "label": "Point 1 has 6 words or fewer",
+       "fail": "Point 1 has {got} words.",
+       "slide": 2,
+       "box": "body",
+       "line": 1,
+       "max": 6
+      },
+      {
+       "type": "few_words",
+       "label": "Point 2 has 6 words or fewer",
+       "fail": "Point 2 has {got} words.",
+       "slide": 2,
+       "box": "body",
+       "line": 2,
+       "max": 6
+      },
+      {
+       "type": "lines",
+       "label": "There are still two points",
+       "fail": "The slide has {got} points.",
+       "slide": 2,
+       "box": "body",
+       "is": 2
+      },
+      {
+       "type": "notes",
+       "label": "The notes tell about the train",
+       "fail": "Slide 2 {got}.",
+       "slide": 2,
+       "min": 6,
+       "has": [
+        "train"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Early opening at Station Road",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: 45 people a day find a closed door",
+      "- They come before 7:30",
+      "- They cannot wait",
+      "[Notes of slide 2: Most of them walk to the train and cannot wait]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a version to read",
+     "html": "<p>Rosa wants to email this slide to people who missed the talk.</p><ol><li>Change point 1 to a full sentence with <strong>8 words or more</strong>. Keep the number <strong>400</strong>.</li><li>Change point 2 to a full sentence with <strong>8 words or more</strong>. Keep the number <strong>120</strong>.</li><li>Save as <strong>early-opening-to-read</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Early opening at Station Road",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "Opening early earns 280 a week",
+        "body": [
+         "Sales: 400",
+         "Staff: 120"
+        ]
+       }
+      ],
+      "tools": [],
+      "at": 2,
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Ask: what would I say aloud here? Write that sentence down.",
+     "checks": [
+      {
+       "type": "says",
+       "label": "Point 1 is a full sentence with 400",
+       "fail": "{got}.",
+       "slide": 2,
+       "box": "body",
+       "has": [
+        "400"
+       ],
+       "min": 8,
+       "line": 1
+      },
+      {
+       "type": "says",
+       "label": "Point 2 is a full sentence with 120",
+       "fail": "{got}.",
+       "slide": 2,
+       "box": "body",
+       "has": [
+        "120"
+       ],
+       "min": 8,
+       "line": 2
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as early-opening-to-read in the Work folder",
+       "fail": "Save the presentation as early-opening-to-read in the Work folder. Now the file {got}.",
+       "name": "early-opening-to-read",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Early opening at Station Road",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Opening early earns 280 a week",
+      "- We expect about 400 in extra sales every week.",
+      "- Two extra people in the morning cost 120 every week.",
+      "[Save as early-opening-to-read in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: one file, two purposes",
+      "note": "If you have time for one file only, make the talk version and write full sentences in the notes. Then send a PDF of the notes pages."
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-one-page-summary",
+   "title": "The One-page Summary",
+   "summary": "Give busy people everything on one slide.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One slide for busy people",
+     "html": "<p>Some managers read only one slide. Make it a good one. It has three parts: what is happening, why it matters and what to do.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Executive summary",
+       "say": "One slide near the start that gives busy people the most important points."
+      },
+      {
+       "word": "Recommendation",
+       "say": "What you think people should do."
+      },
+      {
+       "word": "Next step",
+       "say": "One action, with a name and a date."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/one-page-summary.svg",
+      "alt": "A summary slide with the title We should open Station Road at 6:30. What is happening: 45 people a day find a closed door. Why it matters: we lose about 280 a week. What to do: open one hour earlier from 1 March. Then a table of next steps, each with a name and a date: change the rota, Rosa, 15 February; tell customers, Emil, 22 February",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Insert > Table",
+      "note": "Three columns are enough: the next step, who does it and by when."
+     },
+     "cheat": [
+      {
+       "code": "What, why, what to do",
+       "say": "The three parts of a summary"
+      },
+      {
+       "code": "Next step",
+       "say": "Action + name + date"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is a real next step?",
+     "options": [
+      "Emil tells the customers by 22 February",
+      "We should think about it",
+      "Somebody will tell the customers soon",
+      "Communication"
+     ],
+     "answer": 0,
+     "explain": "It has an action, a name and a date. The others will not happen.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Three parts on one slide",
+     "html": "<p>Slide 2 is a summary. Which point is the recommendation?</p><p>Try it: click the table on slide 3 and fill in the name <strong>Emil</strong> and the date <strong>15 February</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Early opening at Station Road",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "We should open Station Road at 6:30",
+        "body": [
+         "45 people a day find a closed door",
+         "We lose about 280 a week",
+         "Open one hour earlier from 1 March"
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Next steps",
+        "pics": [
+         {
+          "table": [
+           [
+            "Next step",
+            "Who",
+            "By when"
+           ],
+           [
+            "Change the rota",
+            "Rosa",
+            ""
+           ],
+           [
+            "Tell customers",
+            "",
+            "22 February"
+           ]
+          ],
+          "id": 1,
+          "x": 2.33,
+          "y": 5,
+          "w": 26,
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cells"
+      ],
+      "at": 2
+     },
+     "after": "<p>The third point is the recommendation. It says what people should do.</p>",
+     "remember": [
+      "Say what is happening, why it matters and what to do next.",
+      "Every next step needs a name and a date."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "When do you write the executive summary?",
+     "options": [
+      "At the end, when you know the whole story",
+      "Before you have the brief",
+      "At the start, before you know the facts",
+      "During the talk"
+     ],
+     "answer": 0,
+     "explain": "It stands near the start, but you write it last. Before that, you do not know what is important.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the summary.",
+     "code": [
+      "1. What is [[happening]]?",
+      "2. Why does it [[matter]]?",
+      "3. What should we [[do]]?",
+      "4. Who does it by [[when]]?"
+     ],
+     "extra": [
+      "cost",
+      "sing"
+     ],
+     "explain": "Four questions, one slide."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: nobody does it",
+     "html": "<p>The table has two gaps. So nothing will happen.</p><ol><li><strong>Rosa</strong> changes the rota by <strong>15 February</strong>.</li><li><strong>Emil</strong> tells the customers by 22 February.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Next steps",
+        "pics": [
+         {
+          "table": [
+           [
+            "Next step",
+            "Who",
+            "By when"
+           ],
+           [
+            "Change the rota",
+            "Rosa",
+            ""
+           ],
+           [
+            "Tell customers",
+            "",
+            "22 February"
+           ]
+          ],
+          "id": 1,
+          "x": 2.33,
+          "y": 5,
+          "w": 26,
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "cells"
+      ]
+     },
+     "hint": "Click the table first. Then click the empty cell and type.",
+     "checks": [
+      {
+       "type": "cells",
+       "label": "Each next step has a name and a date",
+       "fail": "The table {got}.",
+       "slide": 1,
+       "is": [
+        [
+         "Next step",
+         "Who",
+         "By when"
+        ],
+        [
+         "Change the rota",
+         "Rosa",
+         "15 February"
+        ],
+        [
+         "Tell customers",
+         "Emil",
+         "22 February"
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Next steps",
+      "[Fill in Table 1, slide 1: Next step | Who | By when / Change the rota | Rosa | 15 February / Tell customers | Emil | 22 February]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: write the summary",
+     "html": "<ol><li>Add a slide after slide 1 with the title <strong>We should open Station Road at 6:30</strong>.</li><li>Give it three points, in this order: what is happening (use <strong>45</strong>), why it matters (use <strong>280</strong>), and what to do (use <strong>1 March</strong>).</li><li>Save as <strong>summary</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Early opening at Station Road",
+        "subtitle": "Thimble Hill Coffee Roasters"
+       },
+       {
+        "layout": "content",
+        "title": "45 people a day find a closed door",
+        "body": [
+         "They come before 7:30"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Opening early earns 280 a week",
+        "body": [
+         "Extra sales are about 400",
+         "Extra staff cost 120"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Two people want the early shift",
+        "body": [
+         "Nadia and Tom said yes"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Click slide 1, then New Slide. Use the facts of the other slides.",
+     "checks": [
+      {
+       "type": "order",
+       "label": "The summary is slide 2",
+       "fail": "The titles of the slides are not the ones the task asks for. Look at the list again.",
+       "is": [
+        "Early opening at Station Road",
+        "We should open Station Road at 6:30",
+        "45 people a day find a closed door",
+        "Opening early earns 280 a week",
+        "Two people want the early shift"
+       ]
+      },
+      {
+       "type": "lines",
+       "label": "It has three points",
+       "fail": "The slide has {got} points.",
+       "slide": 2,
+       "box": "body",
+       "is": 3
+      },
+      {
+       "type": "says",
+       "label": "Point 1 has 45",
+       "fail": "{got}.",
+       "slide": 2,
+       "box": "body",
+       "has": [
+        "45"
+       ],
+       "min": 3,
+       "line": 1
+      },
+      {
+       "type": "says",
+       "label": "Point 2 has 280",
+       "fail": "{got}.",
+       "slide": 2,
+       "box": "body",
+       "has": [
+        "280"
+       ],
+       "min": 3,
+       "line": 2
+      },
+      {
+       "type": "says",
+       "label": "Point 3 has 1 March",
+       "fail": "{got}.",
+       "slide": 2,
+       "box": "body",
+       "has": [
+        "1 March"
+       ],
+       "min": 3,
+       "line": 3
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as summary in the Work folder",
+       "fail": "Save the presentation as summary in the Work folder. Now the file {got}.",
+       "name": "summary",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Early opening at Station Road",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: We should open Station Road at 6:30",
+      "- 45 people a day find a closed door",
+      "- We lose about 280 a week",
+      "- Open one hour earlier from 1 March",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: 45 people a day find a closed door",
+      "- They come before 7:30",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Opening early earns 280 a week",
+      "- Extra sales are about 400",
+      "- Extra staff cost 120",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Two people want the early shift",
+      "- Nadia and Tom said yes",
+      "[Save as summary in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: test it on a colleague",
+      "note": "Show only this slide for one minute. Then ask: <strong>What do we want from you?</strong> If the answer is wrong, change the slide."
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-1-quiz-and-project",
+   "title": "Section 1 Quiz and Project",
+   "summary": "Test yourself, then turn a list of topics into a clear story.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>Now you can:</p><ul><li>get a clear brief</li><li>put the answer first</li><li>write titles that tell the story</li><li>choose a version for a talk or for reading</li><li>write a one-page summary</li></ul><p>This lesson has a short quiz and a project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a deliverable?",
+     "options": [
+      "Something you hand over at the end",
+      "A person who brings the laptop",
+      "A slide without a title",
+      "A long email"
+     ],
+     "answer": 0,
+     "explain": "It can be a slide file, a PDF, a video or a template.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A stakeholder cares about the result, because it changes something for them.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Talk to them early. They often know facts that you need."
+    },
+    {
+     "type": "quiz",
+     "ask": "What is at the top of the pyramid?",
+     "options": [
+      "The main point",
+      "The oldest fact",
+      "The name of the speaker",
+      "The first reason"
+     ],
+     "answer": 0,
+     "explain": "Under it are the reasons, and under these the facts.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which title is best for a manager?",
+     "options": [
+      "Repairs cost twice as much as last year",
+      "Repairs",
+      "Repairs and costs",
+      "An overview of repairs for this year"
+     ],
+     "answer": 0,
+     "explain": "It is a sentence and it says the point.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A presented deck and a reading deck can have the same words.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. A speaker needs few words. A reader needs full sentences."
+    },
+    {
+     "type": "quiz",
+     "ask": "What does every next step need?",
+     "options": [
+      "A name and a date",
+      "A picture",
+      "An animation",
+      "A picture and a title"
+     ],
+     "answer": 0,
+     "explain": "Then one person knows what to do and when.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the plan.",
+     "code": [
+      "First the [[brief]].",
+      "Then the [[story]].",
+      "Read only the [[titles]].",
+      "Write the [[summary]] last."
+     ],
+     "extra": [
+      "colours",
+      "music"
+     ],
+     "explain": "This order saves you a lot of time."
+    },
+    {
+     "type": "code",
+     "title": "Project: Redwing Community Cinema",
+     "html": "<p>A small cinema asks for slides about its old seats. The <strong>board</strong> of the cinema meets on <strong>4 May</strong> and must say yes or no to new seats. The talk is <strong>10 minutes</strong> long. <strong>Ines</strong> gives the sign-off.</p><ol><li>Fill in the four gaps in the <strong>brief</strong>. [4]</li><li>The answer comes last. Move <strong>Recommendation</strong> to slide 2. [1]</li><li>Give slides 2 to 5 titles that are short sentences with at least <strong>4 words</strong>. [3]</li><li>Slide 2 is the summary. Give it <strong>three</strong> points: use <strong>38</strong>, <strong>half</strong> and <strong>1 June</strong>, in this order. [3]</li><li>Save as <strong>redwing-seats</strong> in the <strong>Work</strong> folder. [1]</li></ol><p>12 marks.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Redwing Community Cinema",
+        "subtitle": "Our seats"
+       },
+       {
+        "layout": "content",
+        "title": "Background",
+        "body": [
+         "We have 120 seats",
+         "They are from 1988"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Visitors",
+        "body": [
+         "38 people complained last year",
+         "Their backs hurt after one hour"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Money",
+        "body": [
+         "New seats cost 24,000",
+         "The town pays half"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Recommendation",
+        "body": [
+         "Buy new seats this summer"
+        ]
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ],
+      "adv": [
+       "form:brief",
+       "storyline"
+      ],
+      "ad": {
+       "fm": {
+        "brief": {
+         "title": "The brief",
+         "label": "Brief",
+         "hint": "Four answers are missing. Look at the task.",
+         "f": [
+          [
+           "who",
+           "Who will watch?",
+           "text",
+           60
+          ],
+          [
+           "dec",
+           "What must they decide?",
+           "text",
+           80
+          ],
+          [
+           "why",
+           "Why now?",
+           "text",
+           80
+          ],
+          [
+           "min",
+           "How long is the talk?",
+           [
+            "5 minutes",
+            "10 minutes",
+            "20 minutes",
+            "We do not know"
+           ]
+          ],
+          [
+           "day",
+           "Ready by",
+           "text",
+           30
+          ],
+          [
+           "ok",
+           "Who gives the sign-off?",
+           "text",
+           40
+          ]
+         ]
+        }
+       },
+       "fv": {
+        "brief": {
+         "why": "38 visitors complained last year",
+         "day": "4 May"
+        }
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Work in this order: brief, move, titles, summary. Delete the old point of slide 2 when you write the three new ones.",
+     "checks": [
+      {
+       "type": "form",
+       "label": "The brief has the audience and the decision",
+       "fail": "{got}.",
+       "of": "brief",
+       "words": {
+        "who": [
+         "board"
+        ],
+        "dec": [
+         "seats"
+        ]
+       }
+      },
+      {
+       "type": "form",
+       "label": "The brief has the length and the sign-off",
+       "fail": "{got}.",
+       "of": "brief",
+       "want": {
+        "min": "10 minutes"
+       },
+       "words": {
+        "ok": [
+         "Ines"
+        ]
+       }
+      },
+      {
+       "type": "says",
+       "label": "The recommendation is slide 2, with the date",
+       "fail": "{got}.",
+       "slide": 2,
+       "box": "body",
+       "has": [
+        "1 June"
+       ],
+       "min": 2,
+       "line": 3
+      },
+      {
+       "type": "storyline",
+       "label": "Slides 2 to 5 have titles that are sentences",
+       "fail": "{got}.",
+       "slides": [
+        2,
+        3,
+        4,
+        5
+       ],
+       "min": 4,
+       "not": [
+        "Background",
+        "Customers",
+        "Money",
+        "Staff",
+        "Recommendation",
+        "Results",
+        "Sales",
+        "Overview"
+       ]
+      },
+      {
+       "type": "lines",
+       "label": "The summary has three points",
+       "fail": "Slide 2 has {got} points.",
+       "slide": 2,
+       "box": "body",
+       "is": 3
+      },
+      {
+       "type": "says",
+       "label": "Point 1 says what is happening",
+       "fail": "{got}.",
+       "slide": 2,
+       "box": "body",
+       "has": [
+        "38"
+       ],
+       "min": 3,
+       "line": 1
+      },
+      {
+       "type": "says",
+       "label": "Point 2 says who pays half",
+       "fail": "{got}.",
+       "slide": 2,
+       "box": "body",
+       "has": [
+        "half"
+       ],
+       "min": 3,
+       "line": 2
+      },
+      {
+       "type": "text",
+       "label": "Slide 3 has the facts about the seats",
+       "fail": "Point 1 of slide 3 is now {got}.",
+       "slide": 3,
+       "box": "body",
+       "line": 1,
+       "is": "We have 120 seats"
+      },
+      {
+       "type": "slides",
+       "label": "There are five slides",
+       "fail": "There are {got} slides.",
+       "is": 5
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as redwing-seats in the Work folder",
+       "fail": "Save the presentation as redwing-seats in the Work folder. Now the file {got}.",
+       "name": "redwing-seats",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Redwing Community Cinema",
+      "Subtitle: Our seats",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: We should buy new seats this summer",
+      "- 38 people complained last year",
+      "- The town pays half of the 24,000",
+      "- Order the seats before 1 June",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Our seats are more than 35 years old",
+      "- We have 120 seats",
+      "- They are from 1988",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: 38 visitors had a sore back",
+      "- 38 people complained last year",
+      "- Their backs hurt after one hour",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: New seats cost us only 12,000",
+      "- New seats cost 24,000",
+      "- The town pays half",
+      "[Form brief: who = The board of the cinema; dec = Buy new seats or not; min = 10 minutes; ok = Ines]",
+      "[Save as redwing-seats in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: read it as the client",
+      "note": "At the end, read the brief again. Does your file do what it says? If not, the brief is right and the slides are wrong."
+     },
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "html": "<p>Do the same project in the real program.</p><ol><li>Download the practice file and open it. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Write the brief in the notes of slide 1.</li><li>Choose <strong>View</strong> &gt; <strong>Outline View</strong> and change the titles there.</li><li>Move the recommendation and write the summary.</li><li>Save the file as <strong>redwing-finished</strong>.</li></ol>",
+     "after": "<p>Compare your work with the model answer. Your titles can have other words.</p>",
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

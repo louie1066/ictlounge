@@ -1,4 +1,4 @@
-/* 3D Designer, part 1: the shapes (tools/3d-designer.html). No page code here.
+/* 3D CAD Designer, part 1: the shapes (tools/3d-designer.html). No page code here.
    Every shape is a plain object that can be saved as JSON:
      { id, name, type, params, size: [width, depth, height] in mm, pos: [x, y, z] of its centre, rot: [x, y, z] in degrees,
        flip: [1 or -1, ...], hole: true or false, color: "#rrggbb" (or null for a group that keeps the colours of its parts),
@@ -573,7 +573,7 @@
         const all = T(join(solids).simplify(0.002)), mesh = all.getMesh(), pos = positions(mesh), tri = mesh.triVerts, box = all.boundingBox(), n = tri.length / 3;
         const pieces = all.decompose(), count = pieces.length;
         pieces.forEach(T);
-        const data = new DataView(new ArrayBuffer(84 + n * 50)), title = "Made with the Compute Lounge 3D Designer, units mm";
+        const data = new DataView(new ArrayBuffer(84 + n * 50)), title = "Made with the Compute Lounge 3D CAD Designer, units mm";
         for (let i = 0; i < title.length; i++) { data.setUint8(i, title.charCodeAt(i)); }
         data.setUint32(80, n, true);
         for (let t = 0; t < n; t++) {

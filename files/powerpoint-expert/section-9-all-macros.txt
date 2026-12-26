@@ -1,0 +1,115 @@
+' PowerPoint Expert, Section 9: the macros of the lessons. Put each part into its own module.
+
+' Lesson 1
+Sub CountSlides()
+    Dim n
+    n = ActivePresentation.Slides.Count
+    MsgBox "Slides: " & n
+End Sub
+
+' Lesson 2
+Sub SayHello()
+    MsgBox "Hello!"
+End Sub
+
+' Lesson 3
+Sub ReadTitle()
+    Dim a As Presentation
+    Set a = ActivePresentation
+    Dim s As Slide
+    Dim t As TextRange
+    Set s = a.Slides(1)
+    Set t = s.Shapes.Title _
+        .TextFrame.TextRange
+    MsgBox t.Text
+End Sub
+
+' Lesson 4
+Sub ListTitles()
+    Dim a As Presentation
+    Set a = ActivePresentation
+    Dim s As Slide
+    Dim t As TextRange
+    For Each s In a.Slides
+        Set t = s.Shapes.Title _
+            .TextFrame.TextRange
+        Debug.Print t.Text
+    Next s
+End Sub
+
+Sub NumberTitles()
+    Dim a As Presentation
+    Set a = ActivePresentation
+    Dim s As Slide
+    Dim t As TextRange
+    For Each s In a.Slides
+        Set t = s.Shapes.Title _
+            .TextFrame.TextRange
+        t.Text = s.SlideIndex & ". " & t.Text
+    Next s
+End Sub
+
+' Lesson 5
+Sub FindEmpty()
+    Dim a As Presentation
+    Set a = ActivePresentation
+    Dim s As Slide
+    Dim t As TextRange
+    For Each s In a.Slides
+        Set t = s.Shapes.Title _
+            .TextFrame.TextRange
+        If t.Text = "" Then
+            Debug.Print "Slide " & s.SlideIndex
+        End If
+    Next s
+End Sub
+
+Sub FindNoAlt()
+    Dim a As Presentation
+    Set a = ActivePresentation
+    Dim s As Slide
+    Dim p As Shape
+    For Each s In a.Slides
+        For Each p In s.Shapes
+            If p.Type = msoPicture Then
+                If p.AlternativeText = "" Then
+                    Debug.Print s.SlideIndex, p.Name
+                End If
+            End If
+        Next p
+    Next s
+End Sub
+
+' Lesson 6
+Sub SameTitles()
+    Dim a As Presentation
+    Set a = ActivePresentation
+    Dim s As Slide
+    Dim t As TextRange
+    For Each s In a.Slides
+        Set t = s.Shapes.Title _
+            .TextFrame.TextRange
+        t.Font.Size = 40
+    Next s
+End Sub
+
+' Lesson 7
+Sub NewSlides()
+    Dim a As Presentation
+    Set a = ActivePresentation
+    Dim s As Slide
+    Dim lay As CustomLayout
+    Dim n As Long
+    Dim w As Variant
+    Set lay = a.SlideMaster _
+        .CustomLayouts(2)
+    For Each w In Array( _
+            "House blend", _
+            "Peru", _
+            "Rwanda")
+        n = a.Slides.Count + 1
+        Set s = a.Slides.AddSlide(n, lay)
+        s.Shapes(1).TextFrame _
+            .TextRange.Text = w
+    Next w
+End Sub

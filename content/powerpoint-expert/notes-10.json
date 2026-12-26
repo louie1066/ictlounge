@@ -1,0 +1,1246 @@
+{
+ "title": "Section 10 Notes: The Final Check",
+ "summary": "Detailed notes for PowerPoint Expert Section 10: the Accessibility Checker, captions, PDFs with tags, small files, slide sizes and permission.",
+ "concepts": [
+  {
+   "id": "n-the-accessibility-checker",
+   "lesson": "the-accessibility-checker",
+   "title": "The Accessibility Checker",
+   "intro": "<p>The Accessibility Checker makes a list of errors, warnings and tips. You repair them one by one.</p>",
+   "terms": [
+    {
+     "term": "Error",
+     "say": "A problem that stops some people completely."
+    },
+    {
+     "term": "Warning",
+     "say": "A problem that makes the slides hard for many people."
+    },
+    {
+     "term": "Tip",
+     "say": "Something that works, but can be better."
+    }
+   ],
+   "steps": [
+    "Choose <strong>Review</strong> &gt; <strong>Check Accessibility</strong>.",
+    "Start with the errors: alt text, titles, header rows.",
+    "Go on with the warnings: colours, reading order, captions.",
+    "Look at the tips.",
+    "Read your slides once from the first to the last."
+   ],
+   "powerpoint": {
+    "path": "Review > Check Accessibility",
+    "note": "A box opens on the right side. Click a problem to go to it. You can also see <strong>Accessibility: Investigate</strong> in the line at the bottom of the window."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/errors-warnings-tips.svg",
+     "alt": "The three levels of the Accessibility Checker. Errors: some people cannot use it at all. No alt text on a picture, no title on a slide, no header row in a table. Warnings: hard for many people. Weak colours, a strange reading order, a video with no captions. Tips: it works, but it can be better. The same title on two slides",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Five problems",
+    "intro": "<p>Open <strong>Accessibility</strong> and read the list.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Our coffee",
+       "body": [
+        "Three kinds of beans"
+       ],
+       "pics": [
+        {
+         "pic": "beanphoto",
+         "x": 22,
+         "y": 6,
+         "w": 9,
+         "h": 10,
+         "alt": ""
+        }
+       ]
+      },
+      {
+       "layout": "only",
+       "title": "",
+       "pics": [
+        {
+         "table": [
+          [
+           "Bean",
+           "Price"
+          ],
+          [
+           "Peru",
+           "14.50"
+          ],
+          [
+           "Rwanda",
+           "15.20"
+          ],
+          [
+           "House blend",
+           "12.90"
+          ]
+         ],
+         "id": 1,
+         "x": 3,
+         "y": 6,
+         "w": 18,
+         "hr": false,
+         "ts": 20,
+         "al": "lr"
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Our coffee",
+       "body": [
+        "Fresh every week"
+       ],
+       "pics": [
+        {
+         "shape": "rect",
+         "id": 1,
+         "x": 3,
+         "y": 11,
+         "w": 12,
+         "h": 3,
+         "text": "Order today!",
+         "fill": "yellow",
+         "line": "",
+         "ts": 20,
+         "tc": "white",
+         "b": true
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "alt",
+      "tstyle",
+      "look",
+      "reading"
+     ],
+     "adv": [
+      "a11y"
+     ]
+    },
+    "explain": [
+     "No alt text on slide 1.",
+     "No title and no header row on slide 2.",
+     "Weak colours and an old title on slide 3."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Alt text: picture",
+     "why": "It says nothing.",
+     "right": "Say what people see, in a few words"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One title",
+     "task": "<p>Slide 2 needs a title: <strong>Before you start</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Welcome",
+        "body": [
+         "Your first day"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "",
+        "body": [
+         "Ask Tom for your key",
+         "Lunch is at 12"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "a11y"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Welcome",
+        "body": [
+         "Your first day"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Before you start",
+        "body": [
+         "Ask Tom for your key",
+         "Lunch is at 12"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "a11y"
+      ]
+     },
+     "explain": "<p>The list is empty now.</p>"
+    }
+   ],
+   "remember": [
+    "First the errors, then the warnings, then the tips.",
+    "The checker finds many problems, but not all. Read the slides yourself too."
+   ]
+  },
+  {
+   "id": "n-captions-and-header-rows",
+   "lesson": "captions-and-header-rows",
+   "title": "Captions for a Video, Header Rows for a Table",
+   "intro": "<p>Captions are the words of a video, written with their times. A header row tells the computer the names of the columns.</p>",
+   "terms": [
+    {
+     "term": "Caption file",
+     "say": "A text file with the words of a video and their times. Its name ends in .vtt."
+    }
+   ],
+   "steps": [
+    "Open Notepad and write <strong>WEBVTT</strong>.",
+    "Leave a line empty. Then write the times: <strong>00:00.000 --&gt; 00:04.000</strong>.",
+    "Write the words under them.",
+    "Save it: choose <strong>All files</strong>, and type the ending <strong>.vtt</strong>.",
+    "Select the video. Choose <strong>Playback</strong> &gt; <strong>Insert Captions</strong>.",
+    "For a table, choose <strong>Table Design</strong> &gt; <strong>Header Row</strong>."
+   ],
+   "powerpoint": {
+    "path": "Playback > Insert Captions",
+    "note": "Select the video first. A caption file is a text file that ends in <strong>.vtt</strong>. The header row of a table is in <strong>Table Design</strong> &gt; <strong>Header Row</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/captions-and-header-row.svg",
+     "alt": "Left: a caption file with the word WEBVTT, then a time, 0 to 4 seconds, and the words We roast every morning. An arrow goes to a video that shows these words. Below: a table with the header row Bean and Price. The computer reads: Bean: Peru. Price: 14.50",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A file with three captions",
+    "intro": "<p>Open <strong>Caption File</strong> and look at the times.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "How we roast",
+       "pics": [
+        {
+         "pic": "roastvideo",
+         "x": 3,
+         "y": 5,
+         "w": 22,
+         "h": 12.4,
+         "alt": "A video of 20 seconds: green coffee beans get brown",
+         "ad": {
+          "vtt": true
+         }
+        }
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "vttfile",
+      "vttin",
+      "a11y"
+     ],
+     "ad": {
+      "vtx": "WEBVTT\n\n00:00.000 --> 00:04.000\nWe roast every morning.\n\n00:04.000 --> 00:09.000\nThe green beans get brown.\n\n00:09.000 --> 00:14.000\nAfter 12 minutes, they are ready."
+     }
+    },
+    "explain": [
+     "The first line is WEBVTT.",
+     "Each caption has two times.",
+     "There is an empty line between them."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "00:04 --> 00:09",
+     "why": "The three numbers after the point are missing.",
+     "right": "00:04.000 --> 00:09.000"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Header row",
+     "task": "<p>Turn on the header row.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Roasting times",
+        "pics": [
+         {
+          "table": [
+           [
+            "Bean",
+            "Minutes"
+           ],
+           [
+            "Peru",
+            "12"
+           ],
+           [
+            "Rwanda",
+            "11"
+           ]
+          ],
+          "id": 1,
+          "x": 3,
+          "y": 6,
+          "w": 16,
+          "hr": false,
+          "ts": 20,
+          "al": "lr"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "tstyle"
+      ],
+      "adv": [
+       "a11y"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Roasting times",
+        "pics": [
+         {
+          "table": [
+           [
+            "Bean",
+            "Minutes"
+           ],
+           [
+            "Peru",
+            "12"
+           ],
+           [
+            "Rwanda",
+            "11"
+           ]
+          ],
+          "id": 1,
+          "x": 3,
+          "y": 6,
+          "w": 16,
+          "hr": true,
+          "ts": 20,
+          "al": "lr"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "tstyle"
+      ],
+      "adv": [
+       "a11y"
+      ]
+     },
+     "explain": "<p>The first row looks different, and a screen reader knows it.</p>"
+    }
+   ],
+   "remember": [
+    "A video needs captions.",
+    "A table needs a header row."
+   ]
+  },
+  {
+   "id": "n-a-pdf-for-everyone",
+   "lesson": "a-pdf-for-everyone",
+   "title": "A PDF That Everyone Can Read",
+   "intro": "<p>A PDF with tags can be searched and read aloud. It takes titles, lists and alt text from your slides.</p>",
+   "terms": [
+    {
+     "term": "Tags",
+     "say": "Hidden signs in a PDF. They say: this is a title, this is a list, this is a picture."
+    },
+    {
+     "term": "Searchable",
+     "say": "You can look for a word in the file and find it."
+    }
+   ],
+   "steps": [
+    "Run the Accessibility Checker, and repair everything.",
+    "Check the reading order.",
+    "Choose <strong>File</strong> &gt; <strong>Export</strong> &gt; <strong>Create PDF/XPS</strong>.",
+    "Click <strong>Options</strong> and tick <strong>Document structure tags for accessibility</strong>.",
+    "Open the PDF and search for a word."
+   ],
+   "powerpoint": {
+    "path": "File > Export > Create PDF/XPS",
+    "note": "Click <strong>Options</strong> and tick <strong>Document structure tags for accessibility</strong>. The names of the buttons are different on a Mac."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/a-pdf-with-tags.svg",
+     "alt": "Two PDFs of the same slide. The first is only a picture of the slide: nobody can search it, a screen reader is silent, and the words are not sharp. The second has tags. The computer sees a title, Our coffee, a list, Peru and Rwanda, and a picture, a red cup",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The right options",
+    "intro": "<p>Open <strong>PDF Options</strong> and look at each line.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Our coffee",
+       "body": [
+        "Peru",
+        "Rwanda"
+       ],
+       "pics": [
+        {
+         "pic": "cupphoto",
+         "x": 18,
+         "y": 6,
+         "w": 14,
+         "h": 10,
+         "alt": "A red cup of coffee"
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "How to order",
+       "body": [
+        "Write to orders@thimblehill.example"
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "a11y",
+      "form:pdf"
+     ],
+     "ad": {
+      "fm": {
+       "pdf": {
+        "title": "Create PDF: Options",
+        "label": "PDF Options",
+        "f": [
+         [
+          "how",
+          "How do you make it?",
+          [
+           "Export > Create PDF/XPS",
+           "Print > Microsoft Print to PDF",
+           "A photo of the screen"
+          ]
+         ],
+         [
+          "what",
+          "Publish what",
+          [
+           "Slides",
+           "Notes pages",
+           "Handouts"
+          ]
+         ],
+         [
+          "opt",
+          "Optimize for",
+          [
+           "Standard",
+           "Minimum size"
+          ]
+         ],
+         [
+          "tags",
+          "Document structure tags for accessibility",
+          "tick"
+         ],
+         [
+          "hid",
+          "Include hidden slides",
+          "tick"
+         ]
+        ]
+       }
+      },
+      "fv": {
+       "pdf": {
+        "how": "Export > Create PDF/XPS",
+        "what": "Slides",
+        "opt": "Standard",
+        "tags": true
+       }
+      }
+     }
+    },
+    "explain": [
+     "Create PDF/XPS keeps the text.",
+     "The tags are on.",
+     "Hidden slides stay out."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Scanning a printed slide",
+     "why": "The PDF is only a photo of paper.",
+     "right": "Create PDF/XPS"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "In the right order",
+     "task": "<p>Open <strong>Reading Order</strong> and bring the steps into the order 1, 2, 3.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How to make coffee",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 3,
+          "y": 13.5,
+          "w": 14,
+          "h": 3,
+          "text": "3. Wait four minutes",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 3,
+          "y": 5,
+          "w": 14,
+          "h": 3,
+          "text": "1. Boil the water",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 3,
+          "y": 9.2,
+          "w": 14,
+          "h": 3,
+          "text": "2. Add the coffee",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "reading"
+      ],
+      "adv": [
+       "a11y"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How to make coffee",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 3,
+          "y": 5,
+          "w": 14,
+          "h": 3,
+          "text": "1. Boil the water",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 3,
+          "y": 9.2,
+          "w": 14,
+          "h": 3,
+          "text": "2. Add the coffee",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 3,
+          "y": 13.5,
+          "w": 14,
+          "h": 3,
+          "text": "3. Wait four minutes",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "reading"
+      ],
+      "adv": [
+       "a11y"
+      ]
+     },
+     "explain": "<p>The slide looks the same. Only the order for the computer is new.</p>"
+    }
+   ],
+   "remember": [
+    "Check the slides first. Then make the PDF.",
+    "Never make a PDF from a photo of the screen."
+   ]
+  },
+  {
+   "id": "n-make-a-big-file-small",
+   "lesson": "make-a-big-file-small",
+   "title": "Make a Big File Small",
+   "intro": "<p>Photos and videos make a file big. PowerPoint can make them smaller.</p>",
+   "terms": [
+    {
+     "term": "Compress",
+     "say": "To make a file smaller. Pictures and videos lose some quality."
+    },
+    {
+     "term": "ppi",
+     "say": "Pixels per inch: how many small points a picture has. More points, more quality."
+    }
+   ],
+   "steps": [
+    "Save a copy in full quality.",
+    "Select a picture. Choose <strong>Picture Format</strong> &gt; <strong>Compress Pictures</strong>.",
+    "Remove the tick from <strong>Apply only to this picture</strong>.",
+    "Tick <strong>Delete cropped areas of pictures</strong>, and choose the resolution.",
+    "For video: <strong>File</strong> &gt; <strong>Info</strong> &gt; <strong>Compress Media</strong>.",
+    "Save, and look at the size of the file."
+   ],
+   "powerpoint": {
+    "path": "Picture Format > Compress Pictures",
+    "note": "For video and sound: <strong>File</strong> &gt; <strong>Info</strong> &gt; <strong>Compress Media</strong>, only on Windows. Captions inside a video can be lost there, so check them again after it."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/make-a-file-small.svg",
+     "alt": "Three things that make a file big, before and after. Photos: Compress Pictures makes them much smaller. Cropped parts: Delete cropped areas takes them out. Video: Compress Media makes it much smaller. Keep one copy in full quality before you do it",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "From 90 MB to a small file",
+    "intro": "<p>Open <strong>File Size</strong> and try the settings.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "How we roast",
+       "pics": [
+        {
+         "pic": "roastvideo",
+         "x": 3,
+         "y": 5,
+         "w": 22,
+         "h": 12.4,
+         "alt": "A video of 20 seconds: green coffee beans get brown",
+         "ad": {
+          "vtt": true
+         }
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "The team",
+       "body": [
+        "Rosa, Emil, Nadia, Tom and Mina"
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "squeeze"
+     ],
+     "ad": {
+      "mb": [
+       [
+        "Photo of the roaster",
+        "pic",
+        18,
+        0.5
+       ],
+       [
+        "Photo of the team",
+        "pic",
+        12,
+        0
+       ],
+       [
+        "Roast video",
+        "video",
+        60
+       ]
+      ]
+     }
+    },
+    "explain": [
+     "The video is the biggest part.",
+     "Half of one photo is hidden.",
+     "150 ppi is enough for a screen."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Making a photo smaller with the mouse",
+     "why": "It looks smaller, but the file has the same size.",
+     "right": "Compress Pictures"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Smaller photos",
+     "task": "<p>Compress the pictures to <strong>150 ppi</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our farms",
+        "body": [
+         "Peru"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "squeeze"
+      ],
+      "ad": {
+       "mb": [
+        [
+         "Photo of the farm",
+         "pic",
+         24,
+         0.4
+        ],
+        [
+         "Photo of the beans",
+         "pic",
+         16,
+         0
+        ]
+       ]
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our farms",
+        "body": [
+         "Peru"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "squeeze"
+      ],
+      "ad": {
+       "mb": [
+        [
+         "Photo of the farm",
+         "pic",
+         24,
+         0.4
+        ],
+        [
+         "Photo of the beans",
+         "pic",
+         16,
+         0
+        ]
+       ],
+       "cpp": "150"
+      }
+     },
+     "explain": "<p>The file has 8.3 MB and not 40 MB.</p>"
+    }
+   ],
+   "remember": [
+    "Keep a copy in full quality.",
+    "150 ppi is enough for most screens."
+   ]
+  },
+  {
+   "id": "n-slide-size",
+   "lesson": "slide-size",
+   "title": "Slide Size: Wide, 4:3, A4 and a Poster",
+   "intro": "<p>The slide size must fit the screen or the paper. Choose it before you make the slides.</p>",
+   "terms": [
+    {
+     "term": "Slide size",
+     "say": "How wide and how high your slides are."
+    },
+    {
+     "term": "Aspect ratio",
+     "say": "The width compared with the height, such as 16:9."
+    }
+   ],
+   "steps": [
+    "Ask: where will people see this?",
+    "Choose <strong>Design</strong> &gt; <strong>Slide Size</strong>.",
+    "Take 16:9 or 4:3, or open <strong>Custom Slide Size</strong>.",
+    "If PowerPoint asks, choose <strong>Ensure Fit</strong>.",
+    "Look at every slide, and repair what has moved."
+   ],
+   "powerpoint": {
+    "path": "Design > Slide Size > Custom Slide Size",
+    "note": "Here you can also type your own width and height, and choose Portrait or Landscape."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/slide-size.svg",
+     "alt": "Three slide sizes: 16 to 9 for screens, 4 to 3 for old projectors, and A4 for paper. From wide to 4 to 3 there are two choices. Ensure Fit: everything is there, but smaller. Maximize: big, but the sides are cut off",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One slide, five sizes",
+    "intro": "<p>Open <strong>Slide Size</strong> and try each size.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Three steps to good coffee",
+       "pics": [
+        {
+         "shape": "rect",
+         "id": 1,
+         "x": 1,
+         "y": 7,
+         "w": 9.8,
+         "h": 6,
+         "text": "Grind",
+         "fill": "teal",
+         "line": "",
+         "ts": 20
+        },
+        {
+         "shape": "rect",
+         "id": 2,
+         "x": 12,
+         "y": 7,
+         "w": 9.8,
+         "h": 6,
+         "text": "Pour",
+         "fill": "teal",
+         "line": "",
+         "ts": 20
+        },
+        {
+         "shape": "rect",
+         "id": 3,
+         "x": 23,
+         "y": 7,
+         "w": 9.8,
+         "h": 6,
+         "text": "Wait",
+         "fill": "teal",
+         "line": "",
+         "ts": 20
+        }
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "slidesize"
+     ]
+    },
+    "explain": [
+     "16:9 is wide.",
+     "4:3 is not so wide.",
+     "A poster can be high."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Making 30 slides first, and then a new size",
+     "why": "Everything moves.",
+     "right": "Choose the size first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "For an old projector",
+     "task": "<p>Set the size to <strong>Standard (4:3)</strong> with <strong>Ensure Fit</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Three steps to good coffee",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 1,
+          "y": 7,
+          "w": 9.8,
+          "h": 6,
+          "text": "Grind",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 12,
+          "y": 7,
+          "w": 9.8,
+          "h": 6,
+          "text": "Pour",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 23,
+          "y": 7,
+          "w": 9.8,
+          "h": 6,
+          "text": "Wait",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "slidesize"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Three steps to good coffee",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 1,
+          "y": 7,
+          "w": 9.8,
+          "h": 6,
+          "text": "Grind",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 12,
+          "y": 7,
+          "w": 9.8,
+          "h": 6,
+          "text": "Pour",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 23,
+          "y": 7,
+          "w": 9.8,
+          "h": 6,
+          "text": "Wait",
+          "fill": "teal",
+          "line": "",
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "slidesize"
+      ],
+      "ad": {
+       "ssz": "std",
+       "ssf": "fit"
+      }
+     },
+     "explain": "<p>All three boxes are there, a little smaller.</p>"
+    }
+   ],
+   "remember": [
+    "Choose the size before you make the first slide.",
+    "Ensure Fit cuts nothing off."
+   ]
+  },
+  {
+   "id": "n-do-we-have-permission",
+   "lesson": "do-we-have-permission",
+   "title": "Pictures, Fonts and Facts: Do We Have Permission?",
+   "intro": "<p>Before you share slides, check that you may use every picture and font. Say where facts come from.</p>",
+   "terms": [
+    {
+     "term": "Permission",
+     "say": "A clear yes from the person who made something."
+    },
+    {
+     "term": "Non-commercial (NC)",
+     "say": "Not for business. You may not use it in an advert."
+    },
+    {
+     "term": "No derivatives (ND)",
+     "say": "You may use it, but you may not change it."
+    }
+   ],
+   "steps": [
+    "Make a list of all pictures, fonts and facts.",
+    "Look for the licence of each one.",
+    "No licence: ask, or take another picture.",
+    "Write a credit when the licence asks for it.",
+    "Write a source for each number."
+   ],
+   "powerpoint": {
+    "path": "Insert > Pictures > Stock Images",
+    "note": "These pictures are for people with Microsoft 365. For pictures from <strong>Online Pictures</strong>, open the page of the picture and read its licence."
+   },
+   "images": [
+    {
+     "src": "powerpoint-expert/may-i-use-this.svg",
+     "alt": "May I use this? I made it: use it. A free licence such as CC BY: use it, and write the credit. Bought for this use: use it, and keep the bill. Found with a search, no licence: do not use it, ask first. A person is in the photo: ask the person too. An example of a credit: Photo, Ines Falk, CC BY 4.0",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A good credit and a source",
+    "intro": "<p>Look at the small line under the photo, and at slide 2.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Our farms",
+       "body": [
+        "Two farms in Peru",
+        "One farm in Rwanda"
+       ],
+       "pics": [
+        {
+         "pic": "beanphoto",
+         "x": 20,
+         "y": 5.5,
+         "w": 10,
+         "h": 9,
+         "alt": "Green coffee beans"
+        },
+        {
+         "shape": "text",
+         "id": 1,
+         "x": 20,
+         "y": 15,
+         "w": 12,
+         "h": 1.6,
+         "text": "Photo: Ines Falk, CC BY 4.0",
+         "fill": "",
+         "line": "",
+         "ts": 14
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Coffee is popular",
+       "body": [
+        "Our guests buy 640 cups a day (till, May 2026)"
+       ]
+      }
+     ],
+     "tools": [],
+     "adv": [
+      "form:may"
+     ],
+     "ad": {
+      "fm": {
+       "may": {
+        "title": "May we use it?",
+        "label": "Permission",
+        "f": [
+         [
+          "own",
+          "A photo that you took of your own cup",
+          [
+           "Use it",
+           "Use it with a credit",
+           "Do not use it"
+          ]
+         ],
+         [
+          "cc",
+          "A photo with the licence CC BY 4.0",
+          [
+           "Use it",
+           "Use it with a credit",
+           "Do not use it"
+          ]
+         ],
+         [
+          "web",
+          "A photo from an image search. There is no licence",
+          [
+           "Use it",
+           "Use it with a credit",
+           "Do not use it"
+          ]
+         ]
+        ]
+       }
+      }
+     }
+    },
+    "explain": [
+     "The credit names a person and a licence.",
+     "The number has a source and a date.",
+     "Anybody can check both."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A credit under a photo without a licence",
+     "why": "A credit is not permission.",
+     "right": "Ask first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Write the credit",
+     "task": "<p>Change the line under the photo to <strong>Photo: Ines Falk, CC BY 4.0</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our farms",
+        "body": [
+         "Two farms in Peru",
+         "One farm in Rwanda"
+        ],
+        "pics": [
+         {
+          "pic": "beanphoto",
+          "x": 20,
+          "y": 5.5,
+          "w": 10,
+          "h": 9,
+          "alt": "Green coffee beans"
+         },
+         {
+          "shape": "text",
+          "id": 1,
+          "x": 20,
+          "y": 15,
+          "w": 12,
+          "h": 1.6,
+          "text": "Photo: from the internet",
+          "fill": "",
+          "line": "",
+          "ts": 14
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": []
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our farms",
+        "body": [
+         "Two farms in Peru",
+         "One farm in Rwanda"
+        ],
+        "pics": [
+         {
+          "pic": "beanphoto",
+          "x": 20,
+          "y": 5.5,
+          "w": 10,
+          "h": 9,
+          "alt": "Green coffee beans"
+         },
+         {
+          "shape": "text",
+          "id": 1,
+          "x": 20,
+          "y": 15,
+          "w": 12,
+          "h": 1.6,
+          "text": "Photo: Ines Falk, CC BY 4.0",
+          "fill": "",
+          "line": "",
+          "ts": 14
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": []
+     },
+     "explain": "<p>A name and a licence: that is enough.</p>"
+    }
+   ],
+   "remember": [
+    "No licence means no.",
+    "Write the credit near the picture, or on the last slide."
+   ]
+  }
+ ]
+}

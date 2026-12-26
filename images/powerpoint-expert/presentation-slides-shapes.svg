@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The presentation has slides, and each slide has shapes: title, text, pictures. In code: ActivePresentation, dot, Slides 1, dot, Shapes 2. That means: this file, slide 1, object 2 on it. The dot means: inside this, take</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">From the big thing to the small thing</text>
+  <rect x="20" y="54" width="600" height="250" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="40" y="86" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Presentation</text>
+  <rect x="50" y="98" width="540" height="192" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="70" y="130" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Slides</text>
+  <rect x="80" y="142" width="220" height="134" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="98" y="172" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Slides(1)</text>
+  <rect x="100" y="182" width="180" height="82" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="190" y="212" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Shapes</text>
+  <text x="190" y="244" font-size="18" text-anchor="middle" fill="#1e293b" xml:space="preserve">title, text, pictures</text>
+  <rect x="330" y="142" width="220" height="134" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="348" y="172" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Slides(2)</text>
+  <rect x="350" y="182" width="180" height="82" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="440" y="230" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Shapes</text>
+  <rect x="20" y="318" width="600" height="51" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+  <text x="32" y="348" font-family="Consolas, monospace" font-size="22" fill="#1e293b" xml:space="preserve">ActivePresentation.Slides(1).Shapes(2)</text>
+  <path d="M140 392V376" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M310 392V376" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M440 392V376" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="140" y="416" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">this file</text>
+  <text x="310" y="416" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">slide 1</text>
+  <text x="440" y="416" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">object 2 on it</text>
+  <text x="320" y="456" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The dot means: inside this, take ...</text>
+</svg>

@@ -1,0 +1,356 @@
+{
+ "title": "PowerPoint Expert: Presentations for Professionals",
+ "page_title": "PowerPoint Expert: Free Course for Professionals",
+ "intro": "Make presentations the way professionals do. You work from a brief, build a brand template, tell stories with data, make interactive slides, work in a team, present online and write short macros. You work on slides right on the page, with instant checks and real practice files.",
+ "description": "A free PowerPoint course for professionals. Briefs, brand templates, custom graphics, data stories, triggers, teamwork, online talks, AI helpers and VBA, with practice files.",
+ "level": "Expert",
+ "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
+ "teaches": "Professional Microsoft PowerPoint: briefs, storylines, executive summaries, brand templates, colour contrast, prompt text, merge shapes, edit points, icons, waterfall and slope charts, dashboards, triggers, bookmarks, co-authoring, version history, PowerPoint Live, Cameo, live captions, recording, Designer, Copilot, VBA macros, accessibility, file size",
+ "trademark": "Microsoft and PowerPoint are trademarks of the Microsoft group of companies. This is a Compute Lounge course. It is not made or endorsed by Microsoft, and its certificate is not a Microsoft certificate.",
+ "before": "Best after <a href=\"../powerpoint-advanced/index.html\">PowerPoint Advanced</a>. The lessons use Microsoft 365 PowerPoint for Windows, with notes where a Mac is different. You can do every lesson on this page, even without PowerPoint. Microsoft has no Expert exam for PowerPoint, so the topics come from the UK national standards for digital presentations and from today's professional tools. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps, with a diagram. Many steps have slides to try.",
+  "<strong>Check:</strong> answer quick quiz questions, predict what will happen and fill in the gaps as you go.",
+  "<strong>Practise:</strong> each task gives you slides to work on, with buttons and boxes like PowerPoint's. <strong>Submit</strong> checks your slides and tells you what to fix.",
+  "<strong>Work tips:</strong> amber <strong>Work tip</strong> boxes tell you what helps in a real job. Red <strong>In PowerPoint</strong> boxes show where to click in the real program.",
+  "<strong>Save:</strong> your progress and your slides are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Reset slides</strong> brings back the starting slides."
+ ],
+ "should_know": {
+  "intro": "This course takes the skills of the first three PowerPoint courses for granted. You should be able to:",
+  "items": [
+   {
+    "text": "use layouts, pictures, shapes, tables and notes;",
+    "link": "PowerPoint Basic",
+    "href": "../powerpoint-course/index.html"
+   },
+   {
+    "text": "change the slide master and make a chart;",
+    "link": "PowerPoint Intermediate, Sections 2 and 4",
+    "href": "../powerpoint-igcse/index.html#section-2"
+   },
+   {
+    "text": "make your own layouts and save a template;",
+    "link": "PowerPoint Advanced, Section 2",
+    "href": "../powerpoint-advanced/index.html#section-2"
+   },
+   {
+    "text": "time animations in the Animation Pane.",
+    "link": "PowerPoint Advanced, Section 7",
+    "href": "../powerpoint-advanced/index.html#section-7"
+   }
+  ]
+ },
+ "selfcheck": {
+  "intro": "Eight quick questions. Answer them all, then click the button. Each wrong answer links to the lesson that teaches it.",
+  "questions": [
+   {
+    "ask": "What is jargon?",
+    "options": [
+     "Special words that other people may not know",
+     "A slide with too much text",
+     "The last slide of a talk",
+     "A kind of chart"
+    ],
+    "skill": "Think About Your Audience",
+    "href": "../powerpoint-advanced/think-about-your-audience.html"
+   },
+   {
+    "ask": "What is the ending of a PowerPoint template file?",
+    "options": [
+     ".potx",
+     ".pptx",
+     ".ppsx",
+     ".pdf"
+    ],
+    "skill": "Save and Use a Template",
+    "href": "../powerpoint-advanced/save-and-use-a-template.html"
+   },
+   {
+    "ask": "Why use theme colours and not standard colours?",
+    "options": [
+     "One change recolours the whole presentation",
+     "They are always darker",
+     "They make the file smaller",
+     "They work without a computer"
+    ],
+    "skill": "Your Own Theme Colours and Fonts",
+    "href": "../powerpoint-advanced/your-own-theme-colours.html"
+   },
+   {
+    "ask": "An animation should start together with the one before it. Which Start do you choose?",
+    "options": [
+     "With Previous",
+     "On Click",
+     "After Previous",
+     "Delay"
+    ],
+    "skill": "Time Your Animations",
+    "href": "../powerpoint-advanced/time-your-animations.html"
+   },
+   {
+    "ask": "When do you link an Excel table and not embed it?",
+    "options": [
+     "When the numbers still change",
+     "When the table is very small",
+     "When you have no Excel",
+     "When you print the slides"
+    ],
+    "skill": "Paste, Embed or Link?",
+    "href": "../powerpoint-advanced/paste-embed-or-link.html"
+   },
+   {
+    "ask": "What is a secondary axis for?",
+    "options": [
+     "A second series with very different numbers",
+     "A second title",
+     "A chart on the next slide",
+     "The colours of the columns"
+    ],
+    "skill": "Add a Secondary Axis",
+    "href": "../powerpoint-advanced/add-a-secondary-axis.html"
+   },
+   {
+    "ask": "What does Resolve do with a comment?",
+    "options": [
+     "It marks the thread as done",
+     "It deletes the slide",
+     "It sends an email",
+     "It prints the comment"
+    ],
+    "skill": "Resolve and Delete Comments",
+    "href": "../powerpoint-advanced/resolve-and-delete-comments.html"
+   },
+   {
+    "ask": "What does Mark as Final protect?",
+    "options": [
+     "Nothing: it is only a sign",
+     "The file with a password",
+     "The pictures",
+     "The notes"
+    ],
+    "skill": "Mark as Final and Read-Only",
+    "href": "../powerpoint-advanced/mark-as-final-and-read-only.html"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "number": 1,
+   "title": "The Brief and the Story",
+   "summary": "Ask the right questions, put the answer first, and write titles that tell the story.",
+   "picture": {
+    "src": "powerpoint-expert/section-1-the-brief-and-the-story.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A note with four questions on the left becomes a slide on the right with a cup of coffee and the title Open at 6:30"
+   },
+   "file": "section-1.json",
+   "notes": "notes-1.json",
+   "practice": {
+    "file": "powerpoint-expert/section-1-practice.pptx",
+    "answer": "powerpoint-expert/section-1-model-answer.pptx",
+    "data": [],
+    "text": "It has the slides of the project in this section, before any change."
+   }
+  },
+  {
+   "number": 2,
+   "title": "A Brand Template",
+   "summary": "Turn the rules of a company into a template, and repair files that break them.",
+   "picture": {
+    "src": "powerpoint-expert/section-2-a-brand-template.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A brand guide with a logo and three colours becomes a slide with the same logo and colours"
+   },
+   "file": "section-2.json",
+   "notes": "notes-2.json",
+   "practice": {
+    "file": "powerpoint-expert/section-2-practice.pptx",
+    "answer": "powerpoint-expert/section-2-model-answer.pptx",
+    "data": [],
+    "text": "It has the slides of the project in this section, before any change."
+   }
+  },
+  {
+   "number": 3,
+   "title": "Draw Your Own Graphics",
+   "summary": "Merge shapes, edit points, make a set of icons and draw a road map.",
+   "picture": {
+    "src": "powerpoint-expert/section-3-draw-your-own-graphics.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A square and a circle become a new shape, and there is a row of icons in the same style"
+   },
+   "file": "section-3.json",
+   "notes": "notes-3.json",
+   "practice": {
+    "file": "powerpoint-expert/section-3-practice.pptx",
+    "answer": "powerpoint-expert/section-3-model-answer.pptx",
+    "data": [],
+    "text": "It has the slides of the project in this section, before any change."
+   }
+  },
+  {
+   "number": 4,
+   "title": "Data Stories for Managers",
+   "summary": "Turn numbers into decisions with waterfall charts, targets, slope charts and a dashboard.",
+   "picture": {
+    "src": "powerpoint-expert/section-4-data-stories.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A waterfall chart from sales to profit, and a tile with the number 25"
+   },
+   "file": "section-4.json",
+   "notes": "notes-4.json",
+   "practice": {
+    "file": "powerpoint-expert/section-4-practice.pptx",
+    "answer": "powerpoint-expert/section-4-model-answer.pptx",
+    "data": [],
+    "text": "It has the slides of the project in this section, before any change."
+   }
+  },
+  {
+   "number": 5,
+   "title": "Interactive Slides",
+   "summary": "Use triggers and bookmarks, so that people can click and explore.",
+   "picture": {
+    "src": "powerpoint-expert/section-5-interactive-slides.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A slide with three buttons. A click on one of them shows an answer"
+   },
+   "file": "section-5.json",
+   "notes": "notes-5.json",
+   "practice": {
+    "file": "powerpoint-expert/section-5-practice.pptx",
+    "answer": "powerpoint-expert/section-5-model-answer.pptx",
+    "data": [],
+    "text": "It has the slides of the project in this section, before any change."
+   }
+  },
+  {
+   "number": 6,
+   "title": "Work as a Team",
+   "summary": "Share one file, see who changed what, and go back to an older version.",
+   "picture": {
+    "src": "powerpoint-expert/section-6-work-as-a-team.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "Three people work in one shared presentation"
+   },
+   "file": "section-6.json",
+   "notes": "notes-6.json",
+   "practice": {
+    "file": "powerpoint-expert/section-6-practice.pptx",
+    "answer": "powerpoint-expert/section-6-model-answer.pptx",
+    "data": [],
+    "text": "It has the slides of the project in this section, before any change."
+   }
+  },
+  {
+   "number": 7,
+   "title": "Present Online and Record",
+   "summary": "Present in Teams, use your camera and captions, and record a whole talk.",
+   "picture": {
+    "src": "powerpoint-expert/section-7-present-online-and-record.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A presenter with a camera beside a slide, and captions under it"
+   },
+   "file": "section-7.json",
+   "notes": "notes-7.json",
+   "practice": {
+    "file": "powerpoint-expert/section-7-practice.pptx",
+    "answer": "powerpoint-expert/section-7-model-answer.pptx",
+    "data": [],
+    "text": "It has the slides of the project in this section, before any change."
+   }
+  },
+  {
+   "number": 8,
+   "title": "Designer and Copilot",
+   "summary": "Use AI helpers well, and check everything that they make.",
+   "picture": {
+    "src": "powerpoint-expert/section-8-designer-and-copilot.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A computer offers three design ideas. A person looks at them and chooses one"
+   },
+   "file": "section-8.json",
+   "notes": "notes-8.json",
+   "practice": {
+    "file": "powerpoint-expert/section-8-practice.pptx",
+    "answer": "powerpoint-expert/section-8-model-answer.pptx",
+    "data": [],
+    "text": "It has the slides of the project in this section, before any change."
+   }
+  },
+  {
+   "number": 9,
+   "title": "Macros and VBA",
+   "summary": "Read and write short code that checks and changes many slides.",
+   "picture": {
+    "src": "powerpoint-expert/section-9-macros-and-vba.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A few lines of code change three slides at once"
+   },
+   "file": "section-9.json",
+   "notes": "notes-9.json",
+   "practice": {
+    "file": "powerpoint-expert/section-9-practice.pptx",
+    "answer": "powerpoint-expert/section-9-model-answer.pptx",
+    "data": [
+     "powerpoint-expert/section-9-all-macros.txt",
+     "powerpoint-expert/section-9-finished-code.txt",
+     "powerpoint-expert/section-9-project-code.txt"
+    ],
+    "text": "It has the slides of the project in this section, before any change. The code is in a text file. You paste it into PowerPoint yourself."
+   }
+  },
+  {
+   "number": 10,
+   "title": "The Final Check",
+   "summary": "Make a file that everyone can use, that is small, and that you may share.",
+   "picture": {
+    "src": "powerpoint-expert/section-10-the-final-check.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A checklist with green ticks beside a finished slide"
+   },
+   "file": "section-10.json",
+   "notes": "notes-10.json",
+   "practice": {
+    "file": "powerpoint-expert/section-10-practice.pptx",
+    "answer": "powerpoint-expert/section-10-model-answer.pptx",
+    "data": [
+     "powerpoint-expert/section-10-captions.vtt"
+    ],
+    "text": "It has the slides of the project in this section, before any change."
+   }
+  },
+  {
+   "number": 11,
+   "title": "Work Assignments and Certificate",
+   "summary": "Do two real jobs from a brief, give feedback, and print your certificate.",
+   "picture": {
+    "src": "powerpoint-expert/section-11-work-assignments-and-certificate.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "Two finished jobs and a certificate"
+   },
+   "file": "section-11.json",
+   "notes": "notes-11.json",
+   "practice": {
+    "file": "powerpoint-expert/section-11-practice.pptx",
+    "answer": "powerpoint-expert/section-11-model-answer.pptx",
+    "data": [
+     "powerpoint-expert/section-11-practice-2.pptx",
+     "powerpoint-expert/section-11-model-answer-2.pptx"
+    ],
+    "text": "It has the slides of assignment A, before any change."
+   }
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three slides with titles in three sizes. A loop sets the size to 40, and all titles are the same. Then: 1 Compile: Debug, Compile finds mistakes in the code. 2 A copy: run it on a copy of your file first. 3 Look: check the slides yourself</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Change everything, then check</text>
+  <rect x="20" y="62" width="190" height="66" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2" />
+  <text x="115" y="104" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Price list</text>
+  <rect x="20" y="138" width="190" height="66" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2" />
+  <text x="115" y="180" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Our farms</text>
+  <rect x="20" y="214" width="190" height="66" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2" />
+  <text x="115" y="256" font-size="14" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Contact</text>
+  <path d="M222 164H262" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="272" y="104" width="160" height="107" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+  <text x="284" y="134" font-family="Consolas, monospace" font-size="20" fill="#1e293b" xml:space="preserve">For Each</text>
+  <text x="284" y="163" font-family="Consolas, monospace" font-size="20" fill="#1e293b" xml:space="preserve"> size = 40</text>
+  <text x="284" y="192" font-family="Consolas, monospace" font-size="20" fill="#1e293b" xml:space="preserve">Next</text>
+  <path d="M440 164H470" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="480" y="62" width="140" height="66" rx="3" fill="#ffffff" stroke="#166534" stroke-width="3" />
+  <text x="550" y="104" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Price list</text>
+  <rect x="480" y="138" width="140" height="66" rx="3" fill="#ffffff" stroke="#166534" stroke-width="3" />
+  <text x="550" y="180" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Our farms</text>
+  <rect x="480" y="214" width="140" height="66" rx="3" fill="#ffffff" stroke="#166534" stroke-width="3" />
+  <text x="550" y="256" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Contact</text>
+  <rect x="20" y="304" width="600" height="46" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="36" y="334" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1. Compile</text>
+  <text x="160" y="334" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Debug &gt; Compile finds mistakes in the code</text>
+  <rect x="20" y="358" width="600" height="46" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="36" y="388" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2. A copy</text>
+  <text x="160" y="388" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">run it on a copy of your file first</text>
+  <rect x="20" y="412" width="600" height="46" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="36" y="442" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">3. Look</text>
+  <text x="160" y="442" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">check the slides yourself</text>
+</svg>

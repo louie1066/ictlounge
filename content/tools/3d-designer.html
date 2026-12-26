@@ -2,23 +2,44 @@
 <div class="c3" data-cad hidden>
 <div class="c3-stage" data-stage>
 <div class="c3-grid">
-<div class="c3-bar">
-<div class="c3-group" role="group" aria-label="File">
-<button type="button" class="c3-btn" data-do="new">New</button>
-<button type="button" class="c3-btn" data-do="open">Open</button>
-<button type="button" class="c3-btn" data-do="save">Save</button>
+<div class="c3-bar c3-bar--top">
+<details class="c3-menu" data-menu>
+<summary class="c3-btn">File</summary>
+<div class="c3-drop">
+<button type="button" class="c3-item" data-do="new">New design</button>
+<button type="button" class="c3-item" data-do="open">Open a design or STL file</button>
+<p class="c3-drop-title" id="c3-examples">Examples</p>
+<div role="group" aria-labelledby="c3-examples">
+<button type="button" class="c3-item" data-example="tag">Name tag</button>
+<button type="button" class="c3-item" data-example="pot">Pen pot</button>
+<button type="button" class="c3-item" data-example="dice">Dice</button>
+</div>
+</div>
+</details>
+<button type="button" class="c3-btn c3-tool" data-do="save" aria-label="Save" title="Save"><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3h11l3 3v15H5zM8 3v6h7V3M8 21v-7h8v7"/></svg><span class="c3-word">Save</span></button>
+<div class="c3-group" role="group" aria-label="Undo and redo">
+<button type="button" class="c3-btn c3-tool" data-do="undo" aria-label="Undo" title="Undo" disabled><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5L4 10l5 5M4 10h10a5 5 0 0 1 0 10h-3"/></svg><span class="c3-word">Undo</span></button>
+<button type="button" class="c3-btn c3-tool" data-do="redo" aria-label="Redo" title="Redo" disabled><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l5 5-5 5M20 10H10a5 5 0 0 0 0 10h3"/></svg><span class="c3-word">Redo</span></button>
+</div>
+<div class="c3-group c3-end">
 <button type="button" class="c3-btn c3-btn--main" data-do="stl">Export STL</button>
+<button type="button" class="c3-btn c3-tool" data-do="full" aria-label="Full screen" title="Full screen" aria-pressed="false"><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span class="c3-word">Full screen</span></button>
 </div>
-<div class="c3-group" role="group" aria-label="Undo">
-<button type="button" class="c3-btn" data-do="undo" disabled>Undo</button>
-<button type="button" class="c3-btn" data-do="redo" disabled>Redo</button>
-</div>
-<label class="c3-inline">Example <select data-example><option value="">Choose</option><option value="tag">Name tag</option><option value="pot">Pen pot</option><option value="dice">Dice</option></select></label>
-<button type="button" class="c3-btn" data-do="full" aria-pressed="false">Full screen</button>
 <input type="file" data-file accept=".json,.stl,application/json,model/stl" hidden>
 </div>
-<div class="c3-shapes" data-shapes role="group" aria-label="Add a shape">
+<div class="c3-add">
+<div class="c3-tabs" role="group" aria-label="Kinds of shape">
+<button type="button" class="c3-tab" data-tab="solid" aria-pressed="true">Solid shapes</button>
+<button type="button" class="c3-tab" data-tab="flat" aria-pressed="false">Flat shapes</button>
+<button type="button" class="c3-tab" data-tab="draw" aria-pressed="false">Text and draw</button>
+</div>
+<div class="c3-shapes" data-shapes>
+<div class="c3-set c3-set--on" data-set="solid" role="group" aria-label="Add a solid shape"><p class="c3-set-title">Solid shapes</p></div>
+<div class="c3-set" data-set="flat" role="group" aria-label="Add a flat shape"><p class="c3-set-title">Flat shapes</p></div>
+<div class="c3-set" data-set="draw" role="group" aria-label="Add text or a drawing"><p class="c3-set-title">Text and draw</p>
 <button type="button" class="c3-shape" data-drawstart hidden><svg viewBox="0 0 56 56" width="56" height="56" aria-hidden="true" focusable="false"><path class="c3-pen-line" d="M7 44C12 28 20 50 26 38S36 44 40 36"/><path class="c3-pen-body" d="M30 34L45 12L51 16L36 38L29 41Z"/></svg><span>Free draw</span></button>
+</div>
+</div>
 </div>
 <div class="c3-main">
 <div class="c3-bar c3-bar--edit" data-drawbar role="group" aria-label="Free draw" hidden>
@@ -29,25 +50,31 @@
 <button type="button" class="c3-btn c3-btn--main" data-do="drawdone">Done</button>
 </div>
 <div class="c3-bar c3-bar--edit" data-editbar role="group" aria-label="Change the selected shapes">
-<button type="button" class="c3-btn" data-do="hole" aria-pressed="false" disabled>Make a hole</button>
-<button type="button" class="c3-btn" data-do="group" disabled>Group</button>
-<button type="button" class="c3-btn" data-do="ungroup" disabled>Ungroup</button>
-<button type="button" class="c3-btn" data-do="copy" disabled>Duplicate</button>
-<button type="button" class="c3-btn" data-do="drop" disabled>Drop to base</button>
-<button type="button" class="c3-btn" data-do="delete" disabled>Delete</button>
+<p class="c3-hint" data-hint>Press a shape to select it.</p>
+<button type="button" class="c3-btn c3-act" data-do="hole" aria-pressed="false" hidden><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h16v16H4zM12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8"/></svg><span>Make hole</span></button>
+<button type="button" class="c3-btn c3-act" data-do="group" hidden><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h11v11H3zM10 10h11v11H10z"/></svg><span>Group</span></button>
+<button type="button" class="c3-btn c3-act" data-do="ungroup" hidden><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 3h8v8H3zM13 13h8v8h-8z"/></svg><span>Ungroup</span></button>
+<button type="button" class="c3-btn c3-act" data-do="copy" hidden><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 8h13v13H8zM16 8V3H3v13h5"/></svg><span>Duplicate</span></button>
+<button type="button" class="c3-btn c3-act" data-do="drop" title="Drop to base" hidden><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v11M7 10l5 5 5-5M3 20h18"/></svg><span>Drop</span></button>
+<button type="button" class="c3-btn c3-act" data-do="delete" hidden><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6M14 11v6"/></svg><span>Delete</span></button>
 </div>
 <div class="c3-frame" data-frame tabindex="0" role="application" aria-label="3D view. Use the arrow keys to move the selected shape, and Control with up or down to lift or lower it. The boxes beside the view set exact sizes and positions." aria-describedby="c3-status">
 <p class="c3-loading" data-loading>Loading the 3D tools…</p>
+<div class="c3-pick" data-pick role="group" aria-label="Select several shapes" hidden>
+<span class="c3-count" data-count hidden></span>
+<button type="button" class="c3-btn" data-do="all" hidden>All</button>
+<button type="button" class="c3-btn" data-do="none" hidden>None</button>
+<button type="button" class="c3-btn" data-do="several"><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4h3M10 4h4M17 4h3v3M20 10v4M4 7V4M4 10v4M4 17v3h3M10 20h2M13 17l3 3 6-7"/></svg><span>Select several</span></button>
+</div>
+<div class="c3-zoom" data-zoom role="group" aria-label="Zoom" hidden>
+<button type="button" class="c3-btn" data-do="in" aria-label="Zoom in" title="Zoom in"><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></button>
+<button type="button" class="c3-btn" data-do="out" aria-label="Zoom out" title="Zoom out"><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></button>
+<button type="button" class="c3-btn" data-do="fit" aria-label="Fit to the view" title="Fit to the view"><svg class="c3-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M9 9h6v6H9z"/></svg></button>
+</div>
 </div>
 <div class="c3-bar c3-bar--view">
 <label class="c3-inline">View <select data-view><option value="home">Corner</option><option value="top">Top</option><option value="front">Front</option><option value="right">Right</option><option value="back">Back</option><option value="left">Left</option><option value="bottom">Below</option></select></label>
-<div class="c3-group" role="group" aria-label="Zoom">
-<button type="button" class="c3-btn" data-do="out" aria-label="Zoom out">&minus;</button>
-<button type="button" class="c3-btn" data-do="in" aria-label="Zoom in">+</button>
-<button type="button" class="c3-btn" data-do="fit">Fit</button>
-</div>
 <label class="c3-inline">Snap <select data-snap><option value="0">Off</option><option value="0.1">0.1 mm</option><option value="0.5">0.5 mm</option><option value="1" selected>1 mm</option><option value="5">5 mm</option></select></label>
-<label class="c3-inline c3-check"><input type="checkbox" data-many autocomplete="off"> Select several</label>
 </div>
 <p class="c3-status" id="c3-status" data-status role="status" aria-live="polite"></p>
 </div>
@@ -61,17 +88,24 @@
 <li>Press a shape, such as <strong>Box</strong>, to put it on the base plate. With a mouse you can also drag it to the place you want.</li>
 <li>Drag the shape to move it. Drag the white squares to change its width and depth, the square on top to change its height, and the arrow to lift it.</li>
 <li>Drag a curved arrow to turn the shape. The arrow shows the two ways it can turn, and a ring shows its path. It turns in steps of 15 degrees. Hold <kbd>Shift</kbd> for steps of 1 degree.</li>
-<li>Type exact sizes, positions and turns in the boxes. All sizes are in millimetres (mm).</li>
+<li>Type exact sizes in the boxes. Open <strong>Position and turn</strong> for exact places and angles. All sizes are in millimetres (mm).</li>
 <li>Pick a colour, so you can tell your shapes apart.</li>
-<li>To look round your design, hold the right mouse button and drag. To slide the view without turning it, hold the left and right mouse buttons together and drag. Use the mouse wheel or the <strong>+</strong> and <strong>&minus;</strong> buttons to zoom. On a phone, drag an empty part with one finger to look round, and use two fingers to zoom and slide.</li>
+<li>To look round your design, hold the right mouse button and drag. To slide the view without turning it, hold the left and right mouse buttons together and drag. Use the mouse wheel or the <strong>+</strong> and <strong>&minus;</strong> buttons in the corner of the view to zoom. On a touchscreen, drag an empty part with one finger to look round, and use two fingers to zoom and slide.</li>
 </ol>
+
+<h2>How to select several shapes</h2>
+<ul>
+<li><strong>On a touchscreen:</strong> press <strong>Select several</strong> at the top of the view, or hold your finger on a shape for half a second. Tap each shape you want, or drag a box round them with one finger. Tap a shape again to take it out. You can still use two fingers to zoom and slide the view.</li>
+<li><strong>With a mouse:</strong> hold the left button on an empty part of the view and drag a box round the shapes. You can also hold <kbd>Shift</kbd> and click each one.</li>
+<li>Press <strong>Done</strong> when you have finished. The shapes stay selected, so you can move, group, copy or delete them together.</li>
+</ul>
 
 <h2>How to cut a hole</h2>
 <ol>
 <li>Add a shape that is the size of the hole you want, such as a cylinder.</li>
-<li>Press <strong>Make a hole</strong>. The shape turns grey and see-through.</li>
+<li>Press <strong>Make hole</strong>. The shape turns grey and see-through.</li>
 <li>Move it into the solid shape. Make sure it sticks out a little on each side if the hole should go all the way through.</li>
-<li>Select both shapes. Hold the left mouse button on an empty part of the view and drag a box round them. You can also hold <kbd>Shift</kbd> and click each one, or tick <strong>Select several</strong>.</li>
+<li>Press <strong>Select several</strong>, then press both shapes.</li>
 <li>Press <strong>Group</strong>. The see-through shape is cut out of the solid one.</li>
 </ol>
 <aside class="callout callout-blue"><p>Example: to make a tube, put a hole cylinder that is 10 mm wide in the middle of a solid cylinder that is 20 mm wide, then group them. Use <strong>Line up</strong> to put one exactly in the middle of the other.</p></aside>
@@ -96,10 +130,10 @@
 
 <h2>How to save your work and print it</h2>
 <ul>
-<li><strong>Save</strong> puts your design on your computer as a small file. Press <strong>Open</strong> and choose that file to carry on later, on any computer. The site does not keep a copy.</li>
+<li><strong>Save</strong> puts your design on your computer as a small file. Press <strong>File</strong>, then <strong>Open</strong>, and choose that file to carry on later, on any computer. The site does not keep a copy.</li>
 <li><strong>Export STL</strong> makes the file for 3D printing. Open it in the slicer program for your printer. A slicer turns a 3D shape into thin layers that the printer can build.</li>
 <li>An STL file holds only the shape. It has no colours, and its parts cannot be ungrouped later, so save your design as well.</li>
-<li>To use an STL file you already have, press <strong>Open</strong> and choose it. It is added to your design as one shape, so you can resize it, cut holes in it or add text to it.</li>
+<li>To use an STL file you already have, press <strong>File</strong>, then <strong>Open</strong>, and choose it. It is added to your design as one shape, so you can resize it, cut holes in it or add text to it.</li>
 <li>An STL file does not say which unit it uses. If your slicer asks, choose millimetres.</li>
 </ul>
 
@@ -114,14 +148,14 @@
 <tr><td>Ctrl + G, Ctrl + Shift + G</td><td>Group, ungroup</td></tr>
 <tr><td>Ctrl + Z, Ctrl + Y</td><td>Undo, redo</td></tr>
 <tr><td>H, D, F</td><td>Hole or solid, drop to base, fit to the view</td></tr>
-<tr><td>Delete, Esc</td><td>Delete, select nothing</td></tr>
+<tr><td>Delete, Esc</td><td>Delete, select nothing (or leave Select several)</td></tr>
 </tbody>
 </table></div>
 
 <h2>Good to know</h2>
 <ul>
 <li>CAD means computer-aided design: using a computer to draw objects before they are made.</li>
-<li>Most printers cannot print in mid-air. Press <strong>Drop to base</strong> so your design sits flat on the plate.</li>
+<li>Most printers cannot print in mid-air. Press <strong>Drop</strong> so your design sits flat on the plate.</li>
 <li>Thin parts can snap. For most home printers, keep walls at least 1 mm thick.</li>
 <li>The fonts have letters for most European languages. Greek and Russian letters work in the Plain and Book fonts. Chinese, Japanese and Arabic letters are not included.</li>
 <li>Everything runs in your browser, so your design is never uploaded.</li>

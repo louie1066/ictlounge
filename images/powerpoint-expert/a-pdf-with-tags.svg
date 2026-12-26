@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two PDFs of the same slide. The first is only a picture of the slide: nobody can search it, a screen reader is silent, and the words are not sharp. The second has tags. The computer sees a title, Our coffee, a list, Peru and Rwanda, and a picture, a red cup</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two PDFs of the same slide</text>
+  <rect x="20" y="58" width="292" height="400" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="166" y="94" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A picture of the slide</text>
+  <rect x="46" y="112" width="240" height="150" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2" />
+  <text x="166.0" y="143" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Our coffee</text>
+  <text x="70" y="198" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">• Peru</text>
+  <text x="70" y="230" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">• Rwanda</text>
+  <g transform="translate(198 206) scale(0.8)"><path d="M0 0H60L52 46H8Z" fill="#b45309" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><path d="M58 8C82 6 80 36 54 34" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><path d="M18 -8C10 -18 26 -24 18 -34M38 -8C30 -18 46 -24 38 -34" fill="none" stroke="#64748b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /></g>
+  <text x="166" y="302" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What the computer sees:</text>
+  <text x="166" y="334" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">one big picture</text>
+  <text x="44" y="374" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Nobody can search it.</text>
+  <text x="44" y="406" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">A screen reader is silent.</text>
+  <text x="44" y="438" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">The words are not sharp.</text>
+  <rect x="328" y="58" width="292" height="400" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="474" y="94" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A PDF with tags</text>
+  <rect x="354" y="112" width="240" height="150" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2" />
+  <text x="474.0" y="143" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Our coffee</text>
+  <text x="378" y="198" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">• Peru</text>
+  <text x="378" y="230" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">• Rwanda</text>
+  <g transform="translate(506 206) scale(0.8)"><path d="M0 0H60L52 46H8Z" fill="#b45309" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /><path d="M58 8C82 6 80 36 54 34" fill="none" stroke="#475569" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" /><path d="M18 -8C10 -18 26 -24 18 -34M38 -8C30 -18 46 -24 38 -34" fill="none" stroke="#64748b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" /></g>
+  <text x="474" y="302" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What the computer sees:</text>
+  <text x="352" y="340" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Title: Our coffee</text>
+  <text x="352" y="372" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">List: Peru, Rwanda</text>
+  <text x="352" y="404" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Picture: a red cup</text>
+</svg>

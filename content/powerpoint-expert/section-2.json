@@ -1,0 +1,3470 @@
+{
+ "lessons": [
+  {
+   "id": "what-is-in-a-brand-guide",
+   "title": "What Is in a Brand Guide?",
+   "summary": "Follow the rules for the logo, the colours, the fonts and the words.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One company, one look",
+     "html": "<p>A big company has many people who make slides. The brand guide makes sure that all of them look and sound like one company.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Brand",
+       "say": "The look and the voice that people connect with a company."
+      },
+      {
+       "word": "Brand guide",
+       "say": "The rules for the logo, the colours, the fonts and the words of a company."
+      },
+      {
+       "word": "Clear space",
+       "say": "The empty space around a logo. Nothing may stand in it."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/the-brand-guide.svg",
+      "alt": "The brand guide of Thimble Hill. Logo: 4 by 4 cm, top right, never stretch it. Colours: Bean for titles, Leaf for shapes, Foam never for text. Fonts: Georgia for titles, Arial for text, 18 pt or bigger. Voice: friendly and short. We say coffee, not hot beverage. No capitals",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "View > Slide Master",
+      "note": "Insert the logo on the <strong>top</strong> slide in the list. Then choose <strong>Close Master View</strong>. It is now on every slide in the same place."
+     },
+     "cheat": [
+      {
+       "code": "Logo, colours, fonts, voice",
+       "say": "The four parts of a brand guide"
+      },
+      {
+       "code": "Clear space",
+       "say": "Keep words and pictures away from the logo"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You think that the logo looks better in blue. The brand guide has no blue logo. What do you do?",
+     "options": [
+      "Use the logo as it is",
+      "Make it blue on your slides only",
+      "Make it blue and tell nobody",
+      "Leave the logo out"
+     ],
+     "answer": 0,
+     "explain": "The guide is a decision of the company. If you disagree, talk to the brand team. Do not change it yourself.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Put the logo in its place",
+     "html": "<p>The guide says: 4 x 4 cm, top right.</p><p>Try it: open <strong>Logo</strong> and insert it. Drag it somewhere else. Then click <strong>Put It in Its Place</strong>. On a dark slide, try the version <strong>White</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our coffee",
+        "body": [],
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "content",
+        "title": "Good morning",
+        "body": [],
+        "skin": "bg:darkgreen fo:georgia"
+       }
+      ],
+      "tools": [
+       "pic"
+      ],
+      "adv": [
+       "logo"
+      ],
+      "ad": {
+       "brd": {
+        "fo": "georgia",
+        "f": [
+         "georgia",
+         "arial"
+        ],
+        "logo": "thlogo",
+        "at": [
+         29.3,
+         0.6
+        ],
+        "min": 18,
+        "fills": [
+         "teal",
+         "white"
+        ]
+       }
+      }
+     },
+     "after": "<p>In real work, you do this once on the slide master. Then you never have to do it again.</p>",
+     "remember": [
+      "The brand guide decides, not your taste.",
+      "Never stretch, recolour or cover a logo."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Which sentence follows the voice of Thimble Hill?",
+     "options": [
+      "Try our new coffee",
+      "TRY OUR NEW HOT BEVERAGE!!!",
+      "Our beverage portfolio was optimised",
+      "Consumption of coffee is recommended"
+     ],
+     "answer": 0,
+     "explain": "The guide says: friendly and short, “coffee” and not “hot beverage”, no capitals.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the brand guide.",
+     "code": [
+      "Logo: never [[stretch]] it.",
+      "Leaf green is for [[shapes]].",
+      "Titles use [[Georgia]].",
+      "Text: [[18]] pt or bigger."
+     ],
+     "extra": [
+      "8",
+      "Impact"
+     ],
+     "explain": "Look at the picture of the brand guide if you are not sure."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the poor logo",
+     "html": "<p>Somebody pulled the logo wide and put it in the wrong corner.</p><ol><li>Give it the right size, 4 x 4 cm, and the right place: <strong>29.3 cm</strong> from the left and <strong>0.6 cm</strong> from the top.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Where it comes from",
+        "body": [
+         "Two farms in Peru",
+         "One farm in Rwanda"
+        ],
+        "skin": "fo:georgia",
+        "pics": [
+         {
+          "pic": "thlogo",
+          "x": 2,
+          "y": 13.5,
+          "w": 9,
+          "h": 3,
+          "alt": "Thimble Hill logo"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "size",
+       "place",
+       "exact"
+      ],
+      "adv": [
+       "logo"
+      ],
+      "ad": {
+       "brd": {
+        "fo": "georgia",
+        "f": [
+         "georgia",
+         "arial"
+        ],
+        "logo": "thlogo",
+        "at": [
+         29.3,
+         0.6
+        ],
+        "min": 18,
+        "fills": [
+         "teal",
+         "white"
+        ]
+       }
+      }
+     },
+     "hint": "Open Logo. One button does it. Or type the four numbers in the Format pane.",
+     "checks": [
+      {
+       "type": "exact",
+       "label": "The logo has its size and its place",
+       "fail": "The logo {got}.",
+       "slide": 1,
+       "of": {
+        "pic": "thlogo"
+       },
+       "w": 4,
+       "h": 4,
+       "x": 29.3,
+       "y": 0.6
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Where it comes from",
+      "- Two farms in Peru",
+      "- One farm in Rwanda",
+      "[Place Logo, slide 1: 29.3, 0.6]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a dark slide",
+     "html": "<ol><li>Insert the logo on both slides.</li><li>Slide 2 is dark. Choose the version <strong>White</strong> there.</li><li>Slide 2: change the title to <strong>Try our new coffee</strong>, because the old one breaks the rules for the voice.</li><li>Save as <strong>new-coffee</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Our coffee",
+        "body": [
+         "Roasted on Monday"
+        ],
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "content",
+        "title": "TRY OUR NEW HOT BEVERAGE",
+        "body": [],
+        "skin": "bg:darkgreen fo:georgia"
+       }
+      ],
+      "tools": [
+       "pic"
+      ],
+      "adv": [
+       "logo"
+      ],
+      "ad": {
+       "brd": {
+        "fo": "georgia",
+        "f": [
+         "georgia",
+         "arial"
+        ],
+        "logo": "thlogo",
+        "at": [
+         29.3,
+         0.6
+        ],
+        "min": 18,
+        "fills": [
+         "teal",
+         "white"
+        ]
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Open each slide first, then click Logo.",
+     "checks": [
+      {
+       "type": "exact",
+       "label": "The logo is on slide 1, in its place",
+       "fail": "The logo {got}.",
+       "slide": 1,
+       "of": {
+        "pic": "thlogo"
+       },
+       "w": 4,
+       "h": 4,
+       "x": 29.3,
+       "y": 0.6
+      },
+      {
+       "type": "exact",
+       "label": "The logo is on slide 2, in its place",
+       "fail": "The logo {got}.",
+       "slide": 2,
+       "of": {
+        "pic": "thlogo"
+       },
+       "w": 4,
+       "h": 4,
+       "x": 29.3,
+       "y": 0.6
+      },
+      {
+       "type": "adv",
+       "label": "The logo on slide 2 is white",
+       "fail": "{got}.",
+       "key": "lc",
+       "is": "white",
+       "slide": 2,
+       "of": {
+        "pic": "thlogo"
+       }
+      },
+      {
+       "type": "text",
+       "label": "The title of slide 2 follows the voice",
+       "fail": "Now it is {got}.",
+       "slide": 2,
+       "box": "title",
+       "is": "Try our new coffee"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as new-coffee in the Work folder",
+       "fail": "Save the presentation as new-coffee in the Work folder. Now the file {got}.",
+       "name": "new-coffee",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Our coffee",
+      "- Roasted on Monday",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Try our new coffee",
+      "[Insert Logo, slide 1: 29.3, 0.6]",
+      "[Insert Logo, slide 2: 29.3, 0.6]",
+      "[Set Thimble Hill logo, slide 2: Version White]",
+      "[Save as new-coffee in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: ask for the files",
+      "note": "Ask for the logo as an .svg or .png file. Do not copy it from a website: it is often too small, or an old version."
+     }
+    }
+   ]
+  },
+  {
+   "id": "colour-pairs-that-pass",
+   "title": "Colour Pairs That Pass",
+   "summary": "Use colour codes, and check that everybody can read the words.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Nice is not enough",
+     "html": "<p>A brand has beautiful colours. But some of them are too pale for words. The contrast ratio tells you which ones.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Colour code",
+       "say": "A colour written with # and six signs, such as #5b3216. It is the same colour on every computer."
+      },
+      {
+       "word": "Contrast ratio",
+       "say": "A number that says how different two colours are. More is easier to read."
+      },
+      {
+       "word": "Eyedropper",
+       "say": "The tool that picks a colour from a picture, such as a logo."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/contrast-ratio.svg",
+      "alt": "Three colours on white. Bean on white: 10.9 to 1, passes. Leaf on white: 6.4 to 1, passes. Foam on white: 2.2 to 1, does not pass. Normal text needs 4.5 to 1, big text needs 3 to 1",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Design > Variants > More > Colors > Customize Colors",
+      "note": "Choose <strong>More Colors</strong> &gt; <strong>Custom</strong> and type the code in <strong>Hex</strong>. For the <strong>Eyedropper</strong>, open <strong>Shape Fill</strong> or <strong>Font Color</strong>, choose it, and click the logo."
+     },
+     "cheat": [
+      {
+       "code": "4.5 : 1",
+       "say": "The smallest contrast for normal text"
+      },
+      {
+       "code": "3 : 1",
+       "say": "For big text: from 18 pt, or from 14 pt in bold"
+      },
+      {
+       "code": "#5b3216",
+       "say": "A colour code: the same colour everywhere"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Two colours have a contrast of 1 : 1. What do you see?",
+     "options": [
+      "Nothing: they are the same colour",
+      "Black on white",
+      "Very clear words",
+      "Two colours that are very different"
+     ],
+     "answer": 0,
+     "explain": "1 : 1 is no difference at all. Black on white is 21 : 1, the biggest one.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Test some pairs",
+     "html": "<p>Try it: open <strong>Contrast</strong>. Test <strong>Foam</strong> on white. Then find a background on which you can write in <strong>Bean</strong>. Is <strong>White</strong> on Leaf good enough?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our coffee this year",
+        "subtitle": "Thimble Hill Coffee Roasters",
+        "skin": "fo:georgia"
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:contrast"
+      ],
+      "ad": {
+       "fm": {
+        "contrast": {
+         "title": "Contrast checker",
+         "label": "Contrast",
+         "hint": "Choose a colour for the text and one for the background.",
+         "view": "ratio",
+         "f": [
+          [
+           "t",
+           "Text",
+           [
+            "Bean #5b3216",
+            "Leaf #1f6b4a",
+            "Foam #d9a066",
+            "White #ffffff"
+           ]
+          ],
+          [
+           "b",
+           "Background",
+           [
+            "White #ffffff",
+            "Cream #fff6e5",
+            "Foam #d9a066",
+            "Leaf #1f6b4a",
+            "Bean #5b3216"
+           ]
+          ]
+         ]
+        }
+       }
+      }
+     },
+     "after": "<p>Foam is fine as a background with dark words, or for a line. It is not a colour for words on white.</p>",
+     "remember": [
+      "Normal text needs a contrast of 4.5 : 1 or more.",
+      "A brand colour that is too pale is for decoration, not for words."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The company loves Foam and wants titles in this colour on white. What do you say?",
+     "options": [
+      "Many people cannot read it. Use Bean, and Foam for a line",
+      "Yes, the company decides, and people will get used to it",
+      "Make the titles in capitals",
+      "Use Foam, but add a shadow"
+     ],
+     "answer": 0,
+     "explain": "Show the number, 2.2 : 1. Then offer something that works and still uses the colour.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules.",
+     "code": [
+      "Normal text: [[4.5]] : 1",
+      "Big text: [[3]] : 1",
+      "A code starts with [[#]]",
+      "Pick a colour: [[Eyedropper]]"
+     ],
+     "extra": [
+      "1",
+      "Ruler"
+     ],
+     "explain": "The numbers come from the international rules for accessible content (WCAG)."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: pale titles",
+     "html": "<p>The titles have the colour Foam. Nobody can read them from the back.</p><ol><li>Open <strong>Brand Colors</strong>.</li><li>Choose a brand colour for the titles that has a contrast of <strong>4.5 : 1 or more</strong> on white.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our coffee this year",
+        "subtitle": "Thimble Hill Coffee Roasters",
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "content",
+        "title": "Where it comes from",
+        "body": [
+         "Two farms in Peru",
+         "One farm in Rwanda"
+        ],
+        "skin": "fo:georgia"
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "brandcolours"
+      ],
+      "ad": {
+       "bt": "#d9a066",
+       "bs": "#1f6b4a",
+       "pal": [
+        [
+         "Bean",
+         "#5b3216"
+        ],
+        [
+         "Leaf",
+         "#1f6b4a"
+        ],
+        [
+         "Foam",
+         "#d9a066"
+        ]
+       ]
+      }
+     },
+     "hint": "Click the button Bean and read the number under it.",
+     "checks": [
+      {
+       "type": "pairs",
+       "label": "The titles pass on white",
+       "fail": "{got}.",
+       "bt": 4.5
+      },
+      {
+       "type": "adv",
+       "label": "The titles have a brand colour",
+       "fail": "{got}.",
+       "key": "bt",
+       "is": [
+        "#5b3216",
+        "#1f6b4a"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Our coffee this year",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Where it comes from",
+      "- Two farms in Peru",
+      "- One farm in Rwanda",
+      "[Set presentation: Titles #5b3216]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: set the brand colours",
+     "html": "<p>This file has the usual Office colours.</p><ol><li>Give the titles the colour <strong>Bean</strong>. Its code is <strong>#5b3216</strong>.</li><li>Give the shapes the colour <strong>Leaf</strong>. Its code is <strong>#1f6b4a</strong>.</li><li>Look at slide 2. All three shapes have changed.</li><li>Save as <strong>brand-colours</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our coffee this year",
+        "subtitle": "Thimble Hill Coffee Roasters",
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "only",
+        "title": "Three roasts",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 2.33,
+          "y": 8,
+          "w": 9,
+          "h": 5,
+          "text": "Morning",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 12.23,
+          "y": 8,
+          "w": 9,
+          "h": 5,
+          "text": "Noon",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 22.130000000000003,
+          "y": 8,
+          "w": 9,
+          "h": 5,
+          "text": "Evening",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ],
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "content",
+        "title": "Where it comes from",
+        "body": [
+         "Two farms in Peru",
+         "One farm in Rwanda"
+        ],
+        "skin": "fo:georgia"
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "brandcolours"
+      ],
+      "ad": {
+       "pal": [
+        [
+         "Bean",
+         "#5b3216"
+        ],
+        [
+         "Leaf",
+         "#1f6b4a"
+        ],
+        [
+         "Foam",
+         "#d9a066"
+        ]
+       ]
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Type the code with the # sign, or click the colour to pick it.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The titles are Bean",
+       "fail": "{got}.",
+       "key": "bt",
+       "is": "#5b3216"
+      },
+      {
+       "type": "adv",
+       "label": "The shapes are Leaf",
+       "fail": "{got}.",
+       "key": "bs",
+       "is": "#1f6b4a"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as brand-colours in the Work folder",
+       "fail": "Save the presentation as brand-colours in the Work folder. Now the file {got}.",
+       "name": "brand-colours",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Our coffee this year",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: Three roasts",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Where it comes from",
+      "- Two farms in Peru",
+      "- One farm in Rwanda",
+      "[Set presentation: Titles #5b3216; Shapes #1f6b4a]",
+      "[Save as brand-colours in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: write the codes down",
+      "note": "Put the codes on a slide in the template. “Our brown” is a different brown for every person. <strong>#5b3216</strong> is not."
+     }
+    }
+   ]
+  },
+  {
+   "id": "fonts-that-do-not-break",
+   "title": "Fonts That Do Not Break",
+   "summary": "Clean up the fonts of a file, and make sure that they work on every computer.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A font is not always there",
+     "html": "<p>A file only says the name of the font. If the font is not on the other computer, PowerPoint takes a different one. Then lines break and words fall out of their boxes.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Replace Fonts",
+       "say": "The command that changes one font to another on every slide."
+      },
+      {
+       "word": "Embed fonts",
+       "say": "To save the font inside the file, so that other computers can show it."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/a-missing-font.svg",
+      "alt": "The same slide on two computers. On your computer the title has the special font and fits on one line. On the other computer the font is missing, another font takes its place, and the title is too long for the slide",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Home > Replace > Replace Fonts",
+      "note": "To embed: <strong>File</strong> &gt; <strong>Options</strong> &gt; <strong>Save</strong> &gt; <strong>Embed fonts in the file</strong>. Some fonts do not allow it. <strong>On a Mac:</strong> PowerPoint &gt; Settings &gt; Save."
+     },
+     "cheat": [
+      {
+       "code": "Home > Replace > Replace Fonts",
+       "say": "One font becomes another on every slide"
+      },
+      {
+       "code": "Embed fonts in the file",
+       "say": "File > Options > Save"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Your slides look perfect. At the client, the title has two lines and covers the picture. What is the most likely reason?",
+     "options": [
+      "Your font is not on that computer",
+      "The projector is broken",
+      "The file is too old",
+      "The projector there is too small"
+     ],
+     "answer": 0,
+     "explain": "Another font took its place, and it is wider.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "How many fonts are there?",
+     "html": "<p>Three people worked on this file.</p><p>Try it: open <strong>Replace Fonts</strong>. Which fonts are in the list, and on which slides? Replace <strong>Comic Sans MS</strong> with <strong>Arial</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our coffee this year",
+        "subtitle": "Thimble Hill Coffee Roasters",
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "content",
+        "title": [
+         {
+          "t": "Where it comes from",
+          "look": "f:comic"
+         }
+        ],
+        "body": [
+         {
+          "t": "Two farms in Peru",
+          "look": "f:comic"
+         },
+         {
+          "t": "One farm in Rwanda",
+          "look": "f:comic"
+         }
+        ],
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "content",
+        "title": [
+         {
+          "t": "Visit the roastery",
+          "look": "f:impact"
+         }
+        ],
+        "body": [
+         "Every Friday at three",
+         "Children are welcome"
+        ],
+        "skin": "fo:georgia"
+       }
+      ],
+      "tools": [
+       "show"
+      ],
+      "adv": [
+       "fonts"
+      ],
+      "ad": {
+       "bt": "#5b3216",
+       "bs": "#1f6b4a",
+       "pal": [
+        [
+         "Bean",
+         "#5b3216"
+        ],
+        [
+         "Leaf",
+         "#1f6b4a"
+        ],
+        [
+         "Foam",
+         "#d9a066"
+        ]
+       ],
+       "brd": {
+        "fo": "georgia",
+        "f": [
+         "georgia",
+         "arial"
+        ],
+        "logo": "thlogo",
+        "at": [
+         29.3,
+         0.6
+        ],
+        "min": 18,
+        "fills": [
+         "teal",
+         "white"
+        ]
+       }
+      }
+     },
+     "after": "<p>Text that uses the theme fonts is not in the list. That is good: it follows the theme.</p>",
+     "remember": [
+      "Use fonts that everybody has.",
+      "If you need a special font, embed it and test the file on another computer."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Optional: try it in PowerPoint",
+     "html": "<p>You need PowerPoint for Windows or Mac. You can also do this later.</p><ol><li>Open any presentation of your own.</li><li>Choose <strong>Home</strong> &gt; <strong>Replace</strong> &gt; <strong>Replace Fonts</strong>. Read the list, then close the box.</li><li>Choose <strong>File</strong> &gt; <strong>Options</strong> &gt; <strong>Save</strong>. Tick <strong>Embed fonts in the file</strong> and click <strong>OK</strong>.</li><li>Save a copy, and compare the size of the two files.</li></ol>",
+     "after": "<p><strong>What you should see:</strong> The copy is usually bigger. If a font does not allow embedding, PowerPoint tells you when you save.</p>"
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You embed a font and send the file. What is true?",
+     "options": [
+      "The file gets bigger, and the font travels with it",
+      "The file gets smaller",
+      "All fonts can be embedded",
+      "The other person must buy the font first"
+     ],
+     "answer": 0,
+     "explain": "Some fonts do not allow it because of their licence. So test the file on another computer.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the plan for safe fonts.",
+     "code": [
+      "Use [[theme]] fonts.",
+      "Clean up with [[Replace Fonts]].",
+      "Special font? [[Embed]] it.",
+      "[[Test]] on another computer."
+     ],
+     "extra": [
+      "Print",
+      "colour"
+     ],
+     "explain": "Two fonts in a file are enough: one for titles and one for text."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a font for a comic",
+     "html": "<p>The brand guide says Georgia for titles and Arial for text. One font is from somebody’s birthday card.</p><ol><li>Replace <strong>Comic Sans MS</strong> with <strong>Arial</strong> on all the slides.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our coffee this year",
+        "subtitle": "Thimble Hill Coffee Roasters",
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "content",
+        "title": "Where it comes from",
+        "body": [
+         {
+          "t": "Two farms in Peru",
+          "look": "f:comic"
+         },
+         {
+          "t": "One farm in Rwanda",
+          "look": "f:comic"
+         }
+        ],
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "content",
+        "title": "Visit the roastery",
+        "body": [
+         {
+          "t": "Every Friday at three",
+          "look": "f:comic"
+         },
+         "Children are welcome"
+        ],
+        "skin": "fo:georgia"
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "fonts"
+      ],
+      "ad": {
+       "bt": "#5b3216",
+       "bs": "#1f6b4a",
+       "pal": [
+        [
+         "Bean",
+         "#5b3216"
+        ],
+        [
+         "Leaf",
+         "#1f6b4a"
+        ],
+        [
+         "Foam",
+         "#d9a066"
+        ]
+       ],
+       "brd": {
+        "fo": "georgia",
+        "f": [
+         "georgia",
+         "arial"
+        ],
+        "logo": "thlogo",
+        "at": [
+         29.3,
+         0.6
+        ],
+        "min": 18,
+        "fills": [
+         "teal",
+         "white"
+        ]
+       }
+      }
+     },
+     "hint": "Open Replace Fonts. Choose the old font, then the new one, then click Replace.",
+     "checks": [
+      {
+       "type": "fonts",
+       "label": "Comic Sans MS is gone",
+       "fail": "{got}.",
+       "only": [
+        "arial",
+        "georgia"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Our coffee this year",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Where it comes from",
+      "- Two farms in Peru",
+      "- One farm in Rwanda",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Visit the roastery",
+      "- Every Friday at three",
+      "- Children are welcome",
+      "[Replace Fonts: Comic Sans MS with Arial]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ready for another computer",
+     "html": "<ol><li>Replace <strong>Impact</strong> with <strong>Georgia</strong>. It is only in titles.</li><li>Replace <strong>Verdana</strong> with <strong>Arial</strong>.</li><li>Turn on <strong>Embed fonts in the file</strong>.</li><li>Save as <strong>safe-fonts</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": [
+         {
+          "t": "Our coffee this year",
+          "look": "f:impact"
+         }
+        ],
+        "subtitle": "Thimble Hill Coffee Roasters",
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "content",
+        "title": [
+         {
+          "t": "Where it comes from",
+          "look": "f:impact"
+         }
+        ],
+        "body": [
+         {
+          "t": "Two farms in Peru",
+          "look": "f:verdana"
+         },
+         {
+          "t": "One farm in Rwanda",
+          "look": "f:verdana"
+         }
+        ],
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "content",
+        "title": "Visit the roastery",
+        "body": [
+         "Every Friday at three",
+         "Children are welcome"
+        ],
+        "skin": "fo:georgia"
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "fonts"
+      ],
+      "ad": {
+       "bt": "#5b3216",
+       "bs": "#1f6b4a",
+       "pal": [
+        [
+         "Bean",
+         "#5b3216"
+        ],
+        [
+         "Leaf",
+         "#1f6b4a"
+        ],
+        [
+         "Foam",
+         "#d9a066"
+        ]
+       ],
+       "brd": {
+        "fo": "georgia",
+        "f": [
+         "georgia",
+         "arial"
+        ],
+        "logo": "thlogo",
+        "at": [
+         29.3,
+         0.6
+        ],
+        "min": 18,
+        "fills": [
+         "teal",
+         "white"
+        ]
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Do one font at a time. The tick for embedding is under the list.",
+     "checks": [
+      {
+       "type": "fonts",
+       "label": "Only Georgia and Arial are left",
+       "fail": "{got}.",
+       "only": [
+        "arial",
+        "georgia"
+       ]
+      },
+      {
+       "type": "adv",
+       "label": "The fonts are embedded",
+       "fail": "{got}.",
+       "key": "ef",
+       "is": true
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as safe-fonts in the Work folder",
+       "fail": "Save the presentation as safe-fonts in the Work folder. Now the file {got}.",
+       "name": "safe-fonts",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Our coffee this year",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Where it comes from",
+      "- Two farms in Peru",
+      "- One farm in Rwanda",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Visit the roastery",
+      "- Every Friday at three",
+      "- Children are welcome",
+      "[Replace Fonts: Impact with Georgia]",
+      "[Replace Fonts: Verdana with Arial]",
+      "[Set presentation: Embed fonts in the file on]",
+      "[Save as safe-fonts in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: send a PDF too",
+      "note": "If you do not know the other computer, send a PDF with the slides. In a PDF, the fonts are nearly always inside."
+     }
+    }
+   ]
+  },
+  {
+   "id": "lock-the-logo",
+   "title": "Lock the Logo and Other Objects",
+   "summary": "Stop people from moving things by accident.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Oops, I moved it",
+     "html": "<p>You want to click a text box, and you drag the logo by accident. A lock prevents this.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Lock",
+       "say": "The setting that stops an object from being moved, resized or deleted."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/two-ways-to-keep-a-logo-safe.svg",
+      "alt": "Two ways to keep a logo safe. On the slide master: it is on every slide, and nobody can click it on a normal slide. Lock on the slide: it is on this slide only; you can select it, but not move or delete it; anybody can unlock it",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Home > Select > Selection Pane",
+      "note": "Click the small padlock beside the name of the object. You can also right-click the object and choose <strong>Lock</strong>. Click the padlock again to unlock it."
+     },
+     "cheat": [
+      {
+       "code": "Selection Pane > padlock",
+       "say": "Locks or unlocks one object"
+      },
+      {
+       "code": "Slide master",
+       "say": "For things that belong on every slide"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The logo must be on all 40 slides. Where do you put it?",
+     "options": [
+      "On the slide master",
+      "On slide 1, and lock it",
+      "On each slide, 40 times",
+      "In the notes"
+     ],
+     "answer": 0,
+     "explain": "One logo on the master is on every slide, and nobody can click it on a normal slide.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Try to move it",
+     "html": "<p>Try it: drag the logo. It moves. Click <strong>Undo</strong>. Now open <strong>Lock</strong>, choose the logo and tick <strong>Lock</strong>. Drag it again. Can you delete it?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Where it comes from",
+        "body": [
+         "Two farms in Peru",
+         "One farm in Rwanda"
+        ],
+        "skin": "fo:georgia",
+        "pics": [
+         {
+          "pic": "thlogo",
+          "x": 29.3,
+          "y": 0.6,
+          "w": 4,
+          "h": 4,
+          "alt": "Thimble Hill logo"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place",
+       "size"
+      ],
+      "adv": [
+       "lock"
+      ],
+      "ad": {
+       "bt": "#5b3216",
+       "bs": "#1f6b4a",
+       "pal": [
+        [
+         "Bean",
+         "#5b3216"
+        ],
+        [
+         "Leaf",
+         "#1f6b4a"
+        ],
+        [
+         "Foam",
+         "#d9a066"
+        ]
+       ],
+       "brd": {
+        "fo": "georgia",
+        "f": [
+         "georgia",
+         "arial"
+        ],
+        "logo": "thlogo",
+        "at": [
+         29.3,
+         0.6
+        ],
+        "min": 18,
+        "fills": [
+         "teal",
+         "white"
+        ]
+       }
+      }
+     },
+     "after": "<p>A small padlock shows that it is locked. It is a help against accidents. Everybody can unlock it.</p>",
+     "remember": [
+      "Put a logo on the slide master when it belongs on every slide.",
+      "Lock an object when it belongs on one slide."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A lock is the same as a password.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Anybody can click the padlock and unlock the object. Use a password when people must not change the file."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Every slide: use the [[master]].",
+      "One slide: [[lock]] it.",
+      "The list: [[Selection]] Pane",
+      "To change it, [[unlock]] first."
+     ],
+     "extra": [
+      "print",
+      "delete"
+     ],
+     "explain": "Locked objects also help you: you can select everything else more easily."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong thing is locked",
+     "html": "<p>Your colleagues must change the star on each slide, but not the logo. Somebody mixed them up.</p><ol><li>Unlock the <strong>star</strong>.</li><li>Lock the <strong>logo</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Where it comes from",
+        "body": [
+         "Two farms in Peru",
+         "One farm in Rwanda"
+        ],
+        "skin": "fo:georgia",
+        "pics": [
+         {
+          "pic": "thlogo",
+          "x": 29.3,
+          "y": 0.6,
+          "w": 4,
+          "h": 4,
+          "alt": "Thimble Hill logo"
+         },
+         {
+          "shape": "star",
+          "id": 4,
+          "x": 26,
+          "y": 12,
+          "w": 6,
+          "h": 6,
+          "text": "New",
+          "fill": "yellow",
+          "line": "deep",
+          "tc": "black",
+          "ad": {
+           "lk": true
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place",
+       "look"
+      ],
+      "adv": [
+       "lock"
+      ],
+      "ad": {
+       "bt": "#5b3216",
+       "bs": "#1f6b4a",
+       "pal": [
+        [
+         "Bean",
+         "#5b3216"
+        ],
+        [
+         "Leaf",
+         "#1f6b4a"
+        ],
+        [
+         "Foam",
+         "#d9a066"
+        ]
+       ],
+       "brd": {
+        "fo": "georgia",
+        "f": [
+         "georgia",
+         "arial"
+        ],
+        "logo": "thlogo",
+        "at": [
+         29.3,
+         0.6
+        ],
+        "min": 18,
+        "fills": [
+         "teal",
+         "white"
+        ]
+       }
+      }
+     },
+     "hint": "Open Lock. Choose the object in the list, then click the tick.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The star is not locked",
+       "fail": "{got}.",
+       "key": "lk",
+       "is": false,
+       "slide": 1,
+       "of": {
+        "kind": "star"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The logo is locked",
+       "fail": "{got}.",
+       "key": "lk",
+       "is": true,
+       "slide": 1,
+       "of": {
+        "pic": "thlogo"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Where it comes from",
+      "- Two farms in Peru",
+      "- One farm in Rwanda",
+      "[Set Star 4, slide 1: Lock off]",
+      "[Set Thimble Hill logo, slide 1: Lock on]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a safe slide",
+     "html": "<p>This slide goes to all six cafés. They may only change the text.</p><ol><li>Insert the logo in its place.</li><li>Lock the logo.</li><li>Lock the three rounded rectangles too.</li><li>Save as <strong>safe-slide</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Three roasts",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 2.33,
+          "y": 8,
+          "w": 9,
+          "h": 5,
+          "text": "Morning",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 12.23,
+          "y": 8,
+          "w": 9,
+          "h": 5,
+          "text": "Noon",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 22.130000000000003,
+          "y": 8,
+          "w": 9,
+          "h": 5,
+          "text": "Evening",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ],
+        "skin": "fo:georgia"
+       }
+      ],
+      "tools": [
+       "place",
+       "size"
+      ],
+      "adv": [
+       "logo",
+       "lock"
+      ],
+      "ad": {
+       "bt": "#5b3216",
+       "bs": "#1f6b4a",
+       "pal": [
+        [
+         "Bean",
+         "#5b3216"
+        ],
+        [
+         "Leaf",
+         "#1f6b4a"
+        ],
+        [
+         "Foam",
+         "#d9a066"
+        ]
+       ],
+       "brd": {
+        "fo": "georgia",
+        "f": [
+         "georgia",
+         "arial"
+        ],
+        "logo": "thlogo",
+        "at": [
+         29.3,
+         0.6
+        ],
+        "min": 18,
+        "fills": [
+         "teal",
+         "white"
+        ]
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Put the logo in its place before you lock it.",
+     "checks": [
+      {
+       "type": "exact",
+       "label": "The logo is in its place",
+       "fail": "The logo {got}.",
+       "slide": 1,
+       "of": {
+        "pic": "thlogo"
+       },
+       "w": 4,
+       "h": 4,
+       "x": 29.3,
+       "y": 0.6
+      },
+      {
+       "type": "adv",
+       "label": "The logo is locked",
+       "fail": "{got}.",
+       "key": "lk",
+       "is": true,
+       "slide": 1,
+       "of": {
+        "pic": "thlogo"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The rectangle Morning is locked",
+       "fail": "{got}.",
+       "key": "lk",
+       "is": true,
+       "slide": 1,
+       "of": {
+        "id": 1
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The rectangle Noon is locked",
+       "fail": "{got}.",
+       "key": "lk",
+       "is": true,
+       "slide": 1,
+       "of": {
+        "id": 2
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The rectangle Evening is locked",
+       "fail": "{got}.",
+       "key": "lk",
+       "is": true,
+       "slide": 1,
+       "of": {
+        "id": 3
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as safe-slide in the Work folder",
+       "fail": "Save the presentation as safe-slide in the Work folder. Now the file {got}.",
+       "name": "safe-slide",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Three roasts",
+      "[Insert Logo, slide 1: 29.3, 0.6]",
+      "[Set Thimble Hill logo, slide 1: Lock on]",
+      "[Set Rounded Rectangle 1, slide 1: Lock on]",
+      "[Set Rounded Rectangle 2, slide 1: Lock on]",
+      "[Set Rounded Rectangle 3, slide 1: Lock on]",
+      "[Save as safe-slide in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: give objects names",
+      "note": "In the Selection Pane, double-click a name and write something clear, such as <strong>Logo</strong> or <strong>Price</strong>. Then everybody finds the right object."
+     }
+    }
+   ]
+  },
+  {
+   "id": "prompt-text",
+   "title": "Prompt Text: Layouts That Explain Themselves",
+   "summary": "Tell people inside each box what to write there.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Click to add … what?",
+     "html": "<p>“Click to add text” does not help anybody. In your own layouts, these words can say exactly what you need.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Prompt text",
+       "say": "The words in an empty placeholder. They tell people what to write."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/prompt-text.svg",
+      "alt": "The same empty layout twice. On the left the boxes say Click to add title and Click to add text. On the right they say: What do we see? One short sentence, and: Say who, where and when",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "View > Slide Master",
+      "note": "Click the layout, click in the box and type over <strong>Click to edit Master text styles</strong>. Then close the master view. On old slides, choose <strong>Home</strong> &gt; <strong>Layout</strong> again to see the new words."
+     },
+     "cheat": [
+      {
+       "code": "Slide Master > click a layout > type in the box",
+       "say": "Changes the prompt text"
+      },
+      {
+       "code": "Home > Layout",
+       "say": "Choose the layout again on old slides"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which prompt helps most?",
+     "options": [
+      "One sentence: what do we see here?",
+      "Click to add text",
+      "Text",
+      "Please write something good here"
+     ],
+     "answer": 0,
+     "explain": "It says what to write and how long it may be.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Write your own prompts",
+     "html": "<p>Slide 1 uses the layout <strong>Photo Report</strong>.</p><p>Try it: open <strong>Prompt Text</strong>. For the title, write <strong>What do we see?</strong> For the text, write <strong>Who, where and when? 3 short lines</strong>. Look at the empty slide.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "",
+        "body": [],
+        "skin": "fo:georgia",
+        "ad": {
+         "lay": "Photo Report",
+         "lt": "r",
+         "lp": "l"
+        }
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "prompt"
+      ],
+      "ad": {
+       "bt": "#5b3216",
+       "bs": "#1f6b4a",
+       "pal": [
+        [
+         "Bean",
+         "#5b3216"
+        ],
+        [
+         "Leaf",
+         "#1f6b4a"
+        ],
+        [
+         "Foam",
+         "#d9a066"
+        ]
+       ],
+       "brd": {
+        "fo": "georgia",
+        "f": [
+         "georgia",
+         "arial"
+        ],
+        "logo": "thlogo",
+        "at": [
+         29.3,
+         0.6
+        ],
+        "min": 18,
+        "fills": [
+         "teal",
+         "white"
+        ]
+       },
+       "lays": [
+        {
+         "n": "Photo Report",
+         "ph": [
+          [
+           "Picture",
+           "Left"
+          ],
+          [
+           "Text",
+           "Right"
+          ]
+         ]
+        }
+       ]
+      }
+     },
+     "after": "<p>Click in the box and type: the prompt words go away. Run the show with an empty box: the prompt words do not show.</p>",
+     "remember": [
+      "Say in the prompt what belongs in the box and how long it may be.",
+      "Prompts do not show in the slide show."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A colleague leaves one box empty. What does the audience see there in the slide show?",
+     "options": [
+      "Nothing",
+      "The prompt text",
+      "A red line",
+      "The word Empty"
+     ],
+     "answer": 0,
+     "explain": "Prompts show only while you edit. But delete empty boxes anyway, because a screen reader can find them.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the checklist for a good prompt.",
+     "code": [
+      "Say [[what]] to write.",
+      "Say how [[long]] it may be.",
+      "Use [[easy]] words.",
+      "Ask a [[question]]."
+     ],
+     "extra": [
+      "hard",
+      "song"
+     ],
+     "explain": "A question is the best prompt: people want to answer it."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a prompt for nobody",
+     "html": "<p>In the layout <strong>One Number</strong>, the prompt of the title says <strong>Insert KPI headline copy</strong>. New staff do not understand it.</p><ol><li>Change it to a question with at least <strong>4 words</strong>. Use the word <strong>number</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "",
+        "body": [],
+        "skin": "fo:georgia",
+        "ad": {
+         "lay": "One Number",
+         "lt": "f"
+        }
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "prompt"
+      ],
+      "ad": {
+       "bt": "#5b3216",
+       "bs": "#1f6b4a",
+       "pal": [
+        [
+         "Bean",
+         "#5b3216"
+        ],
+        [
+         "Leaf",
+         "#1f6b4a"
+        ],
+        [
+         "Foam",
+         "#d9a066"
+        ]
+       ],
+       "brd": {
+        "fo": "georgia",
+        "f": [
+         "georgia",
+         "arial"
+        ],
+        "logo": "thlogo",
+        "at": [
+         29.3,
+         0.6
+        ],
+        "min": 18,
+        "fills": [
+         "teal",
+         "white"
+        ]
+       },
+       "lays": [
+        {
+         "n": "One Number",
+         "ph": [
+          [
+           "Text",
+           "Full"
+          ]
+         ]
+        }
+       ],
+       "pr": {
+        "One Number": {
+         "Title": "Insert KPI headline copy"
+        }
+       }
+      }
+     },
+     "hint": "What should the person write in the title? Ask exactly that.",
+     "checks": [
+      {
+       "type": "prompt",
+       "label": "The prompt asks about the number in easy words",
+       "fail": "{got}.",
+       "lay": "One Number",
+       "has": [
+        "number",
+        "?"
+       ],
+       "min": 4,
+       "in": "Title"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: ",
+      "[Prompt text, One Number: Title = What does this number mean?]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: explain two layouts",
+     "html": "<ol><li><strong>Photo Report</strong>: write a prompt for the title with the word <strong>photo</strong>, and one for the text with the word <strong>lines</strong>. Each has at least 3 words.</li><li><strong>One Number</strong>: write a prompt for the text with the word <strong>number</strong>, at least 3 words.</li><li>Save as <strong>clear-layouts</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "",
+        "body": [],
+        "skin": "fo:georgia",
+        "ad": {
+         "lay": "Photo Report",
+         "lt": "r",
+         "lp": "l"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "",
+        "body": [],
+        "skin": "fo:georgia",
+        "ad": {
+         "lay": "One Number",
+         "lt": "f"
+        }
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "prompt"
+      ],
+      "ad": {
+       "bt": "#5b3216",
+       "bs": "#1f6b4a",
+       "pal": [
+        [
+         "Bean",
+         "#5b3216"
+        ],
+        [
+         "Leaf",
+         "#1f6b4a"
+        ],
+        [
+         "Foam",
+         "#d9a066"
+        ]
+       ],
+       "brd": {
+        "fo": "georgia",
+        "f": [
+         "georgia",
+         "arial"
+        ],
+        "logo": "thlogo",
+        "at": [
+         29.3,
+         0.6
+        ],
+        "min": 18,
+        "fills": [
+         "teal",
+         "white"
+        ]
+       },
+       "lays": [
+        {
+         "n": "Photo Report",
+         "ph": [
+          [
+           "Picture",
+           "Left"
+          ],
+          [
+           "Text",
+           "Right"
+          ]
+         ]
+        },
+        {
+         "n": "One Number",
+         "ph": [
+          [
+           "Text",
+           "Full"
+          ]
+         ]
+        }
+       ]
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Choose the layout at the top of the box first.",
+     "checks": [
+      {
+       "type": "prompt",
+       "label": "Photo Report, title: about the photo",
+       "fail": "{got}.",
+       "lay": "Photo Report",
+       "has": [
+        "photo"
+       ],
+       "min": 3,
+       "in": "Title"
+      },
+      {
+       "type": "prompt",
+       "label": "Photo Report, text: how many lines",
+       "fail": "{got}.",
+       "lay": "Photo Report",
+       "has": [
+        "lines"
+       ],
+       "min": 3,
+       "in": "Text"
+      },
+      {
+       "type": "prompt",
+       "label": "One Number, text: about the number",
+       "fail": "{got}.",
+       "lay": "One Number",
+       "has": [
+        "number"
+       ],
+       "min": 3,
+       "in": "Text"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as clear-layouts in the Work folder",
+       "fail": "Save the presentation as clear-layouts in the Work folder. Now the file {got}.",
+       "name": "clear-layouts",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: ",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: ",
+      "[Prompt text, Photo Report: Title = What does the photo show?]",
+      "[Prompt text, Photo Report: Text = Who, where and when? 3 short lines]",
+      "[Prompt text, One Number: Text = Write one big number and its unit]",
+      "[Save as clear-layouts in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: watch a new colleague",
+      "note": "Give the template to somebody who has never seen it. Say nothing. Where do they stop and think? There, a prompt is missing."
+     }
+    }
+   ]
+  },
+  {
+   "id": "a-guide-inside-the-template",
+   "title": "A Guide inside the Template",
+   "summary": "Add rules, examples and slides to copy, so that people use the template well.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Nobody reads the PDF",
+     "html": "<p>Many companies have a guide of 60 pages that nobody opens. Put the most important rules inside the template. People see them when they need them.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Sample slide",
+       "say": "A finished slide in a template that people copy and change."
+      },
+      {
+       "word": "Do and do not",
+       "say": "Two examples side by side: the right way and the wrong way."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/the-guide-inside-the-template.svg",
+      "alt": "A template with three sections. How to use this file: the slides Do and do not, and Colours and fonts. Read it, then delete it. Slides to copy: Title, Photo and Numbers. Duplicate what you need. Your slides: Start here. Your own work",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "File > Save As > PowerPoint Template (*.potx)",
+      "note": "Many companies keep the template in one shared folder or library. Then everybody starts from the newest version."
+     },
+     "cheat": [
+      {
+       "code": "How to use this file",
+       "say": "The first section of a good template"
+      },
+      {
+       "code": "Slides to copy",
+       "say": "Finished examples to duplicate"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why are sample slides better than a list of rules?",
+     "options": [
+      "People can copy them and only change the words",
+      "They look nice, so nobody has to read the rules",
+      "They need no logo",
+      "Nobody has to save the file"
+     ],
+     "answer": 0,
+     "explain": "Most people copy. So give them something good to copy.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Look inside",
+     "html": "<p>This template has three sections.</p><p>Try it: click <strong>Section</strong> and look at the list. Which slides do you delete before you give your talk?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "Do and do not",
+        "body": [
+         "Short titles",
+         "One idea on a slide"
+        ],
+        "body2": [
+         "CAPITALS",
+         "Six fonts"
+        ],
+        "skin": "fo:georgia",
+        "ad": {
+         "sec": "How to use this file"
+        }
+       },
+       {
+        "layout": "only",
+        "title": "A big number",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 9,
+          "y": 6,
+          "w": 15,
+          "h": 8,
+          "text": "45",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 60
+         }
+        ],
+        "skin": "fo:georgia",
+        "ad": {
+         "sec": "Slides to copy"
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Thank you",
+        "body": [
+         "Your email"
+        ],
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "title",
+        "title": "Your title here",
+        "subtitle": "Your name and the date",
+        "skin": "fo:georgia",
+        "ad": {
+         "sec": "Your slides"
+        }
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ],
+      "adv": [
+       "sections"
+      ],
+      "ad": {
+       "bt": "#5b3216",
+       "bs": "#1f6b4a",
+       "pal": [
+        [
+         "Bean",
+         "#5b3216"
+        ],
+        [
+         "Leaf",
+         "#1f6b4a"
+        ],
+        [
+         "Foam",
+         "#d9a066"
+        ]
+       ],
+       "brd": {
+        "fo": "georgia",
+        "f": [
+         "georgia",
+         "arial"
+        ],
+        "logo": "thlogo",
+        "at": [
+         29.3,
+         0.6
+        ],
+        "min": 18,
+        "fills": [
+         "teal",
+         "white"
+        ]
+       }
+      }
+     },
+     "after": "<p>All of them, except those in <strong>Your slides</strong>. With sections, this takes two clicks.</p>",
+     "remember": [
+      "Show people how to use the template inside the template.",
+      "Give them slides to copy, not only rules."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The template changes twice a year. How do people get the newest version?",
+     "options": [
+      "It is in one shared place, and has a version date",
+      "Everybody keeps a copy and looks for news",
+      "You print it",
+      "You tell nobody"
+     ],
+     "answer": 0,
+     "explain": "One place, one file. A date such as “Version: March” shows if a copy is old.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the parts of a good template.",
+     "code": [
+      "1. How to [[use]] it",
+      "2. Slides to [[copy]]",
+      "3. An empty [[start]]",
+      "The [[version]] date"
+     ],
+     "extra": [
+      "song",
+      "delete"
+     ],
+     "explain": "Put the version date on the first slide of the guide."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the guide is in the wrong place",
+     "html": "<p>People open the template and see <strong>Do and do not</strong> at the very end. By then, it is too late.</p><ol><li>Move <strong>Do and do not</strong> to slide 1.</li><li>Leave the other slides in their order.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Your title here",
+        "subtitle": "Your name and the date",
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "content",
+        "title": "Your first slide",
+        "body": [],
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "only",
+        "title": "A big number",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 9,
+          "y": 6,
+          "w": 15,
+          "h": 8,
+          "text": "45",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 60
+         }
+        ],
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "content",
+        "title": "Thank you",
+        "body": [
+         "Your email"
+        ],
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "two",
+        "title": "Do and do not",
+        "body": [
+         "Short titles",
+         "One idea on a slide"
+        ],
+        "body2": [
+         "CAPITALS",
+         "Six fonts"
+        ],
+        "skin": "fo:georgia"
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ],
+      "ad": {
+       "bt": "#5b3216",
+       "bs": "#1f6b4a",
+       "pal": [
+        [
+         "Bean",
+         "#5b3216"
+        ],
+        [
+         "Leaf",
+         "#1f6b4a"
+        ],
+        [
+         "Foam",
+         "#d9a066"
+        ]
+       ],
+       "brd": {
+        "fo": "georgia",
+        "f": [
+         "georgia",
+         "arial"
+        ],
+        "logo": "thlogo",
+        "at": [
+         29.3,
+         0.6
+        ],
+        "min": 18,
+        "fills": [
+         "teal",
+         "white"
+        ]
+       }
+      }
+     },
+     "hint": "Click the last slide and move it up.",
+     "checks": [
+      {
+       "type": "order",
+       "label": "The guide comes first",
+       "fail": "The titles of the slides are not the ones the task asks for. Look at the list again.",
+       "is": [
+        "Do and do not",
+        "Your title here",
+        "Your first slide",
+        "A big number",
+        "Thank you"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Two Content",
+      "Title: Do and do not",
+      "- Short titles",
+      "- One idea on a slide",
+      "Right box:",
+      "- CAPITALS",
+      "- Six fonts",
+      "Slide 2",
+      "Layout: Title Slide",
+      "Title: Your title here",
+      "Subtitle: Your name and the date",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Your first slide",
+      "Slide 4",
+      "Layout: Title Only",
+      "Title: A big number",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Thank you",
+      "- Your email"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: build the template",
+     "html": "<ol><li>Make three sections: <strong>How to use this file</strong> at slide 1, <strong>Slides to copy</strong> at <strong>A big number</strong>, and <strong>Your slides</strong> at <strong>Your title here</strong>.</li><li>On slide 1, add one more point on the right, under “Six fonts”: <strong>A stretched logo</strong>.</li><li>Click <strong>Save as Type</strong> and save it as a <strong>PowerPoint Template</strong> with the name <strong>thimble-hill</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "two",
+        "title": "Do and do not",
+        "body": [
+         "Short titles",
+         "One idea on a slide"
+        ],
+        "body2": [
+         "CAPITALS",
+         "Six fonts"
+        ],
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "only",
+        "title": "A big number",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 9,
+          "y": 6,
+          "w": 15,
+          "h": 8,
+          "text": "45",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 60
+         }
+        ],
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "content",
+        "title": "Thank you",
+        "body": [
+         "Your email"
+        ],
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "title",
+        "title": "Your title here",
+        "subtitle": "Your name and the date",
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "content",
+        "title": "Your first slide",
+        "body": [],
+        "skin": "fo:georgia"
+       }
+      ],
+      "tools": [
+       "new",
+       "delete",
+       "move",
+       "duplicate",
+       "show"
+      ],
+      "adv": [
+       "sections",
+       "saveas"
+      ],
+      "ad": {
+       "bt": "#5b3216",
+       "bs": "#1f6b4a",
+       "pal": [
+        [
+         "Bean",
+         "#5b3216"
+        ],
+        [
+         "Leaf",
+         "#1f6b4a"
+        ],
+        [
+         "Foam",
+         "#d9a066"
+        ]
+       ],
+       "brd": {
+        "fo": "georgia",
+        "f": [
+         "georgia",
+         "arial"
+        ],
+        "logo": "thlogo",
+        "at": [
+         29.3,
+         0.6
+        ],
+        "min": 18,
+        "fills": [
+         "teal",
+         "white"
+        ]
+       }
+      },
+      "types": [
+       "potx",
+       "thmx",
+       "pptx"
+      ],
+      "at": 1
+     },
+     "hint": "Do the sections first, then the words, then save.",
+     "checks": [
+      {
+       "type": "sections",
+       "label": "There are three sections in the right places",
+       "fail": "{got}.",
+       "is": [
+        [
+         "How to use this file",
+         1
+        ],
+        [
+         "Slides to copy",
+         2
+        ],
+        [
+         "Your slides",
+         4
+        ]
+       ]
+      },
+      {
+       "type": "text",
+       "label": "The new point is there",
+       "fail": "The point is {got}.",
+       "slide": 1,
+       "box": "body2",
+       "line": 3,
+       "is": "A stretched logo"
+      },
+      {
+       "type": "savedas",
+       "label": "It is saved as a template called thimble-hill",
+       "fail": "{got}.",
+       "t": "potx",
+       "n": "thimble-hill"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Two Content",
+      "Title: Do and do not",
+      "- Short titles",
+      "- One idea on a slide",
+      "Right box:",
+      "- CAPITALS",
+      "- Six fonts",
+      "- A stretched logo",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: A big number",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Thank you",
+      "- Your email",
+      "Slide 4",
+      "Layout: Title Slide",
+      "Title: Your title here",
+      "Subtitle: Your name and the date",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Your first slide",
+      "[Set slide 1: Section How to use this file]",
+      "[Set slide 2: Section Slides to copy]",
+      "[Set slide 4: Section Your slides]",
+      "[Save as PowerPoint Template: thimble-hill]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: three examples are enough",
+      "note": "A text slide, a photo slide and a number slide help in most talks. Fifty sample slides are as bad as sixty pages."
+     }
+    }
+   ]
+  },
+  {
+   "id": "repair-a-file",
+   "title": "Repair a File That Breaks the Rules",
+   "summary": "Bring an old file back on brand, step by step.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Do not start again",
+     "html": "<p>You get a file with six fonts, pink titles and a stretched logo. You do not have to make it new. In the right order, the repair takes ten minutes.</p><!--term-->",
+     "terms": [
+      {
+       "word": "On brand",
+       "say": "It follows the brand guide."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/repair-in-five-steps.svg",
+      "alt": "Repair a file in five steps. 1 Theme: give the file the fonts and colours. 2 Reset: Home, Reset takes away old formats. 3 Fonts: Replace Fonts for the rest. 4 Logo: one logo, right size, right place. 5 Look: compare each slide with the guide",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Home > Reset",
+      "note": "It works on the selected slides. Select all of them in the list with <kbd>Ctrl</kbd> + <kbd>A</kbd>. Words and pictures stay. Fonts, sizes, colours and places go back to the layout."
+     },
+     "cheat": [
+      {
+       "code": "Home > Reset",
+       "say": "Takes away formats that people made by hand"
+      },
+      {
+       "code": "Theme, Reset, Fonts, Logo, Look",
+       "say": "The order of the repair"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Reset do with your words?",
+     "options": [
+      "Nothing, they stay",
+      "It deletes them",
+      "It makes them shorter",
+      "It translates them"
+     ],
+     "answer": 0,
+     "explain": "Only the formats go back to the layout: font, size, colour and place.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "What is wrong here?",
+     "html": "<p>Our <strong>Brand Check</strong> compares the slides with the guide. PowerPoint has no button like this, so there you do it with your eyes.</p><p>Try it: open <strong>Brand Check</strong> and read the list. Then click <strong>Reset</strong> on slide 2 and open it again. What is left?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our coffee this year",
+        "subtitle": "Thimble Hill Coffee Roasters",
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "content",
+        "title": [
+         {
+          "t": "Where it comes from",
+          "look": "f:comic c:red"
+         }
+        ],
+        "body": [
+         {
+          "t": "Two farms in Peru",
+          "look": "f:times s:14"
+         },
+         {
+          "t": "One farm in Rwanda",
+          "look": "f:times s:14"
+         }
+        ],
+        "skin": "fo:georgia",
+        "pics": [
+         {
+          "pic": "thlogo",
+          "x": 2,
+          "y": 14,
+          "w": 8,
+          "h": 3,
+          "alt": "Thimble Hill logo"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Three roasts",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 2.33,
+          "y": 8,
+          "w": 9,
+          "h": 5,
+          "text": "Morning",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 12.23,
+          "y": 8,
+          "w": 9,
+          "h": 5,
+          "text": "Noon",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 22.13,
+          "y": 8,
+          "w": 9,
+          "h": 5,
+          "text": "Evening",
+          "fill": "purple",
+          "line": "deep"
+         },
+         {
+          "pic": "thlogo",
+          "x": 29.3,
+          "y": 0.6,
+          "w": 4,
+          "h": 4,
+          "alt": "Thimble Hill logo"
+         }
+        ],
+        "skin": "fo:georgia"
+       }
+      ],
+      "tools": [
+       "reset",
+       "font",
+       "fill",
+       "pic"
+      ],
+      "adv": [
+       "brandcheck",
+       "logo"
+      ],
+      "ad": {
+       "bt": "#5b3216",
+       "bs": "#1f6b4a",
+       "pal": [
+        [
+         "Bean",
+         "#5b3216"
+        ],
+        [
+         "Leaf",
+         "#1f6b4a"
+        ],
+        [
+         "Foam",
+         "#d9a066"
+        ]
+       ],
+       "brd": {
+        "fo": "georgia",
+        "f": [
+         "georgia",
+         "arial"
+        ],
+        "logo": "thlogo",
+        "at": [
+         29.3,
+         0.6
+        ],
+        "min": 18,
+        "fills": [
+         "teal",
+         "white"
+        ]
+       }
+      },
+      "at": 2
+     },
+     "after": "<p>Reset repaired the title and the text. The logo and the colour of a shape are objects: you repair them yourself.</p>",
+     "remember": [
+      "Theme first, then Reset, then Replace Fonts.",
+      "At the end, look at every slide yourself."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You paste a slide from an old file. It should get the look of your file. Which paste option do you choose?",
+     "options": [
+      "Use Destination Theme",
+      "Keep Source Formatting",
+      "Picture",
+      "Keep Text Only"
+     ],
+     "answer": 0,
+     "explain": "The destination is the file where you paste. The slide takes its colours and fonts.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the repair.",
+     "code": [
+      "1. Give it the [[theme]].",
+      "2. [[Reset]] the slides.",
+      "3. Replace the [[fonts]].",
+      "4. Repair the [[logo]].",
+      "5. [[Look]] at each slide."
+     ],
+     "extra": [
+      "song",
+      "Print"
+     ],
+     "explain": "Theme and Reset do most of the work, so do them first."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a purple title",
+     "html": "<p>Slide 2 has formats that somebody made by hand.</p><ol><li>Use <strong>Reset</strong> on slide 2.</li><li>Open <strong>Brand Check</strong>. The list must be empty.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our coffee this year",
+        "subtitle": "Thimble Hill Coffee Roasters",
+        "skin": "fo:georgia",
+        "pics": [
+         {
+          "pic": "thlogo",
+          "x": 29.3,
+          "y": 0.6,
+          "w": 4,
+          "h": 4,
+          "alt": "Thimble Hill logo"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": [
+         {
+          "t": "Visit the roastery",
+          "look": "f:impact c:purple"
+         }
+        ],
+        "body": [
+         {
+          "t": "Every Friday at three",
+          "look": "s:12"
+         }
+        ],
+        "skin": "fo:georgia",
+        "pics": [
+         {
+          "pic": "thlogo",
+          "x": 29.3,
+          "y": 0.6,
+          "w": 4,
+          "h": 4,
+          "alt": "Thimble Hill logo"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "reset"
+      ],
+      "adv": [
+       "brandcheck"
+      ],
+      "ad": {
+       "bt": "#5b3216",
+       "bs": "#1f6b4a",
+       "pal": [
+        [
+         "Bean",
+         "#5b3216"
+        ],
+        [
+         "Leaf",
+         "#1f6b4a"
+        ],
+        [
+         "Foam",
+         "#d9a066"
+        ]
+       ],
+       "brd": {
+        "fo": "georgia",
+        "f": [
+         "georgia",
+         "arial"
+        ],
+        "logo": "thlogo",
+        "at": [
+         29.3,
+         0.6
+        ],
+        "min": 18,
+        "fills": [
+         "teal",
+         "white"
+        ]
+       }
+      },
+      "at": 2
+     },
+     "hint": "Open slide 2. Reset is on the Home tab.",
+     "checks": [
+      {
+       "type": "brand",
+       "label": "Everything follows the brand guide",
+       "fail": "{got}."
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Our coffee this year",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Visit the roastery",
+      "- Every Friday at three",
+      "[Reset slide 2]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: repair the whole file",
+     "html": "<p>Bring this file back on brand. Use <strong>Brand Check</strong> to see what is left.</p><ol><li>Slide 1: insert the logo.</li><li>Slide 2: reset the text, and repair the logo.</li><li>Slide 3: give <strong>Evening</strong> the fill <strong>Dark Teal</strong>, the theme colour of the shapes. It becomes Leaf green.</li><li>Save as <strong>on-brand</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our coffee this year",
+        "subtitle": "Thimble Hill Coffee Roasters",
+        "skin": "fo:georgia"
+       },
+       {
+        "layout": "content",
+        "title": [
+         {
+          "t": "Where it comes from",
+          "look": "f:comic c:red"
+         }
+        ],
+        "body": [
+         {
+          "t": "Two farms in Peru",
+          "look": "f:times s:14"
+         },
+         {
+          "t": "One farm in Rwanda",
+          "look": "f:times s:14"
+         }
+        ],
+        "skin": "fo:georgia",
+        "pics": [
+         {
+          "pic": "thlogo",
+          "x": 2,
+          "y": 14,
+          "w": 8,
+          "h": 3,
+          "alt": "Thimble Hill logo"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Three roasts",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 2.33,
+          "y": 8,
+          "w": 9,
+          "h": 5,
+          "text": "Morning",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 12.23,
+          "y": 8,
+          "w": 9,
+          "h": 5,
+          "text": "Noon",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 22.13,
+          "y": 8,
+          "w": 9,
+          "h": 5,
+          "text": "Evening",
+          "fill": "purple",
+          "line": "deep"
+         },
+         {
+          "pic": "thlogo",
+          "x": 29.3,
+          "y": 0.6,
+          "w": 4,
+          "h": 4,
+          "alt": "Thimble Hill logo"
+         }
+        ],
+        "skin": "fo:georgia"
+       }
+      ],
+      "tools": [
+       "reset",
+       "font",
+       "fill",
+       "pic"
+      ],
+      "adv": [
+       "brandcheck",
+       "logo"
+      ],
+      "ad": {
+       "bt": "#5b3216",
+       "bs": "#1f6b4a",
+       "pal": [
+        [
+         "Bean",
+         "#5b3216"
+        ],
+        [
+         "Leaf",
+         "#1f6b4a"
+        ],
+        [
+         "Foam",
+         "#d9a066"
+        ]
+       ],
+       "brd": {
+        "fo": "georgia",
+        "f": [
+         "georgia",
+         "arial"
+        ],
+        "logo": "thlogo",
+        "at": [
+         29.3,
+         0.6
+        ],
+        "min": 18,
+        "fills": [
+         "teal",
+         "white"
+        ]
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Work from slide 1 to slide 3. Read the list again after each step.",
+     "checks": [
+      {
+       "type": "brand",
+       "label": "The Brand Check finds nothing more",
+       "fail": "{got}."
+      },
+      {
+       "type": "order",
+       "label": "All the slides are still there",
+       "fail": "The titles of the slides are not the ones the task asks for. Look at the list again.",
+       "is": [
+        "Our coffee this year",
+        "Where it comes from",
+        "Three roasts"
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as on-brand in the Work folder",
+       "fail": "Save the presentation as on-brand in the Work folder. Now the file {got}.",
+       "name": "on-brand",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Our coffee this year",
+      "Subtitle: Thimble Hill Coffee Roasters",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Where it comes from",
+      "- Two farms in Peru",
+      "- One farm in Rwanda",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: Three roasts",
+      "[Reset slide 2]",
+      "[Insert Logo, slide 1: 29.3, 0.6]",
+      "[Place Logo, slide 2: 29.3, 0.6]",
+      "[Shape Rounded Rectangle 3, slide 3: Fill Dark Teal]",
+      "[Save as on-brand in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: show before and after",
+      "note": "Clients do not see how much you repaired. Send one page with an old slide and the new one side by side."
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-2-quiz-and-project",
+   "title": "Section 2 Quiz and Project",
+   "summary": "Test yourself, then bring the slides of a cleaning company on brand.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>Now you can:</p><ul><li>follow a brand guide</li><li>choose colours that people can read</li><li>clean up and embed fonts</li><li>lock objects and write prompts</li><li>build a template and repair old files</li></ul><p>This lesson has a short quiz and a project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the clear space of a logo?",
+     "options": [
+      "Empty space around it",
+      "The space on the hard disk",
+      "A white logo",
+      "The last slide"
+     ],
+     "answer": 0,
+     "explain": "Nothing may stand in it: no words, no pictures, no edges.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A colour has a contrast of 3.2 : 1 with white. What is it good for?",
+     "options": [
+      "Big titles, but not normal text",
+      "All text",
+      "Nothing at all",
+      "Small text, but not titles"
+     ],
+     "answer": 0,
+     "explain": "Big text needs 3 : 1. Normal text needs 4.5 : 1.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Prompt text shows in the slide show when the box is empty.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. It shows only while you edit."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command takes away formats that people made by hand?",
+     "options": [
+      "Reset",
+      "Undo",
+      "Lock",
+      "Embed fonts"
+     ],
+     "answer": 0,
+     "explain": "The slide gets the look of its layout again, and the words stay.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You type with a font that the client does not have. What helps?",
+     "options": [
+      "Embed the font in the file",
+      "Lock the text",
+      "Use capitals",
+      "Write the name of the font"
+     ],
+     "answer": 0,
+     "explain": "Then the font travels inside the file, if its licence allows it.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does a logo belong that is on every slide?",
+     "options": [
+      "On the slide master",
+      "In the prompt text",
+      "In the Selection Pane",
+      "In the notes master"
+     ],
+     "answer": 0,
+     "explain": "You place it once, and it is everywhere.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the repair in the right order.",
+     "code": [
+      "1. [[Theme]]",
+      "2. [[Reset]]",
+      "3. Replace [[Fonts]]",
+      "4. [[Logo]]",
+      "5. Look at every [[slide]]"
+     ],
+     "extra": [
+      "Print",
+      "video"
+     ],
+     "explain": "The first two steps do most of the work."
+    },
+    {
+     "type": "code",
+     "title": "Project: Kingfisher Cleaning Company",
+     "html": "<p>A cleaning company has new rules: titles in <strong>River #0b4f6c</strong>, shapes in <strong>Orange #c2410c</strong>, the font <strong>Arial</strong>, and the logo <strong>4 x 4 cm, top right</strong> on every slide.</p><ol><li>Set the two brand colours. [2]</li><li>Bring slides 1 to 4 on brand: the logo on slides 1 and 2, the text of slide 2, and the fill of <strong>South</strong> on slide 3 (Dark Teal is the theme colour). [4]</li><li>Lock the logo on slide 3. [1]</li><li>Layout <strong>Before and After</strong>: write a prompt for the title with the word <strong>clean</strong>, and one for the text with the word <strong>lines</strong>. At least 3 words each. [2]</li><li>Turn on <strong>Embed fonts in the file</strong>. [1]</li><li>Click <strong>Save as Type</strong> and save it as a <strong>PowerPoint Template</strong> with the name <strong>kingfisher</strong>. [2]</li></ol><p>12 marks.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "We clean your office at night",
+        "subtitle": "Kingfisher Cleaning Company",
+        "skin": "fo:arial"
+       },
+       {
+        "layout": "content",
+        "title": [
+         {
+          "t": "What we do",
+          "look": "f:comic"
+         }
+        ],
+        "body": [
+         {
+          "t": "Floors, windows and kitchens",
+          "look": "f:comic s:14"
+         },
+         {
+          "t": "Five nights a week",
+          "look": "f:comic s:14"
+         }
+        ],
+        "skin": "fo:arial",
+        "pics": [
+         {
+          "pic": "kflogo",
+          "x": 3,
+          "y": 13,
+          "w": 10,
+          "h": 4,
+          "alt": "Kingfisher logo"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Our three teams",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 2.33,
+          "y": 8,
+          "w": 9,
+          "h": 5,
+          "text": "North",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 12.23,
+          "y": 8,
+          "w": 9,
+          "h": 5,
+          "text": "Centre",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 22.13,
+          "y": 8,
+          "w": 9,
+          "h": 5,
+          "text": "South",
+          "fill": "red",
+          "line": "deep"
+         },
+         {
+          "pic": "kflogo",
+          "x": 29.3,
+          "y": 0.6,
+          "w": 4,
+          "h": 4,
+          "alt": "Kingfisher logo"
+         }
+        ],
+        "skin": "fo:arial"
+       },
+       {
+        "layout": "content",
+        "title": "",
+        "body": [],
+        "skin": "fo:arial",
+        "pics": [
+         {
+          "pic": "kflogo",
+          "x": 29.3,
+          "y": 0.6,
+          "w": 4,
+          "h": 4,
+          "alt": "Kingfisher logo"
+         }
+        ],
+        "ad": {
+         "lay": "Before and After",
+         "lt": "r",
+         "lp": "l"
+        }
+       }
+      ],
+      "tools": [
+       "reset",
+       "font",
+       "fill",
+       "pic"
+      ],
+      "adv": [
+       "brandcolours",
+       "brandcheck",
+       "logo",
+       "lock",
+       "prompt",
+       "fonts",
+       "saveas"
+      ],
+      "ad": {
+       "pal": [
+        [
+         "River",
+         "#0b4f6c"
+        ],
+        [
+         "Orange",
+         "#c2410c"
+        ],
+        [
+         "Sun",
+         "#f2b84b"
+        ]
+       ],
+       "brd": {
+        "fo": "arial",
+        "f": [
+         "arial"
+        ],
+        "logo": "kflogo",
+        "at": [
+         29.3,
+         0.6
+        ],
+        "min": 18,
+        "fills": [
+         "teal",
+         "white"
+        ]
+       },
+       "bt": "#f2b84b",
+       "lays": [
+        {
+         "n": "Before and After",
+         "ph": [
+          [
+           "Picture",
+           "Left"
+          ],
+          [
+           "Text",
+           "Right"
+          ]
+         ]
+        }
+       ],
+       "pr": {}
+      },
+      "types": [
+       "potx",
+       "thmx",
+       "pptx"
+      ]
+     },
+     "hint": "Start with the colours. Then use Brand Check and work through its list.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The titles are River",
+       "fail": "{got}.",
+       "key": "bt",
+       "is": "#0b4f6c"
+      },
+      {
+       "type": "adv",
+       "label": "The shapes are Orange",
+       "fail": "{got}.",
+       "key": "bs",
+       "is": "#c2410c"
+      },
+      {
+       "type": "brand",
+       "label": "The Brand Check finds nothing more",
+       "fail": "{got}."
+      },
+      {
+       "type": "adv",
+       "label": "The logo on slide 3 is locked",
+       "fail": "{got}.",
+       "key": "lk",
+       "is": true,
+       "slide": 3,
+       "of": {
+        "pic": "kflogo"
+       }
+      },
+      {
+       "type": "prompt",
+       "label": "The title has a prompt with the word clean",
+       "fail": "{got}.",
+       "lay": "Before and After",
+       "has": [
+        "clean"
+       ],
+       "min": 3,
+       "in": "Title"
+      },
+      {
+       "type": "prompt",
+       "label": "The text has a prompt with the word lines",
+       "fail": "{got}.",
+       "lay": "Before and After",
+       "has": [
+        "lines"
+       ],
+       "min": 3,
+       "in": "Text"
+      },
+      {
+       "type": "adv",
+       "label": "The fonts are embedded",
+       "fail": "{got}.",
+       "key": "ef",
+       "is": true
+      },
+      {
+       "type": "savedas",
+       "label": "It is saved as a template called kingfisher",
+       "fail": "{got}.",
+       "t": "potx",
+       "n": "kingfisher"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: We clean your office at night",
+      "Subtitle: Kingfisher Cleaning Company",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What we do",
+      "- Floors, windows and kitchens",
+      "- Five nights a week",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: Our three teams",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: ",
+      "[Reset slide 2]",
+      "[Insert Logo, slide 1: 29.3, 0.6]",
+      "[Place Logo, slide 2: 29.3, 0.6]",
+      "[Shape Rounded Rectangle 3, slide 3: Fill Dark Teal]",
+      "[Set Kingfisher logo, slide 3: Lock on]",
+      "[Set presentation: Titles #0b4f6c; Shapes #c2410c; Embed fonts in the file on]",
+      "[Prompt text, Before and After: Title = What did we clean?]",
+      "[Prompt text, Before and After: Text = Where and when? 3 short lines]",
+      "[Save as PowerPoint Template: kingfisher]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: save last",
+      "note": "Save the template at the very end. A template with one mistake makes a hundred files with this mistake."
+     },
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "html": "<p>Do the same project in the real program.</p><ol><li>Download the practice file and open it.</li><li>Set the colours: <strong>Design</strong> &gt; <strong>Variants</strong> &gt; <strong>More</strong> &gt; <strong>Colors</strong> &gt; <strong>Customize Colors</strong>.</li><li>Put the logo on the slide master and delete it from the slides.</li><li>Use <strong>Reset</strong> and <strong>Replace Fonts</strong>.</li><li>Type the prompts in <strong>View</strong> &gt; <strong>Slide Master</strong>.</li><li>Save the file as a <strong>PowerPoint Template (*.potx)</strong>.</li></ol>",
+     "after": "<p>Compare your work with the model answer. It is a .pptx file, so that it opens easily. Fonts are not embedded in it, and the logo is on each slide.</p>",
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

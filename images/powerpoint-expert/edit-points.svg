@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A rectangle has four corner points. When you move the point at the top right down, you get a new shape. A smooth point makes a curve</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Edit Points: every corner can move</text>
+  <rect x="20" y="58" width="292" height="404" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="166" y="92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Move a point</text>
+  <path d="M76 138H256V258H76Z" fill="none" stroke="#64748b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 6"/>
+  <path d="M76 138L256 198V258H76Z" fill="#93c5fd" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M256 142V182" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="68" y="130" width="16" height="16" fill="#1e293b" stroke="#1e293b" stroke-width="2"/>
+  <rect x="248" y="190" width="16" height="16" fill="#fde047" stroke="#1e293b" stroke-width="2"/>
+  <rect x="248" y="250" width="16" height="16" fill="#1e293b" stroke="#1e293b" stroke-width="2"/>
+  <rect x="68" y="250" width="16" height="16" fill="#1e293b" stroke="#1e293b" stroke-width="2"/>
+  <text x="166" y="310" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Drag the point.</text>
+  <text x="166" y="337" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">The lines follow.</text>
+  <rect x="328" y="58" width="292" height="404" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="474" y="92" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Make it smooth</text>
+  <path d="M384 258C384 168 424 138 474 138S564 168 564 258Z" fill="#93c5fd" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M414 138H534" fill="none" stroke="#b91c1c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="376" y="250" width="16" height="16" fill="#1e293b" stroke="#1e293b" stroke-width="2"/>
+  <rect x="466" y="130" width="16" height="16" fill="#fde047" stroke="#1e293b" stroke-width="2"/>
+  <rect x="556" y="250" width="16" height="16" fill="#1e293b" stroke="#1e293b" stroke-width="2"/>
+  <text x="474" y="310" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">A smooth point</text>
+  <text x="474" y="337" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">makes a curve.</text>
+</svg>

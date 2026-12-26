@@ -1,0 +1,2894 @@
+{
+ "lessons": [
+  {
+   "id": "join-and-cut-shapes",
+   "title": "Join and Cut Shapes",
+   "summary": "Make a new shape with Union, Combine and Subtract.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Shapes that nobody else has",
+     "html": "<p>The shape list has no price tag and no map pin. Make them yourself: put simple shapes on top of each other and merge them.</p><!--term--><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Merge Shapes",
+       "say": "The command that makes one new shape from two or more shapes."
+      },
+      {
+       "word": "Union",
+       "say": "Merge Shapes: one shape from both."
+      },
+      {
+       "word": "Combine",
+       "say": "Merge Shapes: one shape, with a hole where the shapes overlap."
+      },
+      {
+       "word": "Subtract",
+       "say": "Merge Shapes: the second shape is cut out of the first."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/union-combine-subtract.svg",
+      "alt": "A square and a circle overlap. Union: one shape from both. Combine: a hole where they overlap. Subtract: the second shape is cut out of the first",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Shape Format > Merge Shapes",
+      "note": "Click the first shape. Hold <kbd>Shift</kbd> and click the second one. Then choose a command. Move the mouse over a command to see the result first."
+     },
+     "cheat": [
+      {
+       "code": "Union",
+       "say": "One shape from both"
+      },
+      {
+       "code": "Combine",
+       "say": "A hole where they overlap"
+      },
+      {
+       "code": "Subtract",
+       "say": "First shape minus second shape"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You need a square with a round hole. The square is the first shape and the circle is the second. What do you choose?",
+     "options": [
+      "Subtract",
+      "Union",
+      "Group",
+      "Fit Shape to Text"
+     ],
+     "answer": 0,
+     "explain": "Subtract cuts the second shape out of the first.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Try the three commands",
+     "html": "<p>Try it: open <strong>Merge Shapes</strong>. Click <strong>Union</strong> and look. Click <strong>Undo</strong>. Now try <strong>Combine</strong>, and then <strong>Subtract</strong>.</p><p>Change the first shape to the circle and use Subtract again. What is different?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A square and a circle",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 6,
+          "y": 6,
+          "w": 9,
+          "h": 8,
+          "text": "",
+          "fill": "teal",
+          "line": ""
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 12,
+          "y": 8.5,
+          "w": 8,
+          "h": 8,
+          "text": "",
+          "fill": "orange",
+          "line": ""
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place",
+       "size"
+      ],
+      "adv": [
+       "merge"
+      ]
+     },
+     "after": "<p>The first shape stays, and it gives its colour. The order is important.</p>",
+     "remember": [
+      "Select the main shape first. It gives its colour, and Subtract cuts the others out of it.",
+      "Merge Shapes is not in PowerPoint for the web."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The first shape is blue, the second is yellow. You choose Union. Which colour has the new shape?",
+     "options": [
+      "Blue",
+      "Yellow",
+      "Green",
+      "It has no colour"
+     ],
+     "answer": 0,
+     "explain": "The new shape takes the look of the shape that you selected first.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the commands.",
+     "code": [
+      "Both as one: [[Union]]",
+      "A hole in the middle: [[Combine]]",
+      "Cut one out: [[Subtract]]",
+      "Select [[two]] shapes first."
+     ],
+     "extra": [
+      "Crop",
+      "no"
+     ],
+     "explain": "Look at the picture of the three commands if you are not sure."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a hole that is not a hole",
+     "html": "<p>The price tag has a white circle. But the slide is yellow, so everybody sees that it is not a real hole.</p><ol><li>Cut the circle out of the red shape with <strong>Subtract</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our price tag",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 6,
+          "y": 6.5,
+          "w": 16,
+          "h": 8,
+          "text": "",
+          "fill": "red",
+          "line": ""
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 7.5,
+          "y": 9,
+          "w": 3,
+          "h": 3,
+          "text": "",
+          "fill": "white",
+          "line": ""
+         }
+        ],
+        "skin": "bg:paleyellow"
+       }
+      ],
+      "tools": [
+       "place"
+      ],
+      "adv": [
+       "merge"
+      ]
+     },
+     "hint": "The red shape is the first one. The white circle is the second one.",
+     "checks": [
+      {
+       "type": "merged",
+       "label": "The red tag has a real hole",
+       "fail": "{got}.",
+       "slide": 1,
+       "op": "subtract",
+       "fill": "red"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Our price tag",
+      "[Merge, slide 1: Rounded Rectangle 1, Oval 2, Subtract]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a pin for the map",
+     "html": "<p>Thimble Hill needs a pin for its six cafés on a map.</p><ol><li>Join <strong>Oval 1</strong> and <strong>Decision 2</strong> with <strong>Union</strong>.</li><li>Cut <strong>Oval 3</strong> out of the new shape with <strong>Subtract</strong>. The new shape is now called <strong>Freeform 1</strong>.</li><li>Save as <strong>map-pin</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Find us here",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 1,
+          "x": 12,
+          "y": 5,
+          "w": 8,
+          "h": 8,
+          "text": "",
+          "fill": "red",
+          "line": ""
+         },
+         {
+          "shape": "diamond",
+          "id": 2,
+          "x": 12.4,
+          "y": 8,
+          "w": 7.2,
+          "h": 9,
+          "text": "",
+          "fill": "red",
+          "line": ""
+         },
+         {
+          "shape": "oval",
+          "id": 3,
+          "x": 14.5,
+          "y": 7.5,
+          "w": 3,
+          "h": 3,
+          "text": "",
+          "fill": "white",
+          "line": ""
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place"
+      ],
+      "adv": [
+       "merge"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "After Union, open the lists again. First shape: Freeform 1. Second shape: Oval 3.",
+     "checks": [
+      {
+       "type": "merged",
+       "label": "The pin has a hole",
+       "fail": "{got}.",
+       "slide": 1,
+       "op": "subtract",
+       "fill": "red"
+      },
+      {
+       "type": "merged",
+       "label": "The pin is made of two joined shapes",
+       "fail": "{got}.",
+       "slide": 1,
+       "op": "subtract",
+       "with": "union"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as map-pin in the Work folder",
+       "fail": "Save the presentation as map-pin in the Work folder. Now the file {got}.",
+       "name": "map-pin",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Find us here",
+      "[Merge, slide 1: Oval 1, Decision 2, Union]",
+      "[Merge, slide 1: Freeform 1, Oval 3, Subtract]",
+      "[Save as map-pin in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: keep the parts",
+      "note": "You cannot take a merged shape apart again. Duplicate the slide first, and keep the old shapes there."
+     }
+    }
+   ]
+  },
+  {
+   "id": "keep-and-split-shapes",
+   "title": "Keep and Split Shapes",
+   "summary": "Use Intersect to keep the middle, and Fragment to get all the pieces.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The part in the middle",
+     "html": "<p>Sometimes the most interesting part is where two shapes overlap. It can be a leaf, or the customers of two shops.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Intersect",
+       "say": "Merge Shapes: only the part where the shapes overlap stays."
+      },
+      {
+       "word": "Fragment",
+       "say": "Merge Shapes: the shapes break into pieces."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/intersect-and-fragment.svg",
+      "alt": "A square and a circle overlap. Intersect: only the part where they overlap stays. Fragment: three pieces, and you can move or delete each one",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Shape Format > Merge Shapes > Intersect",
+      "note": "It also works with pictures and with text boxes. If the menu is grey, you have only one object selected."
+     },
+     "cheat": [
+      {
+       "code": "Intersect",
+       "say": "Keeps only the overlap"
+      },
+      {
+       "code": "Fragment",
+       "say": "Breaks the shapes into pieces"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Two circles overlap. You choose Fragment. How many pieces do you get?",
+     "options": [
+      "Three",
+      "One",
+      "Two",
+      "Four"
+     ],
+     "answer": 0,
+     "explain": "The left part, the middle and the right part.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Make a leaf",
+     "html": "<p>Try it: open <strong>Merge Shapes</strong> and click <strong>Intersect</strong>. You get a leaf. Click <strong>Undo</strong>.</p><p>Now click <strong>Fragment</strong>. Drag the pieces apart.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Two circles",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 1,
+          "x": 7,
+          "y": 6,
+          "w": 10,
+          "h": 10,
+          "text": "",
+          "fill": "green",
+          "line": ""
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 12,
+          "y": 6,
+          "w": 10,
+          "h": 10,
+          "text": "",
+          "fill": "yellow",
+          "line": ""
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place",
+       "delete"
+      ],
+      "adv": [
+       "merge"
+      ]
+     },
+     "after": "<p>All the pieces have the colour of the first shape. You can give each piece its own colour.</p>",
+     "remember": [
+      "Intersect and Subtract need shapes that overlap.",
+      "After Fragment, delete the pieces that you do not need."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Two shapes lie next to each other and do not touch. You choose Intersect. What is left?",
+     "options": [
+      "Nothing",
+      "Both shapes",
+      "The first shape",
+      "A line between them"
+     ],
+     "answer": 0,
+     "explain": "There is no overlap, so nothing stays. PowerPoint takes both shapes away. Use Undo.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the commands.",
+     "code": [
+      "Keep the middle: [[Intersect]]",
+      "Get all pieces: [[Fragment]]",
+      "They must [[overlap]].",
+      "Wrong result? [[Undo]]"
+     ],
+     "extra": [
+      "Save",
+      "sleep"
+     ],
+     "explain": "Move the mouse over a command first. PowerPoint shows the result before you click."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: no leaf",
+     "html": "<p>Emil wants a leaf. He chose Intersect, and everything went away. The circles do not overlap.</p><ol><li>Move <strong>Oval 2</strong> to <strong>11 cm</strong> from the left.</li><li>Then use <strong>Intersect</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Good for the forest",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 1,
+          "x": 6,
+          "y": 6,
+          "w": 10,
+          "h": 10,
+          "text": "",
+          "fill": "green",
+          "line": ""
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 19,
+          "y": 6,
+          "w": 10,
+          "h": 10,
+          "text": "",
+          "fill": "green",
+          "line": ""
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place",
+       "exact",
+       "size"
+      ],
+      "adv": [
+       "merge"
+      ]
+     },
+     "hint": "Select Oval 2 and type 11 in the Format pane. Then open Merge Shapes.",
+     "checks": [
+      {
+       "type": "merged",
+       "label": "There is a green leaf",
+       "fail": "{got}.",
+       "slide": 1,
+       "op": "intersect",
+       "fill": "green"
+      },
+      {
+       "type": "exact",
+       "label": "The leaf has the right width",
+       "fail": "The leaf {got}.",
+       "slide": 1,
+       "of": {
+        "pic": "fz1"
+       },
+       "w": 5
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Good for the forest",
+      "[Shape Oval 2, slide 1: 11 cm from the left]",
+      "[Merge, slide 1: Oval 1, Oval 2, Intersect]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: customers in the shop and online",
+     "html": "<p>The two circles show customers in the shop and online. The middle shows people who do both.</p><ol><li>Use <strong>Fragment</strong> with <strong>Oval 1</strong> first and <strong>Oval 2</strong> second.</li><li>Open <strong>Shape Fill</strong>. Give the middle piece, <strong>Freeform 2</strong>, the colour <strong>Yellow</strong>.</li><li>Give the right piece, <strong>Freeform 3</strong>, the colour <strong>Green</strong>.</li><li>Save as <strong>customers</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Who buys our coffee?",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 1,
+          "x": 5,
+          "y": 5,
+          "w": 11,
+          "h": 11,
+          "text": "",
+          "fill": "blue",
+          "line": ""
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 12,
+          "y": 5,
+          "w": 11,
+          "h": 11,
+          "text": "",
+          "fill": "green",
+          "line": ""
+         },
+         {
+          "shape": "text",
+          "id": 3,
+          "x": 4.5,
+          "y": 16.6,
+          "w": 7,
+          "h": 1.2,
+          "text": "Only in the shop",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 4,
+          "x": 12.6,
+          "y": 16.6,
+          "w": 3,
+          "h": 1.2,
+          "text": "Both",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 5,
+          "x": 17.5,
+          "y": 16.6,
+          "w": 7,
+          "h": 1.2,
+          "text": "Only online",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place"
+      ],
+      "adv": [
+       "merge",
+       "freeform"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Freeform 1 is on the left, 2 is in the middle and 3 is on the right.",
+     "checks": [
+      {
+       "type": "merged",
+       "label": "There are three pieces",
+       "fail": "{got}.",
+       "slide": 1,
+       "op": "fragment",
+       "n": 3
+      },
+      {
+       "type": "adv",
+       "label": "The middle is yellow",
+       "fail": "{got}.",
+       "key": "zf",
+       "is": "yellow",
+       "slide": 1,
+       "of": {
+        "pic": "fz2"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The right piece is green",
+       "fail": "{got}.",
+       "key": "zf",
+       "is": "green",
+       "slide": 1,
+       "of": {
+        "pic": "fz3"
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as customers in the Work folder",
+       "fail": "Save the presentation as customers in the Work folder. Now the file {got}.",
+       "name": "customers",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Who buys our coffee?",
+      "[Merge, slide 1: Oval 1, Oval 2, Fragment]",
+      "[Set Freeform 2, slide 1: Fill color Yellow]",
+      "[Set Freeform 3, slide 1: Fill color Green]",
+      "[Save as customers in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: say what the middle means",
+      "note": "In a diagram with two circles, always write one word under the middle part. Without it, everybody guesses."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pictures-inside-letters",
+   "title": "Pictures inside Letters",
+   "summary": "Fill a big word with a picture.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One word, one picture",
+     "html": "<p>A big word with coffee beans inside is a strong start for a talk. It needs only one text box, one picture and one command.</p>",
+     "image": {
+      "src": "powerpoint-expert/a-picture-inside-letters.svg",
+      "alt": "Select the picture of coffee beans first, then the big letters CAFE. Intersect gives the word CAFE filled with coffee beans",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Insert > Text Box, then Merge Shapes",
+      "note": "Use a thick font, such as <strong>Arial Black</strong>, with 150 pt or more. Make the picture larger than the word. Click the picture first, then the text box."
+     },
+     "cheat": [
+      {
+       "code": "Picture first, then text",
+       "say": "The order for Intersect"
+      },
+      {
+       "code": "A thick font",
+       "say": "More of the picture is visible"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You select the text first and then the picture. You choose Intersect. What do you get?",
+     "options": [
+      "Letters in one colour, without the picture",
+      "A picture in the letters, as you wanted",
+      "A picture without letters",
+      "Two pictures"
+     ],
+     "answer": 0,
+     "explain": "The first object gives the look. So click the picture first.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Try it",
+     "html": "<p>Try it: open <strong>Merge Shapes</strong>. Choose <strong>Bean photo</strong> as the first shape and <strong>Big letters</strong> as the second. Click <strong>Intersect</strong>.</p><p>Undo it, and change the word in <strong>Shape Fill</strong> first.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "",
+        "pics": [
+         {
+          "pic": "beanphoto",
+          "x": 2.5,
+          "y": 4.8,
+          "w": 29,
+          "h": 12,
+          "alt": "Coffee beans"
+         },
+         {
+          "pic": "letters",
+          "x": 4,
+          "y": 6,
+          "w": 26,
+          "h": 9,
+          "alt": "",
+          "ad": {
+           "lw": "CAFE",
+           "zf": "orange"
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place",
+       "order"
+      ],
+      "adv": [
+       "merge",
+       "freeform"
+      ]
+     },
+     "after": "<p>The letters are a picture now. Nobody can correct a spelling mistake in them. So check the word before you merge.</p>",
+     "remember": [
+      "Select the picture first, then the text.",
+      "After that, the letters are a picture. Give it alt text."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Which font works best for a picture inside letters?",
+     "options": [
+      "A very thick one",
+      "A very thin one",
+      "A handwriting font",
+      "The smallest one"
+     ],
+     "answer": 0,
+     "explain": "Thick letters have more space for the picture.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "1. Write a [[short]] word.",
+      "2. Click the [[picture]].",
+      "3. Then click the [[text]].",
+      "4. Choose [[Intersect]].",
+      "5. Write the [[alt]] text."
+     ],
+     "extra": [
+      "Union",
+      "long"
+     ],
+     "explain": "A screen reader cannot read letters in a picture. The alt text says the word."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the picture is gone",
+     "html": "<p>Nadia merged the letters with the picture, and the picture was gone. She clicked the letters first.</p><ol><li>Do it in the right order: <strong>Bean photo</strong> first, <strong>Big letters</strong> second.</li><li>Choose <strong>Intersect</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "",
+        "pics": [
+         {
+          "pic": "beanphoto",
+          "x": 2.5,
+          "y": 4.8,
+          "w": 29,
+          "h": 12,
+          "alt": "Coffee beans"
+         },
+         {
+          "pic": "letters",
+          "x": 4,
+          "y": 6,
+          "w": 26,
+          "h": 9,
+          "alt": "",
+          "ad": {
+           "lw": "CAFE",
+           "zf": "orange"
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place"
+      ],
+      "adv": [
+       "merge"
+      ]
+     },
+     "hint": "Look at the first list in the box. It must say Bean photo.",
+     "checks": [
+      {
+       "type": "merged",
+       "label": "The beans are inside the word CAFE",
+       "fail": "{got}.",
+       "slide": 1,
+       "op": "intersect",
+       "photo": "beanphoto",
+       "letters": "CAFE"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: ",
+      "[Merge, slide 1: Bean photo, Big letters, Intersect]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a start slide",
+     "html": "<ol><li>Open <strong>Shape Fill</strong> and change the word to <strong>BEANS</strong>.</li><li>Put the photo into the letters.</li><li>Give the new object the alt text <strong>The word BEANS, filled with coffee beans</strong>.</li><li>Save as <strong>start-slide</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "",
+        "pics": [
+         {
+          "pic": "beanphoto",
+          "x": 2.5,
+          "y": 4.8,
+          "w": 29,
+          "h": 12,
+          "alt": "Coffee beans"
+         },
+         {
+          "pic": "letters",
+          "x": 4,
+          "y": 6,
+          "w": 26,
+          "h": 9,
+          "alt": "",
+          "ad": {
+           "lw": "CAFE",
+           "zf": "orange"
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place",
+       "alt"
+      ],
+      "adv": [
+       "freeform",
+       "merge"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Change the word first. After the merge, it is a picture.",
+     "checks": [
+      {
+       "type": "merged",
+       "label": "The beans are inside the word BEANS",
+       "fail": "{got}.",
+       "slide": 1,
+       "op": "intersect",
+       "photo": "beanphoto",
+       "letters": "BEANS"
+      },
+      {
+       "type": "altwords",
+       "label": "It has alt text with the word BEANS",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "fz1"
+       },
+       "has": [
+        "BEANS"
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as start-slide in the Work folder",
+       "fail": "Save the presentation as start-slide in the Work folder. Now the file {got}.",
+       "name": "start-slide",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: ",
+      "[Set Big letters, slide 1: Words BEANS]",
+      "[Merge, slide 1: Bean photo, Big letters, Intersect]",
+      "[Description of Freeform 1, slide 1: The word BEANS, filled with coffee beans]",
+      "[Save as start-slide in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: letters that you can still change",
+      "note": "Do you want to change the word later? Then use <strong>Shape Format</strong> &gt; <strong>Text Fill</strong> &gt; <strong>Picture</strong>. The text stays text."
+     }
+    }
+   ]
+  },
+  {
+   "id": "edit-points",
+   "title": "Edit Points: Change Any Shape",
+   "summary": "Move, add and smooth the corners of a shape.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Every shape is made of points",
+     "html": "<p>A rectangle is four points with lines between them. When you move one point, you get a new shape.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Edit Points",
+       "say": "The command that shows the corners of a shape, so that you can move them."
+      },
+      {
+       "word": "Freeform",
+       "say": "A shape that you draw or change yourself."
+      },
+      {
+       "word": "Smooth point",
+       "say": "A point where the line makes a curve."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/edit-points.svg",
+      "alt": "A rectangle has four corner points. When you move the point at the top right down, you get a new shape. A smooth point makes a curve",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Shape Format > Edit Shape > Edit Points",
+      "note": "Drag a black point. Right-click a point for <strong>Add Point</strong>, <strong>Delete Point</strong> and <strong>Smooth Point</strong>. Press <kbd>Esc</kbd> to stop."
+     },
+     "cheat": [
+      {
+       "code": "Edit Shape > Edit Points",
+       "say": "Shows the black points"
+      },
+      {
+       "code": "Right-click a point",
+       "say": "Add, delete or smooth it"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You move the top left point of a rectangle to the right. What do you get?",
+     "options": [
+      "A shape with one sloping side",
+      "A rectangle with more width",
+      "A circle",
+      "Two shapes"
+     ],
+     "answer": 0,
+     "explain": "Only this corner moves. The two lines at this corner follow.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Move the points",
+     "html": "<p>Try it: open <strong>Edit Points</strong>. Drag point 2 down. Then choose point 2 in the list and click <strong>Smooth Point</strong>.</p><p>Click <strong>Add Point</strong> and drag the new point.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A rectangle",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 7,
+          "y": 6,
+          "w": 16,
+          "h": 9,
+          "text": "",
+          "fill": "blue",
+          "line": ""
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place"
+      ],
+      "adv": [
+       "points",
+       "freeform"
+      ]
+     },
+     "after": "<p>After the first change, the shape has a new name: Freeform. PowerPoint does the same.</p>",
+     "remember": [
+      "Add points only where you need them.",
+      "Fewer points make a cleaner shape."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A shape has five points. You delete one. How many sides has the new shape?",
+     "options": [
+      "Four",
+      "Five",
+      "Six",
+      "None"
+     ],
+     "answer": 0,
+     "explain": "Between two points there is always one line. Four points make four sides.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the commands.",
+     "code": [
+      "See the points: [[Edit]] Points",
+      "One more corner: [[Add]] Point",
+      "A curve: [[Smooth]] Point",
+      "One corner less: [[Delete]] Point"
+     ],
+     "extra": [
+      "Print",
+      "Copy"
+     ],
+     "explain": "In PowerPoint, right-click exactly on the point."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a dip in the line",
+     "html": "<p>The blue area should go up in a straight line. One point in the middle pulls it down.</p><ol><li>Delete <strong>point 2</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "We sell more every month",
+        "pics": [
+         {
+          "pic": "fz1",
+          "x": 4,
+          "y": 6,
+          "w": 20,
+          "h": 9,
+          "alt": "A blue area that goes up",
+          "ad": {
+           "zf": "blue",
+           "pts": [
+            [
+             0,
+             0.9
+            ],
+            [
+             0.5,
+             0.95
+            ],
+            [
+             1,
+             0
+            ],
+            [
+             1,
+             1
+            ],
+            [
+             0,
+             1
+            ]
+           ]
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place"
+      ],
+      "adv": [
+       "points"
+      ]
+     },
+     "hint": "Choose Point 2 in the list. Then click Delete Point.",
+     "checks": [
+      {
+       "type": "corners",
+       "label": "The shape has four points and goes straight up",
+       "fail": "{got}.",
+       "slide": 1,
+       "n": 4,
+       "at": [
+        [
+         4,
+         14.1
+        ],
+        [
+         24,
+         6
+        ]
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: We sell more every month",
+      "[Edit Points, slide 1: Freeform 1, delete 2]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a sign that points to the right",
+     "html": "<p>Make a sign with a tip on the right side.</p><ol><li>Choose <strong>point 2</strong> of the rectangle and click <strong>Add Point</strong>. The new point 3 is in the middle of the right side.</li><li>Move point 3 to <strong>24 cm</strong> from the left. It stays at <strong>9.5 cm</strong> from the top.</li><li>Save as <strong>sign</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "This way to the roastery",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 5,
+          "y": 7,
+          "w": 15,
+          "h": 5,
+          "text": "",
+          "fill": "green",
+          "line": ""
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place"
+      ],
+      "adv": [
+       "points",
+       "freeform"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Point 2 is at the top right. A new point comes after it.",
+     "checks": [
+      {
+       "type": "corners",
+       "label": "The sign has five points and a tip at 24 cm",
+       "fail": "{got}.",
+       "slide": 1,
+       "n": 5,
+       "at": [
+        [
+         24,
+         9.5
+        ],
+        [
+         20,
+         7
+        ],
+        [
+         20,
+         12
+        ]
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as sign in the Work folder",
+       "fail": "Save the presentation as sign in the Work folder. Now the file {got}.",
+       "name": "sign",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: This way to the roastery",
+      "[Edit Points, slide 1: Rectangle 1, add after 2 at 24, 9.5]",
+      "[Save as sign in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: trace a picture",
+      "note": "Put a photo on the slide and draw over it with <strong>Insert</strong> &gt; <strong>Shapes</strong> &gt; <strong>Freeform</strong>. Correct the line with Edit Points. Then delete the photo."
+     }
+    }
+   ]
+  },
+  {
+   "id": "an-icon-set",
+   "title": "An Icon Set That Belongs Together",
+   "summary": "Give all the icons one style, one weight, one colour and one size.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Small pictures, big mess",
+     "html": "<p>Icons from five websites have five styles. It looks as if five people made the slide. A professional uses one set.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Icon set",
+       "say": "Icons with the same style, line weight, colour and size."
+      },
+      {
+       "word": "Line weight",
+       "say": "How thick a line is, in points."
+      },
+      {
+       "word": "SVG",
+       "say": "A picture made of lines and shapes. It stays sharp at every size."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/an-icon-set.svg",
+      "alt": "Two rows of icons. On the left every icon is different: thick, thin, solid, large, small and in other colours. On the right all have the same style, weight, colour and size",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Insert > Icons",
+      "note": "Choose the icons from one collection. Select them all, and set <strong>Graphics Fill</strong>, <strong>Graphics Outline</strong> and the size on <strong>Graphics Format</strong>. The icon library is part of Microsoft 365."
+     },
+     "cheat": [
+      {
+       "code": "Style, weight, colour, size",
+       "say": "The four things that must be the same"
+      },
+      {
+       "code": "Graphics Format",
+       "say": "The tab for icons"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which icon belongs to a set of thin green line icons?",
+     "options": [
+      "A thin green line icon of the same size",
+      "A solid green icon",
+      "A thick green line icon of the same size",
+      "A photo of a cup"
+     ],
+     "answer": 0,
+     "explain": "Style, weight, colour and size are the same.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "From mixed to matching",
+     "html": "<p>Try it: open <strong>Icons</strong>. Choose an icon in the list <strong>Object</strong> and change its style, line weight and colour.</p><p>Then click <strong>Give This Look to All Icons</strong>. PowerPoint has no button like this. There, select all the icons and change them together.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Three icons",
+        "pics": [
+         {
+          "pic": "ic_cup",
+          "x": 4,
+          "y": 6,
+          "w": 6,
+          "h": 6,
+          "alt": "",
+          "ad": {
+           "ico": "red",
+           "iw": 5
+          }
+         },
+         {
+          "pic": "ic_van",
+          "x": 13,
+          "y": 8,
+          "w": 3,
+          "h": 3,
+          "alt": "",
+          "ad": {
+           "gst": "solid",
+           "ico": "blue"
+          }
+         },
+         {
+          "pic": "ic_leaf",
+          "x": 20,
+          "y": 6,
+          "w": 5,
+          "h": 5,
+          "alt": ""
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "size",
+       "place"
+      ],
+      "adv": [
+       "icons"
+      ]
+     },
+     "after": "<p>Now they look like one family.</p>",
+     "remember": [
+      "Use one icon set for the whole presentation.",
+      "An icon needs a word beside it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "There is a small van beside your phone number, and no words. What do people think?",
+     "options": [
+      "They must guess: a delivery? a taxi? a repair?",
+      "Everybody knows that it means delivery",
+      "They do not see it",
+      "They call at once"
+     ],
+     "answer": 0,
+     "explain": "An icon helps the eye, but a word gives the meaning. Use both.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules for an icon set.",
+     "code": [
+      "One [[style]]: line or solid",
+      "One line [[weight]]",
+      "One [[colour]]",
+      "One [[size]]",
+      "A [[word]] beside it"
+     ],
+     "extra": [
+      "song",
+      "photo"
+     ],
+     "explain": "You can check the size on the Graphics Format tab, at the right."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: one is different",
+     "html": "<p>One of the four icons does not belong to the set.</p><ol><li>Give it the style <strong>Line</strong> and the colour <strong>Dark Teal</strong>, like the others.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Four ways to get our coffee",
+        "pics": [
+         {
+          "pic": "ic_shop",
+          "x": 4,
+          "y": 7,
+          "w": 4,
+          "h": 4,
+          "alt": ""
+         },
+         {
+          "pic": "ic_van",
+          "x": 11,
+          "y": 7,
+          "w": 4,
+          "h": 4,
+          "alt": ""
+         },
+         {
+          "pic": "ic_cup",
+          "x": 18,
+          "y": 7,
+          "w": 4,
+          "h": 4,
+          "alt": "",
+          "ad": {
+           "gst": "solid",
+           "ico": "red"
+          }
+         },
+         {
+          "pic": "ic_clock",
+          "x": 25,
+          "y": 7,
+          "w": 4,
+          "h": 4,
+          "alt": ""
+         },
+         {
+          "shape": "text",
+          "id": 1,
+          "x": 4.5,
+          "y": 12,
+          "w": 5,
+          "h": 1.2,
+          "text": "In the shop",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 2,
+          "x": 11.4,
+          "y": 12,
+          "w": 4,
+          "h": 1.2,
+          "text": "By van",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 3,
+          "x": 18.4,
+          "y": 12,
+          "w": 4,
+          "h": 1.2,
+          "text": "In a cafe",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 4,
+          "x": 24.7,
+          "y": 12,
+          "w": 5,
+          "h": 1.2,
+          "text": "At any time",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "size",
+       "place"
+      ],
+      "adv": [
+       "icons"
+      ]
+     },
+     "hint": "It is the red one. Choose it in the list Object.",
+     "checks": [
+      {
+       "type": "iconset",
+       "label": "The four icons look like one set",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": [
+        "shop",
+        "van",
+        "cup",
+        "clock"
+       ],
+       "want": {
+        "gst": "line",
+        "ico": "teal",
+        "iw": 2
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Four ways to get our coffee",
+      "[Set Cup icon, slide 1: Style Line; Icon color Dark Teal]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three reasons",
+     "html": "<ol><li>Insert the icons <strong>Bean</strong> and <strong>Clock</strong>.</li><li>Move Bean to <strong>14.5 cm</strong> and Clock to <strong>24 cm</strong> from the left. Both are <strong>6 cm</strong> from the top.</li><li>All three icons: style <strong>Line</strong>, weight <strong>3 pt</strong>, colour <strong>Green</strong>, size <strong>5 x 5 cm</strong>.</li><li>Save as <strong>three-reasons</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "What makes our coffee good",
+        "pics": [
+         {
+          "pic": "ic_leaf",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "h": 5,
+          "alt": "",
+          "ad": {
+           "iw": 4,
+           "ico": "red"
+          }
+         },
+         {
+          "shape": "text",
+          "id": 1,
+          "x": 5.8,
+          "y": 12,
+          "w": 5,
+          "h": 1.2,
+          "text": "Clean farms",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 2,
+          "x": 14.6,
+          "y": 12,
+          "w": 5,
+          "h": 1.2,
+          "text": "Good beans",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 3,
+          "x": 23.6,
+          "y": 12,
+          "w": 5,
+          "h": 1.2,
+          "text": "Slow roasting",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "size",
+       "place",
+       "exact"
+      ],
+      "adv": [
+       "icons"
+      ],
+      "ad": {
+       "icl": [
+        "bean",
+        "clock",
+        "jar"
+       ]
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Repair the leaf first: it already has the right size. Then give its look to all icons.",
+     "checks": [
+      {
+       "type": "iconset",
+       "label": "Three icons, all with the same look",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": [
+        "leaf",
+        "bean",
+        "clock"
+       ],
+       "want": {
+        "gst": "line",
+        "ico": "green",
+        "iw": 3,
+        "w": 5
+       }
+      },
+      {
+       "type": "exact",
+       "label": "The bean is in its place",
+       "fail": "The bean {got}.",
+       "slide": 1,
+       "of": {
+        "pic": "ic_bean"
+       },
+       "x": 14.5,
+       "y": 6
+      },
+      {
+       "type": "exact",
+       "label": "The clock is in its place",
+       "fail": "The clock {got}.",
+       "slide": 1,
+       "of": {
+        "pic": "ic_clock"
+       },
+       "x": 24,
+       "y": 6
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as three-reasons in the Work folder",
+       "fail": "Save the presentation as three-reasons in the Work folder. Now the file {got}.",
+       "name": "three-reasons",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: What makes our coffee good",
+      "[Insert Icon, slide 1: Bean, 14.5, 6]",
+      "[Insert Icon, slide 1: Clock, 24, 6]",
+      "[Set Leaf icon, slide 1: Line weight 3 pt; Icon color Green]",
+      "[Look of Leaf icon to all icons, slide 1]",
+      "[Save as three-reasons in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: make a slide of icons",
+      "note": "Put twenty icons of one set on a hidden slide in your template. Then everybody in the company uses the same ones."
+     }
+    }
+   ]
+  },
+  {
+   "id": "remove-the-background",
+   "title": "Remove the Background of a Photo",
+   "summary": "Cut out the main thing and correct the edges.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Only the cup",
+     "html": "<p>A photo has a wall, a table and a lamp. You need only the cup. PowerPoint can take the rest away. But it only guesses, so you must help.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Remove Background",
+       "say": "The command that takes away the part of a photo behind the main thing."
+      },
+      {
+       "word": "Cut-out",
+       "say": "The main thing of a photo without its background."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/remove-background.svg",
+      "alt": "Three steps. The photo: wall, table, lamp, cup and spoon. First guess: purple goes away, but the spoon and the lamp are wrong. Corrected: keep the spoon, remove the lamp",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Picture Format > Remove Background",
+      "note": "Use <strong>Mark Areas to Keep</strong> and <strong>Mark Areas to Remove</strong>. Draw a short line over the area. Then click <strong>Keep Changes</strong>. In some new versions, a window with other buttons opens."
+     },
+     "cheat": [
+      {
+       "code": "Purple",
+       "say": "This part goes away"
+      },
+      {
+       "code": "Mark Areas to Keep",
+       "say": "Bring a part back"
+      },
+      {
+       "code": "Mark Areas to Remove",
+       "say": "Take a part away"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The handle of the cup is purple. What does this mean?",
+     "options": [
+      "It will go away",
+      "It will stay",
+      "It is the most important part",
+      "The photo is broken"
+     ],
+     "answer": 0,
+     "explain": "Purple parts go away. Use Mark Areas to Keep on the handle.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Help the program",
+     "html": "<p>Try it: open <strong>Remove Background</strong> and click the button. The spoon is purple, and the lamp is not. Both are wrong.</p><p>Click <strong>Mark Areas to Keep</strong> and then the spoon. Click <strong>Mark Areas to Remove</strong> and then the lamp.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Take a break",
+        "pics": [
+         {
+          "pic": "cupphoto",
+          "x": 4,
+          "y": 5.5,
+          "w": 18,
+          "h": 12,
+          "alt": "A red cup of coffee with a spoon"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place",
+       "size"
+      ],
+      "adv": [
+       "removebg"
+      ]
+     },
+     "after": "<p>The result is on the slide at once. In PowerPoint, click <strong>Keep Changes</strong>.</p>",
+     "remember": [
+      "The first guess is never perfect. Look at the edges.",
+      "A cut-out needs a quiet background."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Which photo is easiest to cut out?",
+     "options": [
+      "A red cup in front of a white wall",
+      "A white cup in front of a white wall",
+      "A cat in long grass",
+      "Twenty people in a street"
+     ],
+     "answer": 0,
+     "explain": "Strong colours and a quiet background help. Hair and grass are hard.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "1. [[Remove]] Background",
+      "2. Look at the [[purple]] parts.",
+      "3. Mark areas to [[keep]].",
+      "4. Mark areas to [[remove]].",
+      "5. [[Keep]] Changes"
+     ],
+     "extra": [
+      "green",
+      "Print"
+     ],
+     "explain": "Zoom in and look at the edges before you finish."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a cup without a spoon",
+     "html": "<p>Tom clicked the button and did not look. The spoon is gone, and a lamp hangs in the air.</p><ol><li>Keep the <strong>spoon</strong>.</li><li>Remove the <strong>lamp</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Take a break",
+        "pics": [
+         {
+          "pic": "cupphoto",
+          "x": 4,
+          "y": 5.5,
+          "w": 18,
+          "h": 12,
+          "alt": "A red cup of coffee with a spoon",
+          "ad": {
+           "rb": {
+            "k": [],
+            "r": []
+           }
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place"
+      ],
+      "adv": [
+       "removebg"
+      ]
+     },
+     "hint": "Choose the tool first. Then click the part, or its button.",
+     "checks": [
+      {
+       "type": "cutout",
+       "label": "The cup and the spoon are there, and nothing else",
+       "fail": "{got}.",
+       "slide": 1,
+       "photo": "cupphoto"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Take a break",
+      "[Remove Background, slide 1: Cup photo; keep spoon; remove lamp]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a bag for the online shop",
+     "html": "<ol><li>Remove the background of the photo.</li><li>Only the bag and its label may stay.</li><li>Move the photo to <strong>14 cm</strong> from the left.</li><li>Save as <strong>shop-bag</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "New: Morning Roast",
+        "pics": [
+         {
+          "pic": "bagphoto",
+          "x": 8,
+          "y": 5,
+          "w": 18,
+          "h": 12,
+          "alt": "A brown bag of coffee with a green bean on the label"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place",
+       "exact",
+       "size"
+      ],
+      "adv": [
+       "removebg"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "The label is purple at first, and the plant is not.",
+     "checks": [
+      {
+       "type": "cutout",
+       "label": "Only the bag and its label are there",
+       "fail": "{got}.",
+       "slide": 1,
+       "photo": "bagphoto"
+      },
+      {
+       "type": "exact",
+       "label": "The photo is in its place",
+       "fail": "The photo {got}.",
+       "slide": 1,
+       "of": {
+        "pic": "bagphoto"
+       },
+       "x": 14
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as shop-bag in the Work folder",
+       "fail": "Save the presentation as shop-bag in the Work folder. Now the file {got}.",
+       "name": "shop-bag",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: New: Morning Roast",
+      "[Remove Background, slide 1: Bag photo; keep label; remove plant]",
+      "[Picture Bag photo, slide 1: 14 cm from the left]",
+      "[Save as shop-bag in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: keep it honest",
+      "note": "A cut-out is fine for a cup. Do not use it to put people into places where they never were."
+     }
+    }
+   ]
+  },
+  {
+   "id": "a-road-map",
+   "title": "A Road Map on One Slide",
+   "summary": "Show who does what, and when.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The whole plan at a glance",
+     "html": "<p>Managers ask: when are you ready, and who does what? A road map answers both questions on one slide.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Road map",
+       "say": "A plan on one page: who does what, and when."
+      },
+      {
+       "word": "Milestone",
+       "say": "One important day in a plan. It is often shown as a diamond."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/a-road-map.svg",
+      "alt": "A road map from January to April. Shop: build, January to February. Team: hire and train, February and March. Menu: test, March to April. A red diamond at the end of April is the opening day. A row is a team, a bar shows how long, a diamond is one important day",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Insert > Shapes, and Shape Format > Size",
+      "note": "Draw one bar for each job. Type its place and width in the <strong>Format</strong> pane, so that it starts and ends at the right month."
+     },
+     "cheat": [
+      {
+       "code": "Row",
+       "say": "One team or one topic"
+      },
+      {
+       "code": "Bar",
+       "say": "Its length is the time"
+      },
+      {
+       "code": "Diamond",
+       "say": "One important day"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A job starts in February and ends in March. Each month is 6.5 cm wide. How wide is its bar?",
+     "options": [
+      "13 cm",
+      "6.5 cm",
+      "19.5 cm",
+      "3 cm"
+     ],
+     "answer": 0,
+     "explain": "Two months: 2 x 6.5 = 13 cm. When the length is right, people can trust the picture.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Read the plan",
+     "html": "<p>Try it: select <strong>Rectangle 9</strong> and look at its place in the Format pane. February starts at 13.5 cm. Make the bar longer: how wide is it when the job ends in April?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Station Road opens on 26 April",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 7,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "January",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 13.5,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "February",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 20,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "March",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 26.5,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "April",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "text",
+          "id": 5,
+          "x": 1.6,
+          "y": 7.6,
+          "w": 5,
+          "h": 1.2,
+          "text": "Shop",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 6,
+          "x": 1.6,
+          "y": 10.6,
+          "w": 5,
+          "h": 1.2,
+          "text": "Team",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 7,
+          "x": 1.6,
+          "y": 13.6,
+          "w": 5,
+          "h": 1.2,
+          "text": "Menu",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "rect",
+          "id": 8,
+          "x": 7,
+          "y": 7.2,
+          "w": 13,
+          "h": 2,
+          "text": "Build and paint",
+          "fill": "paleblue",
+          "line": "deep",
+          "ts": 18,
+          "tc": "black"
+         },
+         {
+          "shape": "rect",
+          "id": 9,
+          "x": 13.5,
+          "y": 10.2,
+          "w": 13,
+          "h": 2,
+          "text": "Find and train people",
+          "fill": "palegreen",
+          "line": "deep",
+          "ts": 18,
+          "tc": "black"
+         },
+         {
+          "shape": "rect",
+          "id": 10,
+          "x": 20,
+          "y": 13.2,
+          "w": 9.75,
+          "h": 2,
+          "text": "Test the menu",
+          "fill": "paleyellow",
+          "line": "deep",
+          "ts": 18,
+          "tc": "black"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place",
+       "size",
+       "exact"
+      ]
+     },
+     "after": "<p>From the start of February to the end of April are three months: 19.5 cm.</p>",
+     "remember": [
+      "A road map shows weeks or months, not every day.",
+      "One row for each team, not more than five rows."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Your plan has 45 jobs. How do you show it to the managers?",
+     "options": [
+      "Four rows with the big jobs, and a list of all jobs in the appendix",
+      "45 rows with small letters, so that every job is on the slide",
+      "45 slides",
+      "Only the last job"
+     ],
+     "answer": 0,
+     "explain": "A road map is an overview. The details are for the team.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules for a road map.",
+     "code": [
+      "One [[row]] for each team",
+      "Long bar = long [[time]]",
+      "A [[diamond]] is one day",
+      "Three to [[five]] rows"
+     ],
+     "extra": [
+      "song",
+      "fifty"
+     ],
+     "explain": "The title says the end: what is ready, and when."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: too early",
+     "html": "<p>The team tests the menu in <strong>March and April</strong>. But the bar <strong>Test the menu</strong> starts in February.</p><ol><li>Move the bar to the start of March, at <strong>20 cm</strong> from the left.</li><li>Do not change its width.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Station Road opens on 26 April",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 7,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "January",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 13.5,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "February",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 20,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "March",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 26.5,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "April",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "text",
+          "id": 5,
+          "x": 1.6,
+          "y": 7.6,
+          "w": 5,
+          "h": 1.2,
+          "text": "Shop",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 6,
+          "x": 1.6,
+          "y": 10.6,
+          "w": 5,
+          "h": 1.2,
+          "text": "Team",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 7,
+          "x": 1.6,
+          "y": 13.6,
+          "w": 5,
+          "h": 1.2,
+          "text": "Menu",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "rect",
+          "id": 8,
+          "x": 7,
+          "y": 7.2,
+          "w": 13,
+          "h": 2,
+          "text": "Build and paint",
+          "fill": "paleblue",
+          "line": "deep",
+          "ts": 18,
+          "tc": "black"
+         },
+         {
+          "shape": "rect",
+          "id": 9,
+          "x": 13.5,
+          "y": 10.2,
+          "w": 13,
+          "h": 2,
+          "text": "Find and train people",
+          "fill": "palegreen",
+          "line": "deep",
+          "ts": 18,
+          "tc": "black"
+         },
+         {
+          "shape": "rect",
+          "id": 10,
+          "x": 13.5,
+          "y": 13.2,
+          "w": 9.75,
+          "h": 2,
+          "text": "Test the menu",
+          "fill": "paleyellow",
+          "line": "deep",
+          "ts": 18,
+          "tc": "black"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place",
+       "size",
+       "exact"
+      ]
+     },
+     "hint": "Select the bar and type 20 in the Format pane.",
+     "checks": [
+      {
+       "type": "exact",
+       "label": "The bar starts in March",
+       "fail": "The bar {got}.",
+       "slide": 1,
+       "of": {
+        "id": 10
+       },
+       "x": 20,
+       "y": 13.2,
+       "w": 9.75
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Station Road opens on 26 April",
+      "[Shape Rectangle 10, slide 1: 20 cm from the left]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: finish the road map",
+     "html": "<p>Each month is <strong>6.5 cm</strong> wide. January starts at 7 cm, February at 13.5 cm, March at 20 cm and April at 26.5 cm.</p><ol><li><strong>Take photos</strong> is in February and March. Move the bar and change its width.</li><li><strong>Order</strong> is only in March. Move the bar.</li><li>Insert the shape <strong>Decision</strong> for the first day. It is <strong>2 x 2 cm</strong>, <strong>27 cm</strong> from the left and <strong>16 cm</strong> from the top. Fill: <strong>Red</strong>.</li><li>Save as <strong>road-map</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The online shop starts in April",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 1,
+          "x": 7,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "January",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 13.5,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "February",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 20,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "March",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 26.5,
+          "y": 5,
+          "w": 6.5,
+          "h": 1.4,
+          "text": "April",
+          "fill": "deep",
+          "line": "white",
+          "ts": 18
+         },
+         {
+          "shape": "text",
+          "id": 5,
+          "x": 1.6,
+          "y": 7.6,
+          "w": 5,
+          "h": 1.2,
+          "text": "Website",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 6,
+          "x": 1.6,
+          "y": 10.6,
+          "w": 5,
+          "h": 1.2,
+          "text": "Photos",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 7,
+          "x": 1.6,
+          "y": 13.6,
+          "w": 5,
+          "h": 1.2,
+          "text": "Boxes",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "rect",
+          "id": 8,
+          "x": 7,
+          "y": 7.2,
+          "w": 19.5,
+          "h": 2,
+          "text": "Build and test",
+          "fill": "paleblue",
+          "line": "deep",
+          "ts": 18,
+          "tc": "black"
+         },
+         {
+          "shape": "rect",
+          "id": 9,
+          "x": 7,
+          "y": 10.2,
+          "w": 6.5,
+          "h": 2,
+          "text": "Take photos",
+          "fill": "palegreen",
+          "line": "deep",
+          "ts": 18,
+          "tc": "black"
+         },
+         {
+          "shape": "rect",
+          "id": 10,
+          "x": 7,
+          "y": 13.2,
+          "w": 6.5,
+          "h": 2,
+          "text": "Order",
+          "fill": "paleyellow",
+          "line": "deep",
+          "ts": 18,
+          "tc": "black"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place",
+       "size",
+       "exact",
+       "shape",
+       "fill"
+      ],
+      "shapes": [
+       "diamond",
+       "rect"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Two months are 13 cm. Type the numbers in the Format pane.",
+     "checks": [
+      {
+       "type": "exact",
+       "label": "Take photos is in February and March",
+       "fail": "The bar {got}.",
+       "slide": 1,
+       "of": {
+        "id": 9
+       },
+       "x": 13.5,
+       "w": 13
+      },
+      {
+       "type": "exact",
+       "label": "Order is in March",
+       "fail": "The bar {got}.",
+       "slide": 1,
+       "of": {
+        "id": 10
+       },
+       "x": 20,
+       "w": 6.5
+      },
+      {
+       "type": "exact",
+       "label": "The first day is a red diamond in April",
+       "fail": "The diamond {got}.",
+       "slide": 1,
+       "of": {
+        "kind": "diamond"
+       },
+       "x": 27,
+       "y": 16,
+       "w": 2,
+       "h": 2,
+       "fill": "red"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as road-map in the Work folder",
+       "fail": "Save the presentation as road-map in the Work folder. Now the file {got}.",
+       "name": "road-map",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: The online shop starts in April",
+      "[Shape Rectangle 9, slide 1: 13 cm wide, 13.5 cm from the left]",
+      "[Shape Rectangle 10, slide 1: 20 cm from the left]",
+      "[Insert Decision on slide 1]",
+      "[Shape Decision 11, slide 1: 2 cm wide, 2 cm high, 27 cm from the left, 16 cm from the top, Fill Red]",
+      "[Save as road-map in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: add a line for today",
+      "note": "In a meeting, draw a thin red line at today’s date. Everybody sees at once what is late."
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-3-quiz-and-project",
+   "title": "Section 3 Quiz and Project",
+   "summary": "Test yourself, then draw the graphics for a recycling centre.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>Now you can:</p><ul><li>join, cut and split shapes</li><li>put a picture into letters</li><li>change a shape with its points</li><li>make an icon set</li><li>cut out a photo and draw a road map</li></ul><p>This lesson has a short quiz and a project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command makes one shape from two and keeps everything?",
+     "options": [
+      "Union",
+      "Intersect",
+      "Subtract",
+      "Fragment"
+     ],
+     "answer": 0,
+     "explain": "Union joins the shapes.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "With Subtract, it does not matter which shape you select first.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. The first shape stays. The second is cut out of it."
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the best way to get a leaf from two circles?",
+     "options": [
+      "Move them so that they overlap, then Intersect",
+      "Union, then Smooth Point",
+      "Group them",
+      "Combine them, and then save them as a picture"
+     ],
+     "answer": 0,
+     "explain": "The overlap of two circles has the shape of a leaf.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You put a picture into the word SALE. A week later you want the word SALES. What do you do?",
+     "options": [
+      "Make it again, because the letters are now a picture",
+      "Click behind the last letter and type an S",
+      "Use Find and Replace",
+      "Use Spelling"
+     ],
+     "answer": 0,
+     "explain": "After the merge, the letters are not text any more.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What must be the same in an icon set?",
+     "options": [
+      "Style, weight, colour and size",
+      "Only the colour",
+      "Only the file name",
+      "The file name and the colour"
+     ],
+     "answer": 0,
+     "explain": "If one of the four is different, the icon looks wrong.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "In Remove Background, purple parts stay.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Purple parts go away."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the table.",
+     "code": [
+      "Overlap only: [[Intersect]]",
+      "All pieces: [[Fragment]]",
+      "A curve: [[Smooth]] Point",
+      "One day in a plan: [[diamond]]",
+      "A job in a plan: [[bar]]"
+     ],
+     "extra": [
+      "Print",
+      "song"
+     ],
+     "explain": "Five words from five lessons."
+    },
+    {
+     "type": "code",
+     "title": "Project: Wren Street Recycling Centre",
+     "html": "<p>Make the graphics for the talk of the recycling centre.</p><ol><li>Slide 2: insert the icons <strong>Can</strong> and <strong>Jar</strong>. All three icons: style <strong>Line</strong>, <strong>2 pt</strong>, <strong>Green</strong>, <strong>5 x 5 cm</strong>. [4]</li><li>Slide 2: move Can to <strong>14.5 cm</strong> and Jar to <strong>23.5 cm</strong> from the left, both 6 cm from the top. [2]</li><li>Slide 3: put the photo of the cans into the letters <strong>CANS</strong>. [2]</li><li>Slide 4: remove the background. The bottle and its cap stay. [2]</li><li>Slide 5: cut the white circle out of the green shape. [1]</li><li>Save as <strong>wren-street</strong> in the <strong>Work</strong> folder. [1]</li></ol><p>12 marks.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Bring it here, use it again",
+        "subtitle": "Wren Street Recycling Centre"
+       },
+       {
+        "layout": "only",
+        "title": "What you can bring",
+        "pics": [
+         {
+          "pic": "ic_paper",
+          "x": 5,
+          "y": 6,
+          "w": 5,
+          "h": 5,
+          "alt": "",
+          "ad": {
+           "gst": "solid",
+           "ico": "orange"
+          }
+         },
+         {
+          "shape": "text",
+          "id": 1,
+          "x": 6.2,
+          "y": 12,
+          "w": 4,
+          "h": 1.2,
+          "text": "Paper",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 2,
+          "x": 15.4,
+          "y": 12,
+          "w": 4,
+          "h": 1.2,
+          "text": "Cans",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         },
+         {
+          "shape": "text",
+          "id": 3,
+          "x": 24.2,
+          "y": 12,
+          "w": 4,
+          "h": 1.2,
+          "text": "Glass",
+          "fill": "",
+          "line": "",
+          "ts": 20
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "",
+        "pics": [
+         {
+          "pic": "canphoto",
+          "x": 2.5,
+          "y": 4.8,
+          "w": 29,
+          "h": 12,
+          "alt": "Many cans"
+         },
+         {
+          "pic": "letters",
+          "x": 4,
+          "y": 6,
+          "w": 26,
+          "h": 9,
+          "alt": "",
+          "ad": {
+           "lw": "CANS",
+           "zf": "orange"
+          }
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Glass bottles: take off the cap",
+        "pics": [
+         {
+          "pic": "bottlephoto",
+          "x": 4,
+          "y": 5.5,
+          "w": 18,
+          "h": 12,
+          "alt": "A green bottle with a blue cap"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Come in here",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 5,
+          "y": 6,
+          "w": 15,
+          "h": 8,
+          "text": "",
+          "fill": "green",
+          "line": ""
+         },
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 7,
+          "y": 8,
+          "w": 4,
+          "h": 4,
+          "text": "",
+          "fill": "white",
+          "line": ""
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "place",
+       "size",
+       "exact"
+      ],
+      "adv": [
+       "icons",
+       "merge",
+       "removebg"
+      ],
+      "ad": {
+       "icl": [
+        "can",
+        "jar",
+        "leaf"
+       ]
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Repair the paper icon first and give its look to all. On slide 3, choose the photo first.",
+     "checks": [
+      {
+       "type": "iconset",
+       "label": "Slide 2 has three icons with one look",
+       "fail": "{got}.",
+       "slide": 2,
+       "of": [
+        "paper",
+        "can",
+        "jar"
+       ],
+       "want": {
+        "gst": "line",
+        "ico": "green",
+        "iw": 2,
+        "w": 5
+       }
+      },
+      {
+       "type": "exact",
+       "label": "The can is in its place",
+       "fail": "The can {got}.",
+       "slide": 2,
+       "of": {
+        "pic": "ic_can"
+       },
+       "x": 14.5,
+       "y": 6
+      },
+      {
+       "type": "exact",
+       "label": "The jar is in its place",
+       "fail": "The jar {got}.",
+       "slide": 2,
+       "of": {
+        "pic": "ic_jar"
+       },
+       "x": 23.5,
+       "y": 6
+      },
+      {
+       "type": "merged",
+       "label": "The cans are inside the letters",
+       "fail": "{got}.",
+       "slide": 3,
+       "op": "intersect",
+       "photo": "canphoto",
+       "letters": "CANS"
+      },
+      {
+       "type": "cutout",
+       "label": "Only the bottle and its cap are left",
+       "fail": "{got}.",
+       "slide": 4,
+       "photo": "bottlephoto"
+      },
+      {
+       "type": "merged",
+       "label": "The green shape has a hole",
+       "fail": "{got}.",
+       "slide": 5,
+       "op": "subtract",
+       "fill": "green"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as wren-street in the Work folder",
+       "fail": "Save the presentation as wren-street in the Work folder. Now the file {got}.",
+       "name": "wren-street",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Bring it here, use it again",
+      "Subtitle: Wren Street Recycling Centre",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: What you can bring",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: ",
+      "Slide 4",
+      "Layout: Title Only",
+      "Title: Glass bottles: take off the cap",
+      "Slide 5",
+      "Layout: Title Only",
+      "Title: Come in here",
+      "[Insert Icon, slide 2: Can, 14.5, 6]",
+      "[Insert Icon, slide 2: Jar, 23.5, 6]",
+      "[Set Paper icon, slide 2: Style Line; Icon color Green]",
+      "[Look of Paper icon to all icons, slide 2]",
+      "[Merge, slide 3: Can photo, Big letters, Intersect]",
+      "[Remove Background, slide 4: Bottle photo; keep cap; remove box]",
+      "[Merge, slide 5: Rounded Rectangle 1, Oval 2, Subtract]",
+      "[Save as wren-street in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: check at a distance",
+      "note": "Look at your graphics from three metres. If you cannot see what they are, make them simpler."
+     },
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "html": "<p>Do the same project in the real program.</p><ol><li>Download the practice file and open it.</li><li>Slide 2: <strong>Insert</strong> &gt; <strong>Icons</strong>. Search for a can and a jar.</li><li>Slide 3: click the photo, hold <kbd>Shift</kbd>, click the letters. Then <strong>Merge Shapes</strong> &gt; <strong>Intersect</strong>.</li><li>Slide 4: <strong>Picture Format</strong> &gt; <strong>Remove Background</strong>.</li><li>Slide 5: <strong>Merge Shapes</strong> &gt; <strong>Subtract</strong>.</li></ol>",
+     "after": "<p>Compare your work with the model answer. The icons and photos in the files are drawings from this course, so your icons can look a little different.</p>",
+     "practice": true
+    }
+   ]
+  }
+ ]
+}
