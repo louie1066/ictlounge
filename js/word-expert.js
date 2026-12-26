@@ -778,7 +778,7 @@
     function lineNos() {   // the numbers in the margin, from the lines that the browser made
       var l = jobs().ln, desk = env.desk, n, d;
       if (!nums) { nums = el("div", "wd-linenos"); nums.setAttribute("aria-hidden", "true"); desk.appendChild(nums); if (typeof ResizeObserver !== "undefined") { new ResizeObserver(lineNos).observe(env.page); } }
-      nums.textContent = "";
+      nums.textContent = ""; env.page.classList.toggle("has-nos", !!l && l.m !== "none");
       if (!l || l.m === "none" || !env.page.offsetWidth) { return; }
       n = l.from; d = desk.getBoundingClientRect();
       env.paras.forEach(function (q, i) {

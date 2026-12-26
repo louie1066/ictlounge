@@ -25,4 +25,5 @@
 .wd-dh .wd-sh::before { content: none; }
 .wd-page.wd-slim { max-width: 19rem; hyphens: manual; overflow-wrap: normal; }
 .wd-linenos { position: absolute; inset: 0; pointer-events: none; }
+@media (max-width: 700px) { .wd-page.has-nos { padding-left: 2.1rem; } }
 .wd-linenos span { position: absolute; transform: translateY(-50%); width: 1.3rem; text-align: right; color: #475569; font-size: 0.72rem; }
