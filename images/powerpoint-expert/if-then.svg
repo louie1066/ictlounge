@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A question: is the title empty? True: say the number of the slide. False: do nothing. The code: If t.Text equals nothing Then, MsgBox s.SlideIndex, End If</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">If: do it only when it is true</text>
+  <path d="M320 62L470 128L320 194L170 128Z" fill="#fef3c7" stroke="#475569" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="320" y="122" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is the title</text>
+  <text x="320" y="150" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">empty?</text>
+  <path d="M170 128H100V228" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M470 128H540V228" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="128" y="116" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">True</text>
+  <text x="510" y="116" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">False</text>
+  <rect x="20" y="234" width="200" height="80" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="120" y="268" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Say the number</text>
+  <text x="120" y="296" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">of the slide</text>
+  <rect x="420" y="234" width="200" height="80" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="520" y="281" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Do nothing</text>
+  <rect x="110" y="334" width="420" height="116" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="2" />
+  <text x="122" y="364" font-family="Consolas, monospace" font-size="23" fill="#1e293b" xml:space="preserve">If t.Text = "" Then</text>
+  <text x="122" y="396" font-family="Consolas, monospace" font-size="23" fill="#1e293b" xml:space="preserve">    MsgBox s.SlideIndex</text>
+  <text x="122" y="428" font-family="Consolas, monospace" font-size="23" fill="#1e293b" xml:space="preserve">End If</text>
+</svg>

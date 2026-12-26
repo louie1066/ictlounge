@@ -1,0 +1,52 @@
+' Barley Mill Bread: the finished code
+Option Explicit
+
+Sub SameTitles()
+    Dim a As Presentation
+    Set a = ActivePresentation
+    Dim s As Slide
+    Dim t As TextRange
+    For Each s In a.Slides
+        Set t = s.Shapes.Title _
+            .TextFrame.TextRange
+        t.Font.Size = 40
+    Next s
+End Sub
+
+Sub FindEmpty()
+    Dim a As Presentation
+    Set a = ActivePresentation
+    Dim s As Slide
+    Dim t As TextRange
+    For Each s In a.Slides
+        Set t = s.Shapes.Title _
+            .TextFrame.TextRange
+        If t.Text = "" Then
+            Debug.Print "Slide " & s.SlideIndex
+        End If
+    Next s
+End Sub
+
+Sub NewBread()
+    Dim a As Presentation
+    Set a = ActivePresentation
+    Dim s As Slide
+    Dim lay As CustomLayout
+    Dim n As Long
+    Dim w As Variant
+    Set lay = a.SlideMaster _
+        .CustomLayouts(2)
+    For Each w In Array( _
+            "Rye bread", _
+            "Olive bread", _
+            "Nut bread")
+        n = a.Slides.Count + 1
+        Set s = a.Slides.AddSlide(n, lay)
+        s.Shapes(1).TextFrame _
+            .TextRange.Text = w
+    Next w
+End Sub
+
+Sub SayNew()
+    MsgBox "Three new kinds of bread"
+End Sub
