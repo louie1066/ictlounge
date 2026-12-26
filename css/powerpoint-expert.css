@@ -27,3 +27,6 @@
 .ppx-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.8rem; }
 .ppx-side { padding: 0.6rem; border: 1px solid #64748b; } .ppx-side.is-on { outline: 3px solid #166534; } .ppx-side p { margin: 0 0 0.4rem; }
 .ppx-version { margin: 0.4rem 0; padding-left: 1.4rem; } .ppx-version li { margin-bottom: 0.5rem; }
+
+/* 7. Present online and record */
+.ppx-tele { padding: 0.6rem; background: #111827; color: #ffffff; font-size: 1.05rem; line-height: 1.5; }

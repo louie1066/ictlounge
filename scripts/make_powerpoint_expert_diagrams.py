@@ -311,6 +311,58 @@ def section_6():
     write("names-library-and-sign-off", "A bad file name: report_new_FINAL2. Nobody knows which one is the newest. A good file name: 2026-05-12_cafe-report_v03, with date, topic and version. Then four steps: draft, check, sign-off when Rosa says yes, and a library with good slides", p)
 
 
+def human(x, y, s, col="#1f6b4a"):   # the person of js/powerpoint-expert.js: head and shoulders
+    return (f'<g transform="translate({x} {y}) scale({s})"><circle cx="0" cy="-10" r="11" fill="#e0ac7e" stroke="{INK}"/><path d="M-11 -12C-12 -26 12 -26 11 -12C6 -18 -4 -18 -11 -12Z" fill="#3b1d0a"/><path d="M-20 26C-20 4 20 4 20 26Z" fill="{col}" stroke="{INK}"/></g>')
+
+
+def section_7():
+    cover("section-7-present-online-and-record", "A presenter with a camera beside a slide, and captions under it", [rect(20, 24, 440, 250, "#292524", INK, 3, 10), rect(40, 44, 290, 164, "#ffffff"), text(185, 84, "Our new menu", size=26, bold=True), text(185, 140, "Cold brew  2.90", size=24), rect(344, 44, 100, 164, "#bfdbfe"), human(394, 146, 2.2), rect(60, 220, 360, 40, "#000000", "#000000", 0), text(240, 247, "Welcome to our coffee talk.", size=22, fill="#ffffff"), text(240, 314, "Talk to people far away", size=22, bold=True)])
+    p = [head("In the room and online"), text(330, 82, "In the room", size=21, bold=True), text(520, 82, "Online", size=21, bold=True)]
+    for k, (a, b, c) in enumerate([("Screen", "big", "small, or a phone"), ("Attention", "longer", "shorter"), ("Faces", "you see them", "often no camera"), ("Slides", "few", "more, but shorter"), ("Questions", "at the end", "every 5 minutes")]):
+        y = 98 + k * 72
+        p += [rect(20, y, 600, 66, ["#dbeafe", "#ffffff"][k % 2], "#94a3b8", 1), left(36, y + 41, a, 22, bold=True), text(330, y + 41, b, size=21), text(520, y + 41, c, size=21)]
+    write("an-online-talk-is-different", "A talk in the room and a talk online. Screen: big, or small like a phone. Attention: longer, or shorter. Faces: you see them, or often no camera. Slides: few, or more but shorter. Questions: at the end, or every 5 minutes", p)
+    p = [head("Three ways to share your slides")]
+    for k, (t, rows, good) in enumerate([("Your whole screen", ["Everybody sees your mail", "and your messages too."], False), ("One window", ["Only PowerPoint. You do not", "see your notes or the chat."], None), ("PowerPoint Live", ["You see the notes, the chat", "and the people."], True)]):
+        x = 16 + k * 206
+        p += [box(x, 58, 196, 400, [RED, AMBER, GREEN][k]), text(x + 98, 96, t, size=20, bold=True), rect(x + 14, 116, 168, 120, "#292524", INK, 2), rect(x + 22, 124, 152 if k < 2 else 100, 86, "#ffffff"), text(x + (98 if k < 2 else 72), 172, "Menu", size=22, bold=True)]
+        p += ([rect(x + 84, 180, 86, 30, "#fef3c7", INK, 1), text(x + 127, 201, "Mail!", size=18)] if not k else [rect(x + 126, 124, 48, 50, "#cbd5e1"), human(x + 150, 156, 0.8), rect(x + 126, 178, 48, 32, "#dbeafe"), text(x + 150, 200, "Chat", size=18)] if k == 2 else [])
+        words_ = [" ".join(rows).split(" ")]
+        ln, out = "", []
+        for w in words_[0]:
+            if len(ln + " " + w) > 18:
+                out.append(ln.strip())
+                ln = ""
+            ln += " " + w
+        p += lines(x + 98, 276, [*out, ln.strip()], 19, 28, "middle")
+        p += [text(x + 98, 440, "\u2717 risky" if good is False else "\u2713 best" if good else "it works", size=22, bold=True, fill="#b91c1c" if good is False else "#166534" if good else INK)]
+    write("three-ways-to-share-slides", "Three ways to share slides in a meeting. Your whole screen: everybody sees your mail and your messages too, risky. One window: only PowerPoint, but you do not see your notes or the chat; it works. PowerPoint Live: you see the notes, the chat and the people; best", p)
+    pair("a-place-for-your-camera", "A slide with a camera in two places. On the left the camera covers the words. On the right it is in a free corner, and the words are free", "Your camera on the slide", ("In the way", ["The camera covers", "the price"], lambda x, y: [*slide(x, y, 260, 160, "", True), left(x + 16, y + 40, "Our new menu", 22, bold=True), left(x + 16, y + 84, "Cold brew  2.90", 20), rect(x + 90, y + 56, 90, 90, "#bfdbfe", INK, 2), human(x + 135, y + 116, 1.6)]),
+         ("In a free corner", ["You see the words", "and the person"], lambda x, y: [*slide(x, y, 260, 160, "", True), left(x + 16, y + 40, "Our new menu", 22, bold=True), left(x + 16, y + 84, "Cold brew  2.90", 20), circle(x + 212, y + 112, 40, "#bfdbfe", INK, 2), human(x + 212, y + 124, 1.3)]))
+    p = [head("Live captions"), box(20, 60, 180, 130, BLUE), human(110, 108, 1.45), text(110, 182, "You speak", size=20, bold=True), arrow("M206 124H240", width=5), box(248, 60, 170, 130, AMBER), *lines(333, 112, ["The computer", "writes"], 21, 30, "middle", bold=True), arrow("M424 124H458", width=5), box(466, 60, 154, 130, GREEN), *lines(543, 112, ["People", "read"], 21, 30, "middle", bold=True)]
+    p += [rect(20, 210, 600, 60, "#000000", "#000000", 0), text(320, 248, "Welcome to Timbal Hill.", size=25, fill="#ffffff"), text(320, 304, "The name is wrong. So:", size=22, bold=True), *[q for k, t in enumerate(["Speak slowly, one sentence at a time", "Use a good microphone in a quiet room", "Write names and numbers on the slide"]) for q in (box(60, 322 + k * 48, 520, 40, COLS[k]), text(320, 349 + k * 48, t, size=20))]]
+    write("live-captions", "You speak, the computer writes, people read. The caption says Welcome to Timbal Hill, but the name is wrong. So: speak slowly, one sentence at a time. Use a good microphone in a quiet room. Write names and numbers on the slide", p)
+    ring = lambda x, y, w, h, c="#dc2626": f'<ellipse cx="{x}" cy="{y}" rx="{w}" ry="{h}" fill="none" stroke="{c}" stroke-width="5"/>'
+    p = [head("Draw where people should look")]
+    for k, (t, w) in enumerate([("1. The slide", "Where should I look?"), ("2. You draw", "A circle: here!"), ("3. Ink Replay", "It draws itself in the show")]):
+        x = 16 + k * 206
+        p += [box(x, 62, 196, 300, COLS[k]), text(x + 98, 98, t, size=22, bold=True), *slide(x + 10, 120, 176, 120), *[rect(x + 24 + i * 40, 226 - h, 26, h, "#156082", INK, 1, 0) for i, h in enumerate((40, 52, 84, 48))]]
+        p += ([ring(x + 117, 184, 24, 54)] if k == 1 else [f'<path d="M{x + 126} 134A24 54 0 1 0 {x + 141} 196" fill="none" stroke="#dc2626" stroke-width="5"/>', path(f"M{x + 141} 196l24 26 6 -6 -24 -26Z", "#fde047")] if k == 2 else [])
+        ln = w.split(" ")
+        p += lines(x + 98, 278, [" ".join(ln[:3]), " ".join(ln[3:])] if len(w) > 18 else [w], 20, 28, "middle")
+    write("ink-replay", "Three steps. The slide: a chart, and where should I look? You draw: a circle around one column, here! Ink Replay: the circle draws itself in the show", p + [box(20, 384, 600, 70, GREEN), text(320, 427, "One circle is better than ten.", size=23, bold=True)])
+    p = [head("Record a talk, slide by slide")]
+    for k, (a, b) in enumerate([("Notes", "write what you will say"), ("Record", "one slide after the other"), ("Listen", "voice, picture, mistakes"), ("Again", "record only the bad slide"), ("Export", "make one video")]):
+        y = 60 + k * 84
+        p += [box(40, y, 560, 52, COLS[k % 4]), left(64, y + 35, f"{k + 1}. {a}", 25, bold=True), left(240, y + 34, b, 21)] + ([arrow(f"M320 {y + 53}V{y + 80}", width=4)] if k < 4 else [])
+    write("record-slide-by-slide", "Record a talk in five steps. 1 Notes: write what you will say. 2 Record: one slide after the other. 3 Listen: voice, picture, mistakes. 4 Again: record only the bad slide. 5 Export: make one video", p)
+    p = [head("Which quality for the video?")]
+    for k, (a, w, b) in enumerate([("Ultra HD (4K)", 380, "very big file"), ("Full HD (1080p)", 95, "good for most talks"), ("HD (720p)", 48, "for slow internet"), ("Standard (480p)", 22, "small text is hard to read")]):
+        y = 66 + k * 92
+        p += [left(24, y + 24, a, 22, bold=True), rect(24, y + 34, w * 0.9, 34, "#1f6b4a" if k == 1 else "#94a3b8", INK, 2), left(34 + w * 0.9, y + 58, f"{w} MB", 20), left(300, y + 24, b, 20)]
+    write("video-quality", "Four qualities for a video of five minutes. Ultra HD, 4K: about 380 megabytes, very big file. Full HD, 1080p: about 95, good for most talks. HD, 720p: about 48, for slow internet. Standard, 480p: about 22, small text is hard to read", p + [text(320, 458, "Our guess for a video of 5 minutes", size=20)])
+
+
 for _n in range(1, 12):
     if f"section_{_n}" in globals():
         globals()[f"section_{_n}"]()

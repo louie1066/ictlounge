@@ -7067,12 +7067,13 @@ PPT_ADV_CHECKS = {"adv": {"key", "is", "want", "slides", "of", "who"}, "sections
                   "comment": {"by", "has", "reply", "done", "count"}, "inspected": {"of"}}
 SLIDE_CHECK_TYPES |= set(PPT_ADV_CHECKS)
 # PowerPoint Expert (js/powerpoint-expert.js and js/powerpoint-vba.js): its own kinds of object and the checks of its sections
-PPT_EXP_PICS = {"thlogo": "Thimble Hill logo", "kflogo": "Kingfisher logo", **{f"fz{n}": f"Freeform {n}" for n in range(1, 9)}, "roastvideo": "Roast video", "townmap": "Town map", "trailmap": "Trail map", "wfall": "Waterfall chart", "slope": "Slope chart", **{f"kpi{n}": f"KPI {n}" for n in range(1, 5)}, "letters": "Big letters", "beanphoto": "Bean photo", "canphoto": "Can photo", "cupphoto": "Cup photo", "bagphoto": "Bag photo", "bottlephoto": "Bottle photo",
+PPT_EXP_PICS = {"thlogo": "Thimble Hill logo", "kflogo": "Kingfisher logo", **{f"fz{n}": f"Freeform {n}" for n in range(1, 9)}, "roastvideo": "Roast video", "cameo": "Camera", "inkart": "Ink", "townmap": "Town map", "trailmap": "Trail map", "wfall": "Waterfall chart", "slope": "Slope chart", **{f"kpi{n}": f"KPI {n}" for n in range(1, 5)}, "letters": "Big letters", "beanphoto": "Bean photo", "canphoto": "Can photo", "cupphoto": "Cup photo", "bagphoto": "Bag photo", "bottlephoto": "Bottle photo",
                 **{"ic_" + k: k.capitalize() + " icon" for k in ("cup", "bean", "van", "shop", "clock", "leaf", "paper", "can", "jar")}}
 PPT_ADV_PICS |= PPT_EXP_PICS
 PPT_EXP_CHECKS = {"form": {"want", "words", "min"}, "says": {"of", "box", "line", "has", "lacks", "min", "max"}, "storyline": {"slides", "min", "has", "not"},
                   "pairs": {"bt", "bs"}, "fonts": {"only"}, "prompt": {"lay", "in", "has", "min"}, "brand": set(),
-                  "merged": {"op", "n", "fill", "photo", "letters", "with"}, "corners": {"n", "at", "smooth"}, "iconset": {"of", "want"}, "cutout": {"photo"}, "altwords": {"has", "min", "deco"}, "fromzero": set(), "wfall": {"data", "totals"}, "clicked": {"press", "show", "hide"}, "bookmarks": {"at"}, "read": {"slides"}, "settled": {"want", "why"}, "restored": {"is"}, "cleanname": set()}
+                  "merged": {"op", "n", "fill", "photo", "letters", "with"}, "corners": {"n", "at", "smooth"}, "iconset": {"of", "want"}, "cutout": {"photo"}, "altwords": {"has", "min", "deco"}, "fromzero": set(), "wfall": {"data", "totals"}, "clicked": {"press", "show", "hide"}, "bookmarks": {"at"}, "read": {"slides"}, "settled": {"want", "why"}, "restored": {"is"}, "cleanname": set(),
+                  "nocover": {"gone"}, "captext": {"lines", "not"}, "inked": {"col", "replay"}, "recorded": {"slides", "cam"}}
 SLIDE_CHECK_TYPES |= set(PPT_EXP_CHECKS)
 PPT_SHAPE_KEYS = {"gone", "words", "fill", "line", "wt", "min_size", "contrast", "fits", "round", "inside", "clear", "apart", "min_w", "max_w", "side", "front_of", "behind", "near", "on"}
 # From Section 7: table (a table on slide "slide" is as asked, with any of PPT_TABLE_KEYS, see badTable in js/powerpoint-course.js). "cells": the words of every cell; "any": the rows under the first one can be in any order.

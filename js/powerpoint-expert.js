@@ -19,7 +19,9 @@
    5. Interactive slides (Section 5). Slide: "tg" the triggers, see part 5. Object "roastvideo" (Roast video, 20 seconds): "bk" the bookmarks in seconds.
       Lines: "[Trigger, slide 1: Rounded Rectangle 1 > Text Box 3: Appear, With Previous]" (button > object), "[Remove trigger 2, slide 1]", "[Add Bookmark, slide 1: 12 seconds]". Checks: "clicked": "press", "show", "hide"; "bookmarks": "at".
    6. Work as a team (Section 6), see part 6. Slide: "rv" changes by others, "rd" they are read. Presentation: "cf" and "cx" conflicts, "vh" and "vr" versions, "ppl" the people of the form view "people".
-      Lines: "[Set slide 2: Read on]", "[Resolve conflict 1: Changes by Others]", "[Restore version: Monday 16:40]", "[Copy slide 3 of version Monday 16:40 after slide 2]", "[Delete slide 4 at the end of the work]". Checks: "read", "settled", "restored", "cleanname". */
+      Lines: "[Set slide 2: Read on]", "[Resolve conflict 1: Changes by Others]", "[Restore version: Monday 16:40]", "[Copy slide 3 of version Monday 16:40 after slide 2]", "[Delete slide 4 at the end of the work]". Checks: "read", "settled", "restored", "cleanname".
+   7. Present online and record (Section 7), see part 7. Nothing here uses the camera or the microphone. Objects "cameo" (Camera): "cma" shape, "cmb" blur; "inkart" (Ink): "ink" strokes, "irp" Ink Replay. Presentation: "sbt", "sbl", "sbo", "sbp" subtitles, "cap" and "cpx" caption lines, "rcd" the recording. Views "teams" and "film" for forms.
+      Lines: "[Insert Cameo, slide 2]", "[Place Camera, slide 2: 25, 10, 8 x 8 cm]", "[Draw a circle around Rectangle 1, slide 2: Red]", "[Erase all ink, slide 2]", "[Caption 2: words]", "[Record slides 1, 2, with camera]". Checks: "nocover", "captext", "inked", "recorded". */
 (function () {
   "use strict";
   var ROOT = typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}, NODE = typeof module !== "undefined" && typeof require === "function";
@@ -55,7 +57,7 @@
       if (d.view && VIEW[d.view]) { view = a.elx("div", "ppa-wide ppx-view"); view.innerHTML = VIEW[d.view](v, ad); body.appendChild(view); }
       d.f.forEach(function (f) {
         var key = f[0], now = v[key], el, box;
-        function put(x, words) { var all = copy(get(a.deck(), "fv") || {}); all[k] = all[k] || {}; if (x === "" || x === false) { delete all[k][key]; } else { all[k][key] = x; } a.putDeck({ fv: all }, words); }
+        function put(x, words) { var all = copy(get(a.deck(), "fv") || {}); all[k] = all[k] || {}; if (x === "") { delete all[k][key]; } else { all[k][key] = x; } a.putDeck({ fv: all }, words); }
         if (Array.isArray(f[2])) { el = a.field(body, f[1], a.select([["", "Choose"]].concat(f[2].map(function (o) { return [o, o]; })), now)); el.onchange = function () { put(el.value, f[1] + ": " + (el.value || "nothing") + "."); }; if (f[2].some(function (o) { return o.length > 26; }) || f[1].length > 34) { el.parentNode.classList.add("ppa-wide"); } }
         else if (f[2] === "tick") { el = a.input("checkbox", now); box = a.elx("label", "ppa-tick ppa-wide"); box.appendChild(el); box.appendChild(a.elx("span", null, f[1])); body.appendChild(box); el.onchange = function () { put(el.checked, f[1] + ": " + (el.checked ? "on" : "off") + "."); }; }
         else { el = a.field(body, f[1], a.input("text", now, { maxLength: f[3] || 80 })); el.parentNode.classList.add("ppa-wide"); el.onchange = function () { put(tidy(el.value), f[1] + " is written down."); }; }
@@ -78,14 +80,14 @@
     return m && function (slides, did, ad) {
       var all = copy((did.ad || {}).fv || (ad || {}).fv || {});
       all[m[1]] = all[m[1]] || {};
-      m[2].split("; ").forEach(function (x) { var i = x.indexOf(" = "), v = x.slice(i + 3); if (i < 0) { throw new Error("Not an answer: " + x); } all[m[1]][x.slice(0, i)] = v === "on" ? true : v; });
+      m[2].split("; ").forEach(function (x) { var i = x.indexOf(" = "), v = x.slice(i + 3); if (i < 0) { throw new Error("Not an answer: " + x); } all[m[1]][x.slice(0, i)] = v === "on" ? true : v === "off" ? false : v; });
       return didAd(did, { fv: all });
     };
   });
   M.checks.form = function (c, st) {
-    var ad = deckAd(st), d = (get(ad, "fm") || {})[c.of], v = answers(ad, c.of), start = st.adv && (get(st.adv, "fv") || {})[c.of] || {}, bad = "";
+    var ad = deckAd(st), d = (get(ad, "fm") || {})[c.of], v = answers(ad, c.of), bad = "";
     function name(k) { return d.f.filter(function (f) { return f[0] === k; })[0][1].replace(/[?:]$/, ""); }
-    function now(k) { return v[k] === undefined ? start[k] : v[k]; }
+    function now(k) { return v[k]; }
     Object.keys(c.want || {}).some(function (k) {
       var x = now(k), w = [].concat(c.want[k]);
       if (w.some(function (y) { return y === false ? !x : y === true ? x === true : low(x) === low(y); })) { return false; }
@@ -929,6 +931,176 @@
     return m && function (slides, did) { var r = copy((did.ad || {}).cx || {}); r[m[1] - 1] = m[2] === "My Changes" ? "mine" : "theirs"; return didAd(did, { cx: r }); };
   });
 
-  M.exp = { STEPS: STEPS, DIDS: DIDS, VIEW: VIEW, didAd: didAd, deckAd: deckAd, esc: esc, tidy: tidy, low: low, count: count, has: has, copy: copy, ppt: ppt, svgBox: svgBox, piece: piece, rule: rule, ratio: ratio, eachLook: eachLook, flat: flat, lineOf: lineOf, photoArt: photoArt, ICONS: ICONS, PHOTO: PHOTO, putOwn: putOwn, named: named, here: here, INKS: INKS, hexOf: hexOf, r2: r2 };
+  /* ---------- 7. Present online and record ---------- */
+  function human(x, y, s, col) { return '<g transform="translate(' + x + " " + y + ") scale(" + s + ')"><circle cx="0" cy="-10" r="11" fill="#e0ac7e" stroke="#1f2937"/><path d="M-11 -12C-12 -26 12 -26 11 -12C6 -18 -4 -18 -11 -12Z" fill="#3b1d0a"/><path d="M-20 26C-20 4 20 4 20 26Z" fill="' + (col || "#1f6b4a") + '" stroke="#1f2937"/></g>'; }
+  function word7(x, y, t, size, col, how) { return '<text x="' + x + '" y="' + y + '" font-family="Arial, sans-serif" font-size="' + (size || 8) + '" fill="' + (col || "#1f2937") + '" text-anchor="' + (how || "middle") + '">' + esc(t) + "</text>"; }
+  VIEW.teams = function (v) {   // what the people in the meeting see. The form has the fields way, me and nav
+    var live = v.way === "PowerPoint Live", h = '<rect width="240" height="135" fill="#292524"/>';
+    if (!v.way) { return '<svg viewBox="0 0 240 135">' + h + word7(120, 70, "Nothing is shared yet", 10, "#ffffff") + "</svg>"; }
+    h += '<rect x="10" y="10" width="' + (v.me === "Beside the slides" ? 160 : 220) + '" height="100" fill="#ffffff"/>' + word7(v.me === "Beside the slides" ? 90 : 105, 40, "Our new menu", 13) + word7(v.me === "Beside the slides" ? 90 : 105, 65, "Cold brew  2.90", 10);
+    if (v.way === "Your whole screen") { h += '<rect x="10" y="100" width="220" height="10" fill="#1e3a8a"/><rect x="138" y="72" width="88" height="24" fill="#fef3c7" stroke="#1f2937"/>' + word7(182, 82, "Mail from the bank:", 7) + word7(182, 91, "your account ...", 7); }
+    if (v.way === "One window") { h += '<rect x="10" y="10" width="220" height="9" fill="#c2410c"/>' + word7(40, 17, "PowerPoint", 6, "#ffffff"); }
+    if (v.me === "Beside the slides") { h += '<rect x="176" y="10" width="54" height="100" fill="#cbd5e1"/>' + human(203, 72, 1.2); }
+    if (v.me === "On the slide") { h += human(204, 80, 1.1); }
+    if (live && v.nav) { h += '<path d="M14 120L22 115V125ZM42 115L50 120L42 125Z" fill="#fde047"/>' + word7(110, 123, "People can go to other slides", 8, "#ffffff"); } else { h += word7(120, 123, live ? "Everybody sees the same slide" : "No notes beside the slides for you", 8, "#ffffff"); }
+    return '<svg viewBox="0 0 240 135" role="img" aria-label="What the people in the meeting see">' + h + "</svg>";
+  };
+
+  /* Cameo: a place for the camera on the slide. The page never uses the camera of the learner: it shows a drawn person */
+  set("object", "cma", "Shape of the camera", { fits: function (p) { return p.pic === "cameo"; }, v: { rect: "Rectangle", round: "Rounded rectangle", circle: "Circle" }, d: "rect" });
+  set("object", "cmb", "Blur the background", { fits: function (p) { return p.pic === "cameo"; }, tick: true });
+  A.own("cameo", "Camera", 8, 8, function (p) {
+    var w = p.w * 10, h = p.h * 10, c = get(p.ad, "cma"), id = "ppxm" + (++maskNo), blur = get(p.ad, "cmb"), s = Math.min(w, h) / 48, shape = c === "circle" ? '<ellipse cx="' + w / 2 + '" cy="' + h / 2 + '" rx="' + w / 2 + '" ry="' + h / 2 + '"/>' : '<rect width="' + w + '" height="' + h + '" rx="' + (c === "round" ? Math.min(w, h) / 7 : 0) + '"/>';
+    return '<svg viewBox="0 0 ' + w + " " + h + '"><clipPath id="' + id + '">' + shape + '</clipPath><g clip-path="url(#' + id + ')"><rect width="' + w + '" height="' + h + '" fill="' + (blur ? "#cbd5e1" : "#bfdbfe") + '"/>' + (blur ? "" : '<path d="M' + w * 0.08 + " " + h * 0.2 + "h" + w * 0.24 + "v" + h * 0.5 + "h-" + w * 0.24 + 'Z" fill="#b45309"/><path d="M' + w * 0.72 + " " + h * 0.1 + "h" + w * 0.2 + "v" + h * 0.2 + "h-" + w * 0.2 + 'Z" fill="#dc2626"/>') + human(w / 2, h * 0.62, s) + "</g></svg>";
+  });
+  pane("cameo", "Cameo", "Insert > Cameo", {
+    on: "slide", hint: "This page never uses your camera. It shows a drawing.",
+    draw: function (a, body) {
+      var s = a.here(), i = s.pics.map(function (p) { return p.pic; }).indexOf("cameo"), n = a.st().at, all = a.st().slides;
+      function add(z) { return z.pics.some(function (p) { return p.pic === "cameo"; }) ? z : putOwn(z, "cameo", { x: 25, y: 10.2, w: 8, h: 8 }); }
+      if (i < 0) { a.btn(a.row(body), "This Slide", function () { a.putSlides(all.map(function (z, k) { return k === n ? add(z) : z; }), "Your camera has a place on this slide."); }, "cmthis"); a.btn(body.lastChild, "All Slides", function () { a.putSlides(all.map(add), "Your camera has a place on every slide."); }, "cmall7"); return; }
+      ["cma", "cmb"].forEach(function (k) { a.control(body, k, get(s.pics[i].ad, k), function (v) { var c = {}; c[k] = v; a.obj(i, c, SET[k].n + " has changed."); }); });
+    }
+  });
+  function textHigh(s, box) { return (s.text[box] || "").split("\n").filter(function (x) { return x.trim(); }).reduce(function (n, x) { return n + Math.ceil(x.length / (box === "title" ? 34 : 58)) * 1.3; }, 0); }
+  M.checks.nocover = function (c, st) {   // the object "of" covers no words and no other object of the slide, and it is on the slide
+    var s = st.slides[c.slide - 1], p = s && s.pics.filter(function (q) { return q.pic === c.of.pic; })[0], bad = "";
+    function hit(x, y, w, h) { return p.x + 0.05 < x + w && p.x + p.w - 0.05 > x && p.y + 0.05 < y + h && p.y + p.h - 0.05 > y; }
+    if (c.gone) { return p ? "There is still a camera on slide " + c.slide : ""; }
+    if (!p) { return ppt().PICS[c.of.pic][0] + " is not on slide " + c.slide + " yet"; }
+    if (p.x < -0.05 || p.y < -0.05 || p.x + p.w > 33.92 || p.y + p.h > 19.1) { return ppt().objName(p) + " is not completely on the slide"; }
+    if (s.lay === "title") { [["title", 7.2, 2.5, 0.95], ["subtitle", 10, 1.5, 0.45]].forEach(function (x) { var n = Math.min(25, tidy(s.text[x[0]]).length * x[3]); if (!bad && n && hit(16.93 - n / 2, x[1], n, x[2])) { bad = ppt().objName(p) + " covers the " + x[0]; } }); return bad; }
+    if (tidy(s.text.title) && hit(2.33, 1.6, Math.min(29, s.text.title.length * 0.85), 2.4)) { return ppt().objName(p) + " covers the title"; }
+    (s.text.body || "").split("\n").filter(function (x) { return x.trim(); }).forEach(function (x, i) { if (!bad && hit(2.33, 5.1 + i * 1.6, Math.min(29, 1.2 + x.length * 0.52), 1.4)) { bad = ppt().objName(p) + " covers the words \u201c" + x.slice(0, 30) + "\u201d"; } });
+    s.pics.forEach(function (q) { if (!bad && q !== p && hit(q.x, q.y, q.w, q.h)) { bad = ppt().objName(p) + " covers " + ppt().objName(q); } });
+    return bad;
+  };
+
+  /* Subtitles */
+  var TONGUE = { en: "English", de: "German", es: "Spanish", fr: "French", hr: "Croatian" }, SAID = { en: "Welcome to our coffee talk.", de: "Willkommen zu unserem Kaffee-Vortrag.", es: "Bienvenidos a nuestra charla sobre el caf\u00e9.", fr: "Bienvenue \u00e0 notre conf\u00e9rence sur le caf\u00e9.", hr: "Dobro do\u0161li na na\u0161e predavanje o kavi." };
+  set("deck", "sbt", "Always Use Subtitles", { tick: true });
+  set("deck", "sbl", "Spoken Language", { v: TONGUE, d: "en" });
+  set("deck", "sbo", "Subtitle Language", { v: TONGUE, d: "en" });
+  set("deck", "sbp", "Position", { v: { bottom: "Bottom (Overlaid)", top: "Top (Overlaid)", below: "Below Slide", above: "Above Slide" }, d: "bottom" });
+  pane("subtitles", "Subtitles", "Slide Show > Subtitle Settings", {
+    on: "deck", hint: "The picture shows how it looks in the show. This page does not listen to you.",
+    draw: function (a, body) {
+      var ad = a.deck(), on = get(ad, "sbt"), pos = get(ad, "sbp"), out = pos === "below" || pos === "above", y = { bottom: 104, top: 12, below: 118, above: 2 }[pos], v = a.elx("div", "ppa-wide ppx-view");
+      v.innerHTML = '<svg viewBox="0 0 240 135"><rect width="240" height="135" fill="#111827"/><rect x="' + (on && out ? 24 : 6) + '" y="' + (on && pos === "above" ? 22 : 4) + '" width="' + (on && out ? 192 : 228) + '" height="' + (on && out ? 108 : 127) + '" fill="#ffffff"/>' + word7(120, 60, "Where our coffee grows", 12) + word7(120, on && out ? 112 : 122, "Source: farm report 2026", 8) + (on ? '<rect x="30" y="' + y + '" width="180" height="15" fill="#000000" fill-opacity="0.85"/>' + word7(120, y + 11, SAID[get(ad, "sbo")], 8.5, "#ffffff") : "") + "</svg>";
+      body.appendChild(v);
+      ["sbt", "sbl", "sbo", "sbp"].forEach(function (k) { a.control(body, k, get(ad, k), function (x) { var c = {}; c[k] = x; a.putDeck(c, SET[k].n + " has changed."); }); });
+    }
+  });
+
+  /* Caption lines of a video or a recording: "cap": [[start, end, words], ...]. The learner corrects the words ("cpx": {line: words}) */
+  set("deck", "cap", "Captions", { free: true });
+  set("deck", "cpx", "Corrected captions", { free: true });
+  function capLines(ad) { var x = get(ad, "cpx") || {}; return (get(ad, "cap") || []).map(function (l, i) { return [l[0], l[1], x[i] === undefined ? l[2] : x[i]]; }); }
+  pane("captions", "Captions", "Captions", {
+    on: "deck", hint: "The computer wrote these captions. Read every line and correct what is wrong.",
+    draw: function (a, body) {
+      var l = capLines(a.deck());
+      l.forEach(function (c, i) { var el = a.field(body, c[0] + " to " + c[1], a.input("text", c[2], { maxLength: 90 })); el.parentNode.classList.add("ppa-wide"); el.setAttribute("data-set", "cap" + i); el.onchange = function () { var x = copy(get(a.deck(), "cpx") || {}); x[i] = tidy(el.value); a.putDeck({ cpx: x }, "Line " + (i + 1) + " is changed."); }; });
+    }
+  });
+  M.checks.captext = function (c, st) {   // "lines": {number from 1: [words that must be in it]}, "not": [words that must be gone]
+    var l = capLines(deckAd(st)), bad = "";
+    Object.keys(c.lines).some(function (n) { var w = c.lines[n].filter(function (x) { return !has(l[n - 1][2], x); })[0]; bad = w ? "Line " + n + " is \u201c" + l[n - 1][2] + "\u201d. The right word is not there yet" : ""; return !!bad; });
+    if (!bad) { (c.not || []).some(function (w) { var k = l.map(function (x) { return low(x[2]); }).findIndex(function (t) { return (" " + t.replace(/[.,!?]/g, "") + " ").indexOf(" " + w + " ") >= 0; }); bad = k >= 0 ? "Line " + (k + 1) + " still has the wrong word " + w : ""; return !!bad; }); }
+    return bad;
+  };
+
+  /* Ink: strokes on the slide, [x, y] in cm from the corner of the object. "irp": Ink Replay draws them again in the show */
+  set("object", "ink", "Ink", { free: true });
+  set("object", "irp", "Ink Replay", { fits: function (p) { return p.pic === "inkart"; }, tick: true });
+  var PENS = { red: "#dc2626", blue: "#2563eb", green: "#16a34a", yellow: "#facc15" };
+  function strokes(l) { return l.map(function (k) { return '<path d="M' + k.p.map(function (q) { return r2(q[0]) + " " + r2(q[1]); }).join("L") + '" fill="none" stroke="' + PENS[k.c] + '" stroke-opacity="' + (k.h ? 0.45 : 1) + '" stroke-width="' + (k.h ? 0.9 : 0.16) + '" stroke-linecap="round" stroke-linejoin="round"/>'; }).join(""); }
+  A.own("inkart", "Ink", 10, 5, function (p) { var l = get(p.ad, "ink") || [], b = (p.ad || {}).ink ? inkBox(l) : [0, 0, p.w, p.h]; return '<svg viewBox="0 0 ' + b[2] + " " + b[3] + '" style="overflow:visible">' + strokes(l) + "</svg>"; });
+  function inkBox(l) { var x = [], y = []; l.forEach(function (k) { k.p.forEach(function (q) { x.push(q[0]); y.push(q[1]); }); }); var a = Math.min.apply(null, x), b = Math.min.apply(null, y); return [a, b, Math.max(0.5, r2(Math.max.apply(null, x) - a)), Math.max(0.5, r2(Math.max.apply(null, y) - b))]; }
+  function addInk(s, k) {   // k: {c, h, p} with places on the slide
+    var i = s.pics.map(function (p) { return p.pic; }).indexOf("inkart"), p = s.pics[i], l = p ? get(p.ad, "ink").map(function (z) { return Object.assign({}, z, { p: z.p.map(function (q) { return [q[0] + p.x, q[1] + p.y]; }) }); }).concat([k]) : [k], b = inkBox(l), ad = Object.assign({}, p && p.ad, { ink: l.map(function (z) { return { c: z.c, h: z.h || undefined, p: z.p.map(function (q) { return [r2(q[0] - b[0]), r2(q[1] - b[1])]; }) }; }) }), box = { x: r2(b[0]), y: r2(b[1]), w: b[2], h: b[3], ad: ad };
+    return p ? ppt().withPics(s, s.pics.map(function (q, n) { return n === i ? ppt().picWith(q, box) : q; })) : putOwn(s, "inkart", box);
+  }
+  function ringOf(x, y, w, h) { var l = [], i, a; for (i = 0; i <= 26; i++) { a = -1.4 + i / 24 * 2 * Math.PI; l.push([r2(x + w / 2 + Math.cos(a) * (w / 2 + 0.6 + i * 0.01)), r2(y + h / 2 + Math.sin(a) * (h / 2 + 0.6 + i * 0.01))]); } return l; }
+  function inkTargets(s) { return s.pics.filter(function (p) { return p.pic !== "inkart"; }).map(function (p) { return [ppt().objName(p), p.x, p.y, p.w, p.h]; }); }
+  pane("ink", "Draw", "Draw: pens and Ink Replay", {
+    on: "slide", hint: "Draw in the picture with the mouse or a finger. Or use the button for a circle.",
+    draw: function (a, body) {
+      var s = a.here(), cfg = a.kit.cfg, n = a.st().at, i = s.pics.map(function (p) { return p.pic; }).indexOf("inkart"), pen = cfg._pen || "red", hi = !!cfg._hi, v, svg, now = null, row, sel, t = inkTargets(s), c;
+      function put(k, w) { a.putSlides(a.st().slides.map(function (z, q) { return q === n ? addInk(z, k) : z; }), w); }
+      row = a.row(body); Object.keys(PENS).forEach(function (k) { var b = a.btn(row, k.charAt(0).toUpperCase() + k.slice(1), function () { cfg._pen = k; a.again(); }, "pen" + k); b.insertAdjacentHTML("afterbegin", '<i class="ppx-dot" style="background:' + PENS[k] + '"></i>'); b.setAttribute("aria-pressed", String(pen === k)); if (pen === k) { b.classList.add("ppx-on"); } });
+      c = a.input("checkbox", hi); c.setAttribute("data-set", "hi"); c.onchange = function () { cfg._hi = c.checked; }; row = a.elx("label", "ppa-tick"); row.appendChild(c); row.appendChild(a.elx("span", null, "Highlighter")); body.appendChild(row);
+      v = a.elx("div", "ppa-wide ppx-view ppx-points");
+      v.innerHTML = '<svg viewBox="0 0 33.87 19.05" aria-hidden="true"><rect width="33.87" height="19.05" fill="#ffffff"/>' + word7(2.4, 3.4, tidy(s.text.title), 1.4, "#1f2937", "start") + (s.text.body || "").split("\n").map(function (x, k) { return word7(3, 6.4 + k * 1.6, x, 1, "#1f2937", "start"); }).join("") + s.pics.map(function (p) { return p.pic === "inkart" ? '<g transform="translate(' + p.x + " " + p.y + ')">' + strokes(get(p.ad, "ink")) + "</g>" : '<rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" fill="#e2e8f0" stroke="#64748b" stroke-width="0.08"/>' + word7(p.x + p.w / 2, p.y + p.h / 2 + 0.4, tidy(p.text) || ppt().objName(p), 1); }).join("") + "</svg>";
+      body.appendChild(v); svg = v.firstChild;
+      function at(e) { var b = svg.getBoundingClientRect(); return [r2(Math.max(0, Math.min(33.8, (e.clientX - b.left) / b.width * 33.87))), r2(Math.max(0, Math.min(19, (e.clientY - b.top) / b.height * 19.05)))]; }
+      svg.onpointerdown = function (e) { e.preventDefault(); now = [at(e)]; if (svg.setPointerCapture) { svg.setPointerCapture(e.pointerId); } svg.insertAdjacentHTML("beforeend", '<path class="ppx-now" fill="none" stroke="' + PENS[pen] + '" stroke-width="0.16"/>'); };
+      svg.onpointermove = function (e) { if (!now) { return; } var q = at(e), l = now[now.length - 1]; if (Math.abs(q[0] - l[0]) + Math.abs(q[1] - l[1]) > 0.25 && now.length < 160) { now.push(q); svg.querySelector(".ppx-now").setAttribute("d", "M" + now.map(function (z) { return z.join(" "); }).join("L")); } };
+      svg.onpointerup = svg.onpointercancel = function () { var l = now; now = null; if (l && l.length > 2) { put({ c: pen, h: cfg._hi, p: l }, "Your ink is on the slide."); } else { a.again(); } };
+      if (t.length) { sel = a.field(body, "Circle around", a.select(t.map(function (x) { return [x[0], sayObj(s, x[0])]; }), cfg._ring || t[0][0])); sel.setAttribute("data-set", "ringat"); sel.onchange = function () { cfg._ring = sel.value; }; a.btn(a.row(body), "Draw a Circle", function () { var x = t.filter(function (z) { return z[0] === sel.value; })[0]; put({ c: pen, h: cfg._hi, p: ringOf(x[1], x[2], x[3], x[4]) }, "There is a circle around " + sel.value + "."); }, "ring"); }
+      if (i >= 0) { a.control(body, "irp", get(s.pics[i].ad, "irp"), function (x) { a.obj(i, { irp: x }, "Ink Replay: " + (x ? "on" : "off") + "."); }); a.btn(a.row(body), "Erase All Ink on This Slide", function () { a.putSlides(a.st().slides.map(function (z, q) { return q === n ? ppt().withPics(z, z.pics.filter(function (p) { return p.pic !== "inkart"; })) : z; }), "The ink is gone."); }, "inkoff"); }
+    }
+  });
+  old.showDrawn7 = M.showDrawn;
+  M.showDrawn = function (root, s, was, over, calm, note) {   // Ink Replay
+    old.showDrawn7(root, s, was, over, calm, note);
+    if (over || !s) { return; }
+    var i = s.pics.map(function (p) { return p.pic; }).indexOf("inkart"), els = Array.prototype.filter.call(root.children, function (x) { return x.classList.contains("ppt-pic"); }), wait = 0;
+    if (i < 0 || !get(s.pics[i].ad, "irp")) { return; }
+    if (calm) { note.textContent = "Ink Replay: your device asks for less movement, so the ink is here at once."; return; }
+    Array.prototype.forEach.call(els[i].querySelectorAll("path"), function (p) { var n = p.getTotalLength(); if (!p.animate) { return; } p.style.strokeDasharray = n + " " + n; p.animate([{ strokeDashoffset: n }, { strokeDashoffset: 0 }], { duration: 1200, delay: wait, fill: "backwards" }); wait += 1300; });
+  };
+  M.checks.inked = function (c, st) {   // there is ink around or on the object "of" of slide "slide", in the colour "col"; "replay": Ink Replay is on
+    var s = st.slides[c.slide - 1], p = s && s.pics.filter(function (q) { return q.pic === "inkart"; })[0], o = c.of && s.pics.filter(function (q) { return ppt().objName(q) === c.of; })[0];
+    if (!p) { return "There is no ink on slide " + c.slide + " yet"; }
+    if (o && (p.x > o.x + o.w * 0.6 || p.x + p.w < o.x + o.w * 0.4 || p.y > o.y + o.h || p.y + p.h < o.y)) { return "The ink is not on " + c.of; }
+    if (c.col && !get(p.ad, "ink").some(function (k) { return k.c === c.col; })) { return "The ink is not " + c.col; }
+    return c.replay && !get(p.ad, "irp") ? "Ink Replay is off" : "";
+  };
+
+  /* The Record window: nothing is recorded here. "rcd": {slide number from 0: {t: seconds, m: microphone, c: camera}} */
+  set("deck", "rcd", "Recording", { free: true });
+  function timeFor(s) { return Math.max(4, Math.round(count(s.ex.no || "") / 2.3)); }   // about 140 words in a minute
+  pane("recorder", "Record", "Record: from the beginning", {
+    on: "slide", hint: "This is a practice window. It does not use your microphone or your camera.",
+    draw: function (a, body) {
+      var st = a.st(), i = st.at, s = a.here(), cfg = a.kit.cfg, all = copy(get(a.deck(), "rcd") || {}), r = all[i], v = a.elx("div", "ppa-wide ppx-rec"), row, sum;
+      if (cfg._mic === undefined) { cfg._mic = false; cfg._cam = false; }
+      v.innerHTML = '<p class="ppx-tele"><strong>Teleprompter</strong><br>' + (esc(tidy(s.ex.no || "")) || "This slide has no notes.") + "</p><p>Slide " + (i + 1) + " of " + st.slides.length + ": " + (r ? "\u25CF recorded, " + r.t + " seconds, " + (r.m ? "with your voice" : "<strong>no voice!</strong>") + (r.c ? ", with your camera" : "") : "not recorded yet") + "</p>";
+      body.appendChild(v);
+      [["_mic", "Microphone"], ["_cam", "Camera"]].forEach(function (x) { var c = a.input("checkbox", cfg[x[0]]), l = a.elx("label", "ppa-tick"); c.setAttribute("data-set", "rec" + x[0]); c.onchange = function () { cfg[x[0]] = c.checked; }; l.appendChild(c); l.appendChild(a.elx("span", null, x[1] + " on")); body.appendChild(l); });
+      function put(k, val, w) { if (val) { all[k] = val; } else { delete all[k]; } a.putDeck({ rcd: Object.keys(all).length ? all : null }, w); }
+      row = a.row(body);
+      a.btn(row, r ? "Record Again" : "Record This Slide", function () { put(i, { t: timeFor(s), m: !!cfg._mic, c: !!cfg._cam }, "Slide " + (i + 1) + " is recorded" + (cfg._mic ? "." : ", but the microphone was off.")); }, "recgo");
+      if (r) { a.btn(row, "Clear This Slide", function () { put(i, null, "The recording of slide " + (i + 1) + " is gone."); }, "recclear"); }
+      if (i < st.slides.length - 1) { a.btn(row, "Next Slide", function () { a.kit.goTo(i + 1); a.again(); }, "recnext"); }
+      sum = Object.keys(all).reduce(function (n, k) { return n + all[k].t; }, 0); body.appendChild(a.elx("p", "ppa-hint", "Length of the whole recording: " + sum + " seconds."));
+    }
+  });
+  M.checks.recorded = function (c, st) {   // "slides": these are recorded, with voice; "cam": true or false for the camera; "none": these are not recorded
+    var r = get(deckAd(st), "rcd") || {}, bad = "";
+    c.slides.some(function (n) { var x = r[n - 1]; bad = !x ? "Slide " + n + " is not recorded yet" : !x.m ? "Slide " + n + " has no voice. The microphone was off" : "cam" in c && x.c !== c.cam ? "Slide " + n + (x.c ? " has the camera" : " does not have the camera") : ""; return !!bad; });
+    return bad;
+  };
+  VIEW.film = function (v) {   // how big the exported video is. The field q has the quality
+    var q = { "Ultra HD (4K)": [2160, 380], "Full HD (1080p)": [1080, 95], "HD (720p)": [720, 48], "Standard (480p)": [480, 22] }[v.q];
+    return q ? "<p>A video of 5 minutes is about <strong>" + q[1] + " MB</strong> (our guess for these slides). " + (q[0] < 700 ? "Small text is hard to read." : q[0] > 2000 ? "It needs a long time, and most screens cannot show the difference." : "Text is sharp.") + "</p>" : "<p>Choose a quality to see the size of the file.</p>";
+  };
+  STEPS.push(function (l) {
+    var m;
+    if ((m = /^\[Insert Cameo, slide (\d+)\]$/.exec(l))) { return here(m[1], function (s) { return putOwn(s, "cameo", { x: 25, y: 10.2, w: 8, h: 8 }); }); }
+    if (l === "[Insert Cameo on all slides]") { return function (slides) { return slides.map(function (s) { return putOwn(s, "cameo", { x: 25, y: 10.2, w: 8, h: 8 }); }); }; }
+    if ((m = /^\[Place Camera, slide (\d+): ([\d.]+), ([\d.]+), ([\d.]+) x ([\d.]+) cm\]$/.exec(l))) { return here(m[1], function (s) { var i = named(s, "Camera"); return ppt().withPics(s, s.pics.map(function (p, k) { return k === i ? ppt().picWith(p, { x: Number(m[2]), y: Number(m[3]), w: Number(m[4]), h: Number(m[5]) }) : p; })); }); }
+    if ((m = /^\[Draw a circle around (.+), slide (\d+): (\w+)\]$/.exec(l))) { return here(m[2], function (s) { var p = s.pics[named(s, m[1])]; return addInk(s, { c: m[3].toLowerCase(), p: ringOf(p.x, p.y, p.w, p.h) }); }); }
+    if ((m = /^\[Erase all ink, slide (\d+)\]$/.exec(l))) { return here(m[1], function (s) { return ppt().withPics(s, s.pics.filter(function (p) { return p.pic !== "inkart"; })); }); }
+    return null;
+  });
+  DIDS.push(function (l) {
+    var m = /^\[Caption (\d+): (.+)\]$/.exec(l), r = /^\[Record slides? ([\d, ]+)(, with camera)?\]$/.exec(l);
+    if (m) { return function (slides, did, ad) { var x = copy((did.ad || {}).cpx || (ad || {}).cpx || {}); x[m[1] - 1] = m[2]; return didAd(did, { cpx: x }); }; }
+    return r && function (slides, did, ad) { var x = copy((did.ad || {}).rcd || (ad || {}).rcd || {}); r[1].split(", ").forEach(function (n) { x[n - 1] = { t: timeFor(slides[n - 1]), m: true, c: !!r[2] }; }); return didAd(did, { rcd: x }); };
+  });
+
+  M.exp = { STEPS: STEPS, DIDS: DIDS, VIEW: VIEW, didAd: didAd, deckAd: deckAd, esc: esc, tidy: tidy, low: low, count: count, has: has, copy: copy, ppt: ppt, svgBox: svgBox, piece: piece, rule: rule, ratio: ratio, eachLook: eachLook, flat: flat, lineOf: lineOf, photoArt: photoArt, ICONS: ICONS, PHOTO: PHOTO, putOwn: putOwn, named: named, here: here, INKS: INKS, hexOf: hexOf, r2: r2, human: human };
   if (NODE) { module.exports = M; }
 }());
