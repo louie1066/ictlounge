@@ -11,7 +11,7 @@ def platters():
     b += P("M452 196 C470 160 570 160 588 196", s="#b91c1c", sw=9) + P("M592 206 L604 178 L574 184 Z", "#b91c1c", "#b91c1c", 3)
     b += lead(300, 110, 500, 262) + tag(230, 80, 400, ["*Spindle*: spins the", "platters"], 34) + lead(170, 610, 260, 516) + lead(170, 610, 236, 350) + tag(210, 650, 390, ["*Platters*: magnetic disks", "that store the data"], 34)
     b += lead(1050, 270, 840, 336) + tag(1090, 240, 390, ["*Arms*: move the heads", "over the platters"], 34) + lead(880, 660, 684, 500) + tag(930, 672, 640, ["*Read/write heads*: read data from", "the platters and add data to them"], 34)
-    save("hard-disk-parts", 1300, 740, b + size(1040, 74, 480, "Up to 28TB capacity", "(28 million thick books)"))
+    save("hard-disk-parts-32", 1300, 740, b + size(1040, 74, 480, "Up to 32TB capacity", "(32 million thick books)"))
 def portable():
     b = P("M330 330 L680 210 L960 350 L610 500 Z", "#334155", INK, 6) + P("M330 330 L610 500 V556 L330 384 Z", "#1f2933", INK, 6) + P("M610 500 L960 350 V404 L610 556 Z", "#111827", INK, 6) + P("M420 330 L680 242 L870 350 L612 456 Z", "#475569", "none", 0) + C(890, 354, 9, "#38bdf8", INK, 2)
     b += P("M786 440 C860 520 1010 420 1080 470 C1140 512 1090 566 1050 580", s=INK, sw=20) + P("M786 440 C860 520 1010 420 1080 470 C1140 512 1090 566 1050 580", s="#4b5563", sw=12)
