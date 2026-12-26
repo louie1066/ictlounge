@@ -59,17 +59,17 @@
     {
      "type": "learn",
      "title": "1D, 2D and 3D images",
-     "html": "<p>Images have dimensions too.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Image</th><th scope=\"col\">What it is</th><th scope=\"col\">Example</th></tr></thead><tbody><tr><td>1D</td><td>Information along one line</td><td>The barcode on a packet. The scanner reads it from side to side.</td></tr><tr><td>2D</td><td>A flat picture</td><td>A photo, a drawing or a QR code. It goes across and down.</td></tr><tr><td>3D</td><td>A model of a solid object</td><td>A game character or a CAD design. You can turn it round and see the back.</td></tr></tbody></table></div>",
+     "html": "<p>Images have dimensions too.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Image</th><th scope=\"col\">What it is</th><th scope=\"col\">Example</th></tr></thead><tbody><tr><td>1D</td><td>A line</td><td>A straight line. It has length, but no width or height. (We draw it a little thick, so you can see it.)</td></tr><tr><td>2D</td><td>A flat picture</td><td>A photo, a drawing or a QR code. It goes across and down.</td></tr><tr><td>3D</td><td>A model of a solid object</td><td>A game character or a CAD design. You can turn it round and see the back.</td></tr></tbody></table></div>",
      "image": {
-      "src": "cad-course/images-1d-2d-3d.svg",
-      "alt": "Three images side by side. 1D: a barcode, read along one line. 2D: a flat photo of a mug, which goes across and down. 3D: a model of a mug with an arrow round it, to show that it can turn.",
+      "src": "cad-course/line-photo-model.svg",
+      "alt": "Three images side by side. 1D: a straight line with its length marked. 2D: a flat photo of a mug, which goes across and down. 3D: a model of a mug with an arrow round it, to show that it can turn.",
       "width": 640,
       "height": 480
      },
      "cheat": [
       {
        "code": "1D image",
-       "say": "Read along one line: a barcode"
+       "say": "A line: it only has length"
       },
       {
        "code": "2D image",
