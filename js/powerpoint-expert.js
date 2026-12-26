@@ -1105,7 +1105,7 @@
   /* ---------- 8. Designer and Copilot. Every idea and every answer is written by us: nothing goes to an AI ---------- */
   set("deck", "dgi", "Design ideas", { free: true });   // {slide number from 0: [[name, slide], ...]}
   set("deck", "dgc", "Chosen ideas", { free: true });   // {slide number: name}
-  function useIdea(slides, i, slide) { return slides.map(function (s, k) { return k === i ? Object.assign({}, fromVersion([slide])[0], { id: s.id }) : s; }); }
+  function useIdea(slides, i, slide) { return slides.map(function (s, k) { return k === i ? fromVersion([slide])[0] : s; }); }
   pane("designer", "Designer", "Designer: ideas for this slide", {
     on: "slide", hint: "These ideas are ready examples from this course. The real Designer makes new ones each time.",
     draw: function (a, body) {
