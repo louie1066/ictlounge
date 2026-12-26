@@ -1178,7 +1178,7 @@
         "Practice-Lamp-27",
         "Practice-Crab-Tea-9"
        ],
-       "pm": "Practice-Crab-Tea-9"
+       "pv": "Practice-Crab-Tea-9"
       }
      },
      "hint": "Empty the second box. Then click OK.",
@@ -1194,7 +1194,7 @@
        "type": "adv",
        "label": "There is no password to modify",
        "fail": "{got}.",
-       "key": "pm",
+       "key": "pv",
        "is": null
       }
      ],
@@ -1272,7 +1272,7 @@
        "type": "adv",
        "label": "The password to modify is right",
        "fail": "{got}.",
-       "key": "pm",
+       "key": "pv",
        "is": "Practice-Crab-Tea-9"
       },
       {
@@ -2058,7 +2058,7 @@
        "label": "The password to modify is right, and there is none to open",
        "fail": "{got}.",
        "want": {
-        "pm": "Practice-Snow-Dog-5",
+        "pv": "Practice-Snow-Dog-5",
         "pw": null
        }
       },

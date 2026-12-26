@@ -22,15 +22,15 @@
       Lines: "[Insert SmartArt, slide 2: Basic Process; Pick / Wash / Press]", "[Text Pane, slide 2: Boss / - Cook / - Waiter]", "[Convert to SmartArt, slide 2: Basic Cycle]", "[Convert SmartArt to text, slide 2]", "[Connect, slide 2: Rectangle 2 bottom to Decision 3 top, Elbow]", "[Change Arrow 5, slide 2: ... to ..., Straight]".
       Checks: "smart": "slide", "sk", "items": [["Boss", 0], ...] or ["Pick", ...], "sc", "ss", "none"; "joined": "links": [[of, of, type], ...], "max".
    5. Charts (Section 5), for a column chart: "s2" the second series is a line, "a2" it uses the secondary axis, "x2" the title of that axis, "gw" Gap Width, "ov" Series Overlap, "pf" and "pm" a picture in the columns, "hl" one column with another colour, "pb" and "cb" the colours of the plot area and the chart area, "gr" gridlines. Lines and checks: "[Set Chart 1, slide 2: ...]" and "adv".
-   6. Data from other files (Section 6). The files of the lesson are in "ad" of the deck: "fl": {"prices.xlsx": [[cells]]}, "wf": ["plan.docx"], "op": {"old.pptx": [slides]}, "wo": {"plan.docx": [[words, heading level]]}, "pf": ["kite"]. Object {"pic": "sheet", "ad": {"xd": cells, "xf": file, "xm": "link", "xi": icon, "xu": "man"}}; a picture has "pl".
+   6. Data from other files (Section 6). The files of the lesson are in "ad" of the deck: "fl": {"prices.xlsx": [[cells]]}, "wf": ["plan.docx"], "op": {"old.pptx": [slides]}, "wo": {"plan.docx": [[words, heading level]]}, "pi": ["kite"]. Object {"pic": "sheet", "ad": {"xd": cells, "xf": file, "xm": "link", "xi": icon, "xu": "man"}}; a picture has "pl".
       Lines: "[Paste Special, slide 2: prices.xlsx as Worksheet Object]" (Table, Link; ", Icon"), "[Insert Object, slide 2: plan.docx, Icon]", "[Worksheet, slide 2: B3 = 12]", "[Update Links]", "[Change Source, slide 2: prices.xlsx]", "[Break Link, slide 2]", "[Insert kite.png, slide 2: Link to File]", "[Reuse Slides after slide 2: old.pptx, slides 1, 3; Keep source formatting]", "[Slides from Outline after slide 1: plan.docx]". Check "sheet".
    7. Animation (Section 7). Slide: "tl" the list of the Animation Pane (see part 7), "mo" Morph, "md" its duration, "me" Objects, Words or Characters. The show in js/powerpoint-course.js asks timeline(), tlWait(), tlBring() and showDrawn() for a slide with "tl" or Morph.
       Lines: "[Animation, slide 2: Add Oval 3 Fly In, With Previous, Delay 0.5, Duration 2, After animation Grey]", "[Animation, slide 2: Change 1 After Previous]", "[Animation, slide 2: Remove 2]", "[Animation, slide 2: Move 3 to 1]". Check "timeline": "is": [{"w": "Oval 3", "t": "fly", "s": "with"}].
    8. Video, voice and 3D (Section 8). A clip: "t1" and "t2" Trim, "f1" and "f2" Fade, "vo" Volume; a sound also "ac" Play Across Slides, "sa" Stop after slides, "lo" Loop. Presentation: "wv": {address: title} online videos, "wi": ["Mail"] windows of the practice screen. Slide: "na" seconds of voice.
       Objects "web", "screenrec", "bottle3" and "boat3" ("my" turn, "mx" tilt, "zo" zoom, "a3" animation). Lines: "[Online video, slide 2: https://...]", "[Screen Recording, slide 2: only Shop]" or "the whole screen without Mail, Bank" ("; no sound", "; no pointer"), "[Insert 3D Boat, slide 2]". Checks: "voice", "screenrec".
-   9. Custom shows, Zoom and the pen (Section 9). Presentation: "cs": [{"n": "Kids", "s": [titles of slides]}], "pc" the pen colour, "iu" what was used in the show. Object: "cl" and "cr" a link to a custom show. Object {"pic": "zoom", "ad": {"zt": "section", "zn": name, "zr": true}}. Slides are found by their titles, so the titles must be different.
+   9. Custom shows, Zoom and the pen (Section 9). Presentation: "cw": [{"n": "Kids", "s": [titles of slides]}], "pc" the pen colour, "iu" what was used in the show. Object: "cl" and "cr" a link to a custom show. Object {"pic": "zoom", "ad": {"zt": "section", "zn": name, "zr": true}}. Slides are found by their titles, so the titles must be different.
       Lines: "[New Custom Show Kids: Welcome / Penguins]" (also Edit), "[Copy Custom Show Kids: Teachers]", "[Remove Custom Show Kids]", "[Slide Zoom on slide 1: Penguins; Return to Zoom]", "[Section Zoom on slide 1: Animals]", "[Summary Zoom: Penguins / Tickets]", "[In the show: Pen, Erase, Black]". Checks: "customshow", "zoom", "inshow".
-   10. Share, check and protect (Section 10). Slide: "cm": [{"a": "Mia", "t": "words", "r": [replies], "done": true}] comments. Presentation: "pt", "pa", "pk", "po" properties, "ps" practice passwords, "pw" and "pm" the passwords to open and to modify, "mf" Mark as Final, "ro" Always Open Read-Only. "types" in the deck: the file types of Save as Type.
+   10. Share, check and protect (Section 10). Slide: "cm": [{"a": "Mia", "t": "words", "r": [replies], "done": true}] comments. Presentation: "pt", "pa", "pk", "po" properties, "ps" practice passwords, "pw" and "pv" the passwords to open and to modify, "mf" Mark as Final, "ro" Always Open Read-Only. "types" in the deck: the file types of Save as Type.
       Lines: "[Comment, slide 2: words]", "[Reply to comment 1, slide 2: words]", "[Resolve comment 1, slide 2]" (also Delete), "[Document Inspector: Comments]" (also Presentation Notes, Document Properties and Author). Checks: "comment", "inspected": "of": ["comments", "props", "notes"]. */
 (function () {
   "use strict";
@@ -42,7 +42,7 @@
 
   /* ---------- Settings ---------- */
   /* SET[key] = {n: name, on: "object", "slide" or "deck", v: {value: words} or a list, or num: [min, max, step, unit], or tick: true, or text: longest, or free: true (anything), fits: function (object), d: the value it has when it is not set, look: false: no class} */
-  function set(on, key, n, more) { SET[key] = Object.assign({ n: n, on: on }, more); }
+  function set(on, key, n, more) { if (SET[key]) { throw new Error("Two settings use the key " + key); } SET[key] = Object.assign({ n: n, on: on }, more); }
   function wordOf(key, v) {   // a value in words
     var d = SET[key];
     if (v === undefined || v === null || v === "") { return d.d !== undefined && d.d !== v ? wordOf(key, d.d) : "none"; }
@@ -882,7 +882,7 @@
   set("deck", "wf", "Other files", { free: true });
   set("deck", "op", "Presentations", { free: true });
   set("deck", "wo", "Word outlines", { free: true });
-  set("deck", "pf", "Picture files", { free: true });
+  set("deck", "pi", "Picture files", { free: true });
   set("object", "xd", "Cells", { fits: function () { return false; }, free: true });
   set("object", "xm", "Kind of object", { fits: function () { return false; }, v: { embed: "Embedded", link: "Linked", pic: "Picture" }, d: "embed" });
   set("object", "xf", "Source file", { fits: function () { return false; }, text: 60 });
@@ -970,7 +970,7 @@
   pane("picfile", "Pictures", "Insert Picture", {
     on: "slide",
     draw: function (a, body) {
-      var l = get(a.deck(), "pf") || [], P = ppt(), f = a.field(body, "File", a.select(l.map(function (k) { return [k, k + ".png"]; }), l[0])), row, names = SET.pl.v;
+      var l = get(a.deck(), "pi") || [], P = ppt(), f = a.field(body, "File", a.select(l.map(function (k) { return [k, k + ".png"]; }), l[0])), row, names = SET.pl.v;
       f.setAttribute("data-set", "picfile"); row = a.row(body);
       Object.keys(names).forEach(function (k) { a.btn(row, names[k], function () { onSlide(a, function (s) { var t = P.insertPic(s, f.value); return changePic(t, t.pics.length - 1, { pl: k }); }, f.value + ".png is on the slide: " + names[k] + "."); }); });
     }
@@ -1415,16 +1415,16 @@
   function indexOfTitle(slides, t) { return slides.map(titleOf).indexOf(t); }
   old.advanced9 = M.advanced;
   M.advanced = function (kit) { KITS.push(kit); return old.advanced9(kit); };
-  set("deck", "cs", "Custom shows", { free: true });
+  set("deck", "cw", "Custom shows", { free: true });
   set("object", "cl", "Link to a custom show", { fits: function (p) { return isShape(p) || isPicture(p); }, text: 40 });
   set("object", "cr", "Show and return", { fits: function (p) { return !!(p.ad && p.ad.cl); }, tick: true });
-  function showsOf(ad) { return get(ad, "cs") || []; }
+  function showsOf(ad) { return get(ad, "cw") || []; }
   function listOf(slides, titles) { return titles.map(function (t) { return indexOfTitle(slides, t); }).filter(function (i) { return i >= 0; }); }
   pane("custom", "Custom Show", "Custom Shows", {
     on: "deck", hint: "Choose some slides and their order. The presentation itself does not change.",
     draw: function (a, body) {
       var l = JSON.parse(JSON.stringify(showsOf(a.deck()))), cfg = a.kit.cfg, k = Math.max(0, Math.min(l.length - 1, cfg._cs || 0)), c = l[k], row = a.row(body), slides = a.st().slides, name, box, ol;
-      function put(words, n) { if (n !== undefined) { cfg._cs = n; } a.putDeck({ cs: l.length ? l : null }, words); }
+      function put(words, n) { if (n !== undefined) { cfg._cs = n; } a.putDeck({ cw: l.length ? l : null }, words); }
       a.btn(row, "New", function () { l.push({ n: "Custom Show " + (l.length + 1), s: [] }); put("A new custom show. Give it a name and choose the slides.", l.length - 1); }, "csnew");
       if (!c) { return; }
       a.btn(row, "Copy", function () { l.push({ n: "Copy of " + c.n, s: c.s.slice() }); put("There is a copy of " + c.n + ".", l.length - 1); }, "cscopy");
@@ -1599,10 +1599,10 @@
     var m = /^\[(New Custom Show|Edit Custom Show|Copy Custom Show|Remove Custom Show) ([^:\]]+?)(?:: (.+))?\]$/.exec(l), u = /^\[In the show: (.+)\]$/.exec(l);
     if (u) { return function (slides, did) { var o = Object.assign({}, (did.ad || {}).iu); u[1].split(", ").forEach(function (w) { o[{ Pen: "pen", Erase: "er", Black: "bl", White: "wh" }[w]] = 1; }); return { ad: Object.assign({}, did.ad, { iu: o }) }; }; }
     return m && function (slides, did, start) {
-      var cs = JSON.parse(JSON.stringify((did.ad || {}).cs || (start || {}).cs || [])), c = cs.filter(function (x) { return x.n === m[2]; })[0];
+      var cs = JSON.parse(JSON.stringify((did.ad || {}).cw || (start || {}).cw || [])), c = cs.filter(function (x) { return x.n === m[2]; })[0];
       if (m[1] !== "New Custom Show" && !c) { throw new Error("No such custom show: " + l); }
       if (m[1] === "New Custom Show") { cs.push({ n: m[2], s: m[3].split(" / ") }); } else if (m[1] === "Edit Custom Show") { c.s = m[3].split(" / "); } else if (m[1] === "Copy Custom Show") { cs.push({ n: m[3] || "Copy of " + c.n, s: c.s.slice() }); } else { cs.splice(cs.indexOf(c), 1); }
-      return { ad: Object.assign({}, did.ad, { cs: cs.length ? cs : null }) };
+      return { ad: Object.assign({}, did.ad, { cw: cs.length ? cs : null }) };
     };
   });
   M.checks.customshow = function (c, st, t) {   // "is": [{n, s}] all the custom shows, in any order; "gone": the name of one that is not there
@@ -1708,7 +1708,7 @@
   /* Passwords. The page keeps only passwords that the lesson gives ("ps"), so nobody saves a real one here */
   set("deck", "ps", "Practice passwords", { free: true });
   set("deck", "pw", "Password to open", { text: 40, look: false });
-  set("deck", "pm", "Password to modify", { text: 40, look: false });
+  set("deck", "pv", "Password to modify", { text: 40, look: false });
   set("deck", "mf", "Mark as Final", { tick: true });
   set("deck", "ro", "Always Open Read-Only", { tick: true });
   pane("password", "Password", "Save As > Tools > General Options", {
@@ -1716,12 +1716,12 @@
     draw: function (a, body) {
       var ad = a.deck(), F = {}, ps = get(ad, "ps") || [];
       body.appendChild(a.elx("p", "ppa-hint ppa-notes", "Practice passwords: " + ps.join(", ")));
-      ["pw", "pm"].forEach(function (k) { var f = F[k] = a.field(body, SET[k].n, a.input("text", get(ad, k) || "", { maxLength: 40, spellcheck: false, autocapitalize: "none" })); f.setAttribute("data-set", k); f.setAttribute("data-1p-ignore", ""); f.setAttribute("data-lpignore", "true"); });
+      ["pw", "pv"].forEach(function (k) { var f = F[k] = a.field(body, SET[k].n, a.input("text", get(ad, k) || "", { maxLength: 40, spellcheck: false, autocapitalize: "none" })); f.setAttribute("data-set", k); f.setAttribute("data-1p-ignore", ""); f.setAttribute("data-lpignore", "true"); });
       a.btn(a.row(body), "OK", function () {
         var c = {}, bad = false;
-        ["pw", "pm"].forEach(function (k) { var v = F[k].value.trim(); if (v && ps.indexOf(v) < 0) { bad = true; F[k].value = ""; } c[k] = v || null; });
+        ["pw", "pv"].forEach(function (k) { var v = F[k].value.trim(); if (v && ps.indexOf(v) < 0) { bad = true; F[k].value = ""; } c[k] = v || null; });
         if (bad) { a.say("That is not a practice password, so this page does not keep it. Capital letters count.", true); return; }
-        a.putDeck(c, (c.pw ? "People need a password to open the file. " : "Everybody can open the file. ") + (c.pm ? "They need a password to change it." : "There is no password to change it."));
+        a.putDeck(c, (c.pw ? "People need a password to open the file. " : "Everybody can open the file. ") + (c.pv ? "They need a password to change it." : "There is no password to change it."));
       }, "pwok");
     }
   });

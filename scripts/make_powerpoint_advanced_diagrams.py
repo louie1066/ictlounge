@@ -476,6 +476,18 @@ def section_10():
           [(".ppsx", ["Opens as a show at once"]), (".mp4", ["A video. Animations and voice stay"]), (".pdf", ["For reading and printing. No movement"]), (".rtf", ["Only the words, for Word"])])
 
 
+def section_11():
+    cover("section-11-practice-tests", "A test paper with ticks, a clock and a gold star", [
+        rect(60, 26, 210, 280, "#ffffff", LINE, 4), *[n for i in range(5) for n in (path(f"M86 {70 + i * 46}l12 12l22 -26", "none", "#16a34a", 7), path(f"M140 {68 + i * 46}H{240 - i % 2 * 30}", "none", "#94a3b8", 8))],
+        circle(360, 110, 66, "#dbeafe", INK, 6), path("M360 110V68M360 110L388 128", "none", INK, 7), star(360, 246, 56)])
+    p = [head("40 minutes for 20 tasks"), rect(30, 80, 60, 70, BLUE[0], BLUE[1], 3, 0), rect(90, 80, 440, 70, GREEN[0], GREEN[1], 3, 0), rect(530, 80, 80, 70, AMBER[0], AMBER[1], 3, 0), text(60, 122, "3", size=24, bold=True), text(310, 122, "32", size=24, bold=True), text(570, 122, "5", size=24, bold=True), text(60, 178, "read", size=20), text(310, 178, "work: about 1 minute 30 for each task", size=20), text(570, 178, "check", size=20)]
+    for k, (a, b) in enumerate([("Read", "all the tasks once. Which ones are easy?"), ("Work", "easy tasks first. Stuck? Go on and come back."), ("Check", "play the show, look at each slide, save.")]):
+        p += [box(30, 210 + k * 80, 580, 68, COLS[k]), left(52, 252 + k * 80, a, 23, bold=True), left(150, 252 + k * 80, b, 20)]
+    write("plan-the-test", "A plan for 40 minutes and 20 tasks. 3 minutes to read, 32 minutes to work, about 1 minute 30 for each task, and 5 minutes to check. Read all the tasks once. Do the easy tasks first. At the end, play the show, look at each slide and save", p)
+    cards("four-questions", "Four questions to judge a presentation. Message: can you say it in one sentence? People: is it right for this audience? Slides: can everybody read them from the back? Movement: does each animation have a reason?", "Four questions for every presentation",
+          [("Message", ["Can you say it in one sentence?"]), ("People", ["Is it right for this audience?"]), ("Slides", ["Can everybody read them from the back?"]), ("Movement", ["Does each animation have a reason?"])])
+
+
 for _n in range(1, 12):
     if f"section_{_n}" in globals():
         globals()[f"section_{_n}"]()

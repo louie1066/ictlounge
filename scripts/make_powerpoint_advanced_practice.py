@@ -925,7 +925,7 @@ def shows(d, data, slides):
         n = starts.get(a["zn"]) if a.get("zt") == "section" else titles.index(a["zn"])
         o.click_action.target_slide = slides[n]
     ZOOMS.clear()
-    cs = data["ad"].get("cs") or []
+    cs = data["ad"].get("cw") or []
     if cs:
         ids = {x.get("id"): x.get(qn("r:id")) for x in d.part._element.find(qn("p:sldIdLst"))}
         rid = {s.slide_id: ids[str(s.slide_id)] for s in slides}
@@ -986,13 +986,14 @@ DECK.append(share)
 
 
 def main(n):
-    data = json.loads(subprocess.run(["node", "scripts/dump_powerpoint_advanced.js", str(n)], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
-    title = data["title"].replace("Project: ", "")
-    NOW.clear()
-    NOW.update(data["start"]["ad"])
-    learner_files(n, data["start"]["ad"])
-    build(data["start"], f"{title} (practice)", f"section-{n}-practice.pptx")
-    build(data["end"], f"{title} (model answer)", f"section-{n}-model-answer.pptx")
+    for k in range(2 if n == 11 else 1):   # Section 11 has two practice tests
+        data = json.loads(subprocess.run(["node", "scripts/dump_powerpoint_advanced.js", str(n), str(k)], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
+        title, more = data["title"].replace("Project: ", ""), "-2" if k else ""
+        NOW.clear()
+        NOW.update(data["start"]["ad"])
+        learner_files(n, data["start"]["ad"])
+        build(data["start"], f"{title} (practice)", f"section-{n}-practice{more}.pptx")
+        build(data["end"], f"{title} (model answer)", f"section-{n}-model-answer{more}.pptx")
 
 
 if __name__ == "__main__":

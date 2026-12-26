@@ -41,7 +41,7 @@ def show(label, *want, **kw):
 
 
 def cs(*want):
-    return {"cs": [{"n": n, "s": list(s)} for n, s in want]}
+    return {"cw": [{"n": n, "s": list(s)} for n, s in want]}
 
 
 SPON = ("Sponsors", (W, M, K, N))

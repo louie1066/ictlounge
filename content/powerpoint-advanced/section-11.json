@@ -1,0 +1,2220 @@
+{
+ "lessons": [
+  {
+   "id": "how-the-test-works",
+   "title": "How the Test Works",
+   "summary": "Plan your time and read each task like an examiner.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Twenty tasks, forty minutes",
+     "html": "<p>In a practical test you get a presentation and a list of tasks. Each task has one clear result. It is right or wrong. There are no points for beautiful slides. So read exactly, and do only what it says.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Practice test",
+       "say": "A test for training. You can do it as often as you like."
+      },
+      {
+       "word": "Time plan",
+       "say": "How many minutes you give to each part of a test."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/plan-the-test.svg",
+      "alt": "A plan for 40 minutes and 20 tasks. 3 minutes to read, 32 minutes to work, about 1 minute 30 for each task, and 5 minutes to check. Read all the tasks once. Do the easy tasks first. At the end, play the show, look at each slide and save",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "File > Options > Save",
+      "note": "In a test, save often with <kbd>Ctrl</kbd> + <kbd>S</kbd>. AutoRecover helps after a crash, but it is not a copy with the right name.",
+      "win": "Ctrl + S"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You have 40 minutes for 20 tasks. You want 3 minutes to read and 5 minutes to check. How long is there for one task?",
+     "options": [
+      "About 1 minute 30",
+      "3 minutes",
+      "30 seconds",
+      "5 minutes"
+     ],
+     "answer": 0,
+     "explain": "32 minutes for 20 tasks is about 1 minute and 36 seconds.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Read like an examiner",
+     "html": "<p>Look for four things in each task: <strong>where</strong> (slide 4), <strong>what</strong> (the blue box), <strong>which setting</strong> (transparency) and <strong>which value</strong> (30%). Miss one of them, and the task is wrong.</p>",
+     "remember": [
+      "Read the whole task before you click.",
+      "Stuck for two minutes? Go on, and come back later."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The task says: On slide 5, give the box an Outer shadow. You also give it a new colour, because it looks nicer. What happens?",
+     "options": [
+      "You may lose the mark",
+      "You get an extra mark",
+      "Nothing",
+      "The test stops"
+     ],
+     "answer": 0,
+     "explain": "A change that nobody asked for can be a mistake. Do only what the task says.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the four questions.",
+     "code": [
+      "Slide 5? That is [[where]].",
+      "The box? That is [[what]].",
+      "Shadow? That is the [[setting]].",
+      "Outer? That is the [[value]]."
+     ],
+     "extra": [
+      "price",
+      "colour"
+     ],
+     "explain": "Say the four things in your head before you click."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a task done too fast",
+     "html": "<p>The task was: <em>On slide 1, give the <strong>second</strong> box a transparency of <strong>30%</strong>.</em> The learner did it with the first box.</p><ol><li>Set the first box (Rectangle 2) back to <strong>0%</strong>.</li><li>Give the second box (Rectangle 3) <strong>30%</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Two boxes",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 5,
+          "y": 8,
+          "w": 10,
+          "h": 6,
+          "text": "First",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true,
+          "ad": {
+           "tr": 30
+          }
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 19,
+          "y": 8,
+          "w": 10,
+          "h": 6,
+          "text": "Second",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "effects"
+      ]
+     },
+     "hint": "Look at the list Object before you type.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The first box is solid again",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "id": 2
+       },
+       "want": {
+        "tr": 0
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The second box has 30%",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "id": 3
+       },
+       "want": {
+        "tr": 30
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Two boxes",
+      "[Set Rectangle 2, slide 1: Transparency 0%]",
+      "[Set Rectangle 3, slide 1: Transparency 30%]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: four tasks in six minutes",
+     "html": "<p>Look at a clock. Start now.</p><ol><li>Slide 1: give Rectangle 3 a <strong>Bevel</strong>.</li><li>Slide 1: give Rectangle 2 the 3-D effect <strong>None</strong> and an <strong>Outer</strong> shadow.</li><li>Slide 2: animate the content with <strong>Fade</strong>, <strong>By Paragraph</strong>.</li><li>Save as <strong>warm-up</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Two boxes",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 5,
+          "y": 8,
+          "w": 10,
+          "h": 6,
+          "text": "First",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true,
+          "ad": {
+           "d3": "depth"
+          }
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 19,
+          "y": 8,
+          "w": 10,
+          "h": 6,
+          "text": "Second",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Three points",
+        "body": [
+         "Read",
+         "Work",
+         "Check"
+        ]
+       }
+      ],
+      "adv": [
+       "effects",
+       "anpane"
+      ],
+      "tools": [
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Where, what, which setting, which value.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "Rectangle 3 has a bevel",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "id": 3
+       },
+       "want": {
+        "d3": "bevel"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "Rectangle 2 has an outer shadow and no 3-D effect",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "id": 2
+       },
+       "want": {
+        "d3": null,
+        "sh": "outer"
+       }
+      },
+      {
+       "type": "timeline",
+       "label": "The content of slide 2 comes point by point",
+       "fail": "{got}.",
+       "slide": 2,
+       "is": [
+        {
+         "w": "Content",
+         "t": "fade",
+         "g": "para"
+        }
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as warm-up in the Level 3 folder",
+       "fail": "Save the presentation as warm-up in the Level 3 folder. Now the file {got}.",
+       "name": "warm-up",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Two boxes",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Three points",
+      "- Read",
+      "- Work",
+      "- Check",
+      "[Set Rectangle 3, slide 1: 3-D effect Bevel]",
+      "[Set Rectangle 2, slide 1: 3-D effect none; Shadow Outer]",
+      "[Animation, slide 2: Add Content Fade, By Paragraph]",
+      "[Save as warm-up in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: the last five minutes",
+      "note": "Do not start a new hard task in the last five minutes. Check the easy ones. Did you save with the right name in the right folder?"
+     }
+    }
+   ]
+  },
+  {
+   "id": "practice-test-1-glasshouse-gardens",
+   "title": "Practice Test 1: Glasshouse Gardens",
+   "summary": "Twenty tasks about sections, diagrams, charts, links and animation.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Before you start",
+     "html": "<p>This test has 20 tasks. Each one is worth 1 mark. Take <strong>40 minutes</strong>.</p><ul><li>Look at a clock, or set an alarm on your telephone.</li><li>Read all the tasks first.</li><li>Do not open the notes or other lessons.</li><li>Click <strong>Submit</strong> only at the end. Then count the green ticks.</li></ul><p>The presentation is about a big glasshouse with plants from warm countries.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Practice test 1: Glasshouse Gardens",
+     "html": "<ol><li>Start a section called <strong>Welcome</strong> at slide 1 and a section called <strong>Numbers</strong> at slide 3.</li><li>Slide 2: convert the list to a SmartArt <strong>Basic Process</strong>.</li><li>Slide 2: add a fourth step at the end: <strong>Shop</strong>.</li><li>Slide 2: use the SmartArt colours <strong>Colorful</strong>.</li><li>Slide 3: show the second series as a <strong>line</strong>.</li><li>Slide 3: put it on the <strong>Secondary Axis</strong>.</li><li>Slide 3: give the secondary axis the title <strong>Degrees</strong>.</li><li>Slide 3: set the Gap Width to <strong>80%</strong>.</li><li>Slide 4: join <strong>Below 18?</strong> (right) to <strong>Heating on</strong> (left) with a connector.</li><li>Slide 4: join <strong>Below 18?</strong> (bottom) to <strong>Wait an hour</strong> (top).</li><li>Slide 5: give the picture the Recolor <strong>Sepia</strong>.</li><li>Slide 5: set the transparency of the green box to <strong>25%</strong>.</li><li>Slide 5: give this box an <strong>Outer</strong> shadow.</li><li>Slide 6: update the link to the Excel file.</li><li>Slide 6: then break this link.</li><li>Slide 7: animate the content with <strong>Wipe</strong>, <strong>By Paragraph</strong>.</li><li>Slide 7: old points turn <strong>Grey</strong> after the animation.</li><li>Slide 7: delete the comment of Ada.</li><li>Make a custom show called <strong>Short tour</strong> with <strong>Glasshouse Gardens</strong>, <strong>Your visit</strong> and <strong>Come again</strong>.</li><li>Save as <strong>glasshouse</strong> in the <strong>Level 3</strong> folder.</li></ol><p>20 marks.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Glasshouse Gardens",
+        "subtitle": "Warm all winter"
+       },
+       {
+        "layout": "content",
+        "title": "Your visit",
+        "body": [
+         "Look",
+         "Smell",
+         "Rest"
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Cold outside, busy inside",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Month",
+            "Visitors",
+            "Outside"
+           ],
+           [
+            "November",
+            "420",
+            "6"
+           ],
+           [
+            "December",
+            "610",
+            "2"
+           ],
+           [
+            "January",
+            "880",
+            "1"
+           ],
+           [
+            "February",
+            "740",
+            "4"
+           ]
+          ],
+          "title": "Visitors and temperature",
+          "leg": true
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "How warm is it?",
+        "pics": [
+         {
+          "shape": "term",
+          "id": 2,
+          "x": 2,
+          "y": 6.6,
+          "w": 6,
+          "h": 2.4,
+          "text": "Start",
+          "fill": "darkgreen",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "diamond",
+          "id": 3,
+          "x": 11,
+          "y": 5.6,
+          "w": 9,
+          "h": 4.4,
+          "text": "Below 18?",
+          "fill": "darkred",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 25,
+          "y": 6.6,
+          "w": 7,
+          "h": 2.4,
+          "text": "Heating on",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 5,
+          "x": 12,
+          "y": 13.6,
+          "w": 7,
+          "h": 2.4,
+          "text": "Wait an hour",
+          "fill": "teal",
+          "line": "black",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 20,
+          "x": 20.9,
+          "y": 5.9,
+          "w": 2.6,
+          "text": "Yes",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "text",
+          "id": 21,
+          "x": 16.2,
+          "y": 10.9,
+          "w": 2.6,
+          "text": "No",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "arrow",
+          "id": 6,
+          "x": 1,
+          "y": 1,
+          "w": 2,
+          "h": 2,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "wt": 2.25,
+          "ad": {
+           "cn": {
+            "a": [
+             2,
+             "r"
+            ],
+            "b": [
+             3,
+             "l"
+            ]
+           }
+          }
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Our oldest tree",
+        "pics": [
+         {
+          "pic": "tree",
+          "x": 3,
+          "y": 5.4,
+          "w": 11,
+          "h": 11,
+          "alt": "An old tree"
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 16,
+          "y": 8,
+          "w": 15,
+          "h": 6,
+          "text": "Planted in 1911",
+          "fill": "darkgreen",
+          "line": "",
+          "ts": 28,
+          "b": true
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "What a winter costs",
+        "pics": [
+         {
+          "pic": "sheet",
+          "x": 10.33,
+          "y": 5.6,
+          "w": 13.2,
+          "h": 6.0,
+          "alt": "",
+          "ad": {
+           "xd": [
+            [
+             "Item",
+             "Euros"
+            ],
+            [
+             "Heating",
+             "2100"
+            ],
+            [
+             "Water",
+             "340"
+            ],
+            [
+             "Lamps",
+             "180"
+            ]
+           ],
+           "xf": "winter.xlsx",
+           "xm": "link"
+          }
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Come again",
+        "body": [
+         "In April: the orchids",
+         "In May: the butterflies",
+         "In June: night walks"
+        ],
+        "ad": {
+         "cm": [
+          {
+           "a": "Ada",
+           "t": "I love this slide!"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "sections",
+       "smartart",
+       "combo",
+       "series",
+       "connect",
+       "picture",
+       "effects",
+       "links",
+       "anpane",
+       "comments",
+       "custom"
+      ],
+      "tools": [
+       "show",
+       "size",
+       "place"
+      ],
+      "ad": {
+       "fl": {
+        "winter.xlsx": [
+         [
+          "Item",
+          "Euros"
+         ],
+         [
+          "Heating",
+          "2450"
+         ],
+         [
+          "Water",
+          "310"
+         ],
+         [
+          "Lamps",
+          "205"
+         ]
+        ]
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Stuck? Go on with the next task. You can come back at any time.",
+     "checks": [
+      {
+       "type": "sections",
+       "label": "1. The sections Welcome and Numbers",
+       "fail": "{got}.",
+       "is": [
+        [
+         "Welcome",
+         1
+        ],
+        [
+         "Numbers",
+         3
+        ]
+       ]
+      },
+      {
+       "type": "smart",
+       "label": "2. Slide 2 has a Basic Process",
+       "fail": "{got}.",
+       "slide": 2,
+       "sk": "process"
+      },
+      {
+       "type": "smart",
+       "label": "3. It has the four steps",
+       "fail": "{got}.",
+       "slide": 2,
+       "items": [
+        [
+         "Look",
+         0
+        ],
+        [
+         "Smell",
+         0
+        ],
+        [
+         "Rest",
+         0
+        ],
+        [
+         "Shop",
+         0
+        ]
+       ]
+      },
+      {
+       "type": "smart",
+       "label": "4. Its colours are Colorful",
+       "fail": "{got}.",
+       "slide": 2,
+       "sc": "colorful"
+      },
+      {
+       "type": "adv",
+       "label": "5. The second series is a line",
+       "fail": "{got}.",
+       "slide": 3,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "s2": "line"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "6. It is on the secondary axis",
+       "fail": "{got}.",
+       "slide": 3,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "a2": "s"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "7. The secondary axis has the title Degrees",
+       "fail": "{got}.",
+       "slide": 3,
+       "of": {
+        "kind": "chart"
+       },
+       "key": "x2",
+       "is": "Degrees"
+      },
+      {
+       "type": "adv",
+       "label": "8. The gap width is 80%",
+       "fail": "{got}.",
+       "slide": 3,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "gw": 80
+       }
+      },
+      {
+       "type": "joined",
+       "label": "9. Below 18? is joined to Heating on",
+       "fail": "{got}.",
+       "slide": 4,
+       "links": [
+        [
+         {
+          "id": 3
+         },
+         {
+          "id": 4
+         }
+        ]
+       ]
+      },
+      {
+       "type": "joined",
+       "label": "10. Below 18? is joined to Wait an hour",
+       "fail": "{got}.",
+       "slide": 4,
+       "links": [
+        [
+         {
+          "id": 3
+         },
+         {
+          "id": 5
+         }
+        ]
+       ],
+       "max": 3
+      },
+      {
+       "type": "adv",
+       "label": "11. The tree has the recolor Sepia",
+       "fail": "{got}.",
+       "slide": 5,
+       "of": {
+        "pic": "tree"
+       },
+       "want": {
+        "rc": "sepia"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "12. The box has a transparency of 25%",
+       "fail": "{got}.",
+       "slide": 5,
+       "of": {
+        "id": 3
+       },
+       "want": {
+        "tr": 25
+       }
+      },
+      {
+       "type": "adv",
+       "label": "13. The box has an outer shadow",
+       "fail": "{got}.",
+       "slide": 5,
+       "of": {
+        "id": 3
+       },
+       "want": {
+        "sh": "outer"
+       }
+      },
+      {
+       "type": "sheet",
+       "label": "14. Slide 6 has the new number for heating",
+       "fail": "{got}.",
+       "slide": 6,
+       "cell": [
+        "B2",
+        "2450"
+       ]
+      },
+      {
+       "type": "sheet",
+       "label": "15. Slide 6 has no link",
+       "fail": "{got}.",
+       "slide": 6,
+       "mode": "pic"
+      },
+      {
+       "type": "timeline",
+       "label": "16. Wipe, By Paragraph",
+       "fail": "{got}.",
+       "slide": 7,
+       "is": [
+        {
+         "w": "Content",
+         "t": "wipe",
+         "g": "para"
+        }
+       ]
+      },
+      {
+       "type": "timeline",
+       "label": "17. Old points turn grey",
+       "fail": "{got}.",
+       "slide": 7,
+       "is": [
+        {
+         "w": "Content",
+         "a": "dim"
+        }
+       ]
+      },
+      {
+       "type": "comment",
+       "label": "18. Slide 7 has no comment",
+       "fail": "{got}.",
+       "slide": 7,
+       "count": 0
+      },
+      {
+       "type": "customshow",
+       "label": "19. The custom show Short tour",
+       "fail": "{got}.",
+       "is": [
+        {
+         "n": "Short tour",
+         "s": [
+          "Glasshouse Gardens",
+          "Your visit",
+          "Come again"
+         ]
+        }
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as glasshouse in the Level 3 folder",
+       "fail": "Save the presentation as glasshouse in the Level 3 folder. Now the file {got}.",
+       "name": "glasshouse",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Glasshouse Gardens",
+      "Subtitle: Warm all winter",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Your visit",
+      "- Look",
+      "- Smell",
+      "- Rest",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: Cold outside, busy inside",
+      "Slide 4",
+      "Layout: Title Only",
+      "Title: How warm is it?",
+      "Slide 5",
+      "Layout: Title Only",
+      "Title: Our oldest tree",
+      "Slide 6",
+      "Layout: Title Only",
+      "Title: What a winter costs",
+      "Slide 7",
+      "Layout: Title and Content",
+      "Title: Come again",
+      "- In April: the orchids",
+      "- In May: the butterflies",
+      "- In June: night walks",
+      "[Set slide 1: Section Welcome]",
+      "[Set slide 3: Section Numbers]",
+      "[Convert to SmartArt, slide 2: Basic Process]",
+      "[Text Pane, slide 2: Look / Smell / Rest / Shop]",
+      "[Set SmartArt, slide 2: Change Colors Colorful]",
+      "[Set Chart 1, slide 3: Second series Line; Axis of the second series Secondary Axis; Title of the secondary axis Degrees; Gap Width 80%]",
+      "[Connect, slide 4: Decision 3 right to Rectangle 4 left, Straight]",
+      "[Connect, slide 4: Decision 3 bottom to Rectangle 5 top, Straight]",
+      "[Set Tree, slide 5: Recolor Sepia]",
+      "[Set Rectangle 3, slide 5: Transparency 25%; Shadow Outer]",
+      "[Update Links]",
+      "[Break Link, slide 6]",
+      "[Animation, slide 7: Add Content Wipe, By Paragraph, After animation Grey]",
+      "[Delete comment 1, slide 7]",
+      "[New Custom Show Short tour: Glasshouse Gardens / Your visit / Come again]",
+      "[Save as glasshouse in Level 3]"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "What does your score mean?",
+     "html": "<p>Count the green ticks after your <strong>first</strong> Submit.</p><ul><li><strong>18 to 20:</strong> excellent. You are ready.</li><li><strong>15 to 17:</strong> good. Repeat the lessons for the tasks that you missed.</li><li><strong>10 to 14:</strong> on the way. Repeat the sections with the most mistakes, and try again next week.</li><li><strong>0 to 9:</strong> do the sections again with the detailed notes. Everybody needs time for this.</li></ul>",
+     "after": "<p>In the real program, do the same tasks with the practice file. Compare it with the model answer.</p>",
+     "practice": true
+    }
+   ]
+  },
+  {
+   "id": "practice-test-2-foggy-harbour-trams",
+   "title": "Practice Test 2: Foggy Harbour Trams",
+   "summary": "Twenty tasks about layouts, video, Excel, Morph, Zoom and protection.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Before you start",
+     "html": "<p>This test has 20 tasks. Each one is worth 1 mark. Take <strong>40 minutes</strong>.</p><ul><li>Look at a clock, or set an alarm on your telephone.</li><li>Read all the tasks first.</li><li>Do not open the notes or other lessons.</li><li>Click <strong>Submit</strong> only at the end. Then count the green ticks.</li></ul><p>The presentation is about old trams in a small harbour town.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Practice test 2: Foggy Harbour Trams",
+     "html": "<ol><li>Change the theme color <strong>Accent 1</strong> to <strong>Orange</strong>.</li><li>Insert a layout with the name <strong>Tram Photo</strong>. It has a <strong>Picture</strong> placeholder on the <strong>Left</strong> and a <strong>Text</strong> placeholder on the <strong>Right</strong>.</li><li>Slide 2: <strong>Line 3, Paul</strong> has the same chief as the others. Move this shape one level up.</li><li>Slide 2: use the SmartArt style <strong>3-D Polished</strong>.</li><li>Slide 3: change the chart title to <strong>Saturday is our best day</strong>.</li><li>Slide 3: colour only the column for <strong>Saturday</strong>.</li><li>Slide 3: turn the chart gridlines <strong>off</strong>.</li><li>Slide 4: copy the look of <strong>Tram 1</strong> to <strong>Harbour</strong>.</li><li>Slide 4: give Tram 1 the motion path <strong>Line Right</strong>, length <strong>17</strong> cm, duration <strong>4</strong> seconds.</li><li>Slide 4: then the harbour has the emphasis <strong>Pulse</strong>, <strong>After Previous</strong>.</li><li>Slide 5: trim the video. It plays from <strong>1</strong> to <strong>4</strong> seconds.</li><li>Slide 5: set Fade In and Fade Out to <strong>1</strong> second.</li><li>Slide 6: embed <strong>times.xlsx</strong> as a Worksheet Object, not as a link.</li><li>Slide 6: change cell <strong>C4</strong> to <strong>22:45</strong> in this worksheet.</li><li>Slide 8: use the transition <strong>Morph</strong>.</li><li>Slide 8: the duration of Morph is <strong>3</strong> seconds.</li><li>Slide 9: insert a <strong>Slide Zoom</strong> to <strong>Timetable</strong> with <strong>Return to Zoom</strong>.</li><li>Remove the <strong>presentation notes</strong> with the Document Inspector.</li><li>Set the password to <strong>modify</strong>: <strong>Practice-Tram-Fog-3</strong>.</li><li>Save it as a <strong>PowerPoint Show</strong> with the name <strong>harbour-trams</strong>.</li></ol><p>20 marks.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Foggy Harbour Trams",
+        "subtitle": "Slow, warm and on time"
+       },
+       {
+        "layout": "only",
+        "title": "Who drives today?",
+        "pics": [
+         {
+          "pic": "smart",
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.09,
+          "alt": "",
+          "ad": {
+           "sk": "hier",
+           "si": [
+            [
+             "Greta, chief",
+             0
+            ],
+            [
+             "Line 1, Sami",
+             1
+            ],
+            [
+             "Line 2, Noor",
+             1
+            ],
+            [
+             "Line 3, Paul",
+             2
+            ]
+           ]
+          }
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Tickets last week",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Tickets"
+           ],
+           [
+            "Wednesday",
+            "310"
+           ],
+           [
+            "Thursday",
+            "290"
+           ],
+           [
+            "Friday",
+            "460"
+           ],
+           [
+            "Saturday",
+            "720"
+           ]
+          ],
+          "title": "Tickets",
+          "leg": false
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "The way to the harbour",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 2,
+          "y": 8,
+          "w": 6,
+          "h": 5,
+          "text": "Tram 1",
+          "fill": "darkred",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 26,
+          "y": 8,
+          "w": 6,
+          "h": 5,
+          "text": "Harbour",
+          "fill": "grey",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Where our power comes from",
+        "pics": [
+         {
+          "pic": "windturbine",
+          "x": 10.5,
+          "y": 6,
+          "w": 12.8,
+          "h": 7.2,
+          "alt": "A wind turbine turns",
+          "st": "click"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Timetable"
+       },
+       {
+        "layout": "only",
+        "title": "One tram in 1920",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 3,
+          "y": 11,
+          "w": 4,
+          "h": 4,
+          "text": "",
+          "fill": "orange",
+          "line": "black"
+         }
+        ],
+        "notes": "Greta: this photo is not for the newspaper."
+       },
+       {
+        "layout": "only",
+        "title": "Twelve trams today",
+        "pics": [
+         {
+          "shape": "oval",
+          "id": 2,
+          "x": 20,
+          "y": 6,
+          "w": 10,
+          "h": 10,
+          "text": "",
+          "fill": "orange",
+          "line": "black"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Thank you"
+       }
+      ],
+      "adv": [
+       "colours",
+       "layouts",
+       "smartart",
+       "series",
+       "areas",
+       "painter",
+       "anpane",
+       "trim",
+       "paste",
+       "sheet",
+       "morph",
+       "zoom",
+       "inspect",
+       "password",
+       "saveas"
+      ],
+      "tools": [
+       "show",
+       "size",
+       "place",
+       "celems"
+      ],
+      "types": [
+       "pptx",
+       "ppsx",
+       "pdf"
+      ],
+      "ad": {
+       "fl": {
+        "times.xlsx": [
+         [
+          "Tram",
+          "First",
+          "Last"
+         ],
+         [
+          "Line 1",
+          "06:10",
+          "23:40"
+         ],
+         [
+          "Line 2",
+          "06:20",
+          "23:15"
+         ],
+         [
+          "Line 3",
+          "07:00",
+          "22:30"
+         ]
+        ]
+       },
+       "ps": [
+        "Practice-Tram-Fog-3"
+       ]
+      }
+     },
+     "hint": "Look at the list Object in each box first. Is it the right one?",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "1. Accent 1 is orange",
+       "fail": "{got}.",
+       "key": "acc1",
+       "is": "orange"
+      },
+      {
+       "type": "ownlayout",
+       "label": "2. The layout Tram Photo is right",
+       "fail": "{got}.",
+       "ph": [
+        [
+         "Picture",
+         "Left"
+        ],
+        [
+         "Text",
+         "Right"
+        ]
+       ],
+       "is": "Tram Photo"
+      },
+      {
+       "type": "smart",
+       "label": "3. Line 3 is on the level of the other lines",
+       "fail": "{got}.",
+       "slide": 2,
+       "items": [
+        [
+         "Greta, chief",
+         0
+        ],
+        [
+         "Line 1, Sami",
+         1
+        ],
+        [
+         "Line 2, Noor",
+         1
+        ],
+        [
+         "Line 3, Paul",
+         1
+        ]
+       ]
+      },
+      {
+       "type": "smart",
+       "label": "4. The style is 3-D Polished",
+       "fail": "{got}.",
+       "slide": 2,
+       "ss": "three"
+      },
+      {
+       "type": "plot",
+       "label": "5. The chart title is right",
+       "fail": "The chart {got}.",
+       "slide": 3,
+       "title": "Saturday is our best day"
+      },
+      {
+       "type": "adv",
+       "label": "6. Saturday has the strong colour",
+       "fail": "{got}.",
+       "slide": 3,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "hl": "4"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "7. There are no gridlines",
+       "fail": "{got}.",
+       "slide": 3,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "gr": "off"
+       }
+      },
+      {
+       "type": "exact",
+       "label": "8. Harbour has the look of Tram 1",
+       "fail": "Rectangle 3 {got}.",
+       "slide": 4,
+       "of": {
+        "id": 3
+       },
+       "fill": "darkred",
+       "says": "Harbour"
+      },
+      {
+       "type": "timeline",
+       "label": "9. Tram 1 moves to the right",
+       "fail": "{got}.",
+       "slide": 4,
+       "is": [
+        {
+         "w": "Rectangle 2",
+         "t": "right",
+         "x": 17,
+         "u": 4
+        },
+        {
+         "w": "Rectangle 3"
+        }
+       ]
+      },
+      {
+       "type": "timeline",
+       "label": "10. Then the harbour pulses",
+       "fail": "{got}.",
+       "slide": 4,
+       "is": [
+        {
+         "w": "Rectangle 2"
+        },
+        {
+         "w": "Rectangle 3",
+         "t": "pulse",
+         "s": "after"
+        }
+       ]
+      },
+      {
+       "type": "adv",
+       "label": "11. The video plays from 1 to 4 seconds",
+       "fail": "{got}.",
+       "slide": 5,
+       "of": {
+        "pic": "windturbine"
+       },
+       "want": {
+        "t1": 1,
+        "t2": 4
+       }
+      },
+      {
+       "type": "adv",
+       "label": "12. Both fades are 1 second",
+       "fail": "{got}.",
+       "slide": 5,
+       "of": {
+        "pic": "windturbine"
+       },
+       "want": {
+        "f1": 1,
+        "f2": 1
+       }
+      },
+      {
+       "type": "sheet",
+       "label": "13. times.xlsx is embedded on slide 6",
+       "fail": "{got}.",
+       "slide": 6,
+       "file": "times.xlsx",
+       "mode": "embed",
+       "icon": false
+      },
+      {
+       "type": "sheet",
+       "label": "14. Cell C4 is 22:45",
+       "fail": "{got}.",
+       "slide": 6,
+       "cell": [
+        "C4",
+        "22:45"
+       ]
+      },
+      {
+       "type": "adv",
+       "label": "15. Slide 8 has Morph",
+       "fail": "{got}.",
+       "slide": 8,
+       "key": "mo",
+       "is": true
+      },
+      {
+       "type": "adv",
+       "label": "16. Morph takes 3 seconds",
+       "fail": "{got}.",
+       "slide": 8,
+       "key": "md",
+       "is": 3
+      },
+      {
+       "type": "zoom",
+       "label": "17. Slide 9 has a zoom to Timetable that returns",
+       "fail": "{got}.",
+       "slide": 9,
+       "to": [
+        "Timetable"
+       ],
+       "zt": "slide",
+       "ret": true
+      },
+      {
+       "type": "inspected",
+       "label": "18. There are no notes in the file",
+       "fail": "{got}.",
+       "of": [
+        "notes"
+       ]
+      },
+      {
+       "type": "adv",
+       "label": "19. The password to modify is right",
+       "fail": "{got}.",
+       "want": {
+        "pv": "Practice-Tram-Fog-3",
+        "pw": null
+       }
+      },
+      {
+       "type": "savedas",
+       "label": "20. It is saved as a PowerPoint Show called harbour-trams",
+       "fail": "{got}.",
+       "t": "ppsx",
+       "n": "harbour-trams"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Foggy Harbour Trams",
+      "Subtitle: Slow, warm and on time",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: Who drives today?",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: Tickets last week",
+      "Slide 4",
+      "Layout: Title Only",
+      "Title: The way to the harbour",
+      "Slide 5",
+      "Layout: Title Only",
+      "Title: Where our power comes from",
+      "Slide 6",
+      "Layout: Title Only",
+      "Title: Timetable",
+      "Slide 7",
+      "Layout: Title Only",
+      "Title: One tram in 1920",
+      "Slide 8",
+      "Layout: Title Only",
+      "Title: Twelve trams today",
+      "Slide 9",
+      "Layout: Title Only",
+      "Title: Thank you",
+      "[Change Chart 1, slide 3: Title Saturday is our best day]",
+      "[Format Painter, slide 4: from Rectangle 2 to Rectangle 3]",
+      "[Text Pane, slide 2: Greta, chief / - Line 1, Sami / - Line 2, Noor / - Line 3, Paul]",
+      "[Set SmartArt, slide 2: SmartArt Style 3-D Polished]",
+      "[Set Chart 1, slide 3: Colour one column Column 4; Chart gridlines off]",
+      "[Animation, slide 4: Add Rectangle 2 Line Right, Length 17, Duration 4]",
+      "[Animation, slide 4: Add Rectangle 3 Pulse, After Previous]",
+      "[Set wind-turbine.mp4, slide 5: Start Time 1 s; End Time 4 s; Fade In 1 s; Fade Out 1 s]",
+      "[Paste Special, slide 6: times.xlsx as Worksheet Object]",
+      "[Worksheet, slide 6: C4 = 22:45]",
+      "[Set slide 8: Morph on; Morph duration 3 s]",
+      "[Slide Zoom on slide 9: Timetable; Return to Zoom]",
+      "[Document Inspector: Presentation Notes]",
+      "[Insert Layout Tram Photo: Picture Left, Text Right]",
+      "[Set presentation: Accent 1 Orange; Password to modify Practice-Tram-Fog-3]",
+      "[Save as PowerPoint Show: harbour-trams]"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "What does your score mean?",
+     "html": "<p>Count the green ticks after your <strong>first</strong> Submit.</p><ul><li><strong>18 to 20:</strong> excellent. You are ready.</li><li><strong>15 to 17:</strong> good. Repeat the lessons for the tasks that you missed.</li><li><strong>10 to 14:</strong> on the way. Repeat the sections with the most mistakes, and try again next week.</li><li><strong>0 to 9:</strong> do the sections again with the detailed notes. Everybody needs time for this.</li></ul>",
+     "after": "<p>In the real program, do the same tasks with the practice file. Compare it with the model answer.</p>",
+     "practice": true
+    }
+   ]
+  },
+  {
+   "id": "judge-a-presentation",
+   "title": "Judge a Presentation",
+   "summary": "Find what is good, what is not, and make it better.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Four questions",
+     "html": "<p>Somebody shows you a presentation and asks: is it good? Do not say only yes or no. Use four questions. Then you can explain your answer, and the person can make it better.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Feedback",
+       "say": "What you tell somebody about their work, so that they can make it better."
+      },
+      {
+       "word": "Checklist",
+       "say": "A list of questions that you check one by one."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/four-questions.svg",
+      "alt": "Four questions to judge a presentation. Message: can you say it in one sentence? People: is it right for this audience? Slides: can everybody read them from the back? Movement: does each animation have a reason?",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Slide Show > From Beginning",
+      "note": "Watch the whole show once without stopping. Then look at each slide. <strong>Review</strong> &gt; <strong>New Comment</strong> is the best place for your feedback.",
+      "win": "F5"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which feedback helps the most?",
+     "options": [
+      "The chart is clear. Slide 2 has too many words: three are enough.",
+      "It is nice.",
+      "I would do it in another way.",
+      "It is boring."
+     ],
+     "answer": 0,
+     "explain": "It says what is good, what is not, where it is, and how to repair it.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Look with the four questions",
+     "html": "<p>Try it: play this presentation. Then ask the four questions. Which slide is the weakest? Post your feedback as a comment on this slide.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Bees in the city",
+        "subtitle": "For the people of Mill Street"
+       },
+       {
+        "layout": "content",
+        "title": "Why bees are important for everybody in this street and in the whole city",
+        "body": [
+         "Bees fly from flower to flower and without them we would have no apples, no cherries and no honey"
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Bees near our street",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Year",
+            "Hives"
+           ],
+           [
+            "2023",
+            "4"
+           ],
+           [
+            "2024",
+            "7"
+           ],
+           [
+            "2025",
+            "19"
+           ]
+          ],
+          "title": "Chart Title",
+          "leg": false
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "What can you do?",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 2,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "Plant",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 13,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "Water",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 24,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "Share",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Rectangle 2",
+           "t": "spin",
+           "s": "click"
+          },
+          {
+           "w": "Rectangle 3",
+           "t": "loop",
+           "s": "click"
+          },
+          {
+           "w": "Rectangle 4",
+           "t": "flyout",
+           "s": "click"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "comments"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "remember": [
+      "Say first what is good.",
+      "Then say one thing that can be better, and how."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A box on slide 4 turns around and another one flies away. Which question finds this problem?",
+     "options": [
+      "Movement",
+      "Message",
+      "People",
+      "None"
+     ],
+     "answer": 0,
+     "explain": "No animation here has a reason. The last box even leaves before you can speak about it.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Which question?",
+     "code": [
+      "One sentence: [[message]]",
+      "Right for them: [[people]]",
+      "Easy to read: [[slides]]",
+      "With a reason: [[movement]]"
+     ],
+     "extra": [
+      "price",
+      "folder"
+     ],
+     "explain": "Four questions are easy to remember, also for your own slides."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistakes: too much and too fast",
+     "html": "<p>Make slides 2 and 4 better.</p><ol><li>Slide 2: a short title with no more than <strong>5 words</strong>.</li><li>Slide 2: a bullet with no more than <strong>5 words</strong>.</li><li>Slide 4: remove all <strong>three</strong> animations.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Bees in the city",
+        "subtitle": "For the people of Mill Street"
+       },
+       {
+        "layout": "content",
+        "title": "Why bees are important for everybody in this street and in the whole city",
+        "body": [
+         "Bees fly from flower to flower and without them we would have no apples, no cherries and no honey"
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Bees near our street",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Year",
+            "Hives"
+           ],
+           [
+            "2023",
+            "4"
+           ],
+           [
+            "2024",
+            "7"
+           ],
+           [
+            "2025",
+            "19"
+           ]
+          ],
+          "title": "Chart Title",
+          "leg": false
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "What can you do?",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 2,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "Plant",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 13,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "Water",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 24,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "Share",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ],
+        "ad": {
+         "tl": [
+          {
+           "w": "Rectangle 2",
+           "t": "spin",
+           "s": "click"
+          },
+          {
+           "w": "Rectangle 3",
+           "t": "loop",
+           "s": "click"
+          },
+          {
+           "w": "Rectangle 4",
+           "t": "flyout",
+           "s": "click"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "anpane"
+      ],
+      "tools": [
+       "text",
+       "show"
+      ],
+      "at": 2
+     },
+     "hint": "Say the idea of slide 2 in one breath. That is your title.",
+     "checks": [
+      {
+       "type": "few_words",
+       "label": "The title of slide 2 has 5 words or fewer",
+       "fail": "The title {got}.",
+       "slide": 2,
+       "box": "title",
+       "max": 5
+      },
+      {
+       "type": "few_words",
+       "label": "The bullet has 5 words or fewer",
+       "fail": "The bullet {got}.",
+       "slide": 2,
+       "box": "body",
+       "max": 5
+      },
+      {
+       "type": "adv",
+       "label": "Slide 4 has no animations",
+       "fail": "{got}.",
+       "slide": 4,
+       "key": "tl",
+       "is": null
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Bees in the city",
+      "Subtitle: For the people of Mill Street",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Bees give us food",
+      "- No bees, no apples",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: Bees near our street",
+      "Slide 4",
+      "Layout: Title Only",
+      "Title: What can you do?",
+      "[Animation, slide 4: Remove 1]",
+      "[Animation, slide 4: Remove 1]",
+      "[Animation, slide 4: Remove 1]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a chart with a message, and your feedback",
+     "html": "<ol><li>Slide 3: change the chart title to <strong>More and more bees</strong>.</li><li>Slide 3: colour only the third column.</li><li>Slide 1: post a comment for the author. Say one good thing. Use the word <strong>good</strong>.</li><li>Save as <strong>better-bees</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Bees in the city",
+        "subtitle": "For the people of Mill Street"
+       },
+       {
+        "layout": "content",
+        "title": "Bees give us food",
+        "body": [
+         "No bees, no apples"
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Bees near our street",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Year",
+            "Hives"
+           ],
+           [
+            "2023",
+            "4"
+           ],
+           [
+            "2024",
+            "7"
+           ],
+           [
+            "2025",
+            "19"
+           ]
+          ],
+          "title": "Chart Title",
+          "leg": false
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "What can you do?",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 2,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "Plant",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 13,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "Water",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 24,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "Share",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "series",
+       "comments"
+      ],
+      "tools": [
+       "celems",
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Click the chart to see the button for its title.",
+     "checks": [
+      {
+       "type": "plot",
+       "label": "The chart title is the message",
+       "fail": "The chart {got}.",
+       "slide": 3,
+       "title": "More and more bees"
+      },
+      {
+       "type": "adv",
+       "label": "The third column has the strong colour",
+       "fail": "{got}.",
+       "slide": 3,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "hl": "3"
+       }
+      },
+      {
+       "type": "comment",
+       "label": "Slide 1 has your comment with the word good",
+       "fail": "{got}.",
+       "slide": 1,
+       "by": "You",
+       "has": [
+        "good"
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as better-bees in the Level 3 folder",
+       "fail": "Save the presentation as better-bees in the Level 3 folder. Now the file {got}.",
+       "name": "better-bees",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Bees in the city",
+      "Subtitle: For the people of Mill Street",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Bees give us food",
+      "- No bees, no apples",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: Bees near our street",
+      "Slide 4",
+      "Layout: Title Only",
+      "Title: What can you do?",
+      "[Change Chart 1, slide 3: Title More and more bees]",
+      "[Set Chart 1, slide 3: Colour one column Column 3]",
+      "[Comment, slide 1: The pictures are good and the topic is important]",
+      "[Save as better-bees in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: judge your own work too",
+      "note": "Wait one day and look at your slides again with the four questions. You will see mistakes that you did not see before."
+     }
+    }
+   ]
+  },
+  {
+   "id": "final-quiz-and-certificate",
+   "title": "Final Quiz and Certificate",
+   "summary": "Fifteen questions about the whole course, and then your certificate.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Look how far you have come",
+     "html": "<p>You planned for real people, built templates and diagrams, linked Excel data, controlled animations, recorded your voice, made custom shows and protected your files. Now show it: fifteen questions, one for each big idea.</p>"
+    },
+    {
+     "type": "quiz",
+     "title": "Question 1 of 15",
+     "ask": "What do you do first when you plan a presentation?",
+     "options": [
+      "Find out who the audience is",
+      "Choose a theme",
+      "Add animations",
+      "Record your voice"
+     ],
+     "answer": 0,
+     "explain": "The audience decides the words, the pictures and the length.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "title": "Question 2 of 15",
+     "ask": "Which file type do you use for a design that you want to use again?",
+     "options": [
+      "PowerPoint Template (.potx)",
+      "PDF (.pdf)",
+      "PowerPoint Show (.ppsx)",
+      "PNG (.png)"
+     ],
+     "answer": 0,
+     "explain": "A template opens as a new presentation each time.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "title": "Question 3 of 15",
+     "ask": "Where do you change something that is on every slide?",
+     "options": [
+      "On the slide master",
+      "On slide 1",
+      "In the notes",
+      "In Presenter view"
+     ],
+     "answer": 0,
+     "explain": "The layouts and the slides follow the slide master.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "title": "Question 4 of 15",
+     "ask": "You want to see a photo through a coloured box. What do you change?",
+     "options": [
+      "Transparency",
+      "Contrast",
+      "Gap Width",
+      "Duration"
+     ],
+     "answer": 0,
+     "explain": "It is in Format Shape, under Fill.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "title": "Question 5 of 15",
+     "ask": "What does the Format Painter copy?",
+     "options": [
+      "The look of an object",
+      "The words",
+      "The slide",
+      "The file"
+     ],
+     "answer": 0,
+     "explain": "Colours, outline, font and effects.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "title": "Question 6 of 15",
+     "ask": "Which SmartArt shows a chief and the team?",
+     "options": [
+      "Organization Chart",
+      "Basic Cycle",
+      "Basic Process",
+      "Basic Pyramid"
+     ],
+     "answer": 0,
+     "explain": "It is in the group Hierarchy.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "title": "Question 7 of 15",
+     "ask": "Money and percent are in one chart. What do you need?",
+     "options": [
+      "A secondary axis",
+      "A pie chart",
+      "A second slide",
+      "A texture"
+     ],
+     "answer": 0,
+     "explain": "The numbers are very different, so each series needs its own scale.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "title": "Question 8 of 15",
+     "ask": "The Excel file has new numbers. The slide has a link to it. What do you do?",
+     "options": [
+      "Update the link",
+      "Type the numbers",
+      "Break the link",
+      "Insert a table"
+     ],
+     "answer": 0,
+     "explain": "Update Now brings the new numbers.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "title": "Question 9 of 15",
+     "ask": "Two things should move at the same time. How does the second one start?",
+     "options": [
+      "With Previous",
+      "After Previous",
+      "On Click",
+      "With a delay of 9 seconds"
+     ],
+     "answer": 0,
+     "explain": "With means together.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "title": "Question 10 of 15",
+     "ask": "What must be on both slides for Morph?",
+     "options": [
+      "The same object",
+      "The same title",
+      "A video",
+      "A chart"
+     ],
+     "answer": 0,
+     "explain": "So duplicate the slide first.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "title": "Question 11 of 15",
+     "ask": "The music should play on slides 3, 4 and 5. It is on slide 3. What do you type?",
+     "options": [
+      "Stop after 3 slides",
+      "Stop after 5 slides",
+      "Stop after 2 slides",
+      "Loop 3"
+     ],
+     "answer": 0,
+     "explain": "Count the slide with the sound too.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "title": "Question 12 of 15",
+     "ask": "What do you do before a screen recording?",
+     "options": [
+      "Close private windows",
+      "Turn on all messages",
+      "Open your mail",
+      "Add Morph"
+     ],
+     "answer": 0,
+     "explain": "People see everything that is on the screen.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "title": "Question 13 of 15",
+     "ask": "One file, two audiences. What do you make?",
+     "options": [
+      "Two custom shows",
+      "Two files",
+      "Two themes",
+      "Two passwords"
+     ],
+     "answer": 0,
+     "explain": "A custom show is a list of slides from one file.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "title": "Question 14 of 15",
+     "ask": "What finds your name, comments and notes in a file?",
+     "options": [
+      "Document Inspector",
+      "Spelling",
+      "Format Painter",
+      "Selection Pane"
+     ],
+     "answer": 0,
+     "explain": "Save a copy before you use it.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "title": "Question 15 of 15",
+     "ask": "Which one really locks a file?",
+     "options": [
+      "A password to open",
+      "Mark as Final",
+      "Always Open Read-Only",
+      "A comment"
+     ],
+     "answer": 0,
+     "explain": "The other ones are only signs.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What next?",
+     "html": "<ul><li><strong>A real talk:</strong> choose a topic that you love. Make six slides and speak for five minutes in front of friends.</li><li><strong>A real test:</strong> this course follows the topics of the ICDL Advanced Presentation syllabus. If you want an official certificate, ask an ICDL test centre near you.</li><li><strong>Other courses:</strong> Excel, Word and Access here on ComputeLounge go well with PowerPoint.</li></ul><p>Finish this lesson to get your certificate. You can type your name and print it.</p>"
+    }
+   ],
+   "certificate": true,
+   "certificate_text": "and completed two practice tests of 20 tasks with templates, SmartArt, combo charts, linked data, animation, custom shows and protection.",
+   "certificate_note": "This is a certificate of ComputeLounge. It is not an ICDL certificate, and it is not from Microsoft."
+  }
+ ]
+}
