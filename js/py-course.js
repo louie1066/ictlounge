@@ -1441,7 +1441,12 @@
       if (kind === "table" && H.initTable) { H.initTable(step, function () { complete(i); }, { el: el, reveal: reveal }); }   // Logic Gates: a truth table to tap in
       if (kind === "write" && H.initWrite) { H.initWrite(step, function () { complete(i); }, { el: el, reveal: reveal }); }   // Logic Gates: an expression to type or tap
       if ((kind === "tree" || kind === "sort" || kind === "stages") && H.initParts) { H.initParts(step, function () { complete(i); }, { el: el, reveal: reveal }); }   // Flowcharts Advanced: a structure diagram to finish, parts to sort, or stages to write
-      if (kind === "code") { initTask(step, id, function () { complete(i); }); }
+      if (kind === "code") {
+        initTask(step, id, function () {
+          complete(i);
+          if (step.hasAttribute("data-pc-choice") && steps[i + 1] && steps[i + 1].hasAttribute("data-pc-choice")) { complete(i + 1); }   // a choice of two projects: one is enough
+        });
+      }
       step.querySelectorAll("[data-pc-try]").forEach(initTry);
     });
 
@@ -2131,6 +2136,34 @@
   });
   var lessonEl = document.querySelector("[data-pc-lesson]");
   if (lessonEl) { initLesson(lessonEl); }
+
+  /* Python Intermediate: the certificate on the last lesson. Type a name, then print only the certificate.
+     Same markup and print rules as the other courses (generate.py pc_certificate, css .lc-cert and body.lc-print-cert). */
+  (function () {
+    var box = COURSE2 && document.querySelector("[data-lc-cert-box]");
+    if (!box) { return; }
+    var input = box.querySelector("[data-lc-cert-input]"), name = box.querySelector("[data-lc-cert-name]");
+    try { var saved = localStorage.getItem("lc-cert-name"); if (saved) { input.value = saved; name.textContent = saved; } } catch (e) { /* storage may be off */ }
+    input.addEventListener("input", function () {
+      name.textContent = input.value.trim() || "Your name";
+      try { localStorage.setItem("lc-cert-name", input.value); } catch (e) { /* ignore */ }
+    });
+    function cleanUp() {
+      var old = document.querySelector(".lc-print-copy");
+      document.body.classList.remove("lc-print-cert");
+      if (old) { old.remove(); }
+    }
+    box.querySelector("[data-lc-cert-print]").addEventListener("click", function () {
+      var copy = el("div", "lc-print-copy"), cert = box.querySelector("[data-lc-cert]").cloneNode(true);
+      cert.removeAttribute("data-lc-cert");
+      copy.appendChild(cert);
+      document.body.appendChild(copy);
+      document.body.classList.add("lc-print-cert");
+      window.print();
+      setTimeout(cleanUp, 0);
+    });
+    window.addEventListener("afterprint", cleanUp);
+  }());
 
   /* Section notes page: Try it on every example and solution. Print notes opens every hidden solution first,
      so the printout has them, and closes them again afterwards. */
