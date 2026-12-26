@@ -55,4 +55,16 @@ for k, name in enumerate(("Star Farm", "Frost Dash", "Lava Maze", "Moon Quest"))
 p.text(240, 304, "Your page changes the data", 24, True, fill=LINE)
 c.add(4, "section-4-add-change-delete.svg", p)
 
+# 5 Staff Login
+p = Pic("A login form with a name and dots for the password. An arrow goes to a door with a padlock and the words Staff room.")
+top = p.window(14, 30, 200, 236); p.text(28, top + 30, "Name", 20, True, anchor="start"); p.rect(28, top + 40, 172, 38, WHITE, 4); p.text(40, top + 67, "ana", 22, anchor="start")
+p.text(28, top + 106, "Password", 20, True, anchor="start"); p.rect(28, top + 116, 172, 38, WHITE, 4)
+for k in range(8):
+    p.circle(44 + k * 18, top + 135, 5, (INK, INK), 1)
+p.line("M222 150H262")
+p.rect(272, 30, 194, 236, AMBER, 8); p.text(369, 78, "Staff room", 26, True)
+p.path("M342 150V130A27 27 0 0 1 396 130V150", GREEN[1], "none", 9); p.rect(326, 150, 86, 70, GREEN, 10); p.circle(369, 180, 8, (GREEN[1], GREEN[1]), 1); p.path("M369 182V202", GREEN[1], "none", 6)
+p.text(240, 304, "Only the staff can come in", 24, True, fill=LINE)
+c.add(5, "section-5-staff-login.svg", p)
+
 c.patch()

@@ -241,8 +241,8 @@ importScripts("vendor/php/php8.5.js" + self.location.search);
     }
     // Superglobals only, so the learner's page starts with no variables of ours
     var code = "?><?php ini_set('html_errors', '1'); chdir('/www'); $_SERVER['cl'] = json_decode(file_get_contents('/cl/in.json'), true); $_COOKIE = $_SERVER['cl']['cookies']; " +
-      // Writes down the headers when the request ends. An object, because in this build a shutdown function does not run after exit
-      "new class { static $me; function __construct() { self::$me = $this; } function __destruct() { file_put_contents('/cl/out.json', json_encode(['headers' => headers_list(), 'status' => http_response_code()], JSON_INVALID_UTF8_SUBSTITUTE)); } }; " +
+      // Writes down the headers when the request ends. An object, because in this build a shutdown function does not run after exit. It also saves the session, which PHP would damage after exit
+      "new class { static $me; function __construct() { self::$me = $this; } function __destruct() { if (session_status() === PHP_SESSION_ACTIVE) { session_write_close(); } file_put_contents('/cl/out.json', json_encode(['headers' => headers_list(), 'status' => http_response_code()], JSON_INVALID_UTF8_SUBSTITUTE)); } }; " +
       "$_GET = $_POST = []; parse_str($_SERVER['cl']['query'], $_GET); parse_str($_SERVER['cl']['body'], $_POST); $_REQUEST = $_POST + $_GET; $_SERVER['REQUEST_METHOD'] = $_SERVER['cl']['method']; " +
       "$_SERVER['PHP_SELF'] = $_SERVER['SCRIPT_NAME'] = '/' . $_SERVER['cl']['main']; $_SERVER['QUERY_STRING'] = $_SERVER['cl']['query']; " +
       "$_SERVER['cl'] = '/www/' . $_SERVER['cl']['main']; require (function () { $f = $_SERVER['cl']; unset($_SERVER['cl']); return $f; })();";
