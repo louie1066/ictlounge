@@ -49,3 +49,7 @@
 .wd-p:has(> .wd-toc-dots) { display: flex; align-items: baseline; }
 /* Citations are fields: a light gray background, as Word shows them when you click in them */
 .wd-page [class*="wd-ct-"] { background: #e8edf3; }
+/* Fields and controls of Section 9 */
+.wd-x9 { background: #e8edf3; border-radius: 2px; } .wd-x9.is-code { background: #fef3c7; font-size: 0.85em; } .wd-x9.is-locked { border-bottom: 2px solid #b45309; }
+.wd-cc.is-pic { display: inline-block; width: 6em; height: 4.5em; vertical-align: bottom; background: var(--ccpic) center / contain no-repeat #ffffff; }
+.is-design .wd-cc { outline: 2px dashed #7c3aed; outline-offset: 1px; }

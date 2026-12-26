@@ -1,0 +1,1250 @@
+{
+ "title": "Section 9 Notes: Fields and Forms for Work",
+ "summary": "Notes for Word Expert Section 9: the Field box, StyleRef, properties, update, lock and unlink, more controls, repeating sections and control settings, with practice tasks.",
+ "concepts": [
+  {
+   "id": "the-field-box",
+   "lesson": "the-field-box",
+   "title": "The Field box",
+   "intro": "<p>A field has a code and a result.</p>",
+   "terms": [
+    {
+     "term": "Field",
+     "say": "A code in the text. Word shows its result, such as the date."
+    },
+    {
+     "term": "Field code",
+     "say": "What Word must do, such as { NUMWORDS }."
+    }
+   ],
+   "steps": [
+    "Click where the result should be.",
+    "Click <strong>Quick Parts &gt; Field</strong>.",
+    "Choose the name and the format."
+   ],
+   "word": {
+    "path": "Insert > Quick Parts > Field",
+    "note": "Word has more than 70 fields. Our page has six. Click a field name, and Word tells you what it does."
+   },
+   "images": [
+    {
+     "src": "word-expert/the-field-box.svg",
+     "alt": "The Field box has categories, names and formats. Word shows the result of the code",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "The author",
+    "intro": "<p>Insert the field <strong>Author</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Written by: "
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "fieldbox",
+      "fieldkeys"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "props": {
+       "Author": "Lena Berg"
+      }
+     }
+    },
+    "explain": [
+     "You type no name."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing what Word knows",
+     "why": "It is wrong after a change.",
+     "right": "Use a field"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Insert it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Written by: "
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "fieldbox",
+       "fieldkeys"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "props": {
+        "Author": "Lena Berg"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Written by: ￼",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;X9%200%20AUTHOR;%3DLena%20Berg"
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "props": {
+        "Author": "Lena Berg"
+       }
+      }
+     },
+     "explain": "<ol><li>Quick Parts: Field > Author > OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "The code says what to do. The result is what you see.",
+    "F9 makes the result new. Alt + F9 shows the code."
+   ]
+  },
+  {
+   "id": "styleref-and-custom-properties",
+   "lesson": "styleref-and-custom-properties",
+   "title": "StyleRef and properties",
+   "intro": "<p>Type once, show everywhere.</p>",
+   "terms": [
+    {
+     "term": "StyleRef",
+     "say": "A field that shows the text of the nearest heading."
+    },
+    {
+     "term": "Custom property",
+     "say": "A detail of the document with your own name, such as Contract."
+    }
+   ],
+   "steps": [
+    "Make the property in <strong>Advanced Properties</strong>.",
+    "Insert the field <strong>DocProperty</strong>.",
+    "For headings, use <strong>StyleRef</strong>."
+   ],
+   "word": {
+    "path": "Insert > Header > Edit Header, then Insert > Quick Parts > Field > StyleRef",
+    "note": "For the property: <strong>File &gt; Info &gt; Properties &gt; Advanced Properties &gt; Custom</strong>. Type the name and the value, and click <strong>Add</strong>. On a Mac: <strong>File &gt; Properties &gt; Custom</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/styleref-and-properties.svg",
+     "alt": "StyleRef takes the text of the nearest heading into the header. A property is typed once and shown in many places",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A contract number",
+    "intro": "<p>The property <strong>Contract</strong> is there. Show it in the line.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Contract number: "
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "cprops",
+      "fieldbox",
+      "fieldkeys"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "props": {
+       "Author": "Lena Berg",
+       "Contract": "GR-204"
+      }
+     }
+    },
+    "explain": [
+     "Next time you change only the property."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The number typed in eleven places",
+     "why": "One stays old.",
+     "right": "DocProperty"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Show it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Contract number: "
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "cprops",
+       "fieldbox",
+       "fieldkeys"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "props": {
+        "Author": "Lena Berg",
+        "Contract": "GR-204"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Contract number: ￼",
+        "m": [
+         [
+          17,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;X9%200%20DOCPROPERTY%20Contract;%3DGR-204"
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "props": {
+        "Author": "Lena Berg",
+        "Contract": "GR-204"
+       }
+      }
+     },
+     "explain": "<ol><li>Quick Parts: Field > DocProperty > Contract > OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Type a contract number once, as a property. Show it with DocProperty.",
+    "StyleRef in the header shows the heading of each page."
+   ]
+  },
+  {
+   "id": "update-lock-and-unlink",
+   "lesson": "update-lock-and-unlink",
+   "title": "Update, lock, unlink",
+   "intro": "<p>New result, fixed result, normal text.</p>",
+   "terms": [
+    {
+     "term": "Lock a field",
+     "say": "The result stays, also when you press F9."
+    },
+    {
+     "term": "Unlink a field",
+     "say": "The field becomes normal text and never changes again."
+    }
+   ],
+   "steps": [
+    "<kbd>F9</kbd>: update.",
+    "<kbd>Ctrl</kbd> + <kbd>F11</kbd>: lock.",
+    "<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F9</kbd>: unlink."
+   ],
+   "word": {
+    "path": "Right-click a field > Update Field",
+    "win": "F9, Ctrl + F11, Ctrl + Shift + F9",
+    "note": "Unlock: <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F11</kbd>. On many laptops you must hold <kbd>Fn</kbd> too. Click in the field first."
+   },
+   "images": [
+    {
+     "src": "word-expert/update-lock-unlink.svg",
+     "alt": "Update makes the result new, lock keeps it, unlink makes normal text",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A price that stays",
+    "intro": "<p>Lock the price.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Price: ￼",
+       "m": [
+        [
+         7,
+         ""
+        ],
+        [
+         1,
+         "p:fd;0.8;0.1;line;0,0,0,0;X9%200%20DOCPROPERTY%20Price;%3D%C2%A3450"
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "fieldkeys"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "props": {
+       "Author": "Lena Berg",
+       "Price": "£450"
+      }
+     }
+    },
+    "explain": [
+     "F9 does not change it now."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A date field in a sent letter",
+     "why": "Next month it shows another date.",
+     "right": "Lock or unlink it"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Lock it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Price: ￼",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.8;0.1;line;0,0,0,0;X9%200%20DOCPROPERTY%20Price;%3D%C2%A3450"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "fieldkeys"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "props": {
+        "Author": "Lena Berg",
+        "Price": "£450"
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Price: ￼",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          1,
+          "p:fd;0.8;0.1;line;0,0,0,0;X9%20L%20DOCPROPERTY%20Price;%3D%C2%A3450"
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "props": {
+        "Author": "Lena Berg",
+        "Price": "£450"
+       }
+      }
+     },
+     "explain": "<ol><li>Click after the price. Lock (Ctrl + F11).</li></ol>"
+    }
+   ],
+   "remember": [
+    "Lock: it stays a field. Unlink: it is text for ever.",
+    "Before you send a finished letter, lock or unlink the date."
+   ]
+  },
+  {
+   "id": "more-controls",
+   "lesson": "more-controls",
+   "title": "More controls",
+   "intro": "<p>Combo box, picture, building block gallery.</p>",
+   "terms": [
+    {
+     "term": "Combo box",
+     "say": "A list where people can also type their own answer."
+    },
+    {
+     "term": "Picture control",
+     "say": "A place in a form for one picture."
+    },
+    {
+     "term": "Building Block Gallery control",
+     "say": "A control where people choose a ready text."
+    }
+   ],
+   "steps": [
+    "Click after the question.",
+    "Click the control.",
+    "Click <strong>Properties</strong>."
+   ],
+   "word": {
+    "path": "Developer > Controls",
+    "note": "Point at a button to see its name. Click the control and then <strong>Properties</strong> for the title and the items. Word for Mac has fewer controls."
+   },
+   "images": [
+    {
+     "src": "word-expert/more-controls.svg",
+     "alt": "Drop-down list: only the items. Combo box: the items or your own words. Picture and building block gallery",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A room",
+    "intro": "<p>Insert a combo box with the title <strong>Room</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Room: "
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "controls",
+      "cc"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "props": {
+       "Author": "Lena Berg"
+      }
+     },
+     "ctls": [
+      "drop",
+      "combo"
+     ]
+    },
+    "explain": [
+     "People can type Balcony."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A drop-down list without Other",
+     "why": "The right answer is not there.",
+     "right": "Use a combo box"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Insert it",
+     "task": "<p>Do the example. Items: Kitchen, Bathroom.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Room: "
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "controls",
+       "cc"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "props": {
+        "Author": "Lena Berg"
+       }
+      },
+      "ctls": [
+       "drop",
+       "combo"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Room: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;3.2;0.1;line;0,0,0,0;CC%20combo%20%22Room%22%20%22Kitchen%7CBathroom%22"
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "props": {
+        "Author": "Lena Berg"
+       }
+      }
+     },
+     "explain": "<ol><li>Combo Box > Properties > Room, Kitchen, Bathroom > OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Drop-down list: only your items. Combo box: your items or their own words.",
+    "Choose the control that leaves the fewest mistakes."
+   ]
+  },
+  {
+   "id": "a-section-that-repeats",
+   "lesson": "a-section-that-repeats",
+   "title": "A repeating section",
+   "intro": "<p>The same lines again, with one click.</p>",
+   "terms": [
+    {
+     "term": "Repeating section",
+     "say": "A part of a form that people can add again and again."
+    }
+   ],
+   "steps": [
+    "Make the controls.",
+    "Select the lines.",
+    "Click <strong>Repeating Section Content Control</strong>."
+   ],
+   "word": {
+    "path": "Developer > Controls > Repeating Section Content Control",
+    "note": "In Word, a small blue <strong>+</strong> is at the end of the last item. Test your form after you protect it. If the + does not work there, use the locks of the next lesson."
+   },
+   "images": [
+    {
+     "src": "word-expert/repeating-section.svg",
+     "alt": "One item has three lines. A click on plus adds the same lines again, with empty controls",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Visitors",
+    "intro": "<p>Make both lines repeat, and add one item.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Name: ￼",
+       "m": [
+        [
+         6,
+         ""
+        ],
+        [
+         1,
+         "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Name%22"
+        ]
+       ]
+      },
+      {
+       "t": "Phone: ￼",
+       "m": [
+        [
+         7,
+         ""
+        ],
+        [
+         1,
+         "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Phone%22"
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "controls",
+      "cc",
+      "repeat"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "props": {
+       "Author": "Lena Berg"
+      }
+     },
+     "ctls": [
+      "text"
+     ]
+    },
+    "explain": [
+     "The new item is empty."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Ten empty lines in a form",
+     "why": "Too many, or not enough.",
+     "right": "Let it grow"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make it repeat",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Name: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Name%22"
+         ]
+        ]
+       },
+       {
+        "t": "Phone: ￼",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Phone%22"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "controls",
+       "cc",
+       "repeat"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "props": {
+        "Author": "Lena Berg"
+       }
+      },
+      "ctls": [
+       "text"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Name: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Name%22"
+         ]
+        ],
+        "f": "rs:1"
+       },
+       {
+        "t": "Phone: ￼",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Phone%22"
+         ]
+        ],
+        "f": "rs:1"
+       },
+       {
+        "t": "Name: ￼",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Name%22"
+         ]
+        ],
+        "f": "rs:2"
+       },
+       {
+        "t": "Phone: ￼",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Phone%22"
+         ]
+        ],
+        "f": "rs:2"
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "props": {
+        "Author": "Lena Berg"
+       },
+       "rep": {
+        "t": "Visitor"
+       }
+      }
+     },
+     "explain": "<ol><li>Select both lines. Repeating Section Control. Then + Add an item.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Make the controls first. Then select the lines and make them repeat.",
+    "A new item has the same controls, but empty."
+   ]
+  },
+  {
+   "id": "control-settings",
+   "lesson": "control-settings",
+   "title": "Control settings",
+   "intro": "<p>Title, prompt, style and two locks.</p>",
+   "terms": [
+    {
+     "term": "Prompt",
+     "say": "The words in an empty control. They say what to do."
+    },
+    {
+     "term": "Design Mode",
+     "say": "A button that lets you change the prompts of a form."
+    },
+    {
+     "term": "Lock a control",
+     "say": "Nobody can delete the control, or nobody can change its contents."
+    }
+   ],
+   "steps": [
+    "Prompt: <strong>Design Mode</strong>.",
+    "Everything else: <strong>Properties</strong>."
+   ],
+   "word": {
+    "path": "Developer > Properties",
+    "note": "The box also has a <strong>Tag</strong>: a second name for programs. For the prompt, click <strong>Design Mode</strong>, click in the control and type."
+   },
+   "images": [
+    {
+     "src": "word-expert/control-settings.svg",
+     "alt": "The properties of a control: title, prompt, style and two locks",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A good prompt",
+    "intro": "<p>Prompt: <strong>For example 0123 456 789</strong>. The control cannot be deleted.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Phone: ￼",
+       "m": [
+        [
+         7,
+         ""
+        ],
+        [
+         1,
+         "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Phone%22"
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "controls",
+      "cc"
+     ],
+     "page": {
+      "size": "a5",
+      "land": false,
+      "m": [
+       1.8,
+       1.8,
+       1.8,
+       1.8
+      ],
+      "h": [
+       "",
+       "left"
+      ],
+      "f": [
+       "",
+       "left"
+      ],
+      "n": "",
+      "flow": true,
+      "sx": ""
+     },
+     "jobs": {
+      "props": {
+       "Author": "Lena Berg"
+      }
+     },
+     "ctls": [
+      "text"
+     ]
+    },
+    "explain": [
+     "People see what to type."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Click or tap here to enter text",
+     "why": "Which text?",
+     "right": "Give an example"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Set it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Phone: ￼",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          1,
+          "p:fd;6.7;0.1;line;0,0,0,0;CC%20text%20%22Phone%22"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "controls",
+       "cc"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "props": {
+        "Author": "Lena Berg"
+       }
+      },
+      "ctls": [
+       "text"
+      ]
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Phone: ￼",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          1,
+          "p:fd;5;0.1;line;0,0,0,0;CC%20text%20%22Phone%22%20%22%22%20%22p%3DFor%20example%200123%20456%20789%3Bd%22"
+         ]
+        ]
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        1.8,
+        1.8,
+        1.8,
+        1.8
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "jobs": {
+       "props": {
+        "Author": "Lena Berg"
+       }
+      }
+     },
+     "explain": "<ol><li>Design Mode: type the prompt. Properties: tick cannot be deleted.</li></ol>"
+    }
+   ],
+   "remember": [
+    "A good prompt shows an example.",
+    "Two locks: cannot be deleted, cannot be edited."
+   ]
+  }
+ ]
+}

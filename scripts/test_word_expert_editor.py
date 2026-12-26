@@ -105,6 +105,21 @@ JOBS[8] = [("why-we-name-sources", 5, ["sel:(Okoro", "c:esrc", *srcf("book", cit
            ("bibliography-and-the-style-problem", 5, ["c:ubib"]), ("bibliography-and-the-style-problem", 6, ["c:cstyle", "b:APA", "sel:Thick", "k:ArrowDown", "c:bib", "B:References"]),
            ("section-8-quiz-and-project", 6, ["c:cstyle", "b:APA", *before("Peat keeps"), "c:cite", "b:Add New Source", *srcf("book", au="Varga, Ilona", ti="Peat for Beginners", y="2021", city="Dublin", pub="Curlew Books"), "k:ArrowLeft", "c:ecite", "f:pg=12", "B:OK", "sel:(Moss23", "c:esrc", *srcf("web", corp="Bog Watch", ti="How Moss Grows", site="Bog Watch", y="2023", url="https://bogwatch.example/moss"),
              "c:msrc", msl("ma", "Fires"), "b:Copy", msl("cu", "Coal"), "B:Delete", msl("cu", "Fires"), "b:Edit", "f:au=Reed, Amina; Holt, Jan", "B:OK", *ci("Reed and Holt", "Reed", "5", "a"), "sel:Reed and Holt", "k:End", "k:ArrowDown", "c:bib", "B:References", *save("PEATLAND BRIEFING")])]
+def aft(line): return [f"sel:{line}", "k:End"]
+def fld(line, name, arg="", fmt=""): return [*aft(line), "c:field9", f"f:name={name}", *([f"f:arg={arg}"] if arg else []), *([f"f:fmt={fmt}"] if fmt else []), "B:OK"]
+def prp(n, v): return ["c:cprops", f"f:n={n}", f"f:v={v}", "b:Add", "B:OK"]
+def ctp(*a): return ["c:ctprop", *a, "B:OK"]
+def ctl(line, k, t, *a): return [*aft(line), f"c:ct{k}", *ctp(f"f:t={t}", *a)]
+def its(*l): return [f"f:i{n}={x}" for n, x in enumerate(l)]
+def ans(n, *a): return [f"pic:{n}", *a, "B:OK"]
+JOBS[9] = [("the-field-box", 5, [*aft("Written by"), "k:Backspace", *fld("Written by", "AUTHOR"), *aft("Number of"), "k:Backspace", *fld("Number of", "NUMWORDS"), "c:fup"]), ("the-field-box", 6, [*fld("File:", "FILENAME", fmt="Upper"), *fld("Author:", "AUTHOR"), *fld("Words:", "NUMWORDS"), "c:fup"]),
+           ("styleref-and-custom-properties", 5, [*prp("Contract", "GR-311"), "sel:GR-204", "k:Delete", *fld("Signature", "DOCPROPERTY", "Contract"), "c:fup"]), ("styleref-and-custom-properties", 6, ["c:hf9", "B:OK", *prp("Handbook", "HB-7"), *fld("Handbook number", "DOCPROPERTY", "Handbook")]),
+           ("update-lock-and-unlink", 5, [*aft("Price"), "c:funlock", "c:fup", *aft("Price"), "c:flock"]), ("update-lock-and-unlink", 6, [*aft("Price"), "c:flock", *aft("Deposit"), "c:funlink"]),
+           ("more-controls", 5, [*aft("Room"), "k:Backspace", *ctl("Room", "combo", "Room", *its("Kitchen", "Bathroom", "Bedroom")), *aft("Photo"), "k:Backspace", *ctl("Photo", "pic", "Photo")]), ("more-controls", 6, [*ctl("Thing", "combo", "Thing", *its("Key", "Bag", "Phone")), *ctl("Photo", "pic", "Photo"), *ctl("What happens", "bbg", "Next step"), *ans(2, "f:v=One month")]),
+           ("a-section-that-repeats", 5, ["c:repdel", *ans(3, "f:v=Cellar")]), ("a-section-that-repeats", 6, ["row:1,2", "c:rep9", "f:t=Key", "B:OK", *ans(0, "f:v=Ms Ito"), *ans(1, "f:v=Front door"), "c:repadd", *ans(2, "f:v=Mr Ng"), *ans(3, "f:v=Cellar")]),
+           ("control-settings", 5, [*aft("Phone"), *ctp("x:d", "x:e"), *aft("Our rule"), *ctp("x:d", "x:e")]), ("control-settings", 6, ["c:design9", *ans(0, "f:v=For example 31 May"), "c:design9", *aft("New address"), *ctp("f:s=y-Answer", "x:d"), *aft("Our rule"), *ctp("x:e")]),
+           ("section-9-quiz-and-project", 6, ["c:hf9", "B:OK", *prp("FormNo", "CG-12"), *fld("Form number", "DOCPROPERTY", "FormNo"), *ctl("Glider", "drop", "Glider", "x:d", *its("Red Kite", "Swift", "Heron")), *ctl("Place", "combo", "Place", *its("Runway", "Hangar")), *ctl("Photo", "pic", "Photo"), "c:design9", *ans(2, "f:v=Choose or type a place"), "c:design9",
+             "row:5,6", "c:rep9", "f:t=Witness", "B:OK", "c:repadd", *aft("Rule"), *ctp("x:d", "x:e"), *save("INCIDENT FORM")])]
 # next section
 ONLY = next((x[1:] for x in argv if x.startswith("=")), "")
 async def main():

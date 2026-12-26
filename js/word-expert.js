@@ -14,6 +14,7 @@
    6. Building blocks: "blocks" (Quick Parts, AutoText, F3, Building Blocks Organizer; "jobs": {"bb": [...]}, "bbfiles": more templates to save in), "galleries" (Header, Cover Page and Watermark galleries)
    7. Captions and index: "captions" (Insert Caption with labels and Numbering, Update Fields), "tof" (Insert Table of Figures, Update Table), "index" (Mark Entry, Insert Index, Update Index; "showxe": false hides the entries at the start)
    8. Sources: "cite" (Insert Citation, Edit Citation, Edit Source, Manage Sources, Style, Bibliography, Update; "jobs": {"refs", "master", "cst"})
+   9. Fields and forms: "fieldbox" (Quick Parts > Field), "fieldkeys" (update, lock, unlink, codes), "cprops" (Advanced Properties), "hfbox" (a field in the header), "controls" (all content controls, Design Mode, Properties; with "cc", "ctls": which buttons, "photos", "parts": {name: text} for the gallery), "repeat" (a repeating section)
       "words": {"es": "Hola casa", "none": "GR-204"}: words of the page that are not English. A word with the wrong proofing language has a red line. "trans": {sentence: translation} */
 (function () {
   "use strict";
@@ -1369,6 +1370,185 @@
     for (k = 0; k < Math.max(got.length, want.length); k++) { if (got[k] !== want[k]) { return "has an old bibliography. Update it"; } }
     if ("n" in c && want.length !== c.n) { return "has a bibliography with " + many(want.length, "source"); }
     return "";
+  };
+  /* ---------- 9. Fields and forms for work (Section 9) ----------
+     A field of this part is a picture letter "fd" with the words X9 0 CODE (X9 L CODE when it is locked) and its last result. jobs: props {name: value} (document properties), fname (the file name).
+     A control has a 4th part in its code: p=its own prompt; s=its style; d (cannot be deleted); e (cannot be edited). A paragraph of a repeating section has rs:1, rs:2 ... for its items. jobs.rep: {t: title} */
+  PARAX.rs = /^\d+$/;
+  var CODES9 = false, FB = { "Date and Time": { DATE: "Today\u2019s date" }, "Document Information": { AUTHOR: "The name of the author", DOCPROPERTY: "A property of the document", FILENAME: "The name of the file", NUMWORDS: "The number of words" }, "Links and References": { STYLEREF: "The text of the nearest paragraph with a style" } };
+  var DF = ["dd/MM/yyyy", "d MMMM yyyy", "dddd, d MMMM yyyy"], TF = { "": "(none)", Upper: "UPPERCASE", Lower: "lowercase", Caps: "Title Case" };
+  function x9(alt) { var m = /^X9 ([0L]) ([^]*)$/.exec(alt || ""); return m ? { lock: m[1] === "L", code: m[2] } : null; }
+  function day9(d, f) { var M = "January February March April May June July August September October November December".split(" "), D = "Sunday Monday Tuesday Wednesday Thursday Friday Saturday".split(" "), t = function (n) { return (n < 10 ? "0" : "") + n; }; return f === DF[0] ? t(d.getDate()) + "/" + t(d.getMonth() + 1) + "/" + d.getFullYear() : (f === DF[2] ? D[d.getDay()] + ", " : "") + d.getDate() + " " + M[d.getMonth()] + " " + d.getFullYear(); }
+  function value9(paras, j, code, i) {   // what a field shows now
+    var k = code.split(" ")[0], f = /\\\* (\w+)/.exec(code), n = /"([^"]*)"/.exec(code.replace(/\\@.*/, "")), arg = n ? n[1] : (code.split(" ")[1] || "").replace(/^\\.*/, ""), v = "", key, q, a, b, pr = j.props || {};
+    if (k === "DATE") { v = day9(new Date(), (/\\@ "([^"]*)"/.exec(code) || [0, DF[0]])[1]); }
+    if (k === "AUTHOR") { v = pr.Author || ""; }
+    if (k === "DOCPROPERTY") { v = pr[arg] || "Error! Unknown document property name."; }
+    if (k === "FILENAME") { v = j.fname || "Document1.docx"; }
+    if (k === "NUMWORDS") { v = String(paras.reduce(function (m, p) { return m + (p.t.replace(/\ufffc/g, "").match(/\S+/g) || []).length; }, 0)); }
+    if (k === "STYLEREF") {
+      key = W.STYLES.h1.name === arg ? "h1" : W.STYLES.h2.name === arg ? "h2" : W.STYLES.title.name === arg ? "title" : byName(paras, arg); q = function (p) { return p && W.styleOf(p) === key && p.t.trim(); };
+      for (a = i; a >= 0 && !v; a--) { if (q(paras[a])) { v = paras[a].t; } } for (b = i + 1; b < paras.length && !v; b++) { if (q(paras[b])) { v = paras[b].t; } }
+      v = v || "Error! No text of specified style in document.";
+    }
+    return f ? f[1] === "Upper" ? v.toUpperCase() : f[1] === "Lower" ? v.toLowerCase() : v.replace(/(^|\s)(\S)/g, function (m, s, c) { return s + c.toUpperCase(); }) : v;
+  }
+  function fields9(paras) { return W.pictures(paras).map(function (x) { var q = x.pic.name === "fd" && x9(x.pic.alt); return q ? { i: x.i, pos: x.pos, o: x.o, lock: q.lock, code: q.code, val: MORE.resultOf(x.pic) || "" } : null; }).filter(Boolean); }
+  function look9(code, lock, val, l) { return MORE.rlook("X9 " + (lock ? "L " : "0 ") + code, val, l); }
+  function setLetter(paras, i, o, fn) { var out = K.copy(paras), ls = W.unpack(out[i]); ls[o] = fn(ls[o] || ""); setP(out[i], out[i].t, ls); return K.withStyles(out, paras.styles); }
+  function putLetter(paras, pos, fn) { var f = K.find(paras, pos), out = K.copy(paras), q = out[f.i], ls = W.unpack(q), near = W.changeLook(ls[Math.max(0, f.o - 1)] || "", { pic: "" }); setP(q, q.t.slice(0, f.o) + W.PIC + q.t.slice(f.o), ls.slice(0, f.o).concat([fn(near)], ls.slice(f.o))); return K.withStyles(out, paras.styles); }
+  function endOf(paras, line) { var base = 0, pos = -1; paras.forEach(function (p) { if (pos < 0 && p.t.indexOf(line) === 0) { pos = base + p.t.length; } base += p.t.length + 1; }); if (pos < 0) { throw new Error("no line " + line); } return pos; }
+  X.fields9 = fields9; X.value9 = value9;
+  X.putField = function (paras, pos, code, j) { return putLetter(paras, pos, function (l) { return look9(code, false, value9(paras, j, code, K.find(paras, pos).i), l); }); };
+  X.fieldEnd = function (paras, line, code, j) { return X.putField(paras, endOf(paras, line), code, j); };
+  X.update9 = function (paras, j, pos) { fields9(paras).forEach(function (x) { if (x.lock || pos !== undefined && x.pos !== pos) { return; } var v = value9(paras, j, x.code, x.i); if (v !== x.val) { paras = setLetter(paras, x.i, x.o, function (l) { return look9(x.code, false, v, W.changeLook(l, { pic: "" })); }); } }); return paras; };
+  X.lock9 = function (paras, pos, on) { var x = fields9(paras).filter(function (y) { return y.pos === pos; })[0]; return setLetter(paras, x.i, x.o, function (l) { return look9(x.code, on, x.val, W.changeLook(l, { pic: "" })); }); };
+  X.unlink9 = function (paras, pos) { var x = fields9(paras).filter(function (y) { return y.pos === pos; })[0], out = K.copy(paras), q = out[x.i], ls = W.unpack(q), l = W.changeLook(ls[x.o], { pic: "" }); setP(q, q.t.slice(0, x.o) + x.val + q.t.slice(x.o + 1), ls.slice(0, x.o).concat(x.val.split("").map(function () { return l; }), ls.slice(x.o + 1))); return K.withStyles(out, paras.styles); };
+  X.fieldAt = function (paras, line, n) { var l = fields9(paras).filter(function (x) { return paras[x.i].t.indexOf(line) === 0; }); if (!l[n || 0]) { throw new Error("no field in " + line); } return l[n || 0].pos; };
+  /* Header: {STYLEREF Heading 1} and {DOCPROPERTY Contract} */
+  MORE.hfField = function (code, c) {
+    var m = /^(STYLEREF|DOCPROPERTY) (.+)$/.exec(code), at, l, of, k;
+    if (!m || !c.env) { return ""; }
+    if (m[1] === "DOCPROPERTY") { return (c.env.jobs.props || {})[m[2]] || "Error! Unknown document property name."; }
+    l = c.env.paras; of = W.pagesOf(l).of; at = 0; for (k = 0; k < l.length; k++) { if (of[k] < c.k) { at = k; } else if (of[k] === c.k && value9([l[k]], {}, 'STYLEREF "' + m[2] + '"', 0).indexOf("Error!") !== 0) { at = k; break; } }
+    return value9(l, {}, 'STYLEREF "' + m[2] + '"', at);
+  };
+  /* Controls */
+  function setOf(q) { var o = {}; (q.set || "").split(";").forEach(function (x) { var m = /^(\w)(?:=(.*))?$/.exec(x); if (m) { o[m[1]] = m[2] === undefined ? true : m[2]; } }); return o; }
+  function setText(o) { return ["p", "s"].filter(function (k) { return o[k]; }).map(function (k) { return k + "=" + String(o[k]).replace(/[;"]/g, ","); }).concat(["d", "e"].filter(function (k) { return o[k]; })).join(";"); }
+  X.setOf = setOf; X.setText = setText;
+  INIT.push(function () { var C = MORE.CC; C.combo = ["Combo Box", "Choose an item."]; C.pic = ["Picture", "Click the icon to add a picture."]; C.bbg = ["Building Block Gallery", "Choose a building block."]; });
+  MORE.ccPrompt = function (q) { return setOf(q).p || ""; };
+  var pic9 = null;
+  INIT.push(function () {
+    pic9 = MORE.picHtml;
+    MORE.picHtml = function (o) {
+      var q = o.name === "fd" && x9(o.alt), t, m, h;
+      if (q) { t = CODES9 ? "{ " + q.code + " }" : MORE.resultOf(o) || ""; return '<span class="wd-fd wd-x9' + (CODES9 ? " is-code" : "") + (q.lock ? " is-locked" : "") + '" data-pic="fd" contenteditable="false" role="img" aria-label="' + esc(t) + '" data-t="' + esc(t) + '"></span>'; }
+      h = pic9(o); m = o.name === "fd" && /^CC pic /.test(o.alt) && MORE.resultOf(o);
+      return m ? h.replace('class="wd-fd wd-cc', 'style="--ccpic:url(\'' + K.PIC_DIR + m + '.svg\')" class="wd-fd wd-cc is-pic').replace(/data-t="[^"]*"/, 'data-t=""') : h;
+    };
+  });
+  X.putCtl = function (paras, pos, q) { return putLetter(paras, pos, function (l) { return MORE.ccLook(q, "", l); }); };
+  X.ctlEnd = function (paras, line, q) { return X.putCtl(paras, endOf(paras, line), q); };
+  X.ctlSet = function (paras, title, set, val) {   // for scripts: other settings, or an answer, for every control with this title
+    var n = 0; MORE.ccsOf(paras).forEach(function (q) { if (q.title !== title) { return; } n++; var now = Object.assign({ k: q.k, title: q.title, more: q.more, set: q.set }, set || {}), s = setOf(now).s; paras = setLetter(paras, q.i, q.o, function (l) { l = W.changeLook(l, { pic: "" }); return MORE.ccLook(now, val === undefined ? q.val : val, s ? charStyle(paras, l, s) : l); }); });
+    if (!n) { throw new Error("no control " + title); } return paras;
+  };
+  function putStyle(paras, q, s) { return setLetter(paras, q.i, q.o, function (l) { var pc = K.readLook(l).pic; return W.changeLook(charStyle(paras, W.changeLook(l, { pic: "" }), s || ""), { pic: pc }); }); }
+  var guard9 = MORE.guard;
+  MORE.guard = function (env, a, b) {
+    var no = guard9(env, a, b), bad;
+    if (no || a === undefined || b === a || !env.has("controls")) { return no; }
+    bad = MORE.ccsOf(env.paras).filter(function (q) { return q.pos >= a && q.pos < b && setOf(q).d; })[0];
+    return bad ? "The control " + (bad.title || "here") + " cannot be deleted. It is locked in its properties." : "";
+  };
+  var more9 = MORE.ccMore;
+  MORE.ccMore = function (env, q, name, ui, ccSet) {
+    var s = setOf(q), said = function (v) { return v ? name + ": " + v : name + " is empty."; };
+    if (env.design9) { ui.form("Design Mode: " + name, [{ k: "v", label: "Text of the empty control (the prompt)", type: "text", v: s.p || MORE.CC[q.k][1], wide: true }], function (v) { s.p = v.v.trim(); ccSet(env, q, { k: q.k, title: q.title, more: q.more, set: setText(s) }, q.val, "The empty control says: " + s.p); }); return true; }
+    if (s.e) { env.say("The contents of " + name + " cannot be edited. They are locked.", true); return true; }
+    if (q.k === "combo") { ui.form(name, [{ k: "v", label: "Choose an item", type: "pick", v: q.more.split("|").indexOf(q.val) >= 0 ? q.val : "", opts: [["", "Choose an item."]].concat(q.more.split("|").filter(Boolean).map(function (w) { return [w, w]; })) }, { k: "t", label: "Or type your own answer", type: "text", v: q.more.split("|").indexOf(q.val) < 0 ? q.val : "" }], function (v) { var x = v.t.trim() || v.v; ccSet(env, q, q, x, said(x)); }); return true; }
+    if (q.k === "pic") { ui.form(name, [{ k: "v", label: "Insert Picture", type: "pick", v: q.val, opts: [["", "(no picture)"]].concat((env.cfg.photos || ["boat", "bicycle", "tree"]).map(function (w) { return [w, w + ".jpg"]; })) }], function (v) { ccSet(env, q, q, v.v, said(v.v)); }); return true; }
+    if (q.k === "bbg") { ui.form(name, [{ k: "v", label: "Building block", type: "pick", v: "", opts: [["", "(choose)"]].concat(Object.keys(env.cfg.parts || {}).map(function (w) { return [w, w]; })) }], function (v) { var t = v.v ? env.cfg.parts[v.v] : ""; ccSet(env, q, q, t, said(t)); }); return true; }
+    return more9 ? more9(env, q, name, ui, ccSet) : false;
+  };
+  /* A repeating section */
+  function repRows(paras) { var out = []; paras.forEach(function (p, i) { var n = paraWord(p, "rs"); if (n) { (out[n - 1] = out[n - 1] || []).push(i); } }); return out.filter(Boolean); }
+  X.repeat = function (paras, a, b) { var out = K.copy(paras), k; for (k = a; k <= b; k++) { out[k].f = W.changePara(out[k].f || "", { rs: "1" }); } return K.withStyles(out, paras.styles); };
+  X.addItem = function (paras) { var g = repRows(paras), l = g[g.length - 1], out = K.copy(paras), add = K.copy(l.map(function (i) { return paras[i]; })); add.forEach(function (p) { p.f = W.changePara(p.f, { rs: String(g.length + 1) }); MORE.ccsOf([p]).forEach(function (q) { var ls = W.unpack(p); ls[q.o] = MORE.ccLook(q, "", W.changeLook(ls[q.o], { pic: "" })); setP(p, p.t, ls); }); }); out.splice.apply(out, [l[l.length - 1] + 1, 0].concat(add)); return K.withStyles(out, paras.styles); };
+  X.fillItem = function (paras, n, title, val) { var g = repRows(paras)[n - 1], done = false; MORE.ccsOf(paras).forEach(function (q) { if (!done && g.indexOf(q.i) >= 0 && q.title === title) { done = true; paras = setLetter(paras, q.i, q.o, function (l) { return MORE.ccLook(q, val, W.changeLook(l, { pic: "" })); }); } }); if (!done) { throw new Error("no " + title); } return paras; };
+  INIT.push(function () { var pc = MORE.paraCss; MORE.paraCss = function (p, i, paras, grid, paged) { var css = pc(p, i, paras, grid, paged), n = paraWord(p, "rs"); return n ? css + ";border-left:4px solid " + (n % 2 ? "#185abd" : "#15803d") + ";padding-left:0.5em" : css; }; });
+
+  part(function (p) {
+    var env = p.env, has = p.has, jobs = p.jobs, r;
+    function redraw(t) { env.page.textContent = ""; p.did(t); }
+    function near() { p.sel(); var l = fields9(env.paras), s = env.sel; return l.filter(function (x) { return x.pos >= s.a - 1 && x.pos < Math.max(s.b, s.a + 1); })[0]; }
+    function props() { return jobs().props || {}; }
+    if (has("fieldbox")) {
+      r = p.row("Insert");
+      p.button(r, "field9", "Quick Parts: Field", function () {
+        p.sel();
+        var pos = env.sel.b, b = p.box("Field"), c = b.pick("cat", "Categories", ["(All)"].concat(Object.keys(FB)), "(All)"), n = b.pick("name", "Field names", [], undefined, 6), about = b.add(el("p", "wd-bb-see")), g = b.pick("arg", "Property or style", [""]), f = b.pick("fmt", "Format", [""]), code = b.add(el("p", "wd-code1"));
+        function names() { var o = {}; Object.keys(FB).forEach(function (k) { if (c.value === "(All)" || c.value === k) { Object.assign(o, FB[k]); } }); return o; }
+        function text() { var k = n.value; return k + (k === "STYLEREF" ? ' "' + g.value + '"' : k === "DOCPROPERTY" ? " " + g.value : "") + (k === "DATE" ? ' \\@ "' + f.value + '"' : f.value ? " \\* " + f.value : ""); }
+        function say() { code.textContent = "Field code: { " + text() + " }"; }
+        function show() { var k = n.value; about.textContent = names()[k]; b.fill(g, k === "STYLEREF" ? ["Heading 1", "Heading 2", "Title"] : k === "DOCPROPERTY" ? Object.keys(props()) : [""]); g.parentNode.hidden = !/^(STYLEREF|DOCPROPERTY)$/.test(k); b.fill(f, k === "DATE" ? DF.map(function (x) { return [x, day9(new Date(), x)]; }) : Object.keys(TF).map(function (x) { return [x, TF[x]]; })); f.parentNode.hidden = k === "NUMWORDS"; say(); }
+        function list() { b.fill(n, Object.keys(names()).sort().map(function (k) { return [k, { DATE: "Date", AUTHOR: "Author", DOCPROPERTY: "DocProperty", FILENAME: "FileName", NUMWORDS: "NumWords", STYLEREF: "StyleRef" }[k]]; })); n.selectedIndex = 0; show(); }
+        c.addEventListener("change", list); n.addEventListener("change", show); g.addEventListener("change", say); f.addEventListener("change", say); list();
+        b.btn("OK", true, function () { var t = text(); b.close(); p.keep(X.putField(env.paras, pos, t, jobs()), "The field is on your page."); env.sel = { a: pos + 1, b: pos + 1 }; env.showSel(); });
+        b.btn("Cancel", false, b.close);
+      });
+    }
+    if (has("fieldkeys")) {
+      r = p.row("Fields");
+      p.button(r, "fup", "Update (F9)", function () { p.keep(X.update9(env.paras, jobs()), "The fields have new results. Locked fields stay the same."); });
+      p.button(r, "flock", "Lock (Ctrl + F11)", function () { var x = near(); if (!x) { env.say("Click next to a field first.", true); return; } p.keep(X.lock9(env.paras, x.pos, true)); redraw("The field is locked. F9 does not change it."); });
+      p.button(r, "funlock", "Unlock (Ctrl + Shift + F11)", function () { var x = near(); if (!x) { env.say("Click next to a field first.", true); return; } p.keep(X.lock9(env.paras, x.pos, false)); redraw("The field is open again. F9 can change it."); });
+      p.button(r, "funlink", "Unlink (Ctrl + Shift + F9)", function () { var x = near(); if (!x) { env.say("Click next to a field first.", true); return; } p.keep(X.unlink9(env.paras, x.pos), "The field is normal text now. It never changes again."); });
+      p.button(r, "fcodes", "Codes (Alt + F9)", function () { CODES9 = !CODES9; redraw(CODES9 ? "You see the field codes. Click again to see the results." : "You see the results."); });
+    }
+    if (has("cprops")) {
+      p.button(p.row("File > Info"), "cprops", "Advanced Properties", function () {
+        var b = p.box("Document Properties: Custom"), l = b.pick("list", "Properties", [], undefined, 5), fill = function () { b.fill(l, Object.keys(props()).map(function (k) { return [k, k + ": " + props()[k]]; })); };
+        b.text("n", "Name", ""); b.pick("ty", "Type", ["Text", "Date", "Number"]); b.text("v", "Value", ""); fill();
+        l.addEventListener("change", function () { b.get.n.value = l.value; b.get.v.value = props()[l.value] || ""; });
+        b.btn("Add / Modify", true, function () { var n = b.get.n.value.trim(), o = Object.assign({}, props()); if (!/^[A-Za-z][A-Za-z0-9]*$/.test(n)) { b.msg("Type a name without spaces."); return; } if (!b.get.v.value.trim()) { b.msg("Type the value."); return; } o[n] = b.get.v.value.trim(); jobs().props = o; p.env.changed(); fill(); b.msg(n + " is " + o[n] + "."); });
+        b.btn("Delete", false, function () { var o = Object.assign({}, props()); if (l.selectedIndex < 0) { b.msg("Choose a property."); return; } delete o[l.value]; jobs().props = o; p.env.changed(); fill(); });
+        b.btn("OK", false, b.close);
+      });
+    }
+    if (has("hfbox")) {
+      p.button(p.row("Header & Footer"), "hf9", "Field in the Header", function () {
+        p.form("Header: Quick Parts > Field", [{ k: "n", label: "Field name", type: "pick", v: "STYLEREF", opts: [["STYLEREF", "StyleRef"], ["DOCPROPERTY", "DocProperty"], ["", "(remove the field)"]] }, { k: "s", label: "Style name (for StyleRef)", type: "pick", v: "Heading 1", opts: ["Heading 1", "Heading 2", "Title"].map(function (x) { return [x, x]; }) }, { k: "d", label: "Property (for DocProperty)", type: "pick", v: Object.keys(props())[0] || "", opts: Object.keys(props()).map(function (x) { return [x, x]; }) }], function (v) { p.keep(W.setPage(env.paras, function (g) { g.h = [v.n ? "{" + v.n + " " + (v.n === "STYLEREF" ? v.s : v.d) + "}" : "", "left"]; }), v.n ? "The field is in the header of every page." : "The header is empty."); });
+      });
+    }
+    if (has("controls")) {
+      r = p.row("Developer: Controls");
+      (env.cfg.ctls || ["text", "drop", "combo", "date", "check", "pic", "bbg"]).forEach(function (k) { p.button(r, "ct" + k, MORE.CC[k][0], function () { p.sel(); var pos = env.sel.b; p.keep(X.putCtl(env.paras, pos, { k: k, title: "", more: k === "date" ? DF[0] : "", set: "" }), "The control is on your page. Click Properties to give it a title."); env.sel = { a: pos + 1, b: pos + 1 }; env.showSel(); }); });
+      p.button(r, "design9", "Design Mode", function () { env.design9 = !env.design9; if (p.B.design9 && p.B.design9.setAttribute) { p.B.design9.setAttribute("aria-pressed", String(env.design9)); } env.app.classList.toggle("is-design", env.design9); env.say(env.design9 ? "Design Mode is on. Click an empty control to change its words." : "Design Mode is off. You can fill in the form."); });
+      p.button(r, "ctprop", "Properties", function () {
+        p.sel();
+        var s = env.sel, q = MORE.ccsOf(env.paras).filter(function (x) { return x.pos >= s.a - 1 && x.pos < Math.max(s.b, s.a + 1); })[0], o, items, f, st;
+        if (!q) { env.say("Click next to a control first, then click Properties.", true); return; }
+        o = setOf(q); items = q.more.split("|"); st = [["", "(no style)"]].concat(X.charStyles(env.paras));
+        f = [{ k: "t", label: "Title", type: "text", v: q.title }, { k: "s", label: "Use a style to format text", type: "pick", v: o.s || "", opts: st }, { k: "d", label: "Content control cannot be deleted", type: "tick", v: !!o.d, sub: "Locking" }, { k: "e", label: "Contents cannot be edited", type: "tick", v: !!o.e }]
+          .concat(q.k === "drop" || q.k === "combo" ? [0, 1, 2, 3, 4, 5].map(function (i) { return { k: "i" + i, label: "Item " + (i + 1), type: "text", v: items[i] || "", sub: i ? "" : MORE.CC[q.k][0] + " Properties" }; }) : q.k === "date" ? [{ k: "m", label: "Display the date like this", type: "pick", v: q.more || DF[0], opts: DF.map(function (x) { return [x, day9(new Date(2027, 5, 5), x)]; }) }] : []);
+        p.form("Content Control Properties", f, function (v) {
+          var n = { k: q.k, title: v.t.trim(), more: q.k === "drop" || q.k === "combo" ? [0, 1, 2, 3, 4, 5].map(function (i) { return v["i" + i].trim().replace(/\|/g, "/"); }).filter(Boolean).join("|") : q.k === "date" ? v.m : q.more, set: setText({ p: o.p, s: v.s, d: v.d, e: v.e }) }, next;
+          MORE.ccSet(env, q, n, q.val, ""); next = MORE.ccsOf(env.paras).filter(function (x) { return x.pos === q.pos; })[0]; if ((v.s || "") !== (o.s || "")) { p.keep(putStyle(env.paras, next, v.s)); } env.say("The properties of " + (n.title || "the control") + " are set.");
+        });
+      });
+    }
+    if (has("repeat")) {
+      r = p.row("Repeating Section");
+      p.button(r, "rep9", "Repeating Section Control", function () { p.sel(); var a = K.find(env.paras, env.sel.a).i, b = K.find(env.paras, env.sel.b).i; if (repRows(env.paras).length) { env.say("There is a repeating section on this page already.", true); return; } p.form("Repeating Section", [{ k: "t", label: "Title", type: "text", v: "" }], function (v) { jobs().rep = { t: v.t.trim() }; p.keep(X.repeat(env.paras, a, b), "These lines are one item. Click + to add the next item."); }); });
+      p.button(r, "repadd", "+ Add an item", function () { if (!repRows(env.paras).length) { env.say("Make the repeating section first.", true); return; } p.keep(X.addItem(env.paras), "There is a new, empty item."); });
+      p.button(r, "repdel", "Delete the last item", function () { var g = repRows(env.paras), l = g[g.length - 1], q; if (g.length < 2) { env.say("The section needs one item.", true); return; } q = K.copy(env.paras); q.splice(l[0], l.length); p.keep(K.withStyles(q, env.paras.styles), "The last item is gone."); });
+    }
+  });
+  // A field in the line that starts with "at": "code" (letter by letter), "lock", "fresh": it shows what is true now, "val": its words
+  MORE.checks.field9 = function (c, paras, ex) {
+    var l = fields9(paras).filter(function (x) { return !c.at || K.loose(paras[x.i].t).indexOf(K.loose(c.at)) === 0; }), x = l.filter(function (y) { return y.code.replace(/"/g, "") === c.code.replace(/"/g, ""); })[0];
+    if (c.gone) { return x ? "still has the field { " + c.code + " }" : ""; }
+    if (!x) { return l[0] ? "has the field { " + l[0].code + " } there" : "has no field " + (c.at ? "in the line " + q2(c.at) : "yet"); }
+    if ("lock" in c && x.lock !== c.lock) { return x.lock ? "has this field locked" : "has this field open, not locked"; }
+    if ("val" in c && x.val !== c.val) { return "shows " + q2(x.val) + " in this field"; }
+    return c.fresh && x.val !== value9(paras, ex.jobs || {}, x.code, x.i) ? "shows an old result: " + q2(x.val) : "";
+  };
+  // More settings of a control: "is": {p, s (the name of a style), d, e}
+  MORE.checks.ctl = function (c, paras) {
+    var q = MORE.ccsOf(paras).filter(function (x) { return K.loose(x.title) === K.loose(c.title); })[0], o, bad = "";
+    if (!q) { return "has no control with the title " + q2(c.title); } o = setOf(q);
+    Object.keys(c.is).some(function (k) { var v = k === "s" ? o.s ? W.STYLES[o.s].name : "" : k === "p" ? o.p || "" : !!o[k]; if (v === c.is[k]) { return false; } bad = k === "p" ? "says " + q2(v || MORE.CC[q.k][1]) + " in the empty control " + q.title : k === "s" ? "has " + q.title + (v ? " with the style " + v : " without a style") : "has " + q.title + (v ? " " : " not ") + (k === "d" ? "locked against deleting" : "locked against changes"); return true; });
+    return bad;
+  };
+  // The items of the repeating section: "is": [{title: answer}], "n": how many
+  MORE.checks.items = function (c, paras) {
+    var g = repRows(paras), bad = "", l = MORE.ccsOf(paras);
+    if (!g.length) { return "has no repeating section"; } if (c.lines && g[0].length !== c.lines) { return "has " + many(g[0].length, "line") + " in one item"; } if ("n" in c && g.length !== c.n) { return "has " + many(g.length, "item"); }
+    (c.is || []).some(function (w, k) { return Object.keys(w).some(function (t) { var q = l.filter(function (x) { return g[k] && g[k].indexOf(x.i) >= 0 && x.title === t; })[0]; if (!q) { bad = "has no control " + q2(t) + " in item " + (k + 1); } else if (q.val !== w[t]) { bad = q.val ? "has " + q2(q.val) + " for " + t + " in item " + (k + 1) : "has no answer for " + t + " in item " + (k + 1); } return !!bad; }); });
+    return bad;
   };
   /* next part */
 }());

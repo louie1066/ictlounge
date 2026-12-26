@@ -372,6 +372,91 @@ def sources8(doc, pairs, j):
     assert bib and re
 
 
+def section_9():
+    d, f = step(9, "section-9-quiz-and-project")
+    X.build(page_of(strip(d)), "Incident form", "gliding-club-form-text.docx")
+    X.build(page_of(strip(f)), "Incident form (model answer)", "section-9-model-answer.docx", lambda doc, pairs: form9(doc, pairs, f))
+
+
+def strip(d):
+    """The page with only its words: no controls, no fields and no header."""
+    d = json.loads(json.dumps(d))
+    for x in d["paras"]:
+        if isinstance(x, dict):
+            x["t"] = x["t"].replace("\ufffc", "")
+            x["m"] = [[n, l] for n, l in x.get("m", []) if "p:fd" not in l]
+            x["f"] = " ".join(w for w in x.get("f", "").split() if not w.startswith("rs:"))
+    for k in ("h", "header"):
+        d.get("page", {}).pop(k, None)
+    d.get("styles", {}).pop("y-Answer", None)
+    return d
+
+
+def form9(doc, pairs, f):
+    """Real content controls with titles, prompts and locks, a repeating section, a custom property with its field, and StyleRef in the header."""
+    import re
+    from urllib.parse import unquote
+    from docx.opc.packuri import PackURI
+    from docx.opc.part import Part
+    from docx.oxml import parse_xml
+    from docx.shared import Cm
+    from xml.sax.saxutils import quoteattr as qa
+    w = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:w15="http://schemas.microsoft.com/office/word/2012/wordml"'
+    n = [7000]
+
+    def sdt(k, title, more, sets, val):
+        n[0] += 1
+        o = dict((x.split("=") + [True])[:2] for x in sets.split(";") if x)
+        hint = o.get("p") or {"drop": "Choose an item.", "combo": "Choose an item.", "text": "Click or tap here to enter text."}.get(k, "")
+        items = '<w:listItem w:value="Choose an item."/>' + "".join(f"<w:listItem w:displayText={qa(x)} w:value={qa(x)}/>" for x in more.split("|") if x)
+        kind = {"drop": f"<w:dropDownList>{items}</w:dropDownList>", "combo": f"<w:comboBox>{items}</w:comboBox>", "text": "<w:text/>", "pic": "<w:picture/>"}[k]
+        lock = {(True, True): "sdtContentLocked", (True, False): "sdtLocked", (False, True): "contentLocked"}.get((bool(o.get("d")), bool(o.get("e"))))
+        run = f"<w:r><w:t>{val}</w:t></w:r>" if val else f'<w:r><w:rPr><w:color w:val="666666"/></w:rPr><w:t>{hint}</w:t></w:r>'
+        return parse_xml(f"<w:sdt {w}><w:sdtPr><w:alias w:val={qa(title)}/><w:tag w:val={qa(title)}/><w:id w:val=\"{n[0]}\"/>" + (f'<w:lock w:val="{lock}"/>' if lock else "") + ("" if val else "<w:showingPlcHdr/>") + f"{kind}</w:sdtPr><w:sdtContent>{run}</w:sdtContent></w:sdt>")
+
+    items = {}
+    for (p, _), x in zip(pairs, f["paras"]):
+        x = x if isinstance(x, dict) else {"t": x}
+        for _, l in x.get("m", []):
+            m = re.search(r"p:fd;(\S+)", l)
+            if not m:
+                continue
+            bits = m[1].split(";")
+            alt, val = unquote(bits[4]), unquote(bits[5])[1:] if len(bits) > 5 else ""
+            c = re.match(r'CC (\w+) "([^"]*)"(?: "([^"]*)")?(?: "([^"]*)")?$', alt)
+            if c and c[1] == "pic":   # the picture stands in for a photo, as in Word's own empty picture control
+                r = p.add_run()
+                r.add_picture(str(Path(__file__).resolve().parent.parent / "files" / "word-expert" / "boat.png"), Cm(3))
+                e = sdt("pic", c[2], "", c[4] or "", "x")
+                box = e.find(qn("w:sdtContent"))
+                box.clear()
+                box.append(r._r)
+                p._p.append(e)
+            elif c:
+                p._p.append(sdt(c[1], c[2], c[3] or "", c[4] or "", val))
+            else:
+                p.add_run("")
+                field(list(p._p)[-1], " " + alt[5:] + " ", val)
+        rs = words(x.get("f", "")).get("rs")
+        if rs:
+            items.setdefault(rs, []).append(p._p)
+    outer = parse_xml(f'<w:sdt {w}><w:sdtPr><w:alias w:val={qa(f["jobs"]["rep"]["t"])}/><w:id w:val="6001"/><w15:repeatingSection/></w:sdtPr><w:sdtContent/></w:sdt>')
+    first = items["1"][0]
+    first.addprevious(outer)
+    for k in sorted(items):
+        one = parse_xml(f'<w:sdt {w}><w:sdtPr><w:id w:val="{6001 + int(k)}"/><w15:repeatingSectionItem/></w:sdtPr><w:sdtContent/></w:sdt>')
+        for e in items[k]:
+            one.find(qn("w:sdtContent")).append(e)
+        outer.find(qn("w:sdtContent")).append(one)
+    h = doc.sections[0].header.paragraphs[0]
+    h.add_run("")
+    field(list(h._p)[-1], ' STYLEREF "Heading 1" ', "Incident form")
+    vt = "http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"
+    xml = f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" xmlns:vt="{vt}"><property fmtid="{{D5CDD505-2E9C-101B-9397-08002B2CF9AE}}" pid="2" name="FormNo"><vt:lpwstr>{f["jobs"]["props"]["FormNo"]}</vt:lpwstr></property></Properties>'
+    pk = doc.part.package
+    pk.relate_to(Part(PackURI("/docProps/custom.xml"), "application/vnd.openxmlformats-officedocument.custom-properties+xml", xml.encode("utf-8"), pk), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/custom-properties")
+
+
 def protect(doc, kind):
     """Restrict Editing with no password."""
     X.protect_forms(doc)
