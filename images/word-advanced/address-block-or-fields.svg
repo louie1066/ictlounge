@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Left: four single fields on four lines. Right: one Address Block. Both give the same address</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two ways to write an address</text>
+  <rect x="24" y="64" width="284" height="180" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="40" y="94" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">single fields</text>
+  <rect x="40" y="109" width="58" height="25" rx="4" fill="#dbe3ee"/>
+  <text x="45" y="126" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">«Title»</text>
+  <rect x="102" y="109" width="108" height="25" rx="4" fill="#dbe3ee"/>
+  <text x="107" y="126" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">«Last_Name»</text>
+  <rect x="40" y="141" width="86" height="25" rx="4" fill="#dbe3ee"/>
+  <text x="45" y="158" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">«Address»</text>
+  <rect x="40" y="173" width="64" height="25" rx="4" fill="#dbe3ee"/>
+  <text x="45" y="190" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">«Town»</text>
+  <rect x="40" y="205" width="94" height="25" rx="4" fill="#dbe3ee"/>
+  <text x="45" y="222" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">«Postcode»</text>
+  <rect x="332" y="64" width="284" height="180" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="348" y="94" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">one block</text>
+  <rect x="348" y="109" width="136" height="25" rx="4" fill="#dbe3ee"/>
+  <text x="353" y="126" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">«AddressBlock»</text>
+  <path d="M166 250L240 282" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M474 250L400 282" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="190" y="290" width="260" height="130" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="210" y="322" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Ms Ana Silva</text>
+  <text x="210" y="350" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">4 Quay Street</text>
+  <text x="210" y="378" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Otter Bay</text>
+  <text x="210" y="406" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">OB1 4QS</text>
+  <text x="320" y="456" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">An exam often asks for single fields, one on each line.</text>
+</svg>

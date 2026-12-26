@@ -198,3 +198,13 @@ R9 = [["Ms", "Ana", "Silva", "4 Quay Street", "Otter Bay", "OB1 4QS", "Dinghy Sa
 def pick(*fields, rows=None, f=F9, r=R9):
     """A list with only these fields."""
     return {"f": list(fields), "r": [[x[f.index(c)] for c in fields] for k, x in enumerate(r) if rows is None or k in rows]}
+
+F10 = F9 + ["Owed"]
+R10 = [[*r, r[8] - r[9]] for r in R9 + [
+    ["Mr", "Goran", "Vuk", "6 Ferry Road", "Westhaven", "WH1 6FR", "Night Sailing", "2027-05-08", 120, 120, "Expert", 29], ["Ms", "Hana", "Sato", "22 Cliff Path", "Otter Bay", "OB2 2CP", "Dinghy Sailing", "2027-06-05", 85, 0, "Improver", 18],
+    ["Mrs", "Isla", "Reid", "9 Green Lane", "Little Marrow", "LM5 9GL", "Knots and Ropes", "2027-03-20", 25, 0, "Beginner", 61], ["Mr", "Jonas", "Falk", "14 Quay Street", "Otter Bay", "OB1 4QS", "Windsurfing", "2027-04-17", 60, 60, "Beginner", 24]]]
+
+
+def ten(*fields):
+    """The list with ten members, with only these fields."""
+    return {"members.xlsx": pick(*fields, f=F10, r=R10)}

@@ -28,6 +28,15 @@ JOBS = {1: [("what-mail-merge-is", 5, ins("Ana", "First_Name")), ("what-mail-mer
             ("preview-the-letters", 6, [*EDIT, "cell:2,0=Mrs", "cell:3,3=Otter Bay", "B:OK", "sel:,@1", "k:ArrowRight", "t: ", *look(4)]),
             ("finish-the-merge", 5, ["sel:nine", "t:ten", *MERGE]), ("finish-the-merge", 6, [*save("PARTY MASTER"), *MERGE, *save("PARTY LETTERS"), "tb:PARTY MASTER"]),
             ("section-1-quiz-and-exam-task", 6, [*link("stargazers"), *EDIT, "cell:h,4=Town", "B:OK", *[x for a, b in (("TITLE", "Title"), ("FIRSTNAME", "First_Name"), ("LASTNAME", "Last_Name"), ("ADDRESS", "Address"), ("TOWN", "Town"), ("POSTCODE", "Postcode"), ("FIRSTNAME", "First_Name"), ("TELESCOPE", "Telescope")) for x in ins(a, b)], *look(8), *save("STARS MASTER"), *MERGE, *save("STARS LETTERS")])]}
+def code(n, c): return [f"pic:{n}", "c:edfield", f"code:{c}", "B:OK"]
+JOBS[2] = [("make-or-repair-a-list", 6, [*EDIT, "B:Add a Column", "cell:h,0=First_Name", "cell:h,1=Last_Name", "cell:0,0=Gia", "cell:0,1=Moss", "cell:1,0=Hans", "cell:1,1=Reuter", "B:New Entry", "cell:2,0=Ines", "cell:2,1=Costa", "B:OK"]),
+           ("the-code-of-a-merge-field", 5, code(1, "MERGEFIELD Address")),
+           ("the-code-of-a-merge-field", 6, [*code(0, "MERGEFIELD Title"), *code(1, "MERGEFIELD Last_Name"), *code(2, "{ MERGEFIELD Postcode }")]),
+           ("dates-that-look-right", 5, code(1, 'MERGEFIELD Start_Date \\@ "dd/MM/yyyy"')), ("dates-that-look-right", 6, [*code(1, 'MERGEFIELD Start_Date \\@ "dddd d MMMM yyyy"'), *code(2, "MERGEFIELD Start_Date \\@ \u201cd-MMM-yy\u201d")]),
+           ("money-and-numbers", 5, ["sel:Please pay", "k:ArrowRight", "k:ArrowRight", "k:ArrowRight", "k:Backspace"]), ("money-and-numbers", 6, [*code(1, 'MERGEFIELD Price \\# "\u00a3#,##0.00"'), *code(3, 'MERGEFIELD Points \\# "#,##0"')]),
+           ("today-and-document-properties", 5, ["row:0,0", "c:today", "f:f=dd/MM/yyyy", "x:a", "B:OK"]), ("today-and-document-properties", 6, ["sel:DATE", "c:today", "f:f=d-MMM-yy", "x:a", "B:OK", "sel:NAME", "c:docprop", "b:Author", "sel:SCHOOL", "c:docprop", "b:Company"]),
+           ("section-2-quiz-and-exam-task", 6, [*link("archers"), "sel:DATE", "c:today", "f:f=dd/MM/yyyy", "x:a", "B:OK", *[x for a, b in (("TITLE", "Title"), ("FIRSTNAME", "First_Name"), ("LASTNAME", "Last_Name"), ("ADDRESS", "Address"), ("TOWN", "Town"), ("POSTCODE", "Postcode"), ("TITLE", "Title"), ("LASTNAME", "Last_Name"), ("BOW", "Bow"), ("LESSON", "Lesson_Date")) for x in ins(a, b)],
+             "c:edfield", 'code:MERGEFIELD Lesson_Date \\@ "dddd d MMMM yyyy"', "B:OK", *ins("PRICE", "Price"), "c:edfield", 'code:MERGEFIELD Price \\# "\u00a30.00"', "B:OK", *ins("POINTS", "Points"), "c:edfield", 'code:MERGEFIELD Points \\# "#,##0"', "B:OK", *save("ARCHERS MASTER"), *MERGE, *save("ARCHERS LETTERS")])]
 ONLY = next((x[1:] for x in argv if x.startswith("=")), "")
 async def main():
     bad = n = 0

@@ -187,6 +187,10 @@ def section_1():
     exam(1, "section-1-quiz-and-exam-task", "stars-letter.docx", "section-1-model-answer.docx", "section-1-finished-letters.docx", "Beacon Hill Stargazers")
 
 
+def section_2():
+    exam(2, "section-2-quiz-and-exam-task", "archers-letter.docx", "section-2-model-answer.docx", "section-2-finished-letters.docx", "Fox Hollow Archery Club")
+
+
 if __name__ == "__main__":
     for n in sys.argv[1:]:
         globals()[f"section_{n}"]()
