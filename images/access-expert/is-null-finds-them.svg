@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A left join of customers and jobs. Dvorak, Mori and Quinn have an empty JobID. The condition Is Null keeps only these three rows</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="170" y="34" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">LEFT JOIN</text>
+  <rect x="30" y="48" width="150" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="39" y="78.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Last_Name</text>
+  <rect x="180" y="48" width="130" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="189" y="78.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">JobID</text>
+  <rect x="30" y="94" width="150" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="39" y="124.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Weiss</text>
+  <rect x="180" y="94" width="130" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="189" y="124.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <rect x="30" y="140" width="150" height="46" rx="0" fill="#fff1b8" stroke="#64748b" stroke-width="2"/>
+  <text x="39" y="170.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Dvorak</text>
+  <rect x="180" y="140" width="130" height="46" rx="0" fill="#fff1b8" stroke="#64748b" stroke-width="2"/>
+  <rect x="30" y="186" width="150" height="46" rx="0" fill="#fff1b8" stroke="#64748b" stroke-width="2"/>
+  <text x="39" y="216.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Mori</text>
+  <rect x="180" y="186" width="130" height="46" rx="0" fill="#fff1b8" stroke="#64748b" stroke-width="2"/>
+  <rect x="30" y="232" width="150" height="46" rx="0" fill="#fff1b8" stroke="#64748b" stroke-width="2"/>
+  <text x="39" y="262.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Quinn</text>
+  <rect x="180" y="232" width="130" height="46" rx="0" fill="#fff1b8" stroke="#64748b" stroke-width="2"/>
+  <path d="M322 162H386" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="354" y="146" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Is Null</text>
+  <text x="500" y="34" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Unmatched</text>
+  <rect x="396" y="71" width="200" height="46" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="405" y="101.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Last_Name</text>
+  <rect x="396" y="117" width="200" height="46" rx="0" fill="#fff1b8" stroke="#64748b" stroke-width="2"/>
+  <text x="405" y="147.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Dvorak</text>
+  <rect x="396" y="163" width="200" height="46" rx="0" fill="#fff1b8" stroke="#64748b" stroke-width="2"/>
+  <text x="405" y="193.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Mori</text>
+  <rect x="396" y="209" width="200" height="46" rx="0" fill="#fff1b8" stroke="#64748b" stroke-width="2"/>
+  <text x="405" y="239.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Quinn</text>
+  <rect x="60" y="306" width="520" height="120" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <rect x="66" y="383" width="508" height="34" rx="3" fill="#fff1b8" stroke="#fff1b8" stroke-width="0"/>
+  <text x="76" y="338.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FROM Customers LEFT JOIN Jobs</text>
+  <text x="76" y="372.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ON ...</text>
+  <text x="76" y="406.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WHERE Jobs.JobID Is Null;</text>
+</svg>
