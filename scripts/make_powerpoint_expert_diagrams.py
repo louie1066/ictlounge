@@ -56,6 +56,55 @@ def section_1():
     p += table(40, 312, [280, 140, 140], [["Next step", "Who", "By when"], ["Change the rota", "Rosa", "15 February"], ["Tell customers", "Emil", "22 February"]], 44, 20)
     write("one-page-summary", "A summary slide with the title We should open Station Road at 6:30. What is happening: 45 people a day find a closed door. Why it matters: we lose about 280 a week. What to do: open one hour earlier from 1 March. Then a table of next steps, each with a name and a date: change the rota, Rosa, 15 February; tell customers, Emil, 22 February", p)
 
+BEAN, LEAF, CREAM, FOAM = "#5b3216", "#1f6b4a", "#fff6e5", "#d9a066"
+
+
+def logo(x, y, s=1, col=BEAN, col2=LEAF, back=CREAM, sx=1):   # the logo of Thimble Hill, as piece("thlogo") in js/powerpoint-expert.js
+    return (f'<g transform="translate({x} {y}) scale({s * sx} {s})"><circle cx="50" cy="50" r="46" fill="{back}" stroke="{col}" stroke-width="5"/><path d="M24 42H66L61 74H29Z" fill="{col}"/><path d="M65 47C82 45 82 66 62 66" fill="none" stroke="{col}" stroke-width="5"/>'
+            f'<path d="M14 84C32 70 62 70 86 84" fill="none" stroke="{col2}" stroke-width="6"/><path d="M38 34C32 26 44 24 38 15M53 34C47 26 59 24 53 15" fill="none" stroke="{col2}" stroke-width="4"/></g>')
+
+
+def lock(x, y, s=1):
+    return f'<g transform="translate({x} {y}) scale({s})">' + rect(0, 16, 36, 28, "#fde68a", INK, 3, 4) + path("M8 16V10A10 10 0 0 1 28 10V16", "none", INK, 4) + "</g>"
+
+
+def section_2():
+    cover("section-2-a-brand-template", "A brand guide with a logo and three colours becomes a slide with the same logo and colours", [
+        rect(20, 40, 180, 250, "#ffffff"), text(110, 72, "Brand guide", size=22, bold=True), logo(60, 84, 1), *[q for k, c in enumerate((BEAN, LEAF, FOAM)) for q in (rect(38 + k * 50, 206, 44, 44, c, INK, 2, 3),)], text(110, 278, "Aa  Georgia", size=19), arrow("M210 160H262", width=6),
+        *slide(272, 74, 190, 134, "", True), text(346, 116, "Our coffee", size=23, bold=True, fill=BEAN), logo(412, 80, 0.44), rect(290, 140, 72, 46, LEAF, LEAF), rect(372, 140, 72, 46, LEAF, LEAF), text(367, 250, "On brand", size=22, bold=True)])
+    p = [head("The brand guide of Thimble Hill")]
+    p += [box(20, 58, 292, 190, BLUE), text(166, 88, "Logo", size=22, bold=True), logo(40, 104, 1.2), *lines(172, 136, ["4 x 4 cm", "top right", "never stretched"], 19, 27)]
+    p += [box(328, 58, 292, 190, GREEN), text(474, 88, "Colours", size=22, bold=True), *[q for k, (n, c, u) in enumerate([("Bean", BEAN, "titles"), ("Leaf", LEAF, "shapes"), ("Foam", FOAM, "never text")]) for q in (rect(346, 104 + k * 46, 40, 36, c, INK, 2, 3), left(400, 129 + k * 46, n, 20, bold=True), left(464, 129 + k * 46, u, 19))]]
+    p += [box(20, 262, 292, 190, AMBER), text(166, 292, "Fonts", size=22, bold=True), f'<text x="42" y="336" font-size="30" font-family="Georgia, serif" font-weight="bold" fill="{INK}">Georgia</text>', left(180, 334, "titles", 20), left(42, 378, "Arial", 28), left(180, 376, "text", 20), left(42, 420, "18 pt or bigger", 20)]
+    p += [box(328, 262, 292, 190, RED), text(474, 292, "Voice", size=22, bold=True), *lines(346, 330, ["Friendly and short.", "We say \u201ccoffee\u201d, not", "\u201chot beverage\u201d.", "No CAPITALS."], 20, 30)]
+    write("the-brand-guide", "The brand guide of Thimble Hill. Logo: 4 by 4 cm, top right, never stretch it. Colours: Bean for titles, Leaf for shapes, Foam never for text. Fonts: Georgia for titles, Arial for text, 18 pt or bigger. Voice: friendly and short. We say coffee, not hot beverage. No capitals", p)
+    p = [head("Can everybody read it?")]
+    for k, (n, c, r, ok) in enumerate([("Bean on white", BEAN, "10.9 : 1", True), ("Leaf on white", LEAF, "6.4 : 1", True), ("Foam on white", FOAM, "2.2 : 1", False)]):
+        y = 62 + k * 112
+        p += [rect(24, y, 330, 98), text(189, y + 60, "Fresh coffee", size=34, bold=True, fill=c), left(376, y + 42, n, 21, bold=True), left(376, y + 74, r, 21), text(560, y + 64, "\u2713" if ok else "\u2717", size=44, bold=True, fill="#166534" if ok else "#b91c1c")]
+    write("contrast-ratio", "Three colours on white. Bean on white: 10.9 to 1, passes. Leaf on white: 6.4 to 1, passes. Foam on white: 2.2 to 1, does not pass. Normal text needs 4.5 to 1, big text needs 3 to 1", p + [box(24, 402, 592, 62, AMBER), text(320, 440, "Normal text: 4.5 : 1 or more. Big text: 3 : 1 or more.", size=21, bold=True)])
+    pair("a-missing-font", "The same slide on two computers. On your computer the title has the special font and fits on one line. On the other computer the font is missing, another font takes its place, and the title is too long for the slide", "The font is not there",
+         ("Your computer", ["The font is installed,", "so the title fits"], lambda x, y: [*slide(x, y, 260, 160, "", True), f'<text x="{x + 130}" y="{y + 84}" font-size="30" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" fill="{BEAN}">Fresh coffee</text>']),
+         ("Another computer", ["PowerPoint takes a", "different font, and the", "words need more space"], lambda x, y: [*slide(x, y, 260, 160, "", True), *lines(x + 130, y + 76, ["Fresh cof-", "fee"], 40, 46, "middle", bold=True)]), "Use fonts that everybody has, or embed them")
+    p = [head("Two ways to keep a logo safe"), box(20, 58, 292, 396, BLUE), box(328, 58, 292, 396, GREEN), text(166, 92, "On the slide master", size=22, bold=True), text(474, 92, "Lock on the slide", size=22, bold=True)]
+    p += [*slide(40, 112, 252, 142), logo(236, 118, 0.5), *slide(60, 270, 100, 56), logo(136, 273, 0.2), *slide(176, 270, 100, 56), logo(252, 273, 0.2), *lines(166, 360, ["It is on every slide.", "Nobody can click it", "on a normal slide."], 20, 28, "middle")]
+    p += [*slide(348, 112, 252, 142, "", True), logo(544, 118, 0.5), lock(500, 122, 0.9), *lines(474, 300, ["It is on this slide only.", "You can select it, but", "not move or delete it.", "Anybody can unlock it."], 20, 28, "middle")]
+    write("two-ways-to-keep-a-logo-safe", "Two ways to keep a logo safe. On the slide master: it is on every slide, and nobody can click it on a normal slide. Lock on the slide: it is on this slide only; you can select it, but not move or delete it; anybody can unlock it", p)
+    pair("prompt-text", "The same empty layout twice. On the left the boxes say Click to add title and Click to add text. On the right they say: What do we see? One short sentence, and: Say who, where and when", "Prompt text explains the layout",
+         ("Usual words", ["You know where to type,", "but not what to write"], lambda x, y: [*slide(x, y, 260, 170), *dash(x + 12, y + 12, 236, 42, "Click to add title", 19), *dash(x + 12, y + 64, 112, 94, "Picture", 18), *dash(x + 136, y + 64, 112, 94, "Add text", 18)]),
+         ("Your own words", ["The layout tells you", "what belongs in each box"], lambda x, y: [*slide(x, y, 260, 170, "", True), *dash(x + 12, y + 12, 236, 42, "What do we see?", 20), *dash(x + 12, y + 64, 112, 94, "Picture", 18), *dash(x + 136, y + 64, 112, 94, "", 18), *lines(x + 192, y + 100, ["Who, where", "and when?"], 18, 24, "middle")]))
+    p = [head("The guide is inside the template")]
+    y = 62
+    for k, (n, col, sl, w) in enumerate([("How to use this file", BLUE, ["Do and do not", "Colours and fonts"], "Read it, then delete it"), ("Slides to copy", GREEN, ["Title", "Photo", "Numbers"], "Duplicate what you need"), ("Your slides", AMBER, ["Start here"], "Your own work")]):
+        p += [box(20, y, 600, 118, col), left(40, y + 32, n, 22, bold=True), left(300, y + 32, w, 20)] + [q for i, t in enumerate(sl) for q in (rect(40 + i * 190, y + 46, 178, 58), text(129 + i * 190, y + 82, t, size=19))]
+        y += 132
+    write("the-guide-inside-the-template", "A template with three sections. How to use this file: the slides Do and do not, and Colours and fonts. Read it, then delete it. Slides to copy: Title, Photo and Numbers. Duplicate what you need. Your slides: Start here. Your own work", p)
+    p = [head("Repair a file in five steps")]
+    for k, (a, b) in enumerate([("Theme", "give the file the fonts and colours"), ("Reset", "Home > Reset takes away old formats"), ("Fonts", "Replace Fonts for the rest"), ("Logo", "one logo, right size, right place"), ("Look", "compare each slide with the guide")]):
+        y = 60 + k * 84
+        p += [box(40, y, 560, 52, COLS[k % 4]), left(64, y + 35, f"{k + 1}. {a}", 25, bold=True), left(200, y + 34, b, 21)] + ([arrow(f"M320 {y + 53}V{y + 80}", width=4)] if k < 4 else [])
+    write("repair-in-five-steps", "Repair a file in five steps. 1 Theme: give the file the fonts and colours. 2 Reset: Home, Reset takes away old formats. 3 Fonts: Replace Fonts for the rest. 4 Logo: one logo, right size, right place. 5 Look: compare each slide with the guide", p)
+
 
 for _n in range(1, 12):
     if f"section_{_n}" in globals():

@@ -7067,9 +7067,10 @@ PPT_ADV_CHECKS = {"adv": {"key", "is", "want", "slides", "of", "who"}, "sections
                   "comment": {"by", "has", "reply", "done", "count"}, "inspected": {"of"}}
 SLIDE_CHECK_TYPES |= set(PPT_ADV_CHECKS)
 # PowerPoint Expert (js/powerpoint-expert.js and js/powerpoint-vba.js): its own kinds of object and the checks of its sections
-PPT_EXP_PICS = {}
+PPT_EXP_PICS = {"thlogo": "Thimble Hill logo", "kflogo": "Kingfisher logo"}
 PPT_ADV_PICS |= PPT_EXP_PICS
-PPT_EXP_CHECKS = {"form": {"want", "words", "min"}, "says": {"of", "box", "line", "has", "lacks", "min", "max"}, "storyline": {"slides", "min", "has", "not"}}
+PPT_EXP_CHECKS = {"form": {"want", "words", "min"}, "says": {"of", "box", "line", "has", "lacks", "min", "max"}, "storyline": {"slides", "min", "has", "not"},
+                  "pairs": {"bt", "bs"}, "fonts": {"only"}, "prompt": {"lay", "in", "has", "min"}, "brand": set()}
 SLIDE_CHECK_TYPES |= set(PPT_EXP_CHECKS)
 PPT_SHAPE_KEYS = {"gone", "words", "fill", "line", "wt", "min_size", "contrast", "fits", "round", "inside", "clear", "apart", "min_w", "max_w", "side", "front_of", "behind", "near", "on"}
 # From Section 7: table (a table on slide "slide" is as asked, with any of PPT_TABLE_KEYS, see badTable in js/powerpoint-course.js). "cells": the words of every cell; "any": the rows under the first one can be in any order.

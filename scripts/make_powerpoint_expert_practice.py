@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 import make_powerpoint_advanced_practice as P
-from pptx.util import Cm, Pt
+from pptx.util import Cm
 
 OUT = P.OUT = P.basic.OUT = P.ROOT / "files" / "powerpoint-expert"
 OUT.mkdir(parents=True, exist_ok=True)
@@ -22,6 +22,70 @@ def brief_notes(d, data, slides):   # the answers of the forms go in the notes o
 
 
 P.DECK.append(brief_notes)
+
+
+def art(slide, p):   # an object that js/powerpoint-expert.js draws: a picture of it
+    svg = P.re.search(r"<svg.*</svg>", p["art"], P.re.S)[0].replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ', 1)
+    png = subprocess.run(["rsvg-convert", "-w", str(max(400, round(p["w"] * 60))), "-h", str(max(400, round(p["w"] * 60)) * p["h"] / p["w"]), "/dev/stdin"], input=svg.encode(), capture_output=True, check=True).stdout
+    return slide.shapes.add_picture(P.io.BytesIO(png), Cm(p["x"]), Cm(p["y"]), Cm(p["w"]), Cm(p["h"]))
+
+
+import io  # noqa: E402
+
+P.io = io
+for key in ("thlogo", "kflogo"):
+    P.OWN[key] = art
+
+
+def lock(o, p, slide, d, s):   # Lock in the Selection Pane sets all the locks of the object
+    if not (p.get("ad") or {}).get("lk"):
+        return
+    kind, el = next((k, e) for k in ("picLocks", "spLocks") for e in [o._element.find(".//" + P.qn("p:cNvPicPr" if k == "picLocks" else "p:cNvSpPr"))] if e is not None)
+    for x in el.findall(P.qn("a:" + kind)):
+        el.remove(x)
+    el.insert(0, P.etree.Element(P.qn("a:" + kind), {k: "1" for k in ("noGrp", "noRot", "noMove", "noResize", "noEditPoints", "noAdjustHandles", "noChangeArrowheads", "noChangeShapeType")}))
+
+
+P.OBJECT.append(lock)
+
+
+def brand(d, data, slides):   # the colours and the fonts of the brand, and the prompts of the layouts
+    ad = data["ad"]
+
+    def change(t):
+        for key, tag in (("bt", "dk2"), ("bs", "accent1")):
+            if ad.get(key):
+                el = t.find(f".//{P.qn('a:clrScheme')}/{P.qn('a:' + tag)}")
+                for x in list(el):
+                    el.remove(x)
+                P.etree.SubElement(el, P.qn("a:srgbClr"), val=ad[key][1:].upper())
+        fo = data["slides"][0]["skin"].get("fo")
+        if fo in ("georgia", "arial"):
+            for tag, font in (("majorFont", "Georgia" if fo == "georgia" else "Arial"), ("minorFont", "Arial")):
+                t.find(f".//{P.qn('a:' + tag)}/{P.qn('a:latin')}").set("typeface", font)
+    P.theme_xml(d.slide_master, change)
+    if ad.get("bt"):
+        rpr = d.slide_master._element.find(P.qn("p:txStyles")).find(P.qn("p:titleStyle")).find(P.qn("a:lvl1pPr")).find(P.qn("a:defRPr"))
+        for f in rpr.findall(P.qn("a:solidFill")):
+            rpr.remove(f)
+        fill = P.etree.Element(P.qn("a:solidFill"))
+        P.etree.SubElement(fill, P.qn("a:schemeClr"), val="tx2")
+        rpr.insert(0, fill)
+    if ad.get("bs"):
+        from pptx.enum.dml import MSO_THEME_COLOR
+        for one, s in zip(slides, data["slides"]):
+            named = {o.name: o for o in one.shapes}
+            for p, nm in zip(s["pics"], s["names"]):
+                if p.get("shape") and p.get("fill") == "teal" and nm in named:
+                    named[nm].fill.fore_color.theme_color = MSO_THEME_COLOR.ACCENT_1
+    for one in d.slide_layouts:
+        for ph in one.placeholders:
+            words = (ad.get("pr") or {}).get(one.name, {}).get("Title" if ph.placeholder_format.idx == 0 else "Text")
+            if words and (ph.placeholder_format.idx == 0 or "Text" in ph.name or "Content" in ph.name):
+                ph.text_frame.text = words
+
+
+P.DECK.append(brand)
 
 
 def main(n):
