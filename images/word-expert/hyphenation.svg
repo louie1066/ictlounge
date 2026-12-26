@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Without hyphens the right side has big gaps. With hyphens the long word is broken at the end of the line and the gaps are small</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Long words, big holes</text>
+  <rect x="24" y="62" width="284" height="250" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="166" y="94" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">no hyphens</text>
+  <rect x="332" y="62" width="284" height="250" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="474" y="94" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">automatic</text>
+  <rect x="44" y="110" width="244" height="186" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="56" y="146" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Please</text>
+  <text x="276" y="146" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">check</text>
+  <text x="56" y="182" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">the</text>
+  <text x="276" y="182" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">temperature</text>
+  <text x="56" y="218" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">in</text>
+  <text x="276" y="218" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">every</text>
+  <text x="56" y="254" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">apartment</text>
+  <text x="276" y="254" font-size="21" text-anchor="end" fill="#1e293b" xml:space="preserve">now.</text>
+  <rect x="352" y="110" width="244" height="186" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="364" y="146" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Please check the tem-</text>
+  <text x="364" y="182" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">perature in every apart-</text>
+  <text x="364" y="218" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">ment now.</text>
+  <rect x="24" y="330" width="284" height="130" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="362" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Automatic</text>
+  <text x="42" y="390" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Word does it, and does</text>
+  <text x="42" y="417" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">it again after a change.</text>
+  <rect x="332" y="330" width="284" height="130" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="350" y="362" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Manual</text>
+  <text x="350" y="390" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Word asks you about</text>
+  <text x="350" y="417" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">each word: Yes or No.</text>
+</svg>

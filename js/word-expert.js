@@ -8,6 +8,8 @@
    1. Settings and languages: "qat" (Quick Access Toolbar), "opttabs" (Customize Ribbon), "normfont" (Font box with Set As Default, New), "proof" (Set Proofing Language), "langopt" (Language options), "translate", "rtl"
    2. Versions and protection: "versions" (with "versions": [{"when", "by", "paras"}]), "compare" (with "docs": {"a.docx": {"paras", "by"}}), "textfile" (with "src": {"rules.docx": [lines]}), "except" (with "cc", "protect"), "encrypt", "inspect", "a11y"
    3. Find, replace and paste: "findx" (Find and Replace with special characters, wildcards and formats), "pasteopts" (with "clip": {"from", "paras", "styles"}: what is on the clipboard)
+   4. Styles and page layout: "xstyles" (paragraph, character and linked styles, Based on, next style, page rules), "tstyle" (table styles), "organizer" (with "from": {"company.docx": {"styles"}}), "hyph" (with "hy": {"documentation": "doc|u|men|ta|tion"}, "slim": true),
+      "linenos", "suppress" (this paragraph has no line number, or no hyphens)
       "words": {"es": "Hola casa", "none": "GR-204"}: words of the page that are not English. A word with the wrong proofing language has a red line. "trans": {sentence: translation} */
 (function () {
   "use strict";
@@ -32,7 +34,7 @@
       row: function (name) { var r = ui.group(name); bars.appendChild(r); return r; },
       sel: function () { if (env.composing) { env.finish(); } if (env.focused()) { env.readSel(); } return env.sel; },
       did: function (t, bad) { env.changed(); env.showSel(); env.say(t, bad); },
-      keep: function (next, t) { next.styled = true; var ok = env.swapKeep(next); env.draw(); env.showSel(); if (t) { env.say(t); } return ok; },
+      keep: function (next, t) { if (!next.styles) { next = K.withStyles(next, env.paras.styles); } next.styled = true; var ok = env.swapKeep(next); env.draw(); env.showSel(); if (t) { env.say(t); } return ok; },
       load: function (d, t) { var next = W.startParas(d); next.styled = true; env.sel = { a: 0, b: 0 }; env.swapKeep(next); env.sel = { a: 0, b: 0 }; env.changed(); if (t) { env.say(t); } },
       /* A box that stays open while you work in it: lists, choices and buttons */
       box: function (title, note) {
@@ -616,5 +618,216 @@
     return bad;
   };
   MORE.checks.pasted = function (c, paras, ex) { var h = ex.jobs && ex.jobs.pasted; return !h ? "has nothing pasted on it yet" : h !== c.is ? "was pasted with " + PASTES[h] : ""; };
+
+  /* ---------- 4. Styles and page layout (Section 4) ----------
+     A character style has the key y-Name, and its letters have cs:y-Name in their look. A style can also have nx (the style of the next paragraph) and ty (char or link).
+     A paragraph format can have pb (page break before), sl (no line number) and dh (no hyphens). jobs: ts {name: {head, bold, band, line}}, tson [name of the style of each table], hy {m, zone, limit}, hyw [words], ln {m, from, by} */
+  LOOKX.cs = /^[xy]-[^\s:]+$/; PARAF.push("pb", "sl", "dh");
+  var own0 = MORE.ownStyles, KIT = MORE.styleKit;
+  function ownC(k) { if (!W.STYLES[k]) { W.STYLES[k] = { name: k.slice(2).replace(/_/g, " "), l: "", f: "", own: true }; } return k; }
+  MORE.ownStyles = function (styles) { own0(styles); Object.keys(styles || {}).forEach(function (k) { if (/^y-/.test(k)) { ownC(k); } }); };
+  MORE.keepStyle = function (d, s) { if (s.nx) { d.nx = s.nx; } if (s.ty) { d.ty = s.ty; } };
+  MORE.nextStyle = function (paras, head, q) { var k = K.styleDef(paras, W.styleOf(head)).nx, f; if (!k) { return; } f = K.styleDef(paras, k).f; delete q.f; K.withPara(q, (k === "normal" ? "" : "st:" + k + " ") + f); };
+  var CK = ["b", "i", "u", "f", "s", "c", "ac", "h"];
+  function charStyle(paras, l, key) {   // a letter gets a character style, or loses it (key "")
+    var o = K.readLook(l), was = o.cs && K.readLook(K.styleDef(paras, o.cs).l), now = key && K.readLook(K.styleDef(paras, key).l);
+    if (was) { CK.forEach(function (k) { if (was[k] && o[k] === was[k]) { delete o[k]; } }); }
+    if (now) { CK.forEach(function (k) { if (now[k]) { o[k] = now[k]; } }); }
+    o.cs = key || "";
+    return K.writeLook(o);
+  }
+  X.charStyle = charStyle;
+  X.charStyles = function (paras) { return Object.keys(paras.styles || {}).filter(function (k) { return /^y-/.test(k); }).map(function (k) { return [k, W.STYLES[k].name]; }); };
+  function keyFor(name, type) { return (type === "char" ? "y-" : "x-") + name.trim().replace(/ /g, "_"); }
+  function byName(paras, name) { return KIT.key(paras, name) || Object.keys(paras.styles || {}).filter(function (k) { return /^y-/.test(k) && W.STYLES[k].name === name; })[0] || ""; }
+  function setStyle(paras, key, d) {   // a new style, or a changed one: the paragraphs and letters that use it follow, and so do the styles based on it
+    var old = K.styleDef(paras, key) || { l: "", f: "" }, was = K.readLook(old.l), now = K.readLook(d.l), a = W.readPara(old.f), b = W.readPara(d.f), out, styles, fresh = !(paras.styles && paras.styles[key]) && /^[xy]-/.test(key);
+    if (/^x-/.test(key)) { KIT.own(key); } else { ownC(key); }
+    if (fresh || /^y-/.test(key)) { styles = Object.assign({}, paras.styles || {}); styles[key] = d; out = K.withStyles(K.copy(paras), styles); } else { out = W.changeStyle(paras, key, d); }
+    out = K.withStyles(out.map(function (p) { return !p.m || p.m.every(function (x) { return x[1].indexOf("cs:" + key) < 0; }) ? p : setP(K.copy([p])[0], p.t, W.unpack(p).map(function (l) { var o = K.readLook(l); if (o.cs !== key) { return l; } CK.forEach(function (k) { if (was[k] && o[k] === was[k]) { delete o[k]; } if (now[k]) { o[k] = now[k]; } }); return K.writeLook(o); })); }), out.styles);
+    if (fresh) { return out; }
+    Object.keys(paras.styles || {}).forEach(function (k) {
+      var e = out.styles && out.styles[k], l, o;
+      if (k === key || !e || !/^[xy]-/.test(k) || (e.base || "normal") !== key) { return; }
+      l = K.readLook(e.l); o = W.readPara(e.f);
+      CK.forEach(function (x) { if ((l[x] || "") === (was[x] || "")) { if (now[x]) { l[x] = now[x]; } else { delete l[x]; } } });
+      Object.keys(b).forEach(function (x) { if (x !== "st" && o[x] === a[x]) { o[x] = b[x]; } });
+      out = setStyle(out, k, Object.assign({}, e, { l: K.writeLook(l), f: K.writePara(o) }));
+    });
+    return out;
+  }
+  X.setStyle = setStyle; X.byName = byName; X.keyFor = keyFor;
+
+  function cellText(x, sh, bd, t, head) { return [x.r, x.c, x.rs, x.cs].join(",") + ";" + sh + ";" + bd + (x.r || x.c ? "" : ";" + (head ? 1 : 0) + ";" + t.w.join(",")); }
+  function dressTable(paras, n, d) {   // table n gets the look of a table style
+    var t = W.tables(paras)[n], out = K.copy(paras);
+    if (!t) { return out; }
+    t.cells.forEach(function (x, k) {
+      var p = out[t.at + k], top = x.r === 0, sh = top ? d.head : d.band !== "none" && x.r % 2 ? d.band : "none", dark = /^(green|blue|darkblue|black)$/.test(sh);
+      p.c = cellText(x, sh, { all: "tlbr", rows: "tb", none: "" }[d.line], t, true);
+      setP(p, p.t, W.unpack(p).map(function (l) { return W.changeLook(l, { b: top ? !!d.bold : false, c: dark ? "white" : "auto" }); }));
+    });
+    return K.withStyles(out, paras.styles);
+  }
+  X.dressTable = dressTable;
+  MORE.hyphens = function (env, h) {   // word parts with a place for a hyphen between them. It has no letters, so positions stay right
+    var j = env.jobs && env.jobs.hy, w = env.cfg.hy;
+    if (!w || !j || j.m === "none") { return h; }
+    return h.replace(/[A-Za-z\u00c0-\u024f]{5,}/g, function (t) { var q = w[t.toLowerCase()], out = "", at = 0; if (!q || j.m === "manual" && (env.jobs.hyw || []).indexOf(t.toLowerCase()) < 0) { return t; } q.split("|").forEach(function (b, k) { out += (k ? '<span class="wd-sh"></span>' : "") + t.substr(at, b.length); at += b.length; }); return out; });
+  };
+
+  part(function (p) {
+    var env = p.env, has = p.has, jobs = p.jobs, B = p.B, nums = null, seen = null;
+    function styles() { return KIT.list(env.paras).concat(X.charStyles(env.paras).map(function (x) { return x[0]; })); }
+    function nameOf(k) { return W.STYLES[k].name; }
+    function typeOf(k) { var d = K.styleDef(env.paras, k); return /^y-/.test(k) ? "char" : d.ty || "para"; }
+    if (has("xstyles")) {
+      var r = p.row("Styles"), box = function (key) {
+        var d = key ? K.styleDef(env.paras, key) : null, here = env.herePara(), used = W.styleOf(here), f = KIT.fields(env.paras, d ? d.l : W.unpack(here)[0] || K.styleDef(env.paras, used).l, d ? d.f : here.f || "", d ? d.base : used, d ? nameOf(key) : "Style1"), o = W.readPara(d ? d.f : here.f || ""), all = KIT.list(env.paras).map(function (k) { return [k, nameOf(k)]; }), sel = { a: env.sel.a, b: env.sel.b };
+        if (d) { f[0].disabled = true; }
+        f.splice(1, 0, { k: "ty", label: "Style type", type: "pick", v: d ? typeOf(key) : "para", disabled: !!d, opts: [["para", "Paragraph"], ["char", "Character"], ["link", "Linked (paragraph and character)"]] });
+        f.splice(3, 0, { k: "nx", label: "Style for following paragraph", type: "pick", v: d && d.nx || "", opts: [["", "(this style)"]].concat(all) });
+        f = f.concat([["kn", "Keep with next"], ["kl", "Keep lines together"], ["pb", "Page break before"], ["dh", "Don\u2019t hyphenate"]].map(function (x, n) { return { k: x[0], label: x[1], type: "tick", v: o[x[0]], sub: n ? "" : "Line and Page Breaks" }; }));
+        p.form(key ? "Modify Style: " + nameOf(key) : "Create New Style from Formatting", f, function (v) {
+          var q = KIT.from(v, d ? d.f : ""), g = W.readPara(q.f), k = key || keyFor(v.name, v.ty), next, l;
+          ["kn", "kl", "pb", "dh"].forEach(function (x) { g[x] = v[x]; });
+          q.f = K.writePara(g); if (v.nx) { q.nx = v.nx; } if (v.ty !== "para") { q.ty = v.ty; }
+          if (v.ty === "char") {   // a character style keeps only what is different from Normal
+            l = K.readLook(q.l); var nl = K.readLook(K.styleDef(env.paras, "normal").l); CK.forEach(function (x) { if (l[x] === nl[x]) { delete l[x]; } }); q.l = K.writeLook(l); q.f = "";
+          }
+          if (v.ty === "char") { ownC(k); } else { KIT.own(k); }
+          next = setStyle(env.paras, k, q);
+          if (!key) { next = apply(next, k, sel); }
+          p.keep(next, key ? "The style " + nameOf(k) + " has changed, and all the text that uses it." : "There is a new style: " + nameOf(k) + ".");
+        }, { check: function (v) { return !v.name.trim() ? "Type a name for the style." : /[:;|]/.test(v.name) ? "Use letters, digits, spaces and - only." : !key && byName(env.paras, v.name.trim()) ? "There is a style with this name already. Use Modify Style." : ""; } });
+      };
+      var apply = function (paras, k, s) {
+        var part = s.a !== s.b, f = K.find(paras, s.a), z = K.find(paras, s.b), whole = f.o === 0 && z.o === paras[z.i].t.length;
+        if (/^y-/.test(k) || (K.styleDef(paras, k).ty === "link" && part && !whole)) { return part ? K.withStyles(W.reshape(paras, s.a, s.b, function (l) { return charStyle(paras, l, k); }), paras.styles) : paras; }
+        return W.giveStyle(paras, paras.slice(f.i, z.i + 1), k);
+      };
+      p.menu(r, "xstyle", "Styles", function () {
+        return styles().map(function (k) { return { label: { para: "\u00b6 ", char: "a ", link: "\u00b6a " }[typeOf(k)] + nameOf(k), go: function () {
+          p.sel();
+          if (/^y-/.test(k) && env.sel.a === env.sel.b) { env.say("Select the words first. A character style is for words, not for the whole paragraph.", true); return; }
+          p.keep(apply(env.paras, k, env.sel), "The style " + nameOf(k) + " is on " + (/^y-/.test(k) ? "the selected words." : "your text."));
+        } }; }).concat([{ label: "Clear Formatting", go: function () { p.sel(); if (env.sel.a === env.sel.b) { env.say("Select the words first.", true); return; } p.keep(K.withStyles(W.reshape(env.paras, env.sel.a, env.sel.b, function (l) { return charStyle(env.paras, l, ""); }), env.paras.styles), "The character style is gone from these words."); } }]);
+      });
+      p.button(r, "xnew", "New Style", function () { p.sel(); box(""); });
+      p.menu(r, "xmod", "Modify Style", function () { return styles().map(function (k) { return { label: nameOf(k), stay: true, go: function () { box(k); } }; }); });
+    }
+    if (has("organizer")) {
+      p.button(p.row("Manage Styles"), "organizer", "Import/Export", function () {
+        var from = env.cfg.from, names = Object.keys(from), b = p.box("Organizer: Styles"), file = b.pick("file", "In", names, names[0]), list = b.pick("st", "Styles in this file", [], undefined, 7), mine = b.pick("mine", "In your document", styles().map(function (k) { return [k, nameOf(k)]; }), undefined, 7), src, show = function () { src = from[file.value].styles; Object.keys(src).forEach(function (k) { if (/^x-/.test(k)) { KIT.own(k); } else if (/^y-/.test(k)) { ownC(k); } }); b.fill(list, Object.keys(src).map(function (k) { return [k, nameOf(k)]; })); };
+        file.addEventListener("change", show); show(); list.multiple = true;
+        b.btn("Copy ->", true, function () {
+          var ks = Array.prototype.filter.call(list.options, function (o) { return o.selected; }).map(function (o) { return o.value; });
+          if (!ks.length) { b.msg("Choose a style in the first list."); return; }
+          p.keep(copyStyles(env.paras, src, ks)); b.fill(mine, styles().map(function (k) { return [k, nameOf(k)]; })); b.msg(many(ks.length, "style") + " copied. Text that uses " + (ks.length === 1 ? "this style" : "these styles") + " has the new look at once.");
+        });
+        b.btn("Close", false, b.close);
+      });
+    }
+    if (has("tstyle")) {
+      var tr = p.row("Table Design"), shades = Object.keys(W.SHADES).map(function (k) { return [k, W.SHADES[k][0]]; }), use = function (n, name) { var on = (jobs().tson || []).slice(); on[n] = name; jobs().tson = on; }, tbox = function (name) {
+        var d = name ? jobs().ts[name] : { head: "darkblue", bold: true, band: "none", line: "all" };
+        p.form(name ? "Modify Style: " + name : "Create New Style from Formatting", [{ k: "name", label: "Name", type: "text", v: name || "Table1", disabled: !!name }, { k: "ty", label: "Style type", type: "pick", v: "t", opts: [["t", "Table"]], disabled: true }, { k: "head", label: "Fill color", type: "pick", v: d.head, opts: shades, sub: "Apply formatting to: Header row" }, { k: "bold", label: "Bold", type: "tick", v: d.bold }, { k: "band", label: "Fill color", type: "pick", v: d.band, opts: shades, sub: "Apply formatting to: Odd banded rows" },
+          { k: "line", label: "Borders", type: "pick", v: d.line, opts: [["all", "All Borders"], ["rows", "Top and bottom of each row"], ["none", "No Border"]], sub: "Apply formatting to: Whole table" }], function (v) {
+          var next = env.paras; name = name || v.name.trim();
+          jobs().ts = Object.assign({}, jobs().ts); jobs().ts[name] = { head: v.head, bold: v.bold, band: v.band, line: v.line };
+          (jobs().tson || []).forEach(function (x, n) { if (x === name) { next = dressTable(next, n, jobs().ts[name]); } });
+          p.keep(next); p.did((jobs().tson || []).indexOf(name) >= 0 ? "The style " + name + " has changed, and every table that uses it." : "The table style " + name + " is ready. Click in a table and choose it under Table Styles.");
+        }, { check: function (v) { return v.name.trim() ? "" : "Type a name for the style."; } });
+      };
+      p.menu(tr, "tstyles", "Table Styles", function () {
+        var T = Object.assign({ "Table Grid": { head: "none", bold: false, band: "none", line: "all" } }, jobs().ts);
+        return Object.keys(T).map(function (n) { return { label: n, go: function () {
+          p.sel();
+          var i = K.find(env.paras, env.sel.a).i, all = W.tables(env.paras), at = all.map(function (t) { return i >= t.at && i < t.at + t.n; }).indexOf(true);
+          if (at < 0) { env.say("Click in a table first.", true); return; }
+          use(at, n); p.keep(dressTable(env.paras, at, T[n])); p.did("Table " + (at + 1) + " has the style " + n + ".");
+        } }; }).concat([{ label: "New Table Style...", stay: true, go: function () { tbox(""); } }], Object.keys(jobs().ts || {}).map(function (n) { return { label: "Modify " + n + "...", stay: true, go: function () { tbox(n); } }; }));
+      });
+    }
+    if (has("hyph") || has("linenos")) {
+      var lay = p.row("Layout");
+      if (has("hyph")) {
+        p.menu(lay, "hyph", "Hyphenation", function () {
+          var set = function (m, t) { jobs().hy = Object.assign({ zone: 0.75, limit: 0 }, jobs().hy, { m: m }); env.page.textContent = ""; p.did(t); };
+          return [{ label: "None", on: !jobs().hy || jobs().hy.m === "none", go: function () { set("none", "Word does not break words."); } }, { label: "Automatic", on: !!jobs().hy && jobs().hy.m === "auto", go: function () { set("auto", "Word breaks long words at the end of a line, and does it again when the text changes."); } }, { label: "Manual", stay: true, go: function () {
+            var l = Object.keys(env.cfg.hy), yes = [], ask = function () {
+              if (!l.length) { jobs().hyw = yes; set("manual", "Hyphenation is complete: " + many(yes.length, "word") + "."); return; }
+              var w = l.shift(), b = p.box("Manual Hyphenation: English");
+              b.head("Hyphenate at: " + env.cfg.hy[w].split("|").join("-"));
+              b.btn("Yes", true, function () { yes.push(w); b.close(); ask(); }); b.btn("No", false, function () { b.close(); ask(); }); b.btn("Cancel", false, b.close);
+            };
+            ask();
+          } }, { label: "Hyphenation Options...", stay: true, go: function () { var h = jobs().hy || {}; p.form("Hyphenation", [{ k: "a", label: "Automatically hyphenate document", type: "tick", v: h.m === "auto" }, { k: "zone", label: "Hyphenation zone", type: "num", v: h.zone || 0.75, unit: "cm", min: 0.1, max: 5 }, { k: "limit", label: "Limit consecutive hyphens to", type: "num", v: h.limit || 0, max: 9, step: 1 }], function (v) { jobs().hy = { m: v.a ? "auto" : "none", zone: v.zone, limit: Math.round(v.limit) }; env.page.textContent = ""; p.did("The options are set." + (v.limit ? " Not more than " + many(Math.round(v.limit), "line") + " with a hyphen come one after the other." : "")); }, { note: "0 means: no limit. Our page shows where words can break. It does not count the lines." }); } }];
+        });
+      }
+      if (has("linenos")) {
+        p.menu(lay, "linenos", "Line Numbers", function () {
+          return [["none", "None"], ["cont", "Continuous"], ["page", "Restart Each Page"], ["sec", "Restart Each Section"]].map(function (x) { return { label: x[1], on: (jobs().ln && jobs().ln.m || "none") === x[0], go: function () { jobs().ln = Object.assign({ from: 1, by: 1 }, jobs().ln, { m: x[0] }); p.did(x[0] === "none" ? "There are no line numbers." : "Every line has a number in the margin."); } }; }).concat([{ label: "Suppress for Current Paragraph", stay: true, go: function () { flag("sl", "This paragraph has no line numbers."); } }, { label: "Line Numbering Options...", stay: true, go: function () { var l = jobs().ln || {}; p.form("Line Numbers", [{ k: "a", label: "Add line numbering", type: "tick", v: l.m && l.m !== "none" }, { k: "from", label: "Start at", type: "num", v: l.from || 1, min: 1, max: 999, step: 1 }, { k: "by", label: "Count by", type: "num", v: l.by || 1, min: 1, max: 50, step: 1 }, { k: "m", label: "Numbering", type: "pick", v: l.m && l.m !== "none" ? l.m : "cont", opts: [["page", "Restart each page"], ["sec", "Restart each section"], ["cont", "Continuous"]] }], function (v) { jobs().ln = { m: v.a ? v.m : "none", from: Math.round(v.from), by: Math.round(v.by) }; p.did("The line numbers are set."); }); } }]);
+        });
+      }
+    }
+    function flag(k, t) { p.sel(); var on = !W.readPara(env.herePara().f)[k], set = {}; set[k] = on; p.keep(K.reform(env.paras, env.sel.a, env.sel.b, function (f) { return W.changePara(f, set); }), on ? t : "The setting is off again."); }
+    if (has("suppress")) {
+      p.button(p.row("Paragraph"), "dhyph", "Don\u2019t hyphenate", function () { flag("dh", "Word does not break words in this paragraph."); });
+    }
+    function lineNos() {   // the numbers in the margin, from the lines that the browser made
+      var l = jobs().ln, desk = env.desk, n, d;
+      if (!nums) { nums = el("div", "wd-linenos"); nums.setAttribute("aria-hidden", "true"); desk.appendChild(nums); if (typeof ResizeObserver !== "undefined") { new ResizeObserver(lineNos).observe(env.page); } }
+      nums.textContent = "";
+      if (!l || l.m === "none" || !env.page.offsetWidth) { return; }
+      n = l.from; d = desk.getBoundingClientRect();
+      env.paras.forEach(function (q, i) {
+        var node = env.page.childNodes[i], tops = [], g;
+        if (!node || q.c || W.readPara(q.f).sl) { return; }
+        g = document.createRange(); g.selectNodeContents(node);
+        Array.prototype.forEach.call(g.getClientRects(), function (x) { if (x.height && !tops.some(function (y) { return Math.abs(y[0] - x.top) < x.height * 0.6; })) { tops.push([x.top, x.height]); } });
+        if (!tops.length) { g = node.getBoundingClientRect(); tops = [[g.top, g.height]]; }
+        tops.sort(function (a, b) { return a[0] - b[0]; }).forEach(function (y) { if (n % l.by === 0) { var e = el("span", null, String(n)); e.style.top = y[0] - d.top + desk.scrollTop + y[1] / 2 + "px"; e.style.left = env.page.getBoundingClientRect().left - d.left + 4 + "px"; nums.appendChild(e); } n++; });
+      });
+    }
+    return function () {
+      if (env.cfg.slim && !seen && env.page) { seen = true; env.page.classList.add("wd-slim"); }
+      if (has("linenos") && env.desk) { lineNos(); }
+    };
+  });
+  function copyStyles(paras, from, keys) { var out = K.copy(paras); keys.forEach(function (k) { if (/^x-/.test(k)) { KIT.own(k); } else if (/^y-/.test(k)) { ownC(k); } out = setStyle(out, k, dup(from[k])); }); return out; }
+  X.copyStyles = copyStyles;
+
+  // A style with this name: "type" (Paragraph, Character, Linked), "base" and "next" (names), kn, kl, pb, dh, and the settings of a style_def check
+  MORE.checks.style_has = function (c, paras) {
+    var k = byName(paras, c.style), d = k && K.styleDef(paras, k), o = d && W.readPara(d.f), q = {}, bad = "", T = { char: "Character", link: "Linked" }, name = function (x) { return W.STYLES[x || "normal"].name; };
+    if (!k) { return "has no style " + q2(c.style) + " yet"; }
+    Object.keys(c.is).some(function (x) {
+      var v = c.is[x];
+      if (x === "type") { var t = /^y-/.test(k) ? "Character" : T[d.ty] || "Paragraph"; bad = t === v ? "" : "has the style " + c.style + " as a " + t.toLowerCase() + " style"; }
+      else if (x === "base") { bad = name(d.base) === v ? "" : "has the style " + c.style + " based on " + name(d.base); }
+      else if (x === "next") { bad = (d.nx ? name(d.nx) : c.style) === v ? "" : "has " + (d.nx ? name(d.nx) : "the same style") + " after a paragraph with " + c.style; }
+      else if (/^(kn|kl|pb|dh)$/.test(x)) { bad = !!o[x] === v ? "" : "has the style " + c.style + (v ? " without " : " with ") + { kn: "Keep with next", kl: "Keep lines together", pb: "Page break before", dh: "Don\u2019t hyphenate" }[x]; }
+      else { q[x] = v; }
+      return !!bad;
+    });
+    return bad || (Object.keys(q).length && (bad = KIT.bad(d.l, d.f, q)) ? "has a style " + c.style + " that " + bad : "");
+  };
+  // The first letters of paragraphs with a flag: {"on": [...], "is": {"sl": true}}. "only": no other paragraph has it
+  MORE.checks.flags = function (c, paras) {
+    var bad = "", names = { sl: "a line number", dh: "hyphenation" };
+    paras.forEach(function (p) { var o = W.readPara(p.f), mine = c.on.some(function (w) { return K.loose(p.t).indexOf(K.loose(w)) === 0; }); Object.keys(c.is).forEach(function (k) { if (bad || !p.t.trim()) { return; } if (mine && !!o[k] !== c.is[k]) { bad = "has " + (c.is[k] ? "" : "no ") + names[k] + " for " + q2(p.t); } else if (!mine && c.only && !!o[k] === c.is[k]) { bad = "has " + (c.is[k] ? "no " : "") + names[k] + " for " + q2(p.t); } }); });
+    return bad;
+  };
+  // A table style: "is": {head, bold, band, line}. "used": how many tables have it
+  MORE.checks.table_style = function (c, paras, ex) {
+    var j = ex.jobs || {}, d = j.ts && j.ts[c.name], n = (j.tson || []).filter(function (x) { return x === c.name; }).length, S = W.SHADES, bad = "";
+    if (!d) { return "has no table style " + q2(c.name) + " yet"; }
+    Object.keys(c.is || {}).some(function (k) { if (d[k] === c.is[k]) { return false; } bad = "has a table style with " + (k === "head" ? "the fill color " + S[d.head][0] + " in the header row" : k === "band" ? "the fill color " + S[d.band][0] + " in the banded rows" : k === "bold" ? (d.bold ? "" : "no ") + "bold text in the header row" : "other borders"); return true; });
+    return bad || ("used" in c && n !== c.used ? "has " + many(n, "table") + " with this style" : "");
+  };
+  MORE.checks.no_style = function (c, paras) { return byName(paras, c.style) ? "also has the style " + c.style : ""; };
+  // These words in the paragraph that starts with "at" have this character style
+  MORE.checks.part_style = function (c, paras) { var p = paras.filter(function (q) { return K.loose(q.t).indexOf(K.loose(c.at)) === 0; })[0], a = p ? p.t.indexOf(c.words) : -1, k = byName(paras, c.style), ls; if (a < 0) { return "does not have " + q2(c.words); } ls = W.unpack(p).slice(a, a + c.words.length); return k && ls.every(function (l) { return K.readLook(l).cs === k; }) ? "" : "has " + q2(c.words) + " without the style " + c.style; };
   /* next part */
 }());

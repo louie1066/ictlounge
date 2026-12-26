@@ -74,6 +74,42 @@ def section_3():
     X.build(page_of(f), "Railway list (model answer)", "section-3-model-answer.docx")
 
 
+def section_4():
+    d, f = step(4, "section-4-quiz-and-project")
+    X.build(page_of(d), "Our dogs", "rescue-dogs-text.docx")
+    X.build(page_of(f), "Our dogs (model answer)", "section-4-model-answer.docx", lambda doc, pairs: layout(doc, pairs, f))
+
+
+def layout(doc, pairs, f):
+    """Hyphens, line numbers, and the settings Style based on and Style for following paragraph."""
+    s = doc.settings.element
+    if f["jobs"].get("hy", {}).get("m") == "auto":
+        s.insert(0, element("w:autoHyphenation"))
+        order = [qn("w:" + t) for t in "writeProtection view zoom removePersonalInformation removeDateAndTime doNotDisplayPageBoundaries displayBackgroundShape printPostScriptOverText printFractionalCharacterWidth printFormsData embedTrueTypeFonts embedSystemFonts saveSubsetFonts saveFormsData mirrorMargins alignBordersAndEdges bordersDoNotSurroundHeader bordersDoNotSurroundFooter gutterAtTop hideSpellingErrors hideGrammaticalErrors activeWritingStyle proofState formsDesign attachedTemplate linkStyles stylePaneFormatFilter stylePaneSortMethod documentType mailMerge revisionView trackRevisions doNotTrackMoves doNotTrackFormatting documentProtection autoFormatOverride styleLockTheme styleLockQFSet defaultTabStop autoHyphenation".split()]
+        for e in sorted([e for e in s if e.tag in order], key=lambda e: order.index(e.tag), reverse=True):   # the settings have a fixed order in the file
+            s.remove(e)
+            s.insert(0, e)
+    if f["jobs"].get("ln", {}).get("m") == "cont":
+        for sec in doc.sections:
+            e = element("w:lnNumType", countBy=1, restart="continuous")
+            at = sec._sectPr.find(qn("w:cols"))
+            at.addprevious(e) if at is not None else sec._sectPr.append(e)
+    for w, q in pairs:
+        o = words(q.get("f", ""))
+        ppr = w._p.get_or_add_pPr()
+        for k, tag in (("sl", "w:suppressLineNumbers"), ("dh", "w:suppressAutoHyphens")):
+            if k in o:
+                element(tag, ppr)
+    names = {k: k[2:].replace("_", " ") for k in f.get("styles", {})}
+    for k, v in f.get("styles", {}).items():
+        if k[:2] in ("x-", "y-") and names[k] in [x.name for x in doc.styles]:
+            st = doc.styles[names[k]]
+            if v.get("base", "normal") in names:
+                st.base_style = doc.styles[names[v["base"]]]
+            if v.get("nx") in names:
+                st.next_paragraph_style = doc.styles[names[v["nx"]]]
+
+
 def protect(doc, kind):
     """Restrict Editing with no password."""
     X.protect_forms(doc)

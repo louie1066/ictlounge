@@ -21,3 +21,8 @@
 .wd-clip-name { margin: 0 0 4px; font-weight: 700; color: var(--title); }
 .wd-clip .wd-title, .wd-clip .wd-ribbon, .wd-clip .wd-statusbar, .wd-clip .wd-keys, .wd-clip .wd-status, .wd-clip .wd-tools { display: none; }
 .wd-clip .wd-page { min-height: 0; }
+.wd-sh::before { content: "\00ad"; }
+.wd-dh .wd-sh::before { content: none; }
+.wd-page.wd-slim { max-width: 19rem; hyphens: manual; overflow-wrap: normal; }
+.wd-linenos { position: absolute; inset: 0; pointer-events: none; }
+.wd-linenos span { position: absolute; transform: translateY(-50%); width: 1.3rem; text-align: right; color: #475569; font-size: 0.72rem; }

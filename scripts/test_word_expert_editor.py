@@ -43,6 +43,19 @@ JOBS[3] = [("special-characters", 5, fx("^l", " ")), ("special-characters", 6, [
            ("replace-formatting-and-styles", 5, fx("", "", ff="b", rf="st:h2")), ("replace-formatting-and-styles", 6, [*fx("", ff="st:h1", rf="st:h2"), *fx("", ff="u", rf="b"), *fx("", ff="u", rf="nu")]),
            ("paste-options", 5, ["js:[...document.querySelectorAll('.pc-step.is-current .wd-rb-undo')].pop().click()", "p:4", "c:pastem", "b:Merge"]), ("paste-options", 6, ["p:4", "c:pastem", "b:Use Destination", "c:pastedef", "f:docs=merge", "B:OK"]),
            ("section-3-quiz-and-project", 6, [*fx("^13{2,}", "^p", True), *fx(" {2,}", " ", True), *fx(" \\(*\\)", "", True), *fx(NM, "\\2 \\1", True), *fx("([0-9]{2})/([0-9]{2})/([0-9]{4})", "\\3-\\2-\\1", True), *fx("^t", ", since "), *fx("", ff="c:red", rf="st:h1"), *save("MEMBERS")])]
+def new(name, *a, ty="para", **f): return ["c:xnew", f"f:name={name}", f"f:ty={ty}", *[f"f:{k}={v}" for k, v in f.items()], *a, "B:OK"]
+def sty(name): return ["c:xstyle", f"b:{name}"]
+def mod(name, *a): return ["c:xmod", f"B:{name}", *a, "B:OK"]
+def lno(n, w): return [f"p:{n}", "c:linenos", f"b:{w}"]
+JOBS[4] = [("paragraph-character-and-linked-styles", 5, ["p:1", *sty("Normal"), "p:2", *sty("Normal"), "sel:A7", *new("Flat Number", "x:b", ty="char", c="darkblue"), "sel:B12", *sty("Flat Number")]), ("paragraph-character-and-linked-styles", 6, ["sel:22:00", *new("Clock", "x:b", ty="char", c="darkred"), "sel:7:00", *sty("Clock"), "sel:23:00", *sty("Clock")]),
+           ("style-families", 5, [*mod("GR Note", "f:base=x-GR_Base", "f:font=calibri"), *mod("GR Base", "f:font=georgia")]), ("style-families", 6, ["p:1", *new("GR Body", base="x-GR_Base", font="calibri", size=11), "p:0", *new("GR Heading", "x:b", base="x-GR_Base", nx="x-GR_Body", font="calibri", size=16)]),
+           ("make-your-own-table-style", 5, ["c:tstyles", "b:Modify GR", "f:head=darkblue", "x:bold", "B:OK", "sel:Monday", "c:tstyles", "B:GR Table"]), ("make-your-own-table-style", 6, ["c:tstyles", "b:New Table", "f:name=GR Green", "f:head=green", "f:band=none", "f:line=rows", "B:OK", "sel:Monday", "c:tstyles", "B:GR Green", "sel:Rooms", "c:tstyles", "B:GR Green"]),
+           ("copy-styles-to-another-document", 5, ["c:organizer", "js:document.querySelectorAll('.pc-step.is-current [data-k=st] option').forEach((o,i)=>o.selected=i<3)", "b:Copy", "B:Close"]), ("copy-styles-to-another-document", 6, ["c:organizer", "js:document.querySelectorAll('.pc-step.is-current [data-k=st] option').forEach((o,i)=>o.selected=i<3)", "b:Copy", "B:Close", "p:0", *sty("GR Heading"), "p:1", *sty("GR Body")]),
+           ("hyphenation", 5, ["p:0", "c:dhyph"]), ("hyphenation", 6, ["c:hyph", "b:Hyphenation Options", "x:a", "f:limit=2", "B:OK", "p:0", "c:dhyph", "p:2", "c:dhyph"]),
+           ("line-numbers", 5, [*lno(1, "Suppress"), *lno(0, "Suppress"), *lno(3, "Suppress")]), ("line-numbers", 6, ["c:linenos", "b:Restart Each Page", *lno(0, "Suppress"), *lno(3, "Suppress")]),
+           ("page-rules-inside-a-style", 5, ["sel:The bicycle room", "k:Home", *["k:Backspace"] * 12, *mod("GR Chapter", "x:pb")]), ("page-rules-inside-a-style", 6, [*mod("GR Chapter", "x:kn"), *mod("GR Rule", "x:kl")]),
+           ("section-4-quiz-and-project", 6, ["sel:We look", *new("RD Text", base="x-RD_Base", font="georgia", size=11), "sel:Children come", *sty("RD Text"), "p:0", *new("RD Heading", "x:b", "x:kn", base="x-RD_Base", nx="x-RD_Text", font="georgia", size=18, c="darkred"), "sel:Rules for", *sty("RD Heading"), "sel:Pepper@1", *new("Dog Name", "x:b", ty="char", c="darkred"),
+             "c:tstyles", "b:New Table", "f:name=RD Table", "f:head=darkblue", "f:band=lightyellow", "f:line=all", "B:OK", "sel:Bramble", "c:tstyles", "B:RD Table", "c:hyph", "b:Automatic", "c:linenos", "b:Continuous", "sel:Signature", "c:linenos", "b:Suppress", *save("RESCUE DOGS")])]
 # next section
 ONLY = next((x[1:] for x in argv if x.startswith("=")), "")
 async def main():

@@ -1,0 +1,4043 @@
+{
+ "lessons": [
+  {
+   "id": "paragraph-character-and-linked-styles",
+   "title": "Paragraph, Character and Linked Styles",
+   "summary": "Choose the right kind of style for the job.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One word, not the whole line",
+     "html": "<p>In our lists, flat numbers such as <strong>A7</strong> are bold and dark blue. If you use a heading style for them, the whole line changes. You need a style for words.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Paragraph style",
+       "say": "A style for the whole paragraph: its letters, its spaces and its place."
+      },
+      {
+       "word": "Character style",
+       "say": "A style for some words only."
+      },
+      {
+       "word": "Linked style",
+       "say": "A style that works for a paragraph or for some words."
+      }
+     ],
+     "image": {
+      "src": "word-expert/three-kinds-of-styles.svg",
+      "alt": "A paragraph style is for the whole paragraph, a character style is for some words, and a linked style can do both",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Home > Styles > the small arrow in the corner > New Style",
+      "win": "Alt + Ctrl + Shift + S",
+      "mac": "Command + Option + Shift + S",
+      "note": "This opens the Styles pane. The button <strong>New Style</strong> is at the bottom (A+)."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You want two words in a sentence to look different. Which kind of style do you need?",
+     "options": [
+      "A character style",
+      "A paragraph style",
+      "A table style",
+      "A list style"
+     ],
+     "answer": 0,
+     "explain": "A paragraph style changes the whole paragraph."
+    },
+    {
+     "type": "learn",
+     "title": "Make a style for flat numbers",
+     "html": "<ol><li>Select <strong>A7</strong>. Click <strong>New Style</strong>.</li><li>Name: <strong>Flat Code</strong>. Style type: <strong>Character</strong>. Tick <strong>Bold</strong> and choose the color <strong>Dark Blue</strong>. Click <strong>OK</strong>.</li><li>Select <strong>B12</strong>. Click <strong>Styles</strong> and choose <strong>a Flat Code</strong>.</li><li>Click <strong>Modify Style</strong> &gt; <strong>Flat Code</strong> and choose Purple. What happens?</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Free flats",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Flat A7 has two rooms and a balcony.",
+       "Flat B12 has one room.",
+       "Please ask Lena for a key."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "xstyles"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "¶",
+       "say": "Paragraph style"
+      },
+      {
+       "code": "a",
+       "say": "Character style"
+      },
+      {
+       "code": "¶a",
+       "say": "Linked style"
+      }
+     ],
+     "remember": [
+      "Whole paragraph: paragraph style. Some words: character style.",
+      "In the list of styles, ¶ and a show you the kind."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A paragraph has the style GR Body. You give one word in it the character style Flat Code. Which style does the paragraph have?",
+     "options": [
+      "GR Body, and the word also has Flat Code",
+      "Flat Code",
+      "No style",
+      "Normal"
+     ],
+     "answer": 0,
+     "explain": "Both work together. The character style wins for its words."
+    },
+    {
+     "type": "fill",
+     "ask": "Which kind of style?",
+     "code": [
+      "A heading: [[paragraph]] style",
+      "A product name in a sentence: [[character]] style",
+      "Both ways: [[linked]] style"
+     ],
+     "extra": [
+      "table",
+      "page"
+     ],
+     "explain": "Heading 1 is a linked style in Word."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the whole line is blue",
+     "html": "<p>Tom made the style <strong>Flat Code</strong> as a paragraph style. Now whole lines are blue. Repair it:</p><ol><li>Give both blue lines the style <strong>Normal</strong> again.</li><li>Make a new <strong>character</strong> style: <strong>Flat Number</strong>, bold, dark blue.</li><li>Use it for <strong>A7</strong> and <strong>B12</strong> only.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Free flats",
+        "m": [
+         [
+          10,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Flat A7 has two rooms and a balcony.",
+        "m": [
+         [
+          36,
+          "b c:darkblue"
+         ]
+        ],
+        "f": "st:x-Flat_Code"
+       },
+       {
+        "t": "Flat B12 has one room.",
+        "m": [
+         [
+          22,
+          "b c:darkblue"
+         ]
+        ],
+        "f": "st:x-Flat_Code"
+       },
+       {
+        "t": "Please ask Lena for a key."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "xstyles"
+      ],
+      "styles": {
+       "x-Flat_Code": {
+        "l": "b c:darkblue",
+        "f": "",
+        "base": "normal"
+       }
+      }
+     },
+     "hint": "Select A7 before you click New Style.",
+     "checks": [
+      {
+       "type": "style_has",
+       "label": "Flat Number is a character style, bold and dark blue",
+       "fail": "Your document {got}. Choose the type Character.",
+       "style": "Flat Number",
+       "is": {
+        "type": "Character",
+        "bold": true,
+        "colour": "Dark Blue"
+       }
+      },
+      {
+       "type": "looks",
+       "label": "A7 and B12 have the style Flat Number",
+       "fail": "Your document {got}. Select the number and choose the style.",
+       "words": [
+        "A7",
+        "B12"
+       ],
+       "is": {
+        "cs": "y-Flat_Number"
+       }
+      },
+      {
+       "type": "looks",
+       "label": "The other words are normal",
+       "fail": "Your document {got}. Give the line the style Normal.",
+       "words": [
+        "has two rooms",
+        "has one room"
+       ],
+       "is": {
+        "b": false,
+        "c": "auto"
+       }
+      }
+     ],
+     "solution": [
+      "Click in each blue line. Click Styles > Normal.",
+      "Select A7. Click New Style. Name: Flat Number. Style type: Character. Bold, Dark Blue. Click OK.",
+      "Select B12. Click Styles > Flat Number."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Free flats",
+        "m": [
+         [
+          10,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Flat A7 has two rooms and a balcony.",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          2,
+          "b c:darkblue cs:y-Flat_Number"
+         ],
+         [
+          29,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Flat B12 has one room.",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          3,
+          "b c:darkblue cs:y-Flat_Number"
+         ],
+         [
+          14,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please ask Lena for a key."
+       }
+      ],
+      "styles": {
+       "x-Flat_Code": {
+        "l": "b c:darkblue",
+        "f": "",
+        "base": "normal"
+       },
+       "y-Flat_Number": {
+        "l": "b c:darkblue",
+        "f": "",
+        "base": "normal",
+        "ty": "char"
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a style for times",
+     "html": "<ol><li>Make a <strong>character</strong> style with the name <strong>Clock</strong>: bold, <strong>Dark Red</strong>.</li><li>Use it for all three times: <strong>22:00</strong>, <strong>7:00</strong> and <strong>23:00</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "House rules",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       "Quiet hours start at 22:00 and end at 7:00.",
+       "The gate closes at 23:00.",
+       "Call us in an emergency."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "xstyles"
+      ]
+     },
+     "hint": "Select one time, make the style, then use it for the other two.",
+     "checks": [
+      {
+       "type": "style_has",
+       "label": "Clock is a character style, bold and dark red",
+       "fail": "Your document {got}. Look at the type and the color.",
+       "style": "Clock",
+       "is": {
+        "type": "Character",
+        "bold": true,
+        "colour": "Dark Red"
+       }
+      },
+      {
+       "type": "looks",
+       "label": "All three times have the style Clock",
+       "fail": "Your document {got}. Select the time and choose the style.",
+       "words": [
+        "22:00",
+        "7:00",
+        "23:00"
+       ],
+       "is": {
+        "cs": "y-Clock"
+       }
+      },
+      {
+       "type": "looks",
+       "label": "The other words are normal",
+       "fail": "Your document {got}. Use Clear Formatting for them.",
+       "words": [
+        "Quiet hours start at",
+        "and end at",
+        "The gate"
+       ],
+       "is": {
+        "b": false
+       }
+      }
+     ],
+     "solution": [
+      "Select 22:00. Click New Style. Name: Clock. Style type: Character. Bold, Dark Red. Click OK.",
+      "Select 7:00 and choose Styles > Clock. Do the same with 23:00."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "House rules",
+        "m": [
+         [
+          11,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Quiet hours start at 22:00 and end at 7:00.",
+        "m": [
+         [
+          21,
+          ""
+         ],
+         [
+          5,
+          "b c:darkred cs:y-Clock"
+         ],
+         [
+          12,
+          ""
+         ],
+         [
+          4,
+          "b c:darkred cs:y-Clock"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The gate closes at 23:00.",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          5,
+          "b c:darkred cs:y-Clock"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Call us in an emergency."
+       }
+      ],
+      "styles": {
+       "y-Clock": {
+        "l": "b c:darkred",
+        "f": "",
+        "base": "normal",
+        "ty": "char"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "style-families",
+   "title": "Style Families: Based On and Next Paragraph",
+   "summary": "Change the font of twenty styles with one change.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A new font for the company",
+     "html": "<p>Gannet Row Homes has a new font. Our handbook has twenty styles. Must you change all of them? No, if they are a <strong>family</strong>: one base style, and all the others are based on it.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Based on",
+       "say": "A style gets everything from its parent style, except what you change in it."
+      },
+      {
+       "word": "Style for following paragraph",
+       "say": "The style that comes when you press Enter at the end."
+      }
+     ],
+     "image": {
+      "src": "word-expert/style-family-tree.svg",
+      "alt": "The base style has the font Calibri. Three styles are based on it. When the base changes to Georgia, all of them change",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Home > Styles > right-click a style > Modify",
+      "note": "The choices <strong>Style based on</strong> and <strong>Style for following paragraph</strong> are at the top of the box."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "GR Note is based on GR Base. GR Note is italic. You change GR Base to 12 pt. What happens to GR Note?",
+     "options": [
+      "It is 12 pt and still italic",
+      "It is 12 pt and not italic",
+      "Nothing",
+      "It is deleted"
+     ],
+     "answer": 0,
+     "explain": "It takes the new size from its parent, and keeps its own italic."
+    },
+    {
+     "type": "learn",
+     "title": "Meet the family",
+     "html": "<ol><li>Click <strong>Modify Style</strong> &gt; <strong>GR Heading</strong>. Look at Style based on. Click <strong>Cancel</strong>.</li><li>Click <strong>Modify Style</strong> &gt; <strong>GR Base</strong>. Change the font to <strong>Georgia</strong>. All the text changes!</li><li>Open <strong>GR Heading</strong> again. Style for following paragraph: <strong>GR Body</strong>. Click <strong>OK</strong>.</li><li>Click at the end of <strong>Pets</strong>. Press <kbd>Enter</kbd> and type. Which style is it?</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Rent",
+        "m": [
+         [
+          4,
+          "b f:calibri s:16"
+         ]
+        ],
+        "f": "st:x-GR_Heading sb:12 sa:4"
+       },
+       {
+        "t": "Pay on the first day of the month.",
+        "m": [
+         [
+          34,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-GR_Body sa:6"
+       },
+       {
+        "t": "Ask us if you have a problem.",
+        "m": [
+         [
+          29,
+          "i f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-GR_Note sa:6"
+       },
+       {
+        "t": "Pets",
+        "m": [
+         [
+          4,
+          "b f:calibri s:16"
+         ]
+        ],
+        "f": "st:x-GR_Heading sb:12 sa:4"
+       },
+       {
+        "t": "One cat is allowed.",
+        "m": [
+         [
+          19,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-GR_Body sa:6"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "xstyles"
+      ],
+      "styles": {
+       "x-GR_Base": {
+        "l": "f:calibri s:11",
+        "f": "sa:6",
+        "base": "normal"
+       },
+       "x-GR_Heading": {
+        "l": "b f:calibri s:16",
+        "f": "sb:12 sa:4",
+        "base": "x-GR_Base"
+       },
+       "x-GR_Body": {
+        "l": "f:calibri s:11",
+        "f": "sa:6",
+        "base": "x-GR_Base"
+       },
+       "x-GR_Note": {
+        "l": "i f:calibri s:11",
+        "f": "sa:6",
+        "base": "x-GR_Base"
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "Style based on",
+       "say": "The parent of this style"
+      },
+      {
+       "code": "Style for following paragraph",
+       "say": "What comes after Enter"
+      }
+     ],
+     "remember": [
+      "Put the font of the company into one base style, and base the others on it.",
+      "Choose the style for the following paragraph, and Enter does the work."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You change the font directly in GR Heading. Later you change the font in GR Base. What happens to GR Heading?",
+     "options": [
+      "It keeps its own font",
+      "It takes the new font",
+      "It has two fonts",
+      "It loses its size"
+     ],
+     "answer": 0,
+     "explain": "What you change in the child belongs to the child."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The parent is the style that it is [[based on]].",
+      "After Enter comes the style for the [[following]] paragraph.",
+      "A change in the [[parent]] goes to all its children."
+     ],
+     "extra": [
+      "footer",
+      "printer"
+     ],
+     "explain": "A child can also have children."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: one child did not follow",
+     "html": "<p>The company font changed to <strong>Georgia</strong>. But the note stays in Times New Roman, because it is not in the family.</p><ol><li>Style <strong>GR Note</strong>: based on <strong>GR Base</strong>, font <strong>Calibri</strong>.</li><li>Then change the font of <strong>GR Base</strong> to <strong>Georgia</strong>. All of them must follow.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Rent",
+        "m": [
+         [
+          4,
+          "b f:calibri s:16"
+         ]
+        ],
+        "f": "st:x-GR_Heading sb:12 sa:4"
+       },
+       {
+        "t": "Pay on the first day of the month.",
+        "m": [
+         [
+          34,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-GR_Body sa:6"
+       },
+       {
+        "t": "Ask us if you have a problem.",
+        "m": [
+         [
+          29,
+          "i f:times s:11"
+         ]
+        ],
+        "f": "st:x-GR_Note sa:6"
+       },
+       {
+        "t": "Pets",
+        "m": [
+         [
+          4,
+          "b f:calibri s:16"
+         ]
+        ],
+        "f": "st:x-GR_Heading sb:12 sa:4"
+       },
+       {
+        "t": "One cat is allowed.",
+        "m": [
+         [
+          19,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-GR_Body sa:6"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "xstyles"
+      ],
+      "styles": {
+       "x-GR_Base": {
+        "l": "f:calibri s:11",
+        "f": "sa:6",
+        "base": "normal"
+       },
+       "x-GR_Heading": {
+        "l": "b f:calibri s:16",
+        "f": "sb:12 sa:4",
+        "base": "x-GR_Base"
+       },
+       "x-GR_Body": {
+        "l": "f:calibri s:11",
+        "f": "sa:6",
+        "base": "x-GR_Base"
+       },
+       "x-GR_Note": {
+        "l": "i f:times s:11",
+        "f": "sa:6",
+        "base": "normal"
+       }
+      }
+     },
+     "hint": "First repair GR Note, then change GR Base.",
+     "checks": [
+      {
+       "type": "style_has",
+       "label": "GR Note is based on GR Base",
+       "fail": "Your document {got}. Use Modify Style > GR Note.",
+       "style": "GR Note",
+       "is": {
+        "base": "GR Base",
+        "italic": true
+       }
+      },
+      {
+       "type": "style_has",
+       "label": "GR Base has the font Georgia",
+       "fail": "Your document {got}. Use Modify Style > GR Base.",
+       "style": "GR Base",
+       "is": {
+        "font": "Georgia"
+       }
+      },
+      {
+       "type": "looks",
+       "label": "All the text is in Georgia",
+       "fail": "Your document {got}. A style is not in the family. Look at Style based on.",
+       "words": "*",
+       "is": {
+        "f": "georgia"
+       }
+      }
+     ],
+     "solution": [
+      "Click Modify Style > GR Note. Style based on: GR Base. Font: Calibri. Click OK.",
+      "Click Modify Style > GR Base. Font: Georgia. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Rent",
+        "m": [
+         [
+          4,
+          "b f:georgia s:16"
+         ]
+        ],
+        "f": "st:x-GR_Heading sb:12 sa:4"
+       },
+       {
+        "t": "Pay on the first day of the month.",
+        "m": [
+         [
+          34,
+          "f:georgia s:11"
+         ]
+        ],
+        "f": "st:x-GR_Body sa:6"
+       },
+       {
+        "t": "Ask us if you have a problem.",
+        "m": [
+         [
+          29,
+          "i f:georgia s:11"
+         ]
+        ],
+        "f": "st:x-GR_Note sa:6"
+       },
+       {
+        "t": "Pets",
+        "m": [
+         [
+          4,
+          "b f:georgia s:16"
+         ]
+        ],
+        "f": "st:x-GR_Heading sb:12 sa:4"
+       },
+       {
+        "t": "One cat is allowed.",
+        "m": [
+         [
+          19,
+          "f:georgia s:11"
+         ]
+        ],
+        "f": "st:x-GR_Body sa:6"
+       }
+      ],
+      "styles": {
+       "x-GR_Heading": {
+        "l": "b f:georgia s:16",
+        "f": "sb:12 sa:4",
+        "base": "x-GR_Base"
+       },
+       "x-GR_Body": {
+        "l": "f:georgia s:11",
+        "f": "sa:6",
+        "base": "x-GR_Base"
+       },
+       "x-GR_Note": {
+        "l": "i f:georgia s:11",
+        "f": "sa:6",
+        "base": "x-GR_Base"
+       },
+       "x-GR_Base": {
+        "l": "f:georgia s:11",
+        "f": "sa:6",
+        "base": "normal"
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two new children",
+     "html": "<p>The style GR Base is there already.</p><ol><li>Make the style <strong>GR Body</strong>, based on <strong>GR Base</strong>: Calibri, 11. Give it to the second line.</li><li>Make the style <strong>GR Heading</strong>, based on <strong>GR Base</strong>: Calibri, <strong>16</strong>, bold. The following paragraph gets <strong>GR Body</strong>. Give it to the line <strong>Keys</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Keys"
+       },
+       {
+        "t": "You get two keys."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "xstyles"
+      ],
+      "styles": {
+       "x-GR_Base": {
+        "l": "f:calibri s:11",
+        "f": "sa:6",
+        "base": "normal"
+       }
+      }
+     },
+     "hint": "Make GR Body first. Then you can choose it for the following paragraph.",
+     "checks": [
+      {
+       "type": "style_has",
+       "label": "GR Body is based on GR Base",
+       "fail": "Your document {got}. Look at the font, the size and Style based on.",
+       "style": "GR Body",
+       "is": {
+        "base": "GR Base",
+        "font": "Calibri",
+        "size": 11
+       }
+      },
+      {
+       "type": "style_has",
+       "label": "GR Heading is right",
+       "fail": "Your document {got}. Compare every setting with the task.",
+       "style": "GR Heading",
+       "is": {
+        "base": "GR Base",
+        "next": "GR Body",
+        "font": "Calibri",
+        "size": 16,
+        "bold": true
+       }
+      },
+      {
+       "type": "style_used",
+       "label": "The second line has the style GR Body",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "GR Body",
+       "on": [
+        "You get"
+       ],
+       "free": true
+      },
+      {
+       "type": "style_used",
+       "label": "Keys has the style GR Heading",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "GR Heading",
+       "on": [
+        "Keys"
+       ],
+       "free": true
+      }
+     ],
+     "solution": [
+      "Click in the second line. Click New Style. Name: GR Body. Style based on: GR Base. Font: Calibri, 11. Click OK.",
+      "Click in Keys. Click New Style. Name: GR Heading. Style based on: GR Base. Style for following paragraph: GR Body. Font: Calibri, 16, Bold. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Keys",
+        "m": [
+         [
+          4,
+          "b f:calibri s:16"
+         ]
+        ],
+        "f": "st:x-GR_Heading"
+       },
+       {
+        "t": "You get two keys.",
+        "m": [
+         [
+          17,
+          "f:calibri s:11"
+         ]
+        ],
+        "f": "st:x-GR_Body"
+       }
+      ],
+      "styles": {
+       "x-GR_Body": {
+        "l": "f:calibri s:11",
+        "f": "",
+        "base": "x-GR_Base"
+       },
+       "x-GR_Base": {
+        "l": "f:calibri s:11",
+        "f": "sa:6",
+        "base": "normal"
+       },
+       "x-GR_Heading": {
+        "l": "b f:calibri s:16",
+        "f": "",
+        "base": "x-GR_Base",
+        "nx": "x-GR_Body"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "make-your-own-table-style",
+   "title": "Make Your Own Table Style",
+   "summary": "One look for every table in the company.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Eleven tables, eleven looks",
+     "html": "<p>In our handbook every table is different: one is gray, one has no lines, one is red. A <strong>table style</strong> keeps the colors, the borders and the header row. You use it with one click.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Table style",
+       "say": "A saved look for tables: colors, borders and the header row."
+      },
+      {
+       "word": "Header row",
+       "say": "The first row of a table, with the names of the columns."
+      },
+      {
+       "word": "Banded rows",
+       "say": "Every second row has another color, so that long rows are easy to read."
+      }
+     ],
+     "image": {
+      "src": "word-expert/table-style.svg",
+      "alt": "A table style says how the header row, the banded rows and the borders look. Two tables with the same style look the same",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Table Design > Table Styles > New Table Style",
+      "note": "Under <strong>Apply formatting to</strong>, choose <strong>Header row</strong> first and format it. Then choose <strong>Odd banded rows</strong>, and so on."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do people like banded rows?",
+     "options": [
+      "The eye stays in the right row",
+      "The table is smaller",
+      "The printer needs less ink",
+      "The numbers are correct"
+     ],
+     "answer": 0,
+     "explain": "In a wide table you do not jump to the wrong row."
+    },
+    {
+     "type": "learn",
+     "title": "Make GR Table",
+     "html": "<ol><li>Click <strong>Table Styles</strong> &gt; <strong>New Table Style</strong>. Name: <strong>GR Table</strong>.</li><li>Header row: <strong>Dark Blue</strong>, Bold. Odd banded rows: <strong>Light Blue</strong>. Borders: <strong>All Borders</strong>. Click <strong>OK</strong>.</li><li>Click in the first table. Click <strong>Table Styles</strong> &gt; <strong>GR Table</strong>.</li><li>Do the same with the second table.</li><li>Click <strong>Table Styles</strong> &gt; <strong>Modify GR Table</strong> and choose Green for the header row.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Tables",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Flat",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;4,4,4"
+       },
+       {
+        "t": "Rooms",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Rent",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "A7",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "£450",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "B12",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "£380",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "C3",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "3",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "£610",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       "",
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;5,5"
+       },
+       {
+        "t": "Bin",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "blue",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "green",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "tstyle"
+      ]
+     },
+     "cheat": [
+      {
+       "code": "New Table Style",
+       "say": "Save a look for tables"
+      },
+      {
+       "code": "Header row",
+       "say": "The first row"
+      },
+      {
+       "code": "Banded rows",
+       "say": "Every second row"
+      }
+     ],
+     "remember": [
+      "Make a table style once and use it for every table.",
+      "Change the style, and all its tables change."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Twelve tables have the style GR Table. You change the header color in the style. How many tables change?",
+     "options": [
+      "All twelve",
+      "Only the first one",
+      "Only the one with the cursor",
+      "None"
+     ],
+     "answer": 0,
+     "explain": "That is the reason for styles."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The names of the columns are in the [[header]] row.",
+      "Every second row has a color: [[banded]] rows.",
+      "You choose a style under Table [[Design]]."
+     ],
+     "extra": [
+      "footer",
+      "Layout"
+     ],
+     "explain": "The tab Table Design is there only when you click in a table."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a header that you cannot see",
+     "html": "<p>The style <strong>GR Table</strong> has a very light header row, and it is not bold. The second table has no style at all.</p><ol><li>Change the <strong>style</strong>: header row <strong>Dark Blue</strong> and <strong>Bold</strong>.</li><li>Give the second table the style too.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Tables",
+        "m": [
+         [
+          6,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Flat",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;lightyellow;tlbr;1;4,4,4"
+       },
+       {
+        "t": "Rooms",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;lightyellow;tlbr"
+       },
+       {
+        "t": "Rent",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;lightyellow;tlbr"
+       },
+       {
+        "t": "A7",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;lightblue;tlbr"
+       },
+       {
+        "t": "2",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;lightblue;tlbr"
+       },
+       {
+        "t": "£450",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;lightblue;tlbr"
+       },
+       {
+        "t": "B12",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "£380",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "C3",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;lightblue;tlbr"
+       },
+       {
+        "t": "3",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;lightblue;tlbr"
+       },
+       {
+        "t": "£610",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;lightblue;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;5,5"
+       },
+       {
+        "t": "Bin",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "blue",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "green",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "tstyle"
+      ],
+      "jobs": {
+       "ts": {
+        "GR Table": {
+         "head": "lightyellow",
+         "bold": false,
+         "band": "lightblue",
+         "line": "all"
+        }
+       },
+       "tson": [
+        "GR Table",
+        null
+       ]
+      }
+     },
+     "hint": "Table Styles > Modify GR Table. Then click in the second table.",
+     "checks": [
+      {
+       "type": "table_style",
+       "label": "The header row of GR Table is dark blue and bold",
+       "fail": "Your document {got}. Use Modify GR Table.",
+       "name": "GR Table",
+       "is": {
+        "head": "darkblue",
+        "bold": true,
+        "band": "lightblue",
+        "line": "all"
+       }
+      },
+      {
+       "type": "table_style",
+       "label": "Both tables have the style GR Table",
+       "fail": "Your document {got}. Click in the second table and choose the style.",
+       "name": "GR Table",
+       "used": 2
+      }
+     ],
+     "solution": [
+      "Click Table Styles > Modify GR Table. Header row: Dark Blue, Bold. Click OK.",
+      "Click in the second table. Click Table Styles > GR Table."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Tables",
+        "m": [
+         [
+          6,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Flat",
+        "m": [
+         [
+          4,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;darkblue;tlbr;1;4,4,4"
+       },
+       {
+        "t": "Rooms",
+        "m": [
+         [
+          5,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;darkblue;tlbr"
+       },
+       {
+        "t": "Rent",
+        "m": [
+         [
+          4,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;darkblue;tlbr"
+       },
+       {
+        "t": "A7",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;lightblue;tlbr"
+       },
+       {
+        "t": "2",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;lightblue;tlbr"
+       },
+       {
+        "t": "£450",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;lightblue;tlbr"
+       },
+       {
+        "t": "B12",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "£380",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "C3",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;lightblue;tlbr"
+       },
+       {
+        "t": "3",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;lightblue;tlbr"
+       },
+       {
+        "t": "£610",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;lightblue;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Day",
+        "m": [
+         [
+          3,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;darkblue;tlbr;1;5,5"
+       },
+       {
+        "t": "Bin",
+        "m": [
+         [
+          3,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;darkblue;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;lightblue;tlbr"
+       },
+       {
+        "t": "blue",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;lightblue;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "green",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "jobs": {
+       "ts": {
+        "GR Table": {
+         "head": "darkblue",
+         "bold": true,
+         "band": "lightblue",
+         "line": "all"
+        }
+       },
+       "tson": [
+        "GR Table",
+        "GR Table"
+       ]
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a green table style",
+     "html": "<ol><li>Make the table style <strong>GR Green</strong>: header row <strong>Green</strong> and Bold, banded rows <strong>No Color</strong>, borders <strong>Top and bottom of each row</strong>.</li><li>Use it for both tables.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Opening hours",
+        "look": "s:28",
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Day",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;5,5"
+       },
+       {
+        "t": "Bin",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "blue",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "green",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       "",
+       {
+        "t": "Flat",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;4,4,4"
+       },
+       {
+        "t": "Rooms",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Rent",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "A7",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "2",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "£450",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "B12",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "£380",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "C3",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "3",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "£610",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       ""
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "tstyle"
+      ]
+     },
+     "hint": "Make the style first. Then click in each table.",
+     "checks": [
+      {
+       "type": "table_style",
+       "label": "GR Green has the right settings",
+       "fail": "Your document {got}. Compare every setting with the task.",
+       "name": "GR Green",
+       "is": {
+        "head": "green",
+        "bold": true,
+        "band": "none",
+        "line": "rows"
+       }
+      },
+      {
+       "type": "table_style",
+       "label": "Both tables have the style",
+       "fail": "Your document {got}. Click in a table and choose GR Green.",
+       "name": "GR Green",
+       "used": 2
+      }
+     ],
+     "solution": [
+      "Click Table Styles > New Table Style. Name: GR Green. Header row: Green, Bold. Odd banded rows: No Color. Borders: Top and bottom of each row. Click OK.",
+      "Click in the first table. Click Table Styles > GR Green. Do the same in the second table."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Opening hours",
+        "m": [
+         [
+          13,
+          "s:28"
+         ]
+        ],
+        "f": "st:title ls:1 sa:4"
+       },
+       {
+        "t": "Day",
+        "m": [
+         [
+          3,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;green;tb;1;5,5"
+       },
+       {
+        "t": "Bin",
+        "m": [
+         [
+          3,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;green;tb"
+       },
+       {
+        "t": "Monday",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tb"
+       },
+       {
+        "t": "blue",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tb"
+       },
+       {
+        "t": "Friday",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tb"
+       },
+       {
+        "t": "green",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tb"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Flat",
+        "m": [
+         [
+          4,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;green;tb;1;4,4,4"
+       },
+       {
+        "t": "Rooms",
+        "m": [
+         [
+          5,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;green;tb"
+       },
+       {
+        "t": "Rent",
+        "m": [
+         [
+          4,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;green;tb"
+       },
+       {
+        "t": "A7",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tb"
+       },
+       {
+        "t": "2",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tb"
+       },
+       {
+        "t": "£450",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tb"
+       },
+       {
+        "t": "B12",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tb"
+       },
+       {
+        "t": "1",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tb"
+       },
+       {
+        "t": "£380",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tb"
+       },
+       {
+        "t": "C3",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tb"
+       },
+       {
+        "t": "3",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tb"
+       },
+       {
+        "t": "£610",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tb"
+       },
+       {
+        "t": ""
+       }
+      ],
+      "jobs": {
+       "ts": {
+        "GR Green": {
+         "head": "green",
+         "bold": true,
+         "band": "none",
+         "line": "rows"
+        }
+       },
+       "tson": [
+        "GR Green",
+        "GR Green"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "copy-styles-to-another-document",
+   "title": "Copy Styles to Another Document",
+   "summary": "Take the styles of one file, and leave its text there.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The styles are in the wrong file",
+     "html": "<p>Lena made good styles in the file company.docx. Tom writes a letter in another file. He could copy some text and delete it again. The clean way is the <strong>Organizer</strong>: it copies only the styles.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Organizer",
+       "say": "A box that copies styles from one file to another."
+      }
+     ],
+     "image": {
+      "src": "word-expert/copy-styles.svg",
+      "alt": "The Organizer copies styles from the company file into another document. The text there gets the new look at once",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Styles pane > Manage Styles > Import/Export",
+      "note": "The left side shows your document. The right side shows Normal.dotm: click <strong>Close File</strong>, then <strong>Open File</strong>, and choose <strong>All Word Documents</strong>. On a Mac: <strong>Tools &gt; Templates and Add-ins &gt; Organizer</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the Organizer copy?",
+     "options": [
+      "Styles",
+      "Pictures",
+      "The text of the file",
+      "The page numbers"
+     ],
+     "answer": 0,
+     "explain": "It copies styles. In Word it has a second tab for macros."
+    },
+    {
+     "type": "learn",
+     "title": "Copy three styles",
+     "html": "<ol><li>Click <strong>Import/Export</strong>. The first list shows the styles in company.docx.</li><li>Choose <strong>GR Base</strong>, <strong>GR Heading</strong> and <strong>GR Body</strong>. (Hold <kbd>Ctrl</kbd> to choose more than one.) Click <strong>Copy -&gt;</strong>.</li><li>Click <strong>Close</strong>. Give the line <strong>Parking</strong> the style <strong>GR Heading</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       "Parking",
+       "Each flat has one place."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "xstyles",
+       "organizer"
+      ],
+      "from": {
+       "company.docx": {
+        "styles": {
+         "x-GR_Base": {
+          "l": "f:georgia s:11",
+          "f": "sa:6",
+          "base": "normal"
+         },
+         "x-GR_Heading": {
+          "l": "b f:georgia s:16 c:darkblue",
+          "f": "sb:12 sa:4",
+          "base": "x-GR_Base"
+         },
+         "x-GR_Body": {
+          "l": "f:georgia s:11",
+          "f": "sa:6",
+          "base": "x-GR_Base"
+         },
+         "x-Old_Red": {
+          "l": "f:impact s:20 c:red",
+          "f": "",
+          "base": "normal"
+         }
+        }
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "Import/Export",
+       "say": "Opens the Organizer"
+      },
+      {
+       "code": "Copy ->",
+       "say": "Copy the chosen styles"
+      }
+     ],
+     "remember": [
+      "The Organizer copies styles without copying text.",
+      "If both files have a style with the same name, the copied one wins."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Both files have a style GR Heading, but they look different. You copy it with the Organizer. What happens to the headings in your letter?",
+     "options": [
+      "They get the look of the copied style",
+      "They stay the same",
+      "They lose their style",
+      "There are two styles with this name"
+     ],
+     "answer": 0,
+     "explain": "Word asks first. If you say Yes, the copied style wins."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the path.",
+     "code": [
+      "Styles pane > [[Manage]] Styles",
+      "> Import/[[Export]]",
+      "> choose the styles > [[Copy]]"
+     ],
+     "extra": [
+      "Print",
+      "Delete"
+     ],
+     "explain": "A style that is based on another one needs its parent too."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: old styles in the letter",
+     "html": "<p>This letter uses GR Heading and GR Body. But they are old: Arial and red. Do not change them by hand. Copy <strong>GR Base</strong>, <strong>GR Heading</strong> and <strong>GR Body</strong> from company.docx.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Bins",
+        "m": [
+         [
+          4,
+          "b f:arial s:14 c:red"
+         ]
+        ],
+        "f": "st:x-GR_Heading sb:12 sa:4"
+       },
+       {
+        "t": "Put the bins out on Monday.",
+        "m": [
+         [
+          27,
+          "f:arial s:14"
+         ]
+        ],
+        "f": "st:x-GR_Body sa:6"
+       },
+       {
+        "t": "Lift",
+        "m": [
+         [
+          4,
+          "b f:arial s:14 c:red"
+         ]
+        ],
+        "f": "st:x-GR_Heading sb:12 sa:4"
+       },
+       {
+        "t": "Ten people can use it.",
+        "m": [
+         [
+          22,
+          "f:arial s:14"
+         ]
+        ],
+        "f": "st:x-GR_Body sa:6"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "xstyles",
+       "organizer"
+      ],
+      "styles": {
+       "x-GR_Heading": {
+        "l": "b f:arial s:14 c:red",
+        "f": "sb:12 sa:4",
+        "base": "normal"
+       },
+       "x-GR_Body": {
+        "l": "f:arial s:14",
+        "f": "sa:6",
+        "base": "normal"
+       }
+      },
+      "from": {
+       "company.docx": {
+        "styles": {
+         "x-GR_Base": {
+          "l": "f:georgia s:11",
+          "f": "sa:6",
+          "base": "normal"
+         },
+         "x-GR_Heading": {
+          "l": "b f:georgia s:16 c:darkblue",
+          "f": "sb:12 sa:4",
+          "base": "x-GR_Base"
+         },
+         "x-GR_Body": {
+          "l": "f:georgia s:11",
+          "f": "sa:6",
+          "base": "x-GR_Base"
+         },
+         "x-Old_Red": {
+          "l": "f:impact s:20 c:red",
+          "f": "",
+          "base": "normal"
+         }
+        }
+       }
+      }
+     },
+     "hint": "Import/Export. Choose the three styles and click Copy.",
+     "checks": [
+      {
+       "type": "style_has",
+       "label": "GR Heading is the new one",
+       "fail": "Your document {got}. Copy it with the Organizer.",
+       "style": "GR Heading",
+       "is": {
+        "font": "Georgia",
+        "size": 16,
+        "colour": "Dark Blue",
+        "base": "GR Base"
+       }
+      },
+      {
+       "type": "style_has",
+       "label": "GR Body is the new one",
+       "fail": "Your document {got}. Copy it with the Organizer.",
+       "style": "GR Body",
+       "is": {
+        "font": "Georgia",
+        "size": 11
+       }
+      },
+      {
+       "type": "looks",
+       "label": "All the text has the new look",
+       "fail": "Your document {got}. Copy both styles.",
+       "words": "*",
+       "is": {
+        "f": "georgia"
+       }
+      }
+     ],
+     "solution": [
+      "Click Import/Export. Choose GR Base, GR Heading and GR Body. Click Copy ->. Click Close."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Bins",
+        "m": [
+         [
+          4,
+          "b f:georgia s:16 c:darkblue"
+         ]
+        ],
+        "f": "st:x-GR_Heading sb:12 sa:4"
+       },
+       {
+        "t": "Put the bins out on Monday.",
+        "m": [
+         [
+          27,
+          "f:georgia s:11"
+         ]
+        ],
+        "f": "st:x-GR_Body sa:6"
+       },
+       {
+        "t": "Lift",
+        "m": [
+         [
+          4,
+          "b f:georgia s:16 c:darkblue"
+         ]
+        ],
+        "f": "st:x-GR_Heading sb:12 sa:4"
+       },
+       {
+        "t": "Ten people can use it.",
+        "m": [
+         [
+          22,
+          "f:georgia s:11"
+         ]
+        ],
+        "f": "st:x-GR_Body sa:6"
+       }
+      ],
+      "styles": {
+       "x-GR_Heading": {
+        "l": "b f:georgia s:16 c:darkblue",
+        "f": "sb:12 sa:4",
+        "base": "x-GR_Base"
+       },
+       "x-GR_Body": {
+        "l": "f:georgia s:11",
+        "f": "sa:6",
+        "base": "x-GR_Base"
+       },
+       "x-GR_Base": {
+        "l": "f:georgia s:11",
+        "f": "sa:6",
+        "base": "normal"
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: only what you need",
+     "html": "<ol><li>Copy <strong>GR Base</strong>, <strong>GR Heading</strong> and <strong>GR Body</strong> into this letter. Do <strong>not</strong> copy Old Red.</li><li>Give <strong>Laundry</strong> the style GR Heading and the second line the style GR Body.</li></ol>",
+     "doc": {
+      "paras": [
+       "Laundry",
+       "The machines are in the cellar."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "xstyles",
+       "organizer"
+      ],
+      "from": {
+       "company.docx": {
+        "styles": {
+         "x-GR_Base": {
+          "l": "f:georgia s:11",
+          "f": "sa:6",
+          "base": "normal"
+         },
+         "x-GR_Heading": {
+          "l": "b f:georgia s:16 c:darkblue",
+          "f": "sb:12 sa:4",
+          "base": "x-GR_Base"
+         },
+         "x-GR_Body": {
+          "l": "f:georgia s:11",
+          "f": "sa:6",
+          "base": "x-GR_Base"
+         },
+         "x-Old_Red": {
+          "l": "f:impact s:20 c:red",
+          "f": "",
+          "base": "normal"
+         }
+        }
+       }
+      }
+     },
+     "hint": "First copy, then use the styles.",
+     "checks": [
+      {
+       "type": "style_used",
+       "label": "Laundry has the style GR Heading",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "GR Heading",
+       "on": [
+        "Laundry"
+       ],
+       "free": true
+      },
+      {
+       "type": "style_used",
+       "label": "The second line has the style GR Body",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "GR Body",
+       "on": [
+        "The machines"
+       ],
+       "free": true
+      },
+      {
+       "type": "style_has",
+       "label": "GR Base is there too",
+       "fail": "Your document {got}. The others are based on it.",
+       "style": "GR Base",
+       "is": {
+        "font": "Georgia"
+       }
+      },
+      {
+       "type": "no_style",
+       "label": "Old Red is not in the letter",
+       "fail": "Your document {got}. Reset the page and copy only the three styles.",
+       "style": "Old Red"
+      }
+     ],
+     "solution": [
+      "Click Import/Export. Choose the three GR styles. Click Copy ->. Click Close.",
+      "Click in Laundry. Click Styles > GR Heading. Click in the second line. Click Styles > GR Body."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Laundry",
+        "m": [
+         [
+          7,
+          "b f:georgia s:16 c:darkblue"
+         ]
+        ],
+        "f": "st:x-GR_Heading sb:12 sa:4"
+       },
+       {
+        "t": "The machines are in the cellar.",
+        "m": [
+         [
+          31,
+          "f:georgia s:11"
+         ]
+        ],
+        "f": "st:x-GR_Body sa:6"
+       }
+      ],
+      "styles": {
+       "x-GR_Base": {
+        "l": "f:georgia s:11",
+        "f": "sa:6",
+        "base": "normal"
+       },
+       "x-GR_Heading": {
+        "l": "b f:georgia s:16 c:darkblue",
+        "f": "sb:12 sa:4",
+        "base": "x-GR_Base"
+       },
+       "x-GR_Body": {
+        "l": "f:georgia s:11",
+        "f": "sa:6",
+        "base": "x-GR_Base"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "hyphenation",
+   "title": "Hyphenation",
+   "summary": "Break long words, and lose the big holes.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Holes in the text",
+     "html": "<p>A narrow text with straight edges on both sides has a problem: a long word goes to the next line and leaves a hole. A small line at the right place in the word helps.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Hyphenation",
+       "say": "Breaking a long word at the end of a line, with a small line (-)."
+      }
+     ],
+     "image": {
+      "src": "word-expert/hyphenation.svg",
+      "alt": "Without hyphens the right side has big gaps. With hyphens the long word is broken at the end of the line and the gaps are small",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Layout > Hyphenation",
+      "note": "Word knows how to break words in many languages. The proofing language of the text decides which rules it uses. Our page has a list of words for each task."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the difference between Automatic and Manual?",
+     "options": [
+      "Automatic works again when the text changes",
+      "Manual is faster",
+      "Automatic is only for English",
+      "Manual changes the font"
+     ],
+     "answer": 0,
+     "explain": "With Manual, you decide once. After a change, the hyphens may be in the wrong places."
+    },
+    {
+     "type": "learn",
+     "title": "Close the holes",
+     "html": "<ol><li>Look at the page. Where are the holes?</li><li>Click <strong>Hyphenation</strong> &gt; <strong>Automatic</strong>.</li><li>Click <strong>Hyphenation</strong> &gt; <strong>None</strong>, then <strong>Manual</strong>. Word asks you about each word. Click Yes or No.</li><li>Open <strong>Hyphenation Options</strong>. Limit the hyphens to <strong>2</strong> lines one after the other.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Neighborhood information",
+        "f": "st:h1 sb:18 sa:4",
+        "look": "s:20 c:teal"
+       },
+       {
+        "t": "The maintenance of every apartment is our responsibility. Please check the temperature and the electricity, and call us immediately.",
+        "f": "al:justify"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "hyph",
+       "suppress"
+      ],
+      "hy": {
+       "documentation": "doc|u|men|ta|tion",
+       "responsibility": "re|spon|si|bil|i|ty",
+       "information": "in|for|ma|tion",
+       "neighborhood": "neigh|bor|hood",
+       "immediately": "im|me|di|ate|ly",
+       "temperature": "tem|per|a|ture",
+       "maintenance": "main|te|nance",
+       "electricity": "elec|tric|i|ty",
+       "apartment": "apart|ment",
+       "haddadstone": "had|dad|stone"
+      },
+      "slim": true
+     },
+     "cheat": [
+      {
+       "code": "Automatic",
+       "say": "Word breaks the words"
+      },
+      {
+       "code": "Manual",
+       "say": "Word asks you"
+      },
+      {
+       "code": "Limit consecutive hyphens",
+       "say": "How many lines in a row"
+      },
+      {
+       "code": "Don’t hyphenate",
+       "say": "Not in this paragraph"
+      }
+     ],
+     "remember": [
+      "Automatic hyphenation works again after every change. Manual does not.",
+      "Do not hyphenate headings and names."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Six lines one after the other end with a hyphen. Which setting helps?",
+     "options": [
+      "Limit consecutive hyphens to 2",
+      "A bigger font",
+      "Line numbers",
+      "Keep with next"
+     ],
+     "answer": 0,
+     "explain": "Then Word stops after two lines."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Word asks about each word: [[Manual]]",
+      "Word does it alone: [[Automatic]]",
+      "No hyphens at all: [[None]]"
+     ],
+     "extra": [
+      "Always",
+      "Next"
+     ],
+     "explain": "The menu is on the tab Layout."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a broken heading",
+     "html": "<p>Automatic hyphenation is good for the text. But the heading should not have hyphens. Switch them off for the <strong>heading only</strong>.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Neighborhood information",
+        "f": "st:h1 sb:18 sa:4",
+        "look": "s:20 c:teal"
+       },
+       {
+        "t": "The maintenance of every apartment is our responsibility. Please check the temperature and the electricity, and call us immediately.",
+        "f": "al:justify"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "hyph",
+       "suppress"
+      ],
+      "jobs": {
+       "hy": {
+        "m": "auto",
+        "zone": 0.75,
+        "limit": 0
+       }
+      },
+      "hy": {
+       "documentation": "doc|u|men|ta|tion",
+       "responsibility": "re|spon|si|bil|i|ty",
+       "information": "in|for|ma|tion",
+       "neighborhood": "neigh|bor|hood",
+       "immediately": "im|me|di|ate|ly",
+       "temperature": "tem|per|a|ture",
+       "maintenance": "main|te|nance",
+       "electricity": "elec|tric|i|ty",
+       "apartment": "apart|ment",
+       "haddadstone": "had|dad|stone"
+      },
+      "slim": true
+     },
+     "hint": "Click in the heading. The button is Don’t hyphenate.",
+     "checks": [
+      {
+       "type": "flags",
+       "label": "The heading has no hyphens",
+       "fail": "Your document {got}. Click in the heading, then Don’t hyphenate.",
+       "on": [
+        "Neighborhood"
+       ],
+       "is": {
+        "dh": true
+       },
+       "only": true
+      },
+      {
+       "type": "state",
+       "label": "The text still has automatic hyphenation",
+       "fail": "Your page {got}. Choose Hyphenation > Automatic.",
+       "k": "hy.m",
+       "is": "auto",
+       "says": {
+        "none": "None",
+        "manual": "Manual"
+       }
+      }
+     ],
+     "solution": [
+      "Click in the heading. Click Don’t hyphenate."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Neighborhood information",
+        "m": [
+         [
+          24,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 dh"
+       },
+       {
+        "t": "The maintenance of every apartment is our responsibility. Please check the temperature and the electricity, and call us immediately.",
+        "f": "al:justify"
+       }
+      ],
+      "jobs": {
+       "hy": {
+        "m": "auto",
+        "zone": 0.75,
+        "limit": 0
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: hyphens for a leaflet",
+     "html": "<ol><li>Turn automatic hyphenation on.</li><li>Not more than <strong>2</strong> lines with a hyphen may come one after the other.</li><li>No hyphens in the heading, and none in the name <strong>Haddadstone House</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Neighborhood information",
+        "f": "st:h1 sb:18 sa:4",
+        "look": "s:20 c:teal"
+       },
+       {
+        "t": "The maintenance of every apartment is our responsibility. Please check the temperature and the electricity, and call us immediately.",
+        "f": "al:justify"
+       },
+       "Haddadstone House"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "hyph",
+       "suppress"
+      ],
+      "hy": {
+       "documentation": "doc|u|men|ta|tion",
+       "responsibility": "re|spon|si|bil|i|ty",
+       "information": "in|for|ma|tion",
+       "neighborhood": "neigh|bor|hood",
+       "immediately": "im|me|di|ate|ly",
+       "temperature": "tem|per|a|ture",
+       "maintenance": "main|te|nance",
+       "electricity": "elec|tric|i|ty",
+       "apartment": "apart|ment",
+       "haddadstone": "had|dad|stone"
+      },
+      "slim": true
+     },
+     "hint": "Everything about the document is in Hyphenation Options.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "Automatic hyphenation is on",
+       "fail": "Your page {got}. Tick it in Hyphenation Options.",
+       "k": "hy.m",
+       "is": "auto",
+       "says": {
+        "none": "None",
+        "manual": "Manual"
+       }
+      },
+      {
+       "type": "state",
+       "label": "Not more than 2 lines in a row",
+       "fail": "Your page {got}. Use Limit consecutive hyphens to.",
+       "k": "hy.limit",
+       "is": 2
+      },
+      {
+       "type": "flags",
+       "label": "The heading and the name have no hyphens",
+       "fail": "Your document {got}. Click in the paragraph, then Don’t hyphenate.",
+       "on": [
+        "Neighborhood",
+        "Haddadstone"
+       ],
+       "is": {
+        "dh": true
+       },
+       "only": true
+      }
+     ],
+     "solution": [
+      "Click Hyphenation > Hyphenation Options. Tick Automatically hyphenate document. Limit consecutive hyphens to: 2. Click OK.",
+      "Click in the heading. Click Don’t hyphenate. Do the same in the last line."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Neighborhood information",
+        "m": [
+         [
+          24,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 dh"
+       },
+       {
+        "t": "The maintenance of every apartment is our responsibility. Please check the temperature and the electricity, and call us immediately.",
+        "f": "al:justify"
+       },
+       {
+        "t": "Haddadstone House",
+        "f": "dh"
+       }
+      ],
+      "jobs": {
+       "hy": {
+        "m": "auto",
+        "zone": 0.75,
+        "limit": 2
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "line-numbers",
+   "title": "Line Numbers",
+   "summary": "Give every line a number, so that people can talk about it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "“The sentence in the middle”",
+     "html": "<p>Two people talk on the phone about an agreement. “I do not like the part in the middle.” Which part? With line numbers you say: <strong>line 4</strong>.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Line numbers",
+       "say": "A number in the margin beside every line."
+      },
+      {
+       "word": "Suppress",
+       "say": "Leave out. A suppressed paragraph has no line numbers."
+      }
+     ],
+     "image": {
+      "src": "word-expert/line-numbers.svg",
+      "alt": "A page with a number beside every line. The heading has no number because its numbers are suppressed",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Layout > Line Numbers",
+      "note": "<strong>Start at</strong> and <strong>Count by</strong> are in <strong>Line Numbering Options &gt; Line Numbers</strong>. Text in tables, text boxes and footnotes has no line numbers."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does Continuous mean?",
+     "options": [
+      "The numbers go on to the end of the document",
+      "Every page starts with 1",
+      "Only one line has a number",
+      "The numbers are in the text"
+     ],
+     "answer": 0,
+     "explain": "Restart Each Page starts with 1 on every page."
+    },
+    {
+     "type": "learn",
+     "title": "Number the agreement",
+     "html": "<ol><li>Click <strong>Line Numbers</strong> &gt; <strong>Continuous</strong>.</li><li>Click in the heading. Click <strong>Line Numbers</strong> &gt; <strong>Suppress for Current Paragraph</strong>. What is line 1 now?</li><li>Open <strong>Line Numbering Options</strong>. Count by <strong>5</strong>. Now only every fifth line has a number.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Agreement for a garage",
+        "f": "st:h1 sb:18 sa:4",
+        "look": "s:20 c:teal"
+       },
+       "The tenant pays £40 a month for the garage. The rent day is the first day of the month.",
+       "The tenant does not repair cars in the garage and does not keep petrol there.",
+       "Signature: ____________________"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "linenos"
+      ],
+      "slim": false
+     },
+     "cheat": [
+      {
+       "code": "Continuous",
+       "say": "1 to the end"
+      },
+      {
+       "code": "Restart Each Page",
+       "say": "Each page starts with 1"
+      },
+      {
+       "code": "Suppress",
+       "say": "This paragraph has no numbers"
+      },
+      {
+       "code": "Count by 5",
+       "say": "Only 5, 10, 15 ..."
+      }
+     ],
+     "remember": [
+      "Line numbers help people to talk about a text.",
+      "Suppress the numbers for headings and signatures."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You delete the second line of the text. What happens to the numbers?",
+     "options": [
+      "Word counts again",
+      "Number 2 is missing",
+      "All numbers go away",
+      "Word asks you"
+     ],
+     "answer": 0,
+     "explain": "The numbers belong to the lines on the page, not to the text."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The menu is on the tab [[Layout]].",
+      "A heading without numbers: [[Suppress]]",
+      "Only every fifth line: Count [[by]] 5"
+     ],
+     "extra": [
+      "Home",
+      "Stop"
+     ],
+     "explain": "Tables have no line numbers."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong paragraph has no numbers",
+     "html": "<p>The heading and the signature should have no numbers. But somebody suppressed them for the first paragraph of the text! Repair it.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Agreement for a garage",
+        "m": [
+         [
+          22,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4"
+       },
+       {
+        "t": "The tenant pays £40 a month for the garage. The rent day is the first day of the month.",
+        "f": "sl"
+       },
+       {
+        "t": "The tenant does not repair cars in the garage and does not keep petrol there."
+       },
+       {
+        "t": "Signature: ____________________"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "linenos"
+      ],
+      "jobs": {
+       "ln": {
+        "m": "cont",
+        "from": 1,
+        "by": 1
+       }
+      },
+      "slim": false
+     },
+     "hint": "Click in the first paragraph of the text and choose Suppress again: this turns it off.",
+     "checks": [
+      {
+       "type": "flags",
+       "label": "The heading and the signature have no numbers",
+       "fail": "Your document {got}. Use Suppress for Current Paragraph.",
+       "on": [
+        "Agreement",
+        "Signature"
+       ],
+       "is": {
+        "sl": true
+       },
+       "only": true
+      },
+      {
+       "type": "state",
+       "label": "The line numbers are on",
+       "fail": "Your page {got}. Choose Continuous.",
+       "k": "ln.m",
+       "is": "cont"
+      }
+     ],
+     "solution": [
+      "Click in the first paragraph of the text. Click Line Numbers > Suppress for Current Paragraph. Its numbers are back.",
+      "Click in the heading and suppress its numbers. Do the same with the signature."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Agreement for a garage",
+        "m": [
+         [
+          22,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 sl"
+       },
+       {
+        "t": "The tenant pays £40 a month for the garage. The rent day is the first day of the month."
+       },
+       {
+        "t": "The tenant does not repair cars in the garage and does not keep petrol there."
+       },
+       {
+        "t": "Signature: ____________________",
+        "f": "sl"
+       }
+      ],
+      "jobs": {
+       "ln": {
+        "m": "cont",
+        "from": 1,
+        "by": 1
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: numbers for a lawyer",
+     "html": "<ol><li>The line numbers start again on <strong>each page</strong>, and Word counts by <strong>1</strong>.</li><li>No numbers for the heading and for the signature.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Agreement for a garage",
+        "f": "st:h1 sb:18 sa:4",
+        "look": "s:20 c:teal"
+       },
+       "The tenant pays £40 a month for the garage. The rent day is the first day of the month.",
+       "The tenant does not repair cars in the garage and does not keep petrol there.",
+       "Signature: ____________________"
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "linenos"
+      ],
+      "slim": false
+     },
+     "hint": "The menu has Restart Each Page.",
+     "checks": [
+      {
+       "type": "state",
+       "label": "The numbers start again on each page",
+       "fail": "Your page {got}. Choose Restart Each Page.",
+       "k": "ln.m",
+       "is": "page",
+       "says": {
+        "cont": "Continuous",
+        "none": "None",
+        "sec": "Restart Each Section"
+       }
+      },
+      {
+       "type": "state",
+       "label": "Word counts by 1",
+       "fail": "Your page {got}. Look at Line Numbering Options.",
+       "k": "ln.by",
+       "is": 1
+      },
+      {
+       "type": "flags",
+       "label": "The heading and the signature have no numbers",
+       "fail": "Your document {got}. Use Suppress for Current Paragraph.",
+       "on": [
+        "Agreement",
+        "Signature"
+       ],
+       "is": {
+        "sl": true
+       },
+       "only": true
+      }
+     ],
+     "solution": [
+      "Click Line Numbers > Restart Each Page.",
+      "Click in the heading. Click Line Numbers > Suppress for Current Paragraph. Do the same with the signature."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Agreement for a garage",
+        "m": [
+         [
+          22,
+          "s:20 c:teal"
+         ]
+        ],
+        "f": "st:h1 sb:18 sa:4 sl"
+       },
+       {
+        "t": "The tenant pays £40 a month for the garage. The rent day is the first day of the month."
+       },
+       {
+        "t": "The tenant does not repair cars in the garage and does not keep petrol there."
+       },
+       {
+        "t": "Signature: ____________________",
+        "f": "sl"
+       }
+      ],
+      "jobs": {
+       "ln": {
+        "m": "page",
+        "from": 1,
+        "by": 1
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "page-rules-inside-a-style",
+   "title": "Page Rules inside a Style",
+   "summary": "Let the style decide where a page ends.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Twelve empty lines before each chapter",
+     "html": "<p>Tom wants each chapter on a new page. He presses Enter until he is there. Lena adds one sentence, and everything moves. A better way: the style of the chapter heading says <strong>Page break before</strong>. Then it is always right.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Page break before",
+       "say": "A setting that starts a paragraph on a new page."
+      },
+      {
+       "word": "Keep lines together",
+       "say": "A setting that never cuts a paragraph in two."
+      }
+     ],
+     "image": {
+      "src": "word-expert/page-rules-in-a-style.svg",
+      "alt": "Three page rules inside styles: keep with next, keep lines together, page break before",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Modify Style > Format > Paragraph > Line and Page Breaks",
+      "note": "In this box you also find <strong>Suppress line numbers</strong> and <strong>Don’t hyphenate</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which rule keeps a heading on the same page as the text under it?",
+     "options": [
+      "Keep with next",
+      "Keep lines together",
+      "Page break before",
+      "Don’t hyphenate"
+     ],
+     "answer": 0,
+     "explain": "Word's own headings have this rule already."
+    },
+    {
+     "type": "learn",
+     "title": "Put a rule into the style",
+     "html": "<ol><li>The second chapter starts in the middle of page 1.</li><li>Click <strong>Modify Style</strong> &gt; <strong>GR Chapter</strong>. At the end of the box, tick <strong>Page break before</strong>. Click <strong>OK</strong>.</li><li>Look at page 2. You typed no Enter and no break.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "The laundry room",
+        "m": [
+         [
+          16,
+          "b f:calibri s:18"
+         ]
+        ],
+        "f": "st:x-GR_Chapter sb:12 sa:6"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes."
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes."
+       },
+       {
+        "t": "The bicycle room",
+        "m": [
+         [
+          16,
+          "b f:calibri s:18"
+         ]
+        ],
+        "f": "st:x-GR_Chapter sb:12 sa:6"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes."
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "xstyles"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        2,
+        2,
+        2,
+        2
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "x-GR_Chapter": {
+        "l": "b f:calibri s:18",
+        "f": "sb:12 sa:6",
+        "base": "normal"
+       },
+       "x-GR_Rule": {
+        "l": "f:calibri",
+        "f": "",
+        "base": "normal"
+       }
+      }
+     },
+     "cheat": [
+      {
+       "code": "Keep with next",
+       "say": "Stay with the next paragraph"
+      },
+      {
+       "code": "Keep lines together",
+       "say": "Never cut this paragraph"
+      },
+      {
+       "code": "Page break before",
+       "say": "Start on a new page"
+      }
+     ],
+     "remember": [
+      "Put page rules into the style, not into single paragraphs.",
+      "Page break before is safer than a page break that you type."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Ten headings have the style GR Chapter. You tick Page break before in the style. How many chapters start on a new page?",
+     "options": [
+      "All ten",
+      "One",
+      "None",
+      "Only the last one"
+     ],
+     "answer": 0,
+     "explain": "And the next chapter that you write, too."
+    },
+    {
+     "type": "fill",
+     "ask": "Which rule is it?",
+     "code": [
+      "Each chapter on a new page: [[Page break]] before",
+      "A rule must not be cut: Keep [[lines]] together",
+      "A heading stays with its text: Keep with [[next]]"
+     ],
+     "extra": [
+      "first",
+      "above"
+     ],
+     "explain": "All three are in the box Paragraph, on the tab Line and Page Breaks."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a page made of Enters",
+     "html": "<p>There are twelve empty lines before the second chapter.</p><ol><li>Delete all the empty lines.</li><li>Change the style <strong>GR Chapter</strong>: Page break before.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "The laundry room",
+        "m": [
+         [
+          16,
+          "b f:calibri s:18"
+         ]
+        ],
+        "f": "st:x-GR_Chapter sb:12 sa:6"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes."
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "The bicycle room",
+        "m": [
+         [
+          16,
+          "b f:calibri s:18"
+         ]
+        ],
+        "f": "st:x-GR_Chapter sb:12 sa:6"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "xstyles"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        2,
+        2,
+        2,
+        2
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "x-GR_Chapter": {
+        "l": "b f:calibri s:18",
+        "f": "sb:12 sa:6",
+        "base": "normal"
+       },
+       "x-GR_Rule": {
+        "l": "f:calibri",
+        "f": "",
+        "base": "normal"
+       }
+      }
+     },
+     "hint": "Click before The bicycle room and press Backspace until the empty lines are gone.",
+     "checks": [
+      {
+       "type": "no_blank_lines",
+       "label": "There are no empty lines between the paragraphs",
+       "fail": "Your page has {got} empty line(s). Click on the empty line and press Backspace."
+      },
+      {
+       "type": "style_has",
+       "label": "GR Chapter starts on a new page",
+       "fail": "Your document {got}. Use Modify Style > GR Chapter.",
+       "style": "GR Chapter",
+       "is": {
+        "pb": true
+       }
+      },
+      {
+       "type": "flows",
+       "label": "The document has two pages",
+       "fail": "Your document {got}. Look at the style GR Chapter.",
+       "is": {
+        "pages": 2
+       }
+      }
+     ],
+     "solution": [
+      "Click before The bicycle room. Press Backspace until all the empty lines are gone.",
+      "Click Modify Style > GR Chapter. Tick Page break before. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "The laundry room",
+        "m": [
+         [
+          16,
+          "b f:calibri s:18"
+         ]
+        ],
+        "f": "st:x-GR_Chapter sb:12 sa:6 pb"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes."
+       },
+       {
+        "t": "The bicycle room",
+        "m": [
+         [
+          16,
+          "b f:calibri s:18"
+         ]
+        ],
+        "f": "st:x-GR_Chapter sb:12 sa:6 pb"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes."
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        2,
+        2,
+        2,
+        2
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "x-GR_Chapter": {
+        "l": "b f:calibri s:18",
+        "f": "sb:12 sa:6 pb",
+        "base": "normal"
+       },
+       "x-GR_Rule": {
+        "l": "f:calibri",
+        "f": "",
+        "base": "normal"
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: rules that stay in one piece",
+     "html": "<ol><li>The style <strong>GR Chapter</strong>: Keep with next. (Not Page break before: we want to save paper.)</li><li>The style <strong>GR Rule</strong>: Keep lines together.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "The laundry room",
+        "m": [
+         [
+          16,
+          "b f:calibri s:18"
+         ]
+        ],
+        "f": "st:x-GR_Chapter sb:12 sa:6"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes.",
+        "m": [
+         [
+          201,
+          "f:calibri"
+         ]
+        ],
+        "f": "st:x-GR_Rule"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes.",
+        "m": [
+         [
+          201,
+          "f:calibri"
+         ]
+        ],
+        "f": "st:x-GR_Rule"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes.",
+        "m": [
+         [
+          201,
+          "f:calibri"
+         ]
+        ],
+        "f": "st:x-GR_Rule"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes.",
+        "m": [
+         [
+          201,
+          "f:calibri"
+         ]
+        ],
+        "f": "st:x-GR_Rule"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes.",
+        "m": [
+         [
+          201,
+          "f:calibri"
+         ]
+        ],
+        "f": "st:x-GR_Rule"
+       },
+       {
+        "t": "The bicycle room",
+        "m": [
+         [
+          16,
+          "b f:calibri s:18"
+         ]
+        ],
+        "f": "st:x-GR_Chapter sb:12 sa:6"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes.",
+        "m": [
+         [
+          201,
+          "f:calibri"
+         ]
+        ],
+        "f": "st:x-GR_Rule"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes.",
+        "m": [
+         [
+          201,
+          "f:calibri"
+         ]
+        ],
+        "f": "st:x-GR_Rule"
+       },
+       {
+        "t": "The garden",
+        "m": [
+         [
+          10,
+          "b f:calibri s:18"
+         ]
+        ],
+        "f": "st:x-GR_Chapter sb:12 sa:6"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes.",
+        "m": [
+         [
+          201,
+          "f:calibri"
+         ]
+        ],
+        "f": "st:x-GR_Rule"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes.",
+        "m": [
+         [
+          201,
+          "f:calibri"
+         ]
+        ],
+        "f": "st:x-GR_Rule"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "xstyles"
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        2,
+        2,
+        2,
+        2
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "x-GR_Chapter": {
+        "l": "b f:calibri s:18",
+        "f": "sb:12 sa:6",
+        "base": "normal"
+       },
+       "x-GR_Rule": {
+        "l": "f:calibri",
+        "f": "",
+        "base": "normal"
+       }
+      }
+     },
+     "hint": "Two styles, one tick in each.",
+     "checks": [
+      {
+       "type": "style_has",
+       "label": "GR Chapter has Keep with next",
+       "fail": "Your document {got}. Use Modify Style > GR Chapter.",
+       "style": "GR Chapter",
+       "is": {
+        "kn": true,
+        "pb": false
+       }
+      },
+      {
+       "type": "style_has",
+       "label": "GR Rule has Keep lines together",
+       "fail": "Your document {got}. Use Modify Style > GR Rule.",
+       "style": "GR Rule",
+       "is": {
+        "kl": true
+       }
+      },
+      {
+       "type": "reads",
+       "label": "The text did not change",
+       "fail": "Your document {got}. Click Undo until the text is right again.",
+       "has": [
+        "The garden"
+       ]
+      }
+     ],
+     "solution": [
+      "Click Modify Style > GR Chapter. Tick Keep with next. Click OK.",
+      "Click Modify Style > GR Rule. Tick Keep lines together. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "The laundry room",
+        "m": [
+         [
+          16,
+          "b f:calibri s:18"
+         ]
+        ],
+        "f": "st:x-GR_Chapter sb:12 sa:6 kn"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes.",
+        "m": [
+         [
+          201,
+          "f:calibri"
+         ]
+        ],
+        "f": "st:x-GR_Rule kl"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes.",
+        "m": [
+         [
+          201,
+          "f:calibri"
+         ]
+        ],
+        "f": "st:x-GR_Rule kl"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes.",
+        "m": [
+         [
+          201,
+          "f:calibri"
+         ]
+        ],
+        "f": "st:x-GR_Rule kl"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes.",
+        "m": [
+         [
+          201,
+          "f:calibri"
+         ]
+        ],
+        "f": "st:x-GR_Rule kl"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes.",
+        "m": [
+         [
+          201,
+          "f:calibri"
+         ]
+        ],
+        "f": "st:x-GR_Rule kl"
+       },
+       {
+        "t": "The bicycle room",
+        "m": [
+         [
+          16,
+          "b f:calibri s:18"
+         ]
+        ],
+        "f": "st:x-GR_Chapter sb:12 sa:6 kn"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes.",
+        "m": [
+         [
+          201,
+          "f:calibri"
+         ]
+        ],
+        "f": "st:x-GR_Rule kl"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes.",
+        "m": [
+         [
+          201,
+          "f:calibri"
+         ]
+        ],
+        "f": "st:x-GR_Rule kl"
+       },
+       {
+        "t": "The garden",
+        "m": [
+         [
+          10,
+          "b f:calibri s:18"
+         ]
+        ],
+        "f": "st:x-GR_Chapter sb:12 sa:6 kn"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes.",
+        "m": [
+         [
+          201,
+          "f:calibri"
+         ]
+        ],
+        "f": "st:x-GR_Rule kl"
+       },
+       {
+        "t": "Every tenant can use this room. Please leave it clean, close the windows and switch off the light. Tell the office at once if something is broken, so that we can repair it before the next person comes.",
+        "m": [
+         [
+          201,
+          "f:calibri"
+         ]
+        ],
+        "f": "st:x-GR_Rule kl"
+       }
+      ],
+      "page": {
+       "size": "a5",
+       "land": false,
+       "m": [
+        2,
+        2,
+        2,
+        2
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": "",
+       "flow": true,
+       "sx": ""
+      },
+      "styles": {
+       "x-GR_Chapter": {
+        "l": "b f:calibri s:18",
+        "f": "sb:12 sa:6 kn",
+        "base": "normal"
+       },
+       "x-GR_Rule": {
+        "l": "f:calibri",
+        "f": "kl",
+        "base": "normal"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-4-quiz-and-project",
+   "title": "Quiz and Project: Moorland Rescue Dogs",
+   "summary": "Six quick questions, then you build the look of a leaflet.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which sign stands beside a character style in the list?",
+     "options": [
+      "a",
+      "¶",
+      "*",
+      "#"
+     ],
+     "answer": 0,
+     "explain": "¶ is for a paragraph style."
+    },
+    {
+     "type": "quiz",
+     "ask": "A child style loses its own changes when the parent changes.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It keeps what you changed in it."
+    },
+    {
+     "type": "quiz",
+     "ask": "You want the styles of another file, but not its text. Which tool do you use?",
+     "options": [
+      "The Organizer",
+      "Compare",
+      "Text from File",
+      "Format Painter"
+     ],
+     "answer": 0,
+     "explain": "It is in Manage Styles > Import/Export."
+    },
+    {
+     "type": "quiz",
+     "ask": "With automatic hyphenation, Word changes the hyphens when you edit the text.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "With manual hyphenation it does not."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which setting starts every chapter on a new page?",
+     "options": [
+      "Page break before",
+      "Keep with next",
+      "Keep lines together",
+      "Continuous"
+     ],
+     "answer": 0,
+     "explain": "Put it into the style of the chapter heading."
+    },
+    {
+     "type": "quiz",
+     "ask": "A table style has a new header color. What do you do with the twenty tables?",
+     "options": [
+      "Nothing, they changed already",
+      "Click in each table",
+      "Delete them",
+      "Copy the first one"
+     ],
+     "answer": 0,
+     "explain": "All tables with this style follow."
+    },
+    {
+     "type": "code",
+     "title": "Project: a leaflet for a dog shelter",
+     "html": "<p><strong>16 marks.</strong> Moorland Rescue Dogs needs a leaflet. The style <strong>RD Base</strong> (Georgia, 11) is there.</p><ol><li><strong>RD Text</strong>: based on RD Base, Georgia, 11. For the two paragraphs with text. (3)</li><li><strong>RD Heading</strong>: based on RD Base, following paragraph RD Text, Georgia, <strong>18</strong>, bold, <strong>Dark Red</strong>, Keep with next. For both headings. (5)</li><li><strong>Dog Name</strong>: a character style, bold, Dark Red. For <strong>Pepper</strong> in the last text. (2)</li><li>The table style <strong>RD Table</strong>: header row Dark Blue and Bold, banded rows <strong>Light Yellow</strong>, all borders. Use it. (3)</li><li>Automatic hyphenation, and continuous line numbers. No number for the signature. (2)</li><li>Save as <strong>RESCUE DOGS</strong> in <strong>Shared</strong>. (1)</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Our dogs"
+       },
+       {
+        "t": "We look after dogs that lost their home. Please call us before you visit."
+       },
+       {
+        "t": "Dog",
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;none;tlbr;0;4,3,5"
+       },
+       {
+        "t": "Age",
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;none;tlbr"
+       },
+       {
+        "t": "Likes",
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Bramble",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;none;tlbr"
+       },
+       {
+        "t": "3",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;none;tlbr"
+       },
+       {
+        "t": "long walks",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Pepper",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "7",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "a warm sofa",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Moss",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;none;tlbr"
+       },
+       {
+        "t": "1",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;none;tlbr"
+       },
+       {
+        "t": "everything",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;none;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Rules for a visit"
+       },
+       {
+        "t": "Children come with an adult. Do not feed the dogs. Pepper needs a quiet voice."
+       },
+       {
+        "t": "Signature: ____________________"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "xstyles",
+       "tstyle",
+       "hyph",
+       "linenos",
+       "save"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Shared"
+       ],
+       "name": "Rescue"
+      },
+      "styles": {
+       "x-RD_Base": {
+        "l": "f:georgia s:11",
+        "f": "sa:6",
+        "base": "normal"
+       }
+      },
+      "hy": {
+       "documentation": "doc|u|men|ta|tion",
+       "responsibility": "re|spon|si|bil|i|ty",
+       "information": "in|for|ma|tion",
+       "neighborhood": "neigh|bor|hood",
+       "immediately": "im|me|di|ate|ly",
+       "temperature": "tem|per|a|ture",
+       "maintenance": "main|te|nance",
+       "electricity": "elec|tric|i|ty",
+       "apartment": "apart|ment",
+       "haddadstone": "had|dad|stone"
+      }
+     },
+     "hint": "Make RD Text before RD Heading. Then you can choose it for the following paragraph.",
+     "checks": [
+      {
+       "type": "style_has",
+       "label": "RD Text is right",
+       "fail": "Your document {got}. Compare every setting with the task.",
+       "style": "RD Text",
+       "is": {
+        "base": "RD Base",
+        "font": "Georgia",
+        "size": 11
+       }
+      },
+      {
+       "type": "style_used",
+       "label": "Both texts have the style RD Text",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "RD Text",
+       "on": [
+        "We look",
+        "Children"
+       ],
+       "free": true
+      },
+      {
+       "type": "style_has",
+       "label": "RD Heading is right",
+       "fail": "Your document {got}. Compare every setting with the task.",
+       "style": "RD Heading",
+       "is": {
+        "base": "RD Base",
+        "next": "RD Text",
+        "font": "Georgia",
+        "size": 18,
+        "bold": true,
+        "colour": "Dark Red",
+        "kn": true
+       }
+      },
+      {
+       "type": "style_used",
+       "label": "Both headings have the style RD Heading",
+       "fail": "{got}. Click the paragraph and choose the right style.",
+       "style": "RD Heading",
+       "on": [
+        "Our dogs",
+        "Rules"
+       ],
+       "free": true
+      },
+      {
+       "type": "style_has",
+       "label": "Dog Name is a character style",
+       "fail": "Your document {got}. Choose the type Character.",
+       "style": "Dog Name",
+       "is": {
+        "type": "Character",
+        "bold": true,
+        "colour": "Dark Red"
+       }
+      },
+      {
+       "type": "part_style",
+       "label": "Pepper has the style Dog Name",
+       "fail": "Your document {got}. Select the name in the last text.",
+       "at": "Children",
+       "words": "Pepper",
+       "style": "Dog Name"
+      },
+      {
+       "type": "table_style",
+       "label": "RD Table has the right settings",
+       "fail": "Your document {got}. Compare every setting with the task.",
+       "name": "RD Table",
+       "is": {
+        "head": "darkblue",
+        "bold": true,
+        "band": "lightyellow",
+        "line": "all"
+       },
+       "used": 1
+      },
+      {
+       "type": "state",
+       "label": "Automatic hyphenation is on",
+       "fail": "Your page {got}. Use Layout > Hyphenation.",
+       "k": "hy.m",
+       "is": "auto"
+      },
+      {
+       "type": "state",
+       "label": "The lines have numbers to the end",
+       "fail": "Your page {got}. Choose Continuous.",
+       "k": "ln.m",
+       "is": "cont"
+      },
+      {
+       "type": "flags",
+       "label": "Only the signature has no number",
+       "fail": "Your document {got}. Use Suppress for Current Paragraph.",
+       "on": [
+        "Signature"
+       ],
+       "is": {
+        "sl": true
+       },
+       "only": true
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as RESCUE DOGS.docx in Shared",
+       "fail": "Your file {got}. Click Save As, type RESCUE DOGS exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "RESCUE DOGS",
+       "file_type": "docx",
+       "folder": "Shared"
+      }
+     ],
+     "solution": [
+      "Click in the text under the first heading. Click New Style. Name: RD Text, based on RD Base, Georgia, 11. Click OK. Give the other text the style too.",
+      "Click in Our dogs. Click New Style. Name: RD Heading, based on RD Base, following paragraph RD Text, Georgia, 18, Bold, Dark Red, Keep with next. Click OK. Give Rules for a visit the style too.",
+      "Select Pepper in the last text. Click New Style. Name: Dog Name. Style type: Character. Bold, Dark Red. Click OK.",
+      "Click Table Styles > New Table Style. Name: RD Table. Header row: Dark Blue, Bold. Odd banded rows: Light Yellow. All Borders. Click OK.",
+      "Click in the table. Click Table Styles > RD Table.",
+      "Click Hyphenation > Automatic.",
+      "Click Line Numbers > Continuous.",
+      "Click in the line with the signature. Click Line Numbers > Suppress for Current Paragraph.",
+      "Click Save As. File name: RESCUE DOGS. Save as type: Word Document (*.docx). Folder: Shared. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Our dogs",
+        "m": [
+         [
+          8,
+          "b f:georgia s:18 c:darkred"
+         ]
+        ],
+        "f": "st:x-RD_Heading sb:12 sa:4 kn"
+       },
+       {
+        "t": "We look after dogs that lost their home. Please call us before you visit.",
+        "m": [
+         [
+          73,
+          "f:georgia s:11"
+         ]
+        ],
+        "f": "st:x-RD_Text sa:6"
+       },
+       {
+        "t": "Dog",
+        "m": [
+         [
+          3,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0",
+        "c": "0,0,1,1;darkblue;tlbr;1;4,3,5"
+       },
+       {
+        "t": "Age",
+        "m": [
+         [
+          3,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0",
+        "c": "0,1,1,1;darkblue;tlbr"
+       },
+       {
+        "t": "Likes",
+        "m": [
+         [
+          5,
+          "b c:white"
+         ]
+        ],
+        "f": "ls:1 sa:0",
+        "c": "0,2,1,1;darkblue;tlbr"
+       },
+       {
+        "t": "Bramble",
+        "f": "ls:1 sa:0",
+        "c": "1,0,1,1;lightyellow;tlbr"
+       },
+       {
+        "t": "3",
+        "f": "ls:1 sa:0",
+        "c": "1,1,1,1;lightyellow;tlbr"
+       },
+       {
+        "t": "long walks",
+        "f": "ls:1 sa:0",
+        "c": "1,2,1,1;lightyellow;tlbr"
+       },
+       {
+        "t": "Pepper",
+        "f": "ls:1 sa:0",
+        "c": "2,0,1,1;none;tlbr"
+       },
+       {
+        "t": "7",
+        "f": "ls:1 sa:0",
+        "c": "2,1,1,1;none;tlbr"
+       },
+       {
+        "t": "a warm sofa",
+        "f": "ls:1 sa:0",
+        "c": "2,2,1,1;none;tlbr"
+       },
+       {
+        "t": "Moss",
+        "f": "ls:1 sa:0",
+        "c": "3,0,1,1;lightyellow;tlbr"
+       },
+       {
+        "t": "1",
+        "f": "ls:1 sa:0",
+        "c": "3,1,1,1;lightyellow;tlbr"
+       },
+       {
+        "t": "everything",
+        "f": "ls:1 sa:0",
+        "c": "3,2,1,1;lightyellow;tlbr"
+       },
+       {
+        "t": ""
+       },
+       {
+        "t": "Rules for a visit",
+        "m": [
+         [
+          17,
+          "b f:georgia s:18 c:darkred"
+         ]
+        ],
+        "f": "st:x-RD_Heading sb:12 sa:4 kn"
+       },
+       {
+        "t": "Children come with an adult. Do not feed the dogs. Pepper needs a quiet voice.",
+        "m": [
+         [
+          51,
+          "f:georgia s:11"
+         ],
+         [
+          6,
+          "b f:georgia s:11 c:darkred cs:y-Dog_Name"
+         ],
+         [
+          21,
+          "f:georgia s:11"
+         ]
+        ],
+        "f": "st:x-RD_Text sa:6"
+       },
+       {
+        "t": "Signature: ____________________",
+        "f": "sl"
+       }
+      ],
+      "styles": {
+       "x-RD_Heading": {
+        "l": "b f:georgia s:18 c:darkred",
+        "f": "sb:12 sa:4 kn",
+        "base": "x-RD_Base",
+        "nx": "x-RD_Text"
+       },
+       "x-RD_Text": {
+        "l": "f:georgia s:11",
+        "f": "sa:6",
+        "base": "x-RD_Base"
+       },
+       "x-RD_Base": {
+        "l": "f:georgia s:11",
+        "f": "sa:6",
+        "base": "normal"
+       },
+       "y-Dog_Name": {
+        "l": "b c:darkred",
+        "f": "",
+        "base": "normal",
+        "ty": "char"
+       }
+      },
+      "saved": {
+       "name": "RESCUE DOGS",
+       "folder": "Shared",
+       "type": "docx"
+      },
+      "jobs": {
+       "ts": {
+        "RD Table": {
+         "head": "darkblue",
+         "bold": true,
+         "band": "lightyellow",
+         "line": "all"
+        }
+       },
+       "tson": [
+        "RD Table"
+       ],
+       "hy": {
+        "m": "auto",
+        "zone": 0.75,
+        "limit": 0
+       },
+       "ln": {
+        "m": "cont",
+        "from": 1,
+        "by": 1
+       }
+      }
+     }
+    },
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You build style families, table styles and page rules. A document with good styles repairs itself.</p><p>Next: themes. You change the colors and fonts of the whole company in one place.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: settings of a style",
+      "note": "A task gives you a list of settings for one style. Tick them off one by one, in the order of the box. The marks are often for the small ones: based on, following paragraph, keep with next."
+     }
+    }
+   ]
+  }
+ ]
+}
