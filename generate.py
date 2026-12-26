@@ -9190,6 +9190,7 @@ def pc_step_html(lesson, number, step):
         body += f'<div class="pc-remember-later">{pc_remember(step["remember"])}</div>\n'
     project = " pc-step--project" if step.get("project") else ""
     optional = " data-pc-optional" if step.get("optional") else ""   # an extra task: Continue works without it
+    optional += " data-pc-choice" if step.get("choice") else ""   # Python Course 2, Section 11: two projects in a row, passing one is enough
     if step.get("exam"):   # a task of a practice exam: Continue always works, and js/excel-exam.js reads these
         ex = step["exam"]
         optional = (f' data-pc-optional data-exam-project="{ex["project"]}" data-exam-name="{esc(lesson["exam"]["projects"][ex["project"] - 1])}" data-exam-task="{ex["task"]}"'

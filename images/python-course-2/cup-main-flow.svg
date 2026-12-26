@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" width="640" height="520" font-family="Arial, Helvetica, sans-serif">
+  <title>A flowchart of the main program: load the file, show the menu, input the choice. If the choice is 6, show Goodbye and stop. If not, call one procedure and go back to the menu</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker><marker id="a-s438" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.38" markerHeight="4.38" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="520" fill="#ffffff"/>
+  <rect x="175.0" y="13.0" width="150" height="46" rx="23.0" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="250" y="45" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">START</text>
+  <path d="M250 61V80" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a-s438)"/>
+  <rect x="135.0" y="84.0" width="230" height="48" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/><path d="M151.0 84.0V132.0M349.0 84.0V132.0" stroke="#6d28d9" stroke-width="3"/>
+  <text x="250" y="116" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">load()</text>
+  <path d="M250 134V172" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="135.0" y="176.0" width="230" height="48" rx="4" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/><path d="M151.0 176.0V224.0M349.0 176.0V224.0" stroke="#6d28d9" stroke-width="3"/>
+  <text x="250" y="208" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">menu()</text>
+  <path d="M250 226V246" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <polygon points="147.0,249.0 375.0,249.0 353.0,299.0 125.0,299.0" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="250" y="282" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">INPUT Choice</text>
+  <path d="M250 301V320" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a-s438)"/>
+  <polygon points="250,324.0 360.0,376 250,428.0 140.0,376" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="250" y="384" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Choice = 6?</text>
+  <path d="M250 430V456" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="266" y="450" font-size="20" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Yes</text>
+  <rect x="105.0" y="458.0" width="290" height="48" rx="24.0" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="250" y="490" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">"Goodbye", then STOP</text>
+  <path d="M362 376H434" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="396" y="364" font-size="20" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">No</text>
+  <rect x="438.0" y="333.0" width="180" height="86" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/><path d="M454.0 333.0V419.0M602.0 333.0V419.0" stroke="#15803d" stroke-width="3"/>
+  <text x="528" y="368" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Call one</text>
+  <text x="528" y="396" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">procedure</text>
+  <path d="M528 330V150H250" fill="none" stroke="#475569" stroke-width="4"/>
+</svg>

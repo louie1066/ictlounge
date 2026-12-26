@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420" font-family="Arial, Helvetica, sans-serif">
+  <title>The lists are in the computer's memory and are lost when the program closes. save() writes them to results.txt, one line for each student. The next time the program starts, load() reads the file into the lists again</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="420" fill="#ffffff"/>
+  <text x="320" y="36" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Save writes, load reads</text>
+  <rect x="16" y="64" width="250" height="200" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="141" y="98" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Memory</text>
+  <rect x="56" y="114" width="170" height="38" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="141" y="140" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">names</text>
+  <rect x="56" y="160" width="170" height="38" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="141" y="186" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">teams</text>
+  <rect x="56" y="206" width="170" height="38" rx="6" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="141" y="232" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">pts</text>
+  <rect x="374" y="64" width="250" height="200" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="499" y="98" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">results.txt</text>
+  <text x="499" y="142" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Cy,Green,9</text>
+  <text x="499" y="182" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Ana,Red,8</text>
+  <text x="499" y="222" font-size="21" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Eli,Blue,7</text>
+  <path d="M270 134H368" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="319" y="122" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">save()</text>
+  <path d="M370 208H272" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="319" y="238" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">load()</text>
+  <rect x="16" y="286" width="250" height="76" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="141" y="314" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Lost when the</text>
+  <text x="141" y="339" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">program closes</text>
+  <rect x="374" y="286" width="250" height="76" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="499" y="314" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Kept for the</text>
+  <text x="499" y="339" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">next time</text>
+  <text x="320" y="398" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Write every student, because "w" removes the old lines</text>
+</svg>

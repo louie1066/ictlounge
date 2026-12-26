@@ -1,0 +1,1583 @@
+{
+ "title": "Section 11 Notes: Final Project",
+ "summary": "Detailed notes for Section 11 of Python for Real Projects: plan the House Cup, load a data file, check every input, search, find group totals and ties, sort parallel lists, save to a file and test the whole program, with trace tables to fill in and practice tasks.",
+ "concepts": [
+  {
+   "id": "plan-the-house-cup",
+   "lesson": "plan-the-house-cup",
+   "title": "Plan the House Cup",
+   "intro": "<p>A big program starts with a plan. Write down what it must do, split it into jobs, and build a menu that runs before the jobs are ready.</p>",
+   "terms": [
+    {
+     "term": "Success criteria",
+     "say": "A list of what the program must do. You use it to check that you have finished.",
+     "eg": "Shows the winning house",
+     "mark": "Shows"
+    },
+    {
+     "term": "Stub",
+     "say": "A short procedure that holds a place until you write the real code.",
+     "eg": "print(\"Add: to do\")",
+     "mark": "to do"
+    },
+    {
+     "term": "Main program",
+     "say": "The part that starts the work and calls the procedures.",
+     "eg": "while choice != \"6\":",
+     "mark": "while"
+    },
+    {
+     "term": "Decomposition",
+     "say": "Breaking a big problem down into smaller parts."
+    },
+    {
+     "term": "Structure diagram",
+     "say": "A chart that shows a problem split into smaller parts. The big job is at the top and the small jobs are at the bottom."
+    },
+    {
+     "term": "Menu",
+     "say": "A list of choices shown to the user. The program runs the part of the code that matches the choice."
+    }
+   ],
+   "steps": [
+    "Read the scenario and write your <strong>success criteria</strong>. Each one must be something you can test, such as \"shows the winning house\".",
+    "Split the program into small jobs. Each job becomes one procedure: <code>load()</code>, <code>add()</code>, <code>find()</code>, <code>totals()</code>, <code>show()</code> and <code>save()</code>.",
+    "Choose how to store the data. The House Cup uses three parallel lists: <code>names</code>, <code>teams</code> and <code>pts</code>.",
+    "Write each procedure as a <strong>stub</strong> first. It only shows a message, such as <code>Add: to do</code>.",
+    "Write the <strong>main program</strong>: a loop that shows the menu, asks for a choice and calls one procedure.",
+    "Test the menu now. Then replace one stub at a time with real code. The program works the whole time."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/cup-criteria.svg",
+     "alt": "The House Cup scenario on the left: three houses, Red, Blue and Green, and students who win points. An arrow leads to the success criteria on the right: keeps results in a file, adds a result, finds a student, shows house totals and the winner, shows a sorted table",
+     "width": 640,
+     "height": 430,
+     "caption": "From the scenario to the success criteria."
+    },
+    {
+     "src": "python-course-2/cup-structure.svg",
+     "alt": "A structure diagram for the House Cup. The top box splits into load, which runs once at the start, and the menu loop. The menu loop splits into five jobs: add, find, totals, show and save. Under them are the three parallel lists names, teams and pts",
+     "width": 640,
+     "height": 430,
+     "caption": "The jobs of the House Cup and its data."
+    },
+    {
+     "src": "python-course-2/cup-stubs.svg",
+     "alt": "On the first day every procedure is a stub: add, find, totals, show and save are all to do. After Lesson 3, add and show are done. After Lesson 5, all five are done. Lesson by lesson, each stub is replaced with real code, and the program runs the whole time",
+     "width": 640,
+     "height": 400,
+     "caption": "Every procedure starts as a stub."
+    },
+    {
+     "src": "python-course-2/cup-main-flow.svg",
+     "alt": "A flowchart of the main program: load the file, show the menu, input the choice. If the choice is 6, show Goodbye and stop. If not, call one procedure and go back to the menu",
+     "width": 640,
+     "height": 520,
+     "caption": "The main program is a menu loop."
+    }
+   ],
+   "example": {
+    "title": "a menu with one stub",
+    "intro": "<p>Click <strong>Try it</strong>. Type <code>1</code>, then <code>7</code>, then <code>3</code>.</p>",
+    "code": [
+     "def add():",
+     "    print(\"Add: to do\")",
+     "",
+     "choice = \"\"",
+     "while choice != \"3\":",
+     "    print(\"1 Add  3 Quit\")",
+     "    choice = input(\"Choice: \")",
+     "    if choice == \"1\":",
+     "        add()",
+     "    elif choice != \"3\":",
+     "        print(\"Invalid\")",
+     "print(\"Goodbye\")"
+    ],
+    "pseudo": [
+     "REPEAT",
+     "  OUTPUT \"1 Add  3 Quit\"",
+     "  INPUT Choice",
+     "  IF Choice = \"1\"",
+     "    THEN",
+     "      CALL Add()",
+     "  ENDIF",
+     "UNTIL Choice = \"3\"",
+     "OUTPUT \"Goodbye\""
+    ],
+    "explain": [
+     "<code>1</code> calls the stub, so it shows <code>Add: to do</code>.",
+     "<code>7</code> is not in the menu, so it shows <code>Invalid</code> and the menu comes back.",
+     "<code>3</code> ends the loop and shows <code>Goodbye</code>."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Trace the menu loop. The user types 1, then 2. The first row is done for you.",
+     "code": [
+      "choice = \"0\"",
+      "while choice != \"2\":",
+      "    choice = input()",
+      "    if choice == \"1\":",
+      "        print(\"Hi\")",
+      "print(\"Bye\")"
+     ],
+     "columns": [
+      "choice",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "0",
+       ""
+      ],
+      [
+       "1",
+       ""
+      ],
+      [
+       "",
+       "Hi"
+      ],
+      [
+       "2",
+       ""
+      ],
+      [
+       "",
+       "Bye"
+      ]
+     ],
+     "given": 1,
+     "explain": "The loop runs twice. When choice is 2, the condition is False at the next check, so the loop ends."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "if choice == 1:",
+     "why": "input() always gives text. The text \"1\" is not equal to the number 1.",
+     "right": "if choice == \"1\":"
+    },
+    {
+     "wrong": "while choice == \"6\":",
+     "why": "This repeats only while the choice is 6. The menu must repeat until it is 6.",
+     "right": "while choice != \"6\":"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Write a stub",
+     "task": "<p>Write a stub called <code>save()</code> that shows <code>Save: to do</code>. Then call it.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "def save():",
+      "    print(\"Save: to do\")",
+      "",
+      "save()"
+     ],
+     "explain": "<p>The stub is a real procedure, so the call works. You can write the real code later.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A small menu loop",
+     "task": "<p>Show <code>1 Hi  2 Quit</code> and ask <code>Choice: </code> until the user types <code>2</code>. When the user types <code>1</code>, show <code>Hi</code>. At the end show <code>Bye</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "choice = \"\"",
+      "while choice != \"2\":",
+      "    print(\"1 Hi  2 Quit\")",
+      "    choice = input(\"Choice: \")",
+      "    if choice == \"1\":",
+      "        print(\"Hi\")",
+      "print(\"Bye\")"
+     ],
+     "explain": "<p><code>choice</code> starts as an empty string, so the loop runs the first time.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "A menu with two stubs",
+     "task": "<p>Plan a pet program. Write the stubs <code>cats()</code> and <code>dogs()</code>, which show <code>Cats: to do</code> and <code>Dogs: to do</code>. The menu is 1 Cats, 2 Dogs and 3 Quit. Any other choice shows <code>Invalid</code>. At the end show <code>Bye</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "def cats():",
+      "    print(\"Cats: to do\")",
+      "",
+      "def dogs():",
+      "    print(\"Dogs: to do\")",
+      "",
+      "choice = \"\"",
+      "while choice != \"3\":",
+      "    print(\"1 Cats  2 Dogs\")",
+      "    print(\"3 Quit\")",
+      "    choice = input(\"Choice: \")",
+      "    if choice == \"1\":",
+      "        cats()",
+      "    elif choice == \"2\":",
+      "        dogs()",
+      "    elif choice != \"3\":",
+      "        print(\"Invalid\")",
+      "print(\"Bye\")"
+     ],
+     "explain": "<p>Each new job needs one stub, one line in the menu and one <code>elif</code>.</p>"
+    }
+   ],
+   "remember": [
+    "Write the success criteria before the code.",
+    "Use stubs, so that the program runs from the first day."
+   ]
+  },
+  {
+   "id": "load-and-show-the-results",
+   "lesson": "load-and-show-the-results",
+   "title": "Load and show the results",
+   "intro": "<p>The results stay in a text file when the program is closed. At the start, the program reads the file into three parallel lists and works with the lists.</p>",
+   "terms": [
+    {
+     "term": "Data file",
+     "say": "A file that keeps the program's data when the program is closed.",
+     "eg": "results.txt",
+     "mark": ".txt"
+    },
+    {
+     "term": "Record",
+     "say": "All the data about one thing, such as a name and a score, kept together on one line.",
+     "eg": "Ana,30",
+     "mark": ","
+    },
+    {
+     "term": "Field",
+     "say": "One piece of a record, such as the name or the score.",
+     "eg": "Ana,30",
+     "mark": "30"
+    },
+    {
+     "term": "Parallel arrays",
+     "say": "Two or more arrays where the same index belongs to the same item.",
+     "eg": "names[1]  jumps[1]",
+     "mark": "[1]"
+    },
+    {
+     "term": "strip()",
+     "say": "Removes spaces and the new line from both ends of a string.",
+     "eg": "line.strip()",
+     "mark": "strip"
+    }
+   ],
+   "steps": [
+    "Each line of <code>results.txt</code> is one record with three fields: name, house and points.",
+    "<code>strip()</code> removes the newline at the end of the line. <code>split(\",\")</code> cuts the line at its commas.",
+    "<code>p[0]</code> goes to <code>names</code>, <code>p[1]</code> to <code>teams</code> and <code>p[2]</code> to <code>pts</code>.",
+    "Everything in a text file is text. Use <code>int(p[2])</code>, so that you can add and compare the points.",
+    "Load the file once. After that, all the jobs use the lists.",
+    "To show the results, use one loop and the same index in all three lists. Show a message when there are no results."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/cup-file-lists.svg",
+     "alt": "The line Cy,Green,9 is split at its commas into three fields. Cy goes to the list names, Green goes to the list teams and 9 goes to the list pts. All three are stored at index 2",
+     "width": 640,
+     "height": 440,
+     "caption": "One line of the file goes into three lists."
+    }
+   ],
+   "example": {
+    "title": "load and show",
+    "intro": "<p>Click <strong>Try it</strong>, then <strong>Run</strong>. The Files panel shows the file.</p>",
+    "code": [
+     "FILE = \"results.txt\"",
+     "houses = [\"Red\", \"Blue\",",
+     "          \"Green\"]",
+     "names = []",
+     "teams = []",
+     "pts = []",
+     "",
+     "def load():",
+     "    f = open(FILE, \"r\")",
+     "    for line in f:",
+     "        rec = line.strip()",
+     "        p = rec.split(\",\")",
+     "        names.append(p[0])",
+     "        teams.append(p[1])",
+     "        pts.append(int(p[2]))",
+     "    f.close()",
+     "",
+     "def show():",
+     "    if len(pts) == 0:",
+     "        print(\"No results\")",
+     "    for i in range(len(pts)):",
+     "        n = names[i]",
+     "        h = teams[i]",
+     "        print(n, h, pts[i])",
+     "",
+     "load()",
+     "show()"
+    ],
+    "vfiles": {
+     "results.txt": [
+      "Ana,Red,8",
+      "Ben,Blue,6",
+      "Cy,Green,9",
+      "Dee,Red,4",
+      "Eli,Blue,7"
+     ]
+    },
+    "explain": [
+     "It shows five lines. The first is <code>Ana Red 8</code>.",
+     "<code>FILE</code> is a constant. To use another file, you change one line.",
+     "If the file is empty, the program shows <code>No results</code>."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Trace the program. It counts the points of two records. The first row is done for you.",
+     "code": [
+      "total = 0",
+      "for r in [\"Cy,9\", \"Dee,4\"]:",
+      "    p = r.split(\",\")",
+      "    total = total + int(p[1])",
+      "print(total)"
+     ],
+     "columns": [
+      "r",
+      "total",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "",
+       "0",
+       ""
+      ],
+      [
+       "Cy,9",
+       "9",
+       ""
+      ],
+      [
+       "Dee,4",
+       "13",
+       ""
+      ],
+      [
+       "",
+       "",
+       "13"
+      ]
+     ],
+     "given": 1,
+     "explain": "p[1] is the text after the comma. int() makes it a number, so it can be added."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "pts.append(p[2])",
+     "why": "p[2] is text. Later, total + p[2] stops the program with a TypeError.",
+     "right": "pts.append(int(p[2]))"
+    },
+    {
+     "wrong": "teams.append(p[2])",
+     "why": "Counting starts at 0, so the second field is p[1].",
+     "right": "teams.append(p[1])"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Split one record",
+     "task": "<p>Split the record and show <code>Name: Zoe</code> and <code>Points: 5</code>.</p>",
+     "starter": [
+      "rec = \"Zoe,Red,5\"",
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "rec = \"Zoe,Red,5\"",
+      "p = rec.split(\",\")",
+      "print(\"Name:\", p[0])",
+      "print(\"Points:\", int(p[2]))"
+     ],
+     "explain": "<p>The name is field 0 and the points are field 2.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Count the students",
+     "task": "<p>Read <code>results.txt</code> and show how many students are in it, such as <code>Students: 3</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "n = 0",
+      "f = open(\"results.txt\", \"r\")",
+      "for line in f:",
+      "    n = n + 1",
+      "f.close()",
+      "print(\"Students:\", n)"
+     ],
+     "explain": "<p>There is one line for each student, so you count the lines.</p>",
+     "vfiles": {
+      "results.txt": [
+       "Ana,Red,8",
+       "Ben,Blue,6",
+       "Cy,Green,9"
+      ]
+     }
+    },
+    {
+     "level": "Challenge",
+     "title": "Only the high scores",
+     "task": "<p>Read <code>results.txt</code>. Show the name and the house of every student with <strong>more than 7</strong> points, such as <code>Ana Red</code>.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "f = open(\"results.txt\", \"r\")",
+      "for line in f:",
+      "    rec = line.strip()",
+      "    p = rec.split(\",\")",
+      "    if int(p[2]) > 7:",
+      "        print(p[0], p[1])",
+      "f.close()"
+     ],
+     "explain": "<p>The points must be a number before you compare them with 7.</p>",
+     "vfiles": {
+      "results.txt": [
+       "Ana,Red,8",
+       "Ben,Blue,6",
+       "Cy,Green,9"
+      ]
+     }
+    }
+   ],
+   "remember": [
+    "Load the file once, at the start.",
+    "The same index in each list belongs to the same student."
+   ]
+  },
+  {
+   "id": "add-a-result-safely",
+   "lesson": "add-a-result-safely",
+   "title": "Add a result safely",
+   "intro": "<p>One wrong value can break the program later. Check each input before you store it, and ask again until it is right.</p>",
+   "terms": [
+    {
+     "term": "Validation",
+     "say": "An automatic check that the data a user enters is possible and sensible. It does not prove that the data is correct."
+    },
+    {
+     "term": "Presence check",
+     "say": "Tests that something was entered and the field was not left empty.",
+     "eg": "name != \"\""
+    },
+    {
+     "term": "Type check",
+     "say": "Tests that data is the right type, such as a whole number and not text.",
+     "eg": "text.isdigit()",
+     "mark": "isdigit"
+    },
+    {
+     "term": "Range check",
+     "say": "Tests that a number is between the lowest and the highest value allowed.",
+     "eg": "mark >= 0 and mark <= 100"
+    },
+    {
+     "term": "Boundary data",
+     "say": "A value on the edge between accepted and rejected data: the largest and smallest accepted values, and the values just outside them."
+    }
+   ],
+   "steps": [
+    "Write one function for each input. It asks, checks, and only returns a value that is safe.",
+    "<strong>Name:</strong> not empty, and no comma. A comma in the name moves the other fields when the file is loaded.",
+    "<strong>House:</strong> it must be in the list <code>houses</code>. The test is <code>while h not in houses:</code>.",
+    "<strong>Points:</strong> <code>isdigit()</code> checks for a whole number. It is <code>False</code> for <code>ten</code> and for <code>-1</code>. Then check that the number is not more than 10.",
+    "<code>add()</code> calls the three functions and appends to all three lists, so the lists always have the same length.",
+    "Test with normal data (5), extreme data (0 and 10), boundary data (-1 and 11) and abnormal data (ten)."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/cup-checks.svg",
+     "alt": "Three inputs go through three checks before they are stored. The name must not be empty and must not have a comma. The house must be in the list houses. The points must be a whole number from 0 to 10. A wrong value shows Invalid and the program asks again",
+     "width": 640,
+     "height": 440,
+     "caption": "Three checks before the data is stored."
+    },
+    {
+     "src": "python-course-2/cup-points-line.svg",
+     "alt": "A number line for the points. 0 to 10 is accepted. -1 and 11 are refused. 0 and 10 are extreme data, -1 and 11 are boundary data, 5 is normal data and the word ten is abnormal data",
+     "width": 640,
+     "height": 380,
+     "caption": "Which points are accepted, and which are refused."
+    }
+   ],
+   "example": {
+    "title": "check the house and the points",
+    "intro": "<p>Click <strong>Try it</strong>. First type wrong answers, such as <code>Pink</code> and <code>11</code>.</p>",
+    "code": [
+     "houses = [\"Red\", \"Blue\",",
+     "          \"Green\"]",
+     "",
+     "def get_house():",
+     "    h = input(\"House: \")",
+     "    while h not in houses:",
+     "        print(\"Invalid\")",
+     "        h = input(\"House: \")",
+     "    return h",
+     "",
+     "def get_points():",
+     "    while True:",
+     "        p = input(\"Points: \")",
+     "        if p.isdigit():",
+     "            p = int(p)",
+     "            if p <= 10:",
+     "                return p",
+     "        print(\"Invalid\")",
+     "",
+     "h = get_house()",
+     "p = get_points()",
+     "print(h, p)"
+    ],
+    "explain": [
+     "Each wrong answer shows <code>Invalid</code> and the program asks again.",
+     "With <code>Red</code> and <code>10</code> it shows <code>Red 10</code>.",
+     "<code>return</code> ends the function, so it also ends the <code>while True</code> loop."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "The user types Pink, then Red. Trace the check. The first row is done for you.",
+     "code": [
+      "two = [\"Red\", \"Blue\"]",
+      "h = input()",
+      "while h not in two:",
+      "    print(\"Invalid\")",
+      "    h = input()",
+      "print(h)"
+     ],
+     "columns": [
+      "h",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "Pink",
+       ""
+      ],
+      [
+       "",
+       "Invalid"
+      ],
+      [
+       "Red",
+       ""
+      ],
+      [
+       "",
+       "Red"
+      ]
+     ],
+     "given": 1,
+     "explain": "Pink is not in the list, so the loop runs once. Red is in the list, so the loop ends."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "p = int(input(\"Points: \"))",
+     "why": "If the user types ten, int() stops the program with a ValueError. Check the text first.",
+     "right": "if p.isdigit():"
+    },
+    {
+     "wrong": "if p < 10:",
+     "why": "This refuses 10, but 10 points are allowed.",
+     "right": "if p <= 10:"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A name that is not empty",
+     "task": "<p>Ask <code>Name: </code> until the answer is not empty. Show <code>Invalid</code> each time it is empty. Then show <code>Hello</code> and the name.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "n = input(\"Name: \")",
+      "while n == \"\":",
+      "    print(\"Invalid\")",
+      "    n = input(\"Name: \")",
+      "print(\"Hello\", n)"
+     ],
+     "explain": "<p>This is a presence check in a loop.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Choose from a list",
+     "task": "<p>Ask <code>Size: </code> until the answer is S, M or L. Show <code>Invalid</code> for other answers. Then show <code>Size</code> and the answer.</p>",
+     "starter": [
+      "sizes = [\"S\", \"M\", \"L\"]",
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "sizes = [\"S\", \"M\", \"L\"]",
+      "s = input(\"Size: \")",
+      "while s not in sizes:",
+      "    print(\"Invalid\")",
+      "    s = input(\"Size: \")",
+      "print(\"Size\", s)"
+     ],
+     "explain": "<p><code>not in</code> tests all the sizes with one short condition.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "An age from 11 to 18",
+     "task": "<p>Write a function <code>get_age()</code> that asks <code>Age: </code> until it gets a whole number from 11 to 18, and returns it as a number. Then show <code>Age</code> and the number.</p>",
+     "starter": [
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "def get_age():",
+      "    while True:",
+      "        a = input(\"Age: \")",
+      "        if a.isdigit():",
+      "            a = int(a)",
+      "            if 11 <= a <= 18:",
+      "                return a",
+      "        print(\"Invalid\")",
+      "",
+      "print(\"Age\", get_age())"
+     ],
+     "explain": "<p>First the type check, then the range check. The other way round, a word such as <code>ten</code> would stop the program.</p>"
+    }
+   ],
+   "remember": [
+    "Check every input before you store it.",
+    "Do not allow a comma in a name, because the comma separates the fields."
+   ]
+  },
+  {
+   "id": "find-a-student-find-the-winner",
+   "lesson": "find-a-student-find-the-winner",
+   "title": "Find a student, find the winner",
+   "intro": "<p>These jobs use standard methods that you know: linear search, totalling and finding the highest value. The new part is a total for each group, and a fair answer when there is a tie.</p>",
+   "terms": [
+    {
+     "term": "Group total",
+     "say": "The total for one group only, not for everybody.",
+     "eg": "Red 12",
+     "mark": "12"
+    },
+    {
+     "term": "Tie",
+     "say": "Two or more have the same best total.",
+     "eg": "Blue 13, Green 13",
+     "mark": "13"
+    },
+    {
+     "term": "Linear search",
+     "say": "A search that checks each element in order, from the first, until it finds the value or reaches the end.",
+     "eg": "if items[i] == want:",
+     "mark": "=="
+    },
+    {
+     "term": "Flag",
+     "say": "A True or False variable that records whether something has happened.",
+     "eg": "found = False",
+     "mark": "found"
+    },
+    {
+     "term": "Totalling",
+     "say": "Adding each value to a running total, one at a time.",
+     "eg": "total = total + s",
+     "mark": "total + s"
+    }
+   ],
+   "steps": [
+    "To <strong>find</strong> a student, look at each name. When it matches, set the flag and show the house and the points at the same index.",
+    "After the loop, if the flag is still <code>False</code>, show <code>Not found</code>. Do not put this message inside the loop.",
+    "For a <strong>group total</strong>, start at 0, go through all the students, and add the points only when the house matches.",
+    "Make the group total a function with the house as a parameter. Then one function works for every house.",
+    "To find the <strong>winner</strong>, the first loop finds the best total.",
+    "The second loop shows every house that has the best total. In a <strong>tie</strong> it shows more than one."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/cup-search.svg",
+     "alt": "A linear search for Cy in the list Ana, Ben, Cy. Index 0 is not Cy, index 1 is not Cy, index 2 is Cy, so found becomes True. The same index gives Red and 9 from the other two lists",
+     "width": 640,
+     "height": 400,
+     "caption": "The search looks at each name in turn."
+    },
+    {
+     "src": "python-course-2/cup-group-total.svg",
+     "alt": "Five students with their houses and points: Ana Red 8, Ben Blue 6, Cy Green 9, Dee Red 4, Eli Blue 7. The two Red rows are marked and add up to 12",
+     "width": 640,
+     "height": 420,
+     "caption": "Only the Red rows are added."
+    },
+    {
+     "src": "python-course-2/cup-tie.svg",
+     "alt": "Three bars show the house totals: Red 12, Blue 13 and Green 13. Loop 1 finds the best total, 13. Loop 2 shows every house with 13, so Blue and Green both win",
+     "width": 640,
+     "height": 430,
+     "caption": "Two loops: find the best total, then show every winner."
+    }
+   ],
+   "example": {
+    "title": "totals and a tie",
+    "intro": "<p>Click <strong>Try it</strong>, then <strong>Run</strong>. Then change the 12 to a 9 and run it again.</p>",
+    "code": [
+     "houses = [\"Red\", \"Blue\",",
+     "          \"Green\"]",
+     "teams = [\"Red\", \"Blue\", \"Red\"]",
+     "pts = [8, 12, 4]",
+     "",
+     "def house_total(h):",
+     "    t = 0",
+     "    for i in range(len(pts)):",
+     "        if teams[i] == h:",
+     "            t = t + pts[i]",
+     "    return t",
+     "",
+     "def totals():",
+     "    best = 0",
+     "    for h in houses:",
+     "        t = house_total(h)",
+     "        print(h, t)",
+     "        if t > best:",
+     "            best = t",
+     "    for h in houses:",
+     "        t = house_total(h)",
+     "        if t == best:",
+     "            print(\"Winner\", h)",
+     "",
+     "totals()"
+    ],
+    "explain": [
+     "Red has 8 + 4 = 12 and Blue has 12, so both show as <code>Winner</code>.",
+     "With 9 instead of 12, only Red wins.",
+     "Green has no students here, so its total is 0."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Trace the total for Blue. The first row is done for you.",
+     "code": [
+      "teams = [\"Blue\", \"Red\"]",
+      "pts = [6, 8]",
+      "t = 0",
+      "for i in range(2):",
+      "    if teams[i] == \"Blue\":",
+      "        t = t + pts[i]",
+      "print(t)"
+     ],
+     "columns": [
+      "i",
+      "t",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "",
+       "0",
+       ""
+      ],
+      [
+       "0",
+       "6",
+       ""
+      ],
+      [
+       "1",
+       "",
+       ""
+      ],
+      [
+       "",
+       "",
+       "6"
+      ]
+     ],
+     "given": 1,
+     "explain": "At i = 1 the house is Red, so t does not change."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "else: print(\"Not found\")",
+     "why": "Inside the loop, this shows for every name that does not match. Test the flag after the loop.",
+     "right": "if not found:"
+    },
+    {
+     "wrong": "t = 0  # before all houses",
+     "why": "The total keeps growing. Start again at 0 for each house.",
+     "right": "t = 0  # inside house_total()"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Is the name there?",
+     "task": "<p>Ask <code>Find: </code> and search the list. Show <code>Found</code> or <code>Not found</code>, one time.</p>",
+     "starter": [
+      "names = [\"Ana\", \"Ben\", \"Cy\"]",
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "names = [\"Ana\", \"Ben\", \"Cy\"]",
+      "who = input(\"Find: \")",
+      "found = False",
+      "for n in names:",
+      "    if n == who:",
+      "        found = True",
+      "if found:",
+      "    print(\"Found\")",
+      "else:",
+      "    print(\"Not found\")"
+     ],
+     "explain": "<p>The loop sets the flag. The message comes after the loop.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The total for Red",
+     "task": "<p>Add up the points of the Red students only. Show <code>Red 17</code>.</p>",
+     "starter": [
+      "teams = [\"Red\", \"Blue\", \"Red\"]",
+      "pts = [8, 6, 9]",
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "teams = [\"Red\", \"Blue\", \"Red\"]",
+      "pts = [8, 6, 9]",
+      "t = 0",
+      "for i in range(len(pts)):",
+      "    if teams[i] == \"Red\":",
+      "        t = t + pts[i]",
+      "print(\"Red\", t)"
+     ],
+     "explain": "<p>Red has 8 and 9, which makes 17.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Top players",
+     "task": "<p>Show every player with the most goals. Here two players have 5, so show <code>Top Bo</code> and <code>Top Cat</code>.</p>",
+     "starter": [
+      "players = [\"Al\", \"Bo\", \"Cat\"]",
+      "goals = [3, 5, 5]",
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "players = [\"Al\", \"Bo\", \"Cat\"]",
+      "goals = [3, 5, 5]",
+      "best = 0",
+      "for g in goals:",
+      "    if g > best:",
+      "        best = g",
+      "for i in range(len(goals)):",
+      "    if goals[i] == best:",
+      "        p = players[i]",
+      "        print(\"Top\", p)"
+     ],
+     "explain": "<p>The first loop finds 5. The second loop shows everybody who has 5.</p>"
+    }
+   ],
+   "remember": [
+    "A search needs a \"Not found\" answer.",
+    "Check for a tie before you name one winner."
+   ]
+  },
+  {
+   "id": "sort-and-save",
+   "lesson": "sort-and-save",
+   "title": "Sort and save",
+   "intro": "<p>The table shows the best student first, so the lists must be sorted together. Then the results go back to the file, ready for the next time.</p>",
+   "terms": [
+    {
+     "term": "Bubble sort",
+     "say": "A sort that swaps neighbours in the wrong order, pass after pass, until a pass makes no swaps.",
+     "eg": "while swapped:",
+     "mark": "swapped"
+    },
+    {
+     "term": "Swap",
+     "say": "Two values change places.",
+     "eg": "a, b = b, a",
+     "mark": "b, a"
+    },
+    {
+     "term": "Descending",
+     "say": "In order from largest to smallest (or Z to A).",
+     "eg": "[81, 73, 56]",
+     "mark": "81"
+    },
+    {
+     "term": "Write mode",
+     "say": "Opening a file with \"w\" so the program can write to it.",
+     "eg": "open(\"todo.txt\", \"w\")",
+     "mark": "\"w\""
+    },
+    {
+     "term": "Overwrite",
+     "say": "Replace what was in a file. Opening with \"w\" overwrites the file.",
+     "eg": "open(\"todo.txt\", \"w\")",
+     "mark": "\"w\""
+    }
+   ],
+   "steps": [
+    "The same index belongs to the same student in all three lists. So when you swap in one list, <strong>swap in all of them</strong>.",
+    "<code>swap(a, i)</code> swaps item <code>i</code> of any list with the next item. It uses a temporary variable <code>t</code>.",
+    "The bubble sort goes through the list again and again. It stops after a pass with no swaps.",
+    "<code>a &lt; b</code> puts the most points first (descending). <code>a &gt; b</code> puts the smallest first (ascending).",
+    "To <strong>save</strong>, open the file with <code>\"w\"</code>. This removes the old lines, so write every student.",
+    "Write each record in the same form that <code>load()</code> reads: name, comma, house, comma, points, and a new line."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/cup-swap-three.svg",
+     "alt": "Before the swap: Ben, Blue, 6 at index 0 and Cy, Green, 9 at index 1. The same two items are swapped in names, teams and pts. After the swap Cy, Green, 9 is at index 0 and Ben, Blue, 6 is at index 1",
+     "width": 640,
+     "height": 440,
+     "caption": "The same swap in all three lists."
+    },
+    {
+     "src": "python-course-2/cup-save.svg",
+     "alt": "The lists are in the computer's memory and are lost when the program closes. save() writes them to results.txt, one line for each student. The next time the program starts, load() reads the file into the lists again",
+     "width": 640,
+     "height": 420,
+     "caption": "save() writes the lists to the file and load() reads them back."
+    }
+   ],
+   "example": {
+    "title": "sort, show and save",
+    "intro": "<p>Click <strong>Try it</strong>, then <strong>Run</strong>. Look at the Files panel before and after.</p>",
+    "code": [
+     "FILE = \"results.txt\"",
+     "houses = [\"Red\", \"Blue\",",
+     "          \"Green\"]",
+     "names = []",
+     "teams = []",
+     "pts = []",
+     "",
+     "def load():",
+     "    f = open(FILE, \"r\")",
+     "    for line in f:",
+     "        rec = line.strip()",
+     "        p = rec.split(\",\")",
+     "        names.append(p[0])",
+     "        teams.append(p[1])",
+     "        pts.append(int(p[2]))",
+     "    f.close()",
+     "",
+     "def swap(a, i):",
+     "    t = a[i]",
+     "    a[i] = a[i + 1]",
+     "    a[i + 1] = t",
+     "",
+     "def sort_all():",
+     "    n = len(pts) - 1",
+     "    swapped = True",
+     "    while swapped:",
+     "        swapped = False",
+     "        for i in range(n):",
+     "            a = pts[i]",
+     "            b = pts[i + 1]",
+     "            if a < b:",
+     "                swap(pts, i)",
+     "                swap(names, i)",
+     "                swap(teams, i)",
+     "                swapped = True",
+     "",
+     "def show():",
+     "    sort_all()",
+     "    for i in range(len(pts)):",
+     "        n = names[i]",
+     "        p = pts[i]",
+     "        print(i + 1, n, p)",
+     "",
+     "def save():",
+     "    f = open(FILE, \"w\")",
+     "    for i in range(len(pts)):",
+     "        n = names[i]",
+     "        h = teams[i]",
+     "        p = pts[i]",
+     "        rec = f\"{n},{h},{p}\"",
+     "        f.write(rec + \"\\n\")",
+     "    f.close()",
+     "    print(\"Saved\")",
+     "",
+     "load()",
+     "show()",
+     "save()"
+    ],
+    "vfiles": {
+     "results.txt": [
+      "Ana,Red,8",
+      "Ben,Blue,6",
+      "Cy,Green,9",
+      "Dee,Red,4",
+      "Eli,Blue,7"
+     ]
+    },
+    "explain": [
+     "The first line of the table is <code>1 Cy 9</code> and the last is <code>5 Dee 4</code>.",
+     "The file is now in the same order as the table.",
+     "<code>show()</code> calls <code>sort_all()</code> first, so the table is always sorted."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "Trace one pass. The first row shows the list at the start.",
+     "code": [
+      "pts = [4, 9, 7]",
+      "for i in range(2):",
+      "    if pts[i] < pts[i + 1]:",
+      "        t = pts[i]",
+      "        pts[i] = pts[i + 1]",
+      "        pts[i + 1] = t",
+      "print(pts[2])"
+     ],
+     "columns": [
+      "i",
+      "pts[0]",
+      "pts[1]",
+      "pts[2]",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "",
+       "4",
+       "9",
+       "7",
+       ""
+      ],
+      [
+       "0",
+       "9",
+       "4",
+       "",
+       ""
+      ],
+      [
+       "1",
+       "",
+       "7",
+       "4",
+       ""
+      ],
+      [
+       "",
+       "",
+       "",
+       "",
+       "4"
+      ]
+     ],
+     "given": 1,
+     "explain": "4 moves to the end, one swap at a time. The list is now 9, 7, 4."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "swap(pts, i)  # only this",
+     "why": "The points move but the names stay, so the names are next to the wrong points.",
+     "right": "swap(names, i)  # and teams"
+    },
+    {
+     "wrong": "f.write(rec)",
+     "why": "Without a new line, all the records are on one line and load() cannot read them.",
+     "right": "f.write(rec + \"\\n\")"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Swap in two lists",
+     "task": "<p>Use <code>swap()</code> to put Cy first in <strong>both</strong> lists. The program should show <code>['Cy', 'Dee']</code> and <code>[9, 4]</code>.</p>",
+     "starter": [
+      "def swap(a, i):",
+      "    t = a[i]",
+      "    a[i] = a[i + 1]",
+      "    a[i + 1] = t",
+      "",
+      "pts = [4, 9]",
+      "names = [\"Dee\", \"Cy\"]",
+      "# Write the Python here",
+      "print(names)",
+      "print(pts)",
+      ""
+     ],
+     "solution": [
+      "def swap(a, i):",
+      "    t = a[i]",
+      "    a[i] = a[i + 1]",
+      "    a[i + 1] = t",
+      "",
+      "pts = [4, 9]",
+      "names = [\"Dee\", \"Cy\"]",
+      "swap(pts, 0)",
+      "swap(names, 0)",
+      "print(names)",
+      "print(pts)"
+     ],
+     "explain": "<p>Call the procedure once for each list, with the same index.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Save two lists",
+     "task": "<p>Write the names and the points to <code>out.txt</code>, one record on each line, such as <code>Ana,8</code>. Then show <code>Saved</code>.</p>",
+     "starter": [
+      "names = [\"Ana\", \"Ben\"]",
+      "pts = [8, 6]",
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "names = [\"Ana\", \"Ben\"]",
+      "pts = [8, 6]",
+      "f = open(\"out.txt\", \"w\")",
+      "for i in range(len(pts)):",
+      "    n = names[i]",
+      "    p = pts[i]",
+      "    f.write(f\"{n},{p}\\n\")",
+      "f.close()",
+      "print(\"Saved\")"
+     ],
+     "explain": "<p>The f-string adds the comma and the new line.</p>",
+     "vfiles": {}
+    },
+    {
+     "level": "Challenge",
+     "title": "The fastest first",
+     "task": "<p>These are race times, so the <strong>smallest</strong> is the best. Sort both lists with a bubble sort. Then show <code>Ben 12</code>, <code>Cy 14</code> and <code>Ana 15</code>.</p>",
+     "starter": [
+      "def swap(a, i):",
+      "    t = a[i]",
+      "    a[i] = a[i + 1]",
+      "    a[i + 1] = t",
+      "",
+      "names = [\"Ana\", \"Ben\", \"Cy\"]",
+      "secs = [15, 12, 14]",
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "def swap(a, i):",
+      "    t = a[i]",
+      "    a[i] = a[i + 1]",
+      "    a[i + 1] = t",
+      "",
+      "names = [\"Ana\", \"Ben\", \"Cy\"]",
+      "secs = [15, 12, 14]",
+      "swapped = True",
+      "while swapped:",
+      "    swapped = False",
+      "    for i in range(2):",
+      "        j = i + 1",
+      "        if secs[i] > secs[j]:",
+      "            swap(secs, i)",
+      "            swap(names, i)",
+      "            swapped = True",
+      "for i in range(3):",
+      "    print(names[i], secs[i])"
+     ],
+     "explain": "<p>Only the sign changes: <code>&gt;</code> puts the smallest first.</p>"
+    }
+   ],
+   "remember": [
+    "When you swap in one list, swap in all of them.",
+    "Nothing is kept until you save."
+   ]
+  },
+  {
+   "id": "test-the-whole-program",
+   "lesson": "test-the-whole-program",
+   "title": "Test the whole program",
+   "intro": "<p>Each part works. Now test them together, from start to end. Use your success criteria as the list of things to check.</p>",
+   "terms": [
+    {
+     "term": "Iterative testing",
+     "say": "Testing each part while you build, fixing it, then testing again.",
+     "eg": "Test add() before you write find()",
+     "mark": "Test add()"
+    },
+    {
+     "term": "Final testing",
+     "say": "Testing the whole program when all the parts are together.",
+     "eg": "Add, save, quit, open again",
+     "mark": "open again"
+    },
+    {
+     "term": "Test plan",
+     "say": "A table of the tests you will run, with the data and the result you expect.",
+     "eg": "100 | extreme | Accepted",
+     "mark": "Accepted"
+    },
+    {
+     "term": "Expected result",
+     "say": "What the program should do with this test data. You work it out before running.",
+     "eg": "0 gives Accepted",
+     "mark": "Accepted"
+    },
+    {
+     "term": "Actual result",
+     "say": "What the program really did. If it is not the expected result, there is a bug.",
+     "eg": "0 gave Rejected",
+     "mark": "Rejected"
+    },
+    {
+     "term": "Logic error",
+     "say": "The program runs but gives the wrong answer.",
+     "eg": "a + b / 2",
+     "mark": "/"
+    }
+   ],
+   "steps": [
+    "<strong>Iterative testing:</strong> test each part when you write it, and fix it before you go on.",
+    "<strong>Final testing:</strong> test the whole program when all the parts are together.",
+    "Write the test plan first: what you do, and what you expect.",
+    "Include tests that use several parts, such as add, save, quit, open again and show.",
+    "When a test fails, find one bug and fix it. A debug print can help.",
+    "Then run <strong>all</strong> the tests again, because a fix can break something else.",
+    "At the end, go through the success criteria one by one."
+   ],
+   "images": [
+    {
+     "src": "python-course-2/cup-testing.svg",
+     "alt": "Iterative testing is a loop: write one part, test it, fix it, then write the next part. Final testing comes after it: all the parts together, tested from start to end with the success criteria",
+     "width": 640,
+     "height": 420,
+     "caption": "First test the parts, then the whole program."
+    }
+   ],
+   "example": {
+    "title": "the finished House Cup",
+    "intro": "<p>Click <strong>Try it</strong>. Use the menu: add a student, show the table, then save and look at the Files panel.</p>",
+    "code": [
+     "FILE = \"results.txt\"",
+     "houses = [\"Red\", \"Blue\",",
+     "          \"Green\"]",
+     "names = []",
+     "teams = []",
+     "pts = []",
+     "",
+     "def load():",
+     "    f = open(FILE, \"r\")",
+     "    for line in f:",
+     "        rec = line.strip()",
+     "        p = rec.split(\",\")",
+     "        names.append(p[0])",
+     "        teams.append(p[1])",
+     "        pts.append(int(p[2]))",
+     "    f.close()",
+     "",
+     "def get_name():",
+     "    n = input(\"Name: \")",
+     "    while n == \"\" or \",\" in n:",
+     "        print(\"Invalid\")",
+     "        n = input(\"Name: \")",
+     "    return n",
+     "",
+     "def get_house():",
+     "    h = input(\"House: \")",
+     "    while h not in houses:",
+     "        print(\"Invalid\")",
+     "        h = input(\"House: \")",
+     "    return h",
+     "",
+     "def get_points():",
+     "    while True:",
+     "        p = input(\"Points: \")",
+     "        if p.isdigit():",
+     "            p = int(p)",
+     "            if p <= 10:",
+     "                return p",
+     "        print(\"Invalid\")",
+     "",
+     "def add():",
+     "    names.append(get_name())",
+     "    teams.append(get_house())",
+     "    pts.append(get_points())",
+     "    print(\"Added\")",
+     "",
+     "def find():",
+     "    who = input(\"Find: \")",
+     "    found = False",
+     "    for i in range(len(pts)):",
+     "        if names[i] == who:",
+     "            found = True",
+     "            h = teams[i]",
+     "            print(h, pts[i])",
+     "    if not found:",
+     "        print(\"Not found\")",
+     "",
+     "def house_total(h):",
+     "    t = 0",
+     "    for i in range(len(pts)):",
+     "        if teams[i] == h:",
+     "            t = t + pts[i]",
+     "    return t",
+     "",
+     "def totals():",
+     "    best = 0",
+     "    for h in houses:",
+     "        t = house_total(h)",
+     "        print(h, t)",
+     "        if t > best:",
+     "            best = t",
+     "    for h in houses:",
+     "        t = house_total(h)",
+     "        if t == best:",
+     "            print(\"Winner\", h)",
+     "",
+     "def swap(a, i):",
+     "    t = a[i]",
+     "    a[i] = a[i + 1]",
+     "    a[i + 1] = t",
+     "",
+     "def sort_all():",
+     "    n = len(pts) - 1",
+     "    swapped = True",
+     "    while swapped:",
+     "        swapped = False",
+     "        for i in range(n):",
+     "            a = pts[i]",
+     "            b = pts[i + 1]",
+     "            if a < b:",
+     "                swap(pts, i)",
+     "                swap(names, i)",
+     "                swap(teams, i)",
+     "                swapped = True",
+     "",
+     "def show():",
+     "    sort_all()",
+     "    for i in range(len(pts)):",
+     "        n = names[i]",
+     "        p = pts[i]",
+     "        print(i + 1, n, p)",
+     "",
+     "def save():",
+     "    f = open(FILE, \"w\")",
+     "    for i in range(len(pts)):",
+     "        n = names[i]",
+     "        h = teams[i]",
+     "        p = pts[i]",
+     "        rec = f\"{n},{h},{p}\"",
+     "        f.write(rec + \"\\n\")",
+     "    f.close()",
+     "    print(\"Saved\")",
+     "",
+     "def menu():",
+     "    print(\"1 Add  2 Find\")",
+     "    print(\"3 Totals  4 Table\")",
+     "    print(\"5 Save  6 Quit\")",
+     "",
+     "load()",
+     "choice = \"\"",
+     "while choice != \"6\":",
+     "    menu()",
+     "    choice = input(\"Choice: \")",
+     "    if choice == \"1\":",
+     "        add()",
+     "    elif choice == \"2\":",
+     "        find()",
+     "    elif choice == \"3\":",
+     "        totals()",
+     "    elif choice == \"4\":",
+     "        show()",
+     "    elif choice == \"5\":",
+     "        save()",
+     "    elif choice != \"6\":",
+     "        print(\"Invalid\")",
+     "print(\"Goodbye\")"
+    ],
+    "vfiles": {
+     "results.txt": [
+      "Ana,Red,8",
+      "Ben,Blue,6",
+      "Cy,Green,9",
+      "Dee,Red,4",
+      "Eli,Blue,7"
+     ]
+    },
+    "explain": [
+     "The order of the parts: the file name and the lists, the procedures and functions, then the main program at the end.",
+     "Choice 3 shows <code>Red 12</code>, <code>Blue 13</code>, <code>Green 9</code> and <code>Winner Blue</code>.",
+     "The program saves only when the user chooses 5."
+    ]
+   },
+   "trace": [
+    {
+     "ask": "This search has a bug. Trace it to see why. The user types Ben.",
+     "code": [
+      "who = input()",
+      "for n in [\"Ana\", \"Ben\"]:",
+      "    if n == who:",
+      "        print(\"Yes\")",
+      "    else:",
+      "        print(\"Not found\")"
+     ],
+     "columns": [
+      "who",
+      "n",
+      "OUTPUT"
+     ],
+     "rows": [
+      [
+       "Ben",
+       "",
+       ""
+      ],
+      [
+       "",
+       "Ana",
+       "Not found"
+      ],
+      [
+       "",
+       "Ben",
+       "Yes"
+      ]
+     ],
+     "given": 1,
+     "explain": "Ben is in the list, but the program first shows Not found for Ana. The message must come after the loop."
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "for i in range(len(pts) - 1):",
+     "why": "The loop stops one student early, so the last one is not saved.",
+     "right": "for i in range(len(pts)):"
+    },
+    {
+     "wrong": "print(\"Winner\", win)",
+     "why": "One variable holds only one winner. In a tie the other winner is lost.",
+     "right": "if t == best: print(h)"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A test that marks itself",
+     "task": "<p>Call <code>double(6)</code> and compare it with the expected result, 12. Show <code>Pass</code> or <code>Fail</code>.</p>",
+     "starter": [
+      "def double(n):",
+      "    return n * 2",
+      "",
+      "# Write the Python here",
+      ""
+     ],
+     "solution": [
+      "def double(n):",
+      "    return n * 2",
+      "",
+      "if double(6) == 12:",
+      "    print(\"Pass\")",
+      "else:",
+      "    print(\"Fail\")"
+     ],
+     "explain": "<p>The actual result is 12, so it shows <code>Pass</code>.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Fix the search",
+     "task": "<p>This search shows <code>Not found</code> for every name that does not match. Fix it, so that it shows <code>Not found</code> only one time, and only when the name is not in the list.</p>",
+     "starter": [
+      "names = [\"Ana\", \"Ben\", \"Cy\"]",
+      "who = input(\"Find: \")",
+      "for n in names:",
+      "    if n == who:",
+      "        print(\"Yes\")",
+      "    else:",
+      "        print(\"Not found\")",
+      ""
+     ],
+     "solution": [
+      "names = [\"Ana\", \"Ben\", \"Cy\"]",
+      "who = input(\"Find: \")",
+      "found = False",
+      "for n in names:",
+      "    if n == who:",
+      "        found = True",
+      "        print(\"Yes\")",
+      "if not found:",
+      "    print(\"Not found\")"
+     ],
+     "explain": "<p>A flag remembers if the name was found. The message moves to the end.</p>"
+    },
+    {
+     "level": "Challenge",
+     "title": "No points yet",
+     "task": "<p>In this House Cup nobody has points. The program should show the three totals and then <code>No points yet</code>, not three winners. When there are points, it should show <code>Win</code> and the house. Write <code>totals()</code>.</p>",
+     "starter": [
+      "houses = [\"Red\", \"Blue\",",
+      "          \"Green\"]",
+      "teams = [\"Red\", \"Blue\"]",
+      "pts = [0, 0]",
+      "",
+      "def house_total(h):",
+      "    t = 0",
+      "    for i in range(len(pts)):",
+      "        if teams[i] == h:",
+      "            t = t + pts[i]",
+      "    return t",
+      "",
+      "# Write the Python here",
+      "",
+      "totals()",
+      ""
+     ],
+     "solution": [
+      "houses = [\"Red\", \"Blue\",",
+      "          \"Green\"]",
+      "teams = [\"Red\", \"Blue\"]",
+      "pts = [0, 0]",
+      "",
+      "def house_total(h):",
+      "    t = 0",
+      "    for i in range(len(pts)):",
+      "        if teams[i] == h:",
+      "            t = t + pts[i]",
+      "    return t",
+      "",
+      "def totals():",
+      "    b = 0",
+      "    for h in houses:",
+      "        t = house_total(h)",
+      "        print(h, t)",
+      "        if t > b:",
+      "            b = t",
+      "    if b == 0:",
+      "        print(\"No points yet\")",
+      "    for h in houses:",
+      "        t = house_total(h)",
+      "        if t == b and t > 0:",
+      "            print(\"Win\", h)",
+      "",
+      "totals()"
+     ],
+     "explain": "<p>If the best total is 0, no house has won anything.</p>"
+    }
+   ],
+   "remember": [
+    "Test each part when you build it, then test the whole program.",
+    "After you fix a bug, run the old tests again."
+   ]
+  }
+ ]
+}
