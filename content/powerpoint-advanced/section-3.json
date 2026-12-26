@@ -1,0 +1,2578 @@
+{
+ "lessons": [
+  {
+   "id": "fills-and-transparency",
+   "title": "Fills and Transparency",
+   "summary": "Fill a shape with a gradient, a picture or a texture, and make it see-through.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "More than one colour",
+     "html": "<p>A plain colour is often best. But a gradient can show depth, and a see-through shape can carry words over a picture.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Gradient fill",
+       "say": "A fill that changes slowly from one colour to another."
+      },
+      {
+       "word": "Texture",
+       "say": "A small picture that repeats inside a shape, such as wood or paper."
+      },
+      {
+       "word": "Transparency",
+       "say": "How much you can see through something. 0% is solid and 100% is invisible."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/four-kinds-of-fill.svg",
+      "alt": "Four kinds of fill. Solid: one colour. Gradient: slowly from one colour to another. Texture: a small picture that repeats, here wood. Transparent, 60 percent: you can see what is behind the shape",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Shape Format > Shape Fill",
+      "note": "For everything in one place, right-click the shape and choose <strong>Format Shape</strong>. Under <strong>Fill</strong> you find Solid, Gradient, Picture or texture, and the <strong>Transparency</strong> slider."
+     },
+     "cheat": [
+      {
+       "code": "Format Shape > Fill",
+       "say": "Solid, gradient, picture, texture"
+      },
+      {
+       "code": "Transparency 0%",
+       "say": "Solid"
+      },
+      {
+       "code": "Transparency 100%",
+       "say": "Invisible"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A dark box covers half of a photo. You want to see the photo through it. What do you change?",
+     "options": [
+      "Transparency",
+      "The outline",
+      "The shadow",
+      "The title"
+     ],
+     "answer": 0,
+     "explain": "Try 30% to 50%. The words in the box must stay easy to read.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Try the fills",
+     "html": "<p>Try it: click <strong>Shape Format</strong>. Choose each kind of <strong>Fill</strong>. Then go back to Solid fill and set the <strong>Transparency</strong> to 50.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Behind the glass",
+        "pics": [
+         {
+          "pic": "octopus",
+          "x": 9,
+          "y": 5,
+          "w": 15,
+          "h": 12.5,
+          "alt": "A red octopus"
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 9,
+          "y": 12,
+          "w": 15,
+          "h": 4,
+          "text": "Eight arms",
+          "fill": "darkblue",
+          "line": ""
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "fill"
+      ],
+      "adv": [
+       "effects"
+      ]
+     },
+     "remember": [
+      "Right-click a shape and choose Format Shape for all the fills.",
+      "Make a shape see-through when text or a picture is behind it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A shape has a transparency of 100%. What do you see?",
+     "options": [
+      "Only its outline and its words",
+      "A black shape",
+      "A white shape",
+      "Nothing at all, and it is deleted"
+     ],
+     "answer": 0,
+     "explain": "Only the fill is invisible. The shape, its outline and its words are still there.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "0% transparency is [[solid]].",
+      "100% is [[invisible]].",
+      "Two colours: a [[gradient]]",
+      "Wood or paper: a [[texture]]"
+     ],
+     "extra": [
+      "shadow",
+      "bevel"
+     ],
+     "explain": "The four fills are all in Format Shape."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: words on wood",
+     "html": "<p>The words are hard to read, because the texture is too busy.</p><ol><li>Give the shape a <strong>Gradient fill</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The deep tank",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 6,
+          "y": 6,
+          "w": 22,
+          "h": 9,
+          "text": "Turn off your flash",
+          "fill": "teal",
+          "line": "deep",
+          "ad": {
+           "fk": "wood"
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "fill"
+      ],
+      "adv": [
+       "effects"
+      ]
+     },
+     "hint": "Click Shape Format and choose Gradient fill in the list Fill.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The shape has a gradient fill",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "rect"
+       },
+       "want": {
+        "fk": "grad"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: The deep tank",
+      "[Set Rectangle 2, slide 1: Fill Gradient fill]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a label over a photo",
+     "html": "<ol><li>Give the dark blue box a transparency between <strong>30%</strong> and <strong>50%</strong>.</li><li>Keep the solid fill.</li><li>Save as <strong>octopus-label</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Behind the glass",
+        "pics": [
+         {
+          "pic": "octopus",
+          "x": 9,
+          "y": 5,
+          "w": 15,
+          "h": 12.5,
+          "alt": "A red octopus"
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 9,
+          "y": 12,
+          "w": 15,
+          "h": 4,
+          "text": "Eight arms",
+          "fill": "darkblue",
+          "line": ""
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "fill"
+      ],
+      "adv": [
+       "effects"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Type the number in the box Transparency and press Enter.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The box has a transparency from 30% to 50%",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "rect"
+       },
+       "key": "tr",
+       "is": [
+        30,
+        35,
+        40,
+        45,
+        50
+       ]
+      },
+      {
+       "type": "adv",
+       "label": "It still has a solid fill",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "rect"
+       },
+       "want": {
+        "fk": "solid"
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as octopus-label in the Level 3 folder",
+       "fail": "Save the presentation as octopus-label in the Level 3 folder. Now the file {got}.",
+       "name": "octopus-label",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Behind the glass",
+      "[Set Rectangle 2, slide 1: Transparency 40%]",
+      "[Save as octopus-label in Level 3]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shadows-and-3-d-effects",
+   "title": "Shadows and 3-D Effects",
+   "summary": "Add depth to a shape, and know when to stop.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A little depth",
+     "html": "<p>A soft shadow lifts a shape from the slide. A bevel makes it look like a button. Too many effects make a slide look old and busy.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Shadow",
+       "say": "A dark, soft copy behind an object, so that it seems to float."
+      },
+      {
+       "word": "Bevel",
+       "say": "An effect that makes the edges of a shape look raised."
+      },
+      {
+       "word": "3-D rotation",
+       "say": "An effect that turns a flat shape, so that you see it from the side."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/shadow-bevel-rotation.svg",
+      "alt": "Three effects on a blue rectangle. Shadow: it seems to float. Bevel: it has raised edges. Rotation: you see it from the side",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Shape Format > Shape Effects",
+      "note": "Choose <strong>Shadow</strong>, <strong>Bevel</strong> or <strong>3-D Rotation</strong>. The options are at the end of each list. For the depth of a shape, use <strong>3-D Format</strong> in the Format Shape pane."
+     },
+     "cheat": [
+      {
+       "code": "Shape Effects > Shadow",
+       "say": "Outer, Inner, Perspective"
+      },
+      {
+       "code": "Shape Effects > Bevel",
+       "say": "Raised edges, like a button"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which shape looks like something you can press?",
+     "options": [
+      "One with a bevel",
+      "One with no outline",
+      "One with 80% transparency",
+      "One with a gradient"
+     ],
+     "answer": 0,
+     "explain": "Raised edges look like a real button. Use it for action buttons.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Compare them",
+     "html": "<p>Try it: give each rule another effect in <strong>Shape Format</strong>. Then decide: which one would you use on all three?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Three rules",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 2.5,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Walk",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 13,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Whisper",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 23.5,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Wait",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "effects"
+      ],
+      "tools": [
+       "fill"
+      ]
+     },
+     "remember": [
+      "Use one effect, and the same one on every shape.",
+      "Effects must never make words hard to read."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Three boxes in a row have three different shadows. How does it look?",
+     "options": [
+      "Untidy",
+      "Professional",
+      "Easier to read",
+      "The same as before"
+     ],
+     "answer": 0,
+     "explain": "Different shadows look like different lights. One effect for all is better.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the advice.",
+     "code": [
+      "Use [[one]] effect.",
+      "Use the [[same]] one everywhere.",
+      "Never on [[small]] text.",
+      "A [[bevel]] fits a button."
+     ],
+     "extra": [
+      "ten",
+      "footer"
+     ],
+     "explain": "Effects support the message. They are not the message."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: one is different",
+     "html": "<p>Two boxes have an <strong>Outer</strong> shadow. The one in the middle is turned to the side.</p><ol><li>Take the 3-D effect away from <strong>Whisper</strong>.</li><li>Give it the same shadow as the others.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Three rules",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 2.5,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Walk",
+          "fill": "teal",
+          "line": "deep",
+          "ad": {
+           "sh": "outer"
+          }
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 13,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Whisper",
+          "fill": "teal",
+          "line": "deep",
+          "ad": {
+           "d3": "rot"
+          }
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 23.5,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Wait",
+          "fill": "teal",
+          "line": "deep",
+          "ad": {
+           "sh": "outer"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "effects"
+      ],
+      "tools": [
+       "fill"
+      ]
+     },
+     "hint": "Choose Rectangle 3 in the list Object.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "Whisper has the outer shadow and no 3-D effect",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "id": 3
+       },
+       "want": {
+        "sh": "outer",
+        "d3": null
+       }
+      },
+      {
+       "type": "adv",
+       "label": "Walk is the same as before",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "id": 2
+       },
+       "want": {
+        "sh": "outer"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "Wait is the same as before",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "id": 4
+       },
+       "want": {
+        "sh": "outer"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Three rules",
+      "[Set Rectangle 3, slide 1: Shadow Outer; 3-D effect none]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three buttons",
+     "html": "<ol><li>Give all three boxes a <strong>Bevel</strong>.</li><li>Use no shadow.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Three rules",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 2.5,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Walk",
+          "fill": "teal",
+          "line": "deep",
+          "ad": {
+           "sh": "persp"
+          }
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 13,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Whisper",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 23.5,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Wait",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "effects"
+      ],
+      "tools": [
+       "fill"
+      ]
+     },
+     "hint": "Change the Object at the top of the box, then set the effect. In lesson 3 you learn a faster way.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "Walk has a bevel and no shadow",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "id": 2
+       },
+       "want": {
+        "d3": "bevel",
+        "sh": null
+       }
+      },
+      {
+       "type": "adv",
+       "label": "Whisper has a bevel and no shadow",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "id": 3
+       },
+       "want": {
+        "d3": "bevel",
+        "sh": null
+       }
+      },
+      {
+       "type": "adv",
+       "label": "Wait has a bevel and no shadow",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "id": 4
+       },
+       "want": {
+        "d3": "bevel",
+        "sh": null
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Three rules",
+      "[Set Rectangle 2, slide 1: 3-D effect Bevel; Shadow none]",
+      "[Set Rectangle 3, slide 1: 3-D effect Bevel]",
+      "[Set Rectangle 4, slide 1: 3-D effect Bevel]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: all of them",
+      "note": "When the task says all three, check each one. The first one here also had a shadow."
+     }
+    }
+   ]
+  },
+  {
+   "id": "format-painter-and-default-shape",
+   "title": "Format Painter and Default Shape",
+   "summary": "Give many shapes the same look in seconds.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Do not repeat ten clicks",
+     "html": "<p>You made one shape look perfect. Copy its look to the others. For all the shapes you still have to draw, set a default.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Format Painter",
+       "say": "Copies the look of one object to another."
+      },
+      {
+       "word": "Set as Default Shape",
+       "say": "Gives every new shape in this presentation the same look."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/format-painter.svg",
+      "alt": "Before: a purple box with the word Owl and a grey box with the word Moth. Format Painter copies the look. After: the Moth box is purple too, with the same outline and font. The words, the size and the place stay",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Home > Format Painter",
+      "note": "Click the object with the good look first. For the default: right-click a shape and choose <strong>Set as Default Shape</strong>. It works for this presentation only.",
+      "win": "Ctrl + Shift + C, then Ctrl + Shift + V"
+     },
+     "cheat": [
+      {
+       "code": "Home > Format Painter",
+       "say": "One click: one object. Double-click: many"
+      },
+      {
+       "code": "Right-click > Set as Default Shape",
+       "say": "For new shapes in this file"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the Format Painter copy?",
+     "options": [
+      "Colours, outline, font and effects",
+      "The words",
+      "The size and the place",
+      "The animation"
+     ],
+     "answer": 0,
+     "explain": "Only the look. For an animation there is the Animation Painter.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Paint",
+     "html": "<p>Try it: click <strong>Format Painter</strong>. Take the look of <strong>Rounded Rectangle 2</strong> and give it to number 3 and number 4.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Every morning",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 2.5,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Feed",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "wt": 3
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 13,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Clean",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "round",
+          "id": 4,
+          "x": 23.5,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Check",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "painter"
+      ],
+      "tools": [
+       "fill"
+      ]
+     },
+     "remember": [
+      "Click the Format Painter once for one object.",
+      "Double-click it for many objects, and press Esc to stop."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You set a default shape. What happens to the shapes that are on the slides already?",
+     "options": [
+      "Nothing",
+      "They all change",
+      "They are deleted",
+      "Only the first one changes"
+     ],
+     "answer": 0,
+     "explain": "The default is for new shapes only. Use the Format Painter for the old ones.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps for many objects.",
+     "code": [
+      "1. Click the [[good]] shape.",
+      "2. [[Double-click]] the painter.",
+      "3. Click the [[other]] shapes.",
+      "4. Press [[Esc]]."
+     ],
+     "extra": [
+      "Delete",
+      "Enter"
+     ],
+     "explain": "Esc puts the painter away."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: painted the wrong way",
+     "html": "<p>The purple look is right. <strong>Check</strong> should have it too, but it is still plain.</p><ol><li>Copy the look of <strong>Feed</strong> to <strong>Check</strong>. The words must stay.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Every morning",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 2.5,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Feed",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "wt": 3
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 13,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Clean",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "wt": 3
+         },
+         {
+          "shape": "round",
+          "id": 4,
+          "x": 23.5,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Check",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "painter"
+      ],
+      "tools": [
+       "fill"
+      ]
+     },
+     "hint": "Take the look of Rounded Rectangle 2 and give it to Rounded Rectangle 4.",
+     "checks": [
+      {
+       "type": "exact",
+       "label": "Check has the purple fill and its own word",
+       "fail": "Rounded Rectangle 4 {got}.",
+       "slide": 1,
+       "of": {
+        "id": 4
+       },
+       "fill": "purple",
+       "says": "Check",
+       "wt": 3
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Every morning",
+      "[Format Painter, slide 1: from Rounded Rectangle 2 to Rounded Rectangle 4]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the look of the team",
+     "html": "<ol><li>Copy the look of <strong>Feed</strong> to the other two shapes.</li><li>Set <strong>Feed</strong> as the default shape.</li><li>Insert a new <strong>Oval</strong>. Does it have the same look?</li><li>Save as <strong>morning-jobs</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Every morning",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 2.5,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Feed",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "wt": 3
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 13,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Clean",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "round",
+          "id": 4,
+          "x": 23.5,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Check",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "painter",
+       "default"
+      ],
+      "tools": [
+       "shape",
+       "fill",
+       "outline",
+       "place",
+       "size"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Set the default before you insert the oval.",
+     "checks": [
+      {
+       "type": "exact",
+       "label": "Clean has the look of Feed",
+       "fail": "Rounded Rectangle 3 {got}.",
+       "slide": 1,
+       "of": {
+        "id": 3
+       },
+       "fill": "purple",
+       "says": "Clean"
+      },
+      {
+       "type": "exact",
+       "label": "Check has the look of Feed",
+       "fail": "Rounded Rectangle 4 {got}.",
+       "slide": 1,
+       "of": {
+        "id": 4
+       },
+       "fill": "purple",
+       "says": "Check"
+      },
+      {
+       "type": "defshape",
+       "label": "Feed is the default shape",
+       "fail": "{got}.",
+       "is": {
+        "fill": "purple",
+        "wt": 3
+       }
+      },
+      {
+       "type": "exact",
+       "label": "There is a new oval with this look",
+       "fail": "The oval {got}.",
+       "slide": 1,
+       "of": {
+        "kind": "oval"
+       },
+       "fill": "purple"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as morning-jobs in the Level 3 folder",
+       "fail": "Save the presentation as morning-jobs in the Level 3 folder. Now the file {got}.",
+       "name": "morning-jobs",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Every morning",
+      "[Insert Oval on slide 1]",
+      "[Shape Oval 5, slide 1: Fill Purple, Outline Black, Weight 3 pt]",
+      "[Format Painter, slide 1: from Rounded Rectangle 2 to Rounded Rectangle 3]",
+      "[Format Painter, slide 1: from Rounded Rectangle 2 to Rounded Rectangle 4]",
+      "[Set as Default Shape: Rounded Rectangle 2, slide 1]",
+      "[Save as morning-jobs in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: before or after?",
+      "note": "The order counts. A default shape works only for the shapes that you draw after it."
+     }
+    }
+   ]
+  },
+  {
+   "id": "change-the-colours-of-a-picture",
+   "title": "Change the Colours of a Picture",
+   "summary": "Make a picture brighter, greyer or paler, and bring it back.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Repair and restyle",
+     "html": "<p>A dark photo needs brightness. A set of photos looks calm when all are in grayscale. A pale picture can stand behind text.</p><!--term--><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Corrections",
+       "say": "The button for the brightness and the contrast of a picture."
+      },
+      {
+       "word": "Recolor",
+       "say": "Gives a picture another style, such as grayscale."
+      },
+      {
+       "word": "Washout",
+       "say": "A very pale version of a picture. It is good behind text."
+      },
+      {
+       "word": "Reset Picture",
+       "say": "Takes away all the changes to the look of a picture."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/picture-colours.svg",
+      "alt": "The same picture of the sea with four looks: the original, brightness plus 40 percent, grayscale, and washout, which is very pale and good behind text",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Picture Format > Corrections and Color",
+      "note": "<strong>Color</strong> has <strong>Recolor</strong> with Grayscale, Sepia, Washout and Black and White. <strong>Reset Picture</strong> is on the same tab."
+     },
+     "cheat": [
+      {
+       "code": "Picture Format > Corrections",
+       "say": "Brightness and contrast"
+      },
+      {
+       "code": "Picture Format > Color > Recolor",
+       "say": "Grayscale, Washout, Sepia, Black and White"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want big words on top of a photo. What helps most?",
+     "options": [
+      "Washout",
+      "More contrast",
+      "Sepia",
+      "A shadow"
+     ],
+     "answer": 0,
+     "explain": "The picture becomes very pale, so dark words are easy to read.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Play with the sea",
+     "html": "<p>Try it: click <strong>Picture Format</strong>. Set the brightness to 40. Then try each <strong>Recolor</strong>. At the end, click <strong>Reset Picture</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "By the sea",
+        "pics": [
+         {
+          "pic": "sailboat",
+          "x": 3,
+          "y": 5,
+          "w": 14,
+          "h": 12,
+          "alt": "A small boat on the sea"
+         },
+         {
+          "pic": "octopus",
+          "x": 18,
+          "y": 5,
+          "w": 13,
+          "h": 12,
+          "alt": "A red octopus"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "picture"
+      ],
+      "tools": [
+       "alt"
+      ]
+     },
+     "remember": [
+      "Use Washout for a picture behind text.",
+      "Reset Picture brings the first look back."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You made a picture grey and saved the file. Can you get the colours back tomorrow?",
+     "options": [
+      "Yes, with Reset Picture",
+      "No, they are gone",
+      "Only with a new photo",
+      "Only before you save"
+     ],
+     "answer": 0,
+     "explain": "PowerPoint keeps the original picture in the file.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Which one do you need?",
+     "code": [
+      "Too dark: [[brightness]]",
+      "Too flat: [[contrast]]",
+      "Behind text: [[washout]]",
+      "All changes away: [[reset]]"
+     ],
+     "extra": [
+      "crop",
+      "shadow"
+     ],
+     "explain": "Four problems, four tools."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a stormy picture",
+     "html": "<p>The boat is much too dark, because somebody set the brightness to -60%.</p><ol><li>Give the boat its first look again.</li><li>Leave the octopus as it is.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "By the sea",
+        "pics": [
+         {
+          "pic": "sailboat",
+          "x": 3,
+          "y": 5,
+          "w": 14,
+          "h": 12,
+          "alt": "A small boat on the sea",
+          "ad": {
+           "br": -60
+          }
+         },
+         {
+          "pic": "octopus",
+          "x": 18,
+          "y": 5,
+          "w": 13,
+          "h": 12,
+          "alt": "A red octopus",
+          "ad": {
+           "rc": "gray"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "picture"
+      ],
+      "tools": [
+       "alt"
+      ]
+     },
+     "hint": "Choose the boat in the list Object. Then click Reset Picture.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The boat has its own colours",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "sailboat"
+       },
+       "want": {
+        "br": 0,
+        "ct": 0,
+        "rc": null
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The octopus is still grey",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "octopus"
+       },
+       "want": {
+        "rc": "gray"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: By the sea",
+      "[Set Sailing boat, slide 1: Brightness 0%]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two calm pictures",
+     "html": "<ol><li>Give <strong>both</strong> pictures the Recolor <strong>Grayscale</strong>.</li><li>Give the boat a brightness of <strong>20%</strong> and a contrast of <strong>10%</strong>.</li><li>Save as <strong>grey-sea</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "By the sea",
+        "pics": [
+         {
+          "pic": "sailboat",
+          "x": 3,
+          "y": 5,
+          "w": 14,
+          "h": 12,
+          "alt": "A small boat on the sea"
+         },
+         {
+          "pic": "octopus",
+          "x": 18,
+          "y": 5,
+          "w": 13,
+          "h": 12,
+          "alt": "A red octopus"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "picture"
+      ],
+      "tools": [
+       "alt"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Do the boat first. Then change the Object to Octopus.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The boat is grey, with 20% and 10%",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "sailboat"
+       },
+       "want": {
+        "rc": "gray",
+        "br": 20,
+        "ct": 10
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The octopus is grey",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "octopus"
+       },
+       "want": {
+        "rc": "gray"
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as grey-sea in the Level 3 folder",
+       "fail": "Save the presentation as grey-sea in the Level 3 folder. Now the file {got}.",
+       "name": "grey-sea",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: By the sea",
+      "[Set Sailing boat, slide 1: Recolor Grayscale; Brightness 20%; Contrast 10%]",
+      "[Set Octopus, slide 1: Recolor Grayscale]",
+      "[Save as grey-sea in Level 3]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guides-and-equal-spaces",
+   "title": "Guides, Gridlines and Equal Spaces",
+   "summary": "Line things up with help lines, and share the space on a slide.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Do not trust your eyes",
+     "html": "<p>Two boxes can look level and still be 2 mm apart. Gridlines and guides show the truth, and Distribute makes the spaces equal.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Gridlines",
+       "say": "Thin lines over the slide, like squared paper."
+      },
+      {
+       "word": "Guides",
+       "say": "Lines that you can move, to line things up."
+      },
+      {
+       "word": "Align to Slide",
+       "say": "The setting that measures from the edges of the slide."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/guides-and-equal-spaces.svg",
+      "alt": "A slide with a grey grid, two orange guides through the middle and three boxes. The spaces between the boxes and at the two edges are all the same. Gridlines and guides never show in the slide show",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "View > Gridlines and Guides",
+      "note": "Then <strong>Shape Format</strong> &gt; <strong>Align</strong> &gt; <strong>Align to Slide</strong>, and after that <strong>Distribute Horizontally</strong>. In <strong>Grid Settings</strong> you can tick <strong>Snap objects to grid</strong>. Hold <kbd>Alt</kbd> while you drag to move without snapping.",
+      "win": "Alt + F9 for the guides"
+     },
+     "cheat": [
+      {
+       "code": "View > Guides",
+       "say": "Lines you can drag"
+      },
+      {
+       "code": "Align to Slide, then Distribute",
+       "say": "The edges of the slide count too"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Do people see the guides in the slide show?",
+     "options": [
+      "No, never",
+      "Yes, always",
+      "Only on paper",
+      "Only on slide 1"
+     ],
+     "answer": 0,
+     "explain": "They are only for you, while you work.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Share the space",
+     "html": "<p>Try it:</p><ol><li>Click <strong>Show</strong> and tick <strong>Gridlines</strong> and <strong>Guides</strong>.</li><li>Click <strong>Align to Slide</strong>, then <strong>Distribute Horizontally</strong>. Look at the spaces at the edges.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Opening hours",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 1,
+          "y": 8,
+          "w": 5,
+          "h": 4,
+          "text": "Morning",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 7,
+          "y": 8,
+          "w": 5,
+          "h": 4,
+          "text": "Noon",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 25,
+          "y": 8,
+          "w": 5,
+          "h": 4,
+          "text": "Evening",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "view",
+       "arrange"
+      ],
+      "tools": [
+       "place",
+       "size",
+       "lineup"
+      ]
+     },
+     "after": "<p>In this practice editor, objects do not snap to the grid. In PowerPoint you can turn that on in Grid Settings.</p>",
+     "remember": [
+      "Select all the objects first.",
+      "Turn on Align to Slide when the edges count too."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Three boxes are far on the left. You choose Distribute Horizontally without Align to Slide. What moves?",
+     "options": [
+      "Only the box in the middle",
+      "All three",
+      "The first and the last",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "The first and the last box stay. The middle one gets equal spaces. With Align to Slide, all three move.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "1. [[Select]] all the shapes.",
+      "2. Align > Align to [[Slide]].",
+      "3. [[Distribute]] Horizontally.",
+      "4. Check with the [[guides]]."
+     ],
+     "extra": [
+      "Delete",
+      "Notes"
+     ],
+     "explain": "Without step 2, the edges do not count."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a hole on the right",
+     "html": "<p>The three boxes have equal spaces between them, but a big empty space on the right.</p><ol><li>Spread them over the whole slide, with the same space at the edges.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Opening hours",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 1,
+          "y": 8,
+          "w": 5,
+          "h": 4,
+          "text": "Morning",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 7,
+          "y": 8,
+          "w": 5,
+          "h": 4,
+          "text": "Noon",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 13,
+          "y": 8,
+          "w": 5,
+          "h": 4,
+          "text": "Evening",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "view",
+       "arrange"
+      ],
+      "tools": [
+       "place",
+       "size",
+       "lineup"
+      ]
+     },
+     "hint": "Use the box Align to Slide.",
+     "checks": [
+      {
+       "type": "spread",
+       "label": "All four spaces are the same",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "rect"
+       },
+       "min": 3,
+       "edges": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Opening hours",
+      "[Distribute on slide 1: Horizontally, Align to Slide]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: an even row",
+     "html": "<ol><li>Line up the three boxes at the <strong>top</strong>. (Align &gt; Align Top)</li><li>Spread them over the slide with equal spaces, also at the edges.</li><li>Turn on the <strong>guides</strong> to check.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Opening hours",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 1,
+          "y": 7,
+          "w": 6,
+          "h": 4,
+          "text": "Morning",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 9,
+          "y": 8.2,
+          "w": 6,
+          "h": 4,
+          "text": "Noon",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 26,
+          "y": 7.6,
+          "w": 6,
+          "h": 4,
+          "text": "Evening",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "view",
+       "arrange"
+      ],
+      "tools": [
+       "place",
+       "size",
+       "lineup"
+      ]
+     },
+     "hint": "To select all three, hold Shift and click each one, or drag a box around them. Then use Align.",
+     "checks": [
+      {
+       "type": "row",
+       "label": "The boxes are level",
+       "fail": "The boxes {got}.",
+       "slide": 1,
+       "of": [
+        {
+         "id": 2
+        },
+        {
+         "id": 3
+        },
+        {
+         "id": 4
+        }
+       ],
+       "min": 3
+      },
+      {
+       "type": "spread",
+       "label": "All four spaces are the same",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "rect"
+       },
+       "min": 3,
+       "edges": true
+      },
+      {
+       "type": "adv",
+       "label": "The guides are on",
+       "fail": "{got}.",
+       "key": "gd",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Opening hours",
+      "[Align Top, slide 1: Rectangle 2 + Rectangle 3 + Rectangle 4]",
+      "[Distribute on slide 1: Horizontally, Align to Slide]",
+      "[Set presentation: Guides on]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: relative to what?",
+      "note": "ICDL-style tasks say <strong>relative to the slide</strong> or <strong>relative to each other</strong>. Relative to the slide means: turn on Align to Slide."
+     }
+    }
+   ]
+  },
+  {
+   "id": "change-the-parts-of-a-drawing",
+   "title": "Change the Parts of a Drawing",
+   "summary": "Turn an .svg drawing into shapes, and give each part its own colour.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Drawings you can take apart",
+     "html": "<p>A photo is made of dots. An .svg drawing is made of shapes. PowerPoint can turn it into real shapes, and then you can change one part.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": ".svg",
+       "say": "A drawing made of shapes, not dots. It stays sharp at every size."
+      },
+      {
+       "word": "Convert to Shape",
+       "say": "Turns an .svg drawing into PowerPoint shapes that you can change."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/svg-to-shapes.svg",
+      "alt": "On the left an .svg drawing of a fish: one object, with one colour setting. On the right the same drawing after Convert to Shape: the body, the tail and the fin are separate shapes, and the tail has another colour",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Graphics Format > Convert to Shape",
+      "note": "Then ungroup the drawing with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> and click one part. If PowerPoint asks about a Microsoft Office drawing, choose <strong>Yes</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Graphics Format > Convert to Shape",
+       "say": "The drawing becomes a group of shapes"
+      },
+      {
+       "code": "Ctrl + Shift + G",
+       "say": "Ungroup, then click one part"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does an .svg stay sharp when you make it very big?",
+     "options": [
+      "It is made of shapes, not dots",
+      "It has more dots",
+      "PowerPoint repairs it",
+      "It is always small"
+     ],
+     "answer": 0,
+     "explain": "The computer draws the shapes again at each size.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "A two-colour fish",
+     "html": "<p>Try it: click <strong>Graphics Format</strong>. Tick <strong>Convert to Shape</strong>. Two new lists appear. Give the fins another colour.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our logo",
+        "pics": [
+         {
+          "pic": "fishsvg",
+          "x": 11,
+          "y": 6,
+          "w": 12,
+          "h": 8,
+          "alt": "A drawing of a fish"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "svg"
+      ],
+      "tools": [
+       "size",
+       "place"
+      ]
+     },
+     "remember": [
+      "Convert an .svg to shapes to change its parts.",
+      "Keep the file: after converting, it is not an .svg any more."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Can you use Convert to Shape on a photo (.jpg)?",
+     "options": [
+      "No, a photo has no shapes inside",
+      "Yes, always",
+      "Yes, if it is small",
+      "Only in the slide show"
+     ],
+     "answer": 0,
+     "explain": "It works for drawings such as .svg files. A photo stays a picture.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "1. Insert the [[.svg]] file.",
+      "2. [[Convert]] to Shape.",
+      "3. [[Ungroup]] it.",
+      "4. Click one [[part]]."
+     ],
+     "extra": [
+      "Print",
+      "Crop"
+     ],
+     "explain": "Group the parts again at the end, so that nothing gets lost."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: it is still one object",
+     "html": "<p>The fins should be <strong>Blue</strong>, but the drawing is still an .svg.</p><ol><li>Convert it to shapes.</li><li>Make the fins <strong>Blue</strong>. The body stays orange.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our logo",
+        "pics": [
+         {
+          "pic": "fishsvg",
+          "x": 11,
+          "y": 6,
+          "w": 12,
+          "h": 8,
+          "alt": "A drawing of a fish"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "svg"
+      ],
+      "tools": [
+       "size",
+       "place"
+      ]
+     },
+     "hint": "Tick Convert to Shape first. The colours come after that.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The drawing is converted to shapes",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "fishsvg"
+       },
+       "want": {
+        "cv": true
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The body is orange and the fins are blue",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "fishsvg"
+       },
+       "want": {
+        "p1": "orange",
+        "p2": "blue"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Our logo",
+      "[Set Fish drawing, slide 1: Convert to Shape on; Colour of the fins Blue]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the night fish",
+     "html": "<ol><li>Convert the drawing to shapes.</li><li>Body: <strong>Purple</strong>. Fins: <strong>Yellow</strong>.</li><li>Save as <strong>night-fish</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Night tour",
+        "pics": [
+         {
+          "pic": "fishsvg",
+          "x": 11,
+          "y": 6,
+          "w": 12,
+          "h": 8,
+          "alt": "A drawing of a fish"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "svg"
+      ],
+      "tools": [
+       "size",
+       "place"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Two lists, two colours.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "It is converted",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "fishsvg"
+       },
+       "want": {
+        "cv": true
+       }
+      },
+      {
+       "type": "adv",
+       "label": "Purple body and yellow fins",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "fishsvg"
+       },
+       "want": {
+        "p1": "purple",
+        "p2": "yellow"
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as night-fish in the Level 3 folder",
+       "fail": "Save the presentation as night-fish in the Level 3 folder. Now the file {got}.",
+       "name": "night-fish",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Night tour",
+      "[Set Fish drawing, slide 1: Convert to Shape on; Colour of the body Purple; Colour of the fins Yellow]",
+      "[Save as night-fish in Level 3]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "save-an-object-as-a-picture",
+   "title": "Save an Object as a Picture",
+   "summary": "Use a drawing from your slide in other programs.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Out of PowerPoint",
+     "html": "<p>You made a logo from shapes. Now you need it in a letter and on a website. Save it as a picture file.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Save as Picture",
+       "say": "The command that saves one object as a picture file."
+      },
+      {
+       "word": ".png",
+       "say": "A picture file for drawings. Its background can be see-through."
+      },
+      {
+       "word": ".jpg",
+       "say": "A picture file for photos. It is small, but it has no see-through background."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/which-picture-file.svg",
+      "alt": "Which file type? .png: drawings and logos, the background can be see-through. .jpg: photos, small files, no see-through background. .gif: few colours, can move. .svg: drawings that stay sharp at every size",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "note": "Look at the folder before you click <strong>Save</strong>. For a whole slide: <strong>File</strong> &gt; <strong>Save As</strong>, choose PNG or JPEG, then <strong>Just This One</strong>.",
+      "mouse": "Right-click the object, then choose Save as Picture"
+     },
+     "cheat": [
+      {
+       "code": "Right-click > Save as Picture",
+       "say": "One object"
+      },
+      {
+       "code": ".png",
+       "say": "Drawings, see-through background"
+      },
+      {
+       "code": ".jpg",
+       "say": "Photos"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Your round logo must have no white corners on a blue page. Which file type?",
+     "options": [
+      ".png",
+      ".jpg",
+      ".bmp",
+      ".txt"
+     ],
+     "answer": 0,
+     "explain": "A .jpg fills the corners with white. A .png can leave them see-through.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Save it",
+     "html": "<p>Try it: click <strong>Save as Picture</strong>. Choose a type, type a name and save. Do it with two types.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our logo",
+        "pics": [
+         {
+          "pic": "fishsvg",
+          "x": 11,
+          "y": 6,
+          "w": 12,
+          "h": 8,
+          "alt": "A drawing of a fish",
+          "ad": {
+           "cv": true,
+           "p2": "blue"
+          }
+         },
+         {
+          "shape": "oval",
+          "id": 3,
+          "x": 2,
+          "y": 6,
+          "w": 7,
+          "h": 7,
+          "text": "Star tour",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "savepic"
+      ],
+      "tools": [
+       "size",
+       "place"
+      ]
+     },
+     "remember": [
+      "Choose .png for drawings and logos.",
+      "Choose .jpg for photos."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You save a photo of a beach as .png and as .jpg. Which file is usually bigger?",
+     "options": [
+      "The .png",
+      "The .jpg",
+      "They are the same",
+      "The one with the longer name"
+     ],
+     "answer": 0,
+     "explain": "A .jpg makes photos small. A .png keeps every dot.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Which type?",
+     "code": [
+      "A holiday photo: [[.jpg]]",
+      "A logo: [[.png]]",
+      "A moving picture: [[.gif]]",
+      "Sharp at every size: [[.svg]]"
+     ],
+     "extra": [
+      ".pptx",
+      ".txt"
+     ],
+     "explain": "Think about the use before you save."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: white corners",
+     "html": "<p>Somebody saved the oval as a .jpg, and now it has white corners.</p><ol><li>Save <strong>Oval 3</strong> again as a <strong>PNG</strong> with the name <strong>star-tour</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our logo",
+        "pics": [
+         {
+          "pic": "fishsvg",
+          "x": 11,
+          "y": 6,
+          "w": 12,
+          "h": 8,
+          "alt": "A drawing of a fish"
+         },
+         {
+          "shape": "oval",
+          "id": 3,
+          "x": 2,
+          "y": 6,
+          "w": 7,
+          "h": 7,
+          "text": "Star tour",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "savepic"
+      ],
+      "tools": [
+       "size",
+       "place"
+      ],
+      "ad": {
+       "sp": [
+        [
+         "jpg",
+         "Oval 3",
+         "star-tour"
+        ]
+       ]
+      }
+     },
+     "hint": "Choose Oval 3 in the list Object. Choose PNG.",
+     "checks": [
+      {
+       "type": "savedpic",
+       "label": "The oval is saved as star-tour.png",
+       "fail": "{got}.",
+       "t": "png",
+       "of": "Oval",
+       "n": "star-tour"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Our logo",
+      "[Save as Picture, slide 1: Oval 3 as star-tour.png]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two files",
+     "html": "<ol><li>Save the <strong>fish drawing</strong> as a PNG with the name <strong>fish</strong>.</li><li>Save the <strong>boat</strong> as a JPEG with the name <strong>boat</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Pictures for the website",
+        "pics": [
+         {
+          "pic": "fishsvg",
+          "x": 2,
+          "y": 6,
+          "w": 12,
+          "h": 8,
+          "alt": "A drawing of a fish"
+         },
+         {
+          "pic": "sailboat",
+          "x": 18,
+          "y": 5,
+          "w": 14,
+          "h": 12,
+          "alt": "A small boat"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "savepic"
+      ],
+      "tools": [
+       "size",
+       "place"
+      ]
+     },
+     "hint": "Check the object, the type and the name each time.",
+     "checks": [
+      {
+       "type": "savedpic",
+       "label": "The fish is saved as fish.png",
+       "fail": "{got}.",
+       "t": "png",
+       "of": "Fish",
+       "n": "fish"
+      },
+      {
+       "type": "savedpic",
+       "label": "The boat is saved as boat.jpg",
+       "fail": "{got}.",
+       "t": "jpg",
+       "of": "Sailing",
+       "n": "boat"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Pictures for the website",
+      "[Save as Picture, slide 1: Fish drawing as fish.png]",
+      "[Save as Picture, slide 1: Sailing boat as boat.jpg]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: exact file names",
+      "note": "Type the name as in the task. The ending comes from the type that you choose."
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-3-quiz-and-project",
+   "title": "Section 3 Quiz and Project",
+   "summary": "Test yourself, then design the slides for a night in the wood.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>Now you can:</p><ul><li>use gradients, textures and transparency</li><li>add one good effect</li><li>copy a look and set a default</li><li>change the colours of a picture</li><li>share the space on a slide</li><li>change an .svg drawing and save a picture</li></ul><p>This lesson has a short quiz and a project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is 100% transparency?",
+     "options": [
+      "An invisible fill",
+      "A solid fill",
+      "A gradient",
+      "A shadow"
+     ],
+     "answer": 0,
+     "explain": "0% is solid and 100% is invisible.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "The Format Painter copies the words too.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. It copies only the look."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which command makes a picture very pale?",
+     "options": [
+      "Washout",
+      "Bevel",
+      "Convert to Shape",
+      "Distribute"
+     ],
+     "answer": 0,
+     "explain": "It is in Picture Format > Color > Recolor.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You want the same space between the boxes and at the edges of the slide. What do you turn on first?",
+     "options": [
+      "Align to Slide",
+      "Gridlines",
+      "Set as Default Shape",
+      "Format Painter"
+     ],
+     "answer": 0,
+     "explain": "Then Distribute uses the edges of the slide too.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which file can have a see-through background?",
+     "options": [
+      ".png",
+      ".jpg",
+      ".bmp",
+      ".docx"
+     ],
+     "answer": 0,
+     "explain": "Use it for logos and drawings.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "A default shape changes the shapes that you draw after you set it.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. The shapes that are there already stay the same."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the words.",
+     "code": [
+      "Raised edges: [[bevel]]",
+      "Help lines: [[guides]]",
+      "Made of shapes: [[.svg]]",
+      "All colours back: [[reset]]"
+     ],
+     "extra": [
+      ".jpg",
+      "footer"
+     ],
+     "explain": "These words are on the cards of this section."
+    },
+    {
+     "type": "code",
+     "title": "Project: Mossy Bank Moth Night",
+     "html": "<p>People will look for moths at night. Make these slides calm and clear.</p><ol><li>Slide 2: copy the look of <strong>Wait</strong> to <strong>Watch</strong> and <strong>Write</strong>. [2]</li><li>Slide 2: line up the three boxes at the <strong>top</strong> [1], and share the space over the slide, also at the edges [1].</li><li>Slide 3: give the dark blue box a <strong>transparency</strong> of <strong>40%</strong> [1] and an <strong>Outer</strong> shadow [1].</li><li>Slide 3: give the picture the Recolor <strong>Grayscale</strong> [1] and a brightness of <strong>-20%</strong> [1].</li><li>Slide 4: convert the drawing to shapes. Make the body <strong>Grey</strong> and the fins <strong>Purple</strong>. [2]</li><li>Slide 4: save the drawing as a PNG with the name <strong>badge</strong>. [1]</li><li>Save as <strong>moth-night</strong> in the <strong>Level 3</strong> folder. [1]</li></ol><p>12 marks.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Mossy Bank Moth Night",
+        "subtitle": "Bring a torch and a warm coat"
+       },
+       {
+        "layout": "only",
+        "title": "Three easy steps",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 1,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Wait",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "wt": 3
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 12,
+          "y": 8,
+          "w": 8,
+          "h": 5,
+          "text": "Watch",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "round",
+          "id": 4,
+          "x": 25,
+          "y": 7.4,
+          "w": 8,
+          "h": 5,
+          "text": "Write",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "The light trap",
+        "pics": [
+         {
+          "pic": "lighthouse",
+          "x": 3,
+          "y": 5,
+          "w": 9,
+          "h": 12,
+          "alt": "A lamp in a tower"
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 14,
+          "y": 8,
+          "w": 17,
+          "h": 6,
+          "text": "Moths fly to the light",
+          "fill": "darkblue",
+          "line": ""
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Our badge",
+        "pics": [
+         {
+          "pic": "fishsvg",
+          "x": 10,
+          "y": 6,
+          "w": 13.5,
+          "h": 9,
+          "alt": "A drawing of a fish"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "painter",
+       "arrange",
+       "effects",
+       "picture",
+       "svg",
+       "savepic",
+       "view"
+      ],
+      "tools": [
+       "fill",
+       "outline",
+       "place",
+       "size",
+       "lineup",
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Work slide by slide. In each box, look at the list Object first: is it the right one?",
+     "checks": [
+      {
+       "type": "exact",
+       "label": "Watch has the look of Wait",
+       "fail": "Rounded Rectangle 3 {got}.",
+       "slide": 2,
+       "of": {
+        "id": 3
+       },
+       "fill": "purple",
+       "says": "Watch"
+      },
+      {
+       "type": "exact",
+       "label": "Write has the look of Wait",
+       "fail": "Rounded Rectangle 4 {got}.",
+       "slide": 2,
+       "of": {
+        "id": 4
+       },
+       "fill": "purple",
+       "says": "Write"
+      },
+      {
+       "type": "row",
+       "label": "The boxes are level",
+       "fail": "The boxes {got}.",
+       "slide": 2,
+       "of": [
+        {
+         "id": 2
+        },
+        {
+         "id": 3
+        },
+        {
+         "id": 4
+        }
+       ],
+       "min": 3
+      },
+      {
+       "type": "spread",
+       "label": "The four spaces are the same",
+       "fail": "{got}.",
+       "slide": 2,
+       "of": {
+        "kind": "round"
+       },
+       "min": 3,
+       "edges": true
+      },
+      {
+       "type": "adv",
+       "label": "The box has a transparency of 40%",
+       "fail": "{got}.",
+       "slide": 3,
+       "of": {
+        "kind": "rect"
+       },
+       "want": {
+        "tr": 40
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The box has an outer shadow",
+       "fail": "{got}.",
+       "slide": 3,
+       "of": {
+        "kind": "rect"
+       },
+       "want": {
+        "sh": "outer"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The picture is in grayscale",
+       "fail": "{got}.",
+       "slide": 3,
+       "of": {
+        "pic": "lighthouse"
+       },
+       "want": {
+        "rc": "gray"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "Its brightness is -20%",
+       "fail": "{got}.",
+       "slide": 3,
+       "of": {
+        "pic": "lighthouse"
+       },
+       "want": {
+        "br": -20
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The drawing is converted, with a grey body and purple fins",
+       "fail": "{got}.",
+       "slide": 4,
+       "of": {
+        "pic": "fishsvg"
+       },
+       "want": {
+        "cv": true,
+        "p1": "grey",
+        "p2": "purple"
+       }
+      },
+      {
+       "type": "savedpic",
+       "label": "The drawing is saved as badge.png",
+       "fail": "{got}.",
+       "t": "png",
+       "of": "Fish",
+       "n": "badge"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as moth-night in the Level 3 folder",
+       "fail": "Save the presentation as moth-night in the Level 3 folder. Now the file {got}.",
+       "name": "moth-night",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: Mossy Bank Moth Night",
+      "Subtitle: Bring a torch and a warm coat",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: Three easy steps",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: The light trap",
+      "Slide 4",
+      "Layout: Title Only",
+      "Title: Our badge",
+      "[Align Top, slide 2: Rounded Rectangle 2 + Rounded Rectangle 3 + Rounded Rectangle 4]",
+      "[Format Painter, slide 2: from Rounded Rectangle 2 to Rounded Rectangle 3]",
+      "[Format Painter, slide 2: from Rounded Rectangle 2 to Rounded Rectangle 4]",
+      "[Distribute on slide 2: Horizontally, Align to Slide]",
+      "[Set Rectangle 3, slide 3: Transparency 40%; Shadow Outer]",
+      "[Set Lighthouse, slide 3: Recolor Grayscale; Brightness -20%]",
+      "[Set Fish drawing, slide 4: Convert to Shape on; Colour of the body Grey; Colour of the fins Purple]",
+      "[Save as Picture, slide 4: Fish drawing as badge.png]",
+      "[Save as moth-night in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: one object at a time",
+      "note": "Before each setting, check which object is selected. Many lost marks are the right setting on the wrong object."
+     },
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "html": "<p>Do the same project in the real program.</p><ol><li>Download the practice file and open it.</li><li>Use <strong>Format Painter</strong> and <strong>Align</strong> on slide 2.</li><li>Open <strong>Format Shape</strong> for the box on slide 3, and <strong>Picture Format</strong> for the picture.</li><li>Click the fish and choose <strong>Convert to Shape</strong>. Ungroup it and colour the parts.</li><li>Right-click the drawing and save it as a picture.</li></ol>",
+     "after": "<p>Compare your work with the model answer. On slide 4 it has real shapes in a group.</p>",
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

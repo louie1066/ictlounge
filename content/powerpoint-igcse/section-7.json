@@ -1,0 +1,2643 @@
+{
+ "lessons": [
+  {
+   "id": "presenter-controlled-or-looped",
+   "title": "Presenter Controlled or Looped?",
+   "summary": "Choose how a presentation runs: with a speaker, or by itself on a screen.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Who changes the slide?",
+     "html": "<p>There are two ways to show a presentation. The purpose tells you which one you need.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Purpose",
+       "say": "The reason for a presentation, such as to teach or to sell."
+      },
+      {
+       "word": "Presenter controlled",
+       "say": "A show where a person decides when the next slide comes."
+      },
+      {
+       "word": "Looped on-screen carousel",
+       "say": "A show that runs by itself and starts again after the last slide."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-igcse/presenter-or-loop.svg",
+      "alt": "Is somebody there to speak? Yes: a presenter controlled show. The speaker clicks for the next slide, as in a talk or a lesson. No: a looped carousel. The slides change by themselves and start again, as in a shop window or a museum",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Slide Show > Set Up Slide Show > Presented by a speaker",
+      "note": "This is how a new presentation starts, so for a talk you often change nothing. Add <strong>notes</strong> for the speaker under the slide."
+     },
+     "cheat": [
+      {
+       "code": "Presenter controlled",
+       "say": "Somebody speaks and clicks"
+      },
+      {
+       "code": "Looped on-screen carousel",
+       "say": "Nobody is there. It runs by itself, again and again"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A museum wants slides on a screen near the door, all day. Nobody stands beside it. What fits?",
+     "options": [
+      "A looped on-screen carousel",
+      "A presenter controlled show",
+      "A handout",
+      "Notes pages"
+     ],
+     "answer": 0,
+     "explain": "There is nobody to click, so the slides must change by themselves and start again.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Look at both",
+     "html": "<p>This sweet shop has a screen in its window. Each slide stays for 2 seconds.</p><p>Try it:</p><ol><li>Click <strong>From Beginning</strong> and do nothing. Watch what happens after the last slide.</li><li>Press <kbd>Esc</kbd> or click <strong>End show</strong>.</li><li>Click <strong>Set Up Slide Show</strong>. Take the tick away from <strong>Loop continuously until 'Esc'</strong>, choose <strong>Manually</strong> and click <strong>OK</strong>.</li><li>Run the show again. Now it waits for you.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Lemon Tree Sweet Shop",
+        "subtitle": "Made by hand every morning",
+        "mov": {
+         "af": 2,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "New this week",
+        "body": [
+         "Sour apple drops",
+         "Ginger fudge"
+        ],
+        "mov": {
+         "af": 2,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Try before you buy",
+        "body": [
+         "Ask for a free taste"
+        ],
+        "mov": {
+         "af": 2,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Come in",
+        "body": [
+         "We are open until six"
+        ],
+        "mov": {
+         "af": 2,
+         "nc": true
+        }
+       }
+      ],
+      "tools": [
+       "show",
+       "setup"
+      ],
+      "setup": {
+       "lp": true
+      }
+     },
+     "after": "<p>Lessons 2 and 3 show how to make a loop yourself.</p>",
+     "remember": [
+      "If somebody speaks, choose presenter controlled.",
+      "If nobody is there, choose a loop."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which presentation should be presenter controlled?",
+     "options": [
+      "A teacher explains fractions to a class",
+      "Bus times on a screen at the station",
+      "Photos of food in a restaurant window",
+      "Safety rules on a screen in a waiting room"
+     ],
+     "answer": 0,
+     "explain": "The teacher speaks and waits for questions, so the teacher decides when the next slide comes.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about the two kinds of show.",
+     "code": [
+      "Somebody speaks:",
+      "[[presenter controlled]].",
+      "It runs in a shop window:",
+      "a [[looped]] carousel.",
+      "The [[purpose]] tells you which."
+     ],
+     "extra": [
+      "hidden",
+      "colour"
+     ],
+     "explain": "First ask: is there somebody who speaks?"
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a loop for a speaker",
+     "html": "<p>Priya gives this talk at a meeting. She says: “The slides run away from me!”</p><p>Run the show and see what happens. Then open <strong>Set Up Slide Show</strong> and choose:</p><ol><li>the type <strong>Presented by a speaker</strong></li><li><strong>no</strong> loop</li><li>Advance slides: <strong>Manually</strong></li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Save Our Sea Birds",
+        "subtitle": "A talk by Priya",
+        "mov": {
+         "af": 2
+        }
+       },
+       {
+        "layout": "content",
+        "title": "What is the problem?",
+        "body": [
+         "Birds eat small pieces of plastic",
+         "They cannot feed their chicks"
+        ],
+        "mov": {
+         "af": 2
+        }
+       },
+       {
+        "layout": "content",
+        "title": "What can you do?",
+        "body": [
+         "Pick up three things on every walk",
+         "Bring your own bottle"
+        ],
+        "mov": {
+         "af": 2
+        }
+       }
+      ],
+      "tools": [
+       "show",
+       "setup"
+      ],
+      "setup": {
+       "t": "kiosk",
+       "lp": true
+      }
+     },
+     "powerpoint": {
+      "exam": true,
+      "title": "Exam tip: look for the purpose",
+      "note": "Words like <strong>a speaker</strong>, <strong>a talk</strong> or <strong>a meeting</strong> mean presenter controlled. Words like <strong>a shop window</strong>, <strong>a waiting room</strong> or <strong>runs all day</strong> mean a loop."
+     },
+     "hint": "First choose Presented by a speaker. Then you can take the tick away from the loop.",
+     "checks": [
+      {
+       "type": "setup",
+       "label": "The type is Presented by a speaker",
+       "fail": "{got}.",
+       "is": "speaker"
+      },
+      {
+       "type": "setup",
+       "label": "The show does not loop",
+       "fail": "{got}.",
+       "loop": false
+      },
+      {
+       "type": "setup",
+       "label": "The slides change manually",
+       "fail": "{got}.",
+       "auto": false
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Save Our Sea Birds",
+      "Subtitle: A talk by Priya",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What is the problem?",
+      "- Birds eat small pieces of plastic",
+      "- They cannot feed their chicks",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: What can you do?",
+      "- Pick up three things on every walk",
+      "- Bring your own bottle",
+      "[Set Up Slide Show: Presented by a speaker, Manually]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ready for the speaker",
+     "html": "<p>Sam speaks about the robot club at a parents’ evening. Now the show loops like a carousel.</p><ol><li>Make it <strong>presenter controlled</strong>: Presented by a speaker, and no loop.</li><li>Slide 2: add these notes: <strong>Show the red robot.</strong></li><li>Slide 3: add these notes: <strong>Point to the map.</strong></li><li>Save the file as <strong>robot-talk</strong> in the <strong>Paper 2</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Robot Club",
+        "subtitle": "Build one with us"
+       },
+       {
+        "layout": "content",
+        "title": "What we do",
+        "body": [
+         "We build small robots",
+         "We race them in May"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "When we meet",
+        "body": [
+         "Thursday after school",
+         "Room 12"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Join today",
+        "body": [
+         "Write your name on the list"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "setup",
+       "notes"
+      ],
+      "setup": {
+       "t": "kiosk",
+       "lp": true
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Presentation1"
+      },
+      "at": 2
+     },
+     "hint": "The notes go in the box under the slide. Type the full stop too.",
+     "checks": [
+      {
+       "type": "setup",
+       "label": "The show is presented by a speaker, without a loop",
+       "fail": "{got}.",
+       "is": "speaker",
+       "loop": false
+      },
+      {
+       "type": "saynotes",
+       "label": "Slide 2 has the exact notes",
+       "fail": "{got}.",
+       "slide": 2,
+       "is": "Show the red robot."
+      },
+      {
+       "type": "saynotes",
+       "label": "Slide 3 has the exact notes",
+       "fail": "{got}.",
+       "slide": 3,
+       "is": "Point to the map."
+      },
+      {
+       "type": "source",
+       "label": "The words are the same as before",
+       "fail": "Only the look should change. {got}.",
+       "want": [
+        [
+         "Robot Club",
+         [
+          "Build one with us"
+         ]
+        ],
+        [
+         "What we do",
+         [
+          "We build small robots",
+          "We race them in May"
+         ]
+        ],
+        [
+         "When we meet",
+         [
+          "Thursday after school",
+          "Room 12"
+         ]
+        ],
+        [
+         "Join today",
+         [
+          "Write your name on the list"
+         ]
+        ]
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as robot-talk in the Paper 2 folder",
+       "fail": "Save the presentation as robot-talk in the Paper 2 folder. Now the file {got}.",
+       "name": "robot-talk",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Robot Club",
+      "Subtitle: Build one with us",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What we do",
+      "- We build small robots",
+      "- We race them in May",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: When we meet",
+      "- Thursday after school",
+      "- Room 12",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Join today",
+      "- Write your name on the list",
+      "[Set Up Slide Show: Presented by a speaker]",
+      "[Notes of slide 2: Show the red robot.]",
+      "[Notes of slide 3: Point to the map.]",
+      "[Save as robot-talk in Paper 2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "slide-timings",
+   "title": "Slide Timings",
+   "summary": "Make each slide change by itself after a number of seconds.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Let the clock do it",
+     "html": "<p>With a slide timing, a slide goes away by itself. You set it on the Transitions tab, also when the slide has no transition.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Slide timing",
+       "say": "How many seconds a slide stays on the screen."
+      },
+      {
+       "word": "On Mouse Click",
+       "say": "The slide changes when you click."
+      },
+      {
+       "word": "After",
+       "say": "The setting that changes the slide by itself after the time you type."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-igcse/duration-and-after.svg",
+      "alt": "The Timing part of the Transitions tab has two boxes with seconds. Duration, here 1 second, is how fast the slide comes in. After, here 8 seconds, is how long the slide stays. On Mouse Click has no tick, and After has a tick",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Transitions > Timing > Advance Slide",
+      "note": "Take the tick away from <strong>On Mouse Click</strong>. Tick <strong>After</strong> and type the time as minutes and seconds: <strong>00:08</strong> is 8 seconds. Then click <strong>Apply To All</strong>. Apply To All copies the transition too."
+     },
+     "cheat": [
+      {
+       "code": "Transitions > After",
+       "say": "The slide changes by itself after this time"
+      },
+      {
+       "code": "Transitions > On Mouse Click",
+       "say": "A click changes the slide. Take the tick away to stop that"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The task says: each slide stays on the screen for 6 seconds. Where do you type the 6?",
+     "options": [
+      "In After",
+      "In Duration",
+      "In Effect Options",
+      "In the notes"
+     ],
+     "answer": 0,
+     "explain": "After is the time that the slide stays. Duration would only make the transition slow.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Three seconds each",
+     "html": "<p>Try it:</p><ol><li>Take the tick away from <strong>On Mouse Click</strong>.</li><li>Tick <strong>After</strong>. Type <strong>3</strong> and press <kbd>Enter</kbd>. The box shows 00:03.</li><li>Look at the small slides: only this slide has a time.</li><li>Click <strong>Apply To All</strong>. Now they all have it.</li><li>Run the show and wait.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tonight at the Orchard Cinema",
+        "subtitle": "Films under the stars"
+       },
+       {
+        "layout": "content",
+        "title": "Seven o'clock",
+        "body": [
+         "The Paper Dragon"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Nine o'clock",
+        "body": [
+         "Midnight Bakery"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Keep warm",
+        "body": [
+         "Rent a blanket at the gate"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "trans",
+       "tdur",
+       "tall",
+       "ttime"
+      ]
+     },
+     "after": "<p>In PowerPoint, the times are under the slides in Slide Sorter view.</p>",
+     "remember": [
+      "Duration is the speed of the transition.",
+      "After is how long the slide stays."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "This slide has After 00:05, and On Mouse Click is on too. You click after 2 seconds. What happens?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Seven o'clock",
+        "body": [
+         "The Paper Dragon"
+        ]
+       }
+      ]
+     },
+     "options": [
+      "The next slide comes at once",
+      "Nothing, until 5 seconds are over",
+      "The slide stays for 7 seconds",
+      "The show ends"
+     ],
+     "answer": 0,
+     "explain": "With both settings, the first one wins: your click, or the time.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps for a timing on every slide.",
+     "code": [
+      "1. Clear On [[Mouse]] Click.",
+      "2. Tick [[After]].",
+      "3. Type the [[seconds]].",
+      "4. Click [[Apply To All]]."
+     ],
+     "extra": [
+      "Duration",
+      "Reset"
+     ],
+     "explain": "Without step 4, only one slide has the time."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: 8 in the wrong box",
+     "html": "<p>The task was: every slide has a Fade that takes <strong>1 second</strong>, and changes by itself after <strong>8 seconds</strong>, not on a click.</p><p>Somebody typed the 8 in <strong>Duration</strong>. Put it right on every slide.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Lemon Tree Sweet Shop",
+        "subtitle": "Made by hand every morning",
+        "mov": {
+         "tr": "fade",
+         "du": 8
+        }
+       },
+       {
+        "layout": "content",
+        "title": "New this week",
+        "body": [
+         "Sour apple drops",
+         "Ginger fudge"
+        ],
+        "mov": {
+         "tr": "fade",
+         "du": 8
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Try before you buy",
+        "body": [
+         "Ask for a free taste"
+        ],
+        "mov": {
+         "tr": "fade",
+         "du": 8
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Come in",
+        "body": [
+         "We are open until six"
+        ],
+        "mov": {
+         "tr": "fade",
+         "du": 8
+        }
+       }
+      ],
+      "tools": [
+       "show",
+       "trans",
+       "tdur",
+       "tall",
+       "ttime"
+      ]
+     },
+     "powerpoint": {
+      "exam": true,
+      "title": "Exam tip: two boxes with seconds",
+      "note": "<strong>Duration</strong> and <strong>After</strong> are beside each other. If the task says how long each slide <strong>stays</strong>, use After."
+     },
+     "hint": "On one slide: Duration 1, no tick at On Mouse Click, a tick at After and 8 in its box. Then Apply To All.",
+     "checks": [
+      {
+       "type": "transition",
+       "label": "Every slide has a Fade of 1 second",
+       "fail": "{got}.",
+       "is": [
+        "fade"
+       ],
+       "min": 0.95,
+       "max": 1.05
+      },
+      {
+       "type": "timing",
+       "label": "Every slide changes after 8 seconds",
+       "fail": "{got}.",
+       "after": 8
+      },
+      {
+       "type": "timing",
+       "label": "The slides do not change on a click",
+       "fail": "{got}.",
+       "click": false
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Lemon Tree Sweet Shop",
+      "Subtitle: Made by hand every morning",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: New this week",
+      "- Sour apple drops",
+      "- Ginger fudge",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Try before you buy",
+      "- Ask for a free taste",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Come in",
+      "- We are open until six",
+      "[Transition of all slides: Fade, 1 second]",
+      "[Timing of all slides: After 8 seconds, not On Mouse Click]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a longer first slide",
+     "html": "<ol><li>All four slides change by themselves after <strong>5 seconds</strong>, and <strong>not</strong> on a click.</li><li>Then give <strong>slide 1</strong> more time: <strong>10 seconds</strong>.</li><li>Save the file as <strong>cinema-times</strong> in the <strong>Paper 2</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tonight at the Orchard Cinema",
+        "subtitle": "Films under the stars"
+       },
+       {
+        "layout": "content",
+        "title": "Seven o'clock",
+        "body": [
+         "The Paper Dragon"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Nine o'clock",
+        "body": [
+         "Midnight Bakery"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Keep warm",
+        "body": [
+         "Rent a blanket at the gate"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "trans",
+       "tdur",
+       "tall",
+       "ttime"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "First do all the slides with Apply To All. Change slide 1 after that, and do not click Apply To All again.",
+     "checks": [
+      {
+       "type": "timing",
+       "label": "Slide 1 stays for 10 seconds",
+       "fail": "{got}.",
+       "after": 10,
+       "slides": [
+        1
+       ]
+      },
+      {
+       "type": "timing",
+       "label": "Slides 2, 3 and 4 stay for 5 seconds",
+       "fail": "{got}.",
+       "after": 5,
+       "slides": [
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "type": "timing",
+       "label": "The slides do not change on a click",
+       "fail": "{got}.",
+       "click": false
+      },
+      {
+       "type": "source",
+       "label": "The words are the same as before",
+       "fail": "Only the look should change. {got}.",
+       "want": [
+        [
+         "Tonight at the Orchard Cinema",
+         [
+          "Films under the stars"
+         ]
+        ],
+        [
+         "Seven o'clock",
+         [
+          "The Paper Dragon"
+         ]
+        ],
+        [
+         "Nine o'clock",
+         [
+          "Midnight Bakery"
+         ]
+        ],
+        [
+         "Keep warm",
+         [
+          "Rent a blanket at the gate"
+         ]
+        ]
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as cinema-times in the Paper 2 folder",
+       "fail": "Save the presentation as cinema-times in the Paper 2 folder. Now the file {got}.",
+       "name": "cinema-times",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Tonight at the Orchard Cinema",
+      "Subtitle: Films under the stars",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Seven o'clock",
+      "- The Paper Dragon",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Nine o'clock",
+      "- Midnight Bakery",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Keep warm",
+      "- Rent a blanket at the gate",
+      "[Timing of all slides: After 5 seconds, not On Mouse Click]",
+      "[Timing of slide 1: After 10 seconds]",
+      "[Save as cinema-times in Paper 2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-looped-carousel",
+   "title": "A Looped On-Screen Carousel",
+   "summary": "Make a show that runs by itself and starts again after the last slide.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Start again, and again",
+     "html": "<p>Timings change the slides. But after the last slide, the show ends. For a screen in a shop window, it must start again.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Set Up Slide Show",
+       "say": "The box where you choose how the show runs."
+      },
+      {
+       "word": "Loop continuously until 'Esc'",
+       "say": "The setting that starts the show again after the last slide."
+      },
+      {
+       "word": "Browsed at a kiosk",
+       "say": "A full-screen show that always loops, for a screen in a public place."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-igcse/a-loop-needs-two-things.svg",
+      "alt": "A loop needs two things. 1: a time on every slide, here 8 seconds on slides 1 to 4. 2: the loop. In the Set Up Show box, Loop continuously until Esc has a tick, so the show goes back to slide 1",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Slide Show > Set Up Slide Show",
+      "note": "Tick <strong>Loop continuously until 'Esc'</strong>, or choose <strong>Browsed at a kiosk (full screen)</strong>. A kiosk show always loops, and it does not listen to clicks. Leave Advance slides at <strong>Using timings, if present</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Slide Show > Set Up Slide Show",
+       "say": "Loop continuously until 'Esc', or Browsed at a kiosk"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You choose Browsed at a kiosk. What happens to Loop continuously until 'Esc'?",
+     "options": [
+      "PowerPoint turns it on by itself",
+      "PowerPoint turns it off",
+      "It is gone from the box",
+      "It works only on the first slide"
+     ],
+     "answer": 0,
+     "explain": "A kiosk show always loops, so you cannot turn the loop off there.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Close the circle",
+     "html": "<p>Every slide has a time of 2 seconds already. Try it:</p><ol><li>Run the show and wait. It ends after the last slide.</li><li>Click <strong>Set Up Slide Show</strong>.</li><li>Tick <strong>Loop continuously until 'Esc'</strong> and click <strong>OK</strong>.</li><li>Run the show again. After slide 4, slide 1 comes back.</li><li>Press <kbd>Esc</kbd> to stop.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Lemon Tree Sweet Shop",
+        "subtitle": "Made by hand every morning",
+        "mov": {
+         "af": 2,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "New this week",
+        "body": [
+         "Sour apple drops",
+         "Ginger fudge"
+        ],
+        "mov": {
+         "af": 2,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Try before you buy",
+        "body": [
+         "Ask for a free taste"
+        ],
+        "mov": {
+         "af": 2,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Come in",
+        "body": [
+         "We are open until six"
+        ],
+        "mov": {
+         "af": 2,
+         "nc": true
+        }
+       }
+      ],
+      "tools": [
+       "show",
+       "trans",
+       "tdur",
+       "tall",
+       "ttime",
+       "setup"
+      ]
+     },
+     "remember": [
+      "A loop needs two things: a timing on every slide, and Loop continuously until 'Esc'."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A show has the loop, but no slide has a time. What happens when nobody clicks?",
+     "options": [
+      "The first slide stays on the screen",
+      "The slides change every 5 seconds",
+      "The show ends",
+      "The last slide stays on the screen"
+     ],
+     "answer": 0,
+     "explain": "The loop only says what comes after the last slide. Without times, the show never gets there by itself.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences about a loop.",
+     "code": [
+      "Every slide needs a [[timing]].",
+      "Set Up Slide Show: Loop",
+      "continuously until '[[Esc]]'.",
+      "A [[kiosk]] always loops."
+     ],
+     "extra": [
+      "speaker",
+      "Tab"
+     ],
+     "explain": "Both things together make a carousel."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the loop stops",
+     "html": "<p>This show should run all day, with <strong>2 seconds</strong> for each slide. But it stops in the middle.</p><p>Run it to see where. Then repair that slide.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Robot Club",
+        "subtitle": "Build one with us",
+        "mov": {
+         "af": 2,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "What we do",
+        "body": [
+         "We build small robots",
+         "We race them in May"
+        ],
+        "mov": {
+         "af": 2,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "When we meet",
+        "body": [
+         "Thursday after school",
+         "Room 12"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Join today",
+        "body": [
+         "Write your name on the list"
+        ],
+        "mov": {
+         "af": 2,
+         "nc": true
+        }
+       }
+      ],
+      "tools": [
+       "show",
+       "trans",
+       "tdur",
+       "tall",
+       "ttime",
+       "setup"
+      ],
+      "setup": {
+       "lp": true
+      }
+     },
+     "powerpoint": {
+      "exam": true,
+      "title": "Exam tip: every slide",
+      "note": "Click through all the thumbnails, or look at <strong>View</strong> &gt; <strong>Slide Sorter</strong>. The time is under each slide. One slide without a time stops the loop."
+     },
+     "hint": "Look at the small slides. Which one has no time? Open it, take the tick away from On Mouse Click, tick After and type 2.",
+     "checks": [
+      {
+       "type": "timing",
+       "label": "Every slide changes after 2 seconds",
+       "fail": "{got}.",
+       "after": 2
+      },
+      {
+       "type": "timing",
+       "label": "The slides do not change on a click",
+       "fail": "{got}.",
+       "click": false
+      },
+      {
+       "type": "setup",
+       "label": "The show still loops",
+       "fail": "{got}.",
+       "loop": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Robot Club",
+      "Subtitle: Build one with us",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What we do",
+      "- We build small robots",
+      "- We race them in May",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: When we meet",
+      "- Thursday after school",
+      "- Room 12",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Join today",
+      "- Write your name on the list",
+      "[Timing of slide 3: After 2 seconds, not On Mouse Click]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a screen at the gate",
+     "html": "<p>The cinema has a screen at its gate. Nobody stands beside it.</p><ol><li>Every slide changes by itself after <strong>3 seconds</strong>, and <strong>not</strong> on a click.</li><li>The show must <strong>loop</strong> until Esc is pressed.</li><li>Run the show from the beginning and <strong>watch it start again</strong>.</li><li>Save the file as <strong>cinema-loop</strong> in the <strong>Paper 2</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tonight at the Orchard Cinema",
+        "subtitle": "Films under the stars"
+       },
+       {
+        "layout": "content",
+        "title": "Seven o'clock",
+        "body": [
+         "The Paper Dragon"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Nine o'clock",
+        "body": [
+         "Midnight Bakery"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Keep warm",
+        "body": [
+         "Rent a blanket at the gate"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "trans",
+       "tdur",
+       "tall",
+       "ttime",
+       "setup"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Timings first, with Apply To All. Then Set Up Slide Show. The show needs 12 seconds before slide 1 comes back.",
+     "checks": [
+      {
+       "type": "timing",
+       "label": "Every slide changes after 3 seconds",
+       "fail": "{got}.",
+       "after": 3
+      },
+      {
+       "type": "timing",
+       "label": "The slides do not change on a click",
+       "fail": "{got}.",
+       "click": false
+      },
+      {
+       "type": "setup",
+       "label": "The show loops",
+       "fail": "{got}.",
+       "loop": true,
+       "auto": true
+      },
+      {
+       "type": "setup",
+       "label": "You watched the show start again",
+       "fail": "{got}.",
+       "seen": true
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as cinema-loop in the Paper 2 folder",
+       "fail": "Save the presentation as cinema-loop in the Paper 2 folder. Now the file {got}.",
+       "name": "cinema-loop",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Tonight at the Orchard Cinema",
+      "Subtitle: Films under the stars",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Seven o'clock",
+      "- The Paper Dragon",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Nine o'clock",
+      "- Midnight Bakery",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Keep warm",
+      "- Rent a blanket at the gate",
+      "[Timing of all slides: After 3 seconds, not On Mouse Click]",
+      "[Set Up Slide Show: Presented by a speaker, Loop]",
+      "[Watch the loop]",
+      "[Save as cinema-loop in Paper 2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "handouts-two-slides-to-a-page",
+   "title": "Handouts: 2 Slides to a Page",
+   "summary": "Print your slides as a handout for the audience, two on each page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Paper for the audience",
+     "html": "<p>A handout has small pictures of your slides, so people can take them home.</p><!--term--><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Print Layout",
+       "say": "The choice of what is on each printed page: slides, notes pages or handouts."
+      },
+      {
+       "word": "2 Slides",
+       "say": "The handout with two slides on each page."
+      },
+      {
+       "word": "Portrait",
+       "say": "The page is taller than it is wide."
+      },
+      {
+       "word": "Landscape",
+       "say": "The page is wider than it is tall."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-igcse/three-print-layouts.svg",
+      "alt": "Three print layouts. Full Page Slides: one big slide. Handouts, 2 Slides: two slides on each page, for the audience. Notes Pages: one slide with its notes, for the speaker. A portrait page is taller than it is wide. A landscape page is wider than it is tall",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "File > Print > Settings",
+      "win": "Ctrl + P",
+      "note": "Click the box that says <strong>Full Page Slides</strong>. Under <strong>Handouts</strong>, choose <strong>2 Slides</strong>. The orientation is in a box under it."
+     },
+     "cheat": [
+      {
+       "code": "Ctrl + P",
+       "say": "Open Print"
+      },
+      {
+       "code": "Handouts > 2 Slides",
+       "say": "Two slides on each page"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A presentation has 9 slides, and none is hidden. How many pages does a handout with 2 slides to a page have?",
+     "options": [
+      "5",
+      "9",
+      "4",
+      "18"
+     ],
+     "answer": 0,
+     "explain": "Four pages have 2 slides each, which makes 8. The last slide needs a page too.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Look before you print",
+     "html": "<p>Nothing goes to a real printer here. The Print button only remembers what you chose.</p><p>Try it:</p><ol><li>Click <strong>Print</strong>. The preview shows one slide on each page.</li><li>Choose the layout <strong>2 Slides</strong>.</li><li>Turn the page with ▶.</li><li>Change the orientation to <strong>Landscape</strong>. Where do the slides go?</li><li>Go back to <strong>Portrait</strong> and click <strong>Print</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Cave Walk Safety",
+        "subtitle": "For new guides"
+       },
+       {
+        "layout": "content",
+        "title": "Before you go",
+        "body": [
+         "Count your group",
+         "Check every helmet"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "In the cave",
+        "body": [
+         "Stay on the path",
+         "Never walk alone"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "After the walk",
+        "body": [
+         "Count your group again"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "print"
+      ]
+     },
+     "remember": [
+      "Choose Handouts, 2 Slides and Portrait Orientation.",
+      "Check the preview before you print."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which layout has lines beside each slide, where people can write?",
+     "options": [
+      "3 Slides",
+      "2 Slides",
+      "Full Page Slides",
+      "Notes Pages"
+     ],
+     "answer": 0,
+     "explain": "Only the handout with 3 slides has lines. If the task asks for 2 slides, do not choose it.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps for a handout.",
+     "code": [
+      "File > [[Print]]",
+      "Layout: Handouts, [[2 Slides]]",
+      "[[Portrait]] Orientation",
+      "Check the [[preview]]. Print."
+     ],
+     "extra": [
+      "Full Page Slides",
+      "transition"
+     ],
+     "explain": "The preview shows the result before you use any paper."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: three on a page",
+     "html": "<p>The task was: print handouts with <strong>2 slides</strong> to a page, in <strong>portrait</strong>.</p><p>Look at the print settings. Two of them are wrong. Put them right and click <strong>Print</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Cave Walk Safety",
+        "subtitle": "For new guides"
+       },
+       {
+        "layout": "content",
+        "title": "Before you go",
+        "body": [
+         "Count your group",
+         "Check every helmet"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "In the cave",
+        "body": [
+         "Stay on the path",
+         "Never walk alone"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "After the walk",
+        "body": [
+         "Count your group again"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "print"
+      ],
+      "paper": {
+       "l": "h3",
+       "o": "l"
+      }
+     },
+     "powerpoint": {
+      "exam": true,
+      "title": "Exam tip: read the layout in the task",
+      "note": "<strong>Handouts with 2 slides to a page</strong> is not the same as 3 Slides, and not the same as two pages. Look at the preview: two slides, one above the other."
+     },
+     "hint": "Click Print in the row of buttons to open the settings. Change the layout and the orientation. Then use the blue Print button under the preview.",
+     "checks": [
+      {
+       "type": "printout",
+       "label": "The handout has 2 slides to a page",
+       "fail": "{got}.",
+       "is": "h2"
+      },
+      {
+       "type": "printout",
+       "label": "The handout is in portrait",
+       "fail": "{got}.",
+       "is": "h2",
+       "portrait": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Cave Walk Safety",
+      "Subtitle: For new guides",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Before you go",
+      "- Count your group",
+      "- Check every helmet",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: In the cave",
+      "- Stay on the path",
+      "- Never walk alone",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: After the walk",
+      "- Count your group again",
+      "[Print 2 Slides: all slides, Portrait]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two handouts",
+     "html": "<ol><li>For the guides: print all the slides as handouts, <strong>2 slides</strong> to a page, <strong>portrait</strong>.</li><li>For the wall: print all the slides as handouts, <strong>4 slides</strong> to a page (4 Slides Horizontal), <strong>landscape</strong>.</li><li>Save the file as <strong>cave-handouts</strong> in the <strong>Paper 2</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Cave Walk Safety",
+        "subtitle": "For new guides"
+       },
+       {
+        "layout": "content",
+        "title": "Before you go",
+        "body": [
+         "Count your group",
+         "Check every helmet"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "In the cave",
+        "body": [
+         "Stay on the path",
+         "Never walk alone"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "After the walk",
+        "body": [
+         "Count your group again"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "print"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Click the blue Print button two times: once for each handout. Under the buttons you can read what is printed already.",
+     "checks": [
+      {
+       "type": "printout",
+       "label": "2 slides to a page, portrait",
+       "fail": "{got}.",
+       "is": "h2",
+       "portrait": true,
+       "slides": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "type": "printout",
+       "label": "4 slides to a page, landscape",
+       "fail": "{got}.",
+       "is": "h4",
+       "portrait": false,
+       "slides": [
+        1,
+        2,
+        3,
+        4
+       ]
+      },
+      {
+       "type": "source",
+       "label": "The words are the same as before",
+       "fail": "Only the look should change. {got}.",
+       "want": [
+        [
+         "Cave Walk Safety",
+         [
+          "For new guides"
+         ]
+        ],
+        [
+         "Before you go",
+         [
+          "Count your group",
+          "Check every helmet"
+         ]
+        ],
+        [
+         "In the cave",
+         [
+          "Stay on the path",
+          "Never walk alone"
+         ]
+        ],
+        [
+         "After the walk",
+         [
+          "Count your group again"
+         ]
+        ]
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as cave-handouts in the Paper 2 folder",
+       "fail": "Save the presentation as cave-handouts in the Paper 2 folder. Now the file {got}.",
+       "name": "cave-handouts",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Cave Walk Safety",
+      "Subtitle: For new guides",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Before you go",
+      "- Count your group",
+      "- Check every helmet",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: In the cave",
+      "- Stay on the path",
+      "- Never walk alone",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: After the walk",
+      "- Count your group again",
+      "[Print 2 Slides: all slides, Portrait]",
+      "[Print 4 Slides Horizontal: all slides, Landscape]",
+      "[Save as cave-handouts in Paper 2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "notes-pages-and-hidden-slides",
+   "title": "Notes for One Slide, and No Hidden Slides",
+   "summary": "Print the notes of one slide only, and keep hidden slides off the paper.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Only what you need",
+     "html": "<p>A notes page has one slide and its notes. A task often wants the notes of <strong>one</strong> slide, and a handout <strong>without</strong> the hidden slide.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Custom Range",
+       "say": "The print setting where you type the numbers of the slides you want."
+      },
+      {
+       "word": "Print Hidden Slides",
+       "say": "The setting that prints hidden slides too. Turn it off to leave them out."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-igcse/notes-and-hidden-slides.svg",
+      "alt": "Left: for the notes of slide 4, type 4 in the Slides box and choose Notes Pages. The result is one page with the slide and its notes. Right: Print Hidden Slides has no tick. Slide 4 is hidden, so slides 1, 2, 3 and 5 are on two pages",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "File > Print > Settings",
+      "win": "Ctrl + P",
+      "note": "Type the number in the <strong>Slides</strong> box: the choice changes to <strong>Custom Range</strong>. Then choose <strong>Notes Pages</strong>. <strong>Print Hidden Slides</strong> is in the list of <strong>Print All Slides</strong>, and only when a slide is hidden."
+     },
+     "cheat": [
+      {
+       "code": "Custom Range: 1,3,5-7",
+       "say": "Slides 1, 3, 5, 6 and 7"
+      },
+      {
+       "code": "Print Hidden Slides",
+       "say": "Turn it off to leave hidden slides out"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You type 2,5-7 in the Slides box. Which slides are printed?",
+     "options": [
+      "2, 5, 6 and 7",
+      "2, 5 and 7",
+      "2 to 7",
+      "5, 6 and 7"
+     ],
+     "answer": 0,
+     "explain": "A comma is between two choices. A line, as in 5-7, means all the slides from 5 to 7.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "One notes page",
+     "html": "<p>Slide 4 is hidden. Slide 3 has notes. Try it:</p><ol><li>Click <strong>Print</strong> and turn the pages. The hidden slide is there too.</li><li>Take the tick away from <strong>Print Hidden Slides</strong>. Count the pages again.</li><li>Choose the layout <strong>Notes Pages</strong>.</li><li>Type <strong>3</strong> in the <strong>Slides</strong> box. Only one page is left.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Chess for Beginners",
+        "subtitle": "Six short lessons"
+       },
+       {
+        "layout": "content",
+        "title": "The board",
+        "body": [
+         "Eight rows of eight squares"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "How a knight moves",
+        "body": [
+         "Two squares, then one to the side"
+        ],
+        "notes": "Move a real knight on the board."
+       },
+       {
+        "layout": "content",
+        "title": "Answers for the teacher",
+        "body": [
+         "Move the knight first"
+        ],
+        "hidden": true
+       },
+       {
+        "layout": "content",
+        "title": "Practise",
+        "body": [
+         "Play one game every day"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "print",
+       "hide",
+       "notes"
+      ],
+      "at": 3
+     },
+     "after": "<p>Can you not find Print Hidden Slides in your own presentation? Then no slide is hidden.</p>",
+     "remember": [
+      "For notes, choose Notes Pages and type the slide number.",
+      "Then look: is Print Hidden Slides off?"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A presentation has 8 slides, and 2 are hidden. You print handouts, 2 slides to a page, without the hidden slides. How many pages?",
+     "options": [
+      "3",
+      "4",
+      "8",
+      "6"
+     ],
+     "answer": 0,
+     "explain": "Six slides are left. With two on each page, that makes three pages.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the settings for the notes of slide 5.",
+     "code": [
+      "Slides: [[5]]",
+      "PowerPoint shows [[Custom Range]]",
+      "Layout: [[Notes Pages]]",
+      "Orientation: [[Portrait]]"
+     ],
+     "extra": [
+      "2 Slides",
+      "1-5"
+     ],
+     "explain": "Type only the number. PowerPoint chooses Custom Range by itself."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a secret on paper",
+     "html": "<p>The slide <strong>Answers for the teacher</strong> is hidden. But the handout for the students shows it!</p><p>Print the handout again: <strong>2 slides</strong> to a page, <strong>portrait</strong>, <strong>without</strong> the hidden slide.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Chess for Beginners",
+        "subtitle": "Six short lessons"
+       },
+       {
+        "layout": "content",
+        "title": "The board",
+        "body": [
+         "Eight rows of eight squares"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "How a knight moves",
+        "body": [
+         "Two squares, then one to the side"
+        ],
+        "notes": "Move a real knight on the board."
+       },
+       {
+        "layout": "content",
+        "title": "Answers for the teacher",
+        "body": [
+         "Move the knight first"
+        ],
+        "hidden": true
+       },
+       {
+        "layout": "content",
+        "title": "Practise",
+        "body": [
+         "Play one game every day"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "print",
+       "hide",
+       "notes"
+      ],
+      "paper": {
+       "l": "h2"
+      }
+     },
+     "powerpoint": {
+      "exam": true,
+      "title": "Exam tip: count the slides",
+      "note": "Seven slides and one of them is hidden? Then six slides are on the paper. Turn the pages in the preview and look for the hidden one."
+     },
+     "hint": "Open Print. The layout and the orientation are right already. Take the tick away from Print Hidden Slides, look at both pages, then print.",
+     "checks": [
+      {
+       "type": "hidden",
+       "label": "Slide 4 is still hidden",
+       "fail": "{got}.",
+       "slides": [
+        4
+       ]
+      },
+      {
+       "type": "printout",
+       "label": "A handout with 2 slides to a page, in portrait",
+       "fail": "{got}.",
+       "is": "h2",
+       "portrait": true
+      },
+      {
+       "type": "printout",
+       "label": "The hidden slide is not on the paper",
+       "fail": "{got}.",
+       "is": "h2",
+       "portrait": true,
+       "slides": [
+        1,
+        2,
+        3,
+        5
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Chess for Beginners",
+      "Subtitle: Six short lessons",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: The board",
+      "- Eight rows of eight squares",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: How a knight moves",
+      "- Two squares, then one to the side",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Answers for the teacher",
+      "- Move the knight first",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Practise",
+      "- Play one game every day",
+      "[Print 2 Slides: all slides, Portrait, no hidden slides]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: notes and a handout",
+     "html": "<ol><li>Slide 2: add these notes exactly: <strong>Ask who has a chess board at home.</strong></li><li><strong>Hide</strong> the slide Answers for the teacher.</li><li>Print <strong>slide 2 only</strong> as a <strong>notes page</strong>, portrait.</li><li>Print the presentation as <strong>handouts, 2 slides</strong> to a page, portrait, <strong>without</strong> the hidden slide.</li><li>Save the file as <strong>chess-club</strong> in the <strong>Paper 2</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Chess for Beginners",
+        "subtitle": "Six short lessons"
+       },
+       {
+        "layout": "content",
+        "title": "The board",
+        "body": [
+         "Eight rows of eight squares"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "How a knight moves",
+        "body": [
+         "Two squares, then one to the side"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Answers for the teacher",
+        "body": [
+         "Move the knight first"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Practise",
+        "body": [
+         "Play one game every day"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "print",
+       "hide",
+       "notes"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Presentation1"
+      },
+      "at": 2
+     },
+     "hint": "Type the notes before you print them. For the handout, choose Print All Slides again.",
+     "checks": [
+      {
+       "type": "saynotes",
+       "label": "Slide 2 has the exact notes",
+       "fail": "{got}.",
+       "slide": 2,
+       "is": "Ask who has a chess board at home."
+      },
+      {
+       "type": "hidden",
+       "label": "Only slide 4 is hidden",
+       "fail": "{got}.",
+       "slides": [
+        4
+       ]
+      },
+      {
+       "type": "printout",
+       "label": "Slide 2 is printed as a notes page, in portrait",
+       "fail": "{got}.",
+       "is": "notes",
+       "portrait": true,
+       "slides": [
+        2
+       ]
+      },
+      {
+       "type": "printout",
+       "label": "The handout has 2 slides to a page and no hidden slide",
+       "fail": "{got}.",
+       "is": "h2",
+       "portrait": true,
+       "slides": [
+        1,
+        2,
+        3,
+        5
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as chess-club in the Paper 2 folder",
+       "fail": "Save the presentation as chess-club in the Paper 2 folder. Now the file {got}.",
+       "name": "chess-club",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Chess for Beginners",
+      "Subtitle: Six short lessons",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: The board",
+      "- Eight rows of eight squares",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: How a knight moves",
+      "- Two squares, then one to the side",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Answers for the teacher",
+      "- Move the knight first",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Practise",
+      "- Play one game every day",
+      "[Notes of slide 2: Ask who has a chess board at home.]",
+      "[Hide slide 4]",
+      "[Print Notes Pages: slide 2, Portrait]",
+      "[Print 2 Slides: all slides, Portrait, no hidden slides]",
+      "[Save as chess-club in Paper 2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-evidence-document",
+   "title": "The Evidence Document",
+   "summary": "Prove your settings with screenshots that show the right thing and are big enough to read.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Prove it",
+     "html": "<p>A print setting or a loop does not show on a slide. So the exam asks for a picture of it.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Evidence Document",
+       "say": "A document where you put screenshots that prove what you did."
+      },
+      {
+       "word": "Screenshot",
+       "say": "A picture of what is on your screen."
+      },
+      {
+       "word": "Readable",
+       "say": "Big and clear enough to read."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-igcse/good-and-bad-evidence.svg",
+      "alt": "Two pages of an Evidence Document. The good one has the name, the centre number and the candidate number, and a big screenshot of the print settings: Handouts, 2 Slides, Portrait Orientation. The bad one has no name and no number, and its screenshot is too small to read",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "win": "Windows + Shift + S",
+      "mac": "Command + Shift + 4",
+      "note": "Drag around the part that you need. On Windows, the picture is ready to paste with <kbd>Ctrl</kbd> + <kbd>V</kbd>. In PowerPoint and Word, you can also use <strong>Insert</strong> &gt; <strong>Screenshot</strong>."
+     },
+     "cheat": [
+      {
+       "code": "Windows + Shift + S",
+       "say": "Take a screenshot of a part of the screen"
+      },
+      {
+       "code": "Ctrl + V",
+       "say": "Paste it into the Evidence Document"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The task says: show evidence that the show loops. What must be in the screenshot?",
+     "options": [
+      "The Set Up Show box with the loop ticked",
+      "The first slide",
+      "The last slide",
+      "The list of files"
+     ],
+     "answer": 0,
+     "explain": "The box shows the setting and its tick. A slide does not show that the show loops.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Which picture proves it?",
+     "html": "<p>In the exam, the Evidence Document is a Word file. Here, each slide stands for one page of it.</p><p>Try it:</p><ol><li>Click <strong>Pictures</strong>. There are three screenshots.</li><li>Insert the one that proves: <strong>handouts, 2 slides, portrait</strong>.</li><li>Type <strong>20</strong> in <strong>Width</strong> and press <kbd>Enter</kbd>.</li><li>Drag the picture, so that it covers no words.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Step 7: handouts"
+       }
+      ],
+      "tools": [
+       "show",
+       "pic",
+       "size",
+       "place",
+       "alt"
+      ],
+      "pics": [
+       "shotslide",
+       "shotprint",
+       "shotsetup"
+      ]
+     },
+     "remember": [
+      "Put your name, centre number and candidate number in it first.",
+      "Each screenshot must show the setting and be readable."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Which mark is lost?",
+     "ask": "Look at this page. Why can the mark be lost?",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Step 7: handouts",
+        "pics": [
+         {
+          "pic": "shotprint",
+          "x": 14.540000000000001,
+          "y": 10.0,
+          "w": 4.8,
+          "h": 3.0,
+          "alt": "Print settings"
+         }
+        ]
+       }
+      ]
+     },
+     "options": [
+      "The screenshot is too small to read",
+      "It shows the wrong setting",
+      "It has no colour",
+      "The step number is missing"
+     ],
+     "answer": 0,
+     "explain": "The examiner must be able to read the setting. Make the picture bigger with a corner handle.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the list for the Evidence Document.",
+     "code": [
+      "First: name, [[centre number]]",
+      "and candidate number.",
+      "Does it show the [[setting]]?",
+      "Is it [[readable]]?"
+     ],
+     "extra": [
+      "theme",
+      "hidden"
+     ],
+     "explain": "Without your details, nobody knows whose work it is."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: too small to read",
+     "html": "<p>Both screenshots show the right setting, but nobody can read them.</p><p>Make each one at least <strong>20 cm</strong> wide. Keep its shape, and keep all of it on the slide.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Evidence Document",
+        "body": [
+         "Name: Ana Reed",
+         "Centre number: ZZ001",
+         "Candidate number: 0042"
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Step 7: handouts",
+        "pics": [
+         {
+          "pic": "shotprint",
+          "x": 14.540000000000001,
+          "y": 10.0,
+          "w": 4.8,
+          "h": 3.0,
+          "alt": "Print settings"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Step 9: loop",
+        "pics": [
+         {
+          "pic": "shotsetup",
+          "x": 13.740000000000002,
+          "y": 9.5,
+          "w": 6.4,
+          "h": 4.0,
+          "alt": "The Set Up Show box"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "pic",
+       "size",
+       "place",
+       "alt"
+      ],
+      "at": 2
+     },
+     "powerpoint": {
+      "exam": true,
+      "title": "Exam tip: evidence that counts",
+      "note": "The examiner sees only your screenshot. If the setting is not in it, or is too small to read, you can lose the mark, even when your work was right."
+     },
+     "hint": "Click the screenshot, type 20 in Width and press Enter. The height follows by itself.",
+     "checks": [
+      {
+       "type": "readable",
+       "label": "Slide 2: the screenshot is readable",
+       "fail": "The screenshot {got}.",
+       "slide": 2,
+       "of": {
+        "pic": "shotprint"
+       },
+       "min": 20
+      },
+      {
+       "type": "readable",
+       "label": "Slide 3: the screenshot is readable",
+       "fail": "The screenshot {got}.",
+       "slide": 3,
+       "of": {
+        "pic": "shotsetup"
+       },
+       "min": 20
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Evidence Document",
+      "- Name: Ana Reed",
+      "- Centre number: ZZ001",
+      "- Candidate number: 0042",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: Step 7: handouts",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: Step 9: loop",
+      "[Picture print-settings.png, slide 2: 20 cm wide]",
+      "[Picture set-up-show.png, slide 3: 20 cm wide]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: make the evidence",
+     "html": "<ol><li>Slide 1: finish the three lines with these details: <strong>Leo Hart</strong>, <strong>ZZ002</strong> and <strong>0117</strong>.</li><li>Slide 2: insert the screenshot that proves the <strong>handouts</strong>.</li><li>Slide 3: insert the screenshot that proves the <strong>loop</strong>.</li><li>Make both at least <strong>20 cm</strong> wide.</li><li>Save the file as <strong>evidence</strong> in the <strong>Paper 2</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Evidence Document",
+        "body": [
+         "Name:",
+         "Centre number:",
+         "Candidate number:"
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Step 7: handouts"
+       },
+       {
+        "layout": "only",
+        "title": "Step 9: loop"
+       }
+      ],
+      "tools": [
+       "show",
+       "pic",
+       "size",
+       "place",
+       "alt"
+      ],
+      "pics": [
+       "shotslide",
+       "shotprint",
+       "shotsetup"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Presentation1"
+      },
+      "at": 1
+     },
+     "hint": "Click at the end of each line and type. One of the three screenshots shows no setting at all. Do not use that one.",
+     "checks": [
+      {
+       "type": "source",
+       "label": "Slide 1 has the three details, and the titles are the same",
+       "fail": "Only the look should change. {got}.",
+       "want": [
+        [
+         "Evidence Document",
+         [
+          "Name: Leo Hart",
+          "Centre number: ZZ002",
+          "Candidate number: 0117"
+         ]
+        ],
+        [
+         "Step 7: handouts",
+         []
+        ],
+        [
+         "Step 9: loop",
+         []
+        ]
+       ]
+      },
+      {
+       "type": "readable",
+       "label": "Slide 2 proves the handouts, and is readable",
+       "fail": "The screenshot {got}.",
+       "slide": 2,
+       "of": {
+        "pic": "shotprint"
+       },
+       "min": 20
+      },
+      {
+       "type": "readable",
+       "label": "Slide 3 proves the loop, and is readable",
+       "fail": "The screenshot {got}.",
+       "slide": 3,
+       "of": {
+        "pic": "shotsetup"
+       },
+       "min": 20
+      },
+      {
+       "type": "pictures",
+       "label": "There are only two screenshots",
+       "fail": "There are {got}.",
+       "is": 2
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as evidence in the Paper 2 folder",
+       "fail": "Save the presentation as evidence in the Paper 2 folder. Now the file {got}.",
+       "name": "evidence",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Evidence Document",
+      "- Name: Leo Hart",
+      "- Centre number: ZZ002",
+      "- Candidate number: 0117",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: Step 7: handouts",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: Step 9: loop",
+      "[Insert print-settings.png on slide 2]",
+      "[Picture print-settings.png, slide 2: 20 cm wide]",
+      "[Insert set-up-show.png on slide 3]",
+      "[Picture set-up-show.png, slide 3: 20 cm wide]",
+      "[Save as evidence in Paper 2]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "section-7-quiz-and-exam-task",
+   "title": "Section 7 Quiz and Exam Task",
+   "summary": "Check what you know, then do an exam-style task: notes, handouts and a loop for a pottery studio.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>You have finished the first six lessons of this section. Now you can:</p><ul><li>choose between a presenter controlled show and a loop</li><li>give every slide a time</li><li>make a looped on-screen carousel</li><li>print handouts and notes pages, without hidden slides</li><li>prove your settings in the Evidence Document</li></ul><p>This lesson has a short quiz and an exam-style task. You can open the cheat sheet at any time.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which two things does a looped carousel need?",
+     "options": [
+      "A timing on every slide, and the loop",
+      "A video and a sound",
+      "Notes and a handout",
+      "A transition and a footer"
+     ],
+     "answer": 0,
+     "explain": "Transitions > After gives the times. Set Up Slide Show gives the loop.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Duration says how long a slide stays on the screen.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. Duration is the speed of the transition. After says how long the slide stays."
+    },
+    {
+     "type": "quiz",
+     "ask": "A hidden slide can still be on a handout.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. It is printed too when Print Hidden Slides is on."
+    },
+    {
+     "type": "quiz",
+     "ask": "How do you print the notes of slide 6 only?",
+     "options": [
+      "Notes Pages, and 6 in the Slides box",
+      "Notes Pages, and 6 copies",
+      "Handouts, 6 Slides",
+      "Full Page Slides, and 6 in the Slides box"
+     ],
+     "answer": 0,
+     "explain": "The Slides box says which slides. The number of copies is another box.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Somebody gives a talk with these slides. What do you choose in Set Up Slide Show?",
+     "options": [
+      "Presented by a speaker",
+      "Browsed at a kiosk",
+      "Loop continuously until 'Esc'",
+      "Print Hidden Slides"
+     ],
+     "answer": 0,
+     "explain": "The speaker decides when the next slide comes.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A handout with 2 slides to a page has 7 slides on it. How many pages?",
+     "options": [
+      "4",
+      "3",
+      "7",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "Three pages have 2 slides each. The seventh slide is alone on page 4.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which screenshot is good evidence for a timing?",
+     "options": [
+      "The Transitions tab with After ticked",
+      "The slide in the slide show",
+      "The name of the file",
+      "The notes under the slide"
+     ],
+     "answer": 0,
+     "explain": "It shows the setting and the time. A picture of the slide cannot show how long it stays.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the list to tick off in the exam.",
+     "code": [
+      "The time is in [[After]]?",
+      "On [[every]] slide?",
+      "The loop is [[on]]?",
+      "No [[hidden]] slide on paper?"
+     ],
+     "extra": [
+      "Duration",
+      "off"
+     ],
+     "explain": "These four questions find the most common mistakes."
+    },
+    {
+     "type": "code",
+     "project": true,
+     "title": "Exam task: Blue Door Pottery Studio",
+     "html": "<p>You are helping a pottery studio to finish its slides. The seven slides are already imported.</p><ol><li><strong>Hide</strong> the slide <strong>Kiln repairs</strong>. [1]</li><li>Slide 4: add these presenter notes exactly: <strong>Show the group how to hold the clay.</strong> [1]</li><li>Print <strong>slide 4 only</strong>, as a <strong>notes page</strong> [1], portrait [1].</li><li>Print the presentation as <strong>handouts</strong>, <strong>2 slides</strong> to a page [1], portrait [1], <strong>without</strong> the hidden slide [1].</li><li>The presentation will run on a screen in the shop window. Every slide changes by itself after <strong>8 seconds</strong> [1], not on a click [1], and the show <strong>loops</strong> until Esc is pressed [1].</li><li>Save as <strong>blue-door</strong> in the <strong>Paper 2</strong> folder.</li></ol><p>10 marks.</p>",
+     "powerpoint": {
+      "exam": true,
+      "title": "Exam tip: count the slides",
+      "note": "Seven slides and one of them is hidden? Then six slides are on the paper. Turn the pages in the preview and look for the hidden one."
+     },
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Blue Door Pottery Studio",
+        "subtitle": "Make it with your own hands"
+       },
+       {
+        "layout": "content",
+        "title": "What you can make",
+        "body": [
+         "A cup",
+         "A bowl",
+         "A small vase"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Your first visit",
+        "body": [
+         "Wear old clothes",
+         "We have an apron for you"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Working with clay",
+        "body": [
+         "Wet your hands",
+         "Press the clay gently"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Kiln repairs",
+        "body": [
+         "The kiln is off until Friday",
+         "Call the engineer"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Prices",
+        "body": [
+         "One hour costs 12.00",
+         "Clay is free"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Visit us",
+        "body": [
+         "14 Harbour Lane",
+         "Open from Tuesday to Sunday"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "print",
+       "hide",
+       "notes",
+       "trans",
+       "tdur",
+       "tall",
+       "ttime",
+       "setup"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 2"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Do the steps in this order. For the handout, choose Print All Slides again and turn off Print Hidden Slides: 6 slides, 3 pages. For step 5, set one slide, click Apply To All, then open Set Up Slide Show.",
+     "checks": [
+      {
+       "type": "hidden",
+       "label": "Only the slide Kiln repairs is hidden",
+       "fail": "{got}.",
+       "slides": [
+        5
+       ]
+      },
+      {
+       "type": "saynotes",
+       "label": "Slide 4 has the exact notes",
+       "fail": "{got}.",
+       "slide": 4,
+       "is": "Show the group how to hold the clay."
+      },
+      {
+       "type": "printout",
+       "label": "Only slide 4 is printed as a notes page",
+       "fail": "{got}.",
+       "is": "notes",
+       "slides": [
+        4
+       ]
+      },
+      {
+       "type": "printout",
+       "label": "The notes page is in portrait",
+       "fail": "{got}.",
+       "is": "notes",
+       "portrait": true,
+       "slides": [
+        4
+       ]
+      },
+      {
+       "type": "printout",
+       "label": "The handout has 2 slides to a page",
+       "fail": "{got}.",
+       "is": "h2"
+      },
+      {
+       "type": "printout",
+       "label": "The handout is in portrait",
+       "fail": "{got}.",
+       "is": "h2",
+       "portrait": true
+      },
+      {
+       "type": "printout",
+       "label": "The hidden slide is not in the handout: 6 slides, 3 pages",
+       "fail": "{got}.",
+       "is": "h2",
+       "portrait": true,
+       "slides": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+       ]
+      },
+      {
+       "type": "timing",
+       "label": "Every slide changes after 8 seconds",
+       "fail": "{got}.",
+       "after": 8
+      },
+      {
+       "type": "timing",
+       "label": "The slides do not change on a click",
+       "fail": "{got}.",
+       "click": false
+      },
+      {
+       "type": "setup",
+       "label": "The show loops until Esc is pressed",
+       "fail": "{got}.",
+       "loop": true,
+       "auto": true
+      },
+      {
+       "type": "source",
+       "label": "The words are the same as before",
+       "fail": "Only the look should change. {got}.",
+       "want": [
+        [
+         "Blue Door Pottery Studio",
+         [
+          "Make it with your own hands"
+         ]
+        ],
+        [
+         "What you can make",
+         [
+          "A cup",
+          "A bowl",
+          "A small vase"
+         ]
+        ],
+        [
+         "Your first visit",
+         [
+          "Wear old clothes",
+          "We have an apron for you"
+         ]
+        ],
+        [
+         "Working with clay",
+         [
+          "Wet your hands",
+          "Press the clay gently"
+         ]
+        ],
+        [
+         "Kiln repairs",
+         [
+          "The kiln is off until Friday",
+          "Call the engineer"
+         ]
+        ],
+        [
+         "Prices",
+         [
+          "One hour costs 12.00",
+          "Clay is free"
+         ]
+        ],
+        [
+         "Visit us",
+         [
+          "14 Harbour Lane",
+          "Open from Tuesday to Sunday"
+         ]
+        ]
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as blue-door in the Paper 2 folder",
+       "fail": "Save the presentation as blue-door in the Paper 2 folder. Now the file {got}.",
+       "name": "blue-door",
+       "folder": "Paper 2"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Blue Door Pottery Studio",
+      "Subtitle: Make it with your own hands",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What you can make",
+      "- A cup",
+      "- A bowl",
+      "- A small vase",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Your first visit",
+      "- Wear old clothes",
+      "- We have an apron for you",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Working with clay",
+      "- Wet your hands",
+      "- Press the clay gently",
+      "Slide 5",
+      "Layout: Title and Content",
+      "Title: Kiln repairs",
+      "- The kiln is off until Friday",
+      "- Call the engineer",
+      "Slide 6",
+      "Layout: Title and Content",
+      "Title: Prices",
+      "- One hour costs 12.00",
+      "- Clay is free",
+      "Slide 7",
+      "Layout: Title and Content",
+      "Title: Visit us",
+      "- 14 Harbour Lane",
+      "- Open from Tuesday to Sunday",
+      "[Hide slide 5]",
+      "[Notes of slide 4: Show the group how to hold the clay.]",
+      "[Print Notes Pages: slide 4, Portrait]",
+      "[Print 2 Slides: all slides, Portrait, no hidden slides]",
+      "[Timing of all slides: After 8 seconds, not On Mouse Click]",
+      "[Set Up Slide Show: Presented by a speaker, Loop]",
+      "[Save as blue-door in Paper 2]"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "practice": true,
+     "html": "<p>Do the same task in the real program.</p><ol><li>Download the practice file and open it in PowerPoint. If a yellow bar says <strong>Protected View</strong>, click <strong>Enable Editing</strong>.</li><li>Right-click the thumbnail of slide 5, then click <strong>Hide Slide</strong>. Type the notes under slide 4.</li><li>Press <kbd>Ctrl</kbd> + <kbd>P</kbd> and choose the settings. You do not need paper: take a screenshot of the settings, or choose <strong>Microsoft Print to PDF</strong> as the printer.</li><li>Set the times on the <strong>Transitions</strong> tab and the loop in <strong>Set Up Slide Show</strong>.</li><li>Save the file as <strong>blue-door-finished</strong>.</li></ol>",
+     "after": "<p>Compare your work with the model answer. Its notes, times, loop and hidden slide are finished. Print settings are not saved in a way you can check, so compare those with the task.</p>"
+    }
+   ]
+  }
+ ]
+}

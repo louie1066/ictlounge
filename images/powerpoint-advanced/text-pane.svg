@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The Text Pane on the left has the lines Hear it, Play it and Share it. On the right the diagram has the same three words in three boxes with arrows. Enter makes a new shape, Tab goes one level down, Shift and Tab goes one level up</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Type on the left, see it on the right</text>
+  <rect x="20" y="70" width="230" height="300" rx="3" fill="#f8fafc" stroke="#475569" stroke-width="2" />
+  <text x="38" y="104" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Text Pane</text>
+  <text x="38" y="150" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">• Hear it</text>
+  <text x="38" y="194" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">• Play it</text>
+  <text x="38" y="238" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">• Share it</text>
+  <path d="M258 200H296" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="306" y="160" width="96" height="80" rx="10" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <text x="354.0" y="206.48" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Hear it</text>
+  <rect x="418" y="160" width="96" height="80" rx="10" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <text x="466.0" y="206.48" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Play it</text>
+  <rect x="530" y="160" width="96" height="80" rx="10" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <text x="578.0" y="206.48" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Share it</text>
+  <path d="M403 200H416" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M515 200H528" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="320" y="410" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Enter: a new shape. Tab: one level down.</text>
+  <text x="320" y="442" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Shift + Tab: one level up.</text>
+</svg>

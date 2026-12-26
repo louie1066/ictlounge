@@ -1,58 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>Two circuits with one NOT gate and one NAND gate each. In the first, NOT comes after NAND, and column X is 0, 0, 0, 1. In the second, NOT is on input A, before NAND, and column X is 1, 0, 1, 1.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>Two circuits with one NOT gate and one NAND gate each. In the first, NOT comes after NAND, and column X is 0, 0, 0, 1. In the second, NOT is on input A, before NAND, and column X is 1, 0, 1, 1.</title><defs><filter id="ftbeforeorafter-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="ftbeforeorafter-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient><linearGradient id="ftbeforeorafter-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The same gates in a different place</text>
-  <rect x="16" y="58" width="608" height="196" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="16" y="58" width="608" height="196" rx="12" fill="url(#ftbeforeorafter-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#ftbeforeorafter-s)"/>
   <text x="34" y="94" font-size="24" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">NOT after NAND</text>
-  <text x="40" y="159.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
-  <text x="40" y="207.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
-  <path d="M57.7 150.0H71.2V160.5H85.2" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
-  <path d="M57.7 198.0H71.2V187.5H85.2" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <text x="40" y="169.9" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="40" y="196.9" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <path d="M57.7 160.5H85.2" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
+  <path d="M57.7 187.5H85.2" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M84.2 160.5H100.4" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M84.2 187.5H100.4" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M173.3 174.0H189.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(86.9 140.2) scale(1.35)" fill="#ffffff" stroke="#1e293b" stroke-width="2.59" stroke-linejoin="round"/>
   <circle cx="167.9" cy="174.0" r="5.4" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
-  <text x="128.75" y="178.59" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
+  <text x="130.1" y="179.6" font-size="15.5" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
   <path d="M189.0 174.0H213.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M212.8 174.0H234.4" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M296.5 174.0H318.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(215.5 140.2) scale(1.35)" fill="#ffffff" stroke="#1e293b" stroke-width="2.59" stroke-linejoin="round"/>
   <circle cx="291.1" cy="174.0" r="5.4" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
-  <text x="251.95" y="178.59" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <text x="251.9" y="178.8" font-size="13.2" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
   <text x="335.0" y="183.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
-  <rect x="472" y="72" width="44" height="33" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="472" y="72" width="44" height="33" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="494.0" y="94.44" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
-  <rect x="516" y="72" width="44" height="33" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="516" y="72" width="44" height="33" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="538.0" y="94.44" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
-  <rect x="560" y="72" width="44" height="33" fill="#bfdbfe" stroke="#475569" stroke-width="2"/>
+  <rect x="560" y="72" width="44" height="33" fill="#bfdbfe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="582.0" y="94.44" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
-  <rect x="472" y="105" width="44" height="33" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="472" y="105" width="44" height="33" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="494.0" y="127.44" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
-  <rect x="516" y="105" width="44" height="33" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="516" y="105" width="44" height="33" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="538.0" y="127.44" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
-  <rect x="560" y="105" width="44" height="33" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <rect x="560" y="105" width="44" height="33" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="582.0" y="127.44" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
-  <rect x="472" y="138" width="44" height="33" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="472" y="138" width="44" height="33" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="494.0" y="160.44" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
-  <rect x="516" y="138" width="44" height="33" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="516" y="138" width="44" height="33" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="538.0" y="160.44" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
-  <rect x="560" y="138" width="44" height="33" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <rect x="560" y="138" width="44" height="33" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="582.0" y="160.44" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
-  <rect x="472" y="171" width="44" height="33" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="472" y="171" width="44" height="33" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="494.0" y="193.44" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
-  <rect x="516" y="171" width="44" height="33" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="516" y="171" width="44" height="33" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="538.0" y="193.44" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
-  <rect x="560" y="171" width="44" height="33" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <rect x="560" y="171" width="44" height="33" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="582.0" y="193.44" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
-  <rect x="472" y="204" width="44" height="33" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="472" y="204" width="44" height="33" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="494.0" y="226.44" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
-  <rect x="516" y="204" width="44" height="33" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="516" y="204" width="44" height="33" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="538.0" y="226.44" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
-  <rect x="560" y="204" width="44" height="33" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
-  <text x="582.0" y="226.44" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
-  <rect x="16" y="262" width="608" height="196" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="560" y="204" width="44" height="33" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="582.0" y="226.44" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text><path d="M472 105H604" stroke="#475569" stroke-width="2.5"/><rect x="472" y="72" width="132" height="165" rx="3" fill="none" stroke="#475569" stroke-width="3"/>
+  <rect x="16" y="262" width="608" height="196" rx="12" fill="url(#ftbeforeorafter-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#ftbeforeorafter-s)"/>
   <text x="34" y="298" font-size="24" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">NOT before NAND</text>
   <text x="40" y="363.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
   <path d="M57.7 354.0H85.2" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
@@ -60,7 +60,7 @@
   <path d="M167.9 354.0H189.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(86.9 320.2) scale(1.35)" fill="#ffffff" stroke="#1e293b" stroke-width="2.59" stroke-linejoin="round"/>
   <circle cx="162.5" cy="354.0" r="5.4" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
-  <text x="123.35000000000001" y="358.59" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <text x="123.4" y="358.8" font-size="13.2" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
   <text x="40" y="411.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
   <path d="M189.0 354.0H199.8V364.5H213.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M57.7 402.0H199.8V391.5H213.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
@@ -69,36 +69,36 @@
   <path d="M301.9 378.0H318.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(215.5 344.2) scale(1.35)" fill="#ffffff" stroke="#1e293b" stroke-width="2.59" stroke-linejoin="round"/>
   <circle cx="296.5" cy="378.0" r="5.4" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
-  <text x="257.35" y="382.59" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
+  <text x="258.7" y="383.6" font-size="15.5" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
   <text x="335.0" y="387.36" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
-  <rect x="472" y="276" width="44" height="33" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="472" y="276" width="44" height="33" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="494.0" y="298.44" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
-  <rect x="516" y="276" width="44" height="33" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="516" y="276" width="44" height="33" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="538.0" y="298.44" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
-  <rect x="560" y="276" width="44" height="33" fill="#bfdbfe" stroke="#475569" stroke-width="2"/>
+  <rect x="560" y="276" width="44" height="33" fill="#bfdbfe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="582.0" y="298.44" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
-  <rect x="472" y="309" width="44" height="33" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="472" y="309" width="44" height="33" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="494.0" y="331.44" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
-  <rect x="516" y="309" width="44" height="33" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="516" y="309" width="44" height="33" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="538.0" y="331.44" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
-  <rect x="560" y="309" width="44" height="33" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <rect x="560" y="309" width="44" height="33" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="582.0" y="331.44" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
-  <rect x="472" y="342" width="44" height="33" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="472" y="342" width="44" height="33" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="494.0" y="364.44" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
-  <rect x="516" y="342" width="44" height="33" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="516" y="342" width="44" height="33" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="538.0" y="364.44" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
-  <rect x="560" y="342" width="44" height="33" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <rect x="560" y="342" width="44" height="33" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="582.0" y="364.44" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
-  <rect x="472" y="375" width="44" height="33" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="472" y="375" width="44" height="33" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="494.0" y="397.44" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
-  <rect x="516" y="375" width="44" height="33" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="516" y="375" width="44" height="33" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="538.0" y="397.44" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
-  <rect x="560" y="375" width="44" height="33" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <rect x="560" y="375" width="44" height="33" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="582.0" y="397.44" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
-  <rect x="472" y="408" width="44" height="33" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="472" y="408" width="44" height="33" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="494.0" y="430.44" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
-  <rect x="516" y="408" width="44" height="33" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="516" y="408" width="44" height="33" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="538.0" y="430.44" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
-  <rect x="560" y="408" width="44" height="33" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
-  <text x="582.0" y="430.44" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
-</svg>
+  <rect x="560" y="408" width="44" height="33" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="582.0" y="430.44" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text><path d="M472 309H604" stroke="#475569" stroke-width="2.5"/><rect x="472" y="276" width="132" height="165" rx="3" fill="none" stroke="#475569" stroke-width="3"/>
+<!-- finished --></svg>

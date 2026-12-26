@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four kinds of fill. Solid: one colour. Gradient: slowly from one colour to another. Texture: a small picture that repeats, here wood. Transparent, 60 percent: you can see what is behind the shape</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#075985"/></linearGradient><pattern id="wood" width="60" height="16" patternUnits="userSpaceOnUse"><rect width="60" height="16" fill="#8a5a2b"/><path d="M0 4C20 0 40 8 60 4M0 12C20 8 40 16 60 12" fill="none" stroke="#5c3a17" stroke-width="2"/></pattern></defs>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Four kinds of fill</text>
+  <rect x="60" y="58" width="212" height="120" rx="3" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <text x="166" y="208" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Solid</text>
+  <text x="166" y="236" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">One colour</text>
+  <rect x="368" y="58" width="212" height="120" rx="3" fill="url(#g1)" stroke="#1e293b" stroke-width="2" />
+  <text x="474" y="208" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Gradient</text>
+  <text x="474" y="236" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Slowly from one colour to another</text>
+  <rect x="60" y="266" width="212" height="120" rx="3" fill="url(#wood)" stroke="#1e293b" stroke-width="2" />
+  <text x="166" y="416" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Texture</text>
+  <text x="166" y="444" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">A small picture that repeats</text>
+  <text x="474" y="346" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Behind</text>
+  <rect x="368" y="266" width="212" height="120" rx="3" fill="#156082" stroke="#1e293b" stroke-width="2" fill-opacity="0.4"/>
+  <text x="474" y="416" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Transparent, 60%</text>
+  <text x="474" y="444" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">You can see what is behind it</text>
+</svg>

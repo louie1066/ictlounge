@@ -1,0 +1,2132 @@
+{
+ "lessons": [
+  {
+   "id": "comment-on-a-presentation",
+   "title": "Comment on a Presentation",
+   "summary": "Ask questions and answer them right on the slide.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Talk about the slide",
+     "html": "<p>Mia reads your slides and has a question. She could write a long email: on slide 2, on the left, under the title. Or she puts a comment right there. You see at once what she means.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Comment",
+       "say": "A note for the people who work on the file. It is not in the slide show."
+      },
+      {
+       "word": "Reply",
+       "say": "An answer under a comment."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/comment-and-reply.svg",
+      "alt": "A slide with the title Opening times and two comment bubbles. Mia asks: Is Sunday the same? You reply: No, from 10 to 4. A comment never shows in the slide show",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Review > New Comment",
+      "note": "Click the object or the word first. Then type and click the arrow to post it. With <strong>@</strong> and a name, the person gets an email, if the file is in the cloud.",
+      "win": "Ctrl + Alt + M"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You start the slide show. What do people see of the comments?",
+     "options": [
+      "Nothing",
+      "Small yellow signs",
+      "All the words",
+      "Only the names"
+     ],
+     "answer": 0,
+     "explain": "Comments are for the people who work on the file.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Answer Mia",
+     "html": "<p>Try it: open slide 2 and click <strong>Comments</strong>. Write a reply to Mia. Then open slide 3 and post a new comment.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "A night at the aquarium",
+        "subtitle": "For families"
+       },
+       {
+        "layout": "content",
+        "title": "What to bring",
+        "body": [
+         "A sleeping bag",
+         "A torch"
+        ],
+        "ad": {
+         "cm": [
+          {
+           "a": "Mia",
+           "t": "Do people need food too?"
+          }
+         ]
+        }
+       },
+       {
+        "layout": "content",
+        "title": "When we start",
+        "body": [
+         "Friday at 6 in the evening"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What it costs",
+        "body": [
+         "30 for adults, 15 for children"
+        ]
+       }
+      ],
+      "adv": [
+       "comments"
+      ],
+      "at": 2
+     },
+     "after": "<p>On this page, your name is <strong>You</strong>. In PowerPoint, it is the name of your account.</p>",
+     "remember": [
+      "Write one question in each comment.",
+      "Comments never show in the slide show."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which comment helps the most?",
+     "options": [
+      "Friday or Saturday? The poster says Saturday.",
+      "Wrong!",
+      "I do not like it.",
+      "Please make it better."
+     ],
+     "answer": 0,
+     "explain": "It says what the problem is, and where you found it. Then it is easy to repair.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "A note for the team: a [[comment]]",
+      "An answer to it: a [[reply]]",
+      "The tab is called [[Review]].",
+      "In the show, they are [[hidden]]."
+     ],
+     "extra": [
+      "Design",
+      "printed"
+     ],
+     "explain": "One comment, one question. Then nobody forgets the second one."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a question with no answer",
+     "html": "<p>Omar asked something on slide 4 three days ago. Nobody answered.</p><ol><li>Reply to Omar. Your answer must have the word <strong>breakfast</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "A night at the aquarium",
+        "subtitle": "For families"
+       },
+       {
+        "layout": "content",
+        "title": "What to bring",
+        "body": [
+         "A sleeping bag",
+         "A torch"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "When we start",
+        "body": [
+         "Friday at 6 in the evening"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What it costs",
+        "body": [
+         "30 for adults, 15 for children"
+        ],
+        "ad": {
+         "cm": [
+          {
+           "a": "Omar",
+           "t": "Is breakfast in the price?"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "comments"
+      ]
+     },
+     "hint": "Open slide 4. Type in the box Reply under the comment of Omar.",
+     "checks": [
+      {
+       "type": "comment",
+       "label": "Omar has an answer with the word breakfast",
+       "fail": "{got}.",
+       "slide": 4,
+       "by": "Omar",
+       "reply": [
+        "breakfast"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: A night at the aquarium",
+      "Subtitle: For families",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What to bring",
+      "- A sleeping bag",
+      "- A torch",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: When we start",
+      "- Friday at 6 in the evening",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: What it costs",
+      "- 30 for adults, 15 for children",
+      "[Reply to comment 1, slide 4: Yes, breakfast is in the price]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: check the slides of a friend",
+     "html": "<ol><li>Slide 3: post a comment. Ask when the night ends. Use the word <strong>end</strong>.</li><li>Slide 2: reply to Mia. Use the word <strong>food</strong>.</li><li>Save as <strong>family-night</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "A night at the aquarium",
+        "subtitle": "For families"
+       },
+       {
+        "layout": "content",
+        "title": "What to bring",
+        "body": [
+         "A sleeping bag",
+         "A torch"
+        ],
+        "ad": {
+         "cm": [
+          {
+           "a": "Mia",
+           "t": "Do people need food too?"
+          }
+         ]
+        }
+       },
+       {
+        "layout": "content",
+        "title": "When we start",
+        "body": [
+         "Friday at 6 in the evening"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What it costs",
+        "body": [
+         "30 for adults, 15 for children"
+        ]
+       }
+      ],
+      "adv": [
+       "comments"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "A comment goes on the slide that is open. So open slide 3 first.",
+     "checks": [
+      {
+       "type": "comment",
+       "label": "Slide 3 has your question",
+       "fail": "{got}.",
+       "slide": 3,
+       "by": "You",
+       "has": [
+        "end"
+       ]
+      },
+      {
+       "type": "comment",
+       "label": "Mia has an answer with the word food",
+       "fail": "{got}.",
+       "slide": 2,
+       "by": "Mia",
+       "reply": [
+        "food"
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as family-night in the Level 3 folder",
+       "fail": "Save the presentation as family-night in the Level 3 folder. Now the file {got}.",
+       "name": "family-night",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: A night at the aquarium",
+      "Subtitle: For families",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What to bring",
+      "- A sleeping bag",
+      "- A torch",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: When we start",
+      "- Friday at 6 in the evening",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: What it costs",
+      "- 30 for adults, 15 for children",
+      "[Comment, slide 3: When does the night end?]",
+      "[Reply to comment 1, slide 2: No, we have food for everybody]",
+      "[Save as family-night in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: comment or note?",
+      "note": "The <strong>notes</strong> are for the speaker. <strong>Comments</strong> are for the team. A task that says comment does not mean the box under the slide."
+     }
+    }
+   ]
+  },
+  {
+   "id": "resolve-and-delete-comments",
+   "title": "Resolve and Delete Comments",
+   "summary": "Close the questions that are done, and clean the file.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Done, but not gone",
+     "html": "<p>You added the food to the list. Mia should see that her question is closed. Resolve the thread. It turns grey, but everybody can still read it. Before you send the file to other people, delete all the comments.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Thread",
+       "say": "A comment with all its replies."
+      },
+      {
+       "word": "Resolve",
+       "say": "Marks a thread as done. You can still read it."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/reply-resolve-delete.svg",
+      "alt": "Three things you can do with a comment. Reply: you answer and the talk goes on. Resolve: the job is done, and you can still read it. Delete: it is gone and nobody can read it again",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Review > Comments",
+      "note": "The three dots next to a comment have <strong>Resolve thread</strong> and <strong>Delete thread</strong>. <strong>Previous</strong> and <strong>Next</strong> jump from comment to comment. The small arrow under <strong>Delete</strong> can delete all comments in the presentation."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The job is done, but the team may want to read the talk again next week. What do you do?",
+     "options": [
+      "Resolve the thread",
+      "Delete the thread",
+      "Delete the slide",
+      "Write a new comment"
+     ],
+     "answer": 0,
+     "explain": "A resolved thread is closed, but you can open it again.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "From comment to comment",
+     "html": "<p>Try it: click <strong>Next</strong> to jump to a slide with a comment. Resolve one thread and delete another one. What happens to the yellow sign?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "A night at the aquarium",
+        "subtitle": "For families"
+       },
+       {
+        "layout": "content",
+        "title": "What to bring",
+        "body": [
+         "A sleeping bag",
+         "A torch"
+        ],
+        "ad": {
+         "cm": [
+          {
+           "a": "Mia",
+           "t": "Do people need food too?"
+          }
+         ]
+        }
+       },
+       {
+        "layout": "content",
+        "title": "When we start",
+        "body": [
+         "Friday at 6 in the evening"
+        ],
+        "ad": {
+         "cm": [
+          {
+           "a": "Omar",
+           "t": "The poster says Saturday.",
+           "r": [
+            {
+             "a": "Mia",
+             "t": "The poster was wrong."
+            }
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "layout": "content",
+        "title": "What it costs",
+        "body": [
+         "30 for adults, 15 for children"
+        ],
+        "ad": {
+         "cm": [
+          {
+           "a": "Omar",
+           "t": "Is breakfast in the price?"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "comments"
+      ]
+     },
+     "remember": [
+      "Resolve a thread when the job is done.",
+      "Delete all comments before you share the file."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You resolve all the comments and send the file to a newspaper. Can they read the comments?",
+     "options": [
+      "Yes, because resolved is not deleted",
+      "No, they are gone",
+      "Only the names",
+      "Only with a password"
+     ],
+     "answer": 0,
+     "explain": "Resolved threads stay in the file. Delete them before you share it.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Which one?",
+     "code": [
+      "Closed, not gone: [[resolve]]",
+      "Gone: [[delete]]",
+      "Jump to another one: [[Next]]",
+      "Comment and replies: a [[thread]]"
+     ],
+     "extra": [
+      "Print",
+      "Crop"
+     ],
+     "explain": "While you work together, resolve. At the end, delete."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong one is closed",
+     "html": "<p>The question of <strong>Mia</strong> has no answer yet, but her thread is done with. The question of <strong>Omar</strong> has an answer, and it is still open.</p><ol><li>Reopen the thread of <strong>Mia</strong> on slide 2.</li><li>Resolve the thread of <strong>Omar</strong> on slide 4.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "A night at the aquarium",
+        "subtitle": "For families"
+       },
+       {
+        "layout": "content",
+        "title": "What to bring",
+        "body": [
+         "A sleeping bag",
+         "A torch"
+        ],
+        "ad": {
+         "cm": [
+          {
+           "a": "Mia",
+           "t": "Do people need food too?",
+           "done": true
+          }
+         ]
+        }
+       },
+       {
+        "layout": "content",
+        "title": "When we start",
+        "body": [
+         "Friday at 6 in the evening"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What it costs",
+        "body": [
+         "30 for adults, 15 for children"
+        ],
+        "ad": {
+         "cm": [
+          {
+           "a": "Omar",
+           "t": "Is breakfast in the price?",
+           "r": [
+            {
+             "a": "Mia",
+             "t": "Yes, it is."
+            }
+           ]
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "comments"
+      ]
+     },
+     "hint": "A resolved thread has the button Reopen.",
+     "checks": [
+      {
+       "type": "comment",
+       "label": "The thread of Mia is open",
+       "fail": "{got}.",
+       "slide": 2,
+       "by": "Mia",
+       "done": false
+      },
+      {
+       "type": "comment",
+       "label": "The thread of Omar is resolved",
+       "fail": "{got}.",
+       "slide": 4,
+       "by": "Omar",
+       "done": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: A night at the aquarium",
+      "Subtitle: For families",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What to bring",
+      "- A sleeping bag",
+      "- A torch",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: When we start",
+      "- Friday at 6 in the evening",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: What it costs",
+      "- 30 for adults, 15 for children",
+      "[Reopen comment 1, slide 2]",
+      "[Resolve comment 1, slide 4]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: close and clean",
+     "html": "<ol><li>Slide 2: <strong>resolve</strong> the thread of Mia.</li><li>Slide 3: <strong>delete</strong> the thread of Omar. It is only a joke.</li><li>Leave slide 4 as it is.</li><li>Save as <strong>checked-night</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "A night at the aquarium",
+        "subtitle": "For families"
+       },
+       {
+        "layout": "content",
+        "title": "What to bring",
+        "body": [
+         "A sleeping bag",
+         "A torch"
+        ],
+        "ad": {
+         "cm": [
+          {
+           "a": "Mia",
+           "t": "Do people need food too?",
+           "r": [
+            {
+             "a": "You",
+             "t": "No, we have soup."
+            }
+           ]
+          }
+         ]
+        }
+       },
+       {
+        "layout": "content",
+        "title": "When we start",
+        "body": [
+         "Friday at 6 in the evening"
+        ],
+        "ad": {
+         "cm": [
+          {
+           "a": "Omar",
+           "t": "I will bring my shark!"
+          }
+         ]
+        }
+       },
+       {
+        "layout": "content",
+        "title": "What it costs",
+        "body": [
+         "30 for adults, 15 for children"
+        ],
+        "ad": {
+         "cm": [
+          {
+           "a": "Ana",
+           "t": "Can we have a price for groups?"
+          }
+         ]
+        }
+       }
+      ],
+      "adv": [
+       "comments"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Use Next to go to the slides with comments.",
+     "checks": [
+      {
+       "type": "comment",
+       "label": "The thread of Mia is resolved",
+       "fail": "{got}.",
+       "slide": 2,
+       "by": "Mia",
+       "done": true
+      },
+      {
+       "type": "comment",
+       "label": "Slide 3 has no comments",
+       "fail": "{got}.",
+       "slide": 3,
+       "count": 0
+      },
+      {
+       "type": "comment",
+       "label": "The question of Ana is still open",
+       "fail": "{got}.",
+       "slide": 4,
+       "by": "Ana",
+       "done": false
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as checked-night in the Level 3 folder",
+       "fail": "Save the presentation as checked-night in the Level 3 folder. Now the file {got}.",
+       "name": "checked-night",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: A night at the aquarium",
+      "Subtitle: For families",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What to bring",
+      "- A sleeping bag",
+      "- A torch",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: When we start",
+      "- Friday at 6 in the evening",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: What it costs",
+      "- 30 for adults, 15 for children",
+      "[Resolve comment 1, slide 2]",
+      "[Delete comment 1, slide 3]",
+      "[Save as checked-night in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: one or all",
+      "note": "Delete has a list: <strong>Delete</strong>, <strong>Delete All Comments on This Slide</strong> and <strong>Delete All Comments in This Presentation</strong>. Read the task before you choose."
+     }
+    }
+   ]
+  },
+  {
+   "id": "check-a-presentation-before-you-share-it",
+   "title": "Check a Presentation Before You Share It",
+   "summary": "Find your name, notes and comments, and remove them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The slide looks clean",
+     "html": "<p>You send your slides to the bank. In the notes it says: do not tell them about the broken window. The bank can read that. Every file has more in it than you see on the slides. PowerPoint can look for it.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Properties",
+       "say": "Facts about the file, such as the title and the author."
+      },
+      {
+       "word": "Document Inspector",
+       "say": "Looks for hidden information in your file."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/hidden-information.svg",
+      "alt": "A slide that looks clean. Around it are four things that are also in the file: your name, your notes, comments and the name of your company. The Document Inspector finds them",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "File > Info > Check for Issues > Inspect Document",
+      "note": "Save first. Tick what it should look for and click <strong>Inspect</strong>. Then click <strong>Remove All</strong> next to each result. The properties are on the right side of the page <strong>Info</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Who can read the notes of your slides?",
+     "options": [
+      "Everybody who gets the .pptx file",
+      "Only you",
+      "Only people with your password",
+      "Nobody after you save"
+     ],
+     "answer": 0,
+     "explain": "The notes are part of the file. In the show they are hidden, but not in the file.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Inspect the file",
+     "html": "<p>Try it: click <strong>Properties</strong> and read what is there. Then click <strong>Inspect</strong>, and <strong>Inspect</strong> again in the box. What did it find? Remove one thing and click <strong>Reinspect</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our money in spring",
+        "subtitle": "For the bank"
+       },
+       {
+        "layout": "content",
+        "title": "What we pay",
+        "body": [
+         "Food: 900",
+         "Glass: 340"
+        ],
+        "notes": "Do not tell them about the broken window.",
+        "ad": {
+         "cm": [
+          {
+           "a": "Omar",
+           "t": "Can we hide the glass?"
+          }
+         ]
+        }
+       },
+       {
+        "layout": "content",
+        "title": "What we need",
+        "body": [
+         "A new pump for the river tank"
+        ]
+       }
+      ],
+      "adv": [
+       "props",
+       "inspect"
+      ],
+      "ad": {
+       "pt": "Spring money, first try",
+       "pa": "Bruno Hill",
+       "po": "Tidewater Aquarium"
+      }
+     },
+     "remember": [
+      "Save a copy before you inspect.",
+      "Check for comments, notes and your name."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You removed the notes with the inspector and saved the file. Can you get them back tomorrow?",
+     "options": [
+      "Only from a copy",
+      "Yes, with Undo",
+      "Yes, with Reset",
+      "Yes, from the slide show"
+     ],
+     "answer": 0,
+     "explain": "That is why you save a copy first and inspect the copy.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the steps.",
+     "code": [
+      "1. Save a [[copy]].",
+      "2. Check for [[Issues]]",
+      "3. [[Inspect]] Document",
+      "4. [[Remove]] All"
+     ],
+     "extra": [
+      "Print",
+      "Morph"
+     ],
+     "explain": "The inspector does not know what is private. You decide what to remove."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a note for your own eyes",
+     "html": "<p>The bank gets this file today.</p><ol><li>Use the <strong>Document Inspector</strong> and remove the <strong>comments</strong>.</li><li>Remove the <strong>presentation notes</strong> too.</li><li>Leave the author. The bank should know who wrote it.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our money in spring",
+        "subtitle": "For the bank"
+       },
+       {
+        "layout": "content",
+        "title": "What we pay",
+        "body": [
+         "Food: 900",
+         "Glass: 340"
+        ],
+        "notes": "Do not tell them about the broken window.",
+        "ad": {
+         "cm": [
+          {
+           "a": "Omar",
+           "t": "Can we hide the glass?"
+          }
+         ]
+        }
+       },
+       {
+        "layout": "content",
+        "title": "What we need",
+        "body": [
+         "A new pump for the river tank"
+        ]
+       }
+      ],
+      "adv": [
+       "inspect"
+      ],
+      "ad": {
+       "pt": "Spring money, first try",
+       "pa": "Bruno Hill",
+       "po": "Tidewater Aquarium"
+      }
+     },
+     "hint": "Click Inspect in the box. Two results have the button Remove All that you need.",
+     "checks": [
+      {
+       "type": "inspected",
+       "label": "The comments are gone",
+       "fail": "{got}.",
+       "of": [
+        "comments"
+       ]
+      },
+      {
+       "type": "inspected",
+       "label": "The notes are gone",
+       "fail": "{got}.",
+       "of": [
+        "notes"
+       ]
+      },
+      {
+       "type": "adv",
+       "label": "The author is still there",
+       "fail": "{got}.",
+       "key": "pa",
+       "is": "Bruno Hill"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Our money in spring",
+      "Subtitle: For the bank",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What we pay",
+      "- Food: 900",
+      "- Glass: 340",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: What we need",
+      "- A new pump for the river tank",
+      "[Document Inspector: Comments]",
+      "[Document Inspector: Presentation Notes]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a clean file with a good name",
+     "html": "<ol><li>Remove the comments with the inspector.</li><li>Remove <strong>Document Properties and Author</strong>.</li><li>Then type the title <strong>Money in spring</strong> in the box Properties.</li><li>Save as <strong>for-the-bank</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our money in spring",
+        "subtitle": "For the bank"
+       },
+       {
+        "layout": "content",
+        "title": "What we pay",
+        "body": [
+         "Food: 900",
+         "Glass: 340"
+        ],
+        "ad": {
+         "cm": [
+          {
+           "a": "Omar",
+           "t": "Can we hide the glass?"
+          }
+         ]
+        }
+       },
+       {
+        "layout": "content",
+        "title": "What we need",
+        "body": [
+         "A new pump for the river tank"
+        ]
+       }
+      ],
+      "adv": [
+       "inspect",
+       "props"
+      ],
+      "ad": {
+       "pt": "Spring money, first try",
+       "pa": "Bruno Hill",
+       "po": "Tidewater Aquarium"
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Do it in this order. If you type the title first, the inspector removes it too.",
+     "checks": [
+      {
+       "type": "inspected",
+       "label": "The comments are gone",
+       "fail": "{got}.",
+       "of": [
+        "comments"
+       ]
+      },
+      {
+       "type": "adv",
+       "label": "There is no author and no company",
+       "fail": "{got}.",
+       "want": {
+        "pa": null,
+        "po": null
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The title is Money in spring",
+       "fail": "{got}.",
+       "key": "pt",
+       "is": "Money in spring"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as for-the-bank in the Level 3 folder",
+       "fail": "Save the presentation as for-the-bank in the Level 3 folder. Now the file {got}.",
+       "name": "for-the-bank",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Our money in spring",
+      "Subtitle: For the bank",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What we pay",
+      "- Food: 900",
+      "- Glass: 340",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: What we need",
+      "- A new pump for the river tank",
+      "[Document Inspector: Comments]",
+      "[Document Inspector: Document Properties and Author]",
+      "[Set presentation: Title Money in spring]",
+      "[Save as for-the-bank in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: properties or slide?",
+      "note": "A task that says: set the <strong>Title property</strong>, does not mean the title of slide 1. It is on the page <strong>File</strong> &gt; <strong>Info</strong>."
+     }
+    }
+   ]
+  },
+  {
+   "id": "protect-a-presentation-with-a-password",
+   "title": "Protect a Presentation with a Password",
+   "summary": "Decide who can open the file and who can change it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two locks",
+     "html": "<p>The storm plan is only for the team. So the file needs a password to open. The price list is for everybody, but only one person may change it. So it needs a password to modify.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Password to open",
+       "say": "Without it, nobody can see the file."
+      },
+      {
+       "word": "Password to modify",
+       "say": "Without it, people can read the file, but not change it."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/two-passwords.svg",
+      "alt": "On the left Password to open: a closed padlock over the slide, nobody sees anything without it. On the right Password to modify: everybody can read the slide, but only people with the password can change it",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "File > Info > Protect Presentation > Encrypt with Password",
+      "note": "This is the password to open. For both passwords: <strong>File</strong> &gt; <strong>Save As</strong>, then <strong>Tools</strong> next to the button Save, and <strong>General Options</strong>. To take a password away, empty the box."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Everybody may read your slides, but nobody should change them without asking you. Which password?",
+     "options": [
+      "Password to modify",
+      "Password to open",
+      "Both",
+      "None"
+     ],
+     "answer": 0,
+     "explain": "People without the password can still read the file.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Set a practice password",
+     "html": "<p>Try it: click <strong>Password</strong>. Type the first practice password in one box and the second one in the other box. Click <strong>OK</strong>. Then empty both boxes and click OK again.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Plan for a storm",
+        "subtitle": "Only for the team"
+       },
+       {
+        "layout": "content",
+        "title": "Who does what",
+        "body": [
+         "Mia closes the gates",
+         "Omar calls the boats"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Where we meet",
+        "body": [
+         "At the red door"
+        ]
+       }
+      ],
+      "adv": [
+       "password"
+      ],
+      "ad": {
+       "ps": [
+        "Practice-Lamp-27",
+        "Practice-Crab-Tea-9"
+       ]
+      }
+     },
+     "after": "<p><strong>Never type a real password on this page.</strong> It keeps only the practice passwords.</p>",
+     "remember": [
+      "If you forget the password, nobody can open the file.",
+      "Never send the password in the same email as the file."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You forgot the password to open. Who can help you?",
+     "options": [
+      "Nobody",
+      "Microsoft",
+      "The author of the theme",
+      "Anybody with PowerPoint"
+     ],
+     "answer": 0,
+     "explain": "PowerPoint cannot find a lost password. Keep it in a safe place, such as a password manager.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the rules.",
+     "code": [
+      "Long is [[strong]].",
+      "Capital letters [[count]].",
+      "Keep it in a [[safe]] place.",
+      "Not in the same [[email]]"
+     ],
+     "extra": [
+      "short",
+      "slide"
+     ],
+     "explain": "Four words that have nothing to do with each other make a good password."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong lock",
+     "html": "<p>The storm plan is secret, but it has only a password to <strong>modify</strong>. Everybody can read it.</p><ol><li>Give it the password to <strong>open</strong>: <strong>Practice-Lamp-27</strong>.</li><li>Take the password to modify away.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Plan for a storm",
+        "subtitle": "Only for the team"
+       },
+       {
+        "layout": "content",
+        "title": "Who does what",
+        "body": [
+         "Mia closes the gates",
+         "Omar calls the boats"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Where we meet",
+        "body": [
+         "At the red door"
+        ]
+       }
+      ],
+      "adv": [
+       "password"
+      ],
+      "ad": {
+       "ps": [
+        "Practice-Lamp-27",
+        "Practice-Crab-Tea-9"
+       ],
+       "pv": "Practice-Crab-Tea-9"
+      }
+     },
+     "hint": "Empty the second box. Then click OK.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The password to open is right",
+       "fail": "{got}.",
+       "key": "pw",
+       "is": "Practice-Lamp-27"
+      },
+      {
+       "type": "adv",
+       "label": "There is no password to modify",
+       "fail": "{got}.",
+       "key": "pv",
+       "is": null
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Plan for a storm",
+      "Subtitle: Only for the team",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Who does what",
+      "- Mia closes the gates",
+      "- Omar calls the boats",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Where we meet",
+      "- At the red door",
+      "[Set presentation: Password to open Practice-Lamp-27; Password to modify none]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: both passwords",
+     "html": "<ol><li>Password to open: <strong>Practice-Lamp-27</strong>.</li><li>Password to modify: <strong>Practice-Crab-Tea-9</strong>.</li><li>Save as <strong>storm-plan</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Plan for a storm",
+        "subtitle": "Only for the team"
+       },
+       {
+        "layout": "content",
+        "title": "Who does what",
+        "body": [
+         "Mia closes the gates",
+         "Omar calls the boats"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Where we meet",
+        "body": [
+         "At the red door"
+        ]
+       }
+      ],
+      "adv": [
+       "password"
+      ],
+      "ad": {
+       "ps": [
+        "Practice-Lamp-27",
+        "Practice-Crab-Tea-9"
+       ]
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Type them exactly as they are here, with the capital letters.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The password to open is right",
+       "fail": "{got}.",
+       "key": "pw",
+       "is": "Practice-Lamp-27"
+      },
+      {
+       "type": "adv",
+       "label": "The password to modify is right",
+       "fail": "{got}.",
+       "key": "pv",
+       "is": "Practice-Crab-Tea-9"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as storm-plan in the Level 3 folder",
+       "fail": "Save the presentation as storm-plan in the Level 3 folder. Now the file {got}.",
+       "name": "storm-plan",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Plan for a storm",
+      "Subtitle: Only for the team",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Who does what",
+      "- Mia closes the gates",
+      "- Omar calls the boats",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Where we meet",
+      "- At the red door",
+      "[Set presentation: Password to open Practice-Lamp-27; Password to modify Practice-Crab-Tea-9]",
+      "[Save as storm-plan in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: type it exactly",
+      "note": "In a test, type the password that the task gives you, letter by letter. A small letter in place of a capital letter is wrong."
+     }
+    }
+   ]
+  },
+  {
+   "id": "mark-as-final-and-read-only",
+   "title": "Mark as Final and Read-Only",
+   "summary": "Tell people that the file is finished.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Please do not change it",
+     "html": "<p>The prices are ready, and everybody agreed. You do not need a password. You only want to stop changes by accident. PowerPoint has two soft ways to say it.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Mark as Final",
+       "say": "A sign that says: this file is finished."
+      },
+      {
+       "word": "Read-only",
+       "say": "You can read it, but you cannot save changes in it."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/levels-of-protection.svg",
+      "alt": "Three levels. 1 Mark as Final: a polite sign that it is finished, one click on Edit Anyway opens it. 2 Always Open Read-Only: a question at the start, you can still choose to edit. 3 Password: a real lock, without the password nothing works",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "File > Info > Protect Presentation",
+      "note": "Choose <strong>Mark as Final</strong> or <strong>Always Open Read-Only</strong>. Click it again to turn it off."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A file is marked as final. Can a person still change it?",
+     "options": [
+      "Yes, after a click on Edit Anyway",
+      "No, never",
+      "Only with a password",
+      "Only on another computer"
+     ],
+     "answer": 0,
+     "explain": "It is a sign, not a lock.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Turn it on and off",
+     "html": "<p>Try it: click <strong>Protect</strong> and tick <strong>Mark as Final</strong>. Read the yellow line. Then click <strong>Edit Anyway</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our prices",
+        "subtitle": "From January to June"
+       },
+       {
+        "layout": "content",
+        "title": "Tickets",
+        "body": [
+         "Adults 12",
+         "Children 6"
+        ]
+       }
+      ],
+      "adv": [
+       "protect"
+      ]
+     },
+     "remember": [
+      "Mark as Final is a sign, not a lock.",
+      "Only a password really protects the file."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You mark a file as final. Then you find a mistake, click Edit Anyway, and correct it. Is the file still marked as final?",
+     "options": [
+      "No, you must mark it again",
+      "Yes",
+      "Only on slide 1",
+      "Only for other people"
+     ],
+     "answer": 0,
+     "explain": "Edit Anyway takes the mark away. After the correction, mark it again.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "How strong is it?",
+     "code": [
+      "A sign: Mark as [[Final]]",
+      "A question: Read-[[Only]]",
+      "A real lock: a [[password]]",
+      "Take the sign away: Edit [[Anyway]]"
+     ],
+     "extra": [
+      "Print",
+      "Theme"
+     ],
+     "explain": "Choose the weakest one that is enough. A lost password makes more trouble than a small change."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: finished too early",
+     "html": "<p>The file is marked as final, but the price for children is wrong.</p><ol><li>Take the mark away.</li><li>Slide 2: change <strong>Children 6</strong> to <strong>Children 5</strong>.</li><li>Mark the file as final again.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our prices",
+        "subtitle": "From January to June"
+       },
+       {
+        "layout": "content",
+        "title": "Tickets",
+        "body": [
+         "Adults 12",
+         "Children 6"
+        ]
+       }
+      ],
+      "adv": [
+       "protect"
+      ],
+      "tools": [
+       "text"
+      ],
+      "ad": {
+       "mf": true
+      }
+     },
+     "hint": "Click Protect, then Edit Anyway. At the end, tick the box again.",
+     "checks": [
+      {
+       "type": "text",
+       "label": "The price for children is 5",
+       "fail": "The text box {got}.",
+       "slide": 2,
+       "box": "body",
+       "is": "Adults 12\nChildren 5"
+      },
+      {
+       "type": "adv",
+       "label": "The file is marked as final again",
+       "fail": "{got}.",
+       "key": "mf",
+       "is": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Our prices",
+      "Subtitle: From January to June",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Tickets",
+      "- Adults 12",
+      "- Children 5",
+      "[Set presentation: Mark as Final on]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a question at the start",
+     "html": "<p>The team should open this file only to read it, but they may change it if they need to.</p><ol><li>Turn on <strong>Always Open Read-Only</strong>.</li><li>Do not mark it as final.</li><li>Save as <strong>price-list</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Our prices",
+        "subtitle": "From January to June"
+       },
+       {
+        "layout": "content",
+        "title": "Tickets",
+        "body": [
+         "Adults 12",
+         "Children 6"
+        ]
+       }
+      ],
+      "adv": [
+       "protect"
+      ],
+      "ad": {
+       "mf": true
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Both ticks are in the box Protect.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "It always opens read-only",
+       "fail": "{got}.",
+       "key": "ro",
+       "is": true
+      },
+      {
+       "type": "adv",
+       "label": "It is not marked as final",
+       "fail": "{got}.",
+       "key": "mf",
+       "is": false
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as price-list in the Level 3 folder",
+       "fail": "Save the presentation as price-list in the Level 3 folder. Now the file {got}.",
+       "name": "price-list",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Our prices",
+      "Subtitle: From January to June",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Tickets",
+      "- Adults 12",
+      "- Children 6",
+      "[Set presentation: Always Open Read-Only on; Mark as Final off]",
+      "[Save as price-list in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: do it last",
+      "note": "Mark as Final saves the file and turns off most of the buttons. So make it the last step of a task."
+     }
+    }
+   ]
+  },
+  {
+   "id": "save-in-other-file-types",
+   "title": "Save in Other File Types",
+   "summary": "Choose a show, a video, a PDF, pictures or only the words.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Who gets it, and what for?",
+     "html": "<p>Your aunt has no PowerPoint. The speaker wants a file that starts at once. A teacher needs only the words. One presentation, many file types. Think about the person first.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "PowerPoint Show",
+       "say": "A file that opens as a slide show. It ends in .ppsx."
+      },
+      {
+       "word": "Outline/RTF",
+       "say": "A file with only the words of your slides."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/file-types-to-share.svg",
+      "alt": "Which file type? .ppsx: opens as a show at once. .mp4: a video for people without PowerPoint. .pdf: for reading and printing. .rtf: only the words, for Word",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "File > Save As > Save as type",
+      "note": "For a video, <strong>File</strong> &gt; <strong>Export</strong> &gt; <strong>Create a Video</strong> has more choices. When you save as .png or .jpg, PowerPoint asks: <strong>All Slides</strong> or <strong>Just This One</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The slides should run on a television in a shop. It has no PowerPoint. Which file type?",
+     "options": [
+      "MPEG-4 Video (.mp4)",
+      "PowerPoint Show (.ppsx)",
+      "Outline/RTF (.rtf)",
+      "PowerPoint Template (.potx)"
+     ],
+     "answer": 0,
+     "explain": "Almost every television can play a video. A .ppsx file needs PowerPoint.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "One show, four files",
+     "html": "<p>Try it: click <strong>Save as Type</strong>. Save the slides as a show, a video, a PDF and an outline. Look at the list of files.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "How to plant a fern",
+        "subtitle": "In five minutes"
+       },
+       {
+        "layout": "content",
+        "title": "What you need",
+        "body": [
+         "A pot",
+         "Wet earth"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Now plant it",
+        "body": [
+         "Put it in the shade"
+        ]
+       }
+      ],
+      "adv": [
+       "saveas"
+      ],
+      "types": [
+       "pptx",
+       "ppsx",
+       "pdf",
+       "mp4",
+       "png",
+       "rtf"
+      ]
+     },
+     "remember": [
+      "Use .ppsx for a show, .mp4 for a video and .pdf for paper.",
+      "Always keep the .pptx file too."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You save a slide with a chart as Outline/RTF and open it in Word. What do you see?",
+     "options": [
+      "The title and the bullets, but no chart",
+      "The whole slide",
+      "Only the chart",
+      "An empty page"
+     ],
+     "answer": 0,
+     "explain": "An outline has only the words in the titles and the text boxes of the layout.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Which ending?",
+     "code": [
+      "Starts as a show: [[.ppsx]]",
+      "A video: [[.mp4]]",
+      "For paper: [[.pdf]]",
+      "Only the words: [[.rtf]]"
+     ],
+     "extra": [
+      ".xlsx",
+      ".zip"
+     ],
+     "explain": "To work on it later, you still need the .pptx file."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a file that anybody can change",
+     "html": "<p>The speaker wants to click the file and start at once. But it is a normal .pptx file.</p><ol><li>Save it as a <strong>PowerPoint Show</strong> with the name <strong>fern-show</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "How to plant a fern",
+        "subtitle": "In five minutes"
+       },
+       {
+        "layout": "content",
+        "title": "What you need",
+        "body": [
+         "A pot",
+         "Wet earth"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Now plant it",
+        "body": [
+         "Put it in the shade"
+        ]
+       }
+      ],
+      "adv": [
+       "saveas"
+      ],
+      "types": [
+       "pptx",
+       "ppsx",
+       "pdf",
+       "mp4",
+       "png",
+       "rtf"
+      ],
+      "ad": {
+       "sv": [
+        [
+         "pptx",
+         "fern-show"
+        ]
+       ]
+      }
+     },
+     "hint": "Choose the file type first. The ending is .ppsx.",
+     "checks": [
+      {
+       "type": "savedas",
+       "label": "There is a PowerPoint Show called fern-show",
+       "fail": "{got}.",
+       "t": "ppsx",
+       "n": "fern-show"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: How to plant a fern",
+      "Subtitle: In five minutes",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What you need",
+      "- A pot",
+      "- Wet earth",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Now plant it",
+      "- Put it in the shade",
+      "[Save as PowerPoint Show: fern-show]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: for three people",
+     "html": "<ol><li>For your aunt, who has only a telephone: a <strong>video</strong> with the name <strong>fern-video</strong>.</li><li>For the notice board: a <strong>PDF</strong> with the name <strong>fern-paper</strong>.</li><li>For the teacher, who needs only the words: an <strong>outline</strong> with the name <strong>fern-words</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "How to plant a fern",
+        "subtitle": "In five minutes"
+       },
+       {
+        "layout": "content",
+        "title": "What you need",
+        "body": [
+         "A pot",
+         "Wet earth"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Now plant it",
+        "body": [
+         "Put it in the shade"
+        ]
+       }
+      ],
+      "adv": [
+       "saveas"
+      ],
+      "types": [
+       "pptx",
+       "ppsx",
+       "pdf",
+       "mp4",
+       "png",
+       "rtf"
+      ]
+     },
+     "hint": "Three times: type, name, Save.",
+     "checks": [
+      {
+       "type": "savedas",
+       "label": "There is a video called fern-video",
+       "fail": "{got}.",
+       "t": "mp4",
+       "n": "fern-video"
+      },
+      {
+       "type": "savedas",
+       "label": "There is a PDF called fern-paper",
+       "fail": "{got}.",
+       "t": "pdf",
+       "n": "fern-paper"
+      },
+      {
+       "type": "savedas",
+       "label": "There is an outline called fern-words",
+       "fail": "{got}.",
+       "t": "rtf",
+       "n": "fern-words"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: How to plant a fern",
+      "Subtitle: In five minutes",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: What you need",
+      "- A pot",
+      "- Wet earth",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: Now plant it",
+      "- Put it in the shade",
+      "[Save as MPEG-4 Video: fern-video]",
+      "[Save as PDF: fern-paper]",
+      "[Save as Outline/RTF: fern-words]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: all slides or one",
+      "note": "When you save as PNG or JPEG, PowerPoint asks if you want all the slides or only this one. With all the slides, you get a folder with one picture for each slide."
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-10-quiz-and-project",
+   "title": "Section 10 Quiz and Project",
+   "summary": "Test yourself, then get a rescue plan ready to share.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>Now you can:</p><ul><li>write and answer comments</li><li>resolve and delete threads</li><li>find hidden information in a file</li><li>set a password to open or to modify</li><li>mark a file as final</li><li>choose the best file type</li></ul><p>This lesson has a short quiz and a project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What happens to a thread when you resolve it?",
+     "options": [
+      "It is closed, but you can still read it",
+      "It is deleted",
+      "It is printed",
+      "It goes to another slide"
+     ],
+     "answer": 0,
+     "explain": "To take it out of the file, delete it.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "The Document Inspector can find comments and notes.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. It also finds the author and other properties."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which password stops people from reading the file?",
+     "options": [
+      "Password to open",
+      "Password to modify",
+      "Mark as Final",
+      "Read-only"
+     ],
+     "answer": 0,
+     "explain": "With a password to modify, everybody can still read it.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which file starts as a slide show at once?",
+     "options": [
+      ".ppsx",
+      ".rtf",
+      ".potx",
+      ".pdf"
+     ],
+     "answer": 0,
+     "explain": "It is a PowerPoint Show.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Mark as Final is as safe as a password.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. One click on Edit Anyway takes the mark away."
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you do before you use the Document Inspector?",
+     "options": [
+      "Save a copy",
+      "Delete the slides",
+      "Add a password",
+      "Print everything"
+     ],
+     "answer": 0,
+     "explain": "What it removes may not come back.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the words.",
+     "code": [
+      "An answer: a [[reply]]",
+      "Closed: [[resolved]]",
+      "Your name is in the [[properties]].",
+      "Finished: marked as [[final]]"
+     ],
+     "extra": [
+      "theme",
+      "zoom"
+     ],
+     "explain": "These words are on the cards of this section."
+    },
+    {
+     "type": "code",
+     "title": "Project: Snowdrop Valley Rescue Team",
+     "html": "<p>The team has checked the plan. Now you make it ready for the people in the valley.</p><ol><li>Slide 2: do what Ivo asks. Change <strong>31 calls</strong> to <strong>34 calls</strong>. [1]</li><li>Remove all the <strong>comments</strong> [1], the <strong>presentation notes</strong> [1], and the <strong>document properties and author</strong> [1] with the inspector.</li><li>Set the title property <strong>Winter plan</strong>. [1]</li><li>Set the password to <strong>modify</strong>: <strong>Practice-Snow-Dog-5</strong>. Set no password to open. [2]</li><li>Save it as a <strong>PDF</strong> with the name <strong>winter-plan</strong> for the notice board. [1]</li><li><strong>Mark</strong> the presentation <strong>as final</strong>. [1]</li><li>Save as <strong>rescue-plan</strong> in the <strong>Level 3</strong> folder. [1]</li></ol><p>10 marks.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Snowdrop Valley Rescue Team",
+        "subtitle": "Winter plan"
+       },
+       {
+        "layout": "content",
+        "title": "Our winter",
+        "body": [
+         "31 calls",
+         "12 people",
+         "4 dogs"
+        ],
+        "ad": {
+         "cm": [
+          {
+           "a": "Ivo",
+           "t": "It was 34 calls, not 31."
+          }
+         ]
+        }
+       },
+       {
+        "layout": "content",
+        "title": "When the phone rings",
+        "body": [
+         "Two people go at once",
+         "The others get the sledge"
+        ],
+        "notes": "Ivo is always late. Tell him again.",
+        "ad": {
+         "cm": [
+          {
+           "a": "Lena",
+           "t": "Who takes the dogs?"
+          }
+         ]
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Thank you",
+        "body": [
+         "Stay safe in the snow"
+        ]
+       }
+      ],
+      "adv": [
+       "comments",
+       "inspect",
+       "props",
+       "password",
+       "saveas",
+       "protect"
+      ],
+      "tools": [
+       "text",
+       "show"
+      ],
+      "types": [
+       "pptx",
+       "ppsx",
+       "pdf",
+       "mp4"
+      ],
+      "ad": {
+       "ps": [
+        "Practice-Snow-Dog-5"
+       ],
+       "pa": "Lena Frost",
+       "po": "Snowdrop Valley"
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Work from top to bottom. First the text, then the inspector, then the title.",
+     "checks": [
+      {
+       "type": "text",
+       "label": "Slide 2 says 34 calls",
+       "fail": "The text box {got}.",
+       "slide": 2,
+       "box": "body",
+       "is": "34 calls\n12 people\n4 dogs"
+      },
+      {
+       "type": "inspected",
+       "label": "The comments are gone",
+       "fail": "{got}.",
+       "of": [
+        "comments"
+       ]
+      },
+      {
+       "type": "inspected",
+       "label": "The notes are gone",
+       "fail": "{got}.",
+       "of": [
+        "notes"
+       ]
+      },
+      {
+       "type": "adv",
+       "label": "There is no author and no company",
+       "fail": "{got}.",
+       "want": {
+        "pa": null,
+        "po": null
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The title property is Winter plan",
+       "fail": "{got}.",
+       "key": "pt",
+       "is": "Winter plan"
+      },
+      {
+       "type": "adv",
+       "label": "The password to modify is right, and there is none to open",
+       "fail": "{got}.",
+       "want": {
+        "pv": "Practice-Snow-Dog-5",
+        "pw": null
+       }
+      },
+      {
+       "type": "savedas",
+       "label": "There is a PDF called winter-plan",
+       "fail": "{got}.",
+       "t": "pdf",
+       "n": "winter-plan"
+      },
+      {
+       "type": "adv",
+       "label": "It is marked as final",
+       "fail": "{got}.",
+       "key": "mf",
+       "is": true
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as rescue-plan in the Level 3 folder",
+       "fail": "Save the presentation as rescue-plan in the Level 3 folder. Now the file {got}.",
+       "name": "rescue-plan",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Snowdrop Valley Rescue Team",
+      "Subtitle: Winter plan",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Our winter",
+      "- 34 calls",
+      "- 12 people",
+      "- 4 dogs",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: When the phone rings",
+      "- Two people go at once",
+      "- The others get the sledge",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Thank you",
+      "- Stay safe in the snow",
+      "[Document Inspector: Comments]",
+      "[Document Inspector: Presentation Notes]",
+      "[Document Inspector: Document Properties and Author]",
+      "[Set presentation: Title Winter plan; Password to modify Practice-Snow-Dog-5]",
+      "[Save as PDF: winter-plan]",
+      "[Set presentation: Mark as Final on]",
+      "[Save as rescue-plan in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: the last step",
+      "note": "Mark as Final comes last. After it, most of the buttons in PowerPoint are grey."
+     },
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "html": "<p>Do the same project in the real program.</p><ol><li>Download the practice file and open it. Save a copy.</li><li>Read the comments with <strong>Review</strong> &gt; <strong>Next</strong>.</li><li>Use <strong>File</strong> &gt; <strong>Info</strong> &gt; <strong>Check for Issues</strong> &gt; <strong>Inspect Document</strong>.</li><li>Set the password with <strong>Save As</strong> &gt; <strong>Tools</strong> &gt; <strong>General Options</strong>.</li><li>Close the file and open it again. What does PowerPoint ask?</li></ol>",
+     "after": "<p>Compare your work with the model answer. It has no password, so that everybody can open it and look at it.</p>",
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

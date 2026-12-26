@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Bookings has the key MemberID with SessionID. Last_Name depends on MemberID only and Session_Date depends on SessionID only, so they move to the tables Members and Sessions. Paid depends on both and stays</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which part of the key does it need?</text>
+  <rect x="200" y="58" width="240" height="208" rx="3" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M200 96V61q0 -3 3 -3H437q3 0 3 3V96z" fill="#a4373a"/>
+  <text x="320.0" y="84" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Bookings</text>
+  <text x="212" y="120" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">MemberID</text>
+  <text x="430" y="120" font-size="18" text-anchor="end" fill="#a4373a" font-weight="700" xml:space="preserve">PK</text>
+  <text x="212" y="152" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">SessionID</text>
+  <text x="430" y="152" font-size="18" text-anchor="end" fill="#a4373a" font-weight="700" xml:space="preserve">PK</text>
+  <text x="212" y="184" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Last_Name</text>
+  <text x="212" y="216" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Session_Date</text>
+  <text x="212" y="248" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Paid</text>
+  <path d="M196 172L118 262" fill="none" stroke="#b45309" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M444 204L524 262" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#a)"/>
+  <text x="66" y="190" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">only</text>
+  <text x="66" y="214" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">MemberID</text>
+  <text x="566" y="190" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">only</text>
+  <text x="566" y="214" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">SessionID</text>
+  <rect x="14" y="274" width="190" height="116" rx="3" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M14 312V277q0 -3 3 -3H201q3 0 3 3V312z" fill="#a4373a"/>
+  <text x="109.0" y="300" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Members</text>
+  <text x="26" y="336" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">MemberID</text>
+  <text x="194" y="336" font-size="18" text-anchor="end" fill="#a4373a" font-weight="700" xml:space="preserve">PK</text>
+  <text x="26" y="370" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Last_Name</text>
+  <rect x="226" y="306" width="190" height="150" rx="3" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M226 344V309q0 -3 3 -3H413q3 0 3 3V344z" fill="#a4373a"/>
+  <text x="321.0" y="332" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Bookings</text>
+  <text x="238" y="368" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">MemberID</text>
+  <text x="406" y="368" font-size="18" text-anchor="end" fill="#a4373a" font-weight="700" xml:space="preserve">PK</text>
+  <text x="238" y="402" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">SessionID</text>
+  <text x="406" y="402" font-size="18" text-anchor="end" fill="#a4373a" font-weight="700" xml:space="preserve">PK</text>
+  <text x="238" y="436" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Paid</text>
+  <rect x="438" y="274" width="190" height="116" rx="3" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M438 312V277q0 -3 3 -3H625q3 0 3 3V312z" fill="#a4373a"/>
+  <text x="533.0" y="300" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Sessions</text>
+  <text x="450" y="336" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">SessionID</text>
+  <text x="618" y="336" font-size="18" text-anchor="end" fill="#a4373a" font-weight="700" xml:space="preserve">PK</text>
+  <text x="450" y="370" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Session_Date</text>
+</svg>

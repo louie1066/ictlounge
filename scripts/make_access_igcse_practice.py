@@ -49,7 +49,7 @@ def cell(v):
     return "\\N" if v is None or v == "" else ("1" if v else "0") if isinstance(v, bool) else str(v)
 
 
-def make(name, st):
+def make(name, st, ready=None):   # ready: the lines of make_access_advanced_practice.py
     lines = []
     for t in st["tables"]:
         lines.append(f"TABLE\t{t['name']}")
@@ -57,6 +57,7 @@ def make(name, st):
         lines += [f"KEY\t{t['key']}"] if t["key"] else []
         lines += ["ROW\t" + "\t".join(cell(v) for v in r) for r in t["rows"]]
     lines += ["LINK\t" + "\t".join(x) for x in st["links"]]
+    lines = ready or lines
     path = OUT / f"{name}.accdb"
     with tempfile.TemporaryDirectory() as d:
         src = Path(d) / "a.txt"

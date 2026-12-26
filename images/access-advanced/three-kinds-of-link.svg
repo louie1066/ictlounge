@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three pairs of boxes. Member and Locker: one to one, a bar at both ends. Workshop and Session: one to many, a crow's foot at Session. Member and Session: many to many, a crow's foot at both ends</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="30" y="40" width="170" height="74" rx="16" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="115" y="86" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Member</text>
+  <rect x="440" y="40" width="170" height="74" rx="16" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="525" y="86" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Locker</text>
+  <path d="M200 77L440 77" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M213 88L213 66" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M427 66L427 88" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="320" y="122" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">one to one</text>
+  <rect x="30" y="186" width="170" height="74" rx="16" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="115" y="232" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Workshop</text>
+  <rect x="440" y="186" width="170" height="74" rx="16" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="525" y="232" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Session</text>
+  <path d="M200 223L440 223" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M213 234L213 212" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M440 211L420 223L440 235" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="320" y="268" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">one to many</text>
+  <rect x="30" y="332" width="170" height="74" rx="16" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="115" y="378" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Member</text>
+  <rect x="440" y="332" width="170" height="74" rx="16" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="525" y="378" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Session</text>
+  <path d="M200 369L440 369" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M200 381L220 369L200 357" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M440 357L420 369L440 381" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="320" y="414" font-size="24" text-anchor="middle" fill="#1e293b" xml:space="preserve">many to many</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>Four boxes: make table, append, update and delete, with a warning sign</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="20" y="20" width="212" height="92" rx="10" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="126" y="60" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Make Table</text>
+  <text x="126" y="92" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">a new table</text>
+  <rect x="246" y="20" width="212" height="92" rx="10" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="352" y="60" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Append</text>
+  <text x="352" y="92" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">add records</text>
+  <rect x="20" y="130" width="212" height="92" rx="10" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="126" y="170" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Update</text>
+  <text x="126" y="202" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">new values</text>
+  <rect x="246" y="130" width="212" height="92" rx="10" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="352" y="170" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Delete</text>
+  <text x="352" y="202" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">take records out</text>
+  <path d="M90 316L118 262L146 316z" fill="#fde68a" stroke="#b45309" stroke-width="4" stroke-linejoin="round"/>
+  <text x="118" y="308" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">!</text>
+  <text x="290" y="300" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Back up first</text>
+</svg>

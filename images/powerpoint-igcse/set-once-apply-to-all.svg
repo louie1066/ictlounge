@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>On one slide you do three steps: 1 Fade, 2 Duration 1 second, 3 Apply To All. An arrow goes to four slides. Every slide now has a star and Fade, 1 second: the same effect and the same time</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Set one slide, then share it</text>
+  <rect x="14" y="54" width="236" height="412" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="132" y="88" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One slide</text>
+  <rect x="40" y="102" width="184" height="104" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="5"/>
+  <text x="132" y="162" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Slide 1</text>
+  <circle cx="48" cy="252" r="19" fill="#b7472a"/>
+  <text x="48" y="259" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="80" y="260" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Fade</text>
+  <circle cx="48" cy="322" r="19" fill="#b7472a"/>
+  <text x="48" y="329" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <text x="80" y="330" font-size="23" text-anchor="start" fill="#1e293b" xml:space="preserve">Duration: 1 s</text>
+  <circle cx="48" cy="392" r="19" fill="#b7472a"/>
+  <text x="48" y="399" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <text x="80" y="400" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Apply To All</text>
+  <path d="M262 260H338" fill="none" stroke="#475569" stroke-width="6" marker-end="url(#a)"/>
+  <rect x="352" y="54" width="274" height="412" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="489" y="88" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Every slide</text>
+  <rect x="368" y="104" width="116" height="72" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="426" y="147" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Slide 1</text>
+  <text x="426" y="202" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">★ Fade, 1 s</text>
+  <rect x="494" y="104" width="116" height="72" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="552" y="147" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Slide 2</text>
+  <text x="552" y="202" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">★ Fade, 1 s</text>
+  <rect x="368" y="236" width="116" height="72" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="426" y="279" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Slide 3</text>
+  <text x="426" y="334" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">★ Fade, 1 s</text>
+  <rect x="494" y="236" width="116" height="72" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="552" y="279" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Slide 4</text>
+  <text x="552" y="334" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">★ Fade, 1 s</text>
+  <text x="489" y="396" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">The same effect</text>
+  <text x="489" y="426" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">and the same time</text>
+</svg>

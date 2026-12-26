@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A long bar is a video. The green mark is the Start Time and the red mark is the End Time. Only the part between them plays. Under it, Fade In makes the picture come slowly at the start, and Fade Out makes it go slowly at the end</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Trim cuts the ends</text>
+  <rect x="40" y="80" width="560" height="70" rx="0" fill="#cbd5e1" stroke="#1e293b" stroke-width="2" />
+  <rect x="180" y="80" width="280" height="70" rx="0" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <rect x="172" y="72" width="14" height="86" rx="3" fill="#16a34a" stroke="#1e293b" stroke-width="2" />
+  <rect x="454" y="72" width="14" height="86" rx="3" fill="#dc2626" stroke="#1e293b" stroke-width="2" />
+  <text x="110" y="122" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">cut</text>
+  <text x="320" y="123" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">This part plays</text>
+  <text x="530" y="122" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">cut</text>
+  <text x="180" y="186" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Start Time</text>
+  <text x="460" y="186" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">End Time</text>
+  <path d="M40 340L160 240H480L600 340Z" fill="#fef3c7" stroke="#b45309" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="320" y="300" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The picture is clear</text>
+  <text x="92" y="372" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fade In</text>
+  <text x="548" y="372" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fade Out</text>
+  <text x="320" y="424" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Trim does not delete anything from the file.</text>
+  <text x="320" y="454" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">You can move the marks again later.</text>
+</svg>

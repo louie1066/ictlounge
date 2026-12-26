@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>Three round boxes. Members and Sessions each have a line with a crow's foot at Bookings</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="14" y="40" width="140" height="108" rx="14" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M14 78V54q0 -14 14 -14H140q14 0 14 14V78z" fill="#a4373a"/>
+  <text x="84.0" y="66" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Members</text>
+  <text x="26" y="102" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">MemberID</text>
+  <text x="26" y="132" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Last_Name</text>
+  <rect x="326" y="40" width="140" height="108" rx="14" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M326 78V54q0 -14 14 -14H452q14 0 14 14V78z" fill="#a4373a"/>
+  <text x="396.0" y="66" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Sessions</text>
+  <text x="338" y="102" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">SessionID</text>
+  <text x="338" y="132" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Room</text>
+  <rect x="170" y="190" width="140" height="138" rx="14" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M170 228V204q0 -14 14 -14H296q14 0 14 14V228z" fill="#a4373a"/>
+  <text x="240.0" y="216" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Bookings</text>
+  <text x="182" y="252" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">MemberID</text>
+  <text x="182" y="282" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">SessionID</text>
+  <text x="182" y="312" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Paid</text>
+  <path d="M84 148V250H170M396 148V250H310" fill="none" stroke="#1f2937" stroke-width="3.5"/>
+  <path d="M95 161L73 161" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M407 161L385 161" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M170 238L150 250L170 262" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M310 262L330 250L310 238" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

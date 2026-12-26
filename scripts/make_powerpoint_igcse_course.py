@@ -9,13 +9,19 @@ from make_powerpoint_igcse_diagrams import ALT
 
 PC = Path(__file__).resolve().parent.parent / "content" / "powerpoint-igcse"
 B = "../powerpoint-course/"
-BUILT = {1: "section-1-slides-from-a-text-file", 2: "section-2-the-master-slide", 3: "section-3-objects-on-a-slide", 4: "section-4-charts-for-the-exam"}   # section number -> its picture
+BUILT = {1: "section-1-slides-from-a-text-file", 2: "section-2-the-master-slide", 3: "section-3-objects-on-a-slide", 4: "section-4-charts-for-the-exam",
+         5: "section-5-sound-video-and-movement", 6: "section-6-links-and-buttons", 7: "section-7-showing-and-printing", 8: "section-8-practice-papers"}   # section number -> its picture
 HALF = set()   # sections with lessons but no notes page and practice files yet
-DATA = {1: ["toy-swap.rtf", "night-sky-club.txt"], 2: ["lighthouse-logo.png"], 3: [], 4: ["balloon-flights.csv", "visitors-travel.csv"]}   # files to import or insert, beside the practice file
+DATA = {1: ["toy-swap.rtf", "night-sky-club.txt"], 2: ["lighthouse-logo.png"], 3: [], 4: ["balloon-flights.csv", "visitors-travel.csv"], 5: ["marble-run.mp4", "finish-bell.mp3", "spinning-wheel.gif"], 6: ["price-list.pdf"], 7: [],
+        8: ["ice-cave.txt", "ice-visitors.csv", "cable-car.rtf", "cable-rides.csv", "section-8-model-answer-2.pptx"]}   # files to import or insert, beside the practice file
 PRACTICE_TEXT = {1: "It has the first and last slide of a talk about a toy swap. The .rtf file has the slides that go between them. The .txt file is the one from the exam task in this section.",
                  2: "It has the six slides of the exam task in this section, before any change. The .png file is the logo.",
                  3: "It has the five slides of the exam task in this section, before any change. The octopus and the sun are already in it.",
-                 4: "It has the five slides of the exam task in this section, before any change. The two .csv files have the numbers for the charts."}
+                 4: "It has the five slides of the exam task in this section, before any change. The two .csv files have the numbers for the charts.",
+                 5: "It has the six slides of the exam task in this section, before any change. The video, the sound and the animated image are the three files that you insert.",
+                 6: "It has the six slides of the exam task in this section, before any change. The apple is already in it. Keep price-list.pdf in the same folder, because one link goes to it.",
+                 7: "It has the seven slides of the exam task in this section, before any change. Do you want a carousel for a real screen? Use your finished file.",
+                 8: "It is the empty presentation that both papers start from. For practice paper 1, use ice-cave.txt and ice-visitors.csv. For practice paper 2, use cable-car.rtf and cable-rides.csv. Each paper has its own model answer."}
 SECTIONS = [
     ("Slides from a Text File", "Turn a .txt or .rtf file into slides, check the import, and fix the layouts and bullet levels."),
     ("The Master Slide", "Change headings, bullets, background, logo and footers once, for every slide."),
@@ -34,7 +40,7 @@ course = {
              "with instant checks, and each section ends with an exam-style task, an exam tip and practice files to try in Microsoft PowerPoint.",
     "description": "A free PowerPoint course for IGCSE ICT students and anyone who knows the basics. Import slides from a text file, check them and fix them, with exam-style tasks and practice files.",
     "level": "IGCSE ICT",
-    "teaches": "Microsoft PowerPoint for the IGCSE ICT presentation task: slides from a text file, checking an import, slide layouts, bullet levels, the slide master, exact size and position, lines and arrows, callouts, symbols, tables from given data, vertical bar charts, chart titles, axis titles and scale, data labels, legend, pie chart sectors",
+    "teaches": "Microsoft PowerPoint for the IGCSE ICT presentation task: slides from a text file, checking an import, slide layouts, bullet levels, the slide master, exact size and position, lines and arrows, callouts, symbols, tables from given data, vertical bar charts, chart titles, axis titles and scale, data labels, legend, pie chart sectors, video clips, audio clips, animated images, consistent transitions and animations, hidden slides, hyperlinks, ScreenTips, action buttons, slide timings, looped slide shows, handouts, notes pages",
     "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
     "trademark": "Microsoft and PowerPoint are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft or by any exam board.",
     "before": "Best after <a href=\"../powerpoint-course/index.html\">PowerPoint Basic</a>. The lessons use Microsoft 365 PowerPoint for Windows, with notes where a Mac is different. You can do every lesson on this page, even without PowerPoint. "

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A chart with two coloured areas. The Chart Area, blue, is the whole box with the title and the words. The Plot Area, yellow, is only the part with the columns</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Plot Area and Chart Area</text>
+  <rect x="60" y="60" width="520" height="290" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4" />
+  <text x="320" y="96" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Berries each week</text>
+  <rect x="120" y="116" width="430" height="180" rx="3" fill="#fff6cc" stroke="#b45309" stroke-width="4" />
+  <rect x="152.77777777777777" y="216.0" width="91.1111111111111" height="80.0" rx="0" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <rect x="289.4444444444444" y="176.0" width="91.1111111111111" height="120.0" rx="0" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <rect x="426.1111111111111" y="144.0" width="91.1111111111111" height="152.0" rx="0" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <path d="M130 296H540" fill="none" stroke="#1e293b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="198.3" y="328" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Week 1</text>
+  <text x="334.9" y="328" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Week 2</text>
+  <text x="471.5" y="328" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Week 3</text>
+  <rect x="70" y="376" width="26" height="26" rx="3" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3" />
+  <text x="110" y="397" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Chart Area: the whole box</text>
+  <rect x="70" y="418" width="26" height="26" rx="3" fill="#fff6cc" stroke="#b45309" stroke-width="3" />
+  <text x="110" y="439" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Plot Area: only the part with the columns</text>
+</svg>

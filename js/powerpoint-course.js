@@ -94,7 +94,7 @@
 
   var DOC = typeof document !== "undefined" ? document : null;
   var W = typeof window !== "undefined" && window.WordCourse ? window.WordCourse : typeof require === "function" ? require("./word-course.js") : null;
-  var MORE = (typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}).PowerPointMore || null;   // js/powerpoint-igcse.js, on the pages of PowerPoint for IGCSE ICT only
+  var MORE = (typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}).PowerPointMore || null;   // js/powerpoint-igcse.js, on the pages of PowerPoint for IGCSE ICT, and js/powerpoint-advanced.js on those of PowerPoint Advanced
 
   /* ---------- 1. The presentation as data ---------- */
 
@@ -123,6 +123,7 @@
     pics.forEach(function (p) { held[p.box] = true; });
     own.forEach(function (b) { if (!held[b]) { t[b] = text[b] || ""; } });
     Object.keys(text).forEach(function (b) { if (!held[b]) { t[b] = text[b]; } });
+    if (MORE && MORE.tidyPics) { pics = MORE.tidyPics(pics); }   // js/powerpoint-advanced.js: connectors follow their shapes
     return tidyMoves({ id: id || nextId++, lay: lay, text: t, locks: locks || [], from: from === undefined ? -1 : from, fmt: fmt || {}, skin: skin || "", pics: pics, mov: mov || {}, ex: ex || {} });
   }
   function withPics(s, pics) { return makeSlide(s.lay, s.text, s.locks, s.from, s.id, s.fmt, s.skin, pics, s.mov, s.ex); }
@@ -133,9 +134,9 @@
       text[b] = rows.map(function (r) { return r.t; }).join("\n");
       fmt[b] = rows.map(function (r) { return [r.look ? [[r.t.length, r.look]] : r.m || 0, r.f || ""]; });
     });
-    return makeSlide(lay, text, x.lock === true ? LAYOUTS[lay][1].slice() : x.lock || [], i, 0, tidyFmt(lay, text, fmt, x.skin), changeSkin(x.skin, {}), readPics(x.pics), readMov(x.mov), readExtra({ no: x.notes, nu: x.number, ft: x.footer }));
+    return makeSlide(lay, text, x.lock === true ? LAYOUTS[lay][1].slice() : x.lock || [], i, 0, tidyFmt(lay, text, fmt, x.skin), changeSkin(x.skin, {}), readPics(x.pics), readMov(x.mov), readExtra({ no: x.notes, nu: x.number, ft: x.footer, hd: x.hidden, ad: x.ad }));
   }
-  function startSlides(deck) { var l = ((deck && deck.slides) || []).map(deck && deck.master ? function (x, i) { return readSlide(Object.assign({}, x, { skin: ((x.skin || "") + " ma:" + deck.master).trim() }), i); } : readSlide); return l.length ? l : [readSlide({ layout: "title" }, 0)]; }
+  function startSlides(deck) { var l = ((deck && deck.slides) || []).map(deck && deck.master ? function (x, i) { return readSlide(Object.assign({}, x, { skin: ((x.skin || "") + " ma:" + deck.master).trim() }), i); } : readSlide); l = l.length ? l : [readSlide({ layout: "title" }, 0)]; l._ad = deck && deck.ad; return l; }   // _ad: js/powerpoint-advanced.js
   function newSlide(like, lay, ex) { lay = lay || (like && like.lay !== "title" ? like.lay : "content"); return makeSlide(lay, blank(lay), [], -1, 0, null, like ? changeSkin(like.skin, { bg: "" }) : "", null, null, ex); }   // after a Title Slide comes Title and Content. It has the same theme
   function blank(lay) { var t = {}; LAYOUTS[lay][1].forEach(function (b) { t[b] = ""; }); return t; }
   function withText(s, box, t, rows) {   // rows: the formats of its lines, or nothing
@@ -323,7 +324,7 @@
   function keyFor(list, fn, name) { return Object.keys(list).filter(function (k) { return fn(k) === name; })[0]; }
   function resetSlide(s) {   // the Reset button: the boxes have their usual look again. Words, list levels and the background stay
     var fmt = {};
-    Object.keys(s.fmt).forEach(function (b) { fmt[b] = s.fmt[b].map(function (x) { return [0, (/lv:\d/.exec(x[1]) || [""])[0]]; }); });
+    Object.keys(s.fmt).forEach(function (b) { fmt[b] = s.fmt[b].map(function (x) { return [MORE ? MORE.onlyLinks(x[0]) : 0, (/lv:\d/.exec(x[1]) || [""])[0]]; }); });
     return makeSlide(s.lay, s.text, s.locks, s.from, s.id, tidyFmt(s.lay, s.text, fmt, s.skin), s.skin, s.pics.map(function (p) { return canHold(s.lay, p.box) ? fitObj(p, AREAS[s.lay][p.box]) : p; }), s.mov, s.ex);
   }
 
@@ -337,6 +338,7 @@
     apple: ["Apple", 5, 5], sun: ["Sun", 5, 5], octopus: ["Octopus", 10, 8], giraffe: ["Giraffe", 6, 9], penguin: ["Penguin", 6, 8], dog: ["Dog", 14, 8], owl: ["Owl", 12, 8], waves: ["Waves", 20, 2], sailboat: ["Sailing boat", 12, 8], tap: ["Tap", 8, 8] };
   var AREAS = { content: { title: [2.33, 1.01, 29.21, 3.68], body: [2.33, 5.07, 29.21, 12.09] }, two: { title: [2.33, 1.01, 29.21, 3.68], body: [2.33, 5.07, 14.39, 12.09], body2: [17.14, 5.07, 14.39, 12.09] },
     only: { title: [2.33, 1.01, 29.21, 3.68] }, title: { title: [4.23, 3.12, 25.4, 6.63], subtitle: [4.23, 10, 25.4, 4.6] }, section: { title: [2.31, 4.75, 29.21, 7.92], body: [2.31, 12.75, 29.21, 4.17] } };   // the boxes in cm, as in css/styles.css
+  if (MORE) { Object.assign(PICS, MORE.CLIP_PICS); }   // video, sound and animated images
   function cm2(n) { return Math.round(n * 100) / 100; }
   function cm1(n) { return String(Math.round(n * 10) / 10); }
   function canHold(lay, b) { return !!b && (lay === "content" || lay === "two") && !!AREAS[lay][b]; }   // the boxes that a picture can fill
@@ -389,7 +391,7 @@
   function fitObj(p, a) { return p.chart ? picWith(p, { x: a[0], y: a[1], w: a[2], h: a[3] }) : p.table ? picWith(p, { x: a[0], y: a[1], w: a[2] }) : fitPic(p, a); }   // a table is as wide as the box, and starts at its top. A chart fills it
   function freeBox(s) { return LAYOUTS[s.lay][1].filter(function (x) { return canHold(s.lay, x) && x in s.text && s.text[x].trim() === "" && !isLocked(s, x); })[0]; }   // the first empty content box
   function insertPic(s, name) {   // into the first empty content box, or else in the middle of the slide
-    var p = readPics([{ pic: name }])[0], b = freeBox(s), n = s.pics.length;
+    var p = readPics([{ pic: name }])[0], b = MORE && MORE.MEDIA[name] && MORE.MEDIA[name][3] === "audio" ? "" : freeBox(s), n = s.pics.length;
     return withPics(s, s.pics.concat([b ? fitPic(picWith(p, { box: b }), AREAS[s.lay][b]) : picWith(p, { x: (SW - p.w) / 2 + (n ? 0.8 : 0), y: (SH - p.h) / 2 + (n ? 0.8 : 0) })]));
   }
   function picName(t) { return keyFor(PICS, function (k) { return PICS[k][0]; }, t); }
@@ -754,6 +756,7 @@
      the turns of a slide 1, 2, 3 without gaps. TRANS and ANIMS: the name on the button, the usual Duration of a transition in seconds, and the sides it can come from (the usual one first). */
   var TRANS = { fade: ["Fade", 0.7, []], push: ["Push", 1, ["bottom", "left", "right", "top"]], wipe: ["Wipe", 1, ["right", "left", "top", "bottom"]], checker: ["Checkerboard", 2.5, []] };
   var ANIMS = { appear: ["Appear", 0, []], fade: ["Fade", 0.5, []], fly: ["Fly In", 0.5, ["bottom", "left", "right", "top"]], bounce: ["Bounce", 1.6, []] };
+  if (MORE) { ANIMS.play = ["Play", 0, []]; }   // a video or a sound has its turn between the animations
   function sideOf(list, to) { return list.indexOf(to) >= 0 ? to : list[0]; }
   function sideName(to) { return "From " + to.charAt(0).toUpperCase() + to.slice(1); }
   function readAn(a) {   // an animation from a lesson, from saved work or from a button, always written in the same way. null: none
@@ -773,7 +776,7 @@
     }
     ["title", "subtitle", "body", "body2"].forEach(function (b) { var a = readAn(m.box && m.box[b]); if (a) { box[b] = a; } });
     if (Object.keys(box).length) { o.box = box; }
-    return o;
+    return MORE ? MORE.keepTiming(o, m) : o;   // On Mouse Click and After
   }
   function hasMoves(m) { return Object.keys(m).length > 0; }
   function boxMoves(m, name) { var box = {}; Object.keys(m.box || {}).forEach(function (b) { box[name(b)] = m.box[b]; }); return readMov(Object.assign({}, m, { box: box })); }   // the boxes have other names in another layout
@@ -818,7 +821,7 @@
     return out;
   }
   function clicksOf(s) {   // what each click in the slide show brings: [{m: from movesOf(), lines: line numbers or null}]
-    return movesOf(s).reduce(function (l, m) { return l.concat(m.box && !s.text[m.box].trim() ? [] : m.box && m.an.by ? pointsOf(s, m.box).map(function (p) { return { m: m, lines: p }; }) : [{ m: m, lines: null }]); }, []);
+    return movesOf(s).reduce(function (l, m) { return l.concat(MORE && !MORE.waits(s, m) || m.box && !s.text[m.box].trim() ? [] : m.box && m.an.by ? pointsOf(s, m.box).map(function (p) { return { m: m, lines: p }; }) : [{ m: m, lines: null }]); }, []);
   }
   function clickWords(s, c) {   // for people who cannot see it, and for the messages
     var t = c.m.box ? c.lines ? c.lines.map(function (i) { return s.text[c.m.box].split("\n")[i]; }).join(", ") : s.text[c.m.box].replace(/\n/g, ", ") : c.m.at.map(function (i) { var o = s.pics[i]; return o.shape ? o.text.replace(/\n/g, " ").trim() || objName(o) : o.pic ? o.alt || objName(o) : objName(o); }).join(", ");
@@ -859,6 +862,8 @@
     x = x && typeof x === "object" ? x : {};
     if (typeof x.no === "string" && x.no.trim()) { o.no = clean(x.no).slice(0, NOTES_MAX); }
     if (x.nu === true) { o.nu = true; }
+    if (x.hd === true && MORE) { o.hd = true; }   // a hidden slide
+    if (MORE && MORE.keepSlide) { MORE.keepSlide(o, x); }   // js/powerpoint-advanced.js: more settings of a slide
     if (typeof x.ft === "string" && x.ft.trim()) { o.ft = clean(x.ft).replace(/\s+/g, " ").trim().slice(0, 60); }
     return o;
   }
@@ -919,6 +924,7 @@
     f = { pv: list(x.pv, Array.isArray), re: list(x.re, Array.isArray), ju: list(x.ju, function (n) { return typeof n === "number"; }), pr: list(x.pr, function (k) { return !!PRINTS[k]; }) };
     Object.keys(f).forEach(function (k) { if (f[k].length) { o[k] = f[k]; } });
     if (x.bl === true) { o.bl = true; }
+    if (MORE) { MORE.keepDid(o, x); }   // the links that were clicked
     if (x.pdf && x.pdf.name) { o.pdf = { name: String(x.pdf.name), folder: String(x.pdf.folder || ""), text: String(x.pdf.text || "") }; }
     return o;
   }
@@ -1182,10 +1188,13 @@
     return withText(s, box, s.text[box], fromPage(paras, s, box));
   }
 
+  function withLook(s, box, a, b, set) {   // the letters from a to b of a box get this look, such as {ln: "s3"}
+    return withText(s, box, s.text[box], fromPage(W.reshape(W.startParas({ paras: toPage(s, box) }), a, b, function (l) { return W.changeLook(l, set); }), s, box));
+  }
   function setPicture(p, words, s) {   // words: "Reset, 9 cm wide, 18 cm from the left, Crop left 30%"
     words.split(", ").forEach(function (w) {
-      var m = /^([\d.]+) cm (wide|from the left|from the top)$/.exec(w), c = /^Crop (left|top|right|bottom) (\d+)%$/.exec(w), o = /^level with (.+)$/.exec(w), q;
-      if (m) { p = m[2] === "wide" ? resized(p, Number(m[1])) : picWith(p, m[2] === "from the left" ? { x: Number(m[1]) } : { y: Number(m[1]) }); }
+      var m = /^([\d.]+) cm (wide|high|from the left|from the top)$/.exec(w), c = /^Crop (left|top|right|bottom) (\d+)%$/.exec(w), o = /^level with (.+)$/.exec(w), q;
+      if (m) { p = m[2] === "wide" ? resized(p, Number(m[1])) : m[2] === "high" ? resized(p, p.w * m[1] / p.h) : picWith(p, m[2] === "from the left" ? { x: Number(m[1]) } : { y: Number(m[1]) }); }
       else if (c) { p = cropped(p, ["left", "top", "right", "bottom"].indexOf(c[1]), Number(c[2]) - p.crop[["left", "top", "right", "bottom"].indexOf(c[1])]); }
       else if (o && (q = s.pics.filter(function (x) { return x.pic === picName(o[1]); })[0])) { p = picWith(p, { y: q.y + (q.h - p.h) / 2 }); }
       else if (w === "Reset") { p = resetPic(p); }
@@ -1268,7 +1277,7 @@
   }
 
   function parseSolution(lines, start) {   // -> {slides, at, shows, save: {name, folder} or null, ignored}
-    var raw = [], at = 0, shows = [], save = null, jobs = [], skins = [], masters = [], ignored = [], pics = [], moves = [], extras = [], did = {}, m;
+    var raw = [], at = 0, shows = [], save = null, jobs = [], skins = [], masters = [], ignored = [], pics = [], moves = [], extras = [], after = [], ends = [], did = {}, m;
     (Array.isArray(lines) ? lines : String(lines).split("\n")).forEach(function (l) {
       var cur = raw[raw.length - 1];
       if (/^Slide \d+$/.test(l)) { raw.push({}); }
@@ -1300,6 +1309,8 @@
       else if ((m = /^\[(Notes) of slide (\d+): (.+)\]$/.exec(l) || /^\[(Slide numbers|Footer)(: .+?)(, not on the title slide)?\]$/.exec(l) || /^\[(Reading order) of slide (\d+): (.+)\]$/.exec(l))) { extras.push(m); }
       else if (MORE && MORE.isStep(l)) { return; }   // it only tells the learner what to do
       else if (MORE && (m = MORE.masterStep(l))) { masters.push(m); }
+      else if (MORE && (m = MORE.slideStep(l))) { after.push(m); }   // clips, hidden slides and links
+      else if (MORE && (m = MORE.didStep(l))) { ends.push(m); }
       else if (l.trim()) { throw new Error("A solution line that is not understood: " + l); }
     });
     var used = {}, find = function (r, i) {   // the slide it was at the start: the one with the same title, or the one in the same place
@@ -1359,6 +1370,8 @@
       if (j[1] === "Notes") { slides[i] = withExtra(slides[i], { no: j[3].replace(/ \/ /g, "\n") }); return; }
       j[3].split(" + ").forEach(function (name) { var k = objAt(slides[i], name); if (k < 0) { throw new Error("Something that is not on the slide: " + j[0]); } slides[i] = withPics(slides[i], orderObjs(slides[i].pics, [k], true)); });
     });
+    after.forEach(function (f) { slides = f(slides, start._ad); });
+    ends.forEach(function (f) { Object.assign(did, f(slides, did, start._ad)); });
     ["pv", "re"].forEach(function (k) { if (did[k]) { did[k] = [[1, slides.length, slides.length]]; } });
     if (did.pdf) { did.pdf.text = deckText(slides); }
     return { slides: slides, at: at, save: save, ignored: ignored, did: readDid(did), shows: shows.map(function (f) { return [f, slides.length, slides.length]; }),
@@ -1372,15 +1385,15 @@
     var o = readLine(f), list = isList(s, b);
     return (list && o.none ? " ppt-plain" : list && o.lv ? " ppt-lv-" + o.lv : "") + (o.al ? " wd-al-" + o.al : "") + (o.ls !== 1 ? " ppt-ls-" + String(o.ls).replace(".", "-") : "");
   }
-  function lookClass(l) { return l.split(" ").map(function (x) { return (x.slice(0, 2) === "s:" ? "ppt-" : "wd-") + x.replace(":", "-"); }).join(" "); }
+  function lookClass(l) { return l.split(" ").map(function (x) { return x.slice(0, 3) === "ln:" ? "wd-ln" : (x.slice(0, 2) === "s:" ? "ppt-" : "wd-") + x.replace(":", "-"); }).join(" "); }
   function linesHtml(s, b) {
     return s.text[b].split("\n").map(function (l, i) {
-      var h = partsOf(s, b, i).map(function (p) { var t = escHtml(p.t).replace(/\u000b/g, "<br>"); return p.look ? '<span class="' + lookClass(p.look) + '">' + t + "</span>" : t; }).join("");
+      var h = partsOf(s, b, i).map(function (p) { var t = escHtml(p.t).replace(/\u000b/g, "<br>"); return p.look ? '<span class="' + lookClass(p.look) + '"' + (MORE && MORE.lookLink(p.look) ? MORE.linkAttr(MORE.lookLink(p.look)) : "") + ">" + t + "</span>" : t; }).join("");
       return '<span class="ppt-line' + (l.trim() ? "" : " is-empty") + lineClass(s, b, ((s.fmt[b] || [])[i] || [])[1]) + '">' + (h || "<br>") + "</span>";
     }).join("");
   }
   var IMAGES = (function () { var x = DOC && DOC.querySelector('script[src*="powerpoint-course.js"]'); return x ? x.getAttribute("src").replace(/js\/powerpoint-course\.js.*$/, "images/") : ""; }());
-  function picSrc(name) { return IMAGES + (Object.keys(PICS).indexOf(name) < OLD_PICS ? "word-pics/" : "powerpoint-pics/") + name + ".svg"; }
+  function picSrc(name) { return IMAGES + (MORE && MORE.clipFile(name) || (Object.keys(PICS).indexOf(name) < OLD_PICS ? "word-pics/" : "powerpoint-pics/") + name + ".svg"); }
   function spotStyle(p) { return "left:" + cm2(p.x / SW * 100) + "%;top:" + cm2(p.y / SH * 100) + "%;width:" + cm2(p.w / SW * 100) + "%;height:" + cm2(p.h / SH * 100) + "%"; }
   function insideStyle(p) { var f = wholePic(p); return "left:" + cm2((f.x - p.x) / p.w * 100) + "%;top:" + cm2((f.y - p.y) / p.h * 100) + "%;width:" + cm2(f.w / p.w * 100) + "%;height:" + cm2(f.h / p.h * 100) + "%"; }   // the whole picture inside the part you see
   function shapeInside(o) {   // the drawing and the words of a shape. ppt_shape_html() in generate.py is the same
@@ -1399,12 +1412,13 @@
       }).join("") + "</span>";
     }).join("") + "</span>";
   }
-  function picHtml(p) { if (p.chart) { return '<span class="ppt-pic ppt-chart" style="' + spotStyle(p) + '">' + chartInside(p) + "</span>"; } if (p.table) { return '<span class="ppt-pic ppt-table" style="' + spotStyle(p) + '">' + tableInside(p) + "</span>"; } if (p.shape) { return '<span class="ppt-pic ppt-shape ppt-sh-' + p.shape + '" style="' + spotStyle(p) + '">' + shapeInside(p) + "</span>"; } return '<span class="ppt-pic" style="' + spotStyle(p) + '"><img src="' + picSrc(p.pic) + '" alt="' + escHtml(p.deco ? "" : p.alt || PICS[p.pic][0] + " (this picture has no alt text)") + '" style="' + insideStyle(p) + '"></span>'; }   // ppt_pic_html() in generate.py is the same
+  function picHtml(p) { return MORE ? MORE.linkedPic(plainPic(p), p) : plainPic(p); }
+  function plainPic(p) { if (p.chart) { return '<span class="ppt-pic ppt-chart" style="' + spotStyle(p) + '">' + chartInside(p) + "</span>"; } if (p.table) { return '<span class="ppt-pic ppt-table" style="' + spotStyle(p) + '">' + tableInside(p) + "</span>"; } if (p.shape) { return '<span class="ppt-pic ppt-shape ppt-sh-' + p.shape + '" style="' + spotStyle(p) + '">' + shapeInside(p) + "</span>"; } return '<span class="ppt-pic' + (MORE ? MORE.clipClass(p) : "") + '" style="' + spotStyle(p) + '"><img src="' + picSrc(p.pic) + '" alt="' + escHtml(p.deco ? "" : p.alt || PICS[p.pic][0] + " (this picture has no alt text)") + '" style="' + insideStyle(p) + '"></span>'; }   // ppt_pic_html() in generate.py is the same
   function slideHtml(s, prompts, n) {   // the boxes of a slide. prompts: empty boxes say "Click to add title". In a slide show they do not. n: its number, for slides that show it
     return boxesOf(s).map(function (b) {
       var empty = s.text[b].trim() === "";
       return '<span class="ppt-box ppt-box-' + b + " ppt-in-" + placeOf(s, b) + (empty ? " is-empty" : "") + '">' + (empty ? prompts ? '<span class="ppt-prompt">' + PROMPTS[b] + "</span>" : "" : '<span class="ppt-text">' + linesHtml(s, b) + "</span>") + "</span>";
-    }).join("") + s.pics.map(picHtml).join("") + footHtml(s, n);
+    }).join("") + s.pics.map(picHtml).join("") + footHtml(s, n) + (MORE && MORE.slideMark ? MORE.slideMark(s) : "");
   }
   function slideName(s, i) { return "Slide " + (i + 1) + (s.text.title.trim() ? ": " + short(s.text.title) : ", no title yet"); }
 
@@ -1449,9 +1463,9 @@
     var TRANS_SET = ["trans", "topt", "tdur", "tall"], ANIM_SET = ["anim", "aopt", "aorder"];
     var hasMove = function (t) { return Array.isArray(cfg.tools) && (cfg.tools.indexOf(t) >= 0 || cfg.tools.indexOf("transitions") >= 0 && TRANS_SET.indexOf(t) >= 0 || cfg.tools.indexOf("animations") >= 0 && ANIM_SET.indexOf(t) >= 0); }, M;   // Section 8. M: the tools for transitions and animations
     var hasEnd = function (t) { return Array.isArray(cfg.tools) && cfg.tools.indexOf(t) >= 0; }, E;   // Section 9. E: the Notes pane, the Header & Footer box, the Reading Order pane and the checker
-    var transOn = TRANS_SET.some(hasMove), animOn = ANIM_SET.some(hasMove);
+    var transOn = TRANS_SET.some(hasMove) || MORE && hasEnd("ttime"), animOn = ANIM_SET.some(hasMove);
     var textTools = ["font", "biu", "colour", "align", "line", "list"].filter(hasText), words = {};   // words: the spellings that are marked now
-    var rich = textTools.length > 0 || !!cfg.spell || !!cfg.files || !!cfg.master || Array.isArray(cfg.tools) && cfg.tools.indexOf("master") >= 0 || start.concat((cfg.history || []).reduce(function (l, h) { return l.concat(h.map(readSlide)); }, [])).some(function (s) { return Object.keys(s.fmt).length; });   // false: words only, as in Sections 1 and 2
+    var rich = textTools.length > 0 || !!cfg.spell || !!cfg.files || !!cfg.master || Array.isArray(cfg.tools) && cfg.tools.indexOf("link") >= 0 || Array.isArray(cfg.tools) && cfg.tools.indexOf("master") >= 0 || start.concat((cfg.history || []).reduce(function (l, h) { return l.concat(h.map(readSlide)); }, [])).some(function (s) { return Object.keys(s.fmt).length; });   // false: words only, as in Sections 1 and 2
     var cur = null, T = {}, menuOpen = "", pressing = false;   // cur: the box that had the cursor last. T: the text buttons. menuOpen: the text menu that is open. pressing: a text button is at work
     var sorting = false, drag = null, menu = null;   // sorting: Slide Sorter is open. drag: the thumbnail that the mouse is moving. menu: the right-click menu
     var editors = {}, small = null, open = "", putting = false;   // open: the box that is in the typing box (small screens). putting: text goes into a box from here, not from the learner
@@ -1486,6 +1500,13 @@
     if (hasPic("table")) { ribbonButton("ppt-rb-table wd-rb-menu", "Table", ICON.table, "Insert Table: choose how many columns and rows", function (e) { P.tableBox(e); }).setAttribute("aria-expanded", "false"); }
     if (hasPic("chart")) { ribbonButton("ppt-rb-chart wd-rb-menu", "Chart", ICON.chart, MORE ? "Insert Chart: choose the kind of chart" : "Insert Chart: choose a column chart or a pie chart", function () { P.charts(); }).setAttribute("aria-expanded", "false"); }
     if (hasPic("pic")) { ribbonButton("ppt-rb-pic wd-rb-menu", "Pictures", ICON.picture, "Insert Pictures: choose a picture", function () { P.choose(); }).setAttribute("aria-expanded", "false"); }
+    if (MORE && hasPic("video")) { ribbonButton("ppt-rb-video wd-rb-menu", "Video", "", "Insert Video: This Device", function () { P.choose("video"); }).setAttribute("aria-expanded", "false"); }
+    if (MORE && hasPic("audio")) { ribbonButton("ppt-rb-audio wd-rb-menu", "Audio", "", "Insert Audio: Audio on My PC", function () { P.choose("audio"); }).setAttribute("aria-expanded", "false"); }
+    if (MORE && hasPic("link")) {
+      ribbonButton("ppt-rb-link wd-rb-menu", "Link", "", "Insert Link (Ctrl + K): link the selected words or object", function () { openLink(); }).setAttribute("aria-expanded", "false");
+      ribbonButton("ppt-rb-unlink", "Remove Link", "", "Remove Link: take the link away. The words stay", unlink);
+    }
+    if (MORE && hasPic("action")) { ribbonButton("ppt-rb-action wd-rb-menu", "Action", "", "Insert Action: Action Settings for the selected words or object", function () { openLink(true); }).setAttribute("aria-expanded", "false"); }
     if (hasPic("textbox")) { ribbonButton("ppt-rb-textbox", "Text Box", ICON.textbox, "Insert Text Box", function () { P.insert("text"); }); }
     if (hasPic("shape")) { ribbonButton("ppt-rb-shape wd-rb-menu", "Shapes", ICON.shape, "Insert Shapes: choose a shape", function () { P.shapes(); }).setAttribute("aria-expanded", "false"); }
     if (MORE && hasPic("symbol")) { ribbonButton("ppt-rb-symbol wd-rb-menu", "Symbol", "", "Insert Symbol: choose a sign such as \u00a9 or \u00b0", function () { openSymbol(); }).setAttribute("aria-expanded", "false"); }
@@ -1502,8 +1523,14 @@
     }
     if (hasEnd("presenter")) { ribbonButton("ppt-rb-pv", "Presenter View", ICON.speaker, "Slide show in Presenter view, from the beginning (Alt + F5)", function () { runShow(0, "presenter"); }); }
     if (hasEnd("rehearse")) { ribbonButton("ppt-rb-rehearse", "Rehearse Timings", ICON.clock, "Rehearse Timings: practise the talk with a timer", function () { runShow(0, "rehearse"); }); }
+    if (MORE && hasEnd("setup")) { ribbonButton("ppt-rb-setup wd-rb-menu", "Set Up Slide Show", "", "Set Up Slide Show: choose how the show runs", function () { openSetup(); }).setAttribute("aria-expanded", "false"); }
     if (hasEnd("print")) { ribbonButton("ppt-rb-print", "Print", ICON.print, "Print: choose a layout and look at the pages (Ctrl + P)", function () { E.toggle("print"); }).setAttribute("aria-pressed", "false"); }
     if (hasEnd("pdf")) { ribbonButton("ppt-rb-pdf", "Create PDF", ICON.pdf, "Create a PDF of the slides", function () { openSave(true); }); }
+    // js/powerpoint-advanced.js: more boxes with settings
+    if (MORE && MORE.advanced) {
+      MORE.advanced({ elx: elx, button: button, ribbonButton: ribbonButton, cfg: cfg, root: root, st: function () { return st; }, full: function () { return Object.assign({ adv: cfg.ad }, st); }, here: function () { return here(); }, at: function () { return P && P.at(); }, leave: function () { P.leave(); }, get box() { return textBox; }, openBox: openBox, closeText: closeText, say: say,
+        did: did, redraw: function () { onShow = ""; draw(); }, setSlides: function (l) { setSlides(l, Math.min(st.at, l.length - 1)); }, goTo: function (i) { goTo(i, false); }, after: function (f) { f(); }, phone: function () { return small; }, runShow: runShow });
+    }
     // The slide row: buttons for what a right-click or dragging does, for phones, tablets and keyboards. Then the two views
     var topRow = ribbon, slideRow = elx("div", "wd-ribbon ppt-sliderow"), upBtn, downBtn, delBtn, normalBtn, sorterBtn;
     slideRow.setAttribute("role", "group");
@@ -1515,6 +1542,7 @@
     }
     if (has("duplicate")) { ribbonButton("ppt-rb-copy", "Duplicate", ICON.copy, "Duplicate this slide", duplicate); }
     if (has("delete")) { delBtn = ribbonButton("ppt-rb-del", "Delete", ICON.bin, "Delete this slide", remove); }
+    var hideBtn = MORE && hasEnd("hide") ? ribbonButton("ppt-rb-hide", "Hide Slide", "", "Hide this slide in the slide show", hideSlide) : null;
     if (hasTool("reset")) { ribbonButton("ppt-rb-reset", "Reset", ICON.reset, "Reset: give the boxes on this slide their usual look", reset); }
     if (has("sorter")) {
       normalBtn = ribbonButton("ppt-rb-normal", "Normal", ICON.normal, "Normal view: one big slide", function () { setView(false); });
@@ -1666,6 +1694,7 @@
     }
     function setSlides(list, at) {   // a change to the slides themselves: new, copied, moved, deleted, another layout
       settle();
+      if (MORE) { list = MORE.relink(st.slides, list); }
       keepOld();
       last = null;
       open = "";
@@ -1694,6 +1723,13 @@
       setSlides(st.slides.filter(function (s, k) { return k !== i; }), Math.min(i, st.slides.length - 2));
       toMoved(true);
       say("Slide " + (i + 1) + " is deleted. Undo brings it back.");
+    }
+    function hideSlide() {   // Hide Slide and Unhide Slide (js/powerpoint-igcse.js, part 5)
+      settle();
+      var i = st.at, off = !here().ex.hd;
+      setSlides(st.slides.map(function (s, k) { return k === i ? withExtra(s, { hd: off }) : s; }), i);
+      toMoved(true);
+      say("Slide " + (i + 1) + (off ? " is hidden. It stays in the file, but the slide show skips it." : " is not hidden any more."));
     }
     function moveTo(i, to) {
       settle();
@@ -1865,6 +1901,7 @@
       [picRow, transRow, animRow].forEach(function (r) { Array.prototype.forEach.call(r.querySelectorAll('[aria-expanded="true"]'), function (b) { b.setAttribute("aria-expanded", "false"); }); });
       menuOpen = "";
       if (hasPic("table")) { app.querySelector(".ppt-rb-table").setAttribute("aria-expanded", "false"); }
+      if (MORE) { Array.prototype.forEach.call(app.querySelectorAll(".ppt-rb-link, .ppt-rb-action, .ppt-rb-setup"), function (b) { b.setAttribute("aria-expanded", "false"); }); }
       if (app.querySelector(".ppt-rb-symbol")) { app.querySelector(".ppt-rb-symbol").setAttribute("aria-expanded", "false"); }
       if (hasEnd("footer")) { app.querySelector(".ppt-rb-number").setAttribute("aria-expanded", "false"); app.querySelector(".ppt-rb-foot").setAttribute("aria-expanded", "false"); }
     }
@@ -1892,6 +1929,60 @@
         return { put: function (ch) { if (!back()) { return false; } e.page.dispatchEvent(new InputEvent("beforeinput", { inputType: "insertReplacementText", data: ch, bubbles: true, cancelable: true })); r = g.getRangeAt(0).cloneRange(); return true; }, back: back };
       }
       MORE.symbolBox({ elx: elx, button: button, say: say, box: textBox, open: function (t) { openBox(t); app.querySelector(".ppt-rb-symbol").setAttribute("aria-expanded", "true"); }, close: closeText, where: where });
+    }
+    // --- Links (js/powerpoint-igcse.js, part 6). They work on the selected object, on the selected words, or on the link that has the cursor
+    function placeIn(e, node, off) {   // a place in the HTML of a box -> its place in the text
+      var p = node, r = DOC.createRange();
+      if (p === e.page) { return textIn(e).split("\n").slice(0, off).join("\n").length + (off ? 1 : 0); }
+      while (p.parentNode !== e.page) { p = p.parentNode; }
+      r.setStart(p, 0);
+      r.setEnd(node, off);
+      return textIn(e).split("\n").slice(0, Array.prototype.indexOf.call(e.page.childNodes, p)).concat([""]).join("\n").length + clean(r.toString()).length;
+    }
+    function linkSpot() {   // {name, ln, words, put(ln, message), back()}, or a sentence that says why not
+      settle();
+      var p = P.at(), e, g = window.getSelection(), a, b, t, s = here(), i = st.at, ln, box;
+      if (p && !(P.one() && DOC.activeElement === P.type)) {
+        return p.many || p.table || isLine(p) ? "Select one picture or one shape." : { name: objName(p), ln: p.ln || "", put: function (l, words) { P.put(picWith(P.at() || p, { ln: l, lt: false }), words); }, back: function () { P.focus(); } };
+      }
+      e = boxNow();
+      if (!e || !g.rangeCount || !e.page.contains(g.anchorNode) || !e.page.contains(g.focusNode)) { return "Select the words for the link first, or click a picture or a shape."; }
+      t = textIn(e);
+      a = placeIn(e, g.anchorNode, g.anchorOffset);
+      b = placeIn(e, g.focusNode, g.focusOffset);
+      if (a > b) { var c = a; a = b; b = c; }
+      while (a < b && /\s/.test(t.charAt(a))) { a++; }
+      while (b > a && /\s/.test(t.charAt(b - 1))) { b--; }
+      if (/\n/.test(t.slice(a, b))) { return "Select words in one line only."; }
+      box = e.box;
+      MORE.linksOf([s]).forEach(function (x) {   // the cursor is in a link, or the selection is inside one: the whole link
+        var from = t.split("\n").slice(0, x.line).concat([""]).join("\n").length, line = t.split("\n")[x.line], k = -1, at = 0;
+        if (x.o || x.box !== box) { return; }
+        partsOf(s, box, x.line).forEach(function (q) { if (k < 0 && MORE.lookLink(q.look) === x.ln && line.slice(at, at + x.t.length) === x.t) { k = at; } at += q.t.length; });
+        if (k >= 0 && a >= from + k && b <= from + k + x.t.length) { a = from + k; b = a + x.t.length; ln = x.ln; }
+      });
+      if (a === b) { return "Select the words for the link first."; }
+      return { name: t.slice(a, b), ln: ln || "", words: true, put: function (l, words) {
+        keepOld();
+        last = null;
+        st.slides = st.slides.map(function (x, k) { return k === i ? withLook(x, box, a, b, { ln: l }) : x; });
+        changed();
+        say(words);
+      }, back: function () { if (small) { openPanel(box); } e.page.focus({ preventScroll: true }); setCaret(e, a, b); } };
+    }
+    function openLink(action, first1) {   // first1: what a new action button suggests
+      var was = !textBox.hidden && /Hyperlink|Action Settings/.test(textBox.getAttribute("aria-label")), spot1;
+      if (was) { closeText(); return; }
+      spot1 = linkSpot();
+      if (typeof spot1 === "string") { say(spot1, true); return; }
+      MORE.linkBox({ elx: elx, button: button, say: say, box: textBox, close: closeText, spot: spot1, first: first1, docs: cfg.docs || [], slides: st.slides.map(slideName), open: function (t) { openBox(t); app.querySelector(action ? ".ppt-rb-action" : ".ppt-rb-link").setAttribute("aria-expanded", "true"); } }, action);
+    }
+    function unlink() {
+      var spot1 = linkSpot();
+      if (typeof spot1 === "string" || !spot1.ln) { say(typeof spot1 === "string" ? "Click in a link first, or click an object with a link." : "This has no link.", true); return; }
+      closeText();
+      spot1.put("", "The link is gone. The " + (spot1.words ? "words stay." : "object stays."));
+      spot1.back();
     }
     function openText(k, title, items, byKey) {   // the choices of a menu open under the buttons, so the words stay selected
       var was = menuOpen === k, row = elx("div", "wd-menu wd-menu-" + k);
@@ -2073,16 +2164,17 @@
     // --- The menu of a right-click on a thumbnail (a long press on some phones)
     function closeMenu(back) {
       if (!menu) { return; }
-      var forObj = menu._obj;
+      var forObj = menu._obj, words1 = menu._words;
       app.removeChild(menu);
       menu = null;
       DOC.removeEventListener("pointerdown", outside, true);
+      if (back && words1) { cur = cur || null; var g1 = window.getSelection(); words1.startContainer.parentNode.closest(".wd-page").focus({ preventScroll: true }); g1.removeAllRanges(); g1.addRange(words1); return; }   // the menu of selected words
       if (back) { if (forObj) { P.focus(); } else { thumbs.children[st.at].focus({ preventScroll: true }); } }
     }
     function outside(e) { if (menu && !menu.contains(e.target)) { closeMenu(false); } }
     function openMenu(x, y, mine) {   // mine: the menu of an object on the slide (Section 6)
       closeMenu(false);
-      var items = mine || [has("new") && ["New Slide", ICON.add, function () { addSlide(); }], has("duplicate") && ["Duplicate Slide", ICON.copy, duplicate], has("delete") && ["Delete Slide", ICON.bin, remove], has("layout") && ["Layout", ICON.layout, function () { openGallery("layout"); }]].filter(Boolean);
+      var items = mine || [has("new") && ["New Slide", ICON.add, function () { addSlide(); }], has("duplicate") && ["Duplicate Slide", ICON.copy, duplicate], has("delete") && ["Delete Slide", ICON.bin, remove], has("layout") && ["Layout", ICON.layout, function () { openGallery("layout"); }], hideBtn && [here().ex.hd ? "Unhide Slide" : "Hide Slide", "", hideSlide]].filter(Boolean);
       menu = elx("div", "ppt-menu");
       menu.setAttribute("role", "menu");
       menu.setAttribute("aria-label", mine ? "Selected object" : "Slide " + (st.at + 1));
@@ -2111,7 +2203,7 @@
     }
     thumbs.addEventListener("contextmenu", function (e) {
       var b = e.target.closest(".ppt-thumb");
-      if (!b || !(has("duplicate") || has("delete") || has("layout"))) { return; }
+      if (!b || !(has("duplicate") || has("delete") || has("layout") || hideBtn)) { return; }
       e.preventDefault();
       goTo(Array.prototype.indexOf.call(thumbs.children, b));
       var r = b.getBoundingClientRect(), byKey = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;   // the menu key gives no place
@@ -2233,6 +2325,7 @@
         shapeButtons(p, c);
         if (!pane.hidden) { drawPane(); }
         if (FP) { FP.sync(); }
+        if (CT) { CT.sync(p); }
         if (B.crop) { B.crop.setAttribute("aria-pressed", String(!!p && cropping)); }
         if (!p) { if (frame.parentNode) { slideEl.removeChild(frame); } return; }
         place(p);
@@ -2378,6 +2471,7 @@
       if (on && hasPic("crop")) { add("crop", "ppt-pb-crop", "Crop", "Crop", function () { if (!at()) { return; } if (cropping) { stopCrop(); } else { startCrop(); } }).setAttribute("aria-pressed", "false"); }
       if (on && hasPic("alt")) { add("alt", "ppt-pb-alt", "Alt Text", "Alt Text", altBox); }
       if (on && (hasPic("size") || hasPic("crop") || hasPic("exact"))) { add("reset", "ppt-pb-reset", "Reset Picture &amp; Size", "Reset Picture & Size", function () { var p = at(); if (p) { endCrop(); p = resetPic(p); put(p, "The picture has its first size and shape again."); show(); } }); }
+      var CT = on && MORE && hasPic("playback") ? MORE.clipTools({ add: add, menuButton: menuButton, at: at, put: put, "with": picWith, bar: tab }) : null;
       arrangeButtons();
       if (on) { add("del", "ppt-pb-del", "Delete", "Delete the picture (Delete key)", function () { put(null, "The picture is gone. Undo brings it back."); }); }
       ribbon = tab2;
@@ -2479,7 +2573,7 @@
           openBox(label);
           b.setAttribute("aria-expanded", "true");
           groups().forEach(function (g) {
-            var row = elx("div", "wd-menu ppt-choices"), l = here().pics, mine = chosen().filter(function (i) { return l[i].shape || l[i].table || l[i].chart; });
+            var row = elx("div", "wd-menu ppt-choices"), l = here().pics, mine = chosen().filter(function (i) { return l[i].shape || l[i].table || l[i].chart || k === "start"; });
             if (g[0]) { textBox.appendChild(elx("p", "ppt-choices-name", g[0])); }
             g[1].forEach(function (x) {
               var c = button("wd-opt", null, function () { closeText(); if (x.go) { x.go(); } else { dress1(x, label); } frame.focus({ preventScroll: true }); }), dot;
@@ -2863,7 +2957,7 @@
         gallery.setAttribute("role", "group");
         gallery.setAttribute("aria-label", "Shapes");
         gallery.appendChild(elx("p", "ppt-gallery-title", "Choose a shape for slide " + (st.at + 1)));
-        (cfg.shapes || Object.keys(SHAPES).slice(1)).forEach(function (k) {
+        (cfg.shapes || Object.keys(SHAPES).slice(1).filter(function (k) { return !/^ab/.test(k) || hasPic("action"); })).forEach(function (k) {
           var b = button("ppt-lay ppt-pick-shape", null, function () { insertObj(k); }), d = SHAPES[k];
           b.innerHTML = '<svg viewBox="-0.3 -0.3 ' + (d[1] + 0.6) + " " + (d[2] * (k === "bubble" ? 1.13 : 1) + 0.6) + '" aria-hidden="true"><path d="' + outlineOf(k, d[1], d[2]) + '"/></svg><span>' + d[0] + "</span>";
           b.setAttribute("data-pick", k);
@@ -2879,6 +2973,7 @@
         setSlides(st.slides.map(function (x, n) { return n === i ? s : x; }), i);
         select(s.pics.length - 1);
         if (k === "text") { typeIn(); }
+        if (/^ab/.test(k)) { say(SHAPES[k][0] + " is on the slide. Choose what it does."); openLink(true, MORE.AB_START[k]); return; }   // PowerPoint opens Action Settings too
         say(SHAPES[k][0] + (k === "text" ? ": type your words." : ": the shape is on the slide, and it is selected." + (MORE && MORE.isLine({ shape: k }) ? " Drag an end to change it." : " Type to add words.")));
       }
 
@@ -2919,19 +3014,20 @@
         [l, d, row].forEach(function (x) { textBox.appendChild(x); });
         if (!t.disabled) { t.focus({ preventScroll: small ? false : true }); }
       }
-      function choose() {   // Insert > Pictures
-        var was = !gallery.hidden && gallery.getAttribute("data-what") === "pic";
+      function choose(kind) {   // Insert > Pictures. kind: "video" or "audio", for Insert > Video and Insert > Audio
+        kind = kind || "pic";
+        var was = !gallery.hidden && gallery.getAttribute("data-what") === kind;
         closeGallery();
         if (was) { return; }
         closeText();
         settle();
         leave();
         gallery.textContent = "";
-        gallery.setAttribute("data-what", "pic");
+        gallery.setAttribute("data-what", kind);
         gallery.setAttribute("role", "group");
-        gallery.setAttribute("aria-label", "Pictures");
-        gallery.appendChild(elx("p", "ppt-gallery-title", "Choose a picture for slide " + (st.at + 1)));
-        (cfg.pics || Object.keys(PICS)).forEach(function (k) {
+        gallery.setAttribute("aria-label", kind === "pic" ? "Pictures" : kind === "video" ? "Videos" : "Sounds");
+        gallery.appendChild(elx("p", "ppt-gallery-title", kind === "pic" ? "Choose a picture for slide " + (st.at + 1) : (kind === "video" ? "This Device: choose a video for slide " : "Audio on My PC: choose a sound for slide ") + (st.at + 1)));
+        (kind === "pic" ? cfg.pics || Object.keys(PICS).filter(function (k) { return !MORE || !MORE.MEDIA[k]; }) : (cfg.media || Object.keys(MORE.MEDIA)).filter(function (k) { return MORE.MEDIA[k][3] === kind; })).forEach(function (k) {
           var b = button("ppt-lay ppt-pick-pic", null, function () { insert1(k); }), i = elx("img");
           i.src = picSrc(k);
           i.alt = "";
@@ -2941,25 +3037,26 @@
           gallery.appendChild(b);
         });
         gallery.hidden = false;
-        app.querySelector(".ppt-rb-pic").setAttribute("aria-expanded", "true");
+        app.querySelector(".ppt-rb-" + kind).setAttribute("aria-expanded", "true");
         gallery.querySelector("button").focus({ preventScroll: true });
       }
       function insert1(k) {
         var i = st.at, s = insertPic(here(), k), p = s.pics[s.pics.length - 1];
         setSlides(st.slides.map(function (x, n) { return n === i ? s : x; }), i);
         select(s.pics.length - 1);
-        say(PICS[k][0] + ": the picture is " + (p.box ? "in the empty box" : "in the middle of the slide") + ", and it is selected.");
+        say(PICS[k][0] + (MORE && MORE.isClip(p) ? ": the clip is " : ": the picture is ") + (p.box ? "in the empty box" : "in the middle of the slide") + ", and it is selected.");
       }
 
       return {
         chosen: chosen, isUnit: isUnit, select: select, at: at, tbl: tbl, tablePanel: tablePanel, tableBox: tableBox, leave: leave, draw: draw1, choose: choose, insert: insertObj, shapes: shapesBox, charts: chartsBox, togglePane: togglePane, type: type, one: one, typeIn: typeIn,
+        put: put,
         focus: function () { if (at() && !typing) { frame.focus({ preventScroll: true }); } },
         menu: function (e) {   // a right-click on an object. true: there is a menu for it
           var i = on && (draws || tabled || charted) ? under(e) : -1, its;
           if (i < 0 || e.target === type) { return false; }
           if (chosen().indexOf(i) < 0) { select(i); }
           if (tbl()) { cellAt(e.clientX, e.clientY); show(); }
-          its = [one() && ["Edit Text", "", function () { typeIn(); }], MORE && hasPic("alt") && !cht() && at() && !at().many && ["View Alt Text", "", altBox], hasPic("exact") && FP && FP.el.hidden && ["Size and Position", "", FP.toggle]].concat(tbl() && hasPic("rows") ? [["Insert Above", "above"], ["Insert Below", "below"], ["Insert Left", "left"], ["Insert Right", "right"], ["Delete Rows", "delrow"], ["Delete Columns", "delcol"]].map(function (x) { return [x[0], "", function () { change(x[1]); }]; }) : [], cht() ? [hasPic("cdata") && ["Edit Data", "", openSheet], hasPic("ctype") && ["Change Chart Type", "", function () { B.ctype.click(); }], hasPic("alt") && ["Edit Alt Text", "", altBox]] : [], [ hasPic("order") && ["Bring to Front", "", function () { order(true); }], hasPic("order") && ["Send to Back", "", function () { order(false); }], hasPic("group") && chosen().length > 1 && ["Group", "", function () { join(true); }],
+          its = [one() && ["Edit Text", "", function () { typeIn(); }], hasPic("link") && at() && !at().many && !at().table && !isLine(at()) && [at().ln ? "Edit Link" : "Link", "", function () { openLink(); }], hasPic("link") && at() && at().ln && ["Remove Link", "", unlink], MORE && hasPic("alt") && !cht() && at() && !at().many && ["View Alt Text", "", altBox], hasPic("exact") && FP && FP.el.hidden && ["Size and Position", "", FP.toggle]].concat(tbl() && hasPic("rows") ? [["Insert Above", "above"], ["Insert Below", "below"], ["Insert Left", "left"], ["Insert Right", "right"], ["Delete Rows", "delrow"], ["Delete Columns", "delcol"]].map(function (x) { return [x[0], "", function () { change(x[1]); }]; }) : [], cht() ? [hasPic("cdata") && ["Edit Data", "", openSheet], hasPic("ctype") && ["Change Chart Type", "", function () { B.ctype.click(); }], hasPic("alt") && ["Edit Alt Text", "", altBox]] : [], [ hasPic("order") && ["Bring to Front", "", function () { order(true); }], hasPic("order") && ["Send to Back", "", function () { order(false); }], hasPic("group") && chosen().length > 1 && ["Group", "", function () { join(true); }],
             hasPic("group") && chosen().length > 1 && ["Ungroup", "", function () { join(false); }], [tbl() ? "Delete Table" : "Delete", "", function () { put(null, "It is gone. Undo brings it back."); }]]).filter(Boolean);
           openMenu(e.clientX, e.clientY, its);
           return true;
@@ -3008,7 +3105,7 @@
     // --- Transitions and animations (Section 8). A transition belongs to the open slide. An animation belongs to the box with the cursor, or to the selected object or group. After each choice the
     // slide plays it once (peek), as in PowerPoint. The numbers lie over the slide (nums), and the Animation Pane is a list under it, with buttons in place of dragging
     function moveTools() {
-      var B = {}, dur = null, film = null, timer = 0, bar1 = ribbon;
+      var B = {}, dur = null, late = null, film = null, timer = 0, bar1 = ribbon, brush = null;   // brush: the animation that the Animation Painter copies
       function row(el, name) { el.setAttribute("role", "group"); el.setAttribute("aria-label", name); el.appendChild(elx("span", "wd-picbar-name", name)); ribbon = el; }
       function add(k, label, title, fn, menu) { B[k] = ribbonButton("ppt-pb ppt-mb-" + k + (menu ? " wd-rb-menu" : ""), label, "", title, fn); if (menu) { B[k].setAttribute("aria-expanded", "false"); } }
       if (transOn) {
@@ -3030,6 +3127,7 @@
           dur.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); dur.blur(); } });
         }
         if (hasMove("tall")) { add("tall", "Apply To All", "Apply To All: every slide gets the transition of this slide", toAll); }
+        if (MORE && hasEnd("ttime")) { late = MORE.timeTools({ elx: elx, row: transRow, now: function () { return here().mov; }, say: say, set: function (m, words) { settle(); keepBoth(st.slides.map(function (s, i) { return i === st.at ? withMov(s, { af: m.af, nc: m.nc }) : s; }), "Slide " + (st.at + 1) + ": " + words); } }); }
         if (hasMove("trans")) { add("tpeek", "Preview", "Preview: play the transition of this slide", function () { if (here().mov.tr) { peekSlide(transWords(here())); } else { say("This slide has no transition yet."); } }); }
       }
       if (animOn) {
@@ -3037,6 +3135,18 @@
         if (hasMove("anim")) { add("anim", "Animation", "Choose an animation for the selected box or object", animBox, true); }
         if (hasMove("aopt")) { add("aopt", "Effect Options", "Effect Options: one point at a time, or the side it comes from", optionsBox, true); }
         if (hasMove("anim")) { animRow.appendChild(elx("span", "ppt-start", "Start: On Click")); }
+        if (MORE && hasEnd("anpaint")) {   // Animation Painter: the next box or object that is chosen gets the same animation
+          add("anpaint", "Animation Painter", "Animation Painter: copy this animation to another box or object", function () {
+            var w = brush ? null : first1(), a = w && anOf(here(), w);
+            if (brush) { brush = null; draw2(); say("The Animation Painter is off."); return; }
+            if (!w) { return; }
+            if (!a) { say("This has no animation to copy. Click something that has one.", true); return; }
+            brush = { id: here().id, w: w, set: { k: a.k, to: a.to, by: !!a.by } };
+            draw2();
+            say("Now " + (small ? "tap" : "click") + " the box or the object that gets the same animation. It can be on another slide.");
+          });
+          B.anpaint.setAttribute("aria-pressed", "false");
+        }
         if (hasMove("aorder")) {
           add("apane", "Animation Pane", "Animation Pane: the list of animations on this slide", function () { apane.hidden = !apane.hidden; draw2(); say(apane.hidden ? "The Animation Pane is closed." : "The Animation Pane is open under the slide."); });
           B.apane.setAttribute("aria-pressed", "false");
@@ -3051,7 +3161,7 @@
       slideEl.addEventListener("pointerdown", function (e) { if (animOn && !e.target.closest(".ppt-box, .ppt-pic, .ppt-frame")) { cur = null; draw2(); } });
       app.addEventListener("focusin", function () { if (animOn) { draw2(); } });
 
-      function showDur() { if (dur) { dur.value = here().mov.tr ? String(here().mov.du) : ""; dur.disabled = !here().mov.tr; } }
+      function showDur() { if (late) { late(); } if (dur) { dur.value = here().mov.tr ? String(here().mov.du) : ""; dur.disabled = !here().mov.tr; } }
       function keepBoth(list, words) {   // a change to the movement: one step for Undo. The selection and the typing box stay
         if (sameDeck(list, st.slides)) { say("Nothing changed. It is like that already."); return false; }
         keepOld();
@@ -3067,7 +3177,7 @@
       function toAll() {
         settle();
         var m = here().mov;
-        keepBoth(st.slides.map(function (s) { return withTrans(s, m); }), m.tr ? "Every slide has the transition " + transName(m) + " now, with the same Duration." : "No slide has a transition now.");
+        keepBoth(st.slides.map(function (s) { return MORE && hasEnd("ttime") ? withMov(s, { tr: m.tr, du: m.du, to: m.to, af: m.af, nc: m.nc }) : withTrans(s, m); }), MORE && hasEnd("ttime") ? "Every slide has the transition and the timing of this slide now. " + MORE.timingWords(m) : m.tr ? "Every slide has the transition " + transName(m) + " now, with the same Duration." : "No slide has a transition now.");
       }
 
       function menu(k, title, groups) {   // the choices open under the buttons. groups: [[name, [{label, on, go}]]]
@@ -3110,6 +3220,7 @@
         settle();
         var w = target();
         if (!w) { closeText(); say(P.chosen().length > 1 ? "Select one object at a time, or put them in a group first." : (small ? "Tap" : "Click") + " a box, a picture or a shape on the slide first.", true); return null; }
+        if (MORE && !w.box && MORE.isClip(here().pics[w.at[0]])) { closeText(); say("A video or a sound has its own Start setting. Choose a box, a picture or a shape for an animation.", true); return null; }
         if (w.box && !here().text[w.box].trim()) { closeText(); say("This box is empty. Type some words in it first.", true); return null; }
         return w;
       }
@@ -3122,7 +3233,7 @@
       function animBox() {
         var w = first1(), a = w && anOf(here(), w);
         if (!w) { return; }
-        menu("anim", "Animation for " + whoName(here(), w), [["", [{ label: "None", on: !a, go: function () { thingTo(w, null); } }].concat(Object.keys(ANIMS).map(function (k) { return { label: ANIMS[k][0], on: !!a && a.k === k, go: function () { thingTo(w, { k: k }); } }; }))]]);
+        menu("anim", "Animation for " + whoName(here(), w), [["", [{ label: "None", on: !a, go: function () { thingTo(w, null); } }].concat(Object.keys(ANIMS).filter(function (k) { return k !== "play"; }).map(function (k) { return { label: ANIMS[k][0], on: !!a && a.k === k, go: function () { thingTo(w, { k: k }); } }; }))]]);
       }
       function optionsBox() {
         var w = first1(), a = w && anOf(here(), w), g = [];
@@ -3196,6 +3307,12 @@
             n.style.top = top / r.height * 100 + "%";
             nums.appendChild(n);
           });
+        }
+        if (B.anpaint) { B.anpaint.setAttribute("aria-pressed", String(!!brush)); }
+        if (brush && w && !(brush.id === s.id && sameWho(brush.w, w))) {
+          var b1 = brush;
+          brush = null;
+          setTimeout(function () { var q = first1(); if (q) { thingTo(q, q.box ? b1.set : { k: b1.set.k, to: b1.set.to }); } else { draw2(); } }, 0);
         }
         if (B.apane) { B.apane.setAttribute("aria-pressed", String(!apane.hidden)); }
         if (!apane.hidden) { drawList(s, w); }
@@ -3309,7 +3426,7 @@
         p.hidden = !p.hidden;
         p._html = "";
         drawEnd();
-        if (which === "print") { if (!p.hidden) { ppane.querySelector(".wd-opt").focus(); } say(p.hidden ? "The print preview is closed." : "The print preview is open under the slide."); return; }
+        if (which === "print") { if (!p.hidden) { ppane.querySelector(".wd-opt, select").focus(); } say(p.hidden ? "The print preview is closed." : "The print preview is open under the slide."); return; }
         say(p.hidden ? "The list is closed." : which === "access" ? (issuesOf(st.slides).length ? "The checker found something. Look at the list under the slide." : "The checker found no problems.") : "The Reading Order pane is open under the slide.");
       }
       function redrawn(p, html, name) {   // a list is only made again when something in it changed. -> true: fill it
@@ -3340,6 +3457,12 @@
       var paper = null, layNow = "full", pageNow = 0;
       function drawPages() {
         var all = st.slides, per = PRINTS[layNow][1], many = Math.ceil(all.length / per);
+        if (MORE) {
+          if (!paper) { paper = MORE.printPane({ pane: ppane, elx: elx, button: button, esc: escHtml, start: cfg.paper, slides: function () { return st.slides; }, at: function () { return st.at; }, jobs: function () { return st.did.pj || []; }, one: function (s, i) { return '<div class="ppt-slide' + skinClass(s.skin) + '">' + slideHtml(s, false, i + 1) + "</div>"; },
+            print: function (job, words) { did({ pj: (st.did.pj || []).concat([job]) }); say(words); }, close: function () { toggle("print"); app.querySelector(".ppt-rb-print").focus({ preventScroll: true }); } }); }
+          paper();
+          return;
+        }
         if (!paper) { makePages(); }
         pageNow = Math.min(pageNow, many - 1);
         var one = function (s, i) { return '<div class="ppt-slide' + skinClass(s.skin) + '">' + slideHtml(s, false, i + 1) + "</div>"; }, from = pageNow * per;
@@ -3530,6 +3653,7 @@
       redoBtn.disabled = !redo.length;
       app.classList.toggle("is-sorter", sorting);
       if (upBtn) { upBtn.disabled = !st.at; downBtn.disabled = st.at === st.slides.length - 1; }
+      if (hideBtn) { hideBtn.querySelector("span").textContent = s.ex.hd ? "Unhide Slide" : "Hide Slide"; hideBtn.setAttribute("aria-label", s.ex.hd ? "Unhide Slide: show this slide again in the slide show" : "Hide Slide: the slide show skips this slide"); hideBtn.title = hideBtn.getAttribute("aria-label"); }
       if (delBtn) { delBtn.disabled = st.slides.length === 1; }
       if (sorterBtn) { normalBtn.setAttribute("aria-pressed", String(!sorting)); sorterBtn.setAttribute("aria-pressed", String(sorting)); }
       where.textContent = MV && MV.isOn() ? "Slide Master" : "Slide " + (st.at + 1) + " of " + st.slides.length;
@@ -3605,15 +3729,20 @@
       if (open !== box) { settle(); open = box; last = null; onShow = ""; draw(); }
     }
     function drawThumbs() {
+      if (MORE && MORE.deckLook) { MORE.deckLook(root, Object.assign({ adv: cfg.ad }, st), slideEl, here()); }   // js/powerpoint-advanced.js: the looks of the presentation and of this slide
       st.slides.forEach(function (s, i) {
-        var b = thumbs.children[i], html = '<span class="ppt-thumb-n" aria-hidden="true">' + (i + 1) + '</span><span class="ppt-slide' + skinClass(s.skin) + '" aria-hidden="true">' + slideHtml(s, false, i + 1) + "</span>", moves = hasMoves(s.mov) || s.pics.some(function (p) { return p.an; });
+        var b = thumbs.children[i], html = '<span class="ppt-thumb-n" aria-hidden="true">' + (i + 1) + '</span><span class="ppt-slide' + skinClass(s.skin) + '" aria-hidden="true">' + slideHtml(s, false, i + 1) + "</span>", moves = !!s.mov.tr || !!s.mov.box || s.pics.some(function (p) { return p.an; });
         if (moves) { html = html.replace((i + 1) + "</span>", (i + 1) + '<span class="ppt-star">\u2605</span></span>'); }   // as in PowerPoint: something on this slide moves
+        if (MORE && s.mov.af !== undefined) { html += '<span class="ppt-thumb-time" title="After">' + MORE.stamp(s.mov.af) + "</span>"; }   // Slide Sorter shows the time too
+        if (s.ex.hd) { html = html.replace('class="ppt-thumb-n"', 'class="ppt-thumb-n is-cut"'); }   // a line through the number of a hidden slide
         if (!b) {
           b = button("ppt-thumb", null, function () { if (thumbs._noClick) { return; } this.focus({ preventScroll: true }); goTo(Array.prototype.indexOf.call(thumbs.children, this), false); });
           thumbs.appendChild(b);
         }
         if (b._html !== html) { b.innerHTML = b._html = html; }
-        b.setAttribute("aria-label", slideName(s, i) + (moves ? ". It has a transition or an animation." : ""));
+        b.classList.toggle("is-hiddenslide", !!s.ex.hd);
+        if (MORE && MORE.secOf) { b.setAttribute("data-sec", MORE.secOf(s, i, st.slides)); }   // js/powerpoint-advanced.js: the name of the section that starts here
+        b.setAttribute("aria-label", slideName(s, i) + (s.ex.hd ? ". Hidden slide" : "") + (moves ? ". It has a transition or an animation." : ""));
         if (i === st.at) { b.setAttribute("aria-current", "true"); } else { b.removeAttribute("aria-current"); }
       });
       while (thumbs.children.length > st.slides.length) { thumbs.removeChild(thumbs.lastChild); }
@@ -3650,7 +3779,16 @@
 
     // --- Mouse, touch and keys
     slideEl.addEventListener("pointerdown", function (e) { P.down(e); });
-    slideEl.addEventListener("contextmenu", function (e) { if (P.menu(e)) { e.preventDefault(); } });
+    slideEl.addEventListener("contextmenu", function (e) {
+      if (P.menu(e)) { e.preventDefault(); return; }
+      if (MORE && hasPic("link") && e.target.closest(".wd-page") && (e.target.closest(".wd-ln") || String(window.getSelection()).trim())) {   // words with a link, or selected words
+        var g = window.getSelection(), on = e.target.closest(".wd-ln");
+        if (on && !String(g).trim()) { g.setBaseAndExtent(on.firstChild || on, 0, on.firstChild || on, 0); }
+        e.preventDefault();
+        openMenu(e.clientX, e.clientY, on ? [["Edit Link", "", function () { openLink(); }], ["Remove Link", "", unlink]] : [["Link", "", function () { openLink(); }]]);
+        menu._words = g.rangeCount ? g.getRangeAt(0).cloneRange() : null;
+      }
+    });
     slideEl.addEventListener("click", function (e) {
       var el = e.target.closest("[data-box]");
       if (P.click(e)) { return; }
@@ -3688,11 +3826,12 @@
       if (P.key(e, k)) { hit = true; }
       else if (k === "escape" && drag && drag.on) { endDrag(false); }
       else if (k === "f5" && e.altKey && hasEnd("presenter")) { runShow(0, "presenter"); }
-      else if (cmd && k === "p" && hasEnd("print")) { if (ppane.hidden) { E.toggle("print"); } else { ppane.querySelector(".wd-opt").focus(); } }
+      else if (cmd && k === "p" && hasEnd("print")) { if (ppane.hidden) { E.toggle("print"); } else { ppane.querySelector(".wd-opt, select").focus(); } }
       else if (k === "escape" && ppane.contains(e.target)) { E.toggle("print"); toSlide(); }
       else if (k === "f5" || MAC && e.metaKey && k === "enter") {
         var fromHere = k === "f5" ? e.shiftKey : !e.shiftKey;
         if (has("show")) { runShow(fromHere ? st.at : 0); } else { say("There is no slide show in this step."); }
+      } else if (k === "k" && (e.ctrlKey || e.metaKey) && !e.altKey && MORE && hasPic("link")) { openLink();
       } else if (k === "m" && e.ctrlKey && !e.altKey && !e.shiftKey) { if (has("new")) { addSlide(); } else { say("You do not need a new slide here."); } }
       else if (cmd && k === "s" && !e.shiftKey) { doSave(); }
       else if (inSave) { hit = false; }
@@ -3797,7 +3936,8 @@
       closeText();
       if (DOC.activeElement && DOC.activeElement !== DOC.body) { DOC.activeElement.blur(); }   // a phone's keyboard closes
       openShow(st.slides, from, function (at, far, more) {
-        var run = [from + 1, far + 1, st.slides.length], set = { bl: st.did.bl || more.bl, ju: (st.did.ju || []).concat(more.ju) };
+        var run = [from + 1, far + 1, st.slides.length], set = { bl: st.did.bl || more.bl, ju: (st.did.ju || []).concat(more.ju), lk: (st.did.lk || []).concat(more.lk) };
+        if (more.lo) { set.lo = true; }
         st.shows = addRun(st.shows, run);
         if (view) { set[view === "rehearse" ? "re" : "pv"] = addRun(st.did[view === "rehearse" ? "re" : "pv"], run); }
         st.did = readDid(Object.assign({}, st.did, set));
@@ -3809,7 +3949,13 @@
         toSlide();
         say("The slide show has ended.");
         if (view === "rehearse") { E.rehearsed(more.times); }
-      }, view);
+      }, view, MORE ? Object.assign({}, cfg, { setup: st.did.su || cfg.setup }) : cfg);
+    }
+    function openSetup() {   // Slide Show > Set Up Slide Show
+      var b = app.querySelector(".ppt-rb-setup"), close = function () { closeText(); b.focus({ preventScroll: true }); };
+      if (b.getAttribute("aria-expanded") === "true") { close(); return; }
+      settle();
+      MORE.setupBox({ elx: elx, button: button, box: textBox, close: close, now: st.did.su || cfg.setup, open: function (t) { openBox(t); b.setAttribute("aria-expanded", "true"); }, put: function (u, words) { did({ su: u }); say(words); } });
     }
 
     function setAll(code) {   // code: saved work, or "" for the starting presentation
@@ -3838,7 +3984,7 @@
     if (window.ResizeObserver) { new ResizeObserver(resize).observe(app); } else { window.addEventListener("resize", resize); }
 
     return {
-      root: root, tools: tools, say: say, finish: settle, state: function () { return st; },
+      root: root, tools: tools, say: say, finish: settle, state: function () { return MORE ? Object.assign({ setup: cfg.setup, adv: cfg.ad }, st) : st; },
       edits: function () { return writeEdits(st, start, first, at0); }, setEdits: setAll,
       apply: function (solution) {   // the help ladder's "Copy it into my editor"
         var s = parseSolution(solution, start);
@@ -3867,9 +4013,10 @@
     return c.lines ? c.lines.map(function (i) { return el.querySelectorAll(".ppt-line")[i]; }) : [el];
   }
   function waitFrom(node, s, clicks, k) {   // the clicks from number k on have not come yet
-    clicks.forEach(function (c, i) { partsIn(node, s, c).forEach(function (el) { el.classList.toggle("is-waiting", i >= k); el.classList.remove("ppt-an-fade", "ppt-an-fly", "ppt-an-bounce"); }); });
+    clicks.forEach(function (c, i) { if (c.m.an.k === "play") { return; } partsIn(node, s, c).forEach(function (el) { el.classList.toggle("is-waiting", i >= k); el.classList.remove("ppt-an-fade", "ppt-an-fly", "ppt-an-bounce"); }); });
   }
-  function bring(node, s, c) {   // one click: its things appear, with their movement
+  function bring(node, s, c, mp) {   // one click: its things appear, with their movement. mp: what plays the clips in a slide show
+    if (c.m.an.k === "play") { if (mp) { mp.play(c.m.at[0]); } return; }
     partsIn(node, s, c).forEach(function (el) {
       el.classList.remove("is-waiting");
       if (c.lines) { el.closest(".ppt-box").classList.add("is-open"); }   // a line that flies in may start outside its box
@@ -3906,23 +4053,30 @@
   /* Shows the slides one at a time over the whole window, and on the full screen where the browser allows it (iPhones do not).
      view: "presenter" also shows the next slide, the notes and a timer, and "rehearse" two timers. Without it, only the slide.
      done(at, far, more): the last slide on the screen, and the furthest one. more: {bl: the black screen was used, ju: the slides that they jumped to, times: the time on each slide}. */
-  function openShow(slides, from, done, view) {
+  function openShow(slides, from, done, view, cfg) {
     var at = from, far = from, over = false, ended = false, wasFull = false, clicks = [], done1 = 0;   // clicks: what the clicks on this slide bring (Section 8). done1: how many have come
+    var MP = MORE ? MORE.player({ elx: elx, button: button, images: IMAGES, calm: calm, note: function (t) { note.classList.add("is-shown"); note.textContent = t; } }, slides) : null;   // plays video, sound and animated images
+    function near(i, d) { var r = MORE && MORE.route ? MORE.route(i, d) : null; if (r !== null) { return r; } do { i += d; } while (slides[i] && slides[i].ex.hd); return slides[i] ? i : -1; }   // the next slide, or the one before, that is not hidden. -1: there is none
+    var LK = MORE ? MORE.linkShow({ at: function () { return at; }, near: near, count: slides.length, docs: cfg.docs || [], end: function () { finish(); }, note: function (t) { note.classList.add("is-shown"); note.textContent = t; }, go: function (i) { over = false; at = i; draw("slide"); stage.focus({ preventScroll: true }); } }) : null;   // links and action buttons
+    var AT = MORE ? MORE.autoShow({ setup: cfg.setup, view: view, slides: slides, button: button, note: function (t) { note.classList.add("is-shown"); note.textContent = t; }, next: function () { done1 = clicks.length; go(1); } }) : null;   // slides that change by themselves
+    if (!from && slides[0].ex.hd) { at = far = Math.max(0, near(0, 1)); }
     var scene = elx("div", "ppt-scene"), note = elx("p", "ppt-show-note" + (calm() ? " is-shown" : ""));
     note.setAttribute("role", "status");
     var box = elx("div", "ppt-show"), stage = elx("div", "ppt-stage"), slide = elx("div", "ppt-slide"), end = elx("p", "ppt-show-end", "End of slide show, click to exit."), bar = elx("div", "ppt-show-bar"), count = elx("span", "ppt-show-n");
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-modal", "true");
     box.setAttribute("aria-label", "Slide show");
+    if (MORE && MORE.showLook) { box.className += MORE.showLook(cfg); }   // js/powerpoint-advanced.js
     stage.tabIndex = -1;
     stage.setAttribute("aria-live", "polite");
     scene.appendChild(slide);
     stage.appendChild(scene);
     stage.appendChild(end);
     var back = button("ppt-show-btn", "\u25c0 Back", function () { go(-1); }), next = button("ppt-show-btn", "Next \u25b6", function () { go(1); }), stop = button("ppt-show-btn ppt-show-stop", "End show", finish);
-    var blank = "", digits = "", used = { bl: false, ju: [], times: slides.map(function () { return 0; }) }, began = Date.now(), lapAt = from, lapFrom = began;   // blank: "black" or "white" while the slide is hidden. digits: the slide number that is being typed
+    var blank = "", digits = "", used = { bl: false, ju: [], lk: [], times: slides.map(function () { return 0; }) }, began = Date.now(), lapAt = from, lapFrom = began;   // blank: "black" or "white" while the slide is hidden. digits: the slide number that is being typed
+    if (LK) { used.lk = LK.log; }
     var pv = view === "presenter" ? presenter() : null, pair = view === "rehearse" ? elx("p", "ppt-show-times") : null, ticking = view ? setInterval(tick, 500) : 0;
-    [back, count, next].concat(pv ? [pv.black, pv.every] : [], [stop]).forEach(function (x) { bar.appendChild(x); });
+    [back, count, next].concat(MP && MP.button ? [MP.button] : [], AT && AT.button ? [AT.button] : [], pv ? [pv.black, pv.every] : [], [stop]).forEach(function (x) { bar.appendChild(x); });
     box.appendChild(pv ? pv.main : stage);
     if (pv) { box.classList.add("is-presenter"); note.classList.add("is-shown"); box.appendChild(pv.all); }
     if (pair) { box.classList.add("is-rehearse"); box.appendChild(pair); }
@@ -3942,19 +4096,23 @@
       if (!over) {
         slide.className = "ppt-slide" + skinClass(s.skin);
         slide.innerHTML = slideHtml(s, false, at + 1);
-        far = Math.max(far, at);
-        clicks = clicksOf(s);
+        far = Math.max(far, near(at, 1) < 0 ? slides.length - 1 : at);   // hidden slides at the end do not count
+        clicks = MORE && MORE.timeline && MORE.timeline(s) || clicksOf(s);   // the Animation Pane of js/powerpoint-advanced.js
         done1 = all ? clicks.length : 0;
-        waitFrom(slide, s, clicks, done1);
+        (clicks.tl ? MORE.tlWait : waitFrom)(slide, s, clicks, done1);
         if (was) {
           comeIn(scene, slide, was === "black" ? ["ppt-slide ppt-black", ""] : old, s.mov);
           if (s.mov.tr && calm()) { note.textContent = "Slide " + (at + 1) + " comes in with " + transName(s.mov) + ". Your device asks for less movement, so it is here at once."; }
         }
-      }
+        if (LK) { LK.draw(slide); }
+        if (MP) { MP.draw(slide, s, done1, all); }
+      } else if (MP) { MP.stop(); }
+      if (MORE && MORE.showDrawn) { MORE.showDrawn(slide, s, was, over, calm(), note); }
+      if (AT) { AT.draw(over ? null : s); back.hidden = next.hidden = AT.kiosk; }
       buttons();
     }
     function buttons() {
-      back.disabled = at === 0 && !over && !done1;
+      back.disabled = near(at, -1) < 0 && !over && !done1;
       count.textContent = over ? "End" : (at + 1) + " / " + slides.length;
       count.setAttribute("aria-label", over ? "End of the slide show" : "Slide " + (at + 1) + " of " + slides.length);
       if (back.disabled && DOC.activeElement === back) { stage.focus({ preventScroll: true }); }
@@ -4026,11 +4184,11 @@
         if (on) { o.all.children[at].focus(); } else { stage.focus({ preventScroll: true }); }
       };
       o.draw = function () {
-        var n = slides[at + 1], s = slides[at], step1 = !over && clicks[done1];
-        nextHead.textContent = step1 ? "Next click: " + clickWords(s, step1) : "Next slide";
+        var to = near(at, 1), n = slides[to], s = slides[at], step1 = !over && clicks[done1];
+        nextHead.textContent = step1 ? "Next click: " + (step1.words || clickWords(s, step1)) : "Next slide";
         nextSlide.hidden = over || !n;
         nextEnd.hidden = !nextSlide.hidden;
-        if (n) { nextSlide.className = "ppt-slide" + skinClass(n.skin); nextSlide.innerHTML = slideHtml(n, false, at + 2); }
+        if (n) { nextSlide.className = "ppt-slide" + skinClass(n.skin); nextSlide.innerHTML = slideHtml(n, false, to + 1); }
         words.textContent = over ? "" : s.ex.no || "This slide has no notes.";
         words.scrollTop = 0;
         o.black.disabled = over;
@@ -4043,22 +4201,28 @@
       if (over) { if (d > 0) { finish(); return; } over = false; draw(null, true); return; }
       if (d > 0 && done1 < clicks.length) {   // the next thing on this slide
         leaveScene(scene, slide);
-        bring(slide, slides[at], clicks[done1]);
-        note.textContent = "Now on the slide: " + clickWords(slides[at], clicks[done1]) + (calm() && clicks[done1].m.an.k !== "appear" ? " (" + ANIMS[clicks[done1].m.an.k][0] + ")" : "");
+        if (clicks.tl) { note.textContent = "Now: " + MORE.tlBring(slide, slides[at], clicks, done1, calm()); done1++; buttons(); return; }
+        if (clicks[done1].m.an.k === "play") { note.textContent = "Now playing: " + clickWords(slides[at], clicks[done1]); }
+        bring(slide, slides[at], clicks[done1], MP);
+        if (clicks[done1].m.an.k !== "play") { note.textContent = "Now on the slide: " + clickWords(slides[at], clicks[done1]) + (calm() && clicks[done1].m.an.k !== "appear" ? " (" + ANIMS[clicks[done1].m.an.k][0] + ")" : ""); }
         done1++;
+        if (MP) { MP.due(done1); }
         buttons();
         return;
       }
-      if (d < 0 && done1) { leaveScene(scene, slide); done1--; waitFrom(slide, slides[at], clicks, done1); note.textContent = ""; buttons(); return; }
-      if (d > 0 && at === slides.length - 1) { over = true; draw(); return; }
-      if (d < 0 && !at) { return; }
-      at += d;
+      if (d < 0 && done1) { leaveScene(scene, slide); done1--; if (MP) { MP.stop(); } (clicks.tl ? MORE.tlWait : waitFrom)(slide, slides[at], clicks, done1); note.textContent = ""; buttons(); return; }
+      if (near(at, d) < 0 && d > 0 && AT && AT.loops) { AT.round(); at = near(-1, 1); draw("slide"); return; }   // the loop starts again
+      if (near(at, d) < 0) { if (d > 0) { over = true; draw(); } return; }
+      at = near(at, d);
       draw(d > 0 ? "slide" : null, d < 0);
     }
     function finish() {
       if (ended) { return; }
       ended = true;
+      if (MORE && MORE.showDone) { MORE.showDone(); }
       clearInterval(ticking);
+      if (AT) { AT.stop(); used.lo = AT.lo(); }
+      if (MP) { MP.stop(); }
       lap();
       DOC.removeEventListener("fullscreenchange", onFull);
       DOC.documentElement.classList.remove("ppt-showing");
@@ -4067,7 +4231,7 @@
       else { clear(); }
     }
     function onFull() { if (DOC.fullscreenElement === box) { wasFull = true; } else if (wasFull) { finish(); } }   // Esc leaves the full screen before the page sees the key
-    stage.addEventListener("click", function () { go(1); });
+    stage.addEventListener("click", function (e) { if (LK && LK.follow(e.target) || MP && MP.click(e)) { return; } if (AT && !over && AT.holds(slides[at]) && (AT.kiosk || done1 >= clicks.length)) { note.textContent = AT.kiosk ? "A kiosk show does not listen to clicks. Press Esc to end it." : "On Mouse Click is off for this slide."; note.classList.add("is-shown"); return; } go(1); });
     box.addEventListener("keydown", function (e) {
       var k = e.key, onButton = e.target.closest("button");
       if (k === "Tab") {   // Tab stays in the show
@@ -4078,6 +4242,8 @@
       }
       if (e.ctrlKey || e.metaKey || e.altKey) { return; }
       if (pv && !pv.all.hidden) { if (k === "Escape") { pv.see(false); e.preventDefault(); e.stopPropagation(); } return; }   // the other keys belong to the list of slides
+      if (LK && k === "Enter" && !digits && e.target.closest("[data-ln]")) { e.preventDefault(); e.stopPropagation(); LK.follow(e.target); return; }
+      if (AT && AT.kiosk && k !== "Escape") { return; }
       var number = digits;
       digits = /^\d$/.test(k) ? (digits + k).slice(-3) : "";
       if (digits) { note.textContent = "Go to slide " + digits + ": press Enter."; }
@@ -4088,7 +4254,7 @@
       else if (k === "Escape") { finish(); }
       else if (/^(ArrowRight|ArrowDown|PageDown|Enter| |n|N)$/.test(k)) { go(1); }
       else if (/^(ArrowLeft|ArrowUp|PageUp|Backspace|p|P)$/.test(k)) { go(-1); }
-      else if (k === "Home" || k === "End") { over = false; at = k === "Home" ? 0 : slides.length - 1; draw(); }
+      else if (k === "Home" || k === "End") { over = false; at = k === "Home" ? 0 : slides.length - 1; if (slides[at].ex.hd) { at = Math.max(0, near(at, k === "Home" ? 1 : -1)); } draw(); }
       else if (k !== "F5") { return; }
       e.preventDefault();
       e.stopPropagation();
@@ -4210,8 +4376,8 @@
       holder.classList.add("is-live");
     });
   }
-  var api = { colour: escHtml, editor: makeEditor, buildDeck: buildDeck, runChecks: runChecks, parseSolution: parseSolution, startSlides: startSlides, startSaved: startSaved, startAt: startAt,
-    readEdits: readEdits, writeEdits: writeEdits, deckText: deckText, withLayout: withLayout, sameDeck: sameDeck, whereChanged: whereChanged, slideHtml: slideHtml, LAYOUTS: LAYOUTS, SIZES: SIZES, formatsOf: formatsOf, toPage: toPage, fromPage: fromPage, THEMES: THEMES, BACKS: BACKS, PAIRS: PAIRS, skinClass: skinClass, picSrc: picSrc, readSkin: readSkin, changeSkin: changeSkin, PICS: PICS, AREAS: AREAS, isStretched: isStretched, insertPic: insertPic, SHAPES: SHAPES, numOf: numOf, chartTitle: chartTitle, chartInside: chartInside, PAINTS: PAINTS, WEIGHTS: WEIGHTS, insertShape: insertShape, objName: objName, wordsFit: wordsFit, alignObjs: alignObjs, spaceObjs: spaceObjs, groupObjs: groupObjs, TSTYLES: TSTYLES, insertTable: insertTable, editTable: editTable, rowHeights: rowHeights, CHARTS: CHARTS, SAMPLES: SAMPLES, insertChart: insertChart, chartTitle: chartTitle, TRANS: TRANS, ANIMS: ANIMS, PRINTS: PRINTS, movesOf: movesOf, clicksOf: clicksOf, withAn: withAn, turned: turned, issuesOf: issuesOf, readLater: readLater, footForNew: footForNew, withExtra: withExtra, copyObjs: copyObjs, withPics: withPics };
+  var api = { pointsOf: pointsOf, colour: escHtml, editor: makeEditor, buildDeck: buildDeck, runChecks: runChecks, parseSolution: parseSolution, startSlides: startSlides, startSaved: startSaved, startAt: startAt,
+    withMov: withMov, readEdits: readEdits, writeEdits: writeEdits, deckText: deckText, withLayout: withLayout, sameDeck: sameDeck, whereChanged: whereChanged, slideHtml: slideHtml, LAYOUTS: LAYOUTS, SIZES: SIZES, formatsOf: formatsOf, toPage: toPage, fromPage: fromPage, THEMES: THEMES, BACKS: BACKS, PAIRS: PAIRS, skinClass: skinClass, picSrc: picSrc, readSkin: readSkin, changeSkin: changeSkin, PICS: PICS, AREAS: AREAS, isStretched: isStretched, insertPic: insertPic, SHAPES: SHAPES, numOf: numOf, chartTitle: chartTitle, chartInside: chartInside, PAINTS: PAINTS, WEIGHTS: WEIGHTS, insertShape: insertShape, objName: objName, wordsFit: wordsFit, alignObjs: alignObjs, spaceObjs: spaceObjs, groupObjs: groupObjs, TSTYLES: TSTYLES, insertTable: insertTable, editTable: editTable, rowHeights: rowHeights, CHARTS: CHARTS, SAMPLES: SAMPLES, insertChart: insertChart, chartTitle: chartTitle, TRANS: TRANS, ANIMS: ANIMS, PRINTS: PRINTS, movesOf: movesOf, clicksOf: clicksOf, withAn: withAn, turned: turned, issuesOf: issuesOf, readLater: readLater, footForNew: footForNew, withExtra: withExtra, copyObjs: copyObjs, withPics: withPics, picWith: picWith, withSkin: withSkin, withText: withText, startSlide: readSlide, withLook: withLook, withFmt: function (s, fmt, pics) { return makeSlide(s.lay, s.text, s.locks, s.from, s.id, fmt, s.skin, pics, s.mov, s.ex); } };
   if (typeof window !== "undefined") { window.PowerPointCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (DOC) {   // last: js/powerpoint-igcse.js needs window.PowerPointCourse to draw the examples

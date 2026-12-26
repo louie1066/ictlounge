@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>Three command words. Draw means a circuit: the picture shows a NAND gate with two inputs and the output X. Write means an expression: the picture shows X = A NAND B. Complete means a truth table: the picture shows a table with a question mark in the last cell.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>Three command words. Draw means a circuit: the picture shows a NAND gate with two inputs and the output X. Write means an expression: the picture shows X = A NAND B. Complete means a truth table: the picture shows a table with a question mark in the last cell.</title><defs><filter id="famcommandwords-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="famcommandwords-box1d4ed8" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#5378e1"/><stop offset="40%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1842b5"/></linearGradient><linearGradient id="famcommandwords-box15803d" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#4d9e6c"/><stop offset="40%" stop-color="#15803d"/><stop offset="100%" stop-color="#126c33"/></linearGradient><linearGradient id="famcommandwords-box6d28d9" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#905ce2"/><stop offset="40%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#5c22b6"/></linearGradient><linearGradient id="famcommandwords-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient><linearGradient id="famcommandwords-carddcfce7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2fef6"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient><linearGradient id="famcommandwords-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient></defs><defs><marker id="h1d4ed8-21-5" viewBox="0 0 10 10" refX="7.62" refY="5" markerWidth="21" markerHeight="21" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#famcommandwords-box1d4ed8)" stroke="#1d4ed8" stroke-width=".8" stroke-linejoin="round"/></marker><marker id="h15803d-21-5" viewBox="0 0 10 10" refX="7.62" refY="5" markerWidth="21" markerHeight="21" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#famcommandwords-box15803d)" stroke="#15803d" stroke-width=".8" stroke-linejoin="round"/></marker><marker id="h6d28d9-21-5" viewBox="0 0 10 10" refX="7.62" refY="5" markerWidth="21" markerHeight="21" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#famcommandwords-box6d28d9)" stroke="#6d28d9" stroke-width=".8" stroke-linejoin="round"/></marker></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What must you do?</text>
-  <rect x="16" y="58" width="608" height="130" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="16" y="58" width="608" height="130" rx="12" fill="url(#famcommandwords-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#famcommandwords-s)"/>
   <text x="38" y="118" font-size="34" text-anchor="start" fill="#1d4ed8" font-weight="700" xml:space="preserve">Draw</text>
   <text x="38" y="154" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">a circuit</text>
-  <path d="M244 123H298" fill="none" stroke="#1d4ed8" stroke-width="5" marker-end="url(#a)"/>
-  <rect x="16" y="196" width="608" height="130" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <path d="M244 123H298" fill="none" stroke="#1d4ed8" stroke-width="5" marker-end="url(#h1d4ed8-21-5)"/>
+  <rect x="16" y="196" width="608" height="130" rx="12" fill="url(#famcommandwords-carddcfce7)" stroke="#15803d" stroke-width="3" filter="url(#famcommandwords-s)"/>
   <text x="38" y="256" font-size="34" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">Write</text>
   <text x="38" y="292" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">an expression</text>
-  <path d="M244 261H298" fill="none" stroke="#15803d" stroke-width="5" marker-end="url(#a)"/>
-  <rect x="16" y="334" width="608" height="130" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <path d="M244 261H298" fill="none" stroke="#15803d" stroke-width="5" marker-end="url(#h15803d-21-5)"/>
+  <rect x="16" y="334" width="608" height="130" rx="12" fill="url(#famcommandwords-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#famcommandwords-s)"/>
   <text x="38" y="394" font-size="34" text-anchor="start" fill="#6d28d9" font-weight="700" xml:space="preserve">Complete</text>
   <text x="38" y="430" font-size="25" text-anchor="start" fill="#1e293b" xml:space="preserve">a truth table</text>
-  <path d="M244 399H298" fill="none" stroke="#6d28d9" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M244 399H298" fill="none" stroke="#6d28d9" stroke-width="5" marker-end="url(#h6d28d9-21-5)"/>
   <path d="M359.8 81.6H370.1V111.5H390.9" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M359.8 164.4H380.5V134.5H390.9" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M475.9 123.0H501.2" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
@@ -26,7 +26,7 @@
   <path d="M470.9 123.0H476.4" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(382.6 88.5) scale(1.38)" fill="#ffffff" stroke="#1e293b" stroke-width="2.54" stroke-linejoin="round"/>
   <circle cx="465.4" cy="123.0" r="5.5" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
-  <text x="425.35" y="127.692" font-size="13" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
+  <text x="426.7" y="128.7" font-size="15.9" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
   <text x="462" y="272" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X = A NAND B</text>
   <rect x="372" y="345" width="60" height="36" fill="#ffffff" stroke="#475569" stroke-width="2"/>
   <text x="402" y="372" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
@@ -46,4 +46,4 @@
   <text x="462" y="444" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
   <rect x="492" y="417" width="60" height="36" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
   <text x="522" y="444" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">?</text>
-</svg>
+<!-- finished --></svg>
