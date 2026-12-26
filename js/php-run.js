@@ -730,6 +730,13 @@
       name = emptyFile(sig, db);
       if (name && /no such table/.test(m[1])) { name.file = err.file; return name; }
       sql = sqlOf(sig, line);
+      // SQL stopped at text that is not in the code, and a variable is in quote marks: its value, such as Kid's, has a quote mark
+      at = /^near "([\s\S]*)": syntax error|^unrecognized token: "([\s\S]*)"/.exec(m[1]);
+      own = sql && /'[^'$]*\{?(\$\w+)[^']*'/.exec(sql.v);
+      at = at && (at[1] || at[2]);
+      if (at && own && (/^\w+$/.test(at) ? sql.v.split(/\W+/).indexOf(at) : sql.v.indexOf(at)) === -1) {
+        return say("The value in " + chip(own[1]) + " has a quote mark in it. The quote mark ends the text too early, and SQL cannot read the rest. This is why joining a value into SQL is not safe.");
+      }
       if (sql && G.SqlRun && G.SqlRun.explain) {   // the same sentences as in the SQL courses
         own = dsnOf(sig);
         at = G.SqlRun.explain({ message: m[1] }, sql.v.slice(1, sql.closed ? -1 : undefined), schemaOf(db, own && (db || []).some(function (f) { return f.file === own.name; }) ? own.name : ""));
