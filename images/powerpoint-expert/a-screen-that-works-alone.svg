@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A start slide with two buttons, Menu and Map. Each button goes to a slide, and each of these slides has a Home button back to the start. In a kiosk show, clicks beside a button do nothing</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A screen that works without you</text>
+  <rect x="210" y="62" width="220" height="110" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="4" />
+  <text x="320.0" y="94" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Start</text>
+  <rect x="236" y="112" width="78" height="40" rx="10" fill="#156082" stroke="#1e293b" stroke-width="2" /><text x="275.0" y="138.0" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Menu</text>
+  <rect x="326" y="112" width="84" height="40" rx="10" fill="#156082" stroke="#1e293b" stroke-width="2" /><text x="368.0" y="138.0" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Map</text>
+  <rect x="40" y="250" width="220" height="110" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2" />
+  <text x="150.0" y="282" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Menu</text>
+  <rect x="168" y="306" width="78" height="38" rx="10" fill="#c2410c" stroke="#1e293b" stroke-width="2" /><text x="207.0" y="331.0" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Home</text>
+  <rect x="380" y="250" width="220" height="110" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2" />
+  <text x="490.0" y="282" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Map</text>
+  <rect x="508" y="306" width="78" height="38" rx="10" fill="#c2410c" stroke="#1e293b" stroke-width="2" /><text x="547.0" y="331.0" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Home</text>
+  <path d="M250 178L170 244" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M390 178L470 244" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M110 244L200 130" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <path d="M530 244L440 130" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#a)"/>
+  <text x="320" y="404" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Kiosk: clicks beside a button do nothing.</text>
+  <text x="320" y="436" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Every slide has a way back to the start.</text>
+</svg>

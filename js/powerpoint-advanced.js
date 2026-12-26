@@ -1740,6 +1740,6 @@
   });
   DIDS.push(function (l) { return l === "[Document Inspector: Document Properties and Author]" ? function (slides, did) { return { ad: Object.assign({}, did.ad, { pt: null, pa: null, pk: null, po: null }) }; } : null; });
 
-  M.adv = { own: own, OWN: OWN, COLS: COLS, SET: SET, PANES: PANES, set: set, pane: pane, sectionsOf: sectionsOf, setObj: setObj, setSlide: setSlide, get: get, smartLay: smartLay, routeOf: routeOf, draw3: draw3 };
+  M.adv = { own: own, OWN: OWN, COLS: COLS, SET: SET, PANES: PANES, set: set, pane: pane, sectionsOf: sectionsOf, setObj: setObj, setSlide: setSlide, get: get, smartLay: smartLay, routeOf: routeOf, draw3: draw3, FX: FX, effect: effect, lookOf7: lookOf7, dress7: dress7 };
   if (NODE) { module.exports = M; }
 }());

@@ -33,7 +33,7 @@ def art(slide, p):   # an object that js/powerpoint-expert.js draws: a picture o
 import io  # noqa: E402
 
 P.io = io
-for key in ("thlogo", "kflogo", "beanphoto", "canphoto", "cupphoto", "bagphoto", "bottlephoto", *(f"ic_{k}" for k in ("cup", "bean", "van", "shop", "clock", "leaf", "paper", "can", "jar"))):
+for key in ("thlogo", "kflogo", "townmap", "trailmap", "beanphoto", "canphoto", "cupphoto", "bagphoto", "bottlephoto", *(f"ic_{k}" for k in ("cup", "bean", "van", "shop", "clock", "leaf", "paper", "can", "jar"))):
     P.OWN[key] = art
 
 
@@ -170,6 +170,70 @@ def scale(o, p, slide, d, s):   # Minimum, Maximum and Major unit of the value a
 
 
 P.OBJECT.append(scale)
+
+
+def triggers(slide, s, shapes, n, d):   # each button has its own list of steps in the timing of the slide: an interactiveSeq, as PowerPoint writes it
+    tg = ((s.get("ex") or {}).get("ad") or {}).get("tg")
+    if not tg:
+        return
+    c, group, seqs, builds = [1], {}, {}, []
+
+    def nid():
+        c[0] += 1
+        return c[0]
+    for e in tg:
+        steps = seqs.setdefault(e["o"], [])
+        if e["s"] == "click" or not steps:
+            steps.append([])
+        grp = group[e["w"]] = group.get(e["w"], -1) + 1
+        steps[-1].append((e, grp))
+        builds.append(f'<p:bldP spid="{shapes[e["w"]].shape_id}" grpId="{grp}" animBg="1"/>')
+    out = ""
+    for o, steps in seqs.items():
+        cond = f'<p:cond evt="onClick" delay="0"><p:tgtEl><p:spTgt spid="{shapes[o].shape_id}"/></p:tgtEl></p:cond>'
+        a, body = nid(), ""
+        for step in steps:
+            x, y = nid(), nid()
+            fx = "".join(P.one_effect(nid, {"t": e["t"], "u": {"appear": 0, "gone": 0, "spin": 2, "grow": 2}.get(e["t"], 0.5), "d": 0}, shapes[e["w"]].shape_id, None, "click" if not k else "with", grp) for k, (e, grp) in enumerate(step))
+            body += (f'<p:par><p:cTn id="{x}" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst><p:par><p:cTn id="{y}" fill="hold"><p:stCondLst><p:cond delay="0"/></p:stCondLst><p:childTnLst>{fx}</p:childTnLst></p:cTn></p:par></p:childTnLst></p:cTn></p:par>')
+        out += (f'<p:seq concurrent="1" nextAc="seek"><p:cTn id="{a}" restart="whenNotActive" fill="hold" evtFilter="cancelBubble" nodeType="interactiveSeq"><p:stCondLst>{cond}</p:stCondLst><p:endSync evt="end" delay="0"><p:rtn val="all"/></p:endSync>'
+                f'<p:childTnLst>{body}</p:childTnLst></p:cTn><p:nextCondLst>{cond}</p:nextCondLst></p:seq>')
+    slide._element.append(P.etree.fromstring(f'<p:timing {P.PNS}><p:tnLst><p:par><p:cTn id="1" dur="indefinite" restart="never" nodeType="tmRoot"><p:childTnLst>{out}</p:childTnLst></p:cTn></p:par></p:tnLst><p:bldLst>{"".join(builds)}</p:bldLst></p:timing>'))
+
+
+P.SLIDE.append(triggers)
+
+
+def show_type(d, data, slides):   # Set Up Slide Show: Browsed at a kiosk
+    if ((data.get("did") or {}).get("su") or {}).get("t") == "kiosk":
+        part = next(r.target_part for r in d.part.rels.values() if r.reltype.endswith("/presProps"))
+        root = P.etree.fromstring(part.blob)
+        for x in root.findall(P.qn("p:showPr")):
+            root.remove(x)
+        root.insert(0, P.etree.fromstring(f'<p:showPr {P.PNS} loop="1" showNarration="1"><p:kiosk/><p:sldAll/></p:showPr>'))
+        part._blob = P.etree.tostring(root, xml_declaration=True, encoding="UTF-8", standalone=True)
+
+
+P.DECK.append(show_type)
+
+
+P.SHAPES["abhome"] = "ACTION_BUTTON_HOME"
+
+
+def object_links(d, data, slides):   # links on shapes: to a slide of this presentation, or to the first slide
+    for one, s in zip(slides, data["slides"]):
+        named = {o.name: o for o in one.shapes}
+        for p, nm in zip(s["pics"], s["names"]):
+            to = (p.get("ln") or "").split("~")[0]
+            if P.re.fullmatch(r"s\d+", to):
+                named[nm].click_action.target_slide = slides[int(to[1:]) - 1]
+            elif to in ("first", "last", "next", "prev"):
+                c = named[nm]._element.find(".//" + P.qn("p:cNvPr"))
+                el = P.etree.SubElement(c, P.qn("a:hlinkClick"), action="ppaction://hlinkshowjump?jump=" + {"first": "firstslide", "last": "lastslide", "next": "nextslide", "prev": "previousslide"}[to])
+                el.set(P.qn("r:id"), "")
+
+
+P.DECK.append(object_links)
 
 
 def lock(o, p, slide, d, s):   # Lock in the Selection Pane sets all the locks of the object

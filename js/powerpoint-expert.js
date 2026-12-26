@@ -15,7 +15,9 @@
       Lines: "[Merge, slide 1: Rectangle 1, Oval 2, Subtract]" (first shape, second shape), "[Edit Points, slide 1: Freeform 1, point 2 to 10, 4]" (also "add after 2 at 12, 3", "delete 3", "smooth 2"), "[Insert Icon, slide 1: Cup, 3, 8]", "[Look of Cup icon to all icons, slide 1]", "[Remove Background, slide 1: Cup photo; keep spoon; remove lamp]".
       Checks: "merged", "corners", "iconset", "cutout", "altwords".
    4. Data stories (Section 4). Objects: "wfall" (Waterfall chart): "wd" [[name, number], ...], "wq" the names of the totals, "wtt" its title; "slope" (Slope chart): "sd" [[name, before, after], ...], "sy" the two years, "hs" the line with a colour, "sn" names beside the lines; "kpi1" to "kpi4" (KPI 1, ...): "kl", "kn", "kt", "ks".
-      Presentation: "wfd" the numbers for a new waterfall chart. Lines: "[Insert Waterfall Chart, slide 1]", "[Waterfall data, slide 1: Rent = -8]", "[Set Waterfall chart, slide 1: Totals Start + Profit]", "[Insert a Tile, slide 1]". Checks: "adv", "wfall" and "fromzero". */
+      Presentation: "wfd" the numbers for a new waterfall chart. Lines: "[Insert Waterfall Chart, slide 1]", "[Waterfall data, slide 1: Rent = -8]", "[Set Waterfall chart, slide 1: Totals Start + Profit]", "[Insert a Tile, slide 1]". Checks: "adv", "wfall" and "fromzero".
+   5. Interactive slides (Section 5). Slide: "tg" the triggers, see part 5. Object "roastvideo" (Roast video, 20 seconds): "bk" the bookmarks in seconds.
+      Lines: "[Trigger, slide 1: Rounded Rectangle 1 > Text Box 3: Appear, With Previous]" (button > object), "[Remove trigger 2, slide 1]", "[Add Bookmark, slide 1: 12 seconds]". Checks: "clicked": "press", "show", "hide"; "bookmarks": "at". */
 (function () {
   "use strict";
   var ROOT = typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}, NODE = typeof module !== "undefined" && typeof require === "function";
@@ -684,6 +686,134 @@
     if ((m = /^\[Insert Waterfall Chart, slide (\d+)\]$/.exec(l))) { return function (slides, ad) { return here(m[1], function (s) { return putOwn(s, "wfall", { x: 2.33, y: 5.07, ad: { wd: get(ad || {}, "wfd") } }); })(slides); }; }
     if ((m = /^\[Waterfall data, slide (\d+): (.+) = (-?\d+)\]$/.exec(l))) { return here(m[1], function (s) { return ppt().withPics(s, s.pics.map(function (p) { return p.pic === "wfall" ? A.setObj(p, { wd: p.ad.wd.map(function (r) { return r[0] === m[2] ? [r[0], Number(m[3])] : r; }) }) : p; })); }); }
     if ((m = /^\[Insert a Tile, slide (\d+)\]$/.exec(l))) { return here(m[1], function (s) { return putKpi(s); }); }
+    return null;
+  });
+
+  /* ---------- 5. Interactive slides ---------- */
+  /* "tg" of a slide: [{o: the button, w: what moves, t: effect, s: "click" or "with"}]. A click on the button plays its next step (one "click" and everything that is "with" it). After the last step it starts again, as in PowerPoint. o can also be "Bookmark 1" of the video */
+  var TFX = ["appear", "fade", "fly", "zoom", "gone", "out", "pulse", "spin", "grow"];
+  function tidyTg(l) { l = (Array.isArray(l) ? l : []).filter(function (e) { return e && TFX.indexOf(e.t) >= 0 && e.w && e.o; }).map(function (e) { return { o: String(e.o), w: String(e.w), t: e.t, s: e.s === "with" ? "with" : "click" }; }); return l.length ? l : null; }
+  set("slide", "tg", "Triggers", { free: true });
+  set("object", "bk", "Bookmarks", { free: true });
+  function namesOf(s) { return s.pics.map(function (p) { return ppt().objName(p); }); }
+  function marksOf(s) { var l = []; s.pics.forEach(function (p) { (p.ad && p.ad.bk || []).forEach(function (t, i) { l.push(["Bookmark " + (i + 1), t]); }); }); return l; }
+  function tgOf(s) { var n = namesOf(s), b = marksOf(s).map(function (x) { return x[0]; }); return (tidyTg(s.ex.ad && s.ex.ad.tg) || []).filter(function (e) { return n.indexOf(e.w) >= 0 && (n.indexOf(e.o) >= 0 || b.indexOf(e.o) >= 0); }); }
+  function stepsOf(s) { var o = {}; tgOf(s).forEach(function (e) { var l = o[e.o] = o[e.o] || []; if (e.s === "click" || !l.length) { l.push([]); } l[l.length - 1].push(e); }); return o; }
+  function comes(t) { return A.FX[t][1] === "Entrance"; }
+  function goes(t) { return A.FX[t][1] === "Exit"; }
+  function hiddenAt(s) { var seen = {}, l = []; tgOf(s).forEach(function (e) { if (seen[e.w]) { return; } seen[e.w] = true; if (comes(e.t)) { l.push(e.w); } }); return l; }   // the first effect is an entrance: it is not there at the start
+  function after(s, presses) {   // what you see after these clicks: {name: true or false}
+    var v = {}, st = stepsOf(s), at = {};
+    namesOf(s).forEach(function (n) { v[n] = true; }); hiddenAt(s).forEach(function (n) { v[n] = false; });
+    presses.forEach(function (o) { var l = st[o]; if (!l || v[o] === false) { return; } at[o] = at[o] || 0; l[at[o] % l.length].forEach(function (e) { if (comes(e.t)) { v[e.w] = true; } else if (goes(e.t)) { v[e.w] = false; } }); at[o]++; });
+    return v;
+  }
+  function sayObj(s, n) { var p = s.pics[namesOf(s).indexOf(n)], t = p && tidy(p.text || (p.ad || {}).lw); return t ? n + ": " + t.slice(0, 18) : n; }
+  pane("trigger", "Trigger", "Animations > Trigger", {
+    on: "slide", hint: "A trigger is a button. The effect plays only when somebody clicks this button.",
+    draw: function (a, body) {
+      var s = a.here(), cfg = a.kit.cfg, n = namesOf(s), l = tgOf(s), at = a.st().at, w, t, o, h, row, bm = marksOf(s).map(function (x) { return [x[0], "On Bookmark: " + x[0]]; });
+      if (n.length < 2 && !bm.length) { body.appendChild(a.elx("p", "ppa-hint", "You need a button and a second object on this slide.")); return; }
+      function list(k, label, opts, now, key) { var el = a.field(body, label, a.select(opts, opts.some(function (x) { return x[0] === cfg[k]; }) ? cfg[k] : now)); el.setAttribute("data-set", key); el.onchange = function () { cfg[k] = el.value; }; return el; }
+      var opts = n.map(function (x) { return [x, sayObj(s, x)]; });
+      w = list("_tw", "Object that moves", opts, n[1] || n[0], "tgw");
+      t = list("_tt", "Effect", TFX.map(function (k) { return [k, A.FX[k][0] + " (" + A.FX[k][1] + ")"]; }), "appear", "tgt");
+      o = list("_to", "Trigger: On Click of", opts.concat(bm), n[0], "tgo");
+      h = list("_th", "Start", [["click", "On Click"], ["with", "With Previous"]], "click", "tgs");
+      row = a.row(body);
+      a.btn(row, "Add", function () { if (w.value === o.value && comes(t.value)) { a.say("A button that is not there cannot be clicked. Choose two different objects.", true); return; } a.slide(at, { tg: tidyTg(l.concat([{ o: o.value, w: w.value, t: t.value, s: h.value }])) }, "A click on " + o.value + " plays " + A.FX[t.value][0] + " for " + w.value + "."); }, "tgadd");
+      l.forEach(function (e, i) { var p = a.elx("p", "ppx-tg ppa-wide", ""), b; p.appendChild(a.elx("span", null, (i + 1) + ". " + e.o + " \u2192 " + e.w + ": " + A.FX[e.t][0] + (e.s === "with" ? " (with)" : "") + " ")); body.appendChild(p); b = a.btn(p, "Remove", function () { var z = l.filter(function (x, k) { return k !== i; }); a.slide(at, { tg: z.length ? z : null }, "The effect is gone."); }, "tgrem" + i); b.setAttribute("aria-label", "Remove effect " + (i + 1)); });
+    }
+  });
+  old.deckLook5 = M.deckLook;
+  M.deckLook = function (root, st, slideEl, s) {   // a small flash beside each thing that a trigger moves
+    old.deckLook5(root, st, slideEl, s);
+    var g = slideEl.querySelector(":scope > .ppx-flash"), seen = {}, h = tgOf(s).map(function (e) { var p = s.pics[namesOf(s).indexOf(e.w)]; if (seen[e.w]) { return ""; } seen[e.w] = true; return '<span class="ppa-num" style="left:' + r2(Math.max(0, (p.x - 0.5) / 33.87 * 100)) + "%;top:" + r2(Math.max(0, (p.y - 0.6) / 19.05 * 100)) + '%">\u26A1</span>'; }).join("");
+    if (g) { g.remove(); } if (h) { slideEl.insertAdjacentHTML("beforeend", '<span class="ppa-anmarks ppx-flash" aria-hidden="true">' + h + "</span>"); }
+  };
+
+  /* A video of 20 seconds, drawn here: green beans get brown. It plays in the show with a click */
+  var LONG = 20, playing = null;
+  function mixHex(a, b, k) { return "#" + [1, 3, 5].map(function (i) { var x = parseInt(a.slice(i, i + 2), 16), y = parseInt(b.slice(i, i + 2), 16); return ("0" + Math.round(x + (y - x) * k).toString(16)).slice(-2); }).join(""); }
+  function frame(p, t) {
+    var k = Math.max(0, Math.min(1, (t - 2) / 14)), c = mixHex("#8fae5d", "#4a2511", k), h = "", i, a;
+    for (i = 0; i < 12; i++) { a = i * 2.4 + t * 0.9; h += '<ellipse cx="' + r2(80 + Math.cos(a) * (8 + i * 1.7)) + '" cy="' + r2(44 + Math.sin(a) * (7 + i * 1.5)) + '" rx="5" ry="3.5" transform="rotate(' + Math.round(a * 57) + " " + r2(80 + Math.cos(a) * (8 + i * 1.7)) + " " + r2(44 + Math.sin(a) * (7 + i * 1.5)) + ')" fill="' + c + '" stroke="#1f2937" stroke-width="0.6"/>'; }
+    if (t >= 13) { h += '<path d="M66 10C60 4 72 0 66 -6M84 10C78 4 90 0 84 -6" fill="none" stroke="#94a3b8" stroke-width="3" transform="translate(0 ' + r2(6 - (t % 2)) + ')"/>'; }
+    return '<svg viewBox="0 0 160 90"><rect width="160" height="90" fill="#e2e8f0"/><circle cx="80" cy="44" r="36" fill="#94a3b8" stroke="#1f2937" stroke-width="3"/><circle cx="80" cy="44" r="30" fill="#f8fafc"/>' + h + '<rect y="80" width="160" height="10" fill="#1f2937"/><rect x="22" y="84" width="110" height="2.500" fill="#64748b"/><rect x="22" y="84" width="' + r2(t / LONG * 110) + '" height="2.500" fill="#f59e0b"/>' + ((p.ad || {}).bk || []).map(function (b) { return '<circle cx="' + r2(22 + b / LONG * 110) + '" cy="85.200" r="2.600" fill="#fde047" stroke="#111827" stroke-width="0.6"/>'; }).join("") + (playing && playing.p === p.pic ? '<path d="M8 82.500V87.500M12 82.500V87.500" stroke="#ffffff" stroke-width="2"/>' : '<path d="M7 82L14 85L7 88Z" fill="#ffffff"/>') + '<text x="136" y="87.500" font-size="6" font-family="Arial, sans-serif" fill="#ffffff">0:' + ("0" + Math.floor(t)).slice(-2) + "</text></svg>";
+  }
+  A.own("roastvideo", "Roast video", 16, 9, function (p) { return frame(p, 0); });
+  pane("bookmark", "Bookmarks", "Playback > Add Bookmark", {
+    on: "object", fits: function (p) { return p.pic === "roastvideo"; }, none: "There is no video on this slide.", hint: "Move the video to a moment. Then add a bookmark there.",
+    draw: function (a, body, i) {
+      var p = a.here().pics[i], cfg = a.kit.cfg, t = cfg._vt || 0, view, r, l, row;
+      if (!p || p.pic !== "roastvideo") { return; }
+      l = get(p.ad, "bk") || [];
+      view = a.elx("div", "ppa-wide ppx-view"); view.innerHTML = frame(p, t); body.appendChild(view);
+      r = a.field(body, "Time of the video (seconds)", a.input("number", t, { min: 0, max: LONG, step: 1 })); r.setAttribute("data-set", "vt"); r.parentNode.classList.add("ppa-wide");
+      r.oninput = function () { t = cfg._vt = Math.max(0, Math.min(LONG, Number(r.value) || 0)); view.innerHTML = frame(p, t); };
+      row = a.row(body);
+      a.btn(row, "Add Bookmark", function () { t = cfg._vt || 0; if (l.indexOf(t) >= 0) { a.say("There is a bookmark at this moment already.", true); return; } a.obj(i, { bk: l.concat([t]).sort(function (x, y) { return x - y; }) }, "There is a bookmark at " + t + " seconds."); }, "bkadd");
+      l.forEach(function (b, k) { a.btn(row, "Remove Bookmark " + (k + 1) + " (" + b + " s)", function () { a.obj(i, { bk: l.length > 1 ? l.filter(function (x) { return x !== b; }) : null }, "The bookmark is gone."); }, "bkrem" + k); });
+    }
+  });
+
+  /* Maps for clickable places. A place is at (x, y) from 0 to 160 and from 0 to 90 */
+  A.own("townmap", "Town map", 24, 13.5, function () { return '<svg viewBox="0 0 160 90"><rect width="160" height="90" fill="#dcfce7"/><path d="M0 62C40 52 70 80 160 60V74C90 92 50 64 0 76Z" fill="#7dd3fc"/><path d="M0 30H160M52 0V60M112 0V64" stroke="#ffffff" stroke-width="7"/><path d="M0 30H160M52 0V60M112 0V64" stroke="#94a3b8" stroke-width="0.8"/>' + [[26, 18, "Station Road"], [82, 44, "Harbour"], [136, 18, "Mill Lane"]].map(function (q) { return '<rect x="' + (q[0] - 13) + '" y="' + (q[1] - 9) + '" width="26" height="15" fill="#fde68a" stroke="#78350f"/><path d="M' + (q[0] - 15) + " " + (q[1] - 9) + "L" + q[0] + " " + (q[1] - 16) + "L" + (q[0] + 15) + " " + (q[1] - 9) + 'Z" fill="#b91c1c"/><text x="' + q[0] + '" y="' + (q[1] + 1) + '" font-size="4" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle" fill="#1f2937">' + q[2] + "</text>"; }).join("") + "</svg>"; });
+  A.own("trailmap", "Trail map", 24, 13.5, function () { return '<svg viewBox="0 0 160 90"><rect width="160" height="90" fill="#bbf7d0"/><path d="M14 80C30 50 50 70 60 46S100 40 104 22S140 20 148 12" fill="none" stroke="#a16207" stroke-width="4" stroke-dasharray="6 3"/><ellipse cx="112" cy="62" rx="26" ry="14" fill="#7dd3fc" stroke="#0369a1"/>' + [[24, 26], [36, 20], [44, 32], [130, 34], [144, 40]].map(function (q) { return '<path d="M' + q[0] + " " + (q[1] - 12) + "L" + (q[0] + 8) + " " + (q[1] + 6) + "H" + (q[0] - 8) + 'Z" fill="#15803d"/>'; }).join("") + [[34, 44, "Old cedar"], [112, 62, "Frog pond"], [140, 20, "Bird tower"]].map(function (q) { return '<rect x="' + (q[0] - 15) + '" y="' + (q[1] - 5) + '" width="30" height="9" rx="2" fill="#ffffff" stroke="#1f2937"/><text x="' + q[0] + '" y="' + (q[1] + 1.4) + '" font-size="5" font-weight="700" font-family="Arial, sans-serif" text-anchor="middle" fill="#1f2937">' + q[2] + "</text>"; }).join("") + "</svg>"; });
+
+  /* In the show */
+  function stopVideo() { if (playing) { clearInterval(playing.timer); playing = null; } }
+  old.showDone5 = M.showDone;
+  M.showDone = function () { stopVideo(); old.showDone5(); };
+  old.showDrawn5 = M.showDrawn;
+  M.showDrawn = function (root, s, was, over, calm, note) {
+    old.showDrawn5(root, s, was, over, calm, note);
+    stopVideo();
+    if (over || !s) { return; }
+    var st = stepsOf(s), n = namesOf(s), els = Array.prototype.filter.call(root.children, function (x) { return x.classList.contains("ppt-pic"); }), at = {}, vid = s.pics.map(function (p) { return p.pic; }).indexOf("roastvideo");
+    function el(w) { return els[n.indexOf(w)]; }
+    function press(o) { var l = st[o], k = at[o] || 0; if (!l) { return; } l[k % l.length].forEach(function (e) { if (el(e.w)) { A.effect(el(e.w), { t: e.t, u: A.FX[e.t][2] }, !calm); } }); at[o] = k + 1; note.textContent = l[k % l.length].map(function (e) { return sayObj(s, e.w).replace(/^.*?: /, "") + ": " + A.FX[e.t][0]; }).join(", "); }
+    hiddenAt(s).forEach(function (w) { if (el(w)) { A.lookOf7(el(w)).hide = true; A.dress7(el(w)); } });
+    function button(x, label, f) {
+      if (!x) { return; }
+      x.style.cursor = "pointer"; x.setAttribute("tabindex", "0"); x.setAttribute("role", "button"); x.setAttribute("aria-label", label);
+      x.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); f(); });
+      x.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); f(); } });
+    }
+    Object.keys(st).forEach(function (o) { button(el(o), sayObj(s, o).replace(/^.*?: /, ""), function () { press(o); }); });
+    if (vid >= 0) {
+      button(els[vid], "Play or pause the video", function () {
+        var p = s.pics[vid], art = els[vid].querySelector(".ppa-art"), t = at._t || 0, marks = marksOf(s);
+        if (playing) { stopVideo(); art.innerHTML = frame(p, t); note.textContent = "Pause at " + Math.floor(t) + " seconds."; return; }
+        if (t >= LONG) { t = 0; }
+        note.textContent = "The video plays.";
+        playing = { p: p.pic, timer: setInterval(function () {
+          var b = t; t = Math.min(LONG, t + 0.25); at._t = t;
+          art.innerHTML = frame(p, t);
+          marks.forEach(function (m) { if (m[1] > b && m[1] <= t || !m[1] && !b) { press(m[0]); } });
+          if (t >= LONG) { stopVideo(); art.innerHTML = frame(p, t); }
+        }, 250) };
+      });
+    }
+  };
+  function find5(s, x) { var n = namesOf(s), i = n.indexOf(x), j = s.pics.map(function (p) { return low(p.text); }).indexOf(low(x)); return i >= 0 ? x : j >= 0 ? n[j] : /^Bookmark/.test(x) ? x : ""; }
+  M.checks.clicked = function (c, st) {   // "press": what is clicked (names or words), "show" and "hide": what must be there and must not be there then
+    var s = st.slides[c.slide - 1], v, bad = "", press = (c.press || []).map(function (x) { return find5(s, x); }), who = c.press && c.press.length ? "After a click on " + c.press.join(", then ") + ": " : "At the start: ";
+    if (!s) { return "There is no slide " + c.slide; }
+    v = after(s, press);
+    (c.press || []).some(function (x, i) { bad = !press[i] ? "\u201c" + x + "\u201d is not on slide " + c.slide : !stepsOf(s)[press[i]] ? "A click on \u201c" + x + "\u201d does nothing yet" : ""; return !!bad; });
+    if (bad) { return bad; }
+    (c.show || []).some(function (x) { bad = v[find5(s, x)] ? "" : who + "\u201c" + x + "\u201d is not there"; return !!bad; });
+    if (!bad) { (c.hide || []).some(function (x) { bad = v[find5(s, x)] ? who + "\u201c" + x + "\u201d is there, but it should not be" : ""; return !!bad; }); }
+    return bad;
+  };
+  M.checks.bookmarks = function (c, st) { var s = st.slides[c.slide - 1], l = s ? marksOf(s).map(function (x) { return x[1]; }) : [], m = c.at.filter(function (t) { return l.indexOf(t) < 0; })[0]; return m !== undefined ? "There is no bookmark at " + m + " seconds" : l.length > c.at.length ? "There are too many bookmarks" : ""; };
+  STEPS.push(function (l) {
+    var m;
+    if ((m = /^\[Trigger, slide (\d+): (.+) > (.+?): ([\w /]+?)(, With Previous)?\]$/.exec(l))) { return here(m[1], function (s) { var t = TFX.filter(function (k) { return A.FX[k][0] === m[4]; })[0]; if (!t) { throw new Error("No such effect: " + l); } if (!/^Bookmark/.test(m[2])) { named(s, m[2]); } named(s, m[3]); return A.setSlide(s, { tg: (tidyTg((s.ex.ad || {}).tg) || []).concat([{ o: m[2], w: m[3], t: t, s: m[5] ? "with" : "click" }]) }); }); }
+    if ((m = /^\[Remove trigger (\d+), slide (\d+)\]$/.exec(l))) { return here(m[2], function (s) { var z = tidyTg((s.ex.ad || {}).tg).filter(function (e, i) { return i !== m[1] - 1; }); return A.setSlide(s, { tg: z.length ? z : null }); }); }
+    if ((m = /^\[Add Bookmark, slide (\d+): (\d+) seconds\]$/.exec(l))) { return here(m[1], function (s) { return ppt().withPics(s, s.pics.map(function (p) { return p.pic === "roastvideo" ? A.setObj(p, { bk: ((p.ad || {}).bk || []).concat([Number(m[2])]).sort(function (x, y) { return x - y; }) }) : p; })); }); }
+    if ((m = /^\[Remove Bookmark, slide (\d+): (\d+) seconds\]$/.exec(l))) { return here(m[1], function (s) { return ppt().withPics(s, s.pics.map(function (p) { return p.pic === "roastvideo" ? A.setObj(p, { bk: p.ad.bk.filter(function (t) { return t !== Number(m[2]); }) }) : p; })); }); }
     return null;
   });
 

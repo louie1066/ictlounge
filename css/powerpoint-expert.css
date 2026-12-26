@@ -13,3 +13,7 @@
 .ppx-cut [data-p] { cursor: pointer; }
 .ppx-gone { filter: sepia(1) saturate(8) hue-rotate(240deg) opacity(0.6); }
 .ppa-btn.ppx-on { outline: 3px solid #c2410c; outline-offset: 1px; }
+
+/* 5. Interactive slides */
+.ppx-tg { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin: 0.2rem 0; }
+.ppx-tg .ppa-btn { flex: none; }
