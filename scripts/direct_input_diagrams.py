@@ -40,7 +40,7 @@ def qr_parts():
     fr = lambda x, y, w, c: f'<rect x="{x - 5:.1f}" y="{y - 5:.1f}" width="{w + 10:.1f}" height="{w + 10:.1f}" fill="none" stroke="{c}" stroke-width="10"/>'
     b = B(0, 0, 800, 600, "#ffffff") + f'<g transform="translate(20 90)">{art}{fr(m, m, s, "#c026d3")}{fr(e, m, s, "#c026d3")}{fr(m, e, s, "#c026d3")}{fr(al, al, 5*u, "#15803d")}</g>'
     lab = lambda y, c, a, ls: R(470, y, 316, 68 + 36*len(ls), "#ffffff", 12, c, 7) + T(488, y + 42, a, 33, c, True) + "".join(T(488, y + 80 + i*34, t, 28) for i, t in enumerate(ls))
-    save("qr-parts", 800, 600, b + lab(70, "#a21caf", "Position squares", ["3 large squares"]) + lab(246, "#15803d", "Alignment square", ["1 small square"]) + lab(422, "#1f2937", "Pixels", ["Black = 1, white = 0"]))
+    save("qr-squares", 800, 600, b + lab(70, "#a21caf", "Position squares", ["3 large squares"]) + lab(246, "#15803d", "Alignment square", ["1 small square"]) + lab(422, "#1f2937", "Squares", ["Black = 1, white = 0"]))
 def epos():
     gun = G(170, 130, 1.5, turn(180, barcodegun(False))) if False else P("M60 60 C120 20 210 40 250 90 L330 150 L300 210 L200 170 C150 170 90 150 60 120 Z", "#e5e7eb", INK, 5) + P("M200 170 L300 210 L336 150 L352 164 L312 232 L192 190 Z", "#1f2933", INK, 4) + P("M204 196 L306 230 L330 300 L150 300 Z", "#fecaca", "none", 0)
     code = R(130, 290, 220, 96, "#ffffff", 4, INK, 3) + lines(modules("ean8", "2000014")[0].replace("G", "1"), 146, 300, 188, 58) + mid(240, 378, "787324", 22, INK, True)
