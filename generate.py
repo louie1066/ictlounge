@@ -7018,10 +7018,10 @@ PPT_MORE_CHECKS |= {"timing": {"after", "min", "max", "click", "none", "slides"}
 PPT_WHOLE_CHECKS |= {"tested", "timing", "setup", "printout"}
 SLIDE_CHECK_TYPES |= {"media", "hidden", "moving", "link", "tested", "timing", "setup", "printout", "saynotes", "readable"}
 # PowerPoint Advanced (js/powerpoint-advanced.js): adv (a setting "key", or all those in "want", of a slide, of the object "of", or of the presentation) and the checks of its sections
-PPT_ADV_PICS = {"fishsvg": "Fish drawing", "smart": "SmartArt"}   # its own kinds of object, such as SmartArt: the name of each one
+PPT_ADV_PICS = {"fishsvg": "Fish drawing", "smart": "SmartArt", "sheet": "Worksheet"}   # its own kinds of object, such as SmartArt: the name of each one
 PPT_ADV_CHECKS = {"adv": {"key", "is", "want", "slides", "of", "who"}, "sections": {"is"},
                   "ownlayout": {"is", "ph", "hb", "slides"}, "masters": {"is", "of", "slides"}, "savedas": {"t", "n"}, "spread": {"of", "way", "min", "edges"}, "defshape": {"is"}, "savedpic": {"t", "n", "of"},
-                  "smart": {"sk", "items", "sc", "ss", "none"}, "joined": {"links", "max"}}
+                  "smart": {"sk", "items", "sc", "ss", "none"}, "joined": {"links", "max"}, "sheet": {"file", "mode", "icon", "cell", "fresh", "only", "gone"}}
 SLIDE_CHECK_TYPES |= set(PPT_ADV_CHECKS)
 PPT_SHAPE_KEYS = {"gone", "words", "fill", "line", "wt", "min_size", "contrast", "fits", "round", "inside", "clear", "apart", "min_w", "max_w", "side", "front_of", "behind", "near", "on"}
 # From Section 7: table (a table on slide "slide" is as asked, with any of PPT_TABLE_KEYS, see badTable in js/powerpoint-course.js). "cells": the words of every cell; "any": the rows under the first one can be in any order.

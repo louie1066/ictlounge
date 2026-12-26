@@ -21,7 +21,9 @@
    4. SmartArt and flowcharts (Section 4). Object {"pic": "smart", "ad": {"sk": "hier", "si": [["Boss", 0], ["Cook", 1]], "sc": colours, "ss": style}}. New shapes: diamond (Decision) and term (Terminator). A line or an arrow: "cn": {"a": [2, "b"], "b": [3, "t"]} is joined to shape 2 at the bottom and to shape 3 at the top, "cs" its type.
       Lines: "[Insert SmartArt, slide 2: Basic Process; Pick / Wash / Press]", "[Text Pane, slide 2: Boss / - Cook / - Waiter]", "[Convert to SmartArt, slide 2: Basic Cycle]", "[Convert SmartArt to text, slide 2]", "[Connect, slide 2: Rectangle 2 bottom to Decision 3 top, Elbow]", "[Change Arrow 5, slide 2: ... to ..., Straight]".
       Checks: "smart": "slide", "sk", "items": [["Boss", 0], ...] or ["Pick", ...], "sc", "ss", "none"; "joined": "links": [[of, of, type], ...], "max".
-   5. Charts (Section 5), for a column chart: "s2" the second series is a line, "a2" it uses the secondary axis, "x2" the title of that axis, "gw" Gap Width, "ov" Series Overlap, "pf" and "pm" a picture in the columns, "hl" one column with another colour, "pb" and "cb" the colours of the plot area and the chart area, "gr" gridlines. Lines and checks: "[Set Chart 1, slide 2: ...]" and "adv". */
+   5. Charts (Section 5), for a column chart: "s2" the second series is a line, "a2" it uses the secondary axis, "x2" the title of that axis, "gw" Gap Width, "ov" Series Overlap, "pf" and "pm" a picture in the columns, "hl" one column with another colour, "pb" and "cb" the colours of the plot area and the chart area, "gr" gridlines. Lines and checks: "[Set Chart 1, slide 2: ...]" and "adv".
+   6. Data from other files (Section 6). The files of the lesson are in "ad" of the deck: "fl": {"prices.xlsx": [[cells]]}, "wf": ["plan.docx"], "op": {"old.pptx": [slides]}, "wo": {"plan.docx": [[words, heading level]]}, "pf": ["kite"]. Object {"pic": "sheet", "ad": {"xd": cells, "xf": file, "xm": "link", "xi": icon, "xu": "man"}}; a picture has "pl".
+      Lines: "[Paste Special, slide 2: prices.xlsx as Worksheet Object]" (Table, Link; ", Icon"), "[Insert Object, slide 2: plan.docx, Icon]", "[Worksheet, slide 2: B3 = 12]", "[Update Links]", "[Change Source, slide 2: prices.xlsx]", "[Break Link, slide 2]", "[Insert kite.png, slide 2: Link to File]", "[Reuse Slides after slide 2: old.pptx, slides 1, 3; Keep source formatting]", "[Slides from Outline after slide 1: plan.docx]". Check "sheet". */
 (function () {
   "use strict";
   var ROOT = typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}, NODE = typeof module !== "undefined" && typeof require === "function";
@@ -865,6 +867,166 @@
   pane("combo", "Combo Chart", "Change Chart Type: Combo", { on: "object", fits: twoUp, keys: ["s2", "a2", "x2"], none: "Open a slide with a column chart that has two series." });
   pane("series", "Format Series", "Format Data Series", { on: "object", fits: isCol, keys: ["gw", "ov", "pf", "pm", "hl"], none: "There is no column chart on this slide." });
   pane("areas", "Format Areas", "Format Plot Area and Chart Area", { on: "object", fits: isCol, keys: ["pb", "cb", "gr"], none: "There is no column chart on this slide." });
+
+  /* ---------- 6. Data from other files ---------- */
+  function isSheet(p) { return p.pic === "sheet"; }
+  set("deck", "fl", "Excel files", { free: true });
+  set("deck", "wf", "Other files", { free: true });
+  set("deck", "op", "Presentations", { free: true });
+  set("deck", "wo", "Word outlines", { free: true });
+  set("deck", "pf", "Picture files", { free: true });
+  set("object", "xd", "Cells", { fits: function () { return false; }, free: true });
+  set("object", "xm", "Kind of object", { fits: function () { return false; }, v: { embed: "Embedded", link: "Linked", pic: "Picture" }, d: "embed" });
+  set("object", "xf", "Source file", { fits: function () { return false; }, text: 60 });
+  set("object", "xi", "Display as icon", { fits: isSheet, tick: true });
+  set("object", "xu", "Update", { fits: function (p) { return isSheet(p) && p.ad && p.ad.xm === "link"; }, v: { auto: "Automatic", man: "Manual" }, d: "auto" });
+  set("object", "pl", "How the picture was inserted", { fits: function () { return false; }, v: { ins: "Insert", link: "Link to File", both: "Insert and Link" }, d: "ins" });
+  function gridHtml(cells, cls) { return '<span class="ppa-grid ' + (cls || "") + '" style="grid-template-columns:repeat(' + cells[0].length + ',1fr)">' + cells.map(function (r, i) { return r.map(function (c) { return '<span class="' + (i ? "" : "is-head") + (/^[\d.,% ]+$/.test(c) ? " is-num" : "") + '">' + esc(c) + "</span>"; }).join(""); }).join("") + "</span>"; }
+  own("sheet", "Worksheet", 16, 6, function (p) {
+    var a = p.ad || {}, name = a.xf || "Worksheet", word = /\.docx$/.test(name);
+    if (a.xi || !a.xd) { return '<svg viewBox="0 0 100 100"><path d="M26 6H62L78 22V70H26Z" fill="#ffffff" stroke="#475569" stroke-width="3"/><path d="M62 6V22H78" fill="none" stroke="#475569" stroke-width="3"/><rect x="16" y="32" width="38" height="28" fill="' + (word ? "#1d4ed8" : "#15803d") + '"/><text x="35" y="53" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff">' + (word ? "W" : "X") + '</text><text x="50" y="90" font-size="' + Math.min(15, 165 / name.length) + '" text-anchor="middle" fill="#1f2937">' + esc(name) + "</text></svg>"; }
+    return gridHtml(a.xd);
+  });
+  SAY.sheet = function (p) { var a = p.ad || {}; return a.xi || !a.xd ? "Icon of the file " + a.xf : "Table from " + (a.xf || "Excel") + ": " + a.xd.map(function (r) { return r.join(", "); }).join("; "); };
+  function linkState(p, ad) { var f = get(ad, "fl") || {}, n = p.ad.xf; return f[n] ? p.ad.xd && !same(f[n], p.ad.xd) ? "old" : "ok" : (get(ad, "wf") || []).indexOf(n) >= 0 ? "ok" : "lost"; }
+  function linksOf(slides) { var l = []; slides.forEach(function (s, i) { s.pics.forEach(function (p, k) { if (isSheet(p) && p.ad && p.ad.xm === "link") { l.push([i, k, p]); } }); }); return l; }
+  function putFile(s, name, cells, how, icon) {   // how: table, embed or link
+    var P = ppt(), t, i, w, h;
+    if (how === "table") { t = P.insertTable(s, cells[0].length, cells.length); i = t.pics.length - 1; return P.withPics(t, t.pics.map(function (p, k) { return k === i ? P.picWith(p, { table: cells }) : p; })); }
+    t = P.insertPic(s, "sheet"); i = t.pics.length - 1;
+    w = icon || !cells ? 5 : Math.min(29, cells[0].length * 6.6); h = icon || !cells ? 5 : Math.min(12, cells.length * 1.5);
+    return P.withPics(t, t.pics.map(function (p, k) { return k === i ? P.picWith(p, { w: w, h: h, x: (33.87 - w) / 2, y: 5.6, ad: { xd: cells || null, xf: name, xm: how, xi: !!icon || !cells } }) : p; }));
+  }
+  function updateLinks(slides, ad, at, k) { var f = get(ad, "fl") || {}; return slides.map(function (s, i) { return s.pics.some(isSheet) && (at === undefined || at === i) ? ppt().withPics(s, s.pics.map(function (p, j) { return isSheet(p) && p.ad && p.ad.xm === "link" && f[p.ad.xf] && p.ad.xd && (k === undefined || k === j) ? setObj(p, { xd: f[p.ad.xf] }) : p; })) : s; }); }
+  function changeSource(slides, i, k, name, ad) { return slides.map(function (s, n) { return n === i ? changePic(s, k, { xf: name, xd: (get(ad, "fl") || {})[name] || s.pics[k].ad.xd }) : s; }); }
+  function gridEdit(a, body, cells, words, put) {
+    var g = a.elx("div", "ppa-cells ppa-wide");
+    g.style.gridTemplateColumns = "2rem repeat(" + cells[0].length + ", minmax(0, 1fr))";
+    g.appendChild(a.elx("span"));
+    cells[0].forEach(function (x, c) { g.appendChild(a.elx("span", "is-letter", "ABCDEF".charAt(c))); });
+    cells.forEach(function (r, i) { g.appendChild(a.elx("span", "is-letter", String(i + 1))); r.forEach(function (x, c) { var e = a.input("text", x, { maxLength: 30 }), n = "ABCDEF".charAt(c) + (i + 1); e.setAttribute("aria-label", "Cell " + n); e.setAttribute("data-set", "cell" + n); e.onchange = function () { var l = cells.map(function (q) { return q.slice(); }); l[i][c] = e.value.trim(); put(l, "Cell " + n + ": " + (e.value.trim() || "empty") + "." + words); }; g.appendChild(e); }); });
+    body.appendChild(g);
+  }
+  pane("paste", "Paste Special", "Paste Special", {
+    on: "slide", hint: "The cells of the Excel file are copied. Choose how to paste them.",
+    draw: function (a, body) {
+      var fl = get(a.deck(), "fl") || {}, cfg = a.kit.cfg, names = Object.keys(fl), f, how, icon, v;
+      f = a.field(body, "Copied from", a.select(names.map(function (n) { return [n, n]; }), cfg._f || names[0])); f.setAttribute("data-set", "pastefile"); f.onchange = function () { cfg._f = f.value; a.again(); };
+      how = a.field(body, "Paste as", a.select([["table", "Table"], ["embed", "Microsoft Excel Worksheet Object"], ["link", "Paste link: Worksheet Object"]], cfg._h || "table")); how.setAttribute("data-set", "pastehow"); how.onchange = function () { cfg._h = how.value; };
+      icon = a.control(body, "xi", false, function () { /* read on OK */ });
+      v = a.elx("div", "ppa-wide"); v.innerHTML = gridHtml(fl[f.value || names[0]], "is-view"); body.appendChild(v);
+      a.btn(a.row(body), "OK", function () { onSlide(a, function (s) { return putFile(s, f.value, fl[f.value], how.value, icon.checked); }, f.value + (how.value === "table" ? " is a table of the slide now." : how.value === "embed" ? " is embedded: the slide has its own copy." : " is linked: the slide shows the file.")); }, "pasteok");
+    }
+  });
+  pane("object", "Object", "Insert Object: Create from file", {
+    on: "slide", hint: "Choose a file. It can be an Excel workbook or a Word document.",
+    draw: function (a, body) {
+      var ad = a.deck(), fl = get(ad, "fl") || {}, names = Object.keys(fl).concat(get(ad, "wf") || []), f, link, icon, t;
+      f = a.field(body, "File", a.select(names.map(function (n) { return [n, n]; }), a.kit.cfg._f || names[0])); f.setAttribute("data-set", "objfile"); f.onchange = function () { a.kit.cfg._f = f.value; };
+      t = a.elx("label", "ppa-tick"); link = a.input("checkbox", false); link.setAttribute("data-set", "objlink"); t.appendChild(link); t.appendChild(a.elx("span", null, "Link")); body.appendChild(t);
+      icon = a.control(body, "xi", false, function () { /* read on OK */ });
+      a.btn(a.row(body), "OK", function () { onSlide(a, function (s) { return putFile(s, f.value, fl[f.value] || null, link.checked ? "link" : "embed", icon.checked); }, f.value + " is on the slide."); }, "objok");
+    }
+  });
+  pane("sheet", "Open Worksheet", "The worksheet in Excel", {
+    on: "object", fits: function (p) { return isSheet(p) && p.ad && p.ad.xd; }, none: "There is no worksheet on this slide.",
+    draw: function (a, body, i) {
+      var p = a.here().pics[i], ad = a.deck(), fl = get(ad, "fl") || {}, n;
+      if (!p || !isSheet(p) || !p.ad || !p.ad.xd) { return; }
+      n = p.ad.xf;
+      if (p.ad.xm === "pic") { body.appendChild(a.elx("p", "ppa-hint", "The link is broken. This is only a picture now, so you cannot open it.")); }
+      else if (p.ad.xm === "link") {
+        if (!fl[n]) { body.appendChild(a.elx("p", "ppa-hint", "The linked file isn't available: " + n + ".")); }
+        else { body.appendChild(a.elx("p", "ppa-hint", "You are in the file " + n + ". Change a cell. Then update the link in the box Links.")); gridEdit(a, body, fl[n], " The Excel file is saved.", function (l, w) { var o = Object.assign({}, fl); o[n] = l; a.putDeck({ fl: o }, w); }); }
+      } else { body.appendChild(a.elx("p", "ppa-hint", "This copy is inside the presentation. The file " + n + " does not change.")); gridEdit(a, body, p.ad.xd, "", function (l, w) { a.obj(i, { xd: l }, w); }); }
+    }
+  });
+  pane("svgicon", "Object Format", "Format Object", { on: "object", fits: isSheet, keys: ["xi"], none: "There is no worksheet on this slide." });
+  var STATE = { ok: "OK", old: "the file has new numbers", lost: "file not found" };
+  pane("links", "Links", "Edit Links to Files", {
+    on: "deck",
+    draw: function (a, body) {
+      var ad = a.deck(), st = a.st(), l = linksOf(st.slides), cfg = a.kit.cfg, who, x, row, names = Object.keys(get(ad, "fl") || {}).concat(get(ad, "wf") || []), src;
+      if (!l.length) { body.appendChild(a.elx("p", "ppa-hint", "This presentation has no links to files.")); return; }
+      who = a.field(body, "Link", a.select(l.map(function (y, i) { return [i, "Slide " + (y[0] + 1) + ": " + y[2].ad.xf + " (" + STATE[linkState(y[2], ad)] + ")"]; }), l[cfg._l] ? cfg._l : 0)); who.setAttribute("data-set", "linkwho"); who.parentNode.classList.add("ppa-wide"); who.onchange = function () { cfg._l = Number(who.value); a.again(); };
+      x = l[cfg._l] || l[0];
+      a.control(body, "xu", get(x[2].ad, "xu"), function (v) { putAt({ xu: v }, "Update: " + wordOf("xu", v) + "."); });
+      function putAt(c, w) { a.putSlides(st.slides.map(function (s, i) { return i === x[0] ? changePic(s, x[1], c) : s; }), w); }
+      src = a.field(body, "New source file", a.select(names.map(function (n) { return [n, n]; }), names[0])); src.setAttribute("data-set", "linksrc");
+      row = a.row(body);
+      a.btn(row, "Update Now", function () { if (linkState(x[2], ad) === "lost") { a.say("The file " + x[2].ad.xf + " is not there. Use Change Source.", true); return; } a.putSlides(updateLinks(st.slides, ad, x[0], x[1]), "The slide has the numbers of the file now."); });
+      a.btn(row, "Change Source", function () { a.putSlides(changeSource(st.slides, x[0], x[1], src.value, ad), "The link goes to " + src.value + " now."); });
+      a.btn(row, "Break Link", function () { putAt({ xm: "pic", xu: null }, "The link is broken. The slide keeps a picture of the numbers."); });
+    }
+  });
+  pane("picfile", "Pictures", "Insert Picture", {
+    on: "slide",
+    draw: function (a, body) {
+      var l = get(a.deck(), "pf") || [], P = ppt(), f = a.field(body, "File", a.select(l.map(function (k) { return [k, k + ".png"]; }), l[0])), row, names = SET.pl.v;
+      f.setAttribute("data-set", "picfile"); row = a.row(body);
+      Object.keys(names).forEach(function (k) { a.btn(row, names[k], function () { onSlide(a, function (s) { var t = P.insertPic(s, f.value); return changePic(t, t.pics.length - 1, { pl: k }); }, f.value + ".png is on the slide: " + names[k] + "."); }); });
+    }
+  });
+  function readRaw(list, keep) { return ppt().startSlides({ slides: list }).map(function (s) { return setSlide(Object.assign({}, s, { from: -1 }), { kf: keep ? true : null }); }); }
+  set("slide", "kf", "Keep source formatting", { tick: true });
+  function reuse(slides, at, file, which, keep) {   // which: numbers from 1. They come after slide "at"
+    var raw = which.map(function (n) { var o = Object.assign({}, file[n - 1]); if (!keep) { o.skin = slides[0].skin; } return o; });
+    return slides.slice(0, at).concat(readRaw(raw, keep), slides.slice(at));
+  }
+  function fromOutline(slides, at, rows) {
+    var l = [];
+    rows.forEach(function (r) { if (r[1] === 1) { l.push({ layout: "content", title: r[0], body: [], skin: slides[0].skin }); } else if (r[1] && l.length) { l[l.length - 1].body.push(r[1] > 2 ? { t: r[0], f: "lv:1" } : r[0]); } });
+    return slides.slice(0, at).concat(readRaw(l), slides.slice(at));
+  }
+  pane("reuse", "Reuse Slides", "Reuse Slides", {
+    on: "slide", hint: "The new slide comes after the slide that is open.",
+    draw: function (a, body) {
+      var op = get(a.deck(), "op") || {}, cfg = a.kit.cfg, names = Object.keys(op), f, keep, t, row;
+      f = a.field(body, "Insert slide from", a.select(names.map(function (n) { return [n, n]; }), cfg._o || names[0])); f.setAttribute("data-set", "reusefile"); f.onchange = function () { cfg._o = f.value; a.again(); };
+      t = a.elx("label", "ppa-tick"); keep = a.input("checkbox", cfg._keep); keep.setAttribute("data-set", "reusekeep"); keep.onchange = function () { cfg._keep = keep.checked; }; t.appendChild(keep); t.appendChild(a.elx("span", null, "Keep source formatting")); body.appendChild(t);
+      function add(which, words) { var at = a.st().at; a.kit.setSlides(reuse(a.st().slides, at + 1, op[f.value], which, keep.checked)); a.kit.goTo(at + which.length); a.say(words); a.again(); }
+      row = a.row(body);
+      op[f.value].forEach(function (s, i) { a.btn(row, (i + 1) + ". " + s.title, function () { add([i + 1], "The slide " + s.title + " is in your presentation."); }, "reuse" + i); });
+      a.btn(a.row(body), "Insert All Slides", function () { add(op[f.value].map(function (s, i) { return i + 1; }), "All the slides are in your presentation."); });
+    }
+  });
+  pane("outline", "Slides from Outline", "Slides from Outline", {
+    on: "slide", hint: "Word file: each Heading 1 makes a slide. Heading 2 becomes a bullet. Normal text is left out.",
+    draw: function (a, body) {
+      var wo = get(a.deck(), "wo") || {}, names = Object.keys(wo), f = a.field(body, "Word file", a.select(names.map(function (n) { return [n, n]; }), names[0])), v = a.elx("ul", "ppa-list ppa-outline");
+      f.setAttribute("data-set", "outfile");
+      function view() { v.textContent = ""; wo[f.value].forEach(function (r) { v.appendChild(a.elx("li", "is-h" + r[1], (r[1] ? "Heading " + r[1] : "Normal") + ": " + r[0])); }); }
+      f.onchange = view; view(); body.appendChild(v);
+      a.btn(a.row(body), "Insert", function () { var at = a.st().at; a.kit.setSlides(fromOutline(a.st().slides, at + 1, wo[f.value])); a.kit.goTo(at + 1); a.say("The headings are slides now."); a.again(); }, "outok");
+    }
+  });
+  STEPS.push(function (l) {
+    var one = function (n, f) { return function (slides, ad) { return slides.map(function (s, i) { return i === n - 1 ? f(s, ad) : s; }); }; }, m, HOW = { "Table": "table", "Worksheet Object": "embed", "Link": "link" }, sheetAt = function (s) { return s.pics.map(isSheet).lastIndexOf(true); };
+    if ((m = /^\[Paste Special, slide (\d+): (.+?) as (Table|Worksheet Object|Link)(, Icon)?\]$/.exec(l))) { return one(m[1], function (s, ad) { return putFile(s, m[2], get(ad, "fl")[m[2]], HOW[m[3]], !!m[4]); }); }
+    if ((m = /^\[Insert Object, slide (\d+): ([^,]+)(, Link)?(, Icon)?\]$/.exec(l))) { return one(m[1], function (s, ad) { return putFile(s, m[2], (get(ad, "fl") || {})[m[2]] || null, m[3] ? "link" : "embed", !!m[4]); }); }
+    if ((m = /^\[Worksheet, slide (\d+): ([A-F])(\d) = (.*)\]$/.exec(l))) { return one(m[1], function (s) { var k = sheetAt(s), c = s.pics[k].ad.xd.map(function (r) { return r.slice(); }); c[m[3] - 1]["ABCDEF".indexOf(m[2])] = m[4]; return changePic(s, k, { xd: c }); }); }
+    if ((m = /^\[Delete the worksheet, slide (\d+)\]$/.exec(l))) { return one(m[1], function (s) { return ppt().withPics(s, s.pics.filter(function (p) { return !isSheet(p); })); }); }
+    if (l === "[Update Links]") { return function (slides, ad) { return updateLinks(slides, ad); }; }
+    if ((m = /^\[Break Link, slide (\d+)\]$/.exec(l))) { return one(m[1], function (s) { return changePic(s, sheetAt(s), { xm: "pic", xu: null }); }); }
+    if ((m = /^\[Change Source, slide (\d+): (.+)\]$/.exec(l))) { return function (slides, ad) { return changeSource(slides, m[1] - 1, sheetAt(slides[m[1] - 1]), m[2], ad); }; }
+    if ((m = /^\[Insert (\w+)\.png, slide (\d+): (Insert|Link to File|Insert and Link)\]$/.exec(l))) { return one(m[2], function (s) { var t = ppt().insertPic(s, m[1]); return changePic(t, t.pics.length - 1, { pl: fromWord("pl", m[3]) }); }); }
+    if ((m = /^\[Reuse Slides after slide (\d+): (.+?), slides? ([\d, ]+)(; Keep source formatting)?\]$/.exec(l))) { return function (slides, ad) { return reuse(slides, Number(m[1]), get(ad, "op")[m[2]], m[3].split(", ").map(Number), !!m[4]); }; }
+    if ((m = /^\[Slides from Outline after slide (\d+): (.+)\]$/.exec(l))) { return function (slides, ad) { return fromOutline(slides, Number(m[1]), get(ad, "wo")[m[2]]); }; }
+    return null;
+  });
+  M.checks.sheet = function (c, st) {   // "file", "mode", "icon", "cell": ["B3", "12"], "fresh": the numbers of the file, "only": no other worksheet on the slide
+    var s = st.slides[c.slide - 1], l = s ? s.pics.filter(isSheet) : [], hit = l.filter(function (p) { return !c.file || p.ad && p.ad.xf === c.file; }), p, m;
+    if (!l.length) { return c.gone ? "" : "There is no worksheet on slide " + c.slide + " yet"; }
+    if (c.gone) { return "There is still a worksheet on slide " + c.slide; }
+    if (!hit.length) { return "The worksheet on slide " + c.slide + " comes from " + (l[0].ad && l[0].ad.xf) + ". It should come from " + c.file; }
+    if (c.only && l.length > 1) { return "There is more than one worksheet on slide " + c.slide; }
+    p = hit[hit.length - 1];
+    if (c.mode && get(p.ad, "xm") !== c.mode) { return "The worksheet is " + { embed: "embedded", link: "linked", pic: "only a picture" }[get(p.ad, "xm")] + ". It should be " + { embed: "embedded", link: "linked", pic: "a picture without a link" }[c.mode]; }
+    if (typeof c.icon === "boolean" && !!p.ad.xi !== c.icon) { return c.icon ? "The file does not show as an icon" : "The file shows as an icon, not as a table"; }
+    if (c.cell) { m = p.ad.xd && p.ad.xd[c.cell[0].slice(1) - 1]["ABCDEF".indexOf(c.cell[0].charAt(0))]; if (String(m).trim() !== c.cell[1]) { return "Cell " + c.cell[0] + " of the worksheet is " + (m || "empty") + ". It should be " + c.cell[1]; } }
+    if (c.fresh && linkState(p, deckAd(st)) !== "ok") { return linkState(p, deckAd(st)) === "old" ? "The worksheet on slide " + c.slide + " still has the old numbers" : "The file " + p.ad.xf + " is not found"; }
+    return "";
+  };
 
   M.adv = { own: own, OWN: OWN, COLS: COLS, SET: SET, PANES: PANES, set: set, pane: pane, sectionsOf: sectionsOf, setObj: setObj, setSlide: setSlide, get: get, smartLay: smartLay, routeOf: routeOf };
   if (NODE) { module.exports = M; }

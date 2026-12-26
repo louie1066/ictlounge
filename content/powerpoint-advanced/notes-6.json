@@ -1,0 +1,1942 @@
+{
+ "title": "Section 6 Notes: Data from Other Files",
+ "summary": "Detailed notes for PowerPoint Advanced Section 6: paste, embed or link Excel data, update and repair links, files as icons, reuse slides and Word outlines.",
+ "concepts": [
+  {
+   "id": "n-paste-embed-or-link",
+   "lesson": "paste-embed-or-link",
+   "title": "Paste, Embed or Link?",
+   "intro": "<p>A normal paste makes a table. An embedded object is a copy with Excel inside. A link shows the file.</p>",
+   "terms": [
+    {
+     "term": "Embed",
+     "say": "To put a copy of a file inside the presentation."
+    },
+    {
+     "term": "Link",
+     "say": "To show a file that stays outside the presentation."
+    },
+    {
+     "term": "Source file",
+     "say": "The file that the numbers come from."
+    }
+   ],
+   "steps": [
+    "Copy the cells in Excel.",
+    "In PowerPoint, choose <strong>Home</strong> &gt; <strong>Paste</strong> &gt; <strong>Paste Special</strong>.",
+    "Choose <strong>Microsoft Excel Worksheet Object</strong>.",
+    "Choose <strong>Paste</strong> for a copy, or <strong>Paste link</strong> for a link."
+   ],
+   "powerpoint": {
+    "path": "Home > Paste > Paste Special",
+    "note": "Copy the cells in Excel first. <strong>Paste</strong> with Microsoft Excel Worksheet Object makes an embedded object. <strong>Paste link</strong> makes a link.",
+    "win": "Ctrl + Alt + V"
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/paste-embed-link.svg",
+     "alt": "Paste: a normal table on the slide, with no Excel tools any more. Embed: a copy of the Excel file is inside the slide, and a double-click opens Excel there. Link: the slide shows the file. When the file changes, the slide follows",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A linked worksheet",
+    "intro": "<p>Open the box Links and look at the file name.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "What do we pay for?",
+       "pics": [
+        {
+         "pic": "sheet",
+         "x": 10.33,
+         "y": 5.6,
+         "w": 13.2,
+         "h": 6.0,
+         "alt": "",
+         "ad": {
+          "xd": [
+           [
+            "Item",
+            "Cost"
+           ],
+           [
+            "Food",
+            "900"
+           ],
+           [
+            "Glass",
+            "340"
+           ],
+           [
+            "Pumps",
+            "610"
+           ]
+          ],
+          "xf": "costs.xlsx",
+          "xm": "link"
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "links"
+     ],
+     "ad": {
+      "fl": {
+       "costs.xlsx": [
+        [
+         "Item",
+         "Cost"
+        ],
+        [
+         "Food",
+         "900"
+        ],
+        [
+         "Glass",
+         "340"
+        ],
+        [
+         "Pumps",
+         "610"
+        ]
+       ]
+      }
+     }
+    },
+    "explain": [
+     "The numbers come from costs.xlsx.",
+     "The link is OK.",
+     "The file must stay in its place."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Pasting a normal table when the numbers still change",
+     "why": "You must type every new number again.",
+     "right": "Use Paste link"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Embed it",
+     "task": "<p>Paste the cells as a <strong>Worksheet Object</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "What do we pay for?"
+       }
+      ],
+      "adv": [
+       "paste"
+      ],
+      "ad": {
+       "fl": {
+        "costs.xlsx": [
+         [
+          "Item",
+          "Cost"
+         ],
+         [
+          "Food",
+          "900"
+         ],
+         [
+          "Glass",
+          "340"
+         ],
+         [
+          "Pumps",
+          "610"
+         ]
+        ]
+       }
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "What do we pay for?",
+        "pics": [
+         {
+          "pic": "sheet",
+          "x": 10.33,
+          "y": 5.6,
+          "w": 13.2,
+          "h": 6.0,
+          "alt": "",
+          "ad": {
+           "xd": [
+            [
+             "Item",
+             "Cost"
+            ],
+            [
+             "Food",
+             "900"
+            ],
+            [
+             "Glass",
+             "340"
+            ],
+            [
+             "Pumps",
+             "610"
+            ]
+           ],
+           "xf": "costs.xlsx"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Now Excel is inside the slide.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Link it",
+     "task": "<p>Paste the cells of tickets.xlsx as a <strong>link</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Tickets"
+       }
+      ],
+      "adv": [
+       "paste"
+      ],
+      "ad": {
+       "fl": {
+        "costs.xlsx": [
+         [
+          "Item",
+          "Cost"
+         ],
+         [
+          "Food",
+          "900"
+         ],
+         [
+          "Glass",
+          "340"
+         ],
+         [
+          "Pumps",
+          "610"
+         ]
+        ],
+        "tickets.xlsx": [
+         [
+          "Day",
+          "Tickets"
+         ],
+         [
+          "Friday",
+          "80"
+         ],
+         [
+          "Saturday",
+          "210"
+         ],
+         [
+          "Sunday",
+          "190"
+         ]
+        ]
+       }
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Tickets",
+        "pics": [
+         {
+          "pic": "sheet",
+          "x": 10.33,
+          "y": 5.6,
+          "w": 13.2,
+          "h": 6.0,
+          "alt": "",
+          "ad": {
+           "xd": [
+            [
+             "Day",
+             "Tickets"
+            ],
+            [
+             "Friday",
+             "80"
+            ],
+            [
+             "Saturday",
+             "210"
+            ],
+            [
+             "Sunday",
+             "190"
+            ]
+           ],
+           "xf": "tickets.xlsx",
+           "xm": "link"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Choose the right file first.</p>"
+    }
+   ],
+   "remember": [
+    "Embed when the numbers are final.",
+    "Link when the numbers still change."
+   ]
+  },
+  {
+   "id": "n-embed-an-excel-worksheet",
+   "lesson": "embed-an-excel-worksheet",
+   "title": "Embed an Excel Worksheet",
+   "intro": "<p>An embedded worksheet keeps the tools of Excel inside the slide.</p>",
+   "terms": [
+    {
+     "term": "Paste Special",
+     "say": "The command that lets you choose how to paste."
+    },
+    {
+     "term": "Worksheet object",
+     "say": "An Excel sheet inside a slide. Double-click it to edit it."
+    }
+   ],
+   "steps": [
+    "Double-click the worksheet.",
+    "Change the cells.",
+    "Click outside it to go back.",
+    "To delete it, click it once and press <kbd>Delete</kbd>."
+   ],
+   "powerpoint": {
+    "note": "Click outside the object to go back to the slide. To delete it, click it once and press <kbd>Delete</kbd>.",
+    "mouse": "Double-click the worksheet to open it in Excel"
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/embedded-worksheet.svg",
+     "alt": "On the left an embedded worksheet on a slide. On the right the same slide after a double-click: there are column letters and row numbers, and cell B2 is selected",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Change the fish",
+    "intro": "<p>Open the worksheet and type another number.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "How many fish?",
+       "pics": [
+        {
+         "pic": "sheet",
+         "x": 10.33,
+         "y": 5.6,
+         "w": 13.2,
+         "h": 6.0,
+         "alt": "",
+         "ad": {
+          "xd": [
+           [
+            "Tank",
+            "Fish"
+           ],
+           [
+            "Reef",
+            "80"
+           ],
+           [
+            "River",
+            "35"
+           ],
+           [
+            "Pond",
+            "12"
+           ]
+          ],
+          "xf": "fish.xlsx"
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "sheet"
+     ]
+    },
+    "explain": [
+     "The table is an Excel sheet.",
+     "The slide changes at once.",
+     "The file fish.xlsx stays the same."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Embedding a workbook with salaries to show one small table",
+     "why": "Everybody who gets the presentation can open all of it.",
+     "right": "Copy only the cells into a new workbook first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two more",
+     "task": "<p>Change cell <strong>B3</strong> to <strong>37</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How many fish?",
+        "pics": [
+         {
+          "pic": "sheet",
+          "x": 10.33,
+          "y": 5.6,
+          "w": 13.2,
+          "h": 6.0,
+          "alt": "",
+          "ad": {
+           "xd": [
+            [
+             "Tank",
+             "Fish"
+            ],
+            [
+             "Reef",
+             "80"
+            ],
+            [
+             "River",
+             "35"
+            ],
+            [
+             "Pond",
+             "12"
+            ]
+           ],
+           "xf": "fish.xlsx"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "sheet"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How many fish?",
+        "pics": [
+         {
+          "pic": "sheet",
+          "x": 10.33,
+          "y": 5.6,
+          "w": 13.2,
+          "h": 6.0,
+          "alt": "",
+          "ad": {
+           "xd": [
+            [
+             "Tank",
+             "Fish"
+            ],
+            [
+             "Reef",
+             "80"
+            ],
+            [
+             "River",
+             "37"
+            ],
+            [
+             "Pond",
+             "12"
+            ]
+           ],
+           "xf": "fish.xlsx"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Row 3 is the river.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Another name",
+     "task": "<p>The pond is a <strong>Lake</strong> now. Change cell A4.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How many fish?",
+        "pics": [
+         {
+          "pic": "sheet",
+          "x": 10.33,
+          "y": 5.6,
+          "w": 13.2,
+          "h": 6.0,
+          "alt": "",
+          "ad": {
+           "xd": [
+            [
+             "Tank",
+             "Fish"
+            ],
+            [
+             "Reef",
+             "80"
+            ],
+            [
+             "River",
+             "35"
+            ],
+            [
+             "Pond",
+             "12"
+            ]
+           ],
+           "xf": "fish.xlsx"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "sheet"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How many fish?",
+        "pics": [
+         {
+          "pic": "sheet",
+          "x": 10.33,
+          "y": 5.6,
+          "w": 13.2,
+          "h": 6.0,
+          "alt": "",
+          "ad": {
+           "xd": [
+            [
+             "Tank",
+             "Fish"
+            ],
+            [
+             "Reef",
+             "80"
+            ],
+            [
+             "River",
+             "35"
+            ],
+            [
+             "Lake",
+             "12"
+            ]
+           ],
+           "xf": "fish.xlsx"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>You can change words too.</p>"
+    }
+   ],
+   "remember": [
+    "Double-click the object to edit it in Excel.",
+    "The Excel file outside does not change."
+   ]
+  },
+  {
+   "id": "n-link-to-excel-and-update",
+   "lesson": "link-to-excel-and-update",
+   "title": "Link to Excel and Update",
+   "intro": "<p>A link shows the numbers of the Excel file. Update it before you present.</p>",
+   "terms": [
+    {
+     "term": "Update Now",
+     "say": "Brings the newest numbers of the file to the slide."
+    },
+    {
+     "term": "Automatic update",
+     "say": "PowerPoint asks to update the links when you open the presentation."
+    }
+   ],
+   "steps": [
+    "Choose <strong>File</strong> &gt; <strong>Info</strong> &gt; <strong>Edit Links to Files</strong>.",
+    "Click the link.",
+    "Click <strong>Update Now</strong>.",
+    "Choose <strong>Automatic</strong> or manual."
+   ],
+   "powerpoint": {
+    "path": "File > Info > Edit Links to Files",
+    "note": "The words are at the bottom right of the page. You see them only when the presentation has links. All the buttons for links are there: <strong>Update Now</strong>, <strong>Change Source</strong>, <strong>Break Link</strong> and <strong>Automatic Update</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/update-a-link.svg",
+     "alt": "The Excel file tickets.xlsx has a new number, 95. After Update Now, the slide shows 95 too. Automatic: PowerPoint asks when you open the presentation. Manual: you choose the moment",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A slide that follows a file",
+    "intro": "<p>Change the file in Open Worksheet. Then update the link.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Tickets this week",
+       "pics": [
+        {
+         "pic": "sheet",
+         "x": 10.33,
+         "y": 5.6,
+         "w": 13.2,
+         "h": 6.0,
+         "alt": "",
+         "ad": {
+          "xd": [
+           [
+            "Day",
+            "Tickets"
+           ],
+           [
+            "Friday",
+            "80"
+           ],
+           [
+            "Saturday",
+            "210"
+           ],
+           [
+            "Sunday",
+            "190"
+           ]
+          ],
+          "xf": "tickets.xlsx",
+          "xm": "link"
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "sheet",
+      "links"
+     ],
+     "ad": {
+      "fl": {
+       "tickets.xlsx": [
+        [
+         "Day",
+         "Tickets"
+        ],
+        [
+         "Friday",
+         "80"
+        ],
+        [
+         "Saturday",
+         "210"
+        ],
+        [
+         "Sunday",
+         "190"
+        ]
+       ]
+      }
+     }
+    },
+    "explain": [
+     "The slide shows the last update.",
+     "The file can be newer.",
+     "Update Now brings the new numbers."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing the new numbers on the slide",
+     "why": "You can make a mistake, and the next update takes them away.",
+     "right": "Update the link"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "New numbers",
+     "task": "<p>Update the link.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Tickets this week",
+        "pics": [
+         {
+          "pic": "sheet",
+          "x": 10.33,
+          "y": 5.6,
+          "w": 13.2,
+          "h": 6.0,
+          "alt": "",
+          "ad": {
+           "xd": [
+            [
+             "Day",
+             "Tickets"
+            ],
+            [
+             "Friday",
+             "80"
+            ],
+            [
+             "Saturday",
+             "210"
+            ],
+            [
+             "Sunday",
+             "190"
+            ]
+           ],
+           "xf": "tickets.xlsx",
+           "xm": "link"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "links"
+      ],
+      "ad": {
+       "fl": {
+        "tickets.xlsx": [
+         [
+          "Day",
+          "Tickets"
+         ],
+         [
+          "Friday",
+          "95"
+         ],
+         [
+          "Saturday",
+          "240"
+         ],
+         [
+          "Sunday",
+          "205"
+         ]
+        ]
+       }
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Tickets this week",
+        "pics": [
+         {
+          "pic": "sheet",
+          "x": 10.33,
+          "y": 5.6,
+          "w": 13.2,
+          "h": 6.0,
+          "alt": "",
+          "ad": {
+           "xd": [
+            [
+             "Day",
+             "Tickets"
+            ],
+            [
+             "Friday",
+             "95"
+            ],
+            [
+             "Saturday",
+             "240"
+            ],
+            [
+             "Sunday",
+             "205"
+            ]
+           ],
+           "xf": "tickets.xlsx",
+           "xm": "link"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Friday has 95 tickets now.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "You decide",
+     "task": "<p>Set the update to <strong>Manual</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Tickets this week",
+        "pics": [
+         {
+          "pic": "sheet",
+          "x": 10.33,
+          "y": 5.6,
+          "w": 13.2,
+          "h": 6.0,
+          "alt": "",
+          "ad": {
+           "xd": [
+            [
+             "Day",
+             "Tickets"
+            ],
+            [
+             "Friday",
+             "80"
+            ],
+            [
+             "Saturday",
+             "210"
+            ],
+            [
+             "Sunday",
+             "190"
+            ]
+           ],
+           "xf": "tickets.xlsx",
+           "xm": "link"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "links"
+      ],
+      "ad": {
+       "fl": {
+        "tickets.xlsx": [
+         [
+          "Day",
+          "Tickets"
+         ],
+         [
+          "Friday",
+          "80"
+         ],
+         [
+          "Saturday",
+          "210"
+         ],
+         [
+          "Sunday",
+          "190"
+         ]
+        ]
+       }
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Tickets this week",
+        "pics": [
+         {
+          "pic": "sheet",
+          "x": 10.33,
+          "y": 5.6,
+          "w": 13.2,
+          "h": 6.0,
+          "alt": "",
+          "ad": {
+           "xd": [
+            [
+             "Day",
+             "Tickets"
+            ],
+            [
+             "Friday",
+             "80"
+            ],
+            [
+             "Saturday",
+             "210"
+            ],
+            [
+             "Sunday",
+             "190"
+            ]
+           ],
+           "xf": "tickets.xlsx",
+           "xm": "link",
+           "xu": "man"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Now nothing changes during your talk.</p>"
+    }
+   ],
+   "remember": [
+    "Update the links before you present.",
+    "Keep the Excel file in the same folder."
+   ]
+  },
+  {
+   "id": "n-show-a-file-as-an-icon",
+   "lesson": "show-a-file-as-an-icon",
+   "title": "Show a File as an Icon",
+   "intro": "<p>Insert &gt; Object puts a whole file on a slide. As an icon, it needs little space.</p>",
+   "terms": [
+    {
+     "term": "Display as icon",
+     "say": "Shows a small picture and the file name, not the content."
+    },
+    {
+     "term": "Link to File",
+     "say": "Inserts a picture that stays outside the presentation."
+    }
+   ],
+   "steps": [
+    "Choose <strong>Insert</strong> &gt; <strong>Object</strong>.",
+    "Choose <strong>Create from file</strong> and find the file.",
+    "Tick <strong>Display as icon</strong>.",
+    "Tick <strong>Link</strong> only if the file will change."
+   ],
+   "powerpoint": {
+    "path": "Insert > Object > Create from file",
+    "note": "Click <strong>Browse</strong> and choose the file. The ticks <strong>Link</strong> and <strong>Display as icon</strong> are in the same window."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/table-or-icon.svg",
+     "alt": "On the left a worksheet as a big table that fills the slide. On the right the same file as a small icon with the name costs.xlsx",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A file behind an icon",
+    "intro": "<p>Take the tick away and look at the table.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Questions about money?",
+       "pics": [
+        {
+         "pic": "sheet",
+         "x": 14.43,
+         "y": 5.6,
+         "w": 5,
+         "h": 5,
+         "alt": "",
+         "ad": {
+          "xd": [
+           [
+            "Item",
+            "Cost"
+           ],
+           [
+            "Food",
+            "900"
+           ],
+           [
+            "Glass",
+            "340"
+           ],
+           [
+            "Pumps",
+            "610"
+           ]
+          ],
+          "xf": "costs.xlsx",
+          "xi": true
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "svgicon"
+     ],
+     "ad": {
+      "fl": {
+       "costs.xlsx": [
+        [
+         "Item",
+         "Cost"
+        ],
+        [
+         "Food",
+         "900"
+        ],
+        [
+         "Glass",
+         "340"
+        ],
+        [
+         "Pumps",
+         "610"
+        ]
+       ]
+      }
+     }
+    },
+    "explain": [
+     "The icon shows the file name.",
+     "The slide has a lot of free space.",
+     "In PowerPoint, a double-click opens it."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Copying a long list into tiny text",
+     "why": "Nobody can read it.",
+     "right": "Use an icon, or give people a paper"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Back to a table",
+     "task": "<p>This list is short. Show it as a table, not as an icon.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Costs",
+        "pics": [
+         {
+          "pic": "sheet",
+          "x": 10.33,
+          "y": 5.6,
+          "w": 13.2,
+          "h": 6,
+          "alt": "",
+          "ad": {
+           "xd": [
+            [
+             "Item",
+             "Cost"
+            ],
+            [
+             "Food",
+             "900"
+            ],
+            [
+             "Glass",
+             "340"
+            ],
+            [
+             "Pumps",
+             "610"
+            ]
+           ],
+           "xf": "costs.xlsx",
+           "xi": true
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "svgicon"
+      ],
+      "ad": {
+       "fl": {
+        "costs.xlsx": [
+         [
+          "Item",
+          "Cost"
+         ],
+         [
+          "Food",
+          "900"
+         ],
+         [
+          "Glass",
+          "340"
+         ],
+         [
+          "Pumps",
+          "610"
+         ]
+        ]
+       }
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Costs",
+        "pics": [
+         {
+          "pic": "sheet",
+          "x": 10.33,
+          "y": 5.6,
+          "w": 13.2,
+          "h": 6,
+          "alt": "",
+          "ad": {
+           "xd": [
+            [
+             "Item",
+             "Cost"
+            ],
+            [
+             "Food",
+             "900"
+            ],
+            [
+             "Glass",
+             "340"
+            ],
+            [
+             "Pumps",
+             "610"
+            ]
+           ],
+           "xf": "costs.xlsx"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Take the tick away.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "A linked picture",
+     "task": "<p>Insert <strong>lighthouse.png</strong> with <strong>Link to File</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "By the sea"
+       }
+      ],
+      "adv": [
+       "picfile"
+      ],
+      "ad": {
+       "pf": [
+        "lighthouse",
+        "octopus"
+       ]
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "By the sea",
+        "pics": [
+         {
+          "pic": "lighthouse",
+          "x": 12,
+          "y": 5,
+          "w": 9,
+          "h": 12,
+          "alt": "A lighthouse",
+          "ad": {
+           "pl": "link"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The presentation stays small.</p>"
+    }
+   ],
+   "remember": [
+    "Use an icon for long lists that only some people need.",
+    "A linked picture is lost if you send only the presentation."
+   ]
+  },
+  {
+   "id": "n-repair-and-break-links",
+   "lesson": "repair-and-break-links",
+   "title": "Repair and Break Links",
+   "intro": "<p>All the links are in one list. There you repair them or end them.</p>",
+   "terms": [
+    {
+     "term": "Change Source",
+     "say": "Tells PowerPoint where the file is now."
+    },
+    {
+     "term": "Break Link",
+     "say": "Takes the link away. The numbers stay as a picture."
+    }
+   ],
+   "steps": [
+    "Choose <strong>File</strong> &gt; <strong>Info</strong> &gt; <strong>Edit Links to Files</strong>.",
+    "Click the link with the problem.",
+    "Choose <strong>Change Source</strong> and find the file.",
+    "Before you share: <strong>Update Now</strong>, then <strong>Break Link</strong>."
+   ],
+   "powerpoint": {
+    "path": "File > Info > Edit Links to Files",
+    "note": "The words are at the bottom right of the page. You see them only when the presentation has links. All the buttons for links are there: <strong>Update Now</strong>, <strong>Change Source</strong>, <strong>Break Link</strong> and <strong>Automatic Update</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/broken-link.svg",
+     "alt": "The link between prices.xlsx and the slide is lost, because the file has a new name or a new folder. Change Source: show PowerPoint the right file. Break Link: keep the numbers as a picture",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two links",
+    "intro": "<p>One of them is lost. Repair it.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Tickets",
+       "pics": [
+        {
+         "pic": "sheet",
+         "x": 10.33,
+         "y": 5.6,
+         "w": 13.2,
+         "h": 6.0,
+         "alt": "",
+         "ad": {
+          "xd": [
+           [
+            "Day",
+            "Tickets"
+           ],
+           [
+            "Friday",
+            "80"
+           ],
+           [
+            "Saturday",
+            "210"
+           ],
+           [
+            "Sunday",
+            "190"
+           ]
+          ],
+          "xf": "tickets-old.xlsx",
+          "xm": "link"
+         }
+        }
+       ]
+      },
+      {
+       "layout": "only",
+       "title": "Costs",
+       "pics": [
+        {
+         "pic": "sheet",
+         "x": 10.33,
+         "y": 5.6,
+         "w": 13.2,
+         "h": 6.0,
+         "alt": "",
+         "ad": {
+          "xd": [
+           [
+            "Item",
+            "Cost"
+           ],
+           [
+            "Food",
+            "900"
+           ],
+           [
+            "Glass",
+            "340"
+           ],
+           [
+            "Pumps",
+            "610"
+           ]
+          ],
+          "xf": "costs.xlsx",
+          "xm": "link"
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "links"
+     ],
+     "ad": {
+      "fl": {
+       "tickets.xlsx": [
+        [
+         "Day",
+         "Tickets"
+        ],
+        [
+         "Friday",
+         "95"
+        ],
+        [
+         "Saturday",
+         "240"
+        ],
+        [
+         "Sunday",
+         "205"
+        ]
+       ],
+       "costs.xlsx": [
+        [
+         "Item",
+         "Cost"
+        ],
+        [
+         "Food",
+         "900"
+        ],
+        [
+         "Glass",
+         "340"
+        ],
+        [
+         "Pumps",
+         "610"
+        ]
+       ]
+      }
+     }
+    },
+    "explain": [
+     "The list shows the slide and the file.",
+     "Slide 1: file not found.",
+     "Slide 2: OK."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Sending a presentation with links and no files",
+     "why": "People see a message about lost files, and old numbers.",
+     "right": "Break the links, or send all the files"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Cut it",
+     "task": "<p>Break the link.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Costs",
+        "pics": [
+         {
+          "pic": "sheet",
+          "x": 10.33,
+          "y": 5.6,
+          "w": 13.2,
+          "h": 6.0,
+          "alt": "",
+          "ad": {
+           "xd": [
+            [
+             "Item",
+             "Cost"
+            ],
+            [
+             "Food",
+             "900"
+            ],
+            [
+             "Glass",
+             "340"
+            ],
+            [
+             "Pumps",
+             "610"
+            ]
+           ],
+           "xf": "costs.xlsx",
+           "xm": "link"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "links"
+      ],
+      "ad": {
+       "fl": {
+        "costs.xlsx": [
+         [
+          "Item",
+          "Cost"
+         ],
+         [
+          "Food",
+          "900"
+         ],
+         [
+          "Glass",
+          "340"
+         ],
+         [
+          "Pumps",
+          "610"
+         ]
+        ]
+       }
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Costs",
+        "pics": [
+         {
+          "pic": "sheet",
+          "x": 10.33,
+          "y": 5.6,
+          "w": 13.2,
+          "h": 6.0,
+          "alt": "",
+          "ad": {
+           "xd": [
+            [
+             "Item",
+             "Cost"
+            ],
+            [
+             "Food",
+             "900"
+            ],
+            [
+             "Glass",
+             "340"
+            ],
+            [
+             "Pumps",
+             "610"
+            ]
+           ],
+           "xf": "costs.xlsx",
+           "xm": "pic"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The numbers stay on the slide.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The right file",
+     "task": "<p>Change the source to <strong>costs.xlsx</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Costs",
+        "pics": [
+         {
+          "pic": "sheet",
+          "x": 10.33,
+          "y": 5.6,
+          "w": 13.2,
+          "h": 6.0,
+          "alt": "",
+          "ad": {
+           "xd": [
+            [
+             "Item",
+             "Cost"
+            ],
+            [
+             "Food",
+             "900"
+            ],
+            [
+             "Glass",
+             "340"
+            ],
+            [
+             "Pumps",
+             "610"
+            ]
+           ],
+           "xf": "costs-2.xlsx",
+           "xm": "link"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "links"
+      ],
+      "ad": {
+       "fl": {
+        "tickets.xlsx": [
+         [
+          "Day",
+          "Tickets"
+         ],
+         [
+          "Friday",
+          "80"
+         ],
+         [
+          "Saturday",
+          "210"
+         ],
+         [
+          "Sunday",
+          "190"
+         ]
+        ],
+        "costs.xlsx": [
+         [
+          "Item",
+          "Cost"
+         ],
+         [
+          "Food",
+          "900"
+         ],
+         [
+          "Glass",
+          "340"
+         ],
+         [
+          "Pumps",
+          "610"
+         ]
+        ]
+       }
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Costs",
+        "pics": [
+         {
+          "pic": "sheet",
+          "x": 10.33,
+          "y": 5.6,
+          "w": 13.2,
+          "h": 6.0,
+          "alt": "",
+          "ad": {
+           "xd": [
+            [
+             "Item",
+             "Cost"
+            ],
+            [
+             "Food",
+             "900"
+            ],
+            [
+             "Glass",
+             "340"
+            ],
+            [
+             "Pumps",
+             "610"
+            ]
+           ],
+           "xf": "costs.xlsx",
+           "xm": "link"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Do not choose tickets.xlsx.</p>"
+    }
+   ],
+   "remember": [
+    "File moved: Change Source.",
+    "Sending the file to others: Break Link."
+   ]
+  },
+  {
+   "id": "n-reuse-slides-and-word-outlines",
+   "lesson": "reuse-slides-and-word-outlines",
+   "title": "Reuse Slides and Word Outlines",
+   "intro": "<p>Reuse Slides copies slides from another file. Slides from Outline reads the headings of a Word file.</p>",
+   "terms": [
+    {
+     "term": "Reuse Slides",
+     "say": "The command that copies slides from another presentation."
+    },
+    {
+     "term": "Keep source formatting",
+     "say": "The slide keeps the look of its old presentation."
+    },
+    {
+     "term": "Slides from Outline",
+     "say": "Makes slides from the headings of a Word file."
+    }
+   ],
+   "steps": [
+    "Select the slide before the new ones.",
+    "Choose <strong>Home</strong> &gt; <strong>New Slide</strong>.",
+    "Choose <strong>Reuse Slides</strong> or <strong>Slides from Outline</strong>.",
+    "Find the file.",
+    "Check the look of the new slides."
+   ],
+   "powerpoint": {
+    "path": "Home > New Slide > Reuse Slides",
+    "note": "In some versions, the pane shows a tick <strong>Keep source formatting</strong> at the bottom. In others, right-click the slide. <strong>Slides from Outline</strong> is in the same list. In the Word file, use the styles <strong>Heading 1</strong> and <strong>Heading 2</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/headings-to-slides.svg",
+     "alt": "A Word file on the left and two slides on the right. The Heading 1 lines Feeding times and Our shop become slide titles. The Heading 2 lines become bullets. The normal text, Please be quiet, is left out",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two other files",
+    "intro": "<p>Insert slides and look at the order.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Welcome to the aquarium",
+       "subtitle": "New show",
+       "skin": "th:harbour"
+      },
+      {
+       "layout": "content",
+       "title": "Thank you",
+       "body": [
+        "Come again"
+       ],
+       "skin": "th:harbour"
+      }
+     ],
+     "adv": [
+      "reuse",
+      "outline"
+     ],
+     "tools": [
+      "move",
+      "delete"
+     ],
+     "ad": {
+      "op": {
+       "old-show.pptx": [
+        {
+         "layout": "title",
+         "title": "Welcome to 2019",
+         "subtitle": "Old show",
+         "skin": "th:sunset"
+        },
+        {
+         "layout": "content",
+         "title": "Stay safe",
+         "body": [
+          "Do not run",
+          "Do not climb"
+         ],
+         "skin": "th:sunset"
+        },
+        {
+         "layout": "content",
+         "title": "Where is the exit?",
+         "body": [
+          "Left of the shop"
+         ],
+         "skin": "th:sunset"
+        }
+       ]
+      },
+      "wo": {
+       "visit.docx": [
+        [
+         "Feeding times",
+         1
+        ],
+        [
+         "Penguins at 11",
+         2
+        ],
+        [
+         "Otters at 2",
+         2
+        ],
+        [
+         "Please be quiet.",
+         0
+        ],
+        [
+         "Our shop",
+         1
+        ],
+        [
+         "Books",
+         2
+        ],
+        [
+         "Toys",
+         2
+        ]
+       ]
+      }
+     }
+    },
+    "explain": [
+     "The new slides are blue like the others.",
+     "Each Heading 1 is a title.",
+     "Normal text does not come along."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing the slides again from a paper",
+     "why": "It takes a long time, and new mistakes come in.",
+     "right": "Reuse the slides"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One slide",
+     "task": "<p>Insert <strong>Stay safe</strong> after slide 1, without the tick.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Welcome to the aquarium",
+        "subtitle": "New show",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Thank you",
+        "body": [
+         "Come again"
+        ],
+        "skin": "th:harbour"
+       }
+      ],
+      "adv": [
+       "reuse"
+      ],
+      "ad": {
+       "op": {
+        "old-show.pptx": [
+         {
+          "layout": "title",
+          "title": "Welcome to 2019",
+          "subtitle": "Old show",
+          "skin": "th:sunset"
+         },
+         {
+          "layout": "content",
+          "title": "Stay safe",
+          "body": [
+           "Do not run",
+           "Do not climb"
+          ],
+          "skin": "th:sunset"
+         },
+         {
+          "layout": "content",
+          "title": "Where is the exit?",
+          "body": [
+           "Left of the shop"
+          ],
+          "skin": "th:sunset"
+         }
+        ]
+       }
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Welcome to the aquarium",
+        "subtitle": "New show",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Stay safe",
+        "body": [
+         "Do not run",
+         "Do not climb"
+        ],
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Thank you",
+        "body": [
+         "Come again"
+        ],
+        "skin": "th:harbour"
+       }
+      ]
+     },
+     "explain": "<p>It is blue, like the new show.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "From Word",
+     "task": "<p>Insert the slides from visit.docx after slide 1.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Welcome to the aquarium",
+        "subtitle": "New show",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Thank you",
+        "body": [
+         "Come again"
+        ],
+        "skin": "th:harbour"
+       }
+      ],
+      "adv": [
+       "outline"
+      ],
+      "ad": {
+       "wo": {
+        "visit.docx": [
+         [
+          "Feeding times",
+          1
+         ],
+         [
+          "Penguins at 11",
+          2
+         ],
+         [
+          "Otters at 2",
+          2
+         ],
+         [
+          "Please be quiet.",
+          0
+         ],
+         [
+          "Our shop",
+          1
+         ],
+         [
+          "Books",
+          2
+         ],
+         [
+          "Toys",
+          2
+         ]
+        ]
+       }
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Welcome to the aquarium",
+        "subtitle": "New show",
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Feeding times",
+        "body": [
+         "Penguins at 11",
+         "Otters at 2"
+        ],
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Our shop",
+        "body": [
+         "Books",
+         "Toys"
+        ],
+        "skin": "th:harbour"
+       },
+       {
+        "layout": "content",
+        "title": "Thank you",
+        "body": [
+         "Come again"
+        ],
+        "skin": "th:harbour"
+       }
+      ]
+     },
+     "explain": "<p>Two headings, two slides.</p>"
+    }
+   ],
+   "remember": [
+    "Heading 1 makes a slide, Heading 2 makes a bullet.",
+    "Tick Keep source formatting only if the old look is right."
+   ]
+  }
+ ]
+}

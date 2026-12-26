@@ -1370,7 +1370,7 @@
       if (j[1] === "Notes") { slides[i] = withExtra(slides[i], { no: j[3].replace(/ \/ /g, "\n") }); return; }
       j[3].split(" + ").forEach(function (name) { var k = objAt(slides[i], name); if (k < 0) { throw new Error("Something that is not on the slide: " + j[0]); } slides[i] = withPics(slides[i], orderObjs(slides[i].pics, [k], true)); });
     });
-    after.forEach(function (f) { slides = f(slides); });
+    after.forEach(function (f) { slides = f(slides, start._ad); });
     ends.forEach(function (f) { Object.assign(did, f(slides, did, start._ad)); });
     ["pv", "re"].forEach(function (k) { if (did[k]) { did[k] = [[1, slides.length, slides.length]]; } });
     if (did.pdf) { did.pdf.text = deckText(slides); }

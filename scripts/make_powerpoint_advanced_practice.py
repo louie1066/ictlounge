@@ -655,9 +655,105 @@ def image_of(part, blob):
 OBJECT.append(chart_looks)
 
 
+# Section 6: embedded and linked Excel files, a file as an icon, and the files that a learner needs for the practice
+def workbook(cells):
+    import io
+    from openpyxl import Workbook
+    from openpyxl.styles import Font, PatternFill
+    wb = Workbook()
+    ws = wb.active
+    for r, row in enumerate(cells, 1):
+        for c, v in enumerate(row, 1):
+            x = ws.cell(r, c, float(v) if re.fullmatch(r"\d+\.\d+", v) else int(v) if v.isdigit() else v)
+            if r == 1:
+                x.font, x.fill = Font(bold=True, color="FFFFFF"), PatternFill("solid", fgColor="14532D")
+            ws.column_dimensions[x.column_letter].width = 18
+    b = io.BytesIO()
+    wb.save(b)
+    return b.getvalue()
+
+
+def outline_doc(rows):
+    import io
+    from docx import Document
+    d = Document()
+    d.core_properties.author = "ComputeLounge"
+    for words, lv in rows:
+        d.add_paragraph(words, style=f"Heading {lv}" if lv else "Normal")
+    b = io.BytesIO()
+    d.save(b)
+    return b.getvalue()
+
+
+def cells_svg(cells, w, h):   # what the slide shows of a worksheet
+    n, cw, ch = len(cells[0]), w * 40 / len(cells[0]), h * 40 / len(cells)
+    esc = lambda s: s.replace("&", "&amp;").replace("<", "&lt;")   # noqa: E731
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w * 40:g} {h * 40:g}" font-family="Arial">']
+    for r, row in enumerate(cells):
+        for c, v in enumerate(row[:n]):
+            num = r and re.fullmatch(r"[\d.,% ]+", v)
+            out.append(f'<rect x="{c * cw:g}" y="{r * ch:g}" width="{cw:g}" height="{ch:g}" fill="{"#ffffff" if r else "#14532d"}" stroke="#94a3b8" stroke-width="2"/><text x="{(c + 1) * cw - 14 if num else c * cw + 14:g}" y="{r * ch + ch * 0.66:g}" font-size="{ch * 0.42:g}" text-anchor="{"end" if num else "start"}" '
+                       f'fill="{"#1f2937" if r else "#ffffff"}"{"" if r else " font-weight=\'700\'"}>{esc(v)}</text>')
+    return "".join(out) + "</svg>"
+
+
+def icon_svg(name):
+    word = name.endswith(".docx")
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" font-family="Arial"><path d="M26 6H62L78 22V70H26Z" fill="#ffffff" stroke="#475569" stroke-width="3"/><path d="M62 6V22H78" fill="none" stroke="#475569" stroke-width="3"/><rect x="16" y="32" width="38" height="28" fill="{"#1d4ed8" if word else "#15803d"}"/>'
+            f'<text x="35" y="53" font-size="21" font-weight="700" text-anchor="middle" fill="#ffffff">{"W" if word else "X"}</text><text x="50" y="90" font-size="{min(15, 165 / len(name)):g}" text-anchor="middle" fill="#1f2937">{name}</text></svg>')
+
+
+NOW = {}   # the project that is being written: its ad
+
+
+def sheet(s, p):
+    import io
+    from pptx.enum.shapes import PROG_ID
+    a = p["ad"]
+    name, icon = a["xf"], a.get("xi") or not a.get("xd")
+    word = name.endswith(".docx")
+    look = png(icon_svg(name) if icon else cells_svg(a["xd"], p["w"], p["h"]), 600 if icon else 1200)
+    place = [Cm(p[k]) for k in "xywh"]
+    if a.get("xm") == "pic":
+        return s.shapes.add_picture(look, *place)
+    data = outline_doc(NOW.get("wo", {}).get(name) or [(name.rsplit(".", 1)[0].capitalize(), 1), ("Wear a helmet.", 0), ("Bring the bike back before six.", 0)]) if word else workbook(a["xd"])
+    o = s.shapes.add_ole_object(io.BytesIO(data), PROG_ID.DOCX if word else PROG_ID.XLSX, *place, icon_file=look)
+    ole = o._element.find(".//" + qn("p:oleObj"))
+    if not icon:
+        ole.attrib.pop("showAsIcon", None)
+    if a.get("xm") == "link":
+        ole.remove(ole.find(qn("p:embed")))
+        old = ole.get(qn("r:id"))
+        rid = s.part.relate_to(name, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/oleObject", is_external=True)
+        ole.set(qn("r:id"), rid)
+        ole.insert(0, etree.fromstring(f'<p:link {PNS}' + ('' if a.get("xu") == "man" else ' updateAutomatic="1"') + "/>"))
+        s.part.drop_rel(old) if old != rid else None
+    return o
+
+
+OWN["sheet"] = sheet
+
+
+def learner_files(n, ad):   # section-6-tickets.xlsx and so on: the files that the project uses
+    for name, cells in (ad.get("fl") or {}).items():
+        (OUT / f"section-{n}-{name}").write_bytes(workbook(cells))
+    for name in ad.get("wf") or []:
+        (OUT / f"section-{n}-{name}").write_bytes(outline_doc([(name.rsplit(".", 1)[0].capitalize(), 1), ("Wear a helmet.", 0), ("Bring the bike back before six.", 0)]))
+    for name, rows in (ad.get("wo") or {}).items():
+        (OUT / f"section-{n}-{name}").write_bytes(outline_doc(rows))
+    for name, slides in (ad.get("op") or {}).items():
+        d = new_deck(name.rsplit(".", 1)[0].replace("-", " ").capitalize())
+        for x in slides:
+            add(d, LAYS[x["layout"]], x["title"], x.get("body") or ([x["subtitle"]] if x.get("subtitle") else []), [])
+        basic.save(d, f"section-{n}-{name}")
+
+
 def main(n):
     data = json.loads(subprocess.run(["node", "scripts/dump_powerpoint_advanced.js", str(n)], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
     title = data["title"].replace("Project: ", "")
+    NOW.clear()
+    NOW.update(data["start"]["ad"])
+    learner_files(n, data["start"]["ad"])
     build(data["start"], f"{title} (practice)", f"section-{n}-practice.pptx")
     build(data["end"], f"{title} (model answer)", f"section-{n}-model-answer.pptx")
 

@@ -305,6 +305,46 @@ def section_5():
          ("After", ["The title says it", "One colour", "shows it"], lambda x, y: [rect(x, y, 260, 170), text(x + 130, y + 24, "Friday is our quiet day", size=18, bold=True), *bars(x + 14, y + 50, 232, 110, [0.8, 0.9, 0.75, 0.3], "#94a3b8", 0.4, (3, "#c2410c"))]))
 
 
+def paper(x, y, s, col="#15803d", letter="X", w=92, h=112, size=17):   # a file with its name under it
+    return [path(f"M{x} {y}H{x + w - 24}L{x + w} {y + 24}V{y + h}H{x}Z", "#ffffff"), path(f"M{x + w - 24} {y}V{y + 24}H{x + w}", "none"), rect(x - 10, y + 40, 52, 40, col, col), text(x + 16, y + 69, letter, size=26, bold=True, fill="#ffffff"), text(x + w / 2, y + h + 24, s, size=size, bold=True)]
+
+
+def cells(x, y, rows, w=60, h=28, size=17):
+    return [n for r, row in enumerate(rows) for c, v in enumerate(row) for n in (rect(x + c * w, y + r * h, w, h, "#14532d" if r == 0 else "#ffffff", LINE, 1, 0), text(x + c * w + w / 2, y + r * h + h * 0.72, v, size=size, bold=r == 0, fill="#ffffff" if r == 0 else INK))]
+
+
+def section_6():
+    cover("section-6-data-from-other-files", "An Excel file and a Word file with arrows to a slide that has a small table", [
+        *paper(40, 40, "prices.xlsx", size=20), *paper(40, 196, "plan.docx", "#1d4ed8", "W", h=96, size=20), arrow("M142 96H318V130", width=5), arrow("M142 246H172", width=5),
+        *slide(176, 134, 284, 76 + 100, "Bike prices", True, 22), *cells(228, 190, [["Bike", "Day"], ["Blue", "12"], ["Red", "15"]], 90, 32, 20)])
+    p = [head("Paste, embed or link?")]
+    for k, (n, a, b) in enumerate([("Paste", "A normal table on the slide", "No Excel tools any more"), ("Embed", "A copy of the Excel file inside", "Double-click: Excel opens in the slide"), ("Link", "The slide shows the file", "The file changes, the slide follows")]):
+        y = 58 + k * 134
+        p += [box(20, y, 600, 122, COLS[k]), left(250, y + 42, n, 25, bold=True), left(250, y + 74, a, 20), left(250, y + 102, b, 20)]
+        p += [*slide(48, y + 18, 150, 88)] + cells(68, y + 34, [["A", "B"], ["2", "5"]], 55, 28) if k == 0 else [*slide(48, y + 18, 150, 88), rect(66, y + 28, 114, 68, "#dcfce7", "#15803d", 3)] + cells(74, y + 36, [["A", "B"], ["2", "5"]], 49, 26) if k == 1 else [rect(34, y + 26, 54, 70, "#ffffff"), rect(26, y + 48, 32, 28, "#15803d", "#15803d"), text(42, y + 69, "X", size=19, bold=True, fill="#fff"), arrow(f"M92 {y + 62}H122", width=4), *slide(128, y + 22, 100, 78)] + cells(140, y + 34, [["A", "B"], ["2", "5"]], 38, 26)
+    write("paste-embed-link", "Paste: a normal table on the slide, with no Excel tools any more. Embed: a copy of the Excel file is inside the slide, and a double-click opens Excel there. Link: the slide shows the file. When the file changes, the slide follows", p)
+    pair("embedded-worksheet", "On the left an embedded worksheet on a slide. On the right the same slide after a double-click: there are column letters and row numbers, and cell B2 is selected", "Double-click to edit",
+         ("One click", ["Move it", "or make it bigger"], lambda x, y: [rect(x, y, 260, 170), *cells(x + 40, y + 40, [["Tank", "Fish"], ["Reef", "80"], ["River", "35"]], 90, 32, 19)]),
+         ("Double-click", ["Excel opens here", "Click outside to go back"], lambda x, y: [rect(x, y, 260, 170), rect(x + 30, y + 14, 204, 136, "#dcfce7", "#15803d", 3), *[text(x + 103 + i * 84, y + 36, c, size=18) for i, c in enumerate("AB")], *[text(x + 46, y + 66 + i * 32, str(i + 1), size=18) for i in range(3)], *cells(x + 60, y + 44, [["Tank", "Fish"], ["Reef", "80"], ["River", "35"]], 84, 32, 19), rect(x + 144, y + 76, 84, 32, "none", "#15803d", 4)]))
+    p = [head("The file changes, the slide follows"), *paper(54, 84, "tickets.xlsx"), *cells(20, 252, [["Day", "Sold"], ["Fri", "95"]], 80, 32, 19), text(100, 344, "New number in Excel", size=18), arrow("M206 180H400", width=6), text(303, 160, "Update Now", size=21, bold=True)]
+    p += [*slide(412, 84, 208, 170, "Tickets", True, 21), *cells(436, 134, [["Day", "Sold"], ["Fri", "95"]], 80, 36, 20), text(516, 290, "New number on the slide", size=18)]
+    write("update-a-link", "The Excel file tickets.xlsx has a new number, 95. After Update Now, the slide shows 95 too. Automatic: PowerPoint asks when you open the presentation. Manual: you choose the moment", p + [box(20, 372, 600, 88, AMBER), left(44, 406, "Automatic: PowerPoint asks when you open the file.", 20), left(44, 438, "Manual: you click Update Now.", 20)])
+    pair("table-or-icon", "On the left a worksheet as a big table that fills the slide. On the right the same file as a small icon with the name costs.xlsx", "Table or icon?",
+         ("As a table", ["Everybody sees it", "Good for small tables"], lambda x, y: [rect(x, y, 260, 170), *cells(x + 20, y + 18, [["Item", "Cost"], ["Food", "900"], ["Glass", "340"], ["Pumps", "610"]], 110, 33, 19)]),
+         ("As an icon", ["Double-click opens it", "Good for long lists"], lambda x, y: [rect(x, y, 260, 170), *paper(x + 90, y + 16, "costs.xlsx")]))
+    p = [head("When a link is lost"), *paper(60, 80, "prices.xlsx"), path("M176 140H270M330 140H420", "none", RED[1], 6), path("M284 116L316 164M316 116L284 164", "none", RED[1], 7), *slide(430, 76, 180, 126, "Prices", False, 20), text(520, 170, "not found", size=20, bold=True, fill=RED[1]), text(320, 254, "The file has a new name or a new folder.", size=21)]
+    for k, (n, s) in enumerate([("Change Source", "Show PowerPoint the right file"), ("Break Link", "Keep the numbers as a picture")]):
+        p += [box(40, 280 + k * 86, 560, 74, COLS[k]), left(64, 326 + k * 86, n, 23, bold=True), left(252, 326 + k * 86, s, 21)]
+    write("broken-link", "The link between prices.xlsx and the slide is lost, because the file has a new name or a new folder. Change Source: show PowerPoint the right file. Break Link: keep the numbers as a picture", p)
+    p = [head("Take a slide from another file")]
+    p += [text(130, 76, "old-show.pptx", size=20, bold=True)] + [n for i, s in enumerate(["Welcome", "Safety", "Map"]) for n in slide(50, 92 + i * 104, 160, 92, s, i == 1, 20, "#fde68a")] + [arrow("M218 242H392", width=6), text(305, 224, "Reuse", size=21, bold=True)]
+    p += [text(510, 76, "new-show.pptx", size=20, bold=True)] + [n for i, (s, f) in enumerate([("Hello", "#ffffff"), ("Safety", "#ffffff"), ("Thank you", "#ffffff")]) for n in slide(430, 92 + i * 104, 160, 92, s, i == 1, 20, f)]
+    write("reuse-a-slide", "The slide Safety from old-show.pptx goes into new-show.pptx. It gets the look of the new show. With Keep source formatting, it keeps its old yellow look", p + [text(320, 426, "It gets the new look.", size=20), text(320, 456, "Keep source formatting: it keeps the old look.", size=20)])
+    p = [head("Headings become slides"), rect(24, 60, 270, 380, "#ffffff"), left(44, 98, "Feeding times", 23, bold=True), left(66, 134, "Penguins at 11", 19), left(66, 164, "Otters at 2", 19), left(44, 196, "Please be quiet.", 17), left(44, 250, "Our shop", 23, bold=True), left(66, 286, "Books", 19), left(66, 316, "Toys", 19),
+         arrow("M302 220H346", width=6), *slide(356, 66, 260, 160, "Feeding times", True, 22), left(384, 142, "\u2022 Penguins at 11", 20), left(384, 176, "\u2022 Otters at 2", 20), *slide(356, 246, 260, 150, "Our shop", True, 22), left(384, 322, "\u2022 Books", 20), left(384, 356, "\u2022 Toys", 20)]
+    write("headings-to-slides", "A Word file on the left and two slides on the right. The Heading 1 lines Feeding times and Our shop become slide titles. The Heading 2 lines become bullets. The normal text, Please be quiet, is left out", p + [text(486, 432, "Normal text is left out", size=19)])
+
+
 for _n in range(1, 12):
     if f"section_{_n}" in globals():
         globals()[f"section_{_n}"]()
