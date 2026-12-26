@@ -51,7 +51,7 @@
     {
      "type": "learn",
      "title": "Make a style for flat numbers",
-     "html": "<ol><li>Select <strong>A7</strong>. Click <strong>New Style</strong>.</li><li>Name: <strong>Flat Code</strong>. Style type: <strong>Character</strong>. Tick <strong>Bold</strong> and choose the color <strong>Dark Blue</strong>. Click <strong>OK</strong>.</li><li>Select <strong>B12</strong>. Click <strong>Styles</strong> and choose <strong>a Flat Code</strong>.</li><li>Click <strong>Modify Style</strong> &gt; <strong>Flat Code</strong> and choose Purple. What happens?</li></ol>",
+     "html": "<ol><li>Select <strong>A7</strong>. Click <strong>New Style</strong>.</li><li>Name: <strong>Flat Code</strong>. Style type: <strong>Character</strong>. Tick <strong>Bold</strong> and choose the colour <strong>Dark Blue</strong>. Click <strong>OK</strong>.</li><li>Select <strong>B12</strong>. Click <strong>Styles</strong> and choose <strong>a Flat Code</strong>.</li><li>Click <strong>Modify Style</strong> &gt; <strong>Flat Code</strong> and choose Purple. What happens?</li></ol>",
      "doc": {
       "paras": [
        {
@@ -303,7 +303,7 @@
       {
        "type": "style_has",
        "label": "Clock is a character style, bold and dark red",
-       "fail": "Your document {got}. Look at the type and the color.",
+       "fail": "Your document {got}. Look at the type and the colour.",
        "style": "Clock",
        "is": {
         "type": "Character",
@@ -908,11 +908,11 @@
     {
      "type": "learn",
      "title": "Eleven tables, eleven looks",
-     "html": "<p>In our handbook every table is different: one is gray, one has no lines, one is red. A <strong>table style</strong> keeps the colors, the borders and the header row. You use it with one click.</p><!--term--><!--term--><!--term-->",
+     "html": "<p>In our handbook every table is different: one is grey, one has no lines, one is red. A <strong>table style</strong> keeps the colours, the borders and the header row. You use it with one click.</p><!--term--><!--term--><!--term-->",
      "terms": [
       {
        "word": "Table style",
-       "say": "A saved look for tables: colors, borders and the header row."
+       "say": "A saved look for tables: colours, borders and the header row."
       },
       {
        "word": "Header row",
@@ -920,7 +920,7 @@
       },
       {
        "word": "Banded rows",
-       "say": "Every second row has another color, so that long rows are easy to read."
+       "say": "Every second row has another colour, so that long rows are easy to read."
       }
      ],
      "image": {
@@ -1078,7 +1078,7 @@
     {
      "type": "quiz",
      "title": "Predict the result",
-     "ask": "Twelve tables have the style GR Table. You change the header color in the style. How many tables change?",
+     "ask": "Twelve tables have the style GR Table. You change the header colour in the style. How many tables change?",
      "options": [
       "All twelve",
       "Only the first one",
@@ -1093,7 +1093,7 @@
      "ask": "Complete the sentences.",
      "code": [
       "The names of the columns are in the [[header]] row.",
-      "Every second row has a color: [[banded]] rows.",
+      "Every second row has a colour: [[banded]] rows.",
       "You choose a style under Table [[Design]]."
      ],
      "extra": [
@@ -1419,7 +1419,7 @@
     {
      "type": "code",
      "title": "Your turn: a green table style",
-     "html": "<ol><li>Make the table style <strong>GR Green</strong>: header row <strong>Green</strong> and Bold, banded rows <strong>No Color</strong>, borders <strong>Top and bottom of each row</strong>.</li><li>Use it for both tables.</li></ol>",
+     "html": "<ol><li>Make the table style <strong>GR Green</strong>: header row <strong>Green</strong> and Bold, banded rows <strong>No Colour</strong>, borders <strong>Top and bottom of each row</strong>.</li><li>Use it for both tables.</li></ol>",
      "doc": {
       "paras": [
        {
@@ -1549,7 +1549,7 @@
       }
      ],
      "solution": [
-      "Click Table Styles > New Table Style. Name: GR Green. Header row: Green, Bold. Odd banded rows: No Color. Borders: Top and bottom of each row. Click OK.",
+      "Click Table Styles > New Table Style. Name: GR Green. Header row: Green, Bold. Odd banded rows: No Colour. Borders: Top and bottom of each row. Click OK.",
       "Click in the first table. Click Table Styles > GR Green. Do the same in the second table."
      ],
      "finish": {
@@ -1717,27 +1717,27 @@
     {
      "type": "learn",
      "title": "The styles are in the wrong file",
-     "html": "<p>Lena made good styles in the file company.docx. Tom writes a letter in another file. He could copy some text and delete it again. The clean way is the <strong>Organizer</strong>: it copies only the styles.</p><!--term-->",
+     "html": "<p>Lena made good styles in the file company.docx. Tom writes a letter in another file. He could copy some text and delete it again. The clean way is the <strong>Organiser</strong>: it copies only the styles.</p><!--term-->",
      "terms": [
       {
-       "word": "Organizer",
+       "word": "Organiser",
        "say": "A box that copies styles from one file to another."
       }
      ],
      "image": {
       "src": "word-expert/copy-styles.svg",
-      "alt": "The Organizer copies styles from the company file into another document. The text there gets the new look at once",
+      "alt": "The Organiser copies styles from the company file into another document. The text there gets the new look at once",
       "width": 640,
       "height": 480
      },
      "word": {
       "path": "Styles pane > Manage Styles > Import/Export",
-      "note": "The left side shows your document. The right side shows Normal.dotm: click <strong>Close File</strong>, then <strong>Open File</strong>, and choose <strong>All Word Documents</strong>. On a Mac: <strong>Tools &gt; Templates and Add-ins &gt; Organizer</strong>."
+      "note": "The left side shows your document. The right side shows Normal.dotm: click <strong>Close File</strong>, then <strong>Open File</strong>, and choose <strong>All Word Documents</strong>. On a Mac: <strong>Tools &gt; Templates and Add-ins &gt; Organiser</strong>."
      }
     },
     {
      "type": "quiz",
-     "ask": "What does the Organizer copy?",
+     "ask": "What does the Organiser copy?",
      "options": [
       "Styles",
       "Pictures",
@@ -1792,7 +1792,7 @@
      "cheat": [
       {
        "code": "Import/Export",
-       "say": "Opens the Organizer"
+       "say": "Opens the Organiser"
       },
       {
        "code": "Copy ->",
@@ -1800,14 +1800,14 @@
       }
      ],
      "remember": [
-      "The Organizer copies styles without copying text.",
+      "The Organiser copies styles without copying text.",
       "If both files have a style with the same name, the copied one wins."
      ]
     },
     {
      "type": "quiz",
      "title": "Predict the result",
-     "ask": "Both files have a style GR Heading, but they look different. You copy it with the Organizer. What happens to the headings in your letter?",
+     "ask": "Both files have a style GR Heading, but they look different. You copy it with the Organiser. What happens to the headings in your letter?",
      "options": [
       "They get the look of the copied style",
       "They stay the same",
@@ -1928,7 +1928,7 @@
       {
        "type": "style_has",
        "label": "GR Heading is the new one",
-       "fail": "Your document {got}. Copy it with the Organizer.",
+       "fail": "Your document {got}. Copy it with the Organiser.",
        "style": "GR Heading",
        "is": {
         "font": "Georgia",
@@ -1940,7 +1940,7 @@
       {
        "type": "style_has",
        "label": "GR Body is the new one",
-       "fail": "Your document {got}. Copy it with the Organizer.",
+       "fail": "Your document {got}. Copy it with the Organiser.",
        "style": "GR Body",
        "is": {
         "font": "Georgia",
@@ -3546,7 +3546,7 @@
      "type": "quiz",
      "ask": "You want the styles of another file, but not its text. Which tool do you use?",
      "options": [
-      "The Organizer",
+      "The Organiser",
       "Compare",
       "Text from File",
       "Format Painter"
@@ -3578,7 +3578,7 @@
     },
     {
      "type": "quiz",
-     "ask": "A table style has a new header color. What do you do with the twenty tables?",
+     "ask": "A table style has a new header colour. What do you do with the twenty tables?",
      "options": [
       "Nothing, they changed already",
       "Click in each table",
@@ -4030,7 +4030,7 @@
     {
      "type": "learn",
      "title": "What you can do now",
-     "html": "<p>You build style families, table styles and page rules. A document with good styles repairs itself.</p><p>Next: themes. You change the colors and fonts of the whole company in one place.</p>",
+     "html": "<p>You build style families, table styles and page rules. A document with good styles repairs itself.</p><p>Next: themes. You change the colours and fonts of the whole company in one place.</p>",
      "word": {
       "exam": true,
       "title": "Exam tip: settings of a style",

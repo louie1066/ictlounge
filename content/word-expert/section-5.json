@@ -3,38 +3,38 @@
   {
    "id": "what-a-theme-is",
    "title": "What a Theme Is",
-   "summary": "Change all colors and fonts of a document with one click.",
+   "summary": "Change all colours and fonts of a document with one click.",
    "steps": [
     {
      "type": "learn",
      "title": "One click, a new look",
-     "html": "<p>Click on a theme, and the title, the headings, the table and the text change together. How does Word know? The colors in the document have jobs, such as <strong>Accent 1</strong>. The theme says which color does the job.</p><!--term--><!--term-->",
+     "html": "<p>Click on a theme, and the title, the headings, the table and the text change together. How does Word know? The colours in the document have jobs, such as <strong>Accent 1</strong>. The theme says which colour does the job.</p><!--term--><!--term-->",
      "terms": [
       {
        "word": "Theme",
-       "say": "A set of colors, fonts and effects for a whole document."
+       "say": "A set of colours, fonts and effects for a whole document."
       },
       {
-       "word": "Theme color",
-       "say": "A color with a job, such as Accent 1. The theme decides which color it is."
+       "word": "Theme colour",
+       "say": "A colour with a job, such as Accent 1. The theme decides which colour it is."
       }
      ],
      "image": {
       "src": "word-expert/what-a-theme-is.svg",
-      "alt": "A theme has three parts: colors, fonts and effects. A change of the theme changes the whole document",
+      "alt": "A theme has three parts: colours, fonts and effects. A change of the theme changes the whole document",
       "width": 640,
       "height": 480
      },
      "word": {
       "path": "Design > Themes",
-      "note": "Point at a theme, and Word shows it on your page before you click. In the menu <strong>Font Color</strong>, theme colors are at the top and standard colors are at the bottom."
+      "note": "Point at a theme, and Word shows it on your page before you click. In the menu <strong>Font Colour</strong>, theme colours are at the top and standard colours are at the bottom."
      }
     },
     {
      "type": "quiz",
      "ask": "What are the three parts of a theme?",
      "options": [
-      "Colors, fonts and effects",
+      "Colours, fonts and effects",
       "Text, pictures and tables",
       "Header, footer and margins",
       "Bold, italic and underline"
@@ -45,7 +45,7 @@
     {
      "type": "learn",
      "title": "Try three themes",
-     "html": "<ol><li>Click <strong>Themes</strong> &gt; <strong>Office 2013 - 2022</strong>. What changed?</li><li>Click <strong>Colors</strong> &gt; <strong>Green</strong>. The fonts stay.</li><li>Click <strong>Fonts</strong> &gt; <strong>Georgia</strong>. The colors stay.</li><li>Click <strong>Themes</strong> &gt; <strong>Office</strong>. Both are back.</li></ol>",
+     "html": "<ol><li>Click <strong>Themes</strong> &gt; <strong>Office 2013 - 2022</strong>. What changed?</li><li>Click <strong>Colours</strong> &gt; <strong>Green</strong>. The fonts stay.</li><li>Click <strong>Fonts</strong> &gt; <strong>Georgia</strong>. The colours stay.</li><li>Click <strong>Themes</strong> &gt; <strong>Office</strong>. Both are back.</li></ol>",
      "doc": {
       "paras": [
        {
@@ -181,11 +181,11 @@
      "cheat": [
       {
        "code": "Themes",
-       "say": "Colors, fonts and effects together"
+       "say": "Colours, fonts and effects together"
       },
       {
-       "code": "Colors",
-       "say": "Only the colors"
+       "code": "Colours",
+       "say": "Only the colours"
       },
       {
        "code": "Fonts",
@@ -193,41 +193,41 @@
       }
      ],
      "remember": [
-      "Theme colors change with the theme. Standard colors do not.",
-      "Choose colors from the top part of the menu, and fonts with (Headings) or (Body)."
+      "Theme colours change with the theme. Standard colours do not.",
+      "Choose colours from the top part of the menu, and fonts with (Headings) or (Body)."
      ]
     },
     {
      "type": "quiz",
      "title": "Predict the result",
-     "ask": "A word has the standard color Red. You choose another theme. Which color does the word have?",
+     "ask": "A word has the standard colour Red. You choose another theme. Which colour does the word have?",
      "options": [
       "Red",
       "The new Accent 1",
       "Black",
-      "No color"
+      "No colour"
      ],
      "answer": 0,
-     "explain": "Standard colors do not listen to the theme."
+     "explain": "Standard colours do not listen to the theme."
     },
     {
      "type": "fill",
      "ask": "Complete the sentences.",
      "code": [
-      "The colors, fonts and effects of a document are its [[theme]].",
-      "A color that changes with the theme: a [[theme]] color.",
-      "A color that never changes: a [[standard]] color."
+      "The colours, fonts and effects of a document are its [[theme]].",
+      "A colour that changes with the theme: a [[theme]] colour.",
+      "A colour that never changes: a [[standard]] colour."
      ],
      "extra": [
       "footer",
       "header"
      ],
-     "explain": "The menu Font Color has both kinds."
+     "explain": "The menu Font Colour has both kinds."
     },
     {
      "type": "code",
      "title": "Find the mistake: one heading does not listen",
-     "html": "<p>The document has the color set Green. But one heading is red and in Arial.</p><ol><li>Give this heading the theme color <strong>Accent 1</strong>.</li><li>Give it the theme font <strong>(Headings)</strong>.</li></ol>",
+     "html": "<p>The document has the colour set Green. But one heading is red and in Arial.</p><ol><li>Give this heading the theme colour <strong>Accent 1</strong>.</li><li>Give it the theme font <strong>(Headings)</strong>.</li></ol>",
      "doc": {
       "paras": [
        {
@@ -361,12 +361,12 @@
        }
       }
      },
-     "hint": "Select the whole heading. Then use Font Color and Font.",
+     "hint": "Select the whole heading. Then use Font Colour and Font.",
      "checks": [
       {
        "type": "themed",
-       "label": "The heading has the theme color Accent 1",
-       "fail": "Your document {got}. Select it and use Font Color > Theme Colors.",
+       "label": "The heading has the theme colour Accent 1",
+       "fail": "Your document {got}. Select it and use Font Colour > Theme Colours.",
        "on": [
         "The lift"
        ],
@@ -383,14 +383,14 @@
       },
       {
        "type": "state",
-       "label": "The colors are Green",
-       "fail": "Your page {got}. Use Design > Colors.",
+       "label": "The colours are Green",
+       "fail": "Your page {got}. Use Design > Colours.",
        "k": "th.c",
        "is": "Green"
       }
      ],
      "solution": [
-      "Select The lift. Click Font Color > Theme Colors: Accent 1. Click Font > Theme Fonts: (Headings)."
+      "Select The lift. Click Font Colour > Theme Colours: Accent 1. Click Font > Theme Fonts: (Headings)."
      ],
      "finish": {
       "paras": [
@@ -523,7 +523,7 @@
     {
      "type": "code",
      "title": "Your turn: a poster for the open day",
-     "html": "<ol><li>Choose the theme <strong>Office 2013 - 2022</strong>.</li><li>Then choose the colors <strong>Green</strong>.</li><li>The heading <strong>Where</strong> does not listen. Repair it as before: Accent 1 and (Headings).</li></ol>",
+     "html": "<ol><li>Choose the theme <strong>Office 2013 - 2022</strong>.</li><li>Then choose the colours <strong>Green</strong>.</li><li>The heading <strong>Where</strong> does not listen. Repair it as before: Accent 1 and (Headings).</li></ol>",
      "doc": {
       "paras": [
        {
@@ -612,7 +612,7 @@
        }
       }
      },
-     "hint": "First the theme, then the colors. The other way round, the theme changes the colors again.",
+     "hint": "First the theme, then the colours. The other way round, the theme changes the colours again.",
      "checks": [
       {
        "type": "state",
@@ -623,15 +623,15 @@
       },
       {
        "type": "state",
-       "label": "The colors are Green",
-       "fail": "Your page {got}. Use Design > Colors.",
+       "label": "The colours are Green",
+       "fail": "Your page {got}. Use Design > Colours.",
        "k": "th.c",
        "is": "Green"
       },
       {
        "type": "themed",
-       "label": "Where has the theme color Accent 1",
-       "fail": "Your document {got}. Select it and use Font Color.",
+       "label": "Where has the theme colour Accent 1",
+       "fail": "Your document {got}. Select it and use Font Colour.",
        "on": [
         "Where"
        ],
@@ -648,8 +648,8 @@
       }
      ],
      "solution": [
-      "Click Themes > Office 2013 - 2022. Then click Colors > Green.",
-      "Select Where. Click Font Color > Theme Colors: Accent 1. Click Font > Theme Fonts: (Headings)."
+      "Click Themes > Office 2013 - 2022. Then click Colours > Green.",
+      "Select Where. Click Font Colour > Theme Colours: Accent 1. Click Font > Theme Fonts: (Headings)."
      ],
      "finish": {
       "paras": [
@@ -738,25 +738,25 @@
   },
   {
    "id": "your-own-color-set",
-   "title": "Your Own Color Set, with Contrast That Passes",
-   "summary": "Save the colors of your company, and check that everybody can read them.",
+   "title": "Your Own Colour Set, with Contrast That Passes",
+   "summary": "Save the colours of your company, and check that everybody can read them.",
    "steps": [
     {
      "type": "learn",
      "title": "Our blue is not Word’s blue",
-     "html": "<p>The logo of Gannet Row Homes has its own blue: <strong>#1F4E79</strong>. We make a color set, and then every document can have it. But a beautiful color can be too light for text. So we check the contrast.</p><!--term--><!--term--><!--term-->",
+     "html": "<p>The logo of Gannet Row Homes has its own blue: <strong>#1F4E79</strong>. We make a colour set, and then every document can have it. But a beautiful colour can be too light for text. So we check the contrast.</p><!--term--><!--term--><!--term-->",
      "terms": [
       {
-       "word": "Color set",
-       "say": "All the colors of a theme, saved with one name."
+       "word": "Colour set",
+       "say": "All the colours of a theme, saved with one name."
       },
       {
        "word": "Hex code",
-       "say": "Six signs that name one exact color, such as #1F4E79."
+       "say": "Six signs that name one exact colour, such as #1F4E79."
       },
       {
        "word": "Contrast",
-       "say": "How different two colors are. Text needs 4.5 or more."
+       "say": "How different two colours are. Text needs 4.5 or more."
       }
      ],
      "image": {
@@ -766,8 +766,8 @@
       "height": 480
      },
      "word": {
-      "path": "Design > Colors > Customize Colors",
-      "note": "For an exact color: click a color, then <strong>More Colors &gt; Custom</strong>, and type the code in the box <strong>Hex</strong>. Word has six accents, our page has three. On a Mac, make the colors in PowerPoint and save them as a theme."
+      "path": "Design > Colours > Customise Colours",
+      "note": "For an exact colour: click a colour, then <strong>More Colours &gt; Custom</strong>, and type the code in the box <strong>Hex</strong>. Word has six accents, our page has three. On a Mac, make the colours in PowerPoint and save them as a theme."
      }
     },
     {
@@ -784,8 +784,8 @@
     },
     {
      "type": "learn",
-     "title": "Make GR Colors",
-     "html": "<ol><li>Click <strong>Colors</strong> &gt; <strong>Customize Colors</strong>.</li><li>Accent 1: type <strong>#FFCC66</strong>. Look at the contrast. It is too light!</li><li>Now type <strong>#1F4E79</strong>. That is good.</li><li>Name: <strong>GR Colors</strong>. Click <strong>Save</strong>. Look at the headings.</li></ol>",
+     "title": "Make GR Colours",
+     "html": "<ol><li>Click <strong>Colours</strong> &gt; <strong>Customise Colours</strong>.</li><li>Accent 1: type <strong>#FFCC66</strong>. Look at the contrast. It is too light!</li><li>Now type <strong>#1F4E79</strong>. That is good.</li><li>Name: <strong>GR Colours</strong>. Click <strong>Save</strong>. Look at the headings.</li></ol>",
      "doc": {
       "paras": [
        {
@@ -875,12 +875,12 @@
      },
      "cheat": [
       {
-       "code": "Customize Colors",
-       "say": "Make a color set"
+       "code": "Customise Colours",
+       "say": "Make a colour set"
       },
       {
        "code": "#1F4E79",
-       "say": "The code of one color"
+       "say": "The code of one colour"
       },
       {
        "code": "4.5",
@@ -889,7 +889,7 @@
      ],
      "remember": [
       "Text needs a contrast of 4.5 or more.",
-      "Give the color set the name of the company."
+      "Give the colour set the name of the company."
      ]
     },
     {
@@ -911,7 +911,7 @@
      "code": [
       "#1F4E79 is a [[hex]] code.",
       "Text needs a contrast of [[4.5]] or more.",
-      "Your own colors: Colors > [[Customize]] Colors"
+      "Your own colours: Colours > [[Customise]] Colours"
      ],
      "extra": [
       "1.5",
@@ -922,7 +922,7 @@
     {
      "type": "code",
      "title": "Find the mistake: orange headings",
-     "html": "<p>Tom made the color set GR Colors. The headings are light orange, and people with weak eyes cannot read them. Change <strong>Accent 1</strong> in GR Colors to <strong>#1F4E79</strong>.</p>",
+     "html": "<p>Tom made the colour set GR Colours. The headings are light orange, and people with weak eyes cannot read them. Change <strong>Accent 1</strong> in GR Colours to <strong>#1F4E79</strong>.</p>",
      "doc": {
       "paras": [
        {
@@ -991,11 +991,11 @@
       "jobs": {
        "th": {
         "name": "Office",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "Office"
        },
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "F4B183",
          "a2": "B45309",
@@ -1019,13 +1019,13 @@
        }
       }
      },
-     "hint": "Colors > Edit GR Colors. (In Word: right-click the set > Edit.)",
+     "hint": "Colours > Edit GR Colours. (In Word: right-click the set > Edit.)",
      "checks": [
       {
        "type": "color_set",
        "label": "Accent 1 is #1F4E79",
-       "fail": "Your document {got}. Use Colors > Edit GR Colors.",
-       "name": "GR Colors",
+       "fail": "Your document {got}. Use Colours > Edit GR Colours.",
+       "name": "GR Colours",
        "is": {
         "a1": "1F4E79"
        }
@@ -1034,7 +1034,7 @@
        "type": "color_set",
        "label": "All accents are dark enough",
        "fail": "Your document {got}. Look at the contrast in the box.",
-       "name": "GR Colors",
+       "name": "GR Colours",
        "pass": [
         "d2",
         "a1",
@@ -1044,14 +1044,14 @@
       },
       {
        "type": "state",
-       "label": "The colors are GR Colors",
-       "fail": "Your page {got}. Use Design > Colors.",
+       "label": "The colours are GR Colours",
+       "fail": "Your page {got}. Use Design > Colours.",
        "k": "th.c",
-       "is": "GR Colors"
+       "is": "GR Colours"
       }
      ],
      "solution": [
-      "Click Colors > Edit GR Colors. Accent 1: #1F4E79. Click Save."
+      "Click Colours > Edit GR Colours. Accent 1: #1F4E79. Click Save."
      ],
      "finish": {
       "paras": [
@@ -1130,11 +1130,11 @@
       "jobs": {
        "th": {
         "name": "Office",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "Office"
        },
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -1147,8 +1147,8 @@
     },
     {
      "type": "code",
-     "title": "Your turn: three colors for the company",
-     "html": "<ol><li>Make a color set with the name <strong>GR Colors</strong>.</li><li>Text/Background - Dark 2: <strong>#1B365D</strong>. Accent 1: <strong>#1F4E79</strong>.</li><li>Accent 2: choose between <strong>#F4B183</strong> and <strong>#B45309</strong>. Take the one that people can read. Accent 3: <strong>#2E7D32</strong>.</li></ol>",
+     "title": "Your turn: three colours for the company",
+     "html": "<ol><li>Make a colour set with the name <strong>GR Colours</strong>.</li><li>Text/Background - Dark 2: <strong>#1B365D</strong>. Accent 1: <strong>#1F4E79</strong>.</li><li>Accent 2: choose between <strong>#F4B183</strong> and <strong>#B45309</strong>. Take the one that people can read. Accent 3: <strong>#2E7D32</strong>.</li></ol>",
      "doc": {
       "paras": [
        {
@@ -1242,7 +1242,7 @@
        "type": "color_set",
        "label": "Dark 2, Accent 1 and Accent 3 are right",
        "fail": "Your document {got}. Compare the codes with the task.",
-       "name": "GR Colors",
+       "name": "GR Colours",
        "is": {
         "d2": "1B365D",
         "a1": "1F4E79",
@@ -1253,21 +1253,21 @@
        "type": "color_set",
        "label": "Accent 2 is the readable one",
        "fail": "Your document {got}. One of the two has a contrast under 4.5.",
-       "name": "GR Colors",
+       "name": "GR Colours",
        "is": {
         "a2": "B45309"
        }
       },
       {
        "type": "state",
-       "label": "The colors are GR Colors",
-       "fail": "Your page {got}. Use Design > Colors.",
+       "label": "The colours are GR Colours",
+       "fail": "Your page {got}. Use Design > Colours.",
        "k": "th.c",
-       "is": "GR Colors"
+       "is": "GR Colours"
       }
      ],
      "solution": [
-      "Click Colors > Customize Colors. Dark 2: #1B365D. Accent 1: #1F4E79. Accent 2: #B45309. Accent 3: #2E7D32. Name: GR Colors. Click Save."
+      "Click Colours > Customise Colours. Dark 2: #1B365D. Accent 1: #1F4E79. Accent 2: #B45309. Accent 3: #2E7D32. Name: GR Colours. Click Save."
      ],
      "finish": {
       "paras": [
@@ -1346,11 +1346,11 @@
       "jobs": {
        "th": {
         "name": "Office",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "Office"
        },
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -1389,8 +1389,8 @@
       "height": 480
      },
      "word": {
-      "path": "Design > Fonts > Customize Fonts",
-      "note": "On a Mac, make the font set in PowerPoint: <strong>View &gt; Slide Master &gt; Fonts &gt; Customize Fonts</strong>. Then save the theme."
+      "path": "Design > Fonts > Customise Fonts",
+      "note": "On a Mac, make the font set in PowerPoint: <strong>View &gt; Slide Master &gt; Fonts &gt; Customise Fonts</strong>. Then save the theme."
      }
     },
     {
@@ -1408,7 +1408,7 @@
     {
      "type": "learn",
      "title": "Make GR Fonts",
-     "html": "<ol><li>Click <strong>Fonts</strong> &gt; <strong>Customize Fonts</strong>.</li><li>Heading font: <strong>Georgia</strong>. Body font: <strong>Verdana</strong>. Name: <strong>GR Fonts</strong>. Click <strong>Save</strong>.</li><li>Click <strong>Fonts</strong> &gt; <strong>Arial</strong>, and then <strong>GR Fonts</strong> again. Look at the page each time.</li></ol>",
+     "html": "<ol><li>Click <strong>Fonts</strong> &gt; <strong>Customise Fonts</strong>.</li><li>Heading font: <strong>Georgia</strong>. Body font: <strong>Verdana</strong>. Name: <strong>GR Fonts</strong>. Click <strong>Save</strong>.</li><li>Click <strong>Fonts</strong> &gt; <strong>Arial</strong>, and then <strong>GR Fonts</strong> again. Look at the page each time.</li></ol>",
      "doc": {
       "paras": [
        {
@@ -1477,11 +1477,11 @@
       "jobs": {
        "th": {
         "name": "Office",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "Office"
        },
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -1507,7 +1507,7 @@
      },
      "cheat": [
       {
-       "code": "Customize Fonts",
+       "code": "Customise Fonts",
        "say": "Make a font set"
       },
       {
@@ -1541,13 +1541,13 @@
      "type": "fill",
      "ask": "Complete the sentences.",
      "code": [
-      "Fonts > [[Customize]] Fonts",
+      "Fonts > [[Customise]] Fonts",
       "The font for titles: [[heading]] font",
       "The font for the text: [[body]] font"
      ],
      "extra": [
       "footer",
-      "colors"
+      "colours"
      ],
      "explain": "The names (Headings) and (Body) are at the top of the font menu."
     },
@@ -1623,11 +1623,11 @@
       "jobs": {
        "th": {
         "name": "Office",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "GR Fonts"
        },
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -1781,11 +1781,11 @@
       "jobs": {
        "th": {
         "name": "Office",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "GR Fonts"
        },
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -1805,7 +1805,7 @@
     {
      "type": "code",
      "title": "Your turn: fonts for a notice",
-     "html": "<ol><li>Make a font set with the name <strong>GR Notice</strong>: headings <strong>Arial</strong>, body <strong>Calibri</strong>.</li><li>The document must use it. The colors stay GR Colors.</li></ol>",
+     "html": "<ol><li>Make a font set with the name <strong>GR Notice</strong>: headings <strong>Arial</strong>, body <strong>Calibri</strong>.</li><li>The document must use it. The colours stay GR Colours.</li></ol>",
      "doc": {
       "paras": [
        {
@@ -1874,11 +1874,11 @@
       "jobs": {
        "th": {
         "name": "Office",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "Office"
        },
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -1947,14 +1947,14 @@
       },
       {
        "type": "state",
-       "label": "The colors are GR Colors",
-       "fail": "Your page {got}. Use Design > Colors.",
+       "label": "The colours are GR Colours",
+       "fail": "Your page {got}. Use Design > Colours.",
        "k": "th.c",
-       "is": "GR Colors"
+       "is": "GR Colours"
       }
      ],
      "solution": [
-      "Click Fonts > Customize Fonts. Heading font: Arial. Body font: Calibri. Name: GR Notice. Click Save."
+      "Click Fonts > Customise Fonts. Heading font: Arial. Body font: Calibri. Name: GR Notice. Click Save."
      ],
      "finish": {
       "paras": [
@@ -2033,11 +2033,11 @@
       "jobs": {
        "th": {
         "name": "Office",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "GR Notice"
        },
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -2059,16 +2059,16 @@
   {
    "id": "save-a-theme",
    "title": "Save a Theme and Use It Again",
-   "summary": "Keep colors and fonts in one file, for Word, Excel and PowerPoint.",
+   "summary": "Keep colours and fonts in one file, for Word, Excel and PowerPoint.",
    "steps": [
     {
      "type": "learn",
      "title": "The slides look different",
-     "html": "<p>Our letters are blue, but the slides of Mr Ng are orange. He uses PowerPoint. If we save colors and fonts as a <strong>theme file</strong>, he can use the same look with one click.</p><!--term--><!--term-->",
+     "html": "<p>Our letters are blue, but the slides of Mr Ng are orange. He uses PowerPoint. If we save colours and fonts as a <strong>theme file</strong>, he can use the same look with one click.</p><!--term--><!--term-->",
      "terms": [
       {
        "word": "Theme file",
-       "say": "A file (.thmx) with the colors and fonts. Word, Excel and PowerPoint can use it."
+       "say": "A file (.thmx) with the colours and fonts. Word, Excel and PowerPoint can use it."
       },
       {
        "word": "Browse for Themes",
@@ -2077,7 +2077,7 @@
      ],
      "image": {
       "src": "word-expert/save-a-theme.svg",
-      "alt": "Colors and fonts are saved together in one theme file. Word, PowerPoint and Excel can use it",
+      "alt": "Colours and fonts are saved together in one theme file. Word, PowerPoint and Excel can use it",
       "width": 640,
       "height": 480
      },
@@ -2101,7 +2101,7 @@
     {
      "type": "learn",
      "title": "Save GR Theme",
-     "html": "<ol><li>This document has GR Colors and GR Fonts. Click <strong>Themes</strong> &gt; <strong>Save Current Theme</strong>.</li><li>File name: <strong>GR Theme</strong>. Click <strong>OK</strong>.</li><li>Choose the theme <strong>Office</strong>. Then open the menu again and choose <strong>GR Theme</strong>.</li></ol>",
+     "html": "<ol><li>This document has GR Colours and GR Fonts. Click <strong>Themes</strong> &gt; <strong>Save Current Theme</strong>.</li><li>File name: <strong>GR Theme</strong>. Click <strong>OK</strong>.</li><li>Choose the theme <strong>Office</strong>. Then open the menu again and choose <strong>GR Theme</strong>.</li></ol>",
      "doc": {
       "paras": [
        {
@@ -2170,11 +2170,11 @@
       "jobs": {
        "th": {
         "name": "Office",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "GR Fonts"
        },
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -2219,7 +2219,7 @@
       }
      ],
      "remember": [
-      "A theme keeps the colors and the fonts together.",
+      "A theme keeps the colours and the fonts together.",
       "Browse for Themes takes the theme from any document."
      ]
     },
@@ -2231,7 +2231,7 @@
       "No, you must save it again",
       "Yes, at once",
       "Yes, after you close Word",
-      "Only the colors"
+      "Only the colours"
      ],
      "answer": 0,
      "explain": "A saved theme is like a saved file."
@@ -2253,7 +2253,7 @@
     {
      "type": "code",
      "title": "Find the mistake: a theme with the wrong fonts",
-     "html": "<p>Lena saved GR Theme too early. It has GR Colors, but still the Office fonts.</p><ol><li>Choose the fonts <strong>GR Fonts</strong>.</li><li>Save the theme again with the same name, <strong>GR Theme</strong>.</li></ol>",
+     "html": "<p>Lena saved GR Theme too early. It has GR Colours, but still the Office fonts.</p><ol><li>Choose the fonts <strong>GR Fonts</strong>.</li><li>Save the theme again with the same name, <strong>GR Theme</strong>.</li></ol>",
      "doc": {
       "paras": [
        {
@@ -2322,11 +2322,11 @@
       "jobs": {
        "th": {
         "name": "GR Theme",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "Office"
        },
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -2342,7 +2342,7 @@
        },
        "thms": {
         "GR Theme": {
-         "c": "GR Colors",
+         "c": "GR Colours",
          "f": "Office"
         }
        }
@@ -2373,10 +2373,10 @@
       },
       {
        "type": "state",
-       "label": "The saved theme has GR Colors",
-       "fail": "Your page {got}. Choose the colors first, and then save the theme again.",
+       "label": "The saved theme has GR Colours",
+       "fail": "Your page {got}. Choose the colours first, and then save the theme again.",
        "k": "thms.GR Theme.c",
-       "is": "GR Colors"
+       "is": "GR Colours"
       },
       {
        "type": "state",
@@ -2467,11 +2467,11 @@
       "jobs": {
        "th": {
         "name": "GR Theme",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "GR Fonts"
        },
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -2487,7 +2487,7 @@
        },
        "thms": {
         "GR Theme": {
-         "c": "GR Colors",
+         "c": "GR Colours",
          "f": "GR Fonts"
         }
        }
@@ -2575,7 +2575,7 @@
        "company.docx": {
         "theme": {
          "name": "GR Theme",
-         "c": "GR Colors",
+         "c": "GR Colours",
          "f": "GR Fonts",
          "cset": {
           "d2": "1B365D",
@@ -2596,10 +2596,10 @@
      "checks": [
       {
        "type": "state",
-       "label": "GR Summer has GR Colors",
+       "label": "GR Summer has GR Colours",
        "fail": "Your page {got}. Take the theme from company.docx first.",
        "k": "thms.GR Summer.c",
-       "is": "GR Colors"
+       "is": "GR Colours"
       },
       {
        "type": "state",
@@ -2685,11 +2685,11 @@
       "jobs": {
        "th": {
         "name": "GR Summer",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "Arial"
        },
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -2705,7 +2705,7 @@
        },
        "thms": {
         "GR Summer": {
-         "c": "GR Colors",
+         "c": "GR Colours",
          "f": "Arial"
         }
        }
@@ -2722,7 +2722,7 @@
     {
      "type": "learn",
      "title": "The theme is right, but the headings are boring",
-     "html": "<p>A theme changes colors and fonts. A <strong>style set</strong> changes more: the size, the space, the place and the background of every style. You see all style sets in the row <strong>Document Formatting</strong>.</p><!--term-->",
+     "html": "<p>A theme changes colours and fonts. A <strong>style set</strong> changes more: the size, the space, the place and the background of every style. You see all style sets in the row <strong>Document Formatting</strong>.</p><!--term-->",
      "terms": [
       {
        "word": "Style set",
@@ -2731,7 +2731,7 @@
      ],
      "image": {
       "src": "word-expert/style-sets.svg",
-      "alt": "The same text with three style sets: simple, centered and shaded",
+      "alt": "The same text with three style sets: simple, centred and shaded",
       "width": 640,
       "height": 480
      },
@@ -2747,7 +2747,7 @@
       "The settings of all the styles",
       "The words in the headings",
       "The number of pages in a book",
-      "Only the colors"
+      "Only the colours"
      ],
      "answer": 0,
      "explain": "Your words stay the same."
@@ -2755,7 +2755,7 @@
     {
      "type": "learn",
      "title": "Look at four style sets",
-     "html": "<ol><li>Click <strong>Style Set</strong> &gt; <strong>Basic (Simple)</strong>.</li><li>Then <strong>Centered</strong>, then <strong>Shaded</strong>.</li><li>Which one is best for a long report? Which one for an invitation?</li><li>Click <strong>Default</strong> to go back.</li></ol>",
+     "html": "<ol><li>Click <strong>Style Set</strong> &gt; <strong>Basic (Simple)</strong>.</li><li>Then <strong>Centred</strong>, then <strong>Shaded</strong>.</li><li>Which one is best for a long report? Which one for an invitation?</li><li>Click <strong>Default</strong> to go back.</li></ol>",
      "doc": {
       "paras": [
        {
@@ -2874,10 +2874,10 @@
     {
      "type": "quiz",
      "title": "Predict the result",
-     "ask": "One heading is only big and bold. It has the style Normal. You choose the style set Centered. What happens to this heading?",
+     "ask": "One heading is only big and bold. It has the style Normal. You choose the style set Centred. What happens to this heading?",
      "options": [
-      "It does not become a centered heading",
-      "It is centered",
+      "It does not become a centred heading",
+      "It is centred",
       "It gets the style Heading 1",
       "It is deleted"
      ],
@@ -2901,7 +2901,7 @@
     {
      "type": "code",
      "title": "Find the mistake: one heading stays small",
-     "html": "<p>The report has the style set <strong>Centered</strong>. For a report we want <strong>Basic (Simple)</strong>. And <strong>Lift</strong> is not a real heading.</p><ol><li>Give <strong>Lift</strong> the style <strong>Heading 1</strong>.</li><li>Choose the style set <strong>Basic (Simple)</strong>.</li></ol>",
+     "html": "<p>The report has the style set <strong>Centred</strong>. For a report we want <strong>Basic (Simple)</strong>. And <strong>Lift</strong> is not a real heading.</p><ol><li>Give <strong>Lift</strong> the style <strong>Heading 1</strong>.</li><li>Choose the style set <strong>Basic (Simple)</strong>.</li></ol>",
      "doc": {
       "paras": [
        {
@@ -2973,7 +2973,7 @@
         "c": "Office",
         "f": "Office"
        },
-       "sset": "Centered"
+       "sset": "Centred"
       },
       "styles": {
        "h1": {
@@ -3101,7 +3101,7 @@
     {
      "type": "code",
      "title": "Your turn: a look for reports",
-     "html": "<ol><li>Choose the colors <strong>GR Colors</strong>.</li><li>Choose the style set <strong>Shaded</strong>.</li><li>Save it as a new style set: <strong>GR Report</strong>.</li></ol>",
+     "html": "<ol><li>Choose the colours <strong>GR Colours</strong>.</li><li>Choose the style set <strong>Shaded</strong>.</li><li>Save it as a new style set: <strong>GR Report</strong>.</li></ol>",
      "doc": {
       "paras": [
        {
@@ -3188,7 +3188,7 @@
         "f": "Office"
        },
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -3212,14 +3212,14 @@
        }
       }
      },
-     "hint": "Colors first. Then the headings have the blue of the company.",
+     "hint": "Colours first. Then the headings have the blue of the company.",
      "checks": [
       {
        "type": "state",
-       "label": "The colors are GR Colors",
-       "fail": "Your page {got}. Use Design > Colors.",
+       "label": "The colours are GR Colours",
+       "fail": "Your page {got}. Use Design > Colours.",
        "k": "th.c",
-       "is": "GR Colors"
+       "is": "GR Colours"
       },
       {
        "type": "state",
@@ -3236,7 +3236,7 @@
       }
      ],
      "solution": [
-      "Click Colors > GR Colors.",
+      "Click Colours > GR Colours.",
       "Click Style Set > Shaded.",
       "Click Style Set > Save as a New Style Set. File name: GR Report. Click OK."
      ],
@@ -3330,11 +3330,11 @@
       "jobs": {
        "th": {
         "name": "Office",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "Office"
        },
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -3511,7 +3511,7 @@
         },
         "theme": {
          "name": "GR Theme",
-         "c": "GR Colors",
+         "c": "GR Colours",
          "f": "GR Fonts",
          "cset": {
           "d2": "1B365D",
@@ -3682,7 +3682,7 @@
         },
         "theme": {
          "name": "GR Theme",
-         "c": "GR Colors",
+         "c": "GR Colours",
          "f": "GR Fonts",
          "cset": {
           "d2": "1B365D",
@@ -3720,7 +3720,7 @@
       },
       {
        "type": "themed",
-       "label": "The headings have the color of the theme",
+       "label": "The headings have the colour of the theme",
        "fail": "Your document {got}. The styles are not updated yet.",
        "on": [
         "Bicycles",
@@ -3925,7 +3925,7 @@
         },
         "theme": {
          "name": "GR Theme",
-         "c": "GR Colors",
+         "c": "GR Colours",
          "f": "GR Fonts",
          "cset": {
           "d2": "1B365D",
@@ -3960,7 +3960,7 @@
       },
       {
        "type": "themed",
-       "label": "The headings have the color of the theme",
+       "label": "The headings have the colour of the theme",
        "fail": "Your document {got}. The styles are not updated yet.",
        "on": [
         "Opening",
@@ -4050,7 +4050,7 @@
       "jobs": {
        "th": {
         "name": "GR Theme",
-        "c": "GR Colors",
+        "c": "GR Colours",
         "f": "GR Fonts"
        },
        "tpl": {
@@ -4059,7 +4059,7 @@
        },
        "tplup": "company.dotx",
        "cset": {
-        "GR Colors": {
+        "GR Colours": {
          "d2": "1B365D",
          "a1": "1F4E79",
          "a2": "B45309",
@@ -4085,9 +4085,9 @@
    "steps": [
     {
      "type": "quiz",
-     "ask": "You want new colors, but the same fonts. Where do you click?",
+     "ask": "You want new colours, but the same fonts. Where do you click?",
      "options": [
-      "Design > Colors",
+      "Design > Colours",
       "Design > Themes",
       "Design > Fonts",
       "Home > Styles"
@@ -4097,13 +4097,13 @@
     },
     {
      "type": "quiz",
-     "ask": "A standard color changes when you change the theme.",
+     "ask": "A standard colour changes when you change the theme.",
      "options": [
       "True",
       "False"
      ],
      "answer": 1,
-     "explain": "Only theme colors change."
+     "explain": "Only theme colours change."
     },
     {
      "type": "quiz",
@@ -4129,7 +4129,7 @@
     },
     {
      "type": "quiz",
-     "ask": "A document has a new template, but its colors are still wrong. What did not come with the template?",
+     "ask": "A document has a new template, but its colours are still wrong. What did not come with the template?",
      "options": [
       "The theme",
       "The styles",
@@ -4154,7 +4154,7 @@
     {
      "type": "code",
      "title": "Project: a look for Ironbark",
-     "html": "<p><strong>14 marks.</strong> Ironbark Furniture Repairs wants its own look.</p><ol><li>Color set <strong>Ironbark Colors</strong>: Dark 2 <strong>#3B2A1E</strong>, Accent 1 <strong>#7A3E1D</strong>, Accent 3 <strong>#8A4B14</strong>. For Accent 2, choose the readable one: <strong>#C9A66B</strong> or <strong>#4A6B3A</strong>. (4)</li><li>Font set <strong>Ironbark Fonts</strong>: headings <strong>Times New Roman</strong>, body <strong>Calibri</strong>. (2)</li><li>Save the theme: <strong>Ironbark</strong>. (2)</li><li>The heading <strong>Prices</strong> does not listen to the theme. Repair it: Accent 1 and (Headings). (2)</li><li>Style set <strong>Basic (Simple)</strong>. (2)</li><li>Save as <strong>IRONBARK LOOK</strong> in <strong>Shared</strong>. (2)</li></ol>",
+     "html": "<p><strong>14 marks.</strong> Ironbark Furniture Repairs wants its own look.</p><ol><li>Colour set <strong>Ironbark Colours</strong>: Dark 2 <strong>#3B2A1E</strong>, Accent 1 <strong>#7A3E1D</strong>, Accent 3 <strong>#8A4B14</strong>. For Accent 2, choose the readable one: <strong>#C9A66B</strong> or <strong>#4A6B3A</strong>. (4)</li><li>Font set <strong>Ironbark Fonts</strong>: headings <strong>Times New Roman</strong>, body <strong>Calibri</strong>. (2)</li><li>Save the theme: <strong>Ironbark</strong>. (2)</li><li>The heading <strong>Prices</strong> does not listen to the theme. Repair it: Accent 1 and (Headings). (2)</li><li>Style set <strong>Basic (Simple)</strong>. (2)</li><li>Save as <strong>IRONBARK LOOK</strong> in <strong>Shared</strong>. (2)</li></ol>",
      "doc": {
       "paras": [
        {
@@ -4307,13 +4307,13 @@
        }
       }
      },
-     "hint": "Colors and fonts first, then the theme. Repair Prices before you choose the style set.",
+     "hint": "Colours and fonts first, then the theme. Repair Prices before you choose the style set.",
      "checks": [
       {
        "type": "color_set",
-       "label": "Ironbark Colors has the right codes",
+       "label": "Ironbark Colours has the right codes",
        "fail": "Your document {got}. Compare the codes with the task.",
-       "name": "Ironbark Colors",
+       "name": "Ironbark Colours",
        "is": {
         "d2": "3B2A1E",
         "a1": "7A3E1D",
@@ -4322,9 +4322,9 @@
       },
       {
        "type": "color_set",
-       "label": "All its colors can be read",
+       "label": "All its colours can be read",
        "fail": "Your document {got}. Look at the contrast of Accent 2.",
-       "name": "Ironbark Colors",
+       "name": "Ironbark Colours",
        "pass": [
         "d2",
         "a1",
@@ -4369,17 +4369,17 @@
       {
        "type": "state",
        "label": "The theme Ironbark has both",
-       "fail": "Your page {got}. Choose the colors and fonts, and then save the theme again.",
+       "fail": "Your page {got}. Choose the colours and fonts, and then save the theme again.",
        "k": "thms.Ironbark",
        "is": {
-        "c": "Ironbark Colors",
+        "c": "Ironbark Colours",
         "f": "Ironbark Fonts"
        }
       },
       {
        "type": "themed",
        "label": "Prices listens to the theme",
-       "fail": "Your document {got}. Give it a theme color and a theme font.",
+       "fail": "Your document {got}. Give it a theme colour and a theme font.",
        "on": [
         "Prices"
        ],
@@ -4403,10 +4403,10 @@
       }
      ],
      "solution": [
-      "Click Colors > Customize Colors. Dark 2: #3B2A1E. Accent 1: #7A3E1D. Accent 2: #4A6B3A. Accent 3: #8A4B14. Name: Ironbark Colors. Click Save.",
-      "Click Fonts > Customize Fonts. Heading font: Times New Roman. Body font: Calibri. Name: Ironbark Fonts. Click Save.",
+      "Click Colours > Customise Colours. Dark 2: #3B2A1E. Accent 1: #7A3E1D. Accent 2: #4A6B3A. Accent 3: #8A4B14. Name: Ironbark Colours. Click Save.",
+      "Click Fonts > Customise Fonts. Heading font: Times New Roman. Body font: Calibri. Name: Ironbark Fonts. Click Save.",
       "Click Themes > Save Current Theme. File name: Ironbark. Click OK.",
-      "Select Prices. Click Font Color > Theme Colors: Accent 1. Click Font > Theme Fonts: (Headings).",
+      "Select Prices. Click Font Colour > Theme Colours: Accent 1. Click Font > Theme Fonts: (Headings).",
       "Click Style Set > Basic (Simple).",
       "Click Save As. File name: IRONBARK LOOK. Save as type: Word Document (*.docx). Folder: Shared. Click Save."
      ],
@@ -4547,11 +4547,11 @@
       "jobs": {
        "th": {
         "name": "Ironbark",
-        "c": "Ironbark Colors",
+        "c": "Ironbark Colours",
         "f": "Ironbark Fonts"
        },
        "cset": {
-        "Ironbark Colors": {
+        "Ironbark Colours": {
          "d2": "3B2A1E",
          "a1": "7A3E1D",
          "a2": "4A6B3A",
@@ -4567,7 +4567,7 @@
        },
        "thms": {
         "Ironbark": {
-         "c": "Ironbark Colors",
+         "c": "Ironbark Colours",
          "f": "Ironbark Fonts"
         }
        },
@@ -4578,7 +4578,7 @@
     {
      "type": "learn",
      "title": "What you can do now",
-     "html": "<p>You make color sets, font sets, themes and style sets, and you give old documents the look of the company.</p><p>Next: building blocks. You write a text once and use it again with one key.</p>",
+     "html": "<p>You make colour sets, font sets, themes and style sets, and you give old documents the look of the company.</p><p>Next: building blocks. You write a text once and use it again with one key.</p>",
      "word": {
       "exam": true,
       "title": "Exam tip: a theme",

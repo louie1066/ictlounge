@@ -35,7 +35,7 @@ class Exp(Long):
 
     def fx(self, f, r="", w=False, ff="", rf="", m=False, note=""):
         """Find and Replace > Replace All. The box remembers what was used (jobs.fx)."""
-        names = {"b": "Bold", "nb": "Not Bold", "i": "Italic", "ni": "Not Italic", "u": "Underline", "c:red": "Font color: Red", "c:darkblue": "Font color: Dark Blue", "h:yellow": "Highlight", "st:h1": "Style: Heading 1", "st:h2": "Style: Heading 2", "st:h3": "Style: Heading 3", "st:normal": "Style: Normal"}
+        names = {"b": "Bold", "nb": "Not Bold", "i": "Italic", "ni": "Not Italic", "u": "Underline", "c:red": "Font colour: Red", "c:darkblue": "Font colour: Dark Blue", "h:yellow": "Highlight", "st:h1": "Style: Heading 1", "st:h2": "Style: Heading 2", "st:h3": "Style: Heading 3", "st:normal": "Style: Normal"}
         o = json.dumps({"f": f, "r": r, "w": w, "ff": ff, "rf": rf, "m": m})
         show = lambda t: t.replace(" ", "\u00a0") if t.strip() != t or "  " in t else t   # noqa: E731
         parts = [f"Find what: {show(f)}" + (" (a space)" if f.startswith(" ") else "") if f else "Leave Find what empty", *([f"Format to find: {names.get(ff, ff)}"] if ff else []), f"Replace with: {show(r) if r else '(empty)'}" if r or not rf else "Leave Replace with empty", *([f"New format: {names.get(rf, rf)}"] if rf else []), *(["Tick Use wildcards"] if w else []), *(["Tick Match case"] if m else [])]
