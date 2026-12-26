@@ -1,6 +1,8 @@
 """Draws the Analogue and Digital Data lesson's own pictures (no brand names, logos or third-party art).
 Reuses the small device drawings in the other scripts. Run: python3 scripts/analogue_digital_diagrams.py"""
+import base64, io
 from math import sin, pi
+from PIL import Image
 from computer_hardware_diagram import R, C, P, rep, monitor, speakers, sound
 from computer_components_diagrams import mid
 from software_examples import T, B, G, OUT, FONT, INK, headphones
@@ -99,28 +101,32 @@ def music_player():
     body += G(840, 118, 1.15, person("#7c3aed", True)) + note(736, 98) + note(934, 98, "#be123c") + label(840, 334, "3. Headphones", "turn the signal", "into sound waves")
     save("music-player", 1000, 460, body + "".join(P(f"M{x} 204 L{x + 32} 230 L{x} 256 Z", INK, "#ffffff", 4) for x in (314, 654)))
 
-# ---------- 7. A sound card does both jobs ----------
+# ---------- 7. A sound card does both jobs (laid out like Mark's original picture) ----------
+def step(x, y, n, lines, w):   # cream label, centred on x, with its step number on the top left corner
+    return R(x - w/2, y, w, 34 + len(lines)*40, "#fffbeb", 8, INK, 3) + "".join(mid(x, y + 45 + i*40, t, 33, INK, True) for i, t in enumerate(lines)) + C(x - w/2, y + 4, 27, "#facc15", INK, 3) + mid(x - w/2, y + 16, str(n), 34, INK, True)
+def slope(x, y, w, amp, n, turn):   # a sound wave drawn at an angle
+    return f'<g transform="translate({x} {y}) rotate({turn})">{wave(0, 0, w, amp, n, "#15803d", 5)}</g>'
 def sound_card_steps():
-    tiles = ((G(-46, -14, .7, person()) + G(58, -4, .95, mic()), "#dbe7f7", ("1. A microphone", "captures the", "sound waves")),
-             (G(0, -14, 1.15, sound()) + bits(0, 66, "ADC", 40), "#fde68a", ("2. The ADC in the", "sound card makes", "digital data")),
-             (G(0, 0, 1.2, monitor()), "#e5e7eb", ("3. The computer", "stores and edits", "the digital data")),
-             (G(0, -14, 1.15, sound()) + bits(0, 66, "DAC", 40), "#fde68a", ("4. The DAC makes", "an analogue", "signal")),
-             (G(-24, 0, 1.15, speakers()) + note(76, 0) + note(70, 66, "#be123c", .8), "#cde8c4", ("5. The speakers", "turn the signal", "into sound")))
-    body, at = "", ((205, 0), (600, 0), (995, 0), (402, 1), (798, 1))
-    for (x, row), (art, fill, text) in zip(at, tiles):
-        y = 10 + row*350
-        body += B(x - 172, y, 344, 330, fill, 16) + G(x, y + 100, 1.12, art) + "".join(mid(x, y + 226 + j*40, t, 34, INK, True) for j, t in enumerate(text))
-    chev = lambda x, y: P(f"M{x} {y - 26} L{x + 32} {y} L{x} {y + 26} Z", INK, "#ffffff", 4)
-    save("sound-card-steps", 1200, 700, body + chev(386, 175) + chev(782, 175) + chev(584, 525))
+    body = B(0, 0, 1400, 700, "#f1f5f9", 14)
+    for x in (250, 1150): body += G(x, 238, 1.75, sound())
+    body += G(700, 240, 1.75, monitor())
+    for x in (384, 836): body += bits(x + 90, 212, "1001 0011", 30) + P(f"M{x} 240 H{x + 150}", s=INK, sw=9) + P(f"M{x + 146} 220 L{x + 180} 240 L{x + 146} 260 Z", INK, "none", 0)
+    body += G(100, 510, 1.05, person()) + "".join(P(f"M{162 + i*16} {498 - i*7} q{10 + i*3} {20 + i*7} 0 {40 + i*14}", s="#1d4ed8", sw=5) for i in range(3)) + G(244, 544, 1.25, mic())
+    body += slope(222, 458, 140, 20, 4, -72) + slope(1180, 318, 140, 20, 4, 48)
+    body += G(1300, 536, 1.5, speakers()) + note(1304, 420) + note(1366, 408, "#be123c", .85)
+    body += step(270, 36, 2, ("The ADC in the sound", "card makes digital data"), 440) + step(1125, 36, 4, ("The DAC in the sound card", "makes an analogue signal"), 490)
+    body += step(700, 384, 3, ("The computer stores and", "edits the digital data"), 460)
+    save("sound-card-both-jobs", 1400, 700, body + step(530, 560, 1, ("A microphone captures", "the sound waves"), 410) + step(990, 560, 5, ("The speakers turn", "the signal into sound"), 390))
 
-# ---------- 8. Where the microphone and speakers plug in ----------
+# ---------- 8. Where the microphone and speakers plug in (real photo from content/image-library, credited on the image credits page) ----------
 def sound_card_ports():
-    body = B(0, 0, 1000, 480, "#f1f5f9", 14) + G(650, 240, 3.7, sound())
-    pink, green = (650 - 62*3.7, 240 - 18*3.7), (650 - 62*3.7, 240 + 14*3.7)
-    body += G(66, 106, 1.05, mic()) + P(f"M30 176 C60 250 250 {pink[1]} {pink[0] - 24} {pink[1]}", s="#be185d", sw=8)
-    body += G(96, 372, 1.15, speakers()) + P(f"M166 360 C230 360 270 {green[1]} {green[0] - 24} {green[1]}", s="#15803d", sw=8)
-    body += R(154, 26, 216, 104, "#ffffff", 10, "#be185d", 4) + T(170, 68, "Microphone", 32, INK, True) + T(170, 108, "plugs into ADC", 28) + R(196, 368, 216, 104, "#ffffff", 10, "#15803d", 4) + T(212, 410, "Speakers", 32, INK, True) + T(212, 450, "plug into DAC", 28)
-    save("sound-card-ports", 1000, 480, body)
+    im, buf = Image.open(OUT.parents[1] / "image-library/sound-card-2.jpg").convert("RGB"), io.BytesIO()
+    im.resize((1040, round(1040*im.height/im.width)), Image.LANCZOS).save(buf, "JPEG", quality=80, progressive=True)
+    body = B(0, 0, 1400, 720, "#ffffff", 14) + f'<image x="620" y="24" width="785" height="680" href="data:image/jpeg;base64,{base64.b64encode(buf.getvalue()).decode()}"/>'
+    pink, green = (713, 257), (713, 323)   # the pink and green ports in the photo
+    body += P(f"M34 318 C90 420 460 {pink[1]} {pink[0]} {pink[1]}", s="#be185d", sw=9) + P(f"M250 500 C420 500 480 {green[1]} {green[0]} {green[1]}", s="#15803d", sw=9) + G(100, 210, 2, mic()) + G(150, 520, 2, speakers())
+    for (x, y), c in ((pink, "#be185d"), (green, "#15803d")): body += C(x, y, 11, c, "#ffffff", 3)
+    save("sound-card-connections", 1400, 720, body + step(440, 36, 1, ("The microphone plugs", "into the ADC port"), 420) + step(490, 588, 2, ("The speakers plug", "into the DAC port"), 360))
 
 if __name__ == "__main__":
     for draw in (binary, ear, clock_jump, typed_text, adc, dac, mic_adc, dac_out, music_player, sound_card_steps, sound_card_ports): draw()

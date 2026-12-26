@@ -11983,8 +11983,7 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
   }
   .figure-group > .lesson-figure.lesson-figure--even:not(:only-child) img[src$=".svg"],
   .figure-group > .lesson-figure.lesson-figure--even.lesson-figure--whole:not(:only-child) img { object-fit: contain; }
-  /* Which part of a photo stays in the frame, and a wider frame for a row of wide drawings. */
+  /* Which part of a photo stays in the frame. */
   .figure-group > .lesson-figure.lesson-figure--even.lesson-figure--top:not(:only-child) img { object-position: 50% 0; }
   .figure-group > .lesson-figure.lesson-figure--even.lesson-figure--upper:not(:only-child) img { object-position: 50% 30%; }
-  .figure-group > .lesson-figure.lesson-figure--even.lesson-figure--even-wide:not(:only-child) img { aspect-ratio: 12 / 7; }
 }
