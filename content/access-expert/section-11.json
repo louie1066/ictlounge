@@ -331,7 +331,7 @@
        "say": "A test for learning. It shows what to study next"
       }
      ],
-     "after": "<p>Our practice exams are not real exam questions, and 14 of 20 is our own goal. It does not promise that you pass the real exam. Each task here has its own small database, so one mistake does not spoil the next task.</p>"
+     "after": "<p>Our practice exams are not real exam questions, and 14 of 20 is our own goal. It does not promise that you pass the real exam. Each task here has its own small database, so one mistake does not spoil the next task.</p><p>They do not test every skill on Microsoft's list. Before the real exam, practise crosstab, parameter and action queries too. You learned them in Access Advanced.</p>"
     }
    ]
   },
@@ -377,7 +377,7 @@
      "type": "learn",
      "title": "Before you start",
      "exam_part": "start",
-     "html": "<p>This exam has 5 projects with 4 tasks each. You need about 50 minutes and a quiet place.</p><ul><li>Press <strong>Submit</strong> after each task. You see your marks at the end.</li><li>Press <strong>Mark for review</strong> if you want to look at a task again.</li><li>Do not know a task? Press <strong>Continue</strong> and come back later.</li></ul><p>The workshop, the people and the numbers are made up.</p>",
+     "html": "<p>This exam has 5 projects with 4 tasks each. You need about 50 minutes and a quiet place.</p><ul><li>Press <strong>Submit</strong> after each task. You see your marks at the end.</li><li>Press <strong>Mark for review</strong> if you want to look at a task again.</li><li>Do not know a task? Press <strong>Continue</strong> and come back later.</li></ul><p>Two tasks in Project 3 use joins from Section 4. They go a little further than MO-500, which asks for basic queries with several tables.</p><p>The workshop, the people and the numbers are made up.</p>",
      "remember": [
       "Do not look for the answer. Use the exam to find your weak areas."
      ]
@@ -4492,7 +4492,7 @@
      "type": "learn",
      "title": "Before you start",
      "exam_part": "start",
-     "html": "<p>This exam works like Practice Exam A: 5 projects with 4 tasks each, and 50 minutes. The tasks are new.</p><ul><li>Did you do your wrong tasks from Exam A again? Do that first.</li><li>Leave the timer on this time, so that it feels like the real exam.</li><li>Our goal is 14 of 20.</li></ul><p>The shop, the people and the numbers are made up.</p>",
+     "html": "<p>This exam works like Practice Exam A: 5 projects with 4 tasks each, and 50 minutes. The tasks are new.</p><ul><li>Did you do your wrong tasks from Exam A again? Do that first.</li><li>Leave the timer on this time, so that it feels like the real exam.</li><li>Our goal is 14 of 20.</li></ul><p>Two tasks, one in Project 3 and one in Project 5, use joins from Section 4. They go a little further than MO-500.</p><p>The shop, the people and the numbers are made up.</p>",
      "remember": [
       "Do Exam B on another day, with the timer on."
      ]
@@ -5494,7 +5494,7 @@
     },
     {
      "type": "code",
-     "title": "Project 2, task 1: Not in the past",
+     "title": "Project 2, task 1: No free blinds",
      "html": "<p>In this project you set rules for the tables.</p><p>In <strong>Orders</strong>, the <strong>Cost</strong> must be <strong>more than 0</strong>. For a wrong number, show the message <strong>The cost must be more than 0</strong>.</p>",
      "exam": {
       "project": 2,
