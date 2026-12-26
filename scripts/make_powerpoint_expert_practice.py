@@ -91,6 +91,87 @@ def letters(slide, p):   # a text box with very big letters
 P.OWN["letters"] = letters
 
 
+P.OWN["wfall"] = art   # PowerPoint has this chart only in a newer part of the file (cx:chart), so the model answer shows a picture of it
+
+
+def slope(slide, p):   # a real line chart with two points for each line
+    from pptx.chart.data import CategoryChartData
+    from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION, XL_LEGEND_POSITION, XL_MARKER_STYLE
+    from pptx.util import Pt
+    ad, data = p["ad"], CategoryChartData()
+    data.categories = ad["sy"]
+    for n, a, b in ad["sd"]:
+        data.add_series(n, (a, b))
+    frame = slide.shapes.add_chart(XL_CHART_TYPE.LINE_MARKERS, Cm(p["x"]), Cm(p["y"]), Cm(p["w"]), Cm(p["h"]), data)
+    c = frame.chart
+    c.has_title, c.has_legend, c.value_axis.visible, c.value_axis.has_major_gridlines = True, not ad.get("sn"), False, False
+    c.chart_title.text_frame.text = ad.get("wtt") or "Chart Title"
+    c.font.size = Pt(18)
+    if c.has_legend:
+        c.legend.position, c.legend.include_in_layout = XL_LEGEND_POSITION.BOTTOM, False
+    for k, line in enumerate(c.plots[0].series):
+        on = ad.get("hs") == line.name
+        col = P.RGBColor.from_string(("C2410C" if on else "94A3B8") if ad.get("hs") else ("156082", "C2410C", "166534", "7E22CE", "A16207", "0369A1")[k % 6])
+        line.smooth, line.format.line.width, line.marker.style = False, Pt(5 if on else 2.5), XL_MARKER_STYLE.CIRCLE
+        line.format.line.color.rgb = col
+        line.marker.format.fill.solid()
+        line.marker.format.fill.fore_color.rgb = col
+        line.marker.format.line.color.rgb = col
+        for i in (0, 1):
+            dl = line.points[i].data_label
+            tf = dl.text_frame
+            v = ad["sd"][k][i + 1]
+            tf.text = (f"{line.name} {v}" if i == 0 else f"{v} {line.name}") if ad.get("sn") else str(v)
+            tf.paragraphs[0].runs[0].font.size, tf.paragraphs[0].runs[0].font.bold = Pt(16), on
+            dl.position = XL_LABEL_POSITION.LEFT if i == 0 else XL_LABEL_POSITION.RIGHT
+    return frame
+
+
+P.OWN["slope"] = slope
+
+
+def kpi(slide, p):   # a tile: a group of a rectangle, a coloured line and the words
+    from pptx.enum.shapes import MSO_SHAPE
+    from pptx.util import Pt
+    ad, g = p["ad"], slide.shapes.add_group_shape()
+    word, sign, col = {"good": ("On target", "\u2713", "166534"), "watch": ("Watch it", "!", "A16207"), "bad": ("Off target", "\u2717", "B91C1C")}.get(ad.get("ks"), ("", "", "475569"))
+    x, y, w, h = p["x"], p["y"], p["w"], p["h"]
+    for bx, fill in (((x, y, w, h), "F8FAFC"), ((x, y, w, 0.3), col)):
+        o = g.shapes.add_shape(MSO_SHAPE.RECTANGLE, *(Cm(v) for v in bx))
+        o.fill.solid()
+        o.fill.fore_color.rgb, o.line.color.rgb = P.RGBColor.from_string(fill), P.RGBColor.from_string(col)
+        o.shadow.inherit = False
+    for k, (words, size, bold, ink) in enumerate([(ad.get("kl", ""), 16, False, "1F2937"), (ad.get("kn", ""), 32, True, "1F2937"), (ad.get("kt", ""), 14, False, "1F2937"), (f"{sign} {word}".strip() or "Status?", 14, True, col)]):
+        o = g.shapes.add_textbox(Cm(x + 0.2), Cm(y + (0.35, 1.0, 2.6, 3.5)[k]), Cm(w - 0.4), Cm((0.9, 1.6, 0.9, 0.9)[k]))
+        r = o.text_frame.paragraphs[0].add_run()
+        r.text, r.font.size, r.font.bold, r.font.color.rgb = words, Pt(size), bold, P.RGBColor.from_string(ink)
+        o.name = ("Name", "Number", "Target", "Status")[k]
+    return g
+
+
+for key in range(1, 5):
+    P.OWN[f"kpi{key}"] = kpi
+
+
+def numbers(d, data, slides):   # the numbers for a waterfall chart go in the notes of the slide that needs it
+    if data["ad"].get("wfd"):
+        k = next((i for i, s in enumerate(data["slides"]) if any(p.get("pic") == "wfall" for p in s["pics"])), next((i for i, s in enumerate(data["slides"]) if not s["pics"] and i), 0))
+        slides[k].notes_slide.notes_text_frame.text = "Numbers for the waterfall chart: " + ", ".join(f"{n} {v}" for n, v in data["ad"]["wfd"])
+
+
+P.DECK.append(numbers)
+
+
+def scale(o, p, slide, d, s):   # Minimum, Maximum and Major unit of the value axis
+    if p.get("chart") and p["chart"] != "pie":
+        for k, name in (("mn", "minimum_scale"), ("mx", "maximum_scale"), ("mu", "major_unit")):
+            if p.get(k) is not None:
+                setattr(o.chart.value_axis, name, p[k])
+
+
+P.OBJECT.append(scale)
+
+
 def lock(o, p, slide, d, s):   # Lock in the Selection Pane sets all the locks of the object
     if not (p.get("ad") or {}).get("lk"):
         return

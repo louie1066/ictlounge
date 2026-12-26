@@ -185,6 +185,60 @@ def section_3():
     write("a-road-map", "A road map from January to April. Shop: build, January to February. Team: hire and train, February and March. Menu: test, March to April. A red diamond at the end of April is the opening day. A row is a team, a bar shows how long, a diamond is one important day", p)
 
 
+def js_draw(k, x, y, w, h, wide, ad):   # an object of js/powerpoint-expert.js at (x, y), w x h pixels. wide: its width in cm, smaller = bigger words
+    tall = round(wide * h / w, 2)
+    code = f"const M=require('./js/powerpoint-expert.js');console.log(M.adv.OWN[{json.dumps(k)}]({{pic:{json.dumps(k)},w:{wide},h:{tall},ad:{json.dumps(ad)}}}))"
+    s = subprocess.run(["node", "-e", code], cwd=Path(__file__).parent.parent, capture_output=True, text=True, check=True).stdout.strip()
+    return s.replace("<svg ", f'<svg x="{x}" y="{y}" width="{w}" height="{h}" ', 1)
+
+
+def section_4():
+    PROFIT = {"wd": [["Sales", 120], ["Beans", -45], ["Staff", -38], ["Rent", -12], ["Profit", 25]], "wq": ["Sales", "Profit"], "wtt": "Sales to profit"}
+    cover("section-4-data-stories", "A waterfall chart from sales to profit, and a tile with the number 25", [js_draw("wfall", 16, 20, 300, 230, 13, PROFIT), js_draw("kpi1", 330, 60, 138, 100, 6.9, {"kl": "Profit", "kn": "25", "kt": "Target: 20", "ks": "good"}), text(240, 300, "One number, one message", size=22, bold=True)])
+    p = [head("From a number to a decision")]
+    for k, (a, b, c) in enumerate([("What?", "The number", "Cold brew: 900 cups, two times more than last year"), ("So what?", "Why it matters", "We run out of it every day at two o\u2019clock"), ("Now what?", "What to do", "Buy a second machine before June")]):
+        y = 62 + k * 134
+        p += [box(20, y, 600, 112, COLS[k]), left(40, y + 44, a, 28, bold=True), left(230, y + 44, b, 22), left(40, y + 86, c, 21)] + ([arrow(f"M320 {y + 113}V{y + 131}", width=4)] if k < 2 else [])
+    write("from-a-number-to-a-decision", "Three questions. What? The number: cold brew, 900 cups, two times more than last year. So what? Why it matters: we run out of it every day at two o'clock. Now what? What to do: buy a second machine before June", p)
+    write("a-waterfall-chart", "A waterfall chart. Sales start at 120. Beans take away 45, staff 38 and rent 12. The last column is the total: profit 25. A total starts at 0, and the other columns start where the last one ended", [head("A waterfall chart shows the way to a result"), js_draw("wfall", 20, 56, 600, 330, 17, PROFIT), box(20, 398, 600, 66, AMBER), *lines(320, 426, ["A total starts at 0. The other columns", "start where the last one ended."], 20, 26, "middle")])
+
+    def tgt(x, y, goal):
+        v = [380, 420, 510, 560]
+        q = [path(f"M{x + 10} {y + 150}H{x + 250}", "none", INK, 2)]
+        for i, n in enumerate(v):
+            hh = n / 600 * 130
+            q += [rect(x + 20 + i * 58, y + 150 - hh, 40, hh, "#156082" if not goal or n >= 500 else "#94a3b8", INK, 1, 0), text(x + 40 + i * 58, y + 172, ["Jan", "Feb", "Mar", "Apr"][i], size=18)]
+        return q + ([path(f"M{x + 8} {y + 150 - 500 / 600 * 130}H{x + 252}", "none", "#c2410c", 5), text(x + 60, y + 28, "Target 500", size=19, bold=True, fill="#c2410c")] if goal else [])
+    pair("a-target-line", "The same columns for January to April twice. Without a target nobody knows if they are good. With a line at 500 you see that March and April are over the target", "Show the target", ("Without a target", ["Is 420 good or bad?", "Nobody knows"], lambda x, y: tgt(x, y, False)), ("With a target", ["March and April are", "over the line"], lambda x, y: tgt(x, y, True)))
+    write("a-slope-chart", "A slope chart with two years, 2025 and 2026. Cold brew goes up from 40 to 90 and has a strong colour. Tea, juice and cocoa are grey", [head("A slope chart: before and after"), js_draw("slope", 20, 56, 600, 340, 17, {"sd": [["Tea", 70, 62], ["Cold brew", 40, 90], ["Juice", 52, 50], ["Cocoa", 30, 33]], "sy": ["2025", "2026"], "hs": "Cold brew", "sn": True, "wtt": "Cups each day"}), box(20, 406, 600, 58, AMBER), text(320, 442, "One line has a colour. The others are grey.", size=21, bold=True)])
+
+    def bars4(x, y, lo, marks):
+        q = [path(f"M{x + 44} {y + 150}H{x + 250}", "none", INK, 2)]
+        for m in marks:
+            yy = y + 150 - (m - lo) / (marks[-1] - lo) * 130
+            q += [path(f"M{x + 44} {yy}H{x + 250}", "none", "#cbd5e1", 1), text(x + 36, yy + 6, str(m), size=18, anchor="end")]
+        for i, v in enumerate((96, 100)):
+            hh = (v - lo) / (marks[-1] - lo) * 130
+            q += [rect(x + 76 + i * 90, y + 150 - hh, 56, hh, "#156082", INK, 1, 0), text(x + 104 + i * 90, y + 173, ("May", "June")[i], size=18)]
+        return q
+    pair("honest-charts", "The numbers 96 and 100 in two charts. When the axis starts at 95, June looks five times bigger. When it starts at 0, both columns are nearly the same", "The same numbers: 96 and 100", ("Axis from 95", ["June looks five", "times bigger"], lambda x, y: bars4(x, y, 95, [95, 100])), ("Axis from 0", ["June is a little bigger.", "This is honest"], lambda x, y: bars4(x, y, 0, [0, 50, 100])))
+    rows = [["Cafe", "Cups", "Per person"], ["Station", "1250", "2.4"], ["Harbour", "980", "2.1"], ["Mill Lane", "85", "1.9"]]
+
+    def tb(x, y, good):
+        q = []
+        for r, row in enumerate(rows):
+            q += [rect(x, y + r * 40, 260, 40, "#1e3a5f" if not r else "#fde68a" if good and r == 1 else "#ffffff", "#94a3b8", 1, 0)]
+            for c, t in enumerate(row if good or not r else [row[0], row[1] + ".00", row[2] + "3718"]):
+                q.append(text([x + 8, x + 156, x + 252][c] if good or c == 0 else [0, x + 124, x + 212][c], y + 26 + r * 40, t if r or c < 2 else ("Each" if good else "Each"), size=18, anchor="start" if not c else "end" if good else "middle", bold=not r or good and r == 1, fill="#ffffff" if not r else INK))
+        return q
+    pair("a-table-that-people-can-read", "The same table twice. On the left the numbers are in the centre and have many decimals. On the right they stand at the right, have few decimals, and the best row has a colour", "Help people to compare", ("Hard to read", ["Numbers in the centre,", "too many decimals"], lambda x, y: tb(x, y, False)), ("Easy to read", ["Numbers at the right,", "the best row in colour"], lambda x, y: tb(x, y, True)))
+    p = [head("A dashboard on one slide"), rect(20, 56, 600, 346, "#ffffff", PP, 4), left(40, 90, "May was good, but we lost time", 22, bold=True)]
+    for k, (a, n, c, s) in enumerate([("Cups", "31 k", "Target: 30 k", "good"), ("Wait", "7 min", "Target: 5 min", "bad"), ("Rating", "4.4", "Target: 4.5", "watch")]):
+        p.append(js_draw(f"kpi{k + 1}", 36 + k * 192, 106, 184, 123, 6.9, {"kl": a, "kn": n, "kt": c, "ks": s}))
+    p += [*[q for i, v in enumerate((5, 6, 6, 7, 7)) for q in (rect(70 + i * 100, 372 - v * 16, 60, v * 16, "#156082" if i < 4 else "#c2410c", INK, 1, 0),)], text(320, 394, "Waiting time, January to May", size=18), left(20, 434, "1. Tiles: the numbers that count", 20), left(20, 462, "2. One chart: the reason or the trend", 20)]
+    write("a-dashboard-on-one-slide", "A dashboard with the title May was good, but we lost time. Three tiles: cups 31 thousand, on target; wait 7 minutes, off target; rating 4.4, watch it. Under them one chart with the waiting time from January to May", p)
+
+
 for _n in range(1, 12):
     if f"section_{_n}" in globals():
         globals()[f"section_{_n}"]()
