@@ -92,6 +92,11 @@ def solar():
         x, y = -30 + r*cos(a*pi/180), 256 + r*sin(a*pi/180)
         sky += C(-30, 256, r, "none", "#64748b", 2) + C(x, y, size, col) + mid(x + 4, y + size + 34, name, 30, "#ffffff", True)
     scene("vr-solar-system", sky + mid(260, 490, "Not to scale", 26, "#cbd5e1"), "#0f766e")
+def volcano():
+    v = B(0, 0, 520, 512, "#bae6fd") + B(0, 330, 520, 182, "#a16207") + P("M40 330 L210 110 H310 L480 330 Z", "#78716c", INK, 4)
+    v += P("M242 110 L250 390 H270 L278 110 Z", "#f97316", "none", 0) + E(260, 420, 130, 52, "#f97316", "#b91c1c", 6) + P("M242 112 C200 150 190 210 150 260 M278 112 C320 150 330 210 372 262", s="#ef4444", sw=16)
+    v += C(260, 66, 34, "#9ca3af", "none", 0) + C(222, 46, 28, "#9ca3af", "none", 0) + C(300, 42, 32, "#9ca3af", "none", 0) + tag(408, 130, "Lava", 34, edge="#b91c1c") + P("M372 136 L322 156", s="#b91c1c", sw=5) + tag(260, 424, "Magma", 34, edge="#b91c1c")
+    scene("vr-volcano", v, "#b45309", "#bae6fd")
 def building():
     v = B(0, 0, 520, 512, "#bae6fd") + B(0, 380, 520, 132, "#86a873") + R(70, 60, 220, 330, "#e2e8f0", 2, INK, 4) + R(290, 170, 170, 220, "#cbd5e1", 2, INK, 4)
     v += "".join(R(92 + c*66, 84 + r*68, 44, 46, "#38bdf8", 2, INK, 3) for r in range(4) for c in range(3)) + "".join(R(312 + c*66, 194 + r*68, 44, 46, "#38bdf8", 2, INK, 3) for r in range(2) for c in range(2)) + R(350, 330, 50, 60, "#78350f", 2, INK, 3)
@@ -161,4 +166,4 @@ def vr_kit():   # headset and headphones, with sound waves
     save("vr-headphones", 800, 600, body + tag(400, 60, "VR headset: what you see", 36) + tag(400, 566, "Headphones: what you hear", 36))
 
 if __name__ == "__main__":
-    for draw in (three, ai_head, quiz, vr_ar, solar, building, spider, ar_table, ar_game, ar_measure, ar_furniture, ar_filter, ar_match, ar_mirror, ar_glasses, ar_car, vr_kit): draw()
+    for draw in (three, ai_head, quiz, vr_ar, solar, volcano, building, spider, ar_table, ar_game, ar_measure, ar_furniture, ar_filter, ar_match, ar_mirror, ar_glasses, ar_car, vr_kit): draw()
