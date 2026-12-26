@@ -44,6 +44,32 @@ with sync_playwright() as p:
                         bad.append(f"{w} {name} / {t['title']}: " + " / ".join(x.inner_text() for x in box.query_selector_all(".pc-check-msg")))
                     good += 1
         pg.close()
+    # Every box of js/powerpoint-advanced.js, by hand: each list, number, tick and button is used once. Nothing may stop the script, and Undo must work after it
+    pg = b.new_page(viewport={"width": 1280, "height": 900})
+    pg.on("pageerror", lambda e: bad.append(f"box: script error: {e} {(e.stack or '')[:300]}"))
+    used = 0
+    for les in data:
+        pg.goto(URL + les["id"] + ".html")
+        pg.evaluate(SHOW_ALL)
+        used += pg.evaluate("""() => {
+          let n = 0; const seen = new Set();
+          document.querySelectorAll('.wd.ppt').forEach(d => d.querySelectorAll('.ppt-rb-adv').forEach(b => {
+            const key = b.className.replace(/.*ppt-rb-adv-/, '');
+            const box = () => d.querySelector('.ppt-textbox');
+            d.querySelectorAll('.ppt-thumb').forEach((t, i) => { if (i > 5) return; t.click(); if (b.getAttribute('aria-expanded') !== 'true') b.click();
+              const names = [...box().querySelectorAll('[data-set]')].map(e => e.getAttribute('data-set'));
+              names.forEach(s => { const e = box().querySelector('[data-set="' + CSS.escape(s) + '"]'); if (!e || e.disabled) return; n++;
+                if (e.tagName === 'SELECT') { e.selectedIndex = (e.selectedIndex + 1) % e.options.length; e.dispatchEvent(new Event('change')); }
+                else if (e.type === 'checkbox') { e.checked = !e.checked; e.dispatchEvent(new Event('change')); }
+                else if (e.tagName === 'BUTTON') { e.click(); document.querySelectorAll('.ppt-show-stop').forEach(x => x.click()); }
+                else { e.value = e.type === 'number' ? String(Number(e.min || 0) + Number(e.step || 1)) : 'Test'; e.dispatchEvent(new Event('input')); e.dispatchEvent(new Event('change')); }
+                if (!box().querySelector('.ppa-pane')) { b.click(); if (b.getAttribute('aria-expanded') !== 'true') b.click(); } });
+            });
+            d.querySelector('.ppt-rb-undo').click();
+          }));
+          return n; }""")
+        pg.wait_for_timeout(300)
+    print(used, "controls used by hand")
     b.close()
 print(good, "checks,", len(bad), "problems")
 print("\n".join(bad[:20]))

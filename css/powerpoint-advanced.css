@@ -3,7 +3,7 @@
 .ppa-pane > .ppa-hint, .ppa-pane > .ppa-row, .ppa-pane > .ppa-list, .ppa-pane > .wd-savebox-buttons, .ppa-pane > .ppa-wide { grid-column: 1 / -1; margin: 0; }
 .ppa-hint { font-size: 0.95rem; }
 .ppa-field { margin: 0; min-width: 0; }
-.ppa-field input, .ppa-field select, .ppa-field textarea { width: 100%; box-sizing: border-box; min-height: 2.5rem; font-size: 1rem; }
+.ppa-pane .ppa-field input, .ppa-pane .ppa-field select, .ppa-pane .ppa-field textarea { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; min-height: 2.5rem; font-size: 1rem; }
 .ppa-tick { display: flex; gap: 0.5rem; align-items: center; min-height: 2.5rem; }
 .ppa-tick input { width: 1.25rem; height: 1.25rem; flex: none; }
 .ppa-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -15,3 +15,26 @@
 /* 1. Sections: the name of a section over its first slide */
 .ppt-thumb[data-sec]:not([data-sec=""]) { padding-top: 1.5rem; position: relative; }
 .ppt-thumb[data-sec]:not([data-sec=""])::before { content: attr(data-sec); position: absolute; left: 0; right: 0; top: 0.15rem; font-size: 0.8rem; line-height: 1.2rem; font-weight: 700; text-align: left; padding: 0 0.35rem; color: var(--text, #0f172a); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-left: 4px solid #b7472a; }
+
+/* 2. Own layouts: where the text and an empty picture placeholder are. In the small slides a hidden mark has the classes */
+.ppt-slide:is(.ppa-lt-l, :has(> .ppa-lt-l)) .ppt-box-body { left: 6.875%; width: 42.5%; }
+.ppt-slide:is(.ppa-lt-r, :has(> .ppa-lt-r)) .ppt-box-body { left: 50.625%; width: 42.5%; }
+.ppt-slide:is(.ppa-lt-t, :has(> .ppa-lt-t)) .ppt-box-body { height: 30%; }
+.ppt-slide:is(.ppa-lt-b, :has(> .ppa-lt-b)) .ppt-box-body { top: 60%; height: 30%; }
+.ppa-ghost { position: absolute; box-sizing: border-box; border: 2px dashed #64748b; background: rgba(148, 163, 184, 0.15); color: #334155; font-size: 2.5cqw; display: flex; align-items: center; justify-content: center; left: 6.875%; top: 26.6%; width: 86.25%; height: 63.5%; }
+.ppa-ghost.is-l { width: 42.5%; } .ppa-ghost.is-r { left: 50.625%; width: 42.5%; } .ppa-ghost.is-t { height: 30%; } .ppa-ghost.is-b { top: 60%; height: 30%; }
+.ppt-show .ppa-ghost { display: none; }
+.ppt-slide:is(.ppa-hb-true, :has(> .ppa-hb-true)) { background: var(--ppt-back, #ffffff) !important; }
+.ppt-slide:is(.ppa-hb-true, :has(> .ppa-hb-true)) > .ppt-ma-obj, .ppt-slide:is(.ppa-hb-true, :has(> .ppa-hb-true))::before, .ppt-slide:is(.ppa-hb-true, :has(> .ppa-hb-true))::after { display: none; }
+.ppa-layview { position: relative; width: min(100%, 20rem); aspect-ratio: 16 / 9; border: 2px solid #64748b; background: #ffffff; color: #1f2937; font-size: 0.9rem; }
+.ppa-layview span { position: absolute; box-sizing: border-box; border: 2px dashed #64748b; display: flex; align-items: center; justify-content: center; background: #f1f5f9; }
+.ppa-layview .is-title { left: 6%; top: 6%; width: 88%; height: 18%; } .ppa-layview .is-left { left: 6%; top: 28%; width: 43%; height: 64%; } .ppa-layview .is-right { left: 51%; top: 28%; width: 43%; height: 64%; }
+.ppa-layview .is-top { left: 6%; top: 28%; width: 88%; height: 30%; } .ppa-layview .is-bottom { left: 6%; top: 62%; width: 88%; height: 30%; } .ppa-layview .is-full { left: 6%; top: 28%; width: 88%; height: 64%; }
+.ppa-page { position: relative; width: 9rem; aspect-ratio: 1 / 1.414; border: 2px solid #64748b; background: #ffffff; color: #1f2937; font-size: 0.7rem; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem; }
+.ppa-page i { width: 58%; aspect-ratio: 16 / 9; border: 1px solid #94a3b8; background: #f1f5f9; } .ppa-page span { position: absolute; max-width: 60%; overflow: hidden; white-space: nowrap; }
+.ppa-page .is-tl { left: 0.3rem; top: 0.2rem; } .ppa-page .is-tr { right: 0.3rem; top: 0.2rem; } .ppa-page .is-bl { left: 0.3rem; bottom: 0.2rem; } .ppa-page .is-br { right: 0.3rem; bottom: 0.2rem; }
+/* Theme colours: a shape with the fill Accent 1, and the titles */
+.ppa-acc1-red { --ppa-acc: #7f1d1d; } .ppa-acc1-orange { --ppa-acc: #c2410c; } .ppa-acc1-green { --ppa-acc: #166534; } .ppa-acc1-purple { --ppa-acc: #6b21a8; } .ppa-acc1-blue { --ppa-acc: #1d4ed8; } .ppa-acc1-pink { --ppa-acc: #9d174d; }
+[class*="ppa-acc1-"] .ppt-shape path[fill="#156082"] { fill: var(--ppa-acc); }
+.ppa-txt2-red { --ppa-txt: #7f1d1d; } .ppa-txt2-orange { --ppa-txt: #9a3412; } .ppa-txt2-green { --ppa-txt: #166534; } .ppa-txt2-purple { --ppa-txt: #6b21a8; } .ppa-txt2-blue { --ppa-txt: #1e40af; } .ppa-txt2-pink { --ppa-txt: #9d174d; }
+[class*="ppa-txt2-"] .ppt-box-title, [class*="ppa-txt2-"] .ppt-box-title .wd-page { color: var(--ppa-txt); }

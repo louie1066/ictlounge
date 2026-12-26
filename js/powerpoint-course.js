@@ -136,7 +136,7 @@
     });
     return makeSlide(lay, text, x.lock === true ? LAYOUTS[lay][1].slice() : x.lock || [], i, 0, tidyFmt(lay, text, fmt, x.skin), changeSkin(x.skin, {}), readPics(x.pics), readMov(x.mov), readExtra({ no: x.notes, nu: x.number, ft: x.footer, hd: x.hidden, ad: x.ad }));
   }
-  function startSlides(deck) { var l = ((deck && deck.slides) || []).map(deck && deck.master ? function (x, i) { return readSlide(Object.assign({}, x, { skin: ((x.skin || "") + " ma:" + deck.master).trim() }), i); } : readSlide); return l.length ? l : [readSlide({ layout: "title" }, 0)]; }
+  function startSlides(deck) { var l = ((deck && deck.slides) || []).map(deck && deck.master ? function (x, i) { return readSlide(Object.assign({}, x, { skin: ((x.skin || "") + " ma:" + deck.master).trim() }), i); } : readSlide); l = l.length ? l : [readSlide({ layout: "title" }, 0)]; l._ad = deck && deck.ad; return l; }   // _ad: js/powerpoint-advanced.js
   function newSlide(like, lay, ex) { lay = lay || (like && like.lay !== "title" ? like.lay : "content"); return makeSlide(lay, blank(lay), [], -1, 0, null, like ? changeSkin(like.skin, { bg: "" }) : "", null, null, ex); }   // after a Title Slide comes Title and Content. It has the same theme
   function blank(lay) { var t = {}; LAYOUTS[lay][1].forEach(function (b) { t[b] = ""; }); return t; }
   function withText(s, box, t, rows) {   // rows: the formats of its lines, or nothing
@@ -1371,7 +1371,7 @@
       j[3].split(" + ").forEach(function (name) { var k = objAt(slides[i], name); if (k < 0) { throw new Error("Something that is not on the slide: " + j[0]); } slides[i] = withPics(slides[i], orderObjs(slides[i].pics, [k], true)); });
     });
     after.forEach(function (f) { slides = f(slides); });
-    ends.forEach(function (f) { Object.assign(did, f(slides, did)); });
+    ends.forEach(function (f) { Object.assign(did, f(slides, did, start._ad)); });
     ["pv", "re"].forEach(function (k) { if (did[k]) { did[k] = [[1, slides.length, slides.length]]; } });
     if (did.pdf) { did.pdf.text = deckText(slides); }
     return { slides: slides, at: at, save: save, ignored: ignored, did: readDid(did), shows: shows.map(function (f) { return [f, slides.length, slides.length]; }),
@@ -3729,6 +3729,7 @@
       if (open !== box) { settle(); open = box; last = null; onShow = ""; draw(); }
     }
     function drawThumbs() {
+      if (MORE && MORE.deckLook) { MORE.deckLook(root, Object.assign({ adv: cfg.ad }, st), slideEl, here()); }   // js/powerpoint-advanced.js: the looks of the presentation and of this slide
       st.slides.forEach(function (s, i) {
         var b = thumbs.children[i], html = '<span class="ppt-thumb-n" aria-hidden="true">' + (i + 1) + '</span><span class="ppt-slide' + skinClass(s.skin) + '" aria-hidden="true">' + slideHtml(s, false, i + 1) + "</span>", moves = !!s.mov.tr || !!s.mov.box || s.pics.some(function (p) { return p.an; });
         if (moves) { html = html.replace((i + 1) + "</span>", (i + 1) + '<span class="ppt-star">\u2605</span></span>'); }   // as in PowerPoint: something on this slide moves
@@ -4065,6 +4066,7 @@
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-modal", "true");
     box.setAttribute("aria-label", "Slide show");
+    if (MORE && MORE.showLook) { box.className += MORE.showLook(); }   // js/powerpoint-advanced.js
     stage.tabIndex = -1;
     stage.setAttribute("aria-live", "polite");
     scene.appendChild(slide);
@@ -4372,7 +4374,7 @@
     });
   }
   var api = { colour: escHtml, editor: makeEditor, buildDeck: buildDeck, runChecks: runChecks, parseSolution: parseSolution, startSlides: startSlides, startSaved: startSaved, startAt: startAt,
-    withMov: withMov, readEdits: readEdits, writeEdits: writeEdits, deckText: deckText, withLayout: withLayout, sameDeck: sameDeck, whereChanged: whereChanged, slideHtml: slideHtml, LAYOUTS: LAYOUTS, SIZES: SIZES, formatsOf: formatsOf, toPage: toPage, fromPage: fromPage, THEMES: THEMES, BACKS: BACKS, PAIRS: PAIRS, skinClass: skinClass, picSrc: picSrc, readSkin: readSkin, changeSkin: changeSkin, PICS: PICS, AREAS: AREAS, isStretched: isStretched, insertPic: insertPic, SHAPES: SHAPES, numOf: numOf, chartTitle: chartTitle, chartInside: chartInside, PAINTS: PAINTS, WEIGHTS: WEIGHTS, insertShape: insertShape, objName: objName, wordsFit: wordsFit, alignObjs: alignObjs, spaceObjs: spaceObjs, groupObjs: groupObjs, TSTYLES: TSTYLES, insertTable: insertTable, editTable: editTable, rowHeights: rowHeights, CHARTS: CHARTS, SAMPLES: SAMPLES, insertChart: insertChart, chartTitle: chartTitle, TRANS: TRANS, ANIMS: ANIMS, PRINTS: PRINTS, movesOf: movesOf, clicksOf: clicksOf, withAn: withAn, turned: turned, issuesOf: issuesOf, readLater: readLater, footForNew: footForNew, withExtra: withExtra, copyObjs: copyObjs, withPics: withPics, picWith: picWith, withLook: withLook, withFmt: function (s, fmt, pics) { return makeSlide(s.lay, s.text, s.locks, s.from, s.id, fmt, s.skin, pics, s.mov, s.ex); } };
+    withMov: withMov, readEdits: readEdits, writeEdits: writeEdits, deckText: deckText, withLayout: withLayout, sameDeck: sameDeck, whereChanged: whereChanged, slideHtml: slideHtml, LAYOUTS: LAYOUTS, SIZES: SIZES, formatsOf: formatsOf, toPage: toPage, fromPage: fromPage, THEMES: THEMES, BACKS: BACKS, PAIRS: PAIRS, skinClass: skinClass, picSrc: picSrc, readSkin: readSkin, changeSkin: changeSkin, PICS: PICS, AREAS: AREAS, isStretched: isStretched, insertPic: insertPic, SHAPES: SHAPES, numOf: numOf, chartTitle: chartTitle, chartInside: chartInside, PAINTS: PAINTS, WEIGHTS: WEIGHTS, insertShape: insertShape, objName: objName, wordsFit: wordsFit, alignObjs: alignObjs, spaceObjs: spaceObjs, groupObjs: groupObjs, TSTYLES: TSTYLES, insertTable: insertTable, editTable: editTable, rowHeights: rowHeights, CHARTS: CHARTS, SAMPLES: SAMPLES, insertChart: insertChart, chartTitle: chartTitle, TRANS: TRANS, ANIMS: ANIMS, PRINTS: PRINTS, movesOf: movesOf, clicksOf: clicksOf, withAn: withAn, turned: turned, issuesOf: issuesOf, readLater: readLater, footForNew: footForNew, withExtra: withExtra, copyObjs: copyObjs, withPics: withPics, picWith: picWith, withSkin: withSkin, withText: withText, startSlide: readSlide, withLook: withLook, withFmt: function (s, fmt, pics) { return makeSlide(s.lay, s.text, s.locks, s.from, s.id, fmt, s.skin, pics, s.mov, s.ex); } };
   if (typeof window !== "undefined") { window.PowerPointCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (DOC) {   // last: js/powerpoint-igcse.js needs window.PowerPointCourse to draw the examples

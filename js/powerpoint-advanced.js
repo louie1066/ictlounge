@@ -9,7 +9,12 @@
    Solution lines: "[Set Rectangle 1, slide 2: Transparency 40%; Shadow Outer]", "[Set slide 3: Section Animals]", "[Set presentation: ...]". A setting goes away with "Section none".
    Check "adv": {"key", "is" (a list: one of them), "slide", "of"}: a setting has this value. "is": null: it is not set. "slides": on all these slides.
 
-   1. Sections (Section 1): "sec" on a slide is the name of the section that starts there. Check "sections": "is": [["Start", 1], ["Animals", 3]], the name and the first slide of each section. */
+   1. Sections (Section 1): "sec" on a slide is the name of the section that starts there. Check "sections": "is": [["Start", 1], ["Animals", 3]], the name and the first slide of each section.
+   2. Layouts, masters and templates (Section 2). Presentation: "lays": [{"n": "Photo Left", "ph": [["Picture", "Left"], ["Text", "Right"]], "hb": true}] own layouts; "acc1", "txt2", "tcn" theme colours; "ms": [["Kids", "meadow"]] more slide masters;
+      "hh", "hf", "hd", "hn" the handout master; "nz" the notes master; "sv": [["potx", "club"]] what was saved with another type. Slide: "lay" an own layout, "hb" Hide Background Graphics, "mst" another slide master.
+      Lines: "[Insert Layout Photo Left: Picture Left, Text Right, Hide Background Graphics]", "[Layout Photo Left: Delete Text Right]" (also Insert, Rename, Hide Background Graphics on), "[Layout of slide 2: Photo Left (Picture Left, Text Right)]",
+             "[Insert Slide Master Kids: Meadow]", "[Slide Master of slides 3 and 4: Kids (Meadow)]", "[Save as PowerPoint Template: club]".
+      Checks: "ownlayout": "is" the name, "ph", "hb", "slides"; "masters": "is": [["Kids", "meadow"]], "slides": [3, 4], "of": "Kids"; "savedas": "t", "n". */
 (function () {
   "use strict";
   var ROOT = typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}, NODE = typeof module !== "undefined" && typeof require === "function";
@@ -47,7 +52,7 @@
     return any ? o : null;
   }
   function classes(ad) { return ad ? Object.keys(ad).filter(function (k) { return SET[k] && SET[k].look !== false && !SET[k].free && !SET[k].text; }).map(function (k) { return " ppa-" + k + "-" + String(ad[k]).replace(/[^\w-]/g, "_"); }).join("") : ""; }
-  function get(ad, key) { return ad && ad[key] !== undefined ? ad[key] : SET[key].d !== undefined ? SET[key].d : SET[key].tick ? false : null; }
+  function get(ad, key) { return ad && ad[key] !== undefined && ad[key] !== null ? ad[key] : SET[key].d !== undefined ? SET[key].d : SET[key].tick ? false : null; }
   function deckAd(st) { return Object.assign({}, st.adv, (st.did || {}).ad); }
   function setObj(p, change) { return ppt().picWith(p, { ad: Object.assign({}, p.ad, change) }); }
   function setSlide(s, change) { return ppt().withExtra(s, { ad: Object.assign({}, s.ex.ad, change) }); }
@@ -256,6 +261,165 @@
       return !!bad;
     });
     return bad || (l.length > c.is.length ? "There is one section too many: " + l[c.is.length].n : "");
+  };
+
+  /* ---------- 2. Layouts, masters and templates ---------- */
+  var KINDS = ["Text", "Picture", "Chart", "Table", "Content"], PLACES = ["Left", "Right", "Top", "Bottom", "Full"], ACC = { red: "Dark Red", orange: "Orange", green: "Green", purple: "Purple", blue: "Blue", pink: "Pink" };
+  set("slide", "lay", "Custom Layout", { text: 40 });
+  set("slide", "lt", "Text place", { v: { l: "Left", r: "Right", t: "Top", b: "Bottom", f: "Full", n: "No text" } });   // these two follow the layout
+  set("slide", "lp", "Picture place", { v: { l: "Left", r: "Right", t: "Top", b: "Bottom", f: "Full" } });
+  set("slide", "hb", "Hide Background Graphics", { tick: true });
+  set("slide", "mst", "Slide Master", { text: 40 });
+  set("deck", "lays", "Layouts", { free: true });
+  set("deck", "tcn", "Name of the theme colours", { text: 30 });
+  set("deck", "acc1", "Accent 1", { v: ACC });
+  set("deck", "txt2", "Text 2 (titles)", { v: ACC });
+  set("deck", "ms", "Slide masters", { free: true });
+  set("deck", "hh", "Handout header", { text: 40 });
+  set("deck", "hf", "Handout footer", { text: 40 });
+  set("deck", "hd", "Date on handouts", { v: { on: "on", off: "off" }, d: "on" });
+  set("deck", "hn", "Page number on handouts", { v: { on: "on", off: "off" }, d: "on" });
+  set("deck", "nz", "Notes text size", { v: { 12: "12 pt", 16: "16 pt", 20: "20 pt" }, d: "12" });
+  set("deck", "sv", "Saved files", { free: true });
+  var TYPES = { potx: "PowerPoint Template (*.potx)", thmx: "Office Theme (*.thmx)", pptx: "PowerPoint Presentation (*.pptx)", ppsx: "PowerPoint Show (*.ppsx)", pdf: "PDF (*.pdf)", mp4: "MPEG-4 Video (*.mp4)", png: "PNG (*.png)", jpg: "JPEG (*.jpg)", rtf: "Outline/RTF (*.rtf)" };
+  function typeName(t) { return TYPES[t].replace(/ \(.*/, ""); }
+  var lastLook = "";
+  M.deckLook = function (root, st, slideEl, s) {
+    var a = deckAd(st), c = classes(tidyAll(a, "deck"));
+    lastLook = c;
+    if (root._ppa !== c) { root._ppa = c; root.className = root.className.replace(/ ppa-[\w-]+/g, "") + c; }
+    slideEl.className = slideEl.className.replace(/ ppa-[\w-]+/g, "") + classes(s.ex.ad);
+    var g = slideEl.querySelector(":scope > .ppa-ghost"), p = s.ex.ad && s.ex.ad.lp;
+    if (g) { g.remove(); }
+    if (p && !hasPicture(s)) { slideEl.insertAdjacentHTML("beforeend", ghost(p)); }
+  };
+  M.showLook = function () { return lastLook; };
+  function hasPicture(s) { return s.pics.some(function (o) { return !!o.pic; }); }
+  function ghost(p) { return '<span class="ppa-ghost is-' + p + '" aria-hidden="true">Picture</span>'; }
+  MARKS.push(function (s) { return s.ex.ad && s.ex.ad.lp && !hasPicture(s) ? ghost(s.ex.ad.lp) : ""; });
+  function layoutOf(st, n) { return (get(deckAd(st), "lays") || []).filter(function (l) { return l.n.toLowerCase() === String(n).toLowerCase(); })[0]; }
+  function putLayout(s, l) {   // the slide gets this layout. l: null, back to its own one
+    var t = l && l.ph.filter(function (p) { return p[0] !== "Picture"; })[0], p = l && l.ph.filter(function (x) { return x[0] === "Picture"; })[0];
+    return setSlide(s, { lay: l ? l.n : null, lt: l ? t ? t[1].charAt(0).toLowerCase() : "n" : null, lp: p ? p[1].charAt(0).toLowerCase() : null, hb: l && l.hb ? true : l ? null : s.ex.ad && s.ex.ad.hb });
+  }
+  function follow(slides, lays, was, now) { return slides.map(function (s) { var n = s.ex.ad && s.ex.ad.lay, l; if (!n) { return s; } if (n === was) { n = now; } l = lays.filter(function (x) { return x.n === n; })[0]; return putLayout(s, l || null); }); }
+  pane("layouts", "Layouts", "Slide Master: layouts", {
+    on: "deck", hint: "Make a layout of your own. The boxes that you insert are placeholders.",
+    draw: function (a, body) {
+      var lays = JSON.parse(JSON.stringify(get(a.deck(), "lays") || [])), kit = a.kit, k = Math.max(0, Math.min(lays.length - 1, kit.cfg._lay || 0)), l = lays[k], row;
+      function put(list, words, was, now) { kit.setSlides(follow(a.st().slides, list, was, now)); a.putDeck({ lays: list.length ? list : null }, words); }
+      row = a.row(body);
+      a.btn(row, "Insert Layout", function () { lays.push({ n: "Custom Layout" + (lays.length ? " " + (lays.length + 1) : ""), ph: [] }); kit.cfg._lay = lays.length - 1; put(lays, "A new layout, with a title and nothing else."); });
+      if (!l) { return; }
+      if (lays.length > 1) { var pick = a.field(body, "Layout", a.select(lays.map(function (x, i) { return [i, x.n]; }), k)); pick.setAttribute("data-set", "laypick"); pick.onchange = function () { kit.cfg._lay = Number(pick.value); a.again(); }; }
+      var name = a.field(body, "Name of this layout", a.input("text", l.n, { maxLength: 40 }));
+      name.setAttribute("data-set", "layname");
+      name.onchange = function () { var was = l.n; if (!name.value.trim()) { return; } l.n = name.value.replace(/\s+/g, " ").trim(); put(lays, "The layout is called " + l.n + ".", was, l.n); };
+      var kind = a.field(body, "Insert Placeholder", a.select(KINDS.map(function (x) { return [x, x]; }), "Text")), place = a.field(body, "Place", a.select(PLACES.map(function (x) { return [x, x]; }), "Left"));
+      kind.setAttribute("data-set", "phkind"); place.setAttribute("data-set", "phplace");
+      row = a.row(body);
+      a.btn(row, "Insert Placeholder", function () { if (l.ph.some(function (p) { return p[1] === place.value; })) { a.say("There is a placeholder in that place already. Delete it first.", true); return; } l.ph.push([kind.value, place.value]); put(lays, kind.value + " placeholder: " + place.value + "."); });
+      var tick = a.elx("label", "ppa-tick"), box = a.input("checkbox", l.hb);
+      box.setAttribute("data-set", "layhb");
+      tick.appendChild(box); tick.appendChild(a.elx("span", null, "Hide Background Graphics")); body.appendChild(tick);
+      box.onchange = function () { l.hb = box.checked; if (!l.hb) { delete l.hb; } put(lays, "Hide Background Graphics is " + (l.hb ? "on" : "off") + " for this layout."); };
+      var view = a.elx("div", "ppa-layview ppa-wide");
+      view.innerHTML = '<span class="is-title">Title</span>' + l.ph.map(function (p) { return '<span class="is-' + p[1].toLowerCase() + '">' + p[0] + "</span>"; }).join("");
+      view.setAttribute("aria-hidden", "true");
+      body.appendChild(view);
+      if (l.ph.length) {
+        row = a.row(body);
+        l.ph.forEach(function (p, i) { a.btn(row, "Delete " + p[0] + " (" + p[1] + ")", function () { l.ph.splice(i, 1); put(lays, "The placeholder is gone."); }, "phdel" + i); });
+      }
+      row = a.row(body);
+      a.btn(row, "Use it on slide " + (a.st().at + 1), function () { var at = a.st().at; a.putSlides(a.st().slides.map(function (s, i) { return i === at ? putLayout(s, l) : s; }), "Slide " + (at + 1) + " has the layout " + l.n + "."); }, "layuse");
+      if (a.here().ex.ad && a.here().ex.ad.lay) { a.btn(row, "Back to the usual layout", function () { var at = a.st().at; a.putSlides(a.st().slides.map(function (s, i) { return i === at ? setSlide(putLayout(s, null), { hb: null }) : s; }), "Slide " + (at + 1) + " has its usual layout."); }, "layback"); }
+    }
+  });
+  pane("hidebg", "Hide Graphics", "Format Background", { on: "slide", hint: "This is for the slide that is open.", keys: ["hb"] });
+  pane("colours", "Theme Colors", "Create New Theme Colors", { on: "deck", hint: "Every shape and title that follows the theme changes at once.", keys: ["tcn", "acc1", "txt2"] });
+  function masterRows(st) { return [["1", "The first slide master"]].concat((get(deckAd(st), "ms") || []).map(function (m) { return [m[0], m[0] + " (" + ppt().THEMES[m[1]][0] + ")"]; })); }
+  function onMaster(st, s, name) { var m = (get(deckAd(st), "ms") || []).filter(function (x) { return x[0].toLowerCase() === String(name).toLowerCase(); })[0], one = st.slides.filter(function (x) { return !(x.ex.ad && x.ex.ad.mst); })[0]; return ppt().withSkin(setSlide(s, { mst: m ? m[0] : null }), { th: m ? m[1] : one ? ppt().readSkin(one.skin).th : "plain", v: 1 }); }
+  pane("masters", "Slide Masters", "Slide masters in this file", {
+    on: "deck", hint: "One file can have more than one slide master. Then choose which slides follow which one.",
+    draw: function (a, body) {
+      var full = a.kit.full(), list = (get(a.deck(), "ms") || []).slice(), T = ppt().THEMES, name = a.field(body, "Name of the new master", a.input("text", "", { maxLength: 30 })), th = a.field(body, "Its theme", a.select(Object.keys(T).map(function (k) { return [k, T[k][0]]; }), "meadow")), row = a.row(body), at = a.st().at, now = a.here().ex.ad && a.here().ex.ad.mst;
+      name.setAttribute("data-set", "msname"); th.setAttribute("data-set", "msth");
+      a.btn(row, "Insert Slide Master", function () { var n = name.value.replace(/\s+/g, " ").trim(); if (!n) { a.say("Type a name first.", true); name.focus(); return; } if (list.some(function (m) { return m[0].toLowerCase() === n.toLowerCase(); })) { a.say("There is a master with that name already.", true); return; } a.putDeck({ ms: list.concat([[n, th.value]]) }, "The slide master " + n + " is in the file. No slide uses it yet."); });
+      if (!list.length) { return; }
+      var use = a.field(body, "Slide " + (at + 1) + " follows", a.select(masterRows(full), now || "1"));
+      use.setAttribute("data-set", "msuse");
+      use.onchange = function () { a.putSlides(a.st().slides.map(function (s, i) { return i === at ? onMaster(full, s, use.value) : s; }), "Slide " + (at + 1) + " follows " + (use.value === "1" ? "the first slide master" : use.value) + " now."); };
+    }
+  });
+  function page(rows, cls) { return '<div class="ppa-page ' + (cls || "") + '" aria-hidden="true">' + rows + "</div>"; }
+  pane("handout", "Handout Master", "Handout master", {
+    on: "deck", hint: "These words are on every page of your handouts, not on the slides.", keys: ["hh", "hf", "hd", "hn"],
+    draw: function (a, body) { var d = a.deck(), v = a.elx("div", "ppa-wide"); v.innerHTML = page('<span class="is-tl">' + esc(d.hh || "") + '</span><span class="is-tr">' + (get(d, "hd") === "on" ? "Today" : "") + '</span><i></i><i></i><i></i><span class="is-bl">' + esc(d.hf || "") + '</span><span class="is-br">' + (get(d, "hn") === "on" ? "1" : "") + "</span>"); body.appendChild(v); }
+  });
+  pane("notesmaster", "Notes Master", "Notes master", { on: "deck", hint: "This changes the text of every notes page when you print it.", keys: ["nz"] });
+  pane("saveas", "Save as Type", "Save As", {
+    on: "deck", draw: function (a, body) {
+      var types = a.kit.cfg.types || ["pptx", "potx", "thmx"], t = a.field(body, "Save as type", a.select(types.map(function (k) { return [k, TYPES[k]]; }), a.kit.cfg._type || types[0])), n = a.field(body, "File name", a.input("text", a.kit.cfg._name || "", { maxLength: 60 })), where = a.elx("p", "ppa-hint"), row = a.row(body), list = (get(a.deck(), "sv") || []).slice();
+      t.setAttribute("data-set", "svtype"); n.setAttribute("data-set", "svname");
+      function say() { where.textContent = { potx: "Folder: Documents > Custom Office Templates", thmx: "Folder: Document Themes" }[t.value] || "Folder: Documents"; }
+      t.onchange = function () { a.kit.cfg._type = t.value; say(); };
+      n.oninput = function () { a.kit.cfg._name = n.value; };
+      say();
+      row.parentNode.insertBefore(where, row);
+      a.btn(row, "Save", function () { var name = n.value.trim().replace(/\.[a-z0-9]{3,4}$/i, ""); if (!name) { a.say("Type a file name first.", true); n.focus(); return; } a.kit.cfg._name = ""; a.putDeck({ sv: list.filter(function (x) { return !(x[0] === t.value && x[1] === name); }).concat([[t.value, name]]) }, name + "." + t.value + " is saved."); }, "svsave");
+      if (list.length) { var ul = a.elx("ul", "ppa-list"); list.forEach(function (x) { ul.appendChild(a.elx("li", null, x[1] + "." + x[0])); }); body.appendChild(ul); }
+    }
+  });
+  DIDS.push(function (l) {
+    var m = /^\[Insert Layout (.+?): (.+)\]$/.exec(l), n = /^\[Insert Slide Master (.+): (.+)\]$/.exec(l), s = /^\[Save as (.+): (.+)\]$/.exec(l), t;
+    function add(key, x) { return function (slides, did, start) { var a = Object.assign({}, did.ad), was = a[key] || (start && start[key]) || []; a[key] = was.concat([x]); return { ad: a }; }; }
+    if (m) { var o = { n: m[1], ph: m[2].split(", ").filter(function (w) { return w !== "Hide Background Graphics" && w !== "Title only"; }).map(function (w) { return w.split(" "); }) }; if (/Hide Background/.test(m[2])) { o.hb = true; } return add("lays", o); }
+    var e = /^\[Layout (.+?): (Insert|Delete|Rename|Hide Background Graphics) ?(.*)\]$/.exec(l);
+    if (e) {
+      return function (slides, did, start) {
+        var a = Object.assign({}, did.ad), list = JSON.parse(JSON.stringify(a.lays || start.lays)), o = list.filter(function (x) { return x.n === e[1]; })[0];
+        if (!o) { throw new Error("No such layout: " + l); }
+        if (e[2] === "Insert") { o.ph.push(e[3].split(" ")); } else if (e[2] === "Delete") { o.ph = o.ph.filter(function (p) { return p.join(" ") !== e[3]; }); } else if (e[2] === "Rename") { o.n = e[3]; } else if (e[3] === "off") { delete o.hb; } else { o.hb = true; }
+        a.lays = list;
+        return { ad: a };
+      };
+    }
+    if (n) { return add("ms", [n[1], Object.keys(ppt().THEMES).filter(function (k) { return ppt().THEMES[k][0] === n[2]; })[0]]); }
+    t = s && Object.keys(TYPES).filter(function (k) { return typeName(k) === s[1]; })[0];
+    return t ? add("sv", [t, s[2]]) : null;
+  });
+  function numbers(w) { return w.split(/, | and /).map(Number); }
+  STEPS.push(function (l) {   // the slides are changed before the presentation, so the line says what the layout or the master is
+    var m = /^\[Layout of slides? ([\d, and]+): (.+?) \((.+)\)\]$/.exec(l), n = /^\[Slide Master of slides? ([\d, and]+): (.+) \((.+)\)\]$/.exec(l);
+    if (m) { var o = { n: m[2], ph: m[3].split(", ").filter(function (w) { return w !== "Hide Background Graphics"; }).map(function (w) { return w.split(" "); }), hb: /Hide Background/.test(m[3]) }; return function (slides) { return slides.map(function (s, i) { return numbers(m[1]).indexOf(i + 1) >= 0 ? putLayout(s, o) : s; }); }; }
+    var f = /^\[Slide (\d+) follows the first slide master again: (.+)\]$/.exec(l);
+    if (f) { return function (slides) { return slides.map(function (s, i) { return i === f[1] - 1 ? ppt().withSkin(setSlide(s, { mst: null }), { th: Object.keys(ppt().THEMES).filter(function (k) { return ppt().THEMES[k][0] === f[2]; })[0], v: 1 }) : s; }); }; }
+    if (n) { return function (slides) { return slides.map(function (s, i) { return numbers(n[1]).indexOf(i + 1) >= 0 ? ppt().withSkin(setSlide(s, { mst: n[2] }), { th: Object.keys(ppt().THEMES).filter(function (k) { return ppt().THEMES[k][0] === n[3]; })[0], v: 1 }) : s; }); }; }
+    return null;
+  });
+  M.checks.ownlayout = function (c, st) {
+    var l = layoutOf(st, c.is), w = "The layout " + c.is, miss;
+    if (!l) { return "There is no layout called " + c.is + " yet"; }
+    miss = (c.ph || []).filter(function (p) { return !l.ph.some(function (q) { return q[0] === p[0] && q[1] === p[1]; }); })[0];
+    if (miss) { return w + " has no " + miss[0] + " placeholder at the place " + miss[1]; }
+    if (c.ph && l.ph.length > c.ph.length) { return w + " has a placeholder too many"; }
+    if ("hb" in c && !!l.hb !== c.hb) { return "Hide Background Graphics is " + (l.hb ? "on" : "off") + " for the layout " + c.is; }
+    miss = (c.slides || []).filter(function (n) { var s = st.slides[n - 1]; return !s || !s.ex.ad || String(s.ex.ad.lay || "").toLowerCase() !== c.is.toLowerCase(); })[0];
+    if (miss) { return "Slide " + miss + " does not have the layout " + c.is + " yet"; }
+    miss = c.slides && st.slides.map(function (s, i) { return i + 1; }).filter(function (n) { var s = st.slides[n - 1]; return c.slides.indexOf(n) < 0 && s.ex.ad && String(s.ex.ad.lay || "").toLowerCase() === c.is.toLowerCase(); })[0];
+    return miss ? "Slide " + miss + " should not have the layout " + c.is : "";
+  };
+  M.checks.masters = function (c, st) {
+    var ms = get(deckAd(st), "ms") || [], low = function (t) { return String(t || "").toLowerCase(); }, bad = "";
+    c.is.some(function (x) { var m = ms.filter(function (y) { return low(y[0]) === low(x[0]); })[0]; bad = !m ? "There is no slide master called " + x[0] + " yet" : m[1] !== x[1] ? "The slide master " + x[0] + " has the theme " + ppt().THEMES[m[1]][0] : ""; return !!bad; });
+    if (bad || !c.of) { return bad; }
+    st.slides.some(function (s, i) { var on = low(s.ex.ad && s.ex.ad.mst) === low(c.of), want = c.slides.indexOf(i + 1) >= 0; bad = on === want ? "" : "Slide " + (i + 1) + (want ? " does not follow " : " should not follow ") + c.of + (want ? " yet" : ""); return !!bad; });
+    return bad;
+  };
+  M.checks.savedas = function (c, st) {
+    var l = get(deckAd(st), "sv") || [], low = function (t) { return String(t).toLowerCase().replace(/[ _-]+/g, " "); }, hit = l.filter(function (x) { return x[0] === c.t; });
+    return !l.length ? "Nothing is saved yet" : !hit.length ? "It is saved as " + typeName(l[l.length - 1][0]) + ", and not as " + typeName(c.t) : c.n && !hit.some(function (x) { return low(x[1]) === low(c.n); }) ? "The file is called " + hit[hit.length - 1][1] : "";
   };
 
   M.adv = { SET: SET, PANES: PANES, set: set, pane: pane, sectionsOf: sectionsOf, setObj: setObj, setSlide: setSlide, get: get };

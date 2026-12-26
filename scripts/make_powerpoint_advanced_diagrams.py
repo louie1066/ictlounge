@@ -120,6 +120,44 @@ def section_1():
          ("Colour and a word", ["The word and the sign", "say it too", "Everyone can tell"], lambda x, y: [rect(x, y, 260, 160), *[q for k, (t, w, c) in enumerate([("Reef", "\u2713 Open", "#166534"), ("Shark tank", "\u2717 Closed", "#b91c1c"), ("Touch pool", "\u2713 Open", "#166534")]) for q in (left(x + 14, y + 44 + k * 44, t, 21), left(x + 142, y + 44 + k * 44, w, 21, bold=True, fill=c))]]))
 
 
+def dash(x, y, w, h, s, size=18):   # a placeholder
+    return [rect(x, y, w, h, "#f1f5f9", "#64748b", 2, 3, 'stroke-dasharray="7 5"'), text(x + w / 2, y + h / 2 + size / 3, s, size=size)]
+
+
+def section_2():
+    cover("section-2-layouts-masters-and-templates", "A template file makes three presentations with the same look", [
+        *slide(24, 90, 170, 110, "", True), rect(24, 90, 14, 110, PP, PP, 0), *dash(48, 104, 134, 28, "Title", 17), *dash(48, 140, 62, 48, "Text", 17), *dash(118, 140, 64, 48, "Picture", 17), text(109, 232, "Template", size=22, bold=True), text(109, 260, ".potx", size=20),
+        *[arrow(f"M206 {145}L286 {y}", width=5) for y in (72, 145, 222)], *[q for y, n in ((26, "Honey"), (120, "Salt"), (214, "Pepper")) for q in (*slide(300, y, 156, 84, n, False, 20), rect(300, y, 12, 84, PP, PP, 0), rect(326, y + 40, 50, 32, "#e2e8f0", "#94a3b8"), rect(388, y + 40, 54, 32, "#fde68a", "#94a3b8"))]])
+    p = [head("Slide Master view"), rect(20, 60, 190, 396, "#e2e8f0"), rect(36, 76, 158, 92, "#ffffff", PP, 4), text(115, 116, "Slide master", size=19, bold=True), text(115, 144, "for every slide", size=17)]
+    p += [q for k, n in enumerate(["Title Slide", "Two Content", "Photo Left"]) for q in (rect(62, 186 + k * 88, 132, 74, "#ffffff" if k < 2 else GREEN[0], LINE if k < 2 else GREEN[1], 2 if k < 2 else 4), text(128, 230 + k * 88, n, size=18, bold=k == 2))]
+    p += [rect(240, 60, 380, 232), *dash(258, 76, 344, 48, "Title", 21), *dash(258, 136, 164, 138, "Picture", 21), *dash(438, 136, 164, 138, "Text", 21), text(430, 332, "Your own layout: Photo Left", size=23, bold=True), *lines(430, 370, ["You choose the name, the boxes", "and their places.", "Then every slide can use it."], 20, 28, "middle")]
+    write("your-own-layout", "Slide Master view. On the left are the slide master and three layouts: Title Slide, Two Content and a new one called Photo Left. On the right is the new layout: a title, a picture placeholder on the left and a text placeholder on the right", p)
+    p = [head("Which placeholder do you need?")]
+    for k, (n, a) in enumerate([("Text", "only words"), ("Picture", "only a picture, cropped to fit"), ("Chart or Table", "opens the chart or table box"), ("Content", "words, picture, chart or table")]):
+        y = 60 + k * 102
+        p += [*dash(30, y, 210, 82, n, 22), left(266, y + 48, a, 22)]
+    write("kinds-of-placeholders", "Four kinds of placeholders. Text: only words. Picture: only a picture, cropped to fit. Chart or Table: opens the chart or table box. Content: words, picture, chart or table", p)
+    pair("hide-background-graphics", "The same slide twice. On the left the logo and the side line of the master cover a big photo. On the right Hide Background Graphics is on, so only the photo shows", "Hide Background Graphics",
+         ("Off", ["The line and the logo", "from the master", "are on the slide"], lambda x, y: [rect(x, y, 260, 160, "#93c5fd"), fish(x + 90, y + 84, 1.2), rect(x, y, 16, 160, PP, PP, 0), circle(x + 232, y + 26, 18, "#fde68a")]),
+         ("On", ["They are gone,", "on this slide or", "on this layout only"], lambda x, y: [rect(x, y, 260, 160, "#93c5fd"), fish(x + 90, y + 84, 1.2)]))
+    p = [head("Theme colours: change one, change all")]
+    for x, col, n in ((20, "#156082", "Before: Accent 1 is teal"), (328, "#9a3412", "After: Accent 1 is orange")):
+        p += [rect(x, 64, 292, 250), rect(x + 24, 90, 244, 26, col, col), rect(x + 24, 140, 70, 60, col, INK), circle(x + 146, 170, 32, col, INK), *[rect(x + 196 + i * 26, 240 - h, 20, h, col, col) for i, h in enumerate((40, 66, 90))], text(x + 146, 290, "Title, shapes, chart", size=19), text(x + 146, 350, n, size=20, bold=True)]
+    p += [box(80, 380, 480, 72, AMBER), *lines(320, 410, ["You change the colour in one place.", "Objects with a standard colour stay the same."], 19, 27, "middle")]
+    write("theme-colours", "Two slides with a title, shapes and a chart. Before, Accent 1 is teal and all of them are teal. After, Accent 1 is orange and all of them are orange. Objects with a standard colour stay the same", p)
+    p = [head("One file, two slide masters")]
+    for y, col, n, sl in ((66, BLUE, "Master 1", ["1 Welcome", "2 Prices"]), (266, GREEN, "Master 2: Kids", ["3 Games", "4 Quiz"])):
+        p += [box(20, y, 190, 172, col), text(115, y + 80, n, size=22, bold=True), text(115, y + 112, "colours, fonts, logo", size=17), arrow(f"M218 {y + 86}H268", width=5)]
+        p += [q for k, s in enumerate(sl) for q in (rect(286 + k * 170, y + 22, 154, 104, col[0], col[1], 3), text(363 + k * 170, y + 82, s, size=20, bold=True))] + [text(448, y + 158, "These slides follow it", size=19)]
+    write("two-masters", "One file with two slide masters. Slides 1 and 2, Welcome and Prices, follow Master 1. Slides 3 and 4, Games and Quiz, follow Master 2, called Kids, with other colours", p)
+    pair("handout-and-notes-master", "Two printed pages. The handout page has a header, a date, three slides, a footer and a page number that come from the handout master. The notes page has one slide and big notes that come from the notes master", "Two more masters, for paper",
+         ("Handout master", ["Header, footer, date and", "page number on every", "page for the audience"], lambda x, y: [rect(x + 60, y, 140, 172), left(x + 66, y + 20, "Header", 17), text(x + 194, y + 20, "Date", size=17, anchor="end"), *[rect(x + 88, y + 28 + k * 40, 84, 34, "#e2e8f0") for k in range(3)], left(x + 66, y + 166, "Footer", 17), text(x + 194, y + 166, "1", size=17, anchor="end")]),
+         ("Notes master", ["Size and look of the", "notes that the speaker", "prints"], lambda x, y: [rect(x + 60, y, 140, 172), rect(x + 84, y + 14, 92, 56, "#e2e8f0"), *lines(x + 72, y + 100, ["Say hello.", "Show the", "map."], 21, 26)]))
+    pair("template-or-theme", "A template, .potx, has the design and also slides with instructions. A theme, .thmx, has only colours, fonts and effects", "Template or theme?",
+         ("Template (.potx)", ["The design, the layouts", "and slides with", "instructions to fill in", "File > New starts from it"], lambda x, y: [*slide(x + 20, y, 220, 130, "Your title here", True, 22), text(x + 130, y + 76, "Add three points.", size=19), text(x + 130, y + 106, "Use a real photo.", size=19)]),
+         ("Theme (.thmx)", ["Only colours, fonts", "and effects", "", "Design > Themes uses it"], lambda x, y: [*[rect(x + 20 + k * 38, y + 14, 30, 44, c) for k, c in enumerate(("#156082", "#b7472a", "#fcd34d", "#166534", "#6b21a8", "#64748b"))], text(x + 130, y + 112, "Aa Bb Cc", size=34, bold=True)]))
+
+
 for _n in range(1, 12):
     if f"section_{_n}" in globals():
         globals()[f"section_{_n}"]()
