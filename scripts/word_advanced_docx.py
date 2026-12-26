@@ -259,6 +259,19 @@ def comments(d, cms, track=False):
         at.addprevious(e) if at is not None else s.append(e)
 
 
+ORDER = ("pStyle keepNext keepLines pageBreakBefore framePr widowControl numPr suppressLineNumbers pBdr shd tabs suppressAutoHyphens kinsoku wordWrap overflowPunct topLinePunct autoSpaceDE autoSpaceDN bidi adjustRightInd snapToGrid "
+         "spacing ind contextualSpacing mirrorIndents suppressOverlap jc textDirection textAlignment textboxTightWrap outlineLvl divId cnfStyle rPr sectPr pPrChange").split()
+
+
+def tidy_order(root):
+    """The settings of a paragraph have a fixed order in the file format."""
+    for ppr in root.iter(qn("w:pPr")):
+        kids = sorted(ppr, key=lambda e: ORDER.index(e.tag.split("}")[1]))
+        if list(ppr) != kids:
+            for e in kids:
+                ppr.append(e)
+
+
 def build(page, title, name, after=None):
     """page: a finished page. after(document, [(paragraph of Word, paragraph of the page)]): more changes"""
     NOTES["foot"], NOTES["end"] = [], []
@@ -333,5 +346,7 @@ def build(page, title, name, after=None):
             at.addprevious(e) if at is not None else sec._sectPr.append(e)
     if after:
         after(d, pairs)
+    tidy_order(d.styles.element)
+    tidy_order(d.element)
     d.save(P.OUT / name)
     return d

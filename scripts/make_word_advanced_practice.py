@@ -233,6 +233,23 @@ def section_8():
     X.as_template("section-8-model-answer.docx", "puffin-permit.dotx")
 
 
+def section_9():
+    les = {x["id"]: [q for q in x["steps"] if q["type"] == "code"] for x in json.loads((CONTENT / "section-9.json").read_text(encoding="utf-8"))["lessons"]}
+    one, two, long_ = les["practice-paper-1-pinball-palace"][0], les["practice-paper-2-button-lane"], les["long-document-project-night-bus-guide"][0]
+    for s, title, letter in ((one, "Pinball Palace", "pinball-letter.docx"), (two[0], "Button Lane Sewing Club", "sewing-letter.docx")):
+        P.build(page_of(s["doc"]), title, letter)
+        for name, l in s["doc"]["lists"].items():
+            workbook(name, l)
+    P.build(page_of(one["finish"]), "Pinball Palace (master document)", "section-9-model-answer.docx")
+    finished_letters(one["finish"], "Pinball Palace (finished letters)", "section-9-pinball-letters.docx")
+    P.build(page_of(two[0]["finish"]), "Button Lane Sewing Club (master document)", "section-9-sewing-model-answer.docx")
+    finished_letters(two[0]["finish"], "Button Lane (letters for the members)", "section-9-member-letters.docx")
+    finished_letters(two[1]["finish"], "Button Lane (letters for the guests)", "section-9-guest-letters.docx")
+    finished_letters(two[2]["finish"], "Button Lane (labels)", "section-9-sewing-labels.docx")
+    X.build(page_of(long_["doc"]), "Night Bus Guide", "night-bus-text.docx")
+    X.build(page_of(long_["finish"]), "Night Bus Guide (model answer)", "section-9-night-bus-model-answer.docx")
+
+
 if __name__ == "__main__":
     for n in sys.argv[1:]:
         globals()[f"section_{n}"]()

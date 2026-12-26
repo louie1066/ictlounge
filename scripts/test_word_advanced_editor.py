@@ -118,6 +118,20 @@ JOBS[8] = [("what-a-template-is", 5, rp("Ms Silva", "Mr Cole")), ("what-a-templa
            ("lists-and-tick-boxes", 5, ["pic:0", "c:ccprop", "f:t=Level", "f:i2=Expert", "B:OK"]), ("lists-and-tick-boxes", 6, [*ctl("Course:", "drop", "Course", *items("Dinghy Sailing", "Windsurfing", "Night Sailing")), *ctl("I can swim.", "check", "Swim"), *ctl("I need", "check", "Jacket")]),
            ("protect-a-form", 5, ["c:protect", *prot("forms")]), ("protect-a-form", 6, [*prot("forms", "gull"), "sel:Boat Hire", "k:Delete", "pic:0", "f:v=Ana Silva", "B:OK", "pic:1", "f:v=Kayak", "B:OK", "pic:2", "f:v=2027-06-05", "B:OK", "pic:3"]),
            ("section-8-quiz-and-project", 6, [*ctl("Name:", "text", "Name"), *ctl("Day of", "date", "Day", "f:d=d MMMM yyyy"), *ctl("Landing place:", "drop", "Place", *items("North Beach", "Old Pier", "Seal Bay")), *ctl("I stay", "check", "Path"), *ctl("I bring", "check", "Dog"), *prot("forms"), *svt("PUFFIN PERMIT")])]
+def cd(c): return ["c:edfield", f"code:{c}", "B:OK"]
+PIF = 'IF { MERGEFIELD Visits } >= 20 "You play for free." "Please pay { MERGEFIELD Fee \\# "\u00a30.00" } at the door."'
+SIF = 'IF { MERGEFIELD Courses_Before } = 0 "This is your first course with us. Welcome!" "{ IF { MERGEFIELD Courses_Before } <= 5 "It is good to see you again." "You are one of our regulars, so tea is free." }"'
+WHO9 = [x for a, b in (("TITLE", "Title"), ("FIRSTNAME", "First_Name"), ("LASTNAME", "Last_Name"), ("ADDRESS", "Address"), ("TOWN", "Town")) for x in ins(a, b)]
+JOBS[9] = [("plan-your-time-and-your-files", 5, [*save("FERRY MASTER"), "c:fcodes", "c:snip"]), ("plan-your-time-and-your-files", 6, [*rp("MINUTES-A", "75"), *rp("MINUTES-B", "50"), *rp("MINUTES-C", "25")]),
+           ("practice-paper-1-pinball-palace", 1, [*link("players"), *EDIT, "cell:h,3=Address", "B:OK", *WHO9, *ins("POSTCODE", "Postcode"), *ins("TITLE", "Title"), *ins("LASTNAME", "Last_Name"), *ins("PLAYDATE", "Play_Date"), *cd('MERGEFIELD Play_Date \\@ "dddd d MMMM yyyy"'), *ins("SCORE", "Best_Score"), *cd('MERGEFIELD Best_Score \\# "#,##0"'),
+             "sel:MONEY", *iff("Visits", ">=", "20", "You play for free.", "Please pay X at the door."), *cd(PIF), *flt(("Best_Score", ">=", 500000), ("Age", ">=", 16, "and")), *srt("Last_Name", 0), *save("PINBALL MASTER"), *MERGE, *save("PINBALL LETTERS")]),
+           ("practice-paper-2-button-lane", 1, [*link("sewers"), *WHO9, *ins("TITLE", "Title"), *ins("LASTNAME", "Last_Name"), *ins("COURSE", "Course"), *ins("STARTDATE", "Start_Date"), *cd('MERGEFIELD Start_Date \\@ "d MMMM yyyy"'), *form("TOTAL", "= { MERGEFIELD Hours } * { MERGEFIELD Price }" + POUND), "sel:WELCOME", *iff("Courses_Before", "=", "0", "A", "B"), *cd(SIF),
+             *flt(("Member", "=", "Yes")), *save("SEWING MASTER"), *MERGE, *save("MEMBER LETTERS")]),
+           ("practice-paper-2-button-lane", 2, ["p:5", "k:End", "k:Enter", "t:Become a member and save \u00a31.50 an hour.", *flt(("Member", "=", "No")), *save("SEWING GUEST MASTER"), *MERGE, *save("GUEST LETTERS")]),
+           ("practice-paper-2-button-lane", 3, [*link("sewers"), *srt("Last_Name", 0), *newlab("Course Label", 4, 9, 2, 6), *fld("First_Name"), "t: ", *fld("Last_Name"), "k:Enter", *fld("Course"), *UP, *save("SEWING LABEL MASTER"), *MERGE, *save("SEWING LABELS")]),
+           ("long-document-project-night-bus-guide", 1, [*[x for w, n in (("How to use", 1), ("The buses", 1), ("Line N1", 2), ("Line N2", 2), ("Good to know", 1), ("Tickets", 2), ("Safety", 2)) for x in sty(w, n)], *MULTI, *xref("REFERENCE", "num", "Tickets"), *note("ring road.", "foot", "The ring road goes all the way around the town."), "sel:How to use", "k:ArrowLeft", *NEXTB,
+             "sel:For the town", "c:hff", "b:Edit", "c:dfirst", "c:shut", "sel:How to use", "c:hff", "b:Edit", *numf("1", 1), "c:shut", "s:2", *custom(2, "d"), "c:refall", *sv("NIGHT BUS GUIDE", "Reports")]),
+           ("long-document-project-night-bus-guide", 2, [*dec("accept", "accept", "reject", "reject", "accept"), *EVERY, *under(0, "Delete thread"), *sv("NIGHT BUS NOTICE", "Reports")])]
 ONLY = next((x[1:] for x in argv if x.startswith("=")), "")
 async def main():
     bad = n = 0
