@@ -11,6 +11,7 @@
    7. Labels, and objects from Excel
    8. Long documents: numbered headings, cross-references, notes, contents lists, headers for the first and for even pages, page numbers in parts
    9. Work together: comments, Track Changes, the four views, Accept and Reject, Lock Tracking
+  10. Templates (.dotx), form controls, and Restrict Editing
 
    A field is one character of its paragraph, like a picture, and its look has the code: "p:fd;2;0.1;line;0,0,0,0;MERGEFIELD%20Town". So Undo, copy and saved work need nothing new.
    The codes are those of Word: MERGEFIELD, IF, SKIPIF, NEXT, NEXTIF, FILLIN, ASK, REF, DATE, DOCPROPERTY, ADDRESSBLOCK, GREETINGLINE, MERGEREC and = (formula), with the switches \@ and \#.
@@ -1415,4 +1416,156 @@
   };
   MORE.checks.tracking = function (c, paras, ex) { var j = ex.jobs || {}, now = j.lock ? "locked" : j.track ? "on" : "off"; return now !== c.is && !(c.is === "on" && now === "locked") ? "has Track Changes " + now : c.who && j.track !== c.who ? "tracks " + (j.track === "mine" ? "only your changes" : "the changes of everyone") : c.password && j.lock !== c.password ? "is locked with another password" : ""; };
   MORE.checks.viewed = function (c, paras, ex) { var v = ex.jobs && ex.jobs.views || [], no = c.is.filter(function (x) { return v.indexOf(x) < 0; })[0]; return no ? "was not looked at in " + VIEWS.filter(function (x) { return x[0] === no; })[0][1] : c.now && ex.jobs.view !== c.now ? "is shown in another view" : ""; };
+
+  /* ---------- 10. Templates and forms (Section 8) ----------
+     "tools": "template" (New from a template, Open a template, and the file type .dotx in Save As), "cc" (answers in a form can be filled in), "dev" (with "cc": the controls of the Developer tab), "protect" (Restrict Editing)
+     "templates": {"NOTICE": {"paras", "styles"}}   the templates that are there from the start
+     jobs: tpls {name: {paras, styles, folder}} (saved by the learner), from (the template of this document), prot {k: forms, read, comments or tracked, pw}
+     A control is a field with its answer behind the code, as in part 8: CC text "Name", CC date "Day" "dd/MM/yyyy", CC drop "Boat" "Gull|Heron", CC check "Member" */
+
+  var TPL_FOLDER = "Custom Office Templates";
+  function plainParas(paras) { return JSON.parse(JSON.stringify(paras.map(function (p) { var q = { t: p.t }; ["m", "f", "c"].forEach(function (k) { if (p[k]) { q[k] = p[k]; } }); return q; }))); }
+  MORE.typesFor = function (env, types) { return env.has("template") ? Object.assign({ docx: types.docx, dotx: "Word Template (*.dotx)" }, types) : types; };
+  MORE.typeChange = function (g) { if (g.type.value === "dotx" && Array.prototype.some.call(g.folder.options, function (o) { return o.value === TPL_FOLDER; })) { g.folder.value = TPL_FOLDER; } };   // Word goes to this folder by itself
+  MORE.onSaved = function (env) {
+    var s = env.saved;
+    if (!env.has("template") || !s || s.type !== "dotx") { return; }
+    env.jobs.tpls = env.jobs.tpls || {};
+    env.jobs.tpls[s.name] = { paras: plainParas(env.paras), styles: env.paras.styles || null, folder: s.folder };
+  };
+  function templates(env) { return Object.assign({}, env.cfg.templates || {}, env.jobs.tpls || {}); }
+  var tools9 = MORE.tools;
+  MORE.tools = function (env) {
+    var res = tools9(env);
+    if (!env.has("template")) { return res; }
+    var B = {}, ui = MORE.kit(env, B), bars = res.bar || el("div", "wd-exbars"), row = ui.group("File"), closed = res.closed, show = res.show;
+    res.bar = bars;
+    function load(t) {
+      var next = W.startParas({ paras: t.paras, styles: t.styles || undefined, page: env.cfg.page });
+      next.styled = true;
+      env.sel = { a: 0, b: 0 };
+      env.swapKeep(next);
+      env.sel = { a: 0, b: 0 };
+      env.draw(); env.changed();
+    }
+    ui.menu(row, "newtpl", "New", "New document from a template", function () {
+      return Object.keys(templates(env)).map(function (n) { return { label: "Personal: " + n, go: function () { env.saved = null; env.jobs.from = n; delete env.jobs.opened; load(templates(env)[n]); env.say("This is a new document. It is a copy of the template " + n + ", and it has no name yet."); } }; }).concat(Object.keys(templates(env)).length ? [] : [{ label: "No templates yet. Save one first.", go: function () {} }]);
+    });
+    ui.menu(row, "opentpl", "Open", "Open a template to change it", function () {
+      return Object.keys(templates(env)).map(function (n) { return { label: TPL_FOLDER + ": " + n + ".dotx", go: function () { var t = templates(env)[n]; env.jobs.from = ""; env.saved = { name: n, folder: t.folder || TPL_FOLDER, type: "dotx", text: "" }; load(t); env.saved.text = MORE.stamp(env.paras); env.changed(); env.say("This is the template itself. What you change here is in every new document."); } }; });
+    });
+    bars.insertBefore(row, bars.firstChild);
+    res.closed = function () { closed(); ui.closed(); };
+    res.show = function () { if (env.cfg.jobs && !Object.keys(env.jobs).length) { Object.assign(env.jobs, JSON.parse(JSON.stringify(env.cfg.jobs))); } show(); };
+    return res;
+  };
+
+  // Form controls
+  KINDS.CC = 1;
+  var CC = { text: ["Plain Text", "Click or tap here to enter text."], date: ["Date Picker", "Click or tap to enter a date."], drop: ["Drop-Down List", "Choose an item."], check: ["Check Box", ""] };
+  function ccOf(code) { var m = /^CC (text|date|drop|check) "([^"]*)"(?: "([^"]*)")?$/.exec(squash(code)); return m ? { k: m[1], title: m[2], more: m[3] || "" } : null; }
+  function ccCode(q) { return "CC " + q.k + ' "' + q.title.replace(/"/g, "\u2019\u2019") + '"' + (q.more ? ' "' + q.more.replace(/"/g, "\u2019\u2019") + '"' : ""); }
+  function ccLook(q, val, l) { var t = q.k === "check" ? "X" : val || CC[q.k][1]; return val ? rlook(ccCode(q), val, l, Math.max(0.5, Math.min(12, Math.round(t.length * 2.1) / 10))) : W.changeLook(l || "", { pic: ["fd", Math.max(0.5, Math.min(12, Math.round(t.length * 2.1) / 10)), 0.1, "line", "0,0,0,0", encodeURIComponent(ccCode(q))].join(";") }); }
+  function ccsOf(paras) { return fieldsIn(paras).map(function (x) { var q = ccOf(x.pic.alt); if (!q) { return null; } q.i = x.i; q.pos = x.pos; q.o = x.o; q.val = resultOf(x.pic) || ""; return q; }).filter(Boolean); }
+  MORE.ccLook = ccLook; MORE.ccsOf = ccsOf;
+  var ccPic = MORE.picHtml;
+  MORE.picHtml = function (o) {
+    var q = o.name === "fd" && ccOf(o.alt), v = q && (resultOf(o) || ""), t;
+    if (!q) { return ccPic(o); }
+    t = q.k === "check" ? v ? "\u2612" : "\u2610" : v || CC[q.k][1];
+    return '<span class="wd-fd wd-cc' + (v || q.k === "check" ? "" : " is-empty") + (q.k === "check" ? " is-check" : "") + '" data-pic="fd" contenteditable="false" role="img" title="' + esc(q.title || CC[q.k][0]) + '" aria-label="' + esc((q.title || CC[q.k][0]) + ": " + (q.k === "check" ? v ? "ticked" : "not ticked" : t)) + '" data-t="' + esc(t) + '"></span>';
+  };
+  function ccSet(env, q, now, val, said) {   // changes the control at q.pos
+    var next = K.copy(env.paras), ls = W.unpack(next[q.i]);
+    ls[q.o] = ccLook(now, val, W.changeLook(ls[q.o], { pic: "" }));
+    next[q.i].m = K.pack(ls);
+    env.swapKeep(next);
+    env.sel = { a: q.pos + 1, b: q.pos + 1 };
+    env.draw();
+    env.say(said);
+  }
+  var PROT = { forms: "Filling in forms", tracked: "Tracked changes", comments: "Comments", read: "No changes (Read only)" };
+  MORE.guard = function (env) { var p = env.jobs.prot; return !p || !env.has("protect") && !env.has("cc") ? "" : p.k === "forms" ? "The form is protected. Only the answers can change: click one to fill it in." : "This document is protected: " + PROT[p.k] + "."; };
+  var ccClick = MORE.fieldClick;
+  MORE.fieldClick = function (env, me, x, ui) {
+    var q = ccOf(x.pic.alt), p = env.jobs.prot;
+    if (!q) { return ccClick(env, me, x, ui); }
+    q = ccsOf(env.paras).filter(function (y) { return y.pos === x.pos; })[0];
+    if (p && p.k !== "forms") { env.say(MORE.guard(env), true); return true; }
+    var name = q.title || CC[q.k][0];
+    if (q.k === "check") { ccSet(env, q, q, q.val ? "" : "1", name + (q.val ? ": not ticked." : ": ticked.")); return true; }
+    if (q.k === "text") { ui.form(name, [{ k: "v", label: "Your answer", type: "text", v: q.val, wide: true }], function (v) { ccSet(env, q, q, v.v.trim(), v.v.trim() ? name + ": " + v.v.trim() : name + " is empty."); }); }
+    if (q.k === "drop") { ui.form(name, [{ k: "v", label: "Choose an item", type: "pick", v: q.val, opts: [["", "Choose an item."]].concat(q.more.split("|").filter(Boolean).map(function (w) { return [w, w]; })) }], function (v) { ccSet(env, q, q, v.v, v.v ? name + ": " + v.v : name + " is empty."); }); }
+    if (q.k === "date") {
+      var g = ui.form(name, [{ k: "v", label: "Date", type: "text", v: "" }], function (v) { var t = v.v ? dateText(dateOf(v.v), q.more || "dd/MM/yyyy") : ""; ccSet(env, q, q, t, t ? name + ": " + t : name + " is empty."); });
+      g.v.type = "date";
+    }
+    return true;
+  };
+  MORE.moreTools = (MORE.moreTools || []).concat([function (env, me, ui, bars, B) {
+    if (!env.has("cc")) { return; }
+    if (env.has("dev")) {
+      var row = ui.group("Controls");
+      Object.keys(CC).forEach(function (k) { ui.button(row, "cc" + k, CC[k][0], CC[k][0] + " Content Control", function () { me.put(ccCode({ k: k, title: "", more: k === "date" ? "dd/MM/yyyy" : "" }), "The control is on your page. Click Properties to give it a title" + (k === "drop" ? " and its items." : ".")); }); });
+      ui.button(row, "ccprop", "Properties", "Content Control Properties", function () {
+        if (MORE.guard(env)) { env.say(MORE.guard(env), true); return; }
+        if (env.focused()) { env.readSel(); }
+        var n = me.nearField(), q = ccsOf(env.paras).filter(function (y) { return y.pos === n; })[0], items;
+        if (!q) { env.say("Click a control first, then click Properties.", true); return; }
+        items = q.more.split("|");
+        ui.form("Content Control Properties", [{ k: "t", label: "Title", type: "text", v: q.title }].concat(q.k === "drop" ? [0, 1, 2, 3, 4, 5].map(function (i) { return { k: "i" + i, label: "Item " + (i + 1), type: "text", v: items[i] || "", sub: i ? "" : "Drop-Down List Properties" }; }) : q.k === "date" ? [{ k: "d", label: "Display the date like this", type: "pick", v: q.more || "dd/MM/yyyy", opts: ["dd/MM/yyyy", "d MMMM yyyy", "dddd, d MMMM yyyy"].map(function (x) { return [x, dateText(new Date(2027, 5, 5), x)]; }) }] : []), function (v) {
+          var now = { k: q.k, title: v.t.trim(), more: q.k === "drop" ? [0, 1, 2, 3, 4, 5].map(function (i) { return v["i" + i].trim().replace(/\|/g, "/"); }).filter(Boolean).join("|") : q.k === "date" ? v.d : "" };
+          ccSet(env, q, now, q.k === "drop" && now.more.split("|").indexOf(q.val) < 0 ? "" : q.val, "The properties of " + (now.title || "the control") + " are set.");
+        });
+      });
+      bars.appendChild(row);
+    }
+    if (env.has("protect")) {
+      var pr = ui.group("Protect");
+      ui.button(pr, "protect", "Restrict Editing", "Restrict Editing", function () {
+        var p = env.jobs.prot;
+        if (p) {
+          var off = function () { env.jobs.prot = null; env.changed(); env.say("The protection is off. You can change everything again."); };
+          if (!p.pw) { env.shutTool(false); off(); return; }
+          ui.form("Unprotect Document", [{ k: "p", label: "Password", type: "text", v: "" }], off, { check: function (v) { return v.p === p.pw ? "" : "This password is not right."; } });
+          return;
+        }
+        ui.form("Restrict Editing", [{ k: "k", label: "Allow only this type of editing", type: "pick", v: "read", opts: ["tracked", "comments", "forms", "read"].map(function (k) { return [k, PROT[k]]; }) }, { k: "p", label: "Enter new password (optional)", type: "text", v: "", sub: "Start enforcement" }, { k: "r", label: "Reenter password to confirm", type: "text", v: "" }], function (v) { env.jobs.prot = { k: v.k, pw: v.p }; env.changed(); env.say("The document is protected: " + PROT[v.k] + "."); },
+          { ok: "Yes, Start Enforcing Protection", note: "This is for practice. Never use one of your real passwords here.", check: function (v) { return v.p !== v.r ? "The two passwords are not the same." : ""; } });
+      });
+      bars.appendChild(pr);
+    }
+    env.ccShow = function () {
+      var p = env.jobs.prot;
+      env.app.classList.toggle("is-prot", !!p);
+      if (B.protect) { B.protect.firstChild.textContent = p ? "Stop Protection" : "Restrict Editing"; }
+      Object.keys(CC).forEach(function (k) { if (B["cc" + k]) { B["cc" + k].disabled = !!p; } });
+      if (B.ccprop) { B.ccprop.disabled = !!p; }
+    };
+  }]);
+  var tools10 = MORE.tools;
+  MORE.tools = function (env) { var res = tools10(env), show = res.show; if (env.has("cc")) { res.show = function () { show(); if (env.ccShow && env.app) { env.ccShow(); } }; } return res; };
+
+  // A control with this title. "what": text, date, drop or check. "at": how its paragraph starts. "items", "format", "value" (true for a ticked box, "" for empty)
+  MORE.checks.cc = function (c, paras) {
+    var l = ccsOf(paras), one = l.filter(function (q) { return K.loose(q.title) === K.loose(c.title); })[0], near = l.filter(function (q) { return c.at && K.loose(paras[q.i].t).indexOf(K.loose(c.at)) === 0; })[0], v;
+    if (!one) { return near ? "has a control there, but its title is " + (near.title ? q2(near.title) : "empty") : "has no control with the title " + q2(c.title); }
+    if (c.what && one.k !== c.what) { return "has a " + CC[one.k][0] + " with the title " + q2(c.title); }
+    if (c.at && K.loose(paras[one.i].t).indexOf(K.loose(c.at)) !== 0) { return "has the control " + q2(c.title) + " in another line"; }
+    if (c.items) { v = one.more.split("|"); var bad = c.items.filter(function (x, k) { return v[k] !== x; })[0]; if (bad || v.length !== c.items.length) { return bad ? "has a list without the item " + q2(bad) + " in place " + (c.items.indexOf(bad) + 1) : "has a list with " + v.length + " items"; } }
+    if (c.format && one.more !== c.format) { return "has another date format in " + q2(c.title); }
+    if ("value" in c) { if (c.value === true ? !one.val : one.val !== c.value) { return one.k === "check" ? "has " + q2(c.title) + (one.val ? " with a tick" : " without a tick") : one.val ? "has the answer " + q2(one.val) + " in " + q2(c.title) : "has no answer in " + q2(c.title); } }
+    return "";
+  };
+  MORE.checks.protection = function (c, paras, ex) { var p = ex.jobs && ex.jobs.prot; return c.is === "off" ? p ? "is still protected" : "" : !p ? "is not protected yet" : p.k !== c.is ? "is protected with " + q2(PROT[p.k]) : "password" in c && p.pw !== c.password ? p.pw ? "has another password" : "has no password" : ""; };
+  // A template that the learner saved: its name, and texts that it "has" or "lacks"
+  MORE.checks.template = function (c, paras, ex) {
+    var all = ex.jobs && ex.jobs.tpls || {}, t = all[c.name], bad = "", w;
+    if (!t) { w = Object.keys(all)[0]; return w ? "is called " + w : "is not saved yet"; }
+    w = low(t.paras.map(function (p) { return p.t; }).join("\n"));
+    (c.has || []).some(function (x) { if (w.indexOf(low(x)) >= 0) { return false; } bad = "does not have " + q2(x); return true; });
+    if (!bad) { (c.lacks || []).some(function (x) { if (w.indexOf(low(x)) < 0) { return false; } bad = "still has " + q2(x); return true; }); }
+    return bad;
+  };
+  MORE.checks.made_from = function (c, paras, ex) { var f = ex.jobs && ex.jobs.from; return f === c.is ? "" : f ? "is made from " + f : "is not made from the template"; };
 }());

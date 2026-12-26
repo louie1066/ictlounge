@@ -105,6 +105,19 @@ JOBS[7] = [("ask-with-a-comment", 5, ["sel:(is this not too early???) ", "k:Dele
            ("accept-or-reject-changes", 5, dec("reject", "reject", "accept", "accept")), ("accept-or-reject-changes", 6, dec("accept", "reject", "reject", "reject", "accept", "accept")),
            ("lock-tracking-and-a-clean-copy", 5, ["c:accept", "b:Accept All Changes and Stop", *under(0, "Delete thread"), *sv("CAMP FINAL")]), ("lock-tracking-and-a-clean-copy", 6, [*lockt("tent"), "sel:5", "t:6", *cmt("9 July", "Is the boat free on this day?")]),
            ("section-7-quiz-and-project", 6, [*dec("accept", "accept", "accept", "accept", "reject"), *rpl(0, "The neighbors asked for this."), *under(0, "Resolve thread"), *under(1, "Delete thread"), *EVERY, "sel:chairs", "k:ArrowLeft", "t:tables and ", *cmt("\u00a320", "Is this still enough?"), *sv("HALL RULES")])]
+TPLF = "Custom Office Templates"
+def rp(old, new): return [f"sel:{old}", f"t:{new}"]
+def svt(name): return ["c:saveas", f"f:name={name}", "f:type=dotx", "B:Save"]
+def ctl(line, kind, title, *more): return [f"sel:{line}", "k:End", f"c:cc{kind}", "c:ccprop", f"f:t={title}", *more, "B:OK"]
+def items(*l): return [f"f:i{k}={x}" for k, x in enumerate(l)]
+def prot(k, pw=""): return ["c:protect", f"f:k={k}", *([f"f:p={pw}", f"f:r={pw}"] if pw else []), "b:Yes, Start"]
+JOBS[8] = [("what-a-template-is", 5, rp("Ms Silva", "Mr Cole")), ("what-a-template-is", 6, [*rp("3 May 2027", "[DATE]"), *rp("Ms Silva", "[NAME]"), *rp("Dinghy Sailing", "[COURSE]")]),
+           ("save-your-own-template", 5, [*rp("5 June", "[DATE]"), *svt("NOTICE")]), ("save-your-own-template", 6, [*rp("Windsurfing", "[COURSE]"), *svt("BOOKING LETTER")]),
+           ("use-and-change-a-template", 5, ["c:opentpl", "b:Custom", *rp("strong wind", "[REASON]"), "c:save"]), ("use-and-change-a-template", 6, ["c:newtpl", "b:Personal", *rp("[DATE]", "14 June 2027"), *rp("[NAME]", "Mr Falk"), *rp("[COURSE]", "Night Sailing"), "c:saveas", "f:name=FALK", "B:Save"]),
+           ("text-boxes-and-dates", 5, ["sel:____________________", "bk:", "c:cctext", "c:ccprop", "f:t=Name", "B:OK"]), ("text-boxes-and-dates", 6, [*ctl("Your name:", "text", "Name"), *ctl("What did", "text", "Thing"), *ctl("When?", "date", "Date", "f:d=d MMMM yyyy")]),
+           ("lists-and-tick-boxes", 5, ["pic:0", "c:ccprop", "f:t=Level", "f:i2=Expert", "B:OK"]), ("lists-and-tick-boxes", 6, [*ctl("Course:", "drop", "Course", *items("Dinghy Sailing", "Windsurfing", "Night Sailing")), *ctl("I can swim.", "check", "Swim"), *ctl("I need", "check", "Jacket")]),
+           ("protect-a-form", 5, ["c:protect", *prot("forms")]), ("protect-a-form", 6, [*prot("forms", "gull"), "sel:Boat Hire", "k:Delete", "pic:0", "f:v=Ana Silva", "B:OK", "pic:1", "f:v=Kayak", "B:OK", "pic:2", "f:v=2027-06-05", "B:OK", "pic:3"]),
+           ("section-8-quiz-and-project", 6, [*ctl("Name:", "text", "Name"), *ctl("Day of", "date", "Day", "f:d=d MMMM yyyy"), *ctl("Landing place:", "drop", "Place", *items("North Beach", "Old Pier", "Seal Bay")), *ctl("I stay", "check", "Path"), *ctl("I bring", "check", "Dog"), *prot("forms"), *svt("PUFFIN PERMIT")])]
 ONLY = next((x[1:] for x in argv if x.startswith("=")), "")
 async def main():
     bad = n = 0

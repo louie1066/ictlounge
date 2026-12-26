@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A drop-down list for one of several answers, and a tick box for yes or no</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Let people choose</text>
+  <rect x="24" y="60" width="284" height="278" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="92" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Drop-Down List</text>
+  <rect x="48" y="110" width="230" height="34" rx="4" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+  <text x="56" y="134" font-size="20" text-anchor="start" fill="#5a6470" xml:space="preserve">Choose an item.</text>
+  <rect x="48" y="144" width="230" height="114" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="60" y="174" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Dinghy</text>
+  <text x="60" y="208" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Kayak</text>
+  <text x="60" y="242" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Windsurfer</text>
+  <text x="44" y="292" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">One answer from a list.</text>
+  <text x="44" y="320" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">No spelling mistakes.</text>
+  <rect x="332" y="60" width="284" height="278" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="350" y="92" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Check Box</text>
+  <rect x="356" y="112" width="30" height="30" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <path d="M359 127l7.2 8.1l13.5 -17.1" fill="none" stroke="#15803d" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400" y="135" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">I can swim.</text>
+  <rect x="356" y="164" width="30" height="30" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+  <text x="400" y="187" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">I have a life jacket.</text>
+  <text x="352" y="240" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Yes or no.</text>
+  <text x="352" y="268" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">People can tick more</text>
+  <text x="352" y="296" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">than one box.</text>
+  <rect x="24" y="356" width="592" height="102" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="42" y="388" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Properties</text>
+  <text x="42" y="416" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Give each control a title. In a list, type the items.</text>
+</svg>

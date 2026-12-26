@@ -284,7 +284,23 @@
   {
    "number": 8,
    "title": "Templates and Forms",
-   "summary": "Not in the exam: your own template, and a form that people can fill in."
+   "summary": "Not in the exam: your own template, and a form that people can fill in.",
+   "picture": {
+    "src": "word-advanced/section-8-templates-and-forms.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A form with a name, a date, a list and a tick box, and a padlock that protects it"
+   },
+   "file": "section-8.json",
+   "notes": "notes-8.json",
+   "practice": {
+    "file": "word-advanced/puffin-permit-text.docx",
+    "answer": "word-advanced/section-8-model-answer.docx",
+    "text": "It is the text of the permit in this section, without controls. The model answer is the finished form, protected without a password. The .dotx file is the same form as a template: a double-click makes a new permit from it.",
+    "data": [
+     "word-advanced/puffin-permit.dotx"
+    ]
+   }
   },
   {
    "number": 9,

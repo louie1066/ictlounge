@@ -261,7 +261,10 @@ NODE = ('const M=require("./js/word-igcse.js");require("./js/word-advanced.js");
         'const cm=(w,on,by,t,re,done)=>{const i=at(w),k=p[i].t.indexOf(on);if(k<0)throw Error(on);j.cm=j.cm||{};const id=String(Object.keys(j.cm).length+1);j.cm[id]={by,t,re:(re||[]).map(([b,x])=>({by:b,t:x})),done:!!done};const ls=W.unpack(p[i]);for(let n=k;n<k+on.length;n++)ls[n]=W.changeLook(ls[n],{cm:id});p[i].m=K.pack(ls);};'
         'const cmOf=on=>M_.commentsOf(p,j).find(c=>c.on.includes(on)),reply=(on,t)=>cmOf(on).d.re.push({by:"You",t}),resolve=on=>{cmOf(on).d.done=true;},delCm=on=>{const c=cmOf(on);p=W.reshape(p,c.a,c.b,l=>W.changeLook(l,{cm:""}));};'
         'const judge=(t,yes)=>{const c=M_.changesOf(p).find(c=>c.t.trim()===t);if(!c)throw Error("no change: "+t);const s=p.styles;p=M_.decide(p,c,yes);if(s)K.withStyles(p,s);},judgeAll=yes=>{p=M_.decideAll(p,yes);};'
+        'const cc=(w,word,k,title,more,val)=>swapText(w,word,M_.ccLook({k,title,more:more||""},val||"")),answer=(title,val)=>{const q=M_.ccsOf(p).find(x=>x.title===title),ls=W.unpack(p[q.i]);ls[q.o]=M_.ccLook(q,val);p[q.i].m=K.pack(ls);},prop=(title,now)=>{const q=M_.ccsOf(p).find(x=>x.title===title),ls=W.unpack(p[q.i]);ls[q.o]=M_.ccLook({k:q.k,title,more:q.more,...now},"");p[q.i].m=K.pack(ls);};'
+        'const saveTpl=n=>{j.tpls=j.tpls||{};j.tpls[n]={paras:p.map(q=>{const o={t:q.t};for(const k of ["m","f","c"])if(q[k])o[k]=q[k];return o;}),styles:p.styles||null,folder:"Custom Office Templates"};};'
         'const add=(before,...x)=>{const l=x.map(t=>K.para(t));p.splice(before===null?p.length:at(before),0,...l);};const refs=()=>{p=M_.updateRefs(p).paras;};const page=fn=>{p=W.setPage(p,fn);};')
+TPL = "Custom Office Templates"
 A5 = {"flow": True, "size": "a5", "margins": [1.8, 1.8, 1.8, 1.8]}
 
 
@@ -309,6 +312,16 @@ def text_doc(*lines, tools=(), page=A5, js="", save=None, **more):
 
 
 class Long(Merge):
+    def save_template(self, name, *more):
+        self.js(f"saveTpl({json.dumps(name)});")
+        self.saved = {"name": name, "folder": TPL, "type": "dotx"}
+        return self.say(*more, f"Click Save As. File name: {name}. Save as type: Word Template (*.dotx). Folder: {TPL}. Click Save.")
+
+    def new(self, name, templates):
+        self.d["paras"] = copy.deepcopy(templates[name]["paras"])
+        self.jobs["from"] = name
+        return self.say(f"Click New > Personal: {name}.")
+
     def js(self, code, *lines):
         x = engine({**self.d, "jobs": self.jobs}, code)
         self.jobs = x.pop("jobs", {})
@@ -384,3 +397,20 @@ def TRACK(state, label, fail="Click Track Changes.", **kw):
 
 def VIEWED(label, *views, **kw):
     return chk("viewed", label, "Your document {got}. Use the menu beside Track Changes.", is_=list(views), **kw)
+
+
+# checks of Section 8 (part 10 of js/word-advanced.js)
+def CTRL(title, label, fail="Use the buttons of Controls, then Properties.", **kw):   # what, at, items, format, value
+    return chk("cc", label, f"Your form {{got}}. {fail}", title=title, **kw)
+
+
+def PROT(k, label, fail="Use Restrict Editing.", **kw):
+    return chk("protection", label, f"Your document {{got}}. {fail}", is_=k, **kw)
+
+
+def TEMPLATE(name, label, fail="Click Save As and choose Word Template.", **kw):   # has, lacks
+    return chk("template", label, f"Your template {{got}}. {fail}", name=name, **kw)
+
+
+def FROM(name):
+    return chk("made_from", f"The document is made from the template {name}", "Your document {got}. Click New and choose " + name + ".", is_=name)
