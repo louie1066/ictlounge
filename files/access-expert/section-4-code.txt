@@ -1,0 +1,32 @@
+Project, part 1: all the areas
+SELECT a.Area_Name,
+Count(c.CallID) AS Calls_Count,
+Nz(Sum(c.Fee), 0) AS Total_Fee
+FROM Areas AS a
+LEFT JOIN Calls AS c
+ON a.AreaID = c.AreaID
+GROUP BY a.Area_Name
+ORDER BY a.Area_Name;
+
+
+Project, part 2: quiet areas and dear calls
+SELECT a.Area_Name, a.Van
+FROM Areas AS a
+LEFT JOIN Calls AS c
+ON a.AreaID = c.AreaID
+WHERE c.CallID Is Null;
+
+
+Project, part 2: quiet areas and dear calls
+SELECT CallID, Work, Fee
+FROM Calls
+WHERE Fee >
+(SELECT Avg(Fee) FROM Calls);
+
+
+Project, part 3: finish February
+UPDATE Calls
+SET Done = True
+WHERE Call_Date Between
+#1-Feb-2027# And #28-Feb-2027#
+And Done = False;

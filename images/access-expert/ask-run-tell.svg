@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three steps: ask the user, run the change, tell the number of records. A shield says: back up first</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="20" y="20" width="600" height="70" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320.0" y="63.05" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Back up first</text>
+  <rect x="20" y="120" width="176" height="100" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="108.0" y="164.55" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1  Ask</text>
+  <text x="108.0" y="193.55" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Are you sure?</text>
+  <path d="M200 170H226" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="232" y="120" width="176" height="100" rx="10" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="320.0" y="164.55" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2  Run</text>
+  <text x="320.0" y="193.55" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Execute</text>
+  <path d="M412 170H438" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="444" y="120" width="176" height="100" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="532.0" y="164.55" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3  Tell</text>
+  <text x="532.0" y="193.55" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">2 records</text>
+  <rect x="60" y="256" width="520" height="183" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <rect x="66" y="331" width="508" height="33" rx="3" fill="#fff1b8" stroke="#fff1b8" stroke-width="0"/>
+  <text x="76" y="288.1" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">If MsgBox("Sure?", vbYesNo) _</text>
+  <text x="76" y="321.1" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">    = vbYes Then</text>
+  <text x="76" y="354.1" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  db.Execute s, dbFailOnError</text>
+  <text x="76" y="387.1" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">  MsgBox db.RecordsAffected</text>
+  <text x="76" y="420.1" font-size="21" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">End If</text>
+</svg>

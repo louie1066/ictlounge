@@ -1,0 +1,50 @@
+' Project, part 1: a safe search
+Option Compare Database
+Option Explicit
+
+Private Sub cmdFind_Click()
+    Dim n As String
+    n = Nz(Me.txtFind, "")
+    n = Replace(n, "'", "''")
+    Me.Filter = "Client Like '*" _
+        & n & "*'"
+    Me.FilterOn = True
+End Sub
+
+
+' Project, part 2: plan the next visit
+Option Compare Database
+Option Explicit
+
+Private Sub cmdNext_Click()
+    Dim d As Date
+    Dim s As String
+    d = DMax("Visit_Date", _
+        "Visits", "ClientID=" & _
+        Me.ClientID) + 28
+    s = "INSERT INTO Visits" & _
+        " (ClientID, Visit_Date)" & _
+        " VALUES (" & Me.ClientID & _
+        ", #" & Format(d, _
+        "yyyy-mm-dd") & "#)"
+    CurrentDb.Execute s, _
+        dbFailOnError
+    MsgBox "Visit planned."
+End Sub
+
+
+' Project, part 3: money owed
+Option Compare Database
+Option Explicit
+
+Private Sub cmdOwed_Click()
+    On Error GoTo Oops
+    Dim n As Long
+    n = DCount("*", "Visits", _
+        "Paid = False And " & _
+        "ClientID=" & Me.ClientID)
+    MsgBox "Owed: " & n * Me.Price
+    Exit Sub
+Oops:
+    MsgBox Err.Description
+End Sub
