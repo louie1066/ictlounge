@@ -53,7 +53,7 @@ S.lesson("find-the-answers", "Find the Answers", "Compare the days fairly, work 
         The clean list has 16 days: four weeks with a Monday, a Wednesday, a Saturday and a Sunday. **Earned** is the money that is left after the shop paid for the goods.
         Look at the Sundays in the chart. What do you see?""",
         sheet=sheet(table(["Sunday", "Customers"], [[f"Week {k + 1}", v] for k, v in enumerate(CU["Sun"])]), 3, 6, widths=(80, 92, 60), charts=True, chart={"type": "line", "range": "A1:B5", "title": "Customers on the four Sundays", "x": None, "y": None, "legend": False, "labels": False}), after="It goes up every week: 28, 31, 34 and 39. Perhaps more people heard about the new day. Four points are not many, so be careful with this."),
-    quiz("The shop opened on 26 days in June, and only 4 of them were Sundays. How do you compare Sundays with other days?", ["With the mean for one day", "With the total of all days", "With the best day", "With the first week only"], "A total of 4 days and a total of 22 days are not a fair comparison."),
+    quiz("The shop opened on all 30 days of June, and only 4 of them were Sundays. How do you compare Sundays with other days?", ["With the mean for one day", "With the total of all days", "With the best day", "With the first week only"], "A total of 4 days and a total of 26 days are not a fair comparison."),
     task("Final project, part 2: a normal day", """
         Fill in the table with **AVERAGEIFS**. Lock the ranges with $ and fill down.
         - **G2 to G5**: the mean number of customers for each day
@@ -62,7 +62,7 @@ S.lesson("find-the-answers", "Find the Answers", "Compare the days fairly, work 
         [val("G2", 13), val("G4", 50), val("G5", 33, "A Sunday has 33 customers"), fn("G5", "AVERAGEIFS"), val("H2", 100), val("H5", 260, "A Sunday earns 260"), fn("H5", "AVERAGEIFS")],
         [f"G{r}: =AVERAGEIFS($C$2:$C$17,$B$2:$B$17,F{r})" for r in range(2, 6)] + [f"H{r}: =AVERAGEIFS($D$2:$D$17,$B$2:$B$17,F{r})" for r in range(2, 6)], "G2: =AVERAGEIFS($C$2:$C$17,$B$2:$B$17,F2). H2 is the same with column D.", True),
     task("Final project, part 3: is it worth it?", """
-        To open the shop costs money for people and light. A Sunday costs more, because people get extra pay.
+        To open the shop costs money for people and light. A Sunday costs more than a Monday, because people get extra pay. A Saturday costs the most, because more people work.
         - **D2 to D5**: what is left after the cost of the day
         - **B7**: how many times bigger is the Sunday result than the Monday result? Divide the two.""",
         sheet({**table(["Day", "Earned", "Cost", "Left"], [["Mon", 100, 80, ""], ["Wed", 160, 80, ""], ["Sat", 440, 160, ""], ["Sun", 260, 120, ""]]), "A7": "Sun / Mon"}, 5, 8, widths=(84, 72, 60, 64, 40), fill=True, bold=["A7"], target=["D2", "D3", "D4", "D5", "B7"]),
@@ -71,8 +71,8 @@ S.lesson("find-the-answers", "Find the Answers", "Compare the days fairly, work 
     learn("Did Saturday lose customers?", """
         Now question 3. In May, the shop was closed on Sundays. In June, it was open. Look at the **Saturdays** in both months.
         Type **=C2-B2** in **D2**.""",
-        sheet=sheet(table(["Day", "May mean", "June mean", "Change"], [["Sat", 49, 50, ""]]), 4, 3, widths=(56, 88, 92, 72), target=["D2"]), after="Saturday did not lose customers: 49 in May and **50** in June. So most of the Sunday customers are new.", remember=2),
-    quiz("Which sentence is honest?", ["\u201cIn our test of 4 Sundays, each Sunday left about 140\u201d", "\u201cEvery Sunday will always leave 140\u201d", "\u201cSunday is the best day of the week for every shop in the city\u201d", "\u201cPeople love Sundays because of the weather\u201d"], "It says what the data shows and how much data there is. Saturday leaves more, and you have no data about the weather."))
+        sheet=sheet(table(["Day", "May mean", "June mean", "Change"], [["Sat", 49, 50, ""]]), 4, 3, widths=(56, 88, 92, 72), target=["D2"]), after="Saturday did not lose customers: 49 in May and **50** in June. So Sunday did not take customers away from Saturday.", remember=2),
+    quiz("Which sentence is honest?", ["\u201cIn our test of 4 Sundays, a Sunday left 140 on average\u201d", "\u201cEvery Sunday will always leave 140\u201d", "\u201cSunday is the best day of the week for every shop in the city\u201d", "\u201cPeople love Sundays because of the weather\u201d"], "It says what the data shows and how much data there is. Saturday leaves more, and you have no data about the weather."))
 
 P = {"from": "A1:D17", "rows": ["Day"], "values": ["Average of Earned"]}
 S.lesson("build-the-dashboard-and-write-the-report", "Build the Dashboard and Write the Report", "Show the answer with one chart, write four honest sentences, and make your own version in Excel.",
@@ -147,7 +147,7 @@ S.concept("plan-the-work-and-clean-the-data", "Plan and clean", "A good plan sav
     [("Easy", "One more spelling", "In **B2 to B4**, one day has another name. Change it to **Sat**.", sheet(table(["ID", "Day"], [["D1", "Sat"], ["D2", "Saturday"], ["D3", "Sat"]]), 3, 5, widths=(56, 84, 60), open=["B3"], target=["B3"]), ["B3: Sat"], "Now a formula that counts Sat finds all three rows.")])
 S.concept("find-the-answers", "From numbers to an answer", "Use a fair comparison and take the costs away.", ["Work out the mean for one day.", "Take away the cost.", "Test another explanation.", "Say how much data you have."],
     ("One more hour", "Should the shop close at 18:00 or at 19:00? Look at **D2** and **D3**.", sheet(table(["Close at", "Earned", "Cost", "Left"], [["18:00", 440, 160, "=B2-C2"], ["19:00", 455, 180, "=B3-C3"]]), 4, 4, widths=(80, 68, 60, 60)), ["With one more hour, the shop earns more but keeps less: 275 and not 280."]),
-    [("\u201cSunday earns 260, so we win 260\u201d", "The cost is missing.", "\u201c260 - 120 = 140\u201d"), ("Comparing 4 Sundays with 22 other days", "More days always make a bigger total.", "Compare the mean of one day")],
+    [("\u201cSunday earns 260, so we win 260\u201d", "The cost is missing.", "\u201c260 - 120 = 140\u201d"), ("Comparing 4 Sundays with 26 other days", "More days always make a bigger total.", "Compare the mean of one day")],
     [("Medium", "The rainy day", "In **C2** and **C3**, work out the money earned for each customer.", sheet(table(["Day", "Customers", "Per customer", "Earned"], [["Dry", 40, "", 320], ["Rainy", 15, "", 150]]), 4, 4, widths=(64, 88, 104, 72), fill=True, target=["C2", "C3"]), ["C2: =D2/B2", "C3: =D3/B3"], "8 on a dry day and 10 on a rainy day. Fewer people came, but each one spent more.")])
 S.concept("build-the-dashboard-and-write-the-report", "Show it and say it", "The dashboard shows the answer. The report says it in words.", ["Headline: the answer.", "Three key numbers.", "One chart for each question.", "Four sentences: answer, evidence, limits, next step."],
     ("Average for each day", "The PivotTable shows a normal day.", sheet(table(HD, L16), 5, 18, widths=W4 + (60,), adv=["pivot"], state={"pivot": P}), ["Sat 440, Sun 260, Wed 160 and Mon 100."]),

@@ -37,7 +37,7 @@ def col(head, vals, rows=None, w=84, **kw):
     return sheet(table([head], [[v] for v in vals]), 3, len(vals) + 1, widths=(w, 24, 84), adv=["datacharts"], **kw)
 
 
-ST = [["Harbour", 160], ["Market", 98], ["Castle", 73], ["Park", 61]]
+ST = [["Harbour", 160], ["Market", 98], ["Castle", 73], ["Park", 59]]
 MO = [["Mar", 320], ["Apr", 390], ["May", 450], ["Jun", 545], ["Jul", 650], ["Aug", 680], ["Sep", 480]]
 MIN = [12, 41, 9, 15, 37, 14, 46, 11, 18, 42, 8, 16, 39, 14, 19, 48, 13, 34, 17, 43]
 assert sum(MIN) / 20 == 24.8 and not [x for x in MIN if 19 < x < 34]
@@ -53,10 +53,10 @@ S.lesson("choose-the-right-chart", "Choose the Right Chart", "Match your questio
         ["Column chart", "Line chart", "Pie chart"], img=("question-to-chart", "Three questions and their charts. Compare groups: a column chart. Follow time: a line chart. Parts of a whole: a pie chart"), cheat=[("Column chart", "Compare groups"), ("Line chart", "Change over time"), ("Pie chart", "A few parts of one whole")]),
     quiz("\u201cHow did the number of members change this year?\u201d Which chart is best?", ["Line chart", "Pie chart", "Column chart with one column", "A table with a colour"], "The question is about time, so use a line."),
     learn("Draw the first one", """
-        **Question:** which station has the most trips per day?
+        **Question:** which station had the most trips in April?
         That is a comparison of groups. Drag from **A1** to **B5**. Then click **Column**.
         Now try **Pie** with the same cells. Which chart makes it easier to compare Castle and Park?""",
-        sheet=sheet(table(["Station", "Trips per day"], ST), 3, 6, widths=(84, 108, 60), charts=True), excel=CH_BOX,
+        sheet=sheet(table(["Station", "Trips in April"], ST), 3, 6, widths=(84, 108, 60), charts=True), excel=CH_BOX,
         after="In the column chart, you see at once that Castle is a little higher than Park. In a pie, two parts of almost the same size are hard to compare.", remember=1),
     quiz("Which data fits a pie chart?", ["Tickets sold: child 60%, adult 40%", "The temperature on 12 days", "Trips at 15 stations", "The height of five trees"], "The two parts make one whole: all the tickets. The heights of trees do not make a whole that means anything."),
     task("Your turn: the pet shop", """
@@ -167,7 +167,7 @@ S.lesson("a-title-that-says-what-you-found", "A Title That Says What You Found",
     quiz("Which one is a headline title?", ["\u201cVisitors ride for almost three times as long as members\u201d", "\u201cMinutes by rider\u201d", "\u201cChart 4\u201d", "\u201cData for June\u201d"], "It is a full sentence with a finding."),
     learn("Units and names", """
         The chart below shows 160 and 73. But 160 what? Trips, minutes, people?
-        1. Add the vertical axis title **Trips per day**.
+        1. Add the vertical axis title **Trips in April**.
         2. Change the title to **Harbour has twice as many trips as Castle**.""",
         sheet=sheet(table(["Station", "Trips"], ST), 3, 6, widths=(84, 76, 60), charts=True, chart={"type": "column", "range": "A1:B5", "title": "Trips", "x": None, "y": None, "legend": False, "labels": False}), excel={"path": "Chart Design > Chart Layouts > Add Chart Element", "mouse": "Double-click the title and type a new one.", "note": "<strong>Google Sheets:</strong> double-click the chart, then Customize &gt; Chart &amp; axis titles."},
         after="Is it true? 160 / 73 is about 2.2, so \u201ctwice as many\u201d is fair. Always check your headline with the numbers.", remember=6),

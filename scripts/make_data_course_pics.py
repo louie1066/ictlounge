@@ -6,7 +6,7 @@ from data_course_pics import *  # noqa: F403
 from data_course_pics import _text
 from data_course_data import WEEK, STATIONS, count
 
-TRIPS = [["Day", "Station", "Rider", "Minutes"], ["Fri", "Castle", "Member", "14"], ["Sat", "Harbour", "Visitor", "33"], ["Sat", "Market", "Member", "9"], ["Sun", "Park", "Visitor", "41"]]
+TRIPS = [["Day", "Station", "Rider", "Minutes"], ["Fri", "Castle", "Member", "11"], ["Sat", "Harbour", "Visitor", "34"], ["Sat", "Market", "Member", "10"], ["Sun", "Castle", "Visitor", "30"]]
 
 
 def section_1():
@@ -14,8 +14,8 @@ def section_1():
     write("section-1-start-with-a-spreadsheet", "A small table of bike trips beside a magnifying glass, with a bar chart that shows Harbour as the busiest station", "", [
         *table_pic(20, 36, [r[1:4:2] for r in TRIPS], 210, rh=40, size=17), '<circle cx="250" cy="150" r="46" fill="#dbeafe" fill-opacity="0.75" stroke="#1d4ed8" stroke-width="7"/><path d="M284 184l34 36" stroke="#1d4ed8" stroke-width="13" stroke-linecap="round"/>', _text(250, 162, "?", size=36, bold=True),
         *bars(330, 70, 134, 190, n, ["H", "C", "M", "P"], hot=0), box(20, 286, 440, 40, AMBER, rx=8, sw=2), fit(240, 313, "Harbour is the busiest station", 420, 20, True)], 480, 340)
-    write("data-set-of-trips", "A table of bike trips with the headings Day, Start station, Rider and Minutes. One row is marked: Saturday, Harbour, Visitor, 33. It is one trip", "A data set: many trips in one table", [
-        *table_pic(24, 66, TRIPS, 592, rh=48, size=21, shade_row=3), box(24, 356, 592, 100, AMBER, rx=12, sw=3), *lines(320, 406, ["One row = one trip", "On Saturday, a visitor started at Harbour and rode for 33 minutes."], 570, 20)])
+    write("data-set-of-trips", "A table of bike trips with the headings Day, Start station, Rider and Minutes. One row is marked: Saturday, Harbour, Visitor, 34. It is one trip", "A data set: many trips in one table", [
+        *table_pic(24, 66, TRIPS, 592, rh=48, size=21, shade_row=3), box(24, 356, 592, 100, AMBER, rx=12, sw=3), *lines(320, 406, ["One row = one trip", "On Saturday, a visitor started at Harbour and rode for 34 minutes."], 570, 20)])
     write("from-data-to-answer", "Three boxes with arrows: a table of data, then a careful look, then an answer: Harbour is the busiest station", "Data analysis turns data into an answer", flow([["Data", "40 rows", "of trips"], ["A careful look", "Sort, filter,", "count"], ["Answer", "Harbour is", "the busiest"]], note="Good question, tidy data, careful look"))
     g, cb = grid(110, 96, 4, 4, cw=112, rh=50, hw=40, hh=30, size=19, cells=cells(TRIPS[:4]))
     x, y, w, h = cb("A1"); x2, y2, w2, h2 = cb("A3"); x3, y3, w3, h3 = cb("D1")
@@ -194,7 +194,7 @@ def section_6():
         parts += [box(x, 66, 190, 56, COLS[k], rx=10, sw=3), fit(x + 95, 101, q, 180, 20, True), arrow(f"M{x + 95} 124V152"), box(x, 158, 190, 236, WHITE_BOX, rx=10, sw=2), fit(x + 95, 380, n, 180, 21, True)]
         parts += bars(x + 20, 180, 150, 150, [9, 6, 4], None, hot=0, labels=False) if k == 0 else line_pic(x + 20, 180, 150, 150, [2, 3, 5, 6, 8], 9) if k == 1 else pie(x + 95, 262, 70, [70, 30], labels=["70%", "30%"])
     write("question-to-chart", "Three questions and their charts. Compare groups: a column chart. Follow time: a line chart. Parts of a whole: a pie chart", "Which chart for which question?", parts + foot("First the question, then the chart"))
-    write("order-the-bars", "Two column charts of the same data. On the left, the stations are in A to Z order. On the right, the biggest station comes first, so the order is clear", "The same numbers, two orders", two((WHITE_BOX, "A to Z", bars(44, 120, 250, 220, [73, 160, 98, 61], ["Castle", "Harbour", "Market", "Park"])), (GREEN, "Biggest first", bars(348, 120, 250, 220, [160, 98, 73, 61], ["Harbour", "Market", "Castle", "Park"], hot=0, colour=PALE)), "Biggest first: the winner is easy to see"))
+    write("order-the-bars", "Two column charts of the same data. On the left, the stations are in A to Z order. On the right, the biggest station comes first, so the order is clear", "The same numbers, two orders", two((WHITE_BOX, "A to Z", bars(44, 120, 250, 220, [73, 160, 98, 59], ["Castle", "Harbour", "Market", "Park"])), (GREEN, "Biggest first", bars(348, 120, 250, 220, [160, 98, 73, 59], ["Harbour", "Market", "Castle", "Park"], hot=0, colour=PALE)), "Biggest first: the winner is easy to see"))
     x, y, w, h = 70, 76, 520, 236
     parts = [f'<path d="M{x} {y}V{y + h}H{x + w}" fill="none" stroke="{INK}" stroke-width="2.5"/>', fit(x + w / 2, y + h + 58, "minutes", 200, 20)]
     for k, n in enumerate((11, 1, 2, 6)):
@@ -212,7 +212,7 @@ def section_6():
     write("correlation-third-thing", "Warm weather has an arrow to ice cream sales and an arrow to bike trips. Between ice cream and bike trips there is only a dotted line: they go together, but one does not cause the other", "The third thing", [box(190, 66, 260, 84, AMBER, rx=12, sw=3), *lines(320, 108, ["Warm weather", "the real reason"], 240, 21, 30), arrow("M250 154L170 240", color=HOT), arrow("M390 154L470 240", color=HOT), box(24, 250, 230, 84, BLUE, rx=12, sw=3), fit(139, 300, "Ice cream sales", 210, 22, True), box(386, 250, 230, 84, GREEN, rx=12, sw=3), fit(501, 300, "Bike trips", 210, 22, True), f'<path d="M258 292H382" stroke="{INK}" stroke-width="3" stroke-dasharray="5 7"/>', fit(320, 280, "together", 110, 19, True), fit(320, 322, "not a cause", 120, 19), *foot("Correlation is not cause")])
     write("cut-axis", "Two column charts of 96 and 100. The left one starts at 94, so the second column is three times as high. The right one starts at 0, and the columns are almost the same", "The same numbers: 96 and 100", two((RED, "The axis starts at 94", [*bars(80, 120, 200, 210, [96, 100], ["Shop A", "Shop B"], base=94, size=19), _text(60, 336, "94", size=20, bold=True), fit(168, 382, "B looks 3 times as big", 270, 20, True)]), (GREEN, "The axis starts at 0", [*bars(384, 120, 200, 210, [96, 100], ["Shop A", "Shop B"], size=19), _text(368, 336, "0", size=20, bold=True), fit(472, 382, "Almost the same", 270, 20, True)]), "Look at the axis first"))
     write("pie-over-100", "A pie chart with 60%, 45% and 40% has a red cross: together it is 145%. A column chart with the same numbers has a green tick", "Favourite sports: choose one or more", two((RED, "Not a whole", [*pie(168, 214, 88, [60, 45, 40], labels=["60%", "45%", "40%"]), fit(168, 338, "Together: 145%", 260, 21, True), tick(158, 374, False)]), (GREEN, "Use columns", [*bars(348, 120, 250, 190, [60, 45, 40], ["Football", "Swim", "Cycle"], size=18), tick(462, 372, True)]), "A pie must make 100%"))
-    vals, nm = [160, 98, 73, 61], ["Harbour", "Market", "Castle", "Park"]
+    vals, nm = [160, 98, 73, 59], ["Harbour", "Market", "Castle", "Park"]
     write("label-or-headline", "The same column chart twice. The title Trips per station only names the data. The title Harbour has twice as many trips as Castle says what you found", "Which title helps the reader?", [box(24, 62, 288, 330, WHITE_BOX, rx=12, sw=3), box(328, 62, 288, 330, WHITE_BOX, rx=12, sw=3), fit(168, 108, "Trips per station", 264, 21, True), *lines(472, 101, ["Harbour has twice as", "many trips as Castle"], 268, 21, 26, False, bold=True), *bars(44, 140, 250, 200, vals, nm), *bars(348, 140, 250, 200, vals, nm, hot=0), fit(168, 384, "a label", 200, 19), fit(472, 384, "a finding", 200, 19), *foot("Say what you found")])
 
 

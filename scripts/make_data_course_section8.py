@@ -182,7 +182,7 @@ S.lesson("the-managers-monday-page", "Quiz and Project: The Manager's Monday Pag
         3. Make two PivotCharts and put them on the page.
         4. Add one slicer and connect it.
         5. Do the five checks. Then compare your page with the model answer.""", practice=True,
-        after="A sentence for the manager: \u201cTrips went up by 25%. Next Saturday, put more bikes at Harbour, because most visitors start there.\u201d"))
+        after="A sentence for the manager: \u201cTrips went up by 25%. Next Saturday, put more bikes at Harbour, because more visitors start there than at any other station.\u201d"))
 assert tot(2, "Visitor") == 288 and sum(r[3] for r in D if r[2] == "Member" and r[1] == "Fri") == 92
 assert {d: sum(r[3] for r in D if r[2] == "Visitor" and r[1] == d) for d in ("Fri", "Sat", "Sun")} == {"Fri": 48, "Sat": 134, "Sun": 106}
 

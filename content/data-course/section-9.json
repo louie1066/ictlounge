@@ -195,7 +195,7 @@
        "type": "text",
        "cell": "A10",
        "label": "The copy of D3 is gone",
-       "fail": "A10 should say . It has {got}.",
+       "fail": "A10 should be empty. It has {got}.",
        "is": ""
       },
       {
@@ -280,7 +280,7 @@
     },
     {
      "type": "quiz",
-     "ask": "The shop opened on 26 days in June, and only 4 of them were Sundays. How do you compare Sundays with other days?",
+     "ask": "The shop opened on all 30 days of June, and only 4 of them were Sundays. How do you compare Sundays with other days?",
      "options": [
       "With the mean for one day",
       "With the total of all days",
@@ -288,7 +288,7 @@
       "With the first week only"
      ],
      "answer": 0,
-     "explain": "A total of 4 days and a total of 22 days are not a fair comparison.",
+     "explain": "A total of 4 days and a total of 26 days are not a fair comparison.",
      "pos": 1
     },
     {
@@ -492,7 +492,7 @@
     {
      "type": "code",
      "title": "Final project, part 3: is it worth it?",
-     "html": "<p>To open the shop costs money for people and light. A Sunday costs more, because people get extra pay.</p><ul><li><strong>D2 to D5</strong>: what is left after the cost of the day</li><li><strong>B7</strong>: how many times bigger is the Sunday result than the Monday result? Divide the two.</li></ul>",
+     "html": "<p>To open the shop costs money for people and light. A Sunday costs more than a Monday, because people get extra pay. A Saturday costs the most, because more people work.</p><ul><li><strong>D2 to D5</strong>: what is left after the cost of the day</li><li><strong>B7</strong>: how many times bigger is the Sunday result than the Monday result? Divide the two.</li></ul>",
      "sheet": {
       "cells": {
        "A1": "Day",
@@ -646,7 +646,7 @@
        "D2"
       ]
      },
-     "after": "<p>Saturday did not lose customers: 49 in May and <strong>50</strong> in June. So most of the Sunday customers are new.</p>",
+     "after": "<p>Saturday did not lose customers: 49 in May and <strong>50</strong> in June. So Sunday did not take customers away from Saturday.</p>",
      "remember": [
       "Compare days with the mean, not with the total.",
       "Money that comes in is not the same as money that is left."
@@ -656,7 +656,7 @@
      "type": "quiz",
      "ask": "Which sentence is honest?",
      "options": [
-      "“In our test of 4 Sundays, each Sunday left about 140”",
+      "“In our test of 4 Sundays, a Sunday left 140 on average”",
       "“Every Sunday will always leave 140”",
       "“Sunday is the best day of the week for every shop in the city”",
       "“People love Sundays because of the weather”"

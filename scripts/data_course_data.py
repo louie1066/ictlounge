@@ -68,8 +68,8 @@ def month():
     r, out = random.Random(63), []
     for k in range(28):
         d = date(2026, 6, 1) + timedelta(k)
-        for s, m in zip(STATIONS, (150, 66, 104, 57)):
-            n = r.gauss(m, m * 0.12) * (1.25 if d.weekday() > 4 and s != "Market" else 0.85 if d.weekday() > 4 else 1)
+        for s, m in zip(STATIONS, (15, 6.6, 10.4, 5.7)):
+            n = r.gauss(m, m * 0.15) * (1.25 if d.weekday() > 4 and s != "Market" else 0.85 if d.weekday() > 4 else 1)
             out.append([d, DAYS[d.weekday()], s, round(n)])
     return out
 

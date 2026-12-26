@@ -187,6 +187,8 @@ def refs(cell, allow=None):
 
 
 def txt(cell, word, label=None):
+    if word == "":
+        return chk("text", cell, label or f"{cell} is empty", f"{cell} should be empty. It has {{got}}.", is_=word)
     return chk("text", cell, label or f"{cell} says {word}", f"{cell} should say {word}. It has {{got}}.", is_=word)
 
 

@@ -1153,7 +1153,7 @@
        "type": "text",
        "cell": "A6",
        "label": "The copies are gone",
-       "fail": "A6 should say . It has {got}.",
+       "fail": "A6 should be empty. It has {got}.",
        "is": ""
       }
      ],
@@ -1387,14 +1387,14 @@
        "type": "text",
        "cell": "B4",
        "label": "Wednesday is empty",
-       "fail": "B4 should say . It has {got}.",
+       "fail": "B4 should be empty. It has {got}.",
        "is": ""
       },
       {
        "type": "text",
        "cell": "B6",
        "label": "Friday is empty",
-       "fail": "B6 should say . It has {got}.",
+       "fail": "B6 should be empty. It has {got}.",
        "is": ""
       },
       {
@@ -1968,7 +1968,7 @@
        "type": "text",
        "cell": "A9",
        "label": "The copy of Ben is gone",
-       "fail": "A9 should say . It has {got}.",
+       "fail": "A9 should be empty. It has {got}.",
        "is": ""
       }
      ],
@@ -2070,7 +2070,7 @@
        "type": "text",
        "cell": "C5",
        "label": "Tom's age is still empty",
-       "fail": "C5 should say . It has {got}.",
+       "fail": "C5 should be empty. It has {got}.",
        "is": ""
       },
       {

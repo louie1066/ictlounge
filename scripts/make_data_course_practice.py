@@ -180,7 +180,7 @@ def section_4():
         an["A12"] = "Your sentence for the manager:"
         if answer:
             an["B10"] = f'=COUNTIF({K},"Unknown")'
-            an["A13"] = "Members make short trips on weekdays, and visitors make long trips at the weekend. 6 of the 300 trips have an unknown rider."
+            an["A13"] = "Members ride mostly on weekdays, for about 16 minutes. Visitors ride for about 40 minutes, and more than half of their trips are at the weekend. All the long trips with a known rider are by visitors. 6 trips have an unknown rider."
     save(4, "Members and Visitors: 300 trips and 80 riders", [
         "1. The Trips sheet has a rider number. The Riders sheet has the kind of each rider. Which column is the key?",
         "2. In column D of Trips, bring in the kind with XLOOKUP. If a rider is not on the list, show Unknown. (No XLOOKUP in your Excel? Use IFERROR and VLOOKUP with FALSE.)",
