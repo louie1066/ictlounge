@@ -1,0 +1,2384 @@
+{
+ "lessons": [
+  {
+   "id": "plan-it-for-one-reader",
+   "title": "Plan It for One Reader",
+   "summary": "Decide who will read your page and what they need to decide, before you draw a chart.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A page that answers",
+     "html": "<p>You have PivotTables, charts and numbers in many sheets. The manager has two minutes on Monday morning.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Dashboard",
+       "say": "One page with the most important numbers and charts for one reader.",
+       "eg": "The manager's Monday page"
+      }
+     ],
+     "image": {
+      "src": "data-course/dashboard-layout.svg",
+      "alt": "A plan for a dashboard. A headline is at the top, then three big numbers, then two charts side by side, a slicer with buttons on the left, and the source at the bottom",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Think of the dashboard of a car. It shows the speed and the fuel, because the driver needs them now. It does not show the colour of the seats.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Three questions before you start",
+     "html": "<ol><li><strong>Who</strong> reads it? The manager.</li><li><strong>What</strong> will they decide? How many bikes and people each station needs next weekend.</li><li><strong>Which</strong> numbers help? Trips for each station and trips for each day.</li></ol><p>Write the answers down. They tell you what to put on the page and what to leave out.</p>",
+     "remember": [
+      "One dashboard, one reader, one decision.",
+      "If you do not know why a chart is there, leave it out."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The reader is the repair team. Which chart do they need?",
+     "options": [
+      "Broken bikes at each station",
+      "Tickets sold for each month",
+      "Age groups of the riders",
+      "Number of visitors to the website"
+     ],
+     "answer": 0,
+     "explain": "The team decides where to go first. The other charts are for other people.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does the most important number go?",
+     "options": [
+      "At the top, on the left",
+      "At the bottom, on the right",
+      "In the middle of a table",
+      "On the second page"
+     ],
+     "answer": 0,
+     "explain": "In English and many other languages, people start to read there.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Your dashboard has 14 charts. What is the best thing to do?",
+     "options": [
+      "Keep the ones that help the decision, and remove the others",
+      "Make all of them smaller, so that they fit on one page together",
+      "Add more colours",
+      "Add a fifteenth chart that explains them"
+     ],
+     "answer": 0,
+     "explain": "A busy page hides the answer.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Your turn: what goes on the page?",
+     "html": "<p>The head of a school reads a page every Monday. The decision: <strong>do we need more help in the library?</strong></p><p>Type <strong>Yes</strong> or <strong>No</strong> in column B. Does this belong on the page?</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Item",
+       "B1": "Yes or No",
+       "A2": "Visitors to the library each day",
+       "A3": "The names of all the pupils",
+       "A4": "Busiest hour",
+       "A5": "The menu of the canteen",
+       "A6": "Change from last week"
+      },
+      "cols": 3,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 228,
+       "B": 88,
+       "C": 60
+      },
+      "target": [
+       "B2",
+       "B3",
+       "B4",
+       "B5",
+       "B6"
+      ]
+     },
+     "hint": "Ask for each item: does it help to decide about help in the library?",
+     "checks": [
+      {
+       "type": "text",
+       "cell": "B2",
+       "label": "Row 2: visitors each day",
+       "fail": "B2 should say Yes. It has {got}.",
+       "is": "Yes"
+      },
+      {
+       "type": "text",
+       "cell": "B3",
+       "label": "Row 3: the names",
+       "fail": "B3 should say No. It has {got}.",
+       "is": "No"
+      },
+      {
+       "type": "text",
+       "cell": "B4",
+       "label": "Row 4: the busiest hour",
+       "fail": "B4 should say Yes. It has {got}.",
+       "is": "Yes"
+      },
+      {
+       "type": "text",
+       "cell": "B5",
+       "label": "Row 5: the menu",
+       "fail": "B5 should say No. It has {got}.",
+       "is": "No"
+      },
+      {
+       "type": "text",
+       "cell": "B6",
+       "label": "Row 6: the change from last week",
+       "fail": "B6 should say Yes. It has {got}.",
+       "is": "Yes"
+      }
+     ],
+     "solution": [
+      "B2: Yes",
+      "B3: No",
+      "B4: Yes",
+      "B5: No",
+      "B6: Yes"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "big-numbers-at-the-top",
+   "title": "Big Numbers at the Top",
+   "summary": "Work out three key numbers with formulas, and show if they are better or worse than before.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The first thing they see",
+     "html": "<!--term--><p>The list has the trips of last weekend. In <strong>G2</strong>, type <strong>=SUM(D2:D25)</strong>. In <strong>G3</strong>, type <strong>=SUMIFS(D2:D25,C2:C25,\"Visitor\")</strong>.</p>",
+     "terms": [
+      {
+       "word": "KPI",
+       "say": "Key performance indicator: a number that shows if things go well.",
+       "eg": "Trips this week: 500"
+      }
+     ],
+     "image": {
+      "src": "data-course/three-kpis.svg",
+      "alt": "Three boxes with big numbers. Trips 500, up 25% from last week. Visitors 58%. Busiest day Saturday",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Day",
+       "C1": "Rider",
+       "D1": "Trips",
+       "A2": "Harbour",
+       "B2": "Fri",
+       "C2": "Member",
+       "D2": "30",
+       "A3": "Harbour",
+       "B3": "Fri",
+       "C3": "Visitor",
+       "D3": "20",
+       "A4": "Harbour",
+       "B4": "Sat",
+       "C4": "Member",
+       "D4": "24",
+       "A5": "Harbour",
+       "B5": "Sat",
+       "C5": "Visitor",
+       "D5": "56",
+       "A6": "Harbour",
+       "B6": "Sun",
+       "C6": "Member",
+       "D6": "20",
+       "A7": "Harbour",
+       "B7": "Sun",
+       "C7": "Visitor",
+       "D7": "50",
+       "A8": "Castle",
+       "B8": "Fri",
+       "C8": "Member",
+       "D8": "18",
+       "A9": "Castle",
+       "B9": "Fri",
+       "C9": "Visitor",
+       "D9": "7",
+       "A10": "Castle",
+       "B10": "Sat",
+       "C10": "Member",
+       "D10": "12",
+       "A11": "Castle",
+       "B11": "Sat",
+       "C11": "Visitor",
+       "D11": "23",
+       "A12": "Castle",
+       "B12": "Sun",
+       "C12": "Member",
+       "D12": "10",
+       "A13": "Castle",
+       "B13": "Sun",
+       "C13": "Visitor",
+       "D13": "20",
+       "A14": "Market",
+       "B14": "Fri",
+       "C14": "Member",
+       "D14": "34",
+       "A15": "Market",
+       "B15": "Fri",
+       "C15": "Visitor",
+       "D15": "16",
+       "A16": "Market",
+       "B16": "Sat",
+       "C16": "Member",
+       "D16": "20",
+       "A17": "Market",
+       "B17": "Sat",
+       "C17": "Visitor",
+       "D17": "30",
+       "A18": "Market",
+       "B18": "Sun",
+       "C18": "Member",
+       "D18": "16",
+       "A19": "Market",
+       "B19": "Sun",
+       "C19": "Visitor",
+       "D19": "14",
+       "A20": "Park",
+       "B20": "Fri",
+       "C20": "Member",
+       "D20": "10",
+       "A21": "Park",
+       "B21": "Fri",
+       "C21": "Visitor",
+       "D21": "5",
+       "A22": "Park",
+       "B22": "Sat",
+       "C22": "Member",
+       "D22": "10",
+       "A23": "Park",
+       "B23": "Sat",
+       "C23": "Visitor",
+       "D23": "25",
+       "A24": "Park",
+       "B24": "Sun",
+       "C24": "Member",
+       "D24": "8",
+       "A25": "Park",
+       "B25": "Sun",
+       "C25": "Visitor",
+       "D25": "22",
+       "F1": "Key numbers",
+       "F2": "All trips",
+       "F3": "Visitor trips",
+       "F4": "Visitors %",
+       "G4": "=G3/G2"
+      },
+      "cols": 7,
+      "rows": 26,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "F1": {
+        "b": true
+       },
+       "G4": {
+        "nf": "percent"
+       }
+      },
+      "widths": {
+       "A": 80,
+       "B": 60,
+       "C": 76,
+       "D": 64,
+       "E": 20,
+       "F": 120,
+       "G": 80
+      },
+      "target": [
+       "G2",
+       "G3"
+      ]
+     },
+     "after": "<p>There are <strong>500</strong> trips, and <strong>288</strong> of them are from visitors. That is about 58%. The numbers are formulas, so they change when the list changes.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is a good KPI for the repair team?",
+     "options": [
+      "Bikes that are broken today",
+      "The name of the oldest bike",
+      "The colour of the bikes",
+      "The number of letters in “repair”"
+     ],
+     "answer": 0,
+     "explain": "It shows if things go well, and the team can do something about it.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Better or worse?",
+     "html": "<p>500 trips. Is that good? Compare it with last week: 400.</p><p>Type <strong>=(B2-A2)/A2</strong> in <strong>C2</strong>. It is the percentage change from Section 3.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Last week",
+       "B1": "This week",
+       "C1": "Change",
+       "A2": "400",
+       "B2": "500"
+      },
+      "cols": 3,
+      "rows": 3,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "C2": {
+        "nf": "percent"
+       }
+      },
+      "widths": {
+       "A": 84,
+       "B": 84,
+       "C": 80
+      },
+      "target": [
+       "C2"
+      ]
+     },
+     "after": "<p>The trips went up by <strong>25%</strong>. Under the big number, write: “up 25% from last week”.</p>",
+     "remember": [
+      "Show three to five big numbers, not ten.",
+      "A number alone says little. Compare it with last week or with a goal."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A dashboard says “Sales: 1,204”. What is missing?",
+     "options": [
+      "The unit and something to compare it with",
+      "A bigger font",
+      "A pie chart",
+      "The name of every customer who bought something"
+     ],
+     "answer": 0,
+     "explain": "1,204 what? And is it more or less than last month?",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the canteen numbers",
+     "html": "<p>Make three key numbers for the canteen. Use formulas.</p><ul><li><strong>E2</strong>: all the meals of this week</li><li><strong>E3</strong>: the average number of meals per day</li><li><strong>E4</strong>: the change from last week as a part of last week. Last week had 400 meals. That number is in <strong>E5</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Meals",
+       "A2": "Mon",
+       "B2": "80",
+       "A3": "Tue",
+       "B3": "95",
+       "A4": "Wed",
+       "B4": "110",
+       "A5": "Thu",
+       "B5": "85",
+       "A6": "Fri",
+       "B6": "70",
+       "D1": "Key numbers",
+       "D2": "Meals",
+       "D3": "Per day",
+       "D4": "Change",
+       "D5": "Last week",
+       "E5": "400"
+      },
+      "cols": 5,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "E4": {
+        "nf": "percent"
+       }
+      },
+      "widths": {
+       "A": 60,
+       "B": 68,
+       "C": 20,
+       "D": 100,
+       "E": 72
+      },
+      "target": [
+       "E2",
+       "E3",
+       "E4"
+      ]
+     },
+     "hint": "E4: =(E2-E5)/E5. New minus old, divided by old.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "E2",
+       "label": "The canteen sold 440 meals",
+       "fail": "E2 should show 440. It shows {got}. Use a formula.",
+       "is": 440,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "E3",
+       "label": "88 meals per day",
+       "fail": "E3 should show 88. It shows {got}. Use a formula.",
+       "is": 88,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "E4",
+       "label": "The change is 10%",
+       "fail": "E4 should show 0.1. It shows {got}. Use a formula.",
+       "is": 0.1,
+       "formula": true
+      },
+      {
+       "type": "uses_refs",
+       "cell": "E4",
+       "label": "E4 uses cells, not typed numbers",
+       "fail": "Use cell references in E4, not typed numbers."
+      }
+     ],
+     "solution": [
+      "E2: =SUM(B2:B6)",
+      "E3: =AVERAGE(B2:B6)",
+      "E4: =(E2-E5)/E5"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pivot-charts-on-one-sheet",
+   "title": "Pivot Charts on One Sheet",
+   "summary": "Make two charts from the same list, so that each one answers its own question.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A chart from a PivotTable",
+     "html": "<!--term--><p>The PivotTable has the trips for each station. Click <strong>PivotChart</strong> and choose <strong>Column</strong>. Then give the chart the title <strong>Harbour has the most trips</strong>.</p>",
+     "terms": [
+      {
+       "word": "PivotChart",
+       "say": "A chart that is drawn from a PivotTable and changes with it.",
+       "eg": "Trips for each station"
+      }
+     ],
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Day",
+       "C1": "Rider",
+       "D1": "Trips",
+       "A2": "Harbour",
+       "B2": "Fri",
+       "C2": "Member",
+       "D2": "30",
+       "A3": "Harbour",
+       "B3": "Fri",
+       "C3": "Visitor",
+       "D3": "20",
+       "A4": "Harbour",
+       "B4": "Sat",
+       "C4": "Member",
+       "D4": "24",
+       "A5": "Harbour",
+       "B5": "Sat",
+       "C5": "Visitor",
+       "D5": "56",
+       "A6": "Harbour",
+       "B6": "Sun",
+       "C6": "Member",
+       "D6": "20",
+       "A7": "Harbour",
+       "B7": "Sun",
+       "C7": "Visitor",
+       "D7": "50",
+       "A8": "Castle",
+       "B8": "Fri",
+       "C8": "Member",
+       "D8": "18",
+       "A9": "Castle",
+       "B9": "Fri",
+       "C9": "Visitor",
+       "D9": "7",
+       "A10": "Castle",
+       "B10": "Sat",
+       "C10": "Member",
+       "D10": "12",
+       "A11": "Castle",
+       "B11": "Sat",
+       "C11": "Visitor",
+       "D11": "23",
+       "A12": "Castle",
+       "B12": "Sun",
+       "C12": "Member",
+       "D12": "10",
+       "A13": "Castle",
+       "B13": "Sun",
+       "C13": "Visitor",
+       "D13": "20",
+       "A14": "Market",
+       "B14": "Fri",
+       "C14": "Member",
+       "D14": "34",
+       "A15": "Market",
+       "B15": "Fri",
+       "C15": "Visitor",
+       "D15": "16",
+       "A16": "Market",
+       "B16": "Sat",
+       "C16": "Member",
+       "D16": "20",
+       "A17": "Market",
+       "B17": "Sat",
+       "C17": "Visitor",
+       "D17": "30",
+       "A18": "Market",
+       "B18": "Sun",
+       "C18": "Member",
+       "D18": "16",
+       "A19": "Market",
+       "B19": "Sun",
+       "C19": "Visitor",
+       "D19": "14",
+       "A20": "Park",
+       "B20": "Fri",
+       "C20": "Member",
+       "D20": "10",
+       "A21": "Park",
+       "B21": "Fri",
+       "C21": "Visitor",
+       "D21": "5",
+       "A22": "Park",
+       "B22": "Sat",
+       "C22": "Member",
+       "D22": "10",
+       "A23": "Park",
+       "B23": "Sat",
+       "C23": "Visitor",
+       "D23": "25",
+       "A24": "Park",
+       "B24": "Sun",
+       "C24": "Member",
+       "D24": "8",
+       "A25": "Park",
+       "B25": "Sun",
+       "C25": "Visitor",
+       "D25": "22"
+      },
+      "cols": 5,
+      "rows": 26,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 60,
+       "C": 76,
+       "D": 64,
+       "E": 20,
+       "F": 120,
+       "G": 80
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D25",
+        "rows": [
+         "Station"
+        ],
+        "values": [
+         "Sum of Trips"
+        ]
+       }
+      }
+     },
+     "after": "<p>When the PivotTable changes, the chart changes too. You do not need to draw it again.</p>",
+     "excel": {
+      "path": "PivotTable Analyze > Tools > PivotChart",
+      "note": "Click the PivotTable first. To put the chart on another sheet, cut it with Ctrl + X and paste it there. <strong>Google Sheets:</strong> select the pivot table and choose Insert &gt; Chart."
+     },
+     "cheat": [
+      {
+       "code": "PivotTable Analyze > PivotChart",
+       "say": "A chart that follows the PivotTable"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A second question",
+     "html": "<p><strong>Question:</strong> which day is the busiest? For that you need a second PivotTable.</p><p>There are two PivotTables here now. The second one has <strong>Day</strong> in Rows. Make a <strong>Column</strong> chart for each of them.</p>",
+     "image": {
+      "src": "data-course/two-pivots-one-list.svg",
+      "alt": "One list of trips has two arrows. One goes to a PivotTable by station with a chart, and one goes to a PivotTable by day with a chart",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Day",
+       "C1": "Rider",
+       "D1": "Trips",
+       "A2": "Harbour",
+       "B2": "Fri",
+       "C2": "Member",
+       "D2": "30",
+       "A3": "Harbour",
+       "B3": "Fri",
+       "C3": "Visitor",
+       "D3": "20",
+       "A4": "Harbour",
+       "B4": "Sat",
+       "C4": "Member",
+       "D4": "24",
+       "A5": "Harbour",
+       "B5": "Sat",
+       "C5": "Visitor",
+       "D5": "56",
+       "A6": "Harbour",
+       "B6": "Sun",
+       "C6": "Member",
+       "D6": "20",
+       "A7": "Harbour",
+       "B7": "Sun",
+       "C7": "Visitor",
+       "D7": "50",
+       "A8": "Castle",
+       "B8": "Fri",
+       "C8": "Member",
+       "D8": "18",
+       "A9": "Castle",
+       "B9": "Fri",
+       "C9": "Visitor",
+       "D9": "7",
+       "A10": "Castle",
+       "B10": "Sat",
+       "C10": "Member",
+       "D10": "12",
+       "A11": "Castle",
+       "B11": "Sat",
+       "C11": "Visitor",
+       "D11": "23",
+       "A12": "Castle",
+       "B12": "Sun",
+       "C12": "Member",
+       "D12": "10",
+       "A13": "Castle",
+       "B13": "Sun",
+       "C13": "Visitor",
+       "D13": "20",
+       "A14": "Market",
+       "B14": "Fri",
+       "C14": "Member",
+       "D14": "34",
+       "A15": "Market",
+       "B15": "Fri",
+       "C15": "Visitor",
+       "D15": "16",
+       "A16": "Market",
+       "B16": "Sat",
+       "C16": "Member",
+       "D16": "20",
+       "A17": "Market",
+       "B17": "Sat",
+       "C17": "Visitor",
+       "D17": "30",
+       "A18": "Market",
+       "B18": "Sun",
+       "C18": "Member",
+       "D18": "16",
+       "A19": "Market",
+       "B19": "Sun",
+       "C19": "Visitor",
+       "D19": "14",
+       "A20": "Park",
+       "B20": "Fri",
+       "C20": "Member",
+       "D20": "10",
+       "A21": "Park",
+       "B21": "Fri",
+       "C21": "Visitor",
+       "D21": "5",
+       "A22": "Park",
+       "B22": "Sat",
+       "C22": "Member",
+       "D22": "10",
+       "A23": "Park",
+       "B23": "Sat",
+       "C23": "Visitor",
+       "D23": "25",
+       "A24": "Park",
+       "B24": "Sun",
+       "C24": "Member",
+       "D24": "8",
+       "A25": "Park",
+       "B25": "Sun",
+       "C25": "Visitor",
+       "D25": "22"
+      },
+      "cols": 5,
+      "rows": 26,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 60,
+       "C": 76,
+       "D": 64,
+       "E": 20,
+       "F": 120,
+       "G": 80
+      },
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D25",
+        "rows": [
+         "Station"
+        ],
+        "values": [
+         "Sum of Trips"
+        ],
+        "then": [
+         "Pivot table 2 from A1:D25",
+         "Pivot table 2: Pivot rows: Day",
+         "Pivot table 2: Pivot values: Sum of Trips"
+        ]
+       }
+      }
+     },
+     "after": "<p>The first chart answers “Where?” and the second answers “When?”. Saturday has the most trips: 200. In a PivotTable, the week starts on Sunday, so Sun comes first.</p>",
+     "remember": [
+      "Each chart on a dashboard answers one question.",
+      "The PivotTables can go on another sheet. The reader only needs the charts."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Why do you use two PivotTables and not one?",
+     "options": [
+      "Each chart shows one PivotTable, and each chart answers another question",
+      "Excel needs two of everything",
+      "The list is too long for one PivotTable, so Excel cuts it into two parts",
+      "Two PivotTables are faster"
+     ],
+     "answer": 0,
+     "explain": "Station and Day are two different questions.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Days are time. Is a column chart wrong for Fri, Sat and Sun?",
+     "options": [
+      "No, for only a few days, columns are fine too",
+      "Yes, everything about time must always be a line",
+      "Yes, use a pie",
+      "No, but only in summer"
+     ],
+     "answer": 0,
+     "explain": "With three days, you compare them. With 30 days, a line is better.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two charts for the cinema",
+     "html": "<p>PivotTable 1 shows the tickets for each <strong>film</strong>. PivotTable 2 shows the tickets for each <strong>day</strong>.</p><ul><li>Make a <strong>bar</strong> chart from PivotTable 1 with the title <strong>Moon is the favourite film</strong>.</li><li>Make a <strong>column</strong> chart from PivotTable 2 with the title <strong>Most people come on Saturday</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Film",
+       "B1": "Day",
+       "C1": "Tickets",
+       "A2": "Moon",
+       "B2": "Fri",
+       "C2": "30",
+       "A3": "River",
+       "B3": "Fri",
+       "C3": "25",
+       "A4": "Moon",
+       "B4": "Sat",
+       "C4": "70",
+       "A5": "River",
+       "B5": "Sat",
+       "C5": "40",
+       "A6": "Robot",
+       "B6": "Sat",
+       "C6": "55",
+       "A7": "Robot",
+       "B7": "Sun",
+       "C7": "20",
+       "A8": "Moon",
+       "B8": "Sun",
+       "C8": "35"
+      },
+      "cols": 4,
+      "rows": 9,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 60,
+       "C": 72,
+       "D": 60
+      },
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C8",
+        "rows": [
+         "Film"
+        ],
+        "values": [
+         "Sum of Tickets"
+        ],
+        "then": [
+         "Pivot table 2 from A1:C8",
+         "Pivot table 2: Pivot rows: Day",
+         "Pivot table 2: Pivot values: Sum of Tickets"
+        ]
+       }
+      }
+     },
+     "hint": "Click a cell in a PivotTable first. Then click PivotChart. Do the same for the other one.",
+     "checks": [
+      {
+       "type": "pivot_chart",
+       "cell": "A1",
+       "label": "Chart 1 is a bar chart with the right title",
+       "fail": "{got}.",
+       "kind": "bar",
+       "title": "Moon is the favourite film"
+      },
+      {
+       "type": "pivot_chart",
+       "cell": "A1",
+       "label": "Chart 2 is a column chart with the right title",
+       "fail": "{got}.",
+       "kind": "column",
+       "title": "Most people come on Saturday",
+       "table": 2
+      }
+     ],
+     "solution": [
+      "Pivot chart: Bar",
+      "Pivot chart title: Moon is the favourite film",
+      "Pivot table 2: Pivot chart: Column",
+      "Pivot table 2: Pivot chart title: Most people come on Saturday"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "one-slicer-for-all-the-charts",
+   "title": "One Slicer for All the Charts",
+   "summary": "Connect a slicer to every PivotTable, so that one click changes the whole page.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Half of the page changes",
+     "html": "<p>There is a slicer for <strong>Rider</strong>, but it is only connected to PivotTable 1.</p><p>Click <strong>Member</strong>. Which chart changes? Which one does not?</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Day",
+       "C1": "Rider",
+       "D1": "Trips",
+       "A2": "Harbour",
+       "B2": "Fri",
+       "C2": "Member",
+       "D2": "30",
+       "A3": "Harbour",
+       "B3": "Fri",
+       "C3": "Visitor",
+       "D3": "20",
+       "A4": "Harbour",
+       "B4": "Sat",
+       "C4": "Member",
+       "D4": "24",
+       "A5": "Harbour",
+       "B5": "Sat",
+       "C5": "Visitor",
+       "D5": "56",
+       "A6": "Harbour",
+       "B6": "Sun",
+       "C6": "Member",
+       "D6": "20",
+       "A7": "Harbour",
+       "B7": "Sun",
+       "C7": "Visitor",
+       "D7": "50",
+       "A8": "Castle",
+       "B8": "Fri",
+       "C8": "Member",
+       "D8": "18",
+       "A9": "Castle",
+       "B9": "Fri",
+       "C9": "Visitor",
+       "D9": "7",
+       "A10": "Castle",
+       "B10": "Sat",
+       "C10": "Member",
+       "D10": "12",
+       "A11": "Castle",
+       "B11": "Sat",
+       "C11": "Visitor",
+       "D11": "23",
+       "A12": "Castle",
+       "B12": "Sun",
+       "C12": "Member",
+       "D12": "10",
+       "A13": "Castle",
+       "B13": "Sun",
+       "C13": "Visitor",
+       "D13": "20",
+       "A14": "Market",
+       "B14": "Fri",
+       "C14": "Member",
+       "D14": "34",
+       "A15": "Market",
+       "B15": "Fri",
+       "C15": "Visitor",
+       "D15": "16",
+       "A16": "Market",
+       "B16": "Sat",
+       "C16": "Member",
+       "D16": "20",
+       "A17": "Market",
+       "B17": "Sat",
+       "C17": "Visitor",
+       "D17": "30",
+       "A18": "Market",
+       "B18": "Sun",
+       "C18": "Member",
+       "D18": "16",
+       "A19": "Market",
+       "B19": "Sun",
+       "C19": "Visitor",
+       "D19": "14",
+       "A20": "Park",
+       "B20": "Fri",
+       "C20": "Member",
+       "D20": "10",
+       "A21": "Park",
+       "B21": "Fri",
+       "C21": "Visitor",
+       "D21": "5",
+       "A22": "Park",
+       "B22": "Sat",
+       "C22": "Member",
+       "D22": "10",
+       "A23": "Park",
+       "B23": "Sat",
+       "C23": "Visitor",
+       "D23": "25",
+       "A24": "Park",
+       "B24": "Sun",
+       "C24": "Member",
+       "D24": "8",
+       "A25": "Park",
+       "B25": "Sun",
+       "C25": "Visitor",
+       "D25": "22"
+      },
+      "cols": 5,
+      "rows": 26,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 60,
+       "C": 76,
+       "D": 64,
+       "E": 20,
+       "F": 120,
+       "G": 80
+      },
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D25",
+        "rows": [
+         "Station"
+        ],
+        "values": [
+         "Sum of Trips"
+        ],
+        "then": [
+         "Pivot table 2 from A1:D25",
+         "Pivot table 2: Pivot rows: Day",
+         "Pivot table 2: Pivot values: Sum of Trips",
+         "Pivot chart: Column",
+         "Pivot chart title: Trips for each station",
+         "Pivot table 2: Pivot chart: Column",
+         "Pivot table 2: Pivot chart title: Trips for each day",
+         "Slicer Rider",
+         "Connect slicer Rider to 1"
+        ]
+       }
+      }
+     },
+     "after": "<p>Only the stations change. The second chart still shows all the riders. That is dangerous: the two charts do not tell the same story any more.</p>"
+    },
+    {
+     "type": "learn",
+     "title": "Connect it",
+     "html": "<!--term--><p>Click <strong>Report Connections</strong> on the slicer and tick <strong>both</strong> PivotTables. Then click <strong>Member</strong> again.</p>",
+     "terms": [
+      {
+       "word": "Report Connections",
+       "say": "The list where you choose which PivotTables a slicer filters.",
+       "eg": "Rider filters PivotTable1 and PivotTable2"
+      }
+     ],
+     "image": {
+      "src": "data-course/slicer-connections.svg",
+      "alt": "One slicer for Rider with two arrows. Both arrows go to charts: trips for each station and trips for each day. One click changes both",
+      "width": 640,
+      "height": 480
+     },
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Day",
+       "C1": "Rider",
+       "D1": "Trips",
+       "A2": "Harbour",
+       "B2": "Fri",
+       "C2": "Member",
+       "D2": "30",
+       "A3": "Harbour",
+       "B3": "Fri",
+       "C3": "Visitor",
+       "D3": "20",
+       "A4": "Harbour",
+       "B4": "Sat",
+       "C4": "Member",
+       "D4": "24",
+       "A5": "Harbour",
+       "B5": "Sat",
+       "C5": "Visitor",
+       "D5": "56",
+       "A6": "Harbour",
+       "B6": "Sun",
+       "C6": "Member",
+       "D6": "20",
+       "A7": "Harbour",
+       "B7": "Sun",
+       "C7": "Visitor",
+       "D7": "50",
+       "A8": "Castle",
+       "B8": "Fri",
+       "C8": "Member",
+       "D8": "18",
+       "A9": "Castle",
+       "B9": "Fri",
+       "C9": "Visitor",
+       "D9": "7",
+       "A10": "Castle",
+       "B10": "Sat",
+       "C10": "Member",
+       "D10": "12",
+       "A11": "Castle",
+       "B11": "Sat",
+       "C11": "Visitor",
+       "D11": "23",
+       "A12": "Castle",
+       "B12": "Sun",
+       "C12": "Member",
+       "D12": "10",
+       "A13": "Castle",
+       "B13": "Sun",
+       "C13": "Visitor",
+       "D13": "20",
+       "A14": "Market",
+       "B14": "Fri",
+       "C14": "Member",
+       "D14": "34",
+       "A15": "Market",
+       "B15": "Fri",
+       "C15": "Visitor",
+       "D15": "16",
+       "A16": "Market",
+       "B16": "Sat",
+       "C16": "Member",
+       "D16": "20",
+       "A17": "Market",
+       "B17": "Sat",
+       "C17": "Visitor",
+       "D17": "30",
+       "A18": "Market",
+       "B18": "Sun",
+       "C18": "Member",
+       "D18": "16",
+       "A19": "Market",
+       "B19": "Sun",
+       "C19": "Visitor",
+       "D19": "14",
+       "A20": "Park",
+       "B20": "Fri",
+       "C20": "Member",
+       "D20": "10",
+       "A21": "Park",
+       "B21": "Fri",
+       "C21": "Visitor",
+       "D21": "5",
+       "A22": "Park",
+       "B22": "Sat",
+       "C22": "Member",
+       "D22": "10",
+       "A23": "Park",
+       "B23": "Sat",
+       "C23": "Visitor",
+       "D23": "25",
+       "A24": "Park",
+       "B24": "Sun",
+       "C24": "Member",
+       "D24": "8",
+       "A25": "Park",
+       "B25": "Sun",
+       "C25": "Visitor",
+       "D25": "22"
+      },
+      "cols": 5,
+      "rows": 26,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 60,
+       "C": 76,
+       "D": 64,
+       "E": 20,
+       "F": 120,
+       "G": 80
+      },
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D25",
+        "rows": [
+         "Station"
+        ],
+        "values": [
+         "Sum of Trips"
+        ],
+        "then": [
+         "Pivot table 2 from A1:D25",
+         "Pivot table 2: Pivot rows: Day",
+         "Pivot table 2: Pivot values: Sum of Trips",
+         "Pivot chart: Column",
+         "Pivot chart title: Trips for each station",
+         "Pivot table 2: Pivot chart: Column",
+         "Pivot table 2: Pivot chart title: Trips for each day",
+         "Slicer Rider",
+         "Connect slicer Rider to 1"
+        ]
+       }
+      }
+     },
+     "after": "<p>Now both charts show only members. For members, <strong>Friday</strong> is the busiest day with 92 trips. For visitors, it is Saturday.</p>",
+     "excel": {
+      "path": "Slicer > Report Connections",
+      "mouse": "Or right-click the slicer and choose <strong>Report Connections</strong>.",
+      "note": "The PivotTables must use the same list. <strong>Google Sheets:</strong> a slicer filters all the charts and pivot tables on the sheet that use the same data."
+     },
+     "remember": [
+      "After you insert a slicer, connect it to every PivotTable.",
+      "Test it: click a button. All the charts must change."
+     ],
+     "cheat": [
+      {
+       "code": "Slicer > Report Connections",
+       "say": "Choose the PivotTables that a slicer filters"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You click a slicer button, but one chart does not change. What do you check?",
+     "options": [
+      "Is the slicer connected to its PivotTable?",
+      "Is the chart too small for all of its columns?",
+      "Is the title right?",
+      "Is the list sorted?"
+     ],
+     "answer": 0,
+     "explain": "Open Report Connections and tick the missing PivotTable.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which field makes a useful slicer on the manager's page?",
+     "options": [
+      "Rider: Member or Visitor",
+      "Trip number: 1 to 5,000",
+      "Exact time: 08:01, 08:02 and so on",
+      "Notes"
+     ],
+     "answer": 0,
+     "explain": "A slicer needs a few groups. Nobody wants 5,000 buttons.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Your turn: connect the cinema",
+     "html": "<p>The slicer for <strong>Day</strong> must work for both PivotTables: films and halls.</p><ul><li>Add a slicer for <strong>Day</strong>.</li><li>Connect it to <strong>both</strong> PivotTables.</li><li>Show only <strong>Sat</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Film",
+       "B1": "Hall",
+       "C1": "Day",
+       "D1": "Tickets",
+       "A2": "Moon",
+       "B2": "A",
+       "C2": "Fri",
+       "D2": "30",
+       "A3": "River",
+       "B3": "B",
+       "C3": "Fri",
+       "D3": "25",
+       "A4": "Moon",
+       "B4": "A",
+       "C4": "Sat",
+       "D4": "70",
+       "A5": "River",
+       "B5": "B",
+       "C5": "Sat",
+       "D5": "40",
+       "A6": "Robot",
+       "B6": "B",
+       "C6": "Sat",
+       "D6": "55",
+       "A7": "Moon",
+       "B7": "B",
+       "C7": "Sat",
+       "D7": "20"
+      },
+      "cols": 5,
+      "rows": 8,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 68,
+       "B": 52,
+       "C": 56,
+       "D": 72,
+       "E": 60
+      },
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D7",
+        "rows": [
+         "Film"
+        ],
+        "values": [
+         "Sum of Tickets"
+        ],
+        "then": [
+         "Pivot table 2 from A1:D7",
+         "Pivot table 2: Pivot rows: Hall",
+         "Pivot table 2: Pivot values: Sum of Tickets"
+        ]
+       }
+      }
+     },
+     "hint": "Click Slicer and tick Day. Then click Report Connections on the slicer and tick both PivotTables.",
+     "checks": [
+      {
+       "type": "pivot_slicer",
+       "cell": "A1",
+       "label": "The slicer for Day shows only Sat, for both PivotTables",
+       "fail": "{got}.",
+       "field": "Day",
+       "is": [
+        "Sat"
+       ],
+       "to": [
+        1,
+        2
+       ]
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "Moon sold 90 tickets on Saturday",
+       "fail": "{got}.",
+       "at": {
+        "Film": "Moon"
+       },
+       "val": "Sum of Tickets",
+       "is": 90
+      },
+      {
+       "type": "pivot_cell",
+       "cell": "A1",
+       "label": "Hall B sold 115 tickets on Saturday",
+       "fail": "{got}.",
+       "at": {
+        "Hall": "B"
+       },
+       "val": "Sum of Tickets",
+       "is": 115,
+       "table": 2
+      }
+     ],
+     "solution": [
+      "Slicer Day",
+      "Connect slicer Day to 1, 2",
+      "Slicer Day shows Sat"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "check-it-then-share-it",
+   "title": "Check It, Then Share It",
+   "summary": "Test your page like a stranger, add the source and the date, and choose a safe way to share it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Five checks",
+     "html": "<ol><li><strong>Refresh</strong> all the PivotTables.</li><li><strong>Clear</strong> the slicers. Is the Grand Total the same as the SUM of the list?</li><li>Do the <strong>titles</strong> still fit the numbers?</li><li>Are there <strong>units</strong> and dates?</li><li>Give it to a friend for one minute. What do they say is the message?</li></ol>",
+     "image": {
+      "src": "data-course/five-checks.svg",
+      "alt": "A list with five ticks: refresh, clear the slicers, titles fit, units and dates, ask a friend",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Find the mistake",
+     "html": "<p>The big number in <strong>G2</strong> says 420 trips. But the list has 500. Click <strong>G2</strong> and look at the formula. Which rows are missing? Fix it.</p>",
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Day",
+       "C1": "Rider",
+       "D1": "Trips",
+       "A2": "Harbour",
+       "B2": "Fri",
+       "C2": "Member",
+       "D2": "30",
+       "A3": "Harbour",
+       "B3": "Fri",
+       "C3": "Visitor",
+       "D3": "20",
+       "A4": "Harbour",
+       "B4": "Sat",
+       "C4": "Member",
+       "D4": "24",
+       "A5": "Harbour",
+       "B5": "Sat",
+       "C5": "Visitor",
+       "D5": "56",
+       "A6": "Harbour",
+       "B6": "Sun",
+       "C6": "Member",
+       "D6": "20",
+       "A7": "Harbour",
+       "B7": "Sun",
+       "C7": "Visitor",
+       "D7": "50",
+       "A8": "Castle",
+       "B8": "Fri",
+       "C8": "Member",
+       "D8": "18",
+       "A9": "Castle",
+       "B9": "Fri",
+       "C9": "Visitor",
+       "D9": "7",
+       "A10": "Castle",
+       "B10": "Sat",
+       "C10": "Member",
+       "D10": "12",
+       "A11": "Castle",
+       "B11": "Sat",
+       "C11": "Visitor",
+       "D11": "23",
+       "A12": "Castle",
+       "B12": "Sun",
+       "C12": "Member",
+       "D12": "10",
+       "A13": "Castle",
+       "B13": "Sun",
+       "C13": "Visitor",
+       "D13": "20",
+       "A14": "Market",
+       "B14": "Fri",
+       "C14": "Member",
+       "D14": "34",
+       "A15": "Market",
+       "B15": "Fri",
+       "C15": "Visitor",
+       "D15": "16",
+       "A16": "Market",
+       "B16": "Sat",
+       "C16": "Member",
+       "D16": "20",
+       "A17": "Market",
+       "B17": "Sat",
+       "C17": "Visitor",
+       "D17": "30",
+       "A18": "Market",
+       "B18": "Sun",
+       "C18": "Member",
+       "D18": "16",
+       "A19": "Market",
+       "B19": "Sun",
+       "C19": "Visitor",
+       "D19": "14",
+       "A20": "Park",
+       "B20": "Fri",
+       "C20": "Member",
+       "D20": "10",
+       "A21": "Park",
+       "B21": "Fri",
+       "C21": "Visitor",
+       "D21": "5",
+       "A22": "Park",
+       "B22": "Sat",
+       "C22": "Member",
+       "D22": "10",
+       "A23": "Park",
+       "B23": "Sat",
+       "C23": "Visitor",
+       "D23": "25",
+       "A24": "Park",
+       "B24": "Sun",
+       "C24": "Member",
+       "D24": "8",
+       "A25": "Park",
+       "B25": "Sun",
+       "C25": "Visitor",
+       "D25": "22",
+       "F1": "Key numbers",
+       "F2": "All trips",
+       "G2": "=SUM(D2:D19)",
+       "F3": "Check",
+       "G3": "=SUM(D2:D25)-G2"
+      },
+      "cols": 7,
+      "rows": 26,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "F1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 80,
+       "B": 60,
+       "C": 76,
+       "D": 64,
+       "E": 20,
+       "F": 120,
+       "G": 80
+      },
+      "open": [
+       "G2"
+      ],
+      "target": [
+       "G2"
+      ]
+     },
+     "after": "<p>The formula stopped at row 19, so <strong>Park</strong> was missing. Change it to <strong>=SUM(D2:D25)</strong>. The check in <strong>G3</strong> is 0 when everything is there. A small check cell like this finds many mistakes.</p>",
+     "remember": [
+      "Clear the slicers, refresh, and compare the totals before you share.",
+      "Always write the source and the date."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Where does it come from?",
+     "html": "<!--term--><p>Then share the page. Save it as a <strong>PDF</strong> when people only need to look. Share the <strong>workbook</strong> when they need the slicers. But be careful: the workbook also holds the list. Is there personal data in it? Then take it out first.</p>",
+     "terms": [
+      {
+       "word": "Source note",
+       "say": "A small line that says where the data comes from and when you updated it.",
+       "eg": "Source: trips list, 8 June 2026"
+      }
+     ],
+     "excel": {
+      "path": "File > Save As > PDF (*.pdf)",
+      "note": "On a Mac: File &gt; Save As, then choose PDF. <strong>Google Sheets:</strong> File &gt; Download &gt; PDF."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You send a workbook with a dashboard to 200 people. The hidden sheet has the names and phone numbers of the riders. Is that OK?",
+     "options": [
+      "No, everybody can show the hidden sheet",
+      "Yes, because a hidden sheet is always secret",
+      "Yes, if the font is white",
+      "No, because 200 is too many people"
+     ],
+     "answer": 0,
+     "explain": "A hidden sheet is easy to open. Send a PDF, or remove the personal data.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Your headline says “Saturday is the busiest day”. After Refresh, Sunday has more trips. What do you do?",
+     "options": [
+      "Change the headline",
+      "Change the numbers",
+      "Hide the chart",
+      "Do nothing"
+     ],
+     "answer": 0,
+     "explain": "The numbers change, so the words must change too. Read every title again after an update.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Your turn: repair the page",
+     "html": "<p>This small dashboard has two mistakes.</p><ul><li><strong>E2</strong> should show all the tickets, but some rows are missing. Fix the formula.</li><li><strong>E3</strong> should show the average for <strong>one day</strong>, but it divides by the wrong number. Fix it. There are 5 days.</li><li>Then type a source note in <strong>D5</strong>: <strong>Source: ticket list, 8 June 2026</strong></li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Day",
+       "B1": "Tickets",
+       "A2": "Wed",
+       "B2": "40",
+       "A3": "Thu",
+       "B3": "55",
+       "A4": "Fri",
+       "B4": "90",
+       "A5": "Sat",
+       "B5": "150",
+       "A6": "Sun",
+       "B6": "115",
+       "D1": "Key numbers",
+       "D2": "Tickets",
+       "E2": "=SUM(B2:B5)",
+       "D3": "Per day",
+       "E3": "=E2/4"
+      },
+      "cols": 5,
+      "rows": 7,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       }
+      },
+      "widths": {
+       "A": 60,
+       "B": 72,
+       "C": 20,
+       "D": 260,
+       "E": 72
+      },
+      "open": [
+       "E2",
+       "E3"
+      ],
+      "target": [
+       "E2",
+       "E3",
+       "D5"
+      ]
+     },
+     "hint": "Look at the ranges: the last row is 6. Then count the days.",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "E2",
+       "label": "E2 shows all 450 tickets",
+       "fail": "E2 should show 450. It shows {got}. Use a formula.",
+       "is": 450,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "E3",
+       "label": "E3 shows 90 tickets per day",
+       "fail": "E3 should show 90. It shows {got}. Use a formula.",
+       "is": 90,
+       "formula": true
+      },
+      {
+       "type": "text",
+       "cell": "D5",
+       "label": "D5 has the source and the date",
+       "fail": "D5 should say Source: ticket list, 8 June 2026. It has {got}.",
+       "is": "Source: ticket list, 8 June 2026"
+      }
+     ],
+     "solution": [
+      "E2: =SUM(B2:B6)",
+      "E3: =E2/5",
+      "D5: Source: ticket list, 8 June 2026"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-managers-monday-page",
+   "title": "Quiz and Project: The Manager's Monday Page",
+   "summary": "Check the section with a quiz, then build a small dashboard for the manager.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 8 in a nutshell",
+     "html": "<ul><li>One <strong>reader</strong> and one <strong>decision</strong>.</li><li>Three to five <strong>KPIs</strong> at the top, with something to compare.</li><li>One <strong>chart</strong> for each question, with a headline title.</li><li>One <strong>slicer</strong> for all the PivotTables.</li><li><strong>Check</strong>, add the source and the date, then share.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a KPI?",
+     "options": [
+      "A number that shows if things go well",
+      "A kind of chart",
+      "A key on the keyboard",
+      "A password that opens the hidden sheets"
+     ],
+     "answer": 0,
+     "explain": "KPI stands for key performance indicator.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Who decides what goes on a dashboard?",
+     "options": [
+      "The needs of the reader",
+      "The number of empty cells",
+      "The newest chart type",
+      "The colour of the logo"
+     ],
+     "answer": 0,
+     "explain": "Start with the reader and the decision.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A PivotChart changes when you filter its PivotTable.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "The two are always connected."
+    },
+    {
+     "type": "quiz",
+     "ask": "Before you share a dashboard, you clear the slicers. Why?",
+     "options": [
+      "So that the reader starts with all the data",
+      "So that the file gets smaller and opens faster",
+      "So that the colours change",
+      "So that nobody can use them"
+     ],
+     "answer": 0,
+     "explain": "A filter that is still on can give the reader a wrong idea.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "Project, part 1: the key numbers",
+     "html": "<p><strong>The manager's Monday page.</strong> The manager asks: “<strong>How was the weekend, and what do we need next weekend?</strong>”</p><p>Fill in the key numbers with formulas:</p><ul><li><strong>G2</strong>: all the trips</li><li><strong>G3</strong>: the change from last weekend as a part of last weekend. That number is in <strong>G5</strong>.</li><li><strong>G4</strong>: the trips on <strong>Sat</strong></li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Day",
+       "C1": "Rider",
+       "D1": "Trips",
+       "A2": "Harbour",
+       "B2": "Fri",
+       "C2": "Member",
+       "D2": "30",
+       "A3": "Harbour",
+       "B3": "Fri",
+       "C3": "Visitor",
+       "D3": "20",
+       "A4": "Harbour",
+       "B4": "Sat",
+       "C4": "Member",
+       "D4": "24",
+       "A5": "Harbour",
+       "B5": "Sat",
+       "C5": "Visitor",
+       "D5": "56",
+       "A6": "Harbour",
+       "B6": "Sun",
+       "C6": "Member",
+       "D6": "20",
+       "A7": "Harbour",
+       "B7": "Sun",
+       "C7": "Visitor",
+       "D7": "50",
+       "A8": "Castle",
+       "B8": "Fri",
+       "C8": "Member",
+       "D8": "18",
+       "A9": "Castle",
+       "B9": "Fri",
+       "C9": "Visitor",
+       "D9": "7",
+       "A10": "Castle",
+       "B10": "Sat",
+       "C10": "Member",
+       "D10": "12",
+       "A11": "Castle",
+       "B11": "Sat",
+       "C11": "Visitor",
+       "D11": "23",
+       "A12": "Castle",
+       "B12": "Sun",
+       "C12": "Member",
+       "D12": "10",
+       "A13": "Castle",
+       "B13": "Sun",
+       "C13": "Visitor",
+       "D13": "20",
+       "A14": "Market",
+       "B14": "Fri",
+       "C14": "Member",
+       "D14": "34",
+       "A15": "Market",
+       "B15": "Fri",
+       "C15": "Visitor",
+       "D15": "16",
+       "A16": "Market",
+       "B16": "Sat",
+       "C16": "Member",
+       "D16": "20",
+       "A17": "Market",
+       "B17": "Sat",
+       "C17": "Visitor",
+       "D17": "30",
+       "A18": "Market",
+       "B18": "Sun",
+       "C18": "Member",
+       "D18": "16",
+       "A19": "Market",
+       "B19": "Sun",
+       "C19": "Visitor",
+       "D19": "14",
+       "A20": "Park",
+       "B20": "Fri",
+       "C20": "Member",
+       "D20": "10",
+       "A21": "Park",
+       "B21": "Fri",
+       "C21": "Visitor",
+       "D21": "5",
+       "A22": "Park",
+       "B22": "Sat",
+       "C22": "Member",
+       "D22": "10",
+       "A23": "Park",
+       "B23": "Sat",
+       "C23": "Visitor",
+       "D23": "25",
+       "A24": "Park",
+       "B24": "Sun",
+       "C24": "Member",
+       "D24": "8",
+       "A25": "Park",
+       "B25": "Sun",
+       "C25": "Visitor",
+       "D25": "22",
+       "F1": "Key numbers",
+       "F2": "All trips",
+       "F3": "Change",
+       "F4": "Saturday",
+       "F5": "Last weekend",
+       "G5": "400"
+      },
+      "cols": 7,
+      "rows": 26,
+      "fmt": {
+       "A1": {
+        "b": true
+       },
+       "B1": {
+        "b": true
+       },
+       "C1": {
+        "b": true
+       },
+       "D1": {
+        "b": true
+       },
+       "F1": {
+        "b": true
+       },
+       "G3": {
+        "nf": "percent"
+       }
+      },
+      "widths": {
+       "A": 80,
+       "B": 60,
+       "C": 76,
+       "D": 64,
+       "E": 20,
+       "F": 120,
+       "G": 80
+      },
+      "target": [
+       "G2",
+       "G3",
+       "G4"
+      ]
+     },
+     "hint": "G2: =SUM(D2:D25). G3: new minus old, divided by old. G4: =SUMIFS(D2:D25,B2:B25,\"Sat\").",
+     "checks": [
+      {
+       "type": "value",
+       "cell": "G2",
+       "label": "There were 500 trips",
+       "fail": "G2 should show 500. It shows {got}. Use a formula.",
+       "is": 500,
+       "formula": true
+      },
+      {
+       "type": "value",
+       "cell": "G3",
+       "label": "The change is 25%",
+       "fail": "G3 should show 0.25. It shows {got}. Use a formula.",
+       "is": 0.25,
+       "formula": true
+      },
+      {
+       "type": "uses_refs",
+       "cell": "G3",
+       "label": "G3 uses cells, not typed numbers",
+       "fail": "Use cell references in G3, not typed numbers."
+      },
+      {
+       "type": "value",
+       "cell": "G4",
+       "label": "There were 200 trips on Saturday",
+       "fail": "G4 should show 200. It shows {got}. Use a formula.",
+       "is": 200,
+       "formula": true
+      },
+      {
+       "type": "uses_function",
+       "cell": "G4",
+       "label": "G4 uses SUMIFS",
+       "fail": "Use the SUMIFS function in G4.",
+       "name": "SUMIFS"
+      }
+     ],
+     "solution": [
+      "G2: =SUM(D2:D25)",
+      "G3: =(G2-G5)/G5",
+      "G4: =SUMIFS(D2:D25,B2:B25,\"Sat\")"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 2: the two charts",
+     "html": "<p>PivotTable 1 is ready. Now add the rest.</p><ul><li>Make a <strong>column</strong> chart from it with the title <strong>Harbour is the busiest station</strong>.</li><li>Make a second PivotTable from <strong>A1:D25</strong> with <strong>Day</strong> in Rows and <strong>Sum of Trips</strong> in Values.</li><li>Make a <strong>column</strong> chart from it with the title <strong>Saturday is the busiest day</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Day",
+       "C1": "Rider",
+       "D1": "Trips",
+       "A2": "Harbour",
+       "B2": "Fri",
+       "C2": "Member",
+       "D2": "30",
+       "A3": "Harbour",
+       "B3": "Fri",
+       "C3": "Visitor",
+       "D3": "20",
+       "A4": "Harbour",
+       "B4": "Sat",
+       "C4": "Member",
+       "D4": "24",
+       "A5": "Harbour",
+       "B5": "Sat",
+       "C5": "Visitor",
+       "D5": "56",
+       "A6": "Harbour",
+       "B6": "Sun",
+       "C6": "Member",
+       "D6": "20",
+       "A7": "Harbour",
+       "B7": "Sun",
+       "C7": "Visitor",
+       "D7": "50",
+       "A8": "Castle",
+       "B8": "Fri",
+       "C8": "Member",
+       "D8": "18",
+       "A9": "Castle",
+       "B9": "Fri",
+       "C9": "Visitor",
+       "D9": "7",
+       "A10": "Castle",
+       "B10": "Sat",
+       "C10": "Member",
+       "D10": "12",
+       "A11": "Castle",
+       "B11": "Sat",
+       "C11": "Visitor",
+       "D11": "23",
+       "A12": "Castle",
+       "B12": "Sun",
+       "C12": "Member",
+       "D12": "10",
+       "A13": "Castle",
+       "B13": "Sun",
+       "C13": "Visitor",
+       "D13": "20",
+       "A14": "Market",
+       "B14": "Fri",
+       "C14": "Member",
+       "D14": "34",
+       "A15": "Market",
+       "B15": "Fri",
+       "C15": "Visitor",
+       "D15": "16",
+       "A16": "Market",
+       "B16": "Sat",
+       "C16": "Member",
+       "D16": "20",
+       "A17": "Market",
+       "B17": "Sat",
+       "C17": "Visitor",
+       "D17": "30",
+       "A18": "Market",
+       "B18": "Sun",
+       "C18": "Member",
+       "D18": "16",
+       "A19": "Market",
+       "B19": "Sun",
+       "C19": "Visitor",
+       "D19": "14",
+       "A20": "Park",
+       "B20": "Fri",
+       "C20": "Member",
+       "D20": "10",
+       "A21": "Park",
+       "B21": "Fri",
+       "C21": "Visitor",
+       "D21": "5",
+       "A22": "Park",
+       "B22": "Sat",
+       "C22": "Member",
+       "D22": "10",
+       "A23": "Park",
+       "B23": "Sat",
+       "C23": "Visitor",
+       "D23": "25",
+       "A24": "Park",
+       "B24": "Sun",
+       "C24": "Member",
+       "D24": "8",
+       "A25": "Park",
+       "B25": "Sun",
+       "C25": "Visitor",
+       "D25": "22"
+      },
+      "cols": 5,
+      "rows": 26,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 60,
+       "C": 76,
+       "D": 64,
+       "E": 20,
+       "F": 120,
+       "G": 80
+      },
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D25",
+        "rows": [
+         "Station"
+        ],
+        "values": [
+         "Sum of Trips"
+        ]
+       }
+      }
+     },
+     "hint": "Click PivotChart for the first one. Then click PivotTable again to make the second one.",
+     "checks": [
+      {
+       "type": "pivot_chart",
+       "cell": "A1",
+       "label": "Chart 1 is a column chart with the right title",
+       "fail": "{got}.",
+       "kind": "column",
+       "title": "Harbour is the busiest station"
+      },
+      {
+       "type": "pivot_fields",
+       "cell": "A1",
+       "label": "PivotTable 2 has Day in Rows",
+       "fail": "{got}.",
+       "is": {
+        "rows": [
+         "Day"
+        ],
+        "cols": [],
+        "flt": []
+       },
+       "table": 2
+      },
+      {
+       "type": "pivot_values",
+       "cell": "A1",
+       "label": "PivotTable 2 shows the Sum of Trips",
+       "fail": "{got}.",
+       "is": [
+        "Sum of Trips"
+       ],
+       "table": 2
+      },
+      {
+       "type": "pivot_chart",
+       "cell": "A1",
+       "label": "Chart 2 is a column chart with the right title",
+       "fail": "{got}.",
+       "kind": "column",
+       "title": "Saturday is the busiest day",
+       "table": 2
+      }
+     ],
+     "solution": [
+      "Pivot chart: Column",
+      "Pivot chart title: Harbour is the busiest station",
+      "Pivot table 2 from A1:D25",
+      "Pivot table 2: Pivot rows: Day",
+      "Pivot table 2: Pivot values: Sum of Trips",
+      "Pivot table 2: Pivot chart: Column",
+      "Pivot table 2: Pivot chart title: Saturday is the busiest day"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Project, part 3: one slicer, one sentence",
+     "html": "<p>Now the manager wants to see the visitors.</p><ul><li>Add a slicer for <strong>Rider</strong>, connect it to <strong>both</strong> PivotTables and show only <strong>Visitor</strong>.</li><li>Which station has the most <strong>visitor</strong> trips, and how many? Type the name in <strong>G2</strong> and the number in <strong>G3</strong>.</li><li>Which day is the busiest for <strong>visitors</strong>? Type <strong>Fri</strong>, <strong>Sat</strong> or <strong>Sun</strong> in <strong>G4</strong>.</li></ul>",
+     "sheet": {
+      "cells": {
+       "A1": "Station",
+       "B1": "Day",
+       "C1": "Rider",
+       "D1": "Trips",
+       "A2": "Harbour",
+       "B2": "Fri",
+       "C2": "Member",
+       "D2": "30",
+       "A3": "Harbour",
+       "B3": "Fri",
+       "C3": "Visitor",
+       "D3": "20",
+       "A4": "Harbour",
+       "B4": "Sat",
+       "C4": "Member",
+       "D4": "24",
+       "A5": "Harbour",
+       "B5": "Sat",
+       "C5": "Visitor",
+       "D5": "56",
+       "A6": "Harbour",
+       "B6": "Sun",
+       "C6": "Member",
+       "D6": "20",
+       "A7": "Harbour",
+       "B7": "Sun",
+       "C7": "Visitor",
+       "D7": "50",
+       "A8": "Castle",
+       "B8": "Fri",
+       "C8": "Member",
+       "D8": "18",
+       "A9": "Castle",
+       "B9": "Fri",
+       "C9": "Visitor",
+       "D9": "7",
+       "A10": "Castle",
+       "B10": "Sat",
+       "C10": "Member",
+       "D10": "12",
+       "A11": "Castle",
+       "B11": "Sat",
+       "C11": "Visitor",
+       "D11": "23",
+       "A12": "Castle",
+       "B12": "Sun",
+       "C12": "Member",
+       "D12": "10",
+       "A13": "Castle",
+       "B13": "Sun",
+       "C13": "Visitor",
+       "D13": "20",
+       "A14": "Market",
+       "B14": "Fri",
+       "C14": "Member",
+       "D14": "34",
+       "A15": "Market",
+       "B15": "Fri",
+       "C15": "Visitor",
+       "D15": "16",
+       "A16": "Market",
+       "B16": "Sat",
+       "C16": "Member",
+       "D16": "20",
+       "A17": "Market",
+       "B17": "Sat",
+       "C17": "Visitor",
+       "D17": "30",
+       "A18": "Market",
+       "B18": "Sun",
+       "C18": "Member",
+       "D18": "16",
+       "A19": "Market",
+       "B19": "Sun",
+       "C19": "Visitor",
+       "D19": "14",
+       "A20": "Park",
+       "B20": "Fri",
+       "C20": "Member",
+       "D20": "10",
+       "A21": "Park",
+       "B21": "Fri",
+       "C21": "Visitor",
+       "D21": "5",
+       "A22": "Park",
+       "B22": "Sat",
+       "C22": "Member",
+       "D22": "10",
+       "A23": "Park",
+       "B23": "Sat",
+       "C23": "Visitor",
+       "D23": "25",
+       "A24": "Park",
+       "B24": "Sun",
+       "C24": "Member",
+       "D24": "8",
+       "A25": "Park",
+       "B25": "Sun",
+       "C25": "Visitor",
+       "D25": "22",
+       "F1": "Visitors",
+       "F2": "Station",
+       "F3": "Trips there",
+       "F4": "Busiest day"
+      },
+      "cols": 7,
+      "rows": 26,
+      "bold": [
+       "A1",
+       "B1",
+       "C1",
+       "D1",
+       "F1",
+       "F1"
+      ],
+      "widths": {
+       "A": 80,
+       "B": 60,
+       "C": 76,
+       "D": 64,
+       "E": 20,
+       "F": 120,
+       "G": 80
+      },
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:D25",
+        "rows": [
+         "Station"
+        ],
+        "values": [
+         "Sum of Trips"
+        ],
+        "then": [
+         "Pivot table 2 from A1:D25",
+         "Pivot table 2: Pivot rows: Day",
+         "Pivot table 2: Pivot values: Sum of Trips",
+         "Pivot chart: Column",
+         "Pivot chart title: Harbour is the busiest station",
+         "Pivot table 2: Pivot chart: Column",
+         "Pivot table 2: Pivot chart title: Saturday is the busiest day"
+        ]
+       }
+      },
+      "target": [
+       "G2",
+       "G3",
+       "G4"
+      ]
+     },
+     "hint": "Click Slicer and tick Rider. Open Report Connections and tick both. Then click Visitor and read the two PivotTables.",
+     "checks": [
+      {
+       "type": "pivot_slicer",
+       "cell": "A1",
+       "label": "The slicer shows only Visitor, for both PivotTables",
+       "fail": "{got}.",
+       "field": "Rider",
+       "is": [
+        "Visitor"
+       ],
+       "to": [
+        1,
+        2
+       ]
+      },
+      {
+       "type": "text",
+       "cell": "G2",
+       "label": "G2 names the station",
+       "fail": "G2 should say Harbour. It has {got}.",
+       "is": "Harbour"
+      },
+      {
+       "type": "value",
+       "cell": "G3",
+       "label": "G3 has the number of visitor trips there",
+       "fail": "G3 should show 126. It shows {got}.",
+       "is": 126
+      },
+      {
+       "type": "text",
+       "cell": "G4",
+       "label": "G4 names the day",
+       "fail": "G4 should say Sat. It has {got}.",
+       "is": "Sat"
+      }
+     ],
+     "solution": [
+      "Slicer Rider",
+      "Connect slicer Rider to 1, 2",
+      "Slicer Rider shows Visitor",
+      "G2: Harbour",
+      "G3: 126",
+      "G4: Sat"
+     ],
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in Excel",
+     "html": "<p>The practice file has 1,200 trips of a year and an empty page called Dashboard.</p><ol><li>Write down the reader and the decision.</li><li>Add three key numbers at the top.</li><li>Make two PivotCharts and put them on the page.</li><li>Add one slicer and connect it.</li><li>Do the five checks. Then compare your page with the model answer.</li></ol>",
+     "after": "<p>A sentence for the manager: “Trips went up by 25%. Next Saturday, put more bikes at Harbour, because more visitors start there than at any other station.”</p>",
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

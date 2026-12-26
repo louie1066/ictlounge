@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Check the rows. trips has 100,000 rows. After JOIN stations there are 100,000: every trip has a station. After JOIN members there are 61,396: visitors have no member number, so they are lost. After a join of repairs with trips there are 612,314: every repair is repeated many times.</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Count before and after</text>
+  <rect x="16" y="62.0" width="608" height="74.0" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="32" y="106.0" font-size="20" text-anchor="start" fill="#475569" font-weight="700" xml:space="preserve">trips</text>
+  <text x="206" y="106.0" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">100,000 rows</text>
+  <rect x="16" y="150.0" width="608" height="74.0" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="32" y="194.0" font-size="20" text-anchor="start" fill="#15803d" font-weight="700" xml:space="preserve">JOIN stations</text>
+  <text x="206" y="194.0" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">100,000 rows: every trip has one match</text>
+  <rect x="16" y="238.0" width="608" height="74.0" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="32" y="282.0" font-size="20" text-anchor="start" fill="#b45309" font-weight="700" xml:space="preserve">JOIN members</text>
+  <text x="206" y="282.0" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">61,396 rows: visitors have no match</text>
+  <rect x="16" y="326.0" width="608" height="74.0" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="32" y="370.0" font-size="20" text-anchor="start" fill="#b91c1c" font-weight="700" xml:space="preserve">JOIN repairs</text>
+  <text x="206" y="370.0" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">612,314 rows: many matches for each bike</text>
+  <rect x="16" y="416" width="608" height="50" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="320" y="448" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Know the number that you expect.</text>
+</svg>

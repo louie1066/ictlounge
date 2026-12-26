@@ -1,0 +1,1742 @@
+{
+ "lessons": [
+  {
+   "id": "a-query-inside-a-query",
+   "title": "A Query inside a Query",
+   "summary": "Let SQL find a number first, and then use it in the same query.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The total that finds itself",
+     "html": "<p>In Section 2, you typed 100000 to work out a share. When new trips arrive, this number is wrong.</p><p>Put a <strong>subquery</strong> in its place: a query in brackets. SQL works it out first and puts the answer there.</p><!--term--><p>The main query around it is the <strong>outer query</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Subquery",
+       "say": "A query in brackets inside another query.",
+       "eg": "(SELECT COUNT(*) FROM trips)",
+       "mark": "(SELECT COUNT(*) FROM trips)"
+      },
+      {
+       "word": "Outer query",
+       "say": "The main query. It uses the subquery's answer.",
+       "eg": "SELECT ... / (SELECT ...)",
+       "mark": "SELECT ... /"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/subquery.svg",
+      "alt": "A subquery works first. The query in brackets counts all the trips and gives 100000. This number goes into the outer query, which divides the 21,842 trips of Harbour by it and gives 21.8 percent.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT station_id,",
+      "  ROUND(COUNT(*) * 100.0 /",
+      "    (SELECT COUNT(*)",
+      "      FROM trips), 1)",
+      "    AS share",
+      "FROM trips",
+      "GROUP BY station_id;"
+     ],
+     "after": "<ul><li>Try it and press Run: the same shares as in Section 2, but no typed total.</li></ul>",
+     "cheat": [
+      {
+       "code": "(SELECT COUNT(*) FROM trips)",
+       "say": "Gives one number that the outer query can use."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which part of the query runs first?",
+     "options": [
+      "The part in brackets",
+      "The first line",
+      "The last line",
+      "ORDER BY"
+     ],
+     "answer": 0,
+     "explain": "The outer query needs the answer of the subquery, so the subquery runs first."
+    },
+    {
+     "type": "learn",
+     "title": "Better than average",
+     "html": "<p>Which stations have more bikes than the average station? You cannot write <code>WHERE bikes &gt; AVG(bikes)</code>, because WHERE works before AVG.</p><p>A subquery can find the average first.</p>",
+     "code": [
+      "SELECT name, bikes",
+      "FROM stations",
+      "WHERE bikes >",
+      "  (SELECT AVG(bikes)",
+      "    FROM stations)",
+      "ORDER BY bikes DESC;"
+     ],
+     "after": "<ul><li>Try it and press Run: 5 of the 11 stations are above the average.</li><li>Run only the part inside the brackets: the average is about 23.2.</li></ul>",
+     "cheat": [
+      {
+       "code": "WHERE bikes >\n  (SELECT AVG(bikes)\n    FROM stations)",
+       "say": "Keeps the rows above the average."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what will this query do? Choose, then run it to check.",
+     "options": [
+      "It stops with an error",
+      "It shows the stations above the average",
+      "It shows all the stations",
+      "It shows 0 rows"
+     ],
+     "answer": 0,
+     "explain": "An aggregate function cannot be in WHERE. Put it in a subquery.",
+     "predict": true,
+     "code": [
+      "SELECT name",
+      "FROM stations",
+      "WHERE bikes > AVG(bikes);"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A list from a subquery",
+     "html": "<p>A subquery can also give a <strong>list</strong>. Then use <strong>IN</strong>: it means “is one of these”.</p><p>Which stations are the home of somebody who left in May 2026? The subquery gives the station numbers, and the outer query gives the names.</p>",
+     "code": [
+      "SELECT name",
+      "FROM stations",
+      "WHERE station_id IN",
+      "  (SELECT home_station_id",
+      "    FROM members",
+      "    WHERE left_on",
+      "      LIKE '2026-05-%');"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>You could also do this with a join. A subquery is easier to read when you need only the names.</li></ul>",
+     "cheat": [
+      {
+       "code": "WHERE station_id IN\n  (SELECT ...)",
+       "say": "Keeps the rows whose value is in the list."
+      }
+     ],
+     "remember": [
+      "The subquery runs first. Its answer goes into the outer query.",
+      "After <code>&gt;</code>, <code>=</code> or <code>/</code>, the subquery must give one value only.",
+      "A subquery finds the total by itself, so your query is still right when new data arrives."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A subquery after = can give 20 rows.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "After =, > or <, SQL needs one value. For a list, use IN."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query for the days with more rain than the average day.",
+     "code": [
+      "SELECT weather_date, rain_mm",
+      "FROM weather",
+      "WHERE rain_mm > [[(]]",
+      "  SELECT [[AVG(rain_mm)]]",
+      "  FROM weather[[)]];"
+     ],
+     "extra": [
+      "SUM(rain_mm)",
+      "GROUP BY",
+      ";"
+     ],
+     "explain": "The average is worked out in the brackets. Then each day is compared with it."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: expensive repairs",
+     "html": "<p>Show the <code>repair_id</code>, the <code>problem</code> and the <code>cost</code> of the repairs that cost <strong>more than twice the average</strong> repair.</p>",
+     "starter": [
+      "SELECT repair_id, problem,",
+      "  cost",
+      "FROM repairs;"
+     ],
+     "hint": "WHERE cost > 2 * (SELECT AVG(cost) FROM repairs)",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the repairs that cost more than twice the average",
+       "fail": "Compare <code>cost</code> with 2 times a subquery that gives the average."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT repair_id, problem,",
+      "  cost",
+      "FROM repairs",
+      "WHERE cost > 2 *",
+      "  (SELECT AVG(cost)",
+      "    FROM repairs);"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a share that stays right",
+     "html": "<p>Show the share of each <code>plan</code> among the members, called <code>share</code>, with one decimal place. Do <strong>not</strong> type 2000: use a subquery.</p>",
+     "starter": [
+      "SELECT plan,",
+      "  ROUND(COUNT(*) * 100.0",
+      "    / 2000, 1) AS share",
+      "FROM members",
+      "GROUP BY plan;"
+     ],
+     "hint": "Put (SELECT COUNT(*) FROM members) in place of 2000.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "plan",
+        "share"
+       ],
+       "label": "Shows the columns plan, share in that order",
+       "fail": "Show exactly these columns, in this order: <code>plan, share</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the share of each plan",
+       "fail": "Divide by a subquery that counts all the members."
+      },
+      {
+       "type": "uses",
+       "word": "SELECT",
+       "min": 2,
+       "label": "Uses a subquery for the total",
+       "fail": "Use a second <code>SELECT</code>, in brackets, for the total."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT plan,",
+      "  ROUND(COUNT(*) * 100.0 /",
+      "    (SELECT COUNT(*)",
+      "      FROM members), 1)",
+      "    AS share",
+      "FROM members",
+      "GROUP BY plan;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "name-your-steps-with",
+   "title": "Name Your Steps: WITH",
+   "summary": "Break a hard question into small steps that you can read and test.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two questions in one",
+     "html": "<p>“How many trips does an average <strong>month</strong> have?” This needs two steps. First count the trips of each month. Then work out the average of these counts.</p><p><strong>WITH</strong> gives the first query a name. After that, you can use it like a table.</p><!--term--><p>This is a <strong>named step</strong>. Many people call it a CTE.</p><!--term-->",
+     "terms": [
+      {
+       "word": "WITH",
+       "say": "Gives a query a name, so the main query can use it like a table.",
+       "eg": "WITH monthly AS (...)",
+       "mark": "WITH"
+      },
+      {
+       "word": "Named step",
+       "say": "A query in brackets with a name, written before the main query.",
+       "eg": "monthly AS (SELECT ...)",
+       "mark": "monthly"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/named-steps.svg",
+      "alt": "A question in two named steps. Step 1, monthly, counts the trips of each month and gives 23 rows. The main query then uses monthly like a table and works out the average month: 4,348 trips.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      trip_date) AS month,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY month)",
+      "SELECT AVG(trips)",
+      "FROM monthly;"
+     ],
+     "after": "<ul><li>Try it and press Run: about 4,348 trips in an average month.</li><li>Change the last two lines to <code>SELECT * FROM monthly;</code>. Now you see what the step gives.</li></ul>",
+     "cheat": [
+      {
+       "code": "WITH monthly AS (\n  SELECT ...)\nSELECT ... FROM monthly;",
+       "say": "A named step, and then the main query that uses it."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the main query do?",
+     "options": [
+      "It uses the named steps and gives the result",
+      "It makes a new table in the database",
+      "It deletes the steps",
+      "It runs before the steps"
+     ],
+     "answer": 0,
+     "explain": "The steps come first. The main query is the last SELECT, and its result is what you see."
+    },
+    {
+     "type": "learn",
+     "title": "Several steps",
+     "html": "<p>A question can need more steps. Write WITH once, and put a comma between the steps. Each step can use the ones before it.</p><p>Which months were better than the average month? Step 1 counts. Step 2 finds the average. The main query compares.</p>",
+     "code": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      trip_date) AS month,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY month),",
+      "average AS (",
+      "  SELECT AVG(trips) AS mean",
+      "  FROM monthly)",
+      "SELECT month, trips",
+      "FROM monthly",
+      "WHERE trips >",
+      "  (SELECT mean FROM average);"
+     ],
+     "after": "<ul><li>Try it and press Run: 12 of the 23 months.</li><li>Read it from top to bottom, like a recipe.</li></ul>",
+     "cheat": [
+      {
+       "code": "WITH a AS (...),\nb AS (...)\nSELECT ...;",
+       "say": "Two steps with a comma between them."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? You must write WITH before every named step.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Write WITH once, at the start. Between the steps, there is only a comma."
+    },
+    {
+     "type": "learn",
+     "title": "Safe joins with steps",
+     "html": "<p>Do you remember the join that counts twice? Repairs and trips both have many rows for each bike, so you must not join them directly.</p><p>With steps, it is easy. First make <strong>one row for each bike</strong> in each step. Then join the two small tables: one row meets one row.</p>",
+     "code": [
+      "WITH t AS (",
+      "  SELECT bike_id,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY bike_id),",
+      "r AS (",
+      "  SELECT bike_id,",
+      "    SUM(cost) AS bill",
+      "  FROM repairs",
+      "  GROUP BY bike_id)",
+      "SELECT t.bike_id, t.trips,",
+      "  r.bill",
+      "FROM t",
+      "LEFT JOIN r",
+      "  ON r.bike_id = t.bike_id",
+      "ORDER BY r.bill DESC;"
+     ],
+     "after": "<ul><li>Try it and press Run: 245 rows, one for each bike.</li><li>Add up the bill, and you get 30,838. Nothing is counted twice.</li></ul>",
+     "remember": [
+      "One step, one job. Give each step a clear name.",
+      "Test a step alone: <code>SELECT * FROM monthly;</code>",
+      "Write WITH once. Put a comma between the steps, and none after the last."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Your query with three steps gives a strange answer. What do you do?",
+     "options": [
+      "Look at each step alone, from the first one",
+      "Delete the query and start again",
+      "Add another step",
+      "Round the answer"
+     ],
+     "answer": 0,
+     "explain": "Change the main query to SELECT * FROM the first step. When it is right, go on to the next one."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: how many rows will this query show? Choose, then run it to check.",
+     "options": [
+      "1",
+      "10",
+      "23",
+      "100,000"
+     ],
+     "answer": 0,
+     "explain": "The step has 10 rows, one for each station. MAX turns them into one answer.",
+     "predict": true,
+     "code": [
+      "WITH totals AS (",
+      "  SELECT station_id,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY station_id)",
+      "SELECT MAX(trips)",
+      "FROM totals;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query for the average number of repairs of a bike that was repaired.",
+     "code": [
+      "[[WITH]] per_bike [[AS]] (",
+      "  SELECT bike_id,",
+      "    COUNT(*) AS n",
+      "  FROM repairs",
+      "  GROUP BY bike_id)",
+      "SELECT AVG(n)",
+      "FROM [[per_bike]];"
+     ],
+     "extra": [
+      "repairs",
+      "FROM",
+      "VIEW"
+     ],
+     "explain": "The step has a name, and the main query reads from this name. Bike 75 has no repairs, so it is not in the average."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: an average day",
+     "html": "<p>How many trips does an average <strong>day</strong> have? Use a named step <code>daily</code>. Call the answer <code>avg_day</code>, rounded to a whole number with ROUND(..., 0).</p>",
+     "starter": [
+      "-- An average day"
+     ],
+     "hint": "Step daily: trip_date, COUNT(*) AS trips, GROUP BY trip_date. Main query: ROUND(AVG(trips), 0) AS avg_day.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "avg_day"
+       ],
+       "label": "Shows the columns avg_day in that order",
+       "fail": "Show exactly these columns, in this order: <code>avg_day</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the average number of trips in a day",
+       "fail": "First count the trips of each day, then work out the average."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WITH",
+       "fail": "Use <code>WITH</code> in your query.",
+       "min": 1,
+       "word": "WITH"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH daily AS (",
+      "  SELECT trip_date,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY trip_date)",
+      "SELECT",
+      "  ROUND(AVG(trips), 0)",
+      "    AS avg_day",
+      "FROM daily;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a comma too many",
+     "html": "<p>This query should show the stations with more than 10,000 trips, but it stops with an error. Find it.</p>",
+     "starter": [
+      "WITH totals AS (",
+      "  SELECT station_id,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY station_id),",
+      "SELECT station_id, trips",
+      "FROM totals",
+      "WHERE trips > 10000;"
+     ],
+     "hint": "There is no comma after the last step.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the 3 stations with more than 10,000 trips",
+       "fail": "Take out the comma between the step and the main query."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH totals AS (",
+      "  SELECT station_id,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY station_id)",
+      "SELECT station_id, trips",
+      "FROM totals",
+      "WHERE trips > 10000;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rank-with-windows",
+   "title": "Rank with Windows",
+   "summary": "Give every row its place, in the whole list or inside a group.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "First, second, third",
+     "html": "<p>ORDER BY sorts, but it does not say “place 3”. A <strong>window function</strong> adds a new column and keeps every row.</p><!--term--><p>The window function <strong>RANK()</strong> gives the place. Inside OVER, you say what to sort by.</p><!--term--><p>If two rows are equal, they share a place, as in sport: two silver medals, and no bronze.</p>",
+     "terms": [
+      {
+       "word": "Window function",
+       "say": "Works out a value from many rows, but keeps every row.",
+       "eg": "RANK() OVER (ORDER BY n DESC)",
+       "mark": "OVER"
+      },
+      {
+       "word": "RANK()",
+       "say": "Gives equal rows the same place, then skips places.",
+       "eg": "1, 2, 2, 4",
+       "mark": "2, 2"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/group-or-window.svg",
+      "alt": "GROUP BY or a window. Four stations have 40, 35, 35 and 20 bikes. GROUP BY area would give one row for each area. A window keeps all four rows and adds a column with the place: 1, 2, 2, 4.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "WITH totals AS (",
+      "  SELECT station_id,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY station_id)",
+      "SELECT station_id, trips,",
+      "  RANK() OVER (",
+      "    ORDER BY trips DESC)",
+      "    AS place",
+      "FROM totals;"
+     ],
+     "after": "<ul><li>Try it and press Run: all ten stations are there, with places 1 to 10.</li></ul>",
+     "cheat": [
+      {
+       "code": "RANK() OVER (\n  ORDER BY trips DESC)",
+       "say": "Place 1 is the row with the most trips."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The scores are 90, 80, 80 and 70. Which places does RANK give?",
+     "options": [
+      "1, 2, 2, 4",
+      "1, 2, 3, 4",
+      "1, 2, 2, 3",
+      "4, 2, 2, 1"
+     ],
+     "answer": 0,
+     "explain": "The two 80s share place 2, so place 3 is empty."
+    },
+    {
+     "type": "learn",
+     "title": "A new race in every group",
+     "html": "<p>“Which bike had the most repairs for each problem?” You need a ranking <strong>inside</strong> each problem.</p><p><strong>PARTITION BY</strong> starts the places again from 1 in every group.</p><!--term-->",
+     "terms": [
+      {
+       "word": "PARTITION BY",
+       "say": "Splits the rows into groups for the window, but keeps every row.",
+       "eg": "OVER (PARTITION BY problem ...)",
+       "mark": "PARTITION BY"
+      }
+     ],
+     "code": [
+      "WITH counts AS (",
+      "  SELECT problem, bike_id,",
+      "    COUNT(*) AS n",
+      "  FROM repairs",
+      "  GROUP BY problem, bike_id)",
+      "SELECT problem, bike_id, n,",
+      "  RANK() OVER (",
+      "    PARTITION BY problem",
+      "    ORDER BY n DESC) AS place",
+      "FROM counts;"
+     ],
+     "after": "<ul><li>Try it and press Run: the places start again at each new problem.</li><li>Bikes 1 and 63 share place 1 for Brakes: 5 repairs each.</li></ul>",
+     "cheat": [
+      {
+       "code": "OVER (PARTITION BY problem\n  ORDER BY n DESC)",
+       "say": "A ranking inside each problem."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? GROUP BY and PARTITION BY give the same number of rows.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "GROUP BY gives one row for each group. PARTITION BY keeps all the rows and only restarts the window."
+    },
+    {
+     "type": "learn",
+     "title": "Keep only the winners",
+     "html": "<p>You cannot write <code>WHERE place = 1</code> in the same query: WHERE works before the places exist.</p><p>Put the ranking in a named step, and filter the step in the main query. You will use this pattern often: <strong>count, rank, keep</strong>.</p>",
+     "code": [
+      "WITH counts AS (",
+      "  SELECT problem, bike_id,",
+      "    COUNT(*) AS n",
+      "  FROM repairs",
+      "  GROUP BY problem, bike_id),",
+      "ranked AS (",
+      "  SELECT *, RANK() OVER (",
+      "    PARTITION BY problem",
+      "    ORDER BY n DESC) AS place",
+      "  FROM counts)",
+      "SELECT problem, bike_id, n",
+      "FROM ranked",
+      "WHERE place = 1;"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>Some problems have several winners, because equal rows share place 1. That is honest: with LIMIT 1, you would hide the others.</li></ul>",
+     "cheat": [
+      {
+       "code": "SELECT ... FROM ranked\nWHERE place = 1;",
+       "say": "Keeps the first place of every group."
+      }
+     ],
+     "remember": [
+      "GROUP BY makes one row for each group. A window keeps every row.",
+      "ORDER BY inside OVER decides who is first.",
+      "To keep the top places, rank in a named step. Then use WHERE on the step."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: how many rows will this query show? Choose, then run it to check.",
+     "options": [
+      "11",
+      "2",
+      "1",
+      "5"
+     ],
+     "answer": 0,
+     "explain": "A window keeps every row, so all 11 stations are there. The places start again in each of the two areas.",
+     "predict": true,
+     "code": [
+      "SELECT area, name, bikes,",
+      "  RANK() OVER (",
+      "    PARTITION BY area",
+      "    ORDER BY bikes DESC)",
+      "    AS place",
+      "FROM stations;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Rank the days by rain, the wettest first. Complete the query.",
+     "code": [
+      "SELECT weather_date, rain_mm,",
+      "  [[RANK()]] [[OVER]] (",
+      "    ORDER BY rain_mm [[DESC]])",
+      "    AS place",
+      "FROM weather;"
+     ],
+     "extra": [
+      "COUNT()",
+      "GROUP BY",
+      "ASC"
+     ],
+     "explain": "The most rain gets place 1, so sort from big to small."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a list with places",
+     "html": "<p>Rank the <strong>problems</strong> by total cost. Show the <code>problem</code>, its total <code>bill</code> (rounded to 2 places) and its <code>place</code>. The highest bill is place 1.</p>",
+     "starter": [
+      "WITH bills AS (",
+      "  SELECT problem,",
+      "    ROUND(SUM(cost), 2)",
+      "      AS bill",
+      "  FROM repairs",
+      "  GROUP BY problem)",
+      "SELECT problem, bill",
+      "FROM bills;"
+     ],
+     "hint": "Add a comma and RANK() OVER (ORDER BY bill DESC) AS place.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "problem",
+        "bill",
+        "place"
+       ],
+       "label": "Shows the columns problem, bill, place in that order",
+       "fail": "Show exactly these columns, in this order: <code>problem, bill, place</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the six problems with their places",
+       "fail": "Rank by <code>bill</code>, from high to low."
+      },
+      {
+       "type": "uses",
+       "label": "Uses RANK",
+       "fail": "Use <code>RANK</code> in your query.",
+       "min": 1,
+       "word": "RANK"
+      },
+      {
+       "type": "uses",
+       "label": "Uses OVER",
+       "fail": "Use <code>OVER</code> in your query.",
+       "min": 1,
+       "word": "OVER"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH bills AS (",
+      "  SELECT problem,",
+      "    ROUND(SUM(cost), 2)",
+      "      AS bill",
+      "  FROM repairs",
+      "  GROUP BY problem)",
+      "SELECT problem, bill,",
+      "  RANK() OVER (",
+      "    ORDER BY bill DESC)",
+      "    AS place",
+      "FROM bills;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the best day of each year",
+     "html": "<p>Find the day with the most trips in <strong>2025</strong> and in <strong>2026</strong>. Show <code>year</code>, <code>trip_date</code> and <code>trips</code>.</p><ul><li>Steps: count each day, rank inside the year, keep place 1.</li></ul>",
+     "starter": [
+      "WITH daily AS (",
+      "  SELECT",
+      "    strftime('%Y', trip_date)",
+      "      AS year,",
+      "    trip_date,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY trip_date)",
+      "SELECT * FROM daily;"
+     ],
+     "hint": "Add a comma and a second step: ranked AS (SELECT *, RANK() OVER (PARTITION BY year ORDER BY trips DESC) AS place FROM daily).",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "year",
+        "trip_date",
+        "trips"
+       ],
+       "label": "Shows the columns year, trip_date, trips in that order",
+       "fail": "Show exactly these columns, in this order: <code>year, trip_date, trips</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the busiest day of each year",
+       "fail": "Rank with <code>PARTITION BY year</code>, then keep <code>place = 1</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses PARTITION BY",
+       "fail": "Use <code>PARTITION BY</code> in your query.",
+       "min": 1,
+       "word": "PARTITION BY"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH daily AS (",
+      "  SELECT",
+      "    strftime('%Y', trip_date)",
+      "      AS year,",
+      "    trip_date,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY trip_date),",
+      "ranked AS (",
+      "  SELECT *, RANK() OVER (",
+      "    PARTITION BY year",
+      "    ORDER BY trips DESC)",
+      "    AS place",
+      "  FROM daily)",
+      "SELECT year, trip_date, trips",
+      "FROM ranked",
+      "WHERE place = 1;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "running-totals-and-moving-averages",
+   "title": "Running Totals and Moving Averages",
+   "summary": "Add up as you go, and find the calm line behind jumpy numbers.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "How many so far?",
+     "html": "<p>A <strong>running total</strong> grows with each row. It answers questions such as: “When did we pass 50,000 trips?”</p><!--term--><p>Use SUM with OVER, and put ORDER BY in the brackets. SQL adds up all the rows from the first one to this one.</p>",
+     "terms": [
+      {
+       "word": "Running total",
+       "say": "A total that grows with each row.",
+       "eg": "2, 4, 9, 10",
+       "mark": "10"
+      }
+     ],
+     "code": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      trip_date) AS month,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY month)",
+      "SELECT month, trips,",
+      "  SUM(trips) OVER (",
+      "    ORDER BY month) AS so_far",
+      "FROM monthly;"
+     ],
+     "after": "<ul><li>Try it and press Run: the last row says 100,000.</li><li>The company passed 50,000 trips in December 2025.</li></ul>",
+     "cheat": [
+      {
+       "code": "SUM(trips) OVER (\n  ORDER BY month)",
+       "say": "Adds up from the first row to this one."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The values are 5, 3 and 4. What is the running total?",
+     "options": [
+      "5, 8, 12",
+      "5, 3, 4",
+      "12, 12, 12",
+      "4, 7, 12"
+     ],
+     "answer": 0,
+     "explain": "5, then 5 + 3 = 8, then 8 + 4 = 12."
+    },
+    {
+     "type": "learn",
+     "title": "Too many ups and downs",
+     "html": "<p>The number of trips jumps every day: sun, rain, weekend. It is hard to see if things get better or worse.</p><p>A <strong>moving average</strong> makes the line calm. For each day, it takes the average of this day and the days before it.</p><!--term--><p>Seven days is a good choice for daily data, because every week has the same weekdays and one weekend.</p>",
+     "terms": [
+      {
+       "word": "Moving average",
+       "say": "The average of this row and a few rows before it.",
+       "eg": "(2 + 2 + 5) / 3 = 3",
+       "mark": "3"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/moving-average.svg",
+      "alt": "The trips of each day in August 2026 as a thin blue line that jumps up and down, with a very high point on 15 August, the festival day. A thick red line shows the moving average of 7 days. It is much smoother.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "WITH daily AS (",
+      "  SELECT trip_date,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY trip_date)",
+      "SELECT trip_date, trips,",
+      "  AVG(trips) OVER (",
+      "    ORDER BY trip_date",
+      "    ROWS BETWEEN 6 PRECEDING",
+      "      AND CURRENT ROW)",
+      "    AS avg_7",
+      "FROM daily;"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li><code>6 PRECEDING</code> means the six rows before this one. With the current row, that makes seven.</li></ul>",
+     "cheat": [
+      {
+       "code": "AVG(trips) OVER (\n  ORDER BY trip_date\n  ROWS BETWEEN 6 PRECEDING\n    AND CURRENT ROW)",
+       "say": "The average of this row and the 6 rows before it."
+      }
+     ],
+     "remember": [
+      "A running total answers “how much so far?”",
+      "A moving average shows the trend and hides the ups and downs of single days.",
+      "The first rows of a moving average use fewer days. Do not trust them too much."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "How many rows does ROWS BETWEEN 2 PRECEDING AND CURRENT ROW use?",
+     "options": [
+      "3",
+      "2",
+      "1",
+      "4"
+     ],
+     "answer": 0,
+     "explain": "Two rows before this one, and this row too."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? On the third day of the data, a 7-day moving average uses only 3 days.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "There are no earlier rows, so it uses what is there. The first six values are less reliable."
+    },
+    {
+     "type": "quiz",
+     "ask": "Look at the diagram. The festival was on 15 August. Why does the red line stay high for a week after it?",
+     "options": [
+      "The festival day is one of the 7 days in the average",
+      "The festival took a week",
+      "More people joined after it",
+      "The data is wrong"
+     ],
+     "answer": 0,
+     "explain": "Each average from 15 to 21 August includes the festival day. A moving average is calm, but it reacts slowly."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the running total of the repair costs.",
+     "code": [
+      "SELECT repair_id, cost,",
+      "  [[SUM]](cost) OVER (",
+      "    [[ORDER BY]] repair_id)",
+      "    AS so_far",
+      "FROM repairs;"
+     ],
+     "extra": [
+      "COUNT",
+      "GROUP BY",
+      "AVG"
+     ],
+     "explain": "SUM adds, and ORDER BY inside OVER says in which order."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: new members so far",
+     "html": "<p>Count the people who joined in each <strong>month</strong> (<code>strftime('%Y-%m', joined)</code>), and add a running total. Show <code>month</code>, <code>people</code> and <code>so_far</code>.</p>",
+     "starter": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m', joined)",
+      "      AS month,",
+      "    COUNT(*) AS people",
+      "  FROM members",
+      "  GROUP BY month)",
+      "SELECT month, people",
+      "FROM monthly;"
+     ],
+     "hint": "SUM(people) OVER (ORDER BY month) AS so_far",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "month",
+        "people",
+        "so_far"
+       ],
+       "label": "Shows the columns month, people, so_far in that order",
+       "fail": "Show exactly these columns, in this order: <code>month, people, so_far</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the people of each month and the running total",
+       "fail": "Use <code>SUM(people) OVER (ORDER BY month)</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses OVER",
+       "fail": "Use <code>OVER</code> in your query.",
+       "min": 1,
+       "word": "OVER"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m', joined)",
+      "      AS month,",
+      "    COUNT(*) AS people",
+      "  FROM members",
+      "  GROUP BY month)",
+      "SELECT month, people,",
+      "  SUM(people) OVER (",
+      "    ORDER BY month) AS so_far",
+      "FROM monthly;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a 3-month average",
+     "html": "<p>Show for each <code>month</code> the <code>trips</code> and the moving average of <strong>3 months</strong>, called <code>avg_3</code>, rounded to a whole number with ROUND(..., 0).</p>",
+     "starter": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      trip_date) AS month,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY month)",
+      "SELECT month, trips",
+      "FROM monthly;"
+     ],
+     "hint": "Three rows are this row and the 2 rows before it: ROWS BETWEEN 2 PRECEDING AND CURRENT ROW.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "month",
+        "trips",
+        "avg_3"
+       ],
+       "label": "Shows the columns month, trips, avg_3 in that order",
+       "fail": "Show exactly these columns, in this order: <code>month, trips, avg_3</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the moving average of 3 months",
+       "fail": "Use 2 rows before the current row, and round to 0 places."
+      },
+      {
+       "type": "uses",
+       "label": "Uses PRECEDING",
+       "fail": "Use <code>PRECEDING</code> in your query.",
+       "min": 1,
+       "word": "PRECEDING"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      trip_date) AS month,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY month)",
+      "SELECT month, trips,",
+      "  ROUND(AVG(trips) OVER (",
+      "    ORDER BY month",
+      "    ROWS BETWEEN 2 PRECEDING",
+      "      AND CURRENT ROW), 0)",
+      "    AS avg_3",
+      "FROM monthly;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "this-month-and-last-month",
+   "title": "This Month and Last Month: LAG",
+   "summary": "Put last month beside this month, and compare with last year in a fair way.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The row before",
+     "html": "<p>The manager asks: “Is November better than October?” The two numbers are in different rows. <strong>LAG</strong> brings the value of the row before into this row.</p><!--term--><p>Then you can subtract: this month minus last month.</p>",
+     "terms": [
+      {
+       "word": "LAG()",
+       "say": "Gets a value from an earlier row.",
+       "eg": "LAG(trips) OVER (ORDER BY month)",
+       "mark": "LAG(trips)"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/lag.svg",
+      "alt": "LAG brings down the value from the row above. October 2026 has 4,458 trips and November has 3,644. In the row of November, LAG gives 4,458, so the change is minus 814.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      trip_date) AS month,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY month)",
+      "SELECT month, trips,",
+      "  trips - LAG(trips) OVER (",
+      "    ORDER BY month) AS change",
+      "FROM monthly;"
+     ],
+     "after": "<ul><li>Try it and press Run: November 2026 has 814 trips fewer than October.</li><li>The first month has nothing before it, so its change is NULL.</li></ul>",
+     "cheat": [
+      {
+       "code": "LAG(trips) OVER (\n  ORDER BY month)",
+       "say": "The number of trips in the row before."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The values are 10, 14 and 9. Which changes do you get with value - LAG(value)?",
+     "options": [
+      "NULL, 4, -5",
+      "10, 4, -5",
+      "4, -5, NULL",
+      "NULL, -4, 5"
+     ],
+     "answer": 0,
+     "explain": "The first has nothing before it. Then 14 - 10 = 4 and 9 - 14 = -5."
+    },
+    {
+     "type": "learn",
+     "title": "As a percentage",
+     "html": "<p>Is a fall of 814 trips a lot? A <strong>percentage change</strong> compares it with where it started.</p><!--term--><p>It is easier to read in two steps: first put the old number beside the new one, then calculate.</p>",
+     "terms": [
+      {
+       "word": "Percentage change",
+       "say": "How much a number grew or fell, compared with where it started.",
+       "eg": "(new - old) * 100.0 / old",
+       "mark": "/ old"
+      }
+     ],
+     "code": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      trip_date) AS month,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY month),",
+      "pair AS (",
+      "  SELECT month, trips,",
+      "    LAG(trips) OVER (",
+      "      ORDER BY month) AS old",
+      "  FROM monthly)",
+      "SELECT month,",
+      "  ROUND((trips - old)",
+      "    * 100.0 / old, 1)",
+      "    AS percent",
+      "FROM pair;"
+     ],
+     "after": "<ul><li>Try it and press Run: November is 18.3 percent below October.</li></ul>",
+     "cheat": [
+      {
+       "code": "ROUND((trips - old)\n  * 100.0 / old, 1)",
+       "say": "The percentage change from the old number."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Trips went from 200 to 250. What is the percentage change?",
+     "options": [
+      "25",
+      "20",
+      "50",
+      "125"
+     ],
+     "answer": 0,
+     "explain": "(250 - 200) * 100 / 200 = 25. Divide by the old number, 200, not by 250."
+    },
+    {
+     "type": "learn",
+     "title": "Do not blame November",
+     "html": "<p>A fall of 18 percent! Should the manager worry? Look at the diagram: trips fall every autumn, because it gets cold. This is a <strong>season</strong>.</p><p>Compare with the same month of last year. <code>LAG(trips, 12)</code> looks 12 rows back.</p>",
+     "image": {
+      "src": "data-course-2/same-month-last-year.svg",
+      "alt": "Two lines for the trips of each month, one for 2025 and one for 2026. Both rise in summer and fall in winter, and they are close together. November 2026 is far below October 2026, but almost the same as November 2025.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      trip_date) AS month,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY month)",
+      "SELECT month, trips,",
+      "  LAG(trips, 12) OVER (",
+      "    ORDER BY month)",
+      "    AS last_year,",
+      "  trips - LAG(trips, 12)",
+      "    OVER (ORDER BY month)",
+      "    AS change",
+      "FROM monthly;"
+     ],
+     "after": "<ul><li>Try it and press Run: November 2026 is only 33 trips below November 2025.</li><li>This works only if no month is missing. If one is missing, 12 rows back is another month.</li></ul>",
+     "cheat": [
+      {
+       "code": "LAG(trips, 12) OVER (\n  ORDER BY month)",
+       "say": "The value 12 rows before: the same month of last year."
+      }
+     ],
+     "remember": [
+      "LAG looks at the row before. The first row has nothing before it, so it gets NULL.",
+      "In a percentage change, always divide by the old number.",
+      "If the data has seasons, compare with the same month of last year: <code>LAG(trips, 12)</code>."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? If ice cream sales fall from August to October, the shop has a problem.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Perhaps not. It is normal in autumn. Compare October with October of last year."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what will the first row show for the change? Choose, then run it to check.",
+     "options": [
+      "NULL",
+      "0",
+      "2771",
+      "-3"
+     ],
+     "answer": 0,
+     "explain": "January 2025 has no month before it in the data. NULL means that we do not know the change.",
+     "predict": true,
+     "code": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      trip_date) AS month,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY month)",
+      "SELECT month,",
+      "  trips - LAG(trips) OVER (",
+      "    ORDER BY month) AS change",
+      "FROM monthly",
+      "LIMIT 1;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query for the change of the temperature from day to day.",
+     "code": [
+      "SELECT weather_date,",
+      "  max_temp - [[LAG(max_temp)]]",
+      "    [[OVER]] (",
+      "    ORDER BY [[weather_date]])",
+      "    AS change",
+      "FROM weather;"
+     ],
+     "extra": [
+      "SUM(max_temp)",
+      "max_temp",
+      "GROUP BY"
+     ],
+     "explain": "LAG takes the temperature of the day before, so sort by the date."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: repairs from month to month",
+     "html": "<p>For each <code>month</code>, show the number of <code>repairs</code> and the <code>change</code> from the month before.</p>",
+     "starter": [
+      "-- Repairs and change"
+     ],
+     "hint": "Count the repairs of each month in a step. Then repairs - LAG(repairs) OVER (ORDER BY month) AS change.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "month",
+        "repairs",
+        "change"
+       ],
+       "label": "Shows the columns month, repairs, change in that order",
+       "fail": "Show exactly these columns, in this order: <code>month, repairs, change</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the repairs of each month and the change",
+       "fail": "First count for each month, then subtract the row before with <code>LAG</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses LAG",
+       "fail": "Use <code>LAG</code> in your query.",
+       "min": 1,
+       "word": "LAG"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      repair_date) AS month,",
+      "    COUNT(*) AS repairs",
+      "  FROM repairs",
+      "  GROUP BY month)",
+      "SELECT month, repairs,",
+      "  repairs - LAG(repairs)",
+      "    OVER (ORDER BY month)",
+      "    AS change",
+      "FROM monthly;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong number below",
+     "html": "<p>This query should show the percentage change from the month before, but it divides by the <strong>new</strong> number. Fix it.</p>",
+     "starter": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      trip_date) AS month,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY month),",
+      "pair AS (",
+      "  SELECT month, trips,",
+      "    LAG(trips) OVER (",
+      "      ORDER BY month) AS old",
+      "  FROM monthly)",
+      "SELECT month,",
+      "  ROUND((trips - old)",
+      "    * 100.0 / trips, 1)",
+      "    AS percent",
+      "FROM pair;"
+     ],
+     "hint": "Divide by old, not by trips.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the right percentage change",
+       "fail": "A percentage change compares with the number where it started: <code>old</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      trip_date) AS month,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  GROUP BY month),",
+      "pair AS (",
+      "  SELECT month, trips,",
+      "    LAG(trips) OVER (",
+      "      ORDER BY month) AS old",
+      "  FROM monthly)",
+      "SELECT month,",
+      "  ROUND((trips - old)",
+      "    * 100.0 / old, 1)",
+      "    AS percent",
+      "FROM pair;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "trend-watch",
+   "title": "Quiz and Project: Trend Watch",
+   "summary": "Check what you know, then find the station that needs help.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 5 in a nutshell",
+     "html": "<ul><li>A <strong>subquery</strong> in brackets runs first.</li><li><strong>WITH</strong> gives a step a name. Test each step alone.</li><li><strong>RANK() OVER</strong> gives places, and <strong>PARTITION BY</strong> starts again in each group.</li><li>A <strong>running total</strong> adds up as it goes. A <strong>moving average</strong> makes a jumpy line calm.</li><li><strong>LAG</strong> brings the row before into this row. Compare with the same month of last year.</li></ul><p>First answer six quiz questions. Then do the project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "How do you keep the trips that are longer than the average trip?",
+     "options": [
+      "WHERE minutes > (SELECT AVG(minutes) FROM trips)",
+      "WHERE minutes > AVG(minutes)",
+      "HAVING minutes > AVG",
+      "WHERE minutes > SELECT AVG(minutes)"
+     ],
+     "answer": 0,
+     "explain": "The average must come from a subquery in brackets."
+    },
+    {
+     "type": "quiz",
+     "ask": "Where do you put a comma in WITH a AS (...) b AS (...) SELECT ...?",
+     "options": [
+      "Between a and b only",
+      "After a and after b",
+      "After WITH",
+      "Nowhere"
+     ],
+     "answer": 0,
+     "explain": "A comma goes between the steps. There is none before the main query."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A window function makes the result shorter.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It keeps every row and adds a column."
+    },
+    {
+     "type": "quiz",
+     "ask": "You want the top 3 stations of every month. Which part do you need?",
+     "options": [
+      "PARTITION BY month",
+      "LIMIT 3",
+      "GROUP BY month alone",
+      "LAG(month)"
+     ],
+     "answer": 0,
+     "explain": "Rank inside each month, then keep the places up to 3. LIMIT 3 would keep three rows of the whole list."
+    },
+    {
+     "type": "quiz",
+     "ask": "Daily numbers jump up and down. What shows the trend best?",
+     "options": [
+      "A 7-day moving average",
+      "The first and the last day",
+      "The highest day",
+      "A running total"
+     ],
+     "answer": 0,
+     "explain": "It smooths the single days. A running total always goes up, even when business is bad."
+    },
+    {
+     "type": "quiz",
+     "ask": "Sales were 80 and are now 60. What is the percentage change?",
+     "options": [
+      "-25",
+      "-20",
+      "-33.3",
+      "75"
+     ],
+     "answer": 0,
+     "explain": "(60 - 80) * 100 / 80 = -25."
+    },
+    {
+     "type": "code",
+     "title": "Trend Watch 1 of 5: this year and last year (3 marks)",
+     "html": "<p>The manager says: “The total looks fine. So every station is fine, right?” Find out.</p><p>For each <code>station_id</code>, count the trips of January to November in both years:</p><ul><li><code>y2025</code>: trips before 1 December 2025</li><li><code>y2026</code>: trips after 31 December 2025</li></ul><p>The data starts on 1 January 2025.</p>",
+     "starter": [
+      "-- Two years side by side",
+      "WITH years AS (",
+      "  SELECT station_id,",
+      "    SUM(CASE WHEN",
+      "      trip_date < '2025-12-01'",
+      "      THEN 1 ELSE 0 END)",
+      "      AS y2025",
+      "  FROM trips",
+      "  GROUP BY station_id)",
+      "SELECT * FROM years;"
+     ],
+     "hint": "Add a second SUM(CASE WHEN trip_date > '2025-12-31' THEN 1 ELSE 0 END) AS y2026 to the step.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "station_id",
+        "y2025",
+        "y2026"
+       ],
+       "label": "Shows the columns station_id, y2025, y2026 in that order",
+       "fail": "Show exactly these columns, in this order: <code>station_id, y2025, y2026</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows both years for each station",
+       "fail": "Count the trips of 2026 in the same way as the trips of 2025."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH years AS (",
+      "  SELECT station_id,",
+      "    SUM(CASE WHEN",
+      "      trip_date < '2025-12-01'",
+      "      THEN 1 ELSE 0 END)",
+      "      AS y2025,",
+      "    SUM(CASE WHEN",
+      "      trip_date > '2025-12-31'",
+      "      THEN 1 ELSE 0 END)",
+      "      AS y2026",
+      "  FROM trips",
+      "  GROUP BY station_id)",
+      "SELECT * FROM years;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Trend Watch 2 of 5: who falls most? (2 marks)",
+     "html": "<p>Now work out the percentage change for each station, with one decimal place. Show the <code>name</code> and the <code>percent</code>, with the biggest fall first.</p><ul><li>Join the stations table to your step.</li></ul>",
+     "starter": [
+      "WITH years AS (",
+      "  SELECT station_id,",
+      "    SUM(CASE WHEN",
+      "      trip_date < '2025-12-01'",
+      "      THEN 1 ELSE 0 END)",
+      "      AS y2025,",
+      "    SUM(CASE WHEN",
+      "      trip_date > '2025-12-31'",
+      "      THEN 1 ELSE 0 END)",
+      "      AS y2026",
+      "  FROM trips",
+      "  GROUP BY station_id)",
+      "SELECT * FROM years;"
+     ],
+     "hint": "ROUND((y2026 - y2025) * 100.0 / y2025, 1) AS percent, then JOIN stations, then ORDER BY percent.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "name",
+        "percent"
+       ],
+       "label": "Shows the columns name, percent in that order",
+       "fail": "Show exactly these columns, in this order: <code>name, percent</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the change of each station, biggest fall first",
+       "fail": "Divide by <code>y2025</code>, join the names, and sort from small to big.",
+       "order": true
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH years AS (",
+      "  SELECT station_id,",
+      "    SUM(CASE WHEN",
+      "      trip_date < '2025-12-01'",
+      "      THEN 1 ELSE 0 END)",
+      "      AS y2025,",
+      "    SUM(CASE WHEN",
+      "      trip_date > '2025-12-31'",
+      "      THEN 1 ELSE 0 END)",
+      "      AS y2026",
+      "  FROM trips",
+      "  GROUP BY station_id)",
+      "SELECT s.name,",
+      "  ROUND((y2026 - y2025)",
+      "    * 100.0 / y2025, 1)",
+      "    AS percent",
+      "FROM years y",
+      "JOIN stations s",
+      "  ON s.station_id",
+      "    = y.station_id",
+      "ORDER BY percent;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Trend Watch 3 of 5: when did it start? (2 marks)",
+     "html": "<p>One station stands out: Lighthouse, number <strong>9</strong>. Show its trips for each <code>month</code>, and the trips of the same month in the year before, called <code>last_year</code>.</p>",
+     "starter": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      trip_date) AS month,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  WHERE station_id = 9",
+      "  GROUP BY month)",
+      "SELECT * FROM monthly;"
+     ],
+     "hint": "LAG(trips, 12) OVER (ORDER BY month) AS last_year",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "month",
+        "trips",
+        "last_year"
+       ],
+       "label": "Shows the columns month, trips, last_year in that order",
+       "fail": "Show exactly these columns, in this order: <code>month, trips, last_year</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows each month of Lighthouse beside the year before",
+       "fail": "Use <code>LAG</code> with 12 rows."
+      },
+      {
+       "type": "uses",
+       "label": "Uses LAG",
+       "fail": "Use <code>LAG</code> in your query.",
+       "min": 1,
+       "word": "LAG"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH monthly AS (",
+      "  SELECT",
+      "    strftime('%Y-%m',",
+      "      trip_date) AS month,",
+      "    COUNT(*) AS trips",
+      "  FROM trips",
+      "  WHERE station_id = 9",
+      "  GROUP BY month)",
+      "SELECT month, trips,",
+      "  LAG(trips, 12) OVER (",
+      "    ORDER BY month)",
+      "    AS last_year",
+      "FROM monthly;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Trend Watch 4 of 5: the days with no trips (2 marks)",
+     "html": "<p>In April and May 2026, something happened at Lighthouse. Find the <strong>last</strong> day with trips before the gap, and the <strong>first</strong> day after it.</p><ul><li>Take the days with trips at station 9 in April and May 2026.</li><li>With LAG, put the day before (<code>before</code>) beside each <code>trip_date</code>.</li><li>Keep only the row with the longest gap. <code>julianday(a) - julianday(b)</code> gives the number of days between two dates, and you can use it in ORDER BY.</li></ul>",
+     "starter": [
+      "WITH days AS (",
+      "  SELECT DISTINCT trip_date",
+      "  FROM trips",
+      "  WHERE station_id = 9",
+      "    AND trip_date",
+      "      >= '2026-04-01'",
+      "    AND trip_date",
+      "      < '2026-06-01')",
+      "SELECT * FROM days;"
+     ],
+     "hint": "Add a step pairs AS (SELECT trip_date, LAG(trip_date) OVER (ORDER BY trip_date) AS before FROM days). Then sort by julianday(trip_date) - julianday(before) DESC and LIMIT 1.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "before",
+        "trip_date"
+       ],
+       "label": "Shows the columns before, trip_date in that order",
+       "fail": "Show exactly these columns, in this order: <code>before, trip_date</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the day before the gap and the day after it",
+       "fail": "Show <code>before</code> and <code>trip_date</code> for the longest gap only."
+      },
+      {
+       "type": "uses",
+       "label": "Uses LAG",
+       "fail": "Use <code>LAG</code> in your query.",
+       "min": 1,
+       "word": "LAG"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH days AS (",
+      "  SELECT DISTINCT trip_date",
+      "  FROM trips",
+      "  WHERE station_id = 9",
+      "    AND trip_date",
+      "      >= '2026-04-01'",
+      "    AND trip_date",
+      "      < '2026-06-01'),",
+      "pairs AS (",
+      "  SELECT trip_date,",
+      "    LAG(trip_date) OVER (",
+      "      ORDER BY trip_date)",
+      "      AS before",
+      "  FROM days)",
+      "SELECT before, trip_date",
+      "FROM pairs",
+      "ORDER BY",
+      "  julianday(trip_date)",
+      "  - julianday(before) DESC",
+      "LIMIT 1;"
+     ],
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Trend Watch, step 5 of 5 (1 mark). Which sentence can you send to the manager?",
+     "options": [
+      "The company as a whole is stable, but Lighthouse has 32.9% fewer trips than last year. It had no trips from 13 April to 24 May 2026, and it has not recovered. We should find out why.",
+      "All the stations are fine, because the total has not changed.",
+      "Lighthouse lost its trips because of bad weather.",
+      "Lighthouse has 32.9% fewer trips, so we should close it."
+     ],
+     "answer": 0,
+     "explain": "The total hides one station with a big problem. The data shows when it started, but not the reason. You will find out more in the final project.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done!",
+     "html": "<p>You have found a problem that the total was hiding. Add up your marks: the project has 10.</p><p>In Section 6, you leave SQL grammar behind and look at the numbers themselves: what is normal, and what is strange?</p>"
+    }
+   ]
+  }
+ ]
+}

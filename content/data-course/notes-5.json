@@ -1,0 +1,1226 @@
+{
+ "title": "Section 5 Notes: PivotTables",
+ "summary": "Notes for Data Analysis Basic Section 5: PivotTables with Rows, Columns and Values, Sum, Count and Average, percentages, slicers, and how to refresh and check the total.",
+ "concepts": [
+  {
+   "id": "your-first-pivottable",
+   "lesson": "your-first-pivottable",
+   "title": "A first PivotTable",
+   "intro": "<p>A PivotTable makes a small summary from a long list.</p>",
+   "terms": [
+    {
+     "term": "PivotTable",
+     "say": "A small table that Excel makes from a long list. It counts or adds up for each group.",
+     "eg": "Trips for each station"
+    },
+    {
+     "term": "Rows",
+     "say": "The box for the field that makes one line for each group.",
+     "eg": "Station in Rows"
+    },
+    {
+     "term": "Values",
+     "say": "The box for the field that you want to count or add up.",
+     "eg": "Sum of Minutes in Values"
+    }
+   ],
+   "steps": [
+    "Click a cell in the list.",
+    "Choose Insert &gt; PivotTable and click OK.",
+    "Put the groups in Rows.",
+    "Put the number in Values."
+   ],
+   "images": [
+    {
+     "src": "data-course/list-to-pivottable.svg",
+     "alt": "A list of 12 trips goes through an arrow and becomes a small table with the total minutes for four stations: Castle 40, Harbour 120, Market 80 and Park 50",
+     "width": 640,
+     "height": 480
+    },
+    {
+     "src": "data-course/rows-and-values.svg",
+     "alt": "The PivotTable Fields list. Station goes in the Rows box and Sum of Minutes goes in the Values box. The PivotTable gets one line for each station",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Insert > Tables > PivotTable",
+    "note": "Click a cell in the list first. <strong>Google Sheets:</strong> Insert &gt; Pivot table. Then use the Add buttons for Rows, Columns and Values."
+   },
+   "example": {
+    "title": "After-school clubs",
+    "intro": "<p>Take <strong>Club</strong> out of Rows and put <strong>Day</strong> there.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Club",
+      "B1": "Day",
+      "C1": "Pupils",
+      "A2": "Art",
+      "B2": "Mon",
+      "C2": "12",
+      "A3": "Art",
+      "B3": "Fri",
+      "C3": "18",
+      "A4": "Chess",
+      "B4": "Mon",
+      "C4": "9",
+      "A5": "Chess",
+      "B5": "Fri",
+      "C5": "6",
+      "A6": "Drama",
+      "B6": "Fri",
+      "C6": "15"
+     },
+     "cols": 4,
+     "rows": 7,
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "widths": {
+      "A": 72,
+      "B": 60,
+      "C": 68
+     },
+     "adv": [
+      "pivot"
+     ],
+     "state": {
+      "pivot": {
+       "from": "A1:C6",
+       "rows": [
+        "Club"
+       ],
+       "values": [
+        "Sum of Pupils"
+       ]
+      }
+     }
+    },
+    "explain": [
+     "Club: Art 30, Chess 15 and Drama 15.",
+     "Day: Mon 21 and Fri 39.",
+     "The Grand Total is 60 each time."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The number in Rows and the groups in Values",
+     "why": "You get one line for each number.",
+     "right": "Groups in Rows, number in Values"
+    },
+    {
+     "wrong": "A list with an empty heading",
+     "why": "Excel cannot make the PivotTable.",
+     "right": "Give every column a name"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Two drivers",
+     "task": "<p>Make a PivotTable with <strong>Driver</strong> in Rows and the total <strong>Fare</strong> in Values.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Driver",
+       "B1": "Trip",
+       "C1": "Fare",
+       "A2": "Ben",
+       "B2": "City",
+       "C2": "10",
+       "A3": "Ben",
+       "B3": "Airport",
+       "C3": "42",
+       "A4": "Sia",
+       "B4": "City",
+       "C4": "14",
+       "A5": "Sia",
+       "B5": "City",
+       "C5": "12"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 60
+      },
+      "adv": [
+       "pivot"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Driver",
+       "B1": "Trip",
+       "C1": "Fare",
+       "A2": "Ben",
+       "B2": "City",
+       "C2": "10",
+       "A3": "Ben",
+       "B3": "Airport",
+       "C3": "42",
+       "A4": "Sia",
+       "B4": "City",
+       "C4": "14",
+       "A5": "Sia",
+       "B5": "City",
+       "C5": "12"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 60
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C5",
+        "rows": [
+         "Driver"
+        ],
+        "cols": [],
+        "filters": [],
+        "then": [
+         "Pivot values: Sum of Fare"
+        ]
+       }
+      }
+     },
+     "explain": "<p>Ben has 52 and Sia has 26.</p>"
+    }
+   ],
+   "remember": [
+    "Put the groups in Rows and the number in Values.",
+    "A PivotTable never changes your list. Try things, you cannot break it."
+   ]
+  },
+  {
+   "id": "rows-and-columns-together",
+   "lesson": "rows-and-columns-together",
+   "title": "Rows and columns",
+   "intro": "<p>Two fields give you a table with a number for each pair.</p>",
+   "terms": [
+    {
+     "term": "Columns",
+     "say": "The box for a second field. Its groups go across the top.",
+     "eg": "Rider in Columns"
+    }
+   ],
+   "steps": [
+    "Put the longer list of groups in Rows.",
+    "Put the shorter one in Columns.",
+    "Read the cell where a row and a column meet."
+   ],
+   "images": [
+    {
+     "src": "data-course/rows-and-columns.svg",
+     "alt": "A PivotTable with stations down the side and riders across the top. The cell where Harbour and Visitor meet shows 78",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Clubs on two days",
+    "intro": "<p>Find the number for Art on Friday.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Club",
+      "B1": "Day",
+      "C1": "Pupils",
+      "A2": "Art",
+      "B2": "Mon",
+      "C2": "12",
+      "A3": "Art",
+      "B3": "Fri",
+      "C3": "18",
+      "A4": "Chess",
+      "B4": "Mon",
+      "C4": "9",
+      "A5": "Chess",
+      "B5": "Fri",
+      "C5": "6",
+      "A6": "Drama",
+      "B6": "Fri",
+      "C6": "15"
+     },
+     "cols": 4,
+     "rows": 7,
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "widths": {
+      "A": 72,
+      "B": 60,
+      "C": 68
+     },
+     "adv": [
+      "pivot"
+     ],
+     "state": {
+      "pivot": {
+       "from": "A1:C6",
+       "rows": [
+        "Club"
+       ],
+       "values": [
+        "Sum of Pupils"
+       ],
+       "cols": [
+        "Day"
+       ]
+      }
+     }
+    },
+    "explain": [
+     "Art on Friday has 18 pupils.",
+     "Drama on Monday is empty: there is no Drama on Monday."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "20 groups in Columns",
+     "why": "The table is too wide to read.",
+     "right": "Put them in Rows"
+    },
+    {
+     "wrong": "Reading an empty cell as a mistake",
+     "why": "It means that there are no such rows.",
+     "right": "Say: none"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "City or airport?",
+     "task": "<p>Put <strong>Driver</strong> in Rows, <strong>Trip</strong> in Columns and the total <strong>Fare</strong> in Values.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Driver",
+       "B1": "Trip",
+       "C1": "Fare",
+       "A2": "Ben",
+       "B2": "City",
+       "C2": "10",
+       "A3": "Ben",
+       "B3": "Airport",
+       "C3": "42",
+       "A4": "Sia",
+       "B4": "City",
+       "C4": "14",
+       "A5": "Sia",
+       "B5": "City",
+       "C5": "12"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 60
+      },
+      "adv": [
+       "pivot"
+      ]
+     },
+     "solution": {
+      "cells": {
+       "A1": "Driver",
+       "B1": "Trip",
+       "C1": "Fare",
+       "A2": "Ben",
+       "B2": "City",
+       "C2": "10",
+       "A3": "Ben",
+       "B3": "Airport",
+       "C3": "42",
+       "A4": "Sia",
+       "B4": "City",
+       "C4": "14",
+       "A5": "Sia",
+       "B5": "City",
+       "C5": "12"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 60
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C5",
+        "rows": [
+         "Driver"
+        ],
+        "cols": [
+         "Trip"
+        ],
+        "filters": [],
+        "then": [
+         "Pivot values: Sum of Fare"
+        ]
+       }
+      }
+     },
+     "explain": "<p>Sia has 26 for City and nothing for Airport.</p>"
+    }
+   ],
+   "remember": [
+    "Rows go down, Columns go across. Put the longer list of groups in Rows.",
+    "An empty cell means that there are no rows for these two groups."
+   ]
+  },
+  {
+   "id": "sum-count-or-average",
+   "lesson": "sum-count-or-average",
+   "title": "Sum, Count and Average",
+   "intro": "<p>The question tells you which calculation to use.</p>",
+   "terms": [
+    {
+     "term": "Value Field Settings",
+     "say": "The box where you choose Sum, Count or Average.",
+     "eg": "Average of Minutes"
+    }
+   ],
+   "steps": [
+    "How much in total? Use Sum.",
+    "How many? Use Count.",
+    "How much for one? Use Average.",
+    "Change it in Value Field Settings."
+   ],
+   "images": [
+    {
+     "src": "data-course/sum-count-average.svg",
+     "alt": "Three questions for the same five visitor trips. Sum: 194 minutes in total. Count: 5 trips. Average: 38.8 minutes for one trip",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "mouse": "Right-click a number in the PivotTable and choose <strong>Value Field Settings</strong>.",
+    "note": "<strong>Google Sheets:</strong> choose the calculation in the menu under <strong>Summarize by</strong>."
+   },
+   "example": {
+    "title": "Three ways to look at a club",
+    "intro": "<p>Change <strong>Sum</strong> to <strong>Average</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Club",
+      "B1": "Day",
+      "C1": "Pupils",
+      "A2": "Art",
+      "B2": "Mon",
+      "C2": "12",
+      "A3": "Art",
+      "B3": "Fri",
+      "C3": "18",
+      "A4": "Chess",
+      "B4": "Mon",
+      "C4": "9",
+      "A5": "Chess",
+      "B5": "Fri",
+      "C5": "6",
+      "A6": "Drama",
+      "B6": "Fri",
+      "C6": "15"
+     },
+     "cols": 4,
+     "rows": 7,
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "widths": {
+      "A": 72,
+      "B": 60,
+      "C": 68
+     },
+     "adv": [
+      "pivot"
+     ],
+     "state": {
+      "pivot": {
+       "from": "A1:C6",
+       "rows": [
+        "Club"
+       ],
+       "values": [
+        "Sum of Pupils"
+       ]
+      }
+     }
+    },
+    "explain": [
+     "Art has a Sum of 30, a Count of 2 and an Average of 15."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A Sum of ages",
+     "why": "The total of all ages means nothing.",
+     "right": "Average of Age"
+    },
+    {
+     "wrong": "Count of Fare when you want the money",
+     "why": "There is text in the Fare column.",
+     "right": "Clean the column, Refresh, choose Sum"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The average fare",
+     "task": "<p>Change the PivotTable so that it shows the <strong>average</strong> fare.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Driver",
+       "B1": "Trip",
+       "C1": "Fare",
+       "A2": "Ben",
+       "B2": "City",
+       "C2": "10",
+       "A3": "Ben",
+       "B3": "Airport",
+       "C3": "42",
+       "A4": "Sia",
+       "B4": "City",
+       "C4": "14",
+       "A5": "Sia",
+       "B5": "City",
+       "C5": "12"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 60
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C5",
+        "rows": [
+         "Driver"
+        ],
+        "values": [
+         "Sum of Fare"
+        ]
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Driver",
+       "B1": "Trip",
+       "C1": "Fare",
+       "A2": "Ben",
+       "B2": "City",
+       "C2": "10",
+       "A3": "Ben",
+       "B3": "Airport",
+       "C3": "42",
+       "A4": "Sia",
+       "B4": "City",
+       "C4": "14",
+       "A5": "Sia",
+       "B5": "City",
+       "C5": "12"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 60
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C5",
+        "rows": [
+         "Driver"
+        ],
+        "cols": [],
+        "filters": [],
+        "then": [
+         "Pivot values: Average of Fare"
+        ]
+       }
+      }
+     },
+     "explain": "<p>Ben has an average of 26 and Sia has 13.</p>"
+    }
+   ],
+   "remember": [
+    "Sum answers “how much?”, Count answers “how many?” and Average answers “how much for one?”.",
+    "If you see Count but you want Sum, look for text in the number column."
+   ]
+  },
+  {
+   "id": "show-values-as-a-percentage",
+   "lesson": "show-values-as-a-percentage",
+   "title": "Percentages in a PivotTable",
+   "intro": "<p>A percentage shows how big a part is.</p>",
+   "terms": [
+    {
+     "term": "Show Values As",
+     "say": "Shows each number as a percentage of a total.",
+     "eg": "40% of all trips"
+    }
+   ],
+   "steps": [
+    "Right-click a number.",
+    "Choose Show Values As.",
+    "Choose % of Grand Total for a part of everything.",
+    "Choose % of Row Total for a part of one row."
+   ],
+   "images": [
+    {
+     "src": "data-course/percent-of-what.svg",
+     "alt": "Two tables of the same trips. In % of Grand Total, all the cells together make 100%. In % of Row Total, each row makes 100%: Harbour 75% and 25%, Park 90% and 10%",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "Right-click a number > Show Values As > % of Grand Total",
+    "note": "<strong>Google Sheets:</strong> in the Values part of the pivot table editor, open the menu under <strong>Show as</strong>."
+   },
+   "example": {
+    "title": "The size of each club",
+    "intro": "<p>The numbers are a part of all 60 pupils.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Club",
+      "B1": "Day",
+      "C1": "Pupils",
+      "A2": "Art",
+      "B2": "Mon",
+      "C2": "12",
+      "A3": "Art",
+      "B3": "Fri",
+      "C3": "18",
+      "A4": "Chess",
+      "B4": "Mon",
+      "C4": "9",
+      "A5": "Chess",
+      "B5": "Fri",
+      "C5": "6",
+      "A6": "Drama",
+      "B6": "Fri",
+      "C6": "15"
+     },
+     "cols": 4,
+     "rows": 7,
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "widths": {
+      "A": 72,
+      "B": 60,
+      "C": 68
+     },
+     "adv": [
+      "pivot"
+     ],
+     "state": {
+      "pivot": {
+       "from": "A1:C6",
+       "rows": [
+        "Club"
+       ],
+       "values": [
+        "Sum of Pupils"
+       ],
+       "then": [
+        "Show Sum of Pupils as % of Grand Total"
+       ]
+      }
+     }
+    },
+    "explain": [
+     "Art has 50% of the pupils. Chess and Drama have 25% each."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“90% are in summer”",
+     "why": "90% of what?",
+     "right": "“90% of the trips from Park are in summer”"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "The part of each driver",
+     "task": "<p>Show the fares as <strong>% of Grand Total</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Driver",
+       "B1": "Trip",
+       "C1": "Fare",
+       "A2": "Ben",
+       "B2": "City",
+       "C2": "10",
+       "A3": "Ben",
+       "B3": "Airport",
+       "C3": "20",
+       "A4": "Sia",
+       "B4": "City",
+       "C4": "6",
+       "A5": "Sia",
+       "B5": "City",
+       "C5": "4"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 60
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C5",
+        "rows": [
+         "Driver"
+        ],
+        "values": [
+         "Sum of Fare"
+        ]
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Driver",
+       "B1": "Trip",
+       "C1": "Fare",
+       "A2": "Ben",
+       "B2": "City",
+       "C2": "10",
+       "A3": "Ben",
+       "B3": "Airport",
+       "C3": "20",
+       "A4": "Sia",
+       "B4": "City",
+       "C4": "6",
+       "A5": "Sia",
+       "B5": "City",
+       "C5": "4"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 60
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C5",
+        "rows": [
+         "Driver"
+        ],
+        "cols": [],
+        "filters": [],
+        "then": [
+         "Show Sum of Fare as % of Grand Total"
+        ],
+        "values": [
+         "Sum of Fare"
+        ]
+       }
+      }
+     },
+     "explain": "<p>Ben has 30 of 40, which is 75%. Sia has 25%.</p>"
+    }
+   ],
+   "remember": [
+    "Always say what the percentage is a part of: all the trips, or the trips of one station."
+   ]
+  },
+  {
+   "id": "filters-and-slicers",
+   "lesson": "filters-and-slicers",
+   "title": "Filters and slicers",
+   "intro": "<p>Look at a part of the data without a new PivotTable.</p>",
+   "terms": [
+    {
+     "term": "Slicer",
+     "say": "A box with one button for each group. Click a button to filter the PivotTable.",
+     "eg": "Member | Visitor"
+    }
+   ],
+   "steps": [
+    "Click the PivotTable.",
+    "Choose Insert Slicer and tick a field.",
+    "Click a button in the slicer.",
+    "Click Clear Filters to see everything again."
+   ],
+   "images": [
+    {
+     "src": "data-course/slicer-buttons.svg",
+     "alt": "A slicer with the buttons Member and Visitor. Member is on, and the PivotTable beside it shows only the trips of members",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "PivotTable Analyze > Filter > Insert Slicer",
+    "note": "To choose two buttons, hold <strong>Ctrl</strong> (Mac: <strong>Command</strong>). <strong>Google Sheets:</strong> Data &gt; Add a slicer."
+   },
+   "example": {
+    "title": "One day at a time",
+    "intro": "<p>Click <strong>Mon</strong> in the slicer.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Club",
+      "B1": "Day",
+      "C1": "Pupils",
+      "A2": "Art",
+      "B2": "Mon",
+      "C2": "12",
+      "A3": "Art",
+      "B3": "Fri",
+      "C3": "18",
+      "A4": "Chess",
+      "B4": "Mon",
+      "C4": "9",
+      "A5": "Chess",
+      "B5": "Fri",
+      "C5": "6",
+      "A6": "Drama",
+      "B6": "Fri",
+      "C6": "15"
+     },
+     "cols": 4,
+     "rows": 7,
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "widths": {
+      "A": 72,
+      "B": 60,
+      "C": 68
+     },
+     "adv": [
+      "pivot",
+      "slicer"
+     ],
+     "state": {
+      "pivot": {
+       "from": "A1:C6",
+       "rows": [
+        "Club"
+       ],
+       "values": [
+        "Sum of Pupils"
+       ],
+       "then": [
+        "Slicer Day"
+       ]
+      }
+     }
+    },
+    "explain": [
+     "On Monday, Art has 12 pupils and Chess has 9. The Grand Total is 21."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Sharing a table with a filter that nobody sees",
+     "why": "People think that it is all the data.",
+     "right": "Leave the slicer on the page, or write it in the title"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "Only the city",
+     "task": "<p>Add a slicer for <strong>Trip</strong> and show only <strong>City</strong>.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Driver",
+       "B1": "Trip",
+       "C1": "Fare",
+       "A2": "Ben",
+       "B2": "City",
+       "C2": "10",
+       "A3": "Ben",
+       "B3": "Airport",
+       "C3": "42",
+       "A4": "Sia",
+       "B4": "City",
+       "C4": "14",
+       "A5": "Sia",
+       "B5": "City",
+       "C5": "12"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 60
+      },
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C5",
+        "rows": [
+         "Driver"
+        ],
+        "values": [
+         "Sum of Fare"
+        ]
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Driver",
+       "B1": "Trip",
+       "C1": "Fare",
+       "A2": "Ben",
+       "B2": "City",
+       "C2": "10",
+       "A3": "Ben",
+       "B3": "Airport",
+       "C3": "42",
+       "A4": "Sia",
+       "B4": "City",
+       "C4": "14",
+       "A5": "Sia",
+       "B5": "City",
+       "C5": "12"
+      },
+      "cols": 4,
+      "rows": 6,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 60
+      },
+      "adv": [
+       "pivot",
+       "slicer"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C5",
+        "rows": [
+         "Driver"
+        ],
+        "cols": [],
+        "filters": [],
+        "then": [
+         "Slicer Trip",
+         "Slicer Trip shows City"
+        ],
+        "values": [
+         "Sum of Fare"
+        ]
+       }
+      }
+     },
+     "explain": "<p>Ben has 10 and Sia has 26.</p>"
+    }
+   ],
+   "remember": [
+    "Before you read a PivotTable, check the filter. Is a part of the data hidden?"
+   ]
+  },
+  {
+   "id": "refresh-and-check-the-total",
+   "lesson": "refresh-and-check-the-total",
+   "title": "Refresh and check",
+   "intro": "<p>A PivotTable can be out of date, or miss rows.</p>",
+   "terms": [
+    {
+     "term": "Refresh",
+     "say": "Tells the PivotTable to read the list again.",
+     "eg": "PivotTable Analyze > Refresh"
+    },
+    {
+     "term": "Grand Total",
+     "say": "The number at the end of a PivotTable, for all the groups together.",
+     "eg": "Grand Total: 1000"
+    }
+   ],
+   "steps": [
+    "Choose Refresh after each change in the list.",
+    "Check that the data source has all the rows.",
+    "Compare the Grand Total with a SUM."
+   ],
+   "images": [
+    {
+     "src": "data-course/refresh-the-copy.svg",
+     "alt": "The list says 330 but the PivotTable still says 300. After Refresh, both say 330",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "excel": {
+    "path": "PivotTable Analyze > Data > Refresh",
+    "win": "Alt + F5",
+    "note": "You can also right-click the PivotTable and choose Refresh. Some newer versions refresh by themselves. <strong>Google Sheets</strong> updates a pivot table by itself."
+   },
+   "example": {
+    "title": "A new number",
+    "intro": "<p>Change <strong>C2</strong> to 20. Then click <strong>Refresh</strong>.</p>",
+    "sheet": {
+     "cells": {
+      "A1": "Club",
+      "B1": "Day",
+      "C1": "Pupils",
+      "A2": "Art",
+      "B2": "Mon",
+      "C2": "12",
+      "A3": "Art",
+      "B3": "Fri",
+      "C3": "18",
+      "A4": "Chess",
+      "B4": "Mon",
+      "C4": "9",
+      "A5": "Chess",
+      "B5": "Fri",
+      "C5": "6",
+      "A6": "Drama",
+      "B6": "Fri",
+      "C6": "15"
+     },
+     "cols": 4,
+     "rows": 7,
+     "bold": [
+      "A1",
+      "B1",
+      "C1"
+     ],
+     "widths": {
+      "A": 72,
+      "B": 60,
+      "C": 68
+     },
+     "adv": [
+      "pivot"
+     ],
+     "state": {
+      "pivot": {
+       "from": "A1:C6",
+       "rows": [
+        "Club"
+       ],
+       "values": [
+        "Sum of Pupils"
+       ]
+      }
+     }
+    },
+    "explain": [
+     "Art changes from 30 to 38, but only after Refresh."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing a new row under the list and refreshing",
+     "why": "The row is outside the data source.",
+     "right": "Change Data Source, or use an Excel table"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Medium",
+     "title": "One more trip",
+     "task": "<p>The last trip is not in the PivotTable. Make it use the whole list.</p>",
+     "starter": {
+      "cells": {
+       "A1": "Driver",
+       "B1": "Trip",
+       "C1": "Fare",
+       "A2": "Ben",
+       "B2": "City",
+       "C2": "10",
+       "A3": "Ben",
+       "B3": "Airport",
+       "C3": "42",
+       "A4": "Sia",
+       "B4": "City",
+       "C4": "14",
+       "A5": "Sia",
+       "B5": "City",
+       "C5": "12",
+       "A6": "Ben",
+       "B6": "City",
+       "C6": "8"
+      },
+      "cols": 4,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 60
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C5",
+        "rows": [
+         "Driver"
+        ],
+        "values": [
+         "Sum of Fare"
+        ]
+       }
+      }
+     },
+     "solution": {
+      "cells": {
+       "A1": "Driver",
+       "B1": "Trip",
+       "C1": "Fare",
+       "A2": "Ben",
+       "B2": "City",
+       "C2": "10",
+       "A3": "Ben",
+       "B3": "Airport",
+       "C3": "42",
+       "A4": "Sia",
+       "B4": "City",
+       "C4": "14",
+       "A5": "Sia",
+       "B5": "City",
+       "C5": "12",
+       "A6": "Ben",
+       "B6": "City",
+       "C6": "8"
+      },
+      "cols": 4,
+      "rows": 7,
+      "bold": [
+       "A1",
+       "B1",
+       "C1"
+      ],
+      "widths": {
+       "A": 72,
+       "B": 80,
+       "C": 60
+      },
+      "adv": [
+       "pivot"
+      ],
+      "state": {
+       "pivot": {
+        "from": "A1:C6",
+        "rows": [
+         "Driver"
+        ],
+        "cols": [],
+        "filters": [],
+        "then": [],
+        "values": [
+         "Sum of Fare"
+        ]
+       }
+      }
+     },
+     "explain": "<p>Ben has 60 now, and the Grand Total is 86.</p>"
+    }
+   ],
+   "remember": [
+    "After a change in the list, choose Refresh.",
+    "Compare the Grand Total with a SUM of the list. They must be the same."
+   ]
+  }
+ ]
+}

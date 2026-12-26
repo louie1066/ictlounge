@@ -37,7 +37,7 @@
     if (!t.q) return "Type the question.";
     if (t.options.length < 2) return "Type at least 2 answers.";
     if (t.correct < 0) return "Choose which answer is right.";
-    if (new Set(t.options.map((o) => o.toLowerCase())).size < t.options.length) return "Two answers are the same.";
+    if (new Set(t.options.map((o) => (o.length <= 3 ? o : o.toLowerCase()))).size < t.options.length) return "Two answers are the same.";   // short ones keep capitals: BB, Bb and bb are different
     return "";
   }
   const stateOf = (q) => (problem(q) ? "Not finished" : q.check ? "Check this" : "Ready");
@@ -176,7 +176,7 @@
     return { q: q, options: options, correct: correct, secs: find(/^(time|seconds|secs|timer)\b/), explain: find(/^(explanation|explain|reason|why|feedback)\b/) };
   }
   function whichIsRight(value, options) {   // "B", "2", or the answer's own words. The words win, so an answer that is itself a number still works.
-    const v = value.toLowerCase(), words = options.findIndex((o) => o && o.toLowerCase() === v), k = /^[a-d]$/.test(v) ? v.charCodeAt(0) - 97 : /^[1-4]$/.test(v) ? Number(v) - 1 : -1;
+    const v = value.toLowerCase(), exact = options.indexOf(value), words = exact >= 0 && value ? exact : options.findIndex((o) => o && o.toLowerCase() === v), k = /^[a-d]$/.test(v) ? v.charCodeAt(0) - 97 : /^[1-4]$/.test(v) ? Number(v) - 1 : -1;
     return words >= 0 ? words : k >= 0 && options[k] ? k : -1;
   }
   function importCsv(text) {
@@ -236,28 +236,79 @@
     open = -1; draw();
   }
   const mix = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  // Ready-made questions: choosing a part of the site loads its units (quiz-sets/<part>.json, made by generate.py) into the second list.
-  let units = [];
-  $("[data-ready-part]").addEventListener("change", async (e) => {
-    const part = e.target.value, pick = $("[data-ready-pick]"), option = (v, text) => '<option value="' + v + '">' + esc(text) + "</option>";
-    units = []; pick.disabled = true; pick.innerHTML = option("", part ? "Loading..." : "Choose a part of the site first");
-    if (!part) return;
-    try {
-      const r = await fetch("quiz-sets/" + part + ".json"); if (!r.ok) throw new Error("load");
-      const all = await r.json(); if (e.target.value !== part) return;   // another part was chosen while this one was loading
-      units = all; const total = all.reduce((n, u) => n + u.qs.length, 0);
-      pick.innerHTML = (all.length > 1 ? option("all", "All of them (" + total + " questions)") : "") + all.map((u, i) => option(i, u.n + " (" + u.qs.length + ")")).join(""); pick.disabled = false;
-    } catch (err) { if (e.target.value === part) { e.target.value = ""; pick.innerHTML = option("", "Choose a part of the site first"); say("The questions could not be loaded. Check your internet connection.", true); } }
+  // Ready-made questions. quiz-sets/units.json lists every unit, so the filter works before any questions are loaded. The questions
+  // of a part (quiz-sets/<part>.json) are fetched only when they are needed. Both are made by generate.py. A ticked unit is "part/number".
+  const unitBox = $("[data-ready-units]"), chosenBox = $("[data-ready-chosen]"), ticked = new Set(), sets = {};
+  let parts = null, shown = [];
+  const getJson = async (name) => { const r = await fetch("quiz-sets/" + name + ".json"); if (!r.ok) throw new Error("load"); return r.json(); };
+  const unitOf = (id) => { const cut = id.lastIndexOf("/"), p = parts.find((x) => x.k === id.slice(0, cut)); return { part: p, name: p.u[id.slice(cut + 1)][0], at: Number(id.slice(cut + 1)) }; };
+  const levelBox = $("[data-ready-level]"), subjectBox = $("[data-ready-subject]"), partBox = $("[data-ready-part]"), coreBox = $("[data-ready-core]");
+  const allGroups = [...partBox.querySelectorAll("optgroup")].map((g) => g.cloneNode(true));
+  const fits = (level, subject) => (!levelBox.value || level === levelBox.value) && (!subjectBox.value || subject === subjectBox.value);
+  function listParts() {   // the part list offers only what matches the level and subject (rebuilt, because iPhones cannot hide an option)
+    const was = partBox.value;
+    partBox.querySelectorAll("optgroup").forEach((g) => g.remove());
+    allGroups.forEach((group) => {
+      const g = group.cloneNode(true);
+      g.querySelectorAll("option").forEach((o) => { if (!fits(o.dataset.level, o.dataset.subject)) o.remove(); });
+      if (g.children.length) partBox.appendChild(g);
+    });
+    partBox.value = [...partBox.options].some((o) => o.value === was) ? was : "";
+  }
+  async function filterUnits() {   // shows only the units that match the chosen part and every typed word
+    const words = $("[data-ready-find]").value.toLowerCase().split(/\s+/).filter(Boolean), note = $("[data-ready-note]");
+    if (!parts) { try { parts = await getJson("units"); } catch (e) { note.textContent = "The list of units could not be loaded. Check your internet connection."; return; } return filterUnits(); }
+    const part = partBox.value, ask = part || levelBox.value || subjectBox.value || words.join("").length > 1, core = coreBox.checked; shown = [];
+    unitBox.innerHTML = !ask ? "" : parts.filter((p) => fits(p.l, p.s) && (!part || p.k === part)).map((p) => {
+      const rows = p.u.map((u, i) => ({ id: p.k + "/" + i, name: u[0], n: core && u.length > 2 ? u[2] : u[1] })).filter((u) => words.every((w) => (p.p + " " + u.name).toLowerCase().includes(w)));
+      shown = shown.concat(rows.map((u) => u.id));
+      return rows.length ? "<strong>" + esc(p.p + (p.note ? " (" + p.note + ")" : "")) + "</strong>" + rows.map((u) => '<label class="bb-check"><input type="checkbox" value="' + esc(u.id) + '"' + (ticked.has(u.id) ? " checked" : "") + "><span>" + esc(u.name) + " <small>(" + u.n + ")</small></span></label>").join("") : "";
+    }).join("");
+    unitBox.hidden = !shown.length; unitBox.scrollTop = 0;
+    note.textContent = !ask ? "Choose a level, subject or part of the site, or type a word. Then tick one or more units." : shown.length ? BQ.plural(shown.length, "unit") + " found. The number of questions is in brackets." : "No units found. Try another word, or choose Any level, Any subject and Any part of the site.";
+    drawChosen();
+  }
+  function drawChosen() {   // the ticked units stay in view, whatever the filter shows
+    const more = shown.filter((id) => !ticked.has(id)).length;
+    chosenBox.innerHTML = [...ticked].map((id) => { const u = unitOf(id); return '<button type="button" class="pdf-small" data-untick="' + esc(id) + '" aria-label="Remove ' + esc(u.part.p + ", " + u.name) + '">' + esc(u.part.p + ": " + u.name) + ' <span aria-hidden="true">&times;</span></button>'; }).join("") +
+      (shown.length > 1 && more ? '<button type="button" class="pdf-small" data-tick-all>Tick all ' + shown.length + " shown</button>" : "") + (ticked.size > 1 ? '<button type="button" class="pdf-small" data-untick-all>Untick all</button>' : "");
+    chosenBox.hidden = !chosenBox.innerHTML;
+    // "Core only" shows when a subject with Core and Supplement questions is listed or ticked.
+    $("[data-ready-core-row]").hidden = !shown.concat([...ticked]).some((id) => unitOf(id).part.note);
+  }
+  [levelBox, subjectBox].forEach((box) => box.addEventListener("change", () => { listParts(); filterUnits(); }));
+  partBox.addEventListener("change", filterUnits);
+  coreBox.addEventListener("change", filterUnits);
+  $("[data-ready-find]").addEventListener("input", filterUnits);
+  unitBox.addEventListener("change", (e) => { if (e.target.checked) ticked.add(e.target.value); else ticked.delete(e.target.value); drawChosen(); });
+  chosenBox.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.untick) ticked.delete(b.dataset.untick); else if ("tickAll" in b.dataset) shown.forEach((id) => ticked.add(id)); else ticked.clear();
+    unitBox.querySelectorAll("input").forEach((x) => { x.checked = ticked.has(x.value); }); drawChosen();
+    (chosenBox.querySelector("button") || $("[data-ready-find]")).focus();
   });
-  $("[data-ready]").addEventListener("click", () => {
-    const part = $("[data-ready-part]"), pick = $("[data-ready-pick]").value, n = Number($("[data-ready-count]").value);
-    if (!part.value) return say("Choose a part of the site first.", true);
-    if (!units.length) return say("The questions are still loading. Try again in a moment.", true);
-    const key = (q, right) => JSON.stringify([q, right]), used = new Set(quiz.questions.map((q) => key(q.q, q.options[q.correct])));
-    const left = (pick === "all" ? units.flatMap((u) => u.qs) : units[pick].qs).filter((x) => !used.has(key(x.q, x.c))), some = mix(left).slice(0, n);
-    if (!some.length) return say("All of these questions are already in your quiz. Choose another unit or section.", true);
-    if (!quiz.title) quiz.title = (pick === "all" ? part.options[part.selectedIndex].text : units[pick].n.replace(/^\d+\. /, "")).slice(0, 80);
-    add(some.map((x) => { const q = blank(); q.q = x.q; q.explain = x.e; if (x.s) q.secs = Math.max(q.secs, x.s); const o = x.w ? mix([x.c].concat(x.w)) : ["True", "False"]; q.options = o.concat(["", "", "", ""]).slice(0, 4); q.correct = o.indexOf(x.c); return q; }), []);
+  $("[data-ready]").addEventListener("click", async (e) => {
+    const units = [...ticked].map(unitOf), n = Math.min(Number($("[data-ready-count]").value), room()), button = e.target;
+    if (!units.length) return say("Tick at least one unit first.", true);
+    if (n < 1) return say("Your quiz already has " + MAX + " questions, which is the most.", true);
+    button.disabled = true;
+    try { await Promise.all([...new Set(units.map((u) => u.part.k))].map(async (k) => { sets[k] = sets[k] || await getJson(k); })); }
+    catch (err) { return say("The questions could not be loaded. Check your internet connection.", true); } finally { button.disabled = false; }
+    // One question is taken from each unit in turn until there are enough, so a big unit cannot crowd out a small one.
+    const key = (q, right) => JSON.stringify([q, right]), used = new Set(quiz.questions.map((q) => key(q.q, q.options[q.correct]))), some = [];
+    let piles = mix(units).map((u) => mix(sets[u.part.k][u.at].qs.filter((q) => !(coreBox.checked && q.x))));
+    while (some.length < n && piles.length) {
+      piles = piles.filter((pile) => {
+        while (pile.length && used.has(key(pile[pile.length - 1].q, pile[pile.length - 1].c))) pile.pop();
+        if (!pile.length) return false;
+        if (some.length < n) { const x = pile.pop(); used.add(key(x.q, x.c)); some.push(x); }
+        return true;
+      });
+    }
+    if (!some.length) return say("All of these questions are already in your quiz. Tick another unit.", true);
+    if (!quiz.title) quiz.title = (units.length === 1 ? units[0].name.replace(/^\d+\. /, "") : units.every((u) => u.part === units[0].part) ? units[0].part.p + " revision" : "Mixed revision").slice(0, 80);
+    add(mix(some).map((x) => { const q = blank(); q.q = x.q; q.explain = x.e; if (x.s) q.secs = Math.max(q.secs, x.s); const o = x.w ? mix([x.c].concat(x.w)) : ["True", "False"]; q.options = o.concat(["", "", "", ""]).slice(0, 4); q.correct = o.indexOf(x.c); return q; }), []);
+    if (some.length < Number($("[data-ready-count]").value)) say(BQ.plural(some.length, "question") + " added. " + (room() ? "There are no more in the units you ticked." : "A quiz can have " + MAX + " at most."));
   });
   $("[data-clear]").addEventListener("click", () => { undoAll = quiz; quiz = { title: "", questions: [] }; open = 0; draw("textarea"); say("Started a new quiz."); $("[data-undo-all]").hidden = false; });
   let undoAll = null;

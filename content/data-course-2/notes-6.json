@@ -1,0 +1,712 @@
+{
+ "title": "Section 6 notes: Describe Data with Statistics",
+ "summary": "Step-by-step notes for Section 6: mean and median, quartiles, standard deviation, box plots, the normal curve and outliers, worked out with SQL on 100,000 bike trips.",
+ "concepts": [
+  {
+   "id": "median",
+   "lesson": "mean-or-median",
+   "title": "Mean or median?",
+   "intro": "<p>The <strong>mean</strong> uses every value, so a few big ones pull it up. The <strong>median</strong> is the value in the middle, and it stays calm.</p>",
+   "terms": [
+    {
+     "term": "Median",
+     "say": "The number in the middle when you put the values in order."
+    },
+    {
+     "term": "Skewed data",
+     "say": "Most values are close together, and a few are far away on one side."
+    },
+    {
+     "term": "OFFSET",
+     "say": "Skips this many rows before it shows the first one."
+    }
+   ],
+   "steps": [
+    "Look at the shape with a histogram.",
+    "Work out the mean and the median.",
+    "Close together: use the mean. Far apart: the data is skewed, so use the median for “normal”."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/skewed-trips.svg",
+     "alt": "A histogram of all trips in bins of 4 minutes. Most trips take 8 to 24 minutes. A long tail goes to the right, up to 90 minutes and more. The median, 19, is near the high part. The mean, 25.5, is further right."
+    }
+   ],
+   "example": {
+    "title": "the median of all trips",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT minutes",
+     "FROM trips",
+     "WHERE minutes IS NOT NULL",
+     "ORDER BY minutes",
+     "LIMIT 1 OFFSET 49750;"
+    ],
+    "explain": [
+     "19 minutes. The mean is 25.5."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "LIMIT 1 OFFSET 50000",
+     "why": "500 rows have no minutes, so the middle of 99,500 is 49,750.",
+     "right": "LIMIT 1 OFFSET 49750"
+    },
+    {
+     "wrong": "“The typical trip takes 25.5 minutes.”",
+     "why": "Most trips are shorter than this.",
+     "right": "“Half of the trips are shorter than 19 minutes.”"
+    }
+   ],
+   "remember": [
+    "A few very big values pull the mean up. The median stays where it is.",
+    "If the mean is much bigger than the median, the data is skewed.",
+    "For “a normal trip”, use the median. For totals and money, use the mean."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Mean and maximum",
+     "task": "<p>Show the mean and the longest trip of Beach (station 10).</p>",
+     "starter": [
+      "-- Beach"
+     ],
+     "solution": [
+      "SELECT AVG(minutes),",
+      "  MAX(minutes)",
+      "FROM trips",
+      "WHERE station_id = 10;"
+     ],
+     "explain": "<ul><li>The mean is about 28 minutes.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A histogram of the repair costs",
+     "task": "<p>Make bins of 10 for the cost. CAST(cost / 10 AS INTEGER) * 10 gives the bin.</p>",
+     "starter": [
+      "-- Histogram of costs"
+     ],
+     "solution": [
+      "SELECT",
+      "  CAST(cost / 10 AS INTEGER)",
+      "    * 10 AS bin,",
+      "  COUNT(*) AS repairs",
+      "FROM repairs",
+      "GROUP BY bin;"
+     ],
+     "explain": "<ul><li>Most repairs cost 10 to 30, and there is a tail to the right.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The middle temperature",
+     "task": "<p>Find the median max_temp. There are 699 days, so skip 349.</p>",
+     "starter": [
+      "-- Median temperature"
+     ],
+     "solution": [
+      "SELECT max_temp",
+      "FROM weather",
+      "ORDER BY max_temp",
+      "LIMIT 1 OFFSET 349;"
+     ],
+     "explain": "<ul><li>699 is an odd number, so there is exactly one value in the middle.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "quarters",
+   "lesson": "quartiles",
+   "title": "Quartiles and IQR",
+   "intro": "<p><strong>Quartiles</strong> cut the ordered data into four equal parts. The <strong>IQR</strong> is Q3 minus Q1, the width of the middle half.</p>",
+   "terms": [
+    {
+     "term": "Quartiles",
+     "say": "Three values that cut the ordered data into four equal parts: Q1, the median and Q3."
+    },
+    {
+     "term": "IQR",
+     "say": "Interquartile range: Q3 minus Q1. It is the width of the middle half."
+    }
+   ],
+   "steps": [
+    "Leave out NULL and sort.",
+    "Skip a quarter for Q1, half for the median, three quarters for Q3.",
+    "Or use NTILE(4) and take the largest value of each part."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/quartiles.svg",
+     "alt": "Quartiles. 99,500 trips stand in order from short to long, cut into four parts of 24,875 trips each. Q1 is 13 minutes, the median is 19, Q3 is 33. The two parts in the middle are the middle half."
+    }
+   ],
+   "example": {
+    "title": "four parts",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "WITH parts AS (",
+     "  SELECT minutes,",
+     "    NTILE(4) OVER (",
+     "      ORDER BY minutes)",
+     "      AS part",
+     "  FROM trips",
+     "  WHERE minutes IS NOT NULL)",
+     "SELECT part, MAX(minutes)",
+     "FROM parts",
+     "GROUP BY part;"
+    ],
+    "explain": [
+     "13, 19, 33 and the longest trip."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“All trips take 13 to 33 minutes.”",
+     "why": "Only the middle half does.",
+     "right": "“Half of the trips take 13 to 33 minutes.”"
+    },
+    {
+     "wrong": "Keep the NULLs in the step",
+     "why": "They are sorted first, so all the positions are wrong.",
+     "right": "WHERE minutes IS NOT NULL"
+    }
+   ],
+   "remember": [
+    "Half of all the values are between Q1 and Q3.",
+    "The IQR does not change much if one value is wrong.",
+    "Take out NULL before you count positions."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Q3 of the rain",
+     "task": "<p>Show the rain_mm in place 525 of the 699 days (skip 524).</p>",
+     "starter": [
+      "-- Q3 of the rain"
+     ],
+     "solution": [
+      "SELECT rain_mm",
+      "FROM weather",
+      "ORDER BY rain_mm",
+      "LIMIT 1 OFFSET 524;"
+     ],
+     "explain": "<ul><li>Q1 and the median are both 0, because most days are dry.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Quarters at University",
+     "task": "<p>Show the four parts of the trips from University (station 6), with the smallest and the largest minutes.</p>",
+     "starter": [
+      "-- University"
+     ],
+     "solution": [
+      "WITH parts AS (",
+      "  SELECT minutes,",
+      "    NTILE(4) OVER (",
+      "      ORDER BY minutes)",
+      "      AS part",
+      "  FROM trips",
+      "  WHERE station_id = 6",
+      "    AND minutes IS NOT NULL)",
+      "SELECT part, MIN(minutes),",
+      "  MAX(minutes)",
+      "FROM parts",
+      "GROUP BY part;"
+     ],
+     "explain": "<ul><li>Mostly members ride here, so the trips are short.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The longest tenth",
+     "task": "<p>How long is the shortest trip in the longest 10%? Use NTILE(10), and take the smallest value of part 10.</p>",
+     "starter": [
+      "-- The longest tenth"
+     ],
+     "solution": [
+      "WITH parts AS (",
+      "  SELECT minutes,",
+      "    NTILE(10) OVER (",
+      "      ORDER BY minutes)",
+      "      AS part",
+      "  FROM trips",
+      "  WHERE minutes IS NOT NULL)",
+      "SELECT MIN(minutes)",
+      "FROM parts",
+      "WHERE part = 10;"
+     ],
+     "explain": "<ul><li>One trip in ten takes this long or longer.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "sd",
+   "lesson": "standard-deviation",
+   "title": "Standard deviation",
+   "intro": "<p>The <strong>standard deviation</strong> says how far the values usually are from the mean. Small: they are alike. Big: they are spread out.</p>",
+   "terms": [
+    {
+     "term": "Standard deviation",
+     "say": "Tells you how far the values usually are from the mean."
+    }
+   ],
+   "steps": [
+    "Take the mean of the squares.",
+    "Subtract the square of the mean.",
+    "Take the square root with SQRT.",
+    "Check for wrong values first, because they count very much."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/standard-deviation.svg",
+     "alt": "Two groups with the same mean, 20. The trips of group A take 18, 19, 20, 21 and 22 minutes: standard deviation 1.4. The trips of group B take 5, 12, 20, 28 and 35 minutes: standard deviation 10.8."
+    }
+   ],
+   "example": {
+    "title": "spread at each station",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT station_id,",
+     "  SQRT(",
+     "    AVG(minutes * minutes)",
+     "    - AVG(minutes)",
+     "      * AVG(minutes)) AS sd",
+     "FROM trips",
+     "WHERE minutes < 1000",
+     "GROUP BY station_id;"
+    ],
+    "explain": [
+     "Hospital has the smallest: most riders there are members."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "AVG(minutes) * AVG(minutes) - AVG(minutes * minutes)",
+     "why": "The parts are the wrong way round, so the number is below zero and has no square root.",
+     "right": "The mean of the squares comes first."
+    },
+    {
+     "wrong": "“Mean 20, so all trips take about 20 minutes.”",
+     "why": "This is true only if the standard deviation is small.",
+     "right": "Give both numbers."
+    }
+   ],
+   "remember": [
+    "A small standard deviation: the values are close to the mean. A big one: they are spread out.",
+    "It has the same unit as the data, such as minutes.",
+    "One wrong value can make it much bigger."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Rain",
+     "task": "<p>Show the mean and the standard deviation of rain_mm.</p>",
+     "starter": [
+      "-- Spread of the rain"
+     ],
+     "solution": [
+      "SELECT AVG(rain_mm),",
+      "  SQRT(AVG(rain_mm * rain_mm)",
+      "    - AVG(rain_mm)",
+      "      * AVG(rain_mm)) AS sd",
+      "FROM weather;"
+     ],
+     "explain": "<ul><li>The standard deviation is bigger than the mean. That is a sign of skewed data.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two riders",
+     "task": "<p>For trips under 1,000 minutes, show the rider and the standard deviation, rounded to 1 place.</p>",
+     "starter": [
+      "-- Members and visitors"
+     ],
+     "solution": [
+      "SELECT rider, ROUND(SQRT(",
+      "    AVG(minutes * minutes)",
+      "    - AVG(minutes)",
+      "      * AVG(minutes)), 1)",
+      "    AS sd",
+      "FROM trips",
+      "WHERE minutes < 1000",
+      "GROUP BY rider;"
+     ],
+     "explain": "<ul><li>6.3 and 18.1.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Without the festival",
+     "task": "<p>Work out the standard deviation of the trips in a day without 15 August 2026.</p>",
+     "starter": [
+      "-- Without the festival"
+     ],
+     "solution": [
+      "WITH daily AS (",
+      "  SELECT COUNT(*) AS n",
+      "  FROM trips",
+      "  WHERE trip_date",
+      "    <> '2026-08-15'",
+      "  GROUP BY trip_date)",
+      "SELECT SQRT(AVG(n * n)",
+      "  - AVG(n) * AVG(n)) AS sd",
+      "FROM daily;"
+     ],
+     "explain": "<ul><li>It falls only a little, from 48.8 to about 47.6. One day of 699 does not change much, because it is not 100 times bigger.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "boxes",
+   "lesson": "read-a-box-plot",
+   "title": "Box plots",
+   "intro": "<p>A <strong>box plot</strong> shows Q1, the median and Q3 as a box, thin lines for the rest, and dots for possible outliers.</p>",
+   "terms": [
+    {
+     "term": "Box plot",
+     "say": "A picture of the quartiles. The box is the middle half of the data."
+    }
+   ],
+   "steps": [
+    "Find the line in the box: the median.",
+    "Look at the box: the middle half.",
+    "Look at the thin lines and the dots.",
+    "Compare groups with the same scale."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/read-a-box-plot.svg",
+     "alt": "How to read a box plot. A line goes from the smallest value to the box. The box starts at Q1 and ends at Q3. The thick line in the box is the median. A second line goes to the largest value inside the fence. Single dots further away are outliers."
+    },
+    {
+     "src": "data-course-2/riders-compared.svg",
+     "alt": "Two box plots with the same scale from 0 to 90 minutes. Members: box from 11 to 18 with the median at 14. Visitors: box from 29 to 50 with the median at 38. The boxes do not overlap."
+    }
+   ],
+   "example": {
+    "title": "numbers for a box plot",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "WITH parts AS (",
+     "  SELECT cost,",
+     "    NTILE(4) OVER (",
+     "      ORDER BY cost) AS part",
+     "  FROM repairs)",
+     "SELECT part, MIN(cost),",
+     "  MAX(cost)",
+     "FROM parts",
+     "GROUP BY part;"
+    ],
+    "explain": [
+     "The box goes from the end of part 1 to the end of part 3."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“The line in the box is the average.”",
+     "why": "It is the median.",
+     "right": "“Half of the values are below the line.”"
+    },
+    {
+     "wrong": "Two box plots with different scales",
+     "why": "The boxes look equal, but they are not.",
+     "right": "Use one scale for all."
+    }
+   ],
+   "remember": [
+    "The line in the box is the median, not the mean.",
+    "A long box means that the middle half is spread out. It does not mean more data.",
+    "Put box plots of several groups under each other, with the same scale."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The ends",
+     "task": "<p>Show the smallest and the largest minutes for each rider, for trips under 1,000 minutes.</p>",
+     "starter": [
+      "-- The ends"
+     ],
+     "solution": [
+      "SELECT rider, MIN(minutes),",
+      "  MAX(minutes)",
+      "FROM trips",
+      "WHERE minutes < 1000",
+      "GROUP BY rider;"
+     ],
+     "explain": "<ul><li>3 to 80 for members. Visitors go up to 274.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Boxes for two stations",
+     "task": "<p>Get the four parts for Harbour (1) and Hospital (8) in one query. Show station_id, part and the largest minutes.</p>",
+     "starter": [
+      "-- Two stations"
+     ],
+     "solution": [
+      "WITH parts AS (",
+      "  SELECT station_id, minutes,",
+      "    NTILE(4) OVER (",
+      "      PARTITION BY station_id",
+      "      ORDER BY minutes)",
+      "      AS part",
+      "  FROM trips",
+      "  WHERE minutes IS NOT NULL",
+      "    AND station_id IN (1, 8))",
+      "SELECT station_id, part,",
+      "  MAX(minutes)",
+      "FROM parts",
+      "GROUP BY station_id, part;"
+     ],
+     "explain": "<ul><li>Harbour has many visitors, so its box is longer and further right.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Brakes or wheels?",
+     "task": "<p>Get the four parts of the cost for the problems Brakes and Wheel.</p>",
+     "starter": [
+      "-- Two problems"
+     ],
+     "solution": [
+      "WITH parts AS (",
+      "  SELECT problem, cost,",
+      "    NTILE(4) OVER (",
+      "      PARTITION BY problem",
+      "      ORDER BY cost) AS part",
+      "  FROM repairs",
+      "  WHERE problem",
+      "    IN ('Brakes', 'Wheel'))",
+      "SELECT problem, part,",
+      "  MIN(cost), MAX(cost)",
+      "FROM parts",
+      "GROUP BY problem, part;"
+     ],
+     "explain": "<ul><li>The two boxes do not overlap. A wheel always costs more.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "bell",
+   "lesson": "the-normal-curve",
+   "title": "The normal curve",
+   "intro": "<p>The <strong>normal curve</strong> has the shape of a bell. About 68% of the values are within 1 standard deviation of the mean, and about 95% within 2.</p>",
+   "terms": [
+    {
+     "term": "Normal curve",
+     "say": "A shape like a bell: most values are near the mean, and few are far away."
+    }
+   ],
+   "steps": [
+    "Look at the histogram. Is it like a bell?",
+    "Work out the mean and the standard deviation.",
+    "Count how many values are within 1 standard deviation. Is it about 68%?"
+   ],
+   "images": [
+    {
+     "src": "data-course-2/normal-rule.svg",
+     "alt": "The normal curve with its rule. About 68 percent of the values are within 1 standard deviation of the mean, about 95 percent within 2, and about 99.7 percent within 3."
+    }
+   ],
+   "example": {
+    "title": "days within 2 standard deviations",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "WITH daily AS (",
+     "  SELECT COUNT(*) AS n",
+     "  FROM trips",
+     "  GROUP BY trip_date)",
+     "SELECT COUNT(*)",
+     "FROM daily",
+     "WHERE n BETWEEN 45.5",
+     "  AND 240.7;"
+    ],
+    "explain": [
+     "685 of 699 days, about 98%."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“95% of the trips are within 2 standard deviations, because it is a law.”",
+     "why": "The rule is only for data with a normal shape.",
+     "right": "Test it on your data."
+    },
+    {
+     "wrong": "BETWEEN 20 AND 10",
+     "why": "The smaller number must come first. If not, you get 0 rows.",
+     "right": "BETWEEN 10 AND 20"
+    }
+   ],
+   "remember": [
+    "In a normal curve, about 68% of the values are within 1 standard deviation of the mean, and about 95% within 2.",
+    "Not all data is normal. Look at the shape first.",
+    "Trip times are skewed, so the 68-95 rule does not fit them well."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A calculator",
+     "task": "<p>The mean is 60 and the standard deviation is 5. Use SQL to show the two ends of the 95% part.</p>",
+     "starter": [
+      "-- Two ends"
+     ],
+     "solution": [
+      "SELECT 60 - 2 * 5 AS low,",
+      "  60 + 2 * 5 AS high;"
+     ],
+     "explain": "<ul><li>50 and 70.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Members within 2",
+     "task": "<p>What percentage of member trips under 1,000 minutes is between 2.55 and 27.75 (2 standard deviations)?</p>",
+     "starter": [
+      "-- Within 2"
+     ],
+     "solution": [
+      "SELECT",
+      "  ROUND(SUM(CASE WHEN minutes",
+      "    BETWEEN 2.55 AND 27.75",
+      "    THEN 1 ELSE 0 END)",
+      "    * 100.0 / COUNT(*), 1)",
+      "FROM trips",
+      "WHERE rider = 'Member'",
+      "  AND minutes < 1000;"
+     ],
+     "explain": "<ul><li>About 95%. This part of the rule fits, even with skewed data.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "On which side?",
+     "task": "<p>Count the member trips above 27.75 minutes (under 1,000) and the trips below 2.55. Is it the same on both sides?</p>",
+     "starter": [
+      "-- Both sides"
+     ],
+     "solution": [
+      "SELECT",
+      "  SUM(CASE WHEN minutes",
+      "    > 27.75 THEN 1 ELSE 0",
+      "    END) AS above,",
+      "  SUM(CASE WHEN minutes",
+      "    < 2.55 THEN 1 ELSE 0",
+      "    END) AS below",
+      "FROM trips",
+      "WHERE rider = 'Member'",
+      "  AND minutes < 1000;"
+     ],
+     "explain": "<ul><li>All of them are above. A normal curve would have the same number on both sides.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "strange",
+   "lesson": "outliers",
+   "title": "Outliers",
+   "intro": "<p>An <strong>outlier</strong> is far away from the other values. The <strong>fence</strong> helps you to find it. Then you must find out why it is there.</p>",
+   "terms": [
+    {
+     "term": "Outlier",
+     "say": "A value that is far away from the others."
+    },
+    {
+     "term": "Fence",
+     "say": "A line at 1.5 times the IQR outside the box. Look closely at every value outside it."
+    }
+   ],
+   "steps": [
+    "Work out Q1, Q3 and the IQR.",
+    "The upper fence is Q3 + 1.5 * IQR. The lower fence is Q1 - 1.5 * IQR.",
+    "Look at the values outside: where, when, who?",
+    "Mistake: leave it out and say so. News: keep it and report it."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/outlier-questions.svg",
+     "alt": "What to do with an outlier. First ask where, when and who. If it is a mistake, such as a broken lock, leave it out and say so. If it is real, such as a festival day, keep it and report it. If you do not know, show the result with it and without it."
+    }
+   ],
+   "example": {
+    "title": "very long trips",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT station_id, COUNT(*),",
+     "  MIN(trip_date),",
+     "  MAX(trip_date)",
+     "FROM trips",
+     "WHERE minutes > 1000",
+     "GROUP BY station_id;"
+    ],
+    "explain": [
+     "One station, 14 trips, 11 days: a pattern."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "DELETE the outliers",
+     "why": "Then nobody can check your work.",
+     "right": "Leave them out in the query, with WHERE."
+    },
+    {
+     "wrong": "“Over the fence means wrong.”",
+     "why": "In skewed data, many real values are over the fence.",
+     "right": "“Over the fence means: look at it.”"
+    }
+   ],
+   "remember": [
+    "The fence finds values to look at. It does not say that they are wrong.",
+    "Ask: where, when, who? A pattern often shows the reason.",
+    "If you leave out an outlier, say so, and say why."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Between 120 and 1,000",
+     "task": "<p>Count the trips of more than 120 but less than 1,000 minutes. Are they possible?</p>",
+     "starter": [
+      "-- Long but possible"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM trips",
+      "WHERE minutes > 120",
+      "  AND minutes < 1000;"
+     ],
+     "explain": "<ul><li>107 trips of more than 2 hours. A day at the beach is possible.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Expensive repairs",
+     "task": "<p>Q1 of the cost is about 13.1 and Q3 is about 23.7. Count the repairs over the fence for each problem.</p>",
+     "starter": [
+      "-- Repairs over the fence"
+     ],
+     "solution": [
+      "SELECT problem, COUNT(*)",
+      "FROM repairs",
+      "WHERE cost > 23.7",
+      "  + 1.5 * (23.7 - 13.1)",
+      "GROUP BY problem;"
+     ],
+     "explain": "<ul><li>Only locks and wheels. They are not mistakes. These repairs simply cost more.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "The quietest days",
+     "task": "<p>Find the 5 days with the fewest trips. Join the weather, and show the rain and the temperature. Can you explain them?</p>",
+     "starter": [
+      "-- Quietest days"
+     ],
+     "solution": [
+      "WITH daily AS (",
+      "  SELECT trip_date,",
+      "    COUNT(*) AS n",
+      "  FROM trips",
+      "  GROUP BY trip_date)",
+      "SELECT trip_date, n,",
+      "  rain_mm, max_temp",
+      "FROM daily",
+      "JOIN weather",
+      "  ON weather_date = trip_date",
+      "ORDER BY n",
+      "LIMIT 5;"
+     ],
+     "explain": "<ul><li>Cold winter days, all of them with rain.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

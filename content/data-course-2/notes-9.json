@@ -1,0 +1,581 @@
+{
+ "title": "Section 9 notes: ETL, Warehouses and Lakes",
+ "summary": "Step-by-step notes for Section 9: extract, transform, load, ETL and ELT, databases, warehouses and lakes, the star schema, and row and column storage, with diagrams, examples and practice tasks.",
+ "concepts": [
+  {
+   "id": "etl",
+   "lesson": "extract-transform-load",
+   "title": "Extract, transform, load",
+   "intro": "<p><strong>ETL</strong> brings data from many systems into one clean place, in three steps.</p>",
+   "terms": [
+    {
+     "term": "ETL",
+     "say": "Extract, transform, load: three steps that bring data into one clean place."
+    },
+    {
+     "term": "Extract",
+     "say": "Take the data out of the system where it was made."
+    },
+    {
+     "term": "Transform",
+     "say": "Clean the data and change its form."
+    },
+    {
+     "term": "Load",
+     "say": "Put the clean data into the table where people use it."
+    },
+    {
+     "term": "INSERT ... SELECT",
+     "say": "Adds the rows of a query to a table."
+    }
+   ],
+   "steps": [
+    "Extract: get a copy of the raw data.",
+    "Transform: clean text, dates, types and duplicates.",
+    "Load: empty the table, then INSERT INTO ... SELECT.",
+    "Check the number of rows."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/etl-steps.svg",
+     "alt": "Three steps. Extract: take the raw data from the bike locks, the website and the workshop. Transform: clean names, dates and types. Load: put the clean rows into one table for reports."
+    }
+   ],
+   "example": {
+    "title": "a small load",
+    "intro": "<p>Click <strong>Try it</strong> and press Run twice. The number stays the same.</p>",
+    "code": [
+     "DELETE FROM new_trips;",
+     "INSERT INTO new_trips",
+     "SELECT date_id, station_id,",
+     "  'Unknown', minutes",
+     "FROM fact_trips",
+     "WHERE date_id = '2026-11-30';",
+     "SELECT COUNT(*)",
+     "FROM new_trips;"
+    ],
+    "explain": [
+     "The DELETE line makes the load safe to run again."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A load every night, with no DELETE line",
+     "why": "The old rows are still there, so all the totals grow.",
+     "right": "First DELETE FROM new_trips, then INSERT INTO"
+    },
+    {
+     "wrong": "Repair the clean table by hand",
+     "why": "The next load brings the mistake back.",
+     "right": "Repair the transform step."
+    }
+   ],
+   "remember": [
+    "Extract, transform, load: take it, clean it, put it away.",
+    "Never change the source. Work on a copy.",
+    "Make a load safe to run again: empty the table first, or you get every row twice."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Only the time",
+     "task": "<p>Show the time of each raw trip: 5 letters, starting at letter 12.</p>",
+     "starter": [
+      "-- Only the time"
+     ],
+     "solution": [
+      "SELECT",
+      "  SUBSTR(start_time, 12, 5)",
+      "    AS time",
+      "FROM raw_trips;"
+     ],
+     "explain": "<ul><li>Such as 07:26.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Raw problems",
+     "task": "<p>Show the raw rows with no minutes.</p>",
+     "starter": [
+      "-- No minutes"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM raw_trips",
+      "WHERE minutes = '';"
+     ],
+     "explain": "<ul><li>3 rows. The lock did not send the time.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Load only visitors",
+     "task": "<p>Load the raw trips of visitors (V) into new_trips: the date, the station in small letters, 'Visitor' and the minutes as numbers. Then show the table.</p>",
+     "starter": [
+      "-- Load the visitors"
+     ],
+     "solution": [
+      "DELETE FROM new_trips;",
+      "INSERT INTO new_trips",
+      "SELECT",
+      "  SUBSTR(start_time, 1, 10),",
+      "  LOWER(TRIM(station)),",
+      "  'Visitor',",
+      "  CAST(NULLIF(minutes, '')",
+      "    AS INTEGER)",
+      "FROM (SELECT DISTINCT *",
+      "  FROM raw_trips)",
+      "WHERE rider = 'V';",
+      "SELECT * FROM new_trips;"
+     ],
+     "explain": "<ul><li>The columns are in the same order as in the table.</li></ul>"
+    }
+   ],
+   "db": "bikes-etl"
+  },
+  {
+   "id": "elt",
+   "lesson": "etl-or-elt",
+   "title": "ETL or ELT",
+   "intro": "<p>In <strong>ELT</strong>, the raw data goes into a <strong>staging table</strong> first. SQL cleans it inside the database.</p>",
+   "terms": [
+    {
+     "term": "ELT",
+     "say": "Extract, load, transform: load the raw data first, and clean it inside the database."
+    },
+    {
+     "term": "Staging table",
+     "say": "A table for raw data that has just arrived. Reports do not use it."
+    }
+   ],
+   "steps": [
+    "Load the raw file into a staging table.",
+    "Clean it with a view or an INSERT ... SELECT.",
+    "Let reports read only the clean version.",
+    "Take out personal data that you do not need."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/etl-or-elt.svg",
+     "alt": "ETL and ELT. In ETL, the data is cleaned on the way and only clean data gets into the database. In ELT, the raw data goes into a staging table first, and a query cleans it inside the database. The raw data stays there."
+    }
+   ],
+   "example": {
+    "title": "a check in one row",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT",
+     "  (SELECT COUNT(*)",
+     "    FROM raw_trips) AS raw,",
+     "  (SELECT COUNT(*)",
+     "    FROM new_trips) AS loaded;"
+    ],
+    "explain": [
+     "After a load, the two numbers should be close. The difference must have a reason."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A report on raw_trips",
+     "why": "Dirty names and rows that come twice go into the report.",
+     "right": "A report on the clean view"
+    },
+    {
+     "wrong": "Keep all raw data for ever",
+     "why": "Personal data must not be kept longer than needed.",
+     "right": "Decide how long, and delete on time."
+    }
+   ],
+   "remember": [
+    "ETL cleans before loading. ELT loads the raw data first and cleans it in the database.",
+    "With ELT, the raw data is still there when you find a mistake.",
+    "After every load, check the number of rows and the gaps."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Raw spellings",
+     "task": "<p>Show each different spelling of station in raw_trips with its number of rows.</p>",
+     "starter": [
+      "-- Spellings"
+     ],
+     "solution": [
+      "SELECT station, COUNT(*)",
+      "FROM raw_trips",
+      "GROUP BY station;"
+     ],
+     "explain": "<ul><li>Capitals and spaces make extra groups.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Rows that come twice",
+     "task": "<p>Find the raw rows that are there more than once. Group by all four columns.</p>",
+     "starter": [
+      "-- Rows twice"
+     ],
+     "solution": [
+      "SELECT start_time, station,",
+      "  rider, minutes, COUNT(*)",
+      "FROM raw_trips",
+      "GROUP BY start_time, station,",
+      "  rider, minutes",
+      "HAVING COUNT(*) > 1;"
+     ],
+     "explain": "<ul><li>Two rows were sent twice.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Keys for the clean trips",
+     "task": "<p>Join the different raw rows with dim_station on the clean name, and show start_time and station_id.</p>",
+     "starter": [
+      "-- Find the station_id"
+     ],
+     "solution": [
+      "SELECT r.start_time,",
+      "  s.station_id",
+      "FROM (SELECT DISTINCT *",
+      "  FROM raw_trips) r",
+      "JOIN dim_station s",
+      "  ON LOWER(s.name)",
+      "    = LOWER(TRIM(r.station));"
+     ],
+     "explain": "<ul><li>40 rows: every trip has found its station.</li></ul>"
+    }
+   ],
+   "db": "bikes-etl"
+  },
+  {
+   "id": "places",
+   "lesson": "database-warehouse-or-lake",
+   "title": "Database, warehouse or lake",
+   "intro": "<p>A database is for the daily work. A <strong>data warehouse</strong> is for reports. A <strong>data lake</strong> is for files of every kind.</p>",
+   "terms": [
+    {
+     "term": "Data warehouse",
+     "say": "A big database for reports, with clean data from many systems."
+    },
+    {
+     "term": "Data lake",
+     "say": "A big store for files of every kind, just as they are."
+    }
+   ],
+   "steps": [
+    "Ask: is it one record now, or a summary of years?",
+    "Ask: does the data have rows and columns?",
+    "Choose the smallest tool that does the job."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/database-warehouse-lake.svg",
+     "alt": "Three places for data. A database is for the daily work: one trip starts, one customer pays. A warehouse is for reports: clean tables from many systems, over many years. A lake is for files of every kind, just as they are: photos, sensor data, texts."
+    }
+   ],
+   "example": {
+    "title": "a warehouse question",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT d.month,",
+     "  COUNT(*) AS trips,",
+     "  SUM(f.minutes) AS minutes",
+     "FROM fact_trips f",
+     "JOIN dim_date d",
+     "  ON d.date_id = f.date_id",
+     "GROUP BY d.month;"
+    ],
+    "explain": [
+     "It reads the whole fact table and gives three rows."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Big reports in the database of the app",
+     "why": "The app gets slow for everybody.",
+     "right": "Copy the data to a warehouse."
+    },
+    {
+     "wrong": "“Put it in the lake, we will see later.”",
+     "why": "Without a description, nobody will find it.",
+     "right": "Write down what it is, from where and from when."
+    }
+   ],
+   "remember": [
+    "Database: the daily work. Warehouse: reports about everything. Lake: files of every kind.",
+    "A lake with no order becomes a swamp: nobody can find or trust anything.",
+    "Most small companies need only a good database."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One record",
+     "task": "<p>Show the fact row with trip_id 100, as an app would do it.</p>",
+     "starter": [
+      "-- One record"
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM fact_trips",
+      "WHERE trip_id = 100;"
+     ],
+     "explain": "<ul><li>One row, found with the primary key.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "First and last day",
+     "task": "<p>Which days are in this small warehouse? Show the first and the last date_id of the facts.</p>",
+     "starter": [
+      "-- First and last day"
+     ],
+     "solution": [
+      "SELECT MIN(date_id),",
+      "  MAX(date_id)",
+      "FROM fact_trips;"
+     ],
+     "explain": "<ul><li>September to November 2026.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Days with no facts",
+     "task": "<p>Are there days in dim_date with no trips? Use LEFT JOIN and IS NULL.</p>",
+     "starter": [
+      "-- Days with no trips"
+     ],
+     "solution": [
+      "SELECT d.date_id",
+      "FROM dim_date d",
+      "LEFT JOIN fact_trips f",
+      "  ON f.date_id = d.date_id",
+      "WHERE f.trip_id IS NULL;"
+     ],
+     "explain": "<ul><li>0 rows: every day has at least one trip in this small table.</li></ul>"
+    }
+   ],
+   "db": "bikes-etl"
+  },
+  {
+   "id": "star",
+   "lesson": "the-star-schema",
+   "title": "The star schema",
+   "intro": "<p>A <strong>star schema</strong> has one <strong>fact table</strong> in the middle and <strong>dimension tables</strong> around it.</p>",
+   "terms": [
+    {
+     "term": "Fact table",
+     "say": "The long table in the middle: one row for each thing that happened."
+    },
+    {
+     "term": "Dimension table",
+     "say": "A short table that describes the who, what, where or when."
+    },
+    {
+     "term": "Star schema",
+     "say": "One fact table in the middle with dimension tables around it."
+    }
+   ],
+   "steps": [
+    "Find the thing that happened: it is the fact.",
+    "Find who, what, where and when: they are the dimensions.",
+    "Start the query with the fact table and join the dimensions.",
+    "Group by dimensions, and add up facts."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/star-schema.svg",
+     "alt": "A star schema. The fact table fact_trips is in the middle, with station_id, date_id and minutes. Around it are the dimension tables: dim_station with name and area, dim_date with month and weekday. A bigger company would add dim_bike and dim_member."
+    }
+   ],
+   "example": {
+    "title": "minutes by area",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT s.area,",
+     "  SUM(f.minutes) AS minutes",
+     "FROM fact_trips f",
+     "JOIN dim_station s",
+     "  ON s.station_id",
+     "    = f.station_id",
+     "GROUP BY s.area;"
+    ],
+    "explain": [
+     "Two rows, one for each area."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The name of the station in every fact row",
+     "why": "The long table gets much bigger, and a new name must be changed many times.",
+     "right": "Only the key in the facts, and the name in dim_station."
+    },
+    {
+     "wrong": "GROUP BY f.minutes",
+     "why": "Minutes are a fact.",
+     "right": "GROUP BY s.name, and AVG(f.minutes)"
+    }
+   ],
+   "remember": [
+    "Facts are numbers about things that happened. Dimensions say who, what, where and when.",
+    "Each dimension has one row for each thing, so a join does not count twice.",
+    "In a report, you group by a dimension and add up a fact."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Trips of each month",
+     "task": "<p>Show the month and the number of trips.</p>",
+     "starter": [
+      "-- Trips of each month"
+     ],
+     "solution": [
+      "SELECT d.month, COUNT(*)",
+      "FROM fact_trips f",
+      "JOIN dim_date d",
+      "  ON d.date_id = f.date_id",
+      "GROUP BY d.month;"
+     ],
+     "explain": "<ul><li>The months are words, so they are in A to Z order.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Long trips on Sunday",
+     "task": "<p>Show the average minutes for each weekday, longest first.</p>",
+     "starter": [
+      "-- Minutes by weekday"
+     ],
+     "solution": [
+      "SELECT d.weekday,",
+      "  AVG(f.minutes) AS avg_min",
+      "FROM fact_trips f",
+      "JOIN dim_date d",
+      "  ON d.date_id = f.date_id",
+      "GROUP BY d.weekday",
+      "ORDER BY avg_min DESC;"
+     ],
+     "explain": "<ul><li>At the weekend, there are more visitors, and they ride longer.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Share of the month",
+     "task": "<p>For each month, show the percentage of trips that started in the area Centre.</p>",
+     "starter": [
+      "-- Share of the Centre"
+     ],
+     "solution": [
+      "SELECT d.month,",
+      "  AVG(CASE WHEN",
+      "    s.area = 'Centre'",
+      "    THEN 100.0 ELSE 0 END)",
+      "    AS centre",
+      "FROM fact_trips f",
+      "JOIN dim_station s",
+      "  ON s.station_id",
+      "    = f.station_id",
+      "JOIN dim_date d",
+      "  ON d.date_id = f.date_id",
+      "GROUP BY d.month;"
+     ],
+     "explain": "<ul><li>About 70 percent in each month.</li></ul>"
+    }
+   ],
+   "db": "bikes-etl"
+  },
+  {
+   "id": "storage",
+   "lesson": "row-storage-and-column-storage",
+   "title": "Row and column storage",
+   "intro": "<p><strong>Row storage</strong> keeps a whole record together. <strong>Column storage</strong> keeps a whole column together, so totals are quick.</p>",
+   "terms": [
+    {
+     "term": "Row storage",
+     "say": "Keeps all the values of one row together."
+    },
+    {
+     "term": "Column storage",
+     "say": "Keeps all the values of one column together."
+    }
+   ],
+   "steps": [
+    "Count the columns that your question needs.",
+    "One record with all its columns: row storage.",
+    "A few columns of very many rows: column storage.",
+    "Name the columns. Do not use SELECT *."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/rows-or-columns.svg",
+     "alt": "The same small table, stored in two ways. Row storage: trip 1, Harbour, 12, then trip 2, Castle, 30, then trip 3, Beach, 21. Column storage: all the trip numbers 1, 2, 3, then all the stations, then all the minutes 12, 30, 21. For the average of the minutes, column storage reads only the last block."
+    }
+   ],
+   "example": {
+    "title": "how much is read",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT",
+     "  5000000 * 12 * 8",
+     "    / 1000000 AS row_mb,",
+     "  5000000 * 2 * 8",
+     "    / 1000000 AS column_mb;"
+    ],
+    "explain": [
+     "5 million rows, 12 columns, and a question with 2 columns.",
+     "480 or 80 million bytes."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT *\nFROM fact_trips;",
+     "why": "For one total, this reads columns that you do not use.",
+     "right": "SELECT SUM(minutes)\nFROM fact_trips;"
+    },
+    {
+     "wrong": "“Column storage is always better.”",
+     "why": "To find or change one record, it is slower.",
+     "right": "“It is better for reports.”"
+    }
+   ],
+   "remember": [
+    "Row storage is good for one record. Column storage is good for totals over many records.",
+    "With column storage, ask only for the columns that you need. <code>SELECT *</code> reads everything.",
+    "You write the same SQL for both."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One total",
+     "task": "<p>Show the total minutes of all the facts. Use only one column.</p>",
+     "starter": [
+      "-- Total minutes"
+     ],
+     "solution": [
+      "SELECT SUM(minutes)",
+      "FROM fact_trips;"
+     ],
+     "explain": "<ul><li>One column is enough.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Equal values",
+     "task": "<p>Show how often each station_id comes in the facts. Few different values are easy to make smaller.</p>",
+     "starter": [
+      "-- Few different values"
+     ],
+     "solution": [
+      "SELECT station_id, COUNT(*)",
+      "FROM fact_trips",
+      "GROUP BY station_id;"
+     ],
+     "explain": "<ul><li>10 different values in 1,903 rows.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "How many times less?",
+     "task": "<p>A table has 40 columns and a report needs 3. How many times less does column storage read? Show it with 1 decimal place.</p>",
+     "starter": [
+      "-- How many times less?"
+     ],
+     "solution": [
+      "SELECT ROUND(40 / 3.0, 1)",
+      "  AS times_less;"
+     ],
+     "explain": "<ul><li>About 13 times less, if all the columns have the same size.</li></ul>"
+    }
+   ],
+   "db": "bikes-etl"
+  }
+ ]
+}

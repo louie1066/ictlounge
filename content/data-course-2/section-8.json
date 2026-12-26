@@ -1,0 +1,1699 @@
+{
+ "lessons": [
+  {
+   "id": "see-and-measure-correlation",
+   "title": "See and Measure Correlation",
+   "summary": "Do warm days have more trips? See it in a chart, and put a number on it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two numbers for each day",
+     "html": "<p>You know the temperature and the number of trips of each day. Do they belong together? In Data Analysis Basic, you made a scatter chart: one dot for each day. The dots go up from left to right.</p><p>This is a <strong>correlation</strong>.</p><!--term--><p>If both go up together, it is a <strong>positive correlation</strong>.</p><!--term--><p>If one goes up when the other goes down, it is a <strong>negative correlation</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Correlation",
+       "say": "Two numbers that change together. It does not prove that one causes the other.",
+       "eg": "Warm days and many trips",
+       "mark": "Warm days and many trips"
+      },
+      {
+       "word": "Positive correlation",
+       "say": "When one number goes up, the other usually goes up too.",
+       "eg": "More sun, more ice cream",
+       "mark": "More sun, more"
+      },
+      {
+       "word": "Negative correlation",
+       "say": "When one number goes up, the other usually goes down.",
+       "eg": "More rain, fewer trips",
+       "mark": "More rain, fewer"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/temperature-and-trips.svg",
+      "alt": "A scatter chart with one dot for each fifth day. The temperature goes from left to right, from -5 to 30 degrees, and the number of trips goes up to 300. The dots rise from left to right: r is 0.79.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "More hours of practice, fewer mistakes in the test. What kind of correlation is this?",
+     "options": [
+      "Negative",
+      "Positive",
+      "No correlation",
+      "A good correlation"
+     ],
+     "answer": 0,
+     "explain": "One goes up and the other goes down. Negative is about the direction. It does not mean bad."
+    },
+    {
+     "type": "learn",
+     "title": "A number for the pattern",
+     "html": "<p>How strong is the pattern? The number <strong>r</strong> tells you. It goes from -1 to 1.</p><!--term--><p>The formula looks long, but you know every part: averages, and the two standard deviations from Section 6. First make a step with the two numbers and call them x and y. Then the formula is always the same. Copy it from the cheat sheet.</p>",
+     "terms": [
+      {
+       "word": "r",
+       "say": "A number from -1 to 1 that measures how well the dots follow a straight line.",
+       "eg": "r = 0.79",
+       "mark": "0.79"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/values-of-r.svg",
+      "alt": "Four small scatter charts. r = 0.95: the dots are close to a line that goes up. r = 0.5: a weak rise. r = 0: a cloud with no direction. r = -0.8: the dots go down.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "WITH pairs AS (",
+      "  SELECT w.max_temp AS x,",
+      "    COUNT(*) AS y",
+      "  FROM trips t",
+      "  JOIN weather w",
+      "    ON w.weather_date",
+      "      = t.trip_date",
+      "  GROUP BY t.trip_date)",
+      "SELECT",
+      "  (AVG(x * y)",
+      "    - AVG(x) * AVG(y))",
+      "  / (SQRT(AVG(x * x)",
+      "      - AVG(x) * AVG(x))",
+      "    * SQRT(AVG(y * y)",
+      "      - AVG(y) * AVG(y)))",
+      "    AS r",
+      "FROM pairs;"
+     ],
+     "after": "<ul><li>Try it and press Run: r is 0.79, a strong pattern.</li><li>Change <code>w.max_temp</code> to <code>w.rain_mm</code>: r is -0.35. More rain, fewer trips.</li></ul>",
+     "cheat": [
+      {
+       "code": "(AVG(x * y)\n    - AVG(x) * AVG(y))\n  / (SQRT(AVG(x * x)\n      - AVG(x) * AVG(x))\n    * SQRT(AVG(y * y)\n      - AVG(y) * AVG(y)))",
+       "say": "r, the correlation of x and y."
+      }
+     ],
+     "remember": [
+      "Look at the dots first. Then work out r.",
+      "Near 1 or -1: the dots are close to a line. Near 0: no straight-line pattern.",
+      "The sign shows the direction. It does not say if the link is good or bad."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which r shows the strongest pattern?",
+     "options": [
+      "-0.9",
+      "0.6",
+      "0.1",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "Look at the distance from 0. -0.9 is further away than 0.6. The minus sign only says that the dots go down."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? If r is 0, the two numbers are always equal.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It means that there is no straight-line pattern."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the step for the trips and the total minutes of each day.",
+     "code": [
+      "WITH pairs AS (",
+      "  SELECT",
+      "    COUNT(*) AS [[x]],",
+      "    [[SUM]](minutes) AS y",
+      "  FROM trips",
+      "  [[GROUP BY]] trip_date)",
+      "SELECT * FROM pairs;"
+     ],
+     "extra": [
+      "z",
+      "WHERE",
+      "r"
+     ],
+     "explain": "Each row must have both numbers of the same day. The formula then needs the names x and y."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: do bigger stations have more trips?",
+     "html": "<p>Work out r for the number of <strong>bikes</strong> of a station (x) and its number of <strong>trips</strong> (y). Call the answer <code>r</code>, rounded to 2 places.</p><ul><li>Join trips and stations, and make one row for each station.</li></ul>",
+     "starter": [
+      "-- Bikes and trips",
+      "WITH pairs AS (",
+      "  SELECT bikes AS x,",
+      "    bikes AS y",
+      "  FROM stations)",
+      "SELECT ROUND(",
+      "  (AVG(x * y)",
+      "    - AVG(x) * AVG(y))",
+      "  / (SQRT(AVG(x * x)",
+      "      - AVG(x) * AVG(x))",
+      "    * SQRT(AVG(y * y)",
+      "      - AVG(y) * AVG(y))),",
+      "  2) AS r",
+      "FROM pairs;"
+     ],
+     "hint": "Change only the step: SELECT s.bikes AS x, COUNT(*) AS y FROM trips t JOIN stations s ... GROUP BY s.station_id",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "r"
+       ],
+       "label": "Shows the columns r in that order",
+       "fail": "Show exactly these columns, in this order: <code>r</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows r for bikes and trips",
+       "fail": "x is <code>s.bikes</code> and y is <code>COUNT(*)</code>, with one row for each station."
+      },
+      {
+       "type": "uses",
+       "label": "Uses JOIN",
+       "fail": "Use <code>JOIN</code> in your query.",
+       "min": 1,
+       "word": "JOIN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH pairs AS (",
+      "  SELECT s.bikes AS x,",
+      "    COUNT(*) AS y",
+      "  FROM trips t",
+      "  JOIN stations s",
+      "    ON s.station_id",
+      "      = t.station_id",
+      "  GROUP BY s.station_id)",
+      "SELECT ROUND(",
+      "  (AVG(x * y)",
+      "    - AVG(x) * AVG(y))",
+      "  / (SQRT(AVG(x * x)",
+      "      - AVG(x) * AVG(x))",
+      "    * SQRT(AVG(y * y)",
+      "      - AVG(y) * AVG(y))),",
+      "  2) AS r",
+      "FROM pairs;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: temperature and long rides",
+     "html": "<p>Do people ride <strong>longer</strong> on warm days? For each day, x is <code>max_temp</code> and y is the average of <code>minutes</code>. Leave out trips of 1,000 minutes and more. Show <code>r</code>, rounded to 2 places.</p>",
+     "starter": [
+      "WITH pairs AS (",
+      "  SELECT w.max_temp AS x,",
+      "    COUNT(*) AS y",
+      "  FROM trips t",
+      "  JOIN weather w",
+      "    ON w.weather_date",
+      "      = t.trip_date",
+      "  GROUP BY t.trip_date)",
+      "SELECT ROUND(",
+      "  (AVG(x * y)",
+      "    - AVG(x) * AVG(y))",
+      "  / (SQRT(AVG(x * x)",
+      "      - AVG(x) * AVG(x))",
+      "    * SQRT(AVG(y * y)",
+      "      - AVG(y) * AVG(y))),",
+      "  2) AS r",
+      "FROM pairs;"
+     ],
+     "hint": "Change COUNT(*) to AVG(t.minutes), and add WHERE t.minutes < 1000 before GROUP BY.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "r"
+       ],
+       "label": "Shows the columns r in that order",
+       "fail": "Show exactly these columns, in this order: <code>r</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows r for temperature and average minutes",
+       "fail": "y is <code>AVG(t.minutes)</code>, without the trips of the broken lock."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH pairs AS (",
+      "  SELECT w.max_temp AS x,",
+      "    AVG(t.minutes) AS y",
+      "  FROM trips t",
+      "  JOIN weather w",
+      "    ON w.weather_date",
+      "      = t.trip_date",
+      "  WHERE t.minutes < 1000",
+      "  GROUP BY t.trip_date)",
+      "SELECT ROUND(",
+      "  (AVG(x * y)",
+      "    - AVG(x) * AVG(y))",
+      "  / (SQRT(AVG(x * x)",
+      "      - AVG(x) * AVG(x))",
+      "    * SQRT(AVG(y * y)",
+      "      - AVG(y) * AVG(y))),",
+      "  2) AS r",
+      "FROM pairs;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "what-r-can-and-cannot-say",
+   "title": "What r Can and Cannot Say",
+   "summary": "Play with the dots, and see how r can fool you.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Move the slider",
+     "html": "<p>Move r from 1 to -1 and watch the dots. Can you guess r from a picture? It is harder than it looks: even r = 0.5 looks like a cloud.</p><p>Then set r to 0.8 and add <strong>one</strong> dot far away. Look at the new r.</p>",
+     "demo": {
+      "kind": "scatter"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You add one dot far away, and r falls from 0.80 to about 0.5. What does this teach you?",
+     "options": [
+      "Look at the dots before you trust r",
+      "r is always wrong",
+      "One dot is never important",
+      "You need more decimals"
+     ],
+     "answer": 0,
+     "explain": "r uses means and squares, so one strange value counts a lot, just as with the standard deviation."
+    },
+    {
+     "type": "learn",
+     "title": "A perfect pattern with r = 0",
+     "html": "<p>Look at these five points: when x is -2, -1, 0, 1, 2, then y is 4, 1, 0, 1, 4. You can work out y from x perfectly: y is x times x. But r is <strong>0</strong>.</p><p>r sees only straight lines. Here the line goes down first and then up, and the two halves cancel out.</p>",
+     "code": [
+      "WITH pairs AS (",
+      "  SELECT -2 AS x, 4 AS y",
+      "  UNION ALL SELECT -1, 1",
+      "  UNION ALL SELECT 0, 0",
+      "  UNION ALL SELECT 1, 1",
+      "  UNION ALL SELECT 2, 4)",
+      "SELECT",
+      "  (AVG(x * y)",
+      "    - AVG(x) * AVG(y))",
+      "  / (SQRT(AVG(x * x)",
+      "      - AVG(x) * AVG(x))",
+      "    * SQRT(AVG(y * y)",
+      "      - AVG(y) * AVG(y)))",
+      "    AS r",
+      "FROM pairs;"
+     ],
+     "after": "<ul><li>Try it and press Run: 0.</li><li>Real life has such curves too. A little water helps a plant, and too much water kills it.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? If r is 0, x and y have nothing to do with each other.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "There may be a curve. r = 0 means only that there is no straight-line pattern."
+    },
+    {
+     "type": "learn",
+     "title": "No link at all",
+     "html": "<p>Are bikes with many <strong>trips</strong> repaired more often? It sounds logical. Test it.</p>",
+     "code": [
+      "WITH t AS (",
+      "  SELECT bike_id,",
+      "    COUNT(*) AS x",
+      "  FROM trips",
+      "  GROUP BY bike_id),",
+      "r AS (",
+      "  SELECT bike_id,",
+      "    COUNT(*) AS y",
+      "  FROM repairs",
+      "  GROUP BY bike_id),",
+      "pairs AS (",
+      "  SELECT x, y",
+      "  FROM t",
+      "  JOIN r",
+      "    ON r.bike_id = t.bike_id)",
+      "SELECT",
+      "  (AVG(x * y)",
+      "    - AVG(x) * AVG(y))",
+      "  / (SQRT(AVG(x * x)",
+      "      - AVG(x) * AVG(x))",
+      "    * SQRT(AVG(y * y)",
+      "      - AVG(y) * AVG(y)))",
+      "    AS r",
+      "FROM pairs;"
+     ],
+     "after": "<ul><li>Try it and press Run: r is 0.003. There is no pattern.</li><li>Look at the numbers: every bike has about 350 to 470 trips. They are all used in the same way, so this data cannot show if more trips mean more repairs. “No correlation here” is not the same as “no link anywhere”.</li></ul>",
+     "remember": [
+      "r sees only straight lines. A curve can have r = 0.",
+      "One dot far away can change r a lot.",
+      "r does not say how much y goes up. It only says how close the dots are to a line."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "For two shops, r between price and sales is -0.9 in both. In shop A, one euro more means 2 sales fewer. In shop B, it means 200 fewer. What does r tell you about this?",
+     "options": [
+      "Nothing: r does not say how steep the line is",
+      "The shops are the same",
+      "Shop B has a stronger correlation",
+      "Shop A sells more"
+     ],
+     "answer": 0,
+     "explain": "r says how close the dots are to a line, not how fast the line falls."
+    },
+    {
+     "type": "fill",
+     "ask": "An r of 0.79 looks big, but how much does it explain? The square of r gives the share that goes with the line. Complete it.",
+     "code": [
+      "SELECT ROUND([[0.79]]",
+      "  * [[0.79]] * [[100]], 0)",
+      "  AS percent;"
+     ],
+     "extra": [
+      "1.96",
+      "0.5",
+      "SQRT"
+     ],
+     "explain": "About 62%. So the temperature goes with 62% of the ups and downs. The rest comes from rain, weekends, festivals and chance."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: warm days only",
+     "html": "<p>r can be different in one part of the data. Work out <code>r</code> for temperature (x) and trips (y), but only for days with a <code>max_temp</code> of <strong>20 or more</strong>. Round to 2 places.</p>",
+     "starter": [
+      "WITH pairs AS (",
+      "  SELECT w.max_temp AS x,",
+      "    COUNT(*) AS y",
+      "  FROM trips t",
+      "  JOIN weather w",
+      "    ON w.weather_date",
+      "      = t.trip_date",
+      "  GROUP BY t.trip_date)",
+      "SELECT ROUND(",
+      "  (AVG(x * y)",
+      "    - AVG(x) * AVG(y))",
+      "  / (SQRT(AVG(x * x)",
+      "      - AVG(x) * AVG(x))",
+      "    * SQRT(AVG(y * y)",
+      "      - AVG(y) * AVG(y))),",
+      "  2) AS r",
+      "FROM pairs;"
+     ],
+     "hint": "Add WHERE w.max_temp >= 20 inside the step, before GROUP BY.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "r"
+       ],
+       "label": "Shows the columns r in that order",
+       "fail": "Show exactly these columns, in this order: <code>r</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows r for the warm days",
+       "fail": "Filter the days in the step with <code>WHERE w.max_temp &gt;= 20</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WHERE",
+       "fail": "Use <code>WHERE</code> in your query.",
+       "min": 1,
+       "word": "WHERE"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH pairs AS (",
+      "  SELECT w.max_temp AS x,",
+      "    COUNT(*) AS y",
+      "  FROM trips t",
+      "  JOIN weather w",
+      "    ON w.weather_date",
+      "      = t.trip_date",
+      "  WHERE w.max_temp >= 20",
+      "  GROUP BY t.trip_date)",
+      "SELECT ROUND(",
+      "  (AVG(x * y)",
+      "    - AVG(x) * AVG(y))",
+      "  / (SQRT(AVG(x * x)",
+      "      - AVG(x) * AVG(x))",
+      "    * SQRT(AVG(y * y)",
+      "      - AVG(y) * AVG(y))),",
+      "  2) AS r",
+      "FROM pairs;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "correlation-is-not-cause",
+   "title": "Correlation Is Not Cause",
+   "summary": "Find four explanations for the same pattern, and learn how to test a cause.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Ice cream is not dangerous",
+     "html": "<p>In months with high ice cream sales, more people have accidents while swimming. The correlation is real. Should we forbid ice cream?</p><p>Of course not. In hot weather, people eat ice cream <strong>and</strong> go swimming. The hot weather is a <strong>confounder</strong>: a third thing that changes both.</p><!--term--><p>A <strong>cause</strong> is more than a pattern. It makes the other thing happen.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Confounder",
+       "say": "A third thing that changes both numbers, so they only seem to be linked.",
+       "eg": "Hot weather: more ice cream and more swimming",
+       "mark": "Hot weather"
+      },
+      {
+       "word": "Cause",
+       "say": "A thing that makes another thing happen.",
+       "eg": "Rain makes the road wet",
+       "mark": "makes"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/confounder.svg",
+      "alt": "Hot weather is the third thing. An arrow goes from hot weather to ice cream sales, and another to swimming accidents. Between ice cream and accidents there is a dashed line with a question mark: they go up together, but one does not cause the other.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Small children with bigger feet can read better. What is the confounder?",
+     "options": [
+      "Age",
+      "Shoe size",
+      "The school",
+      "The weather"
+     ],
+     "answer": 0,
+     "explain": "Older children have bigger feet, and they have had more time to learn to read."
+    },
+    {
+     "type": "learn",
+     "title": "Which came first?",
+     "html": "<p>Stations with more bikes have more trips: r is 0.80. Do more bikes <strong>cause</strong> more trips? Perhaps. But perhaps the company put more bikes where many people already wanted to ride. Then the trips are the cause of the bikes!</p><p>There are always four possible explanations:</p><ol><li>A causes B.</li><li>B causes A.</li><li>Something else causes both.</li><li>It is only chance.</li></ol>",
+     "code": [
+      "SELECT s.name, s.bikes,",
+      "  COUNT(*) AS trips",
+      "FROM trips t",
+      "JOIN stations s",
+      "  ON s.station_id",
+      "    = t.station_id",
+      "GROUP BY s.station_id",
+      "ORDER BY s.bikes DESC;"
+     ],
+     "after": "<ul><li>Try it and press Run. The data shows the pattern, but not the direction.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Cities with more police officers have more crime. Which explanation is likely?",
+     "options": [
+      "Big cities have more of both",
+      "Police officers cause crime",
+      "It must be a mistake",
+      "Crime makes cities smaller"
+     ],
+     "answer": 0,
+     "explain": "The size of the city is the confounder. Compare the numbers per 1,000 people."
+    },
+    {
+     "type": "learn",
+     "title": "Compare like with like",
+     "html": "<p>Does <strong>rain</strong> keep people away, or is it only the cold? Perhaps rainy days are also cold days. Then the temperature could be the confounder.</p><p>Take the confounder out: compare wet and dry days with a <strong>similar</strong> temperature.</p>",
+     "code": [
+      "WITH daily AS (",
+      "  SELECT trip_date,",
+      "    COUNT(*) AS n",
+      "  FROM trips",
+      "  GROUP BY trip_date)",
+      "SELECT CASE",
+      "    WHEN max_temp < 10",
+      "      THEN '1 cold'",
+      "    WHEN max_temp < 18",
+      "      THEN '2 mild'",
+      "    ELSE '3 warm'",
+      "  END AS temp,",
+      "  ROUND(AVG(CASE WHEN",
+      "    rain_mm = 0",
+      "    THEN n END), 1)",
+      "    AS dry,",
+      "  ROUND(AVG(CASE WHEN",
+      "    rain_mm > 0",
+      "    THEN n END), 1)",
+      "    AS wet",
+      "FROM daily",
+      "JOIN weather",
+      "  ON weather_date = trip_date",
+      "GROUP BY temp;"
+     ],
+     "after": "<ul><li>Try it and press Run. In every row, the wet days have about a third fewer trips.</li><li>So it is not only the cold. Rain makes a difference on cold, mild and warm days. This makes the claim much stronger.</li></ul>",
+     "cheat": [
+      {
+       "code": "AVG(CASE WHEN rain_mm = 0\n  THEN n END)",
+       "say": "The average of n for dry days only."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The best test",
+     "html": "<p>What if the company wants to know if a new app brings more trips? It could give the app to everybody and compare with last year. But the weather, the prices and the city have changed too.</p><p>An <strong>experiment</strong> is better. Chance decides which half of the members gets the new app. Then both halves have the same weather, the same prices and the same kinds of people. If there is a difference, it comes from the app (or from chance, and you can work that out).</p><!--term--><p>You will plan such a test in Data Analysis Advanced.</p>",
+     "terms": [
+      {
+       "word": "Experiment",
+       "say": "A test where chance decides who gets the change and who does not.",
+       "eg": "Half of the members get the new app",
+       "mark": "Half"
+      }
+     ],
+     "remember": [
+      "A and B change together? There are four explanations: A causes B, B causes A, something else causes both, or it is chance.",
+      "Compare like with like to take a confounder out.",
+      "Only an experiment can really prove a cause."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? If r is very high, such as 0.98, one thing must cause the other.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Two lines that both go up over the years have a high r, even if they have nothing to do with each other."
+    },
+    {
+     "type": "fill",
+     "ask": "Is the weekend the reason for many visitors, or only the season? Complete the query so that it compares inside each month.",
+     "code": [
+      "SELECT",
+      "  strftime([['%m']],",
+      "    trip_date) AS month,",
+      "  AVG(CASE WHEN",
+      "    strftime('%w', trip_date)",
+      "    IN ('0', '6') THEN",
+      "    (rider = 'Visitor')",
+      "    * 100.0",
+      "    [[END]]) AS weekend,",
+      "  AVG(CASE WHEN",
+      "    strftime('%w', trip_date)",
+      "    NOT IN ('0', '6') THEN",
+      "    (rider = 'Visitor')",
+      "    * 100.0",
+      "    END) AS weekday",
+      "FROM trips",
+      "[[GROUP BY]] month;"
+     ],
+     "extra": [
+      "'%w'",
+      "ELSE 0",
+      "HAVING"
+     ],
+     "explain": "In every month, the share of visitors is higher at the weekend. So it is not only the season."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: areas and rain",
+     "html": "<p>Does the rain matter in both <strong>areas</strong>? For each <code>area</code>, show the average number of trips of a dry day (<code>dry</code>) and of a wet day (<code>wet</code>), rounded to 1 place.</p><ul><li>First count the trips of each area and each day in a step.</li></ul>",
+     "starter": [
+      "WITH daily AS (",
+      "  SELECT s.area, t.trip_date,",
+      "    COUNT(*) AS n",
+      "  FROM trips t",
+      "  JOIN stations s",
+      "    ON s.station_id",
+      "      = t.station_id",
+      "  GROUP BY s.area,",
+      "    t.trip_date)",
+      "SELECT * FROM daily;"
+     ],
+     "hint": "Join weather to daily. Use the two ROUND(AVG(CASE WHEN ...)) lines from the lesson, and GROUP BY area.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "area",
+        "dry",
+        "wet"
+       ],
+       "label": "Shows the columns area, dry, wet in that order",
+       "fail": "Show exactly these columns, in this order: <code>area, dry, wet</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows dry and wet days for both areas",
+       "fail": "Join the weather, and work out both averages for each <code>area</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH daily AS (",
+      "  SELECT s.area, t.trip_date,",
+      "    COUNT(*) AS n",
+      "  FROM trips t",
+      "  JOIN stations s",
+      "    ON s.station_id",
+      "      = t.station_id",
+      "  GROUP BY s.area,",
+      "    t.trip_date)",
+      "SELECT area,",
+      "  ROUND(AVG(CASE WHEN",
+      "    rain_mm = 0",
+      "    THEN n END), 1)",
+      "    AS dry,",
+      "  ROUND(AVG(CASE WHEN",
+      "    rain_mm > 0",
+      "    THEN n END), 1)",
+      "    AS wet",
+      "FROM daily",
+      "JOIN weather",
+      "  ON weather_date = trip_date",
+      "GROUP BY area;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hidden-groups",
+   "title": "Hidden Groups That Reverse the Answer",
+   "summary": "See how a true total can lead to the wrong decision.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Stop the Plus plan?",
+     "html": "<p>The manager looks at the members who have left: 19.6% of the Basic members and 26.7% of the Plus members. “Plus costs more, and people run away. Let us stop it!”</p><p>The numbers are right. You checked them. But look one step deeper before you decide.</p>",
+     "code": [
+      "SELECT plan,",
+      "  COUNT(*) AS people,",
+      "  ROUND(COUNT(left_on)",
+      "    * 100.0 / COUNT(*), 1)",
+      "    AS left_share",
+      "FROM members",
+      "GROUP BY plan;"
+     ],
+     "after": "<ul><li>Try it and press Run.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Look inside",
+     "html": "<p>The company has two areas. Press <strong>Area by area</strong>, and look at the bars again.</p>",
+     "demo": {
+      "kind": "groups",
+      "all": {
+       "name": "All 2,000 members",
+       "Basic": 19.6,
+       "Plus": 26.7
+      },
+      "groups": [
+       {
+        "name": "Centre",
+        "Basic": 12.0,
+        "Plus": 8.0
+       },
+       {
+        "name": "Suburb",
+        "Basic": 40.0,
+        "Plus": 32.0
+       }
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "In which area did a bigger share of Plus members leave than of Basic members?",
+     "options": [
+      "In neither of them",
+      "In the Centre",
+      "In the Suburb",
+      "In both"
+     ],
+     "answer": 0,
+     "explain": "Centre: 8% and 12%. Suburb: 32% and 40%. In both areas, Plus members stay more often."
+    },
+    {
+     "type": "learn",
+     "title": "How is this possible?",
+     "html": "<p>It looks like magic, but it is only counting. This is called <strong>Simpson's paradox</strong>. (A paradox is something that seems impossible, but is true.)</p><!--term--><p>In the Suburb, many people leave, whatever plan they have. And that is where most Plus members live: 700 of 900. Most Basic members live in the Centre, where few people leave: 800 of 1,100.</p><p>So the total compares the <strong>areas</strong> more than the plans.</p>",
+     "terms": [
+      {
+       "word": "Simpson's paradox",
+       "say": "When every group says one thing, and all the groups together say the opposite.",
+       "eg": "Better in each area, worse in total",
+       "mark": "worse in total"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/hidden-groups.svg",
+      "alt": "Members who left. Together: Basic 19.6 percent, Plus 26.7 percent. Inside each area it is the other way round. Centre: Basic 12, Plus 8. Suburb: Basic 40, Plus 32. 700 of the 900 Plus members live in the Suburb.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT s.area, m.plan,",
+      "  COUNT(*) AS people,",
+      "  ROUND(COUNT(left_on)",
+      "    * 100.0 / COUNT(*), 1)",
+      "    AS left_share",
+      "FROM members m",
+      "JOIN stations s",
+      "  ON s.station_id",
+      "    = m.home_station_id",
+      "GROUP BY s.area, m.plan;"
+     ],
+     "after": "<ul><li>Try it and press Run. Look at the column people: the groups have very different sizes.</li></ul>",
+     "cheat": [
+      {
+       "code": "GROUP BY s.area, m.plan",
+       "say": "Compares the plans inside each area."
+      }
+     ],
+     "remember": [
+      "A total can hide the groups inside it, and even turn the answer round.",
+      "Compare inside each group: area by area, year by year.",
+      "Ask how the people are spread over the groups."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? In Simpson's paradox, one of the calculations is wrong.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Both are right. They answer different questions. For the decision about the plan, the comparison inside each area is the useful one."
+    },
+    {
+     "type": "quiz",
+     "ask": "Hospital A saves 90% of its patients, and hospital B saves 95%. What do you ask first?",
+     "options": [
+      "Does A get the more serious cases?",
+      "Which hospital is newer?",
+      "Is A further away?",
+      "Are the numbers rounded?"
+     ],
+     "answer": 0,
+     "explain": "If A gets the most serious cases, it can be better with easy cases and with serious cases, and still have a lower total."
+    },
+    {
+     "type": "fill",
+     "ask": "Is there another hidden group? Complete the query that compares the plans inside each home station.",
+     "code": [
+      "SELECT s.name, [[m.plan]],",
+      "  COUNT(*) AS people,",
+      "  COUNT(m.left_on) AS gone",
+      "FROM members m",
+      "[[JOIN]] stations s",
+      "  ON s.station_id",
+      "    = m.home_station_id",
+      "GROUP BY [[s.name]], m.plan;"
+     ],
+     "extra": [
+      "WHERE",
+      "s.bikes",
+      "m.joined"
+     ],
+     "explain": "Two columns in GROUP BY give one row for each plan at each station. Look at Lighthouse!"
+    },
+    {
+     "type": "code",
+     "title": "Your turn: where do they live?",
+     "html": "<p>Show how the members of each plan are spread. For each <code>plan</code>, show the percentage that lives in the <strong>Suburb</strong>, called <code>suburb_share</code>, with 1 decimal place.</p>",
+     "starter": [
+      "SELECT m.plan, s.area",
+      "FROM members m",
+      "JOIN stations s",
+      "  ON s.station_id",
+      "    = m.home_station_id;"
+     ],
+     "hint": "ROUND(AVG(CASE WHEN s.area = 'Suburb' THEN 100.0 ELSE 0 END), 1) AS suburb_share, GROUP BY m.plan",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "plan",
+        "suburb_share"
+       ],
+       "label": "Shows the columns plan, suburb_share in that order",
+       "fail": "Show exactly these columns, in this order: <code>plan, suburb_share</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the share of Suburb members for each plan",
+       "fail": "Take the average of 100.0 for Suburb and 0 for Centre, for each plan."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT m.plan,",
+      "  ROUND(AVG(CASE WHEN",
+      "    s.area = 'Suburb'",
+      "    THEN 100.0 ELSE 0 END),",
+      "    1) AS suburb_share",
+      "FROM members m",
+      "JOIN stations s",
+      "  ON s.station_id",
+      "    = m.home_station_id",
+      "GROUP BY m.plan;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: only the Centre",
+     "html": "<p>Show the <code>plan</code> and the <code>left_share</code> (1 decimal place) for members whose home is in the <strong>Centre</strong>.</p>",
+     "starter": [
+      "SELECT plan,",
+      "  ROUND(COUNT(left_on)",
+      "    * 100.0 / COUNT(*), 1)",
+      "    AS left_share",
+      "FROM members",
+      "GROUP BY plan;"
+     ],
+     "hint": "Join stations on home_station_id, and add WHERE s.area = 'Centre'.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "plan",
+        "left_share"
+       ],
+       "label": "Shows the columns plan, left_share in that order",
+       "fail": "Show exactly these columns, in this order: <code>plan, left_share</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the share who left, for the Centre only",
+       "fail": "Join the stations and keep the area Centre."
+      },
+      {
+       "type": "uses",
+       "label": "Uses JOIN",
+       "fail": "Use <code>JOIN</code> in your query.",
+       "min": 1,
+       "word": "JOIN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT m.plan,",
+      "  ROUND(COUNT(left_on)",
+      "    * 100.0 / COUNT(*), 1)",
+      "    AS left_share",
+      "FROM members m",
+      "JOIN stations s",
+      "  ON s.station_id",
+      "    = m.home_station_id",
+      "WHERE s.area = 'Centre'",
+      "GROUP BY m.plan;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "percent-and-percentage-points",
+   "title": "Percent, Percentage Points and Small Numbers",
+   "summary": "Read percentages in the news without being fooled.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "How much is “12% more”?",
+     "html": "<p>On weekdays, 35.4% of the trips are by visitors. At the weekend, 47.8%. How big is the difference?</p><ul><li>47.8 - 35.4 = 12.4 <strong>percentage points</strong></li><li>12.4 is 35% of 35.4, so the share is 35 <strong>percent</strong> higher</li></ul><p>Both are true, but “12% more” is wrong.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Percentage point",
+       "say": "The difference between two percentages.",
+       "eg": "From 35% to 48%: 13 points",
+       "mark": "13 points"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/percentage-points.svg",
+      "alt": "Two bars. On weekdays, 35.4 percent of the trips are by visitors. At the weekend, 47.8 percent. The difference is 12.4 percentage points. As a percentage change, it is 35 percent more, because 12.4 divided by 35.4 is 0.35.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "WITH v AS (",
+      "  SELECT",
+      "    AVG(CASE WHEN strftime(",
+      "      '%w', trip_date)",
+      "      NOT IN ('0', '6') THEN",
+      "      (rider = 'Visitor')",
+      "      * 100.0 END) AS weekday,",
+      "    AVG(CASE WHEN strftime(",
+      "      '%w', trip_date)",
+      "      IN ('0', '6') THEN",
+      "      (rider = 'Visitor')",
+      "      * 100.0 END) AS weekend",
+      "  FROM trips)",
+      "SELECT weekend - weekday",
+      "    AS points,",
+      "  (weekend - weekday)",
+      "    * 100 / weekday AS percent",
+      "FROM v;"
+     ],
+     "after": "<ul><li>Try it and press Run: 12.4 points, or 35 percent.</li></ul>",
+     "cheat": [
+      {
+       "code": "new - old",
+       "say": "The difference in percentage points, if both are percentages."
+      },
+      {
+       "code": "(new - old) * 100 / old",
+       "say": "The difference in percent."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A tax goes from 10% to 12%. Which sentence is right?",
+     "options": [
+      "It went up by 2 percentage points",
+      "It went up by 2 percent",
+      "It went up by 12 percentage points",
+      "It doubled"
+     ],
+     "answer": 0,
+     "explain": "12 - 10 = 2 points. In percent, it is 20% more, because 2 is a fifth of 10."
+    },
+    {
+     "type": "learn",
+     "title": "“Up by 500 percent!”",
+     "html": "<p>Lock repairs went up by 500% from May to June 2026. That sounds terrible. Look at the numbers behind it.</p>",
+     "code": [
+      "SELECT",
+      "  strftime('%Y-%m',",
+      "    repair_date) AS month,",
+      "  COUNT(*) AS locks",
+      "FROM repairs",
+      "WHERE problem = 'Lock'",
+      "  AND repair_date",
+      "    >= '2026-03-01'",
+      "GROUP BY month;"
+     ],
+     "after": "<ul><li>Try it and press Run: from <strong>1</strong> to <strong>6</strong>. A month with one repair and a month with six are both normal, when you have about 3 or 4 on average.</li><li>With small numbers, percentages jump. Always show the real numbers too.</li></ul>",
+     "remember": [
+      "From 40% to 50% is 10 percentage points, but 25 percent more.",
+      "Always show the numbers behind a percentage.",
+      "“200% more” can mean from 1 to 3."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? “Sales rose by 100%” can mean that the shop sold 2 things and not 1.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "From 1 to 2 is 100% more. Without the real numbers, you cannot know if it is important."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which headline is honest?",
+     "options": [
+      "“Accidents rose from 2 to 3 this year”",
+      "“Accidents up by 50 percent!”",
+      "“Accidents explode!”",
+      "“One more accident: 50 points up”"
+     ],
+     "answer": 0,
+     "explain": "With numbers this small, show the numbers themselves. One more accident can be chance."
+    },
+    {
+     "type": "learn",
+     "title": "Small groups are always at both ends",
+     "html": "<p>Which bikes are the best and the worst? Look at the share of repairs with an expensive problem. With only a few repairs for each bike, some have 0% and some 50%, only by chance.</p><p>You will see this in every ranking: the best <strong>and</strong> the worst places go to small groups. Give a lowest number of rows with HAVING, and show n.</p>",
+     "code": [
+      "SELECT bike_id,",
+      "  COUNT(*) AS n,",
+      "  ROUND(AVG(CASE WHEN",
+      "    cost > 35",
+      "    THEN 100.0 ELSE 0 END),",
+      "    0) AS expensive",
+      "FROM repairs",
+      "GROUP BY bike_id",
+      "ORDER BY expensive DESC",
+      "LIMIT 10;"
+     ],
+     "after": "<ul><li>Try it and press Run. Look at n: most of these bikes have only a few repairs.</li><li>Add <code>HAVING COUNT(*) &gt;= 8</code> after GROUP BY, and the list changes completely.</li></ul>"
+    },
+    {
+     "type": "fill",
+     "ask": "The share of wet days was 25% in one month and 40% in the next. Complete both answers.",
+     "code": [
+      "SELECT 40 - [[25]] AS points,",
+      "  (40 - 25) * [[100.0]]",
+      "    / [[25]] AS percent;"
+     ],
+     "extra": [
+      "40",
+      "15",
+      "1.96"
+     ],
+     "explain": "15 percentage points, or 60 percent more."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: points and percent",
+     "html": "<p>19.6% of the Basic members have left, and 26.7% of the Plus members. Work out the difference in percentage points (<code>points</code>) and in percent of the Basic number (<code>percent</code>). Round both to 1 place.</p><ul><li>You can use SQL as a calculator.</li></ul>",
+     "starter": [
+      "-- 19.6 and 26.7"
+     ],
+     "hint": "ROUND(26.7 - 19.6, 1) AS points, ROUND((26.7 - 19.6) * 100 / 19.6, 1) AS percent",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "points",
+        "percent"
+       ],
+       "label": "Shows the columns points, percent in that order",
+       "fail": "Show exactly these columns, in this order: <code>points, percent</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows 7.1 points and the percentage",
+       "fail": "Subtract for the points. For the percent, divide by the old number, 19.6."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  ROUND(26.7 - 19.6, 1)",
+      "    AS points,",
+      "  ROUND((26.7 - 19.6) * 100",
+      "    / 19.6, 1) AS percent;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a safe ranking",
+     "html": "<p>Rank the bikes by the percentage of repairs that cost more than <strong>35</strong>, called <code>expensive</code> (0 decimal places). Show <code>bike_id</code>, <code>n</code> and <code>expensive</code>, but only for bikes with <strong>10 or more</strong> repairs. Highest first, and for equal values the smaller bike_id first.</p>",
+     "starter": [
+      "SELECT bike_id,",
+      "  COUNT(*) AS n,",
+      "  ROUND(AVG(CASE WHEN",
+      "    cost > 35",
+      "    THEN 100.0 ELSE 0 END),",
+      "    0) AS expensive",
+      "FROM repairs",
+      "GROUP BY bike_id",
+      "ORDER BY expensive DESC;"
+     ],
+     "hint": "Add HAVING COUNT(*) >= 10, and ORDER BY expensive DESC, bike_id.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the bikes with 10 or more repairs in the right order",
+       "fail": "Leave out the small groups with <code>HAVING</code>, and sort by two columns.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses HAVING",
+       "fail": "Use <code>HAVING</code> in your query.",
+       "min": 1,
+       "word": "HAVING"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT bike_id,",
+      "  COUNT(*) AS n,",
+      "  ROUND(AVG(CASE WHEN",
+      "    cost > 35",
+      "    THEN 100.0 ELSE 0 END),",
+      "    0) AS expensive",
+      "FROM repairs",
+      "GROUP BY bike_id",
+      "HAVING COUNT(*) >= 10",
+      "ORDER BY expensive DESC,",
+      "  bike_id;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "check-it-before-you-claim-it",
+   "title": "Check It before You Claim It",
+   "summary": "Use four questions to decide: true, false or not proven?",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From a number to a claim",
+     "html": "<p>A <strong>claim</strong> is a sentence that says something is true: “Red bikes break more often.” People make decisions with your claims. So check four things first:</p><!--term--><ol><li><strong>Is the number right?</strong> Rows checked, nothing counted twice.</li><li><strong>Is the comparison fair?</strong> Same months, a rate and not a total.</li><li><strong>Can it be chance?</strong> Compare the gap with the margin.</li><li><strong>Is there another reason?</strong> A third thing, or hidden groups.</li></ol>",
+     "terms": [
+      {
+       "word": "Claim",
+       "say": "A sentence that says something is true. It needs proof.",
+       "eg": "“Red bikes break more often.”",
+       "mark": "Red bikes break more often"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/claim-checklist.svg",
+      "alt": "Four questions before you claim something. 1. Is the number right? 2. Is it a fair comparison? 3. Can it be chance? 4. Is there another reason? Then the answer is True, False or Not proven.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Red bikes, step by step",
+     "html": "<p>The data has 768 repairs of red bikes and 732 of blue bikes. <strong>Right?</strong> Yes. <strong>Fair?</strong> There are 123 red and 122 blue bikes, so better use the average for each bike.</p>",
+     "code": [
+      "WITH per_bike AS (",
+      "  SELECT b.bike_id, b.colour,",
+      "    COUNT(r.repair_id) AS n",
+      "  FROM bikes b",
+      "  LEFT JOIN repairs r",
+      "    ON r.bike_id = b.bike_id",
+      "  GROUP BY b.bike_id)",
+      "SELECT colour,",
+      "  COUNT(*) AS bikes,",
+      "  AVG(n) AS mean",
+      "FROM per_bike",
+      "GROUP BY colour;"
+     ],
+     "after": "<ul><li>Try it and press Run: 6.24 repairs for a red bike and 6.00 for a blue one.</li><li>The gap is still there. But is it big enough?</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "Can it be chance?",
+     "html": "<p>You know the margin for a share. For a <strong>mean</strong>, the margin is <code>1.96 * sd / SQRT(n)</code>: the standard deviation divided by the square root of the number of bikes.</p><p>If the two ranges overlap a lot, you cannot claim a difference.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Not proven",
+       "say": "The data does not show that the claim is true, and it does not show that it is false.",
+       "eg": "The gap is smaller than the margin",
+       "mark": "smaller than the margin"
+      }
+     ],
+     "code": [
+      "WITH per_bike AS (",
+      "  SELECT b.bike_id, b.colour,",
+      "    COUNT(r.repair_id) AS n",
+      "  FROM bikes b",
+      "  LEFT JOIN repairs r",
+      "    ON r.bike_id = b.bike_id",
+      "  GROUP BY b.bike_id)",
+      "SELECT colour,",
+      "  ROUND(AVG(n), 2) AS mean,",
+      "  ROUND(1.96 * SQRT(",
+      "    AVG(n * n)",
+      "    - AVG(n) * AVG(n))",
+      "    / SQRT(COUNT(*)), 2)",
+      "    AS margin",
+      "FROM per_bike",
+      "GROUP BY colour;"
+     ],
+     "after": "<ul><li>Try it and press Run: red 6.24 plus or minus 0.46, and blue 6.00 plus or minus 0.44.</li><li>Red goes from 5.78 to 6.70, and blue from 5.56 to 6.44. The gap of 0.24 is much smaller than the margins. The verdict is <strong>not proven</strong>.</li><li>And why should a colour break a bike? There is no good reason. That is another sign of chance.</li></ul>",
+     "cheat": [
+      {
+       "code": "1.96 * sd / SQRT(COUNT(*))",
+       "say": "The margin of error for a mean."
+      }
+     ],
+     "remember": [
+      "Before you claim it: Is the number right? Is it a fair comparison? Can it be chance? Is there another reason?",
+      "“Not proven” is a good and honest answer.",
+      "Say what would help: more data, or an experiment."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A claim is “not proven”. What does this mean?",
+     "options": [
+      "The data does not show if it is true or false",
+      "The claim is false",
+      "The claim is true",
+      "The data has a mistake"
+     ],
+     "answer": 0,
+     "explain": "More data could still show a difference. But today you cannot claim it."
+    },
+    {
+     "type": "quiz",
+     "ask": "You test 20 colours of helmets. For one colour, accidents are clearly lower than for the others. What do you think?",
+     "options": [
+      "With 20 tests, one can look special by chance",
+      "This colour protects people",
+      "All the helmets are bad",
+      "The test was too short"
+     ],
+     "answer": 0,
+     "explain": "A 95% method misses about 1 time in 20. If you test many things, something always looks special. Test that one colour again with new data."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A claim needs a stronger check if a big decision depends on it.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "If you are wrong about the colour of a chart, nobody is hurt. If you are wrong about a safety rule, it matters."
+    },
+    {
+     "type": "learn",
+     "title": "Write it honestly",
+     "html": "<p>Compare these sentences:</p><ul><li>“Red bikes break more often.” This is too strong.</li><li>“Red bikes had 6.2 repairs on average and blue bikes 6.0. The difference is small and can be chance.” This is honest.</li></ul><p>A good claim has the <strong>number</strong>, the <strong>comparison</strong> and the <strong>limits</strong>.</p>",
+     "code": [
+      "SELECT",
+      "  6.24 - 6.00 AS gap,",
+      "  1.96 * SQRT(",
+      "    2.59 * 2.59 / 123",
+      "    + 2.47 * 2.47 / 122)",
+      "    AS margin_of_gap;"
+     ],
+     "after": "<ul><li>Try it and press Run. For experts: this is the margin of the <strong>gap</strong> itself. 0.24 is smaller than 0.63, so the gap can be 0.</li></ul>"
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the margin for a mean: standard deviation 12, 400 trips.",
+     "code": [
+      "SELECT [[1.96]] * [[12]]",
+      "  / SQRT([[400]]) AS margin;"
+     ],
+     "extra": [
+      "0.95",
+      "20",
+      "144"
+     ],
+     "explain": "The square root of 400 is 20, so the margin is about 1.18 minutes."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: does the rain claim hold?",
+     "html": "<p>Test the claim “Wet days have fewer trips”. Make a step with the trips of each day and the kind of day (<code>Dry</code> for no rain, <code>Wet</code> for the rest). Then show <code>kind</code>, <code>mean</code> and <code>margin</code>, rounded to 1 place.</p>",
+     "starter": [
+      "WITH daily AS (",
+      "  SELECT CASE WHEN rain_mm = 0",
+      "      THEN 'Dry' ELSE 'Wet'",
+      "      END AS kind,",
+      "    COUNT(*) AS n",
+      "  FROM trips",
+      "  JOIN weather",
+      "    ON weather_date",
+      "      = trip_date",
+      "  GROUP BY trip_date)",
+      "SELECT * FROM daily;"
+     ],
+     "hint": "Use the formula from the lesson: ROUND(1.96 * SQRT(AVG(n * n) - AVG(n) * AVG(n)) / SQRT(COUNT(*)), 1) AS margin",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "kind",
+        "mean",
+        "margin"
+       ],
+       "label": "Shows the columns kind, mean, margin in that order",
+       "fail": "Show exactly these columns, in this order: <code>kind, mean, margin</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the mean and the margin for dry and wet days",
+       "fail": "Work out both numbers for each <code>kind</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses SQRT",
+       "fail": "Use <code>SQRT</code> in your query.",
+       "min": 1,
+       "word": "SQRT"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH daily AS (",
+      "  SELECT CASE WHEN rain_mm = 0",
+      "      THEN 'Dry' ELSE 'Wet'",
+      "      END AS kind,",
+      "    COUNT(*) AS n",
+      "  FROM trips",
+      "  JOIN weather",
+      "    ON weather_date",
+      "      = trip_date",
+      "  GROUP BY trip_date)",
+      "SELECT kind,",
+      "  ROUND(AVG(n), 1) AS mean,",
+      "  ROUND(1.96 * SQRT(",
+      "    AVG(n * n)",
+      "    - AVG(n) * AVG(n))",
+      "    / SQRT(COUNT(*)), 1)",
+      "    AS margin",
+      "FROM daily",
+      "GROUP BY kind;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "true-false-or-not-proven",
+   "title": "Quiz and Project: True, False or Not Proven?",
+   "summary": "Check what you know, then be the judge of four claims from the manager.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 8 in a nutshell",
+     "html": "<ul><li><strong>r</strong> goes from -1 to 1. It sees only straight lines, so look at the dots too.</li><li>A <strong>correlation</strong> is not a cause. Look for a third thing.</li><li>Hidden groups can turn an answer round. Compare inside each group.</li><li><strong>Percentage points</strong> are the difference of two percentages. <strong>Percent</strong> compares with the old number.</li><li>Before you claim it: right, fair, chance, another reason?</li></ul><p>First answer six quiz questions. Then do the project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "r between screen time and sleep is -0.7. What does it say?",
+     "options": [
+      "More screen time goes with less sleep",
+      "Screens cause bad sleep",
+      "Less screen time goes with less sleep",
+      "70% of people sleep badly"
+     ],
+     "answer": 0,
+     "explain": "The minus sign means that one goes up when the other goes down. It does not prove a cause."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which picture can have r = 0?",
+     "options": [
+      "A clear U shape",
+      "A straight line up",
+      "A straight line down",
+      "Dots close to a line"
+     ],
+     "answer": 0,
+     "explain": "r does not see curves."
+    },
+    {
+     "type": "quiz",
+     "ask": "Towns with more storks have more babies. What is the likely reason?",
+     "options": [
+      "Country towns have more storks and bigger families",
+      "Storks bring babies",
+      "Babies bring storks",
+      "The towns are too small"
+     ],
+     "answer": 0,
+     "explain": "The kind of place is the confounder. This is a real and famous example from statistics lessons."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A plan can be better in every area and still look worse in total.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "This is Simpson's paradox. It happens when the groups have very different sizes."
+    },
+    {
+     "type": "quiz",
+     "ask": "A share goes from 20% to 30%. Which is right?",
+     "options": [
+      "10 percentage points, or 50 percent more",
+      "10 percent more",
+      "50 percentage points more",
+      "30 percent more"
+     ],
+     "answer": 0,
+     "explain": "30 - 20 = 10 points, and 10 / 20 = 50 percent."
+    },
+    {
+     "type": "quiz",
+     "ask": "The gap between two means is 2, and the margin of the gap is 5. What is the verdict?",
+     "options": [
+      "Not proven",
+      "True",
+      "False",
+      "The means are equal"
+     ],
+     "answer": 0,
+     "explain": "The gap can be chance. That does not prove that there is no difference."
+    },
+    {
+     "type": "code",
+     "title": "Claim 1: “Rain keeps riders away” (2 marks)",
+     "html": "<p>Four claims from the manager, 10 marks. Here is the first one. He adds: “Or is it only the cold?”</p><p>Compare dry and wet days inside three groups of temperature: <code>1 cold</code> (under 10), <code>2 mild</code> (10 to under 18) and <code>3 warm</code> (18 or more). Show <code>temp</code>, and the average trips in a day as <code>dry</code> and <code>wet</code>, rounded to 1 place.</p>",
+     "starter": [
+      "-- Rain and temperature"
+     ],
+     "hint": "Count the trips of each day in a step, join weather, make three groups with CASE, and use AVG(CASE WHEN rain_mm = 0 THEN n END).",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "temp",
+        "dry",
+        "wet"
+       ],
+       "label": "Shows the columns temp, dry, wet in that order",
+       "fail": "Show exactly these columns, in this order: <code>temp, dry, wet</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows dry and wet days in three groups of temperature",
+       "fail": "Check the boundaries 10 and 18, the exact names, and the rounding."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH daily AS (",
+      "  SELECT trip_date,",
+      "    COUNT(*) AS n",
+      "  FROM trips",
+      "  GROUP BY trip_date)",
+      "SELECT CASE",
+      "    WHEN max_temp < 10",
+      "      THEN '1 cold'",
+      "    WHEN max_temp < 18",
+      "      THEN '2 mild'",
+      "    ELSE '3 warm'",
+      "  END AS temp,",
+      "  ROUND(AVG(CASE WHEN",
+      "    rain_mm = 0",
+      "    THEN n END), 1)",
+      "    AS dry,",
+      "  ROUND(AVG(CASE WHEN",
+      "    rain_mm > 0",
+      "    THEN n END), 1)",
+      "    AS wet",
+      "FROM daily",
+      "JOIN weather",
+      "  ON weather_date = trip_date",
+      "GROUP BY temp;"
+     ],
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Claim 1: “Rain keeps riders away.” What is your verdict? (1 mark)",
+     "options": [
+      "True: in every group, wet days have about a third fewer trips",
+      "False: cold days have fewer trips",
+      "Not proven: there are only three groups",
+      "True: r is exactly -1"
+     ],
+     "answer": 0,
+     "explain": "The comparison is fair, because the temperature is similar in each group. The gap is large in all three, and there is a good reason for it. No experiment is possible with the weather, so “true” here means: very strong evidence.",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Claim 2: “The Plus plan makes people leave” (2 marks)",
+     "html": "<p>For each <code>area</code> and <code>plan</code>, show the share of people who have left, called <code>left_share</code>, with 1 decimal place.</p>",
+     "starter": [
+      "-- Plans inside each area"
+     ],
+     "hint": "ROUND(COUNT(left_on) * 100.0 / COUNT(*), 1) AS left_share, GROUP BY s.area, m.plan",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "area",
+        "plan",
+        "left_share"
+       ],
+       "label": "Shows the columns area, plan, left_share in that order",
+       "fail": "Show exactly these columns, in this order: <code>area, plan, left_share</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the four groups",
+       "fail": "Join the home station, and group by area <strong>and</strong> plan."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT s.area, m.plan,",
+      "  ROUND(COUNT(left_on)",
+      "    * 100.0 / COUNT(*), 1)",
+      "    AS left_share",
+      "FROM members m",
+      "JOIN stations s",
+      "  ON s.station_id",
+      "    = m.home_station_id",
+      "GROUP BY s.area, m.plan;"
+     ],
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Claim 2: “The Plus plan makes people leave.” What is your verdict? (1 mark)",
+     "options": [
+      "False: in both areas, a smaller share of the Plus members has left",
+      "True: 26.7% is more than 19.6%",
+      "Not proven: there are too few members",
+      "True: Plus costs more"
+     ],
+     "answer": 0,
+     "explain": "The total compares the areas, not the plans. Inside each area, Plus does better.",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "Claim 3: “Red bikes break more often” (2 marks)",
+     "html": "<p>For each <code>colour</code>, show the mean number of repairs of a bike (<code>mean</code>) and the <code>margin</code>, both rounded to 2 places. Bikes with no repair count too.</p>",
+     "starter": [
+      "-- Red and blue bikes"
+     ],
+     "hint": "Start from bikes LEFT JOIN repairs and count r.repair_id for each bike. Then the mean, and 1.96 * sd / SQRT(COUNT(*)).",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "colour",
+        "mean",
+        "margin"
+       ],
+       "label": "Shows the columns colour, mean, margin in that order",
+       "fail": "Show exactly these columns, in this order: <code>colour, mean, margin</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the mean and the margin for both colours",
+       "fail": "One row for each bike in the step, with LEFT JOIN. Then use the formula for the margin."
+      },
+      {
+       "type": "uses",
+       "label": "Uses LEFT JOIN",
+       "fail": "Use <code>LEFT JOIN</code> in your query.",
+       "min": 1,
+       "word": "LEFT JOIN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH per_bike AS (",
+      "  SELECT b.bike_id, b.colour,",
+      "    COUNT(r.repair_id) AS n",
+      "  FROM bikes b",
+      "  LEFT JOIN repairs r",
+      "    ON r.bike_id = b.bike_id",
+      "  GROUP BY b.bike_id)",
+      "SELECT colour,",
+      "  ROUND(AVG(n), 2) AS mean,",
+      "  ROUND(1.96 * SQRT(",
+      "    AVG(n * n)",
+      "    - AVG(n) * AVG(n))",
+      "    / SQRT(COUNT(*)), 2)",
+      "    AS margin",
+      "FROM per_bike",
+      "GROUP BY colour;"
+     ],
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Claim 3: “Red bikes break more often.” What is your verdict? (1 mark)",
+     "options": [
+      "Not proven: the gap is smaller than the margins",
+      "True: 6.24 is more than 6.00",
+      "False: blue bikes break more often",
+      "True: red bikes are older"
+     ],
+     "answer": 0,
+     "explain": "Red is 6.24 plus or minus 0.46, and blue is 6.00 plus or minus 0.44. The gap can be chance.",
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "Claim 4: “At the weekend, the share of visitors is 12% higher: 47.8% and not 35.4%.” How do you correct this sentence? (1 mark)",
+     "options": [
+      "Say 12.4 percentage points, or 35 percent",
+      "Correct, no change",
+      "Say 12.4 percent",
+      "Say 47.8 percent higher"
+     ],
+     "answer": 0,
+     "explain": "The difference of two percentages is in percentage points. In percent, it is 12.4 / 35.4 = 35%.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done!",
+     "html": "<p>You have judged four claims fairly: one true, one false, one not proven, and one with the wrong word. Add up your marks: the project has 10.</p><p>In Section 9, you will see where all this data comes from, and how it gets into one clean place.</p>"
+    }
+   ]
+  }
+ ]
+}

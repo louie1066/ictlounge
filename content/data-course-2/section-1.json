@@ -1,0 +1,1409 @@
+{
+ "lessons": [
+  {
+   "id": "when-a-spreadsheet-is-too-small",
+   "title": "When a Spreadsheet Is Too Small",
+   "summary": "See why big data needs a database, and run your first query on 100,000 bike trips.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Too many trips for one sheet",
+     "html": "<p>Saltmarsh Bikes is growing. In Data Analysis Basic, you worked with lists of a few hundred trips. Now the company has <strong>100,000 trips</strong> from almost two years.</p><p>An Excel sheet has a <strong>row limit</strong>. 100,000 rows still fit, but a file that big can be slow to open, sort and share. The company also wants to open in twenty more cities. That could mean 2,000,000 trips, and they would not fit in one sheet.</p><!--term--><p>A <strong>database</strong> is made for this. It keeps the data in tables, and many people can use it at the same time.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Row limit",
+       "say": "The most rows that one sheet can hold.",
+       "eg": "Excel: 1,048,576 rows",
+       "mark": "1,048,576"
+      },
+      {
+       "word": "Database",
+       "say": "An organised store of data that a computer can search quickly.",
+       "eg": "100,000 bike trips",
+       "mark": "100,000"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/sheet-or-database.svg",
+      "alt": "A spreadsheet beside a database. One Excel sheet has at most 1,048,576 rows, you scroll through it, and it can get slow before it is full. A database holds many tables, such as trips with 100,000 rows and stations with 11. You ask a question with a query, and it finds the rows.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which job needs a database more than a spreadsheet?",
+     "options": [
+      "Every hospital visit in a country, used by 5,000 nurses",
+      "The scores of one class test",
+      "A shopping list for a party",
+      "Your own savings for one year"
+     ],
+     "answer": 0,
+     "explain": "The hospital list is very big, and many people use it at the same time. The other lists are small and belong to one person or one class."
+    },
+    {
+     "type": "learn",
+     "title": "Ask with SQL",
+     "html": "<p>You do not scroll through a database. You ask it a question, and it finds the rows. The question is called a <strong>query</strong>.</p><!--term--><p>You write a query in <strong>SQL</strong>. Say the letters, S-Q-L, or say “sequel”. Both are fine.</p><!--term--><p>The query below means: <em>show me everything in the trips table</em>. SQL words are in capitals, and a semicolon ends the query.</p><p>The first time, press <strong>Download the data set</strong> above the editor (about 1 MB). Your browser keeps it for the next lessons.</p>",
+     "terms": [
+      {
+       "word": "Query",
+       "say": "A question you ask the database, written in SQL.",
+       "eg": "Which trips took over an hour?",
+       "mark": "over an hour"
+      },
+      {
+       "word": "SQL",
+       "say": "Structured Query Language: the language for asking a database questions.",
+       "eg": "SELECT * FROM trips;",
+       "mark": "SELECT * FROM trips;"
+      }
+     ],
+     "code": [
+      "SELECT * FROM trips;"
+     ],
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>.</li><li>Look at the line above the result: the query found 100,000 rows. The page shows the first 100.</li><li>Each row is one trip. <strong>NULL</strong> means that a box is empty. In <code>member_id</code>, it tells you that the rider was a visitor, not a member.</li></ul>",
+     "cheat": [
+      {
+       "code": "SELECT * FROM trips;",
+       "say": "Shows every column and every row of the trips table."
+      }
+     ],
+     "remember": [
+      "A spreadsheet is good for a small list. Use a database when the data is big or many people use it.",
+      "A big spreadsheet can get slow before it is full."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A database with 100,000 rows sends you all the rows, so you must read them yourself.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "You ask a question with a query. The database reads the rows and sends back only the answer."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: there is also a table called stations, with one row for each bike station. What will this query show? Choose, then run it to check.",
+     "options": [
+      "Every station, one in each row",
+      "Only the names of the stations",
+      "Every trip from every station",
+      "The number of stations"
+     ],
+     "answer": 0,
+     "explain": "The star means every column, and there is no WHERE, so you see the whole table: 11 stations.",
+     "predict": true,
+     "code": [
+      "SELECT * FROM stations;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query so that it shows the whole repairs table.",
+     "code": [
+      "SELECT [[*]]",
+      "FROM [[repairs]];"
+     ],
+     "extra": [
+      "trips",
+      "all",
+      "sheet"
+     ],
+     "explain": "The star means every column. After FROM comes the name of the table. You can write a query on one line or on two."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: open the weather table",
+     "html": "<p>The database has a table called <strong>weather</strong>. It has one row for each day. Show the whole table.</p><ul><li>Change one word in the query.</li></ul>",
+     "starter": [
+      "SELECT *",
+      "FROM trips;"
+     ],
+     "hint": "Change trips to weather. Keep the semicolon.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows every row of the weather table",
+       "fail": "Show the whole weather table with <code>SELECT * FROM weather;</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM weather;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: no such table",
+     "html": "<p>This query stops with an error. Press <strong>Run</strong> and read the yellow box. Then fix the query, so that it shows all the stations.</p>",
+     "starter": [
+      "SELECT *",
+      "FROM station;"
+     ],
+     "hint": "The name of the table must be exactly right: stations, with an s at the end.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the 11 stations",
+       "fail": "Show every row of the stations table."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM stations;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tables-keys-and-the-schema",
+   "title": "Tables, Keys and the Schema",
+   "summary": "Read a database before you use it: what one row stands for, and how a key links two tables.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Read the schema first",
+     "html": "<p>Before you ask a question, find out what the database has. The <strong>schema</strong> tells you. It is a list of the tables and their columns.</p><!--term--><p>For each table, ask the question from Data Analysis Basic: <strong>what does one row stand for?</strong> In trips, one row is one trip. In weather, one row is one day.</p><p>On this page, you can see the schema too: open <strong>Tables in this database</strong>, under the editor.</p>",
+     "terms": [
+      {
+       "word": "Schema",
+       "say": "The list of a database's tables and their columns.",
+       "eg": "stations: station_id, name, bikes",
+       "mark": "stations"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/bikes-schema.svg",
+      "alt": "The schema of the bikes database: six tables with their columns. trips is in the middle. Its station_id leads to stations, its bike_id leads to bikes and its member_id leads to members. repairs also has a bike_id, and the home_station_id of members leads to stations. weather has one row for each day.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT *",
+      "FROM members;"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>One row is one member. There are no names here, only numbers, so nobody can be recognised by name.</li><li><code>left_on</code> shows NULL (empty) if the person is still a member.</li></ul>",
+     "cheat": [
+      {
+       "code": "Tables in this database",
+       "say": "The box under the editor. It shows the schema: every table and its columns."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does one row of the repairs table stand for?",
+     "options": [
+      "One repair of one bike",
+      "One bike",
+      "One kind of problem",
+      "One day in the workshop"
+     ],
+     "answer": 0,
+     "explain": "Each row has its own repair_id, a bike, a date, a problem and a cost. The same bike can be there many times, once for each repair."
+    },
+    {
+     "type": "learn",
+     "title": "A number that is never repeated",
+     "html": "<p>How do you point to exactly one trip? Many trips have the same date and the same minutes. So each trip gets its own number, <code>trip_id</code>.</p><p>A column like this is the <strong>primary key</strong> of the table. You met the same idea in Basic, when you used an ID to find duplicates.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Primary key",
+       "say": "A column whose value is different in every row, so each row can be found.",
+       "eg": "trip_id",
+       "mark": "trip_id"
+      }
+     ],
+     "code": [
+      "SELECT *",
+      "FROM trips",
+      "WHERE trip_id = 500;"
+     ],
+     "after": "<ul><li>Try it and press Run: exactly one trip.</li><li>Change 500 to another number and run it again. The next lesson explains WHERE.</li></ul>",
+     "cheat": [
+      {
+       "code": "WHERE trip_id = 500",
+       "say": "Finds exactly one row, because a primary key is never repeated."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which column could be a primary key for a list of school pupils?",
+     "options": [
+      "The pupil number",
+      "The first name",
+      "The birthday",
+      "The class"
+     ],
+     "answer": 0,
+     "explain": "Two pupils can share a name, a birthday or a class. The school gives each pupil a different number."
+    },
+    {
+     "type": "learn",
+     "title": "A key that points to another table",
+     "html": "<p>The trips table does not say “Harbour”. It says <code>station_id</code> 1. To find the name, you look for number 1 in the stations table.</p><p>So <code>station_id</code> is the primary key of stations. In trips, it is a <strong>foreign key</strong>: a number that points to a row in another table.</p><!--term--><p>Why not write the name in every trip? If a station gets a new name, you change <strong>one</strong> row in stations, not thousands of trips.</p>",
+     "terms": [
+      {
+       "word": "Foreign key",
+       "say": "A column that holds the primary key of a row in another table.",
+       "eg": "station_id in trips",
+       "mark": "station_id"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/primary-and-foreign-key.svg",
+      "alt": "Two tables with a key. In stations, station_id is the primary key: 1 Harbour, 2 Castle, 3 Market, and no number comes twice. In trips, station_id is a foreign key, and it can repeat: trips 3, 4 and 5 all have station 1, so an arrow leads from them to Harbour.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Read the schema first. Ask what one row stands for in each table.",
+      "A primary key is never repeated. A foreign key can repeat: many trips start at one station."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? In the trips table, the same station_id can be in many rows.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "It is a foreign key there, so it can repeat. 21,842 trips started at station 1."
+    },
+    {
+     "type": "quiz",
+     "ask": "In the repairs table, which column is a foreign key?",
+     "options": [
+      "bike_id",
+      "repair_id",
+      "cost",
+      "problem"
+     ],
+     "answer": 0,
+     "explain": "bike_id points to a row in the bikes table. repair_id is the primary key of the repairs table itself."
+    },
+    {
+     "type": "fill",
+     "ask": "A trip has station_id 3. Complete the query so that it finds this station.",
+     "code": [
+      "SELECT *",
+      "FROM [[stations]]",
+      "WHERE [[station_id]] = 3;"
+     ],
+     "extra": [
+      "trips",
+      "trip_id",
+      "name"
+     ],
+     "explain": "Names of stations are in the stations table, and station_id is its primary key. Station 3 is Market."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: find one bike",
+     "html": "<p>Show everything about bike number <strong>42</strong>.</p><ul><li>Use the <strong>bikes</strong> table.</li><li>Open Tables in this database to find the name of its primary key.</li></ul>",
+     "starter": [
+      "SELECT *",
+      "FROM trips",
+      "WHERE trip_id = 42;"
+     ],
+     "hint": "FROM bikes, then WHERE bike_id = 42;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the one row for bike 42",
+       "fail": "Look in the <code>bikes</code> table, where <code>bike_id</code> is 42."
+      },
+      {
+       "type": "row_count",
+       "is": 1,
+       "label": "Finds 1 row",
+       "fail": "A primary key finds exactly one row."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT *",
+      "FROM bikes",
+      "WHERE bike_id = 42;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: follow the key",
+     "html": "<p>A trip started at station <strong>7</strong>. What is the name of the station? Show the whole row from the right table.</p>",
+     "starter": [
+      "-- Which station is number 7?"
+     ],
+     "hint": "SELECT * FROM stations WHERE station_id = 7;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the row for station 7",
+       "fail": "Look in the <code>stations</code> table, where <code>station_id</code> is 7."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Which station is number 7?",
+      "SELECT *",
+      "FROM stations",
+      "WHERE station_id = 7;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "select-and-where",
+   "title": "SELECT and WHERE",
+   "summary": "Choose the columns you need and keep only the rows that match.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Choose the columns",
+     "html": "<p>A query has parts, and each part has its own job. <strong>SELECT</strong> says which columns to show. Put a comma between the names.</p><!--term--><p><strong>FROM</strong> says which table to look in.</p><!--term--><p>Show only the columns that help to answer your question. The result is easier to read.</p>",
+     "terms": [
+      {
+       "word": "SELECT",
+       "say": "Says which columns to show. A star (*) means every column.",
+       "eg": "SELECT trip_id, minutes",
+       "mark": "SELECT"
+      },
+      {
+       "word": "FROM",
+       "say": "Says which table to look in.",
+       "eg": "FROM trips",
+       "mark": "FROM"
+      }
+     ],
+     "code": [
+      "SELECT name, bikes",
+      "FROM stations;"
+     ],
+     "after": "<ul><li>Try it and press Run.</li><li>You see 11 stations, but only two columns.</li><li>Change the order to <code>bikes, name</code> and run it again. The columns change places.</li></ul>",
+     "cheat": [
+      {
+       "code": "SELECT name, bikes",
+       "say": "Shows only these two columns, in this order."
+      },
+      {
+       "code": "FROM stations",
+       "say": "Looks in the stations table."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Choose the rows",
+     "html": "<p><strong>WHERE</strong> works like a filter in Excel. You write a condition, and the query keeps the rows where it is true.</p><!--term--><p>The condition compares a column with a value:</p><ul><li><code>=</code> is equal to</li><li><code>&gt;</code> is more than</li><li><code>&lt;</code> is less than</li></ul>",
+     "terms": [
+      {
+       "word": "WHERE",
+       "say": "Keeps only the rows that match a condition.",
+       "eg": "WHERE minutes > 60",
+       "mark": "WHERE"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/select-and-where.svg",
+      "alt": "SELECT chooses columns and WHERE chooses rows. In a small trips table, the columns trip_id and minutes are blue, and the rows with more than 60 minutes are green. The result has only the two chosen columns and the two chosen rows: trip 12 with 75 minutes and trip 14 with 90.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT trip_id, minutes",
+      "FROM trips",
+      "WHERE minutes > 60;"
+     ],
+     "after": "<ul><li>Try it and press Run: 5,076 trips took more than an hour.</li><li>A trip of exactly 60 minutes is not in the result. For “60 or more”, write <code>&gt;=</code>.</li></ul>",
+     "cheat": [
+      {
+       "code": "WHERE minutes > 60",
+       "say": "Keeps the rows with more than 60 minutes."
+      },
+      {
+       "code": "WHERE minutes >= 60",
+       "say": "Keeps the rows with 60 minutes or more."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the WHERE part of a query choose?",
+     "options": [
+      "Which rows to show",
+      "Which columns to show",
+      "Which table to use",
+      "The order of the rows"
+     ],
+     "answer": 0,
+     "explain": "WHERE chooses rows. SELECT chooses columns, and FROM names the table."
+    },
+    {
+     "type": "learn",
+     "title": "Text goes in quotes",
+     "html": "<p>Write numbers without quotes: <code>bikes = 40</code>. Put text in <strong>single quotes</strong>: <code>'Harbour'</code>.</p><p>Capital letters matter here. To this database, <code>'harbour'</code> and <code>'Harbour'</code> are two different texts. Some other databases do not mind, so always check.</p>",
+     "code": [
+      "SELECT station_id, name",
+      "FROM stations",
+      "WHERE name = 'Harbour';"
+     ],
+     "after": "<ul><li>Try it and press Run: Harbour is station 1.</li><li>Change it to <code>'harbour'</code> and run it again. There is no error, but there are 0 rows.</li><li>So when you get 0 rows, check the spelling before you say “there are none”.</li></ul>",
+     "cheat": [
+      {
+       "code": "WHERE name = 'Harbour'",
+       "say": "Text goes in single quotes, with the right capital letters."
+      }
+     ],
+     "remember": [
+      "SELECT chooses the columns. WHERE chooses the rows.",
+      "Put text in single quotes. Here, <code>'harbour'</code> does not find <code>'Harbour'</code>.",
+      "A SELECT query only reads the data. It does not change it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: how many rows will this query show? Choose, then run it to check.",
+     "options": [
+      "0",
+      "1",
+      "11",
+      "It stops with an error"
+     ],
+     "answer": 0,
+     "explain": "The table has Market with a capital M, so nothing matches. The query is correct SQL, so there is no error. That makes this mistake easy to miss.",
+     "predict": true,
+     "code": [
+      "SELECT name, bikes",
+      "FROM stations",
+      "WHERE name = 'market';"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Two conditions at once",
+     "html": "<p>Sometimes a row must pass two tests. Put <strong>AND</strong> between the conditions.</p><!--term--><p>Write each condition in full. <code>bikes &gt; 10 AND &lt; 30</code> does not work, because the second part does not say <em>what</em> must be less than 30.</p>",
+     "terms": [
+      {
+       "word": "AND",
+       "say": "Both conditions must be true.",
+       "eg": "bikes > 10 AND bikes < 30",
+       "mark": "AND"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/and-both-true.svg",
+      "alt": "AND needs both conditions. Park has 12 bikes: more than 10 is true, fewer than 30 is true, so it stays. Harbour has 40 bikes: more than 10 is true, fewer than 30 is false, so it goes. Northgate has 10 bikes: more than 10 is false, so it goes.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT name, bikes",
+      "FROM stations",
+      "WHERE bikes > 10",
+      "  AND bikes < 30;"
+     ],
+     "after": "<ul><li>Try it and press Run: 7 stations.</li><li>Northgate has exactly 10 bikes, so it is not in the result.</li><li>The new line and the spaces before AND are only there to make the query easy to read.</li></ul>",
+     "cheat": [
+      {
+       "code": "WHERE bikes > 10\n  AND bikes < 30",
+       "say": "Keeps a row only if both conditions are true."
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query so that it shows the trips from station 4 that took more than 90 minutes.",
+     "code": [
+      "SELECT trip_id, minutes",
+      "FROM trips",
+      "[[WHERE]] station_id = 4",
+      "  [[AND]] minutes > 90;"
+     ],
+     "extra": [
+      "FROM",
+      "SELECT",
+      "TO"
+     ],
+     "explain": "WHERE starts the conditions, and AND adds the second one. 68 trips pass both tests."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the wettest days",
+     "html": "<p>Which days had more than <strong>20 mm</strong> of rain? Show the <strong>weather_date</strong> and the <strong>rain_mm</strong>.</p><ul><li>Use the weather table.</li></ul>",
+     "starter": [
+      "SELECT weather_date, rain_mm",
+      "FROM weather;"
+     ],
+     "hint": "Add a line: WHERE rain_mm > 20. The semicolon goes at the end of the last line.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the days with more than 20 mm of rain",
+       "fail": "Keep the rows where <code>rain_mm</code> is more than 20."
+      },
+      {
+       "type": "uses",
+       "label": "Uses WHERE",
+       "fail": "Choose the rows with <code>WHERE</code>.",
+       "min": 1,
+       "word": "WHERE"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT weather_date, rain_mm",
+      "FROM weather",
+      "WHERE rain_mm > 20;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: no quotes",
+     "html": "<p>This query should show the repairs of the kind <strong>Lock</strong>, but it stops with an error. Press <strong>Run</strong>, read the yellow box and fix it.</p>",
+     "starter": [
+      "SELECT bike_id, cost",
+      "FROM repairs",
+      "WHERE problem = Lock;"
+     ],
+     "hint": "Lock is text, so it needs single quotes: 'Lock'.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the bike and the cost of each Lock repair",
+       "fail": "Show <code>bike_id</code> and <code>cost</code> for the repairs where the problem is 'Lock'."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT bike_id, cost",
+      "FROM repairs",
+      "WHERE problem = 'Lock';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: expensive wheels",
+     "html": "<p>The workshop wants to check its bills. Show the <strong>repair_id</strong> and the <strong>cost</strong> of the repairs where the problem is <strong>Wheel</strong> and the cost is more than <strong>65</strong>.</p>",
+     "starter": [
+      "-- Wheel repairs over 65"
+     ],
+     "hint": "WHERE problem = 'Wheel' AND cost > 65;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the Wheel repairs that cost more than 65",
+       "fail": "Both conditions must be true: the problem is 'Wheel' and the cost is more than 65. Show <code>repair_id</code> and <code>cost</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses AND",
+       "fail": "Join the two conditions with <code>AND</code>.",
+       "min": 1,
+       "word": "AND"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Wheel repairs over 65",
+      "SELECT repair_id, cost",
+      "FROM repairs",
+      "WHERE problem = 'Wheel'",
+      "  AND cost > 65;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "order-by-and-limit",
+   "title": "ORDER BY and LIMIT",
+   "summary": "Sort the result, keep the top rows, and find a very strange top 10.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Put the rows in order",
+     "html": "<p><strong>ORDER BY</strong> sorts the result. The smallest value comes first, or A to Z for text.</p><!--term--><p>Add <strong>DESC</strong> after the name of the column to turn the order round: the biggest value comes first.</p><!--term-->",
+     "terms": [
+      {
+       "word": "ORDER BY",
+       "say": "Puts the result rows in order.",
+       "eg": "ORDER BY minutes",
+       "mark": "ORDER BY"
+      },
+      {
+       "word": "DESC",
+       "say": "Descending: biggest first, or Z to A.",
+       "eg": "ORDER BY minutes DESC",
+       "mark": "DESC"
+      }
+     ],
+     "code": [
+      "SELECT name, bikes",
+      "FROM stations",
+      "ORDER BY bikes DESC;"
+     ],
+     "after": "<ul><li>Try it and press Run: Harbour is first, with 40 bikes.</li><li>Take out <code>DESC</code> and run it again. Now Northgate is first, with 10.</li><li>The table itself has not changed. Only the result is sorted.</li></ul>",
+     "cheat": [
+      {
+       "code": "ORDER BY bikes",
+       "say": "Sorts the result, smallest first."
+      },
+      {
+       "code": "ORDER BY bikes DESC",
+       "say": "Sorts the result, biggest first."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want the coldest day at the top. Which line do you need?",
+     "options": [
+      "ORDER BY max_temp",
+      "ORDER BY max_temp DESC",
+      "WHERE max_temp",
+      "SORT max_temp"
+     ],
+     "answer": 0,
+     "explain": "The coldest day has the smallest number, and ORDER BY puts the smallest first. DESC would put the hottest day at the top."
+    },
+    {
+     "type": "learn",
+     "title": "Keep the top rows",
+     "html": "<p>A manager does not want 100,000 rows. A top 3 or a top 10 is easier to use.</p><p><strong>LIMIT</strong> sets the most rows that you will see. It is always the last line.</p><!--term--><p>Be careful: LIMIT does not look for the biggest rows. It only keeps the <strong>first</strong> ones. So sort first.</p>",
+     "terms": [
+      {
+       "word": "LIMIT",
+       "say": "Sets the most rows the result will show.",
+       "eg": "LIMIT 10",
+       "mark": "LIMIT"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/sort-then-limit.svg",
+      "alt": "Sort first, then keep the top. Five stations are listed as they are stored. ORDER BY bikes DESC puts the biggest number first: Harbour 40, Station Road 35, University 30, Market 25, Castle 20. LIMIT 3 then keeps only the first three rows.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT name, bikes",
+      "FROM stations",
+      "ORDER BY bikes DESC",
+      "LIMIT 3;"
+     ],
+     "after": "<ul><li>Try it and press Run: Harbour, Station Road and University.</li><li>Take out the ORDER BY line and run it again. You get three stations, but they are not the biggest three.</li></ul>",
+     "cheat": [
+      {
+       "code": "LIMIT 3",
+       "say": "Shows 3 rows at most. It is the last line of the query."
+      }
+     ],
+     "remember": [
+      "LIMIT alone does not give the biggest rows. For a top 10, sort first.",
+      "Write the parts in this order: SELECT, FROM, WHERE, ORDER BY, LIMIT."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? LIMIT 10 on its own shows the 10 longest trips.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It shows 10 rows, but not the longest. You need ORDER BY minutes DESC before it."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query for the 5 wettest days.",
+     "code": [
+      "SELECT weather_date, rain_mm",
+      "FROM weather",
+      "ORDER BY rain_mm [[DESC]]",
+      "[[LIMIT]] 5;"
+     ],
+     "extra": [
+      "TOP",
+      "WHERE",
+      "AND"
+     ],
+     "explain": "DESC puts the most rain first, and LIMIT 5 keeps the first five rows."
+    },
+    {
+     "type": "learn",
+     "title": "All the parts in order",
+     "html": "<p>You can use every part in one query, but the order of the lines is fixed: SELECT, FROM, WHERE, ORDER BY, LIMIT.</p><p>Read the query below as a sentence: <em>show the longest five trips from station 4</em>.</p>",
+     "code": [
+      "SELECT trip_id, minutes",
+      "FROM trips",
+      "WHERE station_id = 4",
+      "ORDER BY minutes DESC",
+      "LIMIT 5;"
+     ],
+     "after": "<ul><li>Try it and press Run. The longest trip from Park took 174 minutes.</li><li>First WHERE keeps the trips from Park. Then the query sorts them. LIMIT keeps five.</li></ul>",
+     "cheat": [
+      {
+       "code": "SELECT ... FROM ...\nWHERE ...\nORDER BY ...\nLIMIT ...;",
+       "say": "The order of the parts. You can leave out the parts you do not need."
+      }
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: the wrong order",
+     "html": "<p>This query should show the 3 stations with the fewest bikes, but it stops with an error. The lines are in the wrong order. Fix it.</p>",
+     "starter": [
+      "SELECT name, bikes",
+      "FROM stations",
+      "LIMIT 3",
+      "ORDER BY bikes;"
+     ],
+     "hint": "ORDER BY comes before LIMIT. The semicolon goes at the very end.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the 3 stations with the fewest bikes, smallest first",
+       "fail": "Sort by <code>bikes</code> first, then keep 3 rows.",
+       "order": true
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT name, bikes",
+      "FROM stations",
+      "ORDER BY bikes",
+      "LIMIT 3;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the 10 longest trips",
+     "html": "<p>Show the 10 longest trips in the whole database, with the longest first. Show the <strong>trip_id</strong>, the <strong>station_id</strong> and the <strong>minutes</strong>.</p><ul><li>When it works, look at the station and the minutes. What do you notice?</li></ul>",
+     "starter": [
+      "SELECT trip_id, station_id,",
+      "  minutes",
+      "FROM trips;"
+     ],
+     "hint": "Add ORDER BY minutes DESC, then LIMIT 10;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the 10 longest trips, longest first",
+       "fail": "Sort by <code>minutes</code>, biggest first, and keep 10 rows.",
+       "order": true
+      },
+      {
+       "type": "row_count",
+       "is": 10,
+       "label": "Finds 10 rows",
+       "fail": "Keep 10 rows with <code>LIMIT 10</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT trip_id, station_id,",
+      "  minutes",
+      "FROM trips",
+      "ORDER BY minutes DESC",
+      "LIMIT 10;"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The 10 longest trips all started at station 3, Market, and the longest took 1,433 minutes. What should an analyst do first?",
+     "options": [
+      "Find out why before using these trips",
+      "Delete the 10 trips",
+      "Report that visitors love long rides",
+      "Buy more bikes for Market"
+     ],
+     "answer": 0,
+     "explain": "1,433 minutes is almost a whole day. Perhaps somebody really kept the bike, or perhaps a lock at Market did not work. We do not know yet. You will solve this mystery in Section 6."
+    }
+   ]
+  },
+  {
+   "id": "count-sum-and-avg",
+   "title": "COUNT, SUM and AVG",
+   "summary": "Turn 100,000 rows into one number, and learn what happens to empty values.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Many rows, one answer",
+     "html": "<p>In Excel, you used COUNT, SUM and AVERAGE. SQL has the same idea. A function that turns many rows into one answer is an <strong>aggregate function</strong>.</p><!--term--><p><strong>COUNT(*)</strong> counts the rows. The star here means “the whole row”.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Aggregate function",
+       "say": "A function that turns many rows into one answer.",
+       "eg": "COUNT, SUM, AVG",
+       "mark": "COUNT, SUM, AVG"
+      },
+      {
+       "word": "COUNT(*)",
+       "say": "Counts the rows that the query finds.",
+       "eg": "SELECT COUNT(*) FROM trips",
+       "mark": "COUNT(*)"
+      }
+     ],
+     "code": [
+      "SELECT COUNT(*)",
+      "FROM trips",
+      "WHERE rider = 'Visitor';"
+     ],
+     "after": "<ul><li>Try it and press Run: visitors made 38,604 trips.</li><li>The result has only one row, because it is one answer.</li><li>WHERE works first. It keeps the visitors, and then COUNT counts them.</li></ul>",
+     "cheat": [
+      {
+       "code": "SELECT COUNT(*) FROM trips;",
+       "say": "Counts the rows and gives one number."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: how many rows will this result have? Choose, then run the query to check.",
+     "options": [
+      "1",
+      "1,500",
+      "245",
+      "0"
+     ],
+     "answer": 0,
+     "explain": "An aggregate function gives one answer, so the result has one row. The number in that row is 1,500: the number of repairs.",
+     "predict": true,
+     "code": [
+      "SELECT COUNT(*)",
+      "FROM repairs;"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Totals and averages",
+     "html": "<p><strong>SUM</strong> adds up the values in a column.</p><!--term--><p><strong>AVG</strong> works out the average. It is short for “average”, and it is the mean that you know from Basic.</p><!--term--><p>The result needs clear headings. <strong>AS</strong> gives a column a new name. Do not use spaces in the name.</p><!--term-->",
+     "terms": [
+      {
+       "word": "SUM",
+       "say": "Adds up all the values in a column.",
+       "eg": "SUM(minutes)",
+       "mark": "SUM"
+      },
+      {
+       "word": "AVG",
+       "say": "Works out the average (mean): the total divided by how many values.",
+       "eg": "AVG(minutes)",
+       "mark": "AVG"
+      },
+      {
+       "word": "AS",
+       "say": "Gives a column a new name in the result.",
+       "eg": "AVG(minutes) AS avg_minutes",
+       "mark": "AS avg_minutes"
+      }
+     ],
+     "code": [
+      "SELECT",
+      "  SUM(minutes) AS total,",
+      "  AVG(minutes) AS avg_minutes",
+      "FROM trips",
+      "WHERE rider = 'Member';"
+     ],
+     "after": "<ul><li>Try it and press Run. An average trip of a member takes about 15.3 minutes.</li><li>Change Member to Visitor and run it again: about 41.6 minutes.</li><li>The average has many digits after the point. In a report, one is enough.</li></ul>",
+     "cheat": [
+      {
+       "code": "SUM(minutes)",
+       "say": "Adds up the minutes."
+      },
+      {
+       "code": "AVG(minutes)",
+       "say": "The average (mean) of the minutes."
+      },
+      {
+       "code": "AVG(minutes) AS avg_minutes",
+       "say": "Shows the average under a clear heading."
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query for the average cost of a repair, with a clear heading.",
+     "code": [
+      "SELECT",
+      "  [[AVG]](cost) [[AS]] avg_cost",
+      "FROM repairs;"
+     ],
+     "extra": [
+      "MEAN",
+      "IS",
+      "COUNT"
+     ],
+     "explain": "SQL uses AVG, not MEAN or AVERAGE. AS gives the heading avg_cost. The average is about 20.56."
+    },
+    {
+     "type": "learn",
+     "title": "What happens to empty values?",
+     "html": "<p>Some trips have no minutes, because the lock did not send the time. You have already seen how SQL shows an empty value: <strong>NULL</strong>. It is not zero. It means “we do not know”.</p><p><code>COUNT(*)</code> counts every row, even with an empty value. <code>COUNT(minutes)</code> counts only the rows where minutes has a value. SUM and AVG also leave the empty ones out.</p>",
+     "image": {
+      "src": "data-course-2/many-rows-one-answer.svg",
+      "alt": "Many rows become one answer. Four trips have 10, 20, an empty box and 30 minutes. COUNT(*) gives 4 because it counts every row. SUM(minutes) gives 60, and AVG(minutes) gives 20, which is 60 divided by 3, because the empty value is left out.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT COUNT(*),",
+      "  COUNT(minutes)",
+      "FROM trips;"
+     ],
+     "after": "<ul><li>Try it and press Run: 100,000 trips, but 99,500 with minutes.</li><li>So 500 trips have no time. Say this in your report.</li></ul>",
+     "cheat": [
+      {
+       "code": "COUNT(minutes)",
+       "say": "Counts only the rows where minutes is not empty."
+      }
+     ],
+     "remember": [
+      "<code>COUNT(*)</code> counts every row. SUM and AVG leave out empty values.",
+      "WHERE works first, then the function.",
+      "Always say how many values are behind an average."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Four trips have these minutes: 10, 20, (empty), 30. What does AVG(minutes) give?",
+     "options": [
+      "20",
+      "15",
+      "0",
+      "60"
+     ],
+     "answer": 0,
+     "explain": "The empty value is left out: 10 + 20 + 30 = 60, and 60 / 3 = 20. The answer 15 would treat the empty value as zero."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: how many big repairs?",
+     "html": "<p>How many repairs cost more than <strong>50</strong>? Give the answer the heading <code>big_repairs</code>.</p>",
+     "starter": [
+      "SELECT COUNT(*)",
+      "FROM repairs;"
+     ],
+     "hint": "SELECT COUNT(*) AS big_repairs, then FROM repairs, then WHERE cost > 50;",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "big_repairs"
+       ],
+       "label": "Shows the columns big_repairs in that order",
+       "fail": "Show exactly these columns, in this order: <code>big_repairs</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Counts the repairs that cost more than 50",
+       "fail": "Count only the rows where <code>cost</code> is more than 50."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT COUNT(*) AS big_repairs",
+      "FROM repairs",
+      "WHERE cost > 50;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Spot the bug: a total that is too big",
+     "html": "<p>The workshop asks: <strong>how many Brakes repairs</strong> did we do? This query runs, but it gives the total <em>cost</em>. Fix it.</p>",
+     "starter": [
+      "SELECT SUM(cost)",
+      "FROM repairs",
+      "WHERE problem = 'Brakes';"
+     ],
+     "hint": "“How many” means count the rows. Use COUNT(*).",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Counts the Brakes repairs",
+       "fail": "Count the rows with <code>COUNT(*)</code>. Do not add up the cost."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM repairs",
+      "WHERE problem = 'Brakes';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a report on lock repairs",
+     "html": "<p>Write one query about the repairs of the kind <strong>Lock</strong>. Show three columns, in this order:</p><ul><li>the number of repairs, called <code>repairs</code></li><li>the total cost, called <code>total_cost</code></li><li>the average cost, called <code>avg_cost</code></li></ul>",
+     "starter": [
+      "-- Lock repairs"
+     ],
+     "hint": "SELECT COUNT(*) AS repairs, SUM(cost) AS total_cost, AVG(cost) AS avg_cost, then FROM repairs, then WHERE problem = 'Lock';",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "repairs",
+        "total_cost",
+        "avg_cost"
+       ],
+       "label": "Shows the columns repairs, total_cost, avg_cost in that order",
+       "fail": "Show exactly these columns, in this order: <code>repairs, total_cost, avg_cost</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the count, the total and the average for Lock repairs",
+       "fail": "Use COUNT(*), SUM(cost) and AVG(cost) for the repairs where the problem is 'Lock'."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Lock repairs",
+      "SELECT COUNT(*) AS repairs,",
+      "  SUM(cost) AS total_cost,",
+      "  AVG(cost) AS avg_cost",
+      "FROM repairs",
+      "WHERE problem = 'Lock';"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "first-day-with-the-database",
+   "title": "Quiz and Project: First Day with the Database",
+   "summary": "Check what you know, then answer the manager's questions about Harbour with your own queries.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 1 in a nutshell",
+     "html": "<ul><li>A <strong>database</strong> keeps big data in tables. The <strong>schema</strong> lists the tables and columns.</li><li>A <strong>primary key</strong> finds one row. A <strong>foreign key</strong> points to a row in another table.</li><li><strong>SELECT</strong> chooses columns, and <strong>WHERE</strong> chooses rows.</li><li><strong>ORDER BY</strong> sorts, and <strong>LIMIT</strong> keeps the first rows.</li><li><strong>COUNT</strong>, <strong>SUM</strong> and <strong>AVG</strong> turn many rows into one answer.</li></ul><p>First answer six quiz questions. Then do the project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a schema?",
+     "options": [
+      "The list of tables and their columns",
+      "A very big spreadsheet",
+      "A question written in SQL",
+      "A row that is there twice"
+     ],
+     "answer": 0,
+     "explain": "Read the schema first. It tells you what data you have and what the columns are called."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which line keeps only the trips of members?",
+     "options": [
+      "WHERE rider = 'Member'",
+      "WHERE rider = Member",
+      "SELECT rider = 'Member'",
+      "LIMIT 'Member'"
+     ],
+     "answer": 0,
+     "explain": "WHERE chooses the rows, and text goes in single quotes."
+    },
+    {
+     "type": "quiz",
+     "ask": "In which order do you write these parts?",
+     "options": [
+      "WHERE, ORDER BY, LIMIT",
+      "LIMIT, WHERE, ORDER BY",
+      "ORDER BY, WHERE, LIMIT",
+      "ORDER BY, LIMIT, WHERE"
+     ],
+     "answer": 0,
+     "explain": "First keep the rows, then sort them, then take the top ones."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? AVG counts an empty value as zero.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "It leaves the empty value out. An empty value means “we do not know”."
+    },
+    {
+     "type": "quiz",
+     "ask": "A query with WHERE name = 'castle' shows 0 rows. What should you check first?",
+     "options": [
+      "The capital letters in the name",
+      "Your internet connection",
+      "The number of columns",
+      "The semicolon"
+     ],
+     "answer": 0,
+     "explain": "The station is written Castle, with a capital C. A wrong name gives 0 rows and no error."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which two parts do you need for a list of the 10 cheapest repairs?",
+     "options": [
+      "ORDER BY cost and LIMIT 10",
+      "ORDER BY cost DESC and LIMIT 10",
+      "WHERE cost and LIMIT 10",
+      "SUM(cost) and LIMIT 10"
+     ],
+     "answer": 0,
+     "explain": "The cheapest has the smallest cost, so sort without DESC, then keep 10 rows."
+    },
+    {
+     "type": "quiz",
+     "ask": "First Day with the Database, step 1 of 7 (1 mark). It is your first day at Saltmarsh Bikes. The manager has questions about the station Harbour. Which column links the trips to the stations?",
+     "options": [
+      "station_id",
+      "trip_id",
+      "name",
+      "bike_id"
+     ],
+     "answer": 0,
+     "explain": "station_id is the primary key of stations and a foreign key in trips.",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "First Day with the Database 2 of 7: the number of Harbour (1 mark)",
+     "project": true,
+     "html": "<p>The trips table has only station numbers. Find the <strong>station_id</strong> of <strong>Harbour</strong>. Show only that column.</p>",
+     "starter": [
+      "-- The number of Harbour"
+     ],
+     "hint": "SELECT station_id FROM stations WHERE name = 'Harbour';",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the number of Harbour",
+       "fail": "Show only <code>station_id</code> from the stations table, where the name is 'Harbour'."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- The number of Harbour",
+      "SELECT station_id",
+      "FROM stations",
+      "WHERE name = 'Harbour';"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "First Day with the Database 3 of 7: very long trips (2 marks)",
+     "project": true,
+     "html": "<p>Which trips from Harbour took more than <strong>120 minutes</strong>? Show the <strong>trip_id</strong> and the <strong>minutes</strong>.</p><ul><li>Use the number that you found in step 2.</li></ul>",
+     "starter": [
+      "-- Harbour, over 120 minutes"
+     ],
+     "hint": "FROM trips, then WHERE station_id = 1 AND minutes > 120;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the trips from Harbour over 120 minutes",
+       "fail": "Both conditions must be true: the station is 1 and the minutes are more than 120. Show <code>trip_id</code> and <code>minutes</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses AND",
+       "fail": "Join the two conditions with <code>AND</code>.",
+       "min": 1,
+       "word": "AND"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Harbour, over 120 minutes",
+      "SELECT trip_id, minutes",
+      "FROM trips",
+      "WHERE station_id = 1",
+      "  AND minutes > 120;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "First Day with the Database 4 of 7: the 10 longest trips (2 marks)",
+     "project": true,
+     "html": "<p>Show the <strong>10 longest trips</strong> of the whole company, with the longest first. Show the <strong>trip_id</strong> and the <strong>minutes</strong>.</p>",
+     "starter": [
+      "-- The 10 longest trips"
+     ],
+     "hint": "ORDER BY minutes DESC, then LIMIT 10;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the 10 longest trips, longest first",
+       "fail": "Sort by <code>minutes</code>, biggest first, and keep 10 rows.",
+       "order": true
+      },
+      {
+       "type": "row_count",
+       "is": 10,
+       "label": "Finds 10 rows",
+       "fail": "Keep 10 rows with <code>LIMIT 10</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- The 10 longest trips",
+      "SELECT trip_id, minutes",
+      "FROM trips",
+      "ORDER BY minutes DESC",
+      "LIMIT 10;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "First Day with the Database 5 of 7: how many trips? (1 mark)",
+     "project": true,
+     "html": "<p>How many trips started at <strong>Harbour</strong>?</p>",
+     "starter": [
+      "-- Trips from Harbour"
+     ],
+     "hint": "SELECT COUNT(*) FROM trips WHERE station_id = 1;",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Counts the trips from Harbour",
+       "fail": "Count the rows in trips where <code>station_id</code> is 1."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Trips from Harbour",
+      "SELECT COUNT(*)",
+      "FROM trips",
+      "WHERE station_id = 1;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "First Day with the Database 6 of 7: total and average (2 marks)",
+     "project": true,
+     "html": "<p>For the trips from <strong>Harbour</strong>, show two columns in this order:</p><ul><li>the total minutes, called <code>total_minutes</code></li><li>the average minutes, called <code>avg_minutes</code></li></ul><p>Write down the average. You need it in the last step.</p>",
+     "starter": [
+      "-- Harbour: total and average"
+     ],
+     "hint": "SUM(minutes) AS total_minutes, then AVG(minutes) AS avg_minutes. Put a comma between them.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "total_minutes",
+        "avg_minutes"
+       ],
+       "label": "Shows the columns total_minutes, avg_minutes in that order",
+       "fail": "Show exactly these columns, in this order: <code>total_minutes, avg_minutes</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the total and the average for Harbour",
+       "fail": "Use SUM(minutes) and AVG(minutes) for the trips where <code>station_id</code> is 1."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "-- Harbour: total and average",
+      "SELECT",
+      "  SUM(minutes)",
+      "    AS total_minutes,",
+      "  AVG(minutes)",
+      "    AS avg_minutes",
+      "FROM trips",
+      "WHERE station_id = 1;"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "First Day with the Database, step 7 of 7 (1 mark). Which sentence can you send to the manager?",
+     "options": [
+      "Harbour had 21,842 trips, and the average trip took about 29.8 minutes.",
+      "Harbour had 21,842 trips, and the average trip took about 25.5 minutes.",
+      "Harbour had 100,000 trips, and the average trip took about 29.8 minutes.",
+      "Harbour had 648,104 trips, and the average trip took about 29.8 minutes."
+     ],
+     "answer": 0,
+     "explain": "Both numbers are for Harbour only. 21,746 of the 21,842 trips have minutes, so a careful analyst also says that the average is based on 21,746 trips.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done!",
+     "html": "<p>You have used SQL to answer questions about 100,000 trips. Add up your marks: the project has 10.</p><p>In Section 2, you will compare all the stations with <strong>one</strong> query, so that you do not have to write one for each station.</p>"
+    }
+   ]
+  }
+ ]
+}

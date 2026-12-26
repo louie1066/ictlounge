@@ -1,0 +1,696 @@
+{
+ "title": "Section 3 notes: Join Tables Safely",
+ "summary": "Step-by-step notes for Section 3: INNER JOIN and LEFT JOIN, three tables, double counting, the row check and rows with no match, with diagrams, examples, common mistakes and practice tasks.",
+ "concepts": [
+  {
+   "id": "inner",
+   "lesson": "inner-join",
+   "title": "INNER JOIN",
+   "intro": "<p>An <strong>INNER JOIN</strong> puts rows from two tables side by side when their keys are equal. The <strong>ON</strong> line says which columns to compare.</p>",
+   "terms": [
+    {
+     "term": "INNER JOIN",
+     "say": "Keeps only the rows that match in both tables."
+    },
+    {
+     "term": "ON",
+     "say": "Says which two columns must be equal."
+    },
+    {
+     "term": "Table alias",
+     "say": "A short name for a table, used in one query."
+    }
+   ],
+   "steps": [
+    "Find the two tables that have the facts you need.",
+    "Find the key that is in both.",
+    "Write FROM, JOIN and ON, with an alias for each table.",
+    "Then add WHERE, GROUP BY and ORDER BY."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/inner-join.svg",
+     "alt": "INNER JOIN puts matching rows side by side. Trip 1 has station 5 and trip 3 has station 1. The stations table has 1 Harbour, 5 Museum and 11 Northgate. The result has trip 1 with Museum and trip 3 with Harbour. Northgate has no trip, so it is not in the result."
+    }
+   ],
+   "example": {
+    "title": "trips with names",
+    "intro": "<p>Click <strong>Try it</strong> and press Run. Then add <code>s.area</code> to SELECT.</p>",
+    "code": [
+     "SELECT t.trip_id, s.name,",
+     "  t.minutes",
+     "FROM trips t",
+     "JOIN stations s",
+     "  ON s.station_id",
+     "    = t.station_id",
+     "LIMIT 20;"
+    ],
+    "explain": [
+     "The first 20 trips with the name of the station."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT bike_id\nFROM repairs r\nJOIN bikes b\n  ON b.bike_id = r.bike_id;",
+     "why": "bike_id is in both tables, so SQL stops.",
+     "right": "SELECT r.bike_id\nFROM repairs r\nJOIN bikes b\n  ON b.bike_id = r.bike_id;"
+    },
+    {
+     "wrong": "ON s.station_id = t.trip_id",
+     "why": "Two different kinds of number. There is no error, but the rows do not belong together.",
+     "right": "ON s.station_id = t.station_id"
+    }
+   ],
+   "remember": [
+    "Every JOIN needs an ON line. It compares the key in one table with the same key in the other.",
+    "INNER JOIN keeps only rows with a match in both tables.",
+    "Write the table alias before a column that is in both tables: <code>t.station_id</code>."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Repairs with the date of purchase",
+     "task": "<p>Show repair_id, repair_date and the date when the bike was bought.</p>",
+     "starter": [
+      "-- Repairs and bikes"
+     ],
+     "solution": [
+      "SELECT r.repair_id,",
+      "  r.repair_date, b.bought",
+      "FROM repairs r",
+      "JOIN bikes b",
+      "  ON b.bike_id = r.bike_id;"
+     ],
+     "explain": "<ul><li>1,500 rows, one for each repair.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Visitors by station name",
+     "task": "<p>Count the trips of visitors for each station name, highest first.</p>",
+     "starter": [
+      "-- Visitors by station"
+     ],
+     "solution": [
+      "SELECT s.name, COUNT(*) AS n",
+      "FROM trips t",
+      "JOIN stations s",
+      "  ON s.station_id",
+      "    = t.station_id",
+      "WHERE t.rider = 'Visitor'",
+      "GROUP BY s.name",
+      "ORDER BY n DESC;"
+     ],
+     "explain": "<ul><li>Harbour is first by far.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Members by area and plan",
+     "task": "<p>Join members and stations on the home station. Count the people for each area and plan.</p>",
+     "starter": [
+      "-- People by area and plan"
+     ],
+     "solution": [
+      "SELECT s.area, m.plan,",
+      "  COUNT(*) AS people",
+      "FROM members m",
+      "JOIN stations s",
+      "  ON s.station_id",
+      "    = m.home_station_id",
+      "GROUP BY s.area, m.plan;"
+     ],
+     "explain": "<ul><li>Four rows, one for each pair. You will meet these four groups again in Section 8.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "left",
+   "lesson": "left-join",
+   "title": "LEFT JOIN",
+   "intro": "<p>A <strong>LEFT JOIN</strong> keeps every row of the left table. If there is no partner, the columns on the right are NULL.</p>",
+   "terms": [
+    {
+     "term": "LEFT JOIN",
+     "say": "Keeps every row from the left table, even with no match."
+    },
+    {
+     "term": "Left table",
+     "say": "The table named before LEFT JOIN."
+    }
+   ],
+   "steps": [
+    "Decide which list must be complete. It is the left table.",
+    "Write LEFT JOIN and ON.",
+    "Count a column of the right table.",
+    "Put conditions on the right table in ON."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/left-join.svg",
+     "alt": "LEFT JOIN keeps every row of the left table. Stations Harbour, Museum and Northgate are on the left. Harbour and Museum get a trip. Northgate has no trip, so trip_id and minutes are NULL."
+    }
+   ],
+   "example": {
+    "title": "repairs of every bike",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT b.bike_id,",
+     "  COUNT(r.repair_id) AS n",
+     "FROM bikes b",
+     "LEFT JOIN repairs r",
+     "  ON r.bike_id = b.bike_id",
+     "GROUP BY b.bike_id",
+     "ORDER BY n",
+     "LIMIT 5;"
+    ],
+    "explain": [
+     "The bike with 0 repairs is at the top."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "COUNT(*)",
+     "why": "A row with no partner is counted as 1.",
+     "right": "COUNT(r.repair_id)"
+    },
+    {
+     "wrong": "LEFT JOIN ... WHERE t.trip_date = '2026-04-20'",
+     "why": "WHERE takes out the rows with NULL, so the missing ones are lost again.",
+     "right": "LEFT JOIN ... ON ... AND t.trip_date = '2026-04-20'"
+    }
+   ],
+   "remember": [
+    "Ask which list must be complete. Put this table first, before LEFT JOIN.",
+    "Count a column of the right table, not <code>COUNT(*)</code>. An empty partner then counts as 0.",
+    "Put a condition on the right table in ON, not in WHERE."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Every station and its trips",
+     "task": "<p>Show all 11 station names with the number of trips.</p>",
+     "starter": [
+      "-- All stations"
+     ],
+     "solution": [
+      "SELECT s.name,",
+      "  COUNT(t.trip_id) AS trips",
+      "FROM stations s",
+      "LEFT JOIN trips t",
+      "  ON t.station_id",
+      "    = s.station_id",
+      "GROUP BY s.name;"
+     ],
+     "explain": "<ul><li>Northgate has 0.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Lock repairs of every bike",
+     "task": "<p>Show every bike_id with its number of Lock repairs. Most have 0.</p>",
+     "starter": [
+      "-- Lock repairs"
+     ],
+     "solution": [
+      "SELECT b.bike_id,",
+      "  COUNT(r.repair_id) AS locks",
+      "FROM bikes b",
+      "LEFT JOIN repairs r",
+      "  ON r.bike_id = b.bike_id",
+      "  AND r.problem = 'Lock'",
+      "GROUP BY b.bike_id;"
+     ],
+     "explain": "<ul><li>245 rows, because the condition is in ON.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "New Year's Day",
+     "task": "<p>Show every station name with its trips on 1 January 2026, including the ones with 0.</p>",
+     "starter": [
+      "-- 1 January 2026"
+     ],
+     "solution": [
+      "SELECT s.name,",
+      "  COUNT(t.trip_id) AS trips",
+      "FROM stations s",
+      "LEFT JOIN trips t",
+      "  ON t.station_id",
+      "    = s.station_id",
+      "  AND t.trip_date",
+      "    = '2026-01-01'",
+      "GROUP BY s.name;"
+     ],
+     "explain": "<ul><li>11 rows.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "three",
+   "lesson": "three-tables",
+   "title": "Three tables",
+   "intro": "<p>Join the third table to the result of the first join. Each JOIN has its own ON. Follow the keys in the schema.</p>",
+   "terms": [
+    {
+     "term": "Join chain",
+     "say": "Joining tables one after another, each with its own ON."
+    }
+   ],
+   "steps": [
+    "Write down which table has each fact.",
+    "Draw the path between them with the keys.",
+    "Add one JOIN at a time and count the rows."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/join-path.svg",
+     "alt": "The path from a trip to the plan and to a station. trips has member_id, which leads to members, where the plan is. trips also has station_id, which leads to stations, where the name is. members has home_station_id, which also leads to stations: that is a different question."
+    }
+   ],
+   "example": {
+    "title": "minutes by plan and station",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT s.name, m.plan,",
+     "  AVG(t.minutes) AS avg_min",
+     "FROM trips t",
+     "JOIN stations s",
+     "  ON s.station_id",
+     "    = t.station_id",
+     "JOIN members m",
+     "  ON m.member_id",
+     "    = t.member_id",
+     "GROUP BY s.name, m.plan;"
+    ],
+    "explain": [
+     "Two rows for each station.",
+     "Visitors are not in the result."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "One ON line for two joins",
+     "why": "Every JOIN needs its own ON.",
+     "right": "JOIN stations s ON ...\nJOIN members m ON ..."
+    },
+    {
+     "wrong": "Joining on the home station for “where did the trip start?”",
+     "why": "The home of the member is a different fact.",
+     "right": "ON s.station_id = t.station_id"
+    }
+   ],
+   "remember": [
+    "Join one table at a time, and check the result each time.",
+    "Read the schema to find the path from one table to the other.",
+    "Two paths can lead to the same table. A member's home station is not always the station of the trip."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Red bikes at Beach",
+     "task": "<p>Count the trips with a Red bike that started at Beach.</p>",
+     "starter": [
+      "-- Red bikes at Beach"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM trips t",
+      "JOIN stations s",
+      "  ON s.station_id",
+      "    = t.station_id",
+      "JOIN bikes b",
+      "  ON b.bike_id = t.bike_id",
+      "WHERE s.name = 'Beach'",
+      "  AND b.colour = 'Red';"
+     ],
+     "explain": "<ul><li>About half of the 9,567 trips from Beach.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Away from home",
+     "task": "<p>Count the member trips that did not start at the member's home station. Use &lt;&gt; (not equal) for the two station columns.</p>",
+     "starter": [
+      "-- Not from home"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM trips t",
+      "JOIN members m",
+      "  ON m.member_id",
+      "    = t.member_id",
+      "WHERE t.station_id",
+      "    <> m.home_station_id;"
+     ],
+     "explain": "<ul><li>About one member trip in four starts somewhere else.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Hot days by area",
+     "task": "<p>On days with max_temp over 25, count the trips for each area.</p>",
+     "starter": [
+      "-- Hot days by area"
+     ],
+     "solution": [
+      "SELECT s.area,",
+      "  COUNT(*) AS trips",
+      "FROM trips t",
+      "JOIN weather w",
+      "  ON w.weather_date",
+      "    = t.trip_date",
+      "JOIN stations s",
+      "  ON s.station_id",
+      "    = t.station_id",
+      "WHERE w.max_temp > 25",
+      "GROUP BY s.area;"
+     ],
+     "explain": "<ul><li>The key of the weather is the date.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "double",
+   "lesson": "the-join-that-counts-twice",
+   "title": "Double counting",
+   "intro": "<p>A join repeats a row once for every match. If you add up a repeated number, the total is too big. This is <strong>double counting</strong>.</p>",
+   "terms": [
+    {
+     "term": "Double counting",
+     "say": "Counting one thing more than once because a join repeats it."
+    },
+    {
+     "term": "COUNT(DISTINCT)",
+     "say": "Counts each different value only once."
+    }
+   ],
+   "steps": [
+    "Say what one row of the joined table stands for.",
+    "Add up only facts about this thing.",
+    "For a fact from the other table, use the other table alone.",
+    "To count different things, use COUNT(DISTINCT ...)."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/double-counting.svg",
+     "alt": "How a join counts twice. Harbour has 40 bikes. It has three trips in this small example, so after the join the number 40 stands in three rows. SUM gives 120, but there are only 40 bikes."
+    }
+   ],
+   "example": {
+    "title": "different bikes on one day",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT COUNT(*) AS trips,",
+     "  COUNT(DISTINCT bike_id)",
+     "    AS bikes",
+     "FROM trips",
+     "WHERE trip_date",
+     "    = '2026-08-15';"
+    ],
+    "explain": [
+     "437 trips with fewer different bikes: many bikes were used more than once."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "SELECT SUM(s.bikes)\nFROM stations s\nJOIN members m\n  ON m.home_station_id\n    = s.station_id;",
+     "why": "The bikes are added once for each member.",
+     "right": "SELECT SUM(bikes)\nFROM stations;"
+    },
+    {
+     "wrong": "SUM(DISTINCT cost)",
+     "why": "Two repairs can have the same cost. One of them would be lost.",
+     "right": "Do not repeat the rows in the first place."
+    }
+   ],
+   "remember": [
+    "A join repeats a row once for every match. Never add up a repeated number.",
+    "Before you use SUM, ask: what does one row of the joined table stand for?",
+    "If two tables both have many rows for one key, do not join them to add up. Use two queries."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Different riders",
+     "task": "<p>How many different members made a trip in all the data?</p>",
+     "starter": [
+      "-- Different members"
+     ],
+     "solution": [
+      "SELECT",
+      "  COUNT(DISTINCT member_id)",
+      "FROM trips;"
+     ],
+     "explain": "<ul><li>1,997 of the 2,000 members.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Bikes repaired each year",
+     "task": "<p>For 2025 and 2026, show the year, the number of repairs and the number of different bikes.</p>",
+     "starter": [
+      "-- Repairs and bikes"
+     ],
+     "solution": [
+      "SELECT",
+      "  strftime('%Y', repair_date)",
+      "    AS year,",
+      "  COUNT(*) AS repairs,",
+      "  COUNT(DISTINCT bike_id)",
+      "    AS bikes",
+      "FROM repairs",
+      "GROUP BY year;"
+     ],
+     "explain": "<ul><li>Most bikes were repaired in both years.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Trips per different bike",
+     "task": "<p>For each station_id, show the trips divided by the number of different bikes used there. Use 1.0 to keep the decimals, and round to 1 place.</p>",
+     "starter": [
+      "-- Trips per bike used"
+     ],
+     "solution": [
+      "SELECT station_id,",
+      "  ROUND(COUNT(*) * 1.0 /",
+      "    COUNT(DISTINCT bike_id),",
+      "    1) AS trips_per_bike",
+      "FROM trips",
+      "GROUP BY station_id;"
+     ],
+     "explain": "<ul><li>Bikes move between stations, so almost every bike was used everywhere.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "check",
+   "lesson": "check-the-rows",
+   "title": "Check the rows",
+   "intro": "<p>A <strong>row check</strong> compares the number of rows before and after a join. It takes ten seconds and saves you from wrong reports.</p>",
+   "terms": [
+    {
+     "term": "Row check",
+     "say": "Comparing the number of rows you get with the number you expect."
+    }
+   ],
+   "steps": [
+    "Count the rows of the main table.",
+    "Say how many rows you expect after the join.",
+    "Count again. Fewer: no match. More: repeated rows.",
+    "Compare one total before and after."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/row-check.svg",
+     "alt": "Check the rows. trips has 100,000 rows. After JOIN stations there are 100,000: every trip has a station. After JOIN members there are 61,396: visitors have no member number, so they are lost. After a join of repairs with trips there are 612,314: every repair is repeated many times."
+    }
+   ],
+   "example": {
+    "title": "a safe join",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT COUNT(*)",
+     "FROM repairs r",
+     "JOIN bikes b",
+     "  ON b.bike_id = r.bike_id;"
+    ],
+    "explain": [
+     "1,500, the same as before the join."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "“The average trip takes 15 minutes.”",
+     "why": "After JOIN members, the visitors are gone.",
+     "right": "“The average member trip takes 15 minutes.”"
+    },
+    {
+     "wrong": "Add more columns, then check",
+     "why": "It is hard to see which join is wrong.",
+     "right": "Check after each JOIN."
+    }
+   ],
+   "remember": [
+    "Count the rows before the join and after it. Know which number you expect.",
+    "Fewer rows: some had no match. More rows: some matched more than once.",
+    "Compare a total before and after too. It must not change."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Trips and bikes",
+     "task": "<p>Do a row check for trips JOIN bikes.</p>",
+     "starter": [
+      "-- Row check"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM trips t",
+      "JOIN bikes b",
+      "  ON b.bike_id = t.bike_id;"
+     ],
+     "explain": "<ul><li>100,000: every trip has one bike.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "A dangerous join",
+     "task": "<p>Join repairs and trips on bike_id and count the rows. What does the number tell you?</p>",
+     "starter": [
+      "-- Dangerous join"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM repairs r",
+      "JOIN trips t",
+      "  ON t.bike_id = r.bike_id;"
+     ],
+     "explain": "<ul><li>612,314 rows from 1,500 repairs. Do not add up anything from this table.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Total minutes, two ways",
+     "task": "<p>Show the total minutes of all the trips after a join with stations. Is it the same as without the join?</p>",
+     "starter": [
+      "-- Total after the join"
+     ],
+     "solution": [
+      "SELECT SUM(t.minutes)",
+      "FROM trips t",
+      "JOIN stations s",
+      "  ON s.station_id",
+      "    = t.station_id;"
+     ],
+     "explain": "<ul><li>2,533,740 in both cases, so the join is safe.</li></ul>"
+    }
+   ]
+  },
+  {
+   "id": "missing",
+   "lesson": "rows-with-no-match",
+   "title": "Rows with no match",
+   "intro": "<p>To find what is <strong>not</strong> there, keep every row with LEFT JOIN and then look for an empty right side with IS NULL.</p>",
+   "terms": [
+    {
+     "term": "Unmatched row",
+     "say": "A row with no partner in the other table."
+    }
+   ],
+   "steps": [
+    "Start with the complete list.",
+    "LEFT JOIN the table where something may be missing.",
+    "Add WHERE and the primary key of the right table IS NULL.",
+    "Ask why each row has no match."
+   ],
+   "images": [
+    {
+     "src": "data-course-2/no-match.svg",
+     "alt": "Three steps to find rows with no match: LEFT JOIN keeps all the bikes, WHERE repair_id IS NULL keeps only the bikes with no repair, and the result is one bike, number 75."
+    }
+   ],
+   "example": {
+    "title": "bikes with no wheel repair",
+    "intro": "<p>Click <strong>Try it</strong> and press Run.</p>",
+    "code": [
+     "SELECT b.bike_id",
+     "FROM bikes b",
+     "LEFT JOIN repairs r",
+     "  ON r.bike_id = b.bike_id",
+     "  AND r.problem = 'Wheel'",
+     "WHERE r.repair_id IS NULL;"
+    ],
+    "explain": [
+     "Most bikes never needed a new wheel."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "WHERE r.repair_id = NULL",
+     "why": "This is never true.",
+     "right": "WHERE r.repair_id IS NULL"
+    },
+    {
+     "wrong": "“No match, so I delete the row.”",
+     "why": "The row may be the most important one.",
+     "right": "Count the rows with no match, and find out why."
+    }
+   ],
+   "remember": [
+    "LEFT JOIN, then <code>WHERE ... IS NULL</code> finds the rows with no match.",
+    "Test the primary key of the right table. It is empty only when there is no match.",
+    "A row with no match can be a mistake or important news. Find out which."
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The new station",
+     "task": "<p>Find the station with no trips. Show its name and the date when it opened.</p>",
+     "starter": [
+      "-- No trips"
+     ],
+     "solution": [
+      "SELECT s.name, s.opened",
+      "FROM stations s",
+      "LEFT JOIN trips t",
+      "  ON t.station_id",
+      "    = s.station_id",
+      "WHERE t.trip_id IS NULL;"
+     ],
+     "explain": "<ul><li>Northgate opened on 1 December 2026.</li></ul>"
+    },
+    {
+     "level": "Medium",
+     "title": "Bikes with good brakes",
+     "task": "<p>How many bikes never had a Brakes repair?</p>",
+     "starter": [
+      "-- No brake repair"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM bikes b",
+      "LEFT JOIN repairs r",
+      "  ON r.bike_id = b.bike_id",
+      "  AND r.problem = 'Brakes'",
+      "WHERE r.repair_id IS NULL;"
+     ],
+     "explain": "<ul><li>The condition on the problem is in ON.</li></ul>"
+    },
+    {
+     "level": "Challenge",
+     "title": "Members who did not ride in summer",
+     "task": "<p>How many people who are still members (left_on is empty) made no trip in July and August 2026?</p>",
+     "starter": [
+      "-- No summer trips"
+     ],
+     "solution": [
+      "SELECT COUNT(*)",
+      "FROM members m",
+      "LEFT JOIN trips t",
+      "  ON t.member_id",
+      "    = m.member_id",
+      "  AND t.trip_date",
+      "    >= '2026-07-01'",
+      "  AND t.trip_date",
+      "    < '2026-09-01'",
+      "WHERE t.trip_id IS NULL",
+      "  AND m.left_on IS NULL;"
+     ],
+     "explain": "<ul><li>Three conditions in ON, and the two tests for empty values in WHERE.</li></ul>"
+    }
+   ]
+  }
+ ]
+}

@@ -1358,7 +1358,7 @@
         d.re.forEach(function (r) { box.appendChild(say(r, "wd-cmt-re")); });
         if (has("comments")) {
           (d.done ? [["Reopen", function () { d.done = false; env.changed(); env.say("The comment is open again."); }]] : [["Reply", function () { ui.form("Reply to " + d.by, [{ k: "t", label: "Reply", type: "text", v: "", wide: true }], function (v) { d.re.push({ by: ME, t: v.t.trim() }); env.changed(); env.say("Your reply is under the comment."); }, { ok: "Post", check: function (v) { return v.t.trim() ? "" : "Type your reply."; } }); }],
-            ["Resolve thread", function () { d.done = true; env.changed(); env.say("Resolved: the comment is gray now. It is still in the document."); }]]).concat([["Delete thread", function () { env.swapKeep(W.reshape(env.paras, c.a, c.b, function (x) { return markOf(x, "cm") === c.id ? W.changeLook(x, { cm: "" }) : x; })); env.draw(); env.say("The comment is deleted, with all its replies."); }]]).forEach(function (x) {
+            ["Resolve thread", function () { d.done = true; env.changed(); env.say("Resolved: the comment is grey now. It is still in the document."); }]]).concat([["Delete thread", function () { env.swapKeep(W.reshape(env.paras, c.a, c.b, function (x) { return markOf(x, "cm") === c.id ? W.changeLook(x, { cm: "" }) : x; })); env.draw(); env.say("The comment is deleted, with all its replies."); }]]).forEach(function (x) {
             var b = el("button", "wd-opt", x[0]);
             b.type = "button";
             b.setAttribute("aria-label", x[0] + ": " + d.t);

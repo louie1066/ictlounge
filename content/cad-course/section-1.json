@@ -1,0 +1,235 @@
+{
+ "lessons": [
+  {
+   "id": "1d-2d-and-3d",
+   "title": "1D, 2D and 3D",
+   "summary": "Find out what the D means, and see how a line grows into a flat shape and then into a solid.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What does the D mean?",
+     "html": "<p>The D in 3D means <strong>dimension</strong>. A dimension is a direction that you can measure.</p><!--term--><ul><li>A line has 1 dimension: length.</li><li>A square has 2 dimensions: length and width.</li><li>A cube has 3 dimensions: length, width and height.</li></ul>",
+     "terms": [
+      {
+       "word": "Dimension",
+       "say": "A direction that you can measure.",
+       "eg": "Height"
+      }
+     ],
+     "image": {
+      "src": "cad-course/dimensions.svg",
+      "alt": "Four drawings in a row. A point has no size. A line is 1D and has a length. A square is 2D and has a length and a width. A cube is 3D and has a length, a width and a height.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "1D",
+       "say": "One direction: a line"
+      },
+      {
+       "code": "2D",
+       "say": "Two directions: flat"
+      },
+      {
+       "code": "3D",
+       "say": "Three directions: solid"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Try it: grow a line into a solid",
+     "html": "<p>Move the sliders and read what happens.</p><ol><li>Change only <strong>Length</strong>. This is 1D.</li><li>Add some <strong>Width</strong>. Now it is flat: 2D.</li><li>Add some <strong>Height</strong>. Now it is solid: 3D.</li></ol>",
+     "demo": "dims"
+    },
+    {
+     "type": "quiz",
+     "ask": "How many numbers do you need to describe the size of a cardboard box?",
+     "options": [
+      "3",
+      "1",
+      "2",
+      "6"
+     ],
+     "answer": 0,
+     "explain": "A box is 3D. You need its length, its width and its height.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "1D, 2D and 3D images",
+     "html": "<p>Images have dimensions too.</p><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Image</th><th scope=\"col\">What it is</th><th scope=\"col\">Example</th></tr></thead><tbody><tr><td>1D</td><td>A line</td><td>A straight line. It has length, but no width or height. (We draw it a little thick, so you can see it.)</td></tr><tr><td>2D</td><td>A flat picture</td><td>A photo, a drawing or a QR code. It goes across and down.</td></tr><tr><td>3D</td><td>A model of a solid object</td><td>A game character or a CAD design. You can turn it round and see the back.</td></tr></tbody></table></div>",
+     "image": {
+      "src": "cad-course/line-photo-model.svg",
+      "alt": "Three images side by side. 1D: a straight line with its length marked. 2D: a flat photo of a mug, which goes across and down. 3D: a model of a mug with an arrow round it, to show that it can turn.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "1D image",
+       "say": "A line: it only has length"
+      },
+      {
+       "code": "2D image",
+       "say": "Flat: a photo"
+      },
+      {
+       "code": "3D model",
+       "say": "Solid: you can see every side"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "A 3D model on a flat screen",
+     "html": "<p>Your screen is flat, so it can only show 2D pictures. How can it show a 3D model?</p><p>The computer stores the <strong>whole</strong> object, even the parts that you cannot see. It then draws a new 2D picture each time you turn the model.</p><p>A photo is different. Turn a photo over and you do not see the back of the mug. You see the back of the paper!</p>",
+     "remember": [
+      "1D is a line, 2D is flat and 3D is solid.",
+      "A 3D model holds the shape of every side, not only the side that you see."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You have a photo of a toy car and a 3D model of the same car. What can you do only with the 3D model?",
+     "options": [
+      "Turn it round to see the back",
+      "See its colour",
+      "Show it on a screen",
+      "Make it look bigger"
+     ],
+     "answer": 0,
+     "explain": "The model holds the shape of every side. The photo only holds the side that the camera saw.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "title": "Fill in the blanks",
+     "ask": "Tap the words to finish each sentence.",
+     "code": [
+      "A line is [[1D]].",
+      "A photo is [[2D]].",
+      "A football is [[3D]].",
+      "A direction that you can measure is a [[dimension]]."
+     ],
+     "extra": [
+      "4D",
+      "pixel"
+     ],
+     "explain": "Count the directions: a line has one, a flat photo has two and a solid ball has three."
+    }
+   ]
+  },
+  {
+   "id": "what-is-cad",
+   "title": "What Is CAD?",
+   "summary": "Learn what CAD is, who uses it, and how a design becomes a real object.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Design it before you make it",
+     "html": "<p>Would you build a house without a plan? A mistake in a wall is slow and expensive to fix. A mistake on a screen takes one second to fix.</p><p>That is why people design objects on a computer first. This is called <strong>CAD</strong>.</p><!--term-->",
+     "terms": [
+      {
+       "word": "CAD",
+       "say": "Computer-aided design: using a computer to design objects.",
+       "eg": "A phone case design"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "CAD",
+       "say": "Computer-aided design"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Who uses CAD?",
+     "html": "<div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Who</th><th scope=\"col\">What they design</th></tr></thead><tbody><tr><td>Engineers</td><td>Car parts, bridges and machines</td></tr><tr><td>Architects</td><td>Houses, schools and shops</td></tr><tr><td>Product designers</td><td>Shoes, toys, chairs and phone cases</td></tr><tr><td>Dentists</td><td>Crowns that fit one person's tooth</td></tr><tr><td>You</td><td>A stand for your own phone</td></tr></tbody></table></div><p>CAD is useful for four reasons:</p><ul><li>Sizes are exact.</li><li>You can turn the design and check every side.</li><li>Changes are quick, and Undo fixes mistakes.</li><li>You can send the design to a machine that makes it.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "CAD designs have real sizes",
+     "html": "<p>A picture is measured in pixels. A CAD design is measured in real units. Our tool uses <strong>millimetres</strong> (mm). There are 10 mm in 1 cm.</p><!--term--><div class=\"table-wrap\"><table class=\"lesson-table\"><thead><tr><th scope=\"col\">Object</th><th scope=\"col\">Size</th></tr></thead><tbody><tr><td>A bank card</td><td>85.6 mm wide</td></tr><tr><td>A pencil</td><td>About 7 mm thick</td></tr><tr><td>A can of drink (330 ml)</td><td>About 66 mm wide</td></tr></tbody></table></div><p><strong>Tip:</strong> keep a ruler beside your computer. Measure real objects before you design.</p>",
+     "terms": [
+      {
+       "word": "Millimetre (mm)",
+       "say": "The unit for sizes in CAD. 10 mm make 1 cm.",
+       "eg": "5 mm"
+      }
+     ],
+     "cheat": [
+      {
+       "code": "mm",
+       "say": "Millimetre. 10 mm = 1 cm"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "You want a box that is 6 cm wide. What do you type in the tool?",
+     "options": [
+      "60",
+      "6",
+      "0.6",
+      "600"
+     ],
+     "answer": 0,
+     "explain": "The tool uses millimetres. 6 cm is 60 mm, because there are 10 mm in each centimetre.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "From an idea to a real object",
+     "html": "<p>A <strong>3D printer</strong> can turn your CAD design into a real object. There are four steps:</p><ol><li><strong>Design</strong> the object in a CAD tool.</li><li><strong>Export</strong> it as an STL file. This file holds the shape.</li><li><strong>Slice</strong> it. A slicer program cuts the shape into thin layers.</li><li><strong>Print</strong> it, one layer on top of another.</li></ol><p>You will do step 1 and step 2 in this course, and learn how to do step 3 and step 4.</p>",
+     "image": {
+      "src": "cad-course/idea-to-object.svg",
+      "alt": "Four steps joined by arrows. 1, Design: a phone stand on a screen. 2, Export: an STL file. 3, Slice: the stand cut into layers. 4, Print: a 3D printer builds the stand.",
+      "width": 640,
+      "height": 480
+     },
+     "cheat": [
+      {
+       "code": "Design, export, slice, print",
+       "say": "The four steps from an idea to an object"
+      }
+     ]
+    },
+    {
+     "type": "fill",
+     "title": "Put the steps in order",
+     "ask": "Put the four steps in the right order.",
+     "code": [
+      "First [[design]] the object.",
+      "Then [[export]] an STL file.",
+      "Then [[slice]] it into layers.",
+      "Last, [[print]] it."
+     ],
+     "extra": [
+      "paint",
+      "scan"
+     ],
+     "explain": "Design, export, slice, print. You will use these four words again in Section 4."
+    },
+    {
+     "type": "learn",
+     "title": "What you will make",
+     "html": "<p>In Section 2 you will build this <strong>phone stand</strong>, one part in each lesson. It has your name on the front.</p><p>Then you will make a key ring, a pencil pot, a medal and a design of your own.</p>",
+     "image": {
+      "src": "cad-course/stand-6.webp",
+      "alt": "The finished phone stand in the 3D tool. A blue base holds a yellow back that leans away. The back has a diamond window. A green lip at the front has the name ALEX in raised white letters.",
+      "width": 800,
+      "height": 600
+     },
+     "remember": [
+      "CAD means computer-aided design.",
+      "Sizes in CAD are real sizes, in millimetres.",
+      "Design, export, slice, print."
+     ]
+    }
+   ]
+  }
+ ]
+}

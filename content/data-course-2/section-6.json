@@ -1,0 +1,1966 @@
+{
+ "lessons": [
+  {
+   "id": "mean-or-median",
+   "title": "Mean or Median? Skewed Data",
+   "summary": "Find out why the average trip is longer than most trips.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One slow rider",
+     "html": "<p>Ten friends ride a bike. Nine of them take 8 to 18 minutes. The tenth stops for an ice cream.</p><p>Move the slider and watch the two marks. The <strong>mean</strong> is the total divided by ten. The <strong>median</strong> is the value in the middle.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Median",
+       "say": "The number in the middle when you put the values in order.",
+       "eg": "3, 5, 9: the median is 5",
+       "mark": "5"
+      }
+     ],
+     "demo": {
+      "kind": "mean"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The tenth trip goes from 20 to 180 minutes. What happens to the median?",
+     "options": [
+      "It does not change",
+      "It gets nine times bigger",
+      "It goes up by 16",
+      "It goes down"
+     ],
+     "answer": 0,
+     "explain": "The value in the middle stays the same. The tenth trip was the longest before, and it is still the longest."
+    },
+    {
+     "type": "learn",
+     "title": "The shape of the trips",
+     "html": "<p>Now look at the real data. Most trips are short, and a few are very long. In the histogram, there is a long tail on the right. This is <strong>skewed data</strong>.</p><!--term--><p>Skewed data is normal in business: waiting times, prices of houses and salaries all look like this.</p>",
+     "terms": [
+      {
+       "word": "Skewed data",
+       "say": "Most values are close together, and a few are far away on one side.",
+       "eg": "Many trips of 10 to 30 minutes, a few of 90",
+       "mark": "a few of 90"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/skewed-trips.svg",
+      "alt": "A histogram of all trips in bins of 4 minutes. Most trips take 8 to 24 minutes. A long tail goes to the right, up to 90 minutes and more. The median, 19, is near the high part. The mean, 25.5, is further right.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT",
+      "  minutes / 10 * 10 AS bin,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "WHERE minutes < 120",
+      "GROUP BY bin",
+      "ORDER BY bin;"
+     ],
+     "after": "<ul><li>Try it and press Run: a histogram as a table.</li><li><code>minutes / 10 * 10</code> uses integer division. 27 / 10 is 2, and 2 * 10 is 20. So 27 goes into the bin 20.</li></ul>",
+     "cheat": [
+      {
+       "code": "minutes / 10 * 10",
+       "say": "Puts 20 to 29 into the bin 20."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Find the middle with SQL",
+     "html": "<p>This database has no standard function for the median, but you can find it yourself: put the values in order and take the one in the middle.</p><p>There are 99,500 trips with minutes. Half of this is 49,750. <strong>OFFSET</strong> skips the first half.</p><!--term-->",
+     "terms": [
+      {
+       "word": "OFFSET",
+       "say": "Skips this many rows before it shows the first one.",
+       "eg": "LIMIT 1 OFFSET 49750",
+       "mark": "OFFSET 49750"
+      }
+     ],
+     "code": [
+      "SELECT minutes",
+      "FROM trips",
+      "WHERE minutes IS NOT NULL",
+      "ORDER BY minutes",
+      "LIMIT 1 OFFSET 49750;"
+     ],
+     "after": "<ul><li>Try it and press Run: the median is 19 minutes.</li><li>The mean is 25.5 minutes. About two thirds of the trips are shorter than the mean!</li><li>With an even number of values, there are two in the middle. Here both are 19.</li></ul>",
+     "cheat": [
+      {
+       "code": "ORDER BY minutes\nLIMIT 1 OFFSET 49750",
+       "say": "Skips the first half and shows the middle value."
+      }
+     ],
+     "remember": [
+      "A few very big values pull the mean up. The median stays where it is.",
+      "If the mean is much bigger than the median, the data is skewed.",
+      "For “a normal trip”, use the median. For totals and money, use the mean."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A visitor asks: “How long does a normal trip take?” Which number do you give?",
+     "options": [
+      "19 minutes, the median",
+      "25.5 minutes, the mean",
+      "1,433 minutes, the maximum",
+      "The total of all the minutes"
+     ],
+     "answer": 0,
+     "explain": "Half of the trips are shorter than 19 minutes and half are longer. The mean is pulled up by the long trips."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? If you want to know how many minutes 1,000 trips take in total, the mean is more useful than the median.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "The mean times 1,000 gives a good total. The median does not, because it ignores how long the long trips are."
+    },
+    {
+     "type": "fill",
+     "ask": "There are 61,086 member trips with minutes. Complete the query for their median.",
+     "code": [
+      "SELECT minutes",
+      "FROM trips",
+      "WHERE rider = 'Member'",
+      "  AND minutes [[IS NOT NULL]]",
+      "[[ORDER BY]] minutes",
+      "LIMIT 1 [[OFFSET]] 30543;"
+     ],
+     "extra": [
+      "= 0",
+      "GROUP BY",
+      "WHERE"
+     ],
+     "explain": "Take out the empty values, sort, and skip half of 61,086."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the median repair",
+     "html": "<p>There are 1,500 repairs. Show the <code>cost</code> of the repair in the middle. Skip the first <strong>750</strong>.</p>",
+     "starter": [
+      "SELECT cost",
+      "FROM repairs;"
+     ],
+     "hint": "ORDER BY cost, then LIMIT 1 OFFSET 750.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the median cost",
+       "fail": "Sort by <code>cost</code>, skip 750 rows and show one."
+      },
+      {
+       "type": "uses",
+       "label": "Uses ORDER BY",
+       "fail": "Use <code>ORDER BY</code> in your query.",
+       "min": 1,
+       "word": "ORDER BY"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT cost",
+      "FROM repairs",
+      "ORDER BY cost",
+      "LIMIT 1 OFFSET 750;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the middle visitor",
+     "html": "<p>Find the median <code>minutes</code> for <strong>visitors</strong>. There are 38,414 visitor trips with minutes, so skip <strong>19,207</strong>.</p>",
+     "starter": [
+      "-- Median for visitors"
+     ],
+     "hint": "WHERE rider = 'Visitor' AND minutes IS NOT NULL, ORDER BY minutes, LIMIT 1 OFFSET 19207",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows the median of the visitor trips",
+       "fail": "Keep visitors with minutes, sort, and skip 19,207 rows."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT minutes",
+      "FROM trips",
+      "WHERE rider = 'Visitor'",
+      "  AND minutes IS NOT NULL",
+      "ORDER BY minutes",
+      "LIMIT 1 OFFSET 19207;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quartiles",
+   "title": "Quartiles and the Middle Half",
+   "summary": "Describe a normal trip with two numbers, and not with one.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Cut it into four",
+     "html": "<p>The median cuts the data into two halves. Cut each half again, and you have four parts with the same number of trips. The three cuts are the <strong>quartiles</strong>.</p><!--term--><ul><li><strong>Q1</strong>: a quarter of the trips are shorter</li><li><strong>Q2</strong>: this is the median</li><li><strong>Q3</strong>: a quarter of the trips are longer</li></ul>",
+     "terms": [
+      {
+       "word": "Quartiles",
+       "say": "Three values that cut the ordered data into four equal parts: Q1, the median and Q3.",
+       "eg": "Q1 = 13, median = 19, Q3 = 33",
+       "mark": "Q1 = 13, median = 19, Q3 = 33"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/quartiles.svg",
+      "alt": "Quartiles. 99,500 trips stand in order from short to long, cut into four parts of 24,875 trips each. Q1 is 13 minutes, the median is 19, Q3 is 33. The two parts in the middle are the middle half.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT minutes AS q1",
+      "FROM trips",
+      "WHERE minutes IS NOT NULL",
+      "ORDER BY minutes",
+      "LIMIT 1 OFFSET 24875;"
+     ],
+     "after": "<ul><li>Try it and press Run: Q1 is 13 minutes. A quarter of 99,500 is 24,875.</li><li>For Q3, skip three quarters: change 24875 to 74625. You get 33.</li></ul>",
+     "cheat": [
+      {
+       "code": "LIMIT 1 OFFSET 24875",
+       "say": "Skips a quarter of 99,500 rows. The next value is Q1."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which sentence is true for these trips? Q1 = 13, median = 19, Q3 = 33.",
+     "options": [
+      "Half of the trips take 13 to 33 minutes",
+      "All trips take 13 to 33 minutes",
+      "Half of the trips take 19 to 33 minutes",
+      "A quarter of the trips take more than 19 minutes"
+     ],
+     "answer": 0,
+     "explain": "Between Q1 and Q3 there are two of the four parts, so half of the data."
+    },
+    {
+     "type": "learn",
+     "title": "How wide is the middle?",
+     "html": "<p>The distance from Q1 to Q3 is the <strong>IQR</strong>.</p><!--term--><p>“A normal trip takes 13 to 33 minutes” is a very useful sentence. It tells the reader what is usual <strong>and</strong> how different the trips are.</p><p>Compare it with the range, largest minus smallest: 1,433 - 3 = 1,430 minutes. One strange trip decides the range. It does not change the IQR.</p>",
+     "terms": [
+      {
+       "word": "IQR",
+       "say": "Interquartile range: Q3 minus Q1. It is the width of the middle half.",
+       "eg": "33 - 13 = 20 minutes",
+       "mark": "20 minutes"
+      }
+     ],
+     "code": [
+      "WITH ordered AS (",
+      "  SELECT minutes,",
+      "    ROW_NUMBER() OVER (",
+      "      ORDER BY minutes) AS n",
+      "  FROM trips",
+      "  WHERE minutes IS NOT NULL)",
+      "SELECT n, minutes",
+      "FROM ordered",
+      "WHERE n IN",
+      "  (24876, 49751, 74626);"
+     ],
+     "after": "<ul><li>Try it and press Run: all three quartiles in one query.</li><li><code>ROW_NUMBER()</code> numbers the rows 1, 2, 3 and so on. Row 24,876 is the first one after a quarter.</li></ul>",
+     "cheat": [
+      {
+       "code": "ROW_NUMBER() OVER (\n  ORDER BY minutes)",
+       "say": "Gives each row its number in the order."
+      }
+     ],
+     "remember": [
+      "Half of all the values are between Q1 and Q3.",
+      "The IQR does not change much if one value is wrong.",
+      "Take out NULL before you count positions."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? The IQR gets much bigger if the longest trip takes 5,000 minutes and not 1,433.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The longest trip is in the last quarter, outside the middle half. Q1 and Q3 stay the same."
+    },
+    {
+     "type": "learn",
+     "title": "Four equal groups with NTILE",
+     "html": "<p>There is a shortcut. The window function <code>NTILE(4)</code> puts the ordered rows into four groups with the same number of rows. The largest value of group 1 is Q1.</p>",
+     "code": [
+      "WITH parts AS (",
+      "  SELECT minutes,",
+      "    NTILE(4) OVER (",
+      "      ORDER BY minutes)",
+      "      AS part",
+      "  FROM trips",
+      "  WHERE minutes IS NOT NULL)",
+      "SELECT part, COUNT(*) AS n,",
+      "  MIN(minutes) AS from_min,",
+      "  MAX(minutes) AS to_min",
+      "FROM parts",
+      "GROUP BY part;"
+     ],
+     "after": "<ul><li>Try it and press Run: four groups of 24,875 trips.</li><li>Look at how wide they are. Part 2 goes from 13 to 19. Part 4 goes from 33 to 1,433.</li></ul>",
+     "cheat": [
+      {
+       "code": "NTILE(4) OVER (\n  ORDER BY minutes)",
+       "say": "Puts the rows into 4 groups of the same size."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: how many rows will this query show? Choose, then run it to check.",
+     "options": [
+      "10",
+      "4",
+      "11",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "NTILE(10) makes ten groups, and GROUP BY gives one row for each.",
+     "predict": true,
+     "code": [
+      "WITH parts AS (",
+      "  SELECT cost,",
+      "    NTILE(10) OVER (",
+      "      ORDER BY cost) AS part",
+      "  FROM repairs)",
+      "SELECT part, MAX(cost)",
+      "FROM parts",
+      "GROUP BY part;"
+     ]
+    },
+    {
+     "type": "fill",
+     "ask": "There are 699 days in the weather table. Complete the query for the four parts of the temperature.",
+     "code": [
+      "WITH parts AS (",
+      "  SELECT max_temp,",
+      "    [[NTILE(4)]] OVER (",
+      "      ORDER BY [[max_temp]])",
+      "      AS part",
+      "  FROM weather)",
+      "SELECT part,",
+      "  MIN(max_temp), MAX(max_temp)",
+      "FROM parts",
+      "[[GROUP BY]] part;"
+     ],
+     "extra": [
+      "RANK()",
+      "part",
+      "HAVING"
+     ],
+     "explain": "699 cannot be divided by 4, so one part has 174 days and the others 175."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: Q1 and Q3 for members",
+     "html": "<p>For <strong>members</strong>, show the smallest and the largest <code>minutes</code> of each quarter. Use a step with NTILE(4). Show <code>part</code>, <code>from_min</code> and <code>to_min</code>.</p>",
+     "starter": [
+      "-- Four parts for members"
+     ],
+     "hint": "Copy the query from the lesson. Add WHERE rider = 'Member' AND minutes IS NOT NULL to the step.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "part",
+        "from_min",
+        "to_min"
+       ],
+       "label": "Shows the columns part, from_min, to_min in that order",
+       "fail": "Show exactly these columns, in this order: <code>part, from_min, to_min</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the four parts of the member trips",
+       "fail": "Keep members with minutes in the step, then take MIN and MAX of each <code>part</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses NTILE",
+       "fail": "Use <code>NTILE</code> in your query.",
+       "min": 1,
+       "word": "NTILE"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH parts AS (",
+      "  SELECT minutes,",
+      "    NTILE(4) OVER (",
+      "      ORDER BY minutes)",
+      "      AS part",
+      "  FROM trips",
+      "  WHERE rider = 'Member'",
+      "    AND minutes IS NOT NULL)",
+      "SELECT part,",
+      "  MIN(minutes) AS from_min,",
+      "  MAX(minutes) AS to_min",
+      "FROM parts",
+      "GROUP BY part;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the IQR of repair costs",
+     "html": "<p>There are 1,500 repairs: Q1 is in row <strong>376</strong> and Q3 is in row <strong>1,126</strong>. Work out the IQR in one query, and call it <code>iqr</code>. Round it to 2 places.</p>",
+     "starter": [
+      "WITH ordered AS (",
+      "  SELECT cost,",
+      "    ROW_NUMBER() OVER (",
+      "      ORDER BY cost) AS n",
+      "  FROM repairs)",
+      "SELECT n, cost",
+      "FROM ordered",
+      "WHERE n IN (376, 1126);"
+     ],
+     "hint": "Only two rows are left. The IQR is ROUND(MAX(cost) - MIN(cost), 2).",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "iqr"
+       ],
+       "label": "Shows the columns iqr in that order",
+       "fail": "Show exactly these columns, in this order: <code>iqr</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the IQR of the repair costs",
+       "fail": "Subtract the smaller of the two rows from the bigger one."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH ordered AS (",
+      "  SELECT cost,",
+      "    ROW_NUMBER() OVER (",
+      "      ORDER BY cost) AS n",
+      "  FROM repairs)",
+      "SELECT ROUND(",
+      "  MAX(cost) - MIN(cost), 2)",
+      "  AS iqr",
+      "FROM ordered",
+      "WHERE n IN (376, 1126);"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "standard-deviation",
+   "title": "Standard Deviation",
+   "summary": "Put a number on how different the values are.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Same mean, different life",
+     "html": "<p>Two stations both have a mean of 20 minutes. At the first one, every trip takes about 20 minutes. At the second, some take 5 and some take 35. If you plan the number of bikes, this matters a lot.</p><p>The <strong>standard deviation</strong> says how far the values usually are from the mean.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Standard deviation",
+       "say": "Tells you how far the values usually are from the mean.",
+       "eg": "Mean 60, standard deviation 6",
+       "mark": "standard deviation 6"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/standard-deviation.svg",
+      "alt": "Two groups with the same mean, 20. The trips of group A take 18, 19, 20, 21 and 22 minutes: standard deviation 1.4. The trips of group B take 5, 12, 20, 28 and 35 minutes: standard deviation 10.8.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which list has the biggest standard deviation?",
+     "options": [
+      "10, 50, 90",
+      "49, 50, 51",
+      "50, 50, 50",
+      "40, 50, 60"
+     ],
+     "answer": 0,
+     "explain": "All four have the mean 50, but in the first list the values are the furthest from it."
+    },
+    {
+     "type": "learn",
+     "title": "How it is worked out",
+     "html": "<p>Take the numbers 4, 6 and 11. Their mean is 7.</p><ol><li>How far is each value from the mean? -3, -1 and 4.</li><li>Multiply each distance by itself: 9, 1 and 16. Now nothing is below zero.</li><li>Take the mean of these: 26 / 3 = 8.67.</li><li>Take the square root: 2.94.</li></ol><p>The square root turns “minutes times minutes” back into minutes.</p>",
+     "code": [
+      "SELECT SQRT((",
+      "  (4 - 7) * (4 - 7) +",
+      "  (6 - 7) * (6 - 7) +",
+      "  (11 - 7) * (11 - 7)",
+      "  ) / 3.0) AS sd;"
+     ],
+     "after": "<ul><li>Try it and press Run: 2.94.</li><li><code>SQRT</code> gives the square root: SQRT(9) is 3.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "For thousands of trips",
+     "html": "<p>There is a shorter way with the same answer: the mean of the squares, minus the square of the mean, and then the square root.</p><p>You do not need to remember it. Copy it from the cheat sheet, and change the column.</p>",
+     "code": [
+      "SELECT rider,",
+      "  AVG(minutes) AS mean,",
+      "  SQRT(",
+      "    AVG(minutes * minutes)",
+      "    - AVG(minutes)",
+      "      * AVG(minutes)) AS sd",
+      "FROM trips",
+      "GROUP BY rider;"
+     ],
+     "after": "<ul><li>Try it and press Run: members 15.1 and visitors 25.3.</li><li>Hm. The standard deviation of the members is almost as big as their mean. Is something wrong? The next step has a look.</li></ul>",
+     "cheat": [
+      {
+       "code": "SQRT(\n    AVG(minutes * minutes)\n    - AVG(minutes)\n      * AVG(minutes))",
+       "say": "The standard deviation of minutes."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "One wrong value is enough",
+     "html": "<p>You know the 14 strange trips of about a day. Six of them were made by members. Leave them out with <code>minutes &lt; 1000</code>, and look again.</p><p>The standard deviation of the members falls from 15.1 to 6.3. Six trips of 61,086 did that! Squares make big distances very big.</p>",
+     "code": [
+      "SELECT rider,",
+      "  AVG(minutes) AS mean,",
+      "  SQRT(",
+      "    AVG(minutes * minutes)",
+      "    - AVG(minutes)",
+      "      * AVG(minutes)) AS sd",
+      "FROM trips",
+      "WHERE minutes < 1000",
+      "GROUP BY rider;"
+     ],
+     "after": "<ul><li>Try it and press Run. Most member trips are 9 to 21 minutes long: 15 minus 6 and 15 plus 6.</li><li>Visitors have 18.1: their trips are much more different from each other.</li></ul>",
+     "remember": [
+      "A small standard deviation: the values are close to the mean. A big one: they are spread out.",
+      "It has the same unit as the data, such as minutes.",
+      "One wrong value can make it much bigger."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? If all the values are the same, the standard deviation is 0.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "Every value is exactly at the mean, so there is no distance."
+    },
+    {
+     "type": "quiz",
+     "ask": "Station A: mean 20, standard deviation 2. Station B: mean 20, standard deviation 15. Where is it easier to plan?",
+     "options": [
+      "At A, because the trips are all similar",
+      "At B, because there is more choice",
+      "It is the same, because the means are equal",
+      "You cannot say"
+     ],
+     "answer": 0,
+     "explain": "At A, most trips take 18 to 22 minutes. At B, you never know."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the standard deviation of the temperature.",
+     "code": [
+      "SELECT [[SQRT]](",
+      "  AVG(max_temp * [[max_temp]])",
+      "  - AVG(max_temp)",
+      "    * [[AVG]](max_temp)) AS sd",
+      "FROM weather;"
+     ],
+     "extra": [
+      "ROUND",
+      "minutes",
+      "SUM"
+     ],
+     "explain": "The mean of the squares, minus the square of the mean, and then the square root."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: which repair is hard to plan?",
+     "html": "<p>For each <code>problem</code>, show the mean cost (<code>mean</code>) and the standard deviation (<code>sd</code>), both rounded to 2 places. Put the biggest <code>sd</code> first.</p>",
+     "starter": [
+      "SELECT problem,",
+      "  ROUND(AVG(cost), 2)",
+      "    AS mean",
+      "FROM repairs",
+      "GROUP BY problem;"
+     ],
+     "hint": "ROUND(SQRT(AVG(cost * cost) - AVG(cost) * AVG(cost)), 2) AS sd, then ORDER BY sd DESC.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "problem",
+        "mean",
+        "sd"
+       ],
+       "label": "Shows the columns problem, mean, sd in that order",
+       "fail": "Show exactly these columns, in this order: <code>problem, mean, sd</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the mean and the standard deviation of each problem",
+       "fail": "Use the formula with <code>cost</code>, round to 2 places and sort by <code>sd</code>.",
+       "order": true
+      },
+      {
+       "type": "uses",
+       "label": "Uses SQRT",
+       "fail": "Use <code>SQRT</code> in your query.",
+       "min": 1,
+       "word": "SQRT"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT problem,",
+      "  ROUND(AVG(cost), 2)",
+      "    AS mean,",
+      "  ROUND(SQRT(",
+      "    AVG(cost * cost)",
+      "    - AVG(cost) * AVG(cost)),",
+      "    2) AS sd",
+      "FROM repairs",
+      "GROUP BY problem",
+      "ORDER BY sd DESC;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: days that are alike",
+     "html": "<p>How different are the days? Count the trips of each day in a step <code>daily</code>. Then show the <code>mean</code> and the <code>sd</code> of these counts, rounded to 1 place.</p>",
+     "starter": [
+      "WITH daily AS (",
+      "  SELECT trip_date,",
+      "    COUNT(*) AS n",
+      "  FROM trips",
+      "  GROUP BY trip_date)",
+      "SELECT * FROM daily;"
+     ],
+     "hint": "In the main query: ROUND(AVG(n), 1) AS mean, ROUND(SQRT(AVG(n * n) - AVG(n) * AVG(n)), 1) AS sd",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "mean",
+        "sd"
+       ],
+       "label": "Shows the columns mean, sd in that order",
+       "fail": "Show exactly these columns, in this order: <code>mean, sd</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the mean and the standard deviation of the trips in a day",
+       "fail": "Use the formula on <code>n</code>, the trips of each day."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH daily AS (",
+      "  SELECT trip_date,",
+      "    COUNT(*) AS n",
+      "  FROM trips",
+      "  GROUP BY trip_date)",
+      "SELECT",
+      "  ROUND(AVG(n), 1) AS mean,",
+      "  ROUND(SQRT(AVG(n * n)",
+      "    - AVG(n) * AVG(n)), 1)",
+      "    AS sd",
+      "FROM daily;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "read-a-box-plot",
+   "title": "Read a Box Plot",
+   "summary": "See the median, the middle half and the strange values in one small picture.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Five numbers, one picture",
+     "html": "<p>A histogram shows the whole shape, but it needs a lot of space. A <strong>box plot</strong> is small. It shows the quartiles.</p><!--term--><ul><li>The <strong>box</strong> is the middle half, from Q1 to Q3.</li><li>The <strong>thick line</strong> in the box is the median.</li><li>The <strong>thin lines</strong> go to the smallest and the largest value that are not strange.</li><li><strong>Dots</strong> far away are possible outliers.</li></ul>",
+     "terms": [
+      {
+       "word": "Box plot",
+       "say": "A picture of the quartiles. The box is the middle half of the data.",
+       "eg": "Box from 13 to 33, line at 19",
+       "mark": "13 to 33"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/read-a-box-plot.svg",
+      "alt": "How to read a box plot. A line goes from the smallest value to the box. The box starts at Q1 and ends at Q3. The thick line in the box is the median. A second line goes to the largest value inside the fence. Single dots further away are outliers.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What does the thick line inside the box show?",
+     "options": [
+      "The median",
+      "The mean",
+      "The largest value",
+      "The number of trips"
+     ],
+     "answer": 0,
+     "explain": "The mean is usually not in a box plot at all."
+    },
+    {
+     "type": "learn",
+     "title": "Try it with real trips",
+     "html": "<p>Here are all the real trips. Above, you see the histogram. Below, you see the box plot of the same data.</p><p>Change between members and visitors. Then change the width of a bin: the histogram looks different, but the box plot stays the same.</p>",
+     "demo": {
+      "kind": "hist",
+      "sets": [
+       {
+        "name": "Members",
+        "counts": [
+         0,
+         0,
+         0,
+         13,
+         131,
+         464,
+         1109,
+         2022,
+         2832,
+         3632,
+         4247,
+         4640,
+         4723,
+         4498,
+         4331,
+         3967,
+         3642,
+         3204,
+         2746,
+         2459,
+         2043,
+         1731,
+         1472,
+         1241,
+         995,
+         907,
+         680,
+         596,
+         470,
+         411,
+         290,
+         285,
+         249,
+         185,
+         149,
+         128,
+         107,
+         81,
+         62,
+         65,
+         39,
+         39,
+         33,
+         24,
+         27,
+         17,
+         21,
+         16,
+         13,
+         6,
+         6,
+         5,
+         6,
+         2,
+         2,
+         1,
+         4,
+         2,
+         2,
+         3,
+         0,
+         0,
+         0,
+         1,
+         1,
+         1,
+         0,
+         1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         1
+        ],
+        "mean": 15.15,
+        "low": 3
+       },
+       {
+        "name": "Visitors",
+        "counts": [
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         4,
+         3,
+         12,
+         21,
+         41,
+         61,
+         126,
+         181,
+         207,
+         268,
+         353,
+         419,
+         494,
+         581,
+         641,
+         694,
+         838,
+         813,
+         897,
+         947,
+         981,
+         942,
+         1039,
+         1020,
+         1086,
+         1069,
+         1051,
+         1021,
+         979,
+         970,
+         972,
+         979,
+         925,
+         922,
+         863,
+         845,
+         817,
+         780,
+         731,
+         687,
+         669,
+         654,
+         634,
+         603,
+         563,
+         549,
+         521,
+         473,
+         487,
+         384,
+         445,
+         393,
+         355,
+         339,
+         324,
+         285,
+         282,
+         243,
+         249,
+         227,
+         213,
+         222,
+         195,
+         174,
+         174,
+         158,
+         155,
+         125,
+         121,
+         107,
+         118,
+         85,
+         93,
+         96,
+         89,
+         87,
+         74,
+         89,
+         72,
+         55,
+         60,
+         57,
+         60,
+         54,
+         48,
+         32,
+         44,
+         42,
+         37,
+         29,
+         25,
+         26,
+         32,
+         21,
+         33,
+         24,
+         13,
+         18,
+         17,
+         19,
+         16,
+         21,
+         13,
+         11,
+         15,
+         16,
+         5,
+         9,
+         12,
+         5,
+         7,
+         9,
+         4,
+         4,
+         7,
+         5,
+         6,
+         3,
+         5,
+         4,
+         3,
+         1,
+         7,
+         6,
+         2,
+         2,
+         1,
+         2,
+         2,
+         5,
+         2,
+         3,
+         3,
+         0,
+         1,
+         4,
+         3,
+         2,
+         1,
+         1,
+         3,
+         2,
+         1,
+         0,
+         2,
+         1,
+         1,
+         3,
+         2,
+         0,
+         0,
+         1,
+         1,
+         2,
+         0,
+         0,
+         1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         1,
+         0,
+         0,
+         1,
+         1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         1,
+         0,
+         1,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         0,
+         1
+        ],
+        "mean": 41.39,
+        "low": 7
+       }
+      ]
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Look at the members in the picture. The mean is to the right of the median. What does this tell you?",
+     "options": [
+      "A few long trips pull the mean up",
+      "Most trips are long",
+      "There are more members than visitors",
+      "The histogram is wrong"
+     ],
+     "answer": 0,
+     "explain": "The tail is on the right side, so the data is skewed to the right."
+    },
+    {
+     "type": "learn",
+     "title": "Compare groups",
+     "html": "<p>Box plots are best when you put two or more under each other, <strong>with the same scale</strong>. Now you see it at once: the box of the visitors starts after the box of the members ends. A normal visitor trip is longer than almost every member trip.</p>",
+     "image": {
+      "src": "data-course-2/riders-compared.svg",
+      "alt": "Two box plots with the same scale from 0 to 90 minutes. Members: box from 11 to 18 with the median at 14. Visitors: box from 29 to 50 with the median at 38. The boxes do not overlap.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "The line in the box is the median, not the mean.",
+      "A long box means that the middle half is spread out. It does not mean more data.",
+      "Put box plots of several groups under each other, with the same scale."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A longer box means that this group has more trips.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Every box has half of its own group. A longer box means that the values are more spread out."
+    },
+    {
+     "type": "quiz",
+     "ask": "Box plot A: box from 10 to 20, median 12. What do you know about the data?",
+     "options": [
+      "Many values are close together between 10 and 12",
+      "Many values are close together between 12 and 20",
+      "The mean is 15",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "A quarter of the values is between 10 and 12, and another quarter is spread between 12 and 20. So the first part is crowded."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: which part has the widest range of minutes? Choose, then run it to check.",
+     "options": [
+      "Part 4",
+      "Part 1",
+      "Part 2",
+      "They are all the same"
+     ],
+     "answer": 0,
+     "explain": "Every part has the same number of trips, but the long tail is in part 4.",
+     "predict": true,
+     "code": [
+      "WITH parts AS (",
+      "  SELECT minutes,",
+      "    NTILE(4) OVER (",
+      "      ORDER BY minutes)",
+      "      AS part",
+      "  FROM trips",
+      "  WHERE rider = 'Visitor'",
+      "    AND minutes IS NOT NULL)",
+      "SELECT part,",
+      "  MIN(minutes), MAX(minutes)",
+      "FROM parts",
+      "GROUP BY part;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: numbers for two boxes",
+     "html": "<p>Get the numbers for a box plot of <strong>both</strong> riders in one query. For each <code>rider</code> and <code>part</code>, show the largest <code>minutes</code>, called <code>to_min</code>.</p><ul><li>NTILE(4) must start again for each rider.</li></ul>",
+     "starter": [
+      "WITH parts AS (",
+      "  SELECT rider, minutes,",
+      "    NTILE(4) OVER (",
+      "      ORDER BY minutes)",
+      "      AS part",
+      "  FROM trips",
+      "  WHERE minutes IS NOT NULL)",
+      "SELECT rider, part,",
+      "  MAX(minutes) AS to_min",
+      "FROM parts",
+      "GROUP BY rider, part;"
+     ],
+     "hint": "Add PARTITION BY rider before ORDER BY, inside OVER.",
+     "checks": [
+      {
+       "type": "result_equals",
+       "label": "Shows 4 parts for members and 4 for visitors",
+       "fail": "Start NTILE again for each rider, with <code>PARTITION BY</code>."
+      },
+      {
+       "type": "uses",
+       "label": "Uses PARTITION BY",
+       "fail": "Use <code>PARTITION BY</code> in your query.",
+       "min": 1,
+       "word": "PARTITION BY"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH parts AS (",
+      "  SELECT rider, minutes,",
+      "    NTILE(4) OVER (",
+      "      PARTITION BY rider",
+      "      ORDER BY minutes)",
+      "      AS part",
+      "  FROM trips",
+      "  WHERE minutes IS NOT NULL)",
+      "SELECT rider, part,",
+      "  MAX(minutes) AS to_min",
+      "FROM parts",
+      "GROUP BY rider, part;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "the-normal-curve",
+   "title": "The Normal Curve",
+   "summary": "Meet the most famous shape in statistics, and check if your data really has it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The bell",
+     "html": "<p>Measure the height of many adults. Most are near the mean. The further you go from the mean, the fewer people you find, on both sides. The shape is like a bell: the <strong>normal curve</strong>.</p><!--term--><p>Many things have this shape: heights, small mistakes when you measure, and the averages of samples (you will see this in Section 7).</p>",
+     "terms": [
+      {
+       "word": "Normal curve",
+       "say": "A shape like a bell: most values are near the mean, and few are far away.",
+       "eg": "The heights of many adults",
+       "mark": "heights"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/normal-rule.svg",
+      "alt": "The normal curve with its rule. About 68 percent of the values are within 1 standard deviation of the mean, about 95 percent within 2, and about 99.7 percent within 3.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "The 68-95 rule",
+     "html": "<p>If data is normal, the mean and the standard deviation tell you almost everything:</p><ul><li>about <strong>68%</strong> of the values are within 1 standard deviation of the mean</li><li>about <strong>95%</strong> are within 2</li><li>about <strong>99.7%</strong> are within 3</li></ul><p>Try it. The blue part is always the same share, even if you make the curve wider.</p>",
+     "demo": {
+      "kind": "normal"
+     },
+     "remember": [
+      "In a normal curve, about 68% of the values are within 1 standard deviation of the mean, and about 95% within 2.",
+      "Not all data is normal. Look at the shape first.",
+      "Trip times are skewed, so the 68-95 rule does not fit them well."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A battery lasts 60 minutes on average, with a standard deviation of 5. The data is normal. Between which times do about 95% of the batteries run out?",
+     "options": [
+      "50 and 70 minutes",
+      "55 and 65 minutes",
+      "45 and 75 minutes",
+      "0 and 60 minutes"
+     ],
+     "answer": 0,
+     "explain": "95% means 2 standard deviations: 60 - 10 and 60 + 10."
+    },
+    {
+     "type": "quiz",
+     "ask": "In the same data, how many batteries last longer than 70 minutes?",
+     "options": [
+      "About 2.5%",
+      "About 5%",
+      "About 32%",
+      "About 50%"
+     ],
+     "answer": 0,
+     "explain": "About 5% are outside 50 to 70, and half of them are on the long side."
+    },
+    {
+     "type": "learn",
+     "title": "Does our data fit?",
+     "html": "<p>Do not believe it. Test it. Take the number of trips of each day: the mean is 143.1 and the standard deviation is 48.8. If the days were normal, about 68% would have 94 to 192 trips.</p>",
+     "code": [
+      "WITH daily AS (",
+      "  SELECT COUNT(*) AS n",
+      "  FROM trips",
+      "  GROUP BY trip_date)",
+      "SELECT",
+      "  ROUND(SUM(CASE WHEN",
+      "    n BETWEEN 94.3 AND 191.9",
+      "    THEN 1 ELSE 0 END)",
+      "    * 100.0 / COUNT(*), 1)",
+      "    AS within_1",
+      "FROM daily;"
+     ],
+     "after": "<ul><li>Try it and press Run: 65.2%. That is close to 68.</li><li>For 2 standard deviations, use <code>BETWEEN 45.5 AND 240.7</code>: 98%. The rule says 95. So the days are roughly normal, but not exactly.</li></ul>",
+     "cheat": [
+      {
+       "code": "n BETWEEN 94 AND 192",
+       "say": "True from 94 to 192, with both ends."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Trips do not fit",
+     "html": "<p>Now the member trips, without the 14 strange ones: mean 15.15 and standard deviation 6.30. One standard deviation goes from about 9 to 21 minutes.</p><p>Here 75% are inside, not 68%. The data is skewed: it is crowded near the middle, and it has a tail. The rule is only a rough guide here. Use the median and the quartiles.</p>",
+     "code": [
+      "SELECT",
+      "  ROUND(SUM(CASE WHEN minutes",
+      "    BETWEEN 8.85 AND 21.45",
+      "    THEN 1 ELSE 0 END)",
+      "    * 100.0 / COUNT(*), 1)",
+      "    AS within_1",
+      "FROM trips",
+      "WHERE rider = 'Member'",
+      "  AND minutes < 1000;"
+     ],
+     "after": "<ul><li>Try it and press Run.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? Every big data set has the shape of a normal curve.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "Trip times, salaries and house prices are skewed, however many you have. Look at a histogram first."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the test: how many days have a temperature within 1 standard deviation of the mean, from 6.4 to 20.2?",
+     "code": [
+      "SELECT COUNT(*)",
+      "FROM weather",
+      "WHERE max_temp",
+      "  [[BETWEEN]] 6.4 [[AND]] 20.2;"
+     ],
+     "extra": [
+      "IN",
+      "OR",
+      "FROM"
+     ],
+     "explain": "419 of 699 days, which is 60%. Temperatures have two crowds, summer and winter, so they are not normal."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: test the repairs",
+     "html": "<p>Look at <strong>Brakes</strong> repairs. The mean cost is 26.12 and the standard deviation is 3.60. What percentage is within 1 standard deviation, from <strong>22.52 to 29.72</strong>? Show it as <code>within_1</code>, with 1 decimal place.</p>",
+     "starter": [
+      "SELECT COUNT(*)",
+      "FROM repairs",
+      "WHERE problem = 'Brakes';"
+     ],
+     "hint": "SUM(CASE WHEN cost BETWEEN 22.52 AND 29.72 THEN 1 ELSE 0 END) * 100.0 / COUNT(*)",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "within_1"
+       ],
+       "label": "Shows the columns within_1 in that order",
+       "fail": "Show exactly these columns, in this order: <code>within_1</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the percentage within 1 standard deviation",
+       "fail": "Count the repairs from 22.52 to 29.72, and divide by all the Brakes repairs."
+      },
+      {
+       "type": "uses",
+       "label": "Uses BETWEEN",
+       "fail": "Use <code>BETWEEN</code> in your query.",
+       "min": 1,
+       "word": "BETWEEN"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  ROUND(SUM(CASE WHEN cost",
+      "    BETWEEN 22.52 AND 29.72",
+      "    THEN 1 ELSE 0 END)",
+      "    * 100.0 / COUNT(*), 1)",
+      "    AS within_1",
+      "FROM repairs",
+      "WHERE problem = 'Brakes';"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "outliers",
+   "title": "Outliers: Mistake or News?",
+   "summary": "Solve the mystery of the 14 very long trips, and meet a strange day that is real.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A rule for “far away”",
+     "html": "<p>What is an <strong>outlier</strong>? “It looks strange” is not a rule. Here is one that many people use. Take the IQR, multiply it by 1.5, and go this far outside the box. This is the <strong>fence</strong>.</p><!--term--><!--term--><p>For all the trips, Q1 is 13 and Q3 is 33. The IQR is 20, so the upper fence is 33 + 1.5 * 20 = 63 minutes.</p>",
+     "terms": [
+      {
+       "word": "Outlier",
+       "say": "A value that is far away from the others.",
+       "eg": "12, 15, 14, 180",
+       "mark": "180"
+      },
+      {
+       "word": "Fence",
+       "say": "A line at 1.5 times the IQR outside the box. Look closely at every value outside it.",
+       "eg": "Q3 + 1.5 * IQR",
+       "mark": "1.5"
+      }
+     ],
+     "code": [
+      "SELECT COUNT(*)",
+      "FROM trips",
+      "WHERE minutes >",
+      "  33 + 1.5 * (33 - 13);"
+     ],
+     "after": "<ul><li>Try it and press Run: 4,184 trips are over the fence.</li><li>Are they all mistakes? Of course not. Visitors like long rides. The fence only says: look here.</li></ul>",
+     "cheat": [
+      {
+       "code": "Q3 + 1.5 * (Q3 - Q1)",
+       "say": "The upper fence. Look at the values above it."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Q1 is 10 and Q3 is 18. Where is the upper fence?",
+     "options": [
+      "30",
+      "26",
+      "22",
+      "27"
+     ],
+     "answer": 0,
+     "explain": "The IQR is 8. 1.5 * 8 = 12, and 18 + 12 = 30."
+    },
+    {
+     "type": "learn",
+     "title": "The mystery of Market",
+     "html": "<p>In Section 1, the ten longest trips all started at Market. Now you know enough to solve this. Ask: <strong>where, when, who?</strong></p>",
+     "code": [
+      "SELECT station_id, trip_date,",
+      "  bike_id, rider, minutes",
+      "FROM trips",
+      "WHERE minutes > 1000",
+      "ORDER BY trip_date;"
+     ],
+     "after": "<ul><li>Try it and press Run: 14 trips.</li><li>Where? All at station 3, Market. When? All from 6 to 16 July 2026. Who? Different bikes, members and visitors.</li><li>It is hard to believe that 14 riders all kept a bike for a day, from the same station, in the same two weeks. It is not the riders and not the bikes. It must be something <strong>at the station</strong>.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "The answer",
+     "html": "<p>You send your list to the workshop. The answer comes back: “The lock at Market did not close properly in those weeks. The bikes were back, but the computer did not know it.”</p><p>So the 14 values are <strong>mistakes</strong>. The trips are real, but the minutes are wrong. How much do they change?</p>",
+     "image": {
+      "src": "data-course-2/outlier-questions.svg",
+      "alt": "What to do with an outlier. First ask where, when and who. If it is a mistake, such as a broken lock, leave it out and say so. If it is real, such as a festival day, keep it and report it. If you do not know, show the result with it and without it.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT",
+      "  AVG(minutes) AS with_them,",
+      "  AVG(CASE WHEN",
+      "    minutes < 1000",
+      "    THEN minutes END)",
+      "    AS without_them",
+      "FROM trips",
+      "WHERE station_id = 3",
+      "  AND trip_date",
+      "    LIKE '2026-07-%';"
+     ],
+     "after": "<ul><li>Try it and press Run: the average of Market in July falls from 60 minutes to 27.</li><li>A CASE with no ELSE gives NULL, and AVG leaves NULL out.</li></ul>",
+     "cheat": [
+      {
+       "code": "AVG(CASE WHEN minutes < 1000\n  THEN minutes END)",
+       "say": "The average without the values of 1,000 and more."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you write in the report about Market?",
+     "options": [
+      "The average was 27 minutes. We left out 14 trips, because the lock was broken.",
+      "The average was 27 minutes.",
+      "The average was 60 minutes.",
+      "We deleted 14 trips from the database."
+     ],
+     "answer": 0,
+     "explain": "Say what you left out, and why. Do not delete raw data."
+    },
+    {
+     "type": "learn",
+     "title": "A strange day that is real",
+     "html": "<p>Outliers can also be news. 15 August 2026 had 437 trips. The next best day had 266. Is it a mistake too?</p><p>Ask the same questions. Where? At <strong>all</strong> ten stations. When? On one day only. Who? Many different riders. The weather was dry. Then you look in the city calendar: there was a festival.</p><p>This value is right, and it is the most interesting one in the data. If you deleted it, nobody would order more bikes for the next festival.</p>",
+     "code": [
+      "SELECT trip_date,",
+      "  COUNT(*) AS trips,",
+      "  COUNT(DISTINCT station_id)",
+      "    AS stations",
+      "FROM trips",
+      "GROUP BY trip_date",
+      "ORDER BY trips DESC",
+      "LIMIT 5;"
+     ],
+     "after": "<ul><li>Try it and press Run.</li></ul>",
+     "remember": [
+      "The fence finds values to look at. It does not say that they are wrong.",
+      "Ask: where, when, who? A pattern often shows the reason.",
+      "If you leave out an outlier, say so, and say why."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? You should always delete outliers before you work out an average.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "First find out why they are there. A mistake can go. Real news must stay."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query for the days over the upper fence. For trips in a day, Q1 is 104 and Q3 is 182.",
+     "code": [
+      "WITH daily AS (",
+      "  SELECT trip_date,",
+      "    COUNT(*) AS n",
+      "  FROM trips",
+      "  GROUP BY trip_date)",
+      "SELECT *",
+      "FROM [[daily]]",
+      "WHERE n > 182",
+      "  + [[1.5]] * (182 - [[104]]);"
+     ],
+     "extra": [
+      "trips",
+      "2.5",
+      "437"
+     ],
+     "explain": "The fence is 299. Only the festival day is above it."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: outliers of the visitors",
+     "html": "<p>For <strong>visitors</strong>, Q1 is 29 and Q3 is 50. Count the visitor trips above the upper fence, but leave out the strange trips of 1,000 minutes and more. Call the number <code>long_trips</code>.</p>",
+     "starter": [
+      "-- Visitors over the fence"
+     ],
+     "hint": "The fence is 50 + 1.5 * (50 - 29) = 81.5. Add AND minutes < 1000.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "long_trips"
+       ],
+       "label": "Shows the columns long_trips in that order",
+       "fail": "Show exactly these columns, in this order: <code>long_trips</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Counts the visitor trips over the fence",
+       "fail": "Keep visitors with more than 81.5 and fewer than 1,000 minutes."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT COUNT(*) AS long_trips",
+      "FROM trips",
+      "WHERE rider = 'Visitor'",
+      "  AND minutes >",
+      "    50 + 1.5 * (50 - 29)",
+      "  AND minutes < 1000;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: with and without",
+     "html": "<p>How much do the 14 trips change the average of <strong>all</strong> trips? Show <code>with_them</code> and <code>without_them</code>, both rounded to 2 places.</p>",
+     "starter": [
+      "-- With and without"
+     ],
+     "hint": "ROUND(AVG(minutes), 2) and ROUND(AVG(CASE WHEN minutes < 1000 THEN minutes END), 2)",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "with_them",
+        "without_them"
+       ],
+       "label": "Shows the columns with_them, without_them in that order",
+       "fail": "Show exactly these columns, in this order: <code>with_them, without_them</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows both averages",
+       "fail": "Use CASE with no ELSE to leave out the long trips."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  ROUND(AVG(minutes), 2)",
+      "    AS with_them,",
+      "  ROUND(AVG(CASE WHEN",
+      "    minutes < 1000",
+      "    THEN minutes END), 2)",
+      "    AS without_them",
+      "FROM trips;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "how-long-is-a-normal-trip",
+   "title": "Quiz and Project: How Long Is a Normal Trip?",
+   "summary": "Check what you know, then help the manager to choose a fair price.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 6 in a nutshell",
+     "html": "<ul><li><strong>Skewed data</strong> has a long tail. The mean goes with the tail, the median does not.</li><li><strong>Quartiles</strong> cut the data into four parts. Half of it is between Q1 and Q3.</li><li>The <strong>standard deviation</strong> says how far the values usually are from the mean.</li><li>A <strong>box plot</strong> shows the quartiles in one small picture.</li><li>In a <strong>normal curve</strong>, about 68% is within 1 standard deviation and 95% within 2.</li><li>An <strong>outlier</strong> can be a mistake or news. Ask where, when and who.</li></ul><p>First answer six quiz questions. Then do the project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "The mean is 40 and the median is 22. What is likely?",
+     "options": [
+      "A few very big values",
+      "A few very small values",
+      "All the values are the same",
+      "The median is wrong"
+     ],
+     "answer": 0,
+     "explain": "Big values pull the mean up, away from the median."
+    },
+    {
+     "type": "quiz",
+     "ask": "Q1 = 20 and Q3 = 50. How much of the data is below 20?",
+     "options": [
+      "A quarter",
+      "Half",
+      "Three quarters",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "Q1 has one of the four parts below it."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which number can one wrong value change the most?",
+     "options": [
+      "The standard deviation",
+      "The median",
+      "Q1",
+      "The IQR"
+     ],
+     "answer": 0,
+     "explain": "The distance of the wrong value is multiplied by itself, so it counts very much."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? In a box plot, the box shows where the middle half of the data is.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "It goes from Q1 to Q3."
+    },
+    {
+     "type": "quiz",
+     "ask": "Mean 100, standard deviation 10, normal shape. How many values are between 90 and 110?",
+     "options": [
+      "About 68%",
+      "About 95%",
+      "About 50%",
+      "All of them"
+     ],
+     "answer": 0,
+     "explain": "90 to 110 is one standard deviation on each side."
+    },
+    {
+     "type": "quiz",
+     "ask": "One day has twice as many sales as every other day. What do you do first?",
+     "options": [
+      "Find out what happened on this day",
+      "Delete the day",
+      "Change it to the average",
+      "Hide it in the report"
+     ],
+     "answer": 0,
+     "explain": "It may be a mistake, or it may be the most important day of the year."
+    },
+    {
+     "type": "code",
+     "title": "A Normal Trip 1 of 5: the shape (2 marks)",
+     "html": "<p>The manager wants a new price: “Everybody pays the same for a normal trip. Longer trips cost more. Where is the limit?” The price is for <strong>visitors</strong>.</p><p>First look at the shape. Make bins of 10 minutes for the visitor trips under 1,000 minutes. Show <code>bin</code> and <code>trips</code>, in order.</p>",
+     "starter": [
+      "-- Histogram for visitors"
+     ],
+     "hint": "minutes / 10 * 10 AS bin, COUNT(*) AS trips, WHERE rider = 'Visitor' AND minutes < 1000, GROUP BY bin.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "bin",
+        "trips"
+       ],
+       "label": "Shows the columns bin, trips in that order",
+       "fail": "Show exactly these columns, in this order: <code>bin, trips</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the bins of the visitor trips",
+       "fail": "Use bins of 10 and leave out trips of 1,000 minutes and more.",
+       "order": true
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  minutes / 10 * 10 AS bin,",
+      "  COUNT(*) AS trips",
+      "FROM trips",
+      "WHERE rider = 'Visitor'",
+      "  AND minutes < 1000",
+      "GROUP BY bin",
+      "ORDER BY bin;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "A Normal Trip 2 of 5: mean and spread (2 marks)",
+     "html": "<p>For the same trips (visitors, under 1,000 minutes), show the <code>mean</code> and the standard deviation <code>sd</code>, both rounded to 1 place.</p>",
+     "starter": [
+      "-- Mean and sd"
+     ],
+     "hint": "Copy the formula from the cheat sheet, put ROUND(..., 1) around it, and add the two conditions.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "mean",
+        "sd"
+       ],
+       "label": "Shows the columns mean, sd in that order",
+       "fail": "Show exactly these columns, in this order: <code>mean, sd</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the mean and the standard deviation",
+       "fail": "Use AVG and the SQRT formula for the same trips as in step 1."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  ROUND(AVG(minutes), 1)",
+      "    AS mean,",
+      "  ROUND(SQRT(",
+      "    AVG(minutes * minutes)",
+      "    - AVG(minutes)",
+      "      * AVG(minutes)), 1)",
+      "    AS sd",
+      "FROM trips",
+      "WHERE rider = 'Visitor'",
+      "  AND minutes < 1000;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "A Normal Trip 3 of 5: the quarters (3 marks)",
+     "html": "<p>Cut the same trips into four parts. Show <code>part</code>, <code>from_min</code> and <code>to_min</code>.</p>",
+     "starter": [
+      "-- Four parts"
+     ],
+     "hint": "A step with NTILE(4) OVER (ORDER BY minutes)\n      AS part, then MIN and MAX for each part.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "part",
+        "from_min",
+        "to_min"
+       ],
+       "label": "Shows the columns part, from_min, to_min in that order",
+       "fail": "Show exactly these columns, in this order: <code>part, from_min, to_min</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the four parts",
+       "fail": "Use NTILE(4) in a step, with the same two conditions."
+      },
+      {
+       "type": "uses",
+       "label": "Uses NTILE",
+       "fail": "Use <code>NTILE</code> in your query.",
+       "min": 1,
+       "word": "NTILE"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH parts AS (",
+      "  SELECT minutes,",
+      "    NTILE(4) OVER (",
+      "      ORDER BY minutes)",
+      "      AS part",
+      "  FROM trips",
+      "  WHERE rider = 'Visitor'",
+      "    AND minutes < 1000)",
+      "SELECT part,",
+      "  MIN(minutes) AS from_min,",
+      "  MAX(minutes) AS to_min",
+      "FROM parts",
+      "GROUP BY part;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "A Normal Trip 4 of 5: test two limits (2 marks)",
+     "html": "<p>The manager thinks of a limit of <strong>45</strong> or <strong>60</strong> minutes. What percentage of these trips is <strong>not longer</strong> than each limit? Show <code>up_to_45</code> and <code>up_to_60</code>, with 1 decimal place.</p>",
+     "starter": [
+      "-- Two limits"
+     ],
+     "hint": "SUM(CASE WHEN minutes <= 45 THEN 1 ELSE 0 END) * 100.0 / COUNT(*), and the same with 60.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "up_to_45",
+        "up_to_60"
+       ],
+       "label": "Shows the columns up_to_45, up_to_60 in that order",
+       "fail": "Show exactly these columns, in this order: <code>up_to_45, up_to_60</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the share of trips up to 45 and up to 60 minutes",
+       "fail": "Count the trips up to each limit, and divide by all of them."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  ROUND(SUM(CASE WHEN",
+      "    minutes <= 45",
+      "    THEN 1 ELSE 0 END)",
+      "    * 100.0 / COUNT(*), 1)",
+      "    AS up_to_45,",
+      "  ROUND(SUM(CASE WHEN",
+      "    minutes <= 60",
+      "    THEN 1 ELSE 0 END)",
+      "    * 100.0 / COUNT(*), 1)",
+      "    AS up_to_60",
+      "FROM trips",
+      "WHERE rider = 'Visitor'",
+      "  AND minutes < 1000;"
+     ],
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "A Normal Trip, step 5 of 5 (1 mark). Which sentence can you send to the manager?",
+     "options": [
+      "Half of the visitor trips take 29 to 50 minutes. With a limit of 60 minutes, about 87% of these trips have the normal price. We left out 8 trips with a broken lock.",
+      "The average visitor trip takes 41 minutes, so a limit of 41 minutes is fair for almost everybody.",
+      "The longest visitor trip took 1,326 minutes, so the limit must be 1,326 minutes.",
+      "Trips are normal, so 95% take 41 minutes."
+     ],
+     "answer": 0,
+     "explain": "With a limit at the mean, more than 40 of 100 visitor trips would cost extra. The quartiles and the shares show what is usual, and the report says what was left out.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done!",
+     "html": "<p>You have described 38,000 trips with a few honest numbers, and the manager can choose a price. Add up your marks: the project has 10.</p><p>You had the data of <strong>all</strong> the trips. Often you have only a small part. In Section 7, you will learn how much a small part can tell you.</p>"
+    }
+   ]
+  }
+ ]
+}

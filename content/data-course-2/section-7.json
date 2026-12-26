@@ -1,0 +1,1506 @@
+{
+ "lessons": [
+  {
+   "id": "probability-from-data",
+   "title": "Probability from Data",
+   "summary": "Turn counts into chances, and learn what a chance can and cannot tell you.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "How likely is it?",
+     "html": "<p>The next bike is taken at Saltmarsh Bikes. Is the rider a visitor? Nobody knows. But you know what happened in 100,000 trips: 38,604 were by visitors.</p><p>The <strong>probability</strong> is the number of times it happened, divided by the number of times it could happen: 38,604 / 100,000 = 0.386.</p><!--term--><p>You can also say it as a percentage: 38.6%. In SQL, it is a share, and you know how to work that out.</p>",
+     "terms": [
+      {
+       "word": "Probability",
+       "say": "How likely something is: a number from 0 (never) to 1 (always).",
+       "eg": "0.386, or 38.6%",
+       "mark": "0.386"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/probability-line.svg",
+      "alt": "A line from 0 to 1. 0 means never, 1 means always. A trip on a festival day: 0.004. A trip that starts at Harbour: 0.22. A trip by a visitor: 0.39. A trip by a member: 0.61.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT",
+      "  AVG(CASE WHEN",
+      "    rider = 'Visitor'",
+      "    THEN 1.0 ELSE 0 END)",
+      "    AS p_visitor",
+      "FROM trips;"
+     ],
+     "after": "<ul><li>Try it and press Run: 0.38604.</li><li>This is a short way to get a share. CASE gives 1 for a visitor and 0 for the others. The average of ones and zeros is the share of the ones.</li></ul>",
+     "cheat": [
+      {
+       "code": "AVG(CASE WHEN test\n  THEN 1.0 ELSE 0 END)",
+       "say": "The probability that the test is true, from 0 to 1."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "The probability of a wet day is 0.31. What is the probability of a dry day?",
+     "options": [
+      "0.69",
+      "0.31",
+      "1.31",
+      "0.5"
+     ],
+     "answer": 0,
+     "explain": "A day is dry or wet, so the two must add up to 1: 1 - 0.31 = 0.69."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which number cannot be a probability?",
+     "options": [
+      "1.2",
+      "0",
+      "0.004",
+      "1"
+     ],
+     "answer": 0,
+     "explain": "1 means always. Nothing can happen more often than always."
+    },
+    {
+     "type": "learn",
+     "title": "Many trips, not the next trip",
+     "html": "<p>A probability of 0.386 does not mean that the third trip out of ten is always by a visitor. It means: in <strong>many</strong> trips, about 386 of 1,000 are.</p><p>With few trips, anything can happen. After three members in a row, the next rider is <strong>not</strong> more likely to be a visitor. The bikes do not remember.</p>",
+     "code": [
+      "SELECT trip_date,",
+      "  COUNT(*) AS n,",
+      "  AVG(CASE WHEN",
+      "    rider = 'Visitor'",
+      "    THEN 1.0 ELSE 0 END)",
+      "    AS p_visitor",
+      "FROM trips",
+      "GROUP BY trip_date",
+      "LIMIT 30;"
+     ],
+     "after": "<ul><li>Try it and press Run: the first 30 days, all in January.</li><li>Look at how the share jumps from day to day, and how low it is. In winter, there are few visitors. A probability is only true for the time and place that it comes from.</li></ul>",
+     "remember": [
+      "Probability from data: how often it happened, divided by how many times it could happen.",
+      "A probability is never below 0 or above 1.",
+      "It describes many trips. It does not tell you what the next trip will be."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A coin showed heads five times. Now tails is more likely.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The coin does not remember. The probability is still 0.5."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query for the probability that a day is wet.",
+     "code": [
+      "SELECT [[AVG]](CASE WHEN",
+      "  rain_mm > 0",
+      "  THEN [[1.0]] ELSE [[0]] END)",
+      "FROM weather;"
+     ],
+     "extra": [
+      "SUM",
+      "NULL",
+      "100"
+     ],
+     "explain": "The average of ones and zeros is the share of the ones: 219 of 699 days, so 0.313."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: over an hour",
+     "html": "<p>What is the probability that a <strong>visitor</strong> trip takes <strong>more than 60 minutes</strong>? Use only trips where the minutes are known. Call it <code>p_long</code>.</p>",
+     "starter": [
+      "SELECT COUNT(*)",
+      "FROM trips",
+      "WHERE rider = 'Visitor'",
+      "  AND minutes IS NOT NULL;"
+     ],
+     "hint": "AVG(CASE WHEN minutes > 60 THEN 1.0 ELSE 0 END) AS p_long",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "p_long"
+       ],
+       "label": "Shows the columns p_long in that order",
+       "fail": "Show exactly these columns, in this order: <code>p_long</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the probability of a long visitor trip",
+       "fail": "Give 1.0 to trips over 60 minutes and 0 to the others, and take the average."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  AVG(CASE WHEN minutes > 60",
+      "    THEN 1.0 ELSE 0 END)",
+      "    AS p_long",
+      "FROM trips",
+      "WHERE rider = 'Visitor'",
+      "  AND minutes IS NOT NULL;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: which repair comes next?",
+     "html": "<p>For each <code>problem</code>, show the probability <code>p</code> that a repair is of this kind. Put the most likely first.</p><ul><li>There is a subquery for the total in Section 5.</li></ul>",
+     "starter": [
+      "-- Probability of each problem"
+     ],
+     "hint": "COUNT(*) * 1.0 / (SELECT COUNT(*) FROM repairs) AS p",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "problem",
+        "p"
+       ],
+       "label": "Shows the columns problem, p in that order",
+       "fail": "Show exactly these columns, in this order: <code>problem, p</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the probability of each problem, most likely first",
+       "fail": "Divide each count by all the repairs. Use <code>1.0</code> to keep the decimals.",
+       "order": true
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT problem,",
+      "  COUNT(*) * 1.0 /",
+      "    (SELECT COUNT(*)",
+      "      FROM repairs) AS p",
+      "FROM repairs",
+      "GROUP BY problem",
+      "ORDER BY p DESC;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "and-or-and-given-that",
+   "title": "AND, OR and Given That",
+   "summary": "Work with two things at once, and avoid the most common mistake with percentages.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "AND and OR",
+     "html": "<p>Take two facts about a trip: it starts at <strong>Harbour</strong> (station 1), and the rider is a <strong>visitor</strong>.</p><ul><li><strong>AND</strong>: both are true. This is a small group.</li><li><strong>OR</strong>: at least one is true. This is a big group.</li></ul><p>In SQL, you write AND and OR in the test.</p>",
+     "image": {
+      "src": "data-course-2/and-or-given.svg",
+      "alt": "100,000 trips in two overlapping groups. Harbour has 21,842 trips. Visitors made 38,604. In both groups are 12,084. AND is the overlap: 12.1 percent. OR is everything in the two circles: 48.4 percent. Visitor given Harbour is the overlap divided by the Harbour circle: 55.3 percent.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "SELECT",
+      "  AVG(CASE WHEN station_id = 1",
+      "    AND rider = 'Visitor'",
+      "    THEN 1.0 ELSE 0 END)",
+      "    AS p_and,",
+      "  AVG(CASE WHEN station_id = 1",
+      "    OR rider = 'Visitor'",
+      "    THEN 1.0 ELSE 0 END)",
+      "    AS p_or",
+      "FROM trips;"
+     ],
+     "after": "<ul><li>Try it and press Run: 0.121 and 0.484.</li><li>Harbour is 0.218 and visitor is 0.386. Together that is 0.604, but OR is only 0.484. The difference, 0.12, is the overlap. If you just add, you count these trips twice.</li></ul>",
+     "cheat": [
+      {
+       "code": "test1 OR test2",
+       "say": "True if one test is true, or both."
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "In a class, 10 pupils play football, 8 play chess, and 3 play both. How many play at least one?",
+     "options": [
+      "15",
+      "18",
+      "21",
+      "3"
+     ],
+     "answer": 0,
+     "explain": "10 + 8 = 18, but the 3 are counted twice: 18 - 3 = 15."
+    },
+    {
+     "type": "learn",
+     "title": "Given that",
+     "html": "<p>Now you <strong>know</strong> that a trip starts at Harbour. How likely is a visitor now? You look only at the Harbour trips. This is a <strong>conditional probability</strong>.</p><!--term--><p>In SQL, the thing you know goes into WHERE. It changes the <strong>whole</strong>.</p>",
+     "terms": [
+      {
+       "word": "Conditional probability",
+       "say": "How likely something is when you already know something else.",
+       "eg": "Visitor, given that it starts at Harbour: 55%",
+       "mark": "given that"
+      }
+     ],
+     "code": [
+      "SELECT",
+      "  AVG(CASE WHEN",
+      "    rider = 'Visitor'",
+      "    THEN 1.0 ELSE 0 END)",
+      "    AS visitor_if_harbour",
+      "FROM trips",
+      "WHERE station_id = 1;"
+     ],
+     "after": "<ul><li>Try it and press Run: 0.553. At Harbour, more than half of the riders are visitors.</li></ul>",
+     "cheat": [
+      {
+       "code": "WHERE station_id = 1",
+       "say": "“Given that the trip starts at Harbour.”"
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Do not turn it round",
+     "html": "<p>“55% of the Harbour trips are by visitors” and “55% of the visitors start at Harbour” sound alike. They are not the same.</p><p>For the second one, the whole is all the visitors.</p>",
+     "code": [
+      "SELECT",
+      "  AVG(CASE WHEN",
+      "    station_id = 1",
+      "    THEN 1.0 ELSE 0 END)",
+      "    AS harbour_if_visitor",
+      "FROM trips",
+      "WHERE rider = 'Visitor';"
+     ],
+     "after": "<ul><li>Try it and press Run: 0.313, not 0.553.</li><li>This mistake is in many newspapers. When you read a percentage, ask: a part of what?</li></ul>",
+     "remember": [
+      "AND makes the group smaller. OR makes it bigger.",
+      "With OR, do not count the overlap twice.",
+      "“Visitors at Harbour” and “Harbour trips by visitors” are different: always ask, a part of what?"
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Most professional basketball players are tall. So are most tall people professional basketball players?",
+     "options": [
+      "No, very few tall people are",
+      "Yes, it is the same thing",
+      "Yes, but only in some countries",
+      "Exactly half of them"
+     ],
+     "answer": 0,
+     "explain": "The two sentences have a different whole. There are millions of tall people and only a few professional players."
+    },
+    {
+     "type": "learn",
+     "title": "When it makes no difference",
+     "html": "<p>Does rain change the <strong>kind</strong> of rider? Compare the share of visitors on wet days and on dry days.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Independent",
+       "say": "Knowing one thing does not change how likely the other is.",
+       "eg": "Two throws of a coin",
+       "mark": "coin"
+      }
+     ],
+     "code": [
+      "SELECT w.rain_mm > 0 AS wet,",
+      "  AVG(CASE WHEN",
+      "    t.rider = 'Visitor'",
+      "    THEN 1.0 ELSE 0 END)",
+      "    AS p_visitor",
+      "FROM trips t",
+      "JOIN weather w",
+      "  ON w.weather_date",
+      "    = t.trip_date",
+      "GROUP BY wet;"
+     ],
+     "after": "<ul><li>Try it and press Run: 0.386 on both kinds of days. (In SQLite, a test gives 1 for true and 0 for false.)</li><li>There are fewer trips in the rain, but the mix is the same. Rain and the kind of rider are <strong>independent</strong>: if you know one, it does not help you to guess the other.</li></ul>"
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? The station and the kind of rider are independent.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "At Harbour, 55% are visitors, but at Hospital only 7%. If you know the station, you can guess much better."
+    },
+    {
+     "type": "fill",
+     "ask": "How likely is a weekday trip to be by a member? Complete the query.",
+     "code": [
+      "SELECT",
+      "  AVG(CASE WHEN",
+      "    rider = [['Member']]",
+      "    THEN 1.0 ELSE 0 END)",
+      "FROM trips",
+      "[[WHERE]] strftime('%w',",
+      "  trip_date) [[NOT IN]]",
+      "  ('0', '6');"
+     ],
+     "extra": [
+      "'Visitor'",
+      "HAVING",
+      "IS NULL"
+     ],
+     "explain": "“Given a weekday” goes into WHERE. '0' is Sunday and '6' is Saturday. The answer is 0.646."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: long, given the rider",
+     "html": "<p>For each <code>rider</code>, show the probability that a trip takes more than <strong>30</strong> minutes, called <code>p_long</code>. Use only trips with minutes.</p>",
+     "starter": [
+      "-- Long trips for each rider"
+     ],
+     "hint": "GROUP BY rider gives one conditional probability for each kind of rider.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "rider",
+        "p_long"
+       ],
+       "label": "Shows the columns rider, p_long in that order",
+       "fail": "Show exactly these columns, in this order: <code>rider, p_long</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the probability for members and for visitors",
+       "fail": "Group by <code>rider</code>, and take the average of 1.0 and 0."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT rider,",
+      "  AVG(CASE WHEN minutes > 30",
+      "    THEN 1.0 ELSE 0 END)",
+      "    AS p_long",
+      "FROM trips",
+      "WHERE minutes IS NOT NULL",
+      "GROUP BY rider;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: turn it round",
+     "html": "<p>A trip took <strong>more than 30 minutes</strong>. How likely is it that the rider was a <strong>visitor</strong>? Call it <code>p_visitor</code>.</p>",
+     "starter": [
+      "-- Visitor, given a long trip"
+     ],
+     "hint": "What you know goes into WHERE: minutes > 30.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "p_visitor"
+       ],
+       "label": "Shows the columns p_visitor in that order",
+       "fail": "Show exactly these columns, in this order: <code>p_visitor</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the probability of a visitor, given a long trip",
+       "fail": "Keep only the trips over 30 minutes, then take the share of visitors."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  AVG(CASE WHEN",
+      "    rider = 'Visitor'",
+      "    THEN 1.0 ELSE 0 END)",
+      "    AS p_visitor",
+      "FROM trips",
+      "WHERE minutes > 30;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "population-and-sample",
+   "title": "Population and Sample",
+   "summary": "Learn why you can ask 400 people and still say something about 2,000.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "You cannot ask everybody",
+     "html": "<p>The database knows every trip. But it does not know if the members are <strong>happy</strong>. For that, you must ask them. All 2,000? That takes too long.</p><p>The <strong>population</strong> is everybody that you want to know about.</p><!--term--><p>A <strong>sample</strong> is the part that you really ask.</p><!--term--><p>A cook does the same: one spoon of soup is enough, if you stir the pot first.</p>",
+     "terms": [
+      {
+       "word": "Population",
+       "say": "Everybody or everything that you want to know about.",
+       "eg": "All 2,000 members",
+       "mark": "All"
+      },
+      {
+       "word": "Sample",
+       "say": "The part of the population that you really look at.",
+       "eg": "400 members who answered",
+       "mark": "400"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/population-sample.svg",
+      "alt": "A big box with all 2,000 members is the population. A random sample of 400 is taken out by chance. The answer of the sample, 62 percent happy, goes back as an estimate for all the members.",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A school wants to know how all its 900 pupils travel. It asks 60 of them. What is the population?",
+     "options": [
+      "All 900 pupils",
+      "The 60 pupils",
+      "The teachers",
+      "All pupils in the country"
+     ],
+     "answer": 0,
+     "explain": "The population is the group that you want to know about. The 60 are the sample."
+    },
+    {
+     "type": "learn",
+     "title": "Chance is fair",
+     "html": "<p>How do you stir the pot with people? You let chance decide. In a <strong>random sample</strong>, everybody has the same chance to be chosen.</p><!--term--><p>It sounds strange, but chance is better than careful choosing. If you choose, you take people who are easy to find or who are like you.</p><p><code>ORDER BY RANDOM()</code> puts the rows in a random order. Then LIMIT takes the first ones.</p>",
+     "terms": [
+      {
+       "word": "Random sample",
+       "say": "A sample in which everybody has the same chance to be chosen.",
+       "eg": "Names from a hat",
+       "mark": "hat"
+      }
+     ],
+     "code": [
+      "SELECT member_id, plan",
+      "FROM members",
+      "ORDER BY RANDOM()",
+      "LIMIT 10;"
+     ],
+     "after": "<ul><li>Try it and press Run several times. You get ten other members each time.</li></ul>",
+     "cheat": [
+      {
+       "code": "ORDER BY RANDOM()\nLIMIT 10",
+       "say": "Takes 10 rows by chance."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "How good is a sample?",
+     "html": "<p>Here you can test it, because this time we know the truth: 38.6% of all the trips are by visitors. Take only 100 trips by chance, and ask the same question.</p>",
+     "code": [
+      "WITH s AS (",
+      "  SELECT rider",
+      "  FROM trips",
+      "  ORDER BY RANDOM()",
+      "  LIMIT 100)",
+      "SELECT",
+      "  AVG(CASE WHEN",
+      "    rider = 'Visitor'",
+      "    THEN 100.0 ELSE 0 END)",
+      "    AS percent",
+      "FROM s;"
+     ],
+     "after": "<ul><li>Try it and press Run five times. Write down the answers.</li><li>They are different, but most of them are between 29 and 48. With only 100 of 100,000 trips, you are already near the truth.</li></ul>",
+     "remember": [
+      "Say who your population is before you choose a sample.",
+      "Choose by chance, not by what is easy.",
+      "Your answer is true only for the population that you took the sample from."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A sample of 100 from 100,000 trips is useless, because it is only 0.1%.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The number of trips in the sample counts, not the percentage. 100 random trips already give a rough answer."
+    },
+    {
+     "type": "quiz",
+     "ask": "You take a random sample of the members. For whom is your answer true?",
+     "options": [
+      "For the members",
+      "For members and visitors",
+      "For everybody in the city",
+      "Only for the people you asked"
+     ],
+     "answer": 0,
+     "explain": "Visitors had no chance to be in the sample, so you cannot say anything about them."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which is a random sample of the members?",
+     "options": [
+      "400 numbers drawn by a computer from the full list",
+      "The first 400 members on the list",
+      "400 members who wrote to the company",
+      "400 members at Harbour on a sunny day"
+     ],
+     "answer": 0,
+     "explain": "Only here does every member have the same chance. In the others, some kinds of people are chosen more often."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the query for a random sample of 50 repairs.",
+     "code": [
+      "SELECT *",
+      "FROM repairs",
+      "ORDER BY [[RANDOM()]]",
+      "[[LIMIT]] 50;"
+     ],
+     "extra": [
+      "COUNT()",
+      "WHERE",
+      "cost"
+     ],
+     "explain": "First mix the rows by chance, then take 50 of them."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a sample that you can check",
+     "html": "<p>A random sample is different each time, so Submit cannot compare it. Here is a sample that is always the same: every trip whose number ends in <strong>07</strong> (<code>trip_id % 100 = 7</code>). <code>%</code> gives what is left after a division.</p><p>Show the number of trips in this sample (<code>n</code>) and the percentage of visitors (<code>percent</code>).</p>",
+     "starter": [
+      "-- Every 100th trip"
+     ],
+     "hint": "WHERE trip_id % 100 = 7. Use 100.0 in place of 1.0 to get a percentage.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "n",
+        "percent"
+       ],
+       "label": "Shows the columns n, percent in that order",
+       "fail": "Show exactly these columns, in this order: <code>n, percent</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the size of the sample and the share of visitors",
+       "fail": "Keep the trips with <code>trip_id % 100 = 7</code>, count them and work out the percentage."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT COUNT(*) AS n,",
+      "  AVG(CASE WHEN",
+      "    rider = 'Visitor'",
+      "    THEN 100.0 ELSE 0 END)",
+      "    AS percent",
+      "FROM trips",
+      "WHERE trip_id % 100 = 7;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bad-samples",
+   "title": "Bad Samples",
+   "summary": "Find out how a sample of thousands can still be completely wrong.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The easy way",
+     "html": "<p>You need 1,000 trips. The easy way is <code>LIMIT 1000</code>. Try it, and look for the share of visitors. The truth is 38.6%.</p>",
+     "code": [
+      "WITH s AS (",
+      "  SELECT rider, trip_date",
+      "  FROM trips",
+      "  LIMIT 1000)",
+      "SELECT",
+      "  AVG(CASE WHEN",
+      "    rider = 'Visitor'",
+      "    THEN 100.0 ELSE 0 END)",
+      "    AS percent,",
+      "  MIN(trip_date) AS first_day,",
+      "  MAX(trip_date) AS last_day",
+      "FROM s;"
+     ],
+     "after": "<ul><li>Try it and press Run: only 21.1%. The first 1,000 rows are all from the first days of January 2025, and visitors do not like January.</li><li>A bigger LIMIT helps very slowly. You would still see only one part of the year.</li></ul>"
+    },
+    {
+     "type": "learn",
+     "title": "A sample that leans",
+     "html": "<p>This is a <strong>biased sample</strong>. It does not just miss a little, sometimes up and sometimes down. It misses in the <strong>same direction</strong> every time.</p><!--term--><p>These are the most common reasons:</p><ul><li><strong>Easy to reach:</strong> you ask only the people near you.</li><li><strong>Only the ones who answer:</strong> angry people write more letters than happy ones.</li><li><strong>Somebody is missing:</strong> people who have left the company are not on the list.</li><li><strong>A special time:</strong> a festival, a holiday, a strike.</li></ul>",
+     "terms": [
+      {
+       "word": "Biased sample",
+       "say": "A sample that leans to one side, so its answer is wrong again and again.",
+       "eg": "Asking only on a festival day",
+       "mark": "only"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/bad-samples.svg",
+      "alt": "Four samples of trips and the share of visitors in each. The truth is 38.6 percent. The first 1,000 rows: 21.1 percent, because they are all from January. The festival day: 70.0 percent. 1,000 random trips: about 37 to 40 percent.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "A big sample does not repair a biased one.",
+      "Ask: who is missing? People who did not answer can think differently.",
+      "The first rows of a table are not a random sample."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A website asks its visitors: “Do you use the internet every day?” 98% say yes. What is wrong?",
+     "options": [
+      "People who do not use the internet cannot answer",
+      "The question is too long",
+      "98% is too exact",
+      "Nothing is wrong"
+     ],
+     "answer": 0,
+     "explain": "The people who would say no are missing from the sample."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? If the sample is big enough, bias goes away.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "In 1936, an American magazine had more than 2 million answers before an election, and still named the wrong winner. Its list had too many people with money."
+    },
+    {
+     "type": "quiz",
+     "ask": "Saltmarsh Bikes asks people when they bring back a bike: “Do you like our bikes?” Who is missing?",
+     "options": [
+      "People who do not use the bikes any more",
+      "People who like the bikes",
+      "People at Harbour",
+      "Nobody"
+     ],
+     "answer": 0,
+     "explain": "Unhappy people may have left. If you want to know why, you must find them."
+    },
+    {
+     "type": "quiz",
+     "ask": "Predict: what share of visitors will this sample give? Choose, then run it to check.",
+     "options": [
+      "About 70%",
+      "About 38.6%",
+      "About 21%",
+      "About 50%"
+     ],
+     "answer": 0,
+     "explain": "15 August 2026 was the festival day. The town was full of guests.",
+     "predict": true,
+     "code": [
+      "SELECT",
+      "  AVG(CASE WHEN",
+      "    rider = 'Visitor'",
+      "    THEN 100.0 ELSE 0 END)",
+      "FROM trips",
+      "WHERE trip_date",
+      "    = '2026-08-15';"
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Check your sample",
+     "html": "<p>You can often test a sample. Compare it with something that you know about the whole population. If the plans, areas or months in your sample are very different, be careful.</p>",
+     "code": [
+      "SELECT 'all' AS who,",
+      "  AVG(CASE WHEN plan = 'Plus'",
+      "    THEN 100.0 ELSE 0 END)",
+      "    AS plus_percent",
+      "FROM members",
+      "UNION ALL",
+      "SELECT 'sample',",
+      "  AVG(CASE WHEN plan = 'Plus'",
+      "    THEN 100.0 ELSE 0 END)",
+      "FROM members",
+      "WHERE home_station_id = 1;"
+     ],
+     "after": "<ul><li>Try it and press Run: 45% of all the members are on Plus, but in the sample from Harbour it is only about 23%. So Harbour alone does not speak for everybody.</li></ul>"
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the check: is the share of weekend trips the same in the sample as in all the trips (25.6%)?",
+     "code": [
+      "SELECT",
+      "  AVG(CASE WHEN",
+      "    strftime('%w', trip_date)",
+      "    [[IN]] ('0', '6')",
+      "    THEN [[100.0]] ELSE 0 END)",
+      "FROM trips",
+      "WHERE trip_id % [[100]] = 7;"
+     ],
+     "extra": [
+      "LIKE",
+      "1000000",
+      "0.5"
+     ],
+     "explain": "'0' is Sunday and '6' is Saturday. The sample takes every 100th trip."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a sample from one station",
+     "html": "<p>Somebody says: “I looked at 4,644 trips. Visitors make only 7% of our trips.” The trips were all from <strong>Hospital</strong>, station 8. Show the percentage of visitors at station 8 (<code>sample</code>) and in all trips (<code>truth</code>), both rounded to 1 decimal place.</p><ul><li>A CASE with no ELSE gives NULL, and AVG leaves it out.</li></ul>",
+     "starter": [
+      "-- Sample and truth"
+     ],
+     "hint": "Use two subqueries in SELECT, one with WHERE station_id = 8 and one without. Each works out AVG(CASE WHEN rider = 'Visitor' THEN 100.0 ELSE 0 END).",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "sample",
+        "truth"
+       ],
+       "label": "Shows the columns sample, truth in that order",
+       "fail": "Show exactly these columns, in this order: <code>sample, truth</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the biased answer beside the truth",
+       "fail": "Work out the same percentage twice: for station 8 and for all trips."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT",
+      "  ROUND((SELECT AVG(CASE WHEN",
+      "    rider = 'Visitor'",
+      "    THEN 100.0 ELSE 0 END)",
+      "    FROM trips",
+      "    WHERE station_id = 8), 1)",
+      "    AS sample,",
+      "  ROUND((SELECT AVG(CASE WHEN",
+      "    rider = 'Visitor'",
+      "    THEN 100.0 ELSE 0 END)",
+      "    FROM trips), 1) AS truth;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bigger-samples-smaller-error",
+   "title": "Bigger Samples, Smaller Error",
+   "summary": "Take hundreds of samples in one click, and see how the answers come closer to the truth.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Many samples",
+     "html": "<p>Even a perfect random sample is a little wrong, only by chance. This is the <strong>sampling error</strong>.</p><!--term--><p>How big is it? Take many samples and look. Start with <strong>10</strong> trips and press “Take 200 samples”. Then try 100, and then 1,000.</p>",
+     "terms": [
+      {
+       "word": "Sampling error",
+       "say": "The difference between a sample and the truth that comes only from chance.",
+       "eg": "37% in the sample, 38.6% in truth",
+       "mark": "37%"
+      }
+     ],
+     "demo": {
+      "kind": "sample",
+      "p": 0.38604
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What changes when the samples get bigger?",
+     "options": [
+      "The answers come closer together, around the truth",
+      "The answers move to the right",
+      "The truth changes",
+      "Nothing changes"
+     ],
+     "answer": 0,
+     "explain": "With 10 trips, the answers go from about 0% to 80%. With 1,000, they are all near 38.6%."
+    },
+    {
+     "type": "learn",
+     "title": "A number for the error",
+     "html": "<p>The answers of many samples have a shape that you know: the normal curve. Its standard deviation has a special name, the <strong>standard error</strong>.</p><!--term--><p>You do not need 200 samples to find it. There is a formula for a share: <code>SQRT(p * (1 - p) / n)</code>. Here p is the share and n is the size of the sample.</p>",
+     "terms": [
+      {
+       "word": "Standard error",
+       "say": "The standard deviation of the answers that many samples would give.",
+       "eg": "4.9% for 100 trips",
+       "mark": "4.9%"
+      }
+     ],
+     "code": [
+      "SELECT",
+      "  100 * SQRT(0.386 * 0.614",
+      "    / 100) AS n_100,",
+      "  100 * SQRT(0.386 * 0.614",
+      "    / 400) AS n_400,",
+      "  100 * SQRT(0.386 * 0.614",
+      "    / 1600) AS n_1600;"
+     ],
+     "after": "<ul><li>Try it and press Run: 4.9, 2.4 and 1.2 percent.</li><li>Compare the first number with the line of text under the picture in the last step.</li></ul>",
+     "cheat": [
+      {
+       "code": "SQRT(p * (1 - p) / n)",
+       "say": "The standard error of a share p in a sample of n."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "The price of exact answers",
+     "html": "<p>Look at the three numbers again. 400 is four times 100, but the error is only <strong>half</strong> as big. For half the error again, you need 1,600.</p><p>So the first 100 answers help a lot, and the next 100 help less. At some point, more questions cost more than they are worth.</p>",
+     "image": {
+      "src": "data-course-2/sample-size.svg",
+      "alt": "How the typical error gets smaller. 100 trips: 4.9 percent. 400 trips: 2.4 percent. 1,600 trips: 1.2 percent. Each time the sample is four times bigger, the error is half as big.",
+      "width": 640,
+      "height": 480
+     },
+     "remember": [
+      "Every sample gives a slightly different answer. That is normal.",
+      "Four times more data makes the error only half as big.",
+      "The size of the sample matters. The size of the population hardly matters."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "A survey of 500 people has a standard error of 2%. How many people do you need for 1%?",
+     "options": [
+      "2,000",
+      "1,000",
+      "501",
+      "250"
+     ],
+     "answer": 0,
+     "explain": "Half the error needs four times more people: 4 * 500."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? For the same exactness, a survey in a big country needs many more people than a survey in a small city.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The formula has only n, the size of the sample. A spoon of soup is enough for a small pot and for a big one, if you stir well."
+    },
+    {
+     "type": "quiz",
+     "ask": "Two random samples of 100 trips say 35% and 42%. What do you think?",
+     "options": [
+      "That is normal for samples of this size",
+      "One of them must be wrong",
+      "The share has grown",
+      "The samples are biased"
+     ],
+     "answer": 0,
+     "explain": "The standard error is about 5%, so differences like this come from chance."
+    },
+    {
+     "type": "fill",
+     "ask": "In a sample of 250 repairs, 41% are flat tyres. Complete the standard error.",
+     "code": [
+      "SELECT [[SQRT]](",
+      "  0.41 * [[(1 - 0.41)]]",
+      "  / [[250.0]]) AS se;"
+     ],
+     "extra": [
+      "AVG",
+      "0.41",
+      "1500"
+     ],
+     "explain": "p times (1 - p), divided by the size of the sample, and then the square root: about 0.031, or 3.1%."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: is 1,000 enough?",
+     "html": "<p>Work out the standard error for a sample of <strong>1,000</strong> trips, as a percentage. Use p = 0.386. Call it <code>se</code>, rounded to 2 places.</p>",
+     "starter": [
+      "-- Standard error for 1,000"
+     ],
+     "hint": "ROUND(100 * SQRT(0.386 * (1 - 0.386) / 1000), 2) AS se",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "se"
+       ],
+       "label": "Shows the columns se in that order",
+       "fail": "Show exactly these columns, in this order: <code>se</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the standard error for 1,000 trips",
+       "fail": "Put n = 1000 in the formula, multiply by 100 and round to 2 places."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT ROUND(100 * SQRT(",
+      "  0.386 * (1 - 0.386)",
+      "  / 1000), 2) AS se;"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: ten samples",
+     "html": "<p><code>trip_id % 10</code> cuts the trips of station 8 into ten samples, 0 to 9. For each sample, show its number (<code>s</code>), its size (<code>n</code>) and the percentage of visitors (<code>percent</code>), rounded to 1 place.</p><ul><li>How different are the answers?</li></ul>",
+     "starter": [
+      "-- Ten samples of station 8"
+     ],
+     "hint": "SELECT trip_id % 10 AS s, then COUNT(*) and the percentage, WHERE station_id = 8, GROUP BY s.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "s",
+        "n",
+        "percent"
+       ],
+       "label": "Shows the columns s, n, percent in that order",
+       "fail": "Show exactly these columns, in this order: <code>s, n, percent</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows ten samples with their sizes and answers",
+       "fail": "Group the trips of station 8 by <code>trip_id % 10</code>."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT trip_id % 10 AS s,",
+      "  COUNT(*) AS n,",
+      "  ROUND(AVG(CASE WHEN",
+      "    rider = 'Visitor'",
+      "    THEN 100.0 ELSE 0 END),",
+      "    1) AS percent",
+      "FROM trips",
+      "WHERE station_id = 8",
+      "GROUP BY s;"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "confidence-intervals",
+   "title": "Confidence Intervals",
+   "summary": "Say how sure you are, with one number after “plus or minus”.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "An honest answer",
+     "html": "<p>400 members were chosen by chance and asked: “Are you happy with us?” 248 said yes. That is 62%. But is it 62% of <strong>all</strong> the members? Probably not exactly.</p><p>A <strong>confidence interval</strong> is a range around the answer.</p><!--term--><p>To get it, take the standard error times 1.96. This is the <strong>margin of error</strong>. Why 1.96? In a normal curve, 95% of the values are within 1.96 standard deviations. (The rule of thumb says 2.)</p><!--term-->",
+     "terms": [
+      {
+       "word": "Confidence interval",
+       "say": "A range around your answer that shows how sure you are.",
+       "eg": "62%, from 57% to 67%",
+       "mark": "from 57% to 67%"
+      },
+      {
+       "word": "Margin of error",
+       "say": "Half of the width of the interval: the part after “plus or minus”.",
+       "eg": "62% plus or minus 5%",
+       "mark": "5%"
+      }
+     ],
+     "image": {
+      "src": "data-course-2/confidence-interval.svg",
+      "alt": "A confidence interval. The sample says 62 percent. The margin of error is 4.8 percent. The interval goes from 57.2 to 66.8 percent.",
+      "width": 640,
+      "height": 480
+     },
+     "code": [
+      "WITH s AS (",
+      "  SELECT COUNT(*) AS n,",
+      "    AVG(CASE WHEN",
+      "      happy = 'yes'",
+      "      THEN 1.0 ELSE 0 END)",
+      "      AS p",
+      "  FROM survey",
+      "  WHERE asked = 'email')",
+      "SELECT p,",
+      "  p - 1.96 * SQRT(",
+      "    p * (1 - p) / n) AS low,",
+      "  p + 1.96 * SQRT(",
+      "    p * (1 - p) / n) AS high",
+      "FROM s;"
+     ],
+     "after": "<ul><li>Try it and press Run: from 0.572 to 0.668.</li><li>So you say: “62% of the members are happy, plus or minus 5%.”</li><li>This lesson uses a small database with one table, <strong>survey</strong>.</li></ul>",
+     "cheat": [
+      {
+       "code": "p - 1.96 * SQRT(\n    p * (1 - p) / n),\np + 1.96 * SQRT(\n    p * (1 - p) / n)",
+       "say": "The two ends of the 95% confidence interval."
+      }
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "What does 95% mean?",
+     "html": "<p>Each line in the picture is one survey with its interval. The green line is the truth: 60% are happy. (In real life, you never see this line.) Press the button.</p><p>Most intervals contain the truth. About 1 in 20 misses it, only because of bad luck. And you cannot know if yours is the one.</p>",
+     "demo": {
+      "kind": "interval",
+      "p": 0.6
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You make a 95% confidence interval. What does the 95% say?",
+     "options": [
+      "This method catches the truth about 95 times in 100",
+      "95% of the people are in the interval",
+      "The answer is 95% correct",
+      "95% of the members answered"
+     ],
+     "answer": 0,
+     "explain": "It is about the method. A single interval either contains the truth or it does not."
+    },
+    {
+     "type": "quiz",
+     "ask": "In the picture, you change from 100 to 400 people. What happens to the intervals?",
+     "options": [
+      "They get half as wide",
+      "They get wider",
+      "They miss the truth more often",
+      "They stay the same"
+     ],
+     "answer": 0,
+     "explain": "Four times more people means half the error. About 95% still contain the truth."
+    },
+    {
+     "type": "learn",
+     "title": "Is there really a difference?",
+     "html": "<p>Among the 400, 65% of the Basic members are happy, but only 58% of the Plus members. Is Plus worse?</p><p>Work out both intervals before you say it.</p>",
+     "code": [
+      "WITH s AS (",
+      "  SELECT plan,",
+      "    COUNT(*) AS n,",
+      "    AVG(CASE WHEN",
+      "      happy = 'yes'",
+      "      THEN 1.0 ELSE 0 END)",
+      "      AS p",
+      "  FROM survey",
+      "  WHERE asked = 'email'",
+      "  GROUP BY plan)",
+      "SELECT plan, n, p,",
+      "  p - 1.96 * SQRT(",
+      "    p * (1 - p) / n) AS low,",
+      "  p + 1.96 * SQRT(",
+      "    p * (1 - p) / n) AS high",
+      "FROM s;"
+     ],
+     "after": "<ul><li>Try it and press Run: Basic goes from 0.587 to 0.713, and Plus from 0.511 to 0.655.</li><li>The two ranges overlap a lot. In this survey, the difference can be only chance. The honest answer is: “We do not know yet.”</li></ul>",
+     "remember": [
+      "Give the answer and the margin of error, not only the answer.",
+      "95% means: if you did this many times, about 95 of 100 intervals would contain the truth.",
+      "If two intervals overlap, be careful. The difference may be only chance.",
+      "The margin does not include bias."
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? The margin of error also covers a biased sample.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "The margin is only about chance. If you ask the wrong people, the interval is narrow and wrong."
+    },
+    {
+     "type": "quiz",
+     "ask": "Party A has 48% and party B has 46% in a survey. The margin of error is 3%. What can you say?",
+     "options": [
+      "It is too close to say who is ahead",
+      "Party A will win",
+      "Party B will win",
+      "The survey is wrong"
+     ],
+     "answer": 0,
+     "explain": "The difference, 2%, is smaller than the margin. Chance alone can make such a difference."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the margin of error for 88% happy people in a sample of 150.",
+     "code": [
+      "SELECT [[1.96]] * SQRT(",
+      "  0.88 * [[0.12]]",
+      "  / [[150]]) AS margin;"
+     ],
+     "extra": [
+      "0.95",
+      "0.88",
+      "100"
+     ],
+     "explain": "1 - 0.88 = 0.12. The margin is about 0.052, or 5.2%."
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the margin for Basic",
+     "html": "<p>Work out the margin of error for the <strong>Basic</strong> members who were asked by e-mail. Show <code>n</code>, <code>p</code> and <code>margin</code>. Round p and margin to 3 places.</p>",
+     "starter": [
+      "WITH s AS (",
+      "  SELECT COUNT(*) AS n,",
+      "    AVG(CASE WHEN",
+      "      happy = 'yes'",
+      "      THEN 1.0 ELSE 0 END)",
+      "      AS p",
+      "  FROM survey",
+      "  WHERE plan = 'Basic')",
+      "SELECT n, p",
+      "FROM s;"
+     ],
+     "hint": "ROUND(1.96 * SQRT(p * (1 - p) / n), 3) AS margin",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "n",
+        "p",
+        "margin"
+       ],
+       "label": "Shows the columns n, p, margin in that order",
+       "fail": "Show exactly these columns, in this order: <code>n, p, margin</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the size, the share and the margin",
+       "fail": "Use the formula in the main query, and round to 3 places."
+      },
+      {
+       "type": "uses",
+       "label": "Uses SQRT",
+       "fail": "Use <code>SQRT</code> in your query.",
+       "min": 1,
+       "word": "SQRT"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH s AS (",
+      "  SELECT COUNT(*) AS n,",
+      "    AVG(CASE WHEN",
+      "      happy = 'yes'",
+      "      THEN 1.0 ELSE 0 END)",
+      "      AS p",
+      "  FROM survey",
+      "  WHERE plan = 'Basic')",
+      "SELECT n,",
+      "  ROUND(p, 3) AS p,",
+      "  ROUND(1.96 * SQRT(",
+      "    p * (1 - p) / n), 3)",
+      "    AS margin",
+      "FROM s;"
+     ]
+    }
+   ],
+   "db": "bikes-survey"
+  },
+  {
+   "id": "the-customer-survey",
+   "title": "Quiz and Project: The Customer Survey",
+   "summary": "Check what you know, then report on two surveys that do not agree.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Section 7 in a nutshell",
+     "html": "<ul><li><strong>Probability</strong> is how often something happened, divided by how often it could happen.</li><li><strong>AND</strong> makes a group smaller, and <strong>OR</strong> makes it bigger. <strong>Given that</strong> changes the whole.</li><li>A <strong>random sample</strong> gives everybody the same chance.</li><li>A <strong>biased sample</strong> is wrong in the same direction every time, even if it is big.</li><li>Four times more data makes the error half as big.</li><li>A <strong>confidence interval</strong> says how sure you are.</li></ul><p>First answer six quiz questions. Then do the project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "300 of 1,200 trips were in the rain. What is the probability of a trip in the rain?",
+     "options": [
+      "0.25",
+      "0.3",
+      "4",
+      "0.75"
+     ],
+     "answer": 0,
+     "explain": "300 / 1,200 = 0.25."
+    },
+    {
+     "type": "quiz",
+     "ask": "“60% of the riders who were late are visitors.” What is the whole?",
+     "options": [
+      "The riders who were late",
+      "All the visitors",
+      "All the riders",
+      "The riders who were on time"
+     ],
+     "answer": 0,
+     "explain": "The words after “of” name the whole."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which sample is biased?",
+     "options": [
+      "Asking only people in the shop how they like the shop",
+      "Every member gets a random number, and the lowest 300 are asked",
+      "Every 50th trip of the year",
+      "200 names drawn by a computer"
+     ],
+     "answer": 0,
+     "explain": "People who do not like the shop are not there."
+    },
+    {
+     "type": "quiz",
+     "ask": "True or false? A sample of 1,000 has a smaller sampling error than a sample of 100.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "The error gets smaller, about three times in this case, because the square root of 10 is about 3.2."
+    },
+    {
+     "type": "quiz",
+     "ask": "A survey says 40%, plus or minus 4%. What is the interval?",
+     "options": [
+      "36% to 44%",
+      "38% to 42%",
+      "40% to 44%",
+      "0% to 40%"
+     ],
+     "answer": 0,
+     "explain": "Subtract the margin for the lower end and add it for the upper end."
+    },
+    {
+     "type": "quiz",
+     "ask": "Two groups have the intervals 50% to 60% and 55% to 67%. What can you say?",
+     "options": [
+      "The difference may be only chance",
+      "The second group is surely better",
+      "The first group is surely better",
+      "Both groups are the same"
+     ],
+     "answer": 0,
+     "explain": "The intervals overlap, so be careful. “We do not know” is not the same as “they are equal”."
+    },
+    {
+     "type": "code",
+     "title": "The Customer Survey 1 of 5: two answers (2 marks)",
+     "html": "<p>The manager has two surveys in one table. “One says that almost everybody is happy, and the other says 62%. Which one is right?”</p><ul><li><code>email</code>: 400 members were chosen by chance from the list and asked by e-mail. All of them answered.</li><li><code>desk</code>: somebody asked 150 people at Harbour on a sunny Saturday.</li></ul><p>For each way of asking (<code>asked</code>), show the number of answers <code>n</code> and the percentage of happy people <code>percent</code>.</p>",
+     "starter": [
+      "-- Two surveys"
+     ],
+     "hint": "AVG(CASE WHEN happy = 'yes' THEN 100.0 ELSE 0 END) AS percent, GROUP BY asked",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "asked",
+        "n",
+        "percent"
+       ],
+       "label": "Shows the columns asked, n, percent in that order",
+       "fail": "Show exactly these columns, in this order: <code>asked, n, percent</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the size and the share of both surveys",
+       "fail": "Group by <code>asked</code>, count the rows and take the average of 100.0 and 0."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "SELECT asked, COUNT(*) AS n,",
+      "  AVG(CASE WHEN happy = 'yes'",
+      "    THEN 100.0 ELSE 0 END)",
+      "    AS percent",
+      "FROM survey",
+      "GROUP BY asked;"
+     ],
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "The Customer Survey, step 2 of 5 (1 mark). Which survey tells you more about all the members?",
+     "options": [
+      "The e-mail survey, because the members were chosen by chance",
+      "The desk survey, because more people were happy",
+      "The desk survey, because people answer better face to face",
+      "Both, so take the average: 75%"
+     ],
+     "answer": 0,
+     "explain": "At the desk, there were only people who ride, at one station, on a nice day. Some of them were visitors. Members who are unhappy or have stopped riding were not there.",
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "The Customer Survey 3 of 5: how sure? (3 marks)",
+     "html": "<p>Work out the 95% confidence interval for the <strong>e-mail</strong> survey, in percent. Show <code>percent</code>, <code>low</code> and <code>high</code>, rounded to 1 place.</p><ul><li>Work with p from 0 to 1 in a step, and multiply by 100 at the end.</li></ul>",
+     "starter": [
+      "-- Interval for email"
+     ],
+     "hint": "low is ROUND(100 * (p - 1.96 * SQRT(p * (1 - p) / n)), 1), and high has a plus.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "percent",
+        "low",
+        "high"
+       ],
+       "label": "Shows the columns percent, low, high in that order",
+       "fail": "Show exactly these columns, in this order: <code>percent, low, high</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows the share and the two ends of the interval",
+       "fail": "Use the formula with 1.96, multiply by 100 and round to 1 place."
+      },
+      {
+       "type": "uses",
+       "label": "Uses SQRT",
+       "fail": "Use <code>SQRT</code> in your query.",
+       "min": 1,
+       "word": "SQRT"
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH s AS (",
+      "  SELECT COUNT(*) AS n,",
+      "    AVG(CASE WHEN",
+      "      happy = 'yes'",
+      "      THEN 1.0 ELSE 0 END)",
+      "      AS p",
+      "  FROM survey",
+      "  WHERE asked = 'email')",
+      "SELECT",
+      "  ROUND(100 * p, 1)",
+      "    AS percent,",
+      "  ROUND(100 * (p - 1.96 *",
+      "    SQRT(p * (1 - p) / n)),",
+      "    1) AS low,",
+      "  ROUND(100 * (p + 1.96 *",
+      "    SQRT(p * (1 - p) / n)),",
+      "    1) AS high",
+      "FROM s;"
+     ],
+     "project": true
+    },
+    {
+     "type": "code",
+     "title": "The Customer Survey 4 of 5: Basic and Plus (3 marks)",
+     "html": "<p>The manager sees that fewer Plus members are happy, and wants to stop the plan. For each <code>plan</code> in the <strong>e-mail</strong> survey, show <code>n</code>, <code>percent</code>, <code>low</code> and <code>high</code>, rounded to 1 place.</p>",
+     "starter": [
+      "-- Interval for each plan"
+     ],
+     "hint": "Take your query from step 3. Add plan to the step and GROUP BY plan, and show plan and n.",
+     "checks": [
+      {
+       "type": "columns_are",
+       "columns": [
+        "plan",
+        "n",
+        "percent",
+        "low",
+        "high"
+       ],
+       "label": "Shows the columns plan, n, percent, low, high in that order",
+       "fail": "Show exactly these columns, in this order: <code>plan, n, percent, low, high</code>."
+      },
+      {
+       "type": "result_equals",
+       "label": "Shows both plans with their intervals",
+       "fail": "Group the step by <code>plan</code>, and use the same formulas."
+      },
+      {
+       "type": "runs",
+       "label": "Runs with no error",
+       "fail": "Your query stopped with an error. Read the yellow box under your code to fix it."
+      }
+     ],
+     "solution": [
+      "WITH s AS (",
+      "  SELECT plan,",
+      "    COUNT(*) AS n,",
+      "    AVG(CASE WHEN",
+      "      happy = 'yes'",
+      "      THEN 1.0 ELSE 0 END)",
+      "      AS p",
+      "  FROM survey",
+      "  WHERE asked = 'email'",
+      "  GROUP BY plan)",
+      "SELECT plan, n,",
+      "  ROUND(100 * p, 1)",
+      "    AS percent,",
+      "  ROUND(100 * (p - 1.96 *",
+      "    SQRT(p * (1 - p) / n)),",
+      "    1) AS low,",
+      "  ROUND(100 * (p + 1.96 *",
+      "    SQRT(p * (1 - p) / n)),",
+      "    1) AS high",
+      "FROM s;"
+     ],
+     "project": true
+    },
+    {
+     "type": "quiz",
+     "ask": "The Customer Survey, step 5 of 5 (1 mark). Which sentence can you send to the manager?",
+     "options": [
+      "About 62% of our members are happy, plus or minus 5%. The 88% from Harbour is not a fair sample. The gap between Basic and Plus can be chance, so do not stop the plan because of it.",
+      "88% of our members are happy.",
+      "Between 62% and 88% of our members are happy.",
+      "Plus members are unhappy, so we should stop the plan."
+     ],
+     "answer": 0,
+     "explain": "The report uses the fair sample, gives the margin, and does not claim a difference that the data cannot show.",
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Well done!",
+     "html": "<p>You have reported on a survey like a professional: the fair sample, the margin, and no big words about a small gap. Add up your marks: the project has 10.</p><p>In Section 8, you will look at two numbers together, and at the biggest trap of all: “this causes that”.</p>"
+    }
+   ],
+   "db": "bikes-survey"
+  }
+ ]
+}

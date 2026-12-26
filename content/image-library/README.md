@@ -1,6 +1,6 @@
 # Image library
 
-Spare, licensed photos of computer parts, so that different lessons can show different pictures of the same part. This folder is not copied to the website.
+Spare, licensed photos of computer parts, devices and people using them, so that different lessons can show different pictures of the same part. This folder is not copied to the website.
 
 To use a photo:
 1. Copy it to `content/lessons/images/` as `<lesson-id>-<name>.jpg` (crop it if needed).

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The first layer, from above</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="8" y="40" width="308" height="380" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="42" y="96" width="240" height="220" rx="4" fill="#334155" stroke="#0f172a" stroke-width="3"/>
+  <path d="M62 118H262" fill="none" stroke="#74c0fc" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M62 134H262" fill="none" stroke="#74c0fc" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M62 150H262" fill="none" stroke="#74c0fc" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M62 166H262" fill="none" stroke="#74c0fc" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M62 182H262" fill="none" stroke="#74c0fc" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M62 198H262" fill="none" stroke="#74c0fc" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M62 214H262" fill="none" stroke="#74c0fc" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M62 230H262" fill="none" stroke="#74c0fc" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M62 246H262" fill="none" stroke="#74c0fc" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M62 262H262" fill="none" stroke="#74c0fc" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M62 278H262" fill="none" stroke="#74c0fc" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M62 294H262" fill="none" stroke="#74c0fc" stroke-width="15" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="42" cy="70" r="16" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M34.8 70.8L40.4 77.2L50.0 63.6" fill="none" stroke="#15803d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="162" y="78" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">Good</text>
+  <text x="162" y="354" font-size="22" text-anchor="middle" fill="#1e293b">The lines touch</text>
+  <text x="162" y="384" font-size="22" text-anchor="middle" fill="#1e293b">and stick to the bed</text>
+  <rect x="324" y="40" width="308" height="380" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="358" y="96" width="240" height="220" rx="4" fill="#334155" stroke="#0f172a" stroke-width="3"/>
+  <path d="M378 120H578" fill="none" stroke="#74c0fc" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M378 146H578" fill="none" stroke="#74c0fc" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M378 172H578" fill="none" stroke="#74c0fc" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M378 224H444C484 224 474 178 510 190S544 244 586 204" fill="none" stroke="#ff8787" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M378 250H578" fill="none" stroke="#74c0fc" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M378 276H578" fill="none" stroke="#74c0fc" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M378 296H578" fill="none" stroke="#74c0fc" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="358" cy="70" r="16" fill="#fee2e2" stroke="#b91c1c" stroke-width="2"/>
+  <path d="M351.6 63.6L364.4 76.4M364.4 63.6L351.6 76.4" fill="none" stroke="#b91c1c" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="478" y="78" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">Bad</text>
+  <text x="478" y="354" font-size="22" text-anchor="middle" fill="#1e293b">Gaps, and one line</text>
+  <text x="478" y="384" font-size="22" text-anchor="middle" fill="#1e293b">has come loose</text>
+</svg>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>Three sources lead to a cleaning step and then to a star of tables: one fact table with four dimension tables around it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect x="16" y="30" width="76" height="52" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="54" y="62" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">CSV</text>
+  <path d="M96 56L142 112" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="16" y="106" width="76" height="52" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="54" y="138" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">App</text>
+  <path d="M96 132L142 132" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="16" y="182" width="76" height="52" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="54" y="214" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">Till</text>
+  <path d="M96 208L142 152" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="150" y="92" width="74" height="80" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="187" y="138" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700">ETL</text>
+  <path d="M230 132H262" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round" marker-end="url(#a)"/>
+  <rect x="270" y="26" width="78" height="44" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M309 72L329 104" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="386" y="26" width="78" height="44" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M425 72L405 104" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="270" y="206" width="78" height="44" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M309 204L329 164" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="386" y="206" width="78" height="44" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <path d="M425 204L405 164" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="300" y="104" width="134" height="60" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="367" y="141" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700">facts</text>
+  <rect x="14" y="280" width="452" height="44" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="240" y="309" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">Extract, transform, load</text>
+</svg>

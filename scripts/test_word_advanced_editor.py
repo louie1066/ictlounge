@@ -104,7 +104,7 @@ JOBS[7] = [("ask-with-a-comment", 5, ["sel:(is this not too early???) ", "k:Dele
            ("four-views-of-changes", 5, [*vw("Original"), "sel:boat was", "k:ArrowRight", "t: 9:00", *vw("All Markup")]), ("four-views-of-changes", 6, [*vw("No Markup"), *vw("Original"), *vw("Simple Markup"), "sel:a change:", "k:ArrowRight", "t: 3"]),
            ("accept-or-reject-changes", 5, dec("reject", "reject", "accept", "accept")), ("accept-or-reject-changes", 6, dec("accept", "reject", "reject", "reject", "accept", "accept")),
            ("lock-tracking-and-a-clean-copy", 5, ["c:accept", "b:Accept All Changes and Stop", *under(0, "Delete thread"), *sv("CAMP FINAL")]), ("lock-tracking-and-a-clean-copy", 6, [*lockt("tent"), "sel:5", "t:6", *cmt("9 July", "Is the boat free on this day?")]),
-           ("section-7-quiz-and-project", 6, [*dec("accept", "accept", "accept", "accept", "reject"), *rpl(0, "The neighbors asked for this."), *under(0, "Resolve thread"), *under(1, "Delete thread"), *EVERY, "sel:chairs", "k:ArrowLeft", "t:tables and ", *cmt("\u00a320", "Is this still enough?"), *sv("HALL RULES")])]
+           ("section-7-quiz-and-project", 6, [*dec("accept", "accept", "accept", "accept", "reject"), *rpl(0, "The neighbours asked for this."), *under(0, "Resolve thread"), *under(1, "Delete thread"), *EVERY, "sel:chairs", "k:ArrowLeft", "t:tables and ", *cmt("\u00a320", "Is this still enough?"), *sv("HALL RULES")])]
 TPLF = "Custom Office Templates"
 def rp(old, new): return [f"sel:{old}", f"t:{new}"]
 def svt(name): return ["c:saveas", f"f:name={name}", "f:type=dotx", "B:Save"]
