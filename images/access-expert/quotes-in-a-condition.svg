@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Building a condition for the text Repair. The pieces are the field with an opening quote, the value, and a closing quote. Together they give Kind equals Repair in quotes</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="40" y="50" width="170" height="76" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="125.0" y="97" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"Kind='"</text>
+  <rect x="252" y="50" width="150" height="76" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="327.0" y="97" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Me.Kind</text>
+  <rect x="444" y="50" width="90" height="76" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="489.0" y="97" font-size="24" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">"'"</text>
+  <text x="231" y="97" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">&amp;</text>
+  <text x="423" y="97" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">&amp;</text>
+  <path d="M320 134V184" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="170" y="194" width="300" height="80" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="320.0" y="243.8" font-size="28" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Kind='Repair'</text>
+  <text x="320" y="330" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">Number:  "JobID=" &amp; Me.JobID</text>
+  <text x="320" y="368" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">Text:  "Kind='" &amp; Me.Kind &amp; "'"</text>
+  <text x="320" y="406" font-size="23" text-anchor="middle" fill="#1e293b" xml:space="preserve">Date:  "Job_Date=#" &amp; ... &amp; "#"</text>
+  <text x="320" y="450" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The value goes in, and the quotes go around it</text>
+</svg>

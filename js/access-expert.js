@@ -173,7 +173,7 @@
     if (c.gone) { return [v === undefined || v === false || v === "", words(v)]; }
     return [(c.any ? c.is : [c.is]).some(function (w) { return eq(v, w) || w === false && !v; }), words(v)];
   };
-  CHECK.x_data = function (c, st) { var r = S.run(c.sql, db(st)), g; if (r.bad) { return [false, r.bad]; } g = r.r.map(function (x) { return x.map(function (v, i) { return S.show(r.f[i].t, v); }).join("|"); }).join("; "); return [g === c.is, g || "nothing"]; };
+  CHECK.x_data = function (c, st) { var r = S.run(c.sql, db(st)), g; if (r.bad) { return [false, r.bad]; } g = r.r.map(function (x) { return x.map(function (v, i) { return S.show(r.f[i].t, v); }).join("|"); }).join("; "); return [g === c.is || c.alt !== undefined && g === c.alt, g || "nothing"]; };
   CHECK.x_same = function (c, st) {
     var q = get(st, "Q:" + c.name), a, b, f = function (r) { var l = r.r.map(function (x) { return JSON.stringify(x.map(function (v) { return typeof v === "number" ? Number(v.toFixed(2)) : v; })); }); return c.order ? l : l.sort(); };
     if (!q) { return [false, "no query with the name " + c.name]; }
@@ -384,7 +384,7 @@
       var h = "", v = st.act ? VIEW[st.act.charAt(0)] || [] : [], obj = get(st, st.act), sh, y = area.querySelector(".acc-scroll"), top = y ? [y.scrollTop, y.scrollLeft] : null, f = DOC.activeElement, hold = f && root.contains(f) ? f.getAttribute("data-set") || f.getAttribute("data-do") : null, gridTop = panel.scrollTop;
       busy = true;
       if (st.act && !obj) { st.act = ""; }
-      if (v.length > 1) { v.forEach(function (x) { if (!SPEC.views || SPEC.views.indexOf(x[0]) >= 0) { h += rb(x[1], { data: "sheet", design: "design", sql: "code", form: "form", layout: "design", preview: "report" }[x[0]] || "sheet", st.view === x[0], ' data-do="[' + x[1] + ']"'); } }); }
+      if (v.length > 1) { v.forEach(function (x) { if (!SPEC.views || SPEC.views.indexOf(x[0]) >= 0) { h += rb(x[1], { data: "sheet", design: "design", sql: "code", form: "form", layout: "design", preview: "report" }[x[0]] || "sheet", st.view === x[0] && !(st.cod && st.cod === st.act), ' data-do="[' + x[1] + ']"'); } }); }
       ORDER.forEach(function (k) { var c = CMD[k]; if (has(k) && (!c.on || c.on(st))) { h += rb(typeof c.say === "function" ? c.say(st) : c.label, c.icon, c.lit && c.lit(st), ' data-cmd="' + k + '" title="' + esc(c.tip || c.label) + '"'); } });
       h += rb("Undo", "undo", false, ' data-undo title="Undo the last change on this page"');
       ribbon.innerHTML = h;
@@ -394,7 +394,7 @@
       obj = get(st, st.act);
       area.innerHTML = (obj ? (Lab.draw[st.act.charAt(0)] || (st.act.charAt(0) === "Q" ? queryView : tableView))(st) : Lab.home && Lab.home(st) || '<p class="acc-none">Click an object in the list to open it.</p>') + (Lab.under ? Lab.under(st) : "");
       y = area.querySelector(".acc-scroll"); if (y && top) { y.scrollTop = top[0]; y.scrollLeft = top[1]; }
-      sh = sheets(st);
+      sh = st.cod && st.cod === st.act ? [] : sheets(st);   // no Property Sheet next to the code of a form
       if (Lab.pickWho) { who = Lab.pickWho; Lab.pickWho = ""; }
       if (sh.length) {
         if (!sh.some(function (x) { return x.id === who; })) { who = (sh.filter(function (x) { return x.first; })[0] || sh[0]).id; }
@@ -407,7 +407,7 @@
       Array.prototype.forEach.call(area.querySelectorAll("[data-who]"), function (x) { if (x.getAttribute("data-who") === who) { x.classList.add("is-sel"); x.setAttribute("aria-pressed", "true"); } });
       asks.innerHTML = (SPEC.ask || []).map(function (a) { return '<label class="adz-set"><span>' + esc(a[1]) + '</span><input data-set="Answer: ' + esc(a[0]) + '" value="' + esc(st.ans[a[0]] || "") + '" autocomplete="off"></label>'; }).join("");
       asks.hidden = !(SPEC.ask || []).length;
-      foot.innerHTML = "<span>" + (obj ? esc((v.filter(function (x) { return x[0] === st.view; })[0] || ["", ""])[1]) : "Ready") + "</span><span>Your work on this page is saved by itself. In Access, press Ctrl + S.</span>";
+      foot.innerHTML = "<span>" + (st.cod && st.cod === st.act ? "Code" : obj ? esc((v.filter(function (x) { return x[0] === st.view; })[0] || ["", ""])[1]) : "Ready") + "</span><span>Your work on this page is saved by itself. In Access, press Ctrl + S.</span>";
       app.classList.toggle("is-shut", shutPane); sideHead.setAttribute("aria-expanded", String(!shutPane));
       if (hold) { y = Array.prototype.filter.call(root.querySelectorAll("[data-set],[data-do]"), function (x) { return (x.getAttribute("data-set") || x.getAttribute("data-do")) === hold; })[0]; if (y && !card) { y.focus({ preventScroll: true }); } }
       dirty = null; busy = false;
