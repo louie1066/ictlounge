@@ -944,6 +944,47 @@ def shows(d, data, slides):
 DECK.append(shows)
 
 
+# Section 10: comments (the classic kind, which every version opens), properties, Mark as Final
+def share(d, data, slides):
+    from pptx.opc.package import Part
+    from pptx.opc.packuri import PackURI
+    ad = data["ad"]
+    c = d.core_properties
+    for key, name in (("pt", "title"), ("pa", "author"), ("pk", "keywords")):
+        if key in ad:
+            setattr(c, name, ad[key] or "")
+    if "pa" in ad and not ad["pa"]:
+        c.last_modified_by = ""
+    P = d.part.package
+    NS = 'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"'
+    REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
+    who, k = {}, 0
+    esc = lambda t: t.replace("&", "&amp;").replace("<", "&lt;")   # noqa: E731
+    for n, (one, s) in enumerate(zip(slides, data["slides"]), 1):
+        cm = (s["ex"].get("ad") or {}).get("cm") or []
+        out = []
+        for q, x in enumerate(cm):
+            for y in [x, *x.get("r", [])]:
+                w = who.setdefault(y["a"], [len(who), 0])
+                w[1] += 1
+                k += 1
+                out.append(f'<p:cm authorId="{w[0]}" dt="2026-03-0{1 + k % 8}T10:0{k % 10}:00.000" idx="{w[1]}"><p:pos x="{10 + q * 40}" y="10"/><p:text>{esc(y["t"])}</p:text></p:cm>')
+        if out:
+            part = Part(PackURI(f"/ppt/comments/comment{n}.xml"), "application/vnd.openxmlformats-officedocument.presentationml.comments+xml", P, f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:cmLst {NS}>{"".join(out)}</p:cmLst>'.encode())
+            one.part.relate_to(part, REL + "comments")
+    if who:
+        lst = "".join(f'<p:cmAuthor id="{i}" name="{esc(a)}" initials="{a[:1]}" lastIdx="{last}" clrIdx="{i}"/>' for a, (i, last) in who.items())
+        d.part.relate_to(Part(PackURI("/ppt/commentAuthors.xml"), "application/vnd.openxmlformats-officedocument.presentationml.commentAuthors+xml", P, f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:cmAuthorLst {NS}>{lst}</p:cmAuthorLst>'.encode()), REL + "commentAuthors")
+    if ad.get("mf"):
+        c.content_status = "Final"
+        x = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/custom-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes">'
+             '<property fmtid="{D5CDD505-2E9C-101B-9397-08002B2CF9AE}" pid="2" name="_MarkAsFinal"><vt:bool>true</vt:bool></property></Properties>')
+        P.relate_to(Part(PackURI("/docProps/custom.xml"), "application/vnd.openxmlformats-officedocument.custom-properties+xml", P, x.encode()), REL + "custom-properties")
+
+
+DECK.append(share)
+
+
 def main(n):
     data = json.loads(subprocess.run(["node", "scripts/dump_powerpoint_advanced.js", str(n)], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
     title = data["title"].replace("Project: ", "")

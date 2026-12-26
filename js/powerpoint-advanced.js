@@ -29,7 +29,9 @@
    8. Video, voice and 3D (Section 8). A clip: "t1" and "t2" Trim, "f1" and "f2" Fade, "vo" Volume; a sound also "ac" Play Across Slides, "sa" Stop after slides, "lo" Loop. Presentation: "wv": {address: title} online videos, "wi": ["Mail"] windows of the practice screen. Slide: "na" seconds of voice.
       Objects "web", "screenrec", "bottle3" and "boat3" ("my" turn, "mx" tilt, "zo" zoom, "a3" animation). Lines: "[Online video, slide 2: https://...]", "[Screen Recording, slide 2: only Shop]" or "the whole screen without Mail, Bank" ("; no sound", "; no pointer"), "[Insert 3D Boat, slide 2]". Checks: "voice", "screenrec".
    9. Custom shows, Zoom and the pen (Section 9). Presentation: "cs": [{"n": "Kids", "s": [titles of slides]}], "pc" the pen colour, "iu" what was used in the show. Object: "cl" and "cr" a link to a custom show. Object {"pic": "zoom", "ad": {"zt": "section", "zn": name, "zr": true}}. Slides are found by their titles, so the titles must be different.
-      Lines: "[New Custom Show Kids: Welcome / Penguins]" (also Edit), "[Copy Custom Show Kids: Teachers]", "[Remove Custom Show Kids]", "[Slide Zoom on slide 1: Penguins; Return to Zoom]", "[Section Zoom on slide 1: Animals]", "[Summary Zoom: Penguins / Tickets]", "[In the show: Pen, Erase, Black]". Checks: "customshow", "zoom", "inshow". */
+      Lines: "[New Custom Show Kids: Welcome / Penguins]" (also Edit), "[Copy Custom Show Kids: Teachers]", "[Remove Custom Show Kids]", "[Slide Zoom on slide 1: Penguins; Return to Zoom]", "[Section Zoom on slide 1: Animals]", "[Summary Zoom: Penguins / Tickets]", "[In the show: Pen, Erase, Black]". Checks: "customshow", "zoom", "inshow".
+   10. Share, check and protect (Section 10). Slide: "cm": [{"a": "Mia", "t": "words", "r": [replies], "done": true}] comments. Presentation: "pt", "pa", "pk", "po" properties, "ps" practice passwords, "pw" and "pm" the passwords to open and to modify, "mf" Mark as Final, "ro" Always Open Read-Only. "types" in the deck: the file types of Save as Type.
+      Lines: "[Comment, slide 2: words]", "[Reply to comment 1, slide 2: words]", "[Resolve comment 1, slide 2]" (also Delete), "[Document Inspector: Comments]" (also Presentation Notes, Document Properties and Author). Checks: "comment", "inspected": "of": ["comments", "props", "notes"]. */
 (function () {
   "use strict";
   var ROOT = typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}, NODE = typeof module !== "undefined" && typeof require === "function";
@@ -1621,6 +1623,122 @@
     return bad || (z.length > (c.max || c.to.length) ? "There are " + z.length + " zooms on slide " + c.slide + ". " + (c.max || c.to.length) + " are enough" : "");
   };
   M.checks.inshow = function (c, st) { var u = get(deckAd(st), "iu") || {}, W = { pen: "You have not drawn with the pen yet", er: "You have not erased anything yet", bl: "You have not used the black screen yet", wh: "You have not used the white screen yet" }, k = c.did.filter(function (x) { return !u[x]; })[0]; return k ? W[k] : ""; };
+
+  /* ---------- 10. Comments, checks and passwords ---------- */
+  set("slide", "cm", "Comments", { free: true });   // [{a: author, t: words, r: [{a, t}], done}]
+  set("deck", "sh1", "Show Comments", { v: { on: "on", off: "off" }, d: "on", look: false });
+  function cmOf(s) { return JSON.parse(JSON.stringify(get(s.ex.ad, "cm") || [])); }
+  function putCm(s, l) { return setSlide(s, { cm: l.length ? l : null }); }
+  old.deckLook10 = M.deckLook;
+  M.deckLook = function (root, st, slideEl, s) {
+    old.deckLook10(root, st, slideEl, s);
+    var g = slideEl.querySelector(":scope > .ppa-comments"), n = cmOf(s).length, open = cmOf(s).filter(function (c) { return !c.done; }).length;
+    if (g) { g.remove(); }
+    if (n && get(deckAd(st), "sh1") === "on") { slideEl.insertAdjacentHTML("beforeend", '<span class="ppa-comments' + (open ? "" : " is-done") + '" role="img" aria-label="' + n + (n === 1 ? " comment" : " comments") + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H21V17H12L7 21V17H3Z" fill="#fde047" stroke="#1f2937" stroke-width="1.5"/></svg><b>' + n + "</b></span>"); }
+  };
+  MARKS.push(function (s) { return cmOf(s).length ? '<span class="ppa-comments is-small" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 4H21V17H12L7 21V17H3Z" fill="#fde047" stroke="#1f2937" stroke-width="1.5"/></svg></span>' : ""; });
+  pane("comments", "Comments", "Comments", {
+    on: "slide",
+    draw: function (a, body) {
+      var st = a.st(), i = st.at, l = cmOf(a.here()), row, box, all = st.slides.map(function (s, k) { return cmOf(s).length ? k : -1; }).filter(function (k) { return k >= 0; }), cfg = a.kit.cfg;
+      function put(list, words) { a.slide(i, { cm: list.length ? list : null }, words); }
+      row = a.row(body);
+      [["Previous", -1], ["Next", 1]].forEach(function (d) { var to = d[1] > 0 ? all.filter(function (k) { return k > i; })[0] : all.filter(function (k) { return k < i; }).pop(), b = a.btn(row, d[0], function () { a.kit.goTo(to); a.say("Slide " + (to + 1) + " has a comment."); a.again(); }, "cm" + d[0]); b.disabled = to === undefined; b.setAttribute("aria-label", d[0] + " comment"); });
+      if (all.length) { a.btn(row, "Delete All Comments in This Presentation", function () { a.putSlides(st.slides.map(function (s) { return putCm(s, []); }), "All the comments are gone."); }, "cmall"); }
+      a.control(body, "sh1", get(a.deck(), "sh1"), function (v) { a.putDeck({ sh1: v }, "Show Comments: " + v + "."); });
+      l.forEach(function (c, k) {
+        var d = a.elx("div", "ppa-thread ppa-wide" + (c.done ? " is-done" : "")), r, p = a.elx("p"), q;
+        p.appendChild(a.elx("strong", null, c.a + ": ")); p.appendChild(document.createTextNode(c.t)); d.appendChild(p);
+        (c.r || []).forEach(function (x) { q = a.elx("p", "is-reply"); q.appendChild(a.elx("strong", null, x.a + ": ")); q.appendChild(document.createTextNode(x.t)); d.appendChild(q); });
+        if (c.done) { d.appendChild(a.elx("p", "ppa-hint", "Resolved")); }
+        r = a.elx("div", "ppa-row"); d.appendChild(r);
+        if (!c.done) {
+          var inp = a.input("text", "", { maxLength: 200 }); inp.setAttribute("aria-label", "Reply to " + c.a); inp.placeholder = "Reply"; inp.setAttribute("data-set", "reply" + k); r.appendChild(inp);
+          a.btn(r, "Reply", function () { var t = inp.value.trim(); if (!t) { a.say("Type your reply first.", true); inp.focus(); return; } l[k].r = (c.r || []).concat([{ a: "You", t: t }]); put(l, "Your reply is there."); }, "send" + k);
+        }
+        a.btn(r, c.done ? "Reopen" : "Resolve Thread", function () { if (c.done) { delete l[k].done; } else { l[k].done = true; } put(l, c.done ? "The thread is resolved." : "The thread is open again."); }, "done" + k);
+        a.btn(r, "Delete Thread", function () { l.splice(k, 1); put(l, "The thread is gone."); }, "del" + k);
+        body.appendChild(d);
+      });
+      box = a.field(body, "New comment on this slide", a.input("text", cfg._cm || "", { maxLength: 200 })); box.setAttribute("data-set", "cmnew"); box.parentNode.classList.add("ppa-wide"); box.oninput = function () { cfg._cm = box.value; };
+      a.btn(a.row(body), "Post Comment", function () { var t = box.value.trim(); if (!t) { a.say("Type your comment first.", true); box.focus(); return; } cfg._cm = ""; put(l.concat([{ a: "You", t: t }]), "Your comment is on slide " + (i + 1) + "."); }, "cmpost");
+    }
+  });
+  M.checks.comment = function (c, st) {   // "by": the author, "has": words in it, "reply": words in a reply of the learner, "done": resolved, "count": how many on the slide or, without "slide", in the presentation
+    var low = function (t) { return String(t).toLowerCase(); }, l = c.slide ? cmOf(st.slides[c.slide - 1]) : st.slides.reduce(function (x, s) { return x.concat(cmOf(s)); }, []), where = c.slide ? "Slide " + c.slide : "The presentation", hit, r, miss;
+    if ("count" in c) { return l.length === c.count ? "" : where + " has " + l.length + (l.length === 1 ? " comment" : " comments") + ". It should have " + c.count; }
+    hit = l.filter(function (x) { return x.a === c.by; });
+    if (!hit.length) { return where + (c.by === "You" ? " has no comment from you yet" : " has no comment from " + c.by); }
+    hit = hit[hit.length - 1];
+    miss = (c.has || []).filter(function (w) { return low(hit.t).indexOf(low(w)) < 0; })[0];
+    if (miss) { return "Your comment does not have the word " + miss; }
+    if (c.reply) { r = (hit.r || []).filter(function (x) { return x.a === "You"; }); if (!r.length) { return "The comment of " + c.by + " has no reply from you yet"; } miss = c.reply.filter(function (w) { return low(r[r.length - 1].t).indexOf(low(w)) < 0; })[0]; if (miss) { return "Your reply does not have the word " + miss; } }
+    return "done" in c && !!hit.done !== c.done ? "The comment of " + c.by + (hit.done ? " is resolved" : " is still open") : "";
+  };
+
+  /* Properties and the Document Inspector */
+  set("deck", "pt", "Title", { text: 80 });
+  set("deck", "pa", "Author", { text: 60 });
+  set("deck", "pk", "Tags", { text: 80 });
+  set("deck", "po", "Company", { text: 60 });
+  pane("props", "Properties", "File > Info: Properties", { on: "deck", hint: "Everybody who gets the file can read this.", keys: ["pt", "pa", "pk", "po"] });
+  var ISSUES = [["comments", "Comments", function (st) { return st.slides.reduce(function (n, s) { return n + cmOf(s).length; }, 0); }], ["props", "Document Properties and Author", function (st, ad) { return ["pt", "pa", "pk", "po"].filter(function (k) { return get(ad, k); }).length; }], ["notes", "Presentation Notes", function (st) { return st.slides.filter(function (s) { return s.ex.no; }).length; }], ["ink", "Hidden slides (only a hint: they are not removed)", function (st) { return st.slides.filter(function (s) { return s.ex.hd; }).length; }]];
+  pane("inspect", "Inspect", "Document Inspector", {
+    on: "deck", hint: "It looks for things that you may not want to share. Save a copy first: what you remove here may not come back.",
+    draw: function (a, body) {
+      var st = a.st(), ad = a.deck(), cfg = a.kit.cfg;
+      a.btn(a.row(body), cfg._insp ? "Reinspect" : "Inspect", function () { cfg._insp = true; a.again(); a.say("The inspection is ready."); }, "inspect");
+      if (!cfg._insp) { return; }
+      ISSUES.forEach(function (x) {
+        var n = x[2](st, ad), d = a.elx("div", "ppa-thread ppa-wide" + (n ? "" : " is-done")), r;
+        d.appendChild(a.elx("p", null, (n ? "! " : "\u2713 ") + x[1] + ": " + (n ? n + " found" : "nothing found")));
+        if (n && x[0] !== "ink") {
+          r = a.elx("div", "ppa-row"); d.appendChild(r);
+          a.btn(r, "Remove All", function () {
+            if (x[0] === "props") { a.putDeck({ pt: null, pa: null, pk: null, po: null }, "The properties are gone."); return; }
+            a.putSlides(st.slides.map(function (s) { return x[0] === "notes" ? ppt().withExtra(s, { no: "" }) : putCm(s, []); }), x[1] + ": all removed.");
+          }, "rm" + x[0]).setAttribute("aria-label", "Remove all: " + x[1]);
+        }
+        body.appendChild(d);
+      });
+    }
+  });
+  M.checks.inspected = function (c, st) { var ad = deckAd(st), bad = ISSUES.filter(function (x) { return c.of.indexOf(x[0]) >= 0 && x[2](st, ad); })[0]; return bad ? bad[1] + ": " + bad[2](st, ad) + " still in the file" : ""; };
+
+  /* Passwords. The page keeps only passwords that the lesson gives ("ps"), so nobody saves a real one here */
+  set("deck", "ps", "Practice passwords", { free: true });
+  set("deck", "pw", "Password to open", { text: 40, look: false });
+  set("deck", "pm", "Password to modify", { text: 40, look: false });
+  set("deck", "mf", "Mark as Final", { tick: true });
+  set("deck", "ro", "Always Open Read-Only", { tick: true });
+  pane("password", "Password", "Save As > Tools > General Options", {
+    on: "deck", hint: "Never type a real password on this page. Use only the practice passwords.",
+    draw: function (a, body) {
+      var ad = a.deck(), F = {}, ps = get(ad, "ps") || [];
+      body.appendChild(a.elx("p", "ppa-hint ppa-notes", "Practice passwords: " + ps.join(", ")));
+      ["pw", "pm"].forEach(function (k) { var f = F[k] = a.field(body, SET[k].n, a.input("text", get(ad, k) || "", { maxLength: 40, spellcheck: false, autocapitalize: "none" })); f.setAttribute("data-set", k); f.setAttribute("data-1p-ignore", ""); f.setAttribute("data-lpignore", "true"); });
+      a.btn(a.row(body), "OK", function () {
+        var c = {}, bad = false;
+        ["pw", "pm"].forEach(function (k) { var v = F[k].value.trim(); if (v && ps.indexOf(v) < 0) { bad = true; F[k].value = ""; } c[k] = v || null; });
+        if (bad) { a.say("That is not a practice password, so this page does not keep it. Capital letters count.", true); return; }
+        a.putDeck(c, (c.pw ? "People need a password to open the file. " : "Everybody can open the file. ") + (c.pm ? "They need a password to change it." : "There is no password to change it."));
+      }, "pwok");
+    }
+  });
+  pane("protect", "Protect", "File > Info: Protect Presentation", {
+    on: "deck", keys: ["mf", "ro"],
+    draw: function (a, body) { var ad = a.deck(); if (get(ad, "mf")) { body.appendChild(a.elx("p", "ppa-final ppa-wide", "MARKED AS FINAL. An author has marked this presentation as final to discourage editing.")); a.btn(a.row(body), "Edit Anyway", function () { a.putDeck({ mf: null }, "You can edit again. The mark is gone."); }, "editany"); } }
+  });
+  STEPS.push(function (l) {
+    var one = function (n, f) { return function (slides) { return slides.map(function (s, i) { return i === n - 1 ? putCm(s, f(cmOf(s))) : s; }); }; }, m;
+    if ((m = /^\[Comment, slide (\d+): (.+)\]$/.exec(l))) { return one(m[1], function (c) { return c.concat([{ a: "You", t: m[2] }]); }); }
+    if ((m = /^\[Reply to comment (\d+), slide (\d+): (.+)\]$/.exec(l))) { return one(m[2], function (c) { c[m[1] - 1].r = (c[m[1] - 1].r || []).concat([{ a: "You", t: m[3] }]); return c; }); }
+    if ((m = /^\[(Resolve|Reopen|Delete) comment (\d+), slide (\d+)\]$/.exec(l))) { return one(m[3], function (c) { if (m[1] === "Delete") { c.splice(m[2] - 1, 1); } else if (m[1] === "Reopen") { delete c[m[2] - 1].done; } else { c[m[2] - 1].done = true; } return c; }); }
+    if (l === "[Document Inspector: Comments]") { return function (slides) { return slides.map(function (s) { return putCm(s, []); }); }; }
+    if (l === "[Document Inspector: Presentation Notes]") { return function (slides) { return slides.map(function (s) { return ppt().withExtra(s, { no: "" }); }); }; }
+    return null;
+  });
+  DIDS.push(function (l) { return l === "[Document Inspector: Document Properties and Author]" ? function (slides, did) { return { ad: Object.assign({}, did.ad, { pt: null, pa: null, pk: null, po: null }) }; } : null; });
 
   M.adv = { own: own, OWN: OWN, COLS: COLS, SET: SET, PANES: PANES, set: set, pane: pane, sectionsOf: sectionsOf, setObj: setObj, setSlide: setSlide, get: get, smartLay: smartLay, routeOf: routeOf, draw3: draw3 };
   if (NODE) { module.exports = M; }

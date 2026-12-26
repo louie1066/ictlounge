@@ -83,7 +83,12 @@
 .ppa-notes { border-left: 4px solid #b7472a; padding-left: 0.6rem; }
 
 /* 9. Custom shows, Zoom and the pen */
-.ppa-zoom { display: block; position: relative; width: 100%; height: 100%; border: 0.15cqw solid #475569; box-sizing: border-box; overflow: hidden; background: #ffffff; } .ppa-zoom > .ppt-slide { width: 100%; height: 100%; aspect-ratio: auto; box-shadow: none; }  .ppa-zoom .ppt-box { border-color: transparent; outline: 0; }
+.ppa-zoom { display: block; position: relative; width: 100%; height: 100%; border: 0.15cqw solid #475569; box-sizing: border-box; overflow: hidden; background: #ffffff; } .ppa-zoom > .ppt-slide { width: 100%; height: 100%; aspect-ratio: auto; box-shadow: none; }  .ppt-slide.is-live .ppa-zoom .ppt-box { border-color: transparent; outline: 0; }
 .ppa-zoom.is-lost { display: flex; align-items: center; justify-content: center; background: #e2e8f0; color: #1f2937; font-size: 1.6cqw; text-align: center; }
 .ppt-show .ppa-ink { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; z-index: 6; } .ppt-show .ppa-ink.is-on { pointer-events: auto; touch-action: none; }
 .ppt-show-btn.ppa-penbtn[aria-pressed="true"] { background: #ffd54a; color: #111827; }
+
+/* 10. Share, check and protect */
+.ppa-comments { position: absolute; right: 1.5%; top: 2.5%; width: 5%; aspect-ratio: 1; z-index: 4; } .ppa-comments svg { display: block; width: 100%; height: 100%; } .ppa-comments b { position: absolute; inset: 0 0 25% 0; display: flex; align-items: center; justify-content: center; font-size: 1.9cqw; color: #1f2937; } .ppa-comments.is-done { opacity: 0.5; } .ppa-comments.is-small { width: 9%; } .ppt-show .ppa-comments { display: none; }
+.ppa-thread { border: 1px solid var(--border, #94a3b8); border-left: 4px solid #b7472a; padding: 0.6rem; display: grid; gap: 0.5rem; } .ppa-thread.is-done { border-left-color: #16a34a; } .ppa-thread p { margin: 0; overflow-wrap: anywhere; } .ppa-thread .is-reply { margin-left: 1.25rem; } .ppa-thread input { flex: 1 1 12rem; min-width: 0; min-height: 2.5rem; padding: 0 0.6rem; font-size: 1rem; box-sizing: border-box; }
+.ppa-final { margin: 0; padding: 0.6rem; background: #fde68a; color: #1f2937; font-weight: 700; }

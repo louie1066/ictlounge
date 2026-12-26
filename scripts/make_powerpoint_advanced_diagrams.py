@@ -442,6 +442,40 @@ def section_9():
          ("Three words", ["The rest is in the notes.", "People listen to you."], lambda x, y: [rect(x, y, 260, 116), text(x + 130, y + 40, "She has three hearts", size=20, bold=True), fish(x + 90, y + 78, 0.9), rect(x, y + 124, 260, 46, "#fef3c7", AMBER[1]), left(x + 12, y + 153, "Notes: two for the gills ...", 18)]))
 
 
+def bubble(x, y, w, h, fill="#fde047", tail=1):   # a comment bubble. tail: 1 on the left, -1 on the right
+    a = x + (24 if tail > 0 else w - 24)
+    return path(f"M{x} {y}H{x + w}V{y + h}H{a + 26 * tail}L{a} {y + h + 22}V{y + h}H{x}Z" if tail > 0 else f"M{x} {y}H{x + w}V{y + h}H{a}V{y + h + 22}L{a - 26} {y + h}H{x}Z", fill, INK, 3)
+
+
+def lock(x, y, s=1, col="#f59e0b"):
+    return f'<g transform="translate({x} {y}) scale({s})">' + path("M12 34V20A18 18 0 0 1 48 20V34", "none", INK, 7) + rect(2, 32, 56, 44, col, INK, 3, 6) + circle(30, 50, 6, INK, INK, 0) + path("M30 50V62", "none", INK, 6) + "</g>"
+
+
+def section_10():
+    cover("section-10-share-check-and-protect", "A slide with a yellow comment bubble, a magnifying glass and a padlock", [
+        *slide(30, 40, 280, 170, "Our plan", True, 24), path("M60 110H230M60 140H200M60 170H220", "none", "#94a3b8", 8), bubble(256, 22, 110, 62), text(311, 61, "Hi!", size=26, bold=True), circle(110, 252, 40, "#dbeafe", INK, 7), path("M140 282L176 318", "none", INK, 12), lock(330, 190, 1.7)])
+    p = [head("Talk on the slide, not in emails"), *slide(30, 66, 300, 190, "Opening times", True, 22), text(180, 150, "From 9 to 6", size=26), bubble(350, 66, 270, 66), left(366, 94, "Mia", 18, bold=True), left(366, 120, "Is Sunday the same?", 20), bubble(380, 162, 240, 66, "#dbeafe"), left(396, 190, "You", 18, bold=True), left(396, 216, "No, from 10 to 4.", 20)]
+    write("comment-and-reply", "A slide with the title Opening times and two comment bubbles. Mia asks: Is Sunday the same? You reply: No, from 10 to 4. A comment never shows in the slide show", p + [box(30, 300, 580, 70, GREEN), text(320, 343, "Comment: a question about this place.", size=21), box(30, 386, 580, 70, AMBER), text(320, 429, "Nobody sees it in the slide show.", size=21)])
+    p = [head("What happens to a comment?")]
+    for k, (n, a, b) in enumerate([("Reply", "You answer.", "The talk goes on."), ("Resolve", "The job is done.", "You can still read it."), ("Delete", "It is gone.", "It does not come back.")]):
+        x = 20 + k * 206
+        p += [box(x, 60, 188, 300, [BLUE, GREEN, RED][k]), text(x + 94, 98, n, size=24, bold=True)] + ([bubble(x + 34, 124, 90, 40), bubble(x + 66, 186, 90, 40, "#dbeafe")] if k == 0 else [bubble(x + 44, 140, 100, 60, "#e2e8f0"), path(f"M{x + 74} 168L{x + 90} 186L{x + 118} 152", "none", "#16a34a", 8)] if k == 1 else [bubble(x + 44, 140, 100, 60, "#e2e8f0"), path(f"M{x + 40} 134L{x + 148} 208M{x + 148} 134L{x + 40} 208", "none", RED[1], 6)]) + [text(x + 94, 290, a, size=19), text(x + 94, 320, b, size=17)]
+    write("reply-resolve-delete", "Three things you can do with a comment. Reply: you answer and the talk goes on. Resolve: the job is done, and you can still read it. Delete: it is gone and nobody can read it again", p + [text(320, 412, "Resolve while you work.", size=21, bold=True), text(320, 446, "Delete before you share the file.", size=21, bold=True)])
+    p = [head("What is hidden in your file?"), *slide(170, 70, 300, 180, "Our costs", True, 23), text(320, 176, "looks clean", size=21)]
+    for x, y, s, d in ((24, 80, "Your name", "M150 104H166"), (24, 180, "Your notes", "M150 204H166"), (490, 80, "Comments", "M486 104H474"), (490, 180, "Company", "M486 204H474")):
+        p += [rect(x, y, 126, 48, "#fee2e2", RED[1], 3, 8), text(x + 63, y + 31, s, size=20, bold=True), path(d, "none", RED[1], 4)]
+    write("hidden-information", "A slide that looks clean. Around it are four things that are also in the file: your name, your notes, comments and the name of your company. The Document Inspector finds them", p + [arrow("M320 262V300", width=6), box(60, 306, 520, 60, GREEN), text(320, 344, "Document Inspector finds them", size=22, bold=True), text(320, 412, "Save a copy first.", size=21), text(320, 446, "What you remove may not come back.", size=21)])
+    pair("two-passwords", "On the left Password to open: a closed padlock over the slide, nobody sees anything without it. On the right Password to modify: everybody can read the slide, but only people with the password can change it", "Two passwords, two jobs",
+         ("To open", ["Without it, you see", "nothing at all"], lambda x, y: [rect(x + 20, y + 10, 220, 150, "#94a3b8"), lock(x + 90, y + 36, 1.4)]),
+         ("To modify", ["Everybody can read it", "Only some can change it"], lambda x, y: [*slide(x + 20, y + 10, 220, 150, "Rescue plan", False, 20), path(f"M{x + 40} {y + 70}H{x + 150}M{x + 40} {y + 96}H{x + 130}", "none", "#94a3b8", 7), lock(x + 176, y + 78, 0.9)]))
+    p = [head("Three levels of protection")]
+    for k, (n, a, b) in enumerate([("Mark as Final", "A polite sign: it is finished", "One click on Edit Anyway, and it opens"), ("Always Open Read-Only", "A question at the start", "You can still choose to edit"), ("Password", "A real lock", "Without the password, nothing works")]):
+        p += [box(20, 60 + k * 128, 600, 116, [BLUE, AMBER, GREEN][k]), left(120, 98 + k * 128, n, 24, bold=True), left(120, 130 + k * 128, a, 20), left(120, 158 + k * 128, b, 19), text(70, 134 + k * 128, str(k + 1), size=46, bold=True)]
+    write("levels-of-protection", "Three levels. 1 Mark as Final: a polite sign that it is finished, one click on Edit Anyway opens it. 2 Always Open Read-Only: a question at the start, you can still choose to edit. 3 Password: a real lock, without the password nothing works", p)
+    cards("file-types-to-share", "Which file type? .ppsx: opens as a show at once. .mp4: a video for people without PowerPoint. .pdf: for reading and printing. .rtf: only the words, for Word", "Which file type?",
+          [(".ppsx", ["Opens as a show at once"]), (".mp4", ["A video. Animations and voice stay"]), (".pdf", ["For reading and printing. No movement"]), (".rtf", ["Only the words, for Word"])])
+
+
 for _n in range(1, 12):
     if f"section_{_n}" in globals():
         globals()[f"section_{_n}"]()
