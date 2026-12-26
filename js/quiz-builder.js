@@ -287,9 +287,8 @@
     unitBox.querySelectorAll("input").forEach((x) => { x.checked = ticked.has(x.value); }); drawChosen();
     (chosenBox.querySelector("button") || $("[data-ready-find]")).focus();
   });
-  $("[data-ready]").addEventListener("click", async (e) => {
-    const units = [...ticked].map(unitOf), n = Math.min(Number($("[data-ready-count]").value), room()), button = e.target;
-    if (!units.length) return say("Tick at least one unit first.", true);
+  async function addReady(button, units, wanted, title) {   // adds ready-made questions from these units to the quiz
+    const n = Math.min(wanted, room());
     if (n < 1) return say("Your quiz already has " + MAX + " questions, which is the most.", true);
     button.disabled = true;
     try { await Promise.all([...new Set(units.map((u) => u.part.k))].map(async (k) => { sets[k] = sets[k] || await getJson(k); })); }
@@ -306,9 +305,18 @@
       });
     }
     if (!some.length) return say("All of these questions are already in your quiz. Tick another unit.", true);
-    if (!quiz.title) quiz.title = (units.length === 1 ? units[0].name.replace(/^\d+\. /, "") : units.every((u) => u.part === units[0].part) ? units[0].part.p + " revision" : "Mixed revision").slice(0, 80);
+    if (!quiz.title) quiz.title = title || (units.length === 1 ? units[0].name.replace(/^\d+\. /, "") : units.every((u) => u.part === units[0].part) ? units[0].part.p + " revision" : "Mixed revision").slice(0, 80);
     add(mix(some).map((x) => { const q = blank(); q.q = x.q; q.explain = x.e; if (x.s) q.secs = Math.max(q.secs, x.s); const o = x.w ? mix([x.c].concat(x.w)) : ["True", "False"]; q.options = o.concat(["", "", "", ""]).slice(0, 4); q.correct = o.indexOf(x.c); return q; }), []);
-    if (some.length < Number($("[data-ready-count]").value)) say(BQ.plural(some.length, "question") + " added. " + (room() ? "There are no more in the units you ticked." : "A quiz can have " + MAX + " at most."));
+    if (some.length < wanted) say(BQ.plural(some.length, "question") + " added. " + (room() ? "There are no more in the units you ticked." : "A quiz can have " + MAX + " at most."));
+  }
+  $("[data-ready]").addEventListener("click", (e) => {
+    if (!ticked.size) return say("Tick at least one unit first.", true);
+    addReady(e.target, [...ticked].map(unitOf), Number($("[data-ready-count]").value));
+  });
+  $("[data-general]").addEventListener("click", async (e) => {   // 10 questions shared across every general knowledge topic
+    try { parts = parts || await getJson("units"); } catch (err) { return say("The questions could not be loaded. Check your internet connection.", true); }
+    const p = parts.find((x) => x.k === "general-knowledge");
+    addReady(e.target, p.u.map((u, i) => unitOf(p.k + "/" + i)), 10, "General knowledge quiz");
   });
   $("[data-clear]").addEventListener("click", () => { undoAll = quiz; quiz = { title: "", questions: [] }; open = 0; draw("textarea"); say("Started a new quiz."); $("[data-undo-all]").hidden = false; });
   let undoAll = null;
