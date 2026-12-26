@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Two forms with numbers on the boxes. In the first, the Tab key jumps up and down. In the second, it goes from top to bottom</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="20" y="60" width="288" height="300" rx="8" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M20 98V68q0-8 8-8H300q8 0 8 8V98z" fill="#a4373a"/>
+  <text x="34" y="87" font-size="20" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Customer</text>
+  <text x="164" y="42" font-size="25" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Before</text>
+  <text x="36" y="142" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">First name</text>
+  <rect x="150" y="118" width="108" height="36" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <circle cx="276" cy="136" r="17" fill="#b91c1c"/>
+  <text x="276" y="143" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="36" y="200" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Last name</text>
+  <rect x="150" y="176" width="108" height="36" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <circle cx="276" cy="194" r="17" fill="#b91c1c"/>
+  <text x="276" y="201" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">4</text>
+  <text x="36" y="258" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Town</text>
+  <rect x="150" y="234" width="108" height="36" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <circle cx="276" cy="252" r="17" fill="#b91c1c"/>
+  <text x="276" y="259" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <text x="36" y="316" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Phone</text>
+  <rect x="150" y="292" width="108" height="36" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <circle cx="276" cy="310" r="17" fill="#b91c1c"/>
+  <text x="276" y="317" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <rect x="332" y="60" width="288" height="300" rx="8" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M332 98V68q0-8 8-8H612q8 0 8 8V98z" fill="#a4373a"/>
+  <text x="346" y="87" font-size="20" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Customer</text>
+  <text x="476" y="42" font-size="25" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">After</text>
+  <text x="348" y="142" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">First name</text>
+  <rect x="462" y="118" width="108" height="36" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <circle cx="588" cy="136" r="17" fill="#15803d"/>
+  <text x="588" y="143" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
+  <text x="348" y="200" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Last name</text>
+  <rect x="462" y="176" width="108" height="36" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <circle cx="588" cy="194" r="17" fill="#15803d"/>
+  <text x="588" y="201" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <text x="348" y="258" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Town</text>
+  <rect x="462" y="234" width="108" height="36" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <circle cx="588" cy="252" r="17" fill="#15803d"/>
+  <text x="588" y="259" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <text x="348" y="316" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Phone</text>
+  <rect x="462" y="292" width="108" height="36" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <circle cx="588" cy="310" r="17" fill="#15803d"/>
+  <text x="588" y="317" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">4</text>
+  <text x="320" y="410" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The numbers show where the Tab key goes</text>
+</svg>

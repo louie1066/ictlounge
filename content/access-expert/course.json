@@ -1,0 +1,213 @@
+{
+ "title": "Access Expert: Databases for Professionals",
+ "page_title": "Access Expert: Free Course for Professionals (MO-500)",
+ "intro": "Build and look after a database that a whole office can use. Learn the last skills for the exam MO-500, and then SQL, macros, VBA, sharing and security. You work right here in your browser, with instant checks, and then try it in Access.",
+ "description": "A free expert Access course: linked tables, SQL View, outer joins, macros, VBA, split databases, security and speed, with two MO-500 style practice exams.",
+ "level": "Expert",
+ "teaches": "Microsoft Access for professionals: linked tables, form and report design, Access SQL, outer joins and subqueries, macros, data macros, VBA, split databases, security, indexes and maintenance",
+ "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
+ "trademark": "Microsoft and Access are trademarks of the Microsoft group of companies. This is a ComputeLounge course, not a Microsoft certificate. It is not made or endorsed by Microsoft.",
+ "before": "You should know tables, relationships, queries, forms and reports, as taught in <a href=\"../access-igcse/index.html\">Access Intermediate</a> and <a href=\"../access-advanced/index.html\">Access Advanced</a>. The lessons use Microsoft 365 Access for Windows, but you can finish every lesson without it.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps.",
+  "<strong>Practise:</strong> each task gives you a database to work in. <strong>Submit</strong> checks your work and tells you what to fix.",
+  "<strong>In Access:</strong> red <strong>In Access</strong> boxes show where to click. Some lessons also have a part to do in real Access. This part is optional.",
+  "<strong>Beyond the exam (*):</strong> these lessons are not part of MO-500. They teach what you need at work.",
+  "<strong>Save:</strong> your progress is kept in this browser (see <a href=\"#your-progress\">Your progress</a> below)."
+ ],
+ "next_course": {
+  "href": "../sql-course-2/index.html",
+  "label": "Next: SQL Intermediate",
+  "also": {
+   "href": "../excel-expert/index.html",
+   "label": "Or go to Excel Expert"
+  }
+ },
+ "should_know": {
+  "intro": "This is the last of four levels. You should be able to:",
+  "items": [
+   {
+    "text": "set field types, rules, default values and input masks;",
+    "link": "Access Advanced, Section 3",
+    "href": "../access-advanced/index.html#section-3"
+   },
+   {
+    "text": "make queries with several tables, calculations and totals;",
+    "link": "Access Advanced, Sections 4 and 5",
+    "href": "../access-advanced/index.html#section-4"
+   },
+   {
+    "text": "make a grouped report, and a form with a subform.",
+    "link": "Access Advanced, Sections 7 and 8",
+    "href": "../access-advanced/index.html#section-7"
+   }
+  ]
+ },
+ "selfcheck": {
+  "intro": "Eight quick questions. Answer them all, then click the button. Each wrong answer links to the lessons that teach it.",
+  "questions": [
+   {
+    "ask": "Two tables have a one-to-many link. What stops a job for a customer who does not exist?",
+    "options": [
+     "Referential integrity",
+     "A caption",
+     "A Total Row",
+     "An input mask"
+    ],
+    "skill": "Referential integrity",
+    "href": "../access-advanced/index.html#section-3"
+   },
+   {
+    "ask": "Which mask fits a code such as B201?",
+    "options": [
+     ">L000",
+     ">0LLL",
+     ">LLLL",
+     ">0000"
+    ],
+    "skill": "Input masks",
+    "href": "../access-advanced/index.html#section-3"
+   },
+   {
+    "ask": "What does Nz([Price],0) do?",
+    "options": [
+     "It shows 0 when Price is empty",
+     "It rounds Price to 0",
+     "It deletes empty records",
+     "It counts the prices"
+    ],
+    "skill": "Functions in queries",
+    "href": "../access-advanced/index.html#section-4"
+   },
+   {
+    "ask": "How do you ask for a town when the query runs?",
+    "options": [
+     "[Enter the town]",
+     "\"Enter the town\"",
+     "(Enter the town)",
+     "=Ask(town)"
+    ],
+    "skill": "Parameter queries",
+    "href": "../access-advanced/index.html#section-4"
+   },
+   {
+    "ask": "In a query with totals, what does Where do?",
+    "options": [
+     "It chooses records before the total",
+     "It adds up the records",
+     "It makes a group",
+     "It sorts the groups"
+    ],
+    "skill": "The Total row in queries",
+    "href": "../access-advanced/index.html#section-5"
+   },
+   {
+    "ask": "What should you do before you run a delete query?",
+    "options": [
+     "Back up and look at the records",
+     "Compact the file",
+     "Close all tables",
+     "Hide the table"
+    ],
+    "skill": "Action queries",
+    "href": "../access-advanced/index.html#section-6"
+   },
+   {
+    "ask": "Where does a total for each group of a report go?",
+    "options": [
+     "In the group footer",
+     "In the page header",
+     "In the report header",
+     "In the detail"
+    ],
+    "skill": "Grouped reports",
+    "href": "../access-advanced/index.html#section-7"
+   },
+   {
+    "ask": "A form shows one customer and a small table with the customer's jobs. What is the small table?",
+    "options": [
+     "A subform",
+     "A report",
+     "A switchboard",
+     "A query"
+    ],
+    "skill": "Subforms",
+    "href": "../access-advanced/index.html#section-8"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "number": 1,
+   "title": "Organise a Work Database",
+   "summary": "Linked tables, objects from another file, captions, the Total Row and Replace.",
+   "picture": {
+    "src": "access-expert/section-1-organise.svg",
+    "alt": "An Excel file is linked to a database window with a tidy list of objects",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-1.json",
+   "notes": "notes-1.json",
+   "practice": {
+    "file": "access-expert/section-1-practice.accdb",
+    "data": [
+     "access-expert/donations.xlsx",
+     "access-expert/food-bank-2026.accdb"
+    ],
+    "answer": "access-expert/section-1-model-answer.pdf",
+    "text": "It has the two tables of the project. Put it in one folder with the other two files. Then link, import and tidy up as in the project."
+   }
+  },
+  {
+   "number": 2,
+   "title": "Forms and Reports for Work",
+   "summary": "Control properties, tab order, logos, colour rules, columns and print settings."
+  },
+  {
+   "number": 3,
+   "title": "SQL View",
+   "summary": "Read, write and fix the SQL behind every Access query."
+  },
+  {
+   "number": 4,
+   "title": "Joins and Stronger Queries",
+   "summary": "Keep every customer, find what is missing, join lists and change data with SQL."
+  },
+  {
+   "number": 5,
+   "title": "Macros",
+   "summary": "Let Access do several steps for you, with decisions and rules, and no code."
+  },
+  {
+   "number": 6,
+   "title": "First Steps in VBA",
+   "summary": "Write short code: messages, decisions, your own functions and events."
+  },
+  {
+   "number": 7,
+   "title": "VBA That Works with Data",
+   "summary": "Look up values, build a search form, loop through records and handle errors."
+  },
+  {
+   "number": 8,
+   "title": "Split and Share",
+   "summary": "Front end and back end, broken links, two people at once and new versions."
+  },
+  {
+   "number": 9,
+   "title": "Keep Data Secure",
+   "summary": "Trust, passwords, folder rights, a locked design and a change log."
+  },
+  {
+   "number": 10,
+   "title": "Keep It Fast and Safe",
+   "summary": "Indexes, slow queries, Compact and Repair, backups and a monthly check."
+  },
+  {
+   "number": 11,
+   "title": "Practice Exams and Certificate",
+   "summary": "Two practice exams in the style of MO-500, a work project, a final quiz and your certificate."
+  }
+ ]
+}

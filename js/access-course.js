@@ -83,6 +83,8 @@
   var MORE = typeof window !== "undefined" ? window.AccessMore : typeof require === "function" ? require("./access-igcse.js") : null;   // Access Intermediate: the extra parts. Access Basic pages do not load them
   var ADV = typeof window !== "undefined" ? window.AccessExtra : typeof require === "function" ? require("./access-advanced.js") : null, WIN = typeof window !== "undefined" ? window.AccessWindow : null;   // Access Advanced: works only with "adv": true in the base
   var DESIGN = typeof window !== "undefined" ? window.AccessDesign : typeof require === "function" ? require("./access-design.js") : null;   // Access Advanced: the design board, for a base with a "board"
+  var LAB = typeof window !== "undefined" ? window.AccessLab : typeof require === "function" ? require("./access-expert.js") : null;   // Access Expert: its own window, for a base with a "lab"
+  function other(base) { return base && base.board ? DESIGN : base && base.lab ? LAB : null; }   // the file that does the work for this base, or null: this file
   function adv() { return !!ADV && ADV.isOn(); }
 
   /* ---------- 1. Values ---------- */
@@ -582,7 +584,7 @@
     closeIn(st, name);
   }
   function startState(base) {
-    if (DESIGN && base && base.board) { return DESIGN.start(base); }
+    if (other(base)) { return other(base).start(base); }
     if (ADV) { ADV.turn(base && base.adv); }
     var tabs = ((base && base.tables) || []).map(readTable), open = !base || base.open === undefined ? [tabs[0] && tabs[0].name] : [].concat(base.open || []);
     var st = { tabs: tabs, open: open.filter(Boolean), act: open[0] || "", cur: {}, on: !(base && base.bar), file: { name: (base && base.file) || "Database1", folder: (base && base.save && base.save.folder) || (base && base.save && base.save.folders || [])[0] || "", again: false } };
@@ -886,9 +888,9 @@
       m: base && base.form ? st.fs.map(function (f) { return [f.name, f.of, f.title, f.lay, f.box, f.view, f.unsaved ? 1 : 0, f.added ? 1 : 0, f.saved].concat(f.m ? [f.m] : []); }) : undefined,
       p: base && base.report ? [st.rs.map(function (r) { return [r.name, r.of, fkey(r), r.view, r.unsaved ? 1 : 0, r.added ? 1 : 0, r.saved]; }), st.pdf] : undefined, l: base && base.relate ? [st.rel, st.rsee] : undefined, v: st.adv ? [st.pv, st.mn, st.exp] : undefined });
   }
-  function writeEdits(st, base) { if (DESIGN && base && base.board) { return DESIGN.write(st, base); } var s = pack(st, base); return s === pack(startState(base), base) ? "" : s; }
+  function writeEdits(st, base) { if (other(base)) { return other(base).write(st, base); } var s = pack(st, base); return s === pack(startState(base), base) ? "" : s; }
   function readEdits(code, base) {   // saved work -> a state, or null when there is none (or when the task has changed since)
-    if (DESIGN && base && base.board) { return DESIGN.load(code, base); }
+    if (other(base)) { return other(base).load(code, base); }
     var e, st = startState(base);
     try { e = code ? JSON.parse(code) : null; } catch (x) { return null; }
     if (!e || e.b !== stamp(base) || !Array.isArray(e.t) || e.t.length < st.tabs.length && !st.adv) { return null; }
@@ -961,6 +963,7 @@
      query_tables: the query has the tables in "is", and no others, and they are linked. query_records with two tables: "also" is {table name: [more records]} */
   function runCheck(c, st, base) {
     if (st.bd) { return DESIGN.check(c, st); }
+    if (base && base.lab) { return LAB.check(c, st, base); }
     var t = c.table ? tableOf(st, c.table) : st.tabs[0], start = startState(base), got = "", ok = false, rows, extra = adv() && (ADV.now(st), ADV.check(c, st)) || MORE && MORE.check(c, st);
     if (extra) { return extra; }
     if (/^(records|record|unchanged|complete|current|sorted|filtered|field|fields|fields_exact|primary_key)$/.test(c.type) && !t) { return [false, "not there"]; }
@@ -1165,7 +1168,7 @@
   /* ---------- 4. Solutions as text ---------- */
 
   function parseSolution(text, base) {   // does every step on a fresh copy of the starting database
-    if (DESIGN && base && base.board) { return DESIGN.solve(text, base); }
+    if (other(base)) { return other(base).solve(text, base); }
     var st = startState(base);
     String(text).split("\n").forEach(function (line) {
       var l = line.trim(), m, p, bad, t = sheetOf(st, st.act), q = queryOf(st, st.act);
@@ -3851,7 +3854,7 @@
   function makeEditor(mount, opts, kit) {
     var task = opts.task || {}, isTask = !!opts.task, box = mount.closest("[data-pc-task]"), beforeReset = null, undoBtn = null;
     function keep(code, now) { kit.progress.code[opts.taskId] = code; kit.saveProgress(!now); }
-    var pg = (DESIGN && task.base && task.base.board ? DESIGN.build : buildBase)(mount, {
+    var pg = (other(task.base) ? other(task.base).build : buildBase)(mount, {
       base: task.base, edits: opts.code, task: isTask,
       onChange: function (code) {
         if (!isTask) { return; }
@@ -3890,10 +3893,12 @@
     pg.root.appendChild(resetRow);
     var items = box ? box.querySelectorAll("[data-pc-check]") : [];
 
+    if (box) { box.xlMark = function () { pg.finish(); return runChecks(task.checks || [], pg.state(), task.base); }; }   // a practice exam marks every task at the end
     function mark() {
       var typing = kit.keyboardOpen ? kit.keyboardOpen() : false;
       if (!pg.finish()) { pg.back(); return; }   // a value that the field cannot hold: the message under the window says what to do
       typing = (kit.closeKeyboard ? kit.closeKeyboard() : false) || typing;
+      if (box && box.examSaved && box.examSaved(result)) { pg.say("Submitted."); return; }   // a practice exam is on (Access Expert, js/excel-exam.js): no marks yet
       var results = runChecks(task.checks || [], pg.state(), task.base), passed = results.every(function (m) { return m.ok; });
       items.forEach(function (li, k) {
         var old = li.querySelector(".pc-check-msg"), m = results[k];
@@ -3938,6 +3943,7 @@
 
   var KIT = { stamp: stamp, elx: elx, button: button, icon: icon, escHtml: escHtml, same: same, readValue: readValue, parseCriteria: parseCriteria, readQuery: readQuery, asTable: srcTab, keyNames: keyNames, isKey: isKey, newTable: newTable, newRecord: newRecord, closeIn: closeIn, keyProblem: keyProblem, relProblem: relProblem, missing: missing, valueProblem: valueProblem, keptBy: keptBy, read: read, menuOf: menuOf, nameTaken: nameTaken };
   if (DESIGN) { DESIGN.link(KIT); }
+  if (LAB) { LAB.link(KIT); }
   if (MORE) { MORE.link({ same: same, fieldAt: fieldAt, allRows: allRows, makeField: makeField, tableOf: tableOf, queryOf: queryOf, joined: joined, runQuery: runQuery, showValue: showValue, shown: shown, isNum: isNum, srcOf: srcOf, repLines: repLines, repWide: repWide, repAcross: repAcross, compare: compare,
     draftOf: draftOf, repOf: repOf, formOf: formOf, keepForm: keepForm, openIn: openIn, newReport: newReport, escHtml: escHtml, PAPER: PAPER, LINES: LINES, TYPES: TYPES }, KIT); }
 
@@ -3946,7 +3952,7 @@
       var base;
       try { base = JSON.parse(holder.getAttribute("data-acc-base")); } catch (e) { return; }
       holder.textContent = "";
-      var pg = (DESIGN && base.board ? DESIGN.build : buildBase)(holder, { base: base, noHelp: k > 0 });
+      var pg = (other(base) ? other(base).build : buildBase)(holder, { base: base, noHelp: k > 0 });
       var rb = button("quiz-button pdf-secondary", "Reset", function () { pg.setEdits(""); pg.say("The database is back as it was."); });
       rb.title = "Put the database back as it was";
       pg.tools.appendChild(rb);
