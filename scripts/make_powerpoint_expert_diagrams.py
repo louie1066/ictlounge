@@ -363,6 +363,32 @@ def section_7():
     write("video-quality", "Four qualities for a video of five minutes. Ultra HD, 4K: about 380 megabytes, very big file. Full HD, 1080p: about 95, good for most talks. HD, 720p: about 48, for slow internet. Standard, 480p: about 22, small text is hard to read", p + [text(320, 458, "Our guess for a video of 5 minutes", size=20)])
 
 
+def section_8():
+    cover("section-8-designer-and-copilot", "A computer offers three design ideas. A person looks at them and chooses one", [box(24, 40, 150, 200, AMBER), text(99, 76, "AI", size=30, bold=True), *lines(99, 120, ["is fast,", "but it can", "be wrong"], 21, 30, "middle"), *[q for k in range(3) for q in (rect(200, 36 + k * 72, 110, 60, "#ffffff", "#166534" if k == 1 else INK, 6 if k == 1 else 2), rect(210, 46 + k * 72, 34, 40, ["#bfdbfe", "#1f6b4a", "#fca5a5"][k], INK, 1), rect(252, 52 + k * 72, 48, 8, "#94a3b8", "#94a3b8", 0), rect(252, 68 + k * 72, 36, 8, "#94a3b8", "#94a3b8", 0))], human(400, 126, 2.2), text(400, 226, "You decide", size=23, bold=True), text(240, 304, "Use the idea. Check the facts.", size=22, bold=True)])
+    p = [head("Designer: choose, or say no"), *slide(210, 58, 220, 116, "Our farms", True, 22), text(320, 126, "Peru   Rwanda", size=20), arrow("M320 178V206", width=5)]
+    for k, (t, rows, ok) in enumerate([("Idea 1", ["Clear, in our", "colours"], True), ("Idea 2", ["The photo shows", "tea, not coffee"], False), ("Idea 3", ["Pretty, but the", "words are tiny"], False)]):
+        x = 16 + k * 206
+        p += [box(x, 212, 196, 246, GREEN if ok else RED), text(x + 98, 244, t, size=21, bold=True), rect(x + 18, 256, 160, 92, "#ffffff")]
+        p += ([rect(x + 18, 256, 40, 92, "#1f6b4a", "#1f6b4a", 0), text(x + 118, 294, "Our farms", size=19, bold=True), text(x + 118, 326, "Peru, Rwanda", size=18)] if k == 0 else [rect(x + 24, 262, 74, 80, "#86efac", INK, 1), path(f"M{x + 60} 334C{x + 30} 310 {x + 40} 280 {x + 60} 272C{x + 82} 280 {x + 90} 310 {x + 60} 334Z", "#16a34a", INK, 2), text(x + 136, 306, "Farms", size=18, bold=True)] if k == 1 else [f'<path d="M{x + 18} 256h160v92h-160Z" fill="#e9d5ff"/>', *[circle(x + 40 + i * 34, 282 + i % 2 * 30, 16, "#a855f7", "#7e22ce", 1) for i in range(4)], text(x + 98, 342, "Peru Rwanda", size=9)])
+        p += lines(x + 98, 378, rows, 19, 25, "middle") + [text(x + 98, 444, "\u2713 yes" if ok else "\u2717 no", size=22, bold=True, fill="#166534" if ok else "#b91c1c")]
+    write("designer-choose-or-say-no", "Designer shows three ideas for the slide Our farms. Idea 1 is clear and in our colours: yes. Idea 2 has a photo of tea, not coffee: no. Idea 3 is pretty, but the words are tiny: no", p)
+    p = [head("A clear request has five parts")]
+    for k, (a, b) in enumerate([("What?", "a presentation about our new opening hours"), ("For whom?", "for the staff of six cafes"), ("What for?", "so that they know their new shifts"), ("How long?", "5 slides, short sentences"), ("From what?", "use only the file rota.docx")]):
+        y = 60 + k * 80
+        p += [box(20, y, 600, 68, COLS[k % 4]), left(36, y + 43, a, 24, bold=True), left(192, y + 43, b, 20)]
+    write("a-clear-request", "A clear request has five parts. What: a presentation about our new opening hours. For whom: for the staff of six cafes. What for: so that they know their new shifts. How long: 5 slides, short sentences. From what: use only the file rota.docx", p)
+    p = [head("Check everything that AI made")]
+    for k, (a, b, c) in enumerate([("Facts", "Is it true? Look in your own files.", "AI can invent things"), ("Numbers", "Calculate them again.", "AI mixes up numbers"), ("Sources", "Open the link. Does it say this?", "AI invents links too"), ("Brand", "Colours, logo, our words?", "AI may not know your rules")]):
+        y = 60 + k * 100
+        p += [box(20, y, 600, 88, COLS[k]), left(40, y + 38, a, 24, bold=True), left(180, y + 38, b, 21), left(180, y + 70, c, 19)]
+    write("check-what-ai-made", "Four checks for everything that AI made. Facts: is it true? Look in your own files, because AI can invent things. Numbers: calculate them again. Sources: open the link, does it say this? AI invents links too. Brand: colours, logo, our words? AI may not know your rules", p)
+    p = [head("What may go into a request?")]
+    for k, (a, rows, col) in enumerate([("\u2713 Yes", ["Opening hours", "Text from your website", "A made-up example"], GREEN), ("? Ask first", ["Numbers that are not public", "Plans of the company", "Files of a client"], AMBER), ("\u2717 Never", ["Names with health or money", "Passwords", "Photos of people without their yes"], RED)]):
+        y = 58 + k * 136
+        p += [box(20, y, 600, 124, col), left(40, y + 70, a, 27, bold=True), *lines(230, y + 38, rows, 21, 32)]
+    write("what-may-go-into-a-request", "What may go into a request to an AI? Yes: opening hours, text from your website, a made-up example. Ask first: numbers that are not public, plans of the company, files of a client. Never: names with health or money, passwords, photos of people without their yes", p)
+
+
 for _n in range(1, 12):
     if f"section_{_n}" in globals():
         globals()[f"section_{_n}"]()
