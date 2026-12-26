@@ -314,7 +314,7 @@
     {
      "type": "learn",
      "title": "The part in the middle",
-     "html": "<p>Sometimes the most interesting part is where two shapes overlap. It can be a leaf, or the customers of two shops.</p><!--term--><!--term--><!--term-->",
+     "html": "<p>Sometimes the most interesting part is where two shapes overlap. It can be a leaf, or the customers of two shops.</p><!--term--><!--term-->",
      "terms": [
       {
        "word": "Intersect",
@@ -323,10 +323,6 @@
       {
        "word": "Fragment",
        "say": "Merge Shapes: the shapes break into pieces."
-      },
-      {
-       "word": "Overlap",
-       "say": "To lie partly on top of something."
       }
      ],
      "image": {
@@ -692,7 +688,7 @@
      "ask": "You select the text first and then the picture. You choose Intersect. What do you get?",
      "options": [
       "Letters in one colour, without the picture",
-      "A picture in the letters",
+      "A picture in the letters, as you wanted",
       "A picture without letters",
       "Two pictures"
      ],
@@ -983,7 +979,7 @@
      "ask": "You move the top left point of a rectangle to the right. What do you get?",
      "options": [
       "A shape with one sloping side",
-      "A bigger rectangle",
+      "A rectangle with more width",
       "A circle",
       "Two shapes"
      ],
@@ -1273,7 +1269,7 @@
      "options": [
       "A thin green line icon of the same size",
       "A solid green icon",
-      "A thick green line icon",
+      "A thick green line icon of the same size",
       "A photo of a cup"
      ],
      "answer": 0,
@@ -2116,7 +2112,7 @@
      "ask": "Your plan has 45 jobs. How do you show it to the managers?",
      "options": [
       "Four rows with the big jobs, and a list of all jobs in the appendix",
-      "45 rows in 8 pt",
+      "45 rows with small letters, so that every job is on the slide",
       "45 slides",
       "Only the last job"
      ],
@@ -2562,7 +2558,7 @@
       "Move them so that they overlap, then Intersect",
       "Union, then Smooth Point",
       "Group them",
-      "Combine, then Save as Picture"
+      "Combine them, and then save them as a picture"
      ],
      "answer": 0,
      "explain": "The overlap of two circles has the shape of a leaf.",
@@ -2573,7 +2569,7 @@
      "ask": "You put a picture into the word SALE. A week later you want the word SALES. What do you do?",
      "options": [
       "Make it again, because the letters are now a picture",
-      "Click in the word and type S",
+      "Click behind the last letter and type an S",
       "Use Find and Replace",
       "Use Spelling"
      ],
@@ -2588,7 +2584,7 @@
       "Style, weight, colour and size",
       "Only the colour",
       "Only the file name",
-      "The number of points"
+      "The file name and the colour"
      ],
      "answer": 0,
      "explain": "If one of the four is different, the icon looks wrong.",

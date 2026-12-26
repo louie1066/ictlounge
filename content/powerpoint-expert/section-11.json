@@ -1,0 +1,2210 @@
+{
+ "lessons": [
+  {
+   "id": "how-your-work-is-marked",
+   "title": "How Your Work Is Marked: the Checklist",
+   "summary": "Learn the five questions behind the marks, and use them on your own slides.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two jobs from the real world",
+     "html": "<p>You are nearly at the end. In the next two lessons, you do two real jobs: a report for managers, and a training for new staff. Each one has a brief, slides that are not finished, and 25 marks.</p><p>There is no clock. Take a pen, read slowly, and do one thing after the other.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Assignment",
+       "say": "A job with a clear task, a time and marks."
+      },
+      {
+       "word": "Criterion",
+       "say": "One of the questions that decide your marks. Two or more are called criteria."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/how-your-work-is-marked.svg",
+      "alt": "Five questions, 5 marks for each. 1 The job: is it what the client asked for? 2 The story: do the titles tell it, and is the answer first? 3 The slides: clear, calm, and in the right colours? 4 For all: titles, alt text, strong colours, permission? 5 The file: tested, with a good name, in the right place?",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "View > Outline View",
+      "note": "PowerPoint has no button that gives you marks. Read only the titles here. Then run <strong>Review</strong> &gt; <strong>Check Accessibility</strong>."
+     },
+     "cheat": [
+      {
+       "code": "The job, the story, the slides",
+       "say": "Three questions about the content"
+      },
+      {
+       "code": "For all, the file",
+       "say": "Two questions that people forget"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Your slides are beautiful, but they do not answer the question of the client. What happens?",
+     "options": [
+      "You lose marks for the job, and the client is not happy",
+      "You get full marks, because beautiful slides are enough",
+      "The client does not see it",
+      "You must add more pictures"
+     ],
+     "answer": 0,
+     "explain": "The first question is always: is it what they asked for?",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Plan your time",
+     "html": "<p>At work, you often have one hour. Most people use 50 minutes for the design and none for the last check. Professionals do it in another way.</p>",
+     "image": {
+      "src": "powerpoint-expert/the-way-through-a-job.svg",
+      "alt": "Your way through a job in five steps. Read the brief two times, 5 minutes. Titles first: the story, 10 minutes. Numbers, pictures, buttons, 20 minutes. Final check, 10 minutes. Save, close, open again, 5 minutes",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Give marks yourself",
+     "html": "<p>Try it: read the three slides. Then open <strong>Marks</strong> and answer the five questions. The name of the file is <strong>coffee-machine.pptx</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "A new machine saves two hours a day",
+        "subtitle": "For the managers"
+       },
+       {
+        "layout": "content",
+        "title": "Time",
+        "body": [
+         "The old machine is slow",
+         "The new one makes 60 cups an hour"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "We ask you to say yes",
+        "body": [
+         "It costs 4,200"
+        ],
+        "pics": [
+         {
+          "pic": "cupphoto",
+          "x": 19,
+          "y": 7,
+          "w": 12,
+          "h": 8,
+          "alt": ""
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:mark"
+      ],
+      "ad": {
+       "fm": {
+        "mark": {
+         "title": "Five questions for these slides",
+         "label": "Marks",
+         "f": [
+          [
+           "job",
+           "The job: do the managers get an answer?",
+           [
+            "Yes",
+            "Not yet"
+           ]
+          ],
+          [
+           "story",
+           "The story: do the titles tell it?",
+           [
+            "Yes",
+            "Not yet"
+           ]
+          ],
+          [
+           "design",
+           "The slides: are they clear and calm?",
+           [
+            "Yes",
+            "Not yet"
+           ]
+          ],
+          [
+           "all",
+           "For all: is there alt text for the picture?",
+           [
+            "Yes",
+            "Not yet"
+           ]
+          ],
+          [
+           "file",
+           "The file: does it have a good name?",
+           [
+            "Yes",
+            "Not yet"
+           ]
+          ]
+         ]
+        }
+       }
+      }
+     },
+     "after": "<p>The job: yes, the first slide has the answer. The story: not yet, because “Time” says nothing. The slides: yes. For all: not yet, the picture has no alt text. The file: yes.</p>",
+     "remember": [
+      "The job comes first, and then the design.",
+      "Look at the five questions before you start, not only at the end."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "When do you read the five questions?",
+     "options": [
+      "Before you start, and again at the end",
+      "Only at the end",
+      "Only if somebody gives you a low mark",
+      "After the talk"
+     ],
+     "answer": 0,
+     "explain": "At the start they are a plan. At the end they are a check.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the plan.",
+     "code": [
+      "First: read the [[brief]].",
+      "Then: write the [[titles]].",
+      "Later: the [[design]]",
+      "Last: [[check]] and save"
+     ],
+     "extra": [
+      "song",
+      "delete"
+     ],
+     "explain": "The order saves you a lot of time."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: too friendly",
+     "html": "<p>A friend gave marks for these slides. Two answers are too friendly.</p><ol><li>Read the slides again.</li><li>Open <strong>Marks</strong> and correct the two answers.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "A new machine saves two hours a day",
+        "subtitle": "For the managers"
+       },
+       {
+        "layout": "content",
+        "title": "Time",
+        "body": [
+         "The old machine is slow",
+         "The new one makes 60 cups an hour"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "We ask you to say yes",
+        "body": [
+         "It costs 4,200"
+        ],
+        "pics": [
+         {
+          "pic": "cupphoto",
+          "x": 19,
+          "y": 7,
+          "w": 12,
+          "h": 8,
+          "alt": ""
+         }
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:mark"
+      ],
+      "ad": {
+       "fm": {
+        "mark": {
+         "title": "Five questions for these slides",
+         "label": "Marks",
+         "f": [
+          [
+           "job",
+           "The job: do the managers get an answer?",
+           [
+            "Yes",
+            "Not yet"
+           ]
+          ],
+          [
+           "story",
+           "The story: do the titles tell it?",
+           [
+            "Yes",
+            "Not yet"
+           ]
+          ],
+          [
+           "design",
+           "The slides: are they clear and calm?",
+           [
+            "Yes",
+            "Not yet"
+           ]
+          ],
+          [
+           "all",
+           "For all: is there alt text for the picture?",
+           [
+            "Yes",
+            "Not yet"
+           ]
+          ],
+          [
+           "file",
+           "The file: does it have a good name?",
+           [
+            "Yes",
+            "Not yet"
+           ]
+          ]
+         ]
+        }
+       },
+       "fv": {
+        "mark": {
+         "job": "Yes",
+         "story": "Yes",
+         "design": "Yes",
+         "all": "Yes",
+         "file": "Yes"
+        }
+       }
+      }
+     },
+     "hint": "Read only the titles. Then look at the picture.",
+     "checks": [
+      {
+       "type": "form",
+       "label": "The story is not ready yet",
+       "fail": "{got}.",
+       "of": "mark",
+       "want": {
+        "story": "Not yet"
+       },
+       "why": {
+        "story": "look at the title of slide 2. It is only a topic"
+       }
+      },
+      {
+       "type": "form",
+       "label": "It does not work for all people yet",
+       "fail": "{got}.",
+       "of": "mark",
+       "want": {
+        "all": "Not yet"
+       },
+       "why": {
+        "all": "the picture on slide 3 has no alt text"
+       }
+      },
+      {
+       "type": "form",
+       "label": "The other three are fine",
+       "fail": "{got}.",
+       "of": "mark",
+       "want": {
+        "job": "Yes",
+        "design": "Yes",
+        "file": "Yes"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: A new machine saves two hours a day",
+      "Subtitle: For the managers",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Time",
+      "- The old machine is slow",
+      "- The new one makes 60 cups an hour",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: We ask you to say yes",
+      "- It costs 4,200",
+      "[Form mark: story = Not yet; all = Not yet]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: from “not yet” to “yes”",
+     "html": "<ol><li>Slide 2: change the title to <strong>The new machine is two times faster</strong>.</li><li>Slide 3: write alt text for the picture, with the word <strong>coffee</strong> and at least three words.</li><li>Save with a good name: <strong>coffee-machine</strong> in the <strong>Work</strong> folder.</li><li>Open <strong>Marks</strong>. Now all five answers are <strong>Yes</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "A new machine saves two hours a day",
+        "subtitle": "For the managers"
+       },
+       {
+        "layout": "content",
+        "title": "Time",
+        "body": [
+         "The old machine is slow",
+         "The new one makes 60 cups an hour"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "We ask you to say yes",
+        "body": [
+         "It costs 4,200"
+        ],
+        "pics": [
+         {
+          "pic": "cupphoto",
+          "x": 19,
+          "y": 7,
+          "w": 12,
+          "h": 8,
+          "alt": ""
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "alt"
+      ],
+      "adv": [
+       "form:mark"
+      ],
+      "ad": {
+       "fm": {
+        "mark": {
+         "title": "Five questions for these slides",
+         "label": "Marks",
+         "f": [
+          [
+           "job",
+           "The job: do the managers get an answer?",
+           [
+            "Yes",
+            "Not yet"
+           ]
+          ],
+          [
+           "story",
+           "The story: do the titles tell it?",
+           [
+            "Yes",
+            "Not yet"
+           ]
+          ],
+          [
+           "design",
+           "The slides: are they clear and calm?",
+           [
+            "Yes",
+            "Not yet"
+           ]
+          ],
+          [
+           "all",
+           "For all: is there alt text for the picture?",
+           [
+            "Yes",
+            "Not yet"
+           ]
+          ],
+          [
+           "file",
+           "The file: does it have a good name?",
+           [
+            "Yes",
+            "Not yet"
+           ]
+          ]
+         ]
+        }
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Do the work first, and give the marks after it.",
+     "checks": [
+      {
+       "type": "text",
+       "label": "Slide 2 has an action title",
+       "fail": "Now it is {got}.",
+       "slide": 2,
+       "box": "title",
+       "is": "The new machine is two times faster"
+      },
+      {
+       "type": "altwords",
+       "label": "The picture has alt text",
+       "fail": "{got}.",
+       "slide": 3,
+       "of": "Cup photo",
+       "has": [
+        "coffee"
+       ],
+       "min": 3
+      },
+      {
+       "type": "form",
+       "label": "All five answers are Yes",
+       "fail": "{got}.",
+       "of": "mark",
+       "want": {
+        "job": "Yes",
+        "story": "Yes",
+        "design": "Yes",
+        "all": "Yes",
+        "file": "Yes"
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as coffee-machine in the Work folder",
+       "fail": "Save the presentation as coffee-machine in the Work folder. Now the file {got}.",
+       "name": "coffee-machine",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: A new machine saves two hours a day",
+      "Subtitle: For the managers",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: The new machine is two times faster",
+      "- The old machine is slow",
+      "- The new one makes 60 cups an hour",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: We ask you to say yes",
+      "- It costs 4,200",
+      "[Description of Cup photo, slide 3: A red cup of coffee]",
+      "[Form mark: job = Yes; story = Yes; design = Yes; all = Yes; file = Yes]",
+      "[Save as coffee-machine in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: ask for the criteria",
+      "note": "At work, nobody shows you a list of marks. So ask your boss: what makes this a good presentation for you? Write the answer in your brief."
+     }
+    }
+   ]
+  },
+  {
+   "id": "assignment-a-honeybrook-dairy",
+   "title": "Assignment A: Honeybrook Dairy",
+   "summary": "Make a report for managers: 25 marks for a brief, a story, a chart and a clean file.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The client and the job",
+     "html": "<p>Honeybrook is a small dairy. It makes milk, yoghurt and cheese. Ruth Vale, one of the managers, writes to you:</p><blockquote><p>Hello,</p><p>Our electricity costs much more than last year. I think that solar panels on the roof are a good idea. The four of us, the managers, must say yes or no at our meeting on 20 May. We have no time for a talk. Each of us reads your slides alone at home, so please make no more than five. I need them one week before the meeting, a day earlier if you can.</p><p>Ruth Vale, Honeybrook Dairy</p></blockquote><p>Take a piece of paper. Write down: who, what, how long, when. The first part has <strong>5</strong> marks, and the second part has <strong>20</strong>. People need about 50 minutes for both.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Part 1: the brief",
+     "html": "<p>Read the email again. Open <strong>Brief</strong> and answer the five questions. [5]</p><blockquote><p>Hello,</p><p>Our electricity costs much more than last year. I think that solar panels on the roof are a good idea. The four of us, the managers, must say yes or no at our meeting on 20 May. We have no time for a talk. Each of us reads your slides alone at home, so please make no more than five. I need them one week before the meeting, a day earlier if you can.</p><p>Ruth Vale, Honeybrook Dairy</p></blockquote>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Energy report",
+        "subtitle": "Honeybrook Dairy"
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:brief"
+      ],
+      "ad": {
+       "fm": {
+        "brief": {
+         "title": "The brief of Ruth Vale",
+         "label": "Brief",
+         "f": [
+          [
+           "who",
+           "For whom?",
+           [
+            "The four managers",
+            "The customers",
+            "New staff"
+           ]
+          ],
+          [
+           "dec",
+           "What must they decide?",
+           [
+            "Buy solar panels or not",
+            "Sell more cheese or not",
+            "Nothing, it is only for information"
+           ]
+          ],
+          [
+           "kind",
+           "What do they get?",
+           [
+            "A file to read alone",
+            "A talk with a speaker",
+            "A film"
+           ]
+          ],
+          [
+           "len",
+           "How long?",
+           [
+            "3 to 5 slides",
+            "15 slides",
+            "30 slides"
+           ]
+          ],
+          [
+           "when",
+           "When must it be ready?",
+           [
+            "12 May",
+            "20 May",
+            "1 June"
+           ]
+          ]
+         ]
+        }
+       }
+      }
+     },
+     "hint": "The meeting is on 20 May. One week before is 13 May, and she likes it a day earlier.",
+     "checks": [
+      {
+       "type": "form",
+       "label": "For whom",
+       "fail": "{got}.",
+       "of": "brief",
+       "want": {
+        "who": "The four managers"
+       }
+      },
+      {
+       "type": "form",
+       "label": "The decision",
+       "fail": "{got}.",
+       "of": "brief",
+       "want": {
+        "dec": "Buy solar panels or not"
+       },
+       "why": {
+        "dec": "the email says what they must say yes or no to"
+       }
+      },
+      {
+       "type": "form",
+       "label": "What they get",
+       "fail": "{got}.",
+       "of": "brief",
+       "want": {
+        "kind": "A file to read alone"
+       },
+       "why": {
+        "kind": "they have no time for a talk"
+       }
+      },
+      {
+       "type": "form",
+       "label": "The length",
+       "fail": "{got}.",
+       "of": "brief",
+       "want": {
+        "len": "3 to 5 slides"
+       }
+      },
+      {
+       "type": "form",
+       "label": "The date",
+       "fail": "{got}.",
+       "of": "brief",
+       "want": {
+        "when": "12 May"
+       },
+       "why": {
+        "when": "20 May is the day of the meeting. She needs the slides more than one week before"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Energy report",
+      "Subtitle: Honeybrook Dairy",
+      "[Form brief: who = The four managers; dec = Buy solar panels or not; kind = A file to read alone; len = 3 to 5 slides; when = 12 May]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Part 2: Honeybrook Dairy",
+     "html": "<p>Here are the four slides. The managers read them alone.</p><ol><li><strong>The story.</strong> Open <strong>Storyline</strong> and write action titles of at least 4 words. [6]<br>Slide 1 gives the answer first. Use the words <strong>solar panels</strong> and <strong>18,000</strong>.<br>Slide 2 says why the <strong>profit</strong> is down. Use the word <strong>electricity</strong>.<br>Slide 3: the panels cost 54,000 and save 18,000 a year. After how many <strong>years</strong> are they paid? Write the number in the title.</li><li><strong>The chart.</strong> Slide 2: insert the waterfall chart. <strong>Last year</strong> and <strong>This year</strong> are totals. Give the chart the title <strong>Profit in thousands</strong>. [4]</li><li><strong>The brand.</strong> Titles <strong>#1e4d8c</strong>, shapes <strong>#2e7d32</strong>. [2]</li><li><strong>The next step.</strong> Slide 4: change the line. Write a name and a date: <strong>Ines Holt asks three companies for prices by 30 May</strong> [3]</li><li><strong>For all.</strong> Turn on the header row on slide 3 [1]. Write alt text for the chart and for the sun. The checker should find nothing. [2]</li><li><strong>The file.</strong> Save as <strong>honeybrook-energy</strong> in the <strong>Work</strong> folder. [2]</li></ol><p>20 marks.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Energy report",
+        "subtitle": "Honeybrook Dairy, for the managers"
+       },
+       {
+        "layout": "only",
+        "title": "Profit"
+       },
+       {
+        "layout": "only",
+        "title": "Options",
+        "pics": [
+         {
+          "table": [
+           [
+            "Idea",
+            "Cost",
+            "Saves a year"
+           ],
+           [
+            "New lamps",
+            "4,000",
+            "2,000"
+           ],
+           [
+            "Solar panels",
+            "54,000",
+            "18,000"
+           ]
+          ],
+          "id": 1,
+          "x": 3,
+          "y": 6,
+          "w": 24,
+          "hr": false,
+          "ts": 20,
+          "al": "lrr"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What we do next",
+        "body": [
+         "Somebody asks for prices soon"
+        ],
+        "pics": [
+         {
+          "pic": "sun",
+          "x": 22,
+          "y": 8.2,
+          "w": 6,
+          "h": 6,
+          "alt": ""
+         },
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 3,
+          "y": 14.5,
+          "w": 14,
+          "h": 3,
+          "text": "We need a yes from you",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "alt",
+       "tstyle"
+      ],
+      "adv": [
+       "storyline",
+       "waterfall",
+       "brandcolours",
+       "a11y"
+      ],
+      "ad": {
+       "wfd": [
+        [
+         "Last year",
+         60
+        ],
+        [
+         "More cheese",
+         30
+        ],
+        [
+         "Electricity",
+         -35
+        ],
+        [
+         "This year",
+         55
+        ]
+       ],
+       "pal": [
+        [
+         "Dairy blue",
+         "#1e4d8c"
+        ],
+        [
+         "Grass",
+         "#2e7d32"
+        ],
+        [
+         "Butter",
+         "#f2c84b"
+        ]
+       ]
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "54,000 : 18,000 = ? Do the titles first. Then go from slide to slide, and open Accessibility at the end.",
+     "checks": [
+      {
+       "type": "says",
+       "label": "Slide 1 gives the answer",
+       "fail": "{got}.",
+       "slide": 1,
+       "box": "title",
+       "has": [
+        "solar panels",
+        "18,000"
+       ],
+       "min": 4
+      },
+      {
+       "type": "says",
+       "label": "Slide 2 says why",
+       "fail": "{got}.",
+       "slide": 2,
+       "box": "title",
+       "has": [
+        "electricity",
+        "profit"
+       ],
+       "min": 4
+      },
+      {
+       "type": "says",
+       "label": "Slide 3 has the right number of years",
+       "fail": "{got}.",
+       "slide": 3,
+       "box": "title",
+       "has": [
+        [
+         "three years",
+         "3 years"
+        ]
+       ],
+       "min": 4
+      },
+      {
+       "type": "wfall",
+       "label": "Slide 2 has the waterfall chart with two totals",
+       "fail": "{got}.",
+       "slide": 2,
+       "data": [
+        [
+         "Last year",
+         60
+        ],
+        [
+         "More cheese",
+         30
+        ],
+        [
+         "Electricity",
+         -35
+        ],
+        [
+         "This year",
+         55
+        ]
+       ],
+       "totals": [
+        "Last year",
+        "This year"
+       ]
+      },
+      {
+       "type": "adv",
+       "label": "The chart has its title",
+       "fail": "{got}.",
+       "key": "wtt",
+       "is": "Profit in thousands",
+       "slide": 2,
+       "of": {
+        "pic": "wfall"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The titles have the dairy blue",
+       "fail": "{got}.",
+       "key": "bt",
+       "is": "#1e4d8c"
+      },
+      {
+       "type": "adv",
+       "label": "The shapes have the green",
+       "fail": "{got}.",
+       "key": "bs",
+       "is": "#2e7d32"
+      },
+      {
+       "type": "says",
+       "label": "The next step has a name and a date",
+       "fail": "{got}.",
+       "slide": 4,
+       "box": "body",
+       "has": [
+        "Ines Holt",
+        "prices",
+        "30 May"
+       ],
+       "min": 5,
+       "line": 1
+      },
+      {
+       "type": "a11y",
+       "label": "The table has a header row",
+       "fail": "{got}.",
+       "only": [
+        "No header row"
+       ]
+      },
+      {
+       "type": "a11y",
+       "label": "The checker finds nothing",
+       "fail": "{got}."
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as honeybrook-energy in the Work folder",
+       "fail": "Save the presentation as honeybrook-energy in the Work folder. Now the file {got}.",
+       "name": "honeybrook-energy",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Energy report",
+      "Subtitle: Honeybrook Dairy, for the managers",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: Profit",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: Options",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: What we do next",
+      "- Ines Holt asks three companies for prices by 30 May",
+      "[Storyline: 1 = Solar panels save us 18,000 a year / 2 = Electricity eats our profit this year / 3 = The solar panels are paid after three years]",
+      "[Insert Waterfall Chart, slide 2]",
+      "[Set Waterfall chart, slide 2: Totals Last year + This year; Heading of the chart Profit in thousands]",
+      "[Set presentation: Titles #1e4d8c; Shapes #2e7d32]",
+      "[Header Row on, slide 3]",
+      "[Description of Waterfall chart, slide 2: The profit goes from 60 to 55. Electricity takes 35 away]",
+      "[Description of Sun, slide 4: A yellow sun]",
+      "[Save as honeybrook-energy in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: read it like a manager",
+      "note": "You are at home, tired, with a cup of tea. You read only the titles. Do you know what to say on 20 May?"
+     },
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Look back at your work",
+     "html": "<p>Before you go on, answer these questions on paper:</p><ul><li>What was easy?</li><li>What did you forget first?</li><li>Which lesson do you want to read again?</li></ul><p>If you have PowerPoint, download the practice file and do the same job there.</p>",
+     "after": "<p>The model answer is one good way. Your titles can be different and just as good.</p>",
+     "practice": true
+    }
+   ]
+  },
+  {
+   "id": "assignment-b-clifftop-cable-car",
+   "title": "Assignment B: Clifftop Cable Car",
+   "summary": "Build an interactive training for new staff: 25 marks for a plan, buttons, a quiz and a final check.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The client and the job",
+     "html": "<p>The Clifftop Cable Car takes people up to the old lighthouse. Max Reed is the boss of the station. He writes to you:</p><blockquote><p>Hi!</p><p>On 1 July, six new people start at our cable car. I have no time to train each one. They will sit at a tablet, one after the other, and click through your slides. When one person has finished, the next one must find the first slide again. Our IT team blocks all macros on the tablets. And please: somebody who has never seen it should test it first.</p><p>Max Reed, Clifftop Cable Car</p></blockquote><p>The first part has <strong>5</strong> marks, and the second part has <strong>20</strong>. People need about 60 minutes for both.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Part 1: the plan",
+     "html": "<p>Read the message again. Open <strong>Plan</strong> and answer the five questions. [5]</p><blockquote><p>Hi!</p><p>On 1 July, six new people start at our cable car. I have no time to train each one. They will sit at a tablet, one after the other, and click through your slides. When one person has finished, the next one must find the first slide again. Our IT team blocks all macros on the tablets. And please: somebody who has never seen it should test it first.</p><p>Max Reed, Clifftop Cable Car</p></blockquote>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Welcome to Clifftop Cable Car",
+        "body": []
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:plan"
+      ],
+      "ad": {
+       "fm": {
+        "plan": {
+         "title": "The plan for Clifftop",
+         "label": "Plan",
+         "f": [
+          [
+           "who",
+           "For whom?",
+           [
+            "New staff",
+            "Tourists",
+            "The managers"
+           ]
+          ],
+          [
+           "how",
+           "How do they learn?",
+           [
+            "They click alone, without a trainer",
+            "A trainer speaks for one hour",
+            "They get a printed book"
+           ]
+          ],
+          [
+           "show",
+           "Which kind of show?",
+           [
+            "Browsed at a kiosk",
+            "Presented by a speaker"
+           ]
+          ],
+          [
+           "what",
+           "What works on the tablets?",
+           [
+            "Links and triggers",
+            "Macros"
+           ]
+          ],
+          [
+           "test",
+           "Who tests it before the first day?",
+           [
+            "A new colleague who has never seen it",
+            "You, because you know every slide",
+            "Nobody"
+           ]
+          ]
+         ]
+        }
+       }
+      }
+     },
+     "hint": "Every answer is in the message.",
+     "checks": [
+      {
+       "type": "form",
+       "label": "For whom",
+       "fail": "{got}.",
+       "of": "plan",
+       "want": {
+        "who": "New staff"
+       }
+      },
+      {
+       "type": "form",
+       "label": "How they learn",
+       "fail": "{got}.",
+       "of": "plan",
+       "want": {
+        "how": "They click alone, without a trainer"
+       }
+      },
+      {
+       "type": "form",
+       "label": "The kind of show",
+       "fail": "{got}.",
+       "of": "plan",
+       "want": {
+        "show": "Browsed at a kiosk"
+       },
+       "why": {
+        "show": "nobody stands beside the tablet, so people must not leave the show"
+       }
+      },
+      {
+       "type": "form",
+       "label": "What works",
+       "fail": "{got}.",
+       "of": "plan",
+       "want": {
+        "what": "Links and triggers"
+       },
+       "why": {
+        "what": "read what the IT team does"
+       }
+      },
+      {
+       "type": "form",
+       "label": "The test",
+       "fail": "{got}.",
+       "of": "plan",
+       "want": {
+        "test": "A new colleague who has never seen it"
+       },
+       "why": {
+        "test": "you know the slides too well to see the problems"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Welcome to Clifftop Cable Car",
+      "[Form plan: who = New staff; how = They click alone, without a trainer; show = Browsed at a kiosk; what = Links and triggers; test = A new colleague who has never seen it]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Part 2: Clifftop Cable Car",
+     "html": "<p>Finish the four slides.</p><ol><li><strong>The way.</strong> Slide 1: <strong>Start</strong> gets a link to slide 2. Slide 3: <strong>Next</strong> gets a link to slide 4. Slide 4: <strong>Back to start</strong> gets a link to slide 1. [3]</li><li><strong>The quiz.</strong> Slide 2: a click on <strong>8 people</strong> shows the first reply (Rectangle 3). A click on <strong>20 people</strong> shows the second one (Rectangle 4). Both are hidden at the start. [6]</li><li><strong>More information.</strong> Slide 3: a click on <strong>What do I do?</strong> shows the orange box. [2] Make its words <strong>black</strong>, so that people can read them. [1]</li><li><strong>The check with a macro.</strong> On your own computer, macros work. <strong>FindEmpty</strong> should find slides with an empty title, but one sign is wrong. Correct it and run it. [3] Give this slide the title <strong>Who helps you?</strong> [1]</li><li><strong>Permission.</strong> Slide 1: the picture is by <strong>Ida Frost</strong>, with the licence <strong>CC BY 4.0</strong>. Correct the credit. [2]</li><li><strong>The show and the file.</strong> Set up the slide show as <strong>Browsed at a kiosk</strong> [1], and save as <strong>clifftop-training</strong> in the <strong>Work</strong> folder. [1]</li></ol><p>20 marks. In a kiosk show, only buttons work. The button <strong>Next</strong> on slide 2 has its link already.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Welcome to Clifftop Cable Car",
+        "body": [
+         "Your first day starts here"
+        ],
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 3,
+          "y": 13,
+          "w": 9,
+          "h": 2.6,
+          "text": "Start",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "pic": "kite",
+          "x": 21,
+          "y": 6,
+          "w": 9,
+          "h": 9,
+          "alt": "A kite in the wind"
+         },
+         {
+          "shape": "text",
+          "id": 3,
+          "x": 21,
+          "y": 15.2,
+          "w": 12,
+          "h": 1.6,
+          "text": "Picture: somebody online",
+          "fill": "",
+          "line": "",
+          "ts": 14
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "How many people may ride in one cabin?",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 3,
+          "y": 6,
+          "w": 9,
+          "h": 2.6,
+          "text": "8 people",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 14,
+          "y": 6,
+          "w": 9,
+          "h": 2.6,
+          "text": "20 people",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 3,
+          "y": 11,
+          "w": 13,
+          "h": 3,
+          "text": "Right! Count them at the door.",
+          "fill": "paleyellow",
+          "line": "deep",
+          "ts": 20,
+          "tc": "black"
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 18,
+          "y": 11,
+          "w": 13,
+          "h": 3,
+          "text": "No, that is too heavy. Try again.",
+          "fill": "paleyellow",
+          "line": "deep",
+          "ts": 20,
+          "tc": "black"
+         },
+         {
+          "shape": "round",
+          "id": 5,
+          "x": 3,
+          "y": 15.5,
+          "w": 9,
+          "h": 2.6,
+          "text": "Next",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true,
+          "ln": "s3"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "The wind is strong. What now?",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 3,
+          "y": 6,
+          "w": 9,
+          "h": 2.6,
+          "text": "What do I do?",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 14,
+          "y": 6,
+          "w": 16,
+          "h": 4,
+          "text": "Over 60 km/h: stop the cabins and call Max.",
+          "fill": "orange",
+          "line": "deep",
+          "ts": 20,
+          "tc": "white"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 3,
+          "y": 14,
+          "w": 9,
+          "h": 2.6,
+          "text": "Next",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "",
+        "body": [
+         "Max Reed: 0555 340",
+         "Lena Orr: 0555 341"
+        ],
+        "pics": [
+         {
+          "shape": "round",
+          "id": 1,
+          "x": 3,
+          "y": 13,
+          "w": 9,
+          "h": 2.6,
+          "text": "Back to start",
+          "fill": "teal",
+          "line": "deep",
+          "ts": 20,
+          "b": true
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "setup",
+       "link",
+       "look"
+      ],
+      "adv": [
+       "trigger",
+       "vba",
+       "a11y"
+      ],
+      "ad": {
+       "vbc": "Sub FindEmpty()\n    Dim a As Presentation\n    Set a = ActivePresentation\n    Dim s As Slide\n    Dim t As TextRange\n    For Each s In a.Slides\n        Set t = s.Shapes.Title _\n            .TextFrame.TextRange\n        If t.Text <> \"\" Then\n            Debug.Print \"Slide \" & s.SlideIndex\n        End If\n    Next s\nEnd Sub"
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Do one slide after the other, and play the show after each one. In the macro, compare the sign with Section 9, Lesson 5.",
+     "checks": [
+      {
+       "type": "link",
+       "label": "Start goes to slide 2",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "id": 1
+       },
+       "to": "s2"
+      },
+      {
+       "type": "link",
+       "label": "Next goes to slide 4",
+       "fail": "{got}.",
+       "slide": 3,
+       "of": {
+        "id": 3
+       },
+       "to": "s4"
+      },
+      {
+       "type": "link",
+       "label": "Back to start goes to slide 1",
+       "fail": "{got}.",
+       "slide": 4,
+       "of": {
+        "id": 1
+       },
+       "to": "s1"
+      },
+      {
+       "type": "clicked",
+       "label": "Slide 2: both replies are hidden at the start",
+       "fail": "{got}.",
+       "slide": 2,
+       "press": [],
+       "hide": [
+        "Rectangle 3",
+        "Rectangle 4"
+       ]
+      },
+      {
+       "type": "clicked",
+       "label": "Slide 2: 8 people is right",
+       "fail": "{got}.",
+       "slide": 2,
+       "press": [
+        "8 people"
+       ],
+       "show": [
+        "Rectangle 3"
+       ],
+       "hide": [
+        "Rectangle 4"
+       ]
+      },
+      {
+       "type": "clicked",
+       "label": "Slide 2: 20 people gets the other reply",
+       "fail": "{got}.",
+       "slide": 2,
+       "press": [
+        "20 people"
+       ],
+       "show": [
+        "Rectangle 4"
+       ],
+       "hide": [
+        "Rectangle 3"
+       ]
+      },
+      {
+       "type": "clicked",
+       "label": "Slide 3: the box is hidden at the start",
+       "fail": "{got}.",
+       "slide": 3,
+       "press": [],
+       "hide": [
+        "Rectangle 2"
+       ]
+      },
+      {
+       "type": "clicked",
+       "label": "Slide 3: the button shows it",
+       "fail": "{got}.",
+       "slide": 3,
+       "press": [
+        "What do I do?"
+       ],
+       "show": [
+        "Rectangle 2"
+       ]
+      },
+      {
+       "type": "a11y",
+       "label": "All the words are easy to read",
+       "fail": "{got}.",
+       "only": [
+        "Hard to read"
+       ]
+      },
+      {
+       "type": "ran",
+       "label": "FindEmpty ran without a mistake",
+       "fail": "{got}.",
+       "sub": "FindEmpty"
+      },
+      {
+       "type": "vbtest",
+       "label": "FindEmpty finds slides with an empty title",
+       "fail": "{got}.",
+       "sub": "FindEmpty",
+       "slides": [
+        {
+         "layout": "content",
+         "title": "",
+         "body": [
+          "a"
+         ]
+        },
+        {
+         "layout": "content",
+         "title": "B",
+         "body": [
+          "b"
+         ]
+        }
+       ],
+       "said": [
+        "Slide 1"
+       ],
+       "lacks": [
+        "Slide 2"
+       ]
+      },
+      {
+       "type": "text",
+       "label": "Slide 4 has its title",
+       "fail": "Now it is {got}.",
+       "slide": 4,
+       "box": "title",
+       "is": "Who helps you?"
+      },
+      {
+       "type": "says",
+       "label": "The credit is right",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "text"
+       },
+       "has": [
+        "Ida Frost",
+        "CC BY 4.0"
+       ],
+       "lacks": [
+        "somebody"
+       ]
+      },
+      {
+       "type": "setup",
+       "label": "It is a kiosk show",
+       "fail": "{got}.",
+       "is": "kiosk"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as clifftop-training in the Work folder",
+       "fail": "Save the presentation as clifftop-training in the Work folder. Now the file {got}.",
+       "name": "clifftop-training",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Welcome to Clifftop Cable Car",
+      "- Your first day starts here",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: How many people may ride in one cabin?",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: The wind is strong. What now?",
+      "Slide 4",
+      "Layout: Title and Content",
+      "Title: Who helps you?",
+      "- Max Reed: 0555 340",
+      "- Lena Orr: 0555 341",
+      "[Link Rounded Rectangle 1, slide 1: slide 2]",
+      "[Link Rounded Rectangle 3, slide 3: slide 4]",
+      "[Link Rounded Rectangle 1, slide 4: slide 1]",
+      "[Trigger, slide 2: Rounded Rectangle 1 > Rectangle 3: Appear]",
+      "[Trigger, slide 2: Rounded Rectangle 2 > Rectangle 4: Appear]",
+      "[Trigger, slide 3: Rounded Rectangle 1 > Rectangle 2: Appear]",
+      "[Black words in Rectangle 2, slide 3]",
+      "[Run FindEmpty: Sub FindEmpty() ¦  Dim a As Presentation ¦  Set a = ActivePresentation ¦  Dim s As Slide ¦  Dim t As TextRange ¦  For Each s In a.Slides ¦   Set t = s.Shapes.Title _ ¦    .TextFrame.TextRange ¦   If t.Text = \"\" Then ¦    Debug.Print \"Slide \" & s.SlideIndex ¦   End If ¦  Next s ¦ End Sub]",
+      "[Words of Text Box 3, slide 1: Picture: Ida Frost, CC BY 4.0]",
+      "[Set Up Slide Show: Browsed at a kiosk]",
+      "[Save as clifftop-training in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: watch, and say nothing",
+      "note": "When a colleague tests your training, sit beside them and be quiet. Write down each moment when they stop and think. There, your slides are not clear."
+     },
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Look back at your work",
+     "html": "<p>Play your training one more time. Click fast, and click in the wrong places too. Does everything still work?</p><p>If you have PowerPoint, download <strong>Practice file 2</strong> and do the same job there.</p>",
+     "after": "<p>You have finished both jobs. That is real work, and you did it.</p>",
+     "practice": true
+    }
+   ]
+  },
+  {
+   "id": "give-feedback",
+   "title": "Give Feedback Like a Professional",
+   "summary": "Say what is good, what is not clear yet, and how to repair it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Nobody can repair “boring”",
+     "html": "<p>A colleague shows you slides and asks: what do you think? “Nice” helps as little as “boring”. Good feedback is like a map. It says where the problem is, and it shows a way out.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Strength",
+       "say": "Something that is already good. Say it first."
+      },
+      {
+       "word": "Action point",
+       "say": "One clear thing to change, with the place where it is."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-expert/feedback-in-four-parts.svg",
+      "alt": "Good feedback has four parts. What is good: your titles tell the story. Where: on slide 3. What is not clear yet: I do not see the date. How to repair it: write it in the last line. Not: it is boring, nobody can repair this. Talk about the slide, not about the person",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Review > New Comment",
+      "note": "Click the thing that you mean, and then write your comment. It stays at this place."
+     },
+     "cheat": [
+      {
+       "code": "What is good?",
+       "say": "Start with a strength"
+      },
+      {
+       "code": "Where?",
+       "say": "The number of the slide"
+      },
+      {
+       "code": "What is not clear?",
+       "say": "Your own view: “I do not see ...”"
+      },
+      {
+       "code": "How to repair it?",
+       "say": "One action point"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Which feedback is best?",
+     "options": [
+      "Your story is clear. On slide 3, I do not see who does it. Can you add a name?",
+      "Slide 3 is wrong.",
+      "You never write names!",
+      "Very nice, thank you. I like it, and I have no questions about it at all."
+     ],
+     "answer": 0,
+     "explain": "It has all four parts, and it is kind.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Does it help?",
+     "html": "<p>Try it: open <strong>Sort Feedback</strong>. Which sentences help Nadia to make her slides better?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "More guests come by bike",
+        "subtitle": "Nadia, for the team"
+       },
+       {
+        "layout": "content",
+        "title": "Bikes",
+        "body": [
+         "In May, 80 guests came by bike",
+         "Last year it was 45"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "We need a place for bikes",
+        "body": [
+         "Buy a stand for 10 bikes",
+         "It costs 240"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:fb"
+      ],
+      "ad": {
+       "fm": {
+        "fb": {
+         "title": "Does this feedback help?",
+         "label": "Sort Feedback",
+         "f": [
+          [
+           "a",
+           "It is boring.",
+           [
+            "This helps",
+            "This does not help"
+           ]
+          ],
+          [
+           "b",
+           "Slide 1 has the answer. That is great.",
+           [
+            "This helps",
+            "This does not help"
+           ]
+          ],
+          [
+           "c",
+           "I do not find a date on slide 3. Can you add one?",
+           [
+            "This helps",
+            "This does not help"
+           ]
+          ]
+         ]
+        }
+       }
+      }
+     },
+     "after": "<p>“Slide 1 has the answer” helps too: now she knows what she should keep.</p>",
+     "remember": [
+      "What is good, where, what is not clear, how to repair it.",
+      "Talk about the slide, not about the person."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You find twelve small problems in the slides of a new colleague. What do you do?",
+     "options": [
+      "Choose the three most important ones",
+      "Write all twelve in red",
+      "Say nothing",
+      "Make the slides again yourself"
+     ],
+     "answer": 0,
+     "explain": "With twelve points, people do not know where to begin. Three are enough for today.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the four parts.",
+     "code": [
+      "Clear titles: this is [[good]].",
+      "On [[slide]] 2 ... (Where)",
+      "I do [[not]] see the date.",
+      "Please [[add]] it in line 1."
+     ],
+     "extra": [
+      "never",
+      "price"
+     ],
+     "explain": "Good, where, not clear, repair."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: is this help?",
+     "html": "<p>Tom sorted four sentences. Two are in the wrong place.</p><ol><li>Open <strong>Sort Feedback</strong> and correct them.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Feedback for Nadia",
+        "body": []
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:fb"
+      ],
+      "ad": {
+       "fm": {
+        "fb": {
+         "title": "Does this feedback help?",
+         "label": "Sort Feedback",
+         "f": [
+          [
+           "a",
+           "You are bad at design.",
+           [
+            "This helps",
+            "This does not help"
+           ]
+          ],
+          [
+           "b",
+           "On slide 2, the letters are too small for the back row. Try 24 points.",
+           [
+            "This helps",
+            "This does not help"
+           ]
+          ],
+          [
+           "c",
+           "Nice!",
+           [
+            "This helps",
+            "This does not help"
+           ]
+          ],
+          [
+           "d",
+           "Your chart is honest: it starts at 0.",
+           [
+            "This helps",
+            "This does not help"
+           ]
+          ]
+         ]
+        }
+       },
+       "fv": {
+        "fb": {
+         "a": "This does not help",
+         "b": "This does not help",
+         "c": "This helps",
+         "d": "This helps"
+        }
+       }
+      }
+     },
+     "hint": "Can Nadia do something with this sentence tomorrow?",
+     "checks": [
+      {
+       "type": "form",
+       "label": "The sentence about the small letters helps",
+       "fail": "{got}.",
+       "of": "fb",
+       "want": {
+        "b": "This helps"
+       },
+       "why": {
+        "b": "it says where, what and how"
+       }
+      },
+      {
+       "type": "form",
+       "label": "“Nice!” alone does not help",
+       "fail": "{got}.",
+       "of": "fb",
+       "want": {
+        "c": "This does not help"
+       },
+       "why": {
+        "c": "what is nice? She cannot learn from it"
+       }
+      },
+      {
+       "type": "form",
+       "label": "The other two are right",
+       "fail": "{got}.",
+       "of": "fb",
+       "want": {
+        "a": "This does not help",
+        "d": "This helps"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title and Content",
+      "Title: Feedback for Nadia",
+      "[Form fb: b = This helps; c = This does not help]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: feedback for Nadia",
+     "html": "<ol><li>Open <strong>Sort Feedback</strong> and sort the four sentences.</li><li>Slide 1: write a comment with a <strong>strength</strong>. Use the words <strong>good</strong> and <strong>answer</strong>.</li><li>Slide 2: write a comment with an <strong>action point</strong>. The title is only a topic. Use the words <strong>title</strong> and <strong>guests</strong>.</li><li>Save as <strong>bikes-feedback</strong> in the <strong>Work</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "More guests come by bike",
+        "subtitle": "Nadia, for the team"
+       },
+       {
+        "layout": "content",
+        "title": "Bikes",
+        "body": [
+         "In May, 80 guests came by bike",
+         "Last year it was 45"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "We need a place for bikes",
+        "body": [
+         "Buy a stand for 10 bikes",
+         "It costs 240"
+        ]
+       }
+      ],
+      "tools": [],
+      "adv": [
+       "form:fb",
+       "comments"
+      ],
+      "ad": {
+       "fm": {
+        "fb": {
+         "title": "Does this feedback help?",
+         "label": "Sort Feedback",
+         "f": [
+          [
+           "a",
+           "I would do everything in another way.",
+           [
+            "This helps",
+            "This does not help"
+           ]
+          ],
+          [
+           "b",
+           "The title on slide 2 is only a topic. Write the point: more guests come by bike.",
+           [
+            "This helps",
+            "This does not help"
+           ]
+          ],
+          [
+           "c",
+           "Change it.",
+           [
+            "This helps",
+            "This does not help"
+           ]
+          ],
+          [
+           "d",
+           "Four short lines on slide 3: easy to read.",
+           [
+            "This helps",
+            "This does not help"
+           ]
+          ]
+         ]
+        }
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Work"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "A question sounds friendlier than an order: “Can you write ...?”",
+     "checks": [
+      {
+       "type": "form",
+       "label": "The two weak sentences",
+       "fail": "{got}.",
+       "of": "fb",
+       "want": {
+        "a": "This does not help",
+        "c": "This does not help"
+       },
+       "why": {
+        "a": "it says nothing about the slides",
+        "c": "what, where and how?"
+       }
+      },
+      {
+       "type": "form",
+       "label": "The two good sentences",
+       "fail": "{got}.",
+       "of": "fb",
+       "want": {
+        "b": "This helps",
+        "d": "This helps"
+       }
+      },
+      {
+       "type": "comment",
+       "label": "Slide 1 has your comment with a strength",
+       "fail": "{got}.",
+       "slide": 1,
+       "by": "You",
+       "has": [
+        "good",
+        "answer"
+       ]
+      },
+      {
+       "type": "comment",
+       "label": "Slide 2 has your comment with an action point",
+       "fail": "{got}.",
+       "slide": 2,
+       "by": "You",
+       "has": [
+        "title",
+        "guests"
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as bikes-feedback in the Work folder",
+       "fail": "Save the presentation as bikes-feedback in the Work folder. Now the file {got}.",
+       "name": "bikes-feedback",
+       "folder": "Work"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: More guests come by bike",
+      "Subtitle: Nadia, for the team",
+      "Slide 2",
+      "Layout: Title and Content",
+      "Title: Bikes",
+      "- In May, 80 guests came by bike",
+      "- Last year it was 45",
+      "Slide 3",
+      "Layout: Title and Content",
+      "Title: We need a place for bikes",
+      "- Buy a stand for 10 bikes",
+      "- It costs 240",
+      "[Form fb: a = This does not help; b = This helps; c = This does not help; d = This helps]",
+      "[Comment, slide 1: It is good that the answer comes first]",
+      "[Comment, slide 2: The title is only a topic. Can you write that more guests come by bike?]",
+      "[Save as bikes-feedback in Work]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Work tip: how to take feedback",
+      "note": "When somebody gives you feedback, listen and write it down. Say thank you. You do not have to explain anything, and you decide later what you change."
+     }
+    }
+   ]
+  },
+  {
+   "id": "final-quiz-and-certificate",
+   "title": "Final Quiz and Certificate",
+   "summary": "Fifteen questions about the whole course, and then your certificate.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The last steps",
+     "html": "<p>You started with a brief and a pencil. Then you built a brand template, drew your own graphics, told stories with numbers, made slides that answer, worked in a team, spoke online, checked an AI and wrote code. You did two real jobs.</p><p>Fifteen questions are left. There are one or two for each section.</p>"
+    },
+    {
+     "type": "quiz",
+     "title": "Question 1 of 15",
+     "ask": "What do you ask first when somebody wants a presentation?",
+     "options": [
+      "Who will watch it, and what must they decide?",
+      "Which colour do you like?",
+      "How many animations?",
+      "Which theme do you like, and which font?"
+     ],
+     "answer": 0,
+     "explain": "The brief comes before the first slide.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "title": "Question 2 of 15",
+     "ask": "Which title tells the story?",
+     "options": [
+      "More guests come before eight",
+      "Guests",
+      "Data for May",
+      "Our guests: numbers for May"
+     ],
+     "answer": 0,
+     "explain": "It is a short sentence with a point.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "title": "Question 3 of 15",
+     "ask": "White words stand on a colour. The contrast is 2 : 1. What do you do?",
+     "options": [
+      "Choose a darker colour",
+      "Make the slide longer",
+      "Print it",
+      "Nothing, 2 is a good number"
+     ],
+     "answer": 0,
+     "explain": "Normal text needs 4.5 : 1 or more.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "title": "Question 4 of 15",
+     "ask": "Which tool cuts one shape out of another?",
+     "options": [
+      "Subtract",
+      "Union",
+      "Intersect",
+      "Align"
+     ],
+     "answer": 0,
+     "explain": "The shape that you select first stays.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "title": "Question 5 of 15",
+     "ask": "Which chart shows step by step why the profit went down?",
+     "options": [
+      "A waterfall chart",
+      "A pie chart",
+      "A pie chart in 3-D",
+      "A road map"
+     ],
+     "answer": 0,
+     "explain": "Each step begins where the last one ended.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "title": "Question 6 of 15",
+     "ask": "What starts an effect when people click one button?",
+     "options": [
+      "A trigger",
+      "A transition",
+      "A theme",
+      "A header row"
+     ],
+     "answer": 0,
+     "explain": "The button is the trigger, and another object appears.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "title": "Question 7 of 15",
+     "ask": "Two people work in one shared file. Yesterday somebody deleted your slides. What helps?",
+     "options": [
+      "Version History",
+      "Slide Master",
+      "Format Painter",
+      "Outline View"
+     ],
+     "answer": 0,
+     "explain": "You can open an old version and copy your slides back.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "title": "Question 8 of 15",
+     "ask": "You present in Teams with PowerPoint Live. What can only you see?",
+     "options": [
+      "Your notes",
+      "The slides",
+      "Your camera picture",
+      "The title"
+     ],
+     "answer": 0,
+     "explain": "The other people see the slides, and you also see your notes.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "title": "Question 9 of 15",
+     "ask": "An AI wrote a number on your slide. Who is responsible for it?",
+     "options": [
+      "You",
+      "The AI",
+      "Nobody",
+      "The audience"
+     ],
+     "answer": 0,
+     "explain": "Check every fact in your own files.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "title": "Question 10 of 15",
+     "ask": "What does For Each s In a.Slides do?",
+     "options": [
+      "It works through all slides, one after the other",
+      "It deletes slide s",
+      "It makes one new slide at the end of the file",
+      "It ends the show"
+     ],
+     "answer": 0,
+     "explain": "It is a loop. Next s takes the next slide.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "title": "Question 11 of 15",
+     "ask": "A stranger sends you a file with macros. What do you do?",
+     "options": [
+      "Leave the macros off",
+      "Turn on all macros",
+      "Run them two times",
+      "Send the file to your team"
+     ],
+     "answer": 0,
+     "explain": "Run only code that you can read, or that you trust.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "title": "Question 12 of 15",
+     "ask": "Which three problems are errors in the Accessibility Checker?",
+     "options": [
+      "No alt text, no title, no header row",
+      "Two titles the same, a long word, a photo",
+      "Blue, green, red",
+      "Small file, big file, no file"
+     ],
+     "answer": 0,
+     "explain": "With an error, some people get nothing at all.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "title": "Question 13 of 15",
+     "ask": "How do you make a PDF for a screen reader?",
+     "options": [
+      "Create PDF/XPS with structure tags",
+      "Take a sharp photo of each slide",
+      "Print it and scan it",
+      "Make the letters blue"
+     ],
+     "answer": 0,
+     "explain": "The tags say what is a title, a list or a picture.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "title": "Question 14 of 15",
+     "ask": "A photo from an image search has no licence. May you use it?",
+     "options": [
+      "No, ask first or take another one",
+      "Yes, with small letters",
+      "Yes, everybody does it",
+      "Yes, if you write “internet”"
+     ],
+     "answer": 0,
+     "explain": "No licence means no.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "title": "Question 15 of 15",
+     "ask": "Which sentence is good feedback?",
+     "options": [
+      "The story is clear. On slide 3, please add a date.",
+      "It is bad.",
+      "Nice! I like the blue colour of your title.",
+      "I like blue."
+     ],
+     "answer": 0,
+     "explain": "What is good, where, and how to repair it.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "What next?",
+     "html": "<ul><li><strong>Use it this week.</strong> Take an old presentation of yours. Change only the titles, and show it to somebody.</li><li><strong>Collect your work.</strong> Keep your best five slides in one file. This is a portfolio, and it helps you when you look for a job.</li><li><strong>Help somebody.</strong> The best way to learn is to teach. Show a friend one thing from this course.</li><li><strong>Other courses:</strong> <a href=\"../excel-expert/index.html\">Excel Expert</a> goes deep into numbers and charts, and it has more macros.</li></ul><p>This was the last PowerPoint course. Finish this lesson to get your certificate. You can type your name and print it.</p>"
+    }
+   ],
+   "certificate": true,
+   "certificate_text": "and completed two work assignments with a brief, a story, a data chart, triggers, VBA and a final check for accessibility and permission.",
+   "certificate_note": "This is a certificate of ComputeLounge. It is not a Microsoft certificate."
+  }
+ ]
+}

@@ -9,16 +9,16 @@
    "intro": "<p>The Accessibility Checker makes a list of errors, warnings and tips. You repair them one by one.</p>",
    "terms": [
     {
-     "term": "Accessible",
-     "say": "Made so that everybody can use it, also people who cannot see or hear well."
+     "term": "Error",
+     "say": "A problem that stops some people completely."
     },
     {
-     "term": "Accessibility Checker",
-     "say": "A tool that looks for things that are hard for some people."
+     "term": "Warning",
+     "say": "A problem that makes the slides hard for many people."
     },
     {
-     "term": "Screen reader",
-     "say": "A program that reads the screen aloud to people who cannot see it."
+     "term": "Tip",
+     "say": "Something that works, but can be better."
     }
    ],
    "steps": [
@@ -210,17 +210,13 @@
     {
      "term": "Caption file",
      "say": "A text file with the words of a video and their times. Its name ends in .vtt."
-    },
-    {
-     "term": "Header row",
-     "say": "The first row of a table, with the names of the columns."
     }
    ],
    "steps": [
     "Open Notepad and write <strong>WEBVTT</strong>.",
     "Leave a line empty. Then write the times: <strong>00:00.000 --&gt; 00:04.000</strong>.",
     "Write the words under them.",
-    "Save the file with the ending <strong>.vtt</strong>.",
+    "Save it: choose <strong>All files</strong>, and type the ending <strong>.vtt</strong>.",
     "Select the video. Choose <strong>Playback</strong> &gt; <strong>Insert Captions</strong>.",
     "For a table, choose <strong>Table Design</strong> &gt; <strong>Header Row</strong>."
    ],
@@ -1032,16 +1028,16 @@
    "intro": "<p>Before you share slides, check that you may use every picture and font. Say where facts come from.</p>",
    "terms": [
     {
-     "term": "Licence",
-     "say": "The rules that say how you may use a picture, a font or a text."
+     "term": "Permission",
+     "say": "A clear yes from the person who made something."
     },
     {
-     "term": "Credit",
-     "say": "A short line that says who made something."
+     "term": "Non-commercial (NC)",
+     "say": "Not for business. You may not use it in an advert."
     },
     {
-     "term": "Creative Commons",
-     "say": "Free licences for pictures, music and texts. Some of them ask for a credit."
+     "term": "No derivatives (ND)",
+     "say": "You may use it, but you may not change it."
     }
    ],
    "steps": [

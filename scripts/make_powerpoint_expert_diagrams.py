@@ -469,6 +469,26 @@ def section_10():
     write("may-i-use-this", "May I use this? I made it: use it. A free licence such as CC BY: use it, and write the credit. Bought for this use: use it, and keep the bill. Found with a search, no licence: do not use it, ask first. A person is in the photo: ask the person too. An example of a credit: Photo, Ines Falk, CC BY 4.0", p)
 
 
+def section_11():
+    cover("section-11-work-assignments-and-certificate", "Two finished jobs and a certificate", [*slide(20, 40, 180, 116, "Honeybrook", False, 22), text(110, 124, "for managers", size=18), *slide(20, 172, 180, 116, "Clifftop", False, 22), text(110, 256, "for new staff", size=18), arrow("M212 164H258", width=6), rect(270, 60, 190, 210, "#fffbeb", "#b45309", 5), text(365, 106, "Certificate", size=26, bold=True), rect(292, 126, 146, 2, "#b45309", "#b45309", 1), text(365, 168, "Your name", size=22), f'<circle cx="365" cy="222" r="28" fill="#b45309"/>', text(365, 232, "\u2713", size=30, bold=True, fill="#ffffff"), text(240, 322, "Real jobs, real marks", size=23, bold=True)])
+    p = [head("Five questions, 25 marks")]
+    for k, (a, b) in enumerate([("1. The job", "Is it what the client asked for?"), ("2. The story", "Do the titles tell it? Is the answer first?"), ("3. The slides", "Clear, calm, and in the right colours?"), ("4. For all", "Titles, alt text, strong colours, permission?"), ("5. The file", "Tested, with a good name, in the right place?")]):
+        y = 58 + k * 80
+        p += [box(20, y, 600, 70, [BLUE, GREEN, AMBER, RED, BLUE][k]), left(38, y + 44, a, 23, bold=True), left(210, y + 44, b, 20)]
+    write("how-your-work-is-marked", "Five questions, 5 marks for each. 1 The job: is it what the client asked for? 2 The story: do the titles tell it, and is the answer first? 3 The slides: clear, calm, and in the right colours? 4 For all: titles, alt text, strong colours, permission? 5 The file: tested, with a good name, in the right place?", p)
+    p = [head("Good feedback has four parts")]
+    for k, (a, b, c) in enumerate([("What is good", "\u201cYour titles tell the story.\u201d", GREEN), ("Where", "\u201cOn slide 3 ...\u201d", BLUE), ("What is not clear yet", "\u201c... I do not see the date.\u201d", AMBER), ("How to repair it", "\u201cWrite it in the last line.\u201d", GREEN)]):
+        y = 58 + k * 78
+        p += [box(20, y, 600, 66, c), left(38, y + 41, a, 22, bold=True), left(300, y + 41, b, 21)]
+    p += [box(20, 382, 292, 80, RED), text(166, 414, "Not: \u201cIt is boring.\u201d", size=21, bold=True), text(166, 444, "Nobody can repair this", size=19), box(328, 382, 292, 80, GREEN), text(474, 414, "Talk about the slide,", size=21, bold=True), text(474, 444, "not about the person", size=21)]
+    write("feedback-in-four-parts", "Good feedback has four parts. What is good: your titles tell the story. Where: on slide 3. What is not clear yet: I do not see the date. How to repair it: write it in the last line. Not: it is boring, nobody can repair this. Talk about the slide, not about the person", p)
+    p = [head("Your way through a job")]
+    for k, (t, m, c) in enumerate([("Read the brief two times", "5 min", BLUE), ("Titles first: the story", "10 min", GREEN), ("Numbers, pictures, buttons", "20 min", AMBER), ("Final check", "10 min", RED), ("Save, close, open again", "5 min", BLUE)]):
+        y = 58 + k * 82
+        p += [box(60, y, 520, 58, c), left(80, y + 37, t, 22, bold=True), left(470, y + 37, m, 21)] + ([arrow(f"M320 {y + 58}V{y + 81}", width=2)] if k < 4 else [])
+    write("the-way-through-a-job", "Your way through a job in five steps. Read the brief two times, 5 minutes. Titles first: the story, 10 minutes. Numbers, pictures, buttons, 20 minutes. Final check, 10 minutes. Save, close, open again, 5 minutes", p)
+
+
 for _n in range(1, 12):
     if f"section_{_n}" in globals():
         globals()[f"section_{_n}"]()

@@ -386,7 +386,7 @@
       },
       {
        "code": "3 : 1",
-       "say": "For big text, from 24 pt, or 18.5 pt in bold"
+       "say": "For big text: from 18 pt, or from 14 pt in bold"
       },
       {
        "code": "#5b3216",
@@ -401,7 +401,7 @@
       "Nothing: they are the same colour",
       "Black on white",
       "Very clear words",
-      "Two very different colours"
+      "Two colours that are very different"
      ],
      "answer": 0,
      "explain": "1 : 1 is no difference at all. Black on white is 21 : 1, the biggest one.",
@@ -470,7 +470,7 @@
      "ask": "The company loves Foam and wants titles in this colour on white. What do you say?",
      "options": [
       "Many people cannot read it. Use Bean, and Foam for a line",
-      "Yes, the company decides everything",
+      "Yes, the company decides, and people will get used to it",
       "Make the titles in capitals",
       "Use Foam, but add a shadow"
      ],
@@ -755,7 +755,7 @@
       "Your font is not on that computer",
       "The projector is broken",
       "The file is too old",
-      "Somebody changed the title"
+      "The projector there is too small"
      ],
      "answer": 0,
      "explain": "Another font took its place, and it is wider.",
@@ -1157,15 +1157,11 @@
     {
      "type": "learn",
      "title": "Oops, I moved it",
-     "html": "<p>You want to click a text box, and you drag the logo by accident. A lock prevents this.</p><!--term--><!--term-->",
+     "html": "<p>You want to click a text box, and you drag the logo by accident. A lock prevents this.</p><!--term-->",
      "terms": [
       {
        "word": "Lock",
        "say": "The setting that stops an object from being moved, resized or deleted."
-      },
-      {
-       "word": "Selection Pane",
-       "say": "A list of all the objects on a slide. You can name, hide and lock them there."
       }
      ],
      "image": {
@@ -1649,7 +1645,7 @@
       "One sentence: what do we see here?",
       "Click to add text",
       "Text",
-      "Please write something good"
+      "Please write something good here"
      ],
      "answer": 0,
      "explain": "It says what to write and how long it may be.",
@@ -2065,7 +2061,7 @@
      "ask": "Why are sample slides better than a list of rules?",
      "options": [
       "People can copy them and only change the words",
-      "They make the file bigger",
+      "They look nice, so nobody has to read the rules",
       "They need no logo",
       "Nobody has to save the file"
      ],
@@ -2193,7 +2189,7 @@
      "ask": "The template changes twice a year. How do people get the newest version?",
      "options": [
       "It is in one shared place, and has a version date",
-      "Everybody keeps an old copy",
+      "Everybody keeps a copy and looks for news",
       "You print it",
       "You tell nobody"
      ],
@@ -2553,15 +2549,11 @@
     {
      "type": "learn",
      "title": "Do not start again",
-     "html": "<p>You get a file with six fonts, pink titles and a stretched logo. You do not have to make it new. In the right order, the repair takes ten minutes.</p><!--term--><!--term-->",
+     "html": "<p>You get a file with six fonts, pink titles and a stretched logo. You do not have to make it new. In the right order, the repair takes ten minutes.</p><!--term-->",
      "terms": [
       {
        "word": "On brand",
        "say": "It follows the brand guide."
-      },
-      {
-       "word": "Reset",
-       "say": "The command that brings a slide back to the look of its layout."
       }
      ],
      "image": {
@@ -3110,7 +3102,7 @@
       "Big titles, but not normal text",
       "All text",
       "Nothing at all",
-      "Only for notes"
+      "Small text, but not titles"
      ],
      "answer": 0,
      "explain": "Big text needs 3 : 1. Normal text needs 4.5 : 1.",
@@ -3146,7 +3138,7 @@
       "Embed the font in the file",
       "Lock the text",
       "Use capitals",
-      "Save it two times"
+      "Write the name of the font"
      ],
      "answer": 0,
      "explain": "Then the font travels inside the file, if its licence allows it.",

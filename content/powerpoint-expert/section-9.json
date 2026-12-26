@@ -51,7 +51,7 @@
      "options": [
       "It is a program, so it can also delete files",
       "It makes the slides too bright",
-      "It costs money each time",
+      "It costs money each time that you run it",
       "It works only at night"
      ],
      "answer": 0,
@@ -110,11 +110,11 @@
     {
      "type": "quiz",
      "title": "Predict the result",
-     "ask": "Windows shows a red bar: “Microsoft has blocked macros from running because the source of this file is untrusted.” What do you do?",
+     "ask": "PowerPoint shows a red bar: “Microsoft has blocked macros from running because the source of this file is untrusted.” What do you do?",
      "options": [
       "Leave it blocked, and ask the sender in another way",
       "Turn off all the protection",
-      "Click everything until it works",
+      "Click all the buttons until the macro works",
       "Send the file to a friend"
      ],
      "answer": 0,
@@ -507,7 +507,7 @@
      "options": [
       "It is gone: a .pptx cannot keep macros",
       "It runs faster",
-      "It goes to another computer",
+      "It stays, but only you can see it",
       "It becomes a picture"
      ],
      "answer": 0,
@@ -2207,7 +2207,7 @@
       "VBA then finds names with a spelling mistake",
       "The code runs in colour",
       "The file becomes smaller",
-      "The macro starts alone"
+      "The macro then starts without a click"
      ],
      "answer": 0,
      "explain": "Without it, VBA thinks that a wrong name is a new variable. The macro fails later, in a strange way.",
@@ -2300,7 +2300,7 @@
      "ask": "Compile finds no mistakes. Is the result sure to be right?",
      "options": [
       "No, you must still look at the slides",
-      "Yes, always",
+      "Yes, Compile also checks the design",
       "Yes, on Mondays",
       "No, the code never runs"
      ],
@@ -2967,7 +2967,7 @@
      "ask": "Where do you write Dim score As Long, so that the score is not lost?",
      "options": [
       "At the top of the module, before the first Sub",
-      "Inside every Sub",
+      "Inside every Sub that uses the score",
       "On the last slide",
       "After End Sub"
      ],
@@ -3466,7 +3466,7 @@
       "Close it, and do not turn it on",
       "Click it quickly",
       "Turn on all macros",
-      "Send it to your boss"
+      "Click it, but only one time"
      ],
      "answer": 0,
      "explain": "This is the oldest trick with macros.",
@@ -3500,7 +3500,7 @@
      "ask": "What does the loop do? For Each s In a.Slides",
      "options": [
       "It takes every slide, one after the other",
-      "It makes a new slide",
+      "It makes a new slide for every title",
       "It counts to 10",
       "It deletes all the slides"
      ],
@@ -3514,7 +3514,7 @@
      "options": [
       "Option Explicit and Compile",
       "Run it 10 times",
-      "Print the slides",
+      "Debug.Print and Alt + F8",
       "Ask the audience"
      ],
      "answer": 0,
@@ -3526,7 +3526,7 @@
      "ask": "A variable keeps its value between two clicks. Where is its Dim line?",
      "options": [
       "At the top of the module",
-      "Inside the Sub",
+      "Inside the second Sub",
       "In the notes",
       "On the slide"
      ],

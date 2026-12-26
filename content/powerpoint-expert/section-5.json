@@ -45,7 +45,7 @@
      "ask": "A text has the effect Appear. Its trigger is the button “Price”. You click on an empty place of the slide. What happens?",
      "options": [
       "Not this effect: maybe the next slide comes",
-      "The text appears",
+      "The text appears, because you clicked",
       "The button disappears",
       "The show ends"
      ],
@@ -122,7 +122,7 @@
      "ask": "You choose the price as the trigger for its own Appear. What is the problem?",
      "options": [
       "The price is hidden, so nobody can click it",
-      "The price appears two times",
+      "The price appears two times, one after the other",
       "The file gets too big",
       "There is no problem"
      ],
@@ -526,7 +526,7 @@
      "ask": "The first effect of a text is Disappear. Is the text there at the start?",
      "options": [
       "Yes, because an exit needs something that is there",
-      "No, it is always hidden",
+      "No, an object with an effect is always hidden",
       "Only on Mondays",
       "Only in the notes"
      ],
@@ -814,7 +814,7 @@
      "ask": "You click the tab Strong. Which two things must happen?",
      "options": [
       "The page Strong comes and the page Mild goes",
-      "Both pages come",
+      "The page Mild comes and Strong stays",
       "The slide changes two times",
       "The tab Strong goes away"
      ],
@@ -1074,7 +1074,7 @@
      "ask": "A hot spot has No fill, and not 100% transparency. What happens when people click in its middle?",
      "options": [
       "Nothing, because there is no surface to click",
-      "It works better",
+      "It works better, because it is lighter",
       "The map goes away",
       "PowerPoint closes"
      ],
@@ -1496,7 +1496,7 @@
       "Too cold for coffee. Try again.",
       "Wrong!!!",
       "No.",
-      "Haha"
+      "Wrong. You did not listen!"
      ],
      "answer": 0,
      "explain": "It says why the answer is wrong, and gives a second chance.",
@@ -1636,7 +1636,7 @@
      "options": [
       "Turn off On Mouse Click in Transitions for this slide",
       "Make the buttons smaller",
-      "Tell everybody not to click",
+      "Tell everybody not to click beside the buttons",
       "Delete the next slide"
      ],
      "answer": 0,
@@ -1998,7 +1998,7 @@
      "ask": "Who starts the effect with On Bookmark?",
      "options": [
       "The video, when it gets to the bookmark",
-      "A click on the text",
+      "A click on the text during the video",
       "The next slide",
       "The mouse pointer"
      ],
@@ -2078,7 +2078,7 @@
       "This part does not play, so the effect does not start",
       "The effect starts at the end",
       "The video gets longer",
-      "The bookmark moves to second 8"
+      "The bookmark moves with the cut and starts at second 8"
      ],
      "answer": 0,
      "explain": "Trim the video first. Then set the bookmarks.",
@@ -2458,7 +2458,7 @@
      "ask": "There is no Home button on slide 3 of a kiosk show. What does the next visitor see?",
      "options": [
       "Slide 3, and cannot leave it",
-      "The start slide",
+      "The start slide, as always",
       "A black screen",
       "An error message"
      ],
@@ -2823,7 +2823,7 @@
      "ask": "How do you make a hot spot on a picture?",
      "options": [
       "A shape with 100% transparency and a link",
-      "A shape with No fill",
+      "A shape with No fill and a black line",
       "A text box with the word click",
       "A second picture"
      ],
@@ -2837,7 +2837,7 @@
      "options": [
       "The right moment of a video",
       "A double-click",
-      "The end of the show",
+      "A click at the end of the show",
       "The Enter key"
      ],
      "answer": 0,
