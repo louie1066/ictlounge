@@ -11,16 +11,16 @@
      "html": "<p>In every big audience, some people do not see well, some do not hear well, and some cannot tell red from green. You often do not know who. Good slides work for all of them, and they are better for everybody else too.</p><!--term--><!--term--><!--term-->",
      "terms": [
       {
-       "word": "Accessible",
-       "say": "Made so that everybody can use it, also people who cannot see or hear well."
+       "word": "Error",
+       "say": "A problem that stops some people completely."
       },
       {
-       "word": "Accessibility Checker",
-       "say": "A tool that looks for things that are hard for some people."
+       "word": "Warning",
+       "say": "A problem that makes the slides hard for many people."
       },
       {
-       "word": "Screen reader",
-       "say": "A program that reads the screen aloud to people who cannot see it."
+       "word": "Tip",
+       "say": "Something that works, but can be better."
       }
      ],
      "image": {
@@ -163,7 +163,7 @@
      "ask": "A picture has the alt text “picture1.png”. Does this help people?",
      "options": [
       "No, it says nothing about the picture",
-      "Yes, there is some alt text",
+      "Yes, because there is some alt text",
       "Yes, if the picture is small",
       "No, alt text is never useful"
      ],
@@ -189,7 +189,7 @@
     {
      "type": "code",
      "title": "Find the mistake: the first day",
-     "html": "<p>These slides are for new staff. One of them uses a screen reader.</p><ol><li>Open <strong>Accessibility</strong>. There are two errors.</li><li>Write alt text for the picture: three words or more, with the word <strong>coffee</strong>.</li><li>Give slide 2 the title <strong>Before you start</strong>.</li></ol>",
+     "html": "<p>These slides are for new staff. One of them uses a screen reader, a program that reads the screen aloud.</p><ol><li>Open <strong>Accessibility</strong>. There are two errors.</li><li>Write alt text for the picture: three words or more, with the word <strong>coffee</strong>.</li><li>Give slide 2 the title <strong>Before you start</strong>.</li></ol>",
      "deck": {
       "slides": [
        {
@@ -435,15 +435,11 @@
     {
      "type": "learn",
      "title": "A video without a sound",
-     "html": "<p>Watch a video in a bus, without headphones. Do you understand it? This is every day for people who cannot hear. Captions help them, and they help you in the bus.</p><!--term--><!--term-->",
+     "html": "<p>Watch a video in a bus, without headphones. Do you understand it? This is every day for people who cannot hear. Captions help them, and they help you in the bus.</p><!--term-->",
      "terms": [
       {
        "word": "Caption file",
        "say": "A text file with the words of a video and their times. Its name ends in .vtt."
-      },
-      {
-       "word": "Header row",
-       "say": "The first row of a table, with the names of the columns."
       }
      ],
      "image": {
@@ -481,7 +477,7 @@
       ".mp3"
      ],
      "answer": 0,
-     "explain": "You can write it in Notepad. Save it with the ending .vtt.",
+     "explain": "You can write it in Notepad. When you save, choose All files and type the ending .vtt yourself.",
      "pos": 3
     },
     {
@@ -524,7 +520,7 @@
     {
      "type": "learn",
      "title": "Why does a table need a header?",
-     "html": "<p>A screen reader reads a table cell by cell: “Peru, 12, Rwanda, 11”. Twelve what? With a header row, it can say: “Minutes: 12”.</p><p>Try it: click the table and turn on <strong>Header Row</strong>.</p>",
+     "html": "<p>A screen reader reads a table cell by cell: “Peru, 12, Rwanda, 11”. Twelve what? With a header row (the first row, with the names of the columns), it can say: “Minutes: 12”.</p><p>Try it: click the table and turn on <strong>Header Row</strong>.</p>",
      "deck": {
       "slides": [
        {
@@ -572,7 +568,7 @@
      "options": [
       "Nothing: for the computer, it is a normal row",
       "That the row is a header",
-      "That the row is important",
+      "That the row is blue and important",
       "The colour of the row"
      ],
      "answer": 0,
@@ -834,7 +830,7 @@
      "ask": "What do tags in a PDF do?",
      "options": [
       "They say what is a title, a list or a picture",
-      "They make the colours brighter",
+      "They make the colours and the pictures brighter",
       "They show the price",
       "They lock the file"
      ],
@@ -1495,7 +1491,7 @@
      "ask": "You compress the pictures to 96 ppi and save. Next month, you want to print a big poster from the same file. What happens?",
      "options": [
       "The photos look bad, and you cannot get the quality back",
-      "PowerPoint makes them sharp again",
+      "PowerPoint makes them sharp again before you print them",
       "Nothing, the print is perfect",
       "The photos are gone"
      ],
@@ -2115,19 +2111,19 @@
     {
      "type": "learn",
      "title": "It was in the image search",
-     "html": "<p>A café put a nice photo on its menu. It came from an image search. Three weeks later, a letter came: please pay. “I found it on the internet” is not permission. Somebody made the photo, and that person decides.</p><!--term--><!--term--><!--term-->",
+     "html": "<p>A café put a nice photo on its menu. It came from an image search. Three weeks later, a letter came: please pay. “I found it on the internet” is not permission. Somebody made the photo, and that person decides. The rules are in the <strong>licence</strong>. Creative Commons (CC) licences are free, but each one has its own rules.</p><!--term--><!--term--><!--term-->",
      "terms": [
       {
-       "word": "Licence",
-       "say": "The rules that say how you may use a picture, a font or a text."
+       "word": "Permission",
+       "say": "A clear yes from the person who made something."
       },
       {
-       "word": "Credit",
-       "say": "A short line that says who made something."
+       "word": "Non-commercial (NC)",
+       "say": "Not for business. You may not use it in an advert."
       },
       {
-       "word": "Creative Commons",
-       "say": "Free licences for pictures, music and texts. Some of them ask for a credit."
+       "word": "No derivatives (ND)",
+       "say": "You may use it, but you may not change it."
       }
      ],
      "image": {
@@ -2247,7 +2243,7 @@
      "ask": "You write under a photo: “Photo: internet”. Is this a good credit?",
      "options": [
       "No, it names no person and no licence",
-      "Yes, it says where it is from",
+      "Yes, it says where the photo is from",
       "Yes, if the letters are small",
       "No, a credit must be red"
      ],
@@ -2611,7 +2607,7 @@
       "The PDF tells a screen reader what is a title or a list",
       "It makes the PDF smaller",
       "It adds a password",
-      "It prints two slides on a page"
+      "It puts a password on every title in the PDF"
      ],
      "answer": 0,
      "explain": "It is in the options of Create PDF/XPS.",

@@ -45,7 +45,7 @@
      "ask": "Your slides are beautiful, but they do not answer the question of the client. What happens?",
      "options": [
       "You lose marks for the job, and the client is not happy",
-      "You get full marks",
+      "You get full marks, because beautiful slides are enough",
       "The client does not see it",
       "You must add more pictures"
      ],
@@ -169,7 +169,7 @@
      "options": [
       "Before you start, and again at the end",
       "Only at the end",
-      "Only when you lose marks",
+      "Only if somebody gives you a low mark",
       "After the talk"
      ],
      "answer": 0,
@@ -1529,8 +1529,9 @@
     {
      "type": "learn",
      "title": "Look back at your work",
-     "html": "<p>Play your training one more time. Click fast, and click in the wrong places too. Does everything still work?</p><p>If you have PowerPoint, the practice file for this job is on the course page.</p>",
-     "after": "<p>You have finished both jobs. That is real work, and you did it.</p>"
+     "html": "<p>Play your training one more time. Click fast, and click in the wrong places too. Does everything still work?</p><p>If you have PowerPoint, download <strong>Practice file 2</strong> and do the same job there.</p>",
+     "after": "<p>You have finished both jobs. That is real work, and you did it.</p>",
+     "practice": true
     }
    ]
   },
@@ -1589,7 +1590,7 @@
       "Your story is clear. On slide 3, I do not see who does it. Can you add a name?",
       "Slide 3 is wrong.",
       "You never write names!",
-      "Very nice, thank you."
+      "Very nice, thank you. I like it, and I have no questions about it at all."
      ],
      "answer": 0,
      "explain": "It has all four parts, and it is kind.",
@@ -1993,7 +1994,7 @@
       "Who will watch it, and what must they decide?",
       "Which colour do you like?",
       "How many animations?",
-      "Which font?"
+      "Which theme do you like, and which font?"
      ],
      "answer": 0,
      "explain": "The brief comes before the first slide.",
@@ -2007,7 +2008,7 @@
       "More guests come before eight",
       "Guests",
       "Data for May",
-      "Our topic today"
+      "Our guests: numbers for May"
      ],
      "answer": 0,
      "explain": "It is a short sentence with a point.",
@@ -2034,7 +2035,7 @@
      "options": [
       "Subtract",
       "Union",
-      "Group",
+      "Intersect",
       "Align"
      ],
      "answer": 0,
@@ -2048,7 +2049,7 @@
      "options": [
       "A waterfall chart",
       "A pie chart",
-      "A slope chart",
+      "A pie chart in 3-D",
       "A road map"
      ],
      "answer": 0,
@@ -2118,7 +2119,7 @@
      "options": [
       "It works through all slides, one after the other",
       "It deletes slide s",
-      "It makes one new slide",
+      "It makes one new slide at the end of the file",
       "It ends the show"
      ],
      "answer": 0,
@@ -2159,7 +2160,7 @@
      "ask": "How do you make a PDF for a screen reader?",
      "options": [
       "Create PDF/XPS with structure tags",
-      "Take a photo of the slide",
+      "Take a sharp photo of each slide",
       "Print it and scan it",
       "Make the letters blue"
      ],
@@ -2175,7 +2176,7 @@
       "No, ask first or take another one",
       "Yes, with small letters",
       "Yes, everybody does it",
-      "Yes, if you crop it"
+      "Yes, if you write “internet”"
      ],
      "answer": 0,
      "explain": "No licence means no.",
@@ -2188,7 +2189,7 @@
      "options": [
       "The story is clear. On slide 3, please add a date.",
       "It is bad.",
-      "Nice!",
+      "Nice! I like the blue colour of your title.",
       "I like blue."
      ],
      "answer": 0,

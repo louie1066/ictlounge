@@ -156,7 +156,7 @@
      "ask": "You choose “Anyone with the link can edit”. Who can change your slides?",
      "options": [
       "Everybody who gets the link, even from somebody else",
-      "Only the people you know",
+      "Only the people who got the link from you",
       "Only you",
       "Nobody"
      ],
@@ -516,7 +516,7 @@
      "options": [
       "Somebody changed it, and you have not seen it yet",
       "The slide is hidden",
-      "The slide has a video",
+      "The slide has a video that you have not played yet",
       "There is a mistake"
      ],
      "answer": 0,
@@ -601,7 +601,7 @@
      "ask": "Emil deletes a picture and writes new notes. Does PowerPoint mark this for you?",
      "options": [
       "No, so Emil should tell the team",
-      "Yes, with two blue dots",
+      "Yes, the slide gets two blue dots",
       "Yes, by email",
       "Only on Mondays"
      ],
@@ -1009,7 +1009,7 @@
      "options": [
       "The work of the others is lost",
       "Everybody is happy",
-      "Both versions stay",
+      "Both versions stay in the file",
       "Nothing"
      ],
      "answer": 0,
@@ -1256,7 +1256,7 @@
      "ask": "Only one slide is missing. The other slides have new and good changes. What do you do?",
      "options": [
       "Open the old version and copy this one slide",
-      "Restore the old version",
+      "Restore the old version of the whole file",
       "Start again",
       "Ask everybody to stop working"
      ],
@@ -1392,7 +1392,7 @@
      "ask": "You restore the version of Monday. Then you see that this was wrong. Can you go back?",
      "options": [
       "Yes, the version before is in the list too",
-      "No, it is gone for ever",
+      "No, the newer version is gone for ever",
       "Only with a password",
       "Only on Mondays"
      ],
@@ -1721,15 +1721,11 @@
     {
      "type": "learn",
      "title": "It happens to everybody",
-     "html": "<p>Emil did not get the link, so he worked on an old copy. Now you have two files, and both have something good. The old button <strong>Compare</strong> is gone. But you do not need it.</p><!--term--><!--term-->",
+     "html": "<p>Emil did not get the link, so he worked on an old copy. Now you have two files, and both have something good. The old button <strong>Compare</strong> is gone. But you do not need it.</p><!--term-->",
      "terms": [
       {
        "word": "Arrange All",
        "say": "The command that shows two files side by side."
-      },
-      {
-       "word": "Reuse Slides",
-       "say": "The command that copies slides from another file."
       }
      ],
      "image": {
@@ -1760,7 +1756,7 @@
       "The one with more good slides, and bring the rest over",
       "The one with the longer name",
       "Both, one after the other",
-      "A new empty one"
+      "A new empty one, and write all the slides again"
      ],
      "answer": 0,
      "explain": "This way you have the least work.",
@@ -1850,7 +1846,7 @@
      "options": [
       "Bring the other one over, compare, and keep the better one",
       "Delete both",
-      "Keep both in the final version",
+      "Keep both in the final version, one after the other",
       "Send both to the client"
      ],
      "answer": 0,
@@ -2158,7 +2154,7 @@
       "Then the files are in the right order in the folder",
       "Because it looks nice",
       "PowerPoint needs it",
-      "To make the name longer"
+      "Then nobody can open the file by accident"
      ],
      "answer": 0,
      "explain": "2026-05-12 comes after 2026-04-30. With 12-05-2026, the order is wrong.",
@@ -2252,7 +2248,7 @@
      "ask": "Your team makes the same slide “Who we are” again and again. What helps?",
      "options": [
       "A slide library: one good slide in a shared folder",
-      "A longer meeting",
+      "A longer meeting about the slide every month",
       "Bigger screens",
       "A new font"
      ],
@@ -2549,7 +2545,7 @@
      "ask": "Where must a file be, so that several people can work in it at the same time?",
      "options": [
       "On OneDrive or SharePoint",
-      "On a USB stick",
+      "On a USB stick for everybody",
       "In an email",
       "On paper"
      ],
@@ -2563,7 +2559,7 @@
      "options": [
       "Two people changed the same thing in different ways",
       "Two people like different colours",
-      "Two files have the same size",
+      "Two people changed different slides at the same time",
       "The internet is slow"
      ],
      "answer": 0,
@@ -2596,7 +2592,7 @@
      "options": [
       "2026-07-01_wedding_v02",
       "wedding FINAL new",
-      "aaa",
+      "wedding_new_FINAL_really",
       "01.07.26 wedding"
      ],
      "answer": 0,
@@ -2608,7 +2604,7 @@
      "ask": "The client says: “Looks nice!” Is this a sign-off?",
      "options": [
       "No, ask for a clear yes to this version",
-      "Yes, start printing",
+      "Yes, it means that you can print",
       "Yes, if it is Friday",
       "No, clients never decide"
      ],

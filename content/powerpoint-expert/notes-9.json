@@ -370,7 +370,7 @@
      }
     },
     "explain": [
-     "Dim makes four names.",
+     "Dim makes three names.",
      "Set puts an object behind a name.",
      "MsgBox shows the words."
     ]
@@ -1416,7 +1416,7 @@
    "mistakes": [
     {
      "wrong": "Dim score inside each Sub",
-     "why": "Every macro has its own new score, so it is always 1.",
+     "why": "Every macro has its own new score, so the points are lost.",
      "right": "Dim score at the top"
     }
    ],

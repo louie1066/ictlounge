@@ -8,7 +8,7 @@
     {
      "type": "learn",
      "title": "What you need for this section",
-     "html": "<p><strong>You need nothing.</strong> All the ideas and answers on these pages are ready examples from this course. Nothing that you write goes to an AI.</p><p>In real life, Designer needs Microsoft 365 or PowerPoint for the web. Copilot needs a special plan. Read this section also if you never use them: the last two lessons are for every AI.</p>"
+     "html": "<p><strong>You need nothing.</strong> All the ideas and answers on these pages are ready examples from this course. Nothing that you write goes to an AI.</p><p>In real life, Designer needs Microsoft 365 or PowerPoint for the web. Copilot needs a special plan. Read this section also if you never use them: Lessons 3 and 4 are for every AI.</p>"
     },
     {
      "type": "learn",
@@ -169,7 +169,7 @@
      "ask": "Your company has a brand guide. All the ideas have other colours. What do you do?",
      "options": [
       "Say no, and keep the company template",
-      "Take the nicest colours",
+      "Take the idea with the nicest colours",
       "Mix both",
       "Ask the audience"
      ],
@@ -674,7 +674,7 @@
       "Write what to change: “Shorter. 3 slides, no welcome slide”",
       "Delete everything and give up",
       "Send the same request again",
-      "Correct all 12 slides by hand"
+      "Correct all 12 slides by hand, and never ask again"
      ],
      "answer": 0,
      "explain": "You can talk to an AI in several steps. Each step makes it better.",
@@ -982,15 +982,11 @@
     {
      "type": "learn",
      "title": "It sounds so sure",
-     "html": "<p>An AI never says “I think”. It writes a wrong number as nicely as a right one. That is dangerous, because we believe good sentences. So check every fact, also when it sounds right.</p><!--term--><!--term-->",
+     "html": "<p>An AI never says “I think”. It writes a wrong number as nicely as a right one. That is dangerous, because we believe good sentences. So check every fact, also when it sounds right.</p><!--term-->",
      "terms": [
       {
        "word": "Invented fact",
        "say": "Something that an AI writes as if it was true, but it is not."
-      },
-      {
-       "word": "Source",
-       "say": "The place where a fact comes from."
       }
      ],
      "image": {
@@ -1019,7 +1015,7 @@
      "ask": "An AI writes: “A study from 2025 shows that coffee makes people 30 percent faster.” There is no link. What do you do?",
      "options": [
       "Look for the study, and leave the sentence out if you do not find it",
-      "Use it, because it has a number",
+      "Use it, because a sentence with a number is always true",
       "Write “experts say”",
       "Change 30 to 25"
      ],
@@ -1336,7 +1332,7 @@
       "No, the rules are only for the tool that the company has checked",
       "Yes, all AIs are the same",
       "Yes, because it is free",
-      "Yes, if nobody sees it"
+      "Yes, one tool is allowed, so all the others are too"
      ],
      "answer": 0,
      "explain": "Free tools can keep what you write. Ask first.",
@@ -1421,7 +1417,7 @@
      "ask": "You want help with a difficult letter to a guest. How do you ask the AI?",
      "options": [
       "Without the name and the address: “a guest is angry because ...”",
-      "With the full letter and all the data",
+      "With the full letter, so that the AI knows everything",
       "With a photo of the guest",
       "Not at all, it is forbidden everywhere"
      ],
@@ -1683,7 +1679,7 @@
       "3 slides about our new menu for our guests, so that they try it, only from menu.docx",
       "Make something nice about food",
       "Presentation, please, quick",
-      "Everything about our menu"
+      "A long and beautiful presentation with everything about our new menu"
      ],
      "answer": 0,
      "explain": "It has all five parts.",
