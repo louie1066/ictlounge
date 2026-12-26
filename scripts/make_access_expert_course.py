@@ -27,7 +27,8 @@ PICS = {   # section: (file name, alt text, what is drawn). 480 x 340, text 16 o
     11: ("section-11-exam", "A practice exam with a clock of 50 minutes and a certificate", [rect(26, 24, 236, 286, "#ffffff", LINE, 3, 6), text(144, 60, "Practice Exam", 22, bold=True, fill=AC), *[x for k, n in enumerate(["Tables", "Queries", "Forms", "Reports"]) for x in (*tick(60, 104 + k * 52, 17), text(90, 111 + k * 52, n, 21, "start"))], f'<circle cx="372" cy="92" r="60" fill="{PALE}" stroke="{AC}" stroke-width="5"/>', text(372, 90, "50", 32, bold=True), text(372, 114, "minutes", 17), box(290, 184, 166, 118, AMBER, 8, 3), text(373, 226, "Certificate", 22, bold=True), text(373, 274, "\u2605", 38, fill="#b45309")]),
 }
 DATA = {1: ["donations.xlsx", "food-bank-2026.accdb"]}   # the files to link to or import from
-TEXT = {1: "It has the two tables of the project. Put it in one folder with the other two files. Then link, import and tidy up as in the project."}   # what to do with the practice files of a section
+TEXT = {1: "It has the two tables of the project. Put it in one folder with the other two files. Then link, import and tidy up as in the project.",
+        2: "It has the table Orders of the project. First make a simple form and a report from it. Then finish them as in the project. Use a small picture of your own as the logo."}   # what to do with the practice files of a section
 PRACTICE = {n: {"file": f"section-{n}-practice.accdb", **({"data": DATA[n]} if n in DATA else {}), **({"code": f"section-{n}-code.txt", "code_name": "SQL" if n in (3, 4) else "VBA code"} if (FILES / f"section-{n}-code.txt").exists() else {}), "answer": f"section-{n}-model-answer.pdf", "text": t}
             for n, t in TEXT.items() if (FILES / f"section-{n}-practice.accdb").exists()}   # scripts/make_access_expert_practice.py makes the files
 SECTIONS = [
