@@ -243,16 +243,16 @@ def section_7():
         box(314, 60, 150, 96, AMBER, rx=9), left(328, 90, "Ana", 20, bold=True), left(328, 118, "Is this still", 19), left(328, 142, "enough?", 19), box(334, 170, 130, 74, BLUE, rx=9), left(348, 200, "You", 20, bold=True), left(348, 228, "Yes, it is.", 19)])
     write("comment-parts", "A comment belongs to the words 10 pm. The box shows who wrote it, the question, the reply and the button Reply", [
         head("A comment talks about the text"), sheet(24, 64, 280, 240, True), left(44, 108, "Hall Rules", 25, bold=True), *rows(44, 130, 236, 2), left(44, 194, "The hall closes at", 20), rect(212, 173, 62, 30, "#fdecc8", AMBER[1], 2, 3), left(218, 194, "10 pm", 20), *rows(44, 220, 236, 3),
-        box(356, 64, 260, 240, AMBER, rx=10), left(376, 98, "Ana", 22, bold=True), left(376, 128, "Why not 11 pm?", 21), line(376, 146, 596, 146, "#cbd5e1", 2), left(394, 180, "You", 22, bold=True), left(394, 210, "The neighbors", 21), left(394, 236, "asked for this.", 21), box(376, 254, 104, 38, BLUE, rx=6), text(428, 280, "Reply", 20, bold=True), arrow(286, 186, 348, 160),
+        box(356, 64, 260, 240, AMBER, rx=10), left(376, 98, "Ana", 22, bold=True), left(376, 128, "Why not 11 pm?", 21), line(376, 146, 596, 146, "#cbd5e1", 2), left(394, 180, "You", 22, bold=True), left(394, 210, "The neighbours", 21), left(394, 236, "asked for this.", 21), box(376, 254, 104, 38, BLUE, rx=6), text(428, 280, "Reply", 20, bold=True), arrow(286, 186, 348, 160),
         *card(24, 324, 288, 134, BLUE, "The text stays", "A comment changes no word", "of the document."), *card(328, 324, 288, 134, GREEN, "Ask and answer", "The reply is under the", "question, so everybody", "can read both.")])
-    write("resolve-or-delete", "Resolve: the comment turns gray and stays in the document. Delete: the comment is gone", [
-        head("Resolve or delete?"), *card(24, 62, 284, 250, GREEN, "Resolve thread"), box(50, 114, 232, 88, ("#f1f5f9", "#94a3b8"), rx=8), left(66, 146, "Ana: Why not 11 pm?", 20, fill="#64748b"), left(66, 178, "Resolved", 20, bold=True, fill="#64748b"), left(44, 240, "The question is answered.", 20), left(44, 268, "The comment turns gray.", 20), left(44, 296, "You can open it again.", 20),
+    write("resolve-or-delete", "Resolve: the comment turns grey and stays in the document. Delete: the comment is gone", [
+        head("Resolve or delete?"), *card(24, 62, 284, 250, GREEN, "Resolve thread"), box(50, 114, 232, 88, ("#f1f5f9", "#94a3b8"), rx=8), left(66, 146, "Ana: Why not 11 pm?", 20, fill="#64748b"), left(66, 178, "Resolved", 20, bold=True, fill="#64748b"), left(44, 240, "The question is answered.", 20), left(44, 268, "The comment turns grey.", 20), left(44, 296, "You can open it again.", 20),
         *card(332, 62, 284, 250, RED, "Delete thread"), rect(358, 114, 232, 88, "#ffffff", "#cbd5e1", 3, 8, "9 7"), cross(474, 158, 1.4), left(352, 240, "The comment is gone,", 20), left(352, 268, "with all its replies.", 20), left(352, 296, "Nobody can read it.", 20),
         *card(24, 330, 592, 128, AMBER, "While you work: resolve. For the final copy: delete.", "A resolved comment is still in the file.", "A person who gets the file can read it.", "", size=21)])
     write("track-changes-idea", "Without tracking you see only the new text. With tracking the old word is crossed out and the new word is underlined", [
         head("Track Changes keeps the old words"), *card(24, 62, 592, 112, RED, "Tracking is off"), left(44, 140, "The hall closes at 10 pm.", 24), text(486, 126, "Who changed it?", 20), text(486, 154, "What was it before?", 20),
         *card(24, 190, 592, 112, GREEN, "Tracking is on"), left(44, 268, "The hall closes at", 24), *dele(250, 268, "11 pm", 24), *ins(326, 268, "10 pm", 24), text(500, 254, "Theo deleted 11 pm.", 19), text(500, 282, "Mina added 10 pm.", 19),
-        *card(24, 318, 288, 140, BLUE, "Added", "underlined, in the color", "of the person"), *card(328, 318, 288, 140, BLUE, "Deleted", "crossed out. The word is", "still there until somebody", "accepts the change.")])
+        *card(24, 318, 288, 140, BLUE, "Added", "underlined, in the colour", "of the person"), *card(328, 318, 288, 140, BLUE, "Deleted", "crossed out. The word is", "still there until somebody", "accepts the change.")])
     p = [head("Four ways to look at the same changes")]
     for k, (a, b) in enumerate((("All Markup", "everything"), ("Simple Markup", "new text, red line"), ("No Markup", "if you accept all"), ("Original", "before the changes"))):
         y = 60 + k * 74
@@ -266,7 +266,7 @@ def section_7():
         head("From the first draft to a clean copy"), *[q for k, (a, b, c) in enumerate((("Lock Tracking", "only with a password", AMBER), ("Everybody works", "each change has a name", BLUE), ("Unlock", "type the password", AMBER), ("Accept or reject", "every change", GREEN), ("Delete the comments", "also the resolved ones", GREEN), ("Save a new file", "keep the draft too", BLUE))) for q in (box(24, 60 + k * 67, 592, 58, c, rx=9), *num(56, 89 + k * 67, k + 1), left(88, 96 + k * 67, a, 21, bold=True), left(330, 96 + k * 67, b, 21))]])
 
 def cc(x, y, s, w, size=18, full=False):
-    """A form control: a box with a gray hint, or with an answer."""
+    """A form control: a box with a grey hint, or with an answer."""
     return [rect(x, y - size - 4, w, size + 14, "#dbeafe" if full else "#f1f5f9", "#64748b", 2, 4), left(x + 8, y, s, size, fill=INK if full else "#5a6470", bold=full)]
 
 

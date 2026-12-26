@@ -48,7 +48,7 @@
      "html": "<p>Read the letter. Which three things are different in every letter?</p><ol><li>Select the date and type <strong>[DATE]</strong>.</li><li>Do the same for the name: <strong>[NAME]</strong>.</li><li>And the course: <strong>[COURSE]</strong>.</li></ol><p>The square brackets make the places easy to see.</p>",
      "doc": {
       "paras": [
-       "Otter Bay Sailing School, 1 Harbor Road",
+       "Otter Bay Sailing School, 1 Harbour Road",
        "3 May 2027",
        "Dear Ms Silva,",
        "Thank you for your booking. Your course is Dinghy Sailing.",
@@ -111,7 +111,7 @@
      "html": "<p>Mina typed over the letter from yesterday. This letter goes to <strong>Mr Cole</strong>. One old name is still in it.</p><p>Correct the letter.</p>",
      "doc": {
       "paras": [
-       "Otter Bay Sailing School, 1 Harbor Road",
+       "Otter Bay Sailing School, 1 Harbour Road",
        "3 May 2027",
        "Dear Mr Cole,",
        "Thank you for your booking, Ms Silva. Your course is Windsurfing.",
@@ -144,7 +144,7 @@
      "finish": {
       "paras": [
        {
-        "t": "Otter Bay Sailing School, 1 Harbor Road"
+        "t": "Otter Bay Sailing School, 1 Harbour Road"
        },
        {
         "t": "3 May 2027"
@@ -170,7 +170,7 @@
      "html": "<p>Turn this letter into the text for a template. Use exactly these placeholders:</p><ul><li><strong>[DATE]</strong> for 3 May 2027</li><li><strong>[NAME]</strong> for Ms Silva</li><li><strong>[COURSE]</strong> for Dinghy Sailing</li></ul>",
      "doc": {
       "paras": [
-       "Otter Bay Sailing School, 1 Harbor Road",
+       "Otter Bay Sailing School, 1 Harbour Road",
        "3 May 2027",
        "Dear Ms Silva,",
        "Thank you for your booking. Your course is Dinghy Sailing.",
@@ -220,7 +220,7 @@
      "finish": {
       "paras": [
        {
-        "t": "Otter Bay Sailing School, 1 Harbor Road"
+        "t": "Otter Bay Sailing School, 1 Harbour Road"
        },
        {
         "t": "[DATE]"
@@ -493,7 +493,7 @@
      "html": "<ol><li>One thing is not a placeholder yet. Replace <strong>Windsurfing</strong> with <strong>[COURSE]</strong>.</li><li>Save the letter as a template: <strong>BOOKING LETTER</strong>, in the folder for templates.</li></ol>",
      "doc": {
       "paras": [
-       "Otter Bay Sailing School, 1 Harbor Road",
+       "Otter Bay Sailing School, 1 Harbour Road",
        "[DATE]",
        "Dear [NAME],",
        "Thank you for your booking. Your course is Windsurfing.",
@@ -546,7 +546,7 @@
      "finish": {
       "paras": [
        {
-        "t": "Otter Bay Sailing School, 1 Harbor Road"
+        "t": "Otter Bay Sailing School, 1 Harbour Road"
        },
        {
         "t": "[DATE]"
@@ -574,7 +574,7 @@
         "BOOKING LETTER": {
          "paras": [
           {
-           "t": "Otter Bay Sailing School, 1 Harbor Road"
+           "t": "Otter Bay Sailing School, 1 Harbour Road"
           },
           {
            "t": "[DATE]"
@@ -875,7 +875,7 @@
       "templates": {
        "BOOKING LETTER": {
         "paras": [
-         "Otter Bay Sailing School, 1 Harbor Road",
+         "Otter Bay Sailing School, 1 Harbour Road",
          "[DATE]",
          "Dear [NAME],",
          "Thank you for your booking. Your course is [COURSE].",
@@ -934,7 +934,7 @@
      "finish": {
       "paras": [
        {
-        "t": "Otter Bay Sailing School, 1 Harbor Road"
+        "t": "Otter Bay Sailing School, 1 Harbour Road"
        },
        {
         "t": "14 June 2027"

@@ -104,7 +104,7 @@ def lessons():
     ))
 
     # ---------- Lesson 3 ----------
-    TWO = {"members.xlsx": MEM["members.xlsx"], "boats.xlsx": {"f": ["Boat", "Color", "Length"], "r": [["Petrel", "white", 4.2], ["Curlew", "blue", 3.7]]}}
+    TWO = {"members.xlsx": MEM["members.xlsx"], "boats.xlsx": {"f": ["Boat", "Colour", "Length"], "r": [["Petrel", "white", 4.2], ["Curlew", "blue", 3.7]]}}
     out.append(lesson(
         "link-the-letter-to-its-list", "Link the Letter to Its List", "Use Select Recipients, choose the right file, and keep the link working.",
         learn("Tell Word where the list is",
@@ -116,7 +116,7 @@ def lessons():
               doc=letters(["Dear member,", "The clubhouse has a new door."], "recip", lists=TWO, save=False),
               after="<p>The file name of the list is kept in the letter. If you open the letter tomorrow, Word looks for the list in the same place.</p>", word=OPENED, cheat=cheat(("Mailings > Select Recipients", "Links the letter to a list"), ("Use an Existing List", "Choose a file that you have already")), remember=REM[3]),
         predict("Mina renames members.xlsx to members-old.xlsx. What happens when she opens the letter?", ["Word cannot find the list", "Word renames the letter too", "The letter is deleted", "Nothing changes"], "The letter still looks for members.xlsx. She has to choose the list again."),
-        fill("Complete the sentences.", ["Click Select [[Recipients]].", "Use an [[Existing]] List opens", "a file that you have.", "Keep the list in the same [[place]]."], ["Rules", "color"], "The link is the place and the name of the file."),
+        fill("Complete the sentences.", ["Click Select [[Recipients]].", "Use an [[Existing]] List opens", "a file that you have.", "Keep the list in the same [[place]]."], ["Rules", "colour"], "The link is the place and the name of the file."),
         task("Find the mistake: the wrong list",
              "<p>This letter is for the members, but it is linked to the list of <strong>boats</strong>. So the preview shows an error.</p><p>Link the letter to the right list.</p>",
              (d := letters(["Dear [[First_Name]],", "The harbour party is on Friday."], "recip", lists=TWO, linked="boats.xlsx", save=False)),
