@@ -43,4 +43,16 @@ drum(p, 346, 64, 120, 150, PURPLE); p.text(406, 148, "6 games", 24, True)
 p.text(240, 304, "Any word is safe in a search", 24, True, fill=LINE)
 c.add(3, "section-3-safe-searching.svg", p)
 
+# 4 Add, Change, Delete
+p = Pic("A table of games in the middle. Three buttons beside it say Add, Change and Delete, with a plus sign, a pencil line and a cross.")
+for k, (col, sign, words) in enumerate(((GREEN, "+", "Add"), (AMBER, "=", "Change"), (RED, "x", "Delete"))):
+    y = 32 + k * 80
+    p.rect(14, y, 172, 62, col, 10); p.text(42, y + 43, sign, 36, True, True, fill=col[1]); p.text(68, y + 40, words, 25, True, anchor="start"); p.line(f"M192 {y + 31}H226")
+p.rect(236, 32, 230, 44, PURPLE, 4); p.text(351, 62, "games", 24, True, True)
+for k, name in enumerate(("Star Farm", "Frost Dash", "Lava Maze", "Moon Quest")):
+    y = 76 + k * 44.5
+    p.rect(236, y, 230, 44.5, (GREEN, AMBER, WHITE, RED)[k], 4, 2); p.text(250, y + 30, name, 22, k != 2, anchor="start")
+p.text(240, 304, "Your page changes the data", 24, True, fill=LINE)
+c.add(4, "section-4-add-change-delete.svg", p)
+
 c.patch()

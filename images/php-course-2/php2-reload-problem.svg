@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Without a redirect, Reload saves the same wish again. With a redirect, it does not</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What does Reload do?</text>
+  <rect x="16" y="66" width="296" height="330" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="164" y="104" font-size="23" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Without a redirect</text>
+  <text x="164" y="142" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Send, Reload, Reload</text>
+  <rect x="54" y="162" width="220" height="144" rx="4" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="54" y="162" width="220" height="36" rx="4" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="64" y="187.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">id</text>
+  <text x="114" y="187.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">game</text>
+  <path d="M54 198H274" stroke="#b91c1c" stroke-width="2"/>
+  <text x="64" y="223.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="114" y="223.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Star Farm</text>
+  <path d="M54 234H274" stroke="#b91c1c" stroke-width="2"/>
+  <text x="64" y="259.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">2</text>
+  <text x="114" y="259.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Star Farm</text>
+  <path d="M54 270H274" stroke="#b91c1c" stroke-width="2"/>
+  <text x="64" y="295.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">3</text>
+  <text x="114" y="295.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Star Farm</text>
+  <text x="164" y="346" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Reload sends the form</text>
+  <text x="164" y="374" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">again: more rows.</text>
+  <rect x="328" y="66" width="296" height="330" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="476" y="104" font-size="23" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">With a redirect</text>
+  <text x="476" y="142" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Send, Reload, Reload</text>
+  <rect x="366" y="162" width="220" height="72" rx="4" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="366" y="162" width="220" height="36" rx="4" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="376" y="187.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">id</text>
+  <text x="426" y="187.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">game</text>
+  <path d="M366 198H586" stroke="#15803d" stroke-width="2"/>
+  <text x="376" y="223.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">1</text>
+  <text x="426" y="223.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Star Farm</text>
+  <text x="476" y="346" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Reload only opens</text>
+  <text x="476" y="374" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">the list again.</text>
+  <text x="320" y="440" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Save, then send the browser on.</text>
+</svg>

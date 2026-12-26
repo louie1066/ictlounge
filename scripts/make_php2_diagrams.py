@@ -351,7 +351,75 @@ def section_3():
         box(40, 352, 560, 104, AMBER, rx=10), text(320, 392, "Into the SQL: prepare and execute", size=22, bold=True), text(320, 428, "Onto the page: e()", size=22, bold=True)])
 
 
+def section_4():
+    def wishes(y, rows, col=GREEN, x=330):
+        return table(x, y, [54, 90, 150], [["id", "name", "game"], *rows], size=19, lh=40, col=col)
+
+    # 1. INSERT
+    write("php2-insert-a-row.svg", "A form with Ana and Star Farm becomes a new row in the table", [
+        head("A form becomes a new row"), box(16, 74, 230, 250, WHITE, rx=10), text(34, 112, "Name", size=20, bold=True, anchor="start"), box(34, 122, 194, 40, GREY, rx=4, sw=2), text(46, 149, "Ana", size=21, anchor="start"),
+        text(34, 194, "Game", size=20, bold=True, anchor="start"), box(34, 204, 194, 40, GREY, rx=4, sw=2), text(46, 231, "Star Farm", size=21, anchor="start"), box(34, 266, 110, 42, BLUE, rx=6), text(89, 294, "Send", size=21, bold=True),
+        arrow("M252 200H320"), text(477, 96, "wishes", size=22, bold=True, mono=True), *wishes(110, [["1", "Ana", "Star Farm"], ["", "", ""]]), text(477, 266, "The database made", size=20), text(477, 292, "the number 1 itself.", size=20),
+        *dark(16, 352, 608, 50, [("INSERT INTO", PH), (" wishes (name, game)", PUN)], 23), *dark(16, 410, 608, 50, [("VALUES", PH), (" (:name, :game)", "#fcd34d")], 23)])
+
+    # 2. GET or POST
+    write("php2-get-or-post.svg", "GET is for looking at data, POST is for changing it", [
+        head("Look or change?"), box(16, 66, 296, 320, GREEN, rx=12), text(164, 108, "GET: look", size=26, bold=True, fill=GREEN[1]), *[text(164, 160 + k * 46, w, size=22) for k, w in enumerate(("search", "open a page", "sort a list"))], text(164, 330, "You can repeat it.", size=21, bold=True), text(164, 360, "Nothing changes.", size=21),
+        box(328, 66, 296, 320, AMBER, rx=12), text(476, 108, "POST: change", size=26, bold=True, fill=AMBER[1]), *[text(476, 160 + k * 46, w, size=22) for k, w in enumerate(("add a row", "change a row", "delete a row"))], text(476, 330, "It must not happen", size=21, bold=True), text(476, 360, "by accident.", size=21, bold=True),
+        note(434, "Does the form change data? Use POST.", 23)])
+
+    # 3. Check, then save
+    write("php2-check-then-save.svg", "With errors, show the messages and save nothing. With no errors, save the row", [
+        head("Check first, then save"), box(190, 66, 260, 64, BLUE, rx=10), text(320, 106, "The form was sent", size=22, bold=True), arrow("M320 134V166"), box(190, 172, 260, 64, GREY, rx=10), text(320, 212, "Are there errors?", size=22, bold=True),
+        arrow("M250 240L160 300"), text(168, 262, "Yes", size=22, bold=True, fill=RED[1]), arrow("M390 240L480 300"), text(472, 262, "No", size=22, bold=True, fill=GREEN[1]),
+        box(16, 306, 290, 140, RED, rx=12), text(161, 344, "Show the messages", size=21, bold=True), text(161, 376, "and the form again.", size=21), text(161, 416, "Save nothing.", size=22, bold=True), box(334, 306, 290, 140, GREEN, rx=12), text(479, 366, "Save the row.", size=22, bold=True), text(479, 402, "Say thank you.", size=21)])
+
+    # 4. The Reload problem
+    parts = [head("What does Reload do?")]
+    for x, col, title, rows, words in ((16, RED, "Without a redirect", [["1", "Star Farm"], ["2", "Star Farm"], ["3", "Star Farm"]], ("Reload sends the form", "again: more rows.")), (328, GREEN, "With a redirect", [["1", "Star Farm"]], ("Reload only opens", "the list again."))):
+        parts += [box(x, 66, 296, 330, col, rx=12), text(x + 148, 104, title, size=23, bold=True, fill=col[1]), text(x + 148, 142, "Send, Reload, Reload", size=20), *table(x + 38, 162, [50, 170], [["id", "game"], *rows], size=20, lh=36, col=col), text(x + 148, 346, words[0], size=20, bold=True), text(x + 148, 374, words[1], size=20, bold=True)]
+    write("php2-reload-problem.svg", "Without a redirect, Reload saves the same wish again. With a redirect, it does not", parts + [note(440, "Save, then send the browser on.", 23)])
+
+    # 5. The redirect
+    write("php2-redirect-steps.svg", "The browser sends the form, PHP answers with a redirect, and the browser asks for the page", [
+        head("Save, then send the browser on"), box(16, 70, 150, 330, BLUE, rx=12), text(91, 240, "Browser", size=24, bold=True), box(474, 70, 150, 330, GREEN, rx=12), text(549, 240, "PHP", size=26, bold=True),
+        text(320, 112, "1  POST: here is a wish", size=21, bold=True), arrow("M172 126H466"), text(320, 206, "2  Saved. Now open", size=21, bold=True), text(320, 232, "index.php", size=21, bold=True, mono=True), arrow("M466 246H174"),
+        text(320, 322, "3  GET: index.php, please", size=21, bold=True), arrow("M172 336H466"), text(320, 380, "4  The page with the list", size=21, bold=True), arrow("M466 392H174"), note(446, "Reload repeats only step 3.", 23)])
+
+    # 6. UPDATE
+    write("php2-update-one-row.svg", "UPDATE changes the stock of one game and leaves the other rows as they are", [
+        head("UPDATE changes one row"), f'<rect x="16" y="62" width="608" height="134" rx="8" fill="#0b1220"/>', line(36, 98, [("UPDATE", PH), (" games", PUN)], 24), line(36, 138, [("SET", PH), (" stock = ", PUN), ("40", "#fcd34d")], 24), line(36, 178, [("WHERE", PH), (" game_id = ", PUN), ("3", "#86efac")], 24),
+        text(150, 232, "Before", size=22, bold=True), *table(20, 246, [44, 150, 70], [["id", "title", "stock"], ["1", "Space Racer", "12"], ["2", "Drum Planet", "5"], ["3", "Frost Dash", "38"]], size=20, lh=38, col=GREY),
+        text(486, 232, "After", size=22, bold=True), *table(356, 246, [44, 150, 70], [["id", "title", "stock"], ["1", "Space Racer", "12"], ["2", "Drum Planet", "5"], ["3", "Frost Dash", "40"]], size=20, lh=38, col=GREEN), arrow("M290 322H346"), box(356, 360, 264, 38, ("none", AMBER[1]), rx=4, sw=5), note(444, "WHERE chooses the row.", 23)])
+
+    # 7. The hidden field
+    write("php2-hidden-field.svg", "The visitor sees the stock box. The hidden field sends the ID as well", [
+        head("The form also sends the ID"), box(16, 70, 290, 260, WHITE, rx=10), text(161, 112, "Frost Dash", size=26, bold=True), text(36, 152, "Stock", size=20, bold=True, anchor="start"), box(36, 162, 250, 42, GREY, rx=4, sw=2), text(48, 190, "40", size=21, anchor="start"), box(36, 218, 110, 42, BLUE, rx=6), text(91, 246, "Save", size=21, bold=True),
+        f'<rect x="36" y="274" width="250" height="42" rx="4" fill="#fef3c7" stroke="{AMBER[1]}" stroke-width="3" stroke-dasharray="8 6"/>', text(161, 302, "hidden: id = 3", size=20, bold=True), arrow("M312 200H372"), box(382, 118, 242, 164, PURPLE, rx=12), text(503, 156, "PHP gets", size=22, bold=True, fill=PURPLE[1]), text(503, 200, "stock = 40", size=22, mono=True), text(503, 240, "id = 3", size=22, mono=True),
+        box(40, 356, 560, 100, AMBER, rx=12), text(320, 396, "The visitor does not see the ID on the page.", size=21, bold=True), text(320, 430, "But it is in the HTML. It is not a secret.", size=21)])
+
+    # 8. The Sure? page
+    write("php2-sure-page.svg", "The link Delete opens a question. Only the button deletes the game", [
+        head("Ask before you delete"), box(16, 80, 180, 160, WHITE, rx=10), text(106, 116, "The list", size=21, bold=True), text(106, 162, "Frost Dash", size=20), text(106, 200, "Delete", size=21, bold=True, fill=BLUE[1]), arrow("M202 160H248"), text(225, 146, "GET", size=18, bold=True),
+        box(256, 70, 210, 180, AMBER, rx=10), text(361, 108, "Delete", size=22, bold=True), text(361, 136, "Frost Dash?", size=22, bold=True), box(276, 156, 170, 40, RED, rx=6), text(361, 183, "Yes, delete", size=20, bold=True), text(361, 230, "No", size=21, bold=True, fill=BLUE[1]), arrow("M472 176H518"), text(495, 162, "POST", size=18, bold=True), box(526, 130, 98, 92, RED, rx=10), text(575, 170, "The row", size=19, bold=True), text(575, 196, "is gone", size=19, bold=True),
+        arrow("M361 256V300H106V248"), text(234, 326, "back, nothing changes", size=20), box(40, 356, 560, 100, GREEN, rx=12), text(320, 396, "A link only opens the question.", size=22, bold=True), text(320, 430, "The button changes the data.", size=22, bold=True)])
+
+    # 9. What changed
+    write("php2-what-changed.svg", "rowCount tells how many rows changed, lastInsertId tells the number of the new row", [
+        head("Two questions after a query"), box(16, 66, 608, 176, BLUE, rx=12), text(320, 104, "How many rows did it change?", size=23, bold=True, fill=BLUE[1]), *dark(120, 118, 400, 50, [("$stmt", V), ("->", PUN), ("rowCount()", STR)], 24), text(320, 200, "1: it worked", size=21), text(320, 228, "0: no row matched", size=21),
+        box(16, 262, 608, 176, GREEN, rx=12), text(320, 300, "Which number did the new row get?", size=23, bold=True, fill=GREEN[1]), *dark(120, 314, 400, 50, [("$db", V), ("->", PUN), ("lastInsertId()", STR)], 24), text(320, 398, "57: your order is number 57", size=21)])
+
+    # 10. The project
+    parts = [head("Stock manager: four pages"), box(200, 66, 240, 90, BLUE, rx=12), text(320, 104, "index.php", size=24, bold=True, mono=True), text(320, 136, "the list", size=21)]
+    for k, (name, words, col) in enumerate((("add.php", "a new game", GREEN), ("edit.php", "price and stock", AMBER), ("delete.php", "ask, then delete", RED))):
+        x = 16 + k * 208
+        parts += [box(x, 236, 192, 100, col, rx=12), text(x + 96, 276, name, size=23, bold=True, mono=True), text(x + 96, 310, words, size=20)]
+    parts += [arrow("M250 160L130 230"), arrow("M320 160V230"), arrow("M390 160L510 230"), text(352, 206, "?id=3", size=20, bold=True), box(40, 366, 560, 92, GREY, rx=12), text(320, 404, "Each page saves with POST", size=22, bold=True), text(320, 438, "and then goes back to index.php.", size=22, bold=True)]
+    write("php2-stock-manager-plan.svg", "index.php links to add.php, edit.php and delete.php, and they all go back to it", parts)
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
     section_3()
+    section_4()
