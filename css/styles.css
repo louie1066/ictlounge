@@ -9930,6 +9930,14 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .ppt-show [data-ln] { cursor: pointer; } .ppt-show [data-ln]:focus-visible { outline: 0.4cqw solid #1d4ed8; outline-offset: 0.2cqw; }
 .lesson .ppt-linkwhat, .ppt-linkwhat { margin: 0 0 8px; font-weight: 700; } .ppt-linktabs { margin-bottom: 10px; } .ppt-linktip { flex: 1 0 100%; } .wd-form .wd-field[hidden] { display: none; }
 
+/* PowerPoint for IGCSE ICT Section 7: timings, the Set Up Show box and the Print pane (js/powerpoint-igcse.js, part 7) */
+.ppt-timetick { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 4px; font-size: 0.95rem; color: var(--text); cursor: pointer; } .ppt-timetick[hidden] { display: none; } .ppt-timetick input, .ppt-setgroup input { flex: none; width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--wd-blue); }
+.ppt-t-secs { width: 5rem; min-height: 40px; box-sizing: border-box; padding: 2px 6px; font: inherit; font-size: 1rem; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 4px; } .ppt-t-secs:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.ppt-setgroup { margin: 0 0 10px; padding: 4px 12px 8px; border: 1px solid var(--wd-line); border-radius: 6px; } .ppt-setgroup legend { padding: 0 6px; font-weight: 700; } .ppt-setgroup label { display: flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
+.ppt-thumb:has(.ppt-thumb-time) { position: relative; } .ppt-thumb-time { position: absolute; right: 4px; bottom: 4px; padding: 0 4px; font-size: 0.75rem; line-height: 1.4; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 3px; } .ppt-printform { align-items: flex-end; } .ppt-printform .wd-field { flex: 1 1 11rem; } .ppt-printed { margin: 8px 0 0; font-size: 0.95rem; } .ppt-printed:empty { display: none; }
+.ppt-paper[hidden], .ppt-paper-move[hidden] { display: none !important; } .ppt-paper.is-wide { width: min(100%, 32rem); aspect-ratio: 297 / 210; } .is-three.is-wide .ppt-paper-row { grid-template-columns: 32% 1fr; }
+.ppt-paper.is-h2, .ppt-paper.is-h4, .ppt-paper.is-h6 { display: grid; gap: 4cqw; align-content: space-evenly; justify-content: center; } .ppt-paper.is-h2 { grid-template-columns: 78%; } .ppt-paper.is-h2.is-wide, .ppt-paper.is-h4, .ppt-paper.is-h6 { grid-template-columns: 46% 46%; } .ppt-paper.is-h6.is-wide { grid-template-columns: 30% 30% 30%; } .is-notes.is-wide > .ppt-slide { width: 62%; margin: 0 auto; }
+
 /* ---------- PowerPoint for IGCSE ICT (25 Dec 2026): the Insert Outline box (js/powerpoint-igcse.js), and .ppt-file: the words of a text file with an arrow for each tab, or with its style names ---------- */
 .lesson .ppt-files-where, .ppt-files-where { margin: 0 0 8px; color: var(--text); }
 .ppt-fromoutline { grid-column: 1 / -1; justify-self: start; }

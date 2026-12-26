@@ -6987,14 +6987,17 @@ PPT_CHART_MORE_KEYS = {"ct", "vt", "mn", "mx", "mu", "lk", "lc", "lp", "lg", "ex
 PPT_LABEL_PLACES = {"out": "Outside End", "in": "Inside End", "ctr": "Center", "fit": "Best Fit"}   # as PLACES there. A place that is the usual one is left out of the deck
 # Section 5 (part 5 there): clips, as MEDIA there: file name and kind. "st" (auto or click) and "hs" are keys of a clip, "hidden" a key of a slide. The checks media, hidden and moving
 PPT_MEDIA = {"marblerun": ("marble-run.mp4", "video"), "windturbine": ("wind-turbine.mp4", "video"), "puppetshow": ("puppet-show.mp4", "video"), "finishbell": ("finish-bell.mp3", "audio"), "trainwhistle": ("train-whistle.mp3", "audio"), "drumbeat": ("drum-beat.mp3", "audio"),
-             "spinningwheel": ("spinning-wheel.gif", "gif"), "hotchocolate": ("hot-chocolate.gif", "gif"), "wheelstill": ("spinning-wheel.png", "still"), "chocolatestill": ("hot-chocolate.png", "still")}
+             "spinningwheel": ("spinning-wheel.gif", "gif"), "hotchocolate": ("hot-chocolate.gif", "gif"), "wheelstill": ("spinning-wheel.png", "still"), "chocolatestill": ("hot-chocolate.png", "still"),
+             "shotprint": ("print-settings.png", "still"), "shotsetup": ("set-up-show.png", "still"), "shotslide": ("only-the-slide.png", "still")}
 PPT_MORE_CHECKS |= {"media": {"of", "start", "hide", "side", "corner"}, "hidden": {"slides"}, "moving": {"of", "is", "by"}}
 PPT_WHOLE_CHECKS = {"tidy", "hidden", "moving"}   # these need no "slide"
 # Section 6 (part 6 there): links, on words ("ln:s3" in a look) and on objects ("ln"). The checks link and tested
 PPT_LINK = r"(?:s\d{1,3}|next|prev|first|last|end|[fw]\.[\w.%-]+|m\.[\w.%-]+(?:![\w.%-]*)?)(?:~[\w.%-]+)?"
 PPT_MORE_CHECKS |= {"link": {"words", "of", "to", "file", "mail", "subject", "tip", "gone"}, "tested": set()}
-PPT_WHOLE_CHECKS |= {"tested"}
-SLIDE_CHECK_TYPES |= {"media", "hidden", "moving", "link", "tested"}
+# Section 7 (part 7 there): "af" (After, in seconds) and "nc" (On Mouse Click is off) in "mov", "setup" and "paper" in a deck. The checks timing, setup, printout, saynotes and readable
+PPT_MORE_CHECKS |= {"timing": {"after", "min", "max", "click", "none", "slides"}, "setup": {"is", "loop", "auto", "seen"}, "printout": {"is", "portrait", "slides"}, "saynotes": {"is"}, "readable": {"of", "min"}}
+PPT_WHOLE_CHECKS |= {"tested", "timing", "setup", "printout"}
+SLIDE_CHECK_TYPES |= {"media", "hidden", "moving", "link", "tested", "timing", "setup", "printout", "saynotes", "readable"}
 PPT_SHAPE_KEYS = {"gone", "words", "fill", "line", "wt", "min_size", "contrast", "fits", "round", "inside", "clear", "apart", "min_w", "max_w", "side", "front_of", "behind", "near", "on"}
 # From Section 7: table (a table on slide "slide" is as asked, with any of PPT_TABLE_KEYS, see badTable in js/powerpoint-course.js). "cells": the words of every cell; "any": the rows under the first one can be in any order.
 PPT_TSTYLES = {"medium": "Medium", "light": "Light", "dark": "Dark", "grid": "Table Grid"}   # as TSTYLES there
@@ -7125,6 +7128,9 @@ def ppt_deck_problem(deck):
         return '"deck" needs "slides": a list of slides'
     if not PPT_MASTER.fullmatch(deck.get("master", "")):
         return f'the "master" is not as js/powerpoint-igcse.js writes it: {deck["master"]}'
+    u, a = deck.get("setup", {}), deck.get("paper", {})   # PowerPoint for IGCSE ICT, Section 7
+    if set(u) - {"t", "lp", "man"} or u.get("t", "speaker") not in ("speaker", "window", "kiosk") or set(a) - {"l", "o", "r", "hd"} or a.get("l", "full") not in ("full", "notes", "h2", "h3", "h4", "h6") or a.get("o", "p") not in ("p", "l"):
+        return f'"setup" or "paper" is not as js/powerpoint-igcse.js says: {u} {a}'
     for f in deck.get("sheets", []):   # PowerPoint for IGCSE ICT, Section 4: data files
         if set(f) != {"name", "rows"} or not re.fullmatch(r"[a-z0-9-]+\.csv", f["name"]) or not 2 <= len(f["rows"]) <= 10 or not 2 <= len(f["rows"][0]) <= 8 or any(len(r) != len(f["rows"][0]) or any(not isinstance(c, str) or "," in c for c in r) for r in f["rows"]):
             return f'a data file needs a "name" that ends in .csv, and 2 to 10 "rows" of 2 to 8 words or numbers as text, with no commas: {f}'
@@ -7135,7 +7141,7 @@ def ppt_deck_problem(deck):
             return f'slide {n} has a skin that js/powerpoint-course.js does not know: {s["skin"]}'
         anims = [*s.get("mov", {}).get("box", {}).values(), *(p["an"] for p in s.get("pics", []) if "an" in p and p["an"].get("k") != "play")]   # Section 8
         mov = s.get("mov", {})
-        if set(mov) - {"tr", "du", "to", "box"} or mov.get("tr", "fade") not in PPT_TRANS or not 0.1 <= mov.get("du", 1) <= 59 or mov.get("to") and mov["to"] not in PPT_TRANS[mov["tr"]] or set(mov.get("box", {})) - set(PPT_LAYOUTS[s["layout"]]) \
+        if set(mov) - {"tr", "du", "to", "box", "af", "nc"} or not 0 <= mov.get("af", 1) <= 3600 or mov.get("nc", True) is not True or mov.get("tr", "fade") not in PPT_TRANS or not 0.1 <= mov.get("du", 1) <= 59 or mov.get("to") and mov["to"] not in PPT_TRANS[mov["tr"]] or set(mov.get("box", {})) - set(PPT_LAYOUTS[s["layout"]]) \
                 or any(set(a) - {"k", "n", "to", "by"} or a.get("k") not in PPT_ANIMS or a.get("n", 0) < 1 or a.get("to") and a["to"] not in PPT_ANIMS[a["k"]] for a in anims):
             return f"slide {n} has a transition or an animation that js/powerpoint-course.js does not know: {mov} {anims}"
         s = {**s, "pics": [{k: v for k, v in p.items() if k != "an"} for p in s.get("pics", [])]}
@@ -7259,7 +7265,7 @@ def load_pycourse(slug):
                     if check["type"] in ("master", "follows", "room") and course["lang"] == "slides" and (set(check) - {"type", "label", "fail", "want" if check["type"] == "master" else "slides" if check["type"] == "follows" else "type"} or check["type"] == "master" and not (check.get("want") and PPT_MASTER.fullmatch(check["want"]))
                                                                                                 or slug != "powerpoint-igcse" or "{got}" not in check["fail"]):
                         sys.exit(f"{where}: a {check['type']} check needs {{got}} in its fail message and a \"want\" as a master text, and only js/powerpoint-igcse.js knows it")
-                    if check["type"] in PPT_MORE_CHECKS and course["lang"] == "slides" and (set(check) - {"type", "label", "fail", "slide"} - PPT_MORE_CHECKS[check["type"]] or check["type"] not in PPT_WHOLE_CHECKS and not check.get("slide") or check["type"] not in ("tidy", "cells", "plot", "hidden", "tested") and not check.get("of") and not check.get("words")
+                    if check["type"] in PPT_MORE_CHECKS and course["lang"] == "slides" and (set(check) - {"type", "label", "fail", "slide"} - PPT_MORE_CHECKS[check["type"]] or check["type"] not in PPT_WHOLE_CHECKS and not check.get("slide") or check["type"] not in ("tidy", "cells", "plot", "hidden", "tested", "timing", "setup", "printout", "saynotes") and not check.get("of") and not check.get("words")
                                                                                              or slug != "powerpoint-igcse" or "{got}" not in check["fail"]):
                         sys.exit(f"{where}: a {check['type']} check needs {{got}} in its fail message, \"slide\", \"of\" and only its own keys, and only js/powerpoint-igcse.js knows it")
                     if check["type"] == "chart" and course["lang"] == "slides" and not (check.get("slide") and set(check) - {"type", "label", "fail", "slide"} <= PPT_CHART_KEYS):
