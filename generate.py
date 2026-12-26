@@ -6629,8 +6629,10 @@ def quiz_set_course(slug):
     return out
 
 
-# School subjects with their own question bank (content/quiz-banks/<key>.txt): (key, name, level, subject, syllabus and exam years).
-QUIZ_BANKS = [("igcse-biology", "IGCSE Biology", "gcse", "biology", "Cambridge 0610, exams 2026 to 2028")]
+# Subjects with their own question bank (content/quiz-banks/<key>.txt): (key, name, level, subject, syllabus and exam years).
+# General knowledge has no level or syllabus, so those two are empty.
+QUIZ_BANKS = [("igcse-biology", "IGCSE Biology", "gcse", "biology", "Cambridge 0610, exams 2026 to 2028"),
+              ("general-knowledge", "General knowledge", "", "general", "")]
 
 
 def quiz_set_bank(key):
@@ -6640,7 +6642,10 @@ def quiz_set_bank(key):
         if line.startswith("# "):
             out.append((line[2:].replace(" ", ". ", 1), []))
         elif line and not line.startswith(";"):
-            tier, point, ask, *options, letter, explain = line.split("|")
+            fields = line.split("|")
+            if len(fields) == 7:   # no syllabus: the line has no Core or Supplement letter and no syllabus point
+                fields = ["C", fields[0][:50], *fields]
+            tier, point, ask, *options, letter, explain = fields
             if tier not in ("C", "S") or len(options) != 4 or letter not in tuple("ABCD"):
                 sys.exit(f"Quiz bank {key}: check the line for syllabus point {point}: {ask}")
             right = "ABCD".index(letter)
@@ -6662,11 +6667,12 @@ def write_blast_off(template_dir):
                                   for key, label in (("igcse-ict", "IGCSE ICT"), ("igcse-cs", "IGCSE Computer Science"), ("ks3-ict", "KS3 ICT")) if key not in HIDDEN_COURSES])]
     groups += [(heading, [(key, label, lambda key=key: quiz_set_course(key)) for key, label, *_ in cards if not key.startswith("blocks-")]) for heading, cards in course_groups()]
     groups.append(("Computer Skills", [(key, SKILLS_CARDS[key][0], lambda key=key: quiz_set_course(key)) for _, keys, _ in SKILLS_GROUPS for key in keys if key not in HIDDEN_COURSES]))
-    groups.insert(1, ("Science", [(key, label, lambda key=key: quiz_set_bank(key)) for key, label, *_ in QUIZ_BANKS]))
+    for at, heading, general in ((1, "Science", False), (len(groups) + 1, "General knowledge", True)):
+        groups.insert(at, (heading, [(key, label, lambda key=key: quiz_set_bank(key)) for key, label, _, subject, _ in QUIZ_BANKS if (subject == "general") == general]))
     # Level and subject of each part, for the two boxes on the page. The online courses have no school level.
     tags = {"igcse-ict": ("gcse", "computing"), "igcse-cs": ("gcse", "computing"), "ks3-ict": ("ks3", "computing")}
     tags.update({key: (level, subject) for key, _, level, subject, _ in QUIZ_BANKS})
-    notes = {key: note for key, *_, note in QUIZ_BANKS}
+    notes = {key: note for key, *_, note in QUIZ_BANKS if note}
     options, index = "", []
     for heading, parts in groups:
         listed = ""
