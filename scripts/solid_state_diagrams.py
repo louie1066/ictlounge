@@ -16,7 +16,7 @@ def compare():
 def memory_stick():
     b = P("M330 290 H770 L800 320 V440 L770 470 H330 C290 470 270 440 270 380 C270 320 290 290 330 290 Z", "#1f2933", INK, 6) + C(318, 380, 22, "#ffffff", INK, 5) + R(430, 330, 240, 100, "#dc2626", 12, INK, 4) + mid(550, 395, "1TB", 48, "#ffffff", True) + plug(800, 305)
     b += lead(230, 120, 420, 308) + tag(256, 92, 460, ["*Protective casing*: helps", "protect the parts inside"], 34) + lead(280, 620, 360, 452) + tag(270, 640, 400, ["*Small size*: easy", "to carry around"], 34) + lead(980, 620, 900, 420) + tag(985, 640, 460, ["*USB plug*: easy to connect", "to almost any computer"], 34)
-    save("memory-stick-parts", 1300, 730, b + size(1040, 92, 470, "Up to 1TB capacity", "(1 million thick books)"))
+    save("memory-stick-parts-32", 1300, 730, b + size(1040, 92, 470, "Up to 4TB capacity", "(4 million thick books)"))
 def sd():
     b = P("M470 170 H700 L780 250 V580 H470 Z", "#1f2933", INK, 6) + R(446, 270, 26, 70, "#f8fafc", 4, INK, 5) + R(500, 270, 250, 280, "#1d4ed8", 8) + mid(625, 400, "SD", 96, "#ffffff", True) + mid(625, 484, "2TB", 60, "#ffffff", True)
     b += lead(270, 200, 456, 300) + tag(216, 178, 380, ["*Lock switch*: stops you", "from overwriting", "data by accident"], 34) + lead(1000, 330, 760, 300) + tag(1064, 340, 410, ["*Fits SD slots*: in digital", "cameras, laptops", "and other devices"], 34) + lead(960, 590, 772, 560) + tag(1040, 600, 380, ["*Very small*: easy to", "carry around"], 34)
