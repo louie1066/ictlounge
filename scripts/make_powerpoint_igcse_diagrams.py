@@ -406,10 +406,68 @@ def section_4():   # the picture of the section, and lessons 1 to 4
     write("axis-scale-exam", "A column chart with the numbers 0, 15, 30, 45 and 60 on its value axis. The axis minimum is 0, where the axis starts. The axis maximum is 60, where the axis ends. The increment is 15, the gap from one number to the next. PowerPoint calls these Minimum, Maximum and Major unit", p)
 
 
+def tops(x, y, w, h, rows, top, inside=False, size=18, gap=0.3, col=INK):   # the numbers of a chart that plot() drew with the same x, y, w, h, rows, top and gap: on top of the columns, or inside them
+    band, out = w / len(rows), []
+    for i, (_, *vals) in enumerate(rows):
+        wide = band * (1 - gap) / len(vals)
+        out += [text(round(x + band * (i + gap / 2) + wide * (j + 0.5)), round(y + h - v / top * h + (size + 3 if inside else -6)), str(v), size=size, bold=True, fill="#ffffff" if inside else col) for j, v in enumerate(vals)]
+    return out
+
+
+def section_4b():   # lessons 5 to 7
+    # 5. Data labels and the legend
+    one, two = [["Orange", 38], ["Apple", 24], ["Mango", 31]], [["Orange", 38, 20], ["Apple", 24, 28], ["Mango", 31, 22]]
+    p = [text(320, 32, "Labels and legend: what helps?", size=26, bold=True)]
+    for k, (name, say, rows, good) in enumerate((("Inside End", "Numbers in the columns", one, None), ("Outside End", "Numbers above the columns", one, None), ("Two series", "The legend helps", two, True), ("One series", "The legend adds nothing", one, False))):
+        x, y = 14 + k % 2 * 316, 48 + k // 2 * 212
+        p += [box(x, y, 296, 202, (BLUE, BLUE, GREEN, AMBER)[k], rx=10), rect(x + 14, y + 12, 268, 128, "#ffffff", LINE, 2)]
+        p += plot(x + 28, y + (34 if k < 2 else 20), 240, 80 if k < 2 else 64, rows, 40, size=17, gap=0.4)
+        if k < 2:
+            p += tops(x + 28, y + 34, 240, 80, rows, 40, inside=not k, gap=0.4)
+        elif k == 2:
+            p += [rect(x + 40, y + 116, 14, 14, C1, C1, 1, 0), left(x + 60, y + 130, "Morning", 17), rect(x + 146, y + 116, 14, 14, C2, C2, 1, 0), left(x + 166, y + 130, "Afternoon", 17)]
+        else:
+            p += [rect(x + 104, y + 116, 14, 14, C1, C1, 1, 0), left(x + 124, y + 130, "Glasses", 17)]
+        p += [text(x + 148, y + 166, name, size=22, bold=True), text(x + 148, y + 191, say, size=19)]
+        if good is not None:
+            p.append(tick(x + 262, y + 160, good, 14))
+    write("labels-and-legend", "Four column charts. With Inside End, the numbers are in the columns. With Outside End, the numbers are above the columns. A chart with two series, Morning and Afternoon, needs its legend, because it says which colour is which. A chart with one series has a legend that adds nothing", p)
+
+    # 6. A pie in three steps
+    parts, names = [45, 25, 20, 10], ["Popcorn", "Nachos", "Ice cream", "Sweets"]
+    p = [text(320, 34, "A pie chart for the exam, in three steps", size=26, bold=True)]
+    for k, (t, a, b, col) in enumerate((("1. Numbers", "Data labels: tick", "Percentage", BLUE), ("2. Names", "Add Category Name.", "Outside, no legend", AMBER), ("3. Sector", "Pull out only the one", "that the task names", GREEN))):
+        y = 48 + k * 142
+        p += [box(14, y, 612, 134, col, rx=10), left(30, y + 40, t, 24, bold=True), left(30, y + 76, a, 20), left(30, y + 104, b, 20), rect(268, y + 8, 346, 118, "#ffffff", LINE, 2)]
+        cx, cy, r = 361 if k == 0 else 441, y + 67, 44
+        p += pie(cx, cy, r, parts, 0 if k == 2 else None, 0.2)
+        a0 = 0
+        for i, v in enumerate(parts):
+            m = (a0 + v / 200) * 2 * math.pi
+            a0 += v / 100
+            push = 9 if k == 2 and i == 0 else 0
+            if k == 0:
+                p += [text(round(cx + (r + 6) * math.sin(m)), round(cy - (r + 6) * math.cos(m) + (4, 16, 6, -1)[i]), f"{v}%", size=17, anchor="start" if math.sin(m) > 0 else "end"), rect(474, y + 21 + i * 25, 15, 15, (C1, C2, C3, C4)[i], (C1, C2, C3, C4)[i], 1, 0), left(498, y + 35 + i * 25, names[i], 18)]
+            else:
+                sx, qx, qy = math.sin(m), (-12 if i == 1 else 0) + cx + (r + 8 + push) * math.sin(m), cy - (r + 8 + push) * math.cos(m)
+                p.append(text(round(qx), round(qy + (6, 1, 6, 6)[i]), f"{names[i]} {v}%", size=17, anchor="start" if sx > 0 else "end"))
+    write("pie-in-three-steps", "A pie chart in three steps. 1, numbers: tick Percentage in the data labels. The chart still has a legend with the names. 2, names: add Category Name, choose Outside End and take the legend away. Now Popcorn 45%, Nachos 25%, Ice cream 20% and Sweets 10% are beside their sectors. 3, sector: pull out only the one that the task names, here Popcorn", p)
+
+    # 7. The mark check
+    p = [text(320, 34, "Look at the slide as the examiner does", size=26, bold=True), rect(14, 50, 612, 250, "#ffffff", PP, 5), left(36, 92, "Friday is bowling night", 27, bold=True)]
+    p += plot(74, 128, 230, 122, [["Fri", 42], ["Sat", 65], ["Sun", 53]], 72, size=20, gap=0.4) + tops(74, 128, 230, 122, [["", 42], ["", 65], ["", 53]], 72, size=19, gap=0.4) + [turned(56, 190, "Games", 20)]
+    p += [rect(28, 106, 296, 184, "none", "#64748b", 2, 0), *[left(350, 146 + i * 46, "\u2022 " + t, 23) for i, t in enumerate(("We open at five", "Shoes are free", "Bring your friends"))]]
+    for k, (t, a) in enumerate((("Correct side", "left or right, as in the task"), ("No overlap", "no words are covered"), ("No split words", "no word cut in two"), ("All labels", "fully visible"))):
+        x, y = 14 + k % 2 * 316, 314 + k // 2 * 78
+        p += [box(x, y, 296, 70, GREEN, rx=10), tick(x + 34, y + 35, True), left(x + 64, y + 31, t, 21, bold=True), left(x + 64, y + 57, a, 19)]
+    write("chart-mark-check", "A finished slide with a column chart on the left and three bullets on the right. Under it are four checks. The chart is on the side that the task says. No words are covered. No word is cut in two. All labels are fully visible", p)
+
+
 section_1()
 section_2()
 section_2b()
 section_3()
 section_4()
+section_4b()
 if __name__ == "__main__":
     print("wrote", len(ALT), "diagrams to", OUT)

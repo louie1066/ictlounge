@@ -49,6 +49,11 @@
      "sheets": [{"name": "ferry.csv", "rows": [["Day", "Cars"], ["Monday", "120"]]}]   up to 8 columns and 10 rows, all text
    Solution lines: "[Insert Clustered Column Chart on slide 1]", "[Change Chart 1, slide 1: Type Stacked Bar, Category axis title Day, Value axis title Number of Cars, Scale 0 to 48 in steps of 8]" ("title off" takes it away)
      and "[Data file ferry.csv: copy columns A and C]", which only tells the learner what to do.
+   Labels, legend and sectors: lc: what the labels of a pie say, when "lab" is not enough: n (category name), v (value), p (percentage), as "np". lp: the place of the labels, "in" (Inside End), "ctr" (Center) or "fit" (Best Fit, a pie
+   only); without it, they are outside, and in the middle of a stacked part. lg: the legend is on the right ("r") or at the top ("t"). ex: how far each sector is pulled out, in percent: [15, 0, 0].
+   Such a pie is drawn here (pie()), any other pie is still drawn by js/powerpoint-course.js. Name and percentage are on two lines, as in PowerPoint.
+   Tools: "clabels" Data Labels, "clegend" Legend and "cpull" Point Explosion (also: click the pie, click a sector, drag it).
+   Solution lines: "[Change Chart 1, slide 1: Data Labels Category Name + Percentage, Labels Outside End, Legend Right, Pull out Car by 15%]" ("Pull out all sectors by 0%" puts them back)
    Check: plot, see CHECKS. */
 (function () {
   "use strict";
@@ -391,7 +396,7 @@
   // The new kinds of shape, as in SHAPES of js/powerpoint-course.js: the name, the size it starts with (cm) and the part that holds the words. generate.py has the same list (PPT_MORE_SHAPES)
   var SHAPES = { line: ["Line", 8, 0, [0, 0, 1, 1]], arrow: ["Arrow", 8, 0, [0, 0, 1, 1]], crect: ["Rectangular Callout", 8, 4, [0, 0, 1, 1]], cround: ["Rounded Callout", 8, 4, [0.03, 0.03, 0.97, 0.97]], coval: ["Oval Callout", 8, 5, [0.146, 0.146, 0.854, 0.854]] };
   var TIP = [0.292, 1.125], HEADS = { "": "No arrowhead", start: "Arrowhead at the start", end: "Arrowhead at the end" };   // TIP: where the tip of a new callout is, as part of its width and height
-  var TOOLS = ["exact", "arrows", "tshade", "tvalign", "ctitles", "cscale"];
+  var TOOLS = ["exact", "arrows", "tshade", "tvalign", "ctitles", "cscale", "clabels", "clegend", "cpull"];
   function cm2(n) { return Math.round(n * 100) / 100; }
   function isLine(o) { return !!o && (o.shape === "line" || o.shape === "arrow"); }
   function isCall(o) { return !!o && /^c(rect|round|oval)$/.test(o.shape || ""); }
@@ -494,6 +499,7 @@
 
   /* Dragging: the ends of a line, and the tip of a callout. -> what changes in the object */
   function pulled(o, d, dx, dy, straight) {
+    if (d === "sector") { return draggedSector(o, dx, dy); }
     if (d === "tip") { var t = tipOf(o); return { tx: (t.x + dx - o.x) / o.w, ty: (t.y + dy - o.y) / o.h }; }
     var e = endsOf(o), west = /w/.test(d), north = /n/.test(d), i = (e[0].x < e[1].x || e[0].x === e[1].x && !o.fx) === west && (e[0].y < e[1].y || e[0].y === e[1].y && !o.fy) === north ? 0 : 1, a = e[1 - i], b = { x: e[i].x + dx, y: e[i].y + dy }, w = Math.abs(b.x - a.x), h = Math.abs(b.y - a.y);
     if (straight || h < 0.3 || w < 0.3) { if (w >= h) { b.y = a.y; } else { b.x = a.x; } }   // Shift keeps it straight. Without Shift, a line that is almost straight becomes straight
@@ -639,13 +645,60 @@
   function sideways(o) { return o.chart === "bar" || o.chart === "sbar"; }
   function piled(o) { return o.chart === "stack" || o.chart === "sbar"; }
   function isNum(v) { return typeof v === "number" && isFinite(v); }
-  function isPlot(o) { return o.chart !== "pie" && (o.chart !== "column" || !!o.ct || !!o.vt || isNum(o.mn) || isNum(o.mx) || isNum(o.mu)); }   // a chart that js/powerpoint-course.js cannot draw by itself
+  function isPlot(o) { return o.chart !== "pie" && (o.chart !== "column" || !!o.ct || !!o.vt || isNum(o.mn) || isNum(o.mx) || isNum(o.mu) || !!o.lp || !!o.lg); }   // a chart that js/powerpoint-course.js cannot draw by itself
   function keepChart(o, q) {   // as keep(), for a chart. ct and vt: the titles of the category axis and the value axis. mn, mx and mu: Minimum, Maximum and Major unit, when the learner typed them
     if (q.lk === true) { o.lk = true; }
     ["ct", "vt"].forEach(function (k) { var t = typeof q[k] === "string" ? q[k].replace(/\s+/g, " ").trim().slice(0, 60) : ""; if (t) { o[k] = t; } });
     ["mn", "mx", "mu"].forEach(function (k) { if (isNum(q[k]) && q[k] >= 0 && (k !== "mu" || q[k] > 0)) { o[k] = q[k]; } });
+    if (q.chart === "pie" && /^(n|np|nv|vp|nvp)$/.test(q.lc || "")) { o.lc = q.lc; }
+    if (placesFor(q.chart).slice(1).indexOf(q.lp) >= 0) { o.lp = q.lp; }
+    if (q.lg === "r" || q.lg === "t") { o.lg = q.lg; }
+    if (q.chart === "pie" && Array.isArray(q.ex) && q.data) {
+      var ex = q.data.slice(1).map(function (r, i) { return Math.max(0, Math.min(100, Math.round(Number(q.ex[i]) || 0))); });
+      if (ex.some(Boolean)) { o.ex = ex; }
+    }
     return o;
   }
+  // Labels, legend and sectors
+  var PLACES = { out: "Outside End", "in": "Inside End", ctr: "Center", fit: "Best Fit" }, LEGENDS = { b: "Bottom", r: "Right", t: "Top" }, SAYS = { n: "Category Name", v: "Value", p: "Percentage" };
+  function placesFor(k) { return k === "pie" ? ["out", "in", "ctr", "fit"] : k === "stack" || k === "sbar" ? ["ctr", "in"] : ["out", "in", "ctr"]; }   // the first one is the usual place. A stacked chart has no Outside End
+  function placeOf(o) { return o.lp || placesFor(o.chart)[0]; }
+  function saysOf(o) { return o.chart === "pie" && o.lc || { value: "v", percent: "p" }[o.lab] || ""; }   // what the labels say: some of the letters n, v and p, in this order
+  function saying(t) { return { lab: /p/.test(t) ? "percent" : /v/.test(t) ? "value" : "", lc: t.length > 1 || t === "n" ? t : "" }; }
+  function isPie(o) { return o.chart === "pie" && (!!o.lc || !!o.lp || !!o.lg || !!o.ex); }   // a pie that js/powerpoint-course.js cannot draw by itself
+  function legend(k) {   // on the right or at the top. k: {o, out, txt, names, w, top, end, cut, wide, em}. -> what is left for the chart: {w, top, end}. ppt_legend() in generate.py is the same
+    var one = function (i, x, y, t) { k.out.push('<rect class="ppt-c' + (i + 1) + '" x="' + N(x) + '" y="' + N(y - 0.42) + '" width="0.42" height="0.42"/>'); k.txt(x + 0.58, y, t, "start"); }, words, long, x, y, lines = [[]], sizes = [0];
+    if (k.o.lg === "r") {
+      words = k.names.map(function (t) { return k.cut(t, k.w * 0.4, k.em); });
+      long = 0.58 + Math.max.apply(null, words.map(function (t) { return k.wide(t, k.em); }));
+      y = (k.top + k.end - words.length * 0.85) / 2 + 0.6;
+      words.forEach(function (t, i) { one(i, k.w - 0.2 - long, y + i * 0.85, t); });
+      return { w: k.w - long - 0.5, top: k.top, end: k.end };
+    }
+    k.names.forEach(function (t, i) { t = k.cut(t, k.w - 1.6, k.em); var n = lines.length - 1, a = 1.1 + k.wide(t, k.em); if (lines[n].length && sizes[n] + a > k.w - 0.2) { lines.push([]); sizes.push(0); n++; } lines[n].push([t, i, a]); sizes[n] += a; });
+    lines.forEach(function (l, n) { x = (k.w - sizes[n]) / 2; l.forEach(function (e) { one(e[1], x, k.top + 0.6 + n * 0.85, e[0]); x += e[2]; }); });
+    return { w: k.w, top: k.top + lines.length * 0.85 + 0.1, end: k.end };
+  }
+  function pie(k) {   // k: the same, with nums. ppt_pie() in generate.py is the same
+    var o = k.o, em = k.em, has = saysOf(o), at = placeOf(o), ex = k.nums.map(function (r, i) { return (o.ex || [])[i] / 100 || 0; }), most = Math.max.apply(null, ex), vals = k.nums.map(function (r) { return r[0] || 0; }), sum = vals.reduce(function (a, b) { return a + b; }, 0), from = 0, LH = em * 1.2;
+    var said = vals.map(function (v, i) { return !v || !has ? [] : [/n/.test(has) ? k.cut(k.names[i].trim(), k.w * 0.3, em) : "", [/v/.test(has) ? N(v) : "", /p/.test(has) ? Math.round(v / sum * 100) + "%" : ""].filter(Boolean).join(", ")].filter(Boolean); });
+    var wides = said.map(function (l) { return Math.max.apply(null, [0].concat(l.map(function (t) { return k.wide(t, em); }))); }), rows = Math.max.apply(null, said.map(function (l) { return l.length; })), out = !!has && (at === "out" || at === "fit");
+    var R = Math.max(0.5, Math.min(k.w / 2 - (out ? Math.max.apply(null, wides) + 0.4 : 0.2), (k.end - k.top) / 2 - (out ? rows * LH + 0.25 : 0.1)) / (1 + most)), cx = k.w / 2, cy = (k.top + k.end) / 2;
+    vals.forEach(function (v, i) {
+      if (!v) { return; }
+      var to = from + v / sum * 2 * Math.PI, mid = (from + to) / 2, sx = Math.sin(mid), sy = -Math.cos(mid), x = cx + ex[i] * R * sx, y = cy + ex[i] * R * sy, p = function (a) { return N(x + R * Math.sin(a)) + " " + N(y - R * Math.cos(a)); }, l = said[i], high = l.length * LH;
+      k.out.push(v === sum ? '<circle class="ppt-c' + (i + 1) + '" cx="' + N(cx) + '" cy="' + N(cy) + '" r="' + N(R) + '"/>' :
+        '<path class="ppt-slice ppt-c' + (i + 1) + '" d="M' + N(x) + " " + N(y) + "L" + p(from) + "A" + N(R) + " " + N(R) + " 0 " + (to - from > Math.PI ? 1 : 0) + " 1 " + p(to) + 'Z"/>');
+      var deep = R - Math.abs(sx) * wides[i] / 2 - Math.abs(sy) * high / 2 - 0.2, room = deep > 0 && (to - from) * deep > Math.max(high, Math.abs(sy) * wides[i]) + 0.2;   // room: the label fits inside, for Best Fit
+      l.forEach(function (t, j) {
+        if (at === "out" || at === "fit" && !room) { k.txt(x + (R + 0.25) * sx, y + (R + 0.25) * sy - high * (1 - sy) / 2 + (j + 0.75) * LH, t, sx > 0.2 ? "start" : sx < -0.2 ? "end" : "middle"); return; }
+        var q = at === "ctr" ? R * 0.55 : Math.max(deep, R * 0.4);
+        k.out.push('<text class="ppt-inlab" x="' + N(x + q * sx) + '" y="' + N(y + q * sy - high / 2 + (j + 0.75) * LH) + '" font-size="' + N(em) + '" text-anchor="middle">' + esc(t) + "</text>");
+      });
+      from = to;
+    });
+  }
+  function pullWords(o) { return o.data.slice(1).map(function (r, i) { return (o.ex || [])[i] ? r[0].trim() + " " + o.ex[i] + "%" : ""; }).filter(Boolean).join(", "); }
   function numsOf(o) { return o.data.slice(1).map(function (r) { return r.slice(1).map(ppt().numOf); }); }
   function nice(n) { var p = Math.pow(10, Math.floor(Math.log10(n) + 1e-9)), f = n / p; return (f <= 1.0001 ? 1 : f <= 2.0001 ? 2 : f <= 5.0001 ? 5 : 10) * p; }   // 1, 2, 5 or 10 times a power of ten
   function axisOf(o, nums) {   // the scale: {lo, hi, step, marks}. What the learner did not type is chosen here, as js/powerpoint-course.js does it. ppt_axis() in generate.py is the same
@@ -660,7 +713,7 @@
   /* The axes, the bars and the axis titles of a chart, in cm. The chart title and the legend are drawn already. k: {o, out, txt, nums, rows, names, top, end, cut, wide, em}: what chartInside() in
      js/powerpoint-course.js has at that moment. ppt_plot() in generate.py is the same */
   function plot(k) {
-    var o = k.o, w = o.w, side = sideways(o), pile = piled(o), A = axisOf(o, k.nums), marks = A.marks.map(String), n = k.names.length, top = k.top, end = k.end, em = k.em, low = side ? o.vt : o.ct, tall = side ? o.ct : o.vt, x0 = tall ? 0.95 : 0.25, x1 = w - 0.2, lowY = end - 0.12, x, y;
+    var o = k.o, w = k.w, out = placeOf(o) === "out", side = sideways(o), pile = piled(o), A = axisOf(o, k.nums), marks = A.marks.map(String), n = k.names.length, top = k.top, end = k.end, em = k.em, low = side ? o.vt : o.ct, tall = side ? o.ct : o.vt, x0 = tall ? 0.95 : 0.25, x1 = w - 0.2, lowY = end - 0.12, x, y;
     var wide = function (l) { return Math.max.apply(null, l.map(function (t) { return k.wide(t, em); })); }, cut1 = function (v) { return Math.max(A.lo, Math.min(A.hi, v)); };
     var put = function (cls, d) { k.out.push('<path class="' + cls + '" d="' + d + '"/>'); };
     var rect = function (j, a, b, c, d) { if (c > 0.004 && d > 0.004) { k.out.push('<rect class="ppt-c' + (j + 1) + '" x="' + N(a) + '" y="' + N(b) + '" width="' + N(c) + '" height="' + N(d) + '"/>'); } };
@@ -669,7 +722,7 @@
     if (side) {
       var room = Math.min(w * 0.38, wide(k.rows.map(function (r) { return r[0].trim(); }))), cats = k.rows.map(function (r) { return k.cut(r[0].trim(), room + 0.01, em); });
       x0 += room + 0.15;
-      x1 -= o.lab && !pile ? wide(k.nums.reduce(function (l, r) { return l.concat(r.map(function (v) { return v === null ? "" : N(v); })); }, [])) + 0.2 : k.wide(marks[marks.length - 1], em) / 2;
+      x1 -= o.lab && out ? wide(k.nums.reduce(function (l, r) { return l.concat(r.map(function (v) { return v === null ? "" : N(v); })); }, [])) + 0.2 : k.wide(marks[marks.length - 1], em) / 2;
       end -= 0.86;
       top += 0.2;
       var along = function (v) { return x0 + (cut1(v) - A.lo) / (A.hi - A.lo) * (x1 - x0); }, band = (end - top) / k.rows.length, thick = band * 0.66 / (pile ? 1 : n);
@@ -681,7 +734,7 @@
           var a = along(pile ? sum : A.lo), b = along(pile ? sum + v : v), y1 = foot - thick * (pile ? 1 : j + 1);
           sum += v;
           rect(j, a, y1, b - a, thick * (pile || n === 1 ? 1 : 0.92));
-          if (o.lab && !pile) { k.txt(b + 0.15, y1 + thick / 2 + em * 0.36, N(v), "start"); } else if (o.lab && b - a > k.wide(N(v), em)) { inLab((a + b) / 2, y1 + thick / 2 + em * 0.36, v); }
+          if (o.lab && out) { k.txt(b + 0.15, y1 + thick / 2 + em * 0.36, N(v), "start"); } else if (o.lab && b - a > k.wide(N(v), em)) { inLab(o.lp === "in" ? b - k.wide(N(v), em) / 2 - 0.12 : (a + b) / 2, y1 + thick / 2 + em * 0.36, v); }
         });
         k.txt(x0 - 0.15, end - band * (i + 0.5) + em * 0.36, cats[i], "end");
       });
@@ -689,7 +742,7 @@
       x0 += wide(marks) + 0.15;
       var band2 = (x1 - x0) / k.rows.length, bar = band2 * 0.66 / (pile ? 1 : n), under = k.under(band2);
       end -= Math.max.apply(null, under.map(function (l) { return l.length; })) * 0.76 + 0.1;
-      top += o.lab && !pile ? 0.85 : 0.35;
+      top += o.lab && out ? 0.85 : 0.35;
       var up = function (v) { return end - (cut1(v) - A.lo) / (A.hi - A.lo) * (end - top); };
       A.marks.forEach(function (v, i) { put("ppt-gridline" + (i ? "" : " is-axis"), "M" + N(x0) + " " + N(up(v)) + "H" + N(x1)); k.txt(x0 - 0.15, up(v) + em * 0.36, marks[i], "end"); });
       k.nums.forEach(function (r, i) {
@@ -699,7 +752,7 @@
           var a = up(pile ? sum : A.lo), b = up(pile ? sum + v : v), left = x0 + band2 * (i + 0.17) + (pile ? 0 : bar * j);
           sum += v;
           rect(j, left, b, bar * (pile || n === 1 ? 1 : 0.92), a - b);
-          if (o.lab && !pile) { k.txt(left + bar / 2, b - 0.2, N(v), "middle"); } else if (o.lab && a - b > em) { inLab(left + bar / 2, (a + b) / 2 + em * 0.36, v); }
+          if (o.lab && out) { k.txt(left + bar / 2, b - 0.2, N(v), "middle"); } else if (o.lab && a - b > em) { inLab(left + bar / 2, o.lp === "in" ? b + em * 0.95 : (a + b) / 2 + em * 0.36, v); }
         });
         under[i].forEach(function (t, j) { k.txt(x0 + band2 * (i + 0.5), end + 0.72 + j * 0.76, t, "middle"); });
       });
@@ -708,18 +761,35 @@
     if (tall) { x = 0.75; y = (top + end) / 2; k.out.push('<text x="' + N(x) + '" y="' + N(y) + '" font-size="' + N(em) + '" text-anchor="middle" transform="rotate(-90 ' + N(x) + " " + N(y) + ')">' + esc(k.cut(tall, end - top + 1.2, em)) + "</text>"); }
   }
   function axisWords(o) {   // for people who cannot see the chart
-    if (!isPlot(o)) { return ""; }
+    var more = (o.lp && saysOf(o) ? "; data labels: " + PLACES[o.lp] : "") + (o.leg && o.lg ? "; legend: " + LEGENDS[o.lg] : "") + (o.ex ? "; pulled out: " + pullWords(o) : "");
+    if (!isPlot(o)) { return more; }
     var A = axisOf(o);
-    return (o.ct ? "; title of the category axis: " + o.ct : "") + (o.vt ? "; title of the value axis: " + o.vt : "") + (isNum(o.mn) || isNum(o.mx) || isNum(o.mu) ? "; value axis from " + N(A.lo) + " to " + N(A.hi) + " in steps of " + N(A.step) : "");
+    return more + (o.ct ? "; title of the category axis: " + o.ct : "") + (o.vt ? "; title of the value axis: " + o.vt : "") + (isNum(o.mn) || isNum(o.mx) || isNum(o.mu) ? "; value axis from " + N(A.lo) + " to " + N(A.hi) + " in steps of " + N(A.step) : "");
   }
   function chartWord(o, w) {   // a word of a solution line -> what changes in the chart, or null
     var t = /^Type (.+)$/.exec(w), k = t && Object.keys(CHARTS).filter(function (x) { return CHARTS[x] === t[1]; })[0], a = /^(Category|Value) axis title (.+)$/.exec(w), s = /^Scale ([\d.]+) to ([\d.]+) in steps of ([\d.]+)$/.exec(w), out = {};
     if (k) { return { chart: k }; }
     if (a) { out[a[1] === "Value" ? "vt" : "ct"] = a[2] === "off" ? "" : a[2]; return out; }
+    var d = /^Data Labels (.+)$/.exec(w), g = /^Legend (Bottom|Right|Top)$/.exec(w), u = /^Pull out (.+) by (\d+)%$/.exec(w), key = function (l, v) { return Object.keys(l).filter(function (x) { return l[x] === v; })[0]; };
+    if (d) { return saying(d[1] === "off" ? "" : d[1].split(" + ").map(function (x) { return key(SAYS, x); }).join("")); }
+    if (/^Labels /.test(w)) { a = key(PLACES, w.slice(7)); return placesFor(o.chart).indexOf(a) >= 0 ? { lp: a } : null; }
+    if (g) { return { leg: true, lg: key(LEGENDS, g[1]) }; }
+    if (u) { a = o.data.slice(1).map(function (r) { return r[0].trim(); }); return u[1] === "all sectors" || a.indexOf(u[1]) >= 0 ? { ex: a.map(function (t, i) { return u[1] === "all sectors" || t === u[1] ? Number(u[2]) : (o.ex || [])[i] || 0; }) } : null; }
     return s ? { mn: Number(s[1]), mx: Number(s[2]), mu: Number(s[3]) } : null;
   }
 
-  /* The buttons Axis Titles and Format Axis. kit: has(tool), add(key, class, label, title, fn), chart(): the selected chart, put(chart, words), with(chart, changes), elx, button, open(title), close(), box, back(), say, small() */
+  /* Pulling out a sector with the mouse. SECTOR: the sector that is selected: {key: which chart, k: its number, full: the radius of the whole drawing, off: how far it is out, in cm} */
+  var SECTOR = null;
+  function sectorOf(o, k) { var v = o.data.slice(1).map(function (r) { return ppt().numOf(r[1]) || 0; }), sum = v.reduce(function (a, b) { return a + b; }, 0), to = v.slice(0, k + 1).reduce(function (a, b) { return a + b; }, 0); return (to - v[k] / 2) / sum * 2 * Math.PI; }   // its middle, as an angle from the top
+  function withSector(o, k, by) { return { ex: o.data.slice(1).map(function (r, i) { return k < 0 || i === k ? by : (o.ex || [])[i] || 0; }) }; }   // k: -1 for all the sectors
+  function draggedSector(o, dx, dy) {   // the pie gets smaller when a sector goes out, as in PowerPoint
+    if (!SECTOR) { return {}; }
+    var mid = sectorOf(o, SECTOR.k), q = Math.max(0, Math.min(SECTOR.full / 2, SECTOR.off + dx * Math.sin(mid) - dy * Math.cos(mid)));
+    return withSector(o, SECTOR.k, Math.min(100, Math.round(q / Math.max(0.1, SECTOR.full - q) * 100)));
+  }
+
+  /* The buttons Axis Titles and Format Axis, and Data Labels, Legend and Point Explosion. kit: has(tool), add(key, class, label, title, fn), chart(): the selected chart, put(chart, words), with(chart, changes), elx, button, open(title), close(), box, back(), say, small(), where(): the id of the slide, el(): the chart on the slide.
+     -> what the mouse can do with a pie: tap(event): a click on a sector selects it, grab(event): "sector" when the selected sector is under the mouse, mark(): shows which one is selected, words(chart): what to say after a drag */
   function chartTools(kit) {
     var elx = kit.elx;
     function openIt(key, title, fields, note, ok, more) {   // a box with fields: [[key, label, value, is a number]]
@@ -768,6 +838,127 @@
           return { set: set, words: "The value axis goes from " + N(v.mn) + " to " + N(v.mx) + " in steps of " + N(v.mu) + "." };
         }, ["Reset", { mn: undefined, mx: undefined, mu: undefined }, "The scale is automatic again."]);
     });
+    function opened(key, title) {   // an empty box for one of the three buttons below. -> the chart, or null
+      var was = !kit.box.hidden && kit.box.getAttribute("aria-label") === title, c = kit.chart();
+      kit.close();
+      if (was) { kit.back(); return null; }
+      if (!c) { kit.say("Click the chart first.", true); return null; }
+      if (key === "cpull" && c.chart !== "pie") { kit.say("Only a pie chart has sectors.", true); return null; }
+      kit.open(title);
+      kit.button4[key].setAttribute("aria-expanded", "true");
+      return c;
+    }
+    function picker(label, options, now) {   // a list. options: [[value, words]]
+      var l = elx("label", "wd-field ppt-axisfield"), s = elx("select");
+      l.appendChild(elx("span", null, label));
+      options.forEach(function (o) { var x = elx("option", null, o[1]); x.value = o[0]; s.appendChild(x); });
+      s.value = now;
+      l.appendChild(s);
+      kit.box.appendChild(l);
+      return s;
+    }
+    function endRow(go, more) {   // OK, more buttons, Cancel
+      var row = elx("p", "wd-savebox-buttons");
+      row.appendChild(kit.button("quiz-button ppt-axis-ok", "OK", go));
+      if (more) { row.appendChild(more); }
+      row.appendChild(kit.button("quiz-button pdf-secondary", "Cancel", function () { kit.close(); kit.back(); }));
+      kit.box.appendChild(row);
+      kit.box.onkeydown = null;
+      kit.box.querySelector("input, select").focus({ preventScroll: !kit.small() });
+    }
+    function change(set, words) { var c = kit.chart(); kit.close(); if (c) { kit.put(kit["with"](c, set), words); } kit.back(); }
+    tool("clabels", "Data Labels", "Data Labels: what the labels say, and where they are", function () {
+      var c = opened("clabels", "Format Data Labels"), T = {}, has, row, place;
+      if (!c) { return; }
+      has = saysOf(c);
+      kit.box.appendChild(elx("p", "ppt-choices-name", "Label Contains"));
+      row = elx("p", "ppt-labelticks");
+      (c.chart === "pie" ? ["n", "v", "p"] : ["v"]).forEach(function (k) {
+        var l = elx("label", "wd-tick"), i = elx("input");
+        i.type = "checkbox"; i.checked = has.indexOf(k) >= 0;
+        i.setAttribute("data-says", k);
+        l.appendChild(i);
+        l.appendChild(elx("span", null, SAYS[k]));
+        row.appendChild(l);
+        T[k] = i;
+      });
+      kit.box.appendChild(row);
+      place = picker("Label Position", (c.chart === "pie" ? ["ctr", "in", "out", "fit"] : c.chart === "stack" || c.chart === "sbar" ? ["ctr", "in"] : ["ctr", "in", "out"]).map(function (k) { return [k, PLACES[k]]; }), !has && c.chart === "pie" ? "fit" : placeOf(c));   // new labels of a pie start with Best Fit, as in PowerPoint
+      place.setAttribute("data-place", "");
+      kit.box.appendChild(elx("p", "ppt-pane-note", c.chart === "stack" || c.chart === "sbar" ? "A stacked chart has no Outside End, because the next series is on top." : "No tick means no labels."));
+      endRow(function () {
+        var t = Object.keys(T).filter(function (k) { return T[k].checked; }).join("");
+        change(Object.assign(saying(t), { lp: t ? place.value : undefined }), t ? "Data labels: " + t.split("").map(function (k) { return SAYS[k]; }).join(" and ") + ", " + PLACES[place.value] + "." : "The chart has no data labels now.");
+      });
+    });
+    tool("clegend", "Legend", "Legend: none, or its place", function () {
+      var c = opened("clegend", "Legend"), row = elx("div", "wd-menu ppt-choices"), first;
+      if (!c) { return; }
+      ["", "r", "t", "b"].forEach(function (k) {
+        var b = kit.button("wd-opt", k ? LEGENDS[k] : "None", function () { change({ leg: !!k, lg: k }, k ? "Legend: " + LEGENDS[k] + "." : "The legend is off."); }), on = c.leg ? k === (c.lg || "b") : !k;
+        b.setAttribute("aria-pressed", String(on));
+        b.setAttribute("data-legend", k || "none");
+        if (on) { first = b; }
+        row.appendChild(b);
+      });
+      kit.box.appendChild(row);
+      first.focus({ preventScroll: !kit.small() });
+    });
+    tool("cpull", "Point Explosion", "Point Explosion: pull out one sector of a pie", function () {
+      var c = opened("cpull", "Format Data Point"), who, l, by, names, sync;
+      if (!c) { return; }
+      names = c.data.slice(1).map(function (r, i) { return [String(i), r[0].trim() || "Sector " + (i + 1)]; });
+      who = picker("Sector", names.concat([["-1", "All sectors (Pie Explosion)"]]), picked() ? String(SECTOR.k) : "0");
+      who.setAttribute("data-sector", "");
+      l = elx("label", "wd-field ppt-axisfield is-num");
+      by = elx("input");
+      by.type = "text"; by.inputMode = "numeric"; by.maxLength = 4; by.autocomplete = "off";
+      by.setAttribute("data-by", "");
+      l.appendChild(elx("span", null, "Point Explosion (%)"));
+      l.appendChild(by);
+      kit.box.appendChild(l);
+      sync = function () { var ex = c.ex || []; by.value = String(who.value === "-1" ? Math.max.apply(null, [0].concat(ex)) : ex[who.value] || 0); };
+      who.addEventListener("change", sync);
+      sync();
+      by.addEventListener("focus", function () { by.select(); });
+      function go() {
+        var t = by.value.trim().replace(/ *%$/, ""), k = Number(who.value);
+        if (!/^\d{1,3}$/.test(t) || Number(t) > 100) { kit.say("Type a percentage from 0 to 100.", true); return; }
+        change(withSector(c, k, Number(t)), (k < 0 ? "All sectors" : names[k][1]) + ": " + (Number(t) ? "pulled out by " + Number(t) + "%." : "back in the pie."));
+      }
+      by.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); go(); } });
+      kit.box.appendChild(elx("p", "ppt-pane-note", "0% is not pulled out. You can also click the pie, click one sector, and drag it."));
+      endRow(go, kit.button("quiz-button pdf-secondary ppt-axis-auto", "All to 0%", function () { change({ ex: undefined }, "No sector is pulled out now."); }));
+    });
+    function keyOf() { var c = kit.chart(); return c && c.chart === "pie" && kit.has("cpull") ? kit.where() + " " + c.id : ""; }
+    function picked() { return SECTOR && SECTOR.key === keyOf() && SECTOR.k < kit.chart().data.length - 1; }
+    function slices() { var e = kit.el(); return e ? Array.prototype.slice.call(e.querySelectorAll(".ppt-slice")) : []; }
+    function numberOf(s) { return Number(/ppt-c(\d)/.exec(s.getAttribute("class"))[1]) - 1; }
+    function sliceAt(e) {   // the number of the sector under the mouse, or -1
+      var hit = -1;
+      slices().some(function (s) { var p = s.ownerSVGElement.createSVGPoint(); p.x = e.x; p.y = e.y; if (s.isPointInFill(p.matrixTransform(s.getScreenCTM().inverse()))) { hit = numberOf(s); } return hit >= 0; });
+      return hit;
+    }
+    function mark() { slices().forEach(function (s) { s.classList.toggle("is-picked", !!picked() && numberOf(s) === SECTOR.k); }); }
+    return {
+      mark: mark,
+      tap: function (e) {
+        if (!keyOf()) { return false; }
+        var k = sliceAt(e), was = picked();
+        SECTOR = k < 0 ? null : { key: keyOf(), k: k };
+        mark();
+        if (k >= 0) { kit.say(kit.chart().data[k + 1][0].trim() + ": this sector is selected. Drag it out, or click Point Explosion."); } else if (was) { kit.say("The whole chart is selected."); }
+        return k >= 0;
+      },
+      grab: function (e) {
+        if (!picked() || sliceAt({ x: e.clientX, y: e.clientY }) !== SECTOR.k) { return ""; }
+        var s = slices().filter(function (x) { return numberOf(x) === SECTOR.k; })[0], R = Number(/A([\d.]+)/.exec(s.getAttribute("d"))[1]), ex = kit.chart().ex || [];
+        SECTOR.full = R * (1 + Math.max.apply(null, [0].concat(ex)) / 100);
+        SECTOR.off = R * (ex[SECTOR.k] || 0) / 100;
+        return "sector";
+      },
+      words: function (o) { var v = (o.ex || [])[SECTOR.k] || 0; return o.data[SECTOR.k + 1][0].trim() + ": " + (v ? "pulled out by " + v + "%." : "back in the pie."); }
+    };
   }
 
   /* A data file under the grid of a chart, like a small Excel window. The learner clicks column letters and row numbers, then Copy, then Paste. files: "sheets" of the deck: [{name, rows: [[text]]}].
@@ -849,8 +1040,17 @@
     while (a[i] === b[i]) { i++; }
     return what + (a[i] && b[i] && a[i].toLowerCase() === b[i].toLowerCase() ? " has " + q(a[i]) + ". Look at the capital letters: it should be " + q(b[i]) : a.length === b.length ? " has " + q(a[i]) + ", and the task has " + q(b[i]) : " is " + q(have) + ", and the task has other words");
   }
+  function told(t) { return t.split("").map(function (k) { return { n: "the category name", v: "the value", p: "the percentage" }[k]; }).join(" and "); }
+  function badPull(o, name) {   // "" when only the sector "name" is pulled out, from 5% to 30%
+    if (o.chart !== "pie") { return "The chart is not a pie"; }
+    var names = o.data.slice(1).map(function (r) { return r[0].trim(); }), out = names.filter(function (t, i) { return (o.ex || [])[i] > 0; }), by = (o.ex || [])[names.indexOf(name)] || 0, rest = out.filter(function (t) { return t !== name; });
+    if (!name) { return out.length ? "The sector " + out[0] + " is still pulled out" : ""; }
+    return out.length > 1 && out.length === names.length ? "All the sectors are pulled out" : !out.length ? "No sector is pulled out yet" : rest.length ? "The sector " + rest[0] + " is pulled out" + (by ? " too" : "") : by < 5 ? name + " is out by only " + by + "%. Use 5% or more" : by > 30 ? name + " is out by " + by + "%. Use 30% or less" : "";
+  }
   var CHECKS = {
-    /* Section 4. "plot": one of the charts on slide "slide" is of the kind "kind", has the grid "cells", the title "title", the axis titles "cat" and "val" (all with the same capital letters; "" is none) and the scale "min", "max", "unit" */
+    /* Section 4. "plot": one of the charts on slide "slide" is of the kind "kind", has the grid "cells", the title "title", the axis titles "cat" and "val" (all with the same capital letters; "" is none) and the scale "min", "max", "unit".
+       "labels": what the labels say ("v", "np", or "" for none), "place": out, in, ctr or fit, "legend": false, true, or b, r or t for its place, "pull": the name of the only sector that is out, from 5% to 30% ("": none),
+       "side": the chart is on the "left" or the "right" half of the slide, "full": no word in the chart is cut off */
     plot: function (c, st, t) {
       return best(Object.assign({ of: { kind: "chart" } }, c), st, t, function (o) {
         var bad, A;
@@ -859,6 +1059,14 @@
         if ("title" in c && (bad = exactly(ppt().chartTitle(o), c.title, "The chart title"))) { return bad; }
         if ("cat" in c && (bad = o.ct && o.vt && c.val && c.cat !== c.val && o.ct.toLowerCase() === c.val.toLowerCase() && o.vt.toLowerCase() === (c.cat || "").toLowerCase() ? "The two axis titles are on the wrong axes" : c.cat === "" ? o.ct ? "The category axis still has a title" : "" : exactly(o.ct, c.cat, "The title of the category axis"))) { return bad; }
         if ("val" in c && (bad = c.val === "" ? o.vt ? "The value axis still has a title" : "" : exactly(o.vt, c.val, "The title of the value axis"))) { return bad; }
+        if ("labels" in c && saysOf(o) !== c.labels) { return !saysOf(o) ? "The chart has no data labels yet" : !c.labels ? "The chart still has data labels" : "The labels show " + told(saysOf(o)) + ", and the task asks for " + told(c.labels); }
+        if (c.place && !saysOf(o)) { return "The chart has no data labels yet"; }
+        if (c.place && placeOf(o) !== c.place) { return "The place of the labels is " + PLACES[placeOf(o)] + ", and it should be " + PLACES[c.place]; }
+        if ("legend" in c && o.leg !== !!c.legend) { return o.leg ? "The chart still has a legend" : "The chart has no legend yet"; }
+        if (typeof c.legend === "string" && (o.lg || "b") !== c.legend) { return "The place of the legend is " + LEGENDS[o.lg || "b"] + ", and it should be " + LEGENDS[c.legend]; }
+        if ("pull" in c && (bad = badPull(o, c.pull))) { return bad; }
+        if (c.side && (o.x + o.w / 2 < SW / 2 ? "left" : "right") !== c.side) { return "The chart is not on the " + c.side + " side of the slide"; }
+        if (c.full && (bad = />([^<>]*\u2026)</.exec(ppt().chartInside(o)))) { return "A label is cut off: " + bad[1] + " Make the chart wider"; }
         if (!("min" in c || "max" in c || "unit" in c)) { return ""; }
         if (o.chart === "pie") { return "A pie chart has no axes"; }
         A = axisOf(o);
@@ -1007,7 +1215,7 @@
   if (typeof document !== "undefined") { document.addEventListener("DOMContentLoaded", showMasters); }   // this file is a "defer" script, so it runs before that
 
   var api = { SHAPES: SHAPES, TOOLS: TOOLS, HEADS: HEADS, TIP: TIP, isLine: isLine, isCall: isCall, tipOf: tipOf, endsOf: endsOf, headOf: headOf, lockOf: lockOf, keep: keep, extra: extra, fresh: fresh, span: span, outline: outline, inside: inside, said: said, cellStyle: cellStyle, movedCells: movedCells, inScope: inScope, setCells: setCells, pulled: pulled, flipped: flipped, dress: dress,
-    CHARTS: CHARTS, CHART_PICS: CHART_PICS, isPlot: isPlot, keepChart: keepChart, axisOf: axisOf, plot: plot, axisWords: axisWords, chartWord: chartWord, chartTools: chartTools, dataFile: dataFile,
+    CHARTS: CHARTS, CHART_PICS: CHART_PICS, isPlot: isPlot, keepChart: keepChart, axisOf: axisOf, plot: plot, axisWords: axisWords, chartWord: chartWord, chartTools: chartTools, isPie: isPie, pie: pie, legend: legend, dataFile: dataFile,
     shapeWord: shapeWord, tableWord: tableWord, symbolBox: symbolBox, formatPane: formatPane, SYMBOLS: SYMBOLS, charOf: charOf, masterStep: masterStep, tidyMaster: tidyMaster, readMaster: readMaster, changeMaster: changeMaster, masterLook: masterLook, masterClass: masterClass, masterBack: function (ma) { return readMaster(ma).bg; }, masterView: masterView, lookWords: lookWords, openOutline: openOutline, slidesOf: slidesOf, linesOf: linesOf, fileHtml: fileHtml, checks: CHECKS, isStep: function (l) { return /^\[Slides from Outline: .+, after slide \d+\]$|^\[Symbol . \([0-9A-F]{4}\), slide \d+\]$|^\[Data file [a-z0-9-]+\.csv: .+\]$/.test(l); } };
   ROOT.PowerPointMore = api;
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }

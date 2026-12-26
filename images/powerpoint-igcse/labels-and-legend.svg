@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Four column charts. With Inside End, the numbers are in the columns. With Outside End, the numbers are above the columns. A chart with two series, Morning and Afternoon, needs its legend, because it says which colour is which. A chart with one series has a legend that adds nothing</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="32" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Labels and legend: what helps?</text>
+  <rect x="14" y="48" width="296" height="202" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="28" y="60" width="268" height="128" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="58.0" y="86.0" width="48.0" height="76.0" fill="#156082"/>
+  <text x="82" y="182" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Orange</text>
+  <rect x="138.0" y="114.0" width="48.0" height="48.0" fill="#156082"/>
+  <text x="162" y="182" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Apple</text>
+  <rect x="218.0" y="100.0" width="48.0" height="62.0" fill="#156082"/>
+  <text x="242" y="182" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Mango</text>
+  <path d="M42 82V162H282" fill="none" stroke="#1e293b" stroke-width="3"/>
+  <text x="82" y="107" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">38</text>
+  <text x="162" y="135" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">24</text>
+  <text x="242" y="121" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">31</text>
+  <text x="162" y="214" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Inside End</text>
+  <text x="162" y="239" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Numbers in the columns</text>
+  <rect x="330" y="48" width="296" height="202" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="344" y="60" width="268" height="128" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="374.0" y="86.0" width="48.0" height="76.0" fill="#156082"/>
+  <text x="398" y="182" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Orange</text>
+  <rect x="454.0" y="114.0" width="48.0" height="48.0" fill="#156082"/>
+  <text x="478" y="182" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Apple</text>
+  <rect x="534.0" y="100.0" width="48.0" height="62.0" fill="#156082"/>
+  <text x="558" y="182" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Mango</text>
+  <path d="M358 82V162H598" fill="none" stroke="#1e293b" stroke-width="3"/>
+  <text x="398" y="80" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">38</text>
+  <text x="478" y="108" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">24</text>
+  <text x="558" y="94" font-size="18" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">31</text>
+  <text x="478" y="214" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Outside End</text>
+  <text x="478" y="239" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Numbers above the columns</text>
+  <rect x="14" y="260" width="296" height="202" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="28" y="272" width="268" height="128" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="58.0" y="283.2" width="24.0" height="60.8" fill="#156082"/>
+  <rect x="82.0" y="312.0" width="24.0" height="32.0" fill="#c2570c"/>
+  <text x="82" y="364" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Orange</text>
+  <rect x="138.0" y="305.6" width="24.0" height="38.4" fill="#156082"/>
+  <rect x="162.0" y="299.2" width="24.0" height="44.8" fill="#c2570c"/>
+  <text x="162" y="364" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Apple</text>
+  <rect x="218.0" y="294.4" width="24.0" height="49.6" fill="#156082"/>
+  <rect x="242.0" y="308.8" width="24.0" height="35.2" fill="#c2570c"/>
+  <text x="242" y="364" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Mango</text>
+  <path d="M42 280V344H282" fill="none" stroke="#1e293b" stroke-width="3"/>
+  <rect x="54" y="376" width="14" height="14" rx="0" fill="#156082" stroke="#156082" stroke-width="1"/>
+  <text x="74" y="390" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Morning</text>
+  <rect x="160" y="376" width="14" height="14" rx="0" fill="#c2570c" stroke="#c2570c" stroke-width="1"/>
+  <text x="180" y="390" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Afternoon</text>
+  <text x="162" y="426" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Two series</text>
+  <text x="162" y="451" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">The legend helps</text>
+  <circle cx="276" cy="420" r="14" fill="#15803d"/><path d="M268 420l6 7l10 -13" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="330" y="260" width="296" height="202" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="344" y="272" width="268" height="128" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="374.0" y="283.2" width="48.0" height="60.8" fill="#156082"/>
+  <text x="398" y="364" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Orange</text>
+  <rect x="454.0" y="305.6" width="48.0" height="38.4" fill="#156082"/>
+  <text x="478" y="364" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Apple</text>
+  <rect x="534.0" y="294.4" width="48.0" height="49.6" fill="#156082"/>
+  <text x="558" y="364" font-size="17" text-anchor="middle" fill="#1e293b" xml:space="preserve">Mango</text>
+  <path d="M358 280V344H598" fill="none" stroke="#1e293b" stroke-width="3"/>
+  <rect x="434" y="376" width="14" height="14" rx="0" fill="#156082" stroke="#156082" stroke-width="1"/>
+  <text x="454" y="390" font-size="17" text-anchor="start" fill="#1e293b" xml:space="preserve">Glasses</text>
+  <text x="478" y="426" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One series</text>
+  <text x="478" y="451" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">The legend adds nothing</text>
+  <circle cx="592" cy="420" r="14" fill="#b91c1c"/><path d="M585 413l14 14m0 -14l-14 14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

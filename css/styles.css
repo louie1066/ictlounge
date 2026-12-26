@@ -9711,6 +9711,7 @@ span.vba-status { margin: 0 0 0 10px; }
 .ppt-dcell:focus { outline: 3px solid var(--focus); outline-offset: -1px; } .is-small .ppt-dcell { min-height: 44px; }
 /* PowerPoint for IGCSE ICT, Section 4: numbers inside stacked bars, the boxes Axis Titles and Format Axis, and the data file under the grid of a chart */
 .ppt-chart text.ppt-inlab { fill: #ffffff; } :is(.ppt-th-plain-3, .ppt-th-plain-4, .ppt-th-harbour-3, .ppt-th-harbour-4, .ppt-th-meadow-3, .ppt-th-meadow-4, .ppt-th-sunset-3, .ppt-th-sunset-4) .ppt-chart text.ppt-inlab { fill: #1f1f1f; }
+.ppt-slice.is-picked { stroke: var(--ppt-text, #1f1f1f); stroke-width: 0.16; } .lesson .ppt-labelticks, .ppt-labelticks { display: flex; flex-wrap: wrap; gap: 4px 0; margin: 0 0 8px; }
 .ppt-axisfield { max-width: 24rem; } .ppt-axisfield.is-num { max-width: 9rem; }
 .ppt-datafile { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--wd-line); } .ppt-datafile[hidden], .ppt-datafile [hidden] { display: none; }
 .ppt-dfbox { overflow-x: auto; padding: 3px; } .lesson .ppt-dftable, .ppt-dftable { display: table; width: auto; min-width: min(100%, 22rem); margin: 0 0 10px; border-collapse: collapse; font-size: 0.98rem; }

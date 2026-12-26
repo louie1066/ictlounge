@@ -6969,10 +6969,11 @@ PPT_PAINTS = {"teal": "#156082", "deep": "#0a3041", "white": "#ffffff", "paleyel
 PPT_MORE_SHAPES = {"line": ("Line", (0, 0, 1, 1)), "arrow": ("Arrow", (0, 0, 1, 1)), "crect": ("Rectangular Callout", (0, 0, 1, 1)), "cround": ("Rounded Callout", (0.03, 0.03, 0.97, 0.97)), "coval": ("Oval Callout", (0.146, 0.146, 0.854, 0.854))}
 PPT_MORE_KEYS = {"lk", "alt", "deco", "fx", "fy", "hd", "tx", "ty"}
 PPT_MORE_CHECKS = {"exact": {"of", "w", "h", "x", "y", "says", "fill", "line", "wt", "whole", "straight"}, "points": {"of", "to", "at", "part", "from"}, "tidy": set(), "alttext": {"of", "is", "min", "deco"}, "cells": {"of", "is", "shade", "valign"},
-                   "plot": {"kind", "cells", "title", "cat", "val", "min", "max", "unit"}}
+                   "plot": {"kind", "cells", "title", "cat", "val", "min", "max", "unit", "labels", "place", "legend", "pull", "side", "full"}}
 # Section 4 (part 4 there): more kinds of chart, more keys of a chart, and data files to copy from ("sheets" in a deck)
 PPT_MORE_CHARTS = {"column": "Clustered Column", "stack": "Stacked Column", "bar": "Clustered Bar", "sbar": "Stacked Bar", "pie": "Pie"}   # as CHARTS there
-PPT_CHART_MORE_KEYS = {"ct", "vt", "mn", "mx", "mu", "lk"}
+PPT_CHART_MORE_KEYS = {"ct", "vt", "mn", "mx", "mu", "lk", "lc", "lp", "lg", "ex"}
+PPT_LABEL_PLACES = {"out": "Outside End", "in": "Inside End", "ctr": "Center", "fit": "Best Fit"}   # as PLACES there. A place that is the usual one is left out of the deck
 PPT_SHAPE_KEYS = {"gone", "words", "fill", "line", "wt", "min_size", "contrast", "fits", "round", "inside", "clear", "apart", "min_w", "max_w", "side", "front_of", "behind", "near", "on"}
 # From Section 7: table (a table on slide "slide" is as asked, with any of PPT_TABLE_KEYS, see badTable in js/powerpoint-course.js). "cells": the words of every cell; "any": the rows under the first one can be in any order.
 PPT_TSTYLES = {"medium": "Medium", "light": "Light", "dark": "Dark", "grid": "Table Grid"}   # as TSTYLES there
@@ -7137,6 +7138,9 @@ def ppt_deck_problem(deck):
             if p["chart"] not in PPT_CHARTS | PPT_MORE_CHARTS or not t or not 2 <= len(t) <= 7 or not 2 <= len(t[0]) <= 4 or any(len(r) != len(t[0]) or any(not isinstance(c, str) for c in r) for r in t) or not {"id", "x", "y", "w", "h"} <= set(p) \
                     or set(p) - {"chart", "id", "x", "y", "w", "h", "data", "title", "lab", "leg", "alt", "deco", "box", "grp"} - PPT_CHART_MORE_KEYS or p.get("lab", "") not in ("", "value", "percent") or p.get("lab") == "percent" and p["chart"] != "pie" or p["w"] < 6 or p["h"] < 5:
                 return f"slide {n} has a chart that js/powerpoint-course.js does not know: {p}"
+            if p.get("lp", "in") not in {"pie": ("in", "ctr", "fit"), "stack": ("in",), "sbar": ("in",)}.get(p["chart"], ("in", "ctr")) or p.get("lg", "r") not in ("r", "t") or (p.keys() & {"lc", "ex"}) and p["chart"] != "pie" \
+                    or "lc" in p and p.get("lab", "") != {"n": "", "nv": "value", "np": "percent", "vp": "percent", "nvp": "percent"}.get(p["lc"]) or "ex" in p and (len(p["ex"]) != len(t) - 1 or not any(p["ex"]) or any(not isinstance(v, int) or not 0 <= v <= 100 for v in p["ex"])):
+                return f"slide {n} has a chart with labels, a legend or a sector that js/powerpoint-igcse.js does not know: {p}"
         if any(p.get("pic") not in PPT_PICS or not {"x", "y", "w", "h"} <= set(p) or set(p) - {"pic", "x", "y", "w", "h", "crop", "alt", "deco", "box", "grp", "lk"} for p in s.get("pics", []) if "shape" not in p and "table" not in p and "chart" not in p):
             return f'slide {n} has a picture that needs a "pic" from {", ".join(PPT_PICS)}, and "x", "y", "w" and "h" in cm'
         for line in (x for b in PPT_LAYOUTS[s["layout"]] for x in ppt_lines(s.get(b, ""))):   # the formats of Section 3
@@ -8258,13 +8262,83 @@ def ppt_axis(o, nums):
 
 def ppt_is_plot(o):
     """A chart with parts that only PowerPoint for IGCSE ICT has. As isPlot() in js/powerpoint-igcse.js."""
-    return o["chart"] != "pie" and (o["chart"] != "column" or any(o.get(k) not in (None, "") for k in ("ct", "vt", "mn", "mx", "mu")))
+    return o["chart"] != "pie" and (o["chart"] != "column" or any(o.get(k) not in (None, "") for k in ("ct", "vt", "mn", "mx", "mu", "lp", "lg")))
 
 
-def ppt_plot(o, out, txt, nums, rows, names, top, end, cut, wide, em, cat_lines):
+def ppt_legend(o, out, txt, names, w, top, end, cut, wide, em):
+    """A legend on the right or at the top. As legend() in js/powerpoint-igcse.js: what is left for the chart (width, top)."""
+    num = lambda v: f"{math.floor(v * 100 + 0.5) / 100:g}"   # noqa: E731
+
+    def one(i, x, y, t):
+        out.append(f'<rect class="ppt-c{i + 1}" x="{num(x)}" y="{num(y - 0.42)}" width="0.42" height="0.42"/>')
+        txt(x + 0.58, y, t, "start")
+    if o["lg"] == "r":
+        words = [cut(t, w * 0.4, em) for t in names]
+        long = 0.58 + max(wide(t, em) for t in words)
+        y = (top + end - len(words) * 0.85) / 2 + 0.6
+        for i, t in enumerate(words):
+            one(i, w - 0.2 - long, y + i * 0.85, t)
+        return w - long - 0.5, top
+    rows, sizes = [[]], [0]
+    for i, t in enumerate(names):
+        t = cut(t, w - 1.6, em)
+        a = 1.1 + wide(t, em)
+        if rows[-1] and sizes[-1] + a > w - 0.2:
+            rows.append([])
+            sizes.append(0)
+        rows[-1].append((t, i, a))
+        sizes[-1] += a
+    for n, line in enumerate(rows):
+        x = (w - sizes[n]) / 2
+        for t, i, a in line:
+            one(i, x, top + 0.6 + n * 0.85, t)
+            x += a
+    return w, top + len(rows) * 0.85 + 0.1
+
+
+def ppt_is_pie(o):
+    """A pie with parts that only PowerPoint for IGCSE ICT has. As isPie() in js/powerpoint-igcse.js."""
+    return o["chart"] == "pie" and any(o.get(k) for k in ("lc", "lp", "lg", "ex"))
+
+
+def ppt_pie(o, out, txt, nums, names, w, top, end, cut, wide, em):
+    """The sectors and their labels. As pie() in js/powerpoint-igcse.js, with the same names."""
+    num = lambda v: f"{math.floor(v * 100 + 0.5) / 100:g}"   # noqa: E731
+    says, at, lh = o.get("lc") or {"value": "v", "percent": "p"}.get(o.get("lab", ""), ""), o.get("lp", "out"), em * 1.2
+    ex, vals = [v / 100 for v in o.get("ex", [0] * len(nums))], [r[0] or 0 for r in nums]
+    total, start, said = sum(vals), 0, []
+    for i, v in enumerate(vals):
+        parts = [num(v)] * ("v" in says) + [f"{math.floor(v / total * 100 + 0.5)}%"] * ("p" in says)
+        said.append([t for t in (cut(names[i].strip(), w * 0.3, em) if "n" in says else "", ", ".join(parts)) if t] if v and says else [])
+    wides, rows, outside = [max([0, *(wide(t, em) for t in x)]) for x in said], max(len(x) for x in said), bool(says) and at in ("out", "fit")
+    r = max(0.5, min(w / 2 - (max(wides) + 0.4 if outside else 0.2), (end - top) / 2 - (rows * lh + 0.25 if outside else 0.1)) / (1 + max(ex)))
+    cx, cy = w / 2, (top + end) / 2
+    for i, v in enumerate(vals):
+        if not v:
+            continue
+        to = start + v / total * 2 * math.pi
+        mid = (start + to) / 2
+        sx, sy = math.sin(mid), -math.cos(mid)
+        x, y, high = cx + ex[i] * r * sx, cy + ex[i] * r * sy, len(said[i]) * lh
+        p = lambda a: f"{num(x + r * math.sin(a))} {num(y - r * math.cos(a))}"   # noqa: E731, B023
+        out.append(f'<circle class="ppt-c{i + 1}" cx="{num(cx)}" cy="{num(cy)}" r="{num(r)}"/>' if v == total else
+                   f'<path class="ppt-slice ppt-c{i + 1}" d="M{num(x)} {num(y)}L{p(start)}A{num(r)} {num(r)} 0 {int(to - start > math.pi)} 1 {p(to)}Z"/>')
+        deep = r - abs(sx) * wides[i] / 2 - abs(sy) * high / 2 - 0.2
+        room = deep > 0 and (to - start) * deep > max(high, abs(sy) * wides[i]) + 0.2
+        for j, t in enumerate(said[i]):
+            if at == "out" or at == "fit" and not room:
+                txt(x + (r + 0.25) * sx, y + (r + 0.25) * sy - high * (1 - sy) / 2 + (j + 0.75) * lh, t, "start" if sx > 0.2 else "end" if sx < -0.2 else "middle")
+                continue
+            q = r * 0.55 if at == "ctr" else max(deep, r * 0.4)
+            out.append(f'<text class="ppt-inlab" x="{num(x + q * sx)}" y="{num(y + q * sy - high / 2 + (j + 0.75) * lh)}" font-size="{num(em)}" text-anchor="middle">{esc(t)}</text>')
+        start = to
+
+
+def ppt_plot(o, w, out, txt, nums, rows, names, top, end, cut, wide, em, cat_lines):
     """The axes, the bars and the axis titles of a chart. As plot() in js/powerpoint-igcse.js, with the same names."""
     num = lambda v: f"{math.floor(v * 100 + 0.5) / 100:g}"   # noqa: E731
-    w, side, pile, lab = o["w"], o["chart"] in ("bar", "sbar"), o["chart"] in ("stack", "sbar"), o.get("lab", "")
+    outside = o.get("lp", "ctr" if o["chart"] in ("stack", "sbar") else "out") == "out"
+    side, pile, lab = o["chart"] in ("bar", "sbar"), o["chart"] in ("stack", "sbar"), o.get("lab", "")
     lo, hi, _, steps = ppt_axis(o, nums)
     marks, count = [f"{v:g}" if v < 1e6 else str(int(v)) for v in steps], len(names)
     low, tall = (o.get("vt"), o.get("ct")) if side else (o.get("ct"), o.get("vt"))
@@ -8286,7 +8360,7 @@ def ppt_plot(o, out, txt, nums, rows, names, top, end, cut, wide, em, cat_lines)
         room = min(w * 0.38, max(wide(r[0].strip(), em) for r in rows))
         cats = [cut(r[0].strip(), room + 0.01, em) for r in rows]
         x0 += room + 0.15
-        x1 -= max(wide("" if v is None else num(v), em) for r in nums for v in r) + 0.2 if lab and not pile else wide(marks[-1], em) / 2
+        x1 -= max(wide("" if v is None else num(v), em) for r in nums for v in r) + 0.2 if lab and outside else wide(marks[-1], em) / 2
         end -= 0.86
         top += 0.2
         along = lambda v: x0 + (fit(v) - lo) / (hi - lo) * (x1 - x0)   # noqa: E731
@@ -8303,17 +8377,17 @@ def ppt_plot(o, out, txt, nums, rows, names, top, end, cut, wide, em, cat_lines)
                 a, b, y1 = along(total if pile else lo), along(total + v if pile else v), foot - thick * (1 if pile else j + 1)
                 total += v
                 rect(j, a, y1, b - a, thick * (1 if pile or count == 1 else 0.92))
-                if lab and not pile:
+                if lab and outside:
                     txt(b + 0.15, y1 + thick / 2 + em * 0.36, num(v), "start")
                 elif lab and b - a > wide(num(v), em):
-                    in_lab((a + b) / 2, y1 + thick / 2 + em * 0.36, v)
+                    in_lab(b - wide(num(v), em) / 2 - 0.12 if o.get("lp") == "in" else (a + b) / 2, y1 + thick / 2 + em * 0.36, v)
             txt(x0 - 0.15, end - band * (i + 0.5) + em * 0.36, cats[i], "end")
     else:
         x0 += max(wide(t, em) for t in marks) + 0.15
         band = (x1 - x0) / len(rows)
         bar, under = band * 0.66 / (1 if pile else count), cat_lines(band)
         end -= max(len(x) for x in under) * 0.76 + 0.1
-        top += 0.85 if lab and not pile else 0.35
+        top += 0.85 if lab and outside else 0.35
         up = lambda v: end - (fit(v) - lo) / (hi - lo) * (end - top)   # noqa: E731
         for i, v in enumerate(steps):
             grid(i, f"M{num(x0)} {num(up(v))}H{num(x1)}")
@@ -8326,10 +8400,10 @@ def ppt_plot(o, out, txt, nums, rows, names, top, end, cut, wide, em, cat_lines)
                 a, b, left = up(total if pile else lo), up(total + v if pile else v), x0 + band * (i + 0.17) + (0 if pile else bar * j)
                 total += v
                 rect(j, left, b, bar * (1 if pile or count == 1 else 0.92), a - b)
-                if lab and not pile:
+                if lab and outside:
                     txt(left + bar / 2, b - 0.2, num(v), "middle")
                 elif lab and a - b > em:
-                    in_lab(left + bar / 2, (a + b) / 2 + em * 0.36, v)
+                    in_lab(left + bar / 2, b + em * 0.95 if o.get("lp") == "in" else (a + b) / 2 + em * 0.36, v)
             for j, t in enumerate(under[i]):
                 txt(x0 + band * (i + 0.5), end + 0.72 + j * 0.76, t, "middle")
     if low:
@@ -8341,11 +8415,14 @@ def ppt_plot(o, out, txt, nums, rows, names, top, end, cut, wide, em, cat_lines)
 
 def ppt_axis_words(o, nums):
     """What a screen reader says about the axes. As axisWords() in js/powerpoint-igcse.js."""
+    names = [r[0].strip() for r in o["data"][1:]]
+    more = (f'; data labels: {PPT_LABEL_PLACES[o["lp"]]}' if o.get("lp") and (o.get("lab") or o.get("lc")) else "") + (f'; legend: {"Right" if o["lg"] == "r" else "Top"}' if o.get("lg") and o.get("leg", True) else "") \
+        + ("; pulled out: " + ", ".join(f"{t} {v}%" for t, v in zip(names, o["ex"]) if v) if o.get("ex") else "")
     if not ppt_is_plot(o):
-        return ""
+        return more
     num = lambda v: f"{math.floor(v * 100 + 0.5) / 100:g}"   # noqa: E731
     lo, hi, step, _ = ppt_axis(o, nums)
-    return (f'; title of the category axis: {o["ct"]}' if o.get("ct") else "") + (f'; title of the value axis: {o["vt"]}' if o.get("vt") else "") + (f"; value axis from {num(lo)} to {num(hi)} in steps of {num(step)}" if any(k in o for k in ("mn", "mx", "mu")) else "")
+    return more + (f'; title of the category axis: {o["ct"]}' if o.get("ct") else "") + (f'; title of the value axis: {o["vt"]}' if o.get("vt") else "") + (f"; value axis from {num(lo)} to {num(hi)} in steps of {num(step)}" if any(k in o for k in ("mn", "mx", "mu")) else "")
 
 
 def ppt_chart_html(o):
@@ -8388,7 +8465,9 @@ def ppt_chart_html(o):
     if title:
         txt(w / 2, 1, cut(title, w - 0.4, big), "middle", big)
         top = 1.45
-    if o.get("leg", True):
+    if o.get("leg", True) and o.get("lg"):
+        w, top = ppt_legend(o, out, txt, names, w, top, end, cut, wide, ct)
+    elif o.get("leg", True):
         lines, long = [[]], [0]
         for i, t in enumerate(names, 1):
             t = cut(t, w - 1.6, ct)
@@ -8407,6 +8486,8 @@ def ppt_chart_html(o):
                 x += a
     if not most:
         txt(w / 2, (top + end) / 2, "No numbers yet", "middle")
+    elif ppt_is_pie(o):
+        ppt_pie(o, out, txt, nums, names, w, top, end, cut, wide, ct)
     elif pie:
         total = sum(values)
         said = ["" if not lab or not r[0] else f"{math.floor(r[0] / total * 100 + 0.5)}%" if lab == "percent" else n(r[0]) for r in nums]
@@ -8424,7 +8505,7 @@ def ppt_chart_html(o):
                 txt(mx, my + ct * 0.36 * (1 - math.cos(mid)), said[i - 1], "start" if math.sin(mid) > 0.2 else "end" if math.sin(mid) < -0.2 else "middle")
             start = to
     elif ppt_is_plot(o):
-        ppt_plot(o, out, txt, nums, rows, names, top, end, cut, wide, ct, cat_lines)
+        ppt_plot(o, w, out, txt, nums, rows, names, top, end, cut, wide, ct, cat_lines)
     else:
         raw = most / 5
         p = 10 ** math.floor(math.log10(raw) + 1e-9)
@@ -8456,8 +8537,8 @@ def ppt_chart_html(o):
     words = o.get("alt") or f'{(PPT_MORE_CHARTS | PPT_CHARTS)[o["chart"]]} chart{", " + title if title else ""}: ' + "; ".join(
         (r[0].strip() or "no name") + " " + ", ".join((f"{s} " if len(series) > 1 else "") + (r[i].strip() or "nothing") for i, s in enumerate(series, 1)) for r in rows) + ppt_axis_words(o, nums)
     said = ' aria-hidden="true"' if o.get("deco") else f' role="img" aria-label="{esc(words)}"'
-    return (f'<span class="ppt-pic ppt-chart" style="left:{o["x"] / 33.87 * 100:.2f}%;top:{o["y"] / 19.05 * 100:.2f}%;width:{w / 33.87 * 100:.2f}%;height:{h / 19.05 * 100:.2f}%">'
-            f'<svg viewBox="0 0 {w:g} {h:g}"{said}>{"".join(out)}</svg></span>')
+    return (f'<span class="ppt-pic ppt-chart" style="left:{o["x"] / 33.87 * 100:.2f}%;top:{o["y"] / 19.05 * 100:.2f}%;width:{o["w"] / 33.87 * 100:.2f}%;height:{h / 19.05 * 100:.2f}%">'
+            f'<svg viewBox="0 0 {o["w"]:g} {h:g}"{said}>{"".join(out)}</svg></span>')
 
 
 def ppt_foot_html(slide, n):
@@ -8693,7 +8774,7 @@ def pc_practice_set(pr, intro):
     ext = pr["file"].rsplit(".", 1)[-1]
     text = (f'<p>Download the practice file and {"import it into Access" if ext == "csv" else "open it in " + ("Word" if ext == "docx" else "PowerPoint" if ext == "pptx" else "Access" if ext == "accdb" else "Excel")}. {esc(pr.get("text", "It has the same task as the project, so you can try it in the real program."))} '
             f'Then compare your work with the model answer.</p>' if intro else "")
-    more = "".join(f'<a class="quiz-button" href="../files/{esc(d)}" download>{"Source workbook" if d.endswith(".xlsx") else "Picture" if d.endswith(".png") else "Files to join" if d.endswith(".zip") else "Text file"} ({esc(d.rsplit("/", 1)[-1])})</a>' for d in pc_data_files(pr))   # a file to import (Excel Advanced, Section 6), or a list of them (PowerPoint for IGCSE ICT)
+    more = "".join(f'<a class="quiz-button" href="../files/{esc(d)}" download>{"Source workbook" if d.endswith(".xlsx") else "Picture" if d.endswith(".png") else "Files to join" if d.endswith(".zip") else "Data file" if d.startswith("powerpoint-") and d.endswith(".csv") else "Text file"} ({esc(d.rsplit("/", 1)[-1])})</a>' for d in pc_data_files(pr))   # a file to import (Excel Advanced, Section 6), or a list of them (PowerPoint for IGCSE ICT)
     more += f'<a class="quiz-button pdf-secondary" href="../files/{esc(pr["code"])}" download>{esc(pr.get("code_name", "VBA code"))} (.txt)</a>' if pr.get("code") else ""   # Excel Expert, Section 9: the macros as text, because Windows blocks macros in downloaded files
     pack = pr.get("pack") if intro else None   # a free lesson pack with more practice (Excel Advanced, Section 6): {"file", "title", "text"}
     if pack and not (ROOT / "files" / pack["file"]).exists():
