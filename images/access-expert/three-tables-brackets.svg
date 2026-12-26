@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The first join, Customers and Jobs, stands in round brackets. Then the third table Engineers is joined to it</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="30" y="40" width="400" height="150" rx="12" fill="#f6dfe0" stroke="#a4373a" stroke-width="4"/>
+  <text x="230" y="30" font-size="22" text-anchor="middle" fill="#a4373a" font-weight="700" xml:space="preserve">( first join )</text>
+  <rect x="48" y="72" width="160" height="86" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="128.0" y="123.05" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Customers</text>
+  <rect x="252" y="72" width="160" height="86" rx="10" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="332.0" y="123.05" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Jobs</text>
+  <path d="M212 115H246" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M436 115H462" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="470" y="72" width="156" height="86" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="548.0" y="123.05" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Engineers</text>
+  <rect x="20" y="230" width="600" height="86" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+  <rect x="26" y="239" width="588" height="34" rx="3" fill="#fff1b8" stroke="#fff1b8" stroke-width="0"/>
+  <text x="36" y="262.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FROM (Customers INNER JOIN Jobs ON ...)</text>
+  <text x="36" y="296.8" font-size="22" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">INNER JOIN Engineers ON ...;</text>
+  <text x="320" y="372" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">Other databases do not need the brackets.</text>
+  <text x="320" y="402" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Access does.</text>
+</svg>

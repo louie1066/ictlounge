@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A table with three boxes. A normal box can be clicked and changed. A locked box can be clicked and copied. A box with Enabled No cannot be clicked</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="12" y="40" width="174" height="58" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="21" y="76.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Setting</text>
+  <rect x="186" y="40" width="130" height="58" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="195" y="76.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Click in it</text>
+  <rect x="316" y="40" width="172" height="58" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="325" y="76.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Copy the text</text>
+  <rect x="488" y="40" width="138" height="58" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="497" y="76.56" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Change it</text>
+  <rect x="12" y="98" width="174" height="58" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="21" y="134.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">(normal)</text>
+  <rect x="186" y="98" width="130" height="58" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="195" y="134.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">yes</text>
+  <rect x="316" y="98" width="172" height="58" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="325" y="134.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">yes</text>
+  <rect x="488" y="98" width="138" height="58" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="497" y="134.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">yes</text>
+  <rect x="12" y="156" width="174" height="58" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="21" y="192.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Locked = Yes</text>
+  <rect x="186" y="156" width="130" height="58" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="195" y="192.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">yes</text>
+  <rect x="316" y="156" width="172" height="58" rx="0" fill="#dcfce7" stroke="#64748b" stroke-width="2"/>
+  <text x="325" y="192.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">yes</text>
+  <rect x="488" y="156" width="138" height="58" rx="0" fill="#fecaca" stroke="#64748b" stroke-width="2"/>
+  <text x="497" y="192.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">no</text>
+  <rect x="12" y="214" width="174" height="58" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="21" y="250.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Enabled = No</text>
+  <rect x="186" y="214" width="130" height="58" rx="0" fill="#fecaca" stroke="#64748b" stroke-width="2"/>
+  <text x="195" y="250.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">no</text>
+  <rect x="316" y="214" width="172" height="58" rx="0" fill="#fecaca" stroke="#64748b" stroke-width="2"/>
+  <text x="325" y="250.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">no</text>
+  <rect x="488" y="214" width="138" height="58" rx="0" fill="#fecaca" stroke="#64748b" stroke-width="2"/>
+  <text x="497" y="250.56" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">no</text>
+  <rect x="60" y="320" width="250" height="110" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="185.0" y="369.55" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">JobID</text>
+  <text x="185.0" y="398.55" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Enabled = No</text>
+  <rect x="330" y="320" width="250" height="110" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="455.0" y="369.55" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Cost</text>
+  <text x="455.0" y="398.55" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">Locked = Yes</text>
+</svg>
