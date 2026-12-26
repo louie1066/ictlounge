@@ -24,13 +24,13 @@
   <text x="25" y="220.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Criteria:</text>
   <rect x="112" y="190" width="86" height="46" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
   <rect x="198" y="190" width="104" height="46" rx="0" fill="#fff1b8" stroke="#64748b" stroke-width="2"/>
-  <text x="207" y="220.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">&gt;200</text>
+  <text x="207" y="220.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">&gt;300</text>
   <text x="470" y="36" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">SQL View</text>
   <rect x="322" y="52" width="304" height="146" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
   <rect x="328" y="125" width="292" height="32" rx="3" fill="#fff1b8" stroke="#fff1b8" stroke-width="0"/>
   <text x="338" y="83.4" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">SELECT Kind, Cost</text>
   <text x="338" y="115.4" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">FROM Jobs</text>
-  <text x="338" y="147.4" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WHERE Cost&gt;200</text>
+  <text x="338" y="147.4" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">WHERE Cost&gt;300</text>
   <text x="338" y="179.4" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">ORDER BY Cost DESC;</text>
   <path d="M160 262V312" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
   <path d="M474 262V312" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>

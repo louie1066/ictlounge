@@ -200,7 +200,22 @@
   {
    "number": 4,
    "title": "Joins and Stronger Queries",
-   "summary": "Keep every customer, find what is missing, join lists and change data with SQL."
+   "summary": "Keep every customer, find what is missing, join lists and change data with SQL.",
+   "picture": {
+    "src": "access-expert/section-4-joins.svg",
+    "alt": "Two circles overlap: customers and jobs. A left join keeps every customer, also those with no jobs",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-4.json",
+   "notes": "notes-4.json",
+   "practice": {
+    "file": "access-expert/section-4-practice.accdb",
+    "code": "access-expert/section-4-code.txt",
+    "code_name": "SQL",
+    "answer": "access-expert/section-4-model-answer.pdf",
+    "text": "It has the two tables of the project. Make a copy of the file before part 3, because that query changes data."
+   }
   },
   {
    "number": 5,

@@ -20,7 +20,7 @@
      x_data  {"sql": "SELECT ...", "is": "Bell|3; Lin|2"}    the answer of a query on the data as it is now
      x_same  {"name": "Big jobs", "sql": "SELECT ...", "order": true, "names": true}    the saved query gives the same result
      x_text  {"at": "Q:Big jobs", "has": ["left\\s+join"], "not": [...]}    words in the SQL or the code
-     x_did   {"what": "print", "is": {"range": "Pages"}}     something that was done
+     x_did   {"what": "print", "is": {"range": "Pages"}}     something that was done ("before": "action": and it was done before this)
      x_ans   {"id": "links", "is": ["3", "three"]}          an answer in a box under the window
      x_try   {"do": [lines], "then": [checks]}               does the lines on a copy, and then checks the copy */
 (function () {
@@ -185,7 +185,7 @@
     return [f(a).join() === f(b).join(), c.order && JSON.stringify(a.r.map(String).sort()) === JSON.stringify(b.r.map(String).sort()) ? "the right records in the wrong order" : "the right number of records, but other values"];
   };
   CHECK.x_text = function (c, st) { var o = get(st, c.at), t = o ? (o.sql || o.v || "").replace(/^\s*'.*$/gm, "") : "", no = (c.has || []).filter(function (r) { return !new RegExp(r, "i").test(t); }), yes = (c.not || []).filter(function (r) { return new RegExp(r, "i").test(t); }); return [!!o && !no.length && !yes.length, o ? "not the right words" : "nothing with the name " + c.at.slice(2)]; };
-  CHECK.x_did = function (c, st) { var l = st.log.filter(function (e) { return e.e === c.what; }), ok = l.filter(function (e) { return Object.keys(c.is || {}).every(function (k) { return [].concat(c.is[k]).some(function (w) { return eq(e[k], w); }); }); }), x = l[l.length - 1], k; if (!x) { return [false, "not yet"]; } k = Object.keys(c.is || {}).filter(function (y) { return ![].concat(c.is[y]).some(function (w) { return eq(x[y], w); }); })[0]; return [c.last ? ok.indexOf(x) >= 0 : ok.length > 0, k ? words(x[k]) : "not yet"]; };
+  CHECK.x_did = function (c, st) { var l = st.log.filter(function (e) { return e.e === c.what; }), ok = l.filter(function (e) { return Object.keys(c.is || {}).every(function (k) { return [].concat(c.is[k]).some(function (w) { return eq(e[k], w); }); }); }), x = l[l.length - 1], k; if (!x) { return [false, "not yet"]; } if (c.before && ok.length) { k = st.log.filter(function (e) { return e.e === c.before; })[0]; return [!k || st.log.indexOf(ok[0]) < st.log.indexOf(k), "too late"]; } k = Object.keys(c.is || {}).filter(function (y) { return ![].concat(c.is[y]).some(function (w) { return eq(x[y], w); }); })[0]; return [c.last ? ok.indexOf(x) >= 0 : ok.length > 0, k ? words(x[k]) : "not yet"]; };
   CHECK.x_ans = function (c, st) { var a = low(st.ans[c.id]).replace(/[$,]/g, ""); return [[].concat(c.is).some(function (w) { return low(w) === a; }), a || "nothing yet"]; };
   CHECK.x_try = function (c, st) {
     var x = copy(st), r = null, no = "";
@@ -244,6 +244,7 @@
   cmd("totals", "Totals", "total", { on: onView("T", ["data"]), tip: "Home > Records > Totals", go: function (st) { var t = cur(st, "T"); t.to = !t.to || undefined; return t.to ? "The Total Row is at the end. Choose what to work out in each column." : "The Total Row is hidden. Access keeps your choices."; } });
   cmd("filter", "Filter", "filter", { on: onView("T", ["data"]), f: function (st) { return [{ k: "Field", t: "pick", o: names(cur(st, "T")) }, { k: "Equals", t: "text" }]; }, go: function (st, v) { var t = cur(st, "T"); t.flt = (t.flt || []).filter(function (x) { return !same(x[0], v.Field); }).concat([[v.Field, v.Equals]]); return s1(seen(t).length, "record") + " of " + t.r.length + " " + (seen(t).length === 1 ? "shows" : "show") + "."; } });
   cmd("nofilter", "Clear Filter", "unfilter", { on: function (st) { var t = cur(st, "T"); return !!t && st.view === "data" && !!(t.flt || []).length; }, go: function (st) { delete cur(st, "T").flt; return "All records show again."; } });
+  cmd("backup", "Back Up Database", "copy", { tip: "File > Save As > Save Database As > Back Up Database", go: function (st) { did(st, "backup", {}); return "Access made a copy with the date of today in its name. Keep it on another disk."; } });
   function repl(st, v) {   // -> [[record, field, new value]]
     var t = cur(st, "T"), out = [], w = v["Find What"], re = w.replace(/[.*+?^${}()|\[\]\\]/g, "\\$&").replace(/\\\*/g, ".*").replace(/\\\?/g, ".");
     re = new RegExp(v.Match === "Whole Field" ? "^" + re + "$" : v.Match === "Start of Field" ? "^" + re : re, v["Match Case"] ? "g" : "gi");
