@@ -247,6 +247,111 @@ def section_2():
     write("php2-catalogue-plan.svg", "index.php links to game.php with an ID, and game.php links back", parts)
 
 
+def bands(rows, top=62, h=124, gap=12, size=22):
+    """Coloured bands, one under the other: (colour, bold words, then one or two lines). A word that starts with a tab is code in a dark box."""
+    parts = []
+    for k, (col, name, *lines) in enumerate(rows):
+        y = top + k * (h + gap)
+        parts += [box(16, y, 608, h, col, rx=12), text(34, y + 36, name, size=size, bold=True, anchor="start", fill=col[1])]
+        for n, words in enumerate(lines):
+            if words.startswith("\t"):
+                parts += [f'<rect x="30" y="{y + 48 + n * 36}" width="580" height="34" rx="6" fill="#0b1220"/>', line(42, y + 72 + n * 36, [(words[1:], STR)], 21)]
+            else:
+                parts.append(text(34, y + 72 + n * 30, words, size=20, anchor="start"))
+    return parts
+
+
+def flow(steps, top=66, h=70, gap=30):
+    """Boxes from top to bottom with an arrow between them: (colour, bold words, more words)."""
+    parts = []
+    for k, (col, name, words) in enumerate(steps):
+        y = top + k * (h + gap)
+        parts += [box(60, y, 520, h, col, rx=10), text(78, y + h / 2 + 8, name, size=22, bold=True, anchor="start"), text(562, y + h / 2 + 7, words, size=20, anchor="end")]
+        if k:
+            parts.append(arrow(f"M320 {y - gap + 2}V{y - 3}"))
+    return parts
+
+
+def section_3():
+    # 1. Joined into SQL
+    write("php2-join-into-sql.svg", "PHP puts the visitor's word between the quote marks of the query", [
+        head("The visitor's word goes into your SQL"), box(200, 66, 240, 74, AMBER, rx=10), text(320, 96, "The visitor types", size=20), text(320, 126, "Racing", size=25, bold=True),
+        arrow("M320 143V186"), *dark(20, 192, 600, 64, [("WHERE genre = ", PH), ("'", PUN), ("Racing", "#fcd34d"), ("'", PUN)], 27),
+        box(20, 284, 330, 80, BLUE, rx=10), text(185, 332, "You wrote this part", size=22, bold=True), box(370, 284, 250, 80, AMBER, rx=10), text(495, 318, "The visitor", size=21, bold=True), text(495, 346, "typed this part", size=21, bold=True),
+        note(410, "The database gets one long text."), note(442, "It cannot see who wrote which part.")])
+
+    # 2. A quote mark too many
+    write("php2-quote-mark.svg", "Racing gives two quote marks and works. Kid's gives three and breaks the query", [
+        head("Count the quote marks"),
+        box(16, 64, 608, 170, GREEN, rx=12), *dark(32, 80, 576, 58, [("genre = ", PH), ("'", PUN), ("Racing", STR), ("'", PUN)], 27), text(320, 174, "2 quote marks: start and end", size=22, bold=True), text(320, 208, "The query works.", size=21),
+        box(16, 252, 608, 206, RED, rx=12), *dark(32, 268, 576, 58, [("genre = ", PH), ("'", PUN), ("Kid", STR), ("'", PUN), ("s'", "#fca5a5")], 27), text(320, 362, "3 quote marks: the text ends after Kid", size=22, bold=True),
+        text(320, 396, "The letter s and the last mark are left over.", size=21), text(320, 430, "The query breaks.", size=21)])
+
+    # 3. The attack
+    write("php2-sql-injection.svg", "The attack text changes the query, so it finds every row", [
+        head("The visitor changes your query"), text(34, 88, "Ava types her name", size=21, bold=True, anchor="start"), *dark(16, 98, 608, 56, [("WHERE name = ", PH), ("'Ava'", STR)], 25), text(608, 184, "1 row", size=22, bold=True, anchor="end", fill=GREEN[1]),
+        text(34, 222, "An attacker types SQL", size=21, bold=True, anchor="start"), *dark(16, 232, 608, 56, [("WHERE name = ", PH), ("'", PUN), ("x' OR 'a' = 'a", "#fca5a5"), ("'", PUN)], 25), text(608, 318, "all 3 rows", size=22, bold=True, anchor="end", fill=RED[1]),
+        box(16, 338, 292, 118, GREY, rx=10), text(162, 376, "name = 'x'", size=22, bold=True, mono=True), text(162, 408, "true for nobody", size=20),
+        box(332, 338, 292, 118, RED, rx=10), text(478, 376, "'a' = 'a'", size=22, bold=True, mono=True), text(478, 408, "always true,", size=20), text(478, 434, "for every row", size=20)])
+
+    # 4. A list of allowed words
+    write("php2-allowed-list.svg", "Racing is on the list and goes to the query. Kid's is not on the list", [
+        head("Is the word on your list?"), box(230, 70, 180, 190, BLUE, rx=12), text(320, 104, "The list", size=22, bold=True, fill=BLUE[1]), *[text(320, 144 + k * 38, w, size=22) for k, w in enumerate(("Racing", "Puzzle", "Sport"))],
+        box(20, 84, 160, 60, GREEN, rx=10), text(100, 122, "Racing", size=23, bold=True), arrow("M184 114H223"), arrow("M414 114H457"), box(464, 74, 160, 80, GREEN, rx=10), text(544, 108, "Yes: send", size=21, bold=True), text(544, 136, "the query", size=21, bold=True),
+        box(20, 190, 160, 60, RED, rx=10), text(100, 228, "Kid's", size=23, bold=True), arrow("M184 220H223"), arrow("M414 220H457"), box(464, 180, 160, 80, RED, rx=10), text(544, 214, "No: show", size=21, bold=True), text(544, 242, "a message", size=21, bold=True),
+        box(40, 300, 560, 140, AMBER, rx=12), text(320, 340, "Good for a menu with a few words.", size=22, bold=True), text(320, 376, "Not for a search box:", size=22), text(320, 408, "there, every word is allowed.", size=22)])
+
+    # 5. SQL and value apart
+    write("php2-sql-and-value-apart.svg", "Joined: one text arrives. Prepared: first the SQL, then the value", [
+        head("One text, or two parts?"),
+        box(16, 62, 608, 150, RED, rx=12), text(34, 96, "Joined", size=22, bold=True, anchor="start", fill=RED[1]), *dark(32, 108, 390, 50, [("genre = ", PH), ("'Racing'", "#fcd34d")], 23), arrow("M428 133H476"), *drum(484, 86, 118, 96, GREY), text(543, 146, "?", size=30, bold=True), text(34, 192, "One text. The value can change the query.", size=20, anchor="start"),
+        box(16, 230, 608, 222, GREEN, rx=12), text(34, 264, "Prepared", size=22, bold=True, anchor="start", fill=GREEN[1]), *dark(32, 276, 390, 50, [("genre = ", PH), ("?", "#fcd34d")], 23), arrow("M428 301H476"), text(452, 288, "1", size=22, bold=True),
+        box(32, 344, 390, 50, AMBER, rx=8), text(227, 377, "Racing", size=23, bold=True), arrow("M428 369H476"), text(452, 356, "2", size=22, bold=True), *drum(484, 274, 118, 120, GREY), text(543, 344, "OK", size=26, bold=True), text(34, 432, "Two parts. The value is only data.", size=20, anchor="start")])
+
+    # 6. Four steps
+    parts = [head("Four steps for a safe query")]
+    for k, (col, code, words) in enumerate(((BLUE, "WHERE genre = ?", "Write the SQL"), (PURPLE, "prepare($sql)", "Send the SQL"), (AMBER, "execute([$g])", "Send the value"), (GREEN, "fetchAll()", "Take the rows"))):
+        y = 66 + k * 98
+        parts += [box(16, y, 608, 82, col, rx=12), text(48, y + 51, str(k + 1), size=30, bold=True, fill=col[1]), text(84, y + 50, words, size=22, bold=True, anchor="start"), *dark(296, y + 14, 312, 54, [(code, STR)], 23)]
+    write("php2-four-steps.svg", "Write the SQL, prepare it, execute it with the value, then take the rows", parts)
+
+    # 7. Named values
+    write("php2-named-values.svg", "The names in the SQL and the names in the array are the same", [
+        head("The names join them"), text(34, 88, "In the SQL", size=22, bold=True, anchor="start"), f'<rect x="16" y="100" width="608" height="110" rx="8" fill="#0b1220"/>',
+        line(36, 142, [("WHERE genre = ", PH), (":genre", "#fcd34d")], 26), line(36, 188, [("AND price < ", PH), (":max", "#86efac")], 26),
+        text(34, 268, "In the array", size=22, bold=True, anchor="start"), f'<rect x="16" y="280" width="608" height="110" rx="8" fill="#0b1220"/>',
+        line(36, 322, [('"max"', "#86efac"), (" => 20,", PUN)], 26), line(36, 368, [('"genre"', "#fcd34d"), (' => "Racing",', PUN)], 26), note(432, "The same names. The order does not matter."), text(320, 462, "The colon is only in the SQL.", size=20)])
+
+    # 8. Only values
+    write("php2-only-values.svg", "A placeholder stands for a text or a number, not for a table, a column or an SQL word", [
+        head("What can a placeholder stand for?"), box(16, 66, 296, 300, GREEN, rx=12), text(164, 104, "Yes: values", size=24, bold=True, fill=GREEN[1]), *[text(164, 160 + k * 62, w, size=24, mono=True) for k, w in enumerate(('"Racing"', "20", '"2025-01-01"'))],
+        box(328, 66, 296, 300, RED, rx=12), text(476, 104, "No: names and SQL", size=24, bold=True, fill=RED[1]), *[text(476, 160 + k * 62, w, size=24, mono=True) for k, w in enumerate(("games", "ORDER BY title", "DESC"))],
+        box(60, 388, 520, 72, AMBER, rx=10), text(320, 420, "For a column name, use a list", size=21, bold=True), text(320, 446, "of allowed words.", size=21, bold=True)])
+
+    # 9. LIKE patterns
+    parts = [head("Where is the word in the title?")]
+    for k, (col, code, words, found) in enumerate(((BLUE, "%Dash%", "anywhere", "Frost Dash, Bubble Dash"), (GREEN, "Garden%", "at the start", "Garden Club, Garden Run"), (PURPLE, "%Maze", "at the end", "Lava Maze, Ocean Maze"))):
+        y = 66 + k * 112
+        parts += [box(16, y, 608, 98, col, rx=12), *dark(32, y + 20, 190, 58, [(code, STR)], 26), text(244, y + 44, words, size=22, bold=True, anchor="start"), text(244, y + 76, found, size=21, anchor="start")]
+    parts += [note(432, "% stands for any text, or for no text.")]
+    write("php2-like-patterns.svg", "%Dash% finds the word anywhere, Garden% at the start and %Maze at the end", parts)
+
+    # 10. The way of a search word
+    write("php2-search-flow.svg", "The search word: trim it, check for an empty text, add the % signs, send it and show the rows", [
+        head("The way of a search word"), *flow([(AMBER, "The visitor types", "  dash  "), (BLUE, "trim($q)", "dash"), (GREY, "Is it empty?", "Yes: only the form"), (PURPLE, "%$q%", "%dash%"), (GREEN, "prepare, execute", "6 games")], top=60, h=56, gap=26)])
+
+    # 11. The project
+    b, top = browser(20, 74, 270, 250, tab="Search", url="/index.php?q=dash")
+    b2, _ = browser(370, 74, 250, 250, tab="Game", url="/game.php?id=3")
+    write("php2-shop-search-plan.svg", "index.php has a search form and links to game.php, which links back", [
+        head("Shop search: two pages"), *b, box(38, top + 14, 140, 34, WHITE, rx=4, sw=2), text(48, top + 38, "dash", size=20, anchor="start"), box(186, top + 14, 86, 34, BLUE, rx=6, sw=2), text(229, top + 38, "Search", size=18, bold=True),
+        text(38, top + 82, "Games found: 6", size=20, bold=True, anchor="start"), text(38, top + 114, "Bubble Dash", size=20, anchor="start", fill=BLUE[1]), text(38, top + 144, "Frost Dash", size=20, anchor="start", fill=BLUE[1]),
+        *b2, text(495, top + 44, "Frost Dash", size=26, bold=True), text(495, top + 80, "Price: $12.99", size=20), text(495, top + 110, "In stock: 38", size=20), text(495, top + 146, "New search", size=20, fill=BLUE[1]),
+        arrow("M296 230H362"), arrow("M362 280H296"), text(329, 218, "id=3", size=19, bold=True),
+        box(40, 352, 560, 104, AMBER, rx=10), text(320, 392, "Into the SQL: prepare and execute", size=22, bold=True), text(320, 428, "Onto the page: e()", size=22, bold=True)])
+
+
 if __name__ == "__main__":
     section_1()
     section_2()
+    section_3()

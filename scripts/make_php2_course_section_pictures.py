@@ -33,4 +33,14 @@ top = p.window(330, 74, 138, 164); p.text(399, top + 50, "Frost", 26, True); p.t
 p.text(240, 304, "Many rows, and one page each", 24, True, fill=LINE)
 c.add(2, "section-2-rows-on-a-page.svg", p)
 
+# 3 Safe Searching
+p = Pic("A search box with the word dash. The word goes through a shield with a question mark, and then to a database. It gives 6 games.")
+top = p.window(14, 40, 170, 196); p.rect(28, top + 18, 142, 42, WHITE, 6); p.text(42, top + 47, "dash", 24, anchor="start"); p.rect(28, top + 76, 142, 42, BLUE, 6); p.text(99, top + 105, "Search", 22, True)
+p.line("M190 138H212")
+p.path("M264 74L310 92V144Q310 184 264 206Q218 184 218 144V92Z", GREEN[1], GREEN[0], 4); p.text(264, 158, "?", 50, True, fill=GREEN[1])
+p.line("M316 138H338")
+drum(p, 346, 64, 120, 150, PURPLE); p.text(406, 148, "6 games", 24, True)
+p.text(240, 304, "Any word is safe in a search", 24, True, fill=LINE)
+c.add(3, "section-3-safe-searching.svg", p)
+
 c.patch()

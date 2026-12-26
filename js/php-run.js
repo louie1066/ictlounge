@@ -627,6 +627,42 @@
     }
     return best;
   }
+  // The places for values in some SQL: ["?", "?"] or [":genre", ":max"]. Text in quote marks does not count
+  function holders(sql) { return sql.v.replace(/'[^']*'/g, "").match(/\?|:[a-z_]\w*/gi) || []; }
+  // Mistakes with prepared queries that give no error, only a wrong or empty page
+  function sqlTips(sig) {
+    var list = [];
+    function tip(k, html) { list.push({ line: k.line, html: html }); }
+    sig.forEach(function (k, i) {
+      if (!/^(query|prepare)$/i.test(k.v) || (sig[i - 1] || {}).v !== "->" || (sig[i + 1] || {}).v !== "(") { return; }
+      var sql = sqlOf(sig, k.line), want = sql ? holders(sql) : [], name, next, j, m;
+      if (/^query$/i.test(k.v)) {
+        if (want.length) { tip(k, chip("query()") + " cannot fill in " + chip(want[0]) + ". Use " + chip("prepare()") + " and then " + chip("execute()") + "."); }
+        return;
+      }
+      if (sql && (m = /ORDER\s+BY\s+(\?|:\w+)/i.exec(sql.v))) { tip(sql, chip(m[1]) + " stands for a value, not for the name of a column, so this does not sort. Write the column name in the SQL."); }
+      if ((sig[i - 3] || {}).v !== "=" || (sig[i - 4] || {}).t !== "var") { return; }
+      name = sig[i - 4].v;   // $stmt = $db->prepare(...)
+      for (next = i; next < sig.length && !(sig[next].v === name && (sig[next + 1] || {}).v === "->" && /^execute$/i.test((sig[next + 2] || {}).v)); next++) { /* to $stmt->execute */ }
+      if (next === sig.length) { tip(k, "This query is ready, but it never runs. Add " + chip(name + "->execute(...);") + " before you take the rows."); return; }
+      j = next + 4;   // the first token in the round brackets
+      if (!want.length || !sig[j]) { return; }
+      if (sig[j].v !== "[" && sig[j].v !== ")") { return; }   // the values are in a variable
+      var keys = [], count = 0, deep = 0, full = false;
+      if (sig[j].v === "[") {
+        for (j++; j < sig.length && (deep || sig[j].v !== "]"); j++) {
+          if (/^[(\[]$/.test(sig[j].v)) { deep++; } else if (/^[)\]]$/.test(sig[j].v)) { deep--; }
+          if (!deep && sig[j].v === ",") { count += full ? 1 : 0; full = false; } else { full = true; }
+          if (!deep && sig[j].t === "str" && (sig[j + 1] || {}).v === "=>") { keys.push(sig[j].v.slice(1, -1).replace(/^:/, "")); }
+        }
+        count += full ? 1 : 0;
+      }
+      if (want[0] === "?") { if (count < want.length) { tip(sig[next], "The SQL has " + want.length + " question mark" + (want.length === 1 ? "" : "s") + ", but " + chip("execute()") + " gets " + (count || "no") + " value" + (count === 1 ? "" : "s") + "."); } return; }
+      m = want.filter(function (w) { return keys.indexOf(w.slice(1)) === -1; })[0];
+      if (m) { tip(sig[next], "The SQL has " + chip(m) + ", but " + chip("execute()") + " gets no value with this name. Add " + chip("\"" + m.slice(1) + "\" => ...") + "."); }
+    });
+    return list;
+  }
   // db as js/sql-run.js wants it: only the tables of the file that the code opened
   function schemaOf(db, name) {
     var tables = [];
@@ -670,6 +706,7 @@
     if (/file is not a database/.test(text)) { return say("This file is not a database. Check the name after " + chip("sqlite:") + "."); }
     if ((m = /Call to undefined method (PDO|PDOStatement)::(\w+)\(\)/.exec(text))) {
       own = owner(m[2]);
+      if (own && m[2] === "execute") { return say(chip("execute()") + " belongs to a prepared query. First write " + chip("$stmt = $db->prepare($sql);") + " and then " + chip("$stmt->execute(...)") + "."); }
       if (own) { return say(own === "PDO" ? chip(m[2] + "()") + " belongs to the database, not to the result. Write " + chip("$db->" + m[2] + "()") + "." : chip(m[2] + "()") + " belongs to the result of a query, not to the database. Keep the result first, such as " + chip("$result = $db->query($sql);")); }
       name = nearest(m[2], DB_WORDS[m[1]]) || nearest(m[2], DB_WORDS.PDO.concat(DB_WORDS.PDOStatement));
       return say((m[1] === "PDO" ? "A database" : "A result") + " has no method " + chip(m[2] + "()") + "." + (name ? " Did you mean " + chip(name + "()") + "?" : " Check the spelling."));
@@ -686,6 +723,9 @@
       list = sig.filter(function (k, i) { return k.t === "var" && (sig[i + 1] || {}).v === "="; }).map(function (k) { return k.v; });
       name = m[2] === "null" && list.indexOf(at.v) === -1 && nearest(at.v, list);
       if (name) { return say("The variable " + chip(at.v) + " has no value yet. Did you mean " + chip(name) + "?"); }
+      if (m[2] === "true" && own !== "PDO") { return say(chip("execute()") + " gives back only true. The rows are in the prepared query, so write " + chip("$stmt->" + m[1] + "()") + "."); }
+      if (own === "PDOStatement" && m[2] === "null" && at.v !== "$stmt" && sig.some(function (k, i) { return k.v === "$stmt" && (sig[i + 1] || {}).v === "="; })) { return say("The rows are in the prepared query. Write " + chip("$stmt->" + m[1] + "()") + "."); }
+      if (m[1] === "execute") { return say(chip(at.v) + " is " + kind(m[2]) + ", not a prepared query. First write " + chip("$stmt = $db->prepare($sql);") + " and then " + chip("$stmt->execute(...)") + "."); }
       return say(own === "PDO" ? chip(at.v) + " is not an open database. First write " + chip(at.v + " = new PDO(...);") : chip(at.v) + " is " + kind(m[2]) + ", not the result of a query. Keep the result first, such as " + chip("$result = $db->query($sql);"));
     }
     if (/array offset on null/.test(text) && !sig.some(function (k) { return k.v === "fetch" || k.v === "fetchAll"; }) && sig.some(function (k, i) { return k.v === "query" && (sig[i - 1] || {}).v === "->"; }) &&
@@ -723,13 +763,24 @@
       name = nearest(m[1], list);
       if (name) { return say("The row has no column " + chip(m[1]) + ". Did you mean " + chip(name) + "?"); }
     }
-    if (/Invalid parameter number|column index out of range/.test(text)) { return say("The values do not match the names in the SQL. Each name, such as " + chip(":id") + ", needs one value with the same name."); }
+    if (/Invalid parameter number|column index out of range/.test(text)) {
+      sql = sqlOf(sig, line);
+      if (sql && (m = /'[^']*?(:[a-z]\w*|\?)[^']*'/i.exec(sql.v))) {   // '?' or '%:find%'
+        at = sql.line + sql.v.slice(0, m.index).split("\n").length - 1;
+        return say(/%/.test(m[0]) ? "In quote marks, " + chip(m[1]) + " is only text. Write " + chip("LIKE " + m[1]) + " in the SQL, and put the " + chip("%") + " signs in the value: " + chip("\"%$q%\"") + "." : "Delete the quote marks around " + chip(m[1]) + ". In quote marks, it is only text and not a place for a value.", at);
+      }
+      if (sql && !holders(sql).length) { return say("The SQL has no place for a value. Write " + chip("?") + ", or a name such as " + chip(":id") + ", where the value goes."); }
+      if (sql && holders(sql)[0] === "?") { return say("The number of values is wrong. Each " + chip("?") + " in the SQL needs one value in the array, in the same order."); }
+      return say("The values do not match the names in the SQL. Each name, such as " + chip(":id") + ", needs one value with the same name.");
+    }
+    if (/^Attempt to read property|^Warning: Attempt to read property/.test(text) && (at = here.filter(function (k, i) { return k.t === "str" && (here[i + 1] || {}).v === "->"; })[0])) { return say("Between a name and its value, write " + chip("=>") + ", not " + chip("->") + ": " + chip(at.v + " => ...") + "."); }
     if (/PDOStatement::execute\(\).*must be of type/.test(text)) { return say("Give " + chip("execute()") + " an array, even for one value: " + chip("execute([\"id\" => $id])") + "."); }
     if (/PDO::(query|exec|prepare)\(\).*(must not be empty|expects at least 1)/.test(text)) { return say("There is no SQL here. Write a query as text in the brackets."); }
     if ((m = /^PDOException: SQLSTATE\[\w+\]: (?:General error|Integrity constraint violation|[\w ]+): \d+ ([\s\S]*)$/.exec(text))) {
       name = emptyFile(sig, db);
       if (name && /no such table/.test(m[1])) { name.file = err.file; return name; }
       sql = sqlOf(sig, line);
+      if ((at = /^near "(:\w+|\?)": syntax error/.exec(m[1]))) { return say(chip(at[1]) + " cannot stand for a name or a word of SQL. It can only stand for a value, such as a text or a number."); }
       // SQL stopped at text that is not in the code, and a variable is in quote marks: its value, such as Kid's, has a quote mark
       at = /^near "([\s\S]*)": syntax error|^unrecognized token: "([\s\S]*)"/.exec(m[1]);
       own = sql && /'[^'$]*\{?(\$\w+)[^']*'/.exec(sql.v);
@@ -998,6 +1049,7 @@
       }
     });
     list = list.concat(functionTips(code, files), files ? formTips(code, files, html, visit) : []);
+    if (db) { list = sqlTips(codeOf(code)).concat(list); }
     if ((m = db && emptyFile(codeOf(code), db))) { list.unshift(m); }
     var code2 = toks.filter(function (k) { return k.t !== "com" && k.t !== "html"; }), empty = {};   // a result that fetchAll() has already emptied
     code2.forEach(function (k, i) {

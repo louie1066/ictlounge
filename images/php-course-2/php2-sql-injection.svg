@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The attack text changes the query, so it finds every row</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The visitor changes your query</text>
+  <text x="34" y="88" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Ava types her name</text>
+  <rect x="16" y="98" width="608" height="56" rx="8" fill="#0b1220"/>
+  <text x="184.5 199.6 214.6 229.7 244.7 259.8 274.8 289.9 304.9 320.0 335.0 350.1 365.1 380.2 395.2 410.3 425.3 440.4" y="134.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">WHERE name = </tspan><tspan fill="#86efac">'Ava'</tspan></text>
+  <text x="608" y="184" font-size="22" text-anchor="end" fill="#15803d" font-weight="700" xml:space="preserve">1 row</text>
+  <text x="34" y="222" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">An attacker types SQL</text>
+  <rect x="16" y="232" width="608" height="56" rx="8" fill="#0b1220"/>
+  <text x="101.8 116.8 131.9 146.9 162.0 177.0 192.1 207.1 222.2 237.2 252.3 267.3 282.4 297.4 312.5 327.5 342.6 357.6 372.7 387.7 402.8 417.8 432.9 447.9 463.0 478.0 493.1 508.1 523.2" y="268.5" font-size="25" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve"><tspan fill="#f0abfc">WHERE name = </tspan><tspan fill="#e2e8f0">'</tspan><tspan fill="#fca5a5">x' OR 'a' = 'a</tspan><tspan fill="#e2e8f0">'</tspan></text>
+  <text x="608" y="318" font-size="22" text-anchor="end" fill="#b91c1c" font-weight="700" xml:space="preserve">all 3 rows</text>
+  <rect x="16" y="338" width="292" height="118" rx="10" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <text x="162" y="376" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">name = 'x'</text>
+  <text x="162" y="408" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">true for nobody</text>
+  <rect x="332" y="338" width="292" height="118" rx="10" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="478" y="376" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">'a' = 'a'</text>
+  <text x="478" y="408" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">always true,</text>
+  <text x="478" y="434" font-size="20" text-anchor="middle" fill="#1e293b" xml:space="preserve">for every row</text>
+</svg>
