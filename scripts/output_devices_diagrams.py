@@ -72,6 +72,18 @@ def shoes():
     b = B(0, 0, 400, 600, "#f1f5f9") + B(400, 0, 400, 600, "#dbeafe")
     save("shoe-prototype", 800, 600, b + G(200, 300, 1.16, shoe(True)) + G(600, 300, 1.16, shoe()) + mid(200, 90, "3D printed", 40, INK, True) + mid(200, 136, "prototype", 40, INK, True) + mid(600, 90, "Finished", 40, INK, True) + mid(600, 136, "product", 40, INK, True) + block(400, 480, 130, 84, "#facc15"))
 
+def glare():                 # sunlight from a window reflected in a CRT screen
+    win = R(24, 30, 190, 230, "#ffffff", 4, INK, 5) + B(38, 44, 162, 202, "#bae6fd") + C(118, 124, 44, "#fde047", "#d97706", 4) + P("M119 44 V246 M38 145 H200", s="#ffffff", sw=9)
+    scr = P("M700 176 L770 214 V450 L700 500 Z", "#a8a29e", INK, 5) + R(270, 140, 440, 368, "#d6d3d1", 26, INK, 6) + R(304, 172, 372, 280, "#1e293b", 34, INK, 5) + "".join(P(f"M340 {226 + i*46} H{620 - (i % 3)*60}", s="#64748b", sw=11) for i in range(5)) + P("M420 508 H560 L596 560 H384 Z", "#a8a29e", INK, 5)
+    refl = '<clipPath id="g"><rect x="306" y="174" width="368" height="276" rx="32"/></clipPath><g clip-path="url(#g)">' + "".join(C(420, 262, r, "#ffffff", "none", 0).replace("/>", f' opacity="{o}"/>') for r, o in ((128, .22), (96, .3), (62, .6))) + P("M352 194 L420 178 L418 330 L352 352 Z M432 176 L500 172 L500 316 L430 328 Z", "#ffffff", "none", 0).replace("/>", ' opacity=".55"/>') + '</g>'
+    rays = "".join(P(f"M{216} {110 + i*50} L{318 + i*6} {206 + i*46}", s="#f59e0b", sw=8) for i in range(3))
+    save("screen-glare", 800, 600, B(0, 0, 800, 600, "#e2e8f0") + B(0, 548, 800, 52, "#b08968") + win + scr + refl + rays + mid(560, 80, "Glare hides the text", 40, INK, True))
+def vent():                  # a 3D printed air vent for a car
+    slats = "".join(P(f"M-128 {-52 + i*35} Q0 {-66 + i*35} 128 {-52 + i*35}", s="#7c2d12", sw=20) + P(f"M-128 {-52 + i*35} Q0 {-66 + i*35} 128 {-52 + i*35}", s="#f97316", sw=13) for i in range(4))
+    part = R(-170, -100, 340, 200, "#fb923c", 40, INK, 6) + R(-140, -76, 280, 152, "#1f2933", 26, INK, 4) + slats + P("M0 -78 V78", s="#7c2d12", sw=20) + P("M0 -78 V78", s="#fdba74", sw=13)
+    dash = P("M0 330 Q400 250 800 330 V600 H0 Z", "#374151", INK, 5) + R(300, 430, 200, 120, "#0b1220", 12, INK, 4) + mid(400, 508, "21 °C", 48, "#38bdf8", True) + C(130, 520, 104, "none", INK, 26) + C(130, 520, 104, "none", "#4b5563", 18) + R(560, 420, 190, 100, "#111827", 22, "#9ca3af", 4)
+    save("car-vent", 800, 600, B(0, 0, 800, 600, "#dbeafe") + dash + G(400, 170, 1, part) + ar(560, 262, 650, 404, "#b91c1c", 9, 26) + mid(400, 48, "A 3D printed air vent", 40, INK, True))
+
 if __name__ == "__main__":
     save("output-device", 1200, 390, io_flow("out"))
-    for f in (devices, projector_parts, printer_parts, dot_text, dot_picture, reader, shoes, report): f()
+    for f in (devices, projector_parts, printer_parts, dot_text, dot_picture, reader, shoes, report, glare, vent): f()
