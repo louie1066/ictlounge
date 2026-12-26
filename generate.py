@@ -57,9 +57,7 @@ HIDDEN_COURSES = {"igcse-cs",
                   # Tobbo parts 3 and 4, and every Excel course except Excel Basic (25 Dec 2026)
                   "blocks-course-3", "blocks-course-4", "excel-igcse", "excel-advanced", "excel-expert",
                   # PowerPoint, Word and Access Intermediate (26 Dec 2026)
-                  "powerpoint-igcse", "word-igcse", "access-igcse", "word-advanced", "access-advanced", "powerpoint-advanced", "powerpoint-expert", "access-expert",
-                  # Data Analysis Basic (26 Dec 2026)
-                  "data-course"}
+                  "powerpoint-igcse", "word-igcse", "access-igcse", "word-advanced", "access-advanced", "powerpoint-advanced", "powerpoint-expert", "access-expert"}
 HIDDEN_LIST_PAGE = "hidden-courses.html"   # Mark's private list of the hidden courses; nothing links to it
 SHOWN_COURSES = [key for key in CATEGORIES if key not in HIDDEN_COURSES]
 # The header and phone menu. Each course lists its sections and each section lists its topics (units).
@@ -1065,7 +1063,7 @@ def skills_nav_group(root, nav_active):
 def skills_drawer_group(root, nav_active):
     """The Computer Skills entry in the phone menu: a list that opens for each program, with its courses (or "coming soon")."""
     return drawer_main("skills", "Computer Skills", "".join(
-        drawer_sublist(f"{heading} ({program})", "".join(drawer_link(f"{root}{key}/index.html", label, nav_active == key, " drawer-sub") if live
+        drawer_sublist(heading if program == heading else f"{heading} ({program})", "".join(drawer_link(f"{root}{key}/index.html", label, nav_active == key, " drawer-sub") if live
                   else f'<span class="drawer-link drawer-sub drawer-soon">{esc(label)}: coming soon</span>'
                   for key, label, _, _, live in cards))
         for heading, program, cards in skills_groups()))
