@@ -1,32 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
-  <title>Five bars with the values 5, 9, 2, 8 and 6, and the indexes 1 to 5 under them. The bar 9 has a crown and the word Highest. The bar 2 has the word Lowest. Below: Total 30, Count 5 and Average 6</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>Five bars with the values 5, 9, 2, 8 and 6, and the indexes 1 to 5 under them. The bar 9 has a crown and the word Highest. The bar 2 has the word Lowest. Below: Total 30, Count 5 and Average 6</title><defs><filter id="ftandardmethods-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="ftandardmethods-carde2e8f0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f4f6f9"/><stop offset="100%" stop-color="#e2e8f0"/></linearGradient><linearGradient id="ftandardmethods-cardfde047" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef3b9"/><stop offset="100%" stop-color="#fde047"/></linearGradient><linearGradient id="ftandardmethods-cardbfdbfe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e7f1ff"/><stop offset="100%" stop-color="#bfdbfe"/></linearGradient><linearGradient id="ftandardmethods-boxf59e0b" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#f7b546"/><stop offset="40%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ce8509"/></linearGradient><linearGradient id="ftandardmethods-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient><linearGradient id="ftandardmethods-cardccfbf1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ecfdfa"/><stop offset="100%" stop-color="#ccfbf1"/></linearGradient><linearGradient id="ftandardmethods-cardf3e8ff" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#faf6ff"/><stop offset="100%" stop-color="#f3e8ff"/></linearGradient></defs>
+  
   <path d="M20 218H460" fill="none" stroke="#475569" stroke-width="3" stroke-linejoin="round"/>
-  <rect x="32" y="133" width="70" height="85" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/>
+  <rect x="32" y="133" width="70" height="85" rx="3" fill="url(#ftandardmethods-carde2e8f0)" stroke="#64748b" stroke-width="3"/>
   <text x="67" y="161" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">5</text>
   <text x="67" y="244" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">[1]</text>
-  <rect x="118" y="65" width="70" height="153" rx="3" fill="#fde047" stroke="#a16207" stroke-width="3"/>
+  <rect x="118" y="65" width="70" height="153" rx="3" fill="url(#ftandardmethods-cardfde047)" stroke="#a16207" stroke-width="3"/>
   <text x="153" y="93" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">9</text>
   <text x="153" y="244" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">[2]</text>
-  <rect x="204" y="184" width="70" height="34" rx="3" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="204" y="184" width="70" height="34" rx="3" fill="url(#ftandardmethods-cardbfdbfe)" stroke="#1d4ed8" stroke-width="3"/>
   <text x="239" y="210" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">2</text>
   <text x="239" y="244" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">[3]</text>
-  <rect x="290" y="82" width="70" height="136" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/>
+  <rect x="290" y="82" width="70" height="136" rx="3" fill="url(#ftandardmethods-carde2e8f0)" stroke="#64748b" stroke-width="3"/>
   <text x="325" y="110" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">8</text>
   <text x="325" y="244" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">[4]</text>
-  <rect x="376" y="116" width="70" height="102" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="3"/>
+  <rect x="376" y="116" width="70" height="102" rx="3" fill="url(#ftandardmethods-carde2e8f0)" stroke="#64748b" stroke-width="3"/>
   <text x="411" y="144" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">6</text>
   <text x="411" y="244" font-size="20" text-anchor="middle" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve" font-weight="700">[5]</text>
-  <path d="M132 60l-6 -30l15 12l12 -18l12 18l15 -12l-6 30z" fill="#f59e0b" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M132 60l-6 -30l15 12l12 -18l12 18l15 -12l-6 30z" fill="url(#ftandardmethods-boxf59e0b)" stroke="#553c13" stroke-width="3" stroke-linejoin="round"/>
   <text x="190" y="46" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700">Highest</text>
   <text x="239" y="170" font-size="20" text-anchor="middle" fill="#1e293b" font-weight="700">Lowest</text>
-  <rect x="24" y="262" width="136" height="66" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="24" y="262" width="136" height="66" rx="8" fill="url(#ftandardmethods-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#ftandardmethods-s)"/>
   <text x="92" y="289" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">Total</text>
   <text x="92" y="317" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">30</text>
-  <rect x="172" y="262" width="136" height="66" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>
+  <rect x="172" y="262" width="136" height="66" rx="8" fill="url(#ftandardmethods-cardccfbf1)" stroke="#0f766e" stroke-width="3" filter="url(#ftandardmethods-s)"/>
   <text x="240" y="289" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">Count</text>
   <text x="240" y="317" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">5</text>
-  <rect x="320" y="262" width="136" height="66" rx="8" fill="#f3e8ff" stroke="#7e22ce" stroke-width="3"/>
+  <rect x="320" y="262" width="136" height="66" rx="8" fill="url(#ftandardmethods-cardf3e8ff)" stroke="#7e22ce" stroke-width="3" filter="url(#ftandardmethods-s)"/>
   <text x="388" y="289" font-size="19" text-anchor="middle" fill="#1e293b" font-weight="700">Average</text>
   <text x="388" y="317" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700">6</text>
-</svg>
+<!-- finished --></svg>

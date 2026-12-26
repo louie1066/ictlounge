@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>A story turned into an expression. The chest opens with the key or the code, but only if the guard is away. The part key or code is marked, because it belongs together. It becomes K OR C in brackets. Then AND G is added, so X = (K OR C) AND G.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>A story turned into an expression. The chest opens with the key or the code, but only if the guard is away. The part key or code is marked, because it belongs together. It becomes K OR C in brackets. Then AND G is added, so X = (K OR C) AND G.</title><defs><filter id="frywithbrackets-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="frywithbrackets-cardfef3c7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffaea"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient><linearGradient id="frywithbrackets-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient><linearGradient id="frywithbrackets-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient><linearGradient id="frywithbrackets-carddcfce7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2fef6"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Find the part that belongs together</text>
-  <rect x="20" y="62" width="600" height="128" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="20" y="62" width="600" height="128" rx="12" fill="url(#frywithbrackets-cardfef3c7)" stroke="#b45309" stroke-width="3" filter="url(#frywithbrackets-s)"/>
   <text x="40" y="98" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">The chest opens with</text>
-  <rect x="276" y="70" width="252" height="40" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="4"/>
+  <rect x="276" y="70" width="252" height="40" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="4" filter="url(#frywithbrackets-s)"/>
   <text x="402" y="98" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">the key or the code,</text>
   <text x="40" y="138" font-size="24" text-anchor="start" fill="#1e293b" xml:space="preserve">but only if the guard is away.</text>
   <text x="40" y="174" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">K = key, C = code, G = guard away</text>
-  <rect x="20" y="206" width="600" height="56" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="20" y="206" width="600" height="56" rx="12" fill="url(#frywithbrackets-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#frywithbrackets-s)"/>
   <text x="40" y="243" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1. The marked part goes in brackets:</text>
   <text x="530" y="243" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(K OR C)</text>
-  <rect x="20" y="276" width="600" height="56" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="20" y="276" width="600" height="56" rx="12" fill="url(#frywithbrackets-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#frywithbrackets-s)"/>
   <text x="40" y="313" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2. “only if” means both, so add:</text>
   <text x="510" y="313" font-size="24" text-anchor="middle" fill="#1d4ed8" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">AND G</text>
-  <rect x="20" y="346" width="600" height="116" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="20" y="346" width="600" height="116" rx="12" fill="url(#frywithbrackets-carddcfce7)" stroke="#15803d" stroke-width="3" filter="url(#frywithbrackets-s)"/>
   <text x="40" y="414" font-size="26" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(K OR C) AND G</text>
-  <text x="330" y="376.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">K</text>
-  <text x="330" y="412.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
-  <path d="M346.3 368.0H355.8V374.5H365.8" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
-  <path d="M346.3 404.0H355.8V397.5H365.8" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <text x="330" y="383.1" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">K</text>
+  <text x="330" y="406.1" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
+  <path d="M346.3 374.5H365.8" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
+  <path d="M346.3 397.5H365.8" stroke="#1e293b" stroke-width="3" fill="none" stroke-linejoin="round"/>
   <path d="M364.8 374.5H383.8" stroke="#1e293b" stroke-width="3" fill="none"/>
   <path d="M364.8 397.5H383.8" stroke="#1e293b" stroke-width="3" fill="none"/>
   <path d="M438.4 386.0H454.5" stroke="#1e293b" stroke-width="3" fill="none"/>
@@ -33,4 +33,4 @@
   <path d="M541.5 413.0H559.9" stroke="#1e293b" stroke-width="3" fill="none"/>
   <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(472.5 384.2) scale(1.15)" fill="#ffffff" stroke="#1e293b" stroke-width="2.61" stroke-linejoin="round"/>
   <text x="575.5" y="421.64" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
-</svg>
+<!-- finished --></svg>

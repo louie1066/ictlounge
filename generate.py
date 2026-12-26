@@ -1207,6 +1207,15 @@ FIGURE = re.compile(r"<figure\b[^>]*>.*?</figure>", re.S)
 HEADING = re.compile(r"<h[23]\b[^>]*>(.*?)</h[23]>", re.S)
 
 
+# The diagrams of these courses were redrawn with the same file names (26 Dec 2026). "?v=" changes with the picture, so a browser that kept the old one gets the new one.
+REDRAWN = re.compile(r'(src|href)="((?:\.\./)*images/(?:logic|flowchart)-course(?:-2)?/[a-z0-9-]+\.svg)"')
+
+
+@lru_cache(maxsize=None)
+def picture_version(file):
+    return hashlib.md5(file.read_bytes()).hexdigest()[:8] if file.is_file() else ""
+
+
 def plain_text(markup):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", markup))).strip()
 
@@ -1245,6 +1254,7 @@ def finish_page_images(page_file):
 
     text = FIGURE.sub(described, text)
     text = IMG_TAG.sub(sized, text)
+    text = REDRAWN.sub(lambda m: f'{m[1]}="{m[2]}?v={picture_version((page_file.parent / m[2]).resolve())}"', text)
     page_file.write_text(text, encoding="utf-8")
 
 
@@ -9642,8 +9652,8 @@ def pc_scripts(course, start=False):
               '<link rel="stylesheet" href="../css/basic-course.css">\n  <script src="../js/basic-run.js" defer></script>\n  <script src="../js/basic-screen.js" defer></script>\n  ' if course["lang"] == "basic" else
               "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in MD_SCRIPTS) if course["lang"] == "md" else   # Markdown Basic: the converter and its add-ons
               '<script src="../js/excel-pivot.js" defer></script>\n  <script src="../js/excel-charts.js" defer></script>\n  <script src="../js/excel-goalseek.js" defer></script>\n  ' + ('<script src="../js/excel-entry.js" defer></script>\n  <script src="../js/excel-tables.js" defer></script>\n  <script src="../js/excel-team.js" defer></script>\n  <script src="../js/excel-arrays.js" defer></script>\n  <script src="../js/excel-functions.js" defer></script>\n  <script src="../js/excel-audit.js" defer></script>\n  <script src="../js/excel-whatif.js" defer></script>\n  <script src="../js/excel-pivot-plus.js" defer></script>\n  <script src="../js/excel-pivot-dash.js" defer></script>\n  <script src="../js/excel-expert-charts.js" defer></script>\n  <script src="../js/excel-vba.js" defer></script>\n  <script src="../js/excel-exam.js" defer></script>\n  ' if course["slug"] == "excel-expert" else "") + '<script src="../js/excel-advanced.js" defer></script>\n  ' if course.get("slug") in ("excel-advanced", "excel-expert") else
-              '<script src="../js/logic-expression.js" defer></script>\n  <script src="../js/logic-scenes.js" defer></script>\n  ' if course["lang"] == "logic" else
-              "".join(f'<script src="../js/flowchart-{name}.js" defer></script>\n  ' for name in ("core", "scenes", "board")) if course["lang"] == "flow" else
+              '<script src="../js/logic-expression.js" defer></script>\n  <script src="../js/art-finish.js" defer></script>\n  <script src="../js/logic-scenes.js" defer></script>\n  ' if course["lang"] == "logic" else
+              "".join(f'<script src="../js/{name}.js" defer></script>\n  ' for name in ("flowchart-core", "art-finish", "flowchart-scenes", "flowchart-board")) if course["lang"] == "flow" else
               '<script src="../js/word-course.js" defer></script>\n  ' + ('<script src="../js/powerpoint-igcse.js" defer></script>\n  ' if course["slug"] == "powerpoint-igcse" else "") if course["lang"] == "slides" else
               '<script src="../js/access-igcse.js" defer></script>\n  ' if course["slug"] == "access-igcse" else
               "".join(f'<script src="../js/{name}" defer></script>\n  ' for name in ACC3_SCRIPTS) if course["slug"] == "access-advanced" else

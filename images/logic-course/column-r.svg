@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>The circuit for X = (A OR B) AND (NOT (A AND B)) with its truth table. P is A OR B: 0, 1, 1, 1. Q is A AND B: 0, 0, 0, 1. Column R is marked. R is NOT Q: 1, 1, 1, 0. X is P AND R: 0, 1, 1, 0.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>The circuit for X = (A OR B) AND (NOT (A AND B)) with its truth table. P is A OR B: 0, 1, 1, 1. Q is A AND B: 0, 0, 0, 1. Column R is marked. R is NOT Q: 1, 1, 1, 0. X is P AND R: 0, 1, 1, 0.</title><defs><filter id="fcolumnr-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><radialGradient id="fcolumnr-ball1e293b" cx=".5" cy=".5" r=".62" fx=".34" fy=".28"><stop offset="0%" stop-color="#545c6a"/><stop offset="45%" stop-color="#1e293b"/><stop offset="100%" stop-color="#192230"/></radialGradient><linearGradient id="fcolumnr-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Four gates, three working columns</text>
-  <path d="M117.0 76.2H144.8V100.7H158.8" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
-  <path d="M117.0 76.2H144.8V174.2H158.8" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
-  <path d="M117.0 149.7H131.0V125.2H158.8" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
-  <path d="M117.0 149.7H131.0V198.6H158.8" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
-  <path d="M234.3 113.0H346.5H360.5V137.4H388.3" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M117.0 76.2H144.8V102.8H158.8" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M117.0 76.2H144.8V176.2H158.8" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M117.0 149.7H131.0V123.2H158.8" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M117.0 149.7H131.0V196.6H158.8" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M234.3 113.0H346.5H360.5V139.5H388.3" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
   <path d="M234.3 186.4H271.0" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
-  <path d="M346.5 186.4H374.3V161.9H388.3" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
+  <path d="M346.5 186.4H374.3V159.9H388.3" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
   <path d="M463.8 149.7H500.5" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
-  <circle cx="144.8" cy="100.7" r="6.1" fill="#1e293b"/>
-  <circle cx="131.0" cy="149.7" r="6.1" fill="#1e293b"/>
+  <circle cx="144.8" cy="102.8" r="6.1" fill="url(#fcolumnr-ball1e293b)"/>
+  <circle cx="131.0" cy="149.7" r="6.1" fill="url(#fcolumnr-ball1e293b)"/>
   <text x="100.7" y="84.9" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
   <text x="100.7" y="158.3" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
   <text x="516.1" y="158.3" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
@@ -20,90 +20,90 @@
   <path d="M158.8 125.2H169.2" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M227.4 113.0H234.7" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M10 5Q24 25 10 45Q42 45 62 25Q42 5 10 5Z" transform="translate(151.5 82.4) scale(1.224)" fill="#ffffff" stroke="#1e293b" stroke-width="2.61" stroke-linejoin="round"/>
-  <text x="194.316" y="117.1216" font-size="12" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
+  <text x="195.5" y="118.7" font-size="15.9" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OR</text>
   <path d="M158.8 174.2H166.2" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M158.8 198.6H166.2" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M224.9 186.4H234.7" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(151.5 155.8) scale(1.224)" fill="#ffffff" stroke="#1e293b" stroke-width="2.61" stroke-linejoin="round"/>
-  <text x="193.09199999999998" y="190.5616" font-size="12" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <text x="194.3" y="191.9" font-size="15.3" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
   <path d="M271.0 186.4H280.8" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M337.1 186.4H346.9" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(263.7 155.8) scale(1.224)" fill="#ffffff" stroke="#1e293b" stroke-width="2.61" stroke-linejoin="round"/>
   <circle cx="332.2" cy="186.4" r="4.9" fill="#ffffff" stroke="#1e293b" stroke-width="3.2"/>
-  <text x="296.724" y="190.5616" font-size="12" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <text x="296.7" y="190.7" font-size="12.0" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
   <path d="M388.3 137.4H395.7" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M388.3 161.9H395.7" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M454.4 149.7H464.2" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(381.0 119.1) scale(1.224)" fill="#ffffff" stroke="#1e293b" stroke-width="2.61" stroke-linejoin="round"/>
-  <text x="422.592" y="153.8416" font-size="12" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
-  <text x="232.3" y="138.2" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">P</text>
-  <text x="232.3" y="211.6" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Q</text>
-  <text x="344.5" y="211.6" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">R</text>
-  <rect x="20" y="254" width="54" height="41" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <text x="423.8" y="155.2" font-size="15.3" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <text stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke" x="236.7" y="137.4" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">P</text>
+  <text stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke" x="236.7" y="210.9" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Q</text>
+  <text stroke="#ffffff" stroke-width="6" stroke-linejoin="round" paint-order="stroke" x="348.9" y="210.9" font-size="24" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">R</text>
+  <rect x="20" y="254" width="54" height="41" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="47.0" y="281.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
-  <rect x="74" y="254" width="54" height="41" fill="#e2e8f0" stroke="#475569" stroke-width="2"/>
+  <rect x="74" y="254" width="54" height="41" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="101.0" y="281.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
-  <rect x="128" y="254" width="54" height="41" fill="#ddd6fe" stroke="#475569" stroke-width="2"/>
+  <rect x="128" y="254" width="54" height="41" fill="#ddd6fe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="155.0" y="281.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">P</text>
-  <rect x="182" y="254" width="54" height="41" fill="#ddd6fe" stroke="#475569" stroke-width="2"/>
+  <rect x="182" y="254" width="54" height="41" fill="#ddd6fe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="209.0" y="281.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Q</text>
-  <rect x="236" y="254" width="54" height="41" fill="#ddd6fe" stroke="#475569" stroke-width="2"/>
+  <rect x="236" y="254" width="54" height="41" fill="#ddd6fe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="263.0" y="281.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">R</text>
-  <rect x="290" y="254" width="54" height="41" fill="#bfdbfe" stroke="#475569" stroke-width="2"/>
+  <rect x="290" y="254" width="54" height="41" fill="#bfdbfe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="317.0" y="281.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
-  <rect x="20" y="295" width="54" height="41" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="20" y="295" width="54" height="41" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="47.0" y="322.88" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
-  <rect x="74" y="295" width="54" height="41" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="74" y="295" width="54" height="41" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="101.0" y="322.88" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
-  <rect x="128" y="295" width="54" height="41" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <rect x="128" y="295" width="54" height="41" fill="#ede9fe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="155.0" y="322.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
-  <rect x="182" y="295" width="54" height="41" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <rect x="182" y="295" width="54" height="41" fill="#ede9fe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="209.0" y="322.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
-  <rect x="236" y="295" width="54" height="41" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <rect x="236" y="295" width="54" height="41" fill="#ede9fe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="263.0" y="322.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
-  <rect x="290" y="295" width="54" height="41" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <rect x="290" y="295" width="54" height="41" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="317.0" y="322.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
-  <rect x="20" y="336" width="54" height="41" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="20" y="336" width="54" height="41" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="47.0" y="363.88" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
-  <rect x="74" y="336" width="54" height="41" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="74" y="336" width="54" height="41" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="101.0" y="363.88" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
-  <rect x="128" y="336" width="54" height="41" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <rect x="128" y="336" width="54" height="41" fill="#ede9fe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="155.0" y="363.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
-  <rect x="182" y="336" width="54" height="41" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <rect x="182" y="336" width="54" height="41" fill="#ede9fe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="209.0" y="363.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
-  <rect x="236" y="336" width="54" height="41" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <rect x="236" y="336" width="54" height="41" fill="#ede9fe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="263.0" y="363.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
-  <rect x="290" y="336" width="54" height="41" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <rect x="290" y="336" width="54" height="41" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="317.0" y="363.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
-  <rect x="20" y="377" width="54" height="41" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="20" y="377" width="54" height="41" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="47.0" y="404.88" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
-  <rect x="74" y="377" width="54" height="41" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="74" y="377" width="54" height="41" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="101.0" y="404.88" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">0</text>
-  <rect x="128" y="377" width="54" height="41" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <rect x="128" y="377" width="54" height="41" fill="#ede9fe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="155.0" y="404.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
-  <rect x="182" y="377" width="54" height="41" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <rect x="182" y="377" width="54" height="41" fill="#ede9fe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="209.0" y="404.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
-  <rect x="236" y="377" width="54" height="41" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <rect x="236" y="377" width="54" height="41" fill="#ede9fe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="263.0" y="404.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
-  <rect x="290" y="377" width="54" height="41" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
+  <rect x="290" y="377" width="54" height="41" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="317.0" y="404.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
-  <rect x="20" y="418" width="54" height="41" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="20" y="418" width="54" height="41" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="47.0" y="445.88" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
-  <rect x="74" y="418" width="54" height="41" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <rect x="74" y="418" width="54" height="41" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="101.0" y="445.88" font-size="25" text-anchor="middle" fill="#1e293b" xml:space="preserve">1</text>
-  <rect x="128" y="418" width="54" height="41" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <rect x="128" y="418" width="54" height="41" fill="#ede9fe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="155.0" y="445.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
-  <rect x="182" y="418" width="54" height="41" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <rect x="182" y="418" width="54" height="41" fill="#ede9fe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="209.0" y="445.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1</text>
-  <rect x="236" y="418" width="54" height="41" fill="#ede9fe" stroke="#475569" stroke-width="2"/>
+  <rect x="236" y="418" width="54" height="41" fill="#ede9fe" stroke="#94a3b8" stroke-width="1.5"/>
   <text x="263.0" y="445.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
-  <rect x="290" y="418" width="54" height="41" fill="#dbeafe" stroke="#475569" stroke-width="2"/>
-  <text x="317.0" y="445.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
+  <rect x="290" y="418" width="54" height="41" fill="#dbeafe" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="317.0" y="445.88" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text><path d="M20 295H344" stroke="#475569" stroke-width="2.5"/><rect x="20" y="254" width="324" height="205" rx="3" fill="none" stroke="#475569" stroke-width="3"/>
   <rect x="236" y="254" width="54" height="205" fill="none" stroke="#6d28d9" stroke-width="6"/>
   <text x="263" y="245" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">Column R</text>
-  <rect x="366" y="254" width="254" height="205" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="366" y="254" width="254" height="205" rx="12" fill="url(#fcolumnr-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#fcolumnr-s)"/>
   <text x="384" y="294" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">P = A OR B</text>
   <text x="384" y="340" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">Q = A AND B</text>
   <text x="384" y="386" font-size="25" text-anchor="start" fill="#6d28d9" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">R = NOT Q</text>
   <text x="384" y="432" font-size="25" text-anchor="start" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">X = P AND R</text>
-</svg>
+<!-- finished --></svg>

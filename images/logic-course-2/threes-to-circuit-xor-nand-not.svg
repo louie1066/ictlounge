@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>Two steps to draw the circuit for X = (A XOR B) NAND (NOT C). Step 1: draw the gates in the brackets, A XOR B and NOT C. Step 2: join both gates to the last gate, NAND, and join NAND to X.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>Two steps to draw the circuit for X = (A XOR B) NAND (NOT C). Step 1: draw the gates in the brackets, A XOR B and NOT C. Step 2: join both gates to the last gate, NAND, and join NAND to X.</title><defs><filter id="fcuitxornandnot-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="fcuitxornandnot-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient><linearGradient id="fcuitxornandnot-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Build X = (A XOR B) NAND (NOT C)</text>
-  <rect x="16" y="56" width="608" height="200" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="16" y="56" width="608" height="200" rx="12" fill="url(#fcuitxornandnot-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#fcuitxornandnot-s)"/>
   <text x="34" y="100" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1. Brackets first</text>
   <text x="34" y="138" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Gate 1: A XOR B</text>
   <text x="34" y="169" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Gate 2: NOT C</text>
@@ -17,13 +17,13 @@
   <path d="M327.1 127.6H336.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M393.2 116.2H397.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(320.2 87.7) scale(1.14)" fill="#ffffff" stroke="#1e293b" stroke-width="3.07" stroke-linejoin="round"/>
-  <text x="365.81000000000006" y="120.076" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">XOR</text>
+  <text x="365.8" y="120.9" font-size="13.1" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">XOR</text>
   <path d="M327.1 218.8H336.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M388.6 218.8H397.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(320.2 190.3) scale(1.14)" fill="#ffffff" stroke="#1e293b" stroke-width="3.07" stroke-linejoin="round"/>
   <circle cx="384.1" cy="218.79999999999998" r="4.6" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
-  <text x="350.99" y="222.676" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
-  <rect x="16" y="264" width="608" height="200" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="351.0" y="222.8" font-size="11.2" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <rect x="16" y="264" width="608" height="200" rx="12" fill="url(#fcuitxornandnot-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#fcuitxornandnot-s)"/>
   <text x="34" y="308" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2. The last gate</text>
   <text x="34" y="346" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Join gates 1 and 2</text>
   <text x="34" y="377" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">to NAND. Then join</text>
@@ -42,16 +42,16 @@
   <path d="M327.1 335.6H336.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M393.2 324.2H397.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(320.2 295.7) scale(1.14)" fill="#ffffff" stroke="#1e293b" stroke-width="3.07" stroke-linejoin="round"/>
-  <text x="365.81000000000006" y="328.07599999999996" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">XOR</text>
+  <text x="365.8" y="328.9" font-size="13.1" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">XOR</text>
   <path d="M327.1 426.8H336.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M388.6 426.8H397.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(320.2 398.3) scale(1.14)" fill="#ffffff" stroke="#1e293b" stroke-width="3.07" stroke-linejoin="round"/>
   <circle cx="384.1" cy="426.79999999999995" r="4.6" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
-  <text x="350.99" y="430.67599999999993" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <text x="351.0" y="430.8" font-size="11.2" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
   <path d="M423.0 381.2H427.6" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M423.0 404.0H427.6" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M489.1 392.6H493.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(416.2 364.1) scale(1.14)" fill="#ffffff" stroke="#1e293b" stroke-width="3.07" stroke-linejoin="round"/>
   <circle cx="484.6" cy="392.6" r="4.6" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
-  <text x="451.5" y="396.476" font-size="11" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
-</svg>
+  <text x="452.6" y="397.3" font-size="13.1" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
+<!-- finished --></svg>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>An exam table with the columns A, B, C, P, Q, R and X. A bracket over P, Q and R says: working, it helps you. An arrow to column X says: the answer, it gets the marks.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>An exam table with the columns A, B, C, P, Q, R and X. A bracket over P, Q and R says: working, it helps you. An arrow to column X says: the answer, it gets the marks.</title><defs><linearGradient id="fworkingcolumns-box1d4ed8" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#5378e1"/><stop offset="40%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1842b5"/></linearGradient></defs><defs><marker id="h1d4ed8-18-4" viewBox="0 0 10 10" refX="7.78" refY="5" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#fworkingcolumns-box1d4ed8)" stroke="#1d4ed8" stroke-width=".8" stroke-linejoin="round"/></marker></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">What gets the marks?</text>
   <rect x="54" y="134" width="76" height="32" fill="#ffffff" stroke="#475569" stroke-width="2"/>
@@ -134,8 +134,8 @@
   <text x="396" y="104" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">It helps you</text>
   <text x="548" y="78" font-size="25" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">Answer</text>
   <text x="548" y="104" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">4 marks</text>
-  <path d="M548 110V130" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#a)"/>
+  <path d="M548 110V130" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#h1d4ed8-18-4)"/>
   <text x="168" y="104" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Inputs</text>
   <path d="M58 126v-10H278v10" fill="none" stroke="#1e293b" stroke-width="4"/>
   <text x="320" y="458" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Fill in P, Q and R first. Then X is easy.</text>
-</svg>
+<!-- finished --></svg>
