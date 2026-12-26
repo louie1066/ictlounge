@@ -9,6 +9,7 @@ Never hand-edit the SVG files: change the script and run it again.
 import math
 import pathlib
 import re
+import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 W, H = 480, 340
@@ -150,6 +151,8 @@ class Course:
         self.entries[number] = {"src": f"{self.slug}/{name}", "width": W, "height": H, "alt": pic.title}
 
     def patch(self):
+        if self.slug.startswith(("logic-course", "flowchart-course")):   # light, shade and arrow heads, as in the diagrams of these courses
+            subprocess.run(["node", str(ROOT / "scripts" / "finish_diagrams.js"), *(str(ROOT / "images" / e["src"]) for e in self.entries.values())], check=True)
         path = ROOT / "content" / self.slug / "course.json"
         s = path.read_text(encoding="utf-8")
         s = re.sub(r'[ ]*"picture": \{[^{}]*\},\n', "", s)          # remove earlier entries, then insert fresh ones

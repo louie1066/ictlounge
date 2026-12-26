@@ -1,0 +1,1973 @@
+{
+ "lessons": [
+  {
+   "id": "add-an-online-video",
+   "title": "Add an Online Video",
+   "summary": "Show a video from the internet on your slide.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Small file, big video",
+     "html": "<p>A long video makes a presentation very big. An online video stays on the internet. The slide has only its address. But check two things: may you show it, and is there internet in the room?</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Online video",
+       "say": "A video that stays on the internet. The slide shows it."
+      },
+      {
+       "word": "Video address",
+       "say": "The link that you copy from the video page."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/online-video.svg",
+      "alt": "A slide with an online video. A dotted line goes to the internet, where the video is. Good: the presentation stays small. Not so good: without internet, nobody sees the video",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Insert > Video > Online Videos",
+      "note": "Paste the address and click <strong>Insert</strong>. It works with a few big video sites. Click the video and set <strong>Start</strong> on the tab <strong>Playback</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You show the slides in a hut in the forest with no internet. What happens to the online video?",
+     "options": [
+      "It does not play",
+      "It plays slowly",
+      "It plays without sound",
+      "PowerPoint saves it by itself"
+     ],
+     "answer": 0,
+     "explain": "The video is not in the file. Take another plan with you, such as three pictures.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Copy, paste, insert",
+     "html": "<p>Try it: click <strong>Online Videos</strong>. Copy the address of <strong>Otters at play</strong> and click <strong>Insert</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our otters"
+       }
+      ],
+      "adv": [
+       "online"
+      ],
+      "tools": [
+       "size",
+       "place"
+      ],
+      "ad": {
+       "wv": {
+        "https://video.example/otters-at-play": "Otters at play",
+        "https://video.example/shark-feeding": "Shark feeding"
+       }
+      }
+     },
+     "after": "<p>These two addresses are not real, so this page shows a picture and no video.</p>",
+     "remember": [
+      "Test the internet in the room before your talk.",
+      "Copy the address. Do not type it."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Somebody typed the address by hand and made one small mistake. What does PowerPoint show?",
+     "options": [
+      "A message that it cannot insert the video",
+      "Another video",
+      "A black video",
+      "The right video"
+     ],
+     "answer": 0,
+     "explain": "One wrong letter is enough. So copy and paste the address.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the checklist.",
+     "code": [
+      "1. [[Copy]] the address.",
+      "2. [[Paste]] it in the box.",
+      "3. Test the [[internet]].",
+      "4. Take a [[plan B]] with you."
+     ],
+     "extra": [
+      "Print",
+      "Trim"
+     ],
+     "explain": "Plan B can be a few pictures from the video."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong animals",
+     "html": "<p>The slide is about otters, but the video shows sharks.</p><ol><li>Delete the video on the slide. (Click it and press Delete.)</li><li>Insert <strong>Otters at play</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our otters",
+        "pics": [
+         {
+          "pic": "web",
+          "x": 8.9,
+          "y": 5.6,
+          "w": 16,
+          "h": 9,
+          "alt": "",
+          "ad": {
+           "wa": "https://video.example/shark-feeding",
+           "wt": "Shark feeding"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "online"
+      ],
+      "tools": [
+       "size",
+       "place"
+      ],
+      "ad": {
+       "wv": {
+        "https://video.example/otters-at-play": "Otters at play",
+        "https://video.example/shark-feeding": "Shark feeding"
+       }
+      }
+     },
+     "hint": "After you click the video, the key Delete takes it away.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The slide has the video Otters at play",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "web"
+       },
+       "want": {
+        "wa": "https://video.example/otters-at-play"
+       }
+      },
+      {
+       "type": "picture",
+       "label": "The shark video is gone",
+       "fail": "There {got}.",
+       "slide": 1,
+       "pic": "web",
+       "one": true
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Our otters",
+      "[Delete the online video, slide 1]",
+      "[Online video, slide 1: https://video.example/otters-at-play]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two slides, two videos",
+     "html": "<ol><li>Slide 1: insert <strong>Otters at play</strong>.</li><li>Slide 2: insert <strong>Shark feeding</strong>.</li><li>Save as <strong>animal-videos</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our otters"
+       },
+       {
+        "layout": "only",
+        "title": "Dinner for the sharks"
+       }
+      ],
+      "adv": [
+       "online"
+      ],
+      "tools": [
+       "size",
+       "place"
+      ],
+      "ad": {
+       "wv": {
+        "https://video.example/otters-at-play": "Otters at play",
+        "https://video.example/shark-feeding": "Shark feeding"
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Open slide 2 before you insert the second one.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "Slide 1 has the otters",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "web"
+       },
+       "want": {
+        "wa": "https://video.example/otters-at-play"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "Slide 2 has the sharks",
+       "fail": "{got}.",
+       "slide": 2,
+       "of": {
+        "pic": "web"
+       },
+       "want": {
+        "wa": "https://video.example/shark-feeding"
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as animal-videos in the Level 3 folder",
+       "fail": "Save the presentation as animal-videos in the Level 3 folder. Now the file {got}.",
+       "name": "animal-videos",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Our otters",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: Dinner for the sharks",
+      "[Online video, slide 1: https://video.example/otters-at-play]",
+      "[Online video, slide 2: https://video.example/shark-feeding]",
+      "[Save as animal-videos in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: are you allowed?",
+      "note": "A video on the internet belongs to somebody. Show it with a link and its name. Do not download it without permission."
+     }
+    }
+   ]
+  },
+  {
+   "id": "trim-and-fade-a-video",
+   "title": "Trim and Fade a Video",
+   "summary": "Show only the good part, with a soft start and end.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Cut the boring part",
+     "html": "<p>The first seconds of a video often show nothing. Trim takes them away. A fade makes the start and the end soft.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Trim",
+       "say": "To cut the start or the end of a clip."
+      },
+      {
+       "word": "Fade In",
+       "say": "The clip comes slowly at its start."
+      },
+      {
+       "word": "Fade Out",
+       "say": "The clip goes slowly at its end."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/trim-and-fade.svg",
+      "alt": "A long bar is a video. The green mark is the Start Time and the red mark is the End Time. Only the part between them plays. Under it, Fade In makes the picture come slowly at the start, and Fade Out makes it go slowly at the end",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Playback > Trim Video",
+      "note": "Drag the green and the red mark, or type the <strong>Start Time</strong> and <strong>End Time</strong>. The boxes <strong>Fade In</strong> and <strong>Fade Out</strong> are next to it."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You trim 3 seconds from the start. Tomorrow you want them back. Is that possible?",
+     "options": [
+      "Yes, open Trim Video and move the mark back",
+      "No, they are deleted",
+      "Only with Undo",
+      "Only in another program"
+     ],
+     "answer": 0,
+     "explain": "The whole video is still in the file. Only Compress Media really deletes the cut parts.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Move the marks",
+     "html": "<p>Try it: click <strong>Trim Video</strong>. Type 2 for the <strong>Start Time</strong> and 5 for the <strong>End Time</strong>. Add a <strong>Fade In</strong> of 1 second. Then play the slide and click the video.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The marble run in our shop",
+        "pics": [
+         {
+          "pic": "marblerun",
+          "x": 10.5,
+          "y": 6,
+          "w": 12.8,
+          "h": 7.2,
+          "alt": "A marble rolls down",
+          "st": "click"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "trim"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "remember": [
+      "Trim first, then add the fades.",
+      "Show only the part that you talk about."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A video plays from second 2 to second 5. How long do people watch?",
+     "options": [
+      "3 seconds",
+      "5 seconds",
+      "2 seconds",
+      "7 seconds"
+     ],
+     "answer": 0,
+     "explain": "5 minus 2 is 3.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Where it begins: [[Start]] Time",
+      "Where it stops: [[End]] Time",
+      "A soft start: Fade [[In]]",
+      "A soft end: Fade [[Out]]"
+     ],
+     "extra": [
+      "Loop",
+      "Crop"
+     ],
+     "explain": "A fade of half a second or one second is enough."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: it stops too early",
+     "html": "<p>The marble never arrives, because the video ends at 3 seconds.</p><ol><li>Set the <strong>End Time</strong> to <strong>6</strong> seconds. Leave the start at 1 second.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The marble run in our shop",
+        "pics": [
+         {
+          "pic": "marblerun",
+          "x": 10.5,
+          "y": 6,
+          "w": 12.8,
+          "h": 7.2,
+          "alt": "A marble rolls down",
+          "st": "click",
+          "ad": {
+           "t1": 1,
+           "t2": 3
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "trim"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "hint": "The end is the number on the right side of the bar.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "It plays from 1 to 6 seconds",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "marblerun"
+       },
+       "want": {
+        "t1": 1,
+        "t2": 6
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: The marble run in our shop",
+      "[Set marble-run.mp4, slide 1: End Time 6 s]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: three good seconds",
+     "html": "<ol><li>Start Time <strong>1</strong> second, End Time <strong>4</strong> seconds.</li><li>Fade In <strong>0.5</strong> seconds, Fade Out <strong>1</strong> second.</li><li>Save as <strong>pump-power</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Power for the pumps",
+        "pics": [
+         {
+          "pic": "windturbine",
+          "x": 10.5,
+          "y": 6,
+          "w": 12.8,
+          "h": 7.2,
+          "alt": "A wind turbine turns",
+          "st": "click"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "trim"
+      ],
+      "tools": [
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Four boxes, four numbers.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "It plays from 1 to 4 seconds",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "windturbine"
+       },
+       "want": {
+        "t1": 1,
+        "t2": 4
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The fades are 0.5 and 1 second",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "windturbine"
+       },
+       "want": {
+        "f1": 0.5,
+        "f2": 1
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as pump-power in the Level 3 folder",
+       "fail": "Save the presentation as pump-power in the Level 3 folder. Now the file {got}.",
+       "name": "pump-power",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Power for the pumps",
+      "[Set wind-turbine.mp4, slide 1: Start Time 1 s; End Time 4 s; Fade In 0.5 s; Fade Out 1 s]",
+      "[Save as pump-power in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: minutes and seconds",
+      "note": "PowerPoint writes times as minutes, seconds and parts of a second: 00:04.000 is four seconds."
+     }
+    }
+   ]
+  },
+  {
+   "id": "play-music-over-some-slides",
+   "title": "Play Music over Some Slides",
+   "summary": "Start music on one slide, and stop it a few slides later.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Music with an end",
+     "html": "<p>A sound normally stops when you change the slide. With Play Across Slides it goes on. But it should also stop at the right moment, before you speak.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Play Across Slides",
+       "say": "The sound goes on when you change the slide."
+      },
+      {
+       "word": "Loop until Stopped",
+       "say": "The clip starts again when it ends."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/music-across-slides.svg",
+      "alt": "Five slides. The sound is on slide 2 and starts automatically. With stop after 3 slides, the music plays on slides 2, 3 and 4 and is quiet on slide 5",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Playback > Play in Background",
+      "note": "This button turns on four things at once: Start Automatically, Play Across Slides, Loop until Stopped and Hide During Show. For some slides only: <strong>Animation Pane</strong> &gt; <strong>Effect Options</strong> &gt; <strong>Stop playing: After</strong>, and type the number of slides."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The music is on slide 2 and stops after 3 slides. On which slides do you hear it?",
+     "options": [
+      "2, 3 and 4",
+      "3, 4 and 5",
+      "Only 2",
+      "1, 2 and 3"
+     ],
+     "answer": 0,
+     "explain": "The slide with the sound is the first of the three.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "A drum for the parade",
+     "html": "<p>Try it: open slide 2 and click <strong>Playback</strong>. Tick <strong>Play Across Slides</strong> and <strong>Loop until Stopped</strong>. Set <strong>Stop after slides</strong> to 3. Then play. Click <strong>Sound on</strong> in the show to hear it.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "The penguin parade",
+        "subtitle": "Every day at three"
+       },
+       {
+        "layout": "only",
+        "title": "They walk",
+        "pics": [
+         {
+          "pic": "drumbeat",
+          "x": 30,
+          "y": 15.5,
+          "w": 2.2,
+          "h": 2.2,
+          "alt": "Drum music",
+          "st": "auto"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "They jump"
+       },
+       {
+        "layout": "only",
+        "title": "They swim"
+       },
+       {
+        "layout": "only",
+        "title": "Please be quiet now"
+       }
+      ],
+      "adv": [
+       "audio"
+      ],
+      "tools": [
+       "show"
+      ],
+      "at": 2
+     },
+     "remember": [
+      "Count the slide with the sound too.",
+      "Keep music low when somebody speaks."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The music is 3 seconds long, and there is no loop. You stay on the slide for a minute. What do you hear?",
+     "options": [
+      "3 seconds of music, then nothing",
+      "Music for a minute",
+      "Nothing",
+      "Music on the next slide"
+     ],
+     "answer": 0,
+     "explain": "Short music needs a loop.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "It goes on: Play [[Across]] Slides",
+      "Again and again: [[Loop]]",
+      "The right moment: [[Stop]] after",
+      "Not too loud: [[Volume]]"
+     ],
+     "extra": [
+      "Trim",
+      "Zoom"
+     ],
+     "explain": "Play in Background turns on several of these with one click."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: music for ever",
+     "html": "<p>The drum plays until the end, also on slide 5, where everybody must be quiet.</p><ol><li>Stop the music after <strong>3</strong> slides.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "The penguin parade",
+        "subtitle": "Every day at three"
+       },
+       {
+        "layout": "only",
+        "title": "They walk",
+        "pics": [
+         {
+          "pic": "drumbeat",
+          "x": 30,
+          "y": 15.5,
+          "w": 2.2,
+          "h": 2.2,
+          "alt": "Drum music",
+          "st": "auto",
+          "ad": {
+           "ac": true,
+           "lo": true
+          }
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "They jump"
+       },
+       {
+        "layout": "only",
+        "title": "They swim"
+       },
+       {
+        "layout": "only",
+        "title": "Please be quiet now"
+       }
+      ],
+      "adv": [
+       "audio"
+      ],
+      "tools": [
+       "show"
+      ],
+      "at": 2
+     },
+     "hint": "Slides 2, 3 and 4 have music. That is three.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The music stops after 3 slides",
+       "fail": "{got}.",
+       "slide": 2,
+       "of": {
+        "pic": "drumbeat"
+       },
+       "want": {
+        "sa": 3
+       }
+      },
+      {
+       "type": "adv",
+       "label": "It still plays across slides, in a loop",
+       "fail": "{got}.",
+       "slide": 2,
+       "of": {
+        "pic": "drumbeat"
+       },
+       "want": {
+        "ac": true,
+        "lo": true
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: The penguin parade",
+      "Subtitle: Every day at three",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: They walk",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: They jump",
+      "Slide 4",
+      "Layout: Title Only",
+      "Title: They swim",
+      "Slide 5",
+      "Layout: Title Only",
+      "Title: Please be quiet now",
+      "[Set drum-beat.mp3, slide 2: Stop after slides 3]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: background music",
+     "html": "<ol><li>The drum plays <strong>across slides</strong>, in a <strong>loop</strong>.</li><li>It stops after <strong>2</strong> slides.</li><li>Volume: <strong>Low</strong>.</li><li>Save as <strong>penguin-parade</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "The penguin parade",
+        "subtitle": "Every day at three"
+       },
+       {
+        "layout": "only",
+        "title": "They walk",
+        "pics": [
+         {
+          "pic": "drumbeat",
+          "x": 30,
+          "y": 15.5,
+          "w": 2.2,
+          "h": 2.2,
+          "alt": "Drum music",
+          "st": "auto"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "They jump"
+       },
+       {
+        "layout": "only",
+        "title": "They swim"
+       },
+       {
+        "layout": "only",
+        "title": "Please be quiet now"
+       }
+      ],
+      "adv": [
+       "audio"
+      ],
+      "tools": [
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      },
+      "at": 2
+     },
+     "hint": "Tick Play Across Slides first. Then the box for the number appears.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "It plays across slides, in a loop",
+       "fail": "{got}.",
+       "slide": 2,
+       "of": {
+        "pic": "drumbeat"
+       },
+       "want": {
+        "ac": true,
+        "lo": true
+       }
+      },
+      {
+       "type": "adv",
+       "label": "It stops after 2 slides",
+       "fail": "{got}.",
+       "slide": 2,
+       "of": {
+        "pic": "drumbeat"
+       },
+       "want": {
+        "sa": 2
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The volume is low",
+       "fail": "{got}.",
+       "slide": 2,
+       "of": {
+        "pic": "drumbeat"
+       },
+       "want": {
+        "vo": "low"
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as penguin-parade in the Level 3 folder",
+       "fail": "Save the presentation as penguin-parade in the Level 3 folder. Now the file {got}.",
+       "name": "penguin-parade",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Title: The penguin parade",
+      "Subtitle: Every day at three",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: They walk",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: They jump",
+      "Slide 4",
+      "Layout: Title Only",
+      "Title: They swim",
+      "Slide 5",
+      "Layout: Title Only",
+      "Title: Please be quiet now",
+      "[Set drum-beat.mp3, slide 2: Play Across Slides on; Stop after slides 2; Loop until Stopped on; Volume Low]",
+      "[Save as penguin-parade in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: where is the number?",
+      "note": "The tab Playback has no box for the number of slides. It is in the Animation Pane, under Effect Options."
+     }
+    }
+   ]
+  },
+  {
+   "id": "record-your-voice",
+   "title": "Record Your Voice",
+   "summary": "Explain your slides for people who watch them later.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A talk without you",
+     "html": "<p>Some people cannot come. Record your voice, and the presentation can speak for you. PowerPoint keeps one recording for each slide, and it remembers how long you stay.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Narration",
+       "say": "Your voice, recorded for each slide."
+      },
+      {
+       "word": "Clear Recording",
+       "say": "Deletes the voice and the times of a slide, or of all slides."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/one-slide-one-recording.svg",
+      "alt": "On the left slide 1 has a voice of 12 seconds, slide 2 has a voice with a mistake, slide 3 has a voice of 9 seconds. On the right only slide 2 is recorded again",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Record > From Current Slide",
+      "note": "In older versions: <strong>Slide Show</strong> &gt; <strong>Record Slide Show</strong>. You see your notes while you speak. The camera has its own button, and you can turn it off. <strong>Clear</strong> is on the same tab."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You make a mistake on slide 6 of 10. What do you do?",
+     "options": [
+      "Record slide 6 again",
+      "Record all ten slides again",
+      "Delete slide 6",
+      "Turn the volume down"
+     ],
+     "answer": 0,
+     "explain": "Each slide has its own recording. The other nine stay.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Practise with your notes",
+     "html": "<p>Try it: click <strong>Record</strong>, then <strong>Start Recording</strong>. Read the notes aloud. Click <strong>Stop</strong>. The small speaker on the slide shows that it has a voice.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Welcome",
+        "notes": "Hello! This is a tour for people at home."
+       },
+       {
+        "layout": "only",
+        "title": "The reef tank",
+        "notes": "It is six metres deep, and the water is warm."
+       },
+       {
+        "layout": "only",
+        "title": "Goodbye",
+        "notes": "Come and see us soon."
+       }
+      ],
+      "adv": [
+       "record"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "after": "<p>This is only practice. The page does not use your microphone.</p>",
+     "remember": [
+      "Record one slide at a time.",
+      "A mistake? Record only that slide again."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You move slide 2 to another place. What happens to its recording?",
+     "options": [
+      "It moves with the slide",
+      "It is deleted",
+      "It stays at place 2",
+      "It goes to slide 1"
+     ],
+     "answer": 0,
+     "explain": "The voice belongs to the slide, not to the number.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the tips.",
+     "code": [
+      "Find a [[quiet]] room.",
+      "Test the [[microphone]].",
+      "Read your [[notes]] aloud.",
+      "Wait a second [[before]] you speak."
+     ],
+     "extra": [
+      "camera roll",
+      "after"
+     ],
+     "explain": "PowerPoint does not record while one slide changes to the next. So wait a moment."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a dog in the recording",
+     "html": "<p>On slide 2, a dog barks in the background. Slides 1 and 3 are fine.</p><ol><li>Clear the recording of <strong>slide 2</strong> only.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Welcome",
+        "notes": "Hello! This is a tour for people at home.",
+        "ad": {
+         "na": 9
+        }
+       },
+       {
+        "layout": "only",
+        "title": "The reef tank",
+        "notes": "It is six metres deep, and the water is warm.",
+        "ad": {
+         "na": 14
+        }
+       },
+       {
+        "layout": "only",
+        "title": "Goodbye",
+        "notes": "Come and see us soon.",
+        "ad": {
+         "na": 6
+        }
+       }
+      ],
+      "adv": [
+       "record"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "hint": "Open slide 2. Use Clear Recording on Current Slide, not on all slides.",
+     "checks": [
+      {
+       "type": "voice",
+       "label": "Slide 2 has no recording",
+       "fail": "{got}.",
+       "none": [
+        2
+       ]
+      },
+      {
+       "type": "voice",
+       "label": "Slides 1 and 3 still have their voices",
+       "fail": "{got}.",
+       "slides": [
+        1,
+        3
+       ],
+       "min": 5
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Welcome",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: The reef tank",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: Goodbye",
+      "[Set slide 2: Voice recording none]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: record two slides",
+     "html": "<ol><li>Record slides <strong>1</strong> and <strong>2</strong>: at least <strong>3</strong> seconds each. Read the notes aloud while you record.</li><li>Leave slide 3 without a voice.</li><li>Save as <strong>home-tour</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Welcome",
+        "notes": "Hello! This is a tour for people at home."
+       },
+       {
+        "layout": "only",
+        "title": "The reef tank",
+        "notes": "It is six metres deep, and the water is warm."
+       },
+       {
+        "layout": "only",
+        "title": "Goodbye",
+        "notes": "Come and see us soon."
+       }
+      ],
+      "adv": [
+       "record"
+      ],
+      "tools": [
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Start, read, wait for 3 seconds, stop. Then open slide 2.",
+     "checks": [
+      {
+       "type": "voice",
+       "label": "Slides 1 and 2 have a recording of 3 seconds or more",
+       "fail": "{got}.",
+       "slides": [
+        1,
+        2
+       ],
+       "min": 3
+      },
+      {
+       "type": "voice",
+       "label": "Slide 3 has no recording",
+       "fail": "{got}.",
+       "none": [
+        3
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as home-tour in the Level 3 folder",
+       "fail": "Save the presentation as home-tour in the Level 3 folder. Now the file {got}.",
+       "name": "home-tour",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Welcome",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: The reef tank",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: Goodbye",
+      "[Set slide 1: Voice recording 5 s]",
+      "[Set slide 2: Voice recording 6 s]",
+      "[Save as home-tour in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: times too",
+      "note": "PowerPoint also records how long you stay on each slide. With <strong>Use Timings</strong>, the slides change by themselves."
+     }
+    }
+   ]
+  },
+  {
+   "id": "record-your-screen-safely",
+   "title": "Record Your Screen Safely",
+   "summary": "Show how a website works, and hide everything private.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What will people see?",
+     "html": "<p>A screen recording explains a website better than ten pictures. But it shows everything: your mail, your photos, a message that comes at the wrong moment. Prepare the screen first.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Screen recording",
+       "say": "A video of what happens on your screen."
+      },
+      {
+       "word": "Select Area",
+       "say": "Choose the part of the screen that you record."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/record-one-window.svg",
+      "alt": "On the left the whole screen is recorded, with a mail window and a password list. On the right only the window Shop is recorded",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Insert > Screen Recording",
+      "note": "Click <strong>Select Area</strong> and drag over one window. Turn <strong>Audio</strong> and <strong>Record Pointer</strong> on or off. PowerPoint for Mac does not have this button.",
+      "win": "Windows logo + Shift + Q to stop"
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What is the safest way?",
+     "options": [
+      "Close private windows and record one window",
+      "Record the whole screen and hope",
+      "Record fast",
+      "Turn off the sound"
+     ],
+     "answer": 0,
+     "explain": "What is closed cannot appear. And one window hides the rest of the screen.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Prepare and record",
+     "html": "<p>Try it: click <strong>Screen Recording</strong>. Close the windows that nobody should see. Select the area <strong>Ticket shop</strong> and click <strong>Record</strong>. Look at the picture on the slide.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How to buy a ticket online"
+       }
+      ],
+      "adv": [
+       "screen"
+      ],
+      "tools": [
+       "size",
+       "place"
+      ],
+      "ad": {
+       "wi": [
+        "Ticket shop",
+        "Mail",
+        "Passwords",
+        "Holiday photos"
+       ]
+      }
+     },
+     "after": "<p>On this page, nothing is recorded. The windows are only examples.</p>",
+     "remember": [
+      "Close private windows before you record.",
+      "Record one window, not the whole screen."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You record the whole screen, and a mail comes with a loud sound. What is in the video?",
+     "options": [
+      "The mail and the sound",
+      "Only the website",
+      "Only the sound",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "Turn on Do not disturb before you record. Then no message comes.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the checklist.",
+     "code": [
+      "1. [[Close]] private windows.",
+      "2. Turn off [[messages]].",
+      "3. Select one [[area]].",
+      "4. [[Watch]] it before you share."
+     ],
+     "extra": [
+      "Print",
+      "Open"
+     ],
+     "explain": "Watch the whole recording once. You may see something that you missed."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: passwords in the video",
+     "html": "<p>This recording shows the whole screen, with a list of passwords.</p><ol><li>Delete it. (Click it and press Delete.)</li><li>Record again: <strong>only the window Ticket shop</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How to buy a ticket online",
+        "pics": [
+         {
+          "pic": "screenrec",
+          "x": 8.9,
+          "y": 5.6,
+          "w": 16,
+          "h": 9,
+          "alt": "",
+          "ad": {
+           "sr": {
+            "see": [
+             "Ticket shop",
+             "Mail",
+             "Passwords"
+            ],
+            "area": 0,
+            "mic": 1,
+            "ptr": 1
+           }
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "screen"
+      ],
+      "tools": [
+       "size",
+       "place"
+      ],
+      "ad": {
+       "wi": [
+        "Ticket shop",
+        "Mail",
+        "Passwords",
+        "Holiday photos"
+       ]
+      }
+     },
+     "hint": "Choose the window in the list Select Area.",
+     "checks": [
+      {
+       "type": "screenrec",
+       "label": "The recording shows only the ticket shop",
+       "fail": "{got}.",
+       "slide": 1,
+       "sees": "Ticket shop",
+       "not": [
+        "Mail",
+        "Passwords",
+        "Holiday photos"
+       ]
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: How to buy a ticket online",
+      "[Delete the recording, slide 1]",
+      "[Screen Recording, slide 1: only Ticket shop]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a silent recording",
+     "html": "<ol><li>Close <strong>Mail</strong>, <strong>Passwords</strong> and <strong>Holiday photos</strong>.</li><li>Record the ticket shop <strong>without sound</strong>, but <strong>with</strong> the pointer.</li><li>Save as <strong>buy-a-ticket</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How to buy a ticket online"
+       }
+      ],
+      "adv": [
+       "screen"
+      ],
+      "tools": [
+       "size",
+       "place"
+      ],
+      "ad": {
+       "wi": [
+        "Ticket shop",
+        "Mail",
+        "Passwords",
+        "Holiday photos"
+       ]
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Take the tick from Audio before you click Record.",
+     "checks": [
+      {
+       "type": "screenrec",
+       "label": "Only the ticket shop is in the recording",
+       "fail": "{got}.",
+       "slide": 1,
+       "sees": "Ticket shop",
+       "not": [
+        "Mail",
+        "Passwords",
+        "Holiday photos"
+       ]
+      },
+      {
+       "type": "screenrec",
+       "label": "It has no sound, and it shows the pointer",
+       "fail": "{got}.",
+       "slide": 1,
+       "sees": "Ticket shop",
+       "mic": false,
+       "ptr": true
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as buy-a-ticket in the Level 3 folder",
+       "fail": "Save the presentation as buy-a-ticket in the Level 3 folder. Now the file {got}.",
+       "name": "buy-a-ticket",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: How to buy a ticket online",
+      "[Screen Recording, slide 1: the whole screen without Mail, Passwords, Holiday photos; no sound]",
+      "[Save as buy-a-ticket in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: never type a real password",
+      "note": "When you record a sign-in page, use an account that is only for the recording. Never show a real password."
+     }
+    }
+   ]
+  },
+  {
+   "id": "use-3d-models",
+   "title": "Use 3D Models",
+   "summary": "Turn an object to every side on your slide.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Look behind it",
+     "html": "<p>A photo shows one side. A 3D model shows all of them. Turn the boat, look from the top, and let it turn once in the show.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "3D model",
+       "say": "An object that you can turn to every side."
+      },
+      {
+       "word": "3D view",
+       "say": "A ready-made side of a model, such as Front or Top."
+      },
+      {
+       "word": "Turntable",
+       "say": "An animation that turns a 3D model once around."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/three-d-views.svg",
+      "alt": "The same 3D bottle from three sides: from the front with a yellow label, from the back without the label, and from the top, where you see a round shape with a red cap",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Insert > 3D Models",
+      "note": "Choose <strong>This Device</strong> or <strong>Stock 3D Models</strong>. Drag the round handle in the middle to turn the model. Ready views are on the tab <strong>3D Model</strong>. The 3D animations are on the tab <strong>Animations</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You want to show the bottom of a shoe. What is best?",
+     "options": [
+      "Tilt the 3D model",
+      "Crop a photo",
+      "Use washout",
+      "Write it as text"
+     ],
+     "answer": 0,
+     "explain": "A model can turn to every side. A photo has only one.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Turn it",
+     "html": "<p>Try it: click <strong>3D Model</strong>. Turn and tilt the boat with the buttons. Choose the view <strong>Top</strong>. Set the 3D animation <strong>Turntable</strong> and play the slide.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our toy boat",
+        "pics": [
+         {
+          "pic": "boat3",
+          "x": 11.9,
+          "y": 6,
+          "w": 10,
+          "h": 10,
+          "alt": "A toy boat"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "model"
+      ],
+      "tools": [
+       "size",
+       "place",
+       "show"
+      ]
+     },
+     "after": "<p>Here the model turns in steps of 15 degrees. In PowerPoint, you drag it and it turns freely.</p>",
+     "remember": [
+      "Use the blue handle in the middle to turn the model.",
+      "Reset 3D Model brings the first view back."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You choose Reset 3D Model. What happens?",
+     "options": [
+      "It looks to the front again",
+      "It is deleted",
+      "It turns for ever",
+      "It becomes a photo"
+     ],
+     "answer": 0,
+     "explain": "Reset brings back the first view and the first zoom.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "To the side: [[turn]]",
+      "Up or down: [[tilt]]",
+      "Closer: [[zoom]]",
+      "Once around: [[Turntable]]"
+     ],
+     "extra": [
+      "Crop",
+      "Trim"
+     ],
+     "explain": "The boat stays in its box. Zoom changes how big it is inside the box."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong side",
+     "html": "<p>The bottle shows its back, with no label. People should see the front.</p><ol><li>Choose the view <strong>Front</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "One bottle less",
+        "pics": [
+         {
+          "pic": "bottle3",
+          "x": 11.9,
+          "y": 5.8,
+          "w": 10,
+          "h": 10,
+          "alt": "A bottle",
+          "ad": {
+           "my": 180
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "model"
+      ],
+      "tools": [
+       "size",
+       "place",
+       "show"
+      ]
+     },
+     "hint": "Use the list 3D Model Views.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The bottle shows its front",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "bottle3"
+       },
+       "want": {
+        "my": 0,
+        "mx": 0
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: One bottle less",
+      "[Set 3D Bottle, slide 1: Turn left or right 0°]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a boat that turns",
+     "html": "<ol><li>Insert the <strong>3D Boat</strong>.</li><li>Choose the view <strong>Above Front Right</strong>.</li><li>Zoom: <strong>120%</strong>.</li><li>3D animation: <strong>Turntable</strong>.</li><li>Save as <strong>toy-boat</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our toy boat"
+       }
+      ],
+      "adv": [
+       "model"
+      ],
+      "tools": [
+       "size",
+       "place",
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Insert Boat first. Then all the lists appear.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The boat shows the view Above Front Right",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "boat3"
+       },
+       "want": {
+        "my": -45,
+        "mx": 30
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The zoom is 120%",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "boat3"
+       },
+       "want": {
+        "zo": 120
+       }
+      },
+      {
+       "type": "adv",
+       "label": "It has the animation Turntable",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "pic": "boat3"
+       },
+       "want": {
+        "a3": "turn"
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as toy-boat in the Level 3 folder",
+       "fail": "Save the presentation as toy-boat in the Level 3 folder. Now the file {got}.",
+       "name": "toy-boat",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Our toy boat",
+      "[Insert 3D Boat, slide 1]",
+      "[Set 3D Boat, slide 1: Turn left or right -45°; Tilt up or down 30°; Zoom 120%; 3D animation Turntable]",
+      "[Save as toy-boat in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: Morph too",
+      "note": "Put the same model on two slides, turn it on the second one, and use Morph. Then it turns between the slides."
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-8-quiz-and-project",
+   "title": "Section 8 Quiz and Project",
+   "summary": "Test yourself, then finish a show for a beach clean.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>Now you can:</p><ul><li>add an online video</li><li>trim a video and add fades</li><li>play music over some slides</li><li>record your voice for each slide</li><li>record your screen safely</li><li>turn a 3D model</li></ul><p>This lesson has a short quiz and a project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does an online video need during the show?",
+     "options": [
+      "The internet",
+      "A printer",
+      "Excel",
+      "A camera"
+     ],
+     "answer": 0,
+     "explain": "The video is not in the file.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You can record one slide again without the others.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. Each slide has its own recording."
+    },
+    {
+     "type": "quiz",
+     "ask": "Music is on slide 4 and stops after 2 slides. Where is it quiet again?",
+     "options": [
+      "On slide 6",
+      "On slide 5",
+      "On slide 4",
+      "On slide 8"
+     ],
+     "answer": 0,
+     "explain": "It plays on 4 and 5.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Trim deletes the cut parts of the video for ever.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. You can move the marks back. Only Compress Media really deletes them."
+    },
+    {
+     "type": "quiz",
+     "ask": "What do you do first before a screen recording?",
+     "options": [
+      "Close private windows",
+      "Add music",
+      "Turn on Morph",
+      "Print the slides"
+     ],
+     "answer": 0,
+     "explain": "What is closed cannot be in the video.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which animation turns a 3D model once around?",
+     "options": [
+      "Turntable",
+      "Wipe",
+      "Pulse",
+      "Line Right"
+     ],
+     "answer": 0,
+     "explain": "It is only for 3D models.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the words.",
+     "code": [
+      "Cut the ends: [[Trim]]",
+      "Again and again: [[Loop]]",
+      "Your voice: [[narration]]",
+      "From above: the view [[Top]]"
+     ],
+     "extra": [
+      "Crop",
+      "Theme"
+     ],
+     "explain": "These words are on the cards of this section."
+    },
+    {
+     "type": "code",
+     "title": "Project: Driftwood Beach Clean",
+     "html": "<p>The helpers will see this show on a big screen.</p><ol><li>Slide 2: trim the video from <strong>1</strong> to <strong>4</strong> seconds [2], with a Fade In and a Fade Out of <strong>0.5</strong> seconds [1].</li><li>Slide 3: the drum plays <strong>across slides</strong> in a <strong>loop</strong> [1] and stops after <strong>2</strong> slides [1].</li><li>Slide 5: the bottle shows its <strong>front</strong> [1] and has the animation <strong>Turntable</strong> [1].</li><li>Slide 6: clear the voice recording. The speaker will be there. [1]</li><li>Save as <strong>beach-clean</strong> in the <strong>Level 3</strong> folder. [1]</li></ol><p>9 marks.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Driftwood Beach Clean",
+        "subtitle": "Two hours, one hundred bags"
+       },
+       {
+        "layout": "only",
+        "title": "What the wind brings",
+        "pics": [
+         {
+          "pic": "windturbine",
+          "x": 10.5,
+          "y": 6,
+          "w": 12.8,
+          "h": 7.2,
+          "alt": "A wind turbine turns",
+          "st": "click"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Work with music",
+        "pics": [
+         {
+          "pic": "drumbeat",
+          "x": 30,
+          "y": 15.5,
+          "w": 2.2,
+          "h": 2.2,
+          "alt": "Drum music",
+          "st": "auto"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "We carry the bags"
+       },
+       {
+        "layout": "only",
+        "title": "One bottle less",
+        "pics": [
+         {
+          "pic": "bottle3",
+          "x": 11.9,
+          "y": 5.8,
+          "w": 10,
+          "h": 10,
+          "alt": "A plastic bottle",
+          "ad": {
+           "my": 180
+          }
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Thank you",
+        "notes": "Thank you for your help. See you in spring.",
+        "ad": {
+         "na": 11
+        }
+       }
+      ],
+      "adv": [
+       "trim",
+       "audio",
+       "model",
+       "record"
+      ],
+      "tools": [
+       "show",
+       "size",
+       "place"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Each slide has its own button: Trim Video, Playback, 3D Model and Record.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "Slide 2: the video plays from 1 to 4 seconds",
+       "fail": "{got}.",
+       "slide": 2,
+       "of": {
+        "pic": "windturbine"
+       },
+       "want": {
+        "t1": 1,
+        "t2": 4
+       }
+      },
+      {
+       "type": "adv",
+       "label": "Slide 2: both fades are 0.5 seconds",
+       "fail": "{got}.",
+       "slide": 2,
+       "of": {
+        "pic": "windturbine"
+       },
+       "want": {
+        "f1": 0.5,
+        "f2": 0.5
+       }
+      },
+      {
+       "type": "adv",
+       "label": "Slide 3: the drum plays across slides, in a loop",
+       "fail": "{got}.",
+       "slide": 3,
+       "of": {
+        "pic": "drumbeat"
+       },
+       "want": {
+        "ac": true,
+        "lo": true
+       }
+      },
+      {
+       "type": "adv",
+       "label": "Slide 3: it stops after 2 slides",
+       "fail": "{got}.",
+       "slide": 3,
+       "of": {
+        "pic": "drumbeat"
+       },
+       "want": {
+        "sa": 2
+       }
+      },
+      {
+       "type": "adv",
+       "label": "Slide 5: the bottle shows its front",
+       "fail": "{got}.",
+       "slide": 5,
+       "of": {
+        "pic": "bottle3"
+       },
+       "want": {
+        "my": 0,
+        "mx": 0
+       }
+      },
+      {
+       "type": "adv",
+       "label": "Slide 5: it has the animation Turntable",
+       "fail": "{got}.",
+       "slide": 5,
+       "of": {
+        "pic": "bottle3"
+       },
+       "want": {
+        "a3": "turn"
+       }
+      },
+      {
+       "type": "voice",
+       "label": "Slide 6: there is no recording",
+       "fail": "{got}.",
+       "none": [
+        6
+       ]
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as beach-clean in the Level 3 folder",
+       "fail": "Save the presentation as beach-clean in the Level 3 folder. Now the file {got}.",
+       "name": "beach-clean",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Driftwood Beach Clean",
+      "Subtitle: Two hours, one hundred bags",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: What the wind brings",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: Work with music",
+      "Slide 4",
+      "Layout: Title Only",
+      "Title: We carry the bags",
+      "Slide 5",
+      "Layout: Title Only",
+      "Title: One bottle less",
+      "Slide 6",
+      "Layout: Title Only",
+      "Title: Thank you",
+      "[Set wind-turbine.mp4, slide 2: Start Time 1 s; End Time 4 s; Fade In 0.5 s; Fade Out 0.5 s]",
+      "[Set drum-beat.mp3, slide 3: Play Across Slides on; Stop after slides 2; Loop until Stopped on]",
+      "[Set 3D Bottle, slide 5: Turn left or right 0°; 3D animation Turntable]",
+      "[Set slide 6: Voice recording none]",
+      "[Save as beach-clean in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: play the whole show",
+      "note": "Sound and video are easy to get wrong. Play the show once from the start and count the slides with music."
+     },
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "html": "<p>Do the same project in the real program.</p><ol><li>Download the practice file and open it.</li><li>Slide 2: <strong>Playback</strong> &gt; <strong>Trim Video</strong>.</li><li>Slide 3: <strong>Playback</strong>, then the <strong>Animation Pane</strong> for the number of slides.</li><li>Slide 5: the bottle is only a picture in this file. Delete it and insert a model with <strong>Insert</strong> &gt; <strong>3D Models</strong>.</li><li>Slide 6: record your own voice, listen to it, and clear it again.</li></ol>",
+     "after": "<p>Compare your work with the model answer. Its video and its music are real. Its bottle is a picture.</p>",
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

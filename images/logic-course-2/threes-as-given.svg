@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>Two circuits for X = (A XOR B) NAND (NOT C). The first has a tick. It has three gates: XOR, NOT and NAND. The second has a cross. It uses AND and then NOT in place of NAND, so it has four gates. Its output is the same, but it is not as given.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>Two circuits for X = (A XOR B) NAND (NOT C). The first has a tick. It has three gates: XOR, NOT and NAND. The second has a cross. It uses AND and then NOT in place of NAND, so it has four gates. Its output is the same, but it is not as given.</title><defs><filter id="fthreesasgiven-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="fthreesasgiven-carddcfce7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2fef6"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient><linearGradient id="fthreesasgiven-badge15803d" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3a945c"/><stop offset="60%" stop-color="#15803d"/><stop offset="100%" stop-color="#137337"/></linearGradient><linearGradient id="fthreesasgiven-cardfee2e2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff4f4"/><stop offset="100%" stop-color="#fee2e2"/></linearGradient><linearGradient id="fthreesasgiven-badgeb91c1c" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c44040"/><stop offset="60%" stop-color="#b91c1c"/><stop offset="100%" stop-color="#a71919"/></linearGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X = (A XOR B) NAND (NOT C)</text>
-  <rect x="16" y="56" width="608" height="200" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="16" y="56" width="608" height="200" rx="12" fill="url(#fthreesasgiven-carddcfce7)" stroke="#15803d" stroke-width="3" filter="url(#fthreesasgiven-s)"/>
   <path d="M90.8 82.0H98.9V105.4H115.1" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M90.8 146.8H107.0V123.4H115.1" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M90.8 211.6H115.1" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
@@ -18,23 +18,23 @@
   <path d="M115.1 125.2H124.3" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M177.7 114.4H182.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(108.6 87.4) scale(1.08)" fill="#ffffff" stroke="#1e293b" stroke-width="3.24" stroke-linejoin="round"/>
-  <text x="151.82" y="118.072" font-size="10" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">XOR</text>
+  <text x="151.8" y="118.9" font-size="12.4" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">XOR</text>
   <path d="M115.1 211.6H123.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M173.4 211.6H182.1" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(108.6 184.6) scale(1.08)" fill="#ffffff" stroke="#1e293b" stroke-width="3.24" stroke-linejoin="round"/>
   <circle cx="169.1" cy="211.6" r="4.3" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
-  <text x="137.78" y="215.272" font-size="10" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <text x="137.8" y="215.4" font-size="10.6" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
   <path d="M206.0 168.4H210.3" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M206.0 190.0H210.3" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M268.6 179.2H273.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(199.5 152.2) scale(1.08)" fill="#ffffff" stroke="#1e293b" stroke-width="3.24" stroke-linejoin="round"/>
   <circle cx="264.3" cy="179.2" r="4.3" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
-  <text x="233.0" y="182.87199999999999" font-size="10" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
-  <circle cx="596" cy="84" r="20" fill="#15803d"/><path d="M587 84l7 8l12 -15" fill="none" stroke="#ffffff" stroke-width="5"/>
+  <text x="234.1" y="183.7" font-size="12.4" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NAND</text>
+  <circle cx="596" cy="84" r="20" fill="url(#fthreesasgiven-badge15803d)"/><path d="M587 84l7 8l12 -15" fill="none" stroke="#ffffff" stroke-width="5"/>
   <text x="530" y="134" font-size="24" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">As given</text>
   <text x="530" y="168" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">3 gate words,</text>
   <text x="530" y="196" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">3 gates</text>
-  <rect x="16" y="264" width="608" height="200" rx="12" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <rect x="16" y="264" width="608" height="200" rx="12" fill="url(#fthreesasgiven-cardfee2e2)" stroke="#b91c1c" stroke-width="3" filter="url(#fthreesasgiven-s)"/>
   <path d="M93.0 298.8H101.1V322.2H117.3" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
   <path d="M93.0 363.6H109.2V340.2H117.3" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
   <path d="M93.0 428.4H117.3" stroke="#1e293b" stroke-width="3.2" fill="none" stroke-linejoin="round"/>
@@ -50,24 +50,24 @@
   <path d="M117.3 342.0H126.5" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M179.9 331.2H184.3" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(110.8 304.2) scale(1.08)" fill="#ffffff" stroke="#1e293b" stroke-width="2.96" stroke-linejoin="round"/>
-  <text x="154.01999999999998" y="334.872" font-size="10" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">XOR</text>
+  <text x="154.0" y="335.7" font-size="12.4" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">XOR</text>
   <path d="M117.3 428.4H125.9" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M175.6 428.4H184.3" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(110.8 401.4) scale(1.08)" fill="#ffffff" stroke="#1e293b" stroke-width="2.96" stroke-linejoin="round"/>
   <circle cx="171.3" cy="428.4" r="4.3" fill="#ffffff" stroke="#1e293b" stroke-width="3.2"/>
-  <text x="139.98" y="432.072" font-size="10" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <text x="140.0" y="432.2" font-size="10.6" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
   <path d="M208.2 385.2H214.7" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M208.2 406.8H214.7" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M266.5 396.0H275.2" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(201.7 369.0) scale(1.08)" fill="#ffffff" stroke="#1e293b" stroke-width="2.96" stroke-linejoin="round"/>
-  <text x="238.44000000000003" y="399.672" font-size="10" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
+  <text x="239.5" y="400.9" font-size="13.5" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">AND</text>
   <path d="M294.6 396.0H303.2" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M352.9 396.0H361.6" stroke="#1e293b" stroke-width="3.2" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(288.1 369.0) scale(1.08)" fill="#ffffff" stroke="#1e293b" stroke-width="2.96" stroke-linejoin="round"/>
   <circle cx="348.6" cy="396.0" r="4.3" fill="#ffffff" stroke="#1e293b" stroke-width="3.2"/>
-  <text x="317.28000000000003" y="399.672" font-size="10" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
-  <circle cx="596" cy="292" r="20" fill="#b91c1c"/><path d="M588 284l16 16m0 -16l-16 16" stroke="#ffffff" stroke-width="5"/>
+  <text x="317.3" y="399.8" font-size="10.6" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">NOT</text>
+  <circle cx="596" cy="292" r="20" fill="url(#fthreesasgiven-badgeb91c1c)"/><path d="M588 284l16 16m0 -16l-16 16" stroke="#ffffff" stroke-width="5"/>
   <text x="530" y="342" font-size="24" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">Not as given</text>
   <text x="530" y="376" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Same output,</text>
   <text x="530" y="404" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">but 4 gates</text>
-</svg>
+<!-- finished --></svg>

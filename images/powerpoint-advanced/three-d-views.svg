@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The same 3D bottle from three sides: from the front with a yellow label, from the back without the label, and from the top, where you see a round shape with a red cap</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Turn it and tilt it</text>
+  <g transform="translate(110 90) scale(1.6)"><rect x="14" y="0" width="22" height="12" rx="2" fill="#b91c1c" stroke="#1e293b" stroke-width="2" /><path d="M17 12H33V24L48 42V130H2V42L17 24Z" fill="#0e7490" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><rect x="2" y="62" width="46" height="36" rx="0" fill="#fde047" stroke="#1e293b" stroke-width="2" /></g>
+  <g transform="translate(290 90) scale(1.6)"><rect x="14" y="0" width="22" height="12" rx="2" fill="#b91c1c" stroke="#1e293b" stroke-width="2" /><path d="M17 12H33V24L48 42V130H2V42L17 24Z" fill="#0e7490" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /><rect x="2" y="62" width="46" height="36" rx="0" fill="#ffffff" stroke="#1e293b" stroke-width="2" /></g>
+  <path d="M96 330A56 16 0 0 0 206 326" fill="none" stroke="#b7472a" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M212 312L208 336L190 322Z" fill="#b7472a" stroke="#b7472a" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="150" y="384" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Front</text>
+  <text x="330" y="384" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Back</text>
+  <path d="M212 196H272" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <g transform="translate(486 206)"><ellipse cx="38" cy="0" rx="62" ry="58" fill="#0e7490" stroke="#1e293b" stroke-width="3"/><ellipse cx="38" cy="0" rx="22" ry="20" fill="#dc2626" stroke="#1e293b" stroke-width="3"/></g>
+  <text x="524" y="384" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Top</text>
+  <text x="320" y="440" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">One model, every side. You need no new picture.</text>
+</svg>

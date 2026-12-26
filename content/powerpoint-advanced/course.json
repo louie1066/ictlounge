@@ -1,0 +1,357 @@
+{
+ "title": "PowerPoint Level 3: Design, Data and Interactive Shows",
+ "page_title": "PowerPoint Advanced: Free Level 3 Course",
+ "intro": "Take PowerPoint to an advanced level. You plan for a real audience, build templates and diagrams, link data from Excel, control animation, and make shows that people can explore. You work on slides right on the page, with instant checks and real practice files.",
+ "description": "A free advanced PowerPoint course at Level 3. Templates, SmartArt, combo charts, linked Excel data, Morph, custom shows, Zoom, comments and protection, with practice files.",
+ "level": "Level 3",
+ "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
+ "teaches": "Advanced Microsoft PowerPoint: planning for an audience, sections, custom layouts, slide masters, templates, fills and effects, SmartArt, connectors, combination charts, linked and embedded data, animation, Morph, video and audio, 3D models, custom shows, Zoom, comments, Document Inspector, passwords, export",
+ "trademark": "Microsoft and PowerPoint are trademarks of the Microsoft group of companies. ICDL is a trademark of the ICDL Foundation. This course is not made, approved or endorsed by Microsoft, ICDL or any exam board.",
+ "before": "Best after <a href=\"../powerpoint-igcse/index.html\">PowerPoint Intermediate</a>. The lessons use Microsoft 365 PowerPoint for Windows, with notes where a Mac is different. You can do every lesson on this page, even without PowerPoint. The topics follow the advanced presentation syllabus of ICDL (version 3.0), which is a Level 3 unit in the UK. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps, with a diagram. Many steps have slides to try.",
+  "<strong>Check:</strong> answer quick quiz questions, predict what will happen and fill in the gaps as you go.",
+  "<strong>Practise:</strong> each task gives you slides to work on, with buttons and boxes like PowerPoint's. <strong>Submit</strong> checks your slides and tells you what to fix.",
+  "<strong>Test tips:</strong> amber <strong>Test tip</strong> boxes help you in an advanced test. Red <strong>In PowerPoint</strong> boxes show where to click in the real program.",
+  "<strong>Save:</strong> your progress and your slides are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Reset slides</strong> brings back the starting slides."
+ ],
+ "should_know": {
+  "intro": "This course takes the skills of the first two PowerPoint courses for granted. You should be able to:",
+  "items": [
+   {
+    "text": "use layouts, bullets, themes, pictures, shapes and tables;",
+    "link": "PowerPoint Basic",
+    "href": "../powerpoint-course/index.html"
+   },
+   {
+    "text": "change the slide master, and place objects exactly;",
+    "link": "PowerPoint Intermediate, Sections 2 and 3",
+    "href": "../powerpoint-igcse/index.html#section-2"
+   },
+   {
+    "text": "make a chart with titles, labels and a scale;",
+    "link": "PowerPoint Intermediate, Section 4",
+    "href": "../powerpoint-igcse/index.html#section-4"
+   },
+   {
+    "text": "add clips, links and a loop.",
+    "link": "PowerPoint Intermediate, Sections 5 to 7",
+    "href": "../powerpoint-igcse/index.html#section-5"
+   }
+  ]
+ },
+ "selfcheck": {
+  "intro": "Eight quick questions. Answer them all, then click the button. Each wrong answer links to the lesson that teaches it.",
+  "questions": [
+   {
+    "ask": "Where do you change the title font of every slide at once?",
+    "options": [
+     "On the slide master",
+     "On slide 1",
+     "In the notes",
+     "In the slide show"
+    ],
+    "skill": "What a Master Slide Is",
+    "href": "../powerpoint-igcse/what-a-master-slide-is.html"
+   },
+   {
+    "ask": "What does alt text do?",
+    "options": [
+     "It describes a picture for people who cannot see it",
+     "It is the title of the next slide",
+     "It makes a picture bigger",
+     "It hides a picture"
+    ],
+    "skill": "Alt Text",
+    "href": "../powerpoint-course/alt-text.html"
+   },
+   {
+    "ask": "Which chart shows the parts of one whole?",
+    "options": [
+     "A pie chart",
+     "A bar chart",
+     "A table",
+     "A flowchart"
+    ],
+    "skill": "Words, Table or Chart?",
+    "href": "../powerpoint-course/words-table-or-chart.html"
+   },
+   {
+    "ask": "What is Duration on the Transitions tab?",
+    "options": [
+     "The speed of the transition",
+     "How long the slide stays",
+     "The number of slides",
+     "The length of the talk"
+    ],
+    "skill": "Slide Timings",
+    "href": "../powerpoint-igcse/slide-timings.html"
+   },
+   {
+    "ask": "What does On Click mean for an animation?",
+    "options": [
+     "It waits until you click",
+     "It starts by itself",
+     "It never starts",
+     "It plays a sound"
+    ],
+    "skill": "Make Something Appear on a Click",
+    "href": "../powerpoint-course/make-something-appear-on-a-click.html"
+   },
+   {
+    "ask": "A link goes to the file prices.xlsx. You move that file to another folder. What happens?",
+    "options": [
+     "The link is broken",
+     "The link repairs itself",
+     "The file moves back",
+     "Nothing changes"
+    ],
+    "skill": "Link to a File",
+    "href": "../powerpoint-igcse/link-to-a-file.html"
+   },
+   {
+    "ask": "Where can you type exact sizes and positions in cm?",
+    "options": [
+     "In the Format pane",
+     "In the notes",
+     "In the slide show",
+     "In the footer"
+    ],
+    "skill": "Exact Size and Position",
+    "href": "../powerpoint-igcse/exact-size-and-position.html"
+   },
+   {
+    "ask": "Which setting starts the show again after the last slide?",
+    "options": [
+     "Loop continuously until 'Esc'",
+     "Apply To All",
+     "Hide Slide",
+     "Rehearse Timings"
+    ],
+    "skill": "A Looped On-Screen Carousel",
+    "href": "../powerpoint-igcse/a-looped-carousel.html"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "number": 1,
+   "title": "Plan for a Real Audience",
+   "summary": "Choose the right slides for the people, the room and the time, and use sections.",
+   "picture": {
+    "src": "powerpoint-advanced/section-1-plan-for-a-real-audience.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "One presentation about fish, and two audiences: three children and three adults in suits"
+   },
+   "file": "section-1.json",
+   "notes": "notes-1.json",
+   "practice": {
+    "file": "powerpoint-advanced/section-1-practice.pptx",
+    "answer": "powerpoint-advanced/section-1-model-answer.pptx",
+    "data": [],
+    "text": "It has the seven slides of the project in this section, before any change."
+   }
+  },
+  {
+   "number": 2,
+   "title": "Layouts, Masters and Templates",
+   "summary": "Make your own layouts and theme, use two masters, and save a template.",
+   "picture": {
+    "src": "powerpoint-advanced/section-2-layouts-masters-and-templates.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A template file makes three presentations with the same look"
+   },
+   "file": "section-2.json",
+   "notes": "notes-2.json",
+   "practice": {
+    "file": "powerpoint-advanced/section-2-practice.pptx",
+    "answer": "powerpoint-advanced/section-2-model-answer.pptx",
+    "data": [],
+    "text": "It has the slides of the project in this section, before any change."
+   }
+  },
+  {
+   "number": 3,
+   "title": "Shapes and Pictures",
+   "summary": "Fills, transparency, shadows, picture colours, guides and editable drawings.",
+   "picture": {
+    "src": "powerpoint-advanced/section-3-shapes-and-pictures.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A moon, a moth and a lamp with soft colours, a shadow and a see-through light"
+   },
+   "file": "section-3.json",
+   "notes": "notes-3.json",
+   "practice": {
+    "file": "powerpoint-advanced/section-3-practice.pptx",
+    "answer": "powerpoint-advanced/section-3-model-answer.pptx",
+    "data": [],
+    "text": "It has the slides of the project in this section, before any change."
+   }
+  },
+  {
+   "number": 4,
+   "title": "SmartArt and Flowcharts",
+   "summary": "Turn lists into diagrams, and join shapes with connectors that stay joined.",
+   "picture": {
+    "src": "powerpoint-advanced/section-4-smartart-and-flowcharts.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A flowchart: start, a question with the answers yes and no, and two next steps"
+   },
+   "file": "section-4.json",
+   "notes": "notes-4.json",
+   "practice": {
+    "file": "powerpoint-advanced/section-4-practice.pptx",
+    "answer": "powerpoint-advanced/section-4-model-answer.pptx",
+    "data": [],
+    "text": "It has the slides of the project in this section, before any change."
+   }
+  },
+  {
+   "number": 5,
+   "title": "Charts That Make a Point",
+   "summary": "Mix two chart types, use a second axis, and make one message clear.",
+   "picture": {
+    "src": "powerpoint-advanced/section-5-charts-that-make-a-point.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A chart with four grey columns and one orange column, and a line above them"
+   },
+   "file": "section-5.json",
+   "notes": "notes-5.json",
+   "practice": {
+    "file": "powerpoint-advanced/section-5-practice.pptx",
+    "answer": "powerpoint-advanced/section-5-model-answer.pptx",
+    "data": [],
+    "text": "It has the slides of the project in this section, before any change."
+   }
+  },
+  {
+   "number": 6,
+   "title": "Data from Other Files",
+   "summary": "Embed and link Excel data, repair links, and reuse slides.",
+   "picture": {
+    "src": "powerpoint-advanced/section-6-data-from-other-files.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "An Excel file and a Word file with arrows to a slide that has a small table"
+   },
+   "file": "section-6.json",
+   "notes": "notes-6.json",
+   "practice": {
+    "file": "powerpoint-advanced/section-6-practice.pptx",
+    "answer": "powerpoint-advanced/section-6-model-answer.pptx",
+    "data": [
+     "powerpoint-advanced/section-6-bikes.xlsx",
+     "powerpoint-advanced/section-6-club-show.pptx",
+     "powerpoint-advanced/section-6-hours.xlsx",
+     "powerpoint-advanced/section-6-prices.xlsx"
+    ],
+    "text": "It has the slides of the project in this section, before any change. Keep the Excel file in the same folder."
+   }
+  },
+  {
+   "number": 7,
+   "title": "Animation You Control",
+   "summary": "Set the start and the order, move things along a path, and use Morph.",
+   "picture": {
+    "src": "powerpoint-advanced/section-7-animation-you-control.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A toy train that moves along a dotted path from a green point to a red point"
+   },
+   "file": "section-7.json",
+   "notes": "notes-7.json",
+   "practice": {
+    "file": "powerpoint-advanced/section-7-practice.pptx",
+    "answer": "powerpoint-advanced/section-7-model-answer.pptx",
+    "data": [],
+    "text": "It has the slides of the project in this section, before any change."
+   }
+  },
+  {
+   "number": 8,
+   "title": "Video, Voice and 3D",
+   "summary": "Trim clips, add background music, record your voice and screen, and turn 3D models.",
+   "picture": {
+    "src": "powerpoint-advanced/section-8-video-voice-and-3d.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A video with a play button, a microphone and a 3D bottle with a turning arrow"
+   },
+   "file": "section-8.json",
+   "notes": "notes-8.json",
+   "practice": {
+    "file": "powerpoint-advanced/section-8-practice.pptx",
+    "answer": "powerpoint-advanced/section-8-model-answer.pptx",
+    "data": [],
+    "text": "It has the slides of the project in this section, before any change."
+   }
+  },
+  {
+   "number": 9,
+   "title": "Custom Shows and Zoom",
+   "summary": "Show one file to different people, and jump to any part of it.",
+   "picture": {
+    "src": "powerpoint-advanced/section-9-custom-shows-and-zoom.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A menu slide with three small pictures and arrows to three groups of slides"
+   },
+   "file": "section-9.json",
+   "notes": "notes-9.json",
+   "practice": {
+    "file": "powerpoint-advanced/section-9-practice.pptx",
+    "answer": "powerpoint-advanced/section-9-model-answer.pptx",
+    "data": [],
+    "text": "It has the slides of the project in this section, before any change."
+   }
+  },
+  {
+   "number": 10,
+   "title": "Share, Check and Protect",
+   "summary": "Work with comments, find hidden information, set passwords and choose a file type.",
+   "picture": {
+    "src": "powerpoint-advanced/section-10-share-check-and-protect.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A slide with a yellow comment bubble, a magnifying glass and a padlock"
+   },
+   "file": "section-10.json",
+   "notes": "notes-10.json",
+   "practice": {
+    "file": "powerpoint-advanced/section-10-practice.pptx",
+    "answer": "powerpoint-advanced/section-10-model-answer.pptx",
+    "data": [],
+    "text": "It has the slides of the project in this section, before any change."
+   }
+  },
+  {
+   "number": 11,
+   "title": "Practice Tests",
+   "summary": "Do two tests of 20 tasks, judge a presentation, and print your certificate.",
+   "picture": {
+    "src": "powerpoint-advanced/section-11-practice-tests.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "A test paper with ticks, a clock and a gold star"
+   },
+   "file": "section-11.json",
+   "notes": "notes-11.json",
+   "practice": {
+    "file": "powerpoint-advanced/section-11-practice.pptx",
+    "answer": "powerpoint-advanced/section-11-model-answer.pptx",
+    "data": [
+     "powerpoint-advanced/section-11-times.xlsx",
+     "powerpoint-advanced/section-11-winter.xlsx",
+     "powerpoint-advanced/section-11-practice-2.pptx",
+     "powerpoint-advanced/section-11-model-answer-2.pptx"
+    ],
+    "text": "It has the slides of practice test 1, before any change."
+   }
+  }
+ ]
+}

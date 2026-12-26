@@ -1,0 +1,3107 @@
+{
+ "lessons": [
+  {
+   "id": "a-report-that-asks",
+   "title": "A Report from a Query That Asks",
+   "summary": "Make one report that works for every town.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One report, many answers",
+     "html": "<!--term--><p>You make the report once. The secretary opens it, types a town, and prints.</p>",
+     "terms": [
+      {
+       "word": "Report parameter",
+       "say": "A question from the query of the report. Access asks it each time you open the report."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Report parameter",
+       "say": "A question from the query of the report. Access asks it each time you open the report"
+      }
+     ],
+     "remember": [
+      "The report asks the question of its query. Cancel stops the report."
+     ],
+     "image": {
+      "src": "access-advanced/a-report-that-asks.svg",
+      "alt": "Open the report, Access asks Enter the town, the user types Fenwick, and the report shows only the members in Fenwick",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Create > Report Wizard",
+      "note": "Choose the query, as always. Access asks the question when the report opens."
+     },
+     "after": "<p>In Print Preview, Access asks again when you open the report again. The answer is never saved.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Where does the question of the report come from?",
+     "options": [
+      "From the query",
+      "From the title",
+      "From the page header",
+      "From the table"
+     ],
+     "answer": 0,
+     "explain": "The prompt is in the Criteria of the query.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "You want a report for Ottery and one for Fenwick. How many reports do you make?",
+     "options": [
+      "One",
+      "Two",
+      "Three",
+      "One for each member"
+     ],
+     "answer": 0,
+     "explain": "The same report gives both, with another answer.",
+     "pos": 0
+    },
+    {
+     "type": "code",
+     "title": "The town report",
+     "html": "<p>The query <strong>Members in one town</strong> asks for a town. Use the Report Wizard to make a report with all four fields, sorted by <strong>Last_Name</strong>. Call it <strong>Town report</strong>. Type <strong>Fenwick</strong> when Access asks.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Joined",
+          "date"
+         ],
+         [
+          "Born",
+          "date"
+         ],
+         [
+          "Full_Member",
+          "yesno"
+         ]
+        ],
+        "key": "MemberID",
+        "rows": [
+         [
+          "M101",
+          "Asha",
+          "Bell",
+          "Fenwick",
+          "2025-03-14",
+          "1988-06-02",
+          true
+         ],
+         [
+          "M102",
+          "Tom",
+          "Reyes",
+          "Ottery",
+          "2026-01-20",
+          "2009-11-15",
+          false
+         ],
+         [
+          "M103",
+          "Mei",
+          "Lin",
+          "Fenwick",
+          "2024-09-05",
+          "1975-02-27",
+          true
+         ],
+         [
+          "M104",
+          "Omar",
+          "Said",
+          "Marshgate",
+          "2026-02-11",
+          "1999-08-19",
+          true
+         ],
+         [
+          "M105",
+          "Ruth",
+          "Cole",
+          "Ottery",
+          "2025-07-01",
+          "1962-12-08",
+          false
+         ],
+         [
+          "M106",
+          "Jan",
+          "Novak",
+          "Fenwick",
+          "2026-03-30",
+          "2010-04-21",
+          false
+         ],
+         [
+          "M107",
+          "Lena",
+          "Ortiz",
+          "Marshgate",
+          "2024-11-18",
+          "1991-10-03",
+          true
+         ],
+         [
+          "M108",
+          "Sam",
+          "Hart",
+          "Ottery",
+          "2026-05-06",
+          "2001-01-12",
+          false
+         ]
+        ]
+       }
+      ],
+      "open": "",
+      "query": true,
+      "calc": true,
+      "relate": true,
+      "report": true,
+      "reportMore": true,
+      "export": true,
+      "queries": [
+       {
+        "name": "Members in one town",
+        "of": "Members",
+        "grid": [
+         [
+          "Last_Name",
+          {
+           "sort": "Ascending"
+          }
+         ],
+         [
+          "First_Name"
+         ],
+         [
+          "Town",
+          {
+           "criteria": "[Enter the town]"
+          }
+         ],
+         [
+          "Joined"
+         ]
+        ]
+       }
+      ]
+     },
+     "hint": "Choose Query: Members in one town on the first page.",
+     "checks": [
+      {
+       "type": "report_of",
+       "label": "The data comes from the query that asks",
+       "fail": "The data comes from {got}.",
+       "name": "Town report",
+       "is": "Members in one town"
+      },
+      {
+       "type": "report_fields",
+       "label": "The four fields are in the right order",
+       "fail": "The report has: {got}.",
+       "name": "Town report",
+       "is": [
+        "Last_Name",
+        "First_Name",
+        "Town",
+        "Joined"
+       ],
+       "order": true
+      },
+      {
+       "type": "report_sorted",
+       "label": "Sorted by Last_Name",
+       "fail": "The report is {got}.",
+       "name": "Town report",
+       "by": [
+        [
+         "Last_Name"
+        ]
+       ]
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved as Town report",
+       "fail": "The report is {got}. Save it with the name in the task.",
+       "name": "Town report"
+      }
+     ],
+     "solution": [
+      "[Report Wizard: Members in one town; Last_Name, First_Name, Town, Joined; Sort = Last_Name; Portrait; Town report]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "groups-and-headers",
+   "title": "Groups, Sorting and the Group Header",
+   "summary": "Put the records in groups, with a heading for each group.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Sections for each group",
+     "html": "<!--term--><!--term--><p>The Report Wizard can make the groups. To change them later, use <strong>Group &amp; Sort</strong>.</p>",
+     "terms": [
+      {
+       "word": "Grouped report",
+       "say": "A report with the records in groups, such as one group for each category."
+      },
+      {
+       "word": "Group header",
+       "say": "The section at the start of each group. It shows the name of the group."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Grouped report",
+       "say": "A report with the records in groups, such as one group for each category"
+      },
+      {
+       "code": "Group header",
+       "say": "The section at the start of each group. It shows the name of the group"
+      }
+     ],
+     "remember": [
+      "Group first, then sort inside the groups."
+     ],
+     "image": {
+      "src": "access-advanced/sections-of-a-grouped-report.svg",
+      "alt": "The parts of a grouped report from top to bottom: report header with the title, group header Wood, two records, group footer with total 36.00, group header Metal, one record, group footer with total 15.00, report footer with grand total 51.00",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Report Layout Design > Grouping & Totals > Group & Sort",
+      "note": "Click <strong>Add a group</strong> and choose the field. Then click <strong>Add a sort</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which field makes useful groups?",
+     "options": [
+      "Category, with 4 different values",
+      "BookingID, different in every record",
+      "Notes, with long text",
+      "Phone, different for each person"
+     ],
+     "answer": 0,
+     "explain": "Groups need values that come again and again.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "You sort by date but forget the group. What do you get?",
+     "options": [
+      "One long list in the order of the dates",
+      "A group for each category",
+      "No records",
+      "An error"
+     ],
+     "answer": 0,
+     "explain": "Without a group there is only one list.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Costs by category",
+     "html": "<p>Make a report from the query <strong>Booking costs</strong>, with all five fields. Group it by <strong>Category</strong>, and sort the records in each group by <strong>Session_Date</strong>. Call it <strong>Costs by category</strong>.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Workshops",
+        "fields": [
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Workshop_Name",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Category",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Places",
+          "number"
+         ]
+        ],
+        "key": "WorkshopID",
+        "rows": [
+         [
+          "WK1",
+          "Make a stool",
+          "Wood",
+          24,
+          6
+         ],
+         [
+          "WK2",
+          "Spoon carving",
+          "Wood",
+          12,
+          8
+         ],
+         [
+          "WK3",
+          "Metal badges",
+          "Metal",
+          15,
+          8
+         ],
+         [
+          "WK4",
+          "First robot",
+          "Electronics",
+          30,
+          5
+         ],
+         [
+          "WK5",
+          "Light box",
+          "Electronics",
+          18,
+          6
+         ],
+         [
+          "WK6",
+          "Tote bag",
+          "Textiles",
+          10,
+          10
+         ]
+        ]
+       },
+       {
+        "name": "Sessions",
+        "fields": [
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Session_Date",
+          "date"
+         ],
+         [
+          "Start_Time",
+          "date"
+         ],
+         [
+          "Room",
+          "text",
+          {
+           "size": 10
+          }
+         ]
+        ],
+        "key": "SessionID",
+        "rows": [
+         [
+          "S201",
+          "WK1",
+          "2027-01-09",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S202",
+          "WK6",
+          "2027-01-16",
+          "13:30:00",
+          "Loft"
+         ],
+         [
+          "S203",
+          "WK4",
+          "2027-01-23",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S204",
+          "WK2",
+          "2027-02-06",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S205",
+          "WK3",
+          "2027-02-13",
+          "14:00:00",
+          "Forge"
+         ],
+         [
+          "S206",
+          "WK4",
+          "2027-02-20",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S207",
+          "WK5",
+          "2027-03-06",
+          "13:30:00",
+          "Lab"
+         ],
+         [
+          "S208",
+          "WK1",
+          "2027-03-13",
+          "10:00:00",
+          "Bench"
+         ]
+        ]
+       },
+       {
+        "name": "Bookings",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Booked_On",
+          "date"
+         ],
+         [
+          "People",
+          "number"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": [
+         "MemberID",
+         "SessionID"
+        ],
+        "rows": [
+         [
+          "M101",
+          "S201",
+          "2026-12-20",
+          1,
+          true
+         ],
+         [
+          "M103",
+          "S201",
+          "2026-12-21",
+          2,
+          true
+         ],
+         [
+          "M105",
+          "S202",
+          "2027-01-04",
+          1,
+          false
+         ],
+         [
+          "M101",
+          "S203",
+          "2027-01-05",
+          1,
+          true
+         ],
+         [
+          "M104",
+          "S203",
+          "2027-01-08",
+          2,
+          true
+         ],
+         [
+          "M106",
+          "S203",
+          "2027-01-11",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S204",
+          "2027-01-19",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S204",
+          "2027-01-22",
+          3,
+          true
+         ],
+         [
+          "M102",
+          "S205",
+          "2027-01-30",
+          1,
+          false
+         ],
+         [
+          "M104",
+          "S205",
+          "2027-02-01",
+          1,
+          true
+         ],
+         [
+          "M101",
+          "S206",
+          "2027-02-03",
+          2,
+          true
+         ],
+         [
+          "M108",
+          "S206",
+          "2027-02-08",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S207",
+          "2027-02-15",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S207",
+          "2027-02-17",
+          1,
+          false
+         ],
+         [
+          "M106",
+          "S208",
+          "2027-02-24",
+          2,
+          false
+         ],
+         [
+          "M104",
+          "S208",
+          "2027-02-26",
+          1,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Sessions",
+        "SessionID",
+        "Bookings",
+        "SessionID",
+        true
+       ],
+       [
+        "Workshops",
+        "WorkshopID",
+        "Sessions",
+        "WorkshopID",
+        true
+       ]
+      ],
+      "open": "",
+      "query": true,
+      "calc": true,
+      "relate": true,
+      "report": true,
+      "reportMore": true,
+      "export": true,
+      "queries": [
+       {
+        "name": "Booking costs",
+        "of": [
+         "Workshops",
+         "Sessions",
+         "Bookings"
+        ],
+        "grid": [
+         [
+          "Category"
+         ],
+         [
+          "Workshop_Name"
+         ],
+         [
+          "Session_Date",
+          {
+           "table": "Sessions"
+          }
+         ],
+         [
+          "People",
+          {
+           "table": "Bookings"
+          }
+         ],
+         [
+          "Cost",
+          {
+           "calc": "[People]*[Fee]",
+           "format": "Currency",
+           "decimals": 2
+          }
+         ]
+        ]
+       }
+      ]
+     },
+     "hint": "The wizard asks: Do you want to add any grouping levels? Choose Category.",
+     "checks": [
+      {
+       "type": "report_group",
+       "label": "The groups are made by Category",
+       "fail": "The report is {got}.",
+       "name": "Costs by category",
+       "is": "Category"
+      },
+      {
+       "type": "report_sorted",
+       "label": "Sorted by Session_Date in each group",
+       "fail": "The report is {got}.",
+       "name": "Costs by category",
+       "by": [
+        [
+         "Session_Date"
+        ]
+       ]
+      },
+      {
+       "type": "report_fields",
+       "label": "All five fields are there",
+       "fail": "The report has: {got}.",
+       "name": "Costs by category",
+       "is": [
+        "Category",
+        "Workshop_Name",
+        "Session_Date",
+        "People",
+        "Cost"
+       ]
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved as Costs by category",
+       "fail": "The report is {got}. Save it with the name in the task.",
+       "name": "Costs by category"
+      }
+     ],
+     "solution": [
+      "[Report Wizard: Booking costs; Category, Workshop_Name, Session_Date, People, Cost; Group = Category; Sort = Session_Date; Portrait; Costs by category]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "group-totals-and-grand-totals",
+   "title": "Group Totals and the Grand Total",
+   "summary": "Show a total under each group, and one at the end.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The place decides",
+     "html": "<!--term--><!--term--><p>Type <strong>=Sum([Cost])</strong> in a text box. In the group footer, Access adds up one group. In the report footer, it adds up everything.</p>",
+     "terms": [
+      {
+       "word": "Group footer",
+       "say": "The section at the end of each group. It is the place for the total of the group."
+      },
+      {
+       "word": "Grand total",
+       "say": "The total of all the records. It goes in the report footer."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Group footer",
+       "say": "The section at the end of each group. It is the place for the total of the group"
+      },
+      {
+       "code": "Grand total",
+       "say": "The total of all the records. It goes in the report footer"
+      }
+     ],
+     "remember": [
+      "The same formula gives a group total in the group footer and a grand total in the report footer."
+     ],
+     "access": {
+      "path": "Report Layout Design > View > Design View",
+      "note": "No group footer? In Group &amp; Sort, click <strong>More</strong> and choose <strong>with a footer section</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "You put =Sum([Cost]) in the group footer. A report has 4 groups. How many totals print?",
+     "options": [
+      "4",
+      "1",
+      "0",
+      "One for each record"
+     ],
+     "answer": 0,
+     "explain": "There is one total at the end of each group.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What happens to =Sum([Cost]) in the page footer?",
+     "options": [
+      "It shows #Error",
+      "It adds up one page",
+      "It adds up the group",
+      "It adds up everything"
+     ],
+     "answer": 0,
+     "explain": "Access cannot work out totals in page sections.",
+     "pos": 3
+    },
+    {
+     "type": "code",
+     "title": "Add the totals",
+     "html": "<p>Open <strong>Costs by category</strong> in Design View. Add two text boxes:</p><ul><li>in the <strong>group footer</strong>: the sum of <strong>Cost</strong>, with the label <strong>Total for this category</strong>;</li><li>in the <strong>report footer</strong>: the sum of <strong>Cost</strong>, with the label <strong>Total for all categories</strong>.</li></ul><p>Both have the format Currency with 2 decimal places. Save the report.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Workshops",
+        "fields": [
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Workshop_Name",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Category",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Places",
+          "number"
+         ]
+        ],
+        "key": "WorkshopID",
+        "rows": [
+         [
+          "WK1",
+          "Make a stool",
+          "Wood",
+          24,
+          6
+         ],
+         [
+          "WK2",
+          "Spoon carving",
+          "Wood",
+          12,
+          8
+         ],
+         [
+          "WK3",
+          "Metal badges",
+          "Metal",
+          15,
+          8
+         ],
+         [
+          "WK4",
+          "First robot",
+          "Electronics",
+          30,
+          5
+         ],
+         [
+          "WK5",
+          "Light box",
+          "Electronics",
+          18,
+          6
+         ],
+         [
+          "WK6",
+          "Tote bag",
+          "Textiles",
+          10,
+          10
+         ]
+        ]
+       },
+       {
+        "name": "Sessions",
+        "fields": [
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Session_Date",
+          "date"
+         ],
+         [
+          "Start_Time",
+          "date"
+         ],
+         [
+          "Room",
+          "text",
+          {
+           "size": 10
+          }
+         ]
+        ],
+        "key": "SessionID",
+        "rows": [
+         [
+          "S201",
+          "WK1",
+          "2027-01-09",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S202",
+          "WK6",
+          "2027-01-16",
+          "13:30:00",
+          "Loft"
+         ],
+         [
+          "S203",
+          "WK4",
+          "2027-01-23",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S204",
+          "WK2",
+          "2027-02-06",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S205",
+          "WK3",
+          "2027-02-13",
+          "14:00:00",
+          "Forge"
+         ],
+         [
+          "S206",
+          "WK4",
+          "2027-02-20",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S207",
+          "WK5",
+          "2027-03-06",
+          "13:30:00",
+          "Lab"
+         ],
+         [
+          "S208",
+          "WK1",
+          "2027-03-13",
+          "10:00:00",
+          "Bench"
+         ]
+        ]
+       },
+       {
+        "name": "Bookings",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Booked_On",
+          "date"
+         ],
+         [
+          "People",
+          "number"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": [
+         "MemberID",
+         "SessionID"
+        ],
+        "rows": [
+         [
+          "M101",
+          "S201",
+          "2026-12-20",
+          1,
+          true
+         ],
+         [
+          "M103",
+          "S201",
+          "2026-12-21",
+          2,
+          true
+         ],
+         [
+          "M105",
+          "S202",
+          "2027-01-04",
+          1,
+          false
+         ],
+         [
+          "M101",
+          "S203",
+          "2027-01-05",
+          1,
+          true
+         ],
+         [
+          "M104",
+          "S203",
+          "2027-01-08",
+          2,
+          true
+         ],
+         [
+          "M106",
+          "S203",
+          "2027-01-11",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S204",
+          "2027-01-19",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S204",
+          "2027-01-22",
+          3,
+          true
+         ],
+         [
+          "M102",
+          "S205",
+          "2027-01-30",
+          1,
+          false
+         ],
+         [
+          "M104",
+          "S205",
+          "2027-02-01",
+          1,
+          true
+         ],
+         [
+          "M101",
+          "S206",
+          "2027-02-03",
+          2,
+          true
+         ],
+         [
+          "M108",
+          "S206",
+          "2027-02-08",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S207",
+          "2027-02-15",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S207",
+          "2027-02-17",
+          1,
+          false
+         ],
+         [
+          "M106",
+          "S208",
+          "2027-02-24",
+          2,
+          false
+         ],
+         [
+          "M104",
+          "S208",
+          "2027-02-26",
+          1,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Sessions",
+        "SessionID",
+        "Bookings",
+        "SessionID",
+        true
+       ],
+       [
+        "Workshops",
+        "WorkshopID",
+        "Sessions",
+        "WorkshopID",
+        true
+       ]
+      ],
+      "open": "Costs by category",
+      "query": true,
+      "calc": true,
+      "relate": true,
+      "report": true,
+      "reportMore": true,
+      "export": true,
+      "queries": [
+       {
+        "name": "Booking costs",
+        "of": [
+         "Workshops",
+         "Sessions",
+         "Bookings"
+        ],
+        "grid": [
+         [
+          "Category"
+         ],
+         [
+          "Workshop_Name"
+         ],
+         [
+          "Session_Date",
+          {
+           "table": "Sessions"
+          }
+         ],
+         [
+          "People",
+          {
+           "table": "Bookings"
+          }
+         ],
+         [
+          "Cost",
+          {
+           "calc": "[People]*[Fee]",
+           "format": "Currency",
+           "decimals": 2
+          }
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Costs by category",
+        "of": "Booking costs",
+        "group": "Category",
+        "sort": [
+         [
+          "Session_Date"
+         ]
+        ],
+        "columns": [
+         [
+          "Category",
+          {
+           "width": 14
+          }
+         ],
+         [
+          "Workshop_Name",
+          {
+           "width": 18,
+           "label": "Workshop"
+          }
+         ],
+         [
+          "Session_Date",
+          {
+           "width": 14,
+           "label": "Date"
+          }
+         ],
+         [
+          "People",
+          {
+           "width": 9
+          }
+         ],
+         [
+          "Cost",
+          {
+           "width": 12
+          }
+         ]
+        ]
+       }
+      ]
+     },
+     "hint": "The formula is the same in both sections: =Sum([Cost]).",
+     "checks": [
+      {
+       "type": "report_group_calc",
+       "label": "Each group has its total, with the label",
+       "fail": "In the group footer I found: {got}.",
+       "name": "Costs by category",
+       "in": "gf",
+       "how": "Sum",
+       "field": "Cost",
+       "words": [
+        "Total for this category"
+       ]
+      },
+      {
+       "type": "report_calc",
+       "label": "The grand total is at the end, with its label and format",
+       "fail": "I found: {got}.",
+       "name": "Costs by category",
+       "how": "Sum",
+       "field": "Cost",
+       "words": [
+        "Total for all categories"
+       ],
+       "shows": "$478.00"
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved as Costs by category",
+       "fail": "The report is {got}. Save it with the name in the task.",
+       "name": "Costs by category"
+      }
+     ],
+     "solution": [
+      "[Go to Design View]",
+      "[Text Box in Group Footer: Total for this category; =Sum([Cost]); Currency; 2]",
+      "[Text Box in Report Footer: Total for all categories; =Sum([Cost]); Currency; 2]",
+      "[Save Costs by category]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tidy-the-page",
+   "title": "Tidy the Page",
+   "summary": "Make the report easy to read for people who do not know the database.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Four things to mend",
+     "html": "<ol><li><strong>Headings:</strong> Workshop, not Workshop_Name.</li><li><strong>Widths:</strong> every value is whole, and there are no wide gaps.</li><li><strong>Words for ticks:</strong> use a calculated field in the query, such as <strong>IIf([Paid]=Yes,\"Paid\",\"Not paid\")</strong>.</li><li><strong>Numbers:</strong> on the right, with the same number of decimal places.</li></ol>",
+     "remember": [
+      "Clear words over the columns, no values cut off, and words instead of ticks."
+     ],
+     "image": {
+      "src": "access-advanced/tidy-the-report.svg",
+      "alt": "Before: the headings are Workshop_Name and Paid, a name is cut off and there are ticks. After: the headings are Workshop and Payment, the name is whole and there are words",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "Home > View > Layout View",
+      "note": "Double-click a heading to change it. Drag the edge of a column to change its width."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A column shows ####. What is wrong?",
+     "options": [
+      "The column is too narrow",
+      "The number is wrong",
+      "The field is empty",
+      "The group is missing"
+     ],
+     "answer": 0,
+     "explain": "Make the column wider, and the numbers come back.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Where is the best place to change ticks to words?",
+     "options": [
+      "In a calculated field of the query",
+      "In every record of the table",
+      "In the title",
+      "In the page footer"
+     ],
+     "answer": 0,
+     "explain": "IIf in the query gives the words for every record.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Mend the payment report",
+     "html": "<p>The report <strong>Payment list</strong> is hard to read. In Layout View:</p><ol><li>Change the heading <strong>Workshop_Name</strong> to <strong>Workshop</strong>, and <strong>Session_Date</strong> to <strong>Date</strong>.</li><li>Make all the columns wide enough for their values.</li><li>Change the title to <strong>Who Has Paid?</strong></li></ol><p>Save it.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Workshops",
+        "fields": [
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Workshop_Name",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Category",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Places",
+          "number"
+         ]
+        ],
+        "key": "WorkshopID",
+        "rows": [
+         [
+          "WK1",
+          "Make a stool",
+          "Wood",
+          24,
+          6
+         ],
+         [
+          "WK2",
+          "Spoon carving",
+          "Wood",
+          12,
+          8
+         ],
+         [
+          "WK3",
+          "Metal badges",
+          "Metal",
+          15,
+          8
+         ],
+         [
+          "WK4",
+          "First robot",
+          "Electronics",
+          30,
+          5
+         ],
+         [
+          "WK5",
+          "Light box",
+          "Electronics",
+          18,
+          6
+         ],
+         [
+          "WK6",
+          "Tote bag",
+          "Textiles",
+          10,
+          10
+         ]
+        ]
+       },
+       {
+        "name": "Sessions",
+        "fields": [
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Session_Date",
+          "date"
+         ],
+         [
+          "Start_Time",
+          "date"
+         ],
+         [
+          "Room",
+          "text",
+          {
+           "size": 10
+          }
+         ]
+        ],
+        "key": "SessionID",
+        "rows": [
+         [
+          "S201",
+          "WK1",
+          "2027-01-09",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S202",
+          "WK6",
+          "2027-01-16",
+          "13:30:00",
+          "Loft"
+         ],
+         [
+          "S203",
+          "WK4",
+          "2027-01-23",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S204",
+          "WK2",
+          "2027-02-06",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S205",
+          "WK3",
+          "2027-02-13",
+          "14:00:00",
+          "Forge"
+         ],
+         [
+          "S206",
+          "WK4",
+          "2027-02-20",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S207",
+          "WK5",
+          "2027-03-06",
+          "13:30:00",
+          "Lab"
+         ],
+         [
+          "S208",
+          "WK1",
+          "2027-03-13",
+          "10:00:00",
+          "Bench"
+         ]
+        ]
+       },
+       {
+        "name": "Bookings",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Booked_On",
+          "date"
+         ],
+         [
+          "People",
+          "number"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": [
+         "MemberID",
+         "SessionID"
+        ],
+        "rows": [
+         [
+          "M101",
+          "S201",
+          "2026-12-20",
+          1,
+          true
+         ],
+         [
+          "M103",
+          "S201",
+          "2026-12-21",
+          2,
+          true
+         ],
+         [
+          "M105",
+          "S202",
+          "2027-01-04",
+          1,
+          false
+         ],
+         [
+          "M101",
+          "S203",
+          "2027-01-05",
+          1,
+          true
+         ],
+         [
+          "M104",
+          "S203",
+          "2027-01-08",
+          2,
+          true
+         ],
+         [
+          "M106",
+          "S203",
+          "2027-01-11",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S204",
+          "2027-01-19",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S204",
+          "2027-01-22",
+          3,
+          true
+         ],
+         [
+          "M102",
+          "S205",
+          "2027-01-30",
+          1,
+          false
+         ],
+         [
+          "M104",
+          "S205",
+          "2027-02-01",
+          1,
+          true
+         ],
+         [
+          "M101",
+          "S206",
+          "2027-02-03",
+          2,
+          true
+         ],
+         [
+          "M108",
+          "S206",
+          "2027-02-08",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S207",
+          "2027-02-15",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S207",
+          "2027-02-17",
+          1,
+          false
+         ],
+         [
+          "M106",
+          "S208",
+          "2027-02-24",
+          2,
+          false
+         ],
+         [
+          "M104",
+          "S208",
+          "2027-02-26",
+          1,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Sessions",
+        "SessionID",
+        "Bookings",
+        "SessionID",
+        true
+       ],
+       [
+        "Workshops",
+        "WorkshopID",
+        "Sessions",
+        "WorkshopID",
+        true
+       ]
+      ],
+      "open": "Payment list",
+      "query": true,
+      "calc": true,
+      "relate": true,
+      "report": true,
+      "reportMore": true,
+      "export": true,
+      "queries": [
+       {
+        "name": "Payments",
+        "of": [
+         "Workshops",
+         "Sessions",
+         "Bookings"
+        ],
+        "grid": [
+         [
+          "Workshop_Name",
+          {
+           "sort": "Ascending"
+          }
+         ],
+         [
+          "Session_Date",
+          {
+           "table": "Sessions"
+          }
+         ],
+         [
+          "People",
+          {
+           "table": "Bookings"
+          }
+         ],
+         [
+          "Payment",
+          {
+           "calc": "IIf([Paid]=Yes,\"Paid\",\"Not paid\")"
+          }
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Payment list",
+        "of": "Payments",
+        "title": "Payments",
+        "columns": [
+         [
+          "Workshop_Name",
+          {
+           "width": 7
+          }
+         ],
+         [
+          "Session_Date",
+          {
+           "width": 5
+          }
+         ],
+         [
+          "People",
+          {
+           "width": 9
+          }
+         ],
+         [
+          "Payment",
+          {
+           "width": 5
+          }
+         ]
+        ]
+       }
+      ]
+     },
+     "hint": "Click a heading and type. Then drag the edges, or use Wider.",
+     "checks": [
+      {
+       "type": "report_labels",
+       "label": "The headings are Workshop and Date",
+       "fail": "I found: {got}.",
+       "name": "Payment list",
+       "is": {
+        "Workshop_Name": "Workshop",
+        "Session_Date": "Date"
+       }
+      },
+      {
+       "type": "report_size",
+       "label": "Nothing is cut off",
+       "fail": "{got}.",
+       "name": "Payment list",
+       "fields": [
+        "Workshop_Name",
+        "Session_Date",
+        "People",
+        "Payment"
+       ]
+      },
+      {
+       "type": "report_title",
+       "label": "The title is Who Has Paid?",
+       "fail": "The title is {got}.",
+       "name": "Payment list",
+       "is": "Who Has Paid?"
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved as Payment list",
+       "fail": "The report is {got}. Save it with the name in the task.",
+       "name": "Payment list"
+      }
+     ],
+     "solution": [
+      "[Go to Layout View]",
+      "Report title: Who Has Paid?",
+      "Column Workshop_Name: Heading = Workshop, Width = 18",
+      "Column Session_Date: Heading = Date, Width = 14",
+      "Column Payment: Width = 12",
+      "[Save Payment list]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "a-title-that-changes",
+   "title": "A Title That Changes",
+   "summary": "Show the answer of the user in the title.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Words and a question",
+     "html": "<p>The title “Members” does not say which town. A formula can.</p><!--term--><p>Add a text box to the report header: <strong>=\"Members in \" &amp; [Enter the town]</strong>. When you type Ottery, it shows <strong>Members in Ottery</strong>.</p>",
+     "terms": [
+      {
+       "word": "Dynamic title",
+       "say": "A title made by a formula. It changes with the answer that the user types."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Dynamic title",
+       "say": "A title made by a formula. It changes with the answer that the user types"
+      }
+     ],
+     "remember": [
+      "Use exactly the same question in the title as in the query, or Access asks two times."
+     ],
+     "access": {
+      "path": "Report Layout Design > View > Design View",
+      "note": "Draw a text box in the <strong>Report Header</strong>, delete its label, and type the formula in <strong>Control Source</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The query asks [Enter the town]. The title has [Enter town]. What happens?",
+     "options": [
+      "Access asks two questions",
+      "The title is empty",
+      "It works well",
+      "The query stops"
+     ],
+     "answer": 0,
+     "explain": "For Access these are two different questions.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is there a space before the quotation mark in \"Members in \"?",
+     "options": [
+      "So that the words do not touch",
+      "Access needs it for all text",
+      "It makes the title bold",
+      "It is a mistake"
+     ],
+     "answer": 0,
+     "explain": "Without it you get Members inOttery.",
+     "pos": 2
+    },
+    {
+     "type": "code",
+     "title": "Which town is it?",
+     "html": "<p>Open <strong>Town report</strong> in Design View. Add a text box to the <strong>report header</strong> that shows <strong>Members in</strong> and then the town that the user typed. Save the report.</p>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Members",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "First_Name",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Last_Name",
+          "text",
+          {
+           "size": 25
+          }
+         ],
+         [
+          "Town",
+          "text",
+          {
+           "size": 20
+          }
+         ],
+         [
+          "Joined",
+          "date"
+         ],
+         [
+          "Born",
+          "date"
+         ],
+         [
+          "Full_Member",
+          "yesno"
+         ]
+        ],
+        "key": "MemberID",
+        "rows": [
+         [
+          "M101",
+          "Asha",
+          "Bell",
+          "Fenwick",
+          "2025-03-14",
+          "1988-06-02",
+          true
+         ],
+         [
+          "M102",
+          "Tom",
+          "Reyes",
+          "Ottery",
+          "2026-01-20",
+          "2009-11-15",
+          false
+         ],
+         [
+          "M103",
+          "Mei",
+          "Lin",
+          "Fenwick",
+          "2024-09-05",
+          "1975-02-27",
+          true
+         ],
+         [
+          "M104",
+          "Omar",
+          "Said",
+          "Marshgate",
+          "2026-02-11",
+          "1999-08-19",
+          true
+         ],
+         [
+          "M105",
+          "Ruth",
+          "Cole",
+          "Ottery",
+          "2025-07-01",
+          "1962-12-08",
+          false
+         ],
+         [
+          "M106",
+          "Jan",
+          "Novak",
+          "Fenwick",
+          "2026-03-30",
+          "2010-04-21",
+          false
+         ],
+         [
+          "M107",
+          "Lena",
+          "Ortiz",
+          "Marshgate",
+          "2024-11-18",
+          "1991-10-03",
+          true
+         ],
+         [
+          "M108",
+          "Sam",
+          "Hart",
+          "Ottery",
+          "2026-05-06",
+          "2001-01-12",
+          false
+         ]
+        ]
+       }
+      ],
+      "open": "Town report",
+      "query": true,
+      "calc": true,
+      "relate": true,
+      "report": true,
+      "reportMore": true,
+      "export": true,
+      "queries": [
+       {
+        "name": "Members in one town",
+        "of": "Members",
+        "grid": [
+         [
+          "Last_Name",
+          {
+           "sort": "Ascending"
+          }
+         ],
+         [
+          "First_Name"
+         ],
+         [
+          "Town",
+          {
+           "criteria": "[Enter the town]"
+          }
+         ],
+         [
+          "Joined"
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Town report",
+        "of": "Members in one town",
+        "title": "Members",
+        "columns": [
+         [
+          "Last_Name",
+          {
+           "width": 14
+          }
+         ],
+         [
+          "First_Name",
+          {
+           "width": 14
+          }
+         ],
+         [
+          "Town",
+          {
+           "width": 14
+          }
+         ],
+         [
+          "Joined",
+          {
+           "width": 14
+          }
+         ]
+        ]
+       }
+      ]
+     },
+     "hint": "=\"Members in \" & [Enter the town]",
+     "checks": [
+      {
+       "type": "report_says",
+       "label": "For Ottery, the report header shows Members in Ottery",
+       "fail": "When you type Ottery, the header shows: {got}.",
+       "name": "Town report",
+       "in": "rh",
+       "has": "Members in Ottery",
+       "with": [
+        "Ottery"
+       ]
+      },
+      {
+       "type": "report_says",
+       "label": "For Marshgate, it shows Members in Marshgate",
+       "fail": "When you type Marshgate, the header shows: {got}.",
+       "name": "Town report",
+       "in": "rh",
+       "has": "Members in Marshgate",
+       "with": [
+        "Marshgate"
+       ]
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved as Town report",
+       "fail": "The report is {got}. Save it with the name in the task.",
+       "name": "Town report"
+      }
+     ],
+     "solution": [
+      "[Go to Design View]",
+      "[Text Box in Report Header: ; =\"Members in \" & [Enter the town]]",
+      "[Save Town report]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "one-page-wide-and-export",
+   "title": "One Page Wide, and Export",
+   "summary": "Fit the report on the page, and save it in the format that the task asks for.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The last step",
+     "html": "<p>Work in the wrong format gets no marks. Read the file name and the format twice.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "TXT file",
+       "say": "A plain text file. Access can put tabs or commas between the values."
+      },
+      {
+       "word": "RTF file",
+       "say": "A text file with fonts and tables that most word processors can open."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "TXT file",
+       "say": "A plain text file. Access can put tabs or commas between the values"
+      },
+      {
+       "code": "RTF file",
+       "say": "A text file with fonts and tables that most word processors can open"
+      }
+     ],
+     "remember": [
+      "Check three things before you export: one page wide, the right format, the exact file name."
+     ],
+     "image": {
+      "src": "access-advanced/which-file-for-the-task.svg",
+      "alt": "A table or query can go to a CSV file or a TXT file for another program. A report can go to an RTF file for a word processor or a PDF file to read and print",
+      "width": 640,
+      "height": 480
+     },
+     "access": {
+      "path": "External Data > Export > Text File",
+      "note": "For .csv, choose <strong>Delimited</strong>, <strong>Comma</strong> and <strong>Include Field Names on First Row</strong>. For .rtf, click <strong>More</strong> and then <strong>Word</strong>. For .pdf, click <strong>PDF or XPS</strong>."
+     },
+     "after": "<p>A report is too wide? Change the page to landscape, make the columns narrower, and drag the right edge of the report to the left.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "The task needs data for another database program. Which format fits best?",
+     "options": [
+      ".csv",
+      ".rtf",
+      ".pdf",
+      ".jpg"
+     ],
+     "answer": 0,
+     "explain": "It has only the values, with commas between them.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Every second page of your report is empty. Why?",
+     "options": [
+      "The report is wider than the paper",
+      "There are too few records",
+      "The printer is slow",
+      "The query asks a question"
+     ],
+     "answer": 0,
+     "explain": "The extra width goes on a second page.",
+     "pos": 1
+    },
+    {
+     "type": "code",
+     "title": "Ready to send",
+     "html": "<ol><li>The report <strong>Costs by category</strong> is too wide. Make it <strong>landscape</strong>, so that it is one page wide, and save it.</li><li>Make a PDF of it called <strong>costs-2027</strong>.</li><li>Export the <strong>query</strong> Booking costs as <strong>booking-costs.csv</strong>.</li></ol>",
+     "base": {
+      "file": "maker-space",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Workshops",
+        "fields": [
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Workshop_Name",
+          "text",
+          {
+           "size": 30
+          }
+         ],
+         [
+          "Category",
+          "text",
+          {
+           "size": 15
+          }
+         ],
+         [
+          "Fee",
+          "money"
+         ],
+         [
+          "Places",
+          "number"
+         ]
+        ],
+        "key": "WorkshopID",
+        "rows": [
+         [
+          "WK1",
+          "Make a stool",
+          "Wood",
+          24,
+          6
+         ],
+         [
+          "WK2",
+          "Spoon carving",
+          "Wood",
+          12,
+          8
+         ],
+         [
+          "WK3",
+          "Metal badges",
+          "Metal",
+          15,
+          8
+         ],
+         [
+          "WK4",
+          "First robot",
+          "Electronics",
+          30,
+          5
+         ],
+         [
+          "WK5",
+          "Light box",
+          "Electronics",
+          18,
+          6
+         ],
+         [
+          "WK6",
+          "Tote bag",
+          "Textiles",
+          10,
+          10
+         ]
+        ]
+       },
+       {
+        "name": "Sessions",
+        "fields": [
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "WorkshopID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Session_Date",
+          "date"
+         ],
+         [
+          "Start_Time",
+          "date"
+         ],
+         [
+          "Room",
+          "text",
+          {
+           "size": 10
+          }
+         ]
+        ],
+        "key": "SessionID",
+        "rows": [
+         [
+          "S201",
+          "WK1",
+          "2027-01-09",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S202",
+          "WK6",
+          "2027-01-16",
+          "13:30:00",
+          "Loft"
+         ],
+         [
+          "S203",
+          "WK4",
+          "2027-01-23",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S204",
+          "WK2",
+          "2027-02-06",
+          "10:00:00",
+          "Bench"
+         ],
+         [
+          "S205",
+          "WK3",
+          "2027-02-13",
+          "14:00:00",
+          "Forge"
+         ],
+         [
+          "S206",
+          "WK4",
+          "2027-02-20",
+          "10:00:00",
+          "Lab"
+         ],
+         [
+          "S207",
+          "WK5",
+          "2027-03-06",
+          "13:30:00",
+          "Lab"
+         ],
+         [
+          "S208",
+          "WK1",
+          "2027-03-13",
+          "10:00:00",
+          "Bench"
+         ]
+        ]
+       },
+       {
+        "name": "Bookings",
+        "fields": [
+         [
+          "MemberID",
+          "text",
+          {
+           "size": 5
+          }
+         ],
+         [
+          "SessionID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "Booked_On",
+          "date"
+         ],
+         [
+          "People",
+          "number"
+         ],
+         [
+          "Paid",
+          "yesno"
+         ]
+        ],
+        "key": [
+         "MemberID",
+         "SessionID"
+        ],
+        "rows": [
+         [
+          "M101",
+          "S201",
+          "2026-12-20",
+          1,
+          true
+         ],
+         [
+          "M103",
+          "S201",
+          "2026-12-21",
+          2,
+          true
+         ],
+         [
+          "M105",
+          "S202",
+          "2027-01-04",
+          1,
+          false
+         ],
+         [
+          "M101",
+          "S203",
+          "2027-01-05",
+          1,
+          true
+         ],
+         [
+          "M104",
+          "S203",
+          "2027-01-08",
+          2,
+          true
+         ],
+         [
+          "M106",
+          "S203",
+          "2027-01-11",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S204",
+          "2027-01-19",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S204",
+          "2027-01-22",
+          3,
+          true
+         ],
+         [
+          "M102",
+          "S205",
+          "2027-01-30",
+          1,
+          false
+         ],
+         [
+          "M104",
+          "S205",
+          "2027-02-01",
+          1,
+          true
+         ],
+         [
+          "M101",
+          "S206",
+          "2027-02-03",
+          2,
+          true
+         ],
+         [
+          "M108",
+          "S206",
+          "2027-02-08",
+          1,
+          false
+         ],
+         [
+          "M103",
+          "S207",
+          "2027-02-15",
+          1,
+          true
+         ],
+         [
+          "M107",
+          "S207",
+          "2027-02-17",
+          1,
+          false
+         ],
+         [
+          "M106",
+          "S208",
+          "2027-02-24",
+          2,
+          false
+         ],
+         [
+          "M104",
+          "S208",
+          "2027-02-26",
+          1,
+          true
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Sessions",
+        "SessionID",
+        "Bookings",
+        "SessionID",
+        true
+       ],
+       [
+        "Workshops",
+        "WorkshopID",
+        "Sessions",
+        "WorkshopID",
+        true
+       ]
+      ],
+      "open": "Costs by category",
+      "query": true,
+      "calc": true,
+      "relate": true,
+      "report": true,
+      "reportMore": true,
+      "export": true,
+      "queries": [
+       {
+        "name": "Booking costs",
+        "of": [
+         "Workshops",
+         "Sessions",
+         "Bookings"
+        ],
+        "grid": [
+         [
+          "Category"
+         ],
+         [
+          "Workshop_Name"
+         ],
+         [
+          "Session_Date",
+          {
+           "table": "Sessions"
+          }
+         ],
+         [
+          "People",
+          {
+           "table": "Bookings"
+          }
+         ],
+         [
+          "Cost",
+          {
+           "calc": "[People]*[Fee]",
+           "format": "Currency",
+           "decimals": 2
+          }
+         ]
+        ]
+       }
+      ],
+      "reports": [
+       {
+        "name": "Costs by category",
+        "of": "Booking costs",
+        "group": "Category",
+        "sort": [
+         [
+          "Session_Date"
+         ]
+        ],
+        "columns": [
+         [
+          "Category",
+          {
+           "width": 19
+          }
+         ],
+         [
+          "Workshop_Name",
+          {
+           "width": 23,
+           "label": "Workshop"
+          }
+         ],
+         [
+          "Session_Date",
+          {
+           "width": 19,
+           "label": "Date"
+          }
+         ],
+         [
+          "People",
+          {
+           "width": 14
+          }
+         ],
+         [
+          "Cost",
+          {
+           "width": 17
+          }
+         ]
+        ],
+        "view": "layout"
+       }
+      ]
+     },
+     "hint": "Landscape is in Page Setup. Export is in the ribbon.",
+     "checks": [
+      {
+       "type": "report_page",
+       "label": "The page is landscape",
+       "fail": "The page is {got}.",
+       "name": "Costs by category",
+       "is": "landscape"
+      },
+      {
+       "type": "report_fits",
+       "label": "One page wide",
+       "fail": "The report is {got}.",
+       "name": "Costs by category"
+      },
+      {
+       "type": "report_pdf",
+       "label": "The PDF costs-2027 is made",
+       "fail": "I found: {got}.",
+       "name": "costs-2027",
+       "of": "Costs by category"
+      },
+      {
+       "type": "exported",
+       "label": "The query is exported as booking-costs.csv",
+       "fail": "I found {got}.",
+       "file": "booking-costs.csv",
+       "of": "Booking costs"
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved as Costs by category",
+       "fail": "The report is {got}. Save it with the name in the task.",
+       "name": "Costs by category"
+      }
+     ],
+     "solution": [
+      "[Go to Print Preview]",
+      "[Landscape]",
+      "[Save Costs by category]",
+      "[Publish PDF: costs-2027]",
+      "[Export Booking costs as booking-costs.csv]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blue-door-art-gallery",
+   "title": "Quiz and Exam Task: Blue Door Art Gallery",
+   "summary": "Answer the section quiz, then make a grouped report that asks.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Where does the name of the group print?",
+     "options": [
+      "In the group header",
+      "In the page footer",
+      "In the report footer",
+      "In the detail"
+     ],
+     "answer": 0,
+     "explain": "The group header starts each group.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which formula counts the records of a group?",
+     "options": [
+      "=Count(*) in the group footer",
+      "=Count(*) in the page footer",
+      "=Sum(*) in the detail",
+      "=Total in the report header"
+     ],
+     "answer": 0,
+     "explain": "The group footer works on one group.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which kind of file keeps the fonts and tables of a report for a word processor?",
+     "options": [
+      ".rtf",
+      ".csv",
+      ".txt",
+      ".accdb"
+     ],
+     "answer": 0,
+     "explain": "RTF means Rich Text Format.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Exam tip",
+     "html": "<p><strong>Exam tip:</strong> open your exported file and look at it. A report with columns that are cut off in the file loses marks, also when it looks right in Access.</p>"
+    },
+    {
+     "type": "code",
+     "title": "Exam task: works for sale",
+     "html": "<p>The query <strong>Works for sale</strong> asks for the <strong>Lowest price</strong> and leaves out sold works. Make a report from it:</p><ol><li>It has the fields <strong>Style</strong>, <strong>Title</strong>, <strong>Artist_Name</strong> and <strong>Price</strong>, in groups by <strong>Style</strong>, with the highest <strong>Price</strong> first in each group. Call it <strong>For sale</strong>.</li><li>In each group footer, show the <strong>number</strong> of works with the label <strong>Works in this style</strong>.</li><li>At the end of the report, show the <strong>sum</strong> of Price with the label <strong>Total value</strong>.</li><li>In the report header, a formula shows <strong>Works from</strong> and the lowest price that the user typed.</li><li>Change the heading <strong>Artist_Name</strong> to <strong>Artist</strong>. Nothing is cut off, and the report is one page wide. Save it.</li><li>Export the report as <strong>for-sale.rtf</strong>.</li></ol><p>Type <strong>100</strong> when Access asks.</p>",
+     "base": {
+      "file": "blue-door",
+      "adv": true,
+      "tables": [
+       {
+        "name": "Artists",
+        "fields": [
+         [
+          "ArtistID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Artist_Name",
+          "text"
+         ],
+         [
+          "Country",
+          "text"
+         ]
+        ],
+        "key": "ArtistID",
+        "rows": [
+         [
+          "A1",
+          "Ines Roca",
+          "Spain"
+         ],
+         [
+          "A2",
+          "Kofi Adu",
+          "Ghana"
+         ],
+         [
+          "A3",
+          "Liv Dahl",
+          "Norway"
+         ],
+         [
+          "A4",
+          "Ren Ito",
+          "Japan"
+         ]
+        ]
+       },
+       {
+        "name": "Works",
+        "fields": [
+         [
+          "WorkID",
+          "text",
+          {
+           "size": 4
+          }
+         ],
+         [
+          "ArtistID",
+          "text",
+          {
+           "size": 2
+          }
+         ],
+         [
+          "Title",
+          "text"
+         ],
+         [
+          "Style",
+          "text"
+         ],
+         [
+          "Price",
+          "money"
+         ],
+         [
+          "Sold",
+          "yesno"
+         ]
+        ],
+        "key": "WorkID",
+        "rows": [
+         [
+          "W501",
+          "A1",
+          "Red Harbour",
+          "Oil",
+          420,
+          false
+         ],
+         [
+          "W502",
+          "A2",
+          "Market Day",
+          "Oil",
+          380,
+          true
+         ],
+         [
+          "W503",
+          "A3",
+          "Ice Light",
+          "Print",
+          95,
+          false
+         ],
+         [
+          "W504",
+          "A4",
+          "Paper Crane",
+          "Print",
+          120,
+          false
+         ],
+         [
+          "W505",
+          "A1",
+          "Salt Wind",
+          "Watercolour",
+          240,
+          false
+         ],
+         [
+          "W506",
+          "A2",
+          "Gold Coast",
+          "Oil",
+          560,
+          false
+         ],
+         [
+          "W507",
+          "A3",
+          "North Pier",
+          "Watercolour",
+          210,
+          false
+         ],
+         [
+          "W508",
+          "A4",
+          "Silent Bell",
+          "Print",
+          150,
+          false
+         ],
+         [
+          "W509",
+          "A2",
+          "Blue Drum",
+          "Watercolour",
+          185,
+          true
+         ],
+         [
+          "W510",
+          "A3",
+          "Night Ferry",
+          "Oil",
+          330,
+          false
+         ],
+         [
+          "W511",
+          "A1",
+          "Two Chairs",
+          "Print",
+          80,
+          false
+         ],
+         [
+          "W512",
+          "A4",
+          "Rain Garden",
+          "Watercolour",
+          265,
+          false
+         ]
+        ]
+       }
+      ],
+      "relations": [
+       [
+        "Artists",
+        "ArtistID",
+        "Works",
+        "ArtistID",
+        true
+       ]
+      ],
+      "open": "",
+      "query": true,
+      "calc": true,
+      "relate": true,
+      "report": true,
+      "reportMore": true,
+      "export": true,
+      "queries": [
+       {
+        "name": "Works for sale",
+        "of": [
+         "Works",
+         "Artists"
+        ],
+        "grid": [
+         [
+          "Style"
+         ],
+         [
+          "Title"
+         ],
+         [
+          "Artist_Name",
+          {
+           "table": "Artists"
+          }
+         ],
+         [
+          "Price",
+          {
+           "criteria": ">=[Lowest price]"
+          }
+         ],
+         [
+          "Sold",
+          {
+           "criteria": "No",
+           "show": false
+          }
+         ]
+        ]
+       }
+      ]
+     },
+     "hint": "The question is [Lowest price]. Use exactly these words in the header.",
+     "checks": [
+      {
+       "type": "report_group",
+       "label": "The groups are made by Style",
+       "fail": "The report is {got}.",
+       "name": "For sale",
+       "is": "Style"
+      },
+      {
+       "type": "report_sorted",
+       "label": "The highest price is first in each group",
+       "fail": "The report is {got}.",
+       "name": "For sale",
+       "by": [
+        [
+         "Price",
+         "desc"
+        ]
+       ]
+      },
+      {
+       "type": "report_fields",
+       "label": "The four fields are there",
+       "fail": "The report has: {got}.",
+       "name": "For sale",
+       "is": [
+        "Style",
+        "Title",
+        "Artist_Name",
+        "Price"
+       ]
+      },
+      {
+       "type": "report_group_calc",
+       "label": "Each group shows the number of works",
+       "fail": "In the group footer I found: {got}.",
+       "name": "For sale",
+       "in": "gf",
+       "how": "Count",
+       "words": [
+        "Works in this style"
+       ]
+      },
+      {
+       "type": "report_calc",
+       "label": "The total value is at the end",
+       "fail": "I found: {got}.",
+       "name": "For sale",
+       "how": "Sum",
+       "field": "Price",
+       "words": [
+        "Total value"
+       ]
+      },
+      {
+       "type": "report_says",
+       "label": "For 100, the header shows Works from 100",
+       "fail": "When you type 100, the header shows: {got}.",
+       "name": "For sale",
+       "in": "rh",
+       "has": [
+        "Works from",
+        "100"
+       ],
+       "with": [
+        "100"
+       ]
+      },
+      {
+       "type": "report_labels",
+       "label": "The heading is Artist",
+       "fail": "I found: {got}.",
+       "name": "For sale",
+       "is": {
+        "Artist_Name": "Artist"
+       }
+      },
+      {
+       "type": "report_size",
+       "label": "Nothing is cut off",
+       "fail": "{got}.",
+       "name": "For sale",
+       "fields": [
+        "Style",
+        "Title",
+        "Artist_Name",
+        "Price"
+       ]
+      },
+      {
+       "type": "report_fits",
+       "label": "One page wide",
+       "fail": "The report is {got}.",
+       "name": "For sale"
+      },
+      {
+       "type": "report_saved",
+       "label": "The report is saved as For sale",
+       "fail": "The report is {got}. Save it with the name in the task.",
+       "name": "For sale"
+      },
+      {
+       "type": "exported",
+       "label": "The report is exported as for-sale.rtf",
+       "fail": "I found {got}.",
+       "file": "for-sale.rtf",
+       "of": "For sale"
+      }
+     ],
+     "solution": [
+      "[Report Wizard: Works for sale; Style, Title, Artist_Name, Price; Group = Style; Sort = Price (desc); Portrait; For sale]",
+      "[Go to Layout View]",
+      "Column Artist_Name: Heading = Artist, Width = 16",
+      "Column Style: Width = 14",
+      "Column Title: Width = 16",
+      "Column Price: Width = 12",
+      "[Go to Design View]",
+      "[Text Box in Group Footer: Works in this style; =Count(*)]",
+      "[Text Box in Report Footer: Total value; =Sum([Price]); Currency; 2]",
+      "[Text Box in Report Header: ; =\"Works from \" & [Lowest price]]",
+      "[Save For sale]",
+      "[Export For sale as for-sale.rtf]"
+     ],
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

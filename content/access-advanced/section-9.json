@@ -1,0 +1,558 @@
+{
+ "lessons": [
+  {
+   "id": "file-types-and-generic-formats",
+   "title": "File Types and Generic Formats",
+   "summary": "Match the file to its use, and choose a format that everybody can open.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "The letters after the point",
+     "html": "<!--term--><p>The program needs to know the format to open the file.</p><!--term-->",
+     "terms": [
+      {
+       "word": "File format",
+       "say": "The way the data in a file is stored. The letters after the last point in the name show it, such as .csv."
+      },
+      {
+       "word": "Generic file format",
+       "say": "A file format that many different programs can open, such as .csv or .rtf."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "File format",
+       "say": "The way the data in a file is stored. The letters after the last point in the name show it, such as .csv"
+      },
+      {
+       "code": "Generic file format",
+       "say": "A file format that many different programs can open, such as .csv or .rtf"
+      }
+     ],
+     "remember": [
+      "Use a generic format when you do not know which program the other person has."
+     ],
+     "image": {
+      "src": "access-advanced/one-file-many-programs.svg",
+      "alt": "One file in a generic format in the middle can be opened by a spreadsheet, a database, a word processor and a text editor",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Format</th><th scope=\"col\">What is in it</th><th scope=\"col\">Good for</th></tr></thead><tbody><tr><td>.csv</td><td>text with commas</td><td>moving tables of data</td></tr><tr><td>.txt</td><td>text with no style</td><td>notes and data</td></tr><tr><td>.rtf</td><td>text with fonts and tables</td><td>documents for any word processor</td></tr><tr><td>.pdf</td><td>fixed pages</td><td>reading and printing</td></tr><tr><td>.jpg, .png</td><td>pictures</td><td>photos, drawings</td></tr><tr><td>.mp3, .mp4</td><td>sound, video</td><td>music, films</td></tr><tr><td>.css, .htm</td><td>web page styles, web pages</td><td>websites</td></tr></tbody></table></div><p>A generic format can lose something. A .csv file has no formulas, no colours and no relationships.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "You must move a table from Access to a database of another company. Which format do you choose?",
+     "options": [
+      ".csv",
+      ".pdf",
+      ".jpg",
+      ".accdb"
+     ],
+     "answer": 0,
+     "explain": "Almost every database can import a .csv file.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "What is lost when you save a spreadsheet as .csv?",
+     "options": [
+      "The formulas and colours",
+      "The numbers in cells",
+      "All of the text",
+      "The rows"
+     ],
+     "answer": 0,
+     "explain": "Only the values stay.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "Which format keeps bold text and tables in a document for different word processors?",
+     "options": [
+      ".rtf",
+      ".txt",
+      ".csv",
+      ".mp3"
+     ],
+     "answer": 0,
+     "explain": "RTF means Rich Text Format.",
+     "pos": 0
+    }
+   ]
+  },
+  {
+   "id": "proprietary-and-open-source-formats",
+   "title": "Proprietary and Open-Source Formats",
+   "summary": "Compare formats of one company with formats that are open to all.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Who makes the rules?",
+     "html": "<!--term--><!--term--><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\"></th><th scope=\"col\">Proprietary</th><th scope=\"col\">Open-source</th></tr></thead><tbody><tr><td>Example</td><td>.accdb (Access), .psd (Photoshop)</td><td>.odt (documents), .png (pictures)</td></tr><tr><td>Good</td><td>all the special features of the program are saved</td><td>many programs can open it, and it is free to use</td></tr><tr><td>Bad</td><td>you may need to buy the program</td><td>some special features can be lost</td></tr></tbody></table></div>",
+     "terms": [
+      {
+       "word": "Proprietary file format",
+       "say": "A file format that belongs to one company. It works best in the programs of this company."
+      },
+      {
+       "word": "Open-source file format",
+       "say": "A file format with public rules that everyone may use in their own programs, for free."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Proprietary file format",
+       "say": "A file format that belongs to one company. It works best in the programs of this company"
+      },
+      {
+       "code": "Open-source file format",
+       "say": "A file format with public rules that everyone may use in their own programs, for free"
+      }
+     ],
+     "remember": [
+      "Proprietary: one company makes the rules. Open-source: the rules are public."
+     ],
+     "after": "<p>Things can change. The .docx format started with one company, and now its rules are public.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "A museum wants to read its files in 50 years. Why is an open-source format a good choice?",
+     "options": [
+      "Its rules are public, so new programs can read it",
+      "It is always the smallest kind of file on a disk",
+      "It can never be deleted",
+      "It needs no computer"
+     ],
+     "answer": 0,
+     "explain": "The files do not depend on one company.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a disadvantage of a proprietary format?",
+     "options": [
+      "Other programs may not open it",
+      "It cannot be copied",
+      "It has no name",
+      "It is always very slow"
+     ],
+     "answer": 0,
+     "explain": "The person who gets the file may need the same program.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is a proprietary format?",
+     "options": [
+      ".accdb",
+      ".csv",
+      ".txt",
+      ".png"
+     ],
+     "answer": 0,
+     "explain": "It is the format of Microsoft Access.",
+     "pos": 3
+    }
+   ]
+  },
+  {
+   "id": "indexed-sequential-and-direct-access",
+   "title": "Indexed Sequential and Direct Access",
+   "summary": "See three ways in which a computer finds a record.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From the start, or with an index",
+     "html": "<!--term--><p>This is slow in a big file. An index helps, like the letters on the side of a dictionary.</p><!--term-->",
+     "terms": [
+      {
+       "word": "Sequential access",
+       "say": "Reading the records one after the other, from the start, until the right one is found."
+      },
+      {
+       "word": "Indexed sequential access",
+       "say": "The records are in order, and an index shows where to start reading."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Sequential access",
+       "say": "Reading the records one after the other, from the start, until the right one is found"
+      },
+      {
+       "code": "Indexed sequential access",
+       "say": "The records are in order, and an index shows where to start reading"
+      }
+     ],
+     "remember": [
+      "Indexed sequential: go near it and read on. Direct: go straight to it."
+     ],
+     "image": {
+      "src": "access-advanced/indexed-sequential-access.svg",
+      "alt": "Find member 43. The index says that numbers from 40 start at place 3. The computer goes to place 3 and reads 40, 41, 42 and then 43",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Straight to the record",
+     "html": "<!--term--><!--term--><p>Two keys can give the same place. Then the computer puts the second record in the next free place.</p>",
+     "terms": [
+      {
+       "word": "Direct access",
+       "say": "The computer works out the place of a record from its key and goes straight there."
+      },
+      {
+       "word": "Hashing algorithm",
+       "say": "A calculation that turns a key into the place of the record in the file."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Direct access",
+       "say": "The computer works out the place of a record from its key and goes straight there"
+      },
+      {
+       "code": "Hashing algorithm",
+       "say": "A calculation that turns a key into the place of the record in the file"
+      }
+     ],
+     "image": {
+      "src": "access-advanced/direct-access.svg",
+      "alt": "The key 4527 goes into the calculation: divide by 100 and keep the remainder. The answer is 27, so the record is at place 27",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Task</th><th scope=\"col\">Best access</th><th scope=\"col\">Why</th></tr></thead><tbody><tr><td>Print the pay of all 900 workers</td><td>sequential</td><td>every record is needed</td></tr><tr><td>Sort letters, and sometimes find one customer</td><td>indexed sequential</td><td>good for all records and for one</td></tr><tr><td>Check a bank card at a machine</td><td>direct</td><td>one record, and very quickly</td></tr></tbody></table></div>"
+    },
+    {
+     "type": "quiz",
+     "ask": "The index has the starts 100, 200 and 300. You look for 250. Where does the computer start to read?",
+     "options": [
+      "At 200",
+      "At 100",
+      "At 300",
+      "At 250"
+     ],
+     "answer": 0,
+     "explain": "200 is the nearest start before 250.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "The key is 8316, and the place is the remainder of key ÷ 100. Which place is it?",
+     "options": [
+      "16",
+      "83",
+      "8316",
+      "100"
+     ],
+     "answer": 0,
+     "explain": "8316 ÷ 100 is 83, and 16 is left.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Why does direct access suit a ticket booking system?",
+     "options": [
+      "One seat must be found at once",
+      "All seats are read in order",
+      "The seats never change",
+      "It uses an index of names"
+     ],
+     "answer": 0,
+     "explain": "The customer waits for the answer.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "What does an indexed sequential file need when many new records come in?",
+     "options": [
+      "The index must be made again",
+      "It must become a picture",
+      "It needs a new key field",
+      "It needs nothing at all"
+     ],
+     "answer": 0,
+     "explain": "New records go to an extra area, and from time to time the file and the index are put in order.",
+     "pos": 3
+    }
+   ]
+  },
+  {
+   "id": "kinds-of-database",
+   "title": "Kinds of Database",
+   "summary": "Compare hierarchical, network, relational and object-oriented databases.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Software for data",
+     "html": "<!--term--><p>There are four main ways to put the data in order.</p>",
+     "terms": [
+      {
+       "word": "Database management system (DBMS)",
+       "say": "Software to make, use and look after a database, such as Access."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Database management system (DBMS)",
+       "say": "Software to make, use and look after a database, such as Access"
+      }
+     ],
+     "remember": [
+      "Tree: one parent. Network: many parents. Relational: tables and keys. Object-oriented: data and actions together."
+     ],
+     "image": {
+      "src": "access-advanced/four-kinds-of-database.svg",
+      "alt": "Four small drawings. Hierarchical: a tree in which each box has one parent. Network: boxes in which one box has two parents. Relational: two tables linked by a key. Object-oriented: a box with data and actions together",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Four models",
+     "html": "<!--term--><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Hierarchical database",
+       "say": "A database like a family tree. Each record has only one parent."
+      },
+      {
+       "word": "Network database",
+       "say": "A database in which a record can have many parents and many children."
+      },
+      {
+       "word": "Relational database",
+       "say": "A database with linked tables. A key in one table matches a key in another one."
+      },
+      {
+       "word": "Object-oriented database",
+       "say": "A database that stores objects. Each object keeps its data and its actions together."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Hierarchical database",
+       "say": "A database like a family tree. Each record has only one parent"
+      },
+      {
+       "code": "Network database",
+       "say": "A database in which a record can have many parents and many children"
+      },
+      {
+       "code": "Relational database",
+       "say": "A database with linked tables. A key in one table matches a key in another one"
+      },
+      {
+       "code": "Object-oriented database",
+       "say": "A database that stores objects. Each object keeps its data and its actions together"
+      }
+     ],
+     "after": "<div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Kind</th><th scope=\"col\">Good</th><th scope=\"col\">Bad</th></tr></thead><tbody><tr><td>Hierarchical</td><td>very quick from the top down</td><td>a record cannot have two parents</td></tr><tr><td>Network</td><td>many to many links</td><td>hard to plan and to change</td></tr><tr><td>Relational</td><td>easy to search and to change</td><td>joins can be slow with very much data</td></tr><tr><td>Object-oriented</td><td>good for pictures, sound and maps</td><td>fewer people know it</td></tr></tbody></table></div>"
+    },
+    {
+     "type": "quiz",
+     "ask": "The folders on a computer, with folders inside folders, are like which kind of database?",
+     "options": [
+      "Hierarchical",
+      "Network",
+      "Relational",
+      "Object-oriented"
+     ],
+     "answer": 0,
+     "explain": "Each folder is inside only one other folder.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Access is an example of which kind?",
+     "options": [
+      "A relational DBMS",
+      "A network DBMS",
+      "A hierarchical DBMS",
+      "An index file"
+     ],
+     "answer": 0,
+     "explain": "It has tables that are linked by keys.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "In which kind can a record have two parents?",
+     "options": [
+      "Network",
+      "Hierarchical",
+      "Flat file",
+      "None of them"
+     ],
+     "answer": 0,
+     "explain": "A network database allows many parents.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which kind stores an action together with the data?",
+     "options": [
+      "Object-oriented",
+      "Relational",
+      "Hierarchical",
+      "Network"
+     ],
+     "answer": 0,
+     "explain": "An object has data and the actions that work on it.",
+     "pos": 2
+    }
+   ]
+  },
+  {
+   "id": "management-information-systems",
+   "title": "Management Information Systems",
+   "summary": "See how a business turns its data into decisions.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From data to decision",
+     "html": "<!--term--><p>A list of 5000 sales does not help a manager. A chart that shows falling sales in one town does.</p>",
+     "terms": [
+      {
+       "word": "Management information system (MIS)",
+       "say": "A system that takes data from a business and turns it into reports that help managers to decide."
+      }
+     ],
+     "cheat": [
+      {
+       "code": "Management information system (MIS)",
+       "say": "A system that takes data from a business and turns it into reports that help managers to decide"
+      }
+     ],
+     "remember": [
+      "Data goes in, information comes out, and a manager decides."
+     ],
+     "image": {
+      "src": "access-advanced/how-an-mis-works.svg",
+      "alt": "Data from sales, stock and staff goes into the MIS database. The MIS makes summaries, charts and forecasts. The manager uses them to decide",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Features of an MIS:</p><ul><li>it collects data from all parts of the business in one database;</li><li>it makes regular reports, such as sales each week;</li><li>it answers questions, such as “what if we raise the price?”;</li><li>it shows trends in charts, so a manager sees a problem early.</li></ul><p><strong>Watch out:</strong> an MIS does not decide. Wrong data gives wrong information, and the system and its training cost money.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What does an MIS give to a manager?",
+     "options": [
+      "Information to help with decisions",
+      "The final decision",
+      "Only a list of raw data",
+      "A new computer"
+     ],
+     "answer": 0,
+     "explain": "The manager still decides.",
+     "pos": 2
+    },
+    {
+     "type": "quiz",
+     "ask": "Which report could come from the MIS of a hotel?",
+     "options": [
+      "The number of empty rooms each month",
+      "The colour of the curtains in each room",
+      "A recipe for soup",
+      "A photo of the sea"
+     ],
+     "answer": 0,
+     "explain": "It is a summary of data that helps to set prices.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "The sales in the MIS are typed in wrong. What happens?",
+     "options": [
+      "The reports are wrong too",
+      "The MIS corrects them",
+      "Nothing changes",
+      "The MIS deletes them"
+     ],
+     "answer": 0,
+     "explain": "The information is only as good as the data.",
+     "pos": 3
+    }
+   ]
+  },
+  {
+   "id": "quiz-and-written-questions",
+   "title": "Quiz and Written Questions",
+   "summary": "Check the whole section, then write answers as in Paper 1.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "Which access method uses a calculation on the key?",
+     "options": [
+      "Direct access",
+      "Sequential access",
+      "Indexed sequential access",
+      "Generic access"
+     ],
+     "answer": 0,
+     "explain": "The hashing algorithm gives the place.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "A designer sends you a .psd file and you cannot open it. Which kind of format is it?",
+     "options": [
+      "Proprietary",
+      "Generic",
+      "Open-source",
+      "Sequential"
+     ],
+     "answer": 0,
+     "explain": "It is the format of one company’s program.",
+     "pos": 0
+    },
+    {
+     "type": "quiz",
+     "ask": "Which one is a DBMS?",
+     "options": [
+      "Software to manage a database",
+      "A table with no key",
+      "A chart for managers",
+      "A file with an index"
+     ],
+     "answer": 0,
+     "explain": "DBMS means database management system.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A shop wants to print a price list of every item once a year. Which access is enough?",
+     "options": [
+      "Sequential",
+      "Direct",
+      "Hashing",
+      "Random"
+     ],
+     "answer": 0,
+     "explain": "Every record is needed, one after the other.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "How to write an answer",
+     "html": "<p>Look at the marks in brackets. For 4 marks, give four points, or two points with a reason for each.</p><div class=\"acc-staticbox\"><table class=\"acc-static\"><thead><tr><th scope=\"col\">Command word</th><th scope=\"col\">What to do</th></tr></thead><tbody><tr><td>State, Identify</td><td>a short answer, with no reason</td></tr><tr><td>Describe</td><td>say what it is like, in some detail</td></tr><tr><td>Explain</td><td>say why or how, with “because”</td></tr><tr><td>Compare</td><td>say what is the same and what is different</td></tr><tr><td>Discuss, Evaluate</td><td>good and bad points, and then your decision</td></tr></tbody></table></div>",
+     "remember": [
+      "Give the point, then the reason, then an example from the question."
+     ]
+    },
+    {
+     "type": "learn",
+     "title": "Written questions",
+     "html": "<p>Write each answer on paper first. Then open the model answer and give yourself a mark for each point.</p><p><strong>1. A library has 80 000 members. Explain how indexed sequential access finds one member.</strong> [4]</p><details class=\"pc-solution\"><summary><span class=\"pc-sol-show\">Show the model answer</span><span class=\"pc-sol-hide\">Hide the model answer</span></summary><ul><li>The records are stored in the order of the key, such as the member number.</li><li>A separate index holds some key values and the place where each block starts.</li><li>The computer searches the index for the nearest value that is not bigger than the key.</li><li>It goes to this block and reads the records in order until it finds the member.</li></ul></details><p><strong>2. Give two reasons why an airline uses direct access for its bookings.</strong> [2]</p><details class=\"pc-solution\"><summary><span class=\"pc-sol-show\">Show the model answer</span><span class=\"pc-sol-hide\">Hide the model answer</span></summary><ul><li>One booking is needed at a time, and the place is worked out from its key.</li><li>The answer comes very quickly, while the customer waits.</li></ul></details><p><strong>3. Compare a hierarchical database with a relational database.</strong> [4]</p><details class=\"pc-solution\"><summary><span class=\"pc-sol-show\">Show the model answer</span><span class=\"pc-sol-hide\">Hide the model answer</span></summary><ul><li>Both store records that belong together.</li><li>In a hierarchical database each record has one parent. In a relational database a table can be linked to many tables.</li><li>A hierarchical database is searched from the top down. A relational database can be searched by any field.</li><li>It is hard to change the structure of a hierarchical database. In a relational database you can add a new table.</li></ul></details><p><strong>4. A school of music saves its documents in an open-source format. Give one advantage and one disadvantage.</strong> [2]</p><details class=\"pc-solution\"><summary><span class=\"pc-sol-show\">Show the model answer</span><span class=\"pc-sol-hide\">Hide the model answer</span></summary><ul><li>Advantage: students can open them in free programs.</li><li>Disadvantage: some special features of a program may be lost.</li></ul></details><p><strong>5. Describe how the manager of a chain of cafes could use an MIS.</strong> [4]</p><details class=\"pc-solution\"><summary><span class=\"pc-sol-show\">Show the model answer</span><span class=\"pc-sol-hide\">Hide the model answer</span></summary><ul><li>It collects the sales of all the cafes in one place.</li><li>It makes a summary for each cafe, each week.</li><li>Charts show which cafe or which cake sells less than before.</li><li>The manager can test an idea, such as a new price, and then decide.</li></ul></details>",
+     "after": "<p>14 to 16 points: very good. 9 to 13: read the lessons with the missing points again. Below 9: start with the notes of this section.</p>"
+    }
+   ]
+  }
+ ]
+}

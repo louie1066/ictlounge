@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A conceptual ERD with round boxes: Members to Bookings one to many, Sessions to Bookings one to many, Workshops to Sessions one to many. There are attribute names but no keys and no data types</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Conceptual ERD</text>
+  <rect x="20" y="60" width="180" height="138" rx="14" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M20 98V74q0 -14 14 -14H186q14 0 14 14V98z" fill="#a4373a"/>
+  <text x="110.0" y="86" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Members</text>
+  <text x="32" y="122" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">MemberID</text>
+  <text x="32" y="152" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Last_Name</text>
+  <text x="32" y="182" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Town</text>
+  <rect x="232" y="200" width="176" height="138" rx="14" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M232 238V214q0 -14 14 -14H394q14 0 14 14V238z" fill="#a4373a"/>
+  <text x="320.0" y="226" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Bookings</text>
+  <text x="244" y="262" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">MemberID</text>
+  <text x="244" y="292" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">SessionID</text>
+  <text x="244" y="322" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Paid</text>
+  <rect x="440" y="60" width="180" height="138" rx="14" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M440 98V74q0 -14 14 -14H606q14 0 14 14V98z" fill="#a4373a"/>
+  <text x="530.0" y="86" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Sessions</text>
+  <text x="452" y="122" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">SessionID</text>
+  <text x="452" y="152" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">WorkshopID</text>
+  <text x="452" y="182" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Room</text>
+  <rect x="440" y="320" width="180" height="108" rx="14" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M440 358V334q0 -14 14 -14H606q14 0 14 14V358z" fill="#a4373a"/>
+  <text x="530.0" y="346" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Workshops</text>
+  <text x="452" y="382" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">WorkshopID</text>
+  <text x="452" y="412" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Fee</text>
+  <path d="M110 198V270H232" fill="none" stroke="#1f2937" stroke-width="3.5"/>
+  <path d="M121 211L99 211" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M232 258L212 270L232 282" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M500 198V250H408" fill="none" stroke="#1f2937" stroke-width="3.5"/>
+  <path d="M511 211L489 211" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M408 262L428 250L408 238" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M560 320L560 198" stroke="#1e293b" stroke-width="3.5" fill="none"/>
+  <path d="M549 307L571 307" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M572 198L560 218L548 198" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="120" y="400" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">No keys</text>
+  <text x="120" y="430" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">No data types</text>
+  <text x="120" y="460" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">No field sizes</text>
+</svg>

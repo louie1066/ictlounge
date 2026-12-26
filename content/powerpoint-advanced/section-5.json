@@ -1,0 +1,2071 @@
+{
+ "lessons": [
+  {
+   "id": "columns-and-a-line-in-one-chart",
+   "title": "Columns and a Line in One Chart",
+   "summary": "Make a combo chart that answers two questions at once.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Two kinds in one chart",
+     "html": "<p>How many people came? And how warm was it? Two series can answer two questions. When they look different, nobody mixes them up.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Combo chart",
+       "say": "A chart with two kinds of drawing, such as columns and a line."
+      },
+      {
+       "word": "Data series",
+       "say": "One row of numbers in a chart, with one colour."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/combo-chart.svg",
+      "alt": "A combo chart for May to August. The columns show how many visitors came. The line shows how the heat changes. Both are highest in July",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Chart Design > Change Chart Type > Combo",
+      "note": "In the window, choose a chart type for each series. The tick <strong>Secondary Axis</strong> is next to it."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which pair is good for a combo chart?",
+     "options": [
+      "Rain each month, and the number of umbrellas sold",
+      "The names of six cats",
+      "One number",
+      "Ten series with sales"
+     ],
+     "answer": 0,
+     "explain": "Two series over the same months. One can be columns and the other a line.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Make the second series a line",
+     "html": "<p>Try it: click <strong>Combo Chart</strong>. Change <strong>Second series</strong> to <strong>Line</strong>. Which one is easier to read?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "In our cafe",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Ice creams",
+            "Hot drinks"
+           ],
+           [
+            "Thursday",
+            "40",
+            "62"
+           ],
+           [
+            "Friday",
+            "55",
+            "50"
+           ],
+           [
+            "Saturday",
+            "90",
+            "34"
+           ],
+           [
+            "Sunday",
+            "82",
+            "38"
+           ]
+          ],
+          "title": "Sold each day",
+          "leg": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "combo"
+      ],
+      "tools": [
+       "celems"
+      ]
+     },
+     "remember": [
+      "Use columns for how many, and a line for how it changes.",
+      "Two series are enough for a combo chart."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You change only the second series to a line. What happens to the first series?",
+     "options": [
+      "It stays as columns",
+      "It becomes a line too",
+      "It is deleted",
+      "It becomes a pie"
+     ],
+     "answer": 0,
+     "explain": "In a combo chart, each series has its own type.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "How many? Use [[columns]].",
+      "How does it change? A [[line]].",
+      "Both together: a [[combo]] chart",
+      "One row of numbers: a [[series]]"
+     ],
+     "extra": [
+      "pie",
+      "table"
+     ],
+     "explain": "Choose the kind for each series, not for the whole chart."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: which is which?",
+     "html": "<p>Both series are columns, and people mix them up.</p><ol><li>Show <strong>Hot drinks</strong> (the second series) as a <strong>line</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "In our cafe",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Ice creams",
+            "Hot drinks"
+           ],
+           [
+            "Thursday",
+            "40",
+            "62"
+           ],
+           [
+            "Friday",
+            "55",
+            "50"
+           ],
+           [
+            "Saturday",
+            "90",
+            "34"
+           ],
+           [
+            "Sunday",
+            "82",
+            "38"
+           ]
+          ],
+          "title": "Sold each day",
+          "leg": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "combo"
+      ],
+      "tools": [
+       "celems"
+      ]
+     },
+     "hint": "Click Combo Chart. The list is called Second series.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "Hot drinks is a line",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "s2": "line"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: In our cafe",
+      "[Set Chart 1, slide 1: Second series Line]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a chart for the boss",
+     "html": "<ol><li>Show the second series as a <strong>line</strong>.</li><li>Change the chart title to <strong>Ice creams up and hot drinks down</strong>.</li><li>Save as <strong>cafe-sales</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "In our cafe",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Ice creams",
+            "Hot drinks"
+           ],
+           [
+            "Thursday",
+            "40",
+            "62"
+           ],
+           [
+            "Friday",
+            "55",
+            "50"
+           ],
+           [
+            "Saturday",
+            "90",
+            "34"
+           ],
+           [
+            "Sunday",
+            "82",
+            "38"
+           ]
+          ],
+          "title": "Sold each day",
+          "leg": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "combo"
+      ],
+      "tools": [
+       "celems"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Click the chart to see the button for the title.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The second series is a line",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "s2": "line"
+       }
+      },
+      {
+       "type": "plot",
+       "label": "The chart has the new title",
+       "fail": "The chart {got}.",
+       "slide": 1,
+       "title": "Ice creams up and hot drinks down"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as cafe-sales in the Level 3 folder",
+       "fail": "Save the presentation as cafe-sales in the Level 3 folder. Now the file {got}.",
+       "name": "cafe-sales",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: In our cafe",
+      "[Change Chart 1, slide 1: Title Ice creams up and hot drinks down]",
+      "[Set Chart 1, slide 1: Second series Line]",
+      "[Save as cafe-sales in Level 3]"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "add-a-secondary-axis",
+   "title": "Add a Secondary Axis",
+   "summary": "Give small numbers their own scale, so that you can see them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Big numbers and small numbers",
+     "html": "<p>820 visitors and 27 degrees: on one scale, the 27 is almost nothing. A second scale on the right side lets both series use the full height.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Secondary axis",
+       "say": "A second scale on the right side of the chart."
+      },
+      {
+       "word": "Primary axis",
+       "say": "The scale on the left side of the chart."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/one-axis-or-two.svg",
+      "alt": "On the left one axis from 0 to 900: the line for the temperature is flat at the bottom. On the right the temperature has its own axis from 0 to 30 on the right side, and the line goes up and down",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Format Data Series > Secondary Axis",
+      "note": "Click the line, then right-click it and choose <strong>Format Data Series</strong>. For the title: <strong>Chart Design</strong> &gt; <strong>Add Chart Element</strong> &gt; <strong>Axis Titles</strong> &gt; <strong>Secondary Vertical</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "When do you need a secondary axis?",
+     "options": [
+      "When the two series have very different numbers",
+      "When there is only one series",
+      "When the title is long",
+      "In every chart"
+     ],
+     "answer": 0,
+     "explain": "Money and percent, or people and degrees. If the numbers are close, one axis is better.",
+     "pos": 3
+    },
+    {
+     "type": "learn",
+     "title": "Watch the line move",
+     "html": "<p>Try it: click <strong>Combo Chart</strong>. Give the second series the <strong>Secondary Axis</strong>. Then type a title for this axis.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A warm summer",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Month",
+            "Visitors",
+            "Temperature"
+           ],
+           [
+            "May",
+            "310",
+            "15"
+           ],
+           [
+            "June",
+            "460",
+            "20"
+           ],
+           [
+            "July",
+            "820",
+            "27"
+           ],
+           [
+            "August",
+            "640",
+            "25"
+           ]
+          ],
+          "title": "Visitors and temperature",
+          "leg": true,
+          "ad": {
+           "s2": "line"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "combo"
+      ],
+      "tools": [
+       "ctitles"
+      ]
+     },
+     "remember": [
+      "Use a secondary axis when the numbers are very different.",
+      "Always give both axes a title."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "There are two axes and no axis titles. What is the problem?",
+     "options": [
+      "Nobody knows which numbers belong to the line",
+      "The chart is too small",
+      "The line disappears",
+      "There is no problem"
+     ],
+     "answer": 0,
+     "explain": "Two scales need two titles, such as Visitors and Degrees.",
+     "pos": 1
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Left side: the [[primary]] axis",
+      "Right side: the [[secondary]] axis",
+      "Both need a [[title]].",
+      "Good for [[different]] numbers"
+     ],
+     "extra": [
+      "equal",
+      "footer"
+     ],
+     "explain": "Without titles, a second axis can be confusing."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a flat line",
+     "html": "<p>The temperature looks like zero all summer.</p><ol><li>Put the second series on the <strong>Secondary Axis</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A warm summer",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Month",
+            "Visitors",
+            "Temperature"
+           ],
+           [
+            "May",
+            "310",
+            "15"
+           ],
+           [
+            "June",
+            "460",
+            "20"
+           ],
+           [
+            "July",
+            "820",
+            "27"
+           ],
+           [
+            "August",
+            "640",
+            "25"
+           ]
+          ],
+          "title": "Visitors and temperature",
+          "leg": true,
+          "ad": {
+           "s2": "line"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "combo"
+      ]
+     },
+     "hint": "The list is called Axis of the second series.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The temperature uses the secondary axis",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "a2": "s"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "It is still a line",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "s2": "line"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: A warm summer",
+      "[Set Chart 1, slide 1: Axis of the second series Secondary Axis]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: two axes, two titles",
+     "html": "<ol><li>Show the temperature as a <strong>line</strong> on the <strong>Secondary Axis</strong>.</li><li>Title of the secondary axis: <strong>Degrees</strong>.</li><li>Title of the vertical axis on the left: <strong>Visitors</strong>.</li><li>Save as <strong>warm-summer</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A warm summer",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Month",
+            "Visitors",
+            "Temperature"
+           ],
+           [
+            "May",
+            "310",
+            "15"
+           ],
+           [
+            "June",
+            "460",
+            "20"
+           ],
+           [
+            "July",
+            "820",
+            "27"
+           ],
+           [
+            "August",
+            "640",
+            "25"
+           ]
+          ],
+          "title": "Visitors and temperature",
+          "leg": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "combo"
+      ],
+      "tools": [
+       "ctitles"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Click the chart for the button Axis Titles. The title of the second axis is in the box Combo Chart.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The temperature is a line on the secondary axis",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "s2": "line",
+        "a2": "s"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The secondary axis has the title Degrees",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "chart"
+       },
+       "key": "x2",
+       "is": "Degrees"
+      },
+      {
+       "type": "plot",
+       "label": "The axis on the left has the title Visitors",
+       "fail": "The chart {got}.",
+       "slide": 1,
+       "val": "Visitors"
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as warm-summer in the Level 3 folder",
+       "fail": "Save the presentation as warm-summer in the Level 3 folder. Now the file {got}.",
+       "name": "warm-summer",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: A warm summer",
+      "[Change Chart 1, slide 1: Value axis title Visitors]",
+      "[Set Chart 1, slide 1: Second series Line; Axis of the second series Secondary Axis; Title of the secondary axis Degrees]",
+      "[Save as warm-summer in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: the right series",
+      "note": "The task names one series for the second axis. Check that you selected this one and not the other."
+     }
+    }
+   ]
+  },
+  {
+   "id": "gap-width-and-overlap",
+   "title": "Gap Width and Overlap",
+   "summary": "Make columns wider, and put the columns of a group closer together.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Thin columns look weak",
+     "html": "<p>In a new chart, the gaps are wider than the columns. With a smaller gap, the columns are strong and easy to compare.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Gap Width",
+       "say": "The space between the groups of columns."
+      },
+      {
+       "word": "Series Overlap",
+       "say": "How much the columns of one group cover each other."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/gap-and-overlap.svg",
+      "alt": "Four small charts. Gap Width 300 percent: thin columns with wide gaps. Gap Width 50 percent: wide columns with small gaps. Overlap 0 percent: the two series touch. Overlap 40 percent: the second series is partly in front of the first",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Format Data Series > Series Options",
+      "note": "Right-click a column and choose <strong>Format Data Series</strong>. Type a number for <strong>Gap Width</strong> (0% to 500%) or <strong>Series Overlap</strong> (-100% to 100%)."
+     },
+     "cheat": [
+      {
+       "code": "Gap Width 0%",
+       "say": "No space between the groups"
+      },
+      {
+       "code": "Overlap 0%",
+       "say": "The columns of a group touch"
+      },
+      {
+       "code": "Overlap 100%",
+       "say": "They are in the same place"
+      }
+     ]
+    },
+    {
+     "type": "quiz",
+     "ask": "Your columns are very thin. What do you do?",
+     "options": [
+      "Make the Gap Width smaller",
+      "Make the Gap Width bigger",
+      "Make the font bigger",
+      "Add a series"
+     ],
+     "answer": 0,
+     "explain": "Less gap leaves more space for the columns.",
+     "pos": 1
+    },
+    {
+     "type": "learn",
+     "title": "Move the numbers",
+     "html": "<p>Try it: click <strong>Format Series</strong>. Type 0, 50 and 400 for the <strong>Gap Width</strong>. Then type 50 and -100 for the <strong>Series Overlap</strong>.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "In our cafe",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Ice creams",
+            "Hot drinks"
+           ],
+           [
+            "Thursday",
+            "40",
+            "62"
+           ],
+           [
+            "Friday",
+            "55",
+            "50"
+           ],
+           [
+            "Saturday",
+            "90",
+            "34"
+           ],
+           [
+            "Sunday",
+            "82",
+            "38"
+           ]
+          ],
+          "title": "Sold each day",
+          "leg": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "series"
+      ]
+     },
+     "remember": [
+      "A small gap makes wide columns.",
+      "Gap Width 50% to 100% often looks best."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You set the Series Overlap to 100%. What is the problem?",
+     "options": [
+      "The second column hides the first one",
+      "The chart becomes a pie",
+      "The gap is too big",
+      "The numbers change"
+     ],
+     "answer": 0,
+     "explain": "Both columns are in the same place, so the front one covers the other.",
+     "pos": 3
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Small gap: [[wide]] columns",
+      "Big gap: [[thin]] columns",
+      "Overlap 0%: they [[touch]].",
+      "Overlap 100%: one is [[hidden]]."
+     ],
+     "extra": [
+      "round",
+      "blue"
+     ],
+     "explain": "Gap is between the groups. Overlap is inside a group."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: hidden columns",
+     "html": "<p>Somebody set the overlap to 100%. Now some columns are behind others.</p><ol><li>Set the <strong>Series Overlap</strong> to <strong>0%</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "In our cafe",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Ice creams",
+            "Hot drinks"
+           ],
+           [
+            "Thursday",
+            "40",
+            "62"
+           ],
+           [
+            "Friday",
+            "55",
+            "50"
+           ],
+           [
+            "Saturday",
+            "90",
+            "34"
+           ],
+           [
+            "Sunday",
+            "82",
+            "38"
+           ]
+          ],
+          "title": "Sold each day",
+          "leg": true,
+          "ad": {
+           "ov": 100
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "series"
+      ]
+     },
+     "hint": "Type 0 and press Enter.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The overlap is 0%",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "ov": 0
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: In our cafe",
+      "[Set Chart 1, slide 1: Series Overlap 0%]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: strong columns",
+     "html": "<ol><li>Gap Width: <strong>60%</strong>.</li><li>Series Overlap: <strong>20%</strong>.</li><li>Save as <strong>strong-columns</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "In our cafe",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Ice creams",
+            "Hot drinks"
+           ],
+           [
+            "Thursday",
+            "40",
+            "62"
+           ],
+           [
+            "Friday",
+            "55",
+            "50"
+           ],
+           [
+            "Saturday",
+            "90",
+            "34"
+           ],
+           [
+            "Sunday",
+            "82",
+            "38"
+           ]
+          ],
+          "title": "Sold each day",
+          "leg": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "series"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Two boxes, two numbers. Press Enter after each one.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "The gap width is 60%",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "gw": 60
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The overlap is 20%",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "ov": 20
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as strong-columns in the Level 3 folder",
+       "fail": "Save the presentation as strong-columns in the Level 3 folder. Now the file {got}.",
+       "name": "strong-columns",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: In our cafe",
+      "[Set Chart 1, slide 1: Gap Width 60%; Series Overlap 20%]",
+      "[Save as strong-columns in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: a number, not the slider",
+      "note": "Type the exact number. With the slider you often get 59% or 61%."
+     }
+    }
+   ]
+  },
+  {
+   "id": "pictures-and-colours-in-a-chart",
+   "title": "Pictures and Colours in a Chart",
+   "summary": "Fill columns with pictures, and colour the areas behind them.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Count the fish",
+     "html": "<p>Children understand a stack of seven fish faster than a blue box. You can fill a column with a picture. Choose Stack and Scale with 1, and every fish means one fish.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Stack and Scale",
+       "say": "Puts pictures on top of each other. You choose how much one picture means."
+      },
+      {
+       "word": "Stretch",
+       "say": "Pulls one picture over the whole column."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/stretch-or-stack.svg",
+      "alt": "On the left Stretch: one long, pulled berry fills each column. On the right Stack and Scale: small round berries stand on each other, five in the first column and three in the second",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Format Data Series > Fill > Picture or texture fill",
+      "note": "Choose <strong>Insert</strong> for the picture. Then choose <strong>Stretch</strong>, <strong>Stack</strong> or <strong>Stack and Scale with</strong>. With 1 unit for each picture, seven fish mean 7. For the areas: click an empty place in the chart, or the list at the left of the tab <strong>Format</strong>, and choose <strong>Shape Fill</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Children should count the berries in each column. What do you choose?",
+     "options": [
+      "Stack and Scale",
+      "Stretch",
+      "A shadow",
+      "A texture"
+     ],
+     "answer": 0,
+     "explain": "One small picture for each berry. Stretch pulls one picture over the whole column.",
+     "pos": 0
+    },
+    {
+     "type": "learn",
+     "title": "Two areas behind the columns",
+     "html": "<p>The chart has two backgrounds. You can give each one its own colour.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Plot Area",
+       "say": "The part of a chart with the columns or lines."
+      },
+      {
+       "word": "Chart Area",
+       "say": "The whole box of a chart, with its title and words."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/chart-areas.svg",
+      "alt": "A chart with two coloured areas. The Chart Area, blue, is the whole box with the title and the words. The Plot Area, yellow, is only the part with the columns",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Fish and quiet colours",
+     "html": "<p>Try it: in <strong>Format Series</strong>, put the fish in the columns and try all three ways to fill. Which one can you count? Then open <strong>Format Areas</strong> and choose pale colours.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Lunch for the otters",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Otter",
+            "Fish"
+           ],
+           [
+            "Bubbles",
+            "5"
+           ],
+           [
+            "Pebble",
+            "3"
+           ],
+           [
+            "Twig",
+            "7"
+           ]
+          ],
+          "title": "Fish for lunch",
+          "leg": false,
+          "ad": {
+           "gw": 80
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "series",
+       "areas"
+      ]
+     },
+     "remember": [
+      "Choose Stack and Scale when people should count.",
+      "Quiet colours behind the columns, never a busy picture."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You colour the Plot Area pale yellow. What changes?",
+     "options": [
+      "Only the part behind the columns",
+      "The whole slide",
+      "The columns",
+      "The title of the slide"
+     ],
+     "answer": 0,
+     "explain": "The words around it stay in the Chart Area.",
+     "pos": 2
+    },
+    {
+     "type": "fill",
+     "ask": "Which word?",
+     "code": [
+      "Behind the columns: [[Plot Area]]",
+      "The whole box: [[Chart Area]]",
+      "One long picture: [[Stretch]]",
+      "One for each: Stack and [[Scale]]"
+     ],
+     "extra": [
+      "Crop",
+      "Legend"
+     ],
+     "explain": "Click carefully in PowerPoint: the two areas are close together."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: fish that are too long",
+     "html": "<p>The fish are pulled so long that nobody knows what they are.</p><ol><li>Change Stretch to <strong>Stack and Scale with 1</strong>.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Lunch for the otters",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Otter",
+            "Fish"
+           ],
+           [
+            "Bubbles",
+            "5"
+           ],
+           [
+            "Pebble",
+            "3"
+           ],
+           [
+            "Twig",
+            "7"
+           ]
+          ],
+          "title": "Fish for lunch",
+          "leg": false,
+          "ad": {
+           "gw": 80,
+           "pf": "fishy"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "series"
+      ]
+     },
+     "hint": "The list is called How to fill.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "One fish means one fish",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "pm": "scale"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The columns still have fish",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "pf": "fishy"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Lunch for the otters",
+      "[Set Chart 1, slide 1: How to fill Stack and Scale with 1]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a chart for children",
+     "html": "<ol><li>Fill the columns with the picture <strong>Fish</strong> and choose <strong>Stack and Scale with 1</strong>.</li><li>Plot Area: <strong>Pale Blue</strong>. Chart Area: <strong>Light Grey</strong>.</li><li>Save as <strong>otter-lunch</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Lunch for the otters",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Otter",
+            "Fish"
+           ],
+           [
+            "Bubbles",
+            "5"
+           ],
+           [
+            "Pebble",
+            "3"
+           ],
+           [
+            "Twig",
+            "7"
+           ]
+          ],
+          "title": "Fish for lunch",
+          "leg": false,
+          "ad": {
+           "gw": 80
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "series",
+       "areas"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "The pictures are in Format Series. The colours are in Format Areas.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "Stacked fish are in the columns",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "pf": "fishy",
+        "pm": "scale"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The plot area is pale blue",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "pb": "pblue"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "The chart area is light grey",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "cb": "pgrey"
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as otter-lunch in the Level 3 folder",
+       "fail": "Save the presentation as otter-lunch in the Level 3 folder. Now the file {got}.",
+       "name": "otter-lunch",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Lunch for the otters",
+      "[Set Chart 1, slide 1: Picture in the columns Fish; How to fill Stack and Scale with 1; Plot Area fill Pale Blue; Chart Area fill Light Grey]",
+      "[Save as otter-lunch in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: which area?",
+      "note": "The name of the selected part shows at the left end of the tab Format. Read it before you choose a colour."
+     }
+    }
+   ]
+  },
+  {
+   "id": "one-chart-one-message",
+   "title": "One Chart, One Message",
+   "summary": "Help people to see the important number in three seconds.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What should I see?",
+     "html": "<p>A chart on a slide is there for a few seconds. So say the message in the title, and give only one column a strong colour. The rest is quiet.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Message title",
+       "say": "A chart title that says what people should see."
+      },
+      {
+       "word": "Data point",
+       "say": "One column, or one point on a line."
+      }
+     ],
+     "image": {
+      "src": "powerpoint-advanced/one-chart-one-message.svg",
+      "alt": "On the left a chart with the title Visitors, four colours and many lines. On the right the same numbers with the title Friday is our quiet day. All columns are grey and Friday is orange",
+      "width": 640,
+      "height": 480
+     },
+     "powerpoint": {
+      "path": "Format Data Point > Fill",
+      "note": "Click a column: the whole series is selected. Click it <strong>again</strong>: only this column is selected. Then choose <strong>Shape Fill</strong>. For the lines behind: the <strong>+</strong> button and take the tick from <strong>Gridlines</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Which title tells people what to see?",
+     "options": [
+      "Friday is our quiet day",
+      "Visitors",
+      "Chart Title",
+      "Data from last week"
+     ],
+     "answer": 0,
+     "explain": "A message title is a short sentence. It says what the columns show.",
+     "pos": 2
+    },
+    {
+     "type": "learn",
+     "title": "Make Friday loud",
+     "html": "<p>Try it: in <strong>Format Series</strong>, colour <strong>Column 3</strong>. Then open <strong>Format Areas</strong> and turn the gridlines off. Do you see the message?</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Last week",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Visitors"
+           ],
+           [
+            "Wednesday",
+            "420"
+           ],
+           [
+            "Thursday",
+            "460"
+           ],
+           [
+            "Friday",
+            "170"
+           ],
+           [
+            "Saturday",
+            "480"
+           ]
+          ],
+          "title": "Visitors",
+          "leg": false,
+          "ad": {
+           "gw": 60
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "series",
+       "areas"
+      ],
+      "tools": [
+       "celems"
+      ]
+     },
+     "remember": [
+      "Write the message as the title.",
+      "Give only the important column a strong colour."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You click a column once and choose a red fill. What happens in PowerPoint?",
+     "options": [
+      "All the columns of the series turn red",
+      "Only this column turns red",
+      "The slide turns red",
+      "Nothing"
+     ],
+     "answer": 0,
+     "explain": "One click selects the whole series. Click the column a second time to select only this one.",
+     "pos": 0
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the advice.",
+     "code": [
+      "One chart, one [[message]].",
+      "The title is a [[sentence]].",
+      "One [[strong]] colour",
+      "The other columns are [[grey]]."
+     ],
+     "extra": [
+      "3-D",
+      "long"
+     ],
+     "explain": "If you have two messages, make two slides."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong column",
+     "html": "<p>The title talks about Friday, but Saturday has the strong colour.</p><ol><li>Give the strong colour to <strong>Friday</strong>, the third column.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Last week",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Visitors"
+           ],
+           [
+            "Wednesday",
+            "420"
+           ],
+           [
+            "Thursday",
+            "460"
+           ],
+           [
+            "Friday",
+            "170"
+           ],
+           [
+            "Saturday",
+            "480"
+           ]
+          ],
+          "title": "Friday is our quiet day",
+          "leg": false,
+          "ad": {
+           "gw": 60,
+           "hl": "4"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "series"
+      ]
+     },
+     "hint": "Count the columns from the left.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "Friday has the strong colour",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "hl": "3"
+       }
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Last week",
+      "[Set Chart 1, slide 1: Colour one column Column 3]"
+     ]
+    },
+    {
+     "type": "code",
+     "title": "Your turn: say it with one column",
+     "html": "<p>The message: <strong>Saturday is our best day</strong>.</p><ol><li>Make this sentence the title of the chart.</li><li>Colour the column for <strong>Saturday</strong>.</li><li>Turn the chart gridlines <strong>off</strong>.</li><li>Save as <strong>best-day</strong> in the <strong>Level 3</strong> folder.</li></ol>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Last week",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Visitors"
+           ],
+           [
+            "Wednesday",
+            "420"
+           ],
+           [
+            "Thursday",
+            "460"
+           ],
+           [
+            "Friday",
+            "170"
+           ],
+           [
+            "Saturday",
+            "480"
+           ]
+          ],
+          "title": "Visitors",
+          "leg": false,
+          "ad": {
+           "gw": 60
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "series",
+       "areas"
+      ],
+      "tools": [
+       "celems"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Saturday is the last column.",
+     "checks": [
+      {
+       "type": "plot",
+       "label": "The title is the message",
+       "fail": "The chart {got}.",
+       "slide": 1,
+       "title": "Saturday is our best day"
+      },
+      {
+       "type": "adv",
+       "label": "Saturday has the strong colour",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "hl": "4"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "There are no gridlines",
+       "fail": "{got}.",
+       "slide": 1,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "gr": "off"
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as best-day in the Level 3 folder",
+       "fail": "Save the presentation as best-day in the Level 3 folder. Now the file {got}.",
+       "name": "best-day",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Only",
+      "Title: Last week",
+      "[Change Chart 1, slide 1: Title Saturday is our best day]",
+      "[Set Chart 1, slide 1: Colour one column Column 4; Chart gridlines off]",
+      "[Save as best-day in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: click twice, slowly",
+      "note": "Click the column, wait, and click it again. A fast double-click only opens the pane."
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-5-quiz-and-project",
+   "title": "Section 5 Quiz and Project",
+   "summary": "Test yourself, then make three charts for a berry farm.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "What you can do now",
+     "html": "<p>Now you can:</p><ul><li>make a combo chart</li><li>add a secondary axis with a title</li><li>change the gap width and the overlap</li><li>stack pictures in columns</li><li>colour the plot area and the chart area</li><li>show one message</li></ul><p>This lesson has a short quiz and a project.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "What is a combo chart?",
+     "options": [
+      "A chart with two kinds, such as columns and a line",
+      "Two charts on one slide",
+      "A chart with a photo",
+      "A chart with a table"
+     ],
+     "answer": 0,
+     "explain": "Each series has its own kind.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "The Chart Area is bigger than the Plot Area.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "True. The chart area is the whole box. The plot area is inside it."
+    },
+    {
+     "type": "quiz",
+     "ask": "How do you make the columns wider?",
+     "options": [
+      "A smaller Gap Width",
+      "A bigger Gap Width",
+      "More series",
+      "A longer title"
+     ],
+     "answer": 0,
+     "explain": "Less space between the groups gives more space to the columns.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which fill lets people count small pictures?",
+     "options": [
+      "Stack and Scale",
+      "Stretch",
+      "Gradient",
+      "Washout"
+     ],
+     "answer": 0,
+     "explain": "You choose how much one picture means.",
+     "pos": 1
+    },
+    {
+     "type": "quiz",
+     "ask": "Which chart title is a message?",
+     "options": [
+      "Jam sells best",
+      "Sales",
+      "Products 1 to 4",
+      "Shop chart"
+     ],
+     "answer": 0,
+     "explain": "It says what people should see.",
+     "pos": 3
+    },
+    {
+     "type": "quiz",
+     "ask": "A secondary axis helps when both series have almost the same numbers.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "False. It helps when the numbers are very different. If they are close, use one axis."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the words.",
+     "code": [
+      "Scale on the right: [[secondary]]",
+      "Behind the columns: [[Plot Area]]",
+      "One column: a data [[point]]",
+      "Columns and line: [[combo]]"
+     ],
+     "extra": [
+      "slide",
+      "header"
+     ],
+     "explain": "These words are on the cards of this section."
+    },
+    {
+     "type": "code",
+     "title": "Project: Cloudberry Farm",
+     "html": "<p>The farm shows its summer to visitors. Each chart has one job.</p><ol><li>Slide 2: show <strong>Hours of sun</strong> as a <strong>line</strong> [1] on the <strong>Secondary Axis</strong> [1] with the title <strong>Hours</strong> [1].</li><li>Slide 3: Gap Width <strong>70%</strong> [1]. Fill the columns with the picture <strong>Berry</strong> and choose <strong>Stack and Scale with 1</strong> [2].</li><li>Slide 3: Plot Area <strong>Pale Green</strong> [1].</li><li>Slide 4: change the chart title to <strong>Jam sells best</strong> [1], colour the column for <strong>Jam</strong> [1], and turn the chart gridlines <strong>off</strong> [1].</li><li>Save as <strong>cloudberry-farm</strong> in the <strong>Level 3</strong> folder. [1]</li></ol><p>11 marks.</p>",
+     "deck": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Cloudberry Farm",
+        "subtitle": "Our summer in three charts"
+       },
+       {
+        "layout": "only",
+        "title": "Sun makes berries",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Week",
+            "Kilos of berries",
+            "Hours of sun"
+           ],
+           [
+            "Week 1",
+            "140",
+            "21"
+           ],
+           [
+            "Week 2",
+            "260",
+            "33"
+           ],
+           [
+            "Week 3",
+            "480",
+            "52"
+           ],
+           [
+            "Week 4",
+            "350",
+            "38"
+           ]
+          ],
+          "title": "Berries and sun",
+          "leg": true,
+          "vt": "Kilos"
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "Which team picked the most?",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Team",
+            "Boxes"
+           ],
+           [
+            "Frost",
+            "4"
+           ],
+           [
+            "Moss",
+            "6"
+           ],
+           [
+            "Fox",
+            "3"
+           ]
+          ],
+          "title": "Boxes on the first day",
+          "leg": false
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "What do people buy?",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Product",
+            "Sold"
+           ],
+           [
+            "Jam",
+            "210"
+           ],
+           [
+            "Juice",
+            "90"
+           ],
+           [
+            "Tea",
+            "60"
+           ],
+           [
+            "Candles",
+            "75"
+           ]
+          ],
+          "title": "Sold in the farm shop",
+          "leg": false
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "combo",
+       "series",
+       "areas"
+      ],
+      "tools": [
+       "celems",
+       "show"
+      ],
+      "save": {
+       "folders": [
+        "Documents",
+        "Level 3"
+       ],
+       "name": "Presentation1"
+      }
+     },
+     "hint": "Open the slide first. Then choose Combo Chart, Format Series or Format Areas.",
+     "checks": [
+      {
+       "type": "adv",
+       "label": "Slide 2: Hours of sun is a line",
+       "fail": "{got}.",
+       "slide": 2,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "s2": "line"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "Slide 2: it uses the secondary axis",
+       "fail": "{got}.",
+       "slide": 2,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "a2": "s"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "Slide 2: the secondary axis has the title Hours",
+       "fail": "{got}.",
+       "slide": 2,
+       "of": {
+        "kind": "chart"
+       },
+       "key": "x2",
+       "is": "Hours"
+      },
+      {
+       "type": "adv",
+       "label": "Slide 3: the gap width is 70%",
+       "fail": "{got}.",
+       "slide": 3,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "gw": 70
+       }
+      },
+      {
+       "type": "adv",
+       "label": "Slide 3: stacked berries are in the columns",
+       "fail": "{got}.",
+       "slide": 3,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "pf": "berry",
+        "pm": "scale"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "Slide 3: the plot area is pale green",
+       "fail": "{got}.",
+       "slide": 3,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "pb": "pgreen"
+       }
+      },
+      {
+       "type": "plot",
+       "label": "Slide 4: the title is Jam sells best",
+       "fail": "The chart {got}.",
+       "slide": 4,
+       "title": "Jam sells best"
+      },
+      {
+       "type": "adv",
+       "label": "Slide 4: Jam has the strong colour",
+       "fail": "{got}.",
+       "slide": 4,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "hl": "1"
+       }
+      },
+      {
+       "type": "adv",
+       "label": "Slide 4: there are no gridlines",
+       "fail": "{got}.",
+       "slide": 4,
+       "of": {
+        "kind": "chart"
+       },
+       "want": {
+        "gr": "off"
+       }
+      },
+      {
+       "type": "saved",
+       "label": "It is saved as cloudberry-farm in the Level 3 folder",
+       "fail": "Save the presentation as cloudberry-farm in the Level 3 folder. Now the file {got}.",
+       "name": "cloudberry-farm",
+       "folder": "Level 3"
+      }
+     ],
+     "solution": [
+      "Slide 1",
+      "Layout: Title Slide",
+      "Title: Cloudberry Farm",
+      "Subtitle: Our summer in three charts",
+      "Slide 2",
+      "Layout: Title Only",
+      "Title: Sun makes berries",
+      "Slide 3",
+      "Layout: Title Only",
+      "Title: Which team picked the most?",
+      "Slide 4",
+      "Layout: Title Only",
+      "Title: What do people buy?",
+      "[Change Chart 1, slide 4: Title Jam sells best]",
+      "[Set Chart 1, slide 2: Second series Line; Axis of the second series Secondary Axis; Title of the secondary axis Hours]",
+      "[Set Chart 1, slide 3: Gap Width 70%; Picture in the columns Berry; How to fill Stack and Scale with 1; Plot Area fill Pale Green]",
+      "[Set Chart 1, slide 4: Colour one column Column 1; Chart gridlines off]",
+      "[Save as cloudberry-farm in Level 3]"
+     ],
+     "powerpoint": {
+      "exam": true,
+      "title": "Test tip: one slide, one box",
+      "note": "Finish all the jobs for a slide before you go to the next one."
+     },
+     "project": true
+    },
+    {
+     "type": "learn",
+     "title": "Now try it in PowerPoint",
+     "html": "<p>Do the same project in the real program.</p><ol><li>Download the practice file and open it.</li><li>Slide 2: choose <strong>Change Chart Type</strong> &gt; <strong>Combo</strong>, and tick <strong>Secondary Axis</strong>.</li><li>Slide 3: right-click a column and choose <strong>Format Data Series</strong>. Use a small berry picture or an icon.</li><li>Slide 4: click the column for Jam twice, slowly, and change its colour.</li></ol>",
+     "after": "<p>Compare your work with the model answer. You can click its charts and choose Edit Data.</p>",
+     "practice": true
+    }
+   ]
+  }
+ ]
+}

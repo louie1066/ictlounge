@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Old sessions are copied from Sessions to Old_Sessions, then checked, then deleted from Sessions</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="30" y="60" width="200" height="192" rx="3" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M30 98V63q0 -3 3 -3H227q3 0 3 3V98z" fill="#a4373a"/>
+  <text x="130.0" y="86" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Sessions</text>
+  <text x="42" y="122" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">old</text>
+  <text x="42" y="158" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">old</text>
+  <text x="42" y="194" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">new</text>
+  <text x="42" y="230" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">new</text>
+  <rect x="410" y="60" width="200" height="120" rx="3" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M410 98V63q0 -3 3 -3H607q3 0 3 3V98z" fill="#a4373a"/>
+  <text x="510.0" y="86" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Old_Sessions</text>
+  <text x="422" y="122" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">old</text>
+  <text x="422" y="158" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">old</text>
+  <path d="M236 126H404" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="320" y="112" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">1 copy</text>
+  <text x="510" y="224" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">2 check: 2 records</text>
+  <text x="130" y="300" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">3 delete the old ones</text>
+  <path d="M130 314V346" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="30" y="356" width="200" height="120" rx="3" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M30 394V359q0 -3 3 -3H227q3 0 3 3V394z" fill="#a4373a"/>
+  <text x="130.0" y="382" font-size="23" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Sessions</text>
+  <text x="42" y="418" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">new</text>
+  <text x="42" y="454" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">new</text>
+  <text x="440" y="410" font-size="26" text-anchor="middle" fill="#a4373a" font-weight="700" xml:space="preserve">Never delete first!</text>
+</svg>

@@ -3,6 +3,7 @@
    Give every changed picture a new file name (browsers keep the old one), and check the alt text in scripts/make_flowchart_section1.py. */
 "use strict";
 const fs = require("fs"), path = require("path"), F = require("../js/flowchart-core.js"), S = require("../js/flowchart-scenes.js");
+const { finish } = require("./finish_diagrams.js");      // light, shade and shadows
 const OUT = path.join(__dirname, "..", "images", "flowchart-course"), INK = "#1e293b", ARROW = "#1f2937";
 const COLOURS = { terminator: ["#dcfce7", "#15803d"], io: ["#dbeafe", "#1d4ed8"], process: ["#fef9c3", "#a16207"], decision: ["#f3e8ff", "#7e22ce"] };      // as COLOURS in js/flowchart-core.js
 
@@ -19,7 +20,7 @@ const arrow = (x, y1, y2) => `<path d="M${x} ${y1}V${y2 - 12}" stroke="${ARROW}"
 const label = (x1, y1, x2, y2) => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#64748b" stroke-width="2" stroke-dasharray="5 5" fill="none"/><circle cx="${x2}" cy="${y2}" r="4" fill="#64748b"/>`;
 function save(name, body, tall = 480) {
   fs.mkdirSync(OUT, { recursive: true });
-  fs.writeFileSync(path.join(OUT, name + ".svg"), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 ${tall}" width="640" height="${tall}" font-family="Arial, Helvetica, sans-serif"><rect width="640" height="${tall}" rx="10" fill="#ffffff"/>${body}</svg>\n`);
+  fs.writeFileSync(path.join(OUT, name + ".svg"), finish(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 ${tall}" width="640" height="${tall}" font-family="Arial, Helvetica, sans-serif"><rect width="640" height="${tall}" rx="10" fill="#ffffff"/>${body}</svg>\n`, name));
 }
 const at = (x, y, k, art) => `<g transform="translate(${x} ${y}) scale(${k})">${art}</g>`;
 

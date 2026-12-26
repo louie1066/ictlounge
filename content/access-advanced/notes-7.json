@@ -1,0 +1,219 @@
+{
+ "title": "Section 7 Notes: Grouped Reports and Exports",
+ "summary": "Notes for Access Advanced Section 7: reports that ask, groups, group totals, a title that changes, one page wide and exports.",
+ "concepts": [
+  {
+   "id": "a-report-that-asks",
+   "lesson": "a-report-that-asks",
+   "title": "A report that asks",
+   "intro": "<p>A report can use a query with a question.</p>",
+   "terms": [
+    {
+     "term": "Report parameter",
+     "say": "A question from the query of the report. Access asks it each time you open the report."
+    }
+   ],
+   "steps": [
+    "Make and test the query with its prompt.",
+    "Make the report from the query.",
+    "Open the report, type an answer and check the records."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/a-report-that-asks.svg",
+     "alt": "Open the report, Access asks Enter the town, the user types Fenwick, and the report shows only the members in Fenwick",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "A new report for every town",
+     "why": "You must mend each one later.",
+     "right": "One report with a question"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "The report asks the question of its query. Cancel stops the report."
+   ]
+  },
+  {
+   "id": "groups-and-headers",
+   "lesson": "groups-and-headers",
+   "title": "Groups",
+   "intro": "<p>A grouped report puts records with the same value together.</p>",
+   "terms": [
+    {
+     "term": "Grouped report",
+     "say": "A report with the records in groups, such as one group for each category."
+    },
+    {
+     "term": "Group header",
+     "say": "The section at the start of each group. It shows the name of the group."
+    }
+   ],
+   "steps": [
+    "Choose a field with a few values that come again.",
+    "Add the group in the wizard or in Group & Sort.",
+    "Add a sort for the records in the group."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/sections-of-a-grouped-report.svg",
+     "alt": "The parts of a grouped report from top to bottom: report header with the title, group header Wood, two records, group footer with total 36.00, group header Metal, one record, group footer with total 15.00, report footer with grand total 51.00",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Grouping by a primary key",
+     "why": "Every group has one record.",
+     "right": "Grouping by a category"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Group first, then sort inside the groups."
+   ]
+  },
+  {
+   "id": "group-totals-and-grand-totals",
+   "lesson": "group-totals-and-grand-totals",
+   "title": "Totals",
+   "intro": "<p>The section decides which records are added.</p>",
+   "terms": [
+    {
+     "term": "Group footer",
+     "say": "The section at the end of each group. It is the place for the total of the group."
+    },
+    {
+     "term": "Grand total",
+     "say": "The total of all the records. It goes in the report footer."
+    }
+   ],
+   "steps": [
+    "Open Design View and find the group footer.",
+    "Add a text box with =Sum([Field]).",
+    "Write a clear label beside it.",
+    "Do the same in the report footer.",
+    "Set the format."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "=Sum([Cost]) in the page footer",
+     "why": "It shows #Error.",
+     "right": "The group footer or the report footer"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "The same formula gives a group total in the group footer and a grand total in the report footer."
+   ]
+  },
+  {
+   "id": "tidy-the-page",
+   "lesson": "tidy-the-page",
+   "title": "Tidy the page",
+   "intro": "<p>A reader must understand the report without the database.</p>",
+   "terms": [],
+   "steps": [
+    "Change field names to clear words.",
+    "Make columns wide enough, but not too wide.",
+    "Show Yes/No fields as words.",
+    "Look at Print Preview."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/tidy-the-report.svg",
+     "alt": "Before: the headings are Workshop_Name and Paid, a name is cut off and there are ticks. After: the headings are Workshop and Payment, the name is whole and there are words",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Workshop_Name over a column",
+     "why": "It is a name for the database.",
+     "right": "Workshop"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Clear words over the columns, no values cut off, and words instead of ticks."
+   ]
+  },
+  {
+   "id": "a-title-that-changes",
+   "lesson": "a-title-that-changes",
+   "title": "A dynamic title",
+   "intro": "<p>A formula puts the answer in the title.</p>",
+   "terms": [
+    {
+     "term": "Dynamic title",
+     "say": "A title made by a formula. It changes with the answer that the user types."
+    }
+   ],
+   "steps": [
+    "Copy the question from the query, with the brackets.",
+    "Put a text box in the report header.",
+    "Type = and the words in quotation marks, then & and the question."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "[Enter town] in the title and [Enter the town] in the query",
+     "why": "Access asks twice.",
+     "right": "The same words in both"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Use exactly the same question in the title as in the query, or Access asks two times."
+   ]
+  },
+  {
+   "id": "one-page-wide-and-export",
+   "lesson": "one-page-wide-and-export",
+   "title": "Export",
+   "intro": "<p>Save the work in the format that the task asks for.</p>",
+   "terms": [
+    {
+     "term": "TXT file",
+     "say": "A plain text file. Access can put tabs or commas between the values."
+    },
+    {
+     "term": "RTF file",
+     "say": "A text file with fonts and tables that most word processors can open."
+    }
+   ],
+   "steps": [
+    "Check that the report is one page wide.",
+    "Choose the format.",
+    "Type the exact file name.",
+    "Open the file and look at it."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/which-file-for-the-task.svg",
+     "alt": "A table or query can go to a CSV file or a TXT file for another program. A report can go to an RTF file for a word processor or a PDF file to read and print",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "A report as a .csv file",
+     "why": "A .csv file is for data, not for a layout.",
+     "right": "The query as .csv, the report as .rtf or .pdf"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Check three things before you export: one page wide, the right format, the exact file name."
+   ]
+  }
+ ]
+}

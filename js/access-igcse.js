@@ -137,7 +137,10 @@
   var A = null;   // the helpers of access-course.js, from link()
 
   // "Total_Cost: [Days]*[Daily_Price]" -> {name, tree, text: the calculation as Access writes it, fields} or {bad}
+  var X = typeof window !== "undefined" ? function () { return window.AccessExtra; } : function () { return require("./access-advanced.js"); };   // Access Advanced: js/access-advanced.js
+  function adv() { return !!X() && X().isOn(); }
   function parseCalc(raw) {
+    if (adv()) { return X().parseCalc(raw); }
     var s = String(raw || "").trim(), at = s.search(/:/), name = at >= 0 ? s.slice(0, at).trim() : "", x = at >= 0 ? s.slice(at + 1).trim() : s, toks = [], i = 0, m, end = 0, re = /\s*(?:(\d+\.?\d*|\.\d+)|\[([^\]]+)\](?:[!.]\[([^\]]+)\])?|([A-Za-z_]\w*)|([-+*\/()]))/g, fields = [];
     if (!s) { return { bad: "Type a name, a colon and then the calculation, such as Total_Cost: [Days]*[Daily_Price]." }; }
     if (at < 0 && !/[-+*\/]/.test(s)) { return { bad: "Type a name, a colon and then the calculation, such as Total_Cost: [Days]*[Daily_Price]." }; }
@@ -195,6 +198,7 @@
     return x[0] === "+" ? a + b : x[0] === "-" ? a - b : x[0] === "*" ? a * b : a / b;
   }
   function calcOn(t, c) {   // a calculated field on this table -> {f: the field, get: function (values of a record)} or {bad}
+    if (adv()) { return X().calcOn(t, c); }
     var p = parseCalc(c.r !== undefined ? c.r : (c.f || "") + ": " + c.x), lost, kind;
     if (p.bad) { return p; }
     if (A.fieldAt(t, p.name || "Expr1") >= 0) { return { bad: "The table already has a field called " + p.name + ". Give the calculation a different name." }; }
@@ -212,7 +216,7 @@
     return Object.assign({}, t, { cc: cc, cn: t.fields.length, lock: true, hid: [], fields: t.fields.concat(all.map(function (x) { return x.f; })),
       rows: A.allRows(t).map(function (r) { return { k: r.k, from: r.from, parts: r.parts, v: r.v.concat(all.map(function (x) { return x.get(r.v); })) }; }) });
   }
-  function baseOf(st, q) { return q.tb.length > 1 ? A.joined(st, q) : A.tableOf(st, q.tb[0]); }
+  function baseOf(st, q) { return q.tb.length > 1 ? A.joined(st, q) : A.tableOf(st, q.tb[0]) || (adv() ? X().asTable(st, q.tb[0]) : null); }
   function calcField(st, q, c) { var x = q.tb.length ? calcOn(baseOf(st, q), c) : { bad: 1 }; return x.bad ? { n: c.f || "this field", t: "number", s: "Double", f: "" } : x.f; }   // for the criteria
   function calcText(c) { return c.r !== undefined ? c.r : c.f + ": " + c.x; }
   function setCalc(c, raw) {   // what was typed goes in the column -> "" or what to tell the learner
@@ -227,14 +231,20 @@
 
   var PARTS = [["rh", "Report Header"], ["ph", "Page Header"], ["de", "Detail"], ["pf", "Page Footer"], ["rf", "Report Footer"]];
   var HOW = { sum: "Sum", avg: "Avg", max: "Max", min: "Min", count: "Count" };
+  var GROUP = [["gh", "Group Header"], ["gf", "Group Footer"]];
+  function partsOf(r) { return r.grp && adv() ? [PARTS[0], PARTS[1], GROUP[0], PARTS[2], GROUP[1], PARTS[3], PARTS[4]] : PARTS; }
+  function partName(s) { return PARTS.concat(GROUP).filter(function (x) { return x[0] === s; })[0][1]; }
   function partKey(name) { return PARTS.filter(function (x) { return x[1] === name; })[0][0]; }
   function itemOf(x) { return x.source ? { k: "c", l: x.label || "", s: x.source, fm: x.format || "", p: x.decimals } : { k: "l", t: x.text, a: x.align || "left" }; }
   function readMoreReport(r, x) {
     r.m = { rh: (x.header || []).map(itemOf), ph: (x.pageHeader || []).map(itemOf), pf: (x.pageFooter || []).map(itemOf), rf: (x.footer || []).map(itemOf) };
+    if (x.groupHeader) { r.m.gh = x.groupHeader.map(itemOf); }
+    if (x.groupFooter) { r.m.gf = x.groupFooter.map(itemOf); }
     r.lay = x.layout || "tabular";
     if (x.labels) { r.lab = readLabels(x.labels); }
   }
   function parseControl(raw) {   // "=Avg([Daily_Price])" -> {how, field} or {bad}
+    if (adv()) { return X().parseControl(raw); }
     var s = String(raw || "").trim(), m;
     if (!s) { return { bad: "Type a formula, such as =Avg([Daily_Price])." }; }
     if (s.charAt(0) !== "=") { return { bad: "A formula on a report starts with =, such as =Avg([Daily_Price])." }; }
@@ -244,7 +254,8 @@
     if (m[3] && m[1].toLowerCase() !== "count") { return { bad: "Only Count works with *. " + HOW[m[1].toLowerCase()] + " needs a field name in square brackets." }; }
     return { how: HOW[m[1].toLowerCase()], field: m[2] || m[4] || "", text: "=" + HOW[m[1].toLowerCase()] + "(" + (m[3] ? "*" : "[" + (m[2] || m[4]) + "]") + ")" };
   }
-  function control(t, it, where) {   // -> {text: what the report shows, n: the value, type} for a calculated control
+  function control(t, it, where, rows) {   // -> {text: what the report shows, n: the value, type} for a calculated control. rows: the records of a group (Access Advanced)
+    if (adv()) { return X().control(t, it, where, rows); }
     var p = parseControl(it.s), i, list, f, n, type;
     if (p.bad) { return { text: "#Error", why: p.bad }; }
     if (where === "ph" || where === "pf") { return { text: "#Error", why: "A total cannot be in the page header or the page footer. Put it in the report footer." }; }
@@ -278,13 +289,15 @@
       if (col) {
         return '<table class="acc-rt" style="width:' + wide + 'ch">' + cols([left, wide - left]) + "<tbody>" + list.filter(function (l) { return l.k === "row"; }).map(function (l) { return l.c.map(function (c, n) { return '<tr class="acc-r-row' + (n === l.c.length - 1 ? " is-last" : "") + '">' + cell("th", n, esc(r.box[n].l)) + cell("td", n, value(c, n)) + "</tr>"; }).join(""); }).join("") + "</tbody></table>" + (foot ? items("rf") : "");
       }
-      return '<table class="acc-rt" style="width:' + wide + 'ch">' + cols(r.box.map(function (b) { return b.w + 2; })) + heads() + "<tbody>" + list.map(function (l) { return '<tr class="acc-r-' + l.k + '">' + l.c.map(function (c, n) { return cell("td", n, typeof c === "string" ? value(c, n) : ""); }).join("") + "</tr>"; }).join("") + (foot ? footRows() : "") + "</tbody></table>";
+      return '<table class="acc-rt" style="width:' + wide + 'ch">' + cols(r.box.map(function (b) { return b.w + 2; })) + heads() + "<tbody>" + list.map(function (l) { if (l.k === "gf") { return lineRows(r.m.gf, "gf", l.rows); } return '<tr class="acc-r-' + l.k + '">' + l.c.map(function (c, n) { return cell("td", n, typeof c === "string" ? value(c, n) : ""); }).join("") + "</tr>" + (l.k === "group" && r.m.gh ? lineRows(r.m.gh, "gh", l.rows) : ""); }).join("") + (foot ? footRows() : "") + "</tbody></table>";
     }
-    function footRows() {   // a calculated control stands under the column of its field, with its label on the left
-      return r.m.rf.map(function (it, k) {
+    function footRows() { return lineRows(r.m.rf, "rf"); }
+    function lineRows(list, where, rows) {   // a calculated control stands under the column of its field, with its label on the left
+      return list.map(function (it, k) {
         var c, n;
         if (it.k === "l") { return '<tr class="acc-r-foot' + (k ? "" : " is-first") + '"><td class="acc-rc is-' + it.a + '" colspan="' + r.box.length + '">' + esc(it.t) + "</td></tr>"; }
-        c = control(t, it, "rf"); n = r.box.map(function (b) { return A.same(b.f, c.field || ""); }).indexOf(true);
+        c = control(t, it, where, rows); n = r.box.map(function (b) { return A.same(b.f, c.field || ""); }).indexOf(true);
+        if (where === "gh" || !c.how && adv()) { return '<tr class="acc-r-foot' + (k || where === "gh" ? "" : " is-first") + '"><td class="acc-rc" colspan="' + r.box.length + '">' + (it.l ? esc(it.l) + " " : "") + "<b>" + esc(c.text) + "</b></td></tr>"; }
         if (n < 0) { n = r.box.length - 1; }
         return (n ? "" : '<tr class="acc-r-foot' + (k ? "" : " is-first") + '"><td class="acc-rc" colspan="' + r.box.length + '">' + esc(it.l) + "</td></tr>") + '<tr class="acc-r-foot' + (k || !n ? "" : " is-first") + '">' + (n ? '<td class="acc-rc is-right" colspan="' + n + '">' + esc(it.l) + "</td>" : "") + '<td class="acc-rc is-' + side[n] + '" data-total="' + k + '"><b>' + esc(c.text) + "</b></td>" + (n < r.box.length - 1 ? '<td class="acc-rc" colspan="' + (r.box.length - 1 - n) + '"></td>' : "") + "</tr>";
       }).join("");
@@ -295,7 +308,7 @@
     var each = r.m.ph.length + r.m.pf.length;
     used = 6 + r.m.rh.length + each;
     lines.forEach(function (l) {
-      var size = col ? (l.k === "row" ? r.box.length + 1 : 0) : l.k === "row" || l.k === "group" ? 1 : 0;
+      var size = col ? (l.k === "row" ? r.box.length + 1 : 0) : l.k === "row" ? 1 : l.k === "group" ? 1 + (r.m.gh || []).length : l.k === "gf" ? r.m.gf.length : 0;
       if (page.length && used + size + (l.k === "group" ? 1 : 0) > room) { pages.push(page); page = []; used = 2 + each; }
       page.push(l); used += size;
     });
@@ -359,6 +372,7 @@
       if (y.bad) { return [false, "a calculation with a mistake"]; }
       got = A.allRows(t).map(function (o) { return o.v; });
       got = got.concat(got.map(function (v, k) { return v.map(function (z, j) { return typeof z === "number" ? z * (1.5 + k * 0.25) + j : z; }); }));   // and with other numbers, so a lucky answer does not pass
+      if (adv()) { return [got.every(function (v) { var a = y.get(v), b = f.get(v); return typeof a === "number" && typeof b === "number" ? Math.abs(a - b) < 1e-5 * Math.max(1, Math.abs(b)) : a === b; }), c.field + ": " + x.x]; }
       return [got.every(function (v) { var a = toNum(y.get(v)), b = toNum(f.get(v)); return a === b || a !== null && b !== null && Math.abs(a - b) < 1e-5 * Math.max(1, Math.abs(b)); }), c.field + ": " + x.x];
     }
     if (/^(report_(text|calc|align|decimals|layout|format)|label_)/.test(c.type)) {
@@ -455,6 +469,7 @@
   }
   function addTotal(st, r, n, how) {   // the button Totals: a text box with no label, in the report footer
     var t = A.srcOf(st, r), f = t.fields[A.fieldAt(t, n)], w = { Sum: "Sum", Average: "Avg", "Count Records": "Count", Max: "Max", Min: "Min" }[how], b = r.box.filter(function (x) { return A.same(x.f, f.n); })[0] || {};
+    if (r.grp && adv()) { (r.m.gf = r.m.gf || []).push({ k: "c", l: "", s: w === "Count" ? "=Count(*)" : "=" + w + "([" + f.n + "])", fm: w === "Count" ? "" : b.fm !== undefined ? b.fm : f.f, p: w === "Count" ? undefined : b.p !== undefined ? b.p : f.p }); }   // Access puts a total under each group too
     r.m.rf.push({ k: "c", l: "", s: w === "Count" ? "=Count(*)" : "=" + w + "([" + f.n + "])", fm: w === "Count" ? "" : b.fm !== undefined ? b.fm : f.f, p: w === "Count" ? undefined : b.p !== undefined ? b.p : f.p });
   }
   function newLabels(st, of, o) {   // Create > Labels
@@ -495,7 +510,7 @@
   function queryProps(u, q, k) {   // Query Design > Property Sheet, for the selected column
     var c = q.cols[k], src, t, a, d, msg = u.message(), no = u.noChange();
     if (!c) { u.say("Click a column of the grid first. Then click Property Sheet.", true); return; }
-    if (c.x !== undefined) { t = calcField(u.st(), q, c); } else { src = A.tableOf(u.st(), c.t || q.tb[0]); t = src.fields[A.fieldAt(src, c.f)]; }
+    if (c.x !== undefined) { t = calcField(u.st(), q, c); } else { src = A.tableOf(u.st(), c.t || q.tb[0]) || X().asTable(u.st(), q.tb[0]); t = src.fields[A.fieldAt(src, c.f)]; }
     a = combo(u, NAMED[t.t] || [], c.fm !== undefined ? c.fm : "", "Format"); d = places(u, c.p);
     function yes() {
       var s = canon(t.t, a[1].value), bad = badFormat(t.t, s);
@@ -518,7 +533,7 @@
       return b;
     }
     function marks() { Array.prototype.forEach.call(wrap.querySelectorAll("[data-item]"), function (b) { var on = b.getAttribute("data-item") === u.sel.s + u.sel.i; b.classList.toggle("is-sel", on); b.setAttribute("aria-pressed", on ? "true" : "false"); }); Array.prototype.forEach.call(wrap.querySelectorAll(".acc-dbar"), function (b) { b.classList.toggle("is-on", b.getAttribute("data-s") === u.sel.s); }); }
-    (r.lab ? [["de", "Detail"]] : PARTS).forEach(function (p) {
+    (r.lab ? [["de", "Detail"]] : partsOf(r)).forEach(function (p) {
       var s = p[0], bar = u.button("acc-dbar", p[1], function () { pick(s, "", "The section " + p[1] + " is selected. Click Label or Text Box to put something in it."); }), area = u.el("div", "acc-darea"), row;
       bar.setAttribute("data-s", s);
       wrap.appendChild(bar);
@@ -532,7 +547,7 @@
             r.box.forEach(function (b, n) { var x = item(s, "c" + n, "is-" + side[n] + (s === "ph" ? " acc-dhead" : " acc-dfield"), (s === "ph" ? "" : r.lay === "columnar" ? b.l + "   " : "") + (s === "ph" ? b.l : b.f), (s === "ph" ? "The heading of " : "The text box ") + b.f); if (r.lay !== "columnar") { x.style.width = b.w + 2 + "ch"; } row.appendChild(x); });
             area.appendChild(row);
           }
-        } else { r.m[s].forEach(function (it, k) { area.appendChild(free(s, it, k)); }); }
+        } else { if (s === "gh") { area.appendChild(u.el("p", "acc-dnote", r.grp)); } (r.m[s] || []).forEach(function (it, k) { area.appendChild(free(s, it, k)); }); }
         if (s === "pf") { area.appendChild(u.el("p", "acc-dnote", "=Now()      =\"Page \" & [Page] & \" of \" & [Pages]")); }
         if (!area.children.length) { area.appendChild(u.el("p", "acc-dnote", "Nothing here yet")); }
       }
@@ -545,7 +560,7 @@
     panel(u, r);
   }
   function panel(u, r) {   // the Property Sheet of the selected item
-    var s = u.sel, p = u.panel, col = /^c\d+$/.test(s.i) ? r.box[+s.i.slice(1)] : null, it = !r.lab && typeof s.i === "number" ? r.m[s.s][s.i] : null, t = A.srcOf(u.st(), r), title = PARTS.filter(function (x) { return x[0] === s.s; })[0][1], k = s.i, c;
+    var s = u.sel, p = u.panel, col = /^c\d+$/.test(s.i) ? r.box[+s.i.slice(1)] : null, it = !r.lab && typeof s.i === "number" ? r.m[s.s][s.i] : null, t = A.srcOf(u.st(), r), title = partName(s.s), k = s.i, c;
     p.textContent = "";
     p.hidden = false;
     p.appendChild(u.el("p", "acc-propshead", "Property Sheet: " + (r.lab ? (k === "" ? "click a line" : "line " + (k + 1)) : s.i === "" ? "the section " + title : col ? col.f + " in the section " + title : (s.i === "t" ? "the title" : it.k === "l" ? "the label" : "the text box") + " in the section " + title)));
@@ -586,21 +601,21 @@
     if (it.k === "l") { line("Caption", text(it.t, true), "t", function (v) { return v.trim() ? set("t", function () { it.t = v.trim(); }, "The label is changed.") : "Type the words of the label."; }); align(it, it.a); gone("The label", function () { r.m[s.s].splice(k, 1); }); return; }
     line("Label", text(it.l, true), "l", function (v) { return set("l", function () { it.l = v.trim(); }, "The label is changed."); });
     line("Control Source", text(it.s, true), "s", function (v) { var x = parseControl(v); return x.bad || set("s", function () { it.s = x.text; }, "The formula is " + x.text + " now."); });
-    look(it, "number");
+    look(it, adv() && /date|now/i.test(it.s) ? "date" : "number");
     gone("The text box", function () { r.m[s.s].splice(k, 1); });
     c = control(t, it, s.s);
     if (c.why) { p.appendChild(u.el("p", "acc-propnote acc-rwide is-wide", c.why)); }
   }
   function askItem(u, r, kind) {   // Report Design > Controls > Label or Text Box
-    var isL = kind === "l", sec = u.choice(PARTS.filter(function (x) { return x[0] !== "de"; }).map(function (x) { return [x[0], x[1]]; }), u.sel && u.sel.s !== "de" ? u.sel.s : isL ? "pf" : "rf", "Section"), a = u.textField(isL ? "Words of the label" : "Label (the words beside it)", isL ? "" : "Text1:"), b = u.textField("Control Source (the formula)", ""), msg = u.message(), no = u.noChange();
+    var isL = kind === "l", sec = u.choice(partsOf(r).filter(function (x) { return x[0] !== "de"; }).map(function (x) { return [x[0], x[1]]; }), u.sel && u.sel.s !== "de" ? u.sel.s : isL ? "pf" : "rf", "Section"), a = u.textField(isL ? "Words of the label" : "Label (the words beside it)", isL ? "" : "Text1:"), b = u.textField("Control Source (the formula)", ""), msg = u.message(), no = u.noChange();
     a[1].maxLength = b[1].maxLength = 120;
     function yes() {
       var x = isL ? null : parseControl(b[1].value), v = a[1].value.trim(), s = sec.value;
       if (isL && !v) { msg.textContent = "Type the words of the label."; a[1].focus(); return; }
       if (x && x.bad) { msg.textContent = x.bad; b[1].focus(); return; }
       u.shut();
-      u.sel = { r: r.name, s: s, i: r.m[s].length };
-      u.repChange(function () { r.m[s].push(isL ? { k: "l", t: v, a: "left" } : { k: "c", l: v, s: x.text, fm: "" }); }, (isL ? "The label" : "The text box") + " is in the section " + PARTS.filter(function (y) { return y[0] === s; })[0][1] + ".");
+      u.sel = { r: r.name, s: s, i: (r.m[s] || []).length };
+      u.repChange(function () { (r.m[s] = r.m[s] || []).push(isL ? { k: "l", t: v, a: "left" } : { k: "c", l: v, s: x.text, fm: "" }); }, (isL ? "The label" : "The text box") + " is in the section " + partName(s) + ".");
     }
     u.ask(isL ? "Label" : "Text Box", [lineOf(u, "Section", sec), a[0]].concat(isL ? [] : [b[0]], msg), [u.button("quiz-button acc-ok", "OK", yes), u.button("quiz-button pdf-secondary acc-cancel", "Cancel", no)], u.escTo(no, yes));
     a[1].focus({ preventScroll: true });
@@ -717,8 +732,8 @@
   }
   function boxText(b, v) { return b.c === "radio" ? b.li.map(function (x, k) { return (v === k + 1 ? "\u25c9 " : "\u25cb ") + x; }).join("   ") : v + (b.c === "combo" ? "  \u25be" : ""); }
 
-  function link(kit) { A = kit; }
-  var api = { fieldPage: fieldPage, link: link, show: show, read: readMore, badFormat: badFormat, canon: canon, NAMED: NAMED, parseCalc: parseCalc, withCalc: withCalc, calcField: calcField, calcText: calcText, setCalc: setCalc,
+  function link(kit, more) { A = kit; if (X()) { X().link(Object.assign({}, kit, more), { MON: MON, toNum: toNum, fromNum: fromNum, findField: findField }); } }
+  var api = { baseOf: baseOf, fieldPage: fieldPage, link: link, show: show, read: readMore, badFormat: badFormat, canon: canon, NAMED: NAMED, parseCalc: parseCalc, withCalc: withCalc, calcField: calcField, calcText: calcText, setCalc: setCalc,
     readReport: readMoreReport, repHtml: repHtml, check: moreCheck, step: moreStep, control: control, parseControl: parseControl, tooLong: tooLong, combo: combo, fieldProps: fieldProps, queryProps: queryProps, drawDesign: drawDesign, askItem: askItem, columnPanel: columnPanel, labelWizard: labelWizard, addTotal: addTotal,
     askControl: askControl, askFonts: askFonts, askGap: askGap, dress: dress, boxText: boxText };
   if (typeof window !== "undefined") { window.AccessMore = api; }

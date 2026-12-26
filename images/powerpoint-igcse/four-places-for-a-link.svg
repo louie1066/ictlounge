@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A link on a slide can go to four places. Another slide: choose Place in This Document. A file or a website: choose Existing File or Web Page. A new email: choose E-mail Address</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="34" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Where can a link go?</text>
+  <rect x="14" y="172" width="200" height="136" rx="3" fill="#ffffff" stroke="#b7472a" stroke-width="4"/>
+  <text x="30" y="206" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Contact</text>
+  <text x="30" y="244" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve"><tspan fill="#0563c1" text-decoration="underline" font-weight="700">Click here</tspan></text>
+  <path d="M116 244l0 30l8 -7l7 15l8 -4l-7 -14l11 -1z" fill="#ffffff" stroke="#1e293b" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="312" y="54" width="314" height="90" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="330" y="92" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Another slide</text>
+  <text x="330" y="124" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Place in This Document</text>
+  <path d="M220 206L302 100" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="312" y="158" width="314" height="90" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="330" y="196" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">A file</text>
+  <text x="330" y="228" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Existing File or Web Page</text>
+  <path d="M220 228L302 204" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="312" y="262" width="314" height="90" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="330" y="300" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">A website</text>
+  <text x="330" y="332" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Existing File or Web Page</text>
+  <path d="M220 250L302 308" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="312" y="366" width="314" height="90" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="330" y="404" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">A new email</text>
+  <text x="330" y="436" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">E-mail Address</text>
+  <path d="M220 272L302 412" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+</svg>

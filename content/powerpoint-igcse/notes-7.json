@@ -1,0 +1,1615 @@
+{
+ "title": "Section 7 Notes: Showing and Printing",
+ "summary": "Detailed notes for PowerPoint for IGCSE ICT Section 7: presenter controlled and looped shows, slide timings, handouts, notes pages, hidden slides and the Evidence Document, with diagrams, slides to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "how-it-runs",
+   "lesson": "presenter-controlled-or-looped",
+   "title": "Presenter controlled or looped",
+   "intro": "<p>Read the task and look for the purpose. Is somebody there to speak?</p><ul><li><strong>Yes:</strong> presenter controlled. The speaker clicks. Notes help the speaker.</li><li><strong>No:</strong> a looped on-screen carousel. The slides change by themselves and start again.</li></ul>",
+   "terms": [
+    {
+     "term": "Purpose",
+     "say": "The reason for a presentation, such as to teach or to sell."
+    },
+    {
+     "term": "Presenter controlled",
+     "say": "A show where a person decides when the next slide comes."
+    },
+    {
+     "term": "Looped on-screen carousel",
+     "say": "A show that runs by itself and starts again after the last slide."
+    }
+   ],
+   "steps": [
+    "Find the words in the task that say where the show runs.",
+    "Is there a speaker? Choose <strong>Presented by a speaker</strong>, with no loop.",
+    "Is nobody there? Give every slide a time and choose the loop."
+   ],
+   "powerpoint": {
+    "path": "Slide Show > Set Up Slide Show > Presented by a speaker",
+    "note": "This is how a new presentation starts, so for a talk you often change nothing. Add <strong>notes</strong> for the speaker under the slide."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: look for the purpose",
+    "note": "Words like <strong>a speaker</strong>, <strong>a talk</strong> or <strong>a meeting</strong> mean presenter controlled. Words like <strong>a shop window</strong>, <strong>a waiting room</strong> or <strong>runs all day</strong> mean a loop."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/presenter-or-loop.svg",
+     "alt": "Is somebody there to speak? Yes: a presenter controlled show. The speaker clicks for the next slide, as in a talk or a lesson. No: a looped carousel. The slides change by themselves and start again, as in a shop window or a museum",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "It runs by itself",
+    "intro": "<p>Run the show and do nothing. Press <kbd>Esc</kbd> to stop it.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Lemon Tree Sweet Shop",
+       "subtitle": "Made by hand every morning",
+       "mov": {
+        "af": 2,
+        "nc": true
+       }
+      },
+      {
+       "layout": "content",
+       "title": "New this week",
+       "body": [
+        "Sour apple drops",
+        "Ginger fudge"
+       ],
+       "mov": {
+        "af": 2,
+        "nc": true
+       }
+      },
+      {
+       "layout": "content",
+       "title": "Try before you buy",
+       "body": [
+        "Ask for a free taste"
+       ],
+       "mov": {
+        "af": 2,
+        "nc": true
+       }
+      },
+      {
+       "layout": "content",
+       "title": "Come in",
+       "body": [
+        "We are open until six"
+       ],
+       "mov": {
+        "af": 2,
+        "nc": true
+       }
+      }
+     ],
+     "tools": [
+      "show",
+      "setup"
+     ],
+     "setup": {
+      "lp": true
+     }
+    },
+    "explain": [
+     "Each slide stays for 2 seconds.",
+     "After the last slide, the first one comes back.",
+     "This is right for a shop window, and wrong for a talk."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Making a loop for a talk",
+     "why": "The slides go on while the speaker is still talking.",
+     "right": "Presenter controlled: the speaker clicks"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Help the speaker",
+     "task": "<p>Priya gives this talk. Add these notes to slide 2: <strong>Show the bottle.</strong></p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Save Our Sea Birds",
+        "subtitle": "A talk by Priya"
+       },
+       {
+        "layout": "content",
+        "title": "What is the problem?",
+        "body": [
+         "Birds eat small pieces of plastic",
+         "They cannot feed their chicks"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What can you do?",
+        "body": [
+         "Pick up three things on every walk",
+         "Bring your own bottle"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "setup",
+       "notes"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Save Our Sea Birds",
+        "subtitle": "A talk by Priya"
+       },
+       {
+        "layout": "content",
+        "title": "What is the problem?",
+        "body": [
+         "Birds eat small pieces of plastic",
+         "They cannot feed their chicks"
+        ],
+        "notes": "Show the bottle."
+       },
+       {
+        "layout": "content",
+        "title": "What can you do?",
+        "body": [
+         "Pick up three things on every walk",
+         "Bring your own bottle"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The notes go in the box under the slide.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "No clock for a talk",
+     "task": "<p>These slides change by themselves, but there is a speaker. Take the time away from <strong>every</strong> slide. A click must change the slide.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Save Our Sea Birds",
+        "subtitle": "A talk by Priya",
+        "mov": {
+         "af": 3,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "What is the problem?",
+        "body": [
+         "Birds eat small pieces of plastic",
+         "They cannot feed their chicks"
+        ],
+        "mov": {
+         "af": 3,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "What can you do?",
+        "body": [
+         "Pick up three things on every walk",
+         "Bring your own bottle"
+        ],
+        "mov": {
+         "af": 3,
+         "nc": true
+        }
+       }
+      ],
+      "tools": [
+       "show",
+       "trans",
+       "tdur",
+       "tall",
+       "ttime"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Save Our Sea Birds",
+        "subtitle": "A talk by Priya"
+       },
+       {
+        "layout": "content",
+        "title": "What is the problem?",
+        "body": [
+         "Birds eat small pieces of plastic",
+         "They cannot feed their chicks"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What can you do?",
+        "body": [
+         "Pick up three things on every walk",
+         "Bring your own bottle"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Tick On Mouse Click, take the tick away from After, then Apply To All.</p>"
+    }
+   ],
+   "remember": [
+    "If somebody speaks, choose presenter controlled.",
+    "If nobody is there, choose a loop."
+   ]
+  },
+  {
+   "id": "timings",
+   "lesson": "slide-timings",
+   "title": "Slide timings",
+   "intro": "<p>The Transitions tab has two boxes with seconds.</p><ul><li><strong>Duration:</strong> how fast the slide comes in.</li><li><strong>After:</strong> how long the slide stays.</li></ul>",
+   "terms": [
+    {
+     "term": "Slide timing",
+     "say": "How many seconds a slide stays on the screen."
+    },
+    {
+     "term": "On Mouse Click",
+     "say": "The slide changes when you click."
+    },
+    {
+     "term": "After",
+     "say": "The setting that changes the slide by itself after the time you type."
+    }
+   ],
+   "steps": [
+    "Open the <strong>Transitions</strong> tab.",
+    "Take the tick away from <strong>On Mouse Click</strong>.",
+    "Tick <strong>After</strong> and type the time, such as 00:08.",
+    "Click <strong>Apply To All</strong>.",
+    "Look at every slide: does it have the time?"
+   ],
+   "powerpoint": {
+    "path": "Transitions > Timing > Advance Slide",
+    "note": "Take the tick away from <strong>On Mouse Click</strong>. Tick <strong>After</strong> and type the time as minutes and seconds: <strong>00:08</strong> is 8 seconds. Then click <strong>Apply To All</strong>. Apply To All copies the transition too."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: two boxes with seconds",
+    "note": "<strong>Duration</strong> and <strong>After</strong> are beside each other. If the task says how long each slide <strong>stays</strong>, use After."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/duration-and-after.svg",
+     "alt": "The Timing part of the Transitions tab has two boxes with seconds. Duration, here 1 second, is how fast the slide comes in. After, here 8 seconds, is how long the slide stays. On Mouse Click has no tick, and After has a tick",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A time under each slide",
+    "intro": "<p>Look at the small slides, then run the show.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Tonight at the Orchard Cinema",
+       "subtitle": "Films under the stars",
+       "mov": {
+        "af": 4,
+        "nc": true
+       }
+      },
+      {
+       "layout": "content",
+       "title": "Seven o'clock",
+       "body": [
+        "The Paper Dragon"
+       ],
+       "mov": {
+        "af": 2,
+        "nc": true
+       }
+      },
+      {
+       "layout": "content",
+       "title": "Nine o'clock",
+       "body": [
+        "Midnight Bakery"
+       ],
+       "mov": {
+        "af": 2,
+        "nc": true
+       }
+      },
+      {
+       "layout": "content",
+       "title": "Keep warm",
+       "body": [
+        "Rent a blanket at the gate"
+       ],
+       "mov": {
+        "af": 2,
+        "nc": true
+       }
+      }
+     ],
+     "tools": [
+      "show",
+      "trans",
+      "tdur",
+      "tall",
+      "ttime"
+     ]
+    },
+    "explain": [
+     "Slide 1 stays for 4 seconds.",
+     "The others stay for 2 seconds.",
+     "A click does nothing, because On Mouse Click is off."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing 8 in Duration",
+     "why": "The transition takes 8 seconds, and the slide still waits for a click.",
+     "right": "Type 8 in After"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Five seconds",
+     "task": "<p>Every slide changes by itself after <strong>5 seconds</strong>. A click may change it too, so leave On Mouse Click on.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tonight at the Orchard Cinema",
+        "subtitle": "Films under the stars"
+       },
+       {
+        "layout": "content",
+        "title": "Seven o'clock",
+        "body": [
+         "The Paper Dragon"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Nine o'clock",
+        "body": [
+         "Midnight Bakery"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Keep warm",
+        "body": [
+         "Rent a blanket at the gate"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "trans",
+       "tdur",
+       "tall",
+       "ttime"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tonight at the Orchard Cinema",
+        "subtitle": "Films under the stars",
+        "mov": {
+         "af": 5
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Seven o'clock",
+        "body": [
+         "The Paper Dragon"
+        ],
+        "mov": {
+         "af": 5
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Nine o'clock",
+        "body": [
+         "Midnight Bakery"
+        ],
+        "mov": {
+         "af": 5
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Keep warm",
+        "body": [
+         "Rent a blanket at the gate"
+        ],
+        "mov": {
+         "af": 5
+        }
+       }
+      ]
+     },
+     "explain": "<p>Tick After, type 5, then Apply To All.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Only the clock",
+     "task": "<p>Every slide changes after <strong>8 seconds</strong>, and <strong>not</strong> on a click.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Lemon Tree Sweet Shop",
+        "subtitle": "Made by hand every morning"
+       },
+       {
+        "layout": "content",
+        "title": "New this week",
+        "body": [
+         "Sour apple drops",
+         "Ginger fudge"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Try before you buy",
+        "body": [
+         "Ask for a free taste"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Come in",
+        "body": [
+         "We are open until six"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "trans",
+       "tdur",
+       "tall",
+       "ttime"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Lemon Tree Sweet Shop",
+        "subtitle": "Made by hand every morning",
+        "mov": {
+         "af": 8,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "New this week",
+        "body": [
+         "Sour apple drops",
+         "Ginger fudge"
+        ],
+        "mov": {
+         "af": 8,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Try before you buy",
+        "body": [
+         "Ask for a free taste"
+        ],
+        "mov": {
+         "af": 8,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Come in",
+        "body": [
+         "We are open until six"
+        ],
+        "mov": {
+         "af": 8,
+         "nc": true
+        }
+       }
+      ]
+     },
+     "explain": "<p>Take the tick away from On Mouse Click before you click Apply To All.</p>"
+    }
+   ],
+   "remember": [
+    "Duration is the speed of the transition.",
+    "After is how long the slide stays."
+   ]
+  },
+  {
+   "id": "the-loop",
+   "lesson": "a-looped-carousel",
+   "title": "A looped carousel",
+   "intro": "<p>Timings bring the show to the last slide. The loop brings it back to the first one. You need both.</p>",
+   "terms": [
+    {
+     "term": "Set Up Slide Show",
+     "say": "The box where you choose how the show runs."
+    },
+    {
+     "term": "Loop continuously until 'Esc'",
+     "say": "The setting that starts the show again after the last slide."
+    },
+    {
+     "term": "Browsed at a kiosk",
+     "say": "A full-screen show that always loops, for a screen in a public place."
+    }
+   ],
+   "steps": [
+    "Give every slide a time.",
+    "Choose <strong>Slide Show</strong> &gt; <strong>Set Up Slide Show</strong>.",
+    "Tick <strong>Loop continuously until 'Esc'</strong>, or choose <strong>Browsed at a kiosk</strong>.",
+    "Leave <strong>Using timings, if present</strong> on, and click <strong>OK</strong>.",
+    "Run the show until slide 1 comes back."
+   ],
+   "powerpoint": {
+    "path": "Slide Show > Set Up Slide Show",
+    "note": "Tick <strong>Loop continuously until 'Esc'</strong>, or choose <strong>Browsed at a kiosk (full screen)</strong>. A kiosk show always loops, and it does not listen to clicks. Leave Advance slides at <strong>Using timings, if present</strong>."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: every slide",
+    "note": "Click through all the thumbnails, or look at <strong>View</strong> &gt; <strong>Slide Sorter</strong>. The time is under each slide. One slide without a time stops the loop."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/a-loop-needs-two-things.svg",
+     "alt": "A loop needs two things. 1: a time on every slide, here 8 seconds on slides 1 to 4. 2: the loop. In the Set Up Show box, Loop continuously until Esc has a tick, so the show goes back to slide 1",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Turn the loop on",
+    "intro": "<p>The times are there, but the show ends. Turn on the loop in <strong>Set Up Slide Show</strong> and run it again.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Lemon Tree Sweet Shop",
+       "subtitle": "Made by hand every morning",
+       "mov": {
+        "af": 2,
+        "nc": true
+       }
+      },
+      {
+       "layout": "content",
+       "title": "New this week",
+       "body": [
+        "Sour apple drops",
+        "Ginger fudge"
+       ],
+       "mov": {
+        "af": 2,
+        "nc": true
+       }
+      },
+      {
+       "layout": "content",
+       "title": "Try before you buy",
+       "body": [
+        "Ask for a free taste"
+       ],
+       "mov": {
+        "af": 2,
+        "nc": true
+       }
+      },
+      {
+       "layout": "content",
+       "title": "Come in",
+       "body": [
+        "We are open until six"
+       ],
+       "mov": {
+        "af": 2,
+        "nc": true
+       }
+      }
+     ],
+     "tools": [
+      "show",
+      "trans",
+      "tdur",
+      "tall",
+      "ttime",
+      "setup"
+     ]
+    },
+    "explain": [
+     "Without the loop, the show ends after slide 4.",
+     "With the loop, slide 1 comes back.",
+     "A kiosk show also stops listening to clicks."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "One slide has no time",
+     "why": "The show waits there for a click, and nobody is there.",
+     "right": "Check the time under every slide"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The missing time",
+     "task": "<p>Slide 2 has no time. Give it <strong>4 seconds</strong>, not on a click, like the others.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Robot Club",
+        "subtitle": "Build one with us",
+        "mov": {
+         "af": 4,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "What we do",
+        "body": [
+         "We build small robots",
+         "We race them in May"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "When we meet",
+        "body": [
+         "Thursday after school",
+         "Room 12"
+        ],
+        "mov": {
+         "af": 4,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Join today",
+        "body": [
+         "Write your name on the list"
+        ],
+        "mov": {
+         "af": 4,
+         "nc": true
+        }
+       }
+      ],
+      "tools": [
+       "show",
+       "trans",
+       "tdur",
+       "tall",
+       "ttime",
+       "setup"
+      ],
+      "setup": {
+       "lp": true
+      },
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Robot Club",
+        "subtitle": "Build one with us",
+        "mov": {
+         "af": 4,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "What we do",
+        "body": [
+         "We build small robots",
+         "We race them in May"
+        ],
+        "mov": {
+         "af": 4,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "When we meet",
+        "body": [
+         "Thursday after school",
+         "Room 12"
+        ],
+        "mov": {
+         "af": 4,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Join today",
+        "body": [
+         "Write your name on the list"
+        ],
+        "mov": {
+         "af": 4,
+         "nc": true
+        }
+       }
+      ]
+     },
+     "explain": "<p>Apply To All also works, because all the slides need the same time.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Slower, please",
+     "task": "<p>People cannot read this carousel. Make every slide stay for <strong>6 seconds</strong>, not on a click.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tonight at the Orchard Cinema",
+        "subtitle": "Films under the stars",
+        "mov": {
+         "af": 1,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Seven o'clock",
+        "body": [
+         "The Paper Dragon"
+        ],
+        "mov": {
+         "af": 1,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Nine o'clock",
+        "body": [
+         "Midnight Bakery"
+        ],
+        "mov": {
+         "af": 1,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Keep warm",
+        "body": [
+         "Rent a blanket at the gate"
+        ],
+        "mov": {
+         "af": 1,
+         "nc": true
+        }
+       }
+      ],
+      "tools": [
+       "show",
+       "trans",
+       "tdur",
+       "tall",
+       "ttime",
+       "setup"
+      ],
+      "setup": {
+       "t": "kiosk",
+       "lp": true
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Tonight at the Orchard Cinema",
+        "subtitle": "Films under the stars",
+        "mov": {
+         "af": 6,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Seven o'clock",
+        "body": [
+         "The Paper Dragon"
+        ],
+        "mov": {
+         "af": 6,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Nine o'clock",
+        "body": [
+         "Midnight Bakery"
+        ],
+        "mov": {
+         "af": 6,
+         "nc": true
+        }
+       },
+       {
+        "layout": "content",
+        "title": "Keep warm",
+        "body": [
+         "Rent a blanket at the gate"
+        ],
+        "mov": {
+         "af": 6,
+         "nc": true
+        }
+       }
+      ]
+     },
+     "explain": "<p>Change one slide, then Apply To All.</p>"
+    }
+   ],
+   "remember": [
+    "A loop needs two things: a timing on every slide, and Loop continuously until 'Esc'."
+   ]
+  },
+  {
+   "id": "handouts",
+   "lesson": "handouts-two-slides-to-a-page",
+   "title": "Handouts",
+   "intro": "<p>A handout is for the audience. The task says how many slides go on each page, and if the page is portrait or landscape.</p>",
+   "terms": [
+    {
+     "term": "Print Layout",
+     "say": "The choice of what is on each printed page: slides, notes pages or handouts."
+    },
+    {
+     "term": "2 Slides",
+     "say": "The handout with two slides on each page."
+    },
+    {
+     "term": "Portrait",
+     "say": "The page is taller than it is wide."
+    },
+    {
+     "term": "Landscape",
+     "say": "The page is wider than it is tall."
+    }
+   ],
+   "steps": [
+    "Press <kbd>Ctrl</kbd> + <kbd>P</kbd>.",
+    "Click the box with <strong>Full Page Slides</strong>.",
+    "Under <strong>Handouts</strong>, choose <strong>2 Slides</strong>.",
+    "Choose <strong>Portrait Orientation</strong>.",
+    "Turn the pages of the preview, then print."
+   ],
+   "powerpoint": {
+    "path": "File > Print > Settings",
+    "win": "Ctrl + P",
+    "note": "Click the box that says <strong>Full Page Slides</strong>. Under <strong>Handouts</strong>, choose <strong>2 Slides</strong>. The orientation is in a box under it."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: read the layout in the task",
+    "note": "<strong>Handouts with 2 slides to a page</strong> is not the same as 3 Slides, and not the same as two pages. Look at the preview: two slides, one above the other."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/three-print-layouts.svg",
+     "alt": "Three print layouts. Full Page Slides: one big slide. Handouts, 2 Slides: two slides on each page, for the audience. Notes Pages: one slide with its notes, for the speaker. A portrait page is taller than it is wide. A landscape page is wider than it is tall",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Try the layouts",
+    "intro": "<p>Click <strong>Print</strong> and choose each layout once. Count the pages.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Cave Walk Safety",
+       "subtitle": "For new guides"
+      },
+      {
+       "layout": "content",
+       "title": "Before you go",
+       "body": [
+        "Count your group",
+        "Check every helmet"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "In the cave",
+       "body": [
+        "Stay on the path",
+        "Never walk alone"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "After the walk",
+       "body": [
+        "Count your group again"
+       ]
+      }
+     ],
+     "tools": [
+      "show",
+      "print"
+     ]
+    },
+    "explain": [
+     "Four slides make 4 full pages.",
+     "With 2 slides to a page, they make 2 pages.",
+     "Only 3 Slides has lines for writing."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Choosing 3 Slides because it looks nice",
+     "why": "The task says 2 slides to a page.",
+     "right": "Choose the number in the task"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fewer pages",
+     "task": "<p>A handout with 2 slides to a page should have only <strong>2 pages</strong>. Hide the slide <strong>Answers for the teacher</strong>, so that 4 slides are left.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Chess for Beginners",
+        "subtitle": "Six short lessons"
+       },
+       {
+        "layout": "content",
+        "title": "The board",
+        "body": [
+         "Eight rows of eight squares"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "How a knight moves",
+        "body": [
+         "Two squares, then one to the side"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Answers for the teacher",
+        "body": [
+         "Move the knight first"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Practise",
+        "body": [
+         "Play one game every day"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "print",
+       "hide",
+       "notes"
+      ],
+      "at": 4
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Chess for Beginners",
+        "subtitle": "Six short lessons"
+       },
+       {
+        "layout": "content",
+        "title": "The board",
+        "body": [
+         "Eight rows of eight squares"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "How a knight moves",
+        "body": [
+         "Two squares, then one to the side"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Answers for the teacher",
+        "body": [
+         "Move the knight first"
+        ],
+        "hidden": true
+       },
+       {
+        "layout": "content",
+        "title": "Practise",
+        "body": [
+         "Play one game every day"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Open Print after that, and turn off Print Hidden Slides to see the 2 pages.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "All of them",
+     "task": "<p>The slide <strong>In the cave</strong> is hidden, but it must be in the show and in the handout. Unhide it.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Cave Walk Safety",
+        "subtitle": "For new guides"
+       },
+       {
+        "layout": "content",
+        "title": "Before you go",
+        "body": [
+         "Count your group",
+         "Check every helmet"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "In the cave",
+        "body": [
+         "Stay on the path",
+         "Never walk alone"
+        ],
+        "hidden": true
+       },
+       {
+        "layout": "content",
+        "title": "After the walk",
+        "body": [
+         "Count your group again"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "print",
+       "hide",
+       "notes"
+      ],
+      "at": 3
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Cave Walk Safety",
+        "subtitle": "For new guides"
+       },
+       {
+        "layout": "content",
+        "title": "Before you go",
+        "body": [
+         "Count your group",
+         "Check every helmet"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "In the cave",
+        "body": [
+         "Stay on the path",
+         "Never walk alone"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "After the walk",
+        "body": [
+         "Count your group again"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The same button hides a slide and brings it back.</p>"
+    }
+   ],
+   "remember": [
+    "Choose Handouts, 2 Slides and Portrait Orientation.",
+    "Check the preview before you print."
+   ]
+  },
+  {
+   "id": "notes-pages",
+   "lesson": "notes-pages-and-hidden-slides",
+   "title": "Notes pages, and no hidden slides",
+   "intro": "<p>For the notes of one slide, you need the layout <strong>Notes Pages</strong> and the <strong>number</strong> of the slide. For everything without the hidden slides, turn off <strong>Print Hidden Slides</strong>.</p>",
+   "terms": [
+    {
+     "term": "Custom Range",
+     "say": "The print setting where you type the numbers of the slides you want."
+    },
+    {
+     "term": "Print Hidden Slides",
+     "say": "The setting that prints hidden slides too. Turn it off to leave them out."
+    }
+   ],
+   "steps": [
+    "Type the notes first. Check every word.",
+    "Press <kbd>Ctrl</kbd> + <kbd>P</kbd>.",
+    "Type the number of the slide in the <strong>Slides</strong> box.",
+    "Choose <strong>Notes Pages</strong> and look at the preview.",
+    "For the handout, go back to <strong>Print All Slides</strong> and turn off <strong>Print Hidden Slides</strong>."
+   ],
+   "powerpoint": {
+    "path": "File > Print > Settings",
+    "win": "Ctrl + P",
+    "note": "Type the number in the <strong>Slides</strong> box: the choice changes to <strong>Custom Range</strong>. Then choose <strong>Notes Pages</strong>. <strong>Print Hidden Slides</strong> is in the list of <strong>Print All Slides</strong>, and only when a slide is hidden."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: count the slides",
+    "note": "Seven slides and one of them is hidden? Then six slides are on the paper. Turn the pages in the preview and look for the hidden one."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/notes-and-hidden-slides.svg",
+     "alt": "Left: for the notes of slide 4, type 4 in the Slides box and choose Notes Pages. The result is one page with the slide and its notes. Right: Print Hidden Slides has no tick. Slide 4 is hidden, so slides 1, 2, 3 and 5 are on two pages",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Look for the hidden slide",
+    "intro": "<p>Click <strong>Print</strong>. Turn <strong>Print Hidden Slides</strong> off and on, and count the pages.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Chess for Beginners",
+       "subtitle": "Six short lessons"
+      },
+      {
+       "layout": "content",
+       "title": "The board",
+       "body": [
+        "Eight rows of eight squares"
+       ],
+       "notes": "Show the board."
+      },
+      {
+       "layout": "content",
+       "title": "Answers for the teacher",
+       "body": [
+        "Move the knight first"
+       ],
+       "hidden": true
+      },
+      {
+       "layout": "content",
+       "title": "Practise",
+       "body": [
+        "Play one game every day"
+       ]
+      }
+     ],
+     "tools": [
+      "show",
+      "print",
+      "hide",
+      "notes"
+     ]
+    },
+    "explain": [
+     "Slide 3 is hidden in the show.",
+     "On paper it is there, until you turn it off.",
+     "In the preview, the number 3 is then missing."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Printing notes pages of all the slides",
+     "why": "The task asked for one slide only.",
+     "right": "Type its number in the Slides box"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Exact notes",
+     "task": "<p>Add these notes to slide 3: <strong>Move a real knight.</strong></p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Chess for Beginners",
+        "subtitle": "Six short lessons"
+       },
+       {
+        "layout": "content",
+        "title": "The board",
+        "body": [
+         "Eight rows of eight squares"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "How a knight moves",
+        "body": [
+         "Two squares, then one to the side"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Answers for the teacher",
+        "body": [
+         "Move the knight first"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Practise",
+        "body": [
+         "Play one game every day"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "print",
+       "hide",
+       "notes"
+      ],
+      "at": 3
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Chess for Beginners",
+        "subtitle": "Six short lessons"
+       },
+       {
+        "layout": "content",
+        "title": "The board",
+        "body": [
+         "Eight rows of eight squares"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "How a knight moves",
+        "body": [
+         "Two squares, then one to the side"
+        ],
+        "notes": "Move a real knight."
+       },
+       {
+        "layout": "content",
+        "title": "Answers for the teacher",
+        "body": [
+         "Move the knight first"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Practise",
+        "body": [
+         "Play one game every day"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Copy the capital letter and the full stop too.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Notes and hide",
+     "task": "<p>Add the notes <strong>Count aloud.</strong> to slide 2, and hide slide 4.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Cave Walk Safety",
+        "subtitle": "For new guides"
+       },
+       {
+        "layout": "content",
+        "title": "Before you go",
+        "body": [
+         "Count your group",
+         "Check every helmet"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "In the cave",
+        "body": [
+         "Stay on the path",
+         "Never walk alone"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "After the walk",
+        "body": [
+         "Count your group again"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "print",
+       "hide",
+       "notes"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Cave Walk Safety",
+        "subtitle": "For new guides"
+       },
+       {
+        "layout": "content",
+        "title": "Before you go",
+        "body": [
+         "Count your group",
+         "Check every helmet"
+        ],
+        "notes": "Count aloud."
+       },
+       {
+        "layout": "content",
+        "title": "In the cave",
+        "body": [
+         "Stay on the path",
+         "Never walk alone"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "After the walk",
+        "body": [
+         "Count your group again"
+        ],
+        "hidden": true
+       }
+      ]
+     },
+     "explain": "<p>Open each slide first, then change it.</p>"
+    }
+   ],
+   "remember": [
+    "For notes, choose Notes Pages and type the slide number.",
+    "Then look: is Print Hidden Slides off?"
+   ]
+  },
+  {
+   "id": "evidence",
+   "lesson": "the-evidence-document",
+   "title": "The Evidence Document",
+   "intro": "<p>Some settings do not show on a slide. You prove them with a screenshot. Two questions decide the mark:</p><ul><li>Does it show the setting?</li><li>Can the examiner read it?</li></ul>",
+   "terms": [
+    {
+     "term": "Evidence Document",
+     "say": "A document where you put screenshots that prove what you did."
+    },
+    {
+     "term": "Screenshot",
+     "say": "A picture of what is on your screen."
+    },
+    {
+     "term": "Readable",
+     "say": "Big and clear enough to read."
+    }
+   ],
+   "steps": [
+    "Type your name, centre number and candidate number first.",
+    "Open the box with the setting, and choose the setting.",
+    "Take a screenshot of this box, before you click OK.",
+    "Paste it in the Evidence Document under the right step number.",
+    "Make it big enough to read, with a corner handle."
+   ],
+   "powerpoint": {
+    "win": "Windows + Shift + S",
+    "mac": "Command + Shift + 4",
+    "note": "Drag around the part that you need. On Windows, the picture is ready to paste with <kbd>Ctrl</kbd> + <kbd>V</kbd>. In PowerPoint and Word, you can also use <strong>Insert</strong> &gt; <strong>Screenshot</strong>."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: evidence that counts",
+    "note": "The examiner sees only your screenshot. If the setting is not in it, or is too small to read, you can lose the mark, even when your work was right."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/good-and-bad-evidence.svg",
+     "alt": "Two pages of an Evidence Document. The good one has the name, the centre number and the candidate number, and a big screenshot of the print settings: Handouts, 2 Slides, Portrait Orientation. The bad one has no name and no number, and its screenshot is too small to read",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Good evidence",
+    "intro": "<p>Each slide stands for one page of the document.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Step 9: loop",
+       "pics": [
+        {
+         "pic": "shotsetup",
+         "x": 6.94,
+         "y": 5.25,
+         "w": 20,
+         "h": 12.5,
+         "alt": "The Set Up Show box with the loop ticked"
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "show"
+     ]
+    },
+    "explain": [
+     "The step number is there.",
+     "You can see the box and the tick.",
+     "The words are easy to read."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A screenshot of the slide",
+     "why": "It does not show the setting.",
+     "right": "A screenshot of the box with the setting"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Your details",
+     "task": "<p>Finish the lines: the name is <strong>Zoe Lim</strong> and the centre number is <strong>ZZ003</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Evidence Document",
+        "body": [
+         "Name:",
+         "Centre number:"
+        ]
+       }
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Evidence Document",
+        "body": [
+         "Name: Zoe Lim",
+         "Centre number: ZZ003"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Type one space after each colon.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The wrong picture",
+     "task": "<p>This page should prove the <strong>loop</strong>, and nothing else. One of the two screenshots shows only a slide. Delete that one.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Step 9: loop",
+        "pics": [
+         {
+          "pic": "shotslide",
+          "x": 1.5,
+          "y": 7,
+          "w": 14.4,
+          "h": 9,
+          "alt": "A slide"
+         },
+         {
+          "pic": "shotsetup",
+          "x": 17.5,
+          "y": 7,
+          "w": 14.4,
+          "h": 9,
+          "alt": "The Set Up Show box"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "pic",
+       "size",
+       "place"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Step 9: loop",
+        "pics": [
+         {
+          "pic": "shotsetup",
+          "x": 17.5,
+          "y": 7,
+          "w": 14.4,
+          "h": 9,
+          "alt": "The Set Up Show box"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Click the screenshot and press Delete.</p>"
+    }
+   ],
+   "remember": [
+    "Put your name, centre number and candidate number in it first.",
+    "Each screenshot must show the setting and be readable."
+   ]
+  }
+ ]
+}

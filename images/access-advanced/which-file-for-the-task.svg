@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A table or query can go to a CSV file or a TXT file for another program. A report can go to an RTF file for a word processor or a PDF file to read and print</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Which file does the task need?</text>
+  <rect x="20" y="66" width="130" height="72" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="85" y="110" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Query</text>
+  <path d="M156 102H206" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="216" y="66" width="110" height="72" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="271" y="111" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">.csv</text>
+  <text x="342" y="110" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">commas, for other programs</text>
+  <rect x="20" y="164" width="130" height="72" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="85" y="208" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Query</text>
+  <path d="M156 200H206" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="216" y="164" width="110" height="72" rx="10" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="271" y="209" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">.txt</text>
+  <text x="342" y="208" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">plain text, with tabs</text>
+  <rect x="20" y="262" width="130" height="72" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="85" y="306" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Report</text>
+  <path d="M156 298H206" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="216" y="262" width="110" height="72" rx="10" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="271" y="307" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">.rtf</text>
+  <text x="342" y="306" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">for a word processor</text>
+  <rect x="20" y="360" width="130" height="72" rx="10" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="85" y="404" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Report</text>
+  <path d="M156 396H206" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="216" y="360" width="110" height="72" rx="10" fill="#f6dfe0" stroke="#a4373a" stroke-width="3"/>
+  <text x="271" y="405" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">.pdf</text>
+  <text x="342" y="404" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">to read and print</text>
+</svg>

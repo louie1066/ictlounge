@@ -1,0 +1,233 @@
+{
+ "title": "Section 4 Notes: Queries That Ask, and Smarter Calculations",
+ "summary": "Notes for Access Advanced Section 4: static and dynamic parameters, prompts, Like and Between, text and date functions, and IIf.",
+ "concepts": [
+  {
+   "id": "static-and-dynamic-parameters",
+   "lesson": "static-and-dynamic-parameters",
+   "title": "Kinds of queries",
+   "intro": "<p>A query can have one or more criteria, and the values can be fixed or asked for.</p>",
+   "terms": [
+    {
+     "term": "Simple query",
+     "say": "A query with one criterion, such as Town = Fenwick."
+    },
+    {
+     "term": "Complex query",
+     "say": "A query with two or more criteria, joined by AND, OR or NOT."
+    },
+    {
+     "term": "Static parameter",
+     "say": "A value that is typed in the design of the query. It is the same each time the query runs."
+    },
+    {
+     "term": "Dynamic parameter",
+     "say": "A value that the query asks for each time it runs."
+    }
+   ],
+   "steps": [
+    "Count the criteria: one is simple, two or more is complex.",
+    "Is the value always the same? Use a static parameter.",
+    "Is it different each time? Use a dynamic parameter."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/static-and-dynamic.svg",
+     "alt": "Static: the criteria Fenwick is in the design, so the result is always Fenwick. Dynamic: the criteria is a question, and the user types Ottery or Fenwick",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Ten queries for ten towns",
+     "why": "It is a lot of work, and a new town needs a new query.",
+     "right": "One query that asks for the town"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Static: the value is in the design. Dynamic: the query asks each time."
+   ]
+  },
+  {
+   "id": "ask-for-a-value",
+   "lesson": "ask-for-a-value",
+   "title": "Queries that ask",
+   "intro": "<p>A question in square brackets makes a query ask for a value.</p>",
+   "terms": [
+    {
+     "term": "Prompt",
+     "say": "The question in square brackets that the user sees, such as [Enter the town]."
+    },
+    {
+     "term": "Enter Parameter Value",
+     "say": "The box in which Access shows the prompt and waits for an answer."
+    }
+   ],
+   "steps": [
+    "Put the field in the grid.",
+    "Type a question in square brackets in the row Criteria.",
+    "Run the query and type an answer.",
+    "Test it with another answer."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/a-query-that-asks.svg",
+     "alt": "In the design grid, the criteria under Town is Enter the town in square brackets. Access shows a box with this question",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "[Town] as the question",
+     "why": "This is the name of a field, so Access asks nothing.",
+     "right": "[Enter the town]"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Type the question in square brackets in the row Criteria. Do not use the name of a field as the question."
+   ]
+  },
+  {
+   "id": "ask-for-a-range-or-part-of-a-word",
+   "lesson": "ask-for-a-range-or-part-of-a-word",
+   "title": "Ranges and parts of words",
+   "intro": "<p>Put prompts where values stand in Between and Like.</p>",
+   "terms": [],
+   "steps": [
+    "For a range: Between [First date] And [Last date].",
+    "For part of a word: Like \"*\" & [Enter a word] & \"*\".",
+    "Test it with an answer that you know."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/part-of-a-word.svg",
+     "alt": "Like, star in quotation marks, and, the question in square brackets, and, star in quotation marks. When the user types robot the criteria becomes star robot star",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Like \"*[Enter a word]*\"",
+     "why": "The question is inside the quotation marks.",
+     "right": "Like \"*\" & [Enter a word] & \"*\""
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "For part of a word, use Like \"*\" & [Enter a word] & \"*\". The stars go in quotation marks, the question does not."
+   ]
+  },
+  {
+   "id": "join-and-split-text",
+   "lesson": "join-and-split-text",
+   "title": "Text",
+   "intro": "<p>Join text with & and take parts of it with functions.</p>",
+   "terms": [
+    {
+     "term": "Function",
+     "say": "A ready-made calculation with a name and round brackets, such as Year([Joined])."
+    },
+    {
+     "term": "Concatenation",
+     "say": "Joining pieces of text to make one text, with the sign &."
+    }
+   ],
+   "steps": [
+    "Type the name of the new field and a colon.",
+    "Join the pieces with &.",
+    "Add spaces and commas between quotation marks.",
+    "Use Left, Right or Mid for a part of a text."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/join-text-with-an-ampersand.svg",
+     "alt": "First_Name Asha, and a space in quotation marks, and Last_Name Bell are joined with two ampersands to Asha Bell",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "[First_Name] & [Last_Name]",
+     "why": "The names stick together: AshaBell.",
+     "right": "[First_Name] & \" \" & [Last_Name]"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "& joins text. Put a space between quotation marks when you need one."
+   ]
+  },
+  {
+   "id": "dates-and-numbers",
+   "lesson": "dates-and-numbers",
+   "title": "Dates and numbers",
+   "intro": "<p>Functions count the time between dates and take parts of a date.</p>",
+   "terms": [
+    {
+     "term": "DateDiff",
+     "say": "A function that counts the years, months or days between two dates."
+    }
+   ],
+   "steps": [
+    "Choose the unit: \"d\", \"m\" or \"yyyy\".",
+    "Put the earlier date first.",
+    "Check one answer with a calendar."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "DateDiff(\"yyyy\",[Born],Date()) as an age",
+     "why": "It counts the changes of the year, not birthdays.",
+     "right": "Int((Date()-[Born])/365.25)"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "The unit comes first and in quotation marks: DateDiff(\"d\",[Start],[End])."
+   ]
+  },
+  {
+   "id": "decide-with-iif",
+   "lesson": "decide-with-iif",
+   "title": "Decisions",
+   "intro": "<p>IIf gives one of two answers.</p>",
+   "terms": [
+    {
+     "term": "IIf",
+     "say": "A function that tests something and gives one answer when it is true and another one when it is false."
+    }
+   ],
+   "steps": [
+    "Write the test.",
+    "Write the answer for true, and then for false.",
+    "Put commas between the three parts, and close the bracket.",
+    "Look at one record of each kind."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/how-iif-decides.svg",
+     "alt": "IIf tests Paid equals Yes. If it is true the answer is Come in, if it is false the answer is Please pay",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "IIf([Paid]=Yes,Paid,Open)",
+     "why": "The words have no quotation marks.",
+     "right": "IIf([Paid]=Yes,\"Paid\",\"Open\")"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "IIf(test, answer if true, answer if false). Put text answers in quotation marks."
+   ]
+  }
+ ]
+}

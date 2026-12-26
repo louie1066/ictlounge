@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340" width="480" height="340" font-family="Arial, Helvetica, sans-serif">
+  <title>A report with a heading for each category, its records and a total under each group</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="480" height="340" fill="#ffffff"/>
+  <rect x="80" y="10" width="320" height="320" rx="4" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="240" y="44" font-size="21" text-anchor="middle" fill="#a4373a" font-weight="700" xml:space="preserve">Workshops by category</text>
+  <rect x="94" y="60" width="292" height="30" rx="0" fill="#f6dfe0" stroke="#f6dfe0" stroke-width="2"/>
+  <text x="104" y="82" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Electronics</text>
+  <text x="120" y="114" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">First robot</text>
+  <text x="376" y="114" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">30.00</text>
+  <text x="120" y="140" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Light box</text>
+  <text x="376" y="140" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">18.00</text>
+  <path d="M296 150V150M290 150H380" stroke="#1e293b" stroke-width="2"/>
+  <text x="120" y="172" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Total</text>
+  <text x="376" y="172" font-size="18" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">48.00</text>
+  <rect x="94" y="192" width="292" height="30" rx="0" fill="#f6dfe0" stroke="#f6dfe0" stroke-width="2"/>
+  <text x="104" y="214" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Wood</text>
+  <text x="120" y="246" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Make a stool</text>
+  <text x="376" y="246" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">24.00</text>
+  <text x="120" y="272" font-size="18" text-anchor="start" fill="#1e293b" xml:space="preserve">Spoon carving</text>
+  <text x="376" y="272" font-size="18" text-anchor="end" fill="#1e293b" xml:space="preserve">12.00</text>
+  <path d="M296 150V150M290 282H380" stroke="#1e293b" stroke-width="2"/>
+  <text x="120" y="304" font-size="18" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Total</text>
+  <text x="376" y="304" font-size="18" text-anchor="end" fill="#1e293b" font-weight="700" xml:space="preserve">36.00</text>
+</svg>
