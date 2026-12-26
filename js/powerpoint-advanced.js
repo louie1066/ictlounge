@@ -14,7 +14,10 @@
       "hh", "hf", "hd", "hn" the handout master; "nz" the notes master; "sv": [["potx", "club"]] what was saved with another type. Slide: "lay" an own layout, "hb" Hide Background Graphics, "mst" another slide master.
       Lines: "[Insert Layout Photo Left: Picture Left, Text Right, Hide Background Graphics]", "[Layout Photo Left: Delete Text Right]" (also Insert, Rename, Hide Background Graphics on), "[Layout of slide 2: Photo Left (Picture Left, Text Right)]",
              "[Insert Slide Master Kids: Meadow]", "[Slide Master of slides 3 and 4: Kids (Meadow)]", "[Save as PowerPoint Template: club]".
-      Checks: "ownlayout": "is" the name, "ph", "hb", "slides"; "masters": "is": [["Kids", "meadow"]], "slides": [3, 4], "of": "Kids"; "savedas": "t", "n". */
+      Checks: "ownlayout": "is" the name, "ph", "hb", "slides"; "masters": "is": [["Kids", "meadow"]], "slides": [3, 4], "of": "Kids"; "savedas": "t", "n".
+   3. Shapes and pictures (Section 3). Object: "fk" kind of fill, "tr" Transparency, "sh" Shadow, "d3" 3-D effect; a picture: "br" and "ct" (percent), "rc" Recolor; the drawing "fishsvg" (an .svg file): "cv" Convert to Shape, "p1" and "p2" the colours of its parts.
+      Presentation: "ds" the default shape, "gl" Gridlines, "gd" Guides, "sp": [["png", "Turtle 1", "turtle"]] objects that were saved as a picture.
+      Lines: "[Format Painter, slide 1: from Rectangle 2 to Oval 3]", "[Set as Default Shape: Rectangle 2, slide 1]", "[Distribute on slide 1: Horizontally, Align to Slide]", "[Save as Picture, slide 1: Fish 1 as fish.png]". Checks: "spread" ("of", "way": h or v), "defshape" ("is"), "savedpic" ("t", "n"). */
 (function () {
   "use strict";
   var ROOT = typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}, NODE = typeof module !== "undefined" && typeof require === "function";
@@ -422,6 +425,123 @@
     return !l.length ? "Nothing is saved yet" : !hit.length ? "It is saved as " + typeName(l[l.length - 1][0]) + ", and not as " + typeName(c.t) : c.n && !hit.some(function (x) { return low(x[1]) === low(c.n); }) ? "The file is called " + hit[hit.length - 1][1] : "";
   };
 
-  M.adv = { SET: SET, PANES: PANES, set: set, pane: pane, sectionsOf: sectionsOf, setObj: setObj, setSlide: setSlide, get: get };
+  /* ---------- 3. Shapes and pictures ---------- */
+  var OWN = {};   // own kinds of object: {name, w, h, draw: function (p, w, h) -> the inside of an svg in a box of w x h cm, or html}
+  function own(key, name, w, h, draw) { OWN[key] = draw; M.CLIP_PICS[key] = [name, w, h]; }
+  DRAW.push(function (h, p) { return p.pic && OWN[p.pic] ? h.replace(/<img[^>]*>/, function (img) { return '<span class="ppa-art" role="img" aria-label="' + (/alt="([^"]*)"/.exec(img) || ["", ""])[1] + '">' + OWN[p.pic](p) + "</span>"; }).replace('class="ppt-pic', 'class="ppt-pic ppa-own') : h; });
+  function isShape(p) { return !!p.shape && !M.isLine(p) && p.shape !== "text"; }
+  function isPicture(p) { return !!p.pic && !OWN[p.pic]; }
+  var COLS = { orange: ["Orange", "#f59e0b"], red: ["Red", "#dc2626"], blue: ["Blue", "#2563eb"], green: ["Green", "#16a34a"], purple: ["Purple", "#7e22ce"], yellow: ["Yellow", "#fde047"], grey: ["Grey", "#94a3b8"] };
+  function colNames() { var o = {}; Object.keys(COLS).forEach(function (k) { o[k] = COLS[k][0]; }); return o; }
+  set("object", "fk", "Fill", { fits: isShape, v: { solid: "Solid fill", grad: "Gradient fill", waves: "Picture fill: Waves", wood: "Texture: Wood", canvas: "Texture: Canvas" }, d: "solid" });
+  set("object", "tr", "Transparency", { fits: isShape, num: [0, 100, 5, "%"], d: 0 });
+  set("object", "sh", "Shadow", { fits: function (p) { return isShape(p) || isPicture(p); }, v: { outer: "Outer", inner: "Inner", persp: "Perspective" } });
+  set("object", "d3", "3-D effect", { fits: isShape, v: { bevel: "Bevel", depth: "Depth", rot: "Rotation" } });
+  set("object", "br", "Brightness", { fits: isPicture, num: [-100, 100, 10, "%"], d: 0 });
+  set("object", "ct", "Contrast", { fits: isPicture, num: [-100, 100, 10, "%"], d: 0 });
+  set("object", "rc", "Recolor", { fits: isPicture, v: { gray: "Grayscale", wash: "Washout", bw: "Black and White", sepia: "Sepia" } });
+  set("object", "cv", "Convert to Shape", { fits: function (p) { return p.pic === "fishsvg"; }, tick: true });
+  set("object", "p1", "Colour of the body", { fits: function (p) { return p.pic === "fishsvg" && p.ad && p.ad.cv; }, v: colNames(), d: "orange" });
+  set("object", "p2", "Colour of the fins", { fits: function (p) { return p.pic === "fishsvg" && p.ad && p.ad.cv; }, v: colNames(), d: "orange" });
+  set("deck", "ds", "Default shape", { free: true });
+  set("deck", "gl", "Gridlines", { tick: true });
+  set("deck", "gd", "Guides", { tick: true });
+  set("deck", "sp", "Saved pictures", { free: true });
+  var made = 0;
+  DRAW.push(function (h, p) {
+    var a = p.ad, id, fill, defs = "", f;
+    if (!a) { return h; }
+    if (isShape(p) && (a.fk || a.tr)) {
+      id = "ppa" + (++made);
+      fill = (/ fill="(#[0-9a-f]+|none)"/i.exec(h) || ["", "none"])[1];
+      f = a.fk === "grad" ? '<linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + (fill === "none" ? "#156082" : fill) + '" stop-opacity="0.35"/><stop offset="1" stop-color="' + (fill === "none" ? "#156082" : fill) + '"/></linearGradient>' :
+        a.fk === "waves" ? '<pattern id="' + id + '" width="2.4" height="1.2" patternUnits="userSpaceOnUse"><rect width="2.4" height="1.2" fill="#0369a1"/><path d="M0 0.6Q0.6 0 1.2 0.6T2.4 0.6" fill="none" stroke="#bae6fd" stroke-width="0.16"/></pattern>' :
+          a.fk === "wood" ? '<pattern id="' + id + '" width="3" height="0.8" patternUnits="userSpaceOnUse"><rect width="3" height="0.8" fill="#8a5a2b"/><path d="M0 0.2C1 0 2 0.4 3 0.2M0 0.6C1 0.4 2 0.8 3 0.6" fill="none" stroke="#5c3a17" stroke-width="0.08"/></pattern>' :
+            a.fk === "canvas" ? '<pattern id="' + id + '" width="0.4" height="0.4" patternUnits="userSpaceOnUse"><rect width="0.4" height="0.4" fill="#57534e"/><path d="M0 0H0.4M0 0V0.4" stroke="#78716c" stroke-width="0.12"/></pattern>' : "";
+      if (f) { defs = "<defs>" + f + "</defs>"; h = h.replace(/ fill="(?:#[0-9a-f]+|none)"/i, ' fill="url(#' + id + ')"'); }
+      if (a.tr) { h = h.replace("<path ", '<path fill-opacity="' + (1 - a.tr / 100) + '" '); }
+      if (defs) { h = h.replace(/(<svg[^>]*>)/, "$1" + defs); }
+    }
+    if (isPicture(p) && (a.br || a.ct || a.rc)) {
+      f = (a.rc === "gray" ? "grayscale(1) " : a.rc === "sepia" ? "sepia(1) " : a.rc === "bw" ? "grayscale(1) contrast(8) " : a.rc === "wash" ? "opacity(0.3) " : "") + (a.br ? "brightness(" + (1 + a.br / 100) + ") " : "") + (a.ct ? "contrast(" + (1 + a.ct / 100) + ")" : "");
+      h = h.replace(/(<img[^>]* style=")/, "$1filter:" + f.trim() + ";");
+    }
+    return h;
+  });
+  own("fishsvg", "Fish drawing", 9, 6, function (p) {
+    var a = p.ad || {}, b = COLS[get(a, "p1")][1], f = COLS[get(a, "p2")][1];
+    return '<svg viewBox="0 0 90 60" preserveAspectRatio="none"><path d="M60 30L86 12V48Z" fill="' + f + '" stroke="#1f2937" stroke-width="2"/><path d="M30 14Q40 0 52 14Z" fill="' + f + '" stroke="#1f2937" stroke-width="2"/><ellipse cx="36" cy="31" rx="32" ry="19" fill="' + b + '" stroke="#1f2937" stroke-width="2"/><circle cx="18" cy="27" r="3.5" fill="#1f2937"/></svg>';
+  });
+  pane("effects", "Shape Format", "Format Shape", { on: "object", fits: isShape, keys: ["fk", "tr", "sh", "d3"] });
+  pane("picture", "Picture Format", "Format Picture", {
+    on: "object", fits: isPicture, keys: ["br", "ct", "rc", "sh"],
+    draw: function (a, body, i) { if (i >= 0 && a.here().pics[i]) { a.btn(a.row(body), "Reset Picture", function () { a.obj(i, { br: null, ct: null, rc: null, sh: null }, "The picture has its own colours again."); }); } }
+  });
+  pane("svg", "Graphics Format", "Graphics Format", { on: "object", fits: function (p) { return p.pic === "fishsvg"; }, hint: "An .svg drawing is one object, until you convert it.", keys: ["cv", "p1", "p2"] });
+  var LOOKS = ["fill", "line", "wt", "ts", "tc", "b"];
+  function lookOf(p) { var o = {}; LOOKS.forEach(function (k) { o[k] = p[k]; }); o.ad = {}; ["fk", "tr", "sh", "d3"].forEach(function (k) { if (p.ad && p.ad[k]) { o.ad[k] = p.ad[k]; } }); return o; }
+  function paint(s, from, to) { var l = s.pics.map(function (p) { return ppt().objName(p); }), a = s.pics[l.indexOf(from)]; if (!a || l.indexOf(to) < 0) { throw new Error("Something that is not on the slide: " + from + ", " + to); } return ppt().withPics(s, s.pics.map(function (p, i) { return i === l.indexOf(to) ? ppt().picWith(p, lookOf(a)) : p; })); }
+  pane("painter", "Format Painter", "Format Painter", {
+    on: "slide", hint: "Copy the look of one shape to another. The words, the size and the place stay.",
+    draw: function (a, body) {
+      var l = a.here().pics.filter(isShape).map(function (p) { return ppt().objName(p); }), now = a.kit.at();
+      if (l.length < 2) { body.appendChild(a.elx("p", "ppa-hint", "You need two shapes on this slide.")); return; }
+      var from = a.field(body, "Take the look of", a.select(l.map(function (n) { return [n, n]; }), now && now.shape && l.indexOf(ppt().objName(now)) >= 0 ? ppt().objName(now) : a.kit.cfg._from || l[0])), to = a.field(body, "Give it to", a.select(l.map(function (n) { return [n, n]; }), l[1]));
+      from.setAttribute("data-set", "from"); to.setAttribute("data-set", "to");
+      a.btn(a.row(body), "Paint", function () { var at = a.st().at; a.kit.cfg._from = from.value; if (from.value === to.value) { a.say("Choose two different shapes.", true); return; } a.putSlides(a.st().slides.map(function (s, i) { return i === at ? paint(s, from.value, to.value) : s; }), to.value + " has the look of " + from.value + " now."); });
+    }
+  });
+  var defShape = null;
+  old.fresh = M.fresh;
+  M.fresh = function (o) { return defShape && o.shape !== "text" && !M.isLine(o) ? Object.assign({}, defShape) : old.fresh(o); };
+  pane("default", "Set as Default", "Set as Default Shape", {
+    on: "object", fits: isShape, hint: "New shapes in this presentation will look like this one. The shapes that are there do not change.",
+    draw: function (a, body, i) { var p = a.here().pics[i]; if (p && isShape(p)) { a.btn(a.row(body), "Set as Default Shape", function () { a.putDeck({ ds: lookOf(p) }, "New shapes will look like " + ppt().objName(p) + "."); }); } if (get(a.deck(), "ds")) { body.appendChild(a.elx("p", "ppa-hint", "A default shape is set. Insert a shape to see it.")); } }
+  });
+  old.deckLook3 = M.deckLook;
+  M.deckLook = function (root, st, slideEl, s) { defShape = get(deckAd(st), "ds"); old.deckLook3(root, st, slideEl, s); };
+  pane("view", "Show", "Show gridlines and guides", { on: "deck", hint: "These lines help you to line things up. They are never in the slide show or on paper.", keys: ["gl", "gd"] });
+  function spread(s, way) {   // Distribute with Align to Slide: the same space between the shapes, and at the two edges of the slide
+    var size = way === "h" ? ["x", "w", 33.87] : ["y", "h", 19.05], l = s.pics.map(function (p, i) { return i; }).filter(function (i) { return !M.isLine(s.pics[i]) && !s.pics[i].table && !s.pics[i].chart; }).sort(function (a, b) { return s.pics[a][size[0]] - s.pics[b][size[0]]; }), sum = l.reduce(function (n, i) { return n + s.pics[i][size[1]]; }, 0), gap = (size[2] - sum) / (l.length + 1), at = gap, set1 = {};
+    l.forEach(function (i) { set1[i] = at; at += s.pics[i][size[1]] + gap; });
+    return ppt().withPics(s, s.pics.map(function (p, i) { var c = {}; if (!(i in set1)) { return p; } c[size[0]] = set1[i]; return ppt().picWith(p, c); }));
+  }
+  pane("arrange", "Align to Slide", "Align: Align to Slide", {
+    on: "slide", hint: "All the shapes and pictures of this slide get the same space, also at the edges.",
+    draw: function (a, body) { var row = a.row(body); [["Distribute Horizontally", "h"], ["Distribute Vertically", "v"]].forEach(function (x) { a.btn(row, x[0], function () { var at = a.st().at; a.putSlides(a.st().slides.map(function (s, i) { return i === at ? spread(s, x[1]) : s; }), x[0] + ", on the slide."); }); }); }
+  });
+  pane("savepic", "Save as Picture", "Save as Picture", {
+    on: "object", hint: "Right-click an object in PowerPoint to find this command.",
+    draw: function (a, body, i) {
+      var p = a.here().pics[i], cfg = a.kit.cfg, t, n, list = (get(a.deck(), "sp") || []).slice();
+      if (!p) { return; }
+      t = a.field(body, "Save as type", a.select([["png", "PNG (*.png)"], ["jpg", "JPEG (*.jpg)"], ["gif", "GIF (*.gif)"], ["bmp", "Bitmap (*.bmp)"]], cfg._pt || "png")); n = a.field(body, "File name", a.input("text", cfg._pn || "Picture1", { maxLength: 40 }));
+      t.setAttribute("data-set", "sptype"); n.setAttribute("data-set", "spname");
+      t.onchange = function () { cfg._pt = t.value; }; n.oninput = function () { cfg._pn = n.value; };
+      a.btn(a.row(body), "Save", function () { var name = n.value.trim().replace(/\.[a-z]{3}$/i, ""); if (!name) { a.say("Type a file name first.", true); return; } cfg._pn = ""; a.putDeck({ sp: list.concat([[t.value, ppt().objName(p), name]]) }, name + "." + t.value + " is saved."); }, "spsave");
+      if (list.length) { var ul = a.elx("ul", "ppa-list"); list.forEach(function (x) { ul.appendChild(a.elx("li", null, x[2] + "." + x[0] + ": " + x[1])); }); body.appendChild(ul); }
+    }
+  });
+  STEPS.push(function (l) {
+    var m = /^\[Format Painter, slide (\d+): from (.+) to (.+)\]$/.exec(l), d = /^\[Distribute on slide (\d+): (Horizontally|Vertically), Align to Slide\]$/.exec(l);
+    return m ? function (slides) { return slides.map(function (s, i) { return i === m[1] - 1 ? paint(s, m[2], m[3]) : s; }); } : d ? function (slides) { return slides.map(function (s, i) { return i === d[1] - 1 ? spread(s, d[2] === "Vertically" ? "v" : "h") : s; }); } : null;
+  });
+  DIDS.push(function (l) {
+    var m = /^\[Set as Default Shape: (.+), slide (\d+)\]$/.exec(l), p = /^\[Save as Picture, slide \d+: (.+) as (.+)\.(png|jpg|gif|bmp)\]$/.exec(l);
+    return m ? function (slides, did) { return { ad: Object.assign({}, did.ad, { ds: lookOf(slides[m[2] - 1].pics.filter(function (o) { return ppt().objName(o) === m[1]; })[0]) }) }; } :
+      p ? function (slides, did) { return { ad: Object.assign({}, did.ad, { sp: ((did.ad || {}).sp || []).concat([[p[3], p[1], p[2]]]) }) }; } : null;
+  });
+  M.checks.spread = function (c, st, t) {
+    var s = st.slides[c.slide - 1], k = c.way === "v" ? ["y", "h", 19.05] : ["x", "w", 33.87], l = t.find(s, c.of).map(function (i) { return s.pics[i]; }).sort(function (a, b) { return a[k[0]] - b[k[0]]; }), at = 0, gaps = [];
+    if (l.length < (c.min || 2)) { return "The objects are not all on slide " + c.slide; }
+    l.forEach(function (p) { gaps.push(p[k[0]] - at); at = p[k[0]] + p[k[1]]; });
+    gaps.push(k[2] - at);
+    if (!c.edges) { gaps = gaps.slice(1, -1); }
+    return Math.max.apply(null, gaps) - Math.min.apply(null, gaps) > 0.3 ? "The spaces are not the same yet: the smallest is " + Math.min.apply(null, gaps).toFixed(1) + " cm and the biggest is " + Math.max.apply(null, gaps).toFixed(1) + " cm" : "";
+  };
+  M.checks.defshape = function (c, st) { var d = get(deckAd(st), "ds"), P = ppt().PAINTS, bad = ""; if (!d) { return "There is no default shape yet"; } Object.keys(c.is).some(function (k) { bad = d[k] !== c.is[k] ? "The default shape has " + (k === "fill" ? "the fill " + (d.fill ? P[d.fill][0] : "none") : "another look") : ""; return !!bad; }); return bad; };
+  M.checks.savedpic = function (c, st) { var l = get(deckAd(st), "sp") || [], hit = l.filter(function (x) { return x[0] === c.t && x[1].indexOf(c.of || "") === 0; }), low = function (x) { return String(x).toLowerCase().replace(/[ _-]+/g, " "); }; return !l.length ? "Nothing is saved as a picture yet" : !hit.length ? "The last picture is " + l[l.length - 1][1] + " as ." + l[l.length - 1][0] : hit.some(function (x) { return low(x[2]) === low(c.n); }) ? "" : "The file is called " + hit[hit.length - 1][2]; };
+
+  M.adv = { own: own, OWN: OWN, COLS: COLS, SET: SET, PANES: PANES, set: set, pane: pane, sectionsOf: sectionsOf, setObj: setObj, setSlide: setSlide, get: get };
   if (NODE) { module.exports = M; }
 }());

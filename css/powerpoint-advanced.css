@@ -38,3 +38,17 @@
 [class*="ppa-acc1-"] .ppt-shape path[fill="#156082"] { fill: var(--ppa-acc); }
 .ppa-txt2-red { --ppa-txt: #7f1d1d; } .ppa-txt2-orange { --ppa-txt: #9a3412; } .ppa-txt2-green { --ppa-txt: #166534; } .ppa-txt2-purple { --ppa-txt: #6b21a8; } .ppa-txt2-blue { --ppa-txt: #1e40af; } .ppa-txt2-pink { --ppa-txt: #9d174d; }
 [class*="ppa-txt2-"] .ppt-box-title, [class*="ppa-txt2-"] .ppt-box-title .wd-page { color: var(--ppa-txt); }
+
+/* 3. Shapes and pictures */
+.ppa-art, .ppa-art > svg { display: block; width: 100%; height: 100%; }
+.lesson .ppa-art > svg { max-width: none; }
+.ppa-sh-outer { overflow: visible; filter: drop-shadow(0.35cqw 0.45cqw 0.35cqw rgba(0, 0, 0, 0.55)); }
+.ppa-sh-persp { overflow: visible; filter: drop-shadow(1.4cqw 1.1cqw 0.6cqw rgba(0, 0, 0, 0.35)); }
+.ppa-sh-inner::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0.4cqw 0.5cqw 0.8cqw rgba(0, 0, 0, 0.6); pointer-events: none; }
+.ppt-sh-oval.ppa-sh-inner::after { border-radius: 50%; }
+.ppa-d3-bevel::before { content: ""; position: absolute; z-index: 1; inset: 0; border: 0.7cqw solid; border-color: rgba(255, 255, 255, 0.6) rgba(0, 0, 0, 0.35) rgba(0, 0, 0, 0.35) rgba(255, 255, 255, 0.6); pointer-events: none; }
+.ppt-sh-oval.ppa-d3-bevel::before { border-radius: 50%; }
+.ppa-d3-depth { overflow: visible; filter: drop-shadow(0.35cqw 0.35cqw 0 #334155) drop-shadow(0.35cqw 0.35cqw 0 #334155) drop-shadow(0.35cqw 0.35cqw 0 #334155); }
+.ppa-d3-rot { transform: perspective(60cqw) rotateY(32deg); }
+.ppa-gl-true .ppt-slide.is-live::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; background: repeating-linear-gradient(90deg, rgba(100, 116, 139, 0.35) 0 1px, transparent 1px 5.9%), repeating-linear-gradient(0deg, rgba(100, 116, 139, 0.35) 0 1px, transparent 1px 10.5%); }
+.ppa-gd-true .ppt-slide.is-live::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 3; background: linear-gradient(#c2410c, #c2410c) 50% 0 / 2px 100% no-repeat, linear-gradient(#c2410c, #c2410c) 0 50% / 100% 2px no-repeat; }

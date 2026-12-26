@@ -376,6 +376,107 @@ def looks(d, data, slides):
 DECK.append(looks)
 
 
+# Section 3: fills, effects, picture colours, and the fish drawing
+def png(svg, wide=900):
+    import io
+    return io.BytesIO(subprocess.run(["rsvg-convert", "-w", str(wide)], input=svg.encode(), capture_output=True, check=True).stdout)
+
+
+def fish_svg(body="#f59e0b", fins="#f59e0b"):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 60" width="900" height="600"><path d="M60 30L86 12V48Z" fill="{fins}" stroke="#1f2937" stroke-width="2"/><path d="M30 14Q40 0 52 14Z" fill="{fins}" stroke="#1f2937" stroke-width="2"/>'
+            f'<ellipse cx="36" cy="31" rx="32" ry="19" fill="{body}" stroke="#1f2937" stroke-width="2"/><circle cx="18" cy="27" r="3.5" fill="#1f2937"/></svg>')
+
+
+FISH = {"orange": "#f59e0b", "red": "#dc2626", "blue": "#2563eb", "green": "#16a34a", "purple": "#7e22ce", "yellow": "#fde047", "grey": "#94a3b8"}
+
+
+def fish(s, p):
+    a = p.get("ad", {})
+    x, y, w, h = p["x"], p["y"], p["w"], p["h"]
+    body, fins = FISH[a.get("p1", "orange")], FISH[a.get("p2", "orange")]
+    if not a.get("cv"):   # a real .svg picture, with a .png for older programs
+        from pptx.opc.package import Part
+        from pptx.opc.packuri import PackURI
+        o = s.shapes.add_picture(png(fish_svg()), Cm(x), Cm(y), Cm(w), Cm(h))
+        n = len(list(s.part.package.iter_parts()))
+        part = Part(PackURI(f"/ppt/media/drawing{n}.svg"), "image/svg+xml", s.part.package, fish_svg().encode())
+        rid = s.part.relate_to(part, "http://schemas.openxmlformats.org/officeDocument/2006/relationships/image")
+        blip = o._element.find(".//" + qn("a:blip"))
+        blip.append(etree.fromstring('<a:extLst xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:ext uri="{96DAC541-7B7A-43D3-8B79-37D633B846F1}"><asvg:svgBlip xmlns:asvg="http://schemas.microsoft.com/office/drawing/2016/SVG/main" '
+                                     f'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="{rid}"/></a:ext></a:extLst>'))
+        return o
+    g = s.shapes.add_group_shape()
+    u = lambda v, k: Cm((x if k == "x" else y) + v / (90 if k == "x" else 60) * (w if k == "x" else h))   # noqa: E731
+    for pts, col, nm in (([(60, 30), (86, 12), (86, 48)], fins, "Tail"), ([(30, 14), (41, 5), (52, 14)], fins, "Fin")):
+        b = g.shapes.build_freeform(u(pts[0][0], "x"), u(pts[0][1], "y"), scale=1.0)
+        b.add_line_segments([(u(a1, "x"), u(b1, "y")) for a1, b1 in pts[1:]], close=True)
+        f = b.convert_to_shape()
+        f.name = nm
+        f.fill.solid()
+        f.fill.fore_color.rgb = RGBColor.from_string(col[1:].upper())
+    for cx, cy, rx, ry, col, nm in ((36, 31, 32, 19, body, "Body"), (18, 27, 3.5, 3.5, "#1f2937", "Eye")):
+        f = g.shapes.add_shape(MSO_SHAPE.OVAL, u(cx - rx, "x"), u(cy - ry, "y"), Cm(2 * rx / 90 * w), Cm(2 * ry / 60 * h))
+        f.name = nm
+        f.fill.solid()
+        f.fill.fore_color.rgb = RGBColor.from_string(col[1:].upper())
+    return g
+
+
+OWN["fishsvg"] = fish
+WOOD = '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="32" viewBox="0 0 60 16"><rect width="60" height="16" fill="#8a5a2b"/><path d="M0 4C20 0 40 8 60 4M0 12C20 8 40 16 60 12" fill="none" stroke="#5c3a17" stroke-width="2"/></svg>'
+CANVAS = '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 4 4"><rect width="4" height="4" fill="#57534e"/><path d="M0 0H4M0 0V4" stroke="#78716c" stroke-width="1.2"/></svg>'
+WAVES = '<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 48 24"><rect width="48" height="24" fill="#0369a1"/><path d="M0 4Q4 0 8 4T16 4T24 4T32 4T40 4T48 4M0 12Q4 8 8 12T16 12T24 12T32 12T40 12T48 12M0 20Q4 16 8 20T16 20T24 20T32 20T40 20T48 20" fill="none" stroke="#bae6fd" stroke-width="1.2"/></svg>'
+
+
+def effects(o, p, s, d, all_):
+    a = p.get("ad") or {}
+    if not a or p.get("chart") or p.get("table"):
+        return
+    pr = o._element.find(qn("p:spPr"))
+    if pr is None:
+        return
+    fill = PAINTS.get(p.get("fill") or "teal")
+    kids = {k: pr.find(qn("a:" + k)) for k in ("solidFill", "noFill", "ln")}
+
+    def new_fill(xml):
+        for k in ("solidFill", "noFill"):
+            if kids[k] is not None:
+                pr.remove(kids[k])
+        el = etree.fromstring(xml)
+        (kids["ln"].addprevious(el) if kids["ln"] is not None else pr.append(el))
+        return el
+    alpha = f'<a:alpha val="{round(1000 * (100 - a["tr"]))}"/>' if a.get("tr") else ""
+    if a.get("fk") == "grad":
+        new_fill(f'<a:gradFill {PNS} rotWithShape="1"><a:gsLst><a:gs pos="0"><a:srgbClr val="{fill}"><a:lumMod val="40000"/><a:lumOff val="60000"/>{alpha}</a:srgbClr></a:gs><a:gs pos="100000"><a:srgbClr val="{fill}">{alpha}</a:srgbClr></a:gs></a:gsLst><a:lin ang="5400000" scaled="0"/></a:gradFill>')
+    elif a.get("fk") in ("wood", "canvas", "waves"):
+        _, rid = s.part.get_or_add_image_part(png({"wood": WOOD, "canvas": CANVAS, "waves": WAVES}[a["fk"]], 480 if a["fk"] == "waves" else 120))
+        how = "<a:stretch><a:fillRect/></a:stretch>" if a["fk"] == "waves" else '<a:tile tx="0" ty="0" sx="100000" sy="100000" flip="none" algn="tl"/>'
+        new_fill(f'<a:blipFill {PNS} dpi="0" rotWithShape="1"><a:blip r:embed="{rid}"/><a:srcRect/>{how}</a:blipFill>')
+    elif alpha:
+        new_fill(f'<a:solidFill {PNS}><a:srgbClr val="{fill}">{alpha}</a:srgbClr></a:solidFill>')
+    shadow = {"outer": '<a:outerShdw blurRad="50800" dist="38100" dir="2700000" algn="tl" rotWithShape="0"><a:prstClr val="black"><a:alpha val="40000"/></a:prstClr></a:outerShdw>', "inner": '<a:innerShdw blurRad="63500" dist="50800" dir="2700000"><a:prstClr val="black"><a:alpha val="50000"/></a:prstClr></a:innerShdw>',
+              "persp": '<a:outerShdw blurRad="76200" dir="13500000" sy="23000" kx="1200000" algn="br" rotWithShape="0"><a:prstClr val="black"><a:alpha val="20000"/></a:prstClr></a:outerShdw>'}.get(a.get("sh"))
+    if shadow:
+        pr.append(etree.fromstring(f"<a:effectLst {PNS}>{shadow}</a:effectLst>"))
+    if a.get("d3") == "bevel":
+        pr.append(etree.fromstring(f'<a:sp3d {PNS}><a:bevelT w="139700" h="139700"/></a:sp3d>'))
+    elif a.get("d3") in ("depth", "rot"):
+        cam = "perspectiveContrastingRightFacing" if a["d3"] == "rot" else "isometricOffAxis1Right"
+        pr.append(etree.fromstring(f'<a:scene3d {PNS}><a:camera prst="{cam}"/><a:lightRig rig="threePt" dir="t"/></a:scene3d>'))
+        if a["d3"] == "depth":
+            pr.append(etree.fromstring(f'<a:sp3d {PNS} extrusionH="254000"/>'))
+    blip = o._element.find(".//" + qn("a:blip")) if p.get("pic") else None
+    if blip is not None and p["pic"] not in OWN:
+        x = {"gray": "<a:grayscl/>", "bw": '<a:biLevel thresh="50000"/>', "wash": '<a:lum bright="70000" contrast="-70000"/>', "sepia": '<a:duotone><a:prstClr val="black"/><a:srgbClr val="D9C3A5"><a:tint val="50000"/><a:satMod val="180000"/></a:srgbClr></a:duotone>'}.get(a.get("rc"), "")
+        if (a.get("br") or a.get("ct")) and a.get("rc") != "wash":
+            x += f'<a:lum bright="{round(a.get("br", 0) * 1000)}" contrast="{round(a.get("ct", 0) * 1000)}"/>'
+        for el in etree.fromstring(f"<x {PNS}>{x}</x>"):
+            blip.append(el)
+
+
+OBJECT.append(effects)
+
+
 def main(n):
     data = json.loads(subprocess.run(["node", "scripts/dump_powerpoint_advanced.js", str(n)], capture_output=True, text=True, check=True, cwd=ROOT).stdout)
     title = data["title"].replace("Project: ", "")

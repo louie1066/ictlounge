@@ -158,6 +158,49 @@ def section_2():
          ("Theme (.thmx)", ["Only colours, fonts", "and effects", "", "Design > Themes uses it"], lambda x, y: [*[rect(x + 20 + k * 38, y + 14, 30, 44, c) for k, c in enumerate(("#156082", "#b7472a", "#fcd34d", "#166534", "#6b21a8", "#64748b"))], text(x + 130, y + 112, "Aa Bb Cc", size=34, bold=True)]))
 
 
+def star(x, y, r, fill="#fcd34d", op=1):
+    import math
+    return path("M" + "L".join(f"{x + (r if i % 2 == 0 else r * 0.45) * math.sin(i * math.pi / 5):.1f} {y - (r if i % 2 == 0 else r * 0.45) * math.cos(i * math.pi / 5):.1f}" for i in range(10)) + "Z", fill, LINE, 3, f'fill-opacity="{op}"')
+
+
+GRAD = '<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#075985"/></linearGradient><pattern id="wood" width="60" height="16" patternUnits="userSpaceOnUse"><rect width="60" height="16" fill="#8a5a2b"/><path d="M0 4C20 0 40 8 60 4M0 12C20 8 40 16 60 12" fill="none" stroke="#5c3a17" stroke-width="2"/></pattern></defs>'
+
+
+def section_3():
+    cover("section-3-shapes-and-pictures", "A moon, a moth and a lamp with soft colours, a shadow and a see-through light", [
+        GRAD, rect(20, 20, 440, 300, "url(#g1)"), circle(390, 80, 36, "#fef9c3"), path("M110 60L30 300H250L150 60Z", "#fde68a", "none", 0, 'fill-opacity="0.55"'), rect(104, 36, 54, 28, "#334155"),
+        *[path(d, "#c4b5fd", LINE, 3) for d in ("M282 190C240 130 200 150 214 196C222 222 258 220 282 204Z", "M282 190C324 130 364 150 350 196C342 222 306 220 282 204Z")], path("M282 170V226", "none", INK, 7)])
+    p = [GRAD, head("Four kinds of fill")]
+    for k, (n, f, s) in enumerate([("Solid", "#156082", "One colour"), ("Gradient", "url(#g1)", "Slowly from one colour to another"), ("Texture", "url(#wood)", "A small picture that repeats"), ("Transparent, 60%", "#156082", "You can see what is behind it")]):
+        x, y = 20 + k % 2 * 308, 58 + k // 2 * 208
+        p += ([text(x + 146, y + 80, "Behind", size=40, bold=True)] if k == 3 else []) + [rect(x + 40, y, 212, 120, f, INK, 2, 3, 'fill-opacity="0.4"' if k == 3 else ""), text(x + 146, y + 150, n, size=22, bold=True), text(x + 146, y + 178, s, size=17)]
+    write("four-kinds-of-fill", "Four kinds of fill. Solid: one colour. Gradient: slowly from one colour to another. Texture: a small picture that repeats, here wood. Transparent, 60 percent: you can see what is behind the shape", p)
+    p = [head("Effects make a shape look real")]
+    for k, (n, s) in enumerate([("Shadow", "It seems to float"), ("Bevel", "It has raised edges"), ("Rotation", "You see it from the side")]):
+        x = 20 + k * 206
+        p += [box(x, 60, 188, 300, COLS[k]), text(x + 94, 280, n, size=23, bold=True), text(x + 94, 316, s, size=17)]
+    p += [rect(56, 124, 128, 90, "#64748b", "none", 0, 3, 'fill-opacity="0.45"'), rect(46, 110, 128, 90, "#156082", INK), rect(256, 110, 128, 90, "#156082", INK), path("M256 110H384L372 122H268V188L256 200Z", "#7dd3fc", "none", 0, 'fill-opacity="0.7"'), path("M384 110V200H256L268 188H372V122Z", "#0a3041", "none", 0, 'fill-opacity="0.7"'), path("M470 96L580 122V194L470 216Z", "#156082", INK, 2)]
+    write("shadow-bevel-rotation", "Three effects on a blue rectangle. Shadow: it seems to float. Bevel: it has raised edges. Rotation: you see it from the side", p + [box(80, 384, 480, 72, AMBER), *lines(320, 414, ["One effect is enough.", "Use the same one on every shape."], 19, 27, "middle")])
+    p = [head("Format Painter copies the look")]
+    p += [rect(40, 90, 170, 100, "#7e22ce", INK, 5, 14), text(125, 148, "Owl", size=26, bold=True, fill="#ffffff"), rect(430, 90, 170, 100, "#e2e8f0", LINE, 2), text(515, 148, "Moth", size=22), arrow("M226 140H414", width=5), text(320, 124, "copy the look", size=19)]
+    p += [rect(40, 270, 170, 100, "#7e22ce", INK, 5, 14), text(125, 328, "Owl", size=26, bold=True, fill="#ffffff"), rect(430, 270, 170, 100, "#7e22ce", INK, 5, 14), text(515, 328, "Moth", size=26, bold=True, fill="#ffffff"), text(320, 326, "After", size=22, bold=True), *lines(320, 420, ["Colour, outline, font and effects are copied.", "The words, the size and the place stay."], 20, 28, "middle")]
+    write("format-painter", "Before: a purple box with the word Owl and a grey box with the word Moth. Format Painter copies the look. After: the Moth box is purple too, with the same outline and font. The words, the size and the place stay", p)
+    p = [head("The same picture, four looks")]
+    for k, (n, sky, sea, sun, op) in enumerate([("Original", "#93c5fd", "#0369a1", "#fcd34d", 1), ("Brightness +40%", "#dbeafe", "#38bdf8", "#fef08a", 1), ("Grayscale", "#cbd5e1", "#64748b", "#e5e7eb", 1), ("Washout", "#e6f0fd", "#bfd9e8", "#fdf6dc", 1)]):
+        x, y = 40 + k % 2 * 300, 56 + k // 2 * 206
+        p += [rect(x, y, 260, 150, sky), circle(x + 200, y + 40, 22, sun, "none", 0), path(f"M{x} {y + 96}Q{x + 65} {y + 76} {x + 130} {y + 96}T{x + 260} {y + 96}V{y + 150}H{x}Z", sea, "none", 0), rect(x, y, 260, 150, "none"), text(x + 130, y + 180, n, size=21, bold=True)]
+    write("picture-colours", "The same picture of the sea with four looks: the original, brightness plus 40 percent, grayscale, and washout, which is very pale and good behind text", p)
+    p = [head("Lines that help, and equal spaces"), rect(40, 60, 560, 250)]
+    p += [path(f"M{40 + i * 40} 60V310", "none", "#cbd5e1", 1) for i in range(1, 14)] + [path(f"M40 {60 + i * 40}H600", "none", "#cbd5e1", 1) for i in range(1, 7)] + [path("M320 60V256M40 185H600", "none", "#c2410c", 3, 'stroke-dasharray="10 6"')]
+    p += [rect(97.5 + i * 169, 145, 107, 80, "#156082", INK) for i in range(3)] + [*[path(f"M{a} 262H{b}", "none", RED[1], 3) for a, b in ((42, 95), (207, 264), (376, 433), (545, 598))], text(320, 292, "The four spaces are the same", size=18, bold=True)]
+    write("guides-and-equal-spaces", "A slide with a grey grid, two orange guides through the middle and three boxes. The spaces between the boxes and at the two edges are all the same. Gridlines and guides never show in the slide show", p + lines(320, 352, ["Grey: gridlines. Orange: guides. You can drag a guide.", "Align to Slide: the edges of the slide count too.", "Nobody sees these lines in the slide show."], 20, 30, "middle"))
+    pair("svg-to-shapes", "On the left an .svg drawing of a fish: one object, with one colour setting. On the right the same drawing after Convert to Shape: the body, the tail and the fin are separate shapes, and the tail has another colour", "Convert to Shape",
+         ("An .svg drawing", ["One object", "It stays sharp", "at every size"], lambda x, y: [rect(x, y, 260, 160), fish(x + 60, y + 86, 1.5)]),
+         ("After Convert to Shape", ["Many shapes", "Click one part and", "change its colour"], lambda x, y: [rect(x, y, 260, 160), path(f"M{x + 40} {y + 84}C{x + 66} {y + 44} {x + 122} {y + 44} {x + 148} {y + 84}C{x + 122} {y + 124} {x + 66} {y + 124} {x + 40} {y + 84}Z", "#f59e0b"), circle(x + 70, y + 74, 6, INK, INK, 0), path(f"M{x + 166} {y + 84}L{x + 210} {y + 52}V{y + 116}Z", "#2563eb")]))
+    cards("which-picture-file", "Which file type? .png: drawings and logos, the background can be see-through. .jpg: photos, small files, no see-through background. .gif: few colours, can move. .svg: drawings that stay sharp at every size", "Which file type?",
+          [(".png", ["Drawings, logos. The background can be see-through"]), (".jpg", ["Photos. Small files, no see-through background"]), (".gif", ["Only 256 colours. It can move"]), (".svg", ["Drawings that stay sharp at every size"])])
+
+
 for _n in range(1, 12):
     if f"section_{_n}" in globals():
         globals()[f"section_{_n}"]()
