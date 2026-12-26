@@ -336,7 +336,37 @@
   {
    "number": 11,
    "title": "Practice Exams and Certificate",
-   "summary": "Two practice exams in the style of MO-500, a work project, a final quiz and your certificate."
+   "summary": "Two practice exams in the style of MO-500, a work project, a final quiz and your certificate.",
+   "picture": {
+    "src": "access-expert/section-11-exam.svg",
+    "alt": "A practice exam with a clock of 50 minutes and a certificate",
+    "width": 480,
+    "height": 340
+   },
+   "file": "section-11.json",
+   "notes": "notes-11.json",
+   "practice": {
+    "name": "Practice Exam A: Rainbow Stained Glass",
+    "file": "access-expert/section-11-exam-a-practice.accdb",
+    "data": [
+     "access-expert/glass-prices.xlsx",
+     "access-expert/rainbow-2026.accdb"
+    ],
+    "answer": "access-expert/section-11-exam-a-model-answer.pdf",
+    "text": "It has the tables of the exam. Save the two source files in the same folder. First make the simple queries, forms and reports that the tasks name. Then do the 20 tasks.",
+    "more": [
+     {
+      "name": "Practice Exam B: Sunny Side Window Blinds",
+      "file": "access-expert/section-11-exam-b-practice.accdb",
+      "data": [
+       "access-expert/cloth-list.xlsx",
+       "access-expert/blinds-north.accdb"
+      ],
+      "answer": "access-expert/section-11-exam-b-model-answer.pdf",
+      "text": "It has the tables of the exam. Save the two source files in the same folder. First make the simple queries, forms and reports that the tasks name. Then do the 20 tasks."
+     }
+    ]
+   }
   }
  ]
 }
