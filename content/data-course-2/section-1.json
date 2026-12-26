@@ -63,7 +63,7 @@
      "code": [
       "SELECT * FROM trips;"
      ],
-     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>.</li><li>Look at the line above the result: the query found 100,000 rows. The page shows the first 100.</li><li>Each row is one trip. An empty <code>member_id</code> means that the rider was a visitor.</li></ul>",
+     "after": "<ul><li>Click <strong>Try it</strong>, then press <strong>Run</strong>.</li><li>Look at the line above the result: the query found 100,000 rows. The page shows the first 100.</li><li>Each row is one trip. <strong>NULL</strong> means that a box is empty. In <code>member_id</code>, it tells you that the rider was a visitor, not a member.</li></ul>",
      "cheat": [
       {
        "code": "SELECT * FROM trips;",
@@ -196,7 +196,7 @@
       "SELECT *",
       "FROM members;"
      ],
-     "after": "<ul><li>Try it and press Run.</li><li>One row is one member. There are no names here, only numbers, so nobody can be recognised by name.</li><li><code>left_on</code> is empty if the person is still a member.</li></ul>",
+     "after": "<ul><li>Try it and press Run.</li><li>One row is one member. There are no names here, only numbers, so nobody can be recognised by name.</li><li><code>left_on</code> shows NULL (empty) if the person is still a member.</li></ul>",
      "cheat": [
       {
        "code": "Tables in this database",
@@ -982,7 +982,7 @@
     {
      "type": "learn",
      "title": "What happens to empty values?",
-     "html": "<p>Some trips have no minutes, because the lock did not send the time. In SQL, an empty value is called <strong>NULL</strong>. It is not zero. It means “we do not know”.</p><p><code>COUNT(*)</code> counts every row, even with an empty value. <code>COUNT(minutes)</code> counts only the rows where minutes has a value. SUM and AVG also leave the empty ones out.</p>",
+     "html": "<p>Some trips have no minutes, because the lock did not send the time. You have already seen how SQL shows an empty value: <strong>NULL</strong>. It is not zero. It means “we do not know”.</p><p><code>COUNT(*)</code> counts every row, even with an empty value. <code>COUNT(minutes)</code> counts only the rows where minutes has a value. SUM and AVG also leave the empty ones out.</p>",
      "image": {
       "src": "data-course-2/many-rows-one-answer.svg",
       "alt": "Many rows become one answer. Four trips have 10, 20, an empty box and 30 minutes. COUNT(*) gives 4 because it counts every row. SUM(minutes) gives 60, and AVG(minutes) gives 20, which is 60 divided by 3, because the empty value is left out.",

@@ -549,7 +549,7 @@
     {
      "level": "Challenge",
      "title": "How many have left?",
-     "task": "<p>In the members table, left_on is empty for people who are still members. Show the number of all members and the number who have left, in one query.</p>",
+     "task": "<p>In the members table, left_on is empty (NULL) for people who are still members. Show the number of all members and the number who have left, in one query.</p>",
      "starter": [
       "-- Members who left"
      ],
