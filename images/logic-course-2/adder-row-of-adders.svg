@@ -1,58 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>The sum 011 + 011 = 110, which is 3 + 3 = 6. There is one full adder for each column. The right column adds 1, 1 and 0: S is 0 and C is 1. The middle column adds 1, 1 and the 1 that comes in: S is 1 and C is 1. The left column adds 0, 0 and the 1 that comes in: S is 1 and C is 0.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>The sum 011 + 011 = 110, which is 3 + 3 = 6. There is one full adder for each column. The right column adds 1, 1 and 0: S is 0 and C is 1. The middle column adds 1, 1 and the 1 that comes in: S is 1 and C is 1. The left column adds 0, 0 and the 1 that comes in: S is 1 and C is 0.</title><defs><filter id="fderrowofadders-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="fderrowofadders-box1e293b" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#444d5c"/><stop offset="40%" stop-color="#1e293b"/><stop offset="100%" stop-color="#192232"/></linearGradient><linearGradient id="fderrowofadders-box1d4ed8" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#5378e1"/><stop offset="40%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1842b5"/></linearGradient><linearGradient id="fderrowofadders-boxb45309" x1="0" y1="0" x2=".12" y2="1"><stop offset="0%" stop-color="#c67c44"/><stop offset="40%" stop-color="#b45309"/><stop offset="100%" stop-color="#974608"/></linearGradient><linearGradient id="fderrowofadders-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient><linearGradient id="fderrowofadders-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient><linearGradient id="fderrowofadders-carddcfce7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f2fef6"/><stop offset="100%" stop-color="#dcfce7"/></linearGradient></defs><defs><marker id="h1e293b-18_4-4" viewBox="0 0 10 10" refX="7.83" refY="5" markerWidth="18.4" markerHeight="18.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#fderrowofadders-box1e293b)" stroke="#0f172a" stroke-width=".8" stroke-linejoin="round"/></marker><marker id="h1d4ed8-18_4-4" viewBox="0 0 10 10" refX="7.83" refY="5" markerWidth="18.4" markerHeight="18.4" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#fderrowofadders-box1d4ed8)" stroke="#1d4ed8" stroke-width=".8" stroke-linejoin="round"/></marker><marker id="hb45309-21-5" viewBox="0 0 10 10" refX="7.62" refY="5" markerWidth="21" markerHeight="21" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M.6 .6L9.6 5L.6 9.4z" fill="url(#fderrowofadders-boxb45309)" stroke="#b45309" stroke-width=".8" stroke-linejoin="round"/></marker></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">One full adder for each column</text>
   <text x="106" y="92" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
   <text x="166" y="92" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
-  <path d="M106 104V146" fill="none" stroke="#1e293b" stroke-width="4" marker-end="url(#a)"/>
-  <path d="M166 104V146" fill="none" stroke="#1e293b" stroke-width="4" marker-end="url(#a)"/>
-  <rect x="68" y="152" width="136" height="118" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <path d="M106 104V146" fill="none" stroke="#1e293b" stroke-width="4" marker-end="url(#h1e293b-18_4-4)"/>
+  <path d="M166 104V146" fill="none" stroke="#1e293b" stroke-width="4" marker-end="url(#h1e293b-18_4-4)"/>
+  <rect x="68" y="152" width="136" height="118" rx="12" fill="url(#fderrowofadders-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#fderrowofadders-s)"/>
   <text x="106" y="180" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">A</text>
   <text x="166" y="180" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">B</text>
   <text x="136" y="218" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Full adder</text>
   <text x="136" y="258" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">S</text>
   <text x="82" y="246" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">C</text>
   <text x="190" y="246" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">E</text>
-  <path d="M136 272V318" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#a)"/>
-  <rect x="106" y="324" width="60" height="58" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <path d="M136 272V318" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#h1d4ed8-18_4-4)"/>
+  <rect x="106" y="324" width="60" height="58" rx="8" fill="url(#fderrowofadders-carddbeafe)" stroke="#1d4ed8" stroke-width="3"/>
   <text x="136" y="367" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
   <text x="30" y="245" font-size="27" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">0</text>
   <path d="M68 236H42" stroke="#b45309" stroke-width="5"/>
   <text x="298" y="92" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
   <text x="358" y="92" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
-  <path d="M298 104V146" fill="none" stroke="#1e293b" stroke-width="4" marker-end="url(#a)"/>
-  <path d="M358 104V146" fill="none" stroke="#1e293b" stroke-width="4" marker-end="url(#a)"/>
-  <rect x="260" y="152" width="136" height="118" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <path d="M298 104V146" fill="none" stroke="#1e293b" stroke-width="4" marker-end="url(#h1e293b-18_4-4)"/>
+  <path d="M358 104V146" fill="none" stroke="#1e293b" stroke-width="4" marker-end="url(#h1e293b-18_4-4)"/>
+  <rect x="260" y="152" width="136" height="118" rx="12" fill="url(#fderrowofadders-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#fderrowofadders-s)"/>
   <text x="298" y="180" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">A</text>
   <text x="358" y="180" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">B</text>
   <text x="328" y="218" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Full adder</text>
   <text x="328" y="258" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">S</text>
   <text x="274" y="246" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">C</text>
   <text x="382" y="246" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">E</text>
-  <path d="M328 272V318" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#a)"/>
-  <rect x="298" y="324" width="60" height="58" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <path d="M328 272V318" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#h1d4ed8-18_4-4)"/>
+  <rect x="298" y="324" width="60" height="58" rx="8" fill="url(#fderrowofadders-carddbeafe)" stroke="#1d4ed8" stroke-width="3"/>
   <text x="328" y="367" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
-  <path d="M260 236H210" fill="none" stroke="#b45309" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M260 236H210" fill="none" stroke="#b45309" stroke-width="5" marker-end="url(#hb45309-21-5)"/>
   <text x="234" y="220" font-size="27" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">1</text>
   <text x="490" y="92" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
   <text x="550" y="92" font-size="36" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">1</text>
-  <path d="M490 104V146" fill="none" stroke="#1e293b" stroke-width="4" marker-end="url(#a)"/>
-  <path d="M550 104V146" fill="none" stroke="#1e293b" stroke-width="4" marker-end="url(#a)"/>
-  <rect x="452" y="152" width="136" height="118" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <path d="M490 104V146" fill="none" stroke="#1e293b" stroke-width="4" marker-end="url(#h1e293b-18_4-4)"/>
+  <path d="M550 104V146" fill="none" stroke="#1e293b" stroke-width="4" marker-end="url(#h1e293b-18_4-4)"/>
+  <rect x="452" y="152" width="136" height="118" rx="12" fill="url(#fderrowofadders-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#fderrowofadders-s)"/>
   <text x="490" y="180" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">A</text>
   <text x="550" y="180" font-size="22" text-anchor="middle" fill="#6d28d9" font-weight="700" xml:space="preserve">B</text>
   <text x="520" y="218" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Full adder</text>
   <text x="520" y="258" font-size="22" text-anchor="middle" fill="#1d4ed8" font-weight="700" xml:space="preserve">S</text>
   <text x="466" y="246" font-size="22" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">C</text>
   <text x="574" y="246" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">E</text>
-  <path d="M520 272V318" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#a)"/>
-  <rect x="490" y="324" width="60" height="58" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <path d="M520 272V318" fill="none" stroke="#1d4ed8" stroke-width="4" marker-end="url(#h1d4ed8-18_4-4)"/>
+  <rect x="490" y="324" width="60" height="58" rx="8" fill="url(#fderrowofadders-carddbeafe)" stroke="#1d4ed8" stroke-width="3"/>
   <text x="520" y="367" font-size="40" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">0</text>
-  <path d="M452 236H402" fill="none" stroke="#b45309" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M452 236H402" fill="none" stroke="#b45309" stroke-width="5" marker-end="url(#hb45309-21-5)"/>
   <text x="426" y="220" font-size="27" text-anchor="middle" fill="#b45309" font-weight="700" xml:space="preserve">1</text>
   <text x="606" y="245" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">0</text>
   <path d="M596 236H588" stroke="#1e293b" stroke-width="4"/>
-  <rect x="16" y="400" width="608" height="68" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <rect x="16" y="400" width="608" height="68" rx="12" fill="url(#fderrowofadders-carddcfce7)" stroke="#15803d" stroke-width="3" filter="url(#fderrowofadders-s)"/>
   <text x="320" y="444" font-size="32" text-anchor="middle" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">011 + 011 = 110</text>
-</svg>
+<!-- finished --></svg>

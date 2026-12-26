@@ -1,0 +1,612 @@
+{
+ "title": "Section 8 Notes: Practice Papers",
+ "summary": "Notes for the PowerPoint for IGCSE ICT practice papers: a time plan with two minutes for each mark, the final check, and which PowerPoint button goes with each exam word.",
+ "concepts": [
+  {
+   "id": "plan-your-paper",
+   "lesson": "plan-your-time",
+   "title": "Plan your time",
+   "intro": "<p>Count about <strong>two minutes for each mark</strong>. For 18 marks, that is about 35 minutes: 5 to read, 25 to work and 5 to check.</p>",
+   "terms": [
+    {
+     "term": "Marks in brackets",
+     "say": "The number at the end of a step, such as [2]. It shows how many marks the step can earn."
+    },
+    {
+     "term": "Command word",
+     "say": "The word in a task that tells you what to do, such as import, create, hide or print."
+    },
+    {
+     "term": "Final check",
+     "say": "The last look at your work, one step of the task at a time."
+    }
+   ],
+   "steps": [
+    "Read the whole task.",
+    "Underline the command words, the file names and the exact words.",
+    "Do the steps in order, and tick each one.",
+    "Stuck for three minutes? Mark the step and go on.",
+    "Do the final check, then save again."
+   ],
+   "powerpoint": {
+    "exam": true,
+    "title": "Exam tip: one hard step",
+    "note": "Are you stuck for three minutes? Put a mark beside the step and go on. The next three steps can be easy marks."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: the last five minutes",
+    "note": "Do not start anything new. Go through the task from step 1 and look at the slide for each step. Then save again."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/two-minutes-for-each-mark.svg",
+     "alt": "A time bar for 18 marks and about 35 minutes: 5 minutes to read, 25 minutes to do the steps in order and 5 minutes to check. A step with 1 mark takes about 2 minutes, with 2 marks about 4 and with 3 marks about 6. Stuck for three minutes? Mark the step and go on",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A final check",
+    "intro": "<p>The task said: hide <strong>Staff only</strong>, and add the notes <strong>Bring a red lamp.</strong> to slide 2. Is it right?</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Moon Garden",
+       "subtitle": "Plants that open at night"
+      },
+      {
+       "layout": "content",
+       "title": "What to see",
+       "body": [
+        "White flowers",
+        "Big moths"
+       ],
+       "notes": "Bring a red lamp."
+      },
+      {
+       "layout": "content",
+       "title": "Paths",
+       "body": [
+        "Stay on the stones"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Staff only",
+       "body": [
+        "Water the pots at six"
+       ],
+       "hidden": true
+      },
+      {
+       "layout": "content",
+       "title": "Come back soon",
+       "body": [
+        "Look at what to see again"
+       ]
+      }
+     ],
+     "tools": [
+      "show",
+      "hide",
+      "notes"
+     ],
+     "at": 2
+    },
+    "explain": [
+     "Slide 4 has a line through its number.",
+     "The notes have the same letters and the full stop.",
+     "Both marks are safe."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Starting before you have read everything",
+     "why": "A later step can change what you do now.",
+     "right": "Read for five minutes first"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One mark, two minutes",
+     "task": "<p>Hide the slide <strong>Staff only</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Moon Garden",
+        "subtitle": "Plants that open at night"
+       },
+       {
+        "layout": "content",
+        "title": "What to see",
+        "body": [
+         "White flowers",
+         "Big moths"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Paths",
+        "body": [
+         "Stay on the stones"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Staff only",
+        "body": [
+         "Water the pots at six"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Come back soon",
+        "body": [
+         "Look at what to see again"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "hide"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Moon Garden",
+        "subtitle": "Plants that open at night"
+       },
+       {
+        "layout": "content",
+        "title": "What to see",
+        "body": [
+         "White flowers",
+         "Big moths"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Paths",
+        "body": [
+         "Stay on the stones"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Staff only",
+        "body": [
+         "Water the pots at six"
+        ],
+        "hidden": true
+       },
+       {
+        "layout": "content",
+        "title": "Come back soon",
+        "body": [
+         "Look at what to see again"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Look for the title, not for the last slide.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two marks, four minutes",
+     "task": "<p>Add the notes <strong>Bring a red lamp.</strong> to slide 2. On slide 5, link only the words <strong>what to see</strong> to the slide <strong>What to see</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Moon Garden",
+        "subtitle": "Plants that open at night"
+       },
+       {
+        "layout": "content",
+        "title": "What to see",
+        "body": [
+         "White flowers",
+         "Big moths"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Paths",
+        "body": [
+         "Stay on the stones"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Staff only",
+        "body": [
+         "Water the pots at six"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Come back soon",
+        "body": [
+         "Look at what to see again"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "notes",
+       "link"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Moon Garden",
+        "subtitle": "Plants that open at night"
+       },
+       {
+        "layout": "content",
+        "title": "What to see",
+        "body": [
+         "White flowers",
+         "Big moths"
+        ],
+        "notes": "Bring a red lamp."
+       },
+       {
+        "layout": "content",
+        "title": "Paths",
+        "body": [
+         "Stay on the stones"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Staff only",
+        "body": [
+         "Water the pots at six"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Come back soon",
+        "body": [
+         {
+          "t": "Look at what to see again",
+          "m": [
+           [
+            8,
+            ""
+           ],
+           [
+            11,
+            "ln:s2"
+           ],
+           [
+            6,
+            ""
+           ]
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Were you faster than four minutes?</p>"
+    }
+   ],
+   "remember": [
+    "You have about 2 minutes for each mark.",
+    "Leave a hard step and come back to it."
+   ]
+  },
+  {
+   "id": "which-button",
+   "lesson": "practice-paper-1-ice-cave",
+   "title": "Which button for which step?",
+   "intro": "<p>The exam uses its own words. PowerPoint sometimes has another name for the same thing:</p><ul><li><strong>import</strong> a file: New Slide &gt; Slides from Outline</li><li>a <strong>vertical bar chart</strong>: Clustered Column</li><li><strong>sector labels</strong>: Data Labels</li><li><strong>extract</strong> a sector: Point Explosion, or drag it</li><li><strong>increments</strong>: Major</li><li><strong>presenter notes</strong>: the Notes pane</li></ul>",
+   "terms": [
+    {
+     "term": "Command word",
+     "say": "The word in a task that tells you what to do, such as import, create, hide or print."
+    }
+   ],
+   "steps": [
+    "Import the file, and delete the blank slides.",
+    "Set the master slide and the footer.",
+    "Choose the layouts and the bullet levels.",
+    "Add charts, shapes and links.",
+    "Type the notes and hide slides.",
+    "Print, then save."
+   ],
+   "powerpoint": {
+    "path": "File > Print",
+    "note": "This is the last thing you do. Before it: import, master slide, layouts, objects and charts, links, then notes."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: print last",
+    "note": "Do the printing steps after all the others. If you change a slide after printing, the paper no longer matches your file."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/command-words.svg",
+     "alt": "Five command words. Import: bring a file in, do not type it. Create: make something new, such as a chart, a link or a button. Hide: keep it in the file, do not delete it. Extract: pull one sector out. Print: choose the settings and take a screenshot",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Find the tools",
+    "intro": "<p>For each word in the list above, find its button here.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Moon Garden",
+       "subtitle": "Plants that open at night"
+      },
+      {
+       "layout": "content",
+       "title": "What to see",
+       "body": [
+        "White flowers",
+        "Big moths"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Paths",
+       "body": [
+        "Stay on the stones"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Staff only",
+       "body": [
+        "Water the pots at six"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Come back soon",
+       "body": [
+        "Look at what to see again"
+       ]
+      }
+     ],
+     "tools": [
+      "new",
+      "layout",
+      "delete",
+      "list",
+      "master",
+      "footer",
+      "reset",
+      "charts",
+      "ctitles",
+      "cscale",
+      "show",
+      "link",
+      "print",
+      "notes",
+      "hide"
+     ],
+     "at": 2
+    },
+    "explain": [
+     "The chart tools come when you click a chart.",
+     "Slide Master opens another view.",
+     "Print opens under the slide."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Making a Bar chart for a vertical bar chart",
+     "why": "In PowerPoint, Bar has sideways bars.",
+     "right": "Choose Clustered Column"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Demote",
+     "task": "<p>Slide 2: make <strong>Big moths</strong> a second level bullet.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Moon Garden",
+        "subtitle": "Plants that open at night"
+       },
+       {
+        "layout": "content",
+        "title": "What to see",
+        "body": [
+         "White flowers",
+         "Big moths"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Paths",
+        "body": [
+         "Stay on the stones"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Staff only",
+        "body": [
+         "Water the pots at six"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Come back soon",
+        "body": [
+         "Look at what to see again"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "list"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Moon Garden",
+        "subtitle": "Plants that open at night"
+       },
+       {
+        "layout": "content",
+        "title": "What to see",
+        "body": [
+         "White flowers",
+         {
+          "t": "Big moths",
+          "f": "lv:1"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Paths",
+        "body": [
+         "Stay on the stones"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Staff only",
+        "body": [
+         "Water the pots at six"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Come back soon",
+        "body": [
+         "Look at what to see again"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Click at the start of the line and press Tab.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Details on every slide",
+     "task": "<p>Every slide, the title slide too, has the footer <strong>Ada Stone ZZ001</strong> and an automatic slide number.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Moon Garden",
+        "subtitle": "Plants that open at night"
+       },
+       {
+        "layout": "content",
+        "title": "What to see",
+        "body": [
+         "White flowers",
+         "Big moths"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Paths",
+        "body": [
+         "Stay on the stones"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Staff only",
+        "body": [
+         "Water the pots at six"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Come back soon",
+        "body": [
+         "Look at what to see again"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "footer"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Moon Garden",
+        "subtitle": "Plants that open at night",
+        "footer": "Ada Stone ZZ001",
+        "number": true
+       },
+       {
+        "layout": "content",
+        "title": "What to see",
+        "body": [
+         "White flowers",
+         "Big moths"
+        ],
+        "footer": "Ada Stone ZZ001",
+        "number": true
+       },
+       {
+        "layout": "content",
+        "title": "Paths",
+        "body": [
+         "Stay on the stones"
+        ],
+        "footer": "Ada Stone ZZ001",
+        "number": true
+       },
+       {
+        "layout": "content",
+        "title": "Staff only",
+        "body": [
+         "Water the pots at six"
+        ],
+        "footer": "Ada Stone ZZ001",
+        "number": true
+       },
+       {
+        "layout": "content",
+        "title": "Come back soon",
+        "body": [
+         "Look at what to see again"
+        ],
+        "footer": "Ada Stone ZZ001",
+        "number": true
+       }
+      ]
+     },
+     "explain": "<p>Leave Don’t show on title slide empty, then Apply to All.</p>"
+    }
+   ],
+   "remember": [
+    "Check exact words, the right slide and the right side.",
+    "Small mistakes cost marks."
+   ]
+  }
+ ]
+}

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>The full adder, drawn in three steps. Step 1: the shared gate, XOR, takes A and B. Step 2: another XOR gate takes gate 1 and E, and goes to S. Step 3: two AND gates and an OR gate make C.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>The full adder, drawn in three steps. Step 1: the shared gate, XOR, takes A and B. Step 2: another XOR gate takes gate 1 and E, and goes to S. Step 3: two AND gates and an OR gate make C.</title><defs><filter id="frfulltocircuit-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="frfulltocircuit-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient><linearGradient id="frfulltocircuit-badge6d28d9" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#844adf"/><stop offset="60%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#6224c3"/></linearGradient><linearGradient id="frfulltocircuit-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient><linearGradient id="frfulltocircuit-badge1d4ed8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#416ade"/><stop offset="60%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1a46c2"/></linearGradient><linearGradient id="frfulltocircuit-cardfef3c7" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fffaea"/><stop offset="100%" stop-color="#fef3c7"/></linearGradient><radialGradient id="frfulltocircuit-ball1e293b" cx=".5" cy=".5" r=".62" fx=".34" fy=".28"><stop offset="0%" stop-color="#545c6a"/><stop offset="45%" stop-color="#1e293b"/><stop offset="100%" stop-color="#192230"/></radialGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
-  <rect x="8" y="5" width="624" height="96" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="8" y="5" width="624" height="96" rx="12" fill="url(#frfulltocircuit-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#frfulltocircuit-s)"/>
   <text x="24" y="43" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1. Shared gate</text>
   <text x="24" y="77" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">XOR takes A and B.</text>
   <path d="M278.3 22.0H286.1V44.4H301.5" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
@@ -14,9 +14,9 @@
   <path d="M301.5 63.3H310.3" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M361.4 53.0H365.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(295.3 27.2) scale(1.032)" fill="#ffffff" stroke="#1e293b" stroke-width="3.39" stroke-linejoin="round"/>
-  <circle cx="337" cy="53" r="15" fill="#6d28d9"/>
+  <circle cx="337" cy="53" r="15" fill="url(#frfulltocircuit-badge6d28d9)"/>
   <text x="337" y="60" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
-  <rect x="8" y="106" width="624" height="150" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="8" y="106" width="624" height="150" rx="12" fill="url(#frfulltocircuit-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#frfulltocircuit-s)"/>
   <text x="24" y="144" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2. Lamp S</text>
   <text x="24" y="178" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">XOR takes gate 1</text>
   <text x="24" y="206" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">and E. Join it to S.</text>
@@ -33,15 +33,15 @@
   <path d="M300.0 161.3H308.3" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M357.1 151.5H361.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(294.1 126.9) scale(0.9839999999999999)" fill="#ffffff" stroke="#1e293b" stroke-width="3.56" stroke-linejoin="round"/>
-  <circle cx="334" cy="151" r="15" fill="#6d28d9"/>
+  <circle cx="334" cy="151" r="15" fill="url(#frfulltocircuit-badge6d28d9)"/>
   <text x="334" y="159" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
   <path d="M382.8 200.7H391.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M382.8 220.4H391.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M439.9 210.5H443.8" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(376.9 185.9) scale(0.9839999999999999)" fill="#ffffff" stroke="#1e293b" stroke-width="3.56" stroke-linejoin="round"/>
-  <circle cx="416" cy="211" r="15" fill="#1d4ed8"/>
+  <circle cx="416" cy="211" r="15" fill="url(#frfulltocircuit-badge1d4ed8)"/>
   <text x="416" y="218" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">5</text>
-  <rect x="8" y="261" width="624" height="216" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <rect x="8" y="261" width="624" height="216" rx="12" fill="url(#frfulltocircuit-cardfef3c7)" stroke="#b45309" stroke-width="3" filter="url(#frfulltocircuit-s)"/>
   <text x="24" y="299" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">3. Lamp C</text>
   <text x="24" y="333" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Two AND gates.</text>
   <text x="24" y="361" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Then OR. Join</text>
@@ -58,10 +58,10 @@
   <path d="M428.6 396.4H460.7V374.5H476.7" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M538.9 366.1H582.7" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M428.6 456.8H538.9H582.7" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
-  <circle cx="240.2" cy="297.2" r="7" fill="#1e293b"/>
-  <circle cx="224.1" cy="335.9" r="7" fill="#1e293b"/>
-  <circle cx="334.3" cy="396.4" r="7" fill="#1e293b"/>
-  <circle cx="350.4" cy="404.8" r="7" fill="#1e293b"/>
+  <circle cx="240.2" cy="297.2" r="7" fill="url(#frfulltocircuit-ball1e293b)"/>
+  <circle cx="224.1" cy="335.9" r="7" fill="url(#frfulltocircuit-ball1e293b)"/>
+  <circle cx="334.3" cy="396.4" r="7" fill="url(#frfulltocircuit-ball1e293b)"/>
+  <circle cx="350.4" cy="404.8" r="7" fill="url(#frfulltocircuit-ball1e293b)"/>
   <text x="192" y="285" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
   <text x="192" y="345" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
   <text x="192" y="406" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">E</text>
@@ -71,30 +71,30 @@
   <path d="M256.2 315.7H262.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M310.6 305.6H318.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(250.1 280.4) scale(1.008)" fill="#ffffff" stroke="#1e293b" stroke-width="3.47" stroke-linejoin="round"/>
-  <circle cx="282" cy="306" r="15" fill="#6d28d9"/>
+  <circle cx="282" cy="306" r="15" fill="url(#frfulltocircuit-badge6d28d9)"/>
   <text x="282" y="313" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
   <path d="M256.2 356.0H264.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M256.2 376.2H264.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M314.6 366.1H318.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(250.1 340.9) scale(1.008)" fill="#ffffff" stroke="#1e293b" stroke-width="3.47" stroke-linejoin="round"/>
-  <circle cx="291" cy="366" r="15" fill="#6d28d9"/>
+  <circle cx="291" cy="366" r="15" fill="url(#frfulltocircuit-badge6d28d9)"/>
   <text x="291" y="374" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
   <path d="M366.4 386.3H372.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M366.4 406.4H372.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M420.9 396.4H428.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(360.4 371.2) scale(1.008)" fill="#ffffff" stroke="#1e293b" stroke-width="3.47" stroke-linejoin="round"/>
-  <circle cx="392" cy="396" r="15" fill="#6d28d9"/>
+  <circle cx="392" cy="396" r="15" fill="url(#frfulltocircuit-badge6d28d9)"/>
   <text x="392" y="404" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
   <path d="M476.7 356.0H485.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M476.7 376.2H485.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M533.1 366.1H539.2" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M10 5Q24 25 10 45Q42 45 62 25Q42 5 10 5Z" transform="translate(470.6 340.9) scale(1.008)" fill="#ffffff" stroke="#1e293b" stroke-width="3.47" stroke-linejoin="round"/>
-  <circle cx="505" cy="366" r="15" fill="#1d4ed8"/>
+  <circle cx="505" cy="366" r="15" fill="url(#frfulltocircuit-badge1d4ed8)"/>
   <text x="505" y="374" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">4</text>
   <path d="M366.4 446.8H375.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M366.4 466.9H375.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M424.9 456.8H428.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(360.4 431.6) scale(1.008)" fill="#ffffff" stroke="#1e293b" stroke-width="3.47" stroke-linejoin="round"/>
-  <circle cx="401" cy="457" r="15" fill="#1d4ed8"/>
+  <circle cx="401" cy="457" r="15" fill="url(#frfulltocircuit-badge1d4ed8)"/>
   <text x="401" y="464" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">5</text>
-</svg>
+<!-- finished --></svg>

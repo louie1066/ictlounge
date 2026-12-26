@@ -1,0 +1,226 @@
+{
+ "title": "Section 5 Notes: Summary, Crosstab and Nested Queries",
+ "summary": "Notes for Access Advanced Section 5: the Total row, Where, crosstab queries, nested queries and duplicates.",
+ "concepts": [
+  {
+   "id": "the-totals-row",
+   "lesson": "the-totals-row",
+   "title": "Totals",
+   "intro": "<p>A summary query has one line for each group.</p>",
+   "terms": [
+    {
+     "term": "Summary query",
+     "say": "A query that groups records and shows one line for each group, with a total, an average or a count."
+    },
+    {
+     "term": "Group By",
+     "say": "The setting in the row Total that puts records with the same value in one group."
+    },
+    {
+     "term": "Aggregate function",
+     "say": "A function that works on many values and gives one answer: Sum, Avg, Count, Min or Max."
+    }
+   ],
+   "steps": [
+    "Put the group field and the number field in the grid.",
+    "Click Totals.",
+    "Leave the group field on Group By.",
+    "Choose Sum, Avg, Count, Min or Max for the number."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/group-and-sum.svg",
+     "alt": "Six bookings are put in groups by category. Wood has 1, 2 and 3 people, which gives 6. Metal has 1 and 1, which gives 2",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Three extra fields with Group By",
+     "why": "Each new field makes smaller groups.",
+     "right": "Only the fields that you need"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Click Totals first. Then choose Group By for the group, and Sum, Avg or Count for the number."
+   ]
+  },
+  {
+   "id": "filter-a-summary",
+   "lesson": "filter-a-summary",
+   "title": "Choose records or groups",
+   "intro": "<p>Where works before the total, and a criterion under the total works after it.</p>",
+   "terms": [
+    {
+     "term": "Where",
+     "say": "The setting in the row Total for a field that only chooses records. It does not show in the result."
+    }
+   ],
+   "steps": [
+    "Does the rule choose records? Use Where.",
+    "Does the rule choose totals? Type it under the Sum or Count.",
+    "Check one group with a calculator."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/where-or-under-the-sum.svg",
+     "alt": "Two filters. Where chooses the records before they are added. A criterion under the Sum chooses the groups after they are added",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Paid as Group By",
+     "why": "You get two lines for each session.",
+     "right": "Paid as Where, with Yes"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Where chooses records before the total. A criterion under a Sum chooses groups after the total."
+   ]
+  },
+  {
+   "id": "the-crosstab-wizard",
+   "lesson": "the-crosstab-wizard",
+   "title": "Crosstab",
+   "intro": "<p>A crosstab compares two fields.</p>",
+   "terms": [
+    {
+     "term": "Crosstab query",
+     "say": "A summary query with one field down the side, one field across the top, and a total where they meet."
+    },
+    {
+     "term": "Row Heading",
+     "say": "The field whose values stand down the left side of a crosstab."
+    },
+    {
+     "term": "Column Heading",
+     "say": "The field whose values become the column names of a crosstab."
+    },
+    {
+     "term": "Value",
+     "say": "The field that is added up or counted where a row and a column meet."
+    }
+   ],
+   "steps": [
+    "Choose the field with few values for the columns.",
+    "Choose the other field for the rows.",
+    "Choose the number, and Sum or Count."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/a-crosstab.svg",
+     "alt": "A crosstab: Category down the left is the Row Heading, Month across the top is the Column Heading, and the sum of People in the middle is the Value",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Last_Name as the column heading",
+     "why": "There are too many columns.",
+     "right": "Last_Name down the side"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "A crosstab needs three things: a Row Heading, a Column Heading and a Value."
+   ]
+  },
+  {
+   "id": "a-crosstab-in-design-view",
+   "lesson": "a-crosstab-in-design-view",
+   "title": "Crosstab in Design View",
+   "intro": "<p>Use Design View when the fields are in several tables.</p>",
+   "terms": [],
+   "steps": [
+    "Add the tables and the three fields.",
+    "Choose the query type Crosstab.",
+    "Set the row Crosstab, and then the row Total.",
+    "Run it and look at the column names."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Group By for the Value",
+     "why": "There is nothing to add up.",
+     "right": "Sum or Count"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "In Design View, the row Crosstab says what each field does."
+   ]
+  },
+  {
+   "id": "nested-queries",
+   "lesson": "nested-queries",
+   "title": "Nested queries",
+   "intro": "<p>A query can use another query, as if it were a table.</p>",
+   "terms": [
+    {
+     "term": "Nested query",
+     "say": "A query that uses the result of another query."
+    }
+   ],
+   "steps": [
+    "Make and save the first query. Check its result.",
+    "Make a new query and add the first one.",
+    "Work with its fields."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/a-nested-query.svg",
+     "alt": "The table Bookings goes into the query People per session. This query goes into the query Busy sessions",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Adding the table and the query together with no link",
+     "why": "Every record is put beside every line.",
+     "right": "Only the query, if it has all the fields"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Save the first query. Then make a new query and add the first one, as if it were a table."
+   ]
+  },
+  {
+   "id": "find-duplicate-records",
+   "lesson": "find-duplicate-records",
+   "title": "Duplicates",
+   "intro": "<p>The wizard finds records with the same values.</p>",
+   "terms": [
+    {
+     "term": "Duplicate records",
+     "say": "Two or more records with the same value in a field where you expect different values."
+    }
+   ],
+   "steps": [
+    "Choose the table.",
+    "Choose the fields that together show the same thing.",
+    "Add other fields, such as the ID.",
+    "Look at each pair and decide."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "Only Last_Name",
+     "why": "Many people have the same last name.",
+     "right": "First_Name, Last_Name and Born"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "The Find Duplicates wizard shows the records. You decide which one is the mistake."
+   ]
+  }
+ ]
+}

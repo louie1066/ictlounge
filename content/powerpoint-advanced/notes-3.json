@@ -1,0 +1,1658 @@
+{
+ "title": "Section 3 Notes: Shapes and Pictures",
+ "summary": "Detailed notes for PowerPoint Advanced Section 3: fills, transparency, effects, Format Painter, picture colours, guides, .svg drawings and picture files.",
+ "concepts": [
+  {
+   "id": "n-fills-and-transparency",
+   "lesson": "fills-and-transparency",
+   "title": "Fills and Transparency",
+   "intro": "<p>Choose the fill that helps the words. Transparency lets you see what is behind a shape.</p>",
+   "terms": [
+    {
+     "term": "Gradient fill",
+     "say": "A fill that changes slowly from one colour to another."
+    },
+    {
+     "term": "Texture",
+     "say": "A small picture that repeats inside a shape, such as wood or paper."
+    },
+    {
+     "term": "Transparency",
+     "say": "How much you can see through something. 0% is solid and 100% is invisible."
+    }
+   ],
+   "steps": [
+    "Right-click the shape and choose <strong>Format Shape</strong>.",
+    "Open <strong>Fill</strong>.",
+    "Choose the kind of fill.",
+    "Move the <strong>Transparency</strong> slider.",
+    "Read the words from far away."
+   ],
+   "powerpoint": {
+    "path": "Shape Format > Shape Fill",
+    "note": "For everything in one place, right-click the shape and choose <strong>Format Shape</strong>. Under <strong>Fill</strong> you find Solid, Gradient, Picture or texture, and the <strong>Transparency</strong> slider."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/four-kinds-of-fill.svg",
+     "alt": "Four kinds of fill. Solid: one colour. Gradient: slowly from one colour to another. Texture: a small picture that repeats, here wood. Transparent, 60 percent: you can see what is behind the shape",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "See-through",
+    "intro": "<p>Change the transparency and look at the octopus.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Behind the glass",
+       "pics": [
+        {
+         "pic": "octopus",
+         "x": 9,
+         "y": 5,
+         "w": 15,
+         "h": 12.5,
+         "alt": "A red octopus"
+        },
+        {
+         "shape": "rect",
+         "id": 2,
+         "x": 9,
+         "y": 12,
+         "w": 15,
+         "h": 4,
+         "text": "Eight arms",
+         "fill": "darkblue",
+         "line": "",
+         "ad": {
+          "tr": 40
+         }
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "fill"
+     ],
+     "adv": [
+      "effects"
+     ]
+    },
+    "explain": [
+     "At 40% you see the picture and can read the words.",
+     "At 80% the words are hard to read.",
+     "At 0% the picture is covered."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Using a texture behind small words",
+     "why": "The pattern and the letters mix.",
+     "right": "Use a solid or a gradient fill"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Half",
+     "task": "<p>Set the transparency of the box to <strong>50%</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Behind the glass",
+        "pics": [
+         {
+          "pic": "octopus",
+          "x": 9,
+          "y": 5,
+          "w": 15,
+          "h": 12.5,
+          "alt": "A red octopus"
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 9,
+          "y": 12,
+          "w": 15,
+          "h": 4,
+          "text": "Eight arms",
+          "fill": "darkblue",
+          "line": ""
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "effects"
+      ],
+      "tools": [
+       "fill"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Behind the glass",
+        "pics": [
+         {
+          "pic": "octopus",
+          "x": 9,
+          "y": 5,
+          "w": 15,
+          "h": 12.5,
+          "alt": "A red octopus"
+         },
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 9,
+          "y": 12,
+          "w": 15,
+          "h": 4,
+          "text": "Eight arms",
+          "fill": "darkblue",
+          "line": "",
+          "ad": {
+           "tr": 50
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>You can see the arms through it now.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Calm down",
+     "task": "<p>Give the shape a <strong>Solid fill</strong> again.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The deep tank",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 6,
+          "y": 6,
+          "w": 22,
+          "h": 9,
+          "text": "Turn off your flash",
+          "fill": "teal",
+          "line": "deep",
+          "ad": {
+           "fk": "canvas"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "effects"
+      ],
+      "tools": [
+       "fill"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The deep tank",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 6,
+          "y": 6,
+          "w": 22,
+          "h": 9,
+          "text": "Turn off your flash",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Now the words are clear.</p>"
+    }
+   ],
+   "remember": [
+    "Right-click a shape and choose Format Shape for all the fills.",
+    "Make a shape see-through when text or a picture is behind it."
+   ]
+  },
+  {
+   "id": "n-shadows-and-3-d-effects",
+   "lesson": "shadows-and-3-d-effects",
+   "title": "Shadows and 3-D Effects",
+   "intro": "<p>Effects give depth. Choose one, and use it on every shape of the same kind.</p>",
+   "terms": [
+    {
+     "term": "Shadow",
+     "say": "A dark, soft copy behind an object, so that it seems to float."
+    },
+    {
+     "term": "Bevel",
+     "say": "An effect that makes the edges of a shape look raised."
+    },
+    {
+     "term": "3-D rotation",
+     "say": "An effect that turns a flat shape, so that you see it from the side."
+    }
+   ],
+   "steps": [
+    "Select the shape, or all of them with <kbd>Shift</kbd> + click.",
+    "Choose <strong>Shape Format</strong> &gt; <strong>Shape Effects</strong>.",
+    "Pick a shadow, a bevel or a rotation.",
+    "Look at the slide from far away."
+   ],
+   "powerpoint": {
+    "path": "Shape Format > Shape Effects",
+    "note": "Choose <strong>Shadow</strong>, <strong>Bevel</strong> or <strong>3-D Rotation</strong>. The options are at the end of each list. For the depth of a shape, use <strong>3-D Format</strong> in the Format Shape pane."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/shadow-bevel-rotation.svg",
+     "alt": "Three effects on a blue rectangle. Shadow: it seems to float. Bevel: it has raised edges. Rotation: you see it from the side",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Same effect, tidy slide",
+    "intro": "<p>All three have an outer shadow.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Three rules",
+       "pics": [
+        {
+         "shape": "rect",
+         "id": 2,
+         "x": 2.5,
+         "y": 7,
+         "w": 8,
+         "h": 5,
+         "text": "Walk",
+         "fill": "teal",
+         "line": "deep",
+         "ad": {
+          "sh": "outer"
+         }
+        },
+        {
+         "shape": "rect",
+         "id": 3,
+         "x": 13,
+         "y": 7,
+         "w": 8,
+         "h": 5,
+         "text": "Whisper",
+         "fill": "teal",
+         "line": "deep",
+         "ad": {
+          "sh": "outer"
+         }
+        },
+        {
+         "shape": "rect",
+         "id": 4,
+         "x": 23.5,
+         "y": 7,
+         "w": 8,
+         "h": 5,
+         "text": "Wait",
+         "fill": "teal",
+         "line": "deep",
+         "ad": {
+          "sh": "outer"
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "effects"
+     ],
+     "tools": [
+      "fill"
+     ]
+    },
+    "explain": [
+     "The light comes from one side.",
+     "The boxes belong together.",
+     "The words are easy to read."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Shadow, bevel and rotation on one shape",
+     "why": "The eye looks at the effects and not at the words.",
+     "right": "Choose one"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Lift it",
+     "task": "<p>Give the shape an <strong>Outer</strong> shadow.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The deep tank",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 6,
+          "y": 6,
+          "w": 22,
+          "h": 9,
+          "text": "Turn off your flash",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "effects"
+      ],
+      "tools": [
+       "fill"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The deep tank",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 6,
+          "y": 6,
+          "w": 22,
+          "h": 9,
+          "text": "Turn off your flash",
+          "fill": "teal",
+          "line": "deep",
+          "ad": {
+           "sh": "outer"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>It seems to float now.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Flat again",
+     "task": "<p>Take the 3-D effect away.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The deep tank",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 6,
+          "y": 6,
+          "w": 22,
+          "h": 9,
+          "text": "Turn off your flash",
+          "fill": "teal",
+          "line": "deep",
+          "ad": {
+           "d3": "depth"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "effects"
+      ],
+      "tools": [
+       "fill"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "The deep tank",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 6,
+          "y": 6,
+          "w": 22,
+          "h": 9,
+          "text": "Turn off your flash",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Choose None in the list.</p>"
+    }
+   ],
+   "remember": [
+    "Use one effect, and the same one on every shape.",
+    "Effects must never make words hard to read."
+   ]
+  },
+  {
+   "id": "n-format-painter-and-default-shape",
+   "lesson": "format-painter-and-default-shape",
+   "title": "Format Painter and Default Shape",
+   "intro": "<p>The Format Painter copies a look. A default shape gives every new shape the right look from the start.</p>",
+   "terms": [
+    {
+     "term": "Format Painter",
+     "say": "Copies the look of one object to another."
+    },
+    {
+     "term": "Set as Default Shape",
+     "say": "Gives every new shape in this presentation the same look."
+    }
+   ],
+   "steps": [
+    "Click the shape with the good look.",
+    "Click <strong>Format Painter</strong>, or double-click it for many.",
+    "Click the other shapes.",
+    "For new shapes: right-click and choose <strong>Set as Default Shape</strong>."
+   ],
+   "powerpoint": {
+    "path": "Home > Format Painter",
+    "note": "Click the object with the good look first. For the default: right-click a shape and choose <strong>Set as Default Shape</strong>. It works for this presentation only.",
+    "win": "Ctrl + Shift + C, then Ctrl + Shift + V"
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/format-painter.svg",
+     "alt": "Before: a purple box with the word Owl and a grey box with the word Moth. Format Painter copies the look. After: the Moth box is purple too, with the same outline and font. The words, the size and the place stay",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One good shape",
+    "intro": "<p>Paint the others.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Every morning",
+       "pics": [
+        {
+         "shape": "round",
+         "id": 2,
+         "x": 2.5,
+         "y": 7,
+         "w": 8,
+         "h": 5,
+         "text": "Feed",
+         "fill": "purple",
+         "line": "black",
+         "ts": 24,
+         "b": true,
+         "wt": 3
+        },
+        {
+         "shape": "round",
+         "id": 3,
+         "x": 13,
+         "y": 7,
+         "w": 8,
+         "h": 5,
+         "text": "Clean",
+         "fill": "teal",
+         "line": "deep"
+        },
+        {
+         "shape": "round",
+         "id": 4,
+         "x": 23.5,
+         "y": 7,
+         "w": 8,
+         "h": 5,
+         "text": "Check",
+         "fill": "teal",
+         "line": "deep"
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "painter"
+     ],
+     "tools": [
+      "fill"
+     ]
+    },
+    "explain": [
+     "Feed has the look you want.",
+     "The painter copies fill, outline and font.",
+     "The words stay."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Copying the shape and typing new words",
+     "why": "The size and the place are lost, and links can come along.",
+     "right": "Use the Format Painter"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One more",
+     "task": "<p>Give <strong>Clean</strong> the look of <strong>Feed</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Every morning",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 2.5,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Feed",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "wt": 3
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 13,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Clean",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "painter"
+      ],
+      "tools": [
+       "fill"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Every morning",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 2.5,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Feed",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "wt": 3
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 13,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Clean",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "wt": 3
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The word Clean stays.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The other way",
+     "task": "<p>The plain look is right this time. Give <strong>Feed</strong> the look of <strong>Clean</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Every morning",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 2.5,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Feed",
+          "fill": "purple",
+          "line": "black",
+          "ts": 24,
+          "b": true,
+          "wt": 3
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 13,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Clean",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "painter"
+      ],
+      "tools": [
+       "fill"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Every morning",
+        "pics": [
+         {
+          "shape": "round",
+          "id": 2,
+          "x": 2.5,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Feed",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "round",
+          "id": 3,
+          "x": 13,
+          "y": 7,
+          "w": 8,
+          "h": 5,
+          "text": "Clean",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Take the look of number 3 and give it to number 2.</p>"
+    }
+   ],
+   "remember": [
+    "Click the Format Painter once for one object.",
+    "Double-click it for many objects, and press Esc to stop."
+   ]
+  },
+  {
+   "id": "n-change-the-colours-of-a-picture",
+   "lesson": "change-the-colours-of-a-picture",
+   "title": "Change the Colours of a Picture",
+   "intro": "<p>You can change how a picture looks without changing the file. The original stays inside the presentation.</p>",
+   "terms": [
+    {
+     "term": "Corrections",
+     "say": "The button for the brightness and the contrast of a picture."
+    },
+    {
+     "term": "Recolor",
+     "say": "Gives a picture another style, such as grayscale."
+    },
+    {
+     "term": "Washout",
+     "say": "A very pale version of a picture. It is good behind text."
+    },
+    {
+     "term": "Reset Picture",
+     "say": "Takes away all the changes to the look of a picture."
+    }
+   ],
+   "steps": [
+    "Click the picture.",
+    "Choose <strong>Corrections</strong> for light and contrast.",
+    "Choose <strong>Color</strong> for the style.",
+    "Click <strong>Reset Picture</strong> if it does not help."
+   ],
+   "powerpoint": {
+    "path": "Picture Format > Corrections and Color",
+    "note": "<strong>Color</strong> has <strong>Recolor</strong> with Grayscale, Sepia, Washout and Black and White. <strong>Reset Picture</strong> is on the same tab."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Test tip: the names on the button",
+    "note": "The task may say <strong>greyscale</strong>, and PowerPoint says <strong>Grayscale</strong>. It is the same thing."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/picture-colours.svg",
+     "alt": "The same picture of the sea with four looks: the original, brightness plus 40 percent, grayscale, and washout, which is very pale and good behind text",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Washout behind words",
+    "intro": "<p>Take the washout away and try to read the words.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Sea life",
+       "pics": [
+        {
+         "pic": "waves",
+         "x": 3,
+         "y": 5,
+         "w": 28,
+         "h": 12,
+         "alt": "Waves",
+         "ad": {
+          "rc": "wash"
+         }
+        },
+        {
+         "shape": "text",
+         "id": 3,
+         "x": 6,
+         "y": 9,
+         "w": 22,
+         "text": "Come and touch a starfish",
+         "ts": 40,
+         "b": true
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "picture"
+     ],
+     "tools": [
+      "alt"
+     ]
+    },
+    "explain": [
+     "The waves are very pale.",
+     "The dark words are clear.",
+     "Without washout, they are hard to read."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Making a photo paler with a white box over it",
+     "why": "The box is in the way when you want to click the photo.",
+     "right": "Use Washout or Picture Transparency"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Grey",
+     "task": "<p>Give the octopus the Recolor <strong>Grayscale</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Octopus",
+        "pics": [
+         {
+          "pic": "octopus",
+          "x": 18,
+          "y": 5,
+          "w": 13,
+          "h": 12,
+          "alt": "A red octopus"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "picture"
+      ],
+      "tools": [
+       "alt"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Octopus",
+        "pics": [
+         {
+          "pic": "octopus",
+          "x": 18,
+          "y": 5,
+          "w": 13,
+          "h": 12,
+          "alt": "A red octopus",
+          "ad": {
+           "rc": "gray"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>It is in the list Recolor.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "More light",
+     "task": "<p>Take the Sepia away and set the brightness to <strong>30%</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Boat",
+        "pics": [
+         {
+          "pic": "sailboat",
+          "x": 3,
+          "y": 5,
+          "w": 14,
+          "h": 12,
+          "alt": "A small boat on the sea",
+          "ad": {
+           "rc": "sepia"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "picture"
+      ],
+      "tools": [
+       "alt"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Boat",
+        "pics": [
+         {
+          "pic": "sailboat",
+          "x": 3,
+          "y": 5,
+          "w": 14,
+          "h": 12,
+          "alt": "A small boat on the sea",
+          "ad": {
+           "br": 30
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Choose None for Recolor.</p>"
+    }
+   ],
+   "remember": [
+    "Use Washout for a picture behind text.",
+    "Reset Picture brings the first look back."
+   ]
+  },
+  {
+   "id": "n-guides-and-equal-spaces",
+   "lesson": "guides-and-equal-spaces",
+   "title": "Guides, Gridlines and Equal Spaces",
+   "intro": "<p>Gridlines and guides are help lines. Distribute shares the space, between objects only or over the whole slide.</p>",
+   "terms": [
+    {
+     "term": "Gridlines",
+     "say": "Thin lines over the slide, like squared paper."
+    },
+    {
+     "term": "Guides",
+     "say": "Lines that you can move, to line things up."
+    },
+    {
+     "term": "Align to Slide",
+     "say": "The setting that measures from the edges of the slide."
+    }
+   ],
+   "steps": [
+    "Turn on <strong>View</strong> &gt; <strong>Guides</strong>.",
+    "Select the objects.",
+    "Choose <strong>Align</strong> &gt; <strong>Align to Slide</strong> if the edges count.",
+    "Choose <strong>Distribute Horizontally</strong> or <strong>Vertically</strong>."
+   ],
+   "powerpoint": {
+    "path": "View > Gridlines and Guides",
+    "note": "Then <strong>Shape Format</strong> &gt; <strong>Align</strong> &gt; <strong>Align to Slide</strong>, and after that <strong>Distribute Horizontally</strong>. In <strong>Grid Settings</strong> you can tick <strong>Snap objects to grid</strong>. Hold <kbd>Alt</kbd> while you drag to move without snapping.",
+    "win": "Alt + F9 for the guides"
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/guides-and-equal-spaces.svg",
+     "alt": "A slide with a grey grid, two orange guides through the middle and three boxes. The spaces between the boxes and at the two edges are all the same. Gridlines and guides never show in the slide show",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Over the whole slide",
+    "intro": "<p>Click Align to Slide and look at the edges.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Opening hours",
+       "pics": [
+        {
+         "shape": "rect",
+         "id": 2,
+         "x": 1,
+         "y": 8,
+         "w": 5,
+         "h": 4,
+         "text": "Morning",
+         "fill": "teal",
+         "line": "deep"
+        },
+        {
+         "shape": "rect",
+         "id": 3,
+         "x": 7,
+         "y": 8,
+         "w": 5,
+         "h": 4,
+         "text": "Noon",
+         "fill": "teal",
+         "line": "deep"
+        },
+        {
+         "shape": "rect",
+         "id": 4,
+         "x": 13,
+         "y": 8,
+         "w": 5,
+         "h": 4,
+         "text": "Evening",
+         "fill": "teal",
+         "line": "deep"
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "view",
+      "arrange"
+     ],
+     "tools": [
+      "place",
+      "size",
+      "lineup"
+     ]
+    },
+    "explain": [
+     "Before: a big space on the right.",
+     "After: four equal spaces.",
+     "The guides show the middle of the slide."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Moving boxes until it looks right",
+     "why": "Small differences show on a big screen.",
+     "right": "Use Align and Distribute"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Spread them",
+     "task": "<p>Share the space over the slide, also at the edges.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Opening hours",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 1,
+          "y": 8,
+          "w": 5,
+          "h": 4,
+          "text": "Morning",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 7,
+          "y": 8,
+          "w": 5,
+          "h": 4,
+          "text": "Noon",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 13,
+          "y": 8,
+          "w": 5,
+          "h": 4,
+          "text": "Evening",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "arrange"
+      ],
+      "tools": [
+       "place"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Opening hours",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 4.72,
+          "y": 8,
+          "w": 5,
+          "h": 4,
+          "text": "Morning",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 14.44,
+          "y": 8,
+          "w": 5,
+          "h": 4,
+          "text": "Noon",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 24.15,
+          "y": 8,
+          "w": 5,
+          "h": 4,
+          "text": "Evening",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Distribute Horizontally does it in one click.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Level first",
+     "task": "<p>The box <strong>Noon</strong> is too low. Line up all three at the top.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Opening hours",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 3,
+          "y": 8,
+          "w": 6,
+          "h": 4,
+          "text": "Morning",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 14,
+          "y": 9.5,
+          "w": 6,
+          "h": 4,
+          "text": "Noon",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 25,
+          "y": 8,
+          "w": 6,
+          "h": 4,
+          "text": "Evening",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "view"
+      ],
+      "tools": [
+       "place",
+       "size",
+       "lineup"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Opening hours",
+        "pics": [
+         {
+          "shape": "rect",
+          "id": 2,
+          "x": 3,
+          "y": 8,
+          "w": 6,
+          "h": 4,
+          "text": "Morning",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 3,
+          "x": 14,
+          "y": 8,
+          "w": 6,
+          "h": 4,
+          "text": "Noon",
+          "fill": "teal",
+          "line": "deep"
+         },
+         {
+          "shape": "rect",
+          "id": 4,
+          "x": 25,
+          "y": 8,
+          "w": 6,
+          "h": 4,
+          "text": "Evening",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Select all three, then Align Top.</p>"
+    }
+   ],
+   "remember": [
+    "Select all the objects first.",
+    "Turn on Align to Slide when the edges count too."
+   ]
+  },
+  {
+   "id": "n-change-the-parts-of-a-drawing",
+   "lesson": "change-the-parts-of-a-drawing",
+   "title": "Change the Parts of a Drawing",
+   "intro": "<p>Convert an .svg drawing when you want to change its parts. Keep the .svg file too: you cannot turn the shapes back into it.</p>",
+   "terms": [
+    {
+     "term": ".svg",
+     "say": "A drawing made of shapes, not dots. It stays sharp at every size."
+    },
+    {
+     "term": "Convert to Shape",
+     "say": "Turns an .svg drawing into PowerPoint shapes that you can change."
+    }
+   ],
+   "steps": [
+    "Insert the drawing with <strong>Insert</strong> &gt; <strong>Pictures</strong>.",
+    "Choose <strong>Convert to Shape</strong>.",
+    "Ungroup it.",
+    "Change the parts.",
+    "Group them again."
+   ],
+   "powerpoint": {
+    "path": "Graphics Format > Convert to Shape",
+    "note": "Then ungroup the drawing with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd> and click one part. If PowerPoint asks about a Microsoft Office drawing, choose <strong>Yes</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/svg-to-shapes.svg",
+     "alt": "On the left an .svg drawing of a fish: one object, with one colour setting. On the right the same drawing after Convert to Shape: the body, the tail and the fin are separate shapes, and the tail has another colour",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two parts",
+    "intro": "<p>Change the two colours.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Our logo",
+       "pics": [
+        {
+         "pic": "fishsvg",
+         "x": 11,
+         "y": 6,
+         "w": 12,
+         "h": 8,
+         "alt": "A drawing of a fish",
+         "ad": {
+          "cv": true,
+          "p2": "red"
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "svg"
+     ],
+     "tools": [
+      "size",
+      "place"
+     ]
+    },
+    "explain": [
+     "The body is one shape.",
+     "The fins are others.",
+     "Each part has its own colour."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Drawing a coloured box over one part",
+     "why": "It slips when you move the drawing.",
+     "right": "Convert it and change the part"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Green body",
+     "task": "<p>Make the body <strong>Green</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our logo",
+        "pics": [
+         {
+          "pic": "fishsvg",
+          "x": 11,
+          "y": 6,
+          "w": 12,
+          "h": 8,
+          "alt": "A drawing of a fish",
+          "ad": {
+           "cv": true
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "svg"
+      ],
+      "tools": [
+       "size"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our logo",
+        "pics": [
+         {
+          "pic": "fishsvg",
+          "x": 11,
+          "y": 6,
+          "w": 12,
+          "h": 8,
+          "alt": "A drawing of a fish",
+          "ad": {
+           "cv": true,
+           "p1": "green"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>It is converted already.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "From the start",
+     "task": "<p>Convert the drawing and make the fins <strong>Red</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our logo",
+        "pics": [
+         {
+          "pic": "fishsvg",
+          "x": 11,
+          "y": 6,
+          "w": 12,
+          "h": 8,
+          "alt": "A drawing of a fish"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "svg"
+      ],
+      "tools": [
+       "size"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our logo",
+        "pics": [
+         {
+          "pic": "fishsvg",
+          "x": 11,
+          "y": 6,
+          "w": 12,
+          "h": 8,
+          "alt": "A drawing of a fish",
+          "ad": {
+           "cv": true,
+           "p2": "red"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>First the tick, then the colour.</p>"
+    }
+   ],
+   "remember": [
+    "Convert an .svg to shapes to change its parts.",
+    "Keep the file: after converting, it is not an .svg any more."
+   ]
+  },
+  {
+   "id": "n-save-an-object-as-a-picture",
+   "lesson": "save-an-object-as-a-picture",
+   "title": "Save an Object as a Picture",
+   "intro": "<p>Save one object, or a whole slide, as a picture. The type depends on the use.</p>",
+   "terms": [
+    {
+     "term": "Save as Picture",
+     "say": "The command that saves one object as a picture file."
+    },
+    {
+     "term": ".png",
+     "say": "A picture file for drawings. Its background can be see-through."
+    },
+    {
+     "term": ".jpg",
+     "say": "A picture file for photos. It is small, but it has no see-through background."
+    }
+   ],
+   "steps": [
+    "Right-click the object.",
+    "Choose <strong>Save as Picture</strong>.",
+    "Choose the type: PNG for drawings, JPEG for photos.",
+    "Type the name and save."
+   ],
+   "powerpoint": {
+    "note": "Look at the folder before you click <strong>Save</strong>. For a whole slide: <strong>File</strong> &gt; <strong>Save As</strong>, choose PNG or JPEG, then <strong>Just This One</strong>.",
+    "mouse": "Right-click the object, then choose Save as Picture"
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/which-picture-file.svg",
+     "alt": "Which file type? .png: drawings and logos, the background can be see-through. .jpg: photos, small files, no see-through background. .gif: few colours, can move. .svg: drawings that stay sharp at every size",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two objects",
+    "intro": "<p>Save each one with the best type.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Pictures",
+       "pics": [
+        {
+         "pic": "fishsvg",
+         "x": 2,
+         "y": 6,
+         "w": 12,
+         "h": 8,
+         "alt": "A drawing of a fish"
+        },
+        {
+         "pic": "octopus",
+         "x": 18,
+         "y": 5,
+         "w": 13,
+         "h": 12,
+         "alt": "A red octopus"
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "savepic"
+     ],
+     "tools": [
+      "size"
+     ]
+    },
+    "explain": [
+     "Both are drawings here.",
+     "PNG keeps their edges clean.",
+     "For a real photo, choose JPEG."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Taking a screenshot of the logo",
+     "why": "It is small and not sharp, and the background comes along.",
+     "right": "Use Save as Picture"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Ready to save",
+     "task": "<p>Before you save the logo, make it bigger, so that the picture is sharp. Make the fish <strong>18 cm</strong> wide.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our logo",
+        "pics": [
+         {
+          "pic": "fishsvg",
+          "x": 4,
+          "y": 5,
+          "w": 9,
+          "h": 6,
+          "alt": "A drawing of a fish",
+          "lk": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "savepic"
+      ],
+      "tools": [
+       "size",
+       "place"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our logo",
+        "pics": [
+         {
+          "pic": "fishsvg",
+          "x": 4,
+          "y": 5,
+          "w": 18,
+          "h": 12,
+          "alt": "A drawing of a fish",
+          "lk": true
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>A small object makes a small picture.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Only the logo",
+     "task": "<p>The word <strong>Draft</strong> must not be near the logo. Delete the oval before you save.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our logo",
+        "pics": [
+         {
+          "pic": "fishsvg",
+          "x": 11,
+          "y": 6,
+          "w": 12,
+          "h": 8,
+          "alt": "A drawing of a fish"
+         },
+         {
+          "shape": "oval",
+          "id": 3,
+          "x": 2,
+          "y": 6,
+          "w": 5,
+          "h": 5,
+          "text": "Draft",
+          "fill": "teal",
+          "line": "deep"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "savepic"
+      ],
+      "tools": [
+       "size",
+       "place"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our logo",
+        "pics": [
+         {
+          "pic": "fishsvg",
+          "x": 11,
+          "y": 6,
+          "w": 12,
+          "h": 8,
+          "alt": "A drawing of a fish"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Click it and press Delete.</p>"
+    }
+   ],
+   "remember": [
+    "Choose .png for drawings and logos.",
+    "Choose .jpg for photos."
+   ]
+  }
+ ]
+}

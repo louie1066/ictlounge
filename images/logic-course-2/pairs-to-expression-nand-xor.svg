@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>A circuit with two gates. Gate 1 and gate 2 have a number. Below, three steps: 1, write gate 1, A NAND B. 2, put it in brackets. 3, write XOR C after it. So X = (A NAND B) XOR C.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>A circuit with two gates. Gate 1 and gate 2 have a number. Below, three steps: 1, write gate 1, A NAND B. 2, put it in brackets. 3, write XOR C after it. So X = (A NAND B) XOR C.</title><defs><filter id="fressionnandxor-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="fressionnandxor-badge6d28d9" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#844adf"/><stop offset="60%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#6224c3"/></linearGradient><linearGradient id="fressionnandxor-badge1d4ed8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#416ade"/><stop offset="60%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1a46c2"/></linearGradient><linearGradient id="fressionnandxor-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient><linearGradient id="fressionnandxor-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">From circuit to expression</text>
-  <rect x="16" y="58" width="608" height="194" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
-  <text x="112" y="122.8" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
-  <text x="112" y="168.8" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
-  <path d="M132.5 112.0H158.0V118.0H184.0" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
-  <path d="M132.5 158.0H158.0V152.0H184.0" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <rect x="16" y="58" width="608" height="194" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3" filter="url(#fressionnandxor-s)"/>
+  <text x="112" y="128.8" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
+  <text x="112" y="162.8" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
+  <path d="M132.5 118.0H184.0" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
+  <path d="M132.5 152.0H184.0" stroke="#1e293b" stroke-width="4" fill="none" stroke-linejoin="round"/>
   <path d="M183.0 118.0H203.4" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M183.0 152.0H203.4" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M295.2 135.0H315.6" stroke="#1e293b" stroke-width="4" fill="none"/>
@@ -21,17 +21,17 @@
   <path d="M474.4 169.5H494.8" stroke="#1e293b" stroke-width="4" fill="none"/>
   <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(365.6 127.0) scale(1.7)" fill="#ffffff" stroke="#1e293b" stroke-width="2.35" stroke-linejoin="round"/>
   <text x="514.3" y="180.3" font-size="30" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">X</text>
-  <circle cx="239" cy="135" r="16" fill="#6d28d9"/>
+  <circle cx="239" cy="135" r="16" fill="url(#fressionnandxor-badge6d28d9)"/>
   <text x="239" y="143" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
-  <circle cx="427" cy="170" r="16" fill="#1d4ed8"/>
+  <circle cx="427" cy="170" r="16" fill="url(#fressionnandxor-badge1d4ed8)"/>
   <text x="427" y="178" font-size="21" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
-  <rect x="16" y="264" width="608" height="60" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="16" y="264" width="608" height="60" rx="12" fill="url(#fressionnandxor-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#fressionnandxor-s)"/>
   <text x="36" y="302" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1. Write gate 1</text>
   <text x="604" y="302" font-size="23" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">A NAND B</text>
-  <rect x="16" y="332" width="608" height="60" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="16" y="332" width="608" height="60" rx="12" fill="url(#fressionnandxor-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#fressionnandxor-s)"/>
   <text x="36" y="370" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2. Put it in brackets</text>
   <text x="604" y="370" font-size="23" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(A NAND B)</text>
-  <rect x="16" y="400" width="608" height="60" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <rect x="16" y="400" width="608" height="60" rx="12" fill="url(#fressionnandxor-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#fressionnandxor-s)"/>
   <text x="36" y="438" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">3. Write gate 2</text>
   <text x="604" y="438" font-size="23" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(A NAND B) XOR C</text>
-</svg>
+<!-- finished --></svg>

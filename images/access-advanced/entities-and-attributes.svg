@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>The entity Members has the attributes MemberID, First_Name, Last_Name, Town and Joined. An arrow shows that it becomes a table with these fields</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="150" y="42" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Entity</text>
+  <rect x="40" y="62" width="220" height="218" rx="14" fill="#ffffff" stroke="#a4373a" stroke-width="3"/>
+  <path d="M40 100V76q0 -14 14 -14H246q14 0 14 14V100z" fill="#a4373a"/>
+  <text x="150.0" y="88" font-size="22" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Members</text>
+  <text x="52" y="124" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">MemberID</text>
+  <text x="52" y="158" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">First_Name</text>
+  <text x="52" y="192" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Last_Name</text>
+  <text x="52" y="226" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Town</text>
+  <text x="52" y="260" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Joined</text>
+  <path d="M150 290V332" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <text x="420" y="100" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Entity = a thing</text>
+  <text x="420" y="136" font-size="24" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Attribute = a fact</text>
+  <text x="420" y="190" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">It becomes a table</text>
+  <text x="420" y="220" font-size="22" text-anchor="middle" fill="#1e293b" xml:space="preserve">with these fields.</text>
+  <rect x="14" y="346" width="112" height="36" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="23" y="370.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">MemberID</text>
+  <rect x="126" y="346" width="128" height="36" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="135" y="370.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">First_Name</text>
+  <rect x="254" y="346" width="122" height="36" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="263" y="370.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Last_Name</text>
+  <rect x="376" y="346" width="118" height="36" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="385" y="370.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Town</text>
+  <rect x="494" y="346" width="128" height="36" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="503" y="370.84" font-size="19" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Joined</text>
+  <rect x="14" y="382" width="112" height="36" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="23" y="406.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">M101</text>
+  <rect x="126" y="382" width="128" height="36" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="135" y="406.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Asha</text>
+  <rect x="254" y="382" width="122" height="36" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="263" y="406.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Bell</text>
+  <rect x="376" y="382" width="118" height="36" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="385" y="406.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Fenwick</text>
+  <rect x="494" y="382" width="128" height="36" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="503" y="406.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">14-Mar-25</text>
+  <rect x="14" y="418" width="112" height="36" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="23" y="442.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">M102</text>
+  <rect x="126" y="418" width="128" height="36" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="135" y="442.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Tom</text>
+  <rect x="254" y="418" width="122" height="36" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="263" y="442.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Reyes</text>
+  <rect x="376" y="418" width="118" height="36" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="385" y="442.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">Ottery</text>
+  <rect x="494" y="418" width="128" height="36" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="503" y="442.84" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">20-Jan-26</text>
+</svg>

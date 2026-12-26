@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>A circuit with three gates, numbered 1 to 3. Below, three steps. Gate 1 is (A XOR B). Gate 2 is (NOT S). Gate 3 is AND and joins them, so X = (A XOR B) AND (NOT S).</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>A circuit with three gates, numbered 1 to 3. Below, three steps. Gate 1 is (A XOR B). Gate 2 is (NOT S). Gate 3 is AND and joins them, so X = (A XOR B) AND (NOT S).</title><defs><filter id="fssionxorandnot-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="fssionxorandnot-badge6d28d9" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#844adf"/><stop offset="60%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#6224c3"/></linearGradient><linearGradient id="fssionxorandnot-badge1d4ed8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#416ade"/><stop offset="60%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1a46c2"/></linearGradient><linearGradient id="fssionxorandnot-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient><linearGradient id="fssionxorandnot-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
   <text x="320" y="42" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">From circuit to expression</text>
-  <rect x="16" y="56" width="608" height="218" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="16" y="56" width="608" height="218" rx="12" fill="#ffffff" stroke="#475569" stroke-width="3" filter="url(#fssionxorandnot-s)"/>
   <path d="M191.1 82.0H200.7V109.6H219.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M191.1 158.3H210.2V130.8H219.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M191.1 234.6H219.8" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
@@ -18,33 +18,33 @@
   <path d="M219.8 132.9H230.6" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M293.5 120.2H298.6" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(212.1 88.4) scale(1.272)" fill="#ffffff" stroke="#1e293b" stroke-width="2.75" stroke-linejoin="round"/>
-  <circle cx="263" cy="120" r="15" fill="#6d28d9"/>
+  <circle cx="263" cy="120" r="15" fill="url(#fssionxorandnot-badge6d28d9)"/>
   <text x="263" y="128" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
   <path d="M219.8 234.6H229.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M288.4 234.6H298.6" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(212.1 202.8) scale(1.272)" fill="#ffffff" stroke="#1e293b" stroke-width="2.75" stroke-linejoin="round"/>
   <circle cx="283.4" cy="234.64000000000001" r="5.1" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
-  <circle cx="245" cy="235" r="15" fill="#6d28d9"/>
-  <text x="245" y="242" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
+  <circle cx="245" cy="235" r="14" fill="url(#fssionxorandnot-badge6d28d9)"/>
+  <text x="245" y="242" font-size="18" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
   <path d="M326.8 183.8H334.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M326.8 209.2H334.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M395.5 196.5H405.7" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M12 5H40A20 20 0 0 1 40 45H12Z" transform="translate(319.2 164.7) scale(1.272)" fill="#ffffff" stroke="#1e293b" stroke-width="2.75" stroke-linejoin="round"/>
-  <circle cx="360" cy="196" r="15" fill="#1d4ed8"/>
+  <circle cx="360" cy="196" r="15" fill="url(#fssionxorandnot-badge1d4ed8)"/>
   <text x="360" y="204" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
-  <rect x="16" y="284" width="608" height="57" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
-  <circle cx="46" cy="313" r="15" fill="#6d28d9"/>
+  <rect x="16" y="284" width="608" height="57" rx="12" fill="url(#fssionxorandnot-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#fssionxorandnot-s)"/>
+  <circle cx="46" cy="313" r="15" fill="url(#fssionxorandnot-badge6d28d9)"/>
   <text x="46" y="320" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
   <text x="72" y="321" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Gate 1</text>
   <text x="608" y="321" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(A XOR B)</text>
-  <rect x="16" y="347" width="608" height="57" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
-  <circle cx="46" cy="376" r="15" fill="#6d28d9"/>
+  <rect x="16" y="347" width="608" height="57" rx="12" fill="url(#fssionxorandnot-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#fssionxorandnot-s)"/>
+  <circle cx="46" cy="376" r="15" fill="url(#fssionxorandnot-badge6d28d9)"/>
   <text x="46" y="384" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
   <text x="72" y="384" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Gate 2</text>
   <text x="608" y="384" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(NOT S)</text>
-  <rect x="16" y="410" width="608" height="57" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
-  <circle cx="46" cy="439" r="15" fill="#1d4ed8"/>
+  <rect x="16" y="410" width="608" height="57" rx="12" fill="url(#fssionxorandnot-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#fssionxorandnot-s)"/>
+  <circle cx="46" cy="439" r="15" fill="url(#fssionxorandnot-badge1d4ed8)"/>
   <text x="46" y="446" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
   <text x="72" y="447" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Gate 3, AND</text>
   <text x="608" y="447" font-size="22" text-anchor="end" fill="#1e293b" font-weight="700" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">(A XOR B) AND (NOT S)</text>
-</svg>
+<!-- finished --></svg>

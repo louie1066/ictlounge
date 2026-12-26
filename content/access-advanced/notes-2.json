@@ -1,0 +1,230 @@
+{
+ "title": "Section 2 Notes: Normalisation",
+ "summary": "Notes for Access Advanced Section 2: unnormalised data, anomalies, first, second and third normal form, and the advantages and disadvantages of normalisation.",
+ "concepts": [
+  {
+   "id": "why-normalise",
+   "lesson": "why-normalise",
+   "title": "Why normalise?",
+   "intro": "<p>Data that repeats causes add, change and delete anomalies.</p>",
+   "terms": [
+    {
+     "term": "Normalisation",
+     "say": "Splitting data into linked tables step by step, so that each fact is stored once."
+    },
+    {
+     "term": "Unnormalised form (UNF)",
+     "say": "Data in one table, with repeated groups or more than one value in a field."
+    },
+    {
+     "term": "Anomaly",
+     "say": "A problem that happens when you add, change or delete data in a badly designed table."
+    }
+   ],
+   "steps": [
+    "Look for facts that come more than once.",
+    "Ask: what must I change if this fact changes?",
+    "Ask: what do I lose if I delete this record?"
+   ],
+   "images": [
+    {
+     "src": "access-advanced/one-big-table.svg",
+     "alt": "One big table of bookings. Asha Bell and her town come twice, and the workshop First robot with its fee comes twice. These repeats are coloured",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Changing one copy of a town",
+     "why": "The other copies still have the old town.",
+     "right": "Store the town once"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "When the same fact is stored many times, sooner or later one copy is wrong."
+   ]
+  },
+  {
+   "id": "first-normal-form",
+   "lesson": "first-normal-form",
+   "title": "First normal form",
+   "intro": "<p>In 1NF each field has one value and the table has a key.</p>",
+   "terms": [
+    {
+     "term": "First normal form (1NF)",
+     "say": "Each field holds one value, there are no repeating groups, and the table has a primary key."
+    },
+    {
+     "term": "Atomic",
+     "say": "A field is atomic when it holds only one item of data."
+    },
+    {
+     "term": "Repeating group",
+     "say": "The same kind of field, or the same set of fields, more than once for one record."
+    }
+   ],
+   "steps": [
+    "Split fields that hold two items, such as a full name.",
+    "Change a repeating group into one record for each item.",
+    "Find a primary key. It can need two fields."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/first-normal-form.svg",
+     "alt": "Before: Name holds two words and Workshops holds two values. After: First_Name and Last_Name are two fields, and each workshop has its own record",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Workshop1, Workshop2, Workshop3",
+     "why": "This is a repeating group.",
+     "right": "One record for each workshop"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "1NF: one value in each field, no repeating groups, and a primary key."
+   ]
+  },
+  {
+   "id": "second-normal-form",
+   "lesson": "second-normal-form",
+   "title": "Second normal form",
+   "intro": "<p>In 2NF every other field needs the whole key.</p>",
+   "terms": [
+    {
+     "term": "Second normal form (2NF)",
+     "say": "The table is in 1NF, and every other field depends on the whole primary key."
+    },
+    {
+     "term": "Partial dependency",
+     "say": "A field that depends on only one part of a composite key."
+    }
+   ],
+   "steps": [
+    "Is the key one field? Then stop: it is in 2NF.",
+    "Take each field that is not in the key. Which part of the key does it need?",
+    "Move the fields that need one part to a table with this part as its key."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/second-normal-form.svg",
+     "alt": "Bookings has the key MemberID with SessionID. Last_Name depends on MemberID only and Session_Date depends on SessionID only, so they move to the tables Members and Sessions. Paid depends on both and stays",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Last_Name in Bookings",
+     "why": "It needs only MemberID.",
+     "right": "Last_Name in Members"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "2NF: every field needs the whole key. Look for this only when the key has two or more fields."
+   ]
+  },
+  {
+   "id": "third-normal-form",
+   "lesson": "third-normal-form",
+   "title": "Third normal form",
+   "intro": "<p>In 3NF no field depends on another field that is not a key.</p>",
+   "terms": [
+    {
+     "term": "Third normal form (3NF)",
+     "say": "The table is in 2NF, and no field depends on another field that is not a key."
+    },
+    {
+     "term": "Non-key dependency",
+     "say": "A field that depends on a field that is not the key, such as Room_Size on Room."
+    }
+   ],
+   "steps": [
+    "Look at the fields that are not in the key.",
+    "Does one tell you another one? Move both to a new table.",
+    "Leave the first one behind as a foreign key."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/third-normal-form.svg",
+     "alt": "Sessions has Room and Room_Size. Room_Size depends on Room and not on the key SessionID, so Room and Room_Size go in a new table Rooms, and Room stays in Sessions as a foreign key",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Taking Room out of Sessions too",
+     "why": "Then nobody knows where the session is.",
+     "right": "Room stays as a foreign key"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "3NF: every field needs the key, the whole key, and nothing but the key."
+   ]
+  },
+  {
+   "id": "from-one-file-to-3nf",
+   "lesson": "from-one-file-to-3nf",
+   "title": "From one file to 3NF",
+   "intro": "<p>Go through the three forms in order.</p>",
+   "terms": [],
+   "steps": [
+    "Make the fields atomic and choose the key.",
+    "Take out the partial dependencies.",
+    "Take out the non-key dependencies.",
+    "Check every foreign key, and give each table a clear name."
+   ],
+   "images": [
+    {
+     "src": "access-advanced/from-unf-to-3nf.svg",
+     "alt": "Four boxes with arrows: UNF, all in one table; 1NF, one value in each field; 2NF, needs the whole key; 3NF, needs nothing but the key",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "mistakes": [
+    {
+     "wrong": "Jumping straight to the last step",
+     "why": "You miss a table.",
+     "right": "1NF, 2NF, 3NF, in this order"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Work in order: 1NF, then 2NF, then 3NF. Check the keys and the foreign keys at each step."
+   ]
+  },
+  {
+   "id": "advantages-and-disadvantages",
+   "lesson": "advantages-and-disadvantages",
+   "title": "Two sides",
+   "intro": "<p>Normalisation makes data safer, but it has a cost.</p>",
+   "terms": [],
+   "steps": [
+    "Name the point.",
+    "Say why: “because each fact is stored once”.",
+    "Give an example from the question."
+   ],
+   "images": [],
+   "mistakes": [
+    {
+     "wrong": "“It is better”",
+     "why": "There is no reason, so there is no mark.",
+     "right": "“A change is made in one place, so the data stays correct”"
+    }
+   ],
+   "practice": [],
+   "remember": [
+    "Normalised data is smaller and safer, but you need more tables and more joins to read it."
+   ]
+  }
+ ]
+}

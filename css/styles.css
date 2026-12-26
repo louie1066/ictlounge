@@ -4474,20 +4474,25 @@ html.js .carousel-btn { display: flex; }
 .lesson-table--kw:has(> thead > tr > th:first-child:nth-last-child(2)) td:last-child { width: 70%; }
 
 /* ---------- In-lesson activities (CS lessons, js/activity.js) ----------
-   A green-edged panel with numbered questions. Typed answers use a short text box; choice questions reuse the
+   A purple-edged panel with numbered questions. Typed answers use a short text box; choice questions reuse the
    unit test option rows (.quiz-option). After marking, each question gets the same green / red feedback box
    as the unit tests, and the score card reuses the green progress bar. */
-.activity { margin: 32px 0; padding: 8px 20px 22px; border: 1px solid var(--border); border-radius: 6px; }
+.activity { margin: 32px 0; padding: 12px 16px; background: var(--surface); border: 2px solid var(--panel-purple-border); border-left-width: 8px; border-radius: 4px; }   /* same card as .xl-selfcheck, "Check what you know" (Mark, 26 Dec 2026) */
 .activity-title { margin-top: 16px; color: var(--title); }
 .activity-intro { margin: 8px 0 16px; }
 .lesson .lesson-card ol.activity-list { list-style: none; margin: 0; padding: 0; counter-reset: act; }
-.activity-q { counter-increment: act; border-top: 1px solid var(--border); padding: 16px 0; scroll-margin-top: 140px; }
-.activity-q:first-child { border-top: 0; }
+.activity-q { counter-increment: act; padding: 10px 0; scroll-margin-top: 140px; }
 /* Yellow box for an unanswered question: it grows 12px into the margin on each side, so the text does not move. */
-.activity-q.is-unanswered { background: var(--panel-yellow-bg); margin: 0 -12px; padding: 16px 12px; }
+.activity-q.is-unanswered { background: var(--panel-yellow-bg); margin: 0 -12px; padding: 10px 12px; }
 .activity-ask { display: block; font-weight: 700; color: var(--title); margin-bottom: 10px; }
-/* Activity questions are numbered "Question n of N" (.quiz-num) like the unit tests, so no a) b) counter. */
-.activity-ask .quiz-ask { margin-top: 6px; }
+/* Question numbers in a purple circle, as in "Check what you know": activities and unit tests. "Question n of N" (.quiz-num) stays for screen readers only. */
+.activity-list .quiz-num, .quiz-q .quiz-num { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.quiz-set { counter-reset: act; }
+.quiz-set .quiz-q { counter-increment: act; }
+.activity-list .quiz-ask, .quiz-q .quiz-ask { position: relative; margin-top: 0; padding-left: 38px; min-height: 28px; line-height: 28px; }
+.activity-list .quiz-ask::before, .quiz-q .quiz-ask::before { content: counter(act); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; text-align: center; letter-spacing: 0;
+  background: var(--panel-purple-border); color: var(--surface); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.lesson .activity ul.quiz-options > li { margin: 0; }
 .activity-q .quiz-kind { margin: 4px 0 10px; }
 .activity-ask code, .activity-sum { font-family: ui-monospace, "Roboto Mono", "DejaVu Sans Mono", Menlo, Consolas, monospace; font-size: 1.05em; letter-spacing: 0.12em; }
 .activity-q fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
@@ -4510,15 +4515,13 @@ html.js .carousel-btn { display: flex; }
 .activity .quiz-button[hidden] { display: none; }
 /* Activity drop-down (.activity-drop): the title row opens and closes the questions, with a + / minus at the
    right like the key words box. Open on tablet and desktop; js/activity.js closes it on phones. */
-.activity-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 12px 14px;
-  background: var(--current-row); border: 1px solid var(--btn-extra-border); color: var(--title);
-  border-radius: 8px; cursor: pointer; list-style: none; }
-.activity-summary:hover { border-color: var(--text); }
+.activity-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; margin: -12px -16px; padding: 14px 16px;
+  background: var(--panel-purple-bg); color: var(--title); cursor: pointer; list-style: none; }
+.activity-drop[open] > .activity-summary { margin-bottom: 14px; }
 .activity-summary::-webkit-details-marker { display: none; }
-.activity-summary .activity-title { margin: 0; color: var(--title); }
+.activity-summary .activity-title { margin: 0; font-size: 1.15rem; color: var(--title); }
 .activity-count { color: var(--text); font-size: 0.9rem; }
-.activity-summary:focus-visible { outline: 3px solid var(--accent-cyan); outline-offset: 2px; }
-.activity:has(> .activity-drop:not([open])) { padding-bottom: 8px; }
+.activity-summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 /* An activity box starts below any picture floated beside the text above it. */
 .activity { clear: both; margin: 28px 0; }
 /* An 8-bit register value such as 0000 1101 stays on one line in narrow lesson tables. */
@@ -9109,7 +9112,7 @@ span.vba-status { margin: 0 0 0 10px; }
 .xl-selfcheck > summary { display: flex; align-items: center; gap: 10px; margin: -12px -16px; padding: 14px 16px; background: var(--panel-purple-bg); cursor: pointer; list-style: none; }
 .xl-selfcheck[open] > summary { margin-bottom: 14px; }
 .xl-selfcheck > summary::-webkit-details-marker { display: none; }
-.xl-selfcheck > summary h3 { margin: 0; padding: 0; border: 0; }
+.xl-selfcheck > summary h3 { margin: 0; padding: 0; border: 0; font-size: 1.15rem; }   /* same size as the .section-title headings around it (Mark, 26 Dec 2026) */
 .xl-selfcheck > summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* Computer Skills menu: a course that is not built yet */
@@ -9912,6 +9915,32 @@ html.ppt-showing { scrollbar-gutter: auto; }
 .ppt-symbols { display: grid; grid-template-columns: repeat(auto-fill, 44px); gap: 4px; } .ppt-symbol { width: 44px; height: 44px; padding: 0; font: 1.3rem/1 Arial, "Noto Sans", sans-serif; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 4px; cursor: pointer; }
 .ppt-symbol[aria-pressed="true"] { border-color: var(--wd-blue); box-shadow: inset 0 0 0 2px var(--wd-blue); } .ppt-symbol:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; } .lesson .ppt-symname, .ppt-symname { min-height: 1.5em; margin: 8px 0; font-weight: 700; color: var(--text); }
 @media print { .ppt .wd-ribbon, .ppt .wd-tools, .ppt .wd-keynote, .ppt .wd-status { display: none; } .ppt-slide { break-inside: avoid; } }
+/* PowerPoint for IGCSE ICT Section 5: clips on a slide (js/powerpoint-igcse.js, part 5) and hidden slides. A clip has a small label in the editor and in still pictures, and not in the slide show */
+.ppt-clip::after { position: absolute; left: 0; bottom: 0; padding: 0.15em 0.45em; font-size: 1.5cqw; line-height: 1.3; font-weight: 700; color: #ffffff; background: #1f2937; border-radius: 0 0.3em 0 0; }
+.ppt-clip.is-video::after { content: "Video"; } .ppt-clip.is-gif::after { content: "GIF"; } .ppt-show .ppt-clip::after, .ppt-peek .ppt-clip::after { content: none; }
+.ppt-show .ppt-clip.is-iconoff { visibility: hidden; } .ppt-clip.is-audio.is-playing { outline: 0.4cqw solid #1d4ed8; outline-offset: 0.2cqw; border-radius: 1cqw; }
+.ppt-clipfilm { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.ppt-clipbtn { position: absolute; left: 50%; top: 50%; z-index: 2; width: 48px; height: 48px; margin: 0; padding: 0; transform: translate(-50%, -50%); background: rgba(17, 24, 39, 0.82); border: 2px solid #ffffff; border-radius: 50%; cursor: pointer; }
+.ppt-clipbtn svg { width: 24px; height: 24px; fill: #ffffff; } .ppt-clipbtn:hover { background: #111827; } .ppt-clipbtn:focus-visible { outline: 3px solid #ffd54a; outline-offset: 2px; }
+.ppt-clip.is-audio:has(.ppt-clipbtn) { overflow: visible; } .ppt-clip.is-audio .ppt-clipbtn { left: auto; right: -6px; top: -6px; width: 36px; height: 36px; transform: none; } .ppt-clip.is-audio .ppt-clipbtn svg { width: 18px; height: 18px; }
+.ppt-pictab .wd-rb[hidden] { display: none; }
+.ppt-thumb-n.is-cut { color: var(--text-muted); background: linear-gradient(to bottom right, transparent 44%, currentColor 44%, currentColor 56%, transparent 56%) 0 0 / 1.15em 1.35em no-repeat; } .ppt-thumb.is-hiddenslide .ppt-slide { opacity: 0.45; }
+.ppt-static-n.is-cut::after { content: " (hidden)"; } .ppt-static-item:has(.ppt-static-n.is-cut) .ppt-slide { opacity: 0.5; }
+
+/* PowerPoint for IGCSE ICT Section 6: links (js/powerpoint-igcse.js, part 6). The blue of a link is dark enough on a white or a pale slide */
+.ppt-line .wd-ln, .wd-page .wd-ln, .ppt-otext.is-linked { color: #0563c1 !important; text-decoration: underline; } .ppt-shape .ppt-otext.is-linked { color: #ffffff !important; } .ppt-sh-text .ppt-otext.is-linked { color: #0563c1 !important; }
+.ppt-pic.is-linked:not(.ppt-clip)::before { content: "\1F517"; position: absolute; right: 0; top: 0; z-index: 1; padding: 0.1em 0.25em; font-size: 1.7cqw; line-height: 1.3; background: #ffffff; border-radius: 0 0 0 0.3em; } .ppt-show .ppt-pic.is-linked::before, .ppt-peek .ppt-pic.is-linked::before { content: none; }
+.ppt-show [data-ln] { cursor: pointer; } .ppt-show [data-ln]:focus-visible { outline: 0.4cqw solid #1d4ed8; outline-offset: 0.2cqw; }
+.lesson .ppt-linkwhat, .ppt-linkwhat { margin: 0 0 8px; font-weight: 700; } .ppt-linktabs { margin-bottom: 10px; } .ppt-linktip { flex: 1 0 100%; } .wd-form .wd-field[hidden] { display: none; }
+
+/* PowerPoint for IGCSE ICT Section 7: timings, the Set Up Show box and the Print pane (js/powerpoint-igcse.js, part 7) */
+.ppt-timetick { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 4px; font-size: 0.95rem; color: var(--text); cursor: pointer; } .ppt-timetick[hidden] { display: none; } .ppt-timetick input, .ppt-setgroup input { flex: none; width: 1.2rem; height: 1.2rem; margin: 0; accent-color: var(--wd-blue); }
+.ppt-t-secs { width: 5rem; min-height: 40px; box-sizing: border-box; padding: 2px 6px; font: inherit; font-size: 1rem; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 4px; } .ppt-t-secs:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.ppt-setgroup { margin: 0 0 10px; padding: 4px 12px 8px; border: 1px solid var(--wd-line); border-radius: 6px; } .ppt-setgroup legend { padding: 0 6px; font-weight: 700; } .ppt-setgroup label { display: flex; align-items: center; gap: 8px; min-height: 40px; cursor: pointer; }
+.ppt-thumb:has(.ppt-thumb-time) { position: relative; } .ppt-thumb-time { position: absolute; right: 4px; bottom: 4px; padding: 0 4px; font-size: 0.75rem; line-height: 1.4; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 3px; } .ppt-printform { align-items: flex-end; } .ppt-printform .wd-field { flex: 1 1 11rem; } .ppt-printed { margin: 8px 0 0; font-size: 0.95rem; } .ppt-printed:empty { display: none; }
+.ppt-paper[hidden], .ppt-paper-move[hidden] { display: none !important; } .ppt-paper.is-wide { width: min(100%, 32rem); aspect-ratio: 297 / 210; } .is-three.is-wide .ppt-paper-row { grid-template-columns: 32% 1fr; }
+.ppt-paper.is-h2, .ppt-paper.is-h4, .ppt-paper.is-h6 { display: grid; gap: 4cqw; align-content: space-evenly; justify-content: center; } .ppt-paper.is-h2 { grid-template-columns: 78%; } .ppt-paper.is-h2.is-wide, .ppt-paper.is-h4, .ppt-paper.is-h6 { grid-template-columns: 46% 46%; } .ppt-paper.is-h6.is-wide { grid-template-columns: 30% 30% 30%; } .is-notes.is-wide > .ppt-slide { width: 62%; margin: 0 auto; }
+
 /* ---------- PowerPoint for IGCSE ICT (25 Dec 2026): the Insert Outline box (js/powerpoint-igcse.js), and .ppt-file: the words of a text file with an arrow for each tab, or with its style names ---------- */
 .lesson .ppt-files-where, .ppt-files-where { margin: 0 0 8px; color: var(--text); }
 .ppt-fromoutline { grid-column: 1 / -1; justify-self: start; }
@@ -10464,6 +10493,7 @@ html.js .pc-section-pic img:focus-visible, html.js .bc-section-pic img:focus-vis
 .hc-dbbar { display: flex; flex-wrap: wrap; gap: 6px; }
 .hc-dbbtn { min-height: 40px; padding: 4px 10px; font: inherit; font-weight: 700; color: var(--text); background: var(--bg); border: 2px solid var(--border); border-radius: 8px; cursor: pointer; }
 .hc-dbbtn[aria-pressed="true"] { color: #ffffff; background: #1d5fa6; border-color: #1d5fa6; }
+.hc-dbreset { margin-top: 12px; font-weight: 400; border-style: dashed; }
 .hc-dbbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .hc-dbbox .hc-sqlnote { margin: 8px 2px; }
 .hc-dbrows { overflow-x: auto; overflow-wrap: normal; font-size: 0.95rem; }
@@ -10870,7 +10900,8 @@ main:has(> .bc-page:last-child) { padding-bottom: 24px; }
 .nt-working > summary { padding-left: 40px; --sign-x: 14px; }
 .pc-given-html > summary, .hc-schema > summary, .cc-more > summary, .vc-details > summary { padding-left: 26px; }
 .keywords > summary, .news-year > summary, .news-more > summary { padding-right: 28px; }
-.activity-summary { padding-right: 42px; --sign-x: 14px; }
+.activity-summary { padding-right: 48px; --sign-x: 18px; }
+.activity-summary::before, .activity-summary::after { color: var(--link); }
 .lead + .clamp-toggle { min-width: 44px; --sign-x: 14px; }
 .xl-selfcheck > summary { padding-right: 48px; }
 /* The other boxed drop-downs (more shades, database tables) use the same purple as .nt-working and .xl-selfcheck. */
@@ -11698,6 +11729,37 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .rle-side p { margin: 0 0 10px; }
 .rle-side .rle-title { margin-bottom: 4px; font-weight: 700; }
 .rle-side .rle-code { padding: 8px 12px; font-family: monospace; overflow-wrap: break-word; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; }
+
+/* Access Advanced (js/access-design.js): the design board: entities with crow's foot lines, tables for normalisation, and a data dictionary */
+.adz-area { position: relative; display: flex; flex-wrap: nowrap; align-items: flex-start; gap: 74px; min-height: 150px; padding: 22px 20px 64px; overflow-x: auto; background: var(--surface); }
+.adz-area.is-col { flex-direction: column; align-items: flex-start; gap: 60px; padding: 18px 70px 26px 16px; }
+.adz-area:has(.adz-dict) { display: block; padding: 16px; } .adz-area:has(> .acc-none) { padding-bottom: 22px; }
+.adz-box { position: relative; z-index: 1; flex: 0 0 auto; min-width: 136px; max-width: 230px; overflow: hidden; color: var(--text); background: var(--surface); border: 2px solid var(--wd-blue); border-radius: 3px; } .adz-box.is-round { border-radius: 14px; }
+.adz-name { display: block; width: 100%; min-height: 38px; padding: 7px 14px; font: inherit; font-weight: 700; text-align: left; color: #fff; background: var(--wd-bar); border: 0; cursor: pointer; overflow-wrap: anywhere; }
+.lesson .adz-box ul, .adz-box ul { margin: 0; padding: 4px 0; list-style: none; } .lesson .lesson-card .adz-box li, .adz-box li { margin: 0; padding: 0; } .lesson .adz-box li::before, .lesson .adz-box li::marker { content: none; }
+.adz-att { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; width: 100%; min-height: 34px; padding: 4px 14px; font: inherit; text-align: left; color: var(--text); background: none; border: 0; cursor: pointer; overflow-wrap: anywhere; }
+.adz-att small { flex: 1 0 100%; font-size: 0.85rem; color: var(--muted, var(--text)); } .adz-u { text-decoration: underline; text-underline-offset: 3px; } .adz-pk, .adz-fk { font-size: 0.8rem; color: var(--wd-blue); } .adz-key { width: 18px; height: 18px; fill: none; stroke: var(--wd-blue); stroke-width: 2.4; }
+.adz-att:hover, .adz-grid tr:hover { background: var(--current-row); } .adz-att.is-sel, .adz-grid tr:has(.is-sel) { background: var(--acc-cur); } .adz-name.is-sel { box-shadow: inset 0 0 0 3px #ffe98a; } :is(.adz-name, .adz-att, .adz-linkbtn):focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.adz-lines { position: absolute; top: 0; left: 0; pointer-events: none; overflow: visible; } .adz-line, .adz-end { fill: none; stroke: var(--text); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.adz-dict { margin: 0 0 16px; border: 1px solid var(--wd-line); border-radius: 4px; overflow: hidden; } .adz-dscroll { overflow-x: auto; } .lesson .lesson-card table.adz-grid, table.adz-grid { width: 100%; min-width: 30rem; margin: 0; border: 0; border-collapse: collapse; }
+.lesson .lesson-card .adz-grid :is(th, td), .adz-grid :is(th, td) { padding: 4px 10px; text-align: left; color: var(--text); border-bottom: 1px solid var(--wd-line); } .adz-grid th { background: var(--table-head); } .adz-grid tr { cursor: pointer; } .adz-grid .adz-att { padding: 4px 0; font-weight: 700; }
+.adz-panel { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 18px; padding: 12px 14px 14px; border-top: 3px double var(--wd-line); background: var(--surface); } .lesson .adz-head, .adz-head { flex: 1 0 100%; margin: 0; font-weight: 700; color: var(--title); } .lesson .adz-note, .adz-note { margin: 0; font-size: 0.95rem; }
+.adz-set { display: grid; gap: 3px; font-size: 0.95rem; max-width: 100%; } .adz-set :is(input, select) { min-height: 42px; max-width: 100%; box-sizing: border-box; padding: 5px 9px; font: inherit; font-size: 1rem; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 4px; } .adz-set input { width: 13rem; } .adz-set input[data-set="s"] { width: 6rem; } .adz-set :is(input, select):focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.lesson .adz-links, .adz-links { flex: 1 0 100%; display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; } .lesson .lesson-card .adz-links li, .adz-links li { margin: 0; padding: 0; } .lesson .adz-links li::before, .lesson .adz-links li::marker { content: none; }
+.adz-linkbtn { min-height: 36px; padding: 5px 12px; font: inherit; font-size: 0.95rem; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 18px; cursor: pointer; } .adz-linkbtn.is-sel { background: var(--acc-cur); border-color: var(--wd-blue); }
+@media (max-width: 767px) { .adz-att, .adz-name { min-height: 42px; } .adz-linkbtn { min-height: 42px; } }
+
+/* Access Advanced (js/access-window.js): subforms, calculated controls, buttons, menus and the text of an exported file */
+.acc-fmore { padding: 4px 14px 16px; } .lesson .acc-fcalc, .acc-fcalc { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin: 0 0 8px; } .acc-fcalc output { min-width: 7rem; padding: 6px 10px; font-weight: 700; background: var(--table-head); border: 1px dashed var(--wd-line); border-radius: 3px; }
+.acc-sub { margin: 10px 0; padding: 10px 12px; border: 2px solid var(--wd-line); border-radius: 6px; } .acc-sub .acc-staticbox { margin: 6px 0 10px; } .acc-subnew :is(input, select) { width: 100%; min-width: 5.5rem; min-height: 38px; box-sizing: border-box; padding: 4px 8px; font: inherit; font-size: 1rem; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 3px; }
+.acc-app:not(.is-small) .acc-scroll:has(.acc-sub, .acc-menu) { max-height: 46rem; }   /* a form with a subform, or a menu, is seen whole */
+.lesson .acc-fbtns, .acc-fbtns { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 0; } .lesson .acc-fnote, .acc-fnote { margin: 0 14px 10px; padding: 8px 12px; background: var(--table-head); border-left: 4px solid var(--wd-blue); }
+.lesson .lesson-card .acc-one td.is-mark .acc-cell, .acc-one td.is-mark .acc-cell, .acc-litem.is-mark .acc-lval { color: #1f1f1f; background: #ffe98a; } .acc-fgone { min-width: 34px; min-height: 34px; }
+.acc-menu { max-width: 30rem; margin: 16px auto; padding: 16px 18px; border: 2px solid var(--wd-blue); border-radius: 8px; } .acc-menulist { margin: 8px 0 14px; } .lesson .acc-menurow, .acc-menurow { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; }
+.acc-menubtn { flex: 1 1 auto; min-height: 44px; padding: 8px 16px; font: inherit; font-weight: 700; text-align: left; color: #fff; background: var(--wd-bar); border: 0; border-radius: 6px; cursor: pointer; } .acc-menubtn:hover { text-decoration: underline; } .acc-menubtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.acc-menu.is-nav .acc-menulist { display: flex; flex-wrap: wrap; gap: 0 4px; border-bottom: 4px solid var(--wd-bar); } .acc-menu.is-nav .acc-menurow { margin: 0; } .acc-menu.is-nav .acc-menubtn { border-radius: 6px 6px 0 0; }
+.acc-filebox { max-width: 100%; margin: 8px 0; padding: 10px 12px; overflow-x: auto; font-size: 0.9rem; line-height: 1.6; white-space: pre; color: var(--text); background: var(--table-head); border: 1px solid var(--wd-line); border-radius: 4px; }
+
 
 /* ---------- Word for IGCSE ICT (26 Dec 2026): js/word-igcse.js. .is-flow: every paragraph has its own place on the paper. --S is 1 cm and --pt is 1 point on the screen ---------- */
 .wd-page { --pt: 0.0833rem; }

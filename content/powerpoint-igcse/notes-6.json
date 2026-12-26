@@ -1,0 +1,1549 @@
+{
+ "title": "Section 6 Notes: Links and Buttons",
+ "summary": "Detailed notes for PowerPoint for IGCSE ICT Section 6: links to slides, files and email addresses, links on pictures and shapes, ScreenTips, action buttons, and testing links, with diagrams, slides to try and practice tasks.",
+ "concepts": [
+  {
+   "id": "link-to-a-slide",
+   "lesson": "link-text-to-another-slide",
+   "title": "A link to a slide",
+   "intro": "<p>A link lets people jump. For a slide in the same presentation, the choice is <strong>Place in This Document</strong>.</p><p>Select only the words that the task names. After <strong>OK</strong>, they are blue and have a line under them.</p>",
+   "terms": [
+    {
+     "term": "Hyperlink",
+     "say": "Words or an object that take you somewhere when you click. Also called a link."
+    },
+    {
+     "term": "Place in This Document",
+     "say": "The choice for a link to a slide in the same presentation."
+    }
+   ],
+   "steps": [
+    "Select the words from the task.",
+    "Choose <strong>Insert</strong> &gt; <strong>Link</strong> &gt; <strong>Insert Link</strong>.",
+    "Click <strong>Place in This Document</strong>.",
+    "Click the slide with the right title.",
+    "Click <strong>OK</strong>."
+   ],
+   "powerpoint": {
+    "path": "Insert > Link > Insert Link > Place in This Document",
+    "win": "Ctrl + K",
+    "note": "Click the slide in the list, then <strong>OK</strong>. The words turn blue and get a line under them. You can also right-click the selected words and choose <strong>Link</strong>."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: only the words in the task",
+    "note": "The task often puts the words for the link in <strong>bold</strong>. Link those words and no others. A link on the whole line can lose the mark."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/four-places-for-a-link.svg",
+     "alt": "A link on a slide can go to four places. Another slide: choose Place in This Document. A file or a website: choose Existing File or Web Page. A new email: choose E-mail Address",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "To the route",
+    "intro": "<p>Run the show from slide 1. On slide 2, click the blue words.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Winter Lantern Walk",
+       "subtitle": "Bring a light and a friend"
+      },
+      {
+       "layout": "content",
+       "title": "Plan your evening",
+       "body": [
+        {
+         "t": "See the route before you go",
+         "m": [
+          [
+           4,
+           ""
+          ],
+          [
+           9,
+           "ln:s4"
+          ],
+          [
+           14,
+           ""
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "What to bring",
+       "body": [
+        "A light",
+        "Warm shoes"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "The route",
+       "body": [
+        "Start at the old mill",
+        "Walk along the river",
+        "Finish at the bridge"
+       ]
+      }
+     ],
+     "tools": [
+      "show",
+      "link"
+     ]
+    },
+    "explain": [
+     "Only the words the route are blue.",
+     "The link jumps over slide 3.",
+     "A click beside the link goes to slide 3."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Linking the whole line",
+     "why": "The task named only some of its words.",
+     "right": "Select exactly these words, with no space before or after"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "One word",
+     "task": "<p>Link the word <strong>Lavender</strong> to the slide <strong>Help the bees</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "The Bee Garden",
+        "subtitle": "Flowers for busy bees"
+       },
+       {
+        "layout": "content",
+        "title": "What to plant",
+        "body": [
+         "Lavender",
+         "Sunflowers",
+         "Clover"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Help the bees",
+        "body": [
+         "They need flowers"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "link"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "The Bee Garden",
+        "subtitle": "Flowers for busy bees"
+       },
+       {
+        "layout": "content",
+        "title": "What to plant",
+        "body": [
+         {
+          "t": "Lavender",
+          "m": [
+           [
+            8,
+            "ln:s3"
+           ]
+          ]
+         },
+         "Sunflowers",
+         "Clover"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Help the bees",
+        "body": [
+         "They need flowers"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>A double-click selects one word.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The right slide",
+     "task": "<p>The words <strong>the route</strong> go to the wrong slide. They must go to <strong>The route</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Winter Lantern Walk",
+        "subtitle": "Bring a light and a friend"
+       },
+       {
+        "layout": "content",
+        "title": "Plan your evening",
+        "body": [
+         {
+          "t": "See the route",
+          "m": [
+           [
+            4,
+            ""
+           ],
+           [
+            9,
+            "ln:s4"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The route",
+        "body": [
+         "Start at the old mill",
+         "Walk along the river",
+         "Finish at the bridge"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Thank you",
+        "body": []
+       }
+      ],
+      "tools": [
+       "show",
+       "link"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Winter Lantern Walk",
+        "subtitle": "Bring a light and a friend"
+       },
+       {
+        "layout": "content",
+        "title": "Plan your evening",
+        "body": [
+         {
+          "t": "See the route",
+          "m": [
+           [
+            4,
+            ""
+           ],
+           [
+            9,
+            "ln:s3"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "The route",
+        "body": [
+         "Start at the old mill",
+         "Walk along the river",
+         "Finish at the bridge"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Thank you",
+        "body": []
+       }
+      ]
+     },
+     "explain": "<p>Click in the link, then Link, and choose slide 3.</p>"
+    }
+   ],
+   "remember": [
+    "Select only the words that the task names.",
+    "Then choose Insert > Link > Place in This Document."
+   ]
+  },
+  {
+   "id": "link-to-a-file-notes",
+   "lesson": "link-to-a-file",
+   "title": "A link to a file",
+   "intro": "<p>For a document, a spreadsheet or a website, choose <strong>Existing File or Web Page</strong>. PowerPoint stores only the name and the place of the file. If one of them changes, the link is broken.</p>",
+   "terms": [
+    {
+     "term": "External file",
+     "say": "A file outside your presentation, such as a document or a spreadsheet."
+    },
+    {
+     "term": "Existing File or Web Page",
+     "say": "The choice for a link to a file or a website."
+    },
+    {
+     "term": "Broken link",
+     "say": "A link that does not work any more, because the file was moved or has a new name."
+    }
+   ],
+   "steps": [
+    "Save the presentation in the same folder as the file.",
+    "Select the words.",
+    "Choose <strong>Insert</strong> &gt; <strong>Link</strong> &gt; <strong>Insert Link</strong>.",
+    "Click <strong>Existing File or Web Page</strong> and choose the file.",
+    "Click <strong>OK</strong> and test the link."
+   ],
+   "powerpoint": {
+    "path": "Insert > Link > Insert Link > Existing File or Web Page",
+    "note": "Click the file in the list, or type the address of a website in the <strong>Address</strong> box. PowerPoint stores the place of the file, not the file itself. So save both in the same folder before you make the link."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: file name",
+    "note": "Do not give a file a new name after you link to it. If the task tells you to save it with a new name, do that first and make the link after that."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/why-a-link-breaks.svg",
+     "alt": "Two folders. In the first one, slides.pptx and menu.docx are together. The link looks for menu.docx and finds it. In the second one, the file has the new name food.docx. The link looks for menu.docx and finds nothing, so it is broken",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "One good link, one broken link",
+    "intro": "<p>Run the show from slide 2 and click both links. Read the messages.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Paper Boat Race",
+       "subtitle": "Fold it, float it, win it"
+      },
+      {
+       "layout": "content",
+       "title": "Enter the race",
+       "body": [
+        {
+         "t": "Fill in the entry form",
+         "m": [
+          [
+           12,
+           ""
+          ],
+          [
+           10,
+           "ln:f.entry-form.docx"
+          ]
+         ]
+        },
+        {
+         "t": "Read the rules",
+         "m": [
+          [
+           9,
+           ""
+          ],
+          [
+           5,
+           "ln:f.old-rules.pdf"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "show",
+      "link"
+     ],
+     "docs": [
+      "entry-form.docx",
+      "race-rules.pdf"
+     ],
+     "at": 2
+    },
+    "explain": [
+     "The entry form is in the folder, so its link works.",
+     "There is no file old-rules.pdf, so this link is broken.",
+     "Both links look the same on the slide."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Giving the file a new name after making the link",
+     "why": "The link still looks for the old name.",
+     "right": "Rename first, then make the link"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "The form",
+     "task": "<p>Link the words <strong>entry form</strong> to the file <strong>entry-form.docx</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Enter the race",
+        "body": [
+         "Fill in the entry form"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "link"
+      ],
+      "docs": [
+       "entry-form.docx",
+       "race-rules.pdf"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Enter the race",
+        "body": [
+         {
+          "t": "Fill in the entry form",
+          "m": [
+           [
+            12,
+            ""
+           ],
+           [
+            10,
+            "ln:f.entry-form.docx"
+           ]
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Choose the file in the list.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Repair it",
+     "task": "<p>The link on <strong>rules</strong> is broken. The file is called <strong>race-rules.pdf</strong> now.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Paper Boat Race",
+        "subtitle": "Fold it, float it, win it"
+       },
+       {
+        "layout": "content",
+        "title": "Enter the race",
+        "body": [
+         {
+          "t": "Read the rules",
+          "m": [
+           [
+            9,
+            ""
+           ],
+           [
+            5,
+            "ln:f.old-rules.pdf"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "How to fold a boat",
+        "body": [
+         "Use one sheet of paper",
+         "Fold it in half two times"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "link"
+      ],
+      "docs": [
+       "entry-form.docx",
+       "race-rules.pdf"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Paper Boat Race",
+        "subtitle": "Fold it, float it, win it"
+       },
+       {
+        "layout": "content",
+        "title": "Enter the race",
+        "body": [
+         {
+          "t": "Read the rules",
+          "m": [
+           [
+            9,
+            ""
+           ],
+           [
+            5,
+            "ln:f.race-rules.pdf"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "How to fold a boat",
+        "body": [
+         "Use one sheet of paper",
+         "Fold it in half two times"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Edit the link and choose the new name.</p>"
+    }
+   ],
+   "remember": [
+    "Keep the presentation and the linked file together.",
+    "If you move one, move the other too."
+   ]
+  },
+  {
+   "id": "email-links",
+   "lesson": "link-to-an-email-address",
+   "title": "A link to an email address",
+   "intro": "<p>This link starts a new email. Fill in the address and the subject. Both must be exact.</p>",
+   "terms": [
+    {
+     "term": "E-mail Address",
+     "say": "The choice for a link that starts a new email."
+    },
+    {
+     "term": "Subject",
+     "say": "The short title of an email."
+    }
+   ],
+   "steps": [
+    "Select the words.",
+    "Choose <strong>Insert</strong> &gt; <strong>Link</strong> &gt; <strong>Insert Link</strong>.",
+    "Click <strong>E-mail Address</strong>.",
+    "Type the address, and leave <strong>mailto:</strong> in front of it.",
+    "Type the subject.",
+    "Compare every letter with the task."
+   ],
+   "powerpoint": {
+    "path": "Insert > Link > Insert Link > E-mail Address",
+    "note": "PowerPoint puts <strong>mailto:</strong> in front of the address by itself. Leave it there. Type the <strong>Subject</strong> in the box under it."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: copy and compare",
+    "note": "Read the address in your box letter by letter and compare it with the task. The subject must be exact too, with the same capital letters."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/a-link-to-an-email.svg",
+     "alt": "A click on the link Write to the garden team starts a new message. The box To has team@beegarden.example and the box Subject has My question. You write the rest and send it yourself",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Who gets the email?",
+    "intro": "<p>Click in the blue words, then <strong>Link</strong>. Look at both boxes. Then test the link in the slide show.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Ask us",
+       "body": [
+        {
+         "t": "Write to the garden team",
+         "m": [
+          [
+           24,
+           "ln:m.team%40beegarden.example!My%20question"
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "tools": [
+      "show",
+      "link"
+     ]
+    },
+    "explain": [
+     "The address has one @.",
+     "The subject saves people some typing.",
+     "Nothing is sent until they click Send."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing the address from memory",
+     "why": "One wrong letter, and the email never arrives.",
+     "right": "Copy it from the task"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Ask the driver",
+     "task": "<p>Link <strong>Ask us</strong> to <strong>help@nightbus.example</strong>. No subject.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Night Bus Guide",
+        "subtitle": "Get home after ten"
+       },
+       {
+        "layout": "content",
+        "title": "Questions?",
+        "body": [
+         "Ask us at any time"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "link"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Night Bus Guide",
+        "subtitle": "Get home after ten"
+       },
+       {
+        "layout": "content",
+        "title": "Questions?",
+        "body": [
+         {
+          "t": "Ask us at any time",
+          "m": [
+           [
+            6,
+            "ln:m.help%40nightbus.example"
+           ],
+           [
+            12,
+            ""
+           ]
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Leave the subject empty.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Add a subject",
+     "task": "<p>The address is right. Add the subject <strong>Lost bag</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Lost something?",
+        "body": [
+         {
+          "t": "Send us an email",
+          "m": [
+           [
+            16,
+            "ln:m.lost%40nightbus.example"
+           ]
+          ]
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "link"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Lost something?",
+        "body": [
+         {
+          "t": "Send us an email",
+          "m": [
+           [
+            16,
+            "ln:m.lost%40nightbus.example!Lost%20bag"
+           ]
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Click in the link, then Link.</p>"
+    }
+   ],
+   "remember": [
+    "Copy the email address exactly.",
+    "One wrong letter breaks the link."
+   ]
+  },
+  {
+   "id": "objects-and-screentips",
+   "lesson": "link-from-a-picture-or-shape",
+   "title": "Pictures, shapes and ScreenTips",
+   "intro": "<p>Select the picture or the edge of the shape, then add the link. A ScreenTip shows when the mouse rests on it, so people know where it goes.</p>",
+   "terms": [
+    {
+     "term": "ScreenTip",
+     "say": "Words that show when the mouse rests on a link."
+    }
+   ],
+   "steps": [
+    "Click the edge of the object. There must be no cursor in it.",
+    "Choose <strong>Insert</strong> &gt; <strong>Link</strong> &gt; <strong>Insert Link</strong>.",
+    "Choose where the link goes.",
+    "Click <strong>ScreenTip</strong> and type the words.",
+    "Click <strong>OK</strong>, and then <strong>OK</strong> again."
+   ],
+   "powerpoint": {
+    "path": "Insert > Link > Insert Link > ScreenTip",
+    "note": "The <strong>ScreenTip</strong> button is at the top right of the box. Type the words, then click <strong>OK</strong> two times. The tip shows in the slide show, when the mouse rests on the link. On the slides here, the ScreenTip has its own field in the box."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: the shape, not its words",
+    "note": "If the task says <strong>link the picture</strong> or <strong>use the shape</strong>, select the object itself. When the cursor is in its words, only the words get the link."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/a-screentip.svg",
+     "alt": "The mouse rests on a picture of a flower, and a small label says See the plants. This is a ScreenTip: it tells people with a mouse where the link goes. Alt text is something else: it tells people who cannot see what is in the picture",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Rest the mouse on the sun",
+    "intro": "<p>Run the show. Rest the mouse on the sun and wait. Then click it.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "content",
+       "title": "Help the bees",
+       "body": [
+        "They need flowers"
+       ],
+       "pics": [
+        {
+         "pic": "sun",
+         "x": 25,
+         "y": 9,
+         "w": 5,
+         "h": 5,
+         "alt": "A yellow sun",
+         "ln": "s2~See%20the%20plants"
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "What to plant",
+       "body": [
+        "Lavender",
+        "Sunflowers",
+        "Clover"
+       ]
+      }
+     ],
+     "tools": [
+      "show",
+      "link",
+      "alt",
+      "exact"
+     ]
+    },
+    "explain": [
+     "The label See the plants shows.",
+     "The click goes to slide 2.",
+     "The small sign on the sun is only there while you edit."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Adding the link while the cursor is in the words of the shape",
+     "why": "Only the words get the link.",
+     "right": "Click the edge, so that the whole shape is selected"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A sunny link",
+     "task": "<p>Link the sun to the slide <strong>What to plant</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Help the bees",
+        "body": [
+         "They need flowers"
+        ],
+        "pics": [
+         {
+          "pic": "sun",
+          "x": 25,
+          "y": 9,
+          "w": 5,
+          "h": 5,
+          "alt": "A yellow sun"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What to plant",
+        "body": [
+         "Lavender",
+         "Sunflowers",
+         "Clover"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "link",
+       "alt",
+       "exact"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Help the bees",
+        "body": [
+         "They need flowers"
+        ],
+        "pics": [
+         {
+          "pic": "sun",
+          "x": 25,
+          "y": 9,
+          "w": 5,
+          "h": 5,
+          "alt": "A yellow sun",
+          "ln": "s2"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What to plant",
+        "body": [
+         "Lavender",
+         "Sunflowers",
+         "Clover"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Click the sun, then Link.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Add the tip",
+     "task": "<p>The link is right. Give it the ScreenTip <strong>What to plant</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Help the bees",
+        "body": [
+         "They need flowers"
+        ],
+        "pics": [
+         {
+          "pic": "sun",
+          "x": 25,
+          "y": 9,
+          "w": 5,
+          "h": 5,
+          "alt": "A yellow sun",
+          "ln": "s2"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What to plant",
+        "body": [
+         "Lavender",
+         "Sunflowers",
+         "Clover"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "link",
+       "alt",
+       "exact"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "content",
+        "title": "Help the bees",
+        "body": [
+         "They need flowers"
+        ],
+        "pics": [
+         {
+          "pic": "sun",
+          "x": 25,
+          "y": 9,
+          "w": 5,
+          "h": 5,
+          "alt": "A yellow sun",
+          "ln": "s2~What%20to%20plant"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "What to plant",
+        "body": [
+         "Lavender",
+         "Sunflowers",
+         "Clover"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Open the box again with Link and fill in the ScreenTip.</p>"
+    }
+   ],
+   "remember": [
+    "Click the edge of the picture or shape first, then add the link.",
+    "A ScreenTip tells people where it goes."
+   ]
+  },
+  {
+   "id": "action-buttons-notes",
+   "lesson": "action-buttons",
+   "title": "Action buttons",
+   "intro": "<p>There are two ways to a button:</p><ul><li>draw a ready-made one from <strong>Shapes</strong> &gt; <strong>Action Buttons</strong></li><li>draw any other shape, then choose <strong>Insert</strong> &gt; <strong>Action</strong></li></ul><p>In <strong>Action Settings</strong>, the list <strong>Hyperlink to</strong> says where it goes.</p>",
+   "terms": [
+    {
+     "term": "Action button",
+     "say": "A shape that does something when you click it, such as going to another slide."
+    },
+    {
+     "term": "Action Settings",
+     "say": "The box where you choose what a button does."
+    },
+    {
+     "term": "Hyperlink to",
+     "say": "The list in Action Settings with the places a button can go."
+    }
+   ],
+   "steps": [
+    "Draw the shape that the task names.",
+    "Type its size and put it in its place.",
+    "Leave it selected and choose <strong>Insert</strong> &gt; <strong>Action</strong>.",
+    "Choose <strong>Hyperlink to</strong>, then the slide.",
+    "Click <strong>OK</strong> and test the button."
+   ],
+   "powerpoint": {
+    "path": "Insert > Shapes > Action Buttons",
+    "note": "They are at the bottom of the list. Draw one, and <strong>Action Settings</strong> opens by itself. Do you need another shape, such as a sun? Draw the shape, leave it selected and choose <strong>Insert</strong> &gt; <strong>Action</strong>. PowerPoint for the web has no action buttons."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: next is not a name",
+    "note": "The task names a slide. <strong>Next Slide</strong> may go there today, but not after a slide moves. Choose <strong>First Slide</strong>, <strong>Last Slide</strong> or <strong>Slide…</strong> and pick the title."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/action-buttons-and-shapes.svg",
+     "alt": "On the left, ready-made action buttons: Back, Next and Home, from Shapes, Action Buttons. On the right, your own shapes: a sun and a star. Draw the shape, then choose Insert, Action. Under them, the Action Settings box with Hyperlink to: First Slide",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "What does it do?",
+    "intro": "<p>Click the home button, then <strong>Action</strong>. Choose <strong>Last Slide</strong> and test it.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Ramp Street Skate Park",
+       "subtitle": "Wheels, ramps and helmets"
+      },
+      {
+       "layout": "content",
+       "title": "Park rules",
+       "body": [
+        "Wear a helmet",
+        "One rider on the ramp"
+       ],
+       "pics": [
+        {
+         "shape": "abhome",
+         "id": 1,
+         "x": 28,
+         "y": 14,
+         "w": 3,
+         "h": 3,
+         "text": "",
+         "fill": "",
+         "line": "deep",
+         "ln": "first"
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Learn to skate",
+       "body": [
+        "Lessons on Saturday",
+        "We lend you a board"
+       ]
+      }
+     ],
+     "tools": [
+      "show",
+      "link",
+      "action",
+      "shape",
+      "exact",
+      "fill"
+     ],
+     "at": 2
+    },
+    "explain": [
+     "The house is only a drawing.",
+     "The setting decides where the button goes.",
+     "So choose a sign that fits."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Choosing Next Slide because the named slide comes next today",
+     "why": "When a slide moves, the button goes to another one.",
+     "right": "Choose Slide… and the title"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Back home",
+     "task": "<p>The star must go to the <strong>first slide</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Ramp Street Skate Park",
+        "subtitle": "Wheels, ramps and helmets"
+       },
+       {
+        "layout": "content",
+        "title": "Park rules",
+        "body": [
+         "Wear a helmet",
+         "One rider on the ramp"
+        ],
+        "pics": [
+         {
+          "shape": "star",
+          "id": 1,
+          "x": 28,
+          "y": 14,
+          "w": 4,
+          "h": 4,
+          "text": "",
+          "fill": "",
+          "line": "deep"
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "link",
+       "action",
+       "shape",
+       "exact",
+       "fill"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Ramp Street Skate Park",
+        "subtitle": "Wheels, ramps and helmets"
+       },
+       {
+        "layout": "content",
+        "title": "Park rules",
+        "body": [
+         "Wear a helmet",
+         "One rider on the ramp"
+        ],
+        "pics": [
+         {
+          "shape": "star",
+          "id": 1,
+          "x": 28,
+          "y": 14,
+          "w": 4,
+          "h": 4,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "ln": "first"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Click the star, then Action.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "By its title",
+     "task": "<p>The button must go to the slide <strong>Learn to skate</strong>, also when slides move.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Ramp Street Skate Park",
+        "subtitle": "Wheels, ramps and helmets"
+       },
+       {
+        "layout": "content",
+        "title": "Park rules",
+        "body": [
+         "Wear a helmet",
+         "One rider on the ramp"
+        ],
+        "pics": [
+         {
+          "shape": "abnext",
+          "id": 1,
+          "x": 28,
+          "y": 14,
+          "w": 3,
+          "h": 3,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "ln": "next"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Learn to skate",
+        "body": [
+         "Lessons on Saturday",
+         "We lend you a board"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "link",
+       "action",
+       "shape",
+       "exact",
+       "fill"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Ramp Street Skate Park",
+        "subtitle": "Wheels, ramps and helmets"
+       },
+       {
+        "layout": "content",
+        "title": "Park rules",
+        "body": [
+         "Wear a helmet",
+         "One rider on the ramp"
+        ],
+        "pics": [
+         {
+          "shape": "abnext",
+          "id": 1,
+          "x": 28,
+          "y": 14,
+          "w": 3,
+          "h": 3,
+          "text": "",
+          "fill": "",
+          "line": "deep",
+          "ln": "s3"
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Learn to skate",
+        "body": [
+         "Lessons on Saturday",
+         "We lend you a board"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Choose Slide…, then the title.</p>"
+    }
+   ],
+   "remember": [
+    "First draw the button.",
+    "Then choose Hyperlink to, and pick the slide that the task names."
+   ]
+  },
+  {
+   "id": "test-and-repair",
+   "lesson": "test-edit-and-remove-links",
+   "title": "Test, edit and remove",
+   "intro": "<p>Run the slide show and click every link once. Repair a wrong link with <strong>Edit Link</strong>. Take away a link that you do not need with <strong>Remove Link</strong>.</p>",
+   "terms": [
+    {
+     "term": "Test",
+     "say": "To try something and check that it works."
+    },
+    {
+     "term": "Edit Link",
+     "say": "The command that changes where a link goes."
+    },
+    {
+     "term": "Remove Link",
+     "say": "The command that takes a link away. The words stay."
+    }
+   ],
+   "steps": [
+    "Start the slide show.",
+    "Click the first link. Is it the right place?",
+    "Go back and click the next one.",
+    "Right-click a wrong link and choose <strong>Edit Link</strong>.",
+    "Test the links that you changed again."
+   ],
+   "powerpoint": {
+    "mouse": "right-click the link, then click <strong>Edit Link</strong> or <strong>Remove Link</strong>.",
+    "note": "In Normal view, a click on a link only puts the cursor in the words. Hold <kbd>Ctrl</kbd> and click to follow it, or run the slide show."
+   },
+   "excel": {
+    "exam": true,
+    "title": "Exam tip: one minute for a test",
+    "note": "Run the slide show and click every link. A link that goes to the wrong slide looks the same as a good one on paper, but your evidence shows it."
+   },
+   "images": [
+    {
+     "src": "powerpoint-igcse/test-every-link.svg",
+     "alt": "Three steps. 1, start the show, because links do not work while you edit. 2, click: does the link go to the right place? 3, repair: Edit Link gives it a new place, and Remove Link takes it away while the words stay",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Find the wrong one",
+    "intro": "<p>Run the show from slide 2 and click both links. Then repair the wrong one.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "Ramp Street Skate Park",
+       "subtitle": "Wheels, ramps and helmets"
+      },
+      {
+       "layout": "content",
+       "title": "Find what you need",
+       "body": [
+        {
+         "t": "Read the park rules",
+         "m": [
+          [
+           9,
+           ""
+          ],
+          [
+           10,
+           "ln:s3"
+          ]
+         ]
+        },
+        {
+         "t": "Book a lesson",
+         "m": [
+          [
+           13,
+           "ln:first"
+          ]
+         ]
+        }
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Park rules",
+       "body": [
+        "Wear a helmet",
+        "One rider on the ramp"
+       ]
+      },
+      {
+       "layout": "content",
+       "title": "Learn to skate",
+       "body": [
+        "Lessons on Saturday",
+        "We lend you a board"
+       ]
+      }
+     ],
+     "tools": [
+      "show",
+      "link"
+     ],
+     "at": 2
+    },
+    "explain": [
+     "Park rules goes to the right slide.",
+     "Book a lesson goes back to the start.",
+     "It should go to Learn to skate."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Deleting the words to get rid of a link",
+     "why": "The words are part of the task.",
+     "right": "Use Remove Link: the words stay"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "No link, please",
+     "task": "<p>The word <strong>helmet</strong> needs no link. Remove it. The word stays.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Ramp Street Skate Park",
+        "subtitle": "Wheels, ramps and helmets"
+       },
+       {
+        "layout": "content",
+        "title": "Park rules",
+        "body": [
+         {
+          "t": "Wear a helmet",
+          "m": [
+           [
+            7,
+            ""
+           ],
+           [
+            6,
+            "ln:first"
+           ]
+          ]
+         },
+         "One rider on the ramp"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "link"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Ramp Street Skate Park",
+        "subtitle": "Wheels, ramps and helmets"
+       },
+       {
+        "layout": "content",
+        "title": "Park rules",
+        "body": [
+         "Wear a helmet",
+         "One rider on the ramp"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Click in the link, then Remove Link.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "One of two",
+     "task": "<p><strong>Book a lesson</strong> must go to <strong>Learn to skate</strong>. Leave the other link.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Ramp Street Skate Park",
+        "subtitle": "Wheels, ramps and helmets"
+       },
+       {
+        "layout": "content",
+        "title": "Find what you need",
+        "body": [
+         {
+          "t": "Read the park rules",
+          "m": [
+           [
+            9,
+            ""
+           ],
+           [
+            10,
+            "ln:s3"
+           ]
+          ]
+         },
+         {
+          "t": "Book a lesson",
+          "m": [
+           [
+            13,
+            "ln:s3"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Park rules",
+        "body": [
+         "Wear a helmet",
+         "One rider on the ramp"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Learn to skate",
+        "body": [
+         "Lessons on Saturday",
+         "We lend you a board"
+        ]
+       }
+      ],
+      "tools": [
+       "show",
+       "link"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "Ramp Street Skate Park",
+        "subtitle": "Wheels, ramps and helmets"
+       },
+       {
+        "layout": "content",
+        "title": "Find what you need",
+        "body": [
+         {
+          "t": "Read the park rules",
+          "m": [
+           [
+            9,
+            ""
+           ],
+           [
+            10,
+            "ln:s3"
+           ]
+          ]
+         },
+         {
+          "t": "Book a lesson",
+          "m": [
+           [
+            13,
+            "ln:s4"
+           ]
+          ]
+         }
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Park rules",
+        "body": [
+         "Wear a helmet",
+         "One rider on the ramp"
+        ]
+       },
+       {
+        "layout": "content",
+        "title": "Learn to skate",
+        "body": [
+         "Lessons on Saturday",
+         "We lend you a board"
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Edit only the second link.</p>"
+    }
+   ],
+   "remember": [
+    "Links work in the slide show.",
+    "Start the show and click every link once."
+   ]
+  }
+ ]
+}

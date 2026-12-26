@@ -15,9 +15,11 @@
                  load the database part (SQLite, used from PHP with PDO) too
                  { op: "run", id, files: { "index.php": "..." }, main, query, body, method, keep, data }  query and body: the raw text of a form
                  ("game=Maze&qty=2"), read by PHP itself. keep: leave files made by the last run.
+                 cookies: { name: value } from the pretend browser
                  data: { "shop.db": Uint8Array }  database files. With keep, only the ones that are missing are written
    Messages out: { type: "progress", loaded, total }, { type: "starting" }, { type: "module", module }, { type: "ready", ms, version },
-                 { type: "failed", message }, { type: "flood", id, html }, { type: "done", id, html, log, ms, memory, broken, db }
+                 { type: "failed", message }, { type: "flood", id, html }, { type: "done", id, html, log, ms, memory, broken, db, headers, status }
+                 headers, status: what the page set with header(), setcookie() or session_start(), such as ["Location: index.php"] and 302
                  db (only when the database part is loaded): what is in the database files after the run, see READ below */
 importScripts("vendor/php/php8.5.js" + self.location.search);
 (function () {
@@ -28,7 +30,7 @@ importScripts("vendor/php/php8.5.js" + self.location.search);
   var MAX_OUT = 500000;   // characters of HTML from one run, then the run is stopped (an endless loop with echo)
   var INI = [
     "display_errors=1", "log_errors=1", "error_reporting=32767", "fatal_error_backtraces=0",
-    "opcache.enable=0", "allow_url_fopen=0", "allow_url_include=0", "date.timezone=UTC", "default_charset=UTF-8", "open_basedir=/www:/cl",
+    "opcache.enable=0", "allow_url_fopen=0", "allow_url_include=0", "date.timezone=UTC", "default_charset=UTF-8", "open_basedir=/www:/cl", "session.save_path=/www/.sessions",
     "disable_functions=vrzno_eval,vrzno_run,vrzno_timeout,vrzno_await,vrzno_env,vrzno_shared,vrzno_import,vrzno_target,vrzno_zval,dl"
   ].join("\n") + "\n";
   var post = self.postMessage.bind(self), now = performance.now.bind(performance), decoder = new TextDecoder();
@@ -229,22 +231,26 @@ importScripts("vendor/php/php8.5.js" + self.location.search);
     try {
       if (!d.keep || !php.FS.analyzePath("/www").exists) { wipe("/www"); }
       wipe("/cl");
+      if (!php.FS.analyzePath("/www/.sessions").exists) { php.FS.mkdir("/www/.sessions"); }   // a dot: the Database tab does not look there
       Object.keys(d.data || {}).forEach(function (name) { if (/^\w+\.db$/.test(name) && !php.FS.analyzePath("/www/" + name).exists) { php.FS.writeFile("/www/" + name, d.data[name]); } });
       Object.keys(d.files || {}).forEach(function (name) { write(name, d.files[name]); });
-      php.FS.writeFile("/cl/in.json", JSON.stringify({ query: String(d.query || ""), body: String(d.body || ""), method: d.method === "POST" ? "POST" : "GET", main: main }));
+      php.FS.writeFile("/cl/in.json", JSON.stringify({ query: String(d.query || ""), body: String(d.body || ""), method: d.method === "POST" ? "POST" : "GET", main: main, cookies: d.cookies || {} }));
     } catch (e) {
       post({ type: "done", id: d.id, html: "", log: "", ms: 0, memory: 0, broken: true });
       return;
     }
     // Superglobals only, so the learner's page starts with no variables of ours
-    var code = "?><?php ini_set('html_errors', '1'); chdir('/www'); $_SERVER['cl'] = json_decode(file_get_contents('/cl/in.json'), true); " +
+    var code = "?><?php ini_set('html_errors', '1'); chdir('/www'); $_SERVER['cl'] = json_decode(file_get_contents('/cl/in.json'), true); $_COOKIE = $_SERVER['cl']['cookies']; " +
+      // Writes down the headers when the request ends. An object, because in this build a shutdown function does not run after exit. It also saves the session, which PHP would damage after exit
+      "new class { static $me; function __construct() { self::$me = $this; } function __destruct() { if (session_status() === PHP_SESSION_ACTIVE) { session_write_close(); } file_put_contents('/cl/out.json', json_encode(['headers' => headers_list(), 'status' => http_response_code()], JSON_INVALID_UTF8_SUBSTITUTE)); } }; " +
       "$_GET = $_POST = []; parse_str($_SERVER['cl']['query'], $_GET); parse_str($_SERVER['cl']['body'], $_POST); $_REQUEST = $_POST + $_GET; $_SERVER['REQUEST_METHOD'] = $_SERVER['cl']['method']; " +
       "$_SERVER['PHP_SELF'] = $_SERVER['SCRIPT_NAME'] = '/' . $_SERVER['cl']['main']; $_SERVER['QUERY_STRING'] = $_SERVER['cl']['query']; " +
       "$_SERVER['cl'] = '/www/' . $_SERVER['cl']['main']; require (function () { $f = $_SERVER['cl']; unset($_SERVER['cl']); return $f; })();";
     // When memory runs out PHP ends with an exception here, so the call is made inside a promise
     Promise.resolve().then(function () { return pib(code); }).catch(function () { broken = true; }).then(function () {
       if (flood) { return; }
-      var done = { type: "done", id: d.id, html: text(out), log: text(log), ms: Math.round(now() - t0), memory: 0, broken: broken };
+      var done = { type: "done", id: d.id, html: text(out), log: text(log), ms: Math.round(now() - t0), memory: 0, broken: broken, headers: [], status: 200 };
+      try { var sent = JSON.parse(php.FS.readFile("/cl/out.json", { encoding: "utf8" })); done.headers = sent.headers; done.status = sent.status || 200; } catch (e) { /* PHP stopped before it could say */ }
       return (hasDb && !broken ? readDb().then(function (db) { done.db = db; }).catch(function () { done.db = null; }) : Promise.resolve()).then(function () {
         done.memory = php.HEAPU8 ? php.HEAPU8.length : 0;
         post(done);

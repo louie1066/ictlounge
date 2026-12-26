@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>A form for members. The title is at the top, under it are short instructions. The key field Member ID stands out in a yellow box. The other fields have equal space between them, and there are three buttons at the bottom</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <rect x="20" y="14" width="410" height="440" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="20" y="14" width="410" height="50" rx="6" fill="#a4373a" stroke="#a4373a" stroke-width="3"/>
+  <text x="38" y="48" font-size="26" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Members</text>
+  <text x="38" y="96" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Type the ID first. Then press Tab.</text>
+  <text x="38" y="146" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Member ID</text>
+  <rect x="170" y="120" width="230" height="38" rx="3" fill="#fff1b8" stroke="#a4373a" stroke-width="3"/>
+  <text x="182" y="146" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">M101</text>
+  <text x="38" y="208" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">First name</text>
+  <rect x="170" y="182" width="230" height="38" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="182" y="208" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Asha</text>
+  <text x="38" y="270" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Last name</text>
+  <rect x="170" y="244" width="230" height="38" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="182" y="270" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Bell</text>
+  <text x="38" y="332" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Town</text>
+  <rect x="170" y="306" width="230" height="38" rx="3" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="182" y="332" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Fenwick</text>
+  <rect x="38" y="382" width="114" height="50" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="95" y="414" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Add</text>
+  <rect x="166" y="382" width="114" height="50" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="223" y="414" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Save</text>
+  <rect x="294" y="382" width="114" height="50" rx="8" fill="#f6dfe0" stroke="#a4373a" stroke-width="2"/>
+  <text x="351" y="414" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Close</text>
+  <path d="M462 90H438" stroke="#1e293b" stroke-width="2"/>
+  <text x="470" y="97" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">instructions</text>
+  <path d="M462 140H438" stroke="#1e293b" stroke-width="2"/>
+  <text x="470" y="147" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">key field</text>
+  <path d="M462 232H438" stroke="#1e293b" stroke-width="2"/>
+  <text x="470" y="239" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">white space</text>
+  <path d="M462 408H438" stroke="#1e293b" stroke-width="2"/>
+  <text x="470" y="415" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">buttons</text>
+</svg>

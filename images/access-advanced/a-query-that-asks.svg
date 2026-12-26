@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>In the design grid, the criteria under Town is Enter the town in square brackets. Access shows a box with this question</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="25" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">The question goes in the row Criteria</text>
+  <rect x="40" y="62" width="120" height="44" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="49" y="91.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Field:</text>
+  <rect x="160" y="62" width="140" height="44" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="169" y="91.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">First_Name</text>
+  <rect x="300" y="62" width="140" height="44" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="309" y="91.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Last_Name</text>
+  <rect x="440" y="62" width="160" height="44" rx="0" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text x="449" y="91.2" font-size="20" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Town</text>
+  <rect x="40" y="106" width="120" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="49" y="135.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Show:</text>
+  <rect x="160" y="106" width="140" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="169" y="135.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">☑</text>
+  <rect x="300" y="106" width="140" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="309" y="135.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">☑</text>
+  <rect x="440" y="106" width="160" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="449" y="135.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">☑</text>
+  <rect x="40" y="150" width="120" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <text x="49" y="179.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Criteria:</text>
+  <rect x="160" y="150" width="140" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <rect x="300" y="150" width="140" height="44" rx="0" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+  <rect x="440" y="150" width="160" height="44" rx="0" fill="#fff1b8" stroke="#64748b" stroke-width="2"/>
+  <text x="449" y="179.2" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">[Enter the town]</text>
+  <path d="M520 200V240" fill="none" stroke="#475569" stroke-width="4" marker-end="url(#a)"/>
+  <rect x="150" y="250" width="380" height="190" rx="6" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <rect x="150" y="250" width="380" height="40" rx="6" fill="#a4373a" stroke="#a4373a" stroke-width="3"/>
+  <text x="166" y="278" font-size="21" text-anchor="start" fill="#ffffff" font-weight="700" xml:space="preserve">Enter Parameter Value</text>
+  <text x="174" y="326" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Enter the town</text>
+  <rect x="174" y="340" width="330" height="38" rx="3" fill="#ffffff" stroke="#475569" stroke-width="2"/>
+  <text x="186" y="367" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Fenwick</text>
+  <text x="380" y="418" font-size="21" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">OK</text>
+  <text x="460" y="418" font-size="21" text-anchor="middle" fill="#1e293b" xml:space="preserve">Cancel</text>
+</svg>

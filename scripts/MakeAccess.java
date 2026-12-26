@@ -5,7 +5,7 @@ import java.util.*;
 
 /* Makes a real Access database (.accdb) from a plain text file, with Jackcess (Apache 2.0, github.com/spannm/jackcess). Run by scripts/make_access_practice.py.
    Arguments: the text file, the .accdb to make. Each line of the text file has parts with a tab between them:
-     TABLE name | FIELD name type (auto, text, long, number, money, date, yesno) size format description required (1) default rule message list (a;b;c) limit to list (1), and for Access Intermediate also: decimal places, text (a Yes/No field shown as text) | KEY field | ROW value value ... (\N is an empty field)
+     TABLE name | FIELD name type (auto, text, long, number, money, date, yesno) size format description required (1) default rule message list (a;b;c) limit to list (1), and for Access Intermediate also: decimal places, text (a Yes/No field shown as text), and for Access Advanced: input mask. KEY can be two fields with ; between them | KEY field | ROW value value ... (\N is an empty field)
      | LINK table field table field: a relationship with referential integrity, from the primary key to the foreign key. Its line comes after all the tables. */
 public class MakeAccess {
     static String name; static List<String[]> fields = new ArrayList<>(); static List<Object[]> rows = new ArrayList<>(); static String key; static List<String[]> links = new ArrayList<>();
@@ -17,7 +17,7 @@ public class MakeAccess {
             for (String line : Files.readAllLines(Paths.get(a[0]))) {
                 String[] p = line.split("\t", -1);
                 if (p[0].equals("TABLE")) { finish(db); name = p[1]; fields.clear(); rows.clear(); key = null; }
-                else if (p[0].equals("FIELD")) { fields.add(Arrays.copyOfRange(p, 1, 14)); }
+                else if (p[0].equals("FIELD")) { fields.add(Arrays.copyOfRange(p, 1, 15)); }
                 else if (p[0].equals("KEY")) { key = p[1]; }
                 else if (p[0].equals("LINK")) { links.add(p); }
                 else if (p[0].equals("ROW")) {
@@ -68,9 +68,10 @@ public class MakeAccess {
                 c.withProperty("DisplayControl", DataType.INT, (short) 111).withProperty("RowSourceType", DataType.TEXT, "Value List").withProperty("RowSource", DataType.MEMO, '"' + f[9].replace(";", "\";\"") + '"')
                  .withProperty("BoundColumn", DataType.INT, (short) 1).withProperty("ColumnCount", DataType.INT, (short) 1).withProperty("ListRows", DataType.INT, (short) 16).withProperty("LimitToList", DataType.BOOLEAN, f[10].equals("1"));
             }
+            if (f[13] != null && !f[13].isEmpty()) { c.withProperty("InputMask", DataType.TEXT, f[13]); }   // Access Advanced
             t.addColumn(c);
         }
-        if (key != null) { t.addIndex(new IndexBuilder(IndexBuilder.PRIMARY_KEY_NAME).withColumns(key).withPrimaryKey()); }
+        if (key != null) { t.addIndex(new IndexBuilder(IndexBuilder.PRIMARY_KEY_NAME).withColumns(key.split(";")).withPrimaryKey()); }
         Table table = t.toTable(db);
         table.setAllowAutoNumberInsert(true);   // the numbers in the file are kept, gaps too
         for (Object[] r : rows) { table.addRow(r.clone()); }

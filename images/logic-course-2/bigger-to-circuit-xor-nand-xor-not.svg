@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
-  <title>The circuit for X = ((A XOR B) NAND C) XOR (NOT B), drawn in 3 steps. The first gates come first, then the gates that use them, and the last gate joins to X.</title>
-  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <title>The circuit for X = ((A XOR B) NAND C) XOR (NOT B), drawn in 3 steps. The first gates come first, then the gates that use them, and the last gate joins to X.</title><defs><filter id="ftxornandxornot-s" x="-6%" y="-8%" width="112%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0f172a" flood-opacity=".2"/></filter></defs><defs><linearGradient id="ftxornandxornot-cardede9fe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f8f7ff"/><stop offset="100%" stop-color="#ede9fe"/></linearGradient><radialGradient id="ftxornandxornot-ball1e293b" cx=".5" cy=".5" r=".62" fx=".34" fy=".28"><stop offset="0%" stop-color="#545c6a"/><stop offset="45%" stop-color="#1e293b"/><stop offset="100%" stop-color="#192230"/></radialGradient><linearGradient id="ftxornandxornot-badge6d28d9" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#844adf"/><stop offset="60%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#6224c3"/></linearGradient><linearGradient id="ftxornandxornot-carddbeafe" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f1f7ff"/><stop offset="100%" stop-color="#dbeafe"/></linearGradient><linearGradient id="ftxornandxornot-badge1d4ed8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#416ade"/><stop offset="60%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1a46c2"/></linearGradient></defs>
+  
   <rect width="640" height="480" fill="#ffffff"/>
-  <rect x="8" y="8.0" width="624" height="152.0" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <rect x="8" y="8.0" width="624" height="152.0" rx="12" fill="url(#ftxornandxornot-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#ftxornandxornot-s)"/>
   <text x="24" y="48.0" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">1. First gates</text>
   <text x="24" y="82.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">XOR takes A and B.</text>
   <text x="24" y="110.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">NOT takes B.</text>
   <path d="M273.4 28.8H280.4V49.1H294.4" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M273.4 85.0H287.4V64.7H294.4" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M273.4 85.0H287.4V113.1H294.4" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
-  <circle cx="287.4" cy="85.0" r="7" fill="#1e293b"/>
+  <circle cx="287.4" cy="85.0" r="7" fill="url(#ftxornandxornot-ball1e293b)"/>
   <text x="259" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
   <text x="259" y="94" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
   <text x="259" y="151" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
@@ -17,15 +17,15 @@
   <path d="M294.4 66.3H302.4" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M348.7 56.9H352.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(288.8 33.5) scale(0.9359999999999999)" fill="#ffffff" stroke="#1e293b" stroke-width="3.74" stroke-linejoin="round"/>
-  <circle cx="326" cy="57" r="15" fill="#6d28d9"/>
+  <circle cx="326" cy="57" r="15" fill="url(#ftxornandxornot-badge6d28d9)"/>
   <text x="326" y="64" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
   <path d="M294.4 113.1H301.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M345.0 113.1H352.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(288.8 89.7) scale(0.9359999999999999)" fill="#ffffff" stroke="#1e293b" stroke-width="3.74" stroke-linejoin="round"/>
   <circle cx="341.2" cy="113.08000000000001" r="3.7" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
-  <circle cx="313" cy="113" r="15" fill="#6d28d9"/>
-  <text x="313" y="121" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
-  <rect x="8" y="166.0" width="624" height="152.0" rx="12" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <circle cx="313" cy="113" r="11" fill="url(#ftxornandxornot-badge6d28d9)"/>
+  <text x="313" y="119" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <rect x="8" y="166.0" width="624" height="152.0" rx="12" fill="url(#ftxornandxornot-cardede9fe)" stroke="#6d28d9" stroke-width="3" filter="url(#ftxornandxornot-s)"/>
   <text x="24" y="206.0" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">2. Middle gate</text>
   <text x="24" y="240.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">NAND takes gate 1</text>
   <text x="24" y="268.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">and C.</text>
@@ -34,7 +34,7 @@
   <path d="M273.4 243.0H287.4V271.1H294.4" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M273.4 299.2H352.1H359.2V278.9H380.2" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M352.1 214.9H366.2V263.3H380.2" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
-  <circle cx="287.4" cy="243.0" r="7" fill="#1e293b"/>
+  <circle cx="287.4" cy="243.0" r="7" fill="url(#ftxornandxornot-ball1e293b)"/>
   <text x="259" y="196" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
   <text x="259" y="252" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
   <text x="259" y="309" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
@@ -42,22 +42,22 @@
   <path d="M294.4 224.3H302.4" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M348.7 214.9H352.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(288.8 191.5) scale(0.9359999999999999)" fill="#ffffff" stroke="#1e293b" stroke-width="3.74" stroke-linejoin="round"/>
-  <circle cx="326" cy="215" r="15" fill="#6d28d9"/>
+  <circle cx="326" cy="215" r="15" fill="url(#ftxornandxornot-badge6d28d9)"/>
   <text x="326" y="222" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
   <path d="M380.2 261.7H384.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M380.2 280.4H384.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M434.5 271.1H438.3" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(374.6 247.7) scale(0.9359999999999999)" fill="#ffffff" stroke="#1e293b" stroke-width="3.74" stroke-linejoin="round"/>
   <circle cx="430.8" cy="271.08000000000004" r="3.7" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
-  <circle cx="404" cy="271" r="15" fill="#6d28d9"/>
+  <circle cx="404" cy="271" r="15" fill="url(#ftxornandxornot-badge6d28d9)"/>
   <text x="404" y="279" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
   <path d="M294.4 271.1H301.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M345.0 271.1H352.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(288.8 247.7) scale(0.9359999999999999)" fill="#ffffff" stroke="#1e293b" stroke-width="3.74" stroke-linejoin="round"/>
   <circle cx="341.2" cy="271.08000000000004" r="3.7" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
-  <circle cx="313" cy="271" r="15" fill="#6d28d9"/>
-  <text x="313" y="279" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
-  <rect x="8" y="324.0" width="624" height="152.0" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <circle cx="313" cy="271" r="11" fill="url(#ftxornandxornot-badge6d28d9)"/>
+  <text x="313" y="277" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <rect x="8" y="324.0" width="624" height="152.0" rx="12" fill="url(#ftxornandxornot-carddbeafe)" stroke="#1d4ed8" stroke-width="3" filter="url(#ftxornandxornot-s)"/>
   <text x="24" y="364.0" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">3. Last gate</text>
   <text x="24" y="398.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">XOR takes gates</text>
   <text x="24" y="426.0" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">2 and 3. Join it to X.</text>
@@ -69,7 +69,7 @@
   <path d="M437.9 429.1H445.0V421.3H459.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M352.1 429.1H373.2V457.2H437.9H452.0V436.9H459.0" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
   <path d="M516.7 429.1H533.9" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linejoin="round"/>
-  <circle cx="287.4" cy="401.0" r="7" fill="#1e293b"/>
+  <circle cx="287.4" cy="401.0" r="7" fill="url(#ftxornandxornot-ball1e293b)"/>
   <text x="259" y="354" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">A</text>
   <text x="259" y="410" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">B</text>
   <text x="259" y="467" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">C</text>
@@ -78,25 +78,25 @@
   <path d="M294.4 382.3H302.4" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M348.7 372.9H352.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(288.8 349.5) scale(0.9359999999999999)" fill="#ffffff" stroke="#1e293b" stroke-width="3.74" stroke-linejoin="round"/>
-  <circle cx="326" cy="373" r="15" fill="#6d28d9"/>
+  <circle cx="326" cy="373" r="15" fill="url(#ftxornandxornot-badge6d28d9)"/>
   <text x="326" y="380" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">1</text>
   <path d="M380.2 419.7H384.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M380.2 438.4H384.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M434.5 429.1H438.3" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M10 5H36A20 20 0 0 1 36 45H10Z" transform="translate(374.6 405.7) scale(0.9359999999999999)" fill="#ffffff" stroke="#1e293b" stroke-width="3.74" stroke-linejoin="round"/>
   <circle cx="430.8" cy="429.08" r="3.7" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
-  <circle cx="404" cy="429" r="15" fill="#6d28d9"/>
+  <circle cx="404" cy="429" r="15" fill="url(#ftxornandxornot-badge6d28d9)"/>
   <text x="404" y="437" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">2</text>
   <path d="M294.4 429.1H301.9" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M345.0 429.1H352.5" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M14 6L52 25L14 44Z" transform="translate(288.8 405.7) scale(0.9359999999999999)" fill="#ffffff" stroke="#1e293b" stroke-width="3.74" stroke-linejoin="round"/>
   <circle cx="341.2" cy="429.08" r="3.7" fill="#ffffff" stroke="#1e293b" stroke-width="3.5"/>
-  <circle cx="313" cy="429" r="15" fill="#6d28d9"/>
-  <text x="313" y="437" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
+  <circle cx="313" cy="429" r="11" fill="url(#ftxornandxornot-badge6d28d9)"/>
+  <text x="313" y="435" font-size="14" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">3</text>
   <path d="M459.0 419.7H467.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M459.0 438.4H467.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M513.3 429.1H517.0" stroke="#1e293b" stroke-width="3.5" fill="none"/>
   <path d="M17 5C25 16 25 34 17 45H32C47 45 58 37 64 25C58 13 47 5 32 5ZM10 5C18 16 18 34 10 45C18 34 18 16 10 5Z" transform="translate(453.4 405.7) scale(0.9359999999999999)" fill="#ffffff" stroke="#1e293b" stroke-width="3.74" stroke-linejoin="round"/>
-  <circle cx="491" cy="429" r="15" fill="#1d4ed8"/>
+  <circle cx="491" cy="429" r="15" fill="url(#ftxornandxornot-badge1d4ed8)"/>
   <text x="491" y="437" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">4</text>
-</svg>
+<!-- finished --></svg>
