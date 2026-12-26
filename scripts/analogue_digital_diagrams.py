@@ -1,0 +1,126 @@
+"""Draws the Analogue and Digital Data lesson's own pictures (no brand names, logos or third-party art).
+Reuses the small device drawings in the other scripts. Run: python3 scripts/analogue_digital_diagrams.py"""
+from math import sin, pi
+from computer_hardware_diagram import R, C, P, rep, monitor, speakers, sound
+from computer_components_diagrams import mid
+from software_examples import T, B, G, OUT, FONT, INK, headphones
+
+BLUE, YELLOW = "#bae6fd", "#fef3a8"   # boxes light blue, arrows light yellow with a black outline
+def save(name, w, h, body):
+    (OUT / f"analogue-digital-{name}.svg").write_text(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" {FONT}>\n{B(0, 0, w, h, "#ffffff")}\n{body}\n</svg>\n', encoding="utf-8")
+def wave(x, y, w, amp, n, col="#1d4ed8", sw=6):   # smooth sound wave: n full waves, starting at x, y
+    pts = [(x + w*i/(n*24), y - amp*sin(2*pi*i/24)) for i in range(n*24 + 1)]
+    return P("M" + " L".join(f"{a:.1f} {b:.1f}" for a, b in pts), s=col, sw=sw)
+def bits(x, y, text, size=40, col="#1d4ed8", anchor="middle"):
+    return f'<text x="{x}" y="{y}" font-family="Consolas, Menlo, \'Courier New\', monospace" font-size="{size}" font-weight="bold" fill="{col}" text-anchor="{anchor}" textLength="{len(text)*size*.56:.0f}" lengthAdjust="spacingAndGlyphs">{text}</text>'
+def block(x, y, w=80, h=52, turn=0):   # block arrow centred on x, y
+    a = w/2; t = h*.22; n = a - 34
+    return f'<g transform="translate({x} {y}) rotate({turn})">{P(f"M{-a} {-t} H{n} V{-h/2} L{a} 0 L{n} {h/2} V{t} H{-a} Z", YELLOW, "#111827", 3)}</g>'
+def box(x, y, w, h, text, size=44):
+    return R(x - w/2, y - h/2, w, h, BLUE, 12, "#111827", 3) + mid(x, y + size*.36, text, size, "#111827", True)
+def mic():      # hand-held microphone, centred on 0,0
+    return f'<g transform="rotate(32)">{P("M-15 -14 L-9 66 Q0 74 9 66 L15 -14 Z", "#374151", INK, 2)}{C(0, -34, 26, "#9ca3af", INK, 2)}{P("M-22 -46 H22 M-26 -34 H26 M-22 -22 H22 M-12 -57 V-11 M0 -60 V-8 M12 -57 V-11", s="#4b5563", sw=2)}{R(-20, -16, 40, 10, "#1f2933", 3)}</g>'
+def player():   # small music player
+    return R(-46, -74, 92, 148, "#1f2933", 14, INK, 2) + R(-36, -62, 72, 56, "#bae6fd", 4) + P("M-8 -22 V-50 L14 -56 V-28", s="#1d4ed8", sw=5) + C(-15, -21, 8, "#1d4ed8", "none", 0) + C(7, -27, 8, "#1d4ed8", "none", 0) + C(0, 34, 26, "#e5e7eb", INK, 2) + P("M-6 22 L12 34 L-6 46 Z", INK, "none", 0)
+def note(x, y, col="#7c3aed", s=1):
+    return G(x, y, s, P("M0 0 V-40 L26 -46 V-6", s=col, sw=6) + C(-8, 1, 9, col, "none", 0) + C(18, -5, 9, col, "none", 0))
+def person(col="#0f766e", cans=False):   # head and shoulders
+    hair = P("M-46 -4 C-54 -68 54 -68 46 -4 C40 -30 -30 -34 -46 -4 Z", "#5b3a1e", "none", 0)
+    face = C(0, 0, 44, "#e0ac7e", INK, 2) + hair + C(-15, 2, 4.5, INK, "none", 0) + C(15, 2, 4.5, INK, "none", 0) + P("M-14 19 Q0 31 14 19", s=INK, sw=4)
+    top = P("M-78 118 C-78 62 -40 54 0 54 C40 54 78 62 78 118 Z", col, INK, 2) + R(-13, 38, 26, 24, "#e0ac7e", 6, "none", 0)
+    band = P("M-47 2 C-52 -72 52 -72 47 2", s="#374151", sw=9) + R(-58, -14, 20, 38, "#1f2933", 8) + R(38, -14, 20, 38, "#1f2933", 8)
+    return top + face + (band if cans else "")
+
+# ---------- 1. Everything digital is stored as binary ----------
+def binary():
+    body = B(0, 0, 800, 600, "#0b1220", 14)
+    pic = "".join(B(-46 + c*23, -46 + r*23, 22, 22, "#ef4444" if (r, c) == (1, 1) else ("#38bdf8", "#facc15", "#22c55e")[(r*2 + c) % 3]) for r in range(4) for c in range(4))
+    for i, (name, art, note_text, code) in enumerate((("Text", mid(0, 26, "Hi", 74, "#1d4ed8", True), "The letters H and i", "0100100001101001"),
+                                                      ("Picture", pic, "Part of the code for one square", "1110111101000100"),
+                                                      ("Sound", wave(-52, 0, 104, 30, 2), "One tiny slice of the sound", "1011001000101101"))):
+        y = 20 + i*190
+        body += B(20, y, 760, 180, "#1e293b", 12) + R(36, y + 16, 148, 148, "#ffffff", 10, "#94a3b8", 3) + G(110, y + 90, 1.1, art)
+        body += T(210, y + 52, name, 38, "#ffffff", True) + T(210, y + 92, note_text, 31, "#e2e8f0") + bits(210, y + 148, code, 56, "#4ade80", "start")
+    save("binary", 800, 600, body)
+
+# ---------- 2. Sound waves reaching an ear ----------
+def ear():
+    head = P("M800 0 H560 C520 60 512 120 520 190 L520 420 C524 500 560 560 600 600 H800 Z", "#e0ac7e", INK, 4)
+    outer = P("M560 170 C600 110 710 120 724 220 C734 296 680 330 664 380 C650 426 590 440 572 392 C560 360 574 330 570 300 Z", "#eebd92", INK, 5)
+    inner = P("M598 210 C620 168 684 180 688 232 C690 280 640 296 632 344 M604 262 C636 244 650 270 628 300", s="#8a5a33", sw=7)
+    body = B(0, 0, 800, 600, "#e0f2fe") + head + outer + inner + C(604, 316, 13, "#5b3a1e", "none", 0)
+    body += G(98, 300, 1.7, R(-42, -84, 84, 168, "#1f2933", 8) + C(0, -40, 20, "#6b7280") + C(0, 28, 34, "#6b7280") + C(0, 28, 12, "#d1d5db"))
+    body += wave(182, 306, 322, 74, 4, "#1d4ed8", 9)
+    save("sound-to-ear", 800, 600, body + mid(300, 82, "Analogue sound waves", 38, INK, True) + mid(300, 126, "travel to your ear", 34) + mid(98, 520, "Speaker", 34, INK, True) + mid(690, 520, "Ear", 34, INK, True))
+
+# ---------- 3. A digital clock jumps from one minute to the next ----------
+SEG = {"0": "abcdef", "1": "bc", "2": "abged", ":": ""}
+def seven(ch, x, y, on="#111827", off="#c3d3bd"):   # one seven-segment number, 60 wide and 110 high
+    s = {"a": (8, 0, 44, 0), "b": (56, 6, 0, 42), "c": (56, 60, 0, 42), "d": (8, 108, 44, 0), "e": (4, 60, 0, 42), "f": (4, 6, 0, 42), "g": (8, 54, 44, 0)}
+    order = sorted(s, key=lambda k: k in SEG[ch])
+    return "".join(P(f"M{x + a} {y + b} l{c} {d}", s=on if k in SEG[ch] else off, sw=11) for k in order for a, b, c, d in [s[k]])
+def clock_face(x, text):
+    body = R(x, 40, 400, 240, "#1f2933", 26, INK, 3) + R(x + 28, 68, 344, 184, "#d6e4d0", 8, "#111827", 3)
+    for ch, dx in zip(text.replace(":", ""), (46, 116, 220, 290)): body += seven(ch, x + dx, 105)
+    return body + C(x + 200, 140, 8, "#111827", "none", 0) + C(x + 200, 182, 8, "#111827", "none", 0) + R(x + 50, 278, 50, 18, "#1f2933", 4) + R(x + 300, 278, 50, 18, "#1f2933", 4)
+def clock_jump():
+    arrow = block(500, 160, 116, 76)
+    save("clock-jump", 1000, 400, clock_face(16, "12:00") + clock_face(584, "12:01") + arrow + mid(500, 92, "Jump!", 36, INK, True) + mid(500, 360, "The clock never shows a time between 12:00 and 12:01.", 36, INK, True))
+
+# ---------- 4. Typed text ----------
+def typed_text():
+    c = "#1d5f8a"
+    body = B(12, 12, 776, 576, "#cbd5e1", 14) + R(12, 12, 776, 74, c, 14, "none", 0) + B(12, 60, 776, 26, c) + T(40, 62, "Word processor", 36, "#ffffff", True) + B(12, 86, 776, 72, "#e2e8f0")
+    body += T(44, 136, "B", 38, INK, True) + f'<text x="104" y="136" font-size="38" font-style="italic" fill="{INK}">I</text><text x="146" y="136" font-size="38" text-decoration="underline" fill="{INK}">U</text>' + "".join(P(f"M{230 + g*90} {108 + i*14} H{288 + g*90 - (i % 2)*16}", s=INK, sw=5) for g in range(3) for i in range(3))
+    body += B(90, 186, 620, 402, "#ffffff") + T(132, 276, "This is digital text", 50, INK) + P("M532 232 V286", s=c, sw=5)
+    body += T(132, 366, "The computer stores", 34, "#475569") + T(132, 410, "the letter T as:", 34, "#475569") + bits(132, 490, "01010100", 66, c, "start")
+    save("typed-text", 800, 600, body + R(12, 12, 776, 576, "none", 14, c, 5))
+
+# ---------- 5. Conversion diagrams ----------
+def label(x, y, *lines, size=34):
+    return "".join(mid(x, y + i*(size + 6), t, size, INK, True) for i, t in enumerate(lines))
+def adc():
+    save("adc", 1000, 300, wave(20, 120, 220, 60, 3) + block(306, 120, 96, 60) + box(500, 120, 200, 130, "ADC", 58) + block(694, 120, 96, 60) + bits(872, 138, "10010011", 52) + label(142, 252, "Analogue signal") + label(872, 252, "Digital data") + label(500, 252, "Converter"))
+def dac():
+    save("dac", 1000, 300, bits(128, 138, "10010011", 52) + block(306, 120, 96, 60) + box(500, 120, 200, 130, "DAC", 58) + block(694, 120, 96, 60) + wave(760, 120, 220, 60, 3) + label(128, 252, "Digital data") + label(858, 252, "Analogue signal") + label(500, 252, "Converter"))
+def mic_adc():
+    body = G(104, 170, 1.3, mic()) + wave(182, 116, 130, 34, 2) + block(247, 206, 130, 56) + box(430, 170, 190, 130, "ADC", 56) + bits(630, 134, "0101101", 44) + block(630, 206, 130, 56) + G(850, 170, 1.45, monitor())
+    save("microphone-adc", 1000, 350, body + label(108, 320, "Microphone") + label(247, 62, "Analogue") + label(630, 62, "Digital") + label(850, 320, "Computer"))
+def dac_out():
+    body = G(140, 170, 1.45, monitor()) + bits(350, 134, "0101101", 44) + block(350, 206, 130, 56) + box(550, 170, 190, 130, "DAC", 56) + wave(670, 116, 130, 34, 2) + block(735, 206, 130, 56) + G(894, 170, 1.4, headphones())
+    save("dac-headphones", 1000, 350, body + label(140, 320, "Computer") + label(350, 62, "Digital") + label(735, 62, "Analogue") + label(886, 320, "Headphones"))
+
+# ---------- 6. A digital music player ----------
+def music_player():
+    body = B(10, 10, 300, 440, "#dbe7f7", 16) + B(350, 10, 300, 440, "#fde68a", 16) + B(690, 10, 300, 440, "#cde8c4", 16)
+    body += G(160, 118, 1.2, player()) + bits(160, 270, "10010011", 48) + label(160, 334, "1. The music file", "is stored as", "digital data")
+    body += box(500, 118, 190, 130, "DAC", 56) + wave(410, 252, 180, 26, 3) + label(500, 334, "2. The DAC in the", "player makes an", "analogue signal")
+    body += G(840, 118, 1.15, person("#7c3aed", True)) + note(736, 98) + note(934, 98, "#be123c") + label(840, 334, "3. Headphones", "turn the signal", "into sound waves")
+    save("music-player", 1000, 460, body + "".join(P(f"M{x} 204 L{x + 32} 230 L{x} 256 Z", INK, "#ffffff", 4) for x in (314, 654)))
+
+# ---------- 7. A sound card does both jobs ----------
+def sound_card_steps():
+    tiles = ((G(-46, -14, .7, person()) + G(58, -4, .95, mic()), "#dbe7f7", ("1. A microphone", "captures the", "sound waves")),
+             (G(0, -14, 1.15, sound()) + bits(0, 66, "ADC", 40), "#fde68a", ("2. The ADC in the", "sound card makes", "digital data")),
+             (G(0, 0, 1.2, monitor()), "#e5e7eb", ("3. The computer", "stores and edits", "the digital data")),
+             (G(0, -14, 1.15, sound()) + bits(0, 66, "DAC", 40), "#fde68a", ("4. The DAC makes", "an analogue", "signal")),
+             (G(-24, 0, 1.15, speakers()) + note(76, 0) + note(70, 66, "#be123c", .8), "#cde8c4", ("5. The speakers", "turn the signal", "into sound")))
+    body, at = "", ((205, 0), (600, 0), (995, 0), (402, 1), (798, 1))
+    for (x, row), (art, fill, text) in zip(at, tiles):
+        y = 10 + row*350
+        body += B(x - 172, y, 344, 330, fill, 16) + G(x, y + 100, 1.12, art) + "".join(mid(x, y + 226 + j*40, t, 34, INK, True) for j, t in enumerate(text))
+    chev = lambda x, y: P(f"M{x} {y - 26} L{x + 32} {y} L{x} {y + 26} Z", INK, "#ffffff", 4)
+    save("sound-card-steps", 1200, 700, body + chev(386, 175) + chev(782, 175) + chev(584, 525))
+
+# ---------- 8. Where the microphone and speakers plug in ----------
+def sound_card_ports():
+    body = B(0, 0, 1000, 480, "#f1f5f9", 14) + G(650, 240, 3.7, sound())
+    pink, green = (650 - 62*3.7, 240 - 18*3.7), (650 - 62*3.7, 240 + 14*3.7)
+    body += G(66, 106, 1.05, mic()) + P(f"M30 176 C60 250 250 {pink[1]} {pink[0] - 24} {pink[1]}", s="#be185d", sw=8)
+    body += G(96, 372, 1.15, speakers()) + P(f"M166 360 C230 360 270 {green[1]} {green[0] - 24} {green[1]}", s="#15803d", sw=8)
+    body += R(154, 26, 216, 104, "#ffffff", 10, "#be185d", 4) + T(170, 68, "Microphone", 32, INK, True) + T(170, 108, "plugs into ADC", 28) + R(196, 368, 216, 104, "#ffffff", 10, "#15803d", 4) + T(212, 410, "Speakers", 32, INK, True) + T(212, 450, "plug into DAC", 28)
+    save("sound-card-ports", 1000, 480, body)
+
+if __name__ == "__main__":
+    for draw in (binary, ear, clock_jump, typed_text, adc, dac, mic_adc, dac_out, music_player, sound_card_steps, sound_card_ports): draw()
