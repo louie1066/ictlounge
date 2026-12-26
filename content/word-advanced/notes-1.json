@@ -1,0 +1,2662 @@
+{
+ "title": "Your First Mail Merge: Section 1 Notes",
+ "summary": "Mail merge step by step: the list, the link, merge fields, the preview and the finished letters, with examples and practice.",
+ "concepts": [
+  {
+   "id": "what-mail-merge-is",
+   "lesson": "what-mail-merge-is",
+   "title": "What mail merge is",
+   "intro": "<p>With <strong>mail merge</strong> you type a letter once. Word makes a copy for everybody in a list and puts their own data in it. Companies use it for bills, invitations, results and reminders.</p>",
+   "terms": [
+    {
+     "term": "Mail merge",
+     "say": "Makes many copies of one document and puts different data in each copy."
+    },
+    {
+     "term": "Master document",
+     "say": "The document with the words that stay the same. Word calls it the main document."
+    }
+   ],
+   "steps": [
+    "Type the letter: this is the master document.",
+    "Link it to a list of people.",
+    "Insert merge fields where the data goes.",
+    "Preview the letters.",
+    "Finish the merge and save."
+   ],
+   "word": {
+    "path": "Mailings > Preview Results",
+    "note": "The arrows beside the button go to the next and the last record. Click <strong>Preview Results</strong> again to see the fields."
+   },
+   "images": [
+    {
+     "src": "word-advanced/mail-merge-idea.svg",
+     "alt": "A letter with the fields Title and Last_Name and a list with three people are merged into three finished letters",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A letter to the choir",
+    "intro": "<p>Click <strong>Preview Results</strong> and go through the four letters.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "The choir sings on Friday. You sing with the ￼ voices.",
+       "m": [
+        [
+         45,
+         ""
+        ],
+        [
+         1,
+         "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Voice"
+        ],
+        [
+         8,
+         ""
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail"
+     ],
+     "lists": {
+      "choir.xlsx": {
+       "f": [
+        "First_Name",
+        "Last_Name",
+        "Voice",
+        "Town"
+       ],
+       "r": [
+        [
+         "Rosa",
+         "Bell",
+         "high",
+         "Fernley"
+        ],
+        [
+         "Amir",
+         "Khan",
+         "low",
+         "Stow"
+        ],
+        [
+         "June",
+         "Park",
+         "high",
+         "Fernley"
+        ],
+        [
+         "Otto",
+         "Weiss",
+         "low",
+         "Marley"
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "choir.xlsx"
+     }
+    },
+    "explain": [
+     "The words <strong>Dear</strong> and <strong>The choir sings on Friday</strong> are in every letter.",
+     "The first name and the voice come from the list."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Using mail merge for one letter",
+     "why": "Making the list takes longer than typing the letter.",
+     "right": "Use it when many people get nearly the same letter"
+    },
+    {
+     "wrong": "Typing one person's name in the master document",
+     "why": "Then everybody gets that name.",
+     "right": "Insert the field First_Name"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A name for everybody",
+     "task": "<p>Put the field <strong>First_Name</strong> in the place of <strong>Rosa</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear Rosa,"
+       },
+       {
+        "t": "Please bring your blue scarf."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please bring your blue scarf."
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Select Rosa. Click Insert Merge Field and choose First_Name.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Words and data",
+     "task": "<p>The concert is on <strong>Sunday</strong>, not on Friday. Change it. Then add this sentence at the end of the second line, with a field for the town: <strong>The bus leaves from TOWN.</strong></p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The choir sings on Friday. You sing with the ￼ voices.",
+        "m": [
+         [
+          45,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Voice"
+         ],
+         [
+          8,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The choir sings on Sunday. You sing with the ￼ voices. The bus leaves from ￼.",
+        "m": [
+         [
+          45,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Voice"
+         ],
+         [
+          29,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click Replace. Find what: Friday. Replace with: Sunday. Click Replace All.</li><li>Type the sentence, and insert the field Town in the place of TOWN.</li></ol><p>You change the letter once, and all four letters change.</p>"
+    }
+   ],
+   "remember": [
+    "Use mail merge when many people get almost the same letter.",
+    "You type the letter once, and the list does the rest."
+   ]
+  },
+  {
+   "id": "the-data-source",
+   "lesson": "the-data-source",
+   "title": "The data source",
+   "intro": "<p>The <strong>data source</strong> is a table. The first row has the field names, and every other row is one record. It can be an Excel workbook, a database table or query, a .csv file, or a table in a Word document.</p>",
+   "terms": [
+    {
+     "term": "Data source",
+     "say": "The file with the list of data, such as an Excel workbook."
+    },
+    {
+     "term": "Record",
+     "say": "All the data about one person or thing. In a list, it is one row."
+    },
+    {
+     "term": "Field",
+     "say": "One kind of data, such as the town. In a list, it is one column."
+    },
+    {
+     "term": "Field name",
+     "say": "The heading at the top of a column, such as First_Name."
+    }
+   ],
+   "steps": [
+    "Put the field names in row 1, with nothing above them.",
+    "Give every column a different, short name.",
+    "Use one row for each person, and leave no empty rows.",
+    "Split names and addresses into parts: title, first name, last name.",
+    "Save and close the workbook before you link it."
+   ],
+   "word": {
+    "path": "Mailings > Edit Recipient List",
+    "note": "To change the data of an Excel list, open the workbook in Excel. Close it before you merge."
+   },
+   "images": [
+    {
+     "src": "word-advanced/record-and-field.svg",
+     "alt": "A list with the field names in the first row. One row is a record. One column is a field",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Look at the list",
+    "intro": "<p>Click <strong>Edit Recipient List</strong>. How many records are there? How many fields?</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "To: ￼ ￼",
+       "m": [
+        [
+         4,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+        ]
+       ]
+      },
+      {
+       "t": "Voice: ￼",
+       "m": [
+        [
+         7,
+         ""
+        ],
+        [
+         1,
+         "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Voice"
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "recip",
+      "editlist"
+     ],
+     "lists": {
+      "choir.xlsx": {
+       "f": [
+        "First_Name",
+        "Last_Name",
+        "Voice",
+        "Town"
+       ],
+       "r": [
+        [
+         "Rosa",
+         "Bell",
+         "high",
+         "Fernley"
+        ],
+        [
+         "Amir",
+         "Khan",
+         "low",
+         "Stow"
+        ],
+        [
+         "June",
+         "Park",
+         "high",
+         "Fernley"
+        ],
+        [
+         "Otto",
+         "Weiss",
+         "low",
+         "Marley"
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "choir.xlsx"
+     }
+    },
+    "explain": [
+     "Four rows with data: <strong>4 records</strong>.",
+     "Four columns: <strong>4 fields</strong>.",
+     "The first row has the field names."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A heading such as “Choir members 2027” in row 1",
+     "why": "Word reads row 1 as the field names.",
+     "right": "Start with the field names in row 1"
+    },
+    {
+     "wrong": "One column for the whole name",
+     "why": "You cannot write Dear Ms Silva with it.",
+     "right": "Use Title, First_Name and Last_Name"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Correct the data",
+     "task": "<p>Otto has moved to <strong>Stow</strong>. Change his town in the list.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "To: ￼ ￼",
+        "m": [
+         [
+          4,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ]
+        ]
+       },
+       {
+        "t": "Voice: ￼",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Voice"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "editlist"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "To: ￼ ￼",
+        "m": [
+         [
+          4,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ]
+        ]
+       },
+       {
+        "t": "Voice: ￼",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Voice"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Stow"
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click Edit Recipient List, then Edit. Change Marley to Stow. Click OK.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "A better field name",
+     "task": "<p>Change the field name <strong>Voice</strong> to <strong>Group</strong>. Then the field in the letter does not work any more: put the right one in its place.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "To: ￼ ￼",
+        "m": [
+         [
+          4,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ]
+        ]
+       },
+       {
+        "t": "Voice: ￼",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Voice"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "editlist"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "To: ￼ ￼",
+        "m": [
+         [
+          4,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ]
+        ]
+       },
+       {
+        "t": "Voice: ￼",
+        "m": [
+         [
+          7,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Group"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Group",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click Edit Recipient List, then Edit. Change the field name Voice to Group. Click OK.</li><li>In the letter, delete the field Voice and insert the field Group.</li></ol><p>If you rename a field later, every letter that uses the old name has an error.</p>"
+    }
+   ],
+   "remember": [
+    "Put field names in the first row, one record in each row, and one kind of data in each column."
+   ]
+  },
+  {
+   "id": "link-the-letter-to-its-list",
+   "lesson": "link-the-letter-to-its-list",
+   "title": "Link the letter to its list",
+   "intro": "<p>Before you can insert a field, the letter must know its list. Word keeps the place and the name of the file in the letter.</p>",
+   "terms": [
+    {
+     "term": "Recipient",
+     "say": "A person in the list who gets a letter."
+    },
+    {
+     "term": "Select Recipients",
+     "say": "The button that links your letter to its data source."
+    }
+   ],
+   "steps": [
+    "Click <strong>Mailings</strong> &gt; <strong>Select Recipients</strong> &gt; <strong>Use an Existing List</strong>.",
+    "Find the file and click <strong>Open</strong>.",
+    "In <strong>Select Table</strong>, choose the sheet. Leave the tick for column headers.",
+    "Click <strong>OK</strong>. The other buttons of Mailings work now."
+   ],
+   "word": {
+    "path": "Mailings > Select Recipients > Use an Existing List",
+    "note": "Find the workbook and click <strong>Open</strong>. Then choose the sheet in the <strong>Select Table</strong> box and click <strong>OK</strong>. Leave the tick at <strong>First row of data contains column headers</strong>."
+   },
+   "images": [
+    {
+     "src": "word-advanced/link-letter-and-list.svg",
+     "alt": "Three steps: Select Recipients, Use an Existing List, choose the file and the sheet. Then the letter remembers where the list is",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Link and look",
+    "intro": "<p>Link this letter to <strong>choir.xlsx</strong>. Then open the menu <strong>Insert Merge Field</strong>.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear singer,"
+      },
+      {
+       "t": "Your new songs are in the hall."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "recip"
+     ],
+     "lists": {
+      "choir.xlsx": {
+       "f": [
+        "First_Name",
+        "Last_Name",
+        "Voice",
+        "Town"
+       ],
+       "r": [
+        [
+         "Rosa",
+         "Bell",
+         "high",
+         "Fernley"
+        ],
+        [
+         "Amir",
+         "Khan",
+         "low",
+         "Stow"
+        ],
+        [
+         "June",
+         "Park",
+         "high",
+         "Fernley"
+        ],
+        [
+         "Otto",
+         "Weiss",
+         "low",
+         "Marley"
+        ]
+       ]
+      },
+      "songs.xlsx": {
+       "f": [
+        "Song",
+        "Minutes"
+       ],
+       "r": [
+        [
+         "Blue River",
+         3
+        ],
+        [
+         "Morning",
+         4
+        ]
+       ]
+      }
+     }
+    },
+    "explain": [
+     "Before the link, the menu has no fields.",
+     "After the link, it has the four field names of the list."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Moving the list to another folder",
+     "why": "Word looks for it in the old place.",
+     "right": "Keep the letter and the list together, or select the list again"
+    },
+    {
+     "wrong": "Choosing the wrong sheet of a workbook",
+     "why": "The field names are different, so fields give an error.",
+     "right": "Look at the field names after you link the list"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Link the list",
+     "task": "<p>Link the letter to <strong>choir.xlsx</strong>. Then put the field <strong>First_Name</strong> in the place of <strong>singer</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear singer,"
+       },
+       {
+        "t": "Your new songs are in the hall."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       },
+       "songs.xlsx": {
+        "f": [
+         "Song",
+         "Minutes"
+        ],
+        "r": [
+         [
+          "Blue River",
+          3
+         ],
+         [
+          "Morning",
+          4
+         ]
+        ]
+       }
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your new songs are in the hall."
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click Select Recipients and choose choir.xlsx.</li><li>Select singer. Click Insert Merge Field and choose First_Name.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "The wrong list",
+     "task": "<p>The preview shows an error, because the letter is linked to a list of songs. Link it to the right list.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       "Your new songs are in the hall."
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       },
+       "songs.xlsx": {
+        "f": [
+         "Song",
+         "Minutes"
+        ],
+        "r": [
+         [
+          "Blue River",
+          3
+         ],
+         [
+          "Morning",
+          4
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "songs.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       "Your new songs are in the hall."
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click Select Recipients and choose choir.xlsx.</li></ol><p>The fields in the letter can stay. Their names are in the new list.</p>"
+    }
+   ],
+   "remember": [
+    "Choose Mailings &gt; Select Recipients &gt; Use an Existing List.",
+    "Do not move or rename the list after that."
+   ]
+  },
+  {
+   "id": "insert-merge-fields",
+   "lesson": "insert-merge-fields",
+   "title": "Insert merge fields",
+   "intro": "<p>A <strong>merge field</strong> is a place for data. Word shows it with chevrons: «Town». The spaces, commas and signs around it are normal text, and you type them.</p>",
+   "terms": [
+    {
+     "term": "Merge field",
+     "say": "A place in the letter where Word puts data from the list."
+    },
+    {
+     "term": "Chevrons",
+     "say": "The signs « and » around a merge field. Word adds them. You cannot type them yourself."
+    }
+   ],
+   "steps": [
+    "Click where the data goes, or select the words that it replaces.",
+    "Click <strong>Insert Merge Field</strong> and choose the field.",
+    "Type the space or the comma after it.",
+    "Insert the next field.",
+    "Preview, and look at the spaces."
+   ],
+   "word": {
+    "path": "Mailings > Insert Merge Field",
+    "note": "Click the arrow under the button for a list of the fields. If you click the top half, a box opens: choose the field, then <strong>Insert</strong> and <strong>Close</strong>."
+   },
+   "images": [
+    {
+     "src": "word-advanced/spaces-between-fields.svg",
+     "alt": "Without spaces the result is DearMsSilva. With spaces and a comma typed between the fields the result is Dear Ms Silva, with a comma",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A card for each singer",
+    "intro": "<p>Every word in CAPITALS becomes a field.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear FIRSTNAME,"
+      },
+      {
+       "t": "Name on your card: FIRSTNAME LASTNAME, TOWN"
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail"
+     ],
+     "lists": {
+      "choir.xlsx": {
+       "f": [
+        "First_Name",
+        "Last_Name",
+        "Voice",
+        "Town"
+       ],
+       "r": [
+        [
+         "Rosa",
+         "Bell",
+         "high",
+         "Fernley"
+        ],
+        [
+         "Amir",
+         "Khan",
+         "low",
+         "Stow"
+        ],
+        [
+         "June",
+         "Park",
+         "high",
+         "Fernley"
+        ],
+        [
+         "Otto",
+         "Weiss",
+         "low",
+         "Marley"
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "choir.xlsx"
+     }
+    },
+    "explain": [
+     "Select <strong>FIRSTNAME</strong> and insert <strong>First_Name</strong>. It is there twice.",
+     "Leave the space before <strong>LASTNAME</strong> and the comma before <strong>TOWN</strong> as they are."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Typing «Town» on the keyboard",
+     "why": "It is only text. Word never puts data there.",
+     "right": "Use Insert Merge Field"
+    },
+    {
+     "wrong": "Two fields side by side with no space",
+     "why": "The result is RosaBell.",
+     "right": "Type a space between them"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Insert the fields",
+     "task": "<p>Put the fields in the place of the words in CAPITALS.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear FIRSTNAME,"
+       },
+       {
+        "t": "Name on your card: FIRSTNAME LASTNAME, TOWN"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Name on your card: ￼ ￼, ￼",
+        "m": [
+         [
+          19,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Select FIRSTNAME. Click Insert Merge Field and choose First_Name.</li><li>Do the same for the second FIRSTNAME.</li><li>Select LASTNAME. Click Insert Merge Field and choose Last_Name.</li><li>Select TOWN. Click Insert Merge Field and choose Town.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Missing spaces",
+     "task": "<p>Three spaces are missing. Type them.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Card for￼￼",
+        "m": [
+         [
+          8,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ]
+        ]
+       },
+       {
+        "t": "Home town:￼",
+        "m": [
+         [
+          10,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Card for ￼ ￼",
+        "m": [
+         [
+          9,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ]
+        ]
+       },
+       {
+        "t": "Home town: ￼",
+        "m": [
+         [
+          11,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Type a space after for, and a space between the two fields.</li><li>Type a space after the colon.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Type the spaces and commas between the fields yourself.",
+    "Word does not add them."
+   ]
+  },
+  {
+   "id": "preview-the-letters",
+   "lesson": "preview-the-letters",
+   "title": "Preview the letters",
+   "intro": "<p><strong>Preview Results</strong> shows each letter with real data. It is the best way to find mistakes, because every record can be a little different.</p>",
+   "terms": [
+    {
+     "term": "Preview Results",
+     "say": "The button that shows the real data in place of the merge fields."
+    }
+   ],
+   "steps": [
+    "Click <strong>Preview Results</strong>.",
+    "Read the first letter word by word.",
+    "Use the arrows to go to the last record.",
+    "Click <strong>Preview Results</strong> again. Correct the letter or the list.",
+    "Preview once more."
+   ],
+   "word": {
+    "path": "Mailings > Preview Results",
+    "note": "The arrows beside the button go to the next and the last record. Click <strong>Preview Results</strong> again to see the fields."
+   },
+   "images": [
+    {
+     "src": "word-advanced/preview-checklist.svg",
+     "alt": "Five things to look for in the preview: spaces, commas, empty lines, wrong field, every record",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Three letters, two problems",
+    "intro": "<p>Look at all three letters. What is wrong, and where do you repair it?</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼ ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "We have a seat for you in the bus from ￼.",
+       "m": [
+        [
+         39,
+         ""
+        ],
+        [
+         1,
+         "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "recip",
+      "editlist"
+     ],
+     "lists": {
+      "choir.xlsx": {
+       "f": [
+        "First_Name",
+        "Last_Name",
+        "Town"
+       ],
+       "r": [
+        [
+         "Rosa",
+         "Bell",
+         "Fernley"
+        ],
+        [
+         "Amir",
+         "",
+         "Stow"
+        ],
+        [
+         "June",
+         "Park",
+         "fernley"
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "choir.xlsx"
+     }
+    },
+    "explain": [
+     "Amir has no last name, so there is a space before the comma. Repair the <strong>list</strong>.",
+     "June lives in fernley with a small f. Repair the <strong>list</strong>.",
+     "The letter itself is right."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Looking at only one letter",
+     "why": "The problem is often in another record.",
+     "right": "Go through all the records, or at least the longest and the emptiest"
+    },
+    {
+     "wrong": "Correcting a word in the merged document",
+     "why": "The next merge has the same mistake again.",
+     "right": "Correct the master document or the list"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fields in the wrong place",
+     "task": "<p>The two fields have changed places. Correct the letter.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We have a seat for you in the bus from ￼.",
+        "m": [
+         [
+          39,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We have a seat for you in the bus from ￼.",
+        "m": [
+         [
+          39,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Delete the field Town in the first line and insert First_Name.</li><li>Delete the field First_Name in the second line and insert Town.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Repair the list",
+     "task": "<p>Amir's last name is <strong>Khan</strong>. June's town must have a capital letter. Correct the list.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We have a seat for you in the bus from ￼.",
+        "m": [
+         [
+          39,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "editlist"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "fernley"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "We have a seat for you in the bus from ￼.",
+        "m": [
+         [
+          39,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "Fernley"
+         ]
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Click Edit Recipient List, then Edit. Type Khan as the last name of Amir.</li><li>Change fernley to Fernley. Click OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Look at every letter, not only the first one.",
+    "Check spaces, empty lines, dates and money."
+   ]
+  },
+  {
+   "id": "finish-the-merge",
+   "lesson": "finish-the-merge",
+   "title": "Finish the merge",
+   "intro": "<p><strong>Finish &amp; Merge</strong> makes the letters. Choose <strong>Edit Individual Documents</strong> to get them in one new document. It has no fields, only text.</p>",
+   "terms": [
+    {
+     "term": "Finish &amp; Merge",
+     "say": "The button that makes the finished letters."
+    },
+    {
+     "term": "Edit Individual Documents",
+     "say": "Puts all the finished letters in one new document, so that you can check and save them."
+    },
+    {
+     "term": "Merged document",
+     "say": "The new document with one letter for each recipient."
+    }
+   ],
+   "steps": [
+    "Save the master document.",
+    "Click <strong>Finish &amp; Merge</strong> &gt; <strong>Edit Individual Documents</strong>.",
+    "Choose <strong>All</strong>, the <strong>Current record</strong>, or <strong>From</strong> and <strong>To</strong>. Click <strong>OK</strong>.",
+    "Look at the letters in the new document.",
+    "Save it with another name."
+   ],
+   "word": {
+    "path": "Mailings > Finish & Merge > Edit Individual Documents",
+    "win": "Alt + Shift + N",
+    "note": "Choose <strong>All</strong> and click <strong>OK</strong>. The new document is called <strong>Letters1</strong>, until you save it."
+   },
+   "images": [
+    {
+     "src": "word-advanced/two-files-to-save.svg",
+     "alt": "Finish and Merge makes a second document. Save the master document with its fields and the merged document with the finished letters",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two documents",
+    "intro": "<p>Merge this letter for everybody. Then click the two names at the top to go from one document to the other.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "Thank you for singing with us."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "recip",
+      "save"
+     ],
+     "lists": {
+      "choir.xlsx": {
+       "f": [
+        "First_Name",
+        "Last_Name",
+        "Voice",
+        "Town"
+       ],
+       "r": [
+        [
+         "Rosa",
+         "Bell",
+         "high",
+         "Fernley"
+        ],
+        [
+         "Amir",
+         "Khan",
+         "low",
+         "Stow"
+        ],
+        [
+         "June",
+         "Park",
+         "high",
+         "Fernley"
+        ],
+        [
+         "Otto",
+         "Weiss",
+         "low",
+         "Marley"
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "choir.xlsx"
+     },
+     "save": {
+      "folders": [
+       "Documents",
+       "Paper 4"
+      ],
+      "name": "Letter"
+     }
+    },
+    "explain": [
+     "The first document has the field «First_Name».",
+     "The second document has four letters with four names."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Saving only the merged document",
+     "why": "You cannot merge it again, and nobody can see how you did it.",
+     "right": "Save the master document too"
+    },
+    {
+     "wrong": "Changing the letter after the merge",
+     "why": "The finished letters stay as they were.",
+     "right": "Change it, then merge again"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Merge for all",
+     "task": "<p>Make the finished letters for all four singers.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Thank you for singing with us."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "save"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 4"
+       ],
+       "name": "Letter"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Thank you for singing with us."
+       }
+      ],
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       },
+       "merged": {}
+      }
+     },
+     "explain": "<ol><li>Click Finish & Merge > Edit Individual Documents, leave All and click OK.</li></ol>"
+    },
+    {
+     "level": "Medium",
+     "title": "Two files with exact names",
+     "task": "<p>Save the letter as <strong>THANKS MASTER</strong> and the finished letters as <strong>THANKS LETTERS</strong>, both in <strong>Paper 4</strong>.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Thank you for singing with us."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "save"
+      ],
+      "lists": {
+       "choir.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "choir.xlsx"
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 4"
+       ],
+       "name": "Letter"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Thank you for singing with us."
+       }
+      ],
+      "saved": {
+       "name": "THANKS MASTER",
+       "folder": "Paper 4",
+       "type": "docx"
+      },
+      "jobs": {
+       "src": "choir.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Voice",
+         "Town"
+        ],
+        "r": [
+         [
+          "Rosa",
+          "Bell",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Amir",
+          "Khan",
+          "low",
+          "Stow"
+         ],
+         [
+          "June",
+          "Park",
+          "high",
+          "Fernley"
+         ],
+         [
+          "Otto",
+          "Weiss",
+          "low",
+          "Marley"
+         ]
+        ]
+       },
+       "merged": {
+        "saved": {
+         "name": "THANKS LETTERS",
+         "folder": "Paper 4"
+        }
+       }
+      }
+     },
+     "explain": "<ol><li>Click Save As. File name: THANKS MASTER. Save as type: Word Document (*.docx). Folder: Paper 4. Click Save.</li><li>Click Finish & Merge > Edit Individual Documents, leave All and click OK.</li><li>With the finished letters in front, click Save As. File name: THANKS LETTERS. Folder: Paper 4.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Save two files: the master document with its fields, and the merged document with the finished letters."
+   ]
+  }
+ ]
+}

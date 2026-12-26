@@ -1780,6 +1780,6 @@
     return bad;
   };
 
-  MORE.layout = layout; MORE.sections = sections; MORE.setSection = setSection; MORE.linesOf = linesOf; MORE.styleKey = styleKey; MORE.BREAKS = BREAKS;
+  MORE.layout = layout; MORE.sections = sections; MORE.setSection = setSection; MORE.linesOf = linesOf; MORE.styleKey = styleKey; MORE.BREAKS = BREAKS; MORE.kit = kit; MORE.trim = trim; MORE.docName = docName;   // for js/word-advanced.js
   if (typeof window !== "undefined") { window.WordMore = MORE; } else if (typeof globalThis !== "undefined") { globalThis.WordMore = MORE; }
 }());

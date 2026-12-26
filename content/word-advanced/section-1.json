@@ -1,0 +1,4560 @@
+{
+ "lessons": [
+  {
+   "id": "what-mail-merge-is",
+   "title": "What Mail Merge Is",
+   "summary": "One letter and one list make a letter for everybody. See when it saves you time.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "One letter for a hundred people",
+     "html": "<p>A sailing school writes to 100 members. Every letter says the same, but the names and the prices are different. Nobody wants to type 100 letters.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Mail merge",
+       "say": "Makes many copies of one document and puts different data in each copy."
+      },
+      {
+       "word": "Master document",
+       "say": "The document with the words that stay the same. Word calls it the main document."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/mail-merge-idea.svg",
+      "alt": "A letter with the fields Title and Last_Name and a list with three people are merged into three finished letters",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p>Mina at Otter Bay Sailing School types the letter once. The names come from a list. You will help her in this course.</p>"
+    },
+    {
+     "type": "quiz",
+     "ask": "Which job is best for a mail merge?",
+     "options": [
+      "Telling 200 parents the date of their own meeting",
+      "Writing one long report about sailing",
+      "Making one poster for the clubhouse",
+      "Sending one birthday card to a friend"
+     ],
+     "answer": 0,
+     "explain": "Many people get nearly the same letter, and one detail is different for each of them."
+    },
+    {
+     "type": "learn",
+     "title": "See the finished letters",
+     "html": "<p>This letter is ready. The grey words are places for data.</p><ol><li>Click <strong>Preview Results</strong>. Now it is a letter to Ana.</li><li>Click ▶ to see the letter to Ben, and then the others.</li><li>Click <strong>Preview Results</strong> again to go back.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your place on the course ￼ is ready.",
+        "m": [
+         [
+          25,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          10,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please pay £￼ before the first day.",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1;0.1;line;0,0,0,0;MERGEFIELD%20Fee"
+         ],
+         [
+          22,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Mina Okoro, Otter Bay Sailing School"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<p>The words of Mina stay the same. Only the grey places change.</p>",
+     "word": {
+      "path": "Mailings > Preview Results",
+      "note": "The arrows beside the button go to the next and the last record. Click <strong>Preview Results</strong> again to see the fields."
+     },
+     "cheat": [
+      {
+       "code": "Mail merge",
+       "say": "One letter + one list = many letters"
+      },
+      {
+       "code": "Preview Results",
+       "say": "Shows the real data in the letter"
+      }
+     ],
+     "remember": [
+      "Use mail merge when many people get almost the same letter.",
+      "You type the letter once, and the list does the rest."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The list has 40 people. How many letters does Mina type?",
+     "options": [
+      "1",
+      "40",
+      "41",
+      "2"
+     ],
+     "answer": 0,
+     "explain": "She types one master document. Word makes the 40 letters."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The words that stay the same are",
+      "in the [[master]] document.",
+      "The [[list]] has the names."
+     ],
+     "extra": [
+      "poster",
+      "last"
+     ],
+     "explain": "Letter and list are two different files."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: a name that never changes",
+     "html": "<p>Somebody typed <strong>Ana</strong> into the master document. Now every letter says <strong>Hello Ana!</strong>, also the one to Ben.</p><p>Put the merge field <strong>First_Name</strong> in the place of the word <strong>Ana</strong>.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Hello Ana!"
+       },
+       {
+        "t": "The next sailing day is on Sunday. Bring a warm hat."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Double-click the word Ana. Then click Insert Merge Field and choose First_Name.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Ben says “Hello Ben!”",
+       "fail": "The letter for Ben {got}. Click Preview Results and read this letter.",
+       "for": "Ben",
+       "has": [
+        "Hello Ben!"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ana says “Hello Ana!”",
+       "fail": "The letter for Ana {got}. Click Preview Results and read this letter.",
+       "for": "Ana",
+       "has": [
+        "Hello Ana!"
+       ]
+      }
+     ],
+     "solution": [
+      "Select Ana. Click Insert Merge Field and choose First_Name."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Hello ￼!",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The next sailing day is on Sunday. Bring a warm hat."
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: change the words for everybody",
+     "html": "<p>This letter is ready, but Mina has more to say. The change must be in every letter.</p><ol><li>In the master document, change <strong>Sunday</strong> to <strong>Saturday</strong>.</li><li>Put the merge field <strong>Course</strong> in the place of the word <strong>COURSE</strong>.</li><li>Click <strong>Preview Results</strong> and look at all six letters.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Hello ￼!",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course COURSE starts again on Sunday at ten."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "You cannot type in the preview. Click Preview Results again to go back to the letter.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Eli says “Your course Knots and Ropes starts again on Saturday at ten.”",
+       "fail": "The letter for Eli {got}. Click Preview Results and read this letter.",
+       "for": "Eli",
+       "has": [
+        "Your course Knots and Ropes starts again on Saturday at ten."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Fay says “Hello Fay!”",
+       "fail": "The letter for Fay {got}. Click Preview Results and read this letter.",
+       "for": "Fay",
+       "has": [
+        "Hello Fay!",
+        "Windsurfing starts again on Saturday"
+       ]
+      },
+      {
+       "type": "seen",
+       "label": "You looked at all 6 letters",
+       "fail": "The letters {got}. Click Preview Results and use the arrow.",
+       "is": 6
+      }
+     ],
+     "solution": [
+      "Click Replace. Find what: Sunday. Replace with: Saturday. Click Replace All.",
+      "Select COURSE. Click Insert Merge Field and choose Course.",
+      "Click Preview Results and use the arrow to look at every letter. Click Preview Results again."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Hello ￼!",
+        "m": [
+         [
+          6,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course ￼ starts again on Saturday at ten.",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          33,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       },
+       "seen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "the-data-source",
+   "title": "The Data Source",
+   "summary": "Records, fields and field names: how a list must look before Word can use it.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Rows and columns with a job",
+     "html": "<p>The list is often an Excel workbook. Word can also use a table from a database, a .csv file or a table in another Word document.</p><!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Data source",
+       "say": "The file with the list of data, such as an Excel workbook."
+      },
+      {
+       "word": "Record",
+       "say": "All the data about one person or thing. In a list, it is one row."
+      },
+      {
+       "word": "Field",
+       "say": "One kind of data, such as the town. In a list, it is one column."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/record-and-field.svg",
+      "alt": "A list with the field names in the first row. One row is a record. One column is a field",
+      "width": 640,
+      "height": 480
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "A list has 25 people and 6 columns. How many records does it have?",
+     "options": [
+      "25",
+      "6",
+      "31",
+      "150"
+     ],
+     "answer": 0,
+     "explain": "One record is one row, and each person has one row."
+    },
+    {
+     "type": "learn",
+     "title": "Good field names",
+     "html": "<!--term--><p>Open the list and look at it.</p><ol><li>Click <strong>Edit Recipient List</strong>.</li><li>Read the field names in the first row. Scroll to the right to see them all.</li><li>Click <strong>Cancel</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Field name",
+       "say": "The heading at the top of a column, such as First_Name."
+      }
+     ],
+     "doc": {
+      "paras": [
+       {
+        "t": "Nothing to type here. Just look at the list."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<ul><li>Every column has a name, and no name is there twice.</li><li>A name is short and clear. Use _ and not a space: Word changes a space to _ anyway.</li><li>There is no title or empty row above the names.</li><li>First name and last name have their own columns. Then you can write “Dear Ana” or “Dear Ms Silva”.</li></ul>",
+     "word": {
+      "path": "Mailings > Edit Recipient List",
+      "note": "Here you can look at the data. To change an Excel list, open the workbook in Excel, save it and close it."
+     },
+     "cheat": [
+      {
+       "code": "Record",
+       "say": "One row: one person"
+      },
+      {
+       "code": "Field",
+       "say": "One column: one kind of data"
+      },
+      {
+       "code": "First row",
+       "say": "The field names, and nothing above them"
+      }
+     ],
+     "remember": [
+      "Put field names in the first row, one record in each row, and one kind of data in each column."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "A list has one column Name with “Ms Ana Silva”. Can Mina write “Dear Ms Silva” with it?",
+     "options": [
+      "No, the parts of the name are not separate",
+      "Yes, with the field Name",
+      "Yes, if she makes the text bold",
+      "Yes, but only for Ana"
+     ],
+     "answer": 0,
+     "explain": "The field gives all of it: Dear Ms Ana Silva. For parts of a name you need separate fields."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "One row is one [[record]].",
+      "One column is one [[field]].",
+      "The names are in the [[first]] row."
+     ],
+     "extra": [
+      "last",
+      "letter"
+     ],
+     "explain": "Word reads the names of the fields from the first row."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the field name",
+     "html": "<p>The letter needs the field <strong>Town</strong>. But in the list, somebody typed <strong>Twon</strong> at the top of the column.</p><ol><li>Click <strong>Edit Recipient List</strong>, then <strong>Edit...</strong>.</li><li>Correct the field name in the first row and click <strong>OK</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "We send your boat bag to ￼.",
+        "m": [
+         [
+          25,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "editlist"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Twon"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay"
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven"
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay"
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "The field name is the first box of the third column.",
+     "checks": [
+      {
+       "type": "list_is",
+       "label": "The field names are First_Name, Last_Name and Town",
+       "fail": "The list {got}. Click Edit Recipient List, Edit.",
+       "fields": [
+        "First_Name",
+        "Last_Name",
+        "Town"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ben says “We send your boat bag to Westhaven.”",
+       "fail": "The letter for Ben {got}. Click Preview Results and read this letter.",
+       "for": "Ben",
+       "has": [
+        "We send your boat bag to Westhaven."
+       ]
+      }
+     ],
+     "solution": [
+      "Click Edit Recipient List, then Edit. Change the field name Twon to Town. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "We send your boat bag to ￼.",
+        "m": [
+         [
+          25,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Last_Name",
+         "Town"
+        ],
+        "r": [
+         [
+          "Ana",
+          "Silva",
+          "Otter Bay"
+         ],
+         [
+          "Ben",
+          "Cole",
+          "Westhaven"
+         ],
+         [
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay"
+         ],
+         [
+          "Dina",
+          "Haddad",
+          "Little Marrow"
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: a better list",
+     "html": "<p>This list has the names <strong>Name</strong> and <strong>Place</strong>, and one town is wrong.</p><ol><li>Open the list to change it.</li><li>Change the field name <strong>Name</strong> to <strong>Full_Name</strong> and <strong>Place</strong> to <strong>Town</strong>.</li><li>Dr Chloe Adeyemi has moved. Her town is now <strong>Westhaven</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "To: ￼, ￼",
+        "m": [
+         [
+          4,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Full_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "editlist"
+      ],
+      "lists": {
+       "list.xlsx": {
+        "f": [
+         "Name",
+         "Place"
+        ],
+        "r": [
+         [
+          "Ms Ana Silva",
+          "Otter Bay"
+         ],
+         [
+          "Mr Ben Cole",
+          "Westhaven"
+         ],
+         [
+          "Dr Chloe Adeyemi",
+          "Otter Bay"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "list.xlsx"
+      }
+     },
+     "hint": "Click Edit Recipient List, then Edit. You can change the names in the first row and the data below them. Click OK at the end.",
+     "checks": [
+      {
+       "type": "list_is",
+       "label": "The field names are Full_Name and Town",
+       "fail": "The list {got}. Look at the first row, letter by letter.",
+       "fields": [
+        "Full_Name",
+        "Town"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Dr Chloe Adeyemi says “To: Dr Chloe Adeyemi, Westhaven”",
+       "fail": "The letter for Dr Chloe Adeyemi {got}. Click Preview Results and read this letter.",
+       "for": "Dr Chloe Adeyemi",
+       "has": [
+        "To: Dr Chloe Adeyemi, Westhaven"
+       ],
+       "key": "Full_Name"
+      }
+     ],
+     "solution": [
+      "Click Edit Recipient List, then Edit. Change the field name Name to Full_Name. Click OK.",
+      "In the same box, change Place to Town.",
+      "Change the town in the row of Dr Chloe Adeyemi to Westhaven. Click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "To: ￼, ￼",
+        "m": [
+         [
+          4,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Full_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "list.xlsx",
+       "list": {
+        "f": [
+         "Full_Name",
+         "Town"
+        ],
+        "r": [
+         [
+          "Ms Ana Silva",
+          "Otter Bay"
+         ],
+         [
+          "Mr Ben Cole",
+          "Westhaven"
+         ],
+         [
+          "Dr Chloe Adeyemi",
+          "Westhaven"
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "link-the-letter-to-its-list",
+   "title": "Link the Letter to Its List",
+   "summary": "Use Select Recipients, choose the right file, and keep the link working.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Tell Word where the list is",
+     "html": "<p>A letter knows nothing about your list until you link them.</p><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Recipient",
+       "say": "A person in the list who gets a letter."
+      },
+      {
+       "word": "Select Recipients",
+       "say": "The button that links your letter to its data source."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/link-letter-and-list.svg",
+      "alt": "Three steps: Select Recipients, Use an Existing List, choose the file and the sheet. Then the letter remembers where the list is",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Mailings > Select Recipients > Use an Existing List",
+      "note": "Find the workbook and click <strong>Open</strong>. Then choose the sheet in the <strong>Select Table</strong> box and click <strong>OK</strong>. Leave the tick at <strong>First row of data contains column headers</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "What can you do only after the letter is linked to a list?",
+     "options": [
+      "Insert merge fields",
+      "Type the letter",
+      "Make text bold",
+      "Save the letter"
+     ],
+     "answer": 0,
+     "explain": "Word gets the names of the fields from the list."
+    },
+    {
+     "type": "learn",
+     "title": "Make the link",
+     "html": "<ol><li>Click <strong>Insert Merge Field</strong>. The menu has no fields yet.</li><li>Click <strong>Select Recipients</strong> and choose <strong>members.xlsx</strong>.</li><li>Click <strong>Insert Merge Field</strong> again. Now you see six field names.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear member,"
+       },
+       {
+        "t": "The clubhouse has a new door."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       },
+       "boats.xlsx": {
+        "f": [
+         "Boat",
+         "Color",
+         "Length"
+        ],
+        "r": [
+         [
+          "Petrel",
+          "white",
+          4.2
+         ],
+         [
+          "Curlew",
+          "blue",
+          3.7
+         ]
+        ]
+       }
+      }
+     },
+     "after": "<p>The file name of the list is kept in the letter. If you open the letter tomorrow, Word looks for the list in the same place.</p>",
+     "word": {
+      "path": "File > Open",
+      "note": "When you open a linked letter again, Word asks if it may run a command to get the data. Click <strong>Yes</strong> if you know the file. If you click <strong>No</strong>, the letter is not linked any more."
+     },
+     "cheat": [
+      {
+       "code": "Mailings > Select Recipients",
+       "say": "Links the letter to a list"
+      },
+      {
+       "code": "Use an Existing List",
+       "say": "Choose a file that you have already"
+      }
+     ],
+     "remember": [
+      "Choose Mailings &gt; Select Recipients &gt; Use an Existing List.",
+      "Do not move or rename the list after that."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "Mina renames members.xlsx to members-old.xlsx. What happens when she opens the letter?",
+     "options": [
+      "Word cannot find the list",
+      "Word renames the letter too",
+      "The letter is deleted",
+      "Nothing changes"
+     ],
+     "answer": 0,
+     "explain": "The letter still looks for members.xlsx. She has to choose the list again."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Click Select [[Recipients]].",
+      "Use an [[Existing]] List opens",
+      "a file that you have.",
+      "Keep the list in the same [[place]]."
+     ],
+     "extra": [
+      "Rules",
+      "color"
+     ],
+     "explain": "The link is the place and the name of the file."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong list",
+     "html": "<p>This letter is for the members, but it is linked to the list of <strong>boats</strong>. So the preview shows an error.</p><p>Link the letter to the right list.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The harbour party is on Friday."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       },
+       "boats.xlsx": {
+        "f": [
+         "Boat",
+         "Color",
+         "Length"
+        ],
+        "r": [
+         [
+          "Petrel",
+          "white",
+          4.2
+         ],
+         [
+          "Curlew",
+          "blue",
+          3.7
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "boats.xlsx"
+      }
+     },
+     "hint": "Click Select Recipients. Which file has people in it?",
+     "checks": [
+      {
+       "type": "linked",
+       "label": "The letter is linked to members.xlsx",
+       "fail": "Your letter {got}. Click Select Recipients and choose members.xlsx.",
+       "is": "members.xlsx"
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Dina says “Dear Dina,”",
+       "fail": "The letter for Dina {got}. Click Preview Results and read this letter.",
+       "for": "Dina",
+       "has": [
+        "Dear Dina,"
+       ]
+      }
+     ],
+     "solution": [
+      "Click Select Recipients and choose members.xlsx."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "The harbour party is on Friday."
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: link and check",
+     "html": "<p>There are three lists. The letter is for the <strong>helpers</strong> of the summer party.</p><ol><li>Link the letter to the list of the helpers.</li><li>Put the merge field <strong>Job</strong> in the place of the word <strong>JOB</strong>.</li><li>Save the letter as <strong>HELPERS</strong> in the folder <strong>Paper 4</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Thank you for helping at the summer party."
+       },
+       {
+        "t": "Your job is: JOB"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "save"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       },
+       "boats.xlsx": {
+        "f": [
+         "Boat",
+         "Color",
+         "Length"
+        ],
+        "r": [
+         [
+          "Petrel",
+          "white",
+          4.2
+         ],
+         [
+          "Curlew",
+          "blue",
+          3.7
+         ]
+        ]
+       },
+       "helpers.xlsx": {
+        "f": [
+         "First_Name",
+         "Job"
+        ],
+        "r": [
+         [
+          "Omar",
+          "music"
+         ],
+         [
+          "Lina",
+          "cake table"
+         ],
+         [
+          "Tess",
+          "boat rides"
+         ]
+        ]
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 4"
+       ],
+       "name": "Letter"
+      }
+     },
+     "hint": "Link the list first. Then select JOB and insert the field.",
+     "checks": [
+      {
+       "type": "linked",
+       "label": "The letter is linked to helpers.xlsx",
+       "fail": "Your letter {got}. Click Select Recipients and choose helpers.xlsx.",
+       "is": "helpers.xlsx"
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Lina says “Your job is: cake table”",
+       "fail": "The letter for Lina {got}. Click Preview Results and read this letter.",
+       "for": "Lina",
+       "has": [
+        "Your job is: cake table"
+       ]
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as HELPERS.docx in Paper 4",
+       "fail": "Your file {got}. Click Save As, type HELPERS exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "HELPERS",
+       "file_type": "docx",
+       "folder": "Paper 4"
+      }
+     ],
+     "solution": [
+      "Click Select Recipients and choose helpers.xlsx.",
+      "Select JOB. Click Insert Merge Field and choose Job.",
+      "Click Save As. File name: HELPERS. Save as type: Word Document (*.docx). Folder: Paper 4. Click Save."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Thank you for helping at the summer party."
+       },
+       {
+        "t": "Your job is: ￼",
+        "m": [
+         [
+          13,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1;0.1;line;0,0,0,0;MERGEFIELD%20Job"
+         ]
+        ]
+       }
+      ],
+      "saved": {
+       "name": "HELPERS",
+       "folder": "Paper 4",
+       "type": "docx"
+      },
+      "jobs": {
+       "src": "helpers.xlsx",
+       "list": {
+        "f": [
+         "First_Name",
+         "Job"
+        ],
+        "r": [
+         [
+          "Omar",
+          "music"
+         ],
+         [
+          "Lina",
+          "cake table"
+         ],
+         [
+          "Tess",
+          "boat rides"
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "insert-merge-fields",
+   "title": "Insert Merge Fields",
+   "summary": "Put each field in the right place, with the right spaces and commas.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "A place for the data",
+     "html": "<!--term--><!--term--><ol><li>Double-click the word <strong>TITLE</strong>. On a phone, tap it and use <strong>Select word</strong>.</li><li>Click <strong>Insert Merge Field</strong> and choose <strong>Title</strong>.</li><li>Do the same for <strong>LASTNAME</strong> and <strong>COURSE</strong>.</li><li>Click <strong>Preview Results</strong>.</li></ol>",
+     "terms": [
+      {
+       "word": "Merge field",
+       "say": "A place in the letter where Word puts data from the list."
+      },
+      {
+       "word": "Chevrons",
+       "say": "The signs « and » around a merge field. Word adds them. You cannot type them yourself."
+      }
+     ],
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear TITLE LASTNAME,"
+       },
+       {
+        "t": "Your place on the course COURSE is ready."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<p>In our letters, a word in CAPITALS shows where a field goes. In an exam, the place can also be shown with &lt; and &gt;, or in a picture of the letter.</p>",
+     "word": {
+      "path": "Mailings > Insert Merge Field",
+      "note": "Click the arrow under the button for a list of the fields. If you click the top half, a box opens: choose the field, then <strong>Insert</strong> and <strong>Close</strong>."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Can you type «Town» on the keyboard to make a merge field?",
+     "options": [
+      "No, Word has to insert it",
+      "Yes, with the signs &lt; and &gt;",
+      "Yes, if the name is right",
+      "Yes, but only in Word for Mac"
+     ],
+     "answer": 0,
+     "explain": "Typed signs are only text. A real merge field comes from the button."
+    },
+    {
+     "type": "learn",
+     "title": "Spaces, commas and the £ sign",
+     "html": "<p>Word puts in only what is in the list. Everything else is your job.</p><ol><li>Click <strong>Preview Results</strong>. What is wrong?</li><li>Go back and correct the first line: type a space after <strong>Dear</strong> and a space between the two fields.</li><li>Type a comma at the end of the line, and look again.</li></ol>",
+     "image": {
+      "src": "word-advanced/spaces-between-fields.svg",
+      "alt": "Without spaces the result is DearMsSilva. With spaces and a comma typed between the fields the result is Dear Ms Silva, with a comma",
+      "width": 640,
+      "height": 480
+     },
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear￼￼",
+        "m": [
+         [
+          4,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ]
+        ]
+       },
+       {
+        "t": "You live in ￼. Your fee is £￼.",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1;0.1;line;0,0,0,0;MERGEFIELD%20Fee"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "word": {
+      "exam": true,
+      "title": "Exam tip: exact field names",
+      "note": "If a field is not in the list, look at the names in the first row. One wrong letter in a field name, and Word cannot find the data."
+     },
+     "cheat": [
+      {
+       "code": "Insert Merge Field",
+       "say": "Puts a field at the cursor"
+      },
+      {
+       "code": "«First_Name» «Last_Name»",
+       "say": "Type the space between them"
+      }
+     ],
+     "remember": [
+      "Type the spaces and commas between the fields yourself.",
+      "Word does not add them."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The letter has «Town»«Postcode» with nothing between them. What does Ana's letter show?",
+     "options": [
+      "Otter BayOB1 4QS",
+      "Otter Bay OB1 4QS",
+      "Otter Bay, OB1 4QS",
+      "Town Postcode"
+     ],
+     "answer": 0,
+     "explain": "The two results stand side by side. Word adds nothing."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "Word puts data in the place",
+      "of a merge [[field]].",
+      "You type the [[spaces]] and",
+      "the [[commas]] yourself."
+     ],
+     "extra": [
+      "chevrons",
+      "record"
+     ],
+     "explain": "Preview the letter to see if you missed one."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: the wrong field and no comma",
+     "html": "<p>The first line should be a greeting like <strong>Dear Mr Cole,</strong> but it uses the first name and has no comma. The last line has no space between the two names.</p><p>Correct both lines.</p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ]
+        ]
+       },
+       {
+        "t": "Your sailing card is ready."
+       },
+       {
+        "t": "Card holder: ￼￼",
+        "m": [
+         [
+          13,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Click the field First_Name in the first line, then choose Last_Name: the new field goes after it. Delete the old one. Then type the comma.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Ben says “Dear Mr Cole,”",
+       "fail": "The letter for Ben {got}. Click Preview Results and read this letter.",
+       "for": "Ben",
+       "has": [
+        "Dear Mr Cole,"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Chloe says “Card holder: Chloe Adeyemi”",
+       "fail": "The letter for Chloe {got}. Click Preview Results and read this letter.",
+       "for": "Chloe",
+       "has": [
+        "Card holder: Chloe Adeyemi"
+       ]
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      }
+     ],
+     "solution": [
+      "In the first line, delete the field First_Name and insert Last_Name. Type a comma after it.",
+      "In the last line, click between the two fields and type a space."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your sailing card is ready."
+       },
+       {
+        "t": "Card holder: ￼ ￼",
+        "m": [
+         [
+          13,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: the fee letter",
+     "html": "<p>Put the four fields in the letter. Every word in CAPITALS becomes a field.</p><ol><li>The greeting is like this: <strong>Dear Ms Silva,</strong></li><li>The other two are the name of the course and the fee. Keep the <strong>£</strong>.</li><li>Look at the letters. Is every space right?</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear TITLE LASTNAME,"
+       },
+       {
+        "t": "Your place on the course COURSE is ready."
+       },
+       {
+        "t": "Please pay £FEE before the first day."
+       },
+       {
+        "t": "Mina Okoro, Otter Bay Sailing School"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Start with TITLE. The field names are Title, Last_Name, Course and Fee.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Ana says “Dear Ms Silva,”",
+       "fail": "The letter for Ana {got}. Click Preview Results and read this letter.",
+       "for": "Ana",
+       "has": [
+        "Dear Ms Silva,"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Eli says “Your place on the course Knots and Ropes is ready.”",
+       "fail": "The letter for Eli {got}. Click Preview Results and read this letter.",
+       "for": "Eli",
+       "has": [
+        "Your place on the course Knots and Ropes is ready."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Chloe says “Please pay £120 before”",
+       "fail": "The letter for Chloe {got}. Click Preview Results and read this letter.",
+       "for": "Chloe",
+       "has": [
+        "Please pay £120 before"
+       ]
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      }
+     ],
+     "solution": [
+      "Select TITLE. Click Insert Merge Field and choose Title.",
+      "Select LASTNAME. Click Insert Merge Field and choose Last_Name.",
+      "Select COURSE. Click Insert Merge Field and choose Course.",
+      "Select FEE. Click Insert Merge Field and choose Fee."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your place on the course ￼ is ready.",
+        "m": [
+         [
+          25,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          10,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please pay £￼ before the first day.",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1;0.1;line;0,0,0,0;MERGEFIELD%20Fee"
+         ],
+         [
+          22,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Mina Okoro, Otter Bay Sailing School"
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "preview-the-letters",
+   "title": "Preview the Letters",
+   "summary": "Look at each letter before you make them all, and find what is wrong.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "Read it as Ana, as Ben and as Chloe",
+     "html": "<!--term--><p>The preview costs nothing. Two hundred wrong letters cost paper, stamps and trust.</p>",
+     "terms": [
+      {
+       "word": "Preview Results",
+       "say": "The button that shows the real data in place of the merge fields."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/preview-checklist.svg",
+      "alt": "Five things to look for in the preview: spaces, commas, empty lines, wrong field, every record",
+      "width": 640,
+      "height": 480
+     },
+     "word": {
+      "path": "Mailings > Preview Results",
+      "note": "The arrows beside the button go to the next and the last record. Click <strong>Preview Results</strong> again to see the fields."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "The first letter looks perfect. What should you do next?",
+     "options": [
+      "Look at the other letters too",
+      "Print all of them",
+      "Delete the list",
+      "Close Word"
+     ],
+     "answer": 0,
+     "explain": "Other people can have a long name, a missing title or an empty field."
+    },
+    {
+     "type": "learn",
+     "title": "One person is different",
+     "html": "<p>Four people are in this list. One of them has a problem.</p><ol><li>Click <strong>Preview Results</strong>.</li><li>Use ▶ to look at all four letters. Read every line.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You live in ￼, so the bus is free for you.",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          29,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing"
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing"
+         ],
+         [
+          "",
+          "Noor",
+          "Aziz",
+          "Otter Bay",
+          "Windsurfing"
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "",
+          "Night Sailing"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "after": "<p>Noor has no title, so there are two spaces in “Dear  Aziz”. Chloe has no town. The letter is right, but the <strong>list</strong> has gaps. In Section 4 you learn how a letter can deal with empty fields.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: look at the last letter too",
+      "note": "One person often has something unusual, such as no first name. Use the arrows until you have seen everybody."
+     },
+     "cheat": [
+      {
+       "code": "Preview: ◀ ▶",
+       "say": "Goes to the record before or after"
+      }
+     ],
+     "remember": [
+      "Look at every letter, not only the first one.",
+      "Check spaces, empty lines, dates and money."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "The preview shows “We will see you in  .” for one person. What is the reason?",
+     "options": [
+      "The town of this person is empty in the list",
+      "The letter is not saved",
+      "The font is too small",
+      "The person has a long name"
+     ],
+     "answer": 0,
+     "explain": "The field is there, but it has no data for this record."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "[[Preview Results]] shows",
+      "the data in the letter.",
+      "Look at [[every]] record.",
+      "A gap means the field is [[empty]]."
+     ],
+     "extra": [
+      "one",
+      "bold"
+     ],
+     "explain": "Look for spaces, gaps and data in the wrong place."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: two fields have changed places",
+     "html": "<p>Look at the preview. The letter says that Ben lives in <strong>Windsurfing</strong>.</p><p>Correct the second line, so that it says: <strong>You live in Westhaven and your course is Windsurfing.</strong></p>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You live in ￼ and your course is ￼.",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          20,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "Delete both fields and insert them again in the right order. Click just after a field and press Backspace to delete it.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Ben says “You live in Westhaven and your course is Windsurfing.”",
+       "fail": "The letter for Ben {got}. Click Preview Results and read this letter.",
+       "for": "Ben",
+       "has": [
+        "You live in Westhaven and your course is Windsurfing."
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ana says “You live in Otter Bay and your course is Dinghy Sailing.”",
+       "fail": "The letter for Ana {got}. Click Preview Results and read this letter.",
+       "for": "Ana",
+       "has": [
+        "You live in Otter Bay and your course is Dinghy Sailing."
+       ]
+      }
+     ],
+     "solution": [
+      "Delete both fields. Insert Town after “live in” and Course after “course is”."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "You live in ￼ and your course is ￼.",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          20,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: repair the list and the letter",
+     "html": "<p>Look at all four letters. Then repair what is wrong.</p><ol><li>Noor's title is <strong>Mrs</strong> and Chloe's town is <strong>Otter Bay</strong>. Add them to the list.</li><li>In the letter, a space is missing after the comma in the last line.</li><li>Look at all four letters again.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course is ￼.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Sent to: ￼ ￼,￼",
+        "m": [
+         [
+          9,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "editlist"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing"
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing"
+         ],
+         [
+          "",
+          "Noor",
+          "Aziz",
+          "Otter Bay",
+          "Windsurfing"
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "",
+          "Night Sailing"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      }
+     },
+     "hint": "The list is in Edit Recipient List, Edit. In the letter, click between the comma and the field Town and press the space bar.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Noor says “Dear Mrs Aziz,”",
+       "fail": "The letter for Noor {got}. Click Preview Results and read this letter.",
+       "for": "Noor",
+       "has": [
+        "Dear Mrs Aziz,"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Chloe says “Sent to: Chloe Adeyemi, Otter Bay”",
+       "fail": "The letter for Chloe {got}. Click Preview Results and read this letter.",
+       "for": "Chloe",
+       "has": [
+        "Sent to: Chloe Adeyemi, Otter Bay"
+       ]
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      },
+      {
+       "type": "seen",
+       "label": "You looked at all 4 letters",
+       "fail": "The letters {got}. Click Preview Results and use the arrow.",
+       "is": 4
+      }
+     ],
+     "solution": [
+      "Click Edit Recipient List, then Edit. Type Mrs as the title of Noor.",
+      "Type Otter Bay as the town of Chloe. Click OK.",
+      "In the last line, type a space after the comma.",
+      "Click Preview Results and use the arrow to look at every letter. Click Preview Results again."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your course is ￼.",
+        "m": [
+         [
+          15,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Sent to: ￼ ￼, ￼",
+        "m": [
+         [
+          9,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          2,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing"
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing"
+         ],
+         [
+          "Mrs",
+          "Noor",
+          "Aziz",
+          "Otter Bay",
+          "Windsurfing"
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing"
+         ]
+        ]
+       },
+       "seen": [
+        0,
+        1,
+        2,
+        3
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "finish-the-merge",
+   "title": "Finish the Merge",
+   "summary": "Make the finished letters, check them, and save the right two files.",
+   "steps": [
+    {
+     "type": "learn",
+     "title": "From one letter to many",
+     "html": "<!--term--><!--term--><!--term-->",
+     "terms": [
+      {
+       "word": "Finish & Merge",
+       "say": "The button that makes the finished letters."
+      },
+      {
+       "word": "Edit Individual Documents",
+       "say": "Puts all the finished letters in one new document, so that you can check and save them."
+      },
+      {
+       "word": "Merged document",
+       "say": "The new document with one letter for each recipient."
+      }
+     ],
+     "image": {
+      "src": "word-advanced/two-files-to-save.svg",
+      "alt": "Finish and Merge makes a second document. Save the master document with its fields and the merged document with the finished letters",
+      "width": 640,
+      "height": 480
+     },
+     "after": "<p><strong>Print Documents</strong> sends the letters to the printer at once. <strong>Edit Individual Documents</strong> is safer: you can look at the letters first.</p>",
+     "word": {
+      "path": "Mailings > Finish & Merge > Edit Individual Documents",
+      "win": "Alt + Shift + N",
+      "note": "Choose <strong>All</strong> and click <strong>OK</strong>. The new document is called <strong>Letters1</strong>, until you save it."
+     }
+    },
+    {
+     "type": "quiz",
+     "ask": "Why is Edit Individual Documents safer than Print Documents?",
+     "options": [
+      "You can check the letters before they are printed",
+      "It makes the letters shorter",
+      "It deletes the wrong letters",
+      "It works without a list"
+     ],
+     "answer": 0,
+     "explain": "The letters go into a new document. You can read them, correct one and save them."
+    },
+    {
+     "type": "learn",
+     "title": "Make the letters",
+     "html": "<ol><li>Click <strong>Finish &amp; Merge</strong> &gt; <strong>Edit Individual Documents</strong>. Leave <strong>All</strong> and click <strong>OK</strong>.</li><li>A second document opens: <strong>Letters1</strong>. Look at the letters with the arrows.</li><li>Click <strong>Save As</strong> and save the finished letters as <strong>COURSE LETTERS</strong>.</li><li>Click the name of the letter at the top to go back to it. Click <strong>Save As</strong> and save it as <strong>COURSE MASTER</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your place on the course ￼ is ready.",
+        "m": [
+         [
+          25,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.7;0.1;line;0,0,0,0;MERGEFIELD%20Course"
+         ],
+         [
+          10,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please pay £￼ before the first day.",
+        "m": [
+         [
+          12,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1;0.1;line;0,0,0,0;MERGEFIELD%20Fee"
+         ],
+         [
+          22,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Mina Okoro, Otter Bay Sailing School"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "save"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 4"
+       ],
+       "name": "Letter"
+      }
+     },
+     "after": "<p>If you change the letter after the merge, the finished letters do not change. Merge again.</p>",
+     "word": {
+      "exam": true,
+      "title": "Exam tip: save the master document first",
+      "note": "Save the letter with its fields before you click <strong>Finish &amp; Merge</strong>. A mark scheme can ask for both documents."
+     },
+     "cheat": [
+      {
+       "code": "Finish & Merge",
+       "say": "Makes the finished letters"
+      },
+      {
+       "code": "Alt + Shift + N",
+       "say": "Edit Individual Documents"
+      }
+     ],
+     "remember": [
+      "Save two files: the master document with its fields, and the merged document with the finished letters."
+     ]
+    },
+    {
+     "type": "quiz",
+     "title": "Predict the result",
+     "ask": "You merge the letters. Then you find a spelling mistake in the master document and correct it. What about the merged document?",
+     "options": [
+      "It still has the mistake",
+      "It is corrected too",
+      "It is deleted",
+      "It is empty"
+     ],
+     "answer": 0,
+     "explain": "The merged document is only text. Correct the master document, then merge again."
+    },
+    {
+     "type": "fill",
+     "ask": "Complete the sentences.",
+     "code": [
+      "The [[master]] document has fields.",
+      "The [[merged]] document has the",
+      "finished letters. Save [[both]]."
+     ],
+     "extra": [
+      "printed",
+      "one"
+     ],
+     "explain": "Give the two files different names."
+    },
+    {
+     "type": "code",
+     "title": "Find the mistake: merged too early",
+     "html": "<p>Mina made the letters, and then she saw that the time was wrong. The finished letters are old now.</p><ol><li>In the master document, change <strong>nine</strong> to <strong>ten</strong>.</li><li>Make the finished letters again.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your first lesson is at nine."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx",
+       "merged": {
+        "sign": "old",
+        "answers": {}
+       }
+      }
+     },
+     "hint": "Change the word first. Then use Finish & Merge.",
+     "checks": [
+      {
+       "type": "letter",
+       "label": "The letter for Dina says “Your first lesson is at ten.”",
+       "fail": "The letter for Dina {got}. Click Preview Results and read this letter.",
+       "for": "Dina",
+       "has": [
+        "Your first lesson is at ten."
+       ]
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are made",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents."
+      }
+     ],
+     "solution": [
+      "Click Replace. Find what: nine. Replace with: ten. Click Replace All.",
+      "Click Finish & Merge > Edit Individual Documents, leave All and click OK."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Your first lesson is at ten."
+       }
+      ],
+      "jobs": {
+       "src": "members.xlsx",
+       "merged": {},
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "type": "code",
+     "title": "Your turn: merge and save both files",
+     "html": "<p>Finish this job.</p><ol><li>Save the letter as <strong>PARTY MASTER</strong> in the folder <strong>Paper 4</strong>.</li><li>Make the finished letters for everybody.</li><li>Save the finished letters as <strong>PARTY LETTERS</strong> in the folder <strong>Paper 4</strong>.</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please come to the harbour party on Friday."
+       },
+       {
+        "t": "We hope the weather in ￼ is good too.",
+        "m": [
+         [
+          23,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          13,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "save"
+      ],
+      "lists": {
+       "members.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "members.xlsx"
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 4"
+       ],
+       "name": "Letter"
+      }
+     },
+     "hint": "Save As saves the document that is in front. The names of the two documents are at the top.",
+     "checks": [
+      {
+       "type": "file",
+       "label": "The file is saved as PARTY MASTER.docx in Paper 4",
+       "fail": "Your file {got}. Click Save As, type PARTY MASTER exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "PARTY MASTER",
+       "file_type": "docx",
+       "folder": "Paper 4"
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are saved as PARTY LETTERS in Paper 4",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents, then Save As.",
+       "name": "PARTY LETTERS",
+       "folder": "Paper 4"
+      }
+     ],
+     "solution": [
+      "Click Save As. File name: PARTY MASTER. Save as type: Word Document (*.docx). Folder: Paper 4. Click Save.",
+      "Click Finish & Merge > Edit Individual Documents, leave All and click OK.",
+      "With the finished letters in front, click Save As. File name: PARTY LETTERS. Folder: Paper 4."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "Dear ￼ ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Please come to the harbour party on Friday."
+       },
+       {
+        "t": "We hope the weather in ￼ is good too.",
+        "m": [
+         [
+          23,
+          ""
+         ],
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ],
+         [
+          13,
+          ""
+         ]
+        ]
+       }
+      ],
+      "saved": {
+       "name": "PARTY MASTER",
+       "folder": "Paper 4",
+       "type": "docx"
+      },
+      "jobs": {
+       "src": "members.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Town",
+         "Course",
+         "Fee"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Ana",
+          "Silva",
+          "Otter Bay",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Ben",
+          "Cole",
+          "Westhaven",
+          "Windsurfing",
+          60
+         ],
+         [
+          "Dr",
+          "Chloe",
+          "Adeyemi",
+          "Otter Bay",
+          "Night Sailing",
+          120
+         ],
+         [
+          "Mrs",
+          "Dina",
+          "Haddad",
+          "Little Marrow",
+          "Dinghy Sailing",
+          85
+         ],
+         [
+          "Mr",
+          "Eli",
+          "Brandt",
+          "Westhaven",
+          "Knots and Ropes",
+          25
+         ],
+         [
+          "Miss",
+          "Fay",
+          "Okafor",
+          "Otter Bay",
+          "Windsurfing",
+          60
+         ]
+        ]
+       },
+       "merged": {
+        "saved": {
+         "name": "PARTY LETTERS",
+         "folder": "Paper 4"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "section-1-quiz-and-exam-task",
+   "title": "Quiz and Exam Task: Beacon Hill Stargazers",
+   "summary": "Six quick questions, then a mail merge in the style of the exam.",
+   "steps": [
+    {
+     "type": "quiz",
+     "ask": "What does the data source have?",
+     "options": [
+      "The data for each person",
+      "The words that stay the same",
+      "The finished letters",
+      "The rules of the exam"
+     ],
+     "answer": 0,
+     "explain": "The words that stay the same are in the master document."
+    },
+    {
+     "type": "quiz",
+     "ask": "In a list, what is one column?",
+     "options": [
+      "A field",
+      "A record",
+      "A letter",
+      "A sheet"
+     ],
+     "answer": 0,
+     "explain": "Each column has one kind of data, such as the town."
+    },
+    {
+     "type": "quiz",
+     "ask": "Word adds a space between two merge fields by itself.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 1,
+     "explain": "You type spaces and commas yourself."
+    },
+    {
+     "type": "quiz",
+     "ask": "Which button links a letter to its list?",
+     "options": [
+      "Select Recipients",
+      "Preview Results",
+      "Finish &amp; Merge",
+      "Insert Merge Field"
+     ],
+     "answer": 0,
+     "explain": "After that, Word knows the names of the fields."
+    },
+    {
+     "type": "quiz",
+     "ask": "The merged document has no fields any more.",
+     "options": [
+      "True",
+      "False"
+     ],
+     "answer": 0,
+     "explain": "It has the finished text, one letter for each recipient."
+    },
+    {
+     "type": "quiz",
+     "ask": "A letter shows “Dear Mr ,” for one person. What is wrong?",
+     "options": [
+      "The last name is empty in the list",
+      "The letter was saved twice",
+      "The comma should not be there",
+      "The person is a doctor"
+     ],
+     "answer": 0,
+     "explain": "The comma is right, but there is no data for the field Last_Name."
+    },
+    {
+     "type": "code",
+     "title": "Exam task: Beacon Hill Stargazers",
+     "html": "<p>A club invites its members to a night with telescopes. <strong>12 marks.</strong></p><ol><li>Link the letter to <strong>stargazers.xlsx</strong>. (1)</li><li>One field name in the list is spelled wrong. It should be <strong>Town</strong>. Correct it. (1)</li><li>Put the seven fields in the place of the words in CAPITALS. <strong>First_Name</strong> is used twice. (6)</li><li>Look at all eight letters. (1)</li><li>Save the letter with its fields as <strong>STARS MASTER</strong> in <strong>Paper 4</strong>. (1)</li><li>Make the finished letters for all the members and save them as <strong>STARS LETTERS</strong> in <strong>Paper 4</strong>. (2)</li></ol>",
+     "doc": {
+      "paras": [
+       {
+        "t": "TITLE FIRSTNAME LASTNAME"
+       },
+       {
+        "t": "ADDRESS"
+       },
+       {
+        "t": "TOWN"
+       },
+       {
+        "t": "POSTCODE"
+       },
+       {
+        "t": "Dear FIRSTNAME,"
+       },
+       {
+        "t": "Come to Beacon Hill on the night of the shooting stars. We have booked the TELESCOPE telescope for you."
+       },
+       {
+        "t": "Beacon Hill Stargazers"
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "editlist",
+       "save"
+      ],
+      "lists": {
+       "stargazers.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Twon",
+         "Postcode",
+         "Telescope"
+        ],
+        "r": [
+         [
+          "Mr",
+          "Hugo",
+          "Lind",
+          "3 Mast Road",
+          "Beaconfield",
+          "BF1 3MR",
+          "Small"
+         ],
+         [
+          "Ms",
+          "Priya",
+          "Nair",
+          "28 Top Lane",
+          "Upper Hill",
+          "BF4 8TL",
+          "Large"
+         ],
+         [
+          "Mrs",
+          "Olive",
+          "Marsh",
+          "5 Old Green",
+          "Beaconfield",
+          "BF1 5OG",
+          "Small"
+         ],
+         [
+          "Dr",
+          "Kofi",
+          "Mensah",
+          "61 High Street",
+          "Beaconfield",
+          "BF2 6HS",
+          "Radio"
+         ],
+         [
+          "Miss",
+          "Ivy",
+          "Chan",
+          "9 Owl Close",
+          "Upper Hill",
+          "BF4 9OC",
+          "Large"
+         ],
+         [
+          "Mr",
+          "Tom",
+          "Beck",
+          "14 River Walk",
+          "Lowford",
+          "BF7 1RW",
+          "Small"
+         ],
+         [
+          "Ms",
+          "Zara",
+          "Amin",
+          "2 Church Row",
+          "Lowford",
+          "BF7 2CR",
+          "Radio"
+         ],
+         [
+          "Mr",
+          "Leo",
+          "Fox",
+          "40 Long Drive",
+          "Beaconfield",
+          "BF2 4LD",
+          "Large"
+         ]
+        ]
+       }
+      },
+      "save": {
+       "folders": [
+        "Documents",
+        "Paper 4"
+       ],
+       "name": "Letter"
+      }
+     },
+     "hint": "Do the steps in order. The word FIRSTNAME is there twice.",
+     "checks": [
+      {
+       "type": "linked",
+       "label": "The letter is linked to stargazers.xlsx",
+       "fail": "Your letter {got}. Click Select Recipients and choose stargazers.xlsx.",
+       "is": "stargazers.xlsx"
+      },
+      {
+       "type": "list_is",
+       "label": "The field name Town is right",
+       "fail": "The list {got}. Click Edit Recipient List, Edit.",
+       "fields": [
+        "Title",
+        "First_Name",
+        "Last_Name",
+        "Address",
+        "Town",
+        "Postcode",
+        "Telescope"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The name and address are right, each on its own line",
+       "fail": "The letter for Priya {got}. Click Preview Results and read this letter.",
+       "for": "Priya",
+       "has": [
+        "Ms Priya Nair\n28 Top Lane\nUpper Hill\nBF4 8TL"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Kofi says “Dear Kofi,”",
+       "fail": "The letter for Kofi {got}. Click Preview Results and read this letter.",
+       "for": "Kofi",
+       "has": [
+        "Dear Kofi,"
+       ]
+      },
+      {
+       "type": "letter",
+       "label": "The letter for Ivy says “We have booked the Large telescope for you.”",
+       "fail": "The letter for Ivy {got}. Click Preview Results and read this letter.",
+       "for": "Ivy",
+       "has": [
+        "We have booked the Large telescope for you."
+       ]
+      },
+      {
+       "type": "neat",
+       "label": "Every letter is neat: no double spaces, gaps or errors",
+       "fail": "A letter {got}."
+      },
+      {
+       "type": "seen",
+       "label": "You looked at all 8 letters",
+       "fail": "The letters {got}. Click Preview Results and use the arrow.",
+       "is": 8
+      },
+      {
+       "type": "file",
+       "label": "The file is saved as STARS MASTER.docx in Paper 4",
+       "fail": "Your file {got}. Click Save As, type STARS MASTER exactly and choose the right type. If you change the page after saving, click Save again.",
+       "name": "STARS MASTER",
+       "file_type": "docx",
+       "folder": "Paper 4"
+      },
+      {
+       "type": "merged",
+       "label": "The finished letters are saved as STARS LETTERS in Paper 4",
+       "fail": "Your finished letters {got}. Click Finish & Merge > Edit Individual Documents, then Save As.",
+       "name": "STARS LETTERS",
+       "folder": "Paper 4"
+      }
+     ],
+     "solution": [
+      "Click Select Recipients and choose stargazers.xlsx.",
+      "Click Edit Recipient List, then Edit. Change the field name Twon to Town. Click OK.",
+      "Select TITLE. Click Insert Merge Field and choose Title.",
+      "Select FIRSTNAME. Click Insert Merge Field and choose First_Name.",
+      "Select LASTNAME. Click Insert Merge Field and choose Last_Name.",
+      "Select ADDRESS. Click Insert Merge Field and choose Address.",
+      "Select TOWN. Click Insert Merge Field and choose Town.",
+      "Select POSTCODE. Click Insert Merge Field and choose Postcode.",
+      "Select the second FIRSTNAME and choose First_Name again.",
+      "Select TELESCOPE. Click Insert Merge Field and choose Telescope.",
+      "Click Preview Results and use the arrow to look at every letter. Click Preview Results again.",
+      "Click Save As. File name: STARS MASTER. Save as type: Word Document (*.docx). Folder: Paper 4. Click Save.",
+      "Click Finish & Merge > Edit Individual Documents, leave All and click OK.",
+      "With the finished letters in front, click Save As. File name: STARS LETTERS. Folder: Paper 4."
+     ],
+     "finish": {
+      "paras": [
+       {
+        "t": "￼ ￼ ￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.5;0.1;line;0,0,0,0;MERGEFIELD%20Title"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Last_Name"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.9;0.1;line;0,0,0,0;MERGEFIELD%20Address"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;1.3;0.1;line;0,0,0,0;MERGEFIELD%20Town"
+         ]
+        ]
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.1;0.1;line;0,0,0,0;MERGEFIELD%20Postcode"
+         ]
+        ]
+       },
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Come to Beacon Hill on the night of the shooting stars. We have booked the ￼ telescope for you.",
+        "m": [
+         [
+          75,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Telescope"
+         ],
+         [
+          19,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "Beacon Hill Stargazers"
+       }
+      ],
+      "saved": {
+       "name": "STARS MASTER",
+       "folder": "Paper 4",
+       "type": "docx"
+      },
+      "jobs": {
+       "src": "stargazers.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Telescope"
+        ],
+        "r": [
+         [
+          "Mr",
+          "Hugo",
+          "Lind",
+          "3 Mast Road",
+          "Beaconfield",
+          "BF1 3MR",
+          "Small"
+         ],
+         [
+          "Ms",
+          "Priya",
+          "Nair",
+          "28 Top Lane",
+          "Upper Hill",
+          "BF4 8TL",
+          "Large"
+         ],
+         [
+          "Mrs",
+          "Olive",
+          "Marsh",
+          "5 Old Green",
+          "Beaconfield",
+          "BF1 5OG",
+          "Small"
+         ],
+         [
+          "Dr",
+          "Kofi",
+          "Mensah",
+          "61 High Street",
+          "Beaconfield",
+          "BF2 6HS",
+          "Radio"
+         ],
+         [
+          "Miss",
+          "Ivy",
+          "Chan",
+          "9 Owl Close",
+          "Upper Hill",
+          "BF4 9OC",
+          "Large"
+         ],
+         [
+          "Mr",
+          "Tom",
+          "Beck",
+          "14 River Walk",
+          "Lowford",
+          "BF7 1RW",
+          "Small"
+         ],
+         [
+          "Ms",
+          "Zara",
+          "Amin",
+          "2 Church Row",
+          "Lowford",
+          "BF7 2CR",
+          "Radio"
+         ],
+         [
+          "Mr",
+          "Leo",
+          "Fox",
+          "40 Long Drive",
+          "Beaconfield",
+          "BF2 4LD",
+          "Large"
+         ]
+        ]
+       },
+       "seen": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+       ],
+       "merged": {
+        "saved": {
+         "name": "STARS LETTERS",
+         "folder": "Paper 4"
+        }
+       }
+      }
+     },
+     "word": {
+      "exam": true,
+      "title": "Exam tip: save the master document first",
+      "note": "Save the letter with its fields before you click <strong>Finish &amp; Merge</strong>. A mark scheme can ask for both documents."
+     }
+    },
+    {
+     "type": "learn",
+     "title": "Think like an examiner",
+     "html": "<p>Mail merge can also be a question in the theory paper.</p><p><strong>Written question (3 marks):</strong> Explain why a club would use mail merge, and not type a letter for each member.</p><details class=\"pc-answer\"><summary>Show a model answer</summary><ul><li>The letter is typed only once, so it takes less time.</li><li>The names and addresses come from the list, so there are fewer typing mistakes.</li><li>The same list can be used again for the next letter.</li><li>Every member still gets a letter with their own name and details.</li></ul></details><p>Next section: dates, money and addresses that look right in every letter.</p>"
+    }
+   ]
+  }
+ ]
+}

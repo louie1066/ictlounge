@@ -11749,3 +11749,28 @@ main .bc-pad-slow[aria-pressed="true"]:hover { background: var(--bc-if-edge); co
 .wd-view { margin: 16px 0; }
 .is-paged .wd-print-sheet { overflow: hidden; }
 @media (max-width: 767px) { .wd-paper:has(> .is-flow) { margin: 0; } }
+
+/* Word for A-Level IT (js/word-advanced.js): .wd-fd is a field on the page, .wd-merge the preview and the finished letters, .wd-doctabs the open documents, .wd-grid the list of data */
+.wd-fd { display: inline-block; max-width: 100%; text-indent: 0; background: #dbe3ee; color: #1f1f1f; border-radius: 3px; cursor: pointer; overflow-wrap: anywhere; }
+.wd-fd[data-t]::before { content: attr(data-t); }
+.wd-fd.is-code { background: #e7e0f5; font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: 0.86em; }
+.wd-page .wd-fd::selection { background: #1d4ed8; color: #ffffff; }
+.wd-fds .wd-picbar[aria-label="Picture Format"], .wd-fds .wd-frame { display: none; }
+.wd-merge { padding: 10px 12px 4px; background: var(--surface); border-bottom: 1px solid var(--wd-line); }
+.wd-merge[hidden], .wd-doctabs[hidden], .wd-desk[hidden] { display: none; }
+.lesson .wd-merge-nav, .wd-merge-nav { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 0 0 8px; }
+.wd-merge .wd-view { margin: 0 0 8px; }
+.wd-merge .wd-statusbar { display: none; }
+.wd-doctabs { display: flex; gap: 4px; padding: 6px 8px 0; background: var(--surface); border-bottom: 3px solid var(--wd-blue); overflow-x: auto; }
+.wd-doctab { min-height: 40px; padding: 6px 14px; font: inherit; font-size: 0.95rem; color: var(--text); background: var(--bg); border: 1px solid var(--wd-line); border-bottom: 0; border-radius: 6px 6px 0 0; cursor: pointer; white-space: nowrap; }
+.wd-doctab[aria-pressed="true"] { background: var(--wd-bar); color: #ffffff; font-weight: 700; }
+.wd-doctab:focus-visible, .wd-gridbox:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.wd-gridbox { max-height: 340px; overflow: auto; margin: 0 0 8px; border: 1px solid var(--wd-line); }
+.lesson .wd-grid, .wd-grid { width: auto; min-width: 100%; margin: 0; border-collapse: collapse; font-size: 0.95rem; }
+.wd-grid th, .wd-grid td { padding: 4px 8px; border: 1px solid var(--wd-line); text-align: left; white-space: nowrap; background: var(--surface); color: var(--text); }
+.wd-grid th { position: sticky; top: 0; z-index: 1; font-weight: 700; background: var(--bg); }
+.wd-grid input[type="checkbox"] { width: 22px; height: 22px; }
+.wd-cellin { width: 8.4rem; min-height: 38px; padding: 4px 6px; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 4px; }
+.wd-codein { display: block; width: 100%; padding: 8px 10px; font: 0.98rem/1.5 Consolas, "DejaVu Sans Mono", monospace; color: var(--text); background: var(--surface); border: 2px solid var(--wd-line); border-radius: 6px; resize: vertical; }
+.lesson .wd-codehelp, .wd-codehelp { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.wd-codehelp select { min-height: 40px; max-width: 100%; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--wd-line); border-radius: 4px; }

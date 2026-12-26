@@ -1,0 +1,200 @@
+{
+ "title": "Word for A-Level IT: Mail Merge and Long Documents",
+ "page_title": "Word for A-Level IT: Free Mail Merge and Long Documents Course",
+ "intro": "Make one letter for a hundred people, with the right name, date and price in each one. This course teaches mail merge for A-Level IT step by step, and then the tools for long documents that you need at college and at work. You work on real-looking pages right here, with instant checks and practice files to try in Microsoft Word.",
+ "description": "A free Word course for A-Level IT students and office workers. Learn mail merge with rules, dates and labels, then footnotes, tracked changes, templates and forms, with practice files.",
+ "level": "A Level",
+ "teaches": "Mail merge in Microsoft Word for Cambridge International A Level IT 9626: data sources, merge fields, field codes and switches, sort and filter, If Then Else, Skip Record If, Fill-in, Ask, formula fields, labels and directories; also numbered headings, cross-references, footnotes, comments, track changes, templates and forms",
+ "device_note": "Best on a tablet or computer. The lessons work on a phone too.",
+ "trademark": "Microsoft and Word are trademarks of the Microsoft group of companies. This course is not made or endorsed by Microsoft or by any exam board.",
+ "before": "Best after <a href=\"../word-igcse/index.html\">Word for IGCSE ICT</a>. The lessons use Microsoft 365 Word for Windows, with notes where a Mac is different. You can do every lesson on this page, even without Word. Sections 1 to 5 are the topic <strong>Mail merge</strong> of A Level IT (9626). Sections 6 to 8 are not in that exam. See <a href=\"#before-you-start\">Before you start</a> to check you are ready.",
+ "how": [
+  "<strong>Learn:</strong> each lesson explains one idea in short steps, with a diagram. Many steps have a letter to try.",
+  "<strong>Check:</strong> answer quick quiz questions, predict what will happen and fill in the gaps as you go.",
+  "<strong>Practise:</strong> each task gives you a page to work on, with buttons like Word's. <strong>Submit</strong> makes the letters and reads them. If something is wrong, it tells you whose letter to look at.",
+  "<strong>Exam tips:</strong> amber <strong>Exam tip</strong> boxes show what earns marks. Blue <strong>In Word</strong> boxes show where to click in the real program.",
+  "<strong>Save:</strong> your progress and your pages are kept in this browser (see <a href=\"#your-progress\">Your progress</a> below). <strong>Reset page</strong> brings back the starting page."
+ ],
+ "should_know": {
+  "intro": "This course does not teach these skills again. You should be able to:",
+  "items": [
+   {
+    "text": "select words, copy and paste, and save a file with an exact name;",
+    "link": "Word Basic, Sections 1 and 2",
+    "href": "../word-course/index.html#section-1"
+   },
+   {
+    "text": "use styles for headings, and update a contents list;",
+    "link": "Word Basic, Sections 5 and 8",
+    "href": "../word-course/index.html#section-5"
+   },
+   {
+    "text": "add a header, a footer and page numbers with fields;",
+    "link": "Word for IGCSE ICT, Section 1",
+    "href": "../word-igcse/index.html#section-1"
+   },
+   {
+    "text": "use section breaks, and change a table.",
+    "link": "Word for IGCSE ICT, Sections 3 and 5",
+    "href": "../word-igcse/index.html#section-3"
+   }
+  ]
+ },
+ "selfcheck": {
+  "intro": "Eight quick questions. Answer them all, then click the button. Each wrong answer links to the lesson that teaches it.",
+  "questions": [
+   {
+    "ask": "What is a field, such as the page number in a footer?",
+    "options": [
+     "Something that Word fills in by itself",
+     "A part of a football ground",
+     "A kind of picture",
+     "A row of spaces"
+    ],
+    "skill": "Automatic File Name, Date and Time",
+    "href": "../word-igcse/automatic-file-name-date-and-time.html"
+   },
+   {
+    "ask": "What do Alt + F9 and Option + F9 do?",
+    "options": [
+     "Show or hide the codes of the fields",
+     "Delete all the fields",
+     "Save the document",
+     "Start a new page"
+    ],
+    "skill": "Automatic File Name, Date and Time",
+    "href": "../word-igcse/automatic-file-name-date-and-time.html"
+   },
+   {
+    "ask": "A task says: save the file as RACE2. Which name is right?",
+    "options": [
+     "RACE2",
+     "race2",
+     "Race 2",
+     "RACE-2"
+    ],
+    "skill": "Open an .rtf File and Save It as .docx",
+    "href": "../word-igcse/open-an-rtf-file.html"
+   },
+   {
+    "ask": "Why do you use the style Heading 1 for a heading?",
+    "options": [
+     "Word can find it and put it in a contents list",
+     "It makes the file smaller",
+     "It is the only bold style",
+     "It checks the spelling"
+    ],
+    "skill": "Change a Style Once",
+    "href": "../word-course/change-a-style.html"
+   },
+   {
+    "ask": "You add a heading. What must you do to the contents list?",
+    "options": [
+     "Update it",
+     "Type the new line",
+     "Delete it",
+     "Print it"
+    ],
+    "skill": "An Automatic Contents List",
+    "href": "../word-course/an-automatic-contents-list.html"
+   },
+   {
+    "ask": "Which break starts a new section on a new page?",
+    "options": [
+     "A next page section break",
+     "A column break",
+     "A page break",
+     "A line break"
+    ],
+    "skill": "Page, Section and Column Breaks",
+    "href": "../word-igcse/which-break-and-why.html"
+   },
+   {
+    "ask": "How do you put a new row in the middle of a table?",
+    "options": [
+     "Insert a row above or below the cursor",
+     "Press Enter many times",
+     "Draw a line",
+     "Type a comma"
+    ],
+    "skill": "Add and Delete Rows and Columns",
+    "href": "../word-course/add-and-delete-rows-and-columns.html"
+   },
+   {
+    "ask": "What does a bookmark do?",
+    "options": [
+     "It gives a place in the document a name",
+     "It saves a web page",
+     "It changes the font",
+     "It prints one page"
+    ],
+    "skill": "Add Bookmarks",
+    "href": "../word-igcse/add-bookmarks.html"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "number": 1,
+   "title": "Your First Mail Merge",
+   "summary": "Link a letter to a list, insert merge fields, and make a finished letter for everybody.",
+   "picture": {
+    "src": "word-advanced/section-1-your-first-mail-merge.svg",
+    "width": 480,
+    "height": 340,
+    "alt": "One letter with merge fields and one list of names make three finished letters"
+   },
+   "file": "section-1.json",
+   "notes": "notes-1.json",
+   "practice": {
+    "file": "word-advanced/stars-letter.docx",
+    "answer": "word-advanced/section-1-model-answer.docx",
+    "text": "It is the letter of the exam task in this section, without fields. The list is stargazers.xlsx. The model answer is the letter with its fields; the other .docx file has the finished letters.",
+    "data": [
+     "word-advanced/stargazers.xlsx",
+     "word-advanced/section-1-finished-letters.docx"
+    ]
+   }
+  },
+  {
+   "number": 2,
+   "title": "Fields That Look Right",
+   "summary": "Make or repair a list, and give dates, money, addresses and greetings the right format."
+  },
+  {
+   "number": 3,
+   "title": "Choose Who Gets a Letter",
+   "summary": "Sort and filter the list, use And and Or, and skip records with a rule."
+  },
+  {
+   "number": 4,
+   "title": "Text That Changes",
+   "summary": "Show different text for different people with If...Then...Else, and let Word ask you questions."
+  },
+  {
+   "number": 5,
+   "title": "Sums, Labels and Lists",
+   "summary": "Calculate in a letter, and make labels, directories and letters with a chart."
+  },
+  {
+   "number": 6,
+   "title": "Long Documents",
+   "summary": "Not in the exam: numbered headings, cross-references, footnotes, and page numbers in parts."
+  },
+  {
+   "number": 7,
+   "title": "Work on a Document Together",
+   "summary": "Not in the exam: comments, tracked changes, and a clean final copy."
+  },
+  {
+   "number": 8,
+   "title": "Templates and Forms",
+   "summary": "Not in the exam: your own template, and a form that people can fill in."
+  },
+  {
+   "number": 9,
+   "title": "Practice Papers",
+   "summary": "Two exam-style mail merge papers and one long document project, then your certificate."
+  }
+ ]
+}
