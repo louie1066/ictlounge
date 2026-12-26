@@ -120,6 +120,17 @@ JOBS[9] = [("the-field-box", 5, [*aft("Written by"), "k:Backspace", *fld("Writte
            ("control-settings", 5, [*aft("Phone"), *ctp("x:d", "x:e"), *aft("Our rule"), *ctp("x:d", "x:e")]), ("control-settings", 6, ["c:design9", *ans(0, "f:v=For example 31 May"), "c:design9", *aft("New address"), *ctp("f:s=y-Answer", "x:d"), *aft("Our rule"), *ctp("x:e")]),
            ("section-9-quiz-and-project", 6, ["c:hf9", "B:OK", *prp("FormNo", "CG-12"), *fld("Form number", "DOCPROPERTY", "FormNo"), *ctl("Glider", "drop", "Glider", "x:d", *its("Red Kite", "Swift", "Heron")), *ctl("Place", "combo", "Place", *its("Runway", "Hangar")), *ctl("Photo", "pic", "Photo"), "c:design9", *ans(2, "f:v=Choose or type a place"), "c:design9",
              "row:5,6", "c:rep9", "f:t=Witness", "B:OK", "c:repadd", *aft("Rule"), *ctp("x:d", "x:e"), *save("INCIDENT FORM")])]
+def cel(r, c, v): return ["c:edlist", "b:Edit...", f"js:(()=>{{const i=document.querySelector('.pc-step.is-current [data-cell=\"{r},{c}\"]');i.value={v!r}}})()", "B:OK"]
+def env10(size, ret, *a): return ["c:envel", f"f:size={size}", *a, "js:document.querySelector('.pc-step.is-current [data-k=ret]').value=" + repr(ret).replace("\\n", "\\n"), "B:OK"]
+GRH = "Gannet Row Homes\n3 Harbour Road\nHarbour Town"
+FIN = lambda n: ["c:finish", "b:Edit Individual", "B:OK", "c:saveas", f"f:name={n}", "f:folder=Shared", "B:Save"]
+def eml(sub): return ["c:mmmail", "f:to=Email", f"f:sub={sub}", "f:fmt=html", "B:OK"]
+def chk10(f): return ["c:mmchk", "B:OK", f"f:to={f}", "B:OK", "c:mmchk", "B:OK"]
+JOBS[10] = [("envelopes", 5, env10("dl", GRH, "x:omit")), ("envelopes", 6, ["c:recips", "b:Use an Existing", *env10("c5", GRH), "c:adblock", *FIN("ENVELOPES")]),
+            ("long-lists-duplicates-and-find", 5, ["c:dups", "x:r4", "x:r3", "B:OK"]), ("long-lists-duplicates-and-find", 6, ["c:dups", "x:r4", "B:OK", "c:findr", "f:t=Lind", "B:Find Next", "B:Close", *cel(5, 3, "Flat D5, 5 Harbour Road")]),
+            ("check-for-errors", 5, chk10("Last_Name")), ("check-for-errors", 6, [*chk10("Address"), *cel(3, 5, "HT2 9SS")]),
+            ("merge-to-email", 7, eml("No water on Monday")), ("merge-to-email", 8, [*cel(1, 6, "d.ng@mail.example"), *eml("Water"), "B:Close"]),
+            ("section-10-quiz-and-project", 6, [*chk10("First_Name"), *cel(4, 5, "WH2 1QS"), "c:dups", "x:r3", "B:OK", *env10("dl", "Old Mill Puppet Theatre\n1 Mill Lane\nLittle Marrow"), "sel:Dear", "k:Control+End", *["k:Backspace"] * 9, "c:adblock", *FIN("THEATRE ENVELOPES")])]
 # next section
 ONLY = next((x[1:] for x in argv if x.startswith("=")), "")
 async def main():

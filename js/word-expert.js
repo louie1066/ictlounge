@@ -11,10 +11,11 @@
    4. Styles and page layout: "xstyles" (paragraph, character and linked styles, Based on, next style, page rules), "tstyle" (table styles), "organizer" (with "from": {"company.docx": {"styles"}}), "hyph" (with "hy": {"documentation": "doc|u|men|ta|tion"}, "slim": true),
       "linenos", "suppress" (this paragraph has no line number, or no hyphens)
    5. One look for every document: "themes" (Themes, Colors, Fonts; with "from": {"company.docx": {"theme": {name, c, f, cset, fset}}} also Browse for Themes), "tlook" (theme colors and fonts for words), "ssets" (style sets), "attach" (Document Template, with "from": {"company.dotx": {"styles"}})
-   6. Building blocks: "blocks" (Quick Parts, AutoText, F3, Building Blocks Organizer; "jobs": {"bb": [...]}, "bbfiles": more templates to save in), "galleries" (Header, Cover Page and Watermark galleries)
+   6. Building blocks: "bblocks" (Quick Parts, AutoText, F3, Building Blocks Organizer; "jobs": {"bb": [...]}, "bbfiles": more templates to save in), "galleries" (Header, Cover Page and Watermark galleries)
    7. Captions and index: "captions" (Insert Caption with labels and Numbering, Update Fields), "tof" (Insert Table of Figures, Update Table), "index" (Mark Entry, Insert Index, Update Index; "showxe": false hides the entries at the start)
    8. Sources: "cite" (Insert Citation, Edit Citation, Edit Source, Manage Sources, Style, Bibliography, Update; "jobs": {"refs", "master", "cst"})
    9. Fields and forms: "fieldbox" (Quick Parts > Field), "fieldkeys" (update, lock, unlink, codes), "cprops" (Advanced Properties), "hfbox" (a field in the header), "controls" (all content controls, Design Mode, Properties; with "cc", "ctls": which buttons, "photos", "parts": {name: text} for the gallery), "repeat" (a repeating section)
+   10. Mail merge for work: "envelope", "refine" (Find Duplicates, Find Recipient), "mmcheck" (Check for Errors), "mmmail" (Send Email Messages)
       "words": {"es": "Hola casa", "none": "GR-204"}: words of the page that are not English. A word with the wrong proofing language has a red line. "trans": {sentence: translation} */
 (function () {
   "use strict";
@@ -1033,7 +1034,7 @@
       b.btn("Delete", false, function () { var x = now(), k = +list.value; if (!x) { return; } if (sure !== x.n) { sure = x.n; b.msg("Are you sure you want to delete " + x.n + "? Click Delete again. The text on the page stays."); return; } jobs().bb = all().filter(function (y, i) { return i !== k; }); p.env.changed(); fill(); b.msg(x.n + " is deleted."); });
       b.btn("Close", true, b.close);
     }
-    if (has("blocks")) {
+    if (has("bblocks")) {
       r = p.row("Insert");
       p.menu(r, "qparts", "Quick Parts", function () {
         return all().filter(function (b) { return b.g === "Quick Parts"; }).map(function (b) { return { label: b.n + " (" + b.c + ")", go: function () { add(b); } }; }).concat(all().filter(function (b) { return b.g === "AutoText"; }).map(function (b) { return { label: "AutoText: " + b.n, go: function () { add(b); } }; }), [
@@ -1048,7 +1049,7 @@
       });
     }
     return function () {
-      if (has("blocks") && !on && env.page) { on = true; env.page.addEventListener("keydown", function (e) { if (e.key === "F3" && !e.altKey) { e.preventDefault(); f3(); } else if (e.key === "F3") { e.preventDefault(); make("Quick Parts"); } }); }
+      if (has("bblocks") && !on && env.page) { on = true; env.page.addEventListener("keydown", function (e) { if (e.key === "F3" && !e.altKey) { e.preventDefault(); f3(); } else if (e.key === "F3") { e.preventDefault(); make("Quick Parts"); } }); }
       if (has("galleries")) { env.root.classList.toggle("has-wm", !!jobs().wm); env.root.style.setProperty("--wd-wm", '"' + String(jobs().wm || "").replace(/["\\]/g, "") + '"'); }
     };
   });
@@ -1550,5 +1551,75 @@
     (c.is || []).some(function (w, k) { return Object.keys(w).some(function (t) { var q = l.filter(function (x) { return g[k] && g[k].indexOf(x.i) >= 0 && x.title === t; })[0]; if (!q) { bad = "has no control " + q2(t) + " in item " + (k + 1); } else if (q.val !== w[t]) { bad = q.val ? "has " + q2(q.val) + " for " + t + " in item " + (k + 1) : "has no answer for " + t + " in item " + (k + 1); } return !!bad; }); });
     return bad;
   };
+  /* ---------- 10. Mail merge for work (Section 10) ----------
+     jobs: envl {size, ret, omit} (an envelope), chkok (Check for Errors found nothing), mail {to, sub, fmt} (the last merge to e-mail), found [words that Find Recipient looked for] */
+  var ENVS10 = X.ENVS10 = { dl: ["DL (11 x 22 cm)", 11, 22], c5: ["C5 (16.2 x 22.9 cm)", 16.2, 22.9], c6: ["C6 (11.4 x 16.2 cm)", 11.4, 16.2] };
+  INIT.push(function () { Object.keys(ENVS10).forEach(function (k) { K.PAPER[k] = [ENVS10[k][0].split(" ")[0], ENVS10[k][1], ENVS10[k][2]]; }); });
+  X.envelope = function (paras, size, ret, omit) {   // a page as an envelope: the return address at the top left, a place for the address below
+    var w = ENVS10[size][2], h = ENVS10[size][1], l = omit ? [""] : String(ret).split("\n"), out = l.map(function (t) { return K.para({ t: t, f: "sa:0 ls:1" }); }), old = paras.filter(function (p) { return p.t.indexOf(W.PIC) >= 0; })[0];
+    out.push(K.para({ t: "", f: "sa:0 ls:1 il:" + Math.round((w * 0.45 - 1.5) * 10) / 10 + " sb:" + Math.round(h * 28 * 0.32) })); if (old) { setP(out[out.length - 1], old.t, W.unpack(old)); }
+    return W.setPage(K.withStyles(out, paras.styles), function (g) { g.size = size; g.land = true; g.m = [1, 1, 1.5, 1]; });
+  };
+  function rowText(r, n) { return r.slice(0, n || 3).map(function (v) { return String(v); }).filter(Boolean).join(" "); }
+  X.dups = function (l) {   // groups of records with the same first and last name
+    var a = l.f.map(function (x) { return x.toLowerCase().replace(/[ _]/g, ""); }), i = a.indexOf("firstname"), k = a.indexOf("lastname"), of = {}, out = []; l.r.forEach(function (r, n) { var t = (String(r[i] || "") + " " + String(r[k] || "")).toLowerCase().trim(); (of[t] = of[t] || []).push(n); }); Object.keys(of).forEach(function (t) { if (t && of[t].length > 1) { out.push(of[t]); } }); return out;
+  };
+  X.badFields = function (paras, j) { var has = (j.list ? j.list.f : []).map(function (f) { return f.replace(/ /g, "_").toLowerCase(); }), out = []; W.pictures(paras).forEach(function (x) { var m = x.pic.name === "fd" && /MERGEFIELD "?([^" ]+)/.exec(x.pic.alt || ""); if (m && has.indexOf(m[1].toLowerCase()) < 0 && out.indexOf(m[1]) < 0) { out.push(m[1]); } }); return out; };
+  X.swapField = function (paras, from, to) { W.pictures(paras).forEach(function (x) { if (x.pic.name !== "fd" || (x.pic.alt || "").indexOf("MERGEFIELD " + from) !== 0) { return; } paras = setLetter(paras, x.i, x.o, function (l) { return W.changeLook(l, { pic: K.readLook(l).pic.replace(encodeURIComponent("MERGEFIELD " + from), encodeURIComponent("MERGEFIELD " + to)) }); }); }); return paras; };
+  X.putAddress = function (paras, i) { var base = 0, k; for (k = 0; k < i; k++) { base += paras[k].t.length + 1; } return putLetter(paras, base + paras[i].t.length, function (l) { return W.changeLook(l, { pic: "fd;2.9;0.1;line;0,0,0,0;ADDRESSBLOCK" }); }); };
+  X.mails = function (paras, j) { var f = j.list.f.indexOf(j.mail.to); return MORE.people(j).map(function (n) { return j.list.r[n][f] || ""; }); };
+
+  part(function (p) {
+    var env = p.env, has = p.has, jobs = p.jobs, r;
+    function list() { if (!jobs().list) { env.say("Click Select Recipients first and choose a list.", true); return null; } return jobs().list; }
+    function off(l) { var x = Object.assign({}, jobs().rec); if (l.length) { x.off = l; } else { delete x.off; } if (Object.keys(x).length) { jobs().rec = x; } else { delete jobs().rec; } }
+    if (has("envelope")) {
+      p.button(p.row("Start Mail Merge"), "envel", "Envelopes", function () {
+        var o = jobs().envl || { size: "dl", ret: "", omit: false }, b = p.box("Envelope Options"); b.pick("size", "Envelope size", Object.keys(ENVS10).map(function (k) { return [k, ENVS10[k][0]]; }), o.size); b.text("ret", "Return address", o.ret, 3); b.tick("omit", "Omit (no return address)", o.omit);
+        b.btn("OK", true, function () { var v = { size: b.get.size.value, ret: b.get.ret.value.trim(), omit: b.get.omit.checked }; if (!v.omit && !v.ret) { b.msg("Type the return address, or tick Omit."); return; } b.close(); jobs().envl = v; p.keep(X.envelope(env.paras, v.size, v.ret, v.omit)); var e = env.paras.reduce(function (n, q) { return n + q.t.length + 1; }, -1); env.sel = { a: e, b: e }; p.did("The page is an envelope now. The cursor is in the place for the address."); });
+        b.btn("Cancel", false, b.close);
+      });
+    }
+    if (has("refine")) {
+      r = p.row("Edit Recipient List: Refine");
+      p.button(r, "dups", "Find Duplicates", function () {
+        var l = list(), g, b, was; if (!l) { return; } g = X.dups(l); was = jobs().rec && jobs().rec.off || [];
+        if (!g.length) { env.say("Word found no duplicates."); return; }
+        b = p.box("Find Duplicates", "Word thinks that these entries are the same person. Take the tick away from the entries that you do not want.");
+        g.forEach(function (x, n) { b.head("Group " + (n + 1)); x.forEach(function (k) { b.tick("r" + k, l.r[k].join(", "), was.indexOf(k) < 0); }); });
+        b.btn("OK", true, function () { var a = was.slice(); g.forEach(function (x) { x.forEach(function (k) { var i = a.indexOf(k); if (b.get["r" + k].checked) { if (i >= 0) { a.splice(i, 1); } } else if (i < 0) { a.push(k); } }); }); b.close(); off(a.sort(function (x, y) { return x - y; })); p.did(many(MORE.people(jobs()).length, "person", "people") + " will get a letter."); });
+        b.btn("Cancel", false, b.close);
+      });
+      p.button(r, "findr", "Find Recipient", function () {
+        var l = list(), b, at = -1, show; if (!l) { return; } b = p.box("Find Entry"); b.text("t", "Find", ""); b.pick("f", "Look in", [["", "All fields"]].concat(l.f.map(function (f) { return [f, f]; })), ""); show = b.add(el("p", "wd-bb-see", "Type a word and click Find Next."));
+        b.btn("Find Next", true, function () { var t = b.get.t.value.trim().toLowerCase(), n, k; if (!t) { b.msg("Type a word."); return; } b.msg(""); jobs().found = (jobs().found || []).concat([t]).slice(-10); for (n = 1; n <= l.r.length; n++) { k = (at + n) % l.r.length; if (l.r[k].some(function (v, c) { return (!b.get.f.value || l.f[c] === b.get.f.value) && String(v).toLowerCase().indexOf(t) >= 0; })) { at = k; show.textContent = "Record " + (k + 1) + ": " + l.r[k].join(", "); return; } } show.textContent = "This word is not in the list."; });
+        b.btn("Close", false, function () { b.close(); p.env.changed(); });
+      });
+    }
+    if (has("mmcheck") || has("mmmail")) { r = p.row("Preview Results and Finish"); }
+    if (has("mmcheck")) {
+      p.button(r, "mmchk", "Check for Errors", function () {
+        if (!list()) { return; }
+        p.form("Checking and Reporting Errors", [{ k: "h", label: "How do you want to check?", type: "pick", v: "sim", opts: [["sim", "Simulate the merge and report errors in a new document"], ["pause", "Complete the merge, pausing to report each error as it occurs"], ["all", "Complete the merge without pausing. Report errors in a new document"]] }], function () {
+          var bad = X.badFields(env.paras, jobs()), b;
+          if (!bad.length) { jobs().chkok = true; p.did("No mail merge errors have been found. Word does not look at empty or wrong data, so look at the letters too."); return; }
+          jobs().chkok = false; b = p.box("Invalid Merge Field", "This merge field is used in the letter, but it is not in the list. Remove it, or choose the right field."); b.head("Field in the letter: " + bad[0]); b.pick("to", "Use this field from the list", jobs().list.f.map(function (f) { return [f.replace(/ /g, "_"), f]; }));
+          b.btn("OK", true, function () { var t = b.get.to.value; b.close(); p.keep(X.swapField(env.paras, bad[0], t), bad[0] + " is " + t + " now. Check for errors again."); }); b.btn("Cancel", false, b.close);
+        });
+      });
+    }
+    if (has("mmmail")) {
+      p.button(r, "mmmail", "Send Email Messages", function () {
+        var l = list(), m = jobs().mail || {}; if (!l) { return; }
+        p.form("Merge to E-mail", [{ k: "to", label: "To", type: "pick", v: m.to || l.f[0], opts: l.f.map(function (f) { return [f, f]; }), sub: "Message options" }, { k: "sub", label: "Subject line", type: "text", v: m.sub || "", wide: true }, { k: "fmt", label: "Mail format", type: "pick", v: m.fmt || "html", opts: [["att", "Attachment"], ["html", "HTML"], ["text", "Plain text"]] }], function (v) {
+          var b, j, bad; jobs().mail = { to: v.to, sub: v.sub.trim(), fmt: v.fmt }; j = X.mails(env.paras, jobs()); bad = j.filter(function (t) { return !/^\S+@\S+\.\S+$/.test(String(t)); }).length; p.env.changed(); b = p.box("Outbox: " + many(j.length, "message"), "This is for practice. Nothing is sent."); b.pick("box", "Messages", j.map(function (t, n) { return [String(n), (t || "(no address)") + "  |  " + (v.sub.trim() || "(no subject)")]; }), undefined, 7); b.msg(bad ? many(bad, "message") + " cannot go out: the address is missing or wrong." : ""); b.btn("Close", true, b.close); env.say(many(j.length, "message") + " in the Outbox.");
+        });
+      });
+    }
+  });
+  // An envelope: "is": {size, ret, omit}
+  MORE.checks.envelope = function (c, paras, ex) { var e = ex.jobs && ex.jobs.envl, g = W.setupOf(paras); if (!e) { return "is not an envelope yet"; } if (g.size !== c.is.size) { return "has the envelope size " + ENVS10[g.size][0].split(" ")[0]; } if ("ret" in c.is && (e.omit || K.loose(e.ret) !== K.loose(c.is.ret))) { return e.omit ? "has no return address" : "has another return address"; } return c.is.omit && !e.omit ? "has a return address" : ""; };
+  MORE.checks.no_bad_fields = function (c, paras, ex) { var b = X.badFields(paras, ex.jobs || {}); return b.length ? "has a field that is not in the list: " + b[0] : c.checked && !(ex.jobs && ex.jobs.chkok) ? "was not checked for errors yet" : ""; };
+  MORE.checks.mailed = function (c, paras, ex) { var m = ex.jobs && ex.jobs.mail, N = { html: "HTML", att: "Attachment", text: "Plain text" }, l; if (!m) { return "is not merged to e-mail yet"; } if (m.to !== c.is.to) { return "sends the messages to the field " + m.to; } if (m.sub !== c.is.sub) { return "has the subject line " + (m.sub ? q2(m.sub) : "(empty)"); } if (m.fmt !== c.is.fmt) { return "has the mail format " + N[m.fmt]; } l = X.mails(paras, ex.jobs); return l.some(function (t) { return !/^\S+@\S+\.\S+$/.test(String(t)); }) ? "has a message without a right address" : "n" in c && l.length !== c.n ? "has " + many(l.length, "message") : ""; };
   /* next part */
 }());

@@ -32,7 +32,7 @@ SHW = {"path": "Create New Building Block > Save in", "note": "A template is in 
 BB = lambda n, *lines, g="Quick Parts", c="General", d="", s="Building Blocks.dotx", o="here", part=False: {"n": n, "g": g, "c": c, "d": d, "s": s, "o": o, "p": [x if isinstance(x, dict) else {"t": x} for x in lines], "part": part}   # noqa: E731
 
 
-def d6(*lines, tools=("blocks",), bb=(), js="", **more):
+def d6(*lines, tools=("bblocks",), bb=(), js="", **more):
     return text_doc(*lines, tools=tools, js=js, jobs={"bb": list(bb), **more.pop("jobs", {})}, **more)
 
 
@@ -109,7 +109,7 @@ def lessons():
         task("Your turn: tidy the list", ol("Move <strong>gra</strong> to the gallery <strong>AutoText</strong>.", "Move <strong>Closing</strong> to the category <strong>Letters</strong>.", "Delete <strong>Test</strong>.", "Put <strong>Closing</strong> at the end of the letter."), c6, "Moving means: Edit Properties, and then another gallery or category.", [C("block", "gra is in the gallery AutoText", "Use Edit Properties.", name="gra", is_={"g": "AutoText"}), C("block", "Closing is in the category Letters", "Use Edit Properties.", name="Closing", is_={"c": "Letters", "g": "Quick Parts"}), C("block", "Test is deleted", "Use the button Delete.", name="Test", gone=True), LINES("Dear Ms Ito", "The lift works again.", *CLOSE, label="The closing is at the end", fail="Click in the last line and insert Closing.")],
              Exp(c6).js(PROP("gra", g="AutoText"), "Open the Organizer. Choose gra. Click Edit Properties. Gallery: AutoText. Click OK.").js(PROP("Closing", c="Letters"), "Choose Closing. Click Edit Properties. Category: Letters. Click OK.").js(GONE("Test"), "Choose Test. Click Delete two times.").js(PUT("Closing", "The lift"), "Click in the last line. Click Quick Parts > Closing."))))
 
-    G = ("blocks", "galleries")
+    G = ("bblocks", "galleries")
     HB, WMB, CVB = BB("GR Header", "Gannet Row Homes", g="Headers", c="Gannet Row"), BB("GR Draft", "DRAFT", g="Watermarks", c="Gannet Row"), BB("GR Cover", {"t": "Residents\u2019 handbook", "f": "st:title ls:1 sa:4", "look": "s:28"}, "Gannet Row Homes", g="Cover Pages", c="Gannet Row")
     e2 = d6("# House rules", "Quiet hours start at 22:00.", tools=G, bb=[HB, WMB, CVB], page=A5)
     e5 = d6("# House rules", "Quiet hours start at 22:00.", "Gannet Row Homes, Office", tools=G, bb=[BB("GR Header", "Gannet Row Homes", c="Gannet Row"), WMB], page=A5, jobs={"wm": "DRAFT"})
@@ -126,9 +126,9 @@ def lessons():
              Exp(e6).js(SAVE("GR Header", "Gannet", g="Headers", c="Gannet Row"), "Select line 1. Click Header > Save Selection to Header Gallery. Name: GR Header. Category: Gannet Row. Click OK.").js(SAVE("GR Sample", "SAMPLE", g="Watermarks", c="Gannet Row"), "Select line 2. Click Watermark > Save Selection to Watermark Gallery. Name: GR Sample. Category: Gannet Row. Click OK.").js("p.splice(0,2);", "Delete both lines.").js(PUT("GR Header", "Agreement"), "Click Header > GR Header.").set("Click Watermark > GR Sample.", wm="SAMPLE"))))
 
     CO = {"company.dotx": {"blocks": [BB("Pet rule", PET, c="Agreements", s="company.dotx"), BB("Closing", *CLOSE, c="Letters", s="company.dotx")]}}
-    f2 = {**d6("Dear Mr Ng", "Your parking place is number 12.", tools=("blocks", "attach")), "from": CO}
+    f2 = {**d6("Dear Mr Ng", "Your parking place is number 12.", tools=("bblocks", "attach")), "from": CO}
     f5 = d6("Dear team", "The new closing is ready.", bb=[BB("Closing", *CLOSE, c="Letters", s="Normal.dotm"), BB("My joke", "Why did the lift stop? It was down.", s="Normal.dotm")], bbfiles=["company.dotx"])
-    f6 = {**d6("Rent day", "The rent day is the first day of the month.", "Agreement for flat E5", bbfiles=["company.dotx"], tools=("blocks", "attach")), "from": CO}
+    f6 = {**d6("Rent day", "The rent day is the first day of the month.", "Agreement for flat E5", bbfiles=["company.dotx"], tools=("bblocks", "attach")), "from": CO}
     out.append(lesson("share-quick-parts-in-a-template", "Share Quick Parts in a Template", "Save blocks where the whole office can use them.",
         intro("It works only on my computer", "<p>Lena made the block Closing. Tom cannot see it. Why? She saved it in <strong>Normal.dotm</strong>, and this file is only on her computer. If she saves it in the <strong>company template</strong>, everybody who uses the template has it.</p>", [term("Save in")], "share-blocks", SHW),
         quiz("Where should a block be saved, so that all colleagues can use it?", ["In the company template", "In Normal.dotm", "In the letter", "On the desktop"], "Everybody who works with this template can use its blocks."),
@@ -164,7 +164,7 @@ def notes():
     a = d6(ADR, "Our address:", "")
     b = d6("Pets", PET, "Agreement for flat B2")
     c = d6("Dear Mr Ng", bb=[BB("aa", PET)])
-    e = d6("# Rules", "Quiet hours start at 22:00.", tools=("blocks", "galleries"), bb=[BB("GR Header", "Gannet Row Homes", g="Headers")], page=A5)
+    e = d6("# Rules", "Quiet hours start at 22:00.", tools=("bblocks", "galleries"), bb=[BB("GR Header", "Gannet Row Homes", g="Headers")], page=A5)
     f = d6("Dear Mr Ng", bb=[BB("Closing", *CLOSE, s="Normal.dotm")], bbfiles=["company.dotx"])
     return [
         note("autotext-type-less", "AutoText", "<p>Type a short name, press F3, and the whole text is there.</p>", [term("Building block"), term("AutoText"), term("F3")], ["Select the text.", "Click <strong>Quick Parts &gt; AutoText &gt; Save Selection</strong>.", "Type the name and press <kbd>F3</kbd>."], AUW, ["autotext-f3"], ("gra", "<p>Save line 1 as <strong>gra</strong> and use it in the last line.</p>", a, ["The name goes away."]), [("A real word as the name", "It is in the way when you type.", "Use a short name such as gra")], ("Make and use gra", "<p>Do the example.</p>", a, Exp(a).js(SAVE("gra", "Gannet", g="AutoText", s="Normal.dotm"), "Select line 1. Save it as AutoText: gra.").js(PUTAT("gra", 2, True), "Click in the last line. Type gra. Press F3.")), REM[1]),

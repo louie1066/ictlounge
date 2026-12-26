@@ -457,6 +457,13 @@ def form9(doc, pairs, f):
     pk.relate_to(Part(PackURI("/docProps/custom.xml"), "application/vnd.openxmlformats-officedocument.custom-properties+xml", xml.encode("utf-8"), pk), "http://schemas.openxmlformats.org/officeDocument/2006/relationships/custom-properties")
 
 
+def section_10():
+    d, f = step(10, "section-10-quiz-and-project")
+    P.PAPER.update({"dl": (11, 22), "c5": (16.2, 22.9), "c6": (11.4, 16.2)})
+    workbook("puppet-theatre-friends.xlsx", d["lists"]["puppet-theatre-friends.xlsx"], "Friends")
+    V.finished_letters(f, "Theatre envelopes (model answer)", "section-10-model-answer.docx")
+
+
 def protect(doc, kind):
     """Restrict Editing with no password."""
     X.protect_forms(doc)

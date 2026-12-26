@@ -1,0 +1,1234 @@
+{
+ "title": "Section 10 Notes: Mail Merge for Work",
+ "summary": "Notes for Word Expert Section 10: envelopes, duplicates, finding a recipient, checking for errors and merging to e-mail, with practice tasks.",
+ "concepts": [
+  {
+   "id": "envelopes",
+   "lesson": "envelopes",
+   "title": "Envelopes",
+   "intro": "<p>The same list, on another paper.</p>",
+   "terms": [
+    {
+     "term": "Return address",
+     "say": "The address of the sender, at the top left of an envelope."
+    },
+    {
+     "term": "Delivery address",
+     "say": "The address of the person who gets the letter."
+    },
+    {
+     "term": "Envelope size",
+     "say": "The size of the paper envelope, such as DL or C5."
+    }
+   ],
+   "steps": [
+    "Click <strong>Start Mail Merge &gt; Envelopes</strong>.",
+    "Choose the size and type the return address.",
+    "Click <strong>Address Block</strong> in the lower place."
+   ],
+   "word": {
+    "path": "Mailings > Start Mail Merge > Envelopes",
+    "note": "Word takes the return address from <strong>File &gt; Options &gt; Advanced &gt; General &gt; Mailing address</strong>. You can also type it on the envelope. For one single envelope, use <strong>Mailings &gt; Envelopes</strong>."
+   },
+   "images": [
+    {
+     "src": "word-expert/envelope-parts.svg",
+     "alt": "An envelope has a return address at the top left and the delivery address below. Letter and envelope use the same list",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "DL envelopes",
+    "intro": "<p>Size DL, return address: <strong>Gannet Row Homes</strong>. Then the Address Block.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": ""
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "envelope",
+      "blocks"
+     ],
+     "lists": {
+      "tenants.xlsx": {
+       "f": [
+        "Title",
+        "First_Name",
+        "Last_Name",
+        "Address",
+        "Town",
+        "Postcode",
+        "Email"
+       ],
+       "r": [
+        [
+         "Ms",
+         "Yuki",
+         "Ito",
+         "Flat A7, 3 Harbour Road",
+         "Harbour Town",
+         "HT1 3HR",
+         "yuki.ito@mail.example"
+        ],
+        [
+         "Mr",
+         "David",
+         "Ng",
+         "Flat B12, 3 Harbour Road",
+         "Harbour Town",
+         "HT1 3HR",
+         "d.ng@mail.example"
+        ],
+        [
+         "Mrs",
+         "Amina",
+         "Reed",
+         "Flat C3, 5 Harbour Road",
+         "Harbour Town",
+         "HT1 5HR",
+         "amina.reed@mail.example"
+        ],
+        [
+         "Mr",
+         "Tom",
+         "Moss",
+         "9 Station Street",
+         "Harbour Town",
+         "HT2 9SS",
+         "tom@moss.example"
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "tenants.xlsx"
+     }
+    },
+    "explain": [
+     "Each person gets one envelope."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "The wrong size",
+     "why": "The address is in the wrong place.",
+     "right": "Measure the real envelope"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Make them",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": ""
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "envelope",
+       "blocks"
+      ],
+      "lists": {
+       "tenants.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Email"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Yuki",
+          "Ito",
+          "Flat A7, 3 Harbour Road",
+          "Harbour Town",
+          "HT1 3HR",
+          "yuki.ito@mail.example"
+         ],
+         [
+          "Mr",
+          "David",
+          "Ng",
+          "Flat B12, 3 Harbour Road",
+          "Harbour Town",
+          "HT1 3HR",
+          "d.ng@mail.example"
+         ],
+         [
+          "Mrs",
+          "Amina",
+          "Reed",
+          "Flat C3, 5 Harbour Road",
+          "Harbour Town",
+          "HT1 5HR",
+          "amina.reed@mail.example"
+         ],
+         [
+          "Mr",
+          "Tom",
+          "Moss",
+          "9 Station Street",
+          "Harbour Town",
+          "HT2 9SS",
+          "tom@moss.example"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "tenants.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Gannet Row Homes",
+        "f": "ls:1 sa:0"
+       },
+       {
+        "t": "￼",
+        "m": [
+         [
+          1,
+          "p:fd;2.9;0.1;line;0,0,0,0;ADDRESSBLOCK"
+         ]
+        ],
+        "f": "ls:1 sb:99 sa:0 il:8.4"
+       }
+      ],
+      "page": {
+       "size": "dl",
+       "land": true,
+       "m": [
+        1,
+        1,
+        1.5,
+        1
+       ],
+       "h": [
+        "",
+        "left"
+       ],
+       "f": [
+        "",
+        "left"
+       ],
+       "n": ""
+      },
+      "jobs": {
+       "src": "tenants.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Email"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Yuki",
+          "Ito",
+          "Flat A7, 3 Harbour Road",
+          "Harbour Town",
+          "HT1 3HR",
+          "yuki.ito@mail.example"
+         ],
+         [
+          "Mr",
+          "David",
+          "Ng",
+          "Flat B12, 3 Harbour Road",
+          "Harbour Town",
+          "HT1 3HR",
+          "d.ng@mail.example"
+         ],
+         [
+          "Mrs",
+          "Amina",
+          "Reed",
+          "Flat C3, 5 Harbour Road",
+          "Harbour Town",
+          "HT1 5HR",
+          "amina.reed@mail.example"
+         ],
+         [
+          "Mr",
+          "Tom",
+          "Moss",
+          "9 Station Street",
+          "Harbour Town",
+          "HT2 9SS",
+          "tom@moss.example"
+         ]
+        ]
+       },
+       "envl": {
+        "size": "dl",
+        "ret": "Gannet Row Homes",
+        "omit": false
+       }
+      }
+     },
+     "explain": "<ol><li>Envelopes > DL > Gannet Row Homes > OK. Address Block.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Choose the same size as your real envelope.",
+    "The Address Block comes in the lower place, not at the top left."
+   ]
+  },
+  {
+   "id": "long-lists-duplicates-and-find",
+   "lesson": "long-lists-duplicates-and-find",
+   "title": "Duplicates",
+   "intro": "<p>The same person two times.</p>",
+   "terms": [
+    {
+     "term": "Duplicate",
+     "say": "The same person two times in one list."
+    },
+    {
+     "term": "Find Recipient",
+     "say": "Looks for a word in a long list and shows the record."
+    }
+   ],
+   "steps": [
+    "Click <strong>Edit Recipient List &gt; Find duplicates</strong>.",
+    "Take the tick away from one record."
+   ],
+   "word": {
+    "path": "Mailings > Edit Recipient List > Find duplicates",
+    "note": "<strong>Find recipient</strong> is in the same box, under <strong>Refine recipient list</strong>. On our page they are two buttons."
+   },
+   "images": [
+    {
+     "src": "word-expert/find-duplicates.svg",
+     "alt": "Two records with the same name: Word puts them in a group, and you take the tick away from one",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Yuki Ito",
+    "intro": "<p>Take away the record without a postcode.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "recip",
+      "refine"
+     ],
+     "lists": {
+      "tenants.xlsx": {
+       "f": [
+        "Title",
+        "First_Name",
+        "Last_Name",
+        "Address",
+        "Town",
+        "Postcode",
+        "Email"
+       ],
+       "r": [
+        [
+         "Ms",
+         "Yuki",
+         "Ito",
+         "Flat A7, 3 Harbour Road",
+         "Harbour Town",
+         "HT1 3HR",
+         "yuki.ito@mail.example"
+        ],
+        [
+         "Mr",
+         "David",
+         "Ng",
+         "Flat B12, 3 Harbour Road",
+         "Harbour Town",
+         "HT1 3HR",
+         "d.ng@mail.example"
+        ],
+        [
+         "Mrs",
+         "Amina",
+         "Reed",
+         "Flat C3, 5 Harbour Road",
+         "Harbour Town",
+         "HT1 5HR",
+         "amina.reed@mail.example"
+        ],
+        [
+         "Mr",
+         "Tom",
+         "Moss",
+         "9 Station Street",
+         "Harbour Town",
+         "HT2 9SS",
+         "tom@moss.example"
+        ],
+        [
+         "",
+         "Yuki",
+         "Ito",
+         "Flat 7",
+         "",
+         "",
+         ""
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "tenants.xlsx"
+     }
+    },
+    "explain": [
+     "Four people get a letter."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Deleting too fast",
+     "why": "Two people can have the same name.",
+     "right": "Look at the address"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Clean it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "recip",
+       "refine"
+      ],
+      "lists": {
+       "tenants.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Email"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Yuki",
+          "Ito",
+          "Flat A7, 3 Harbour Road",
+          "Harbour Town",
+          "HT1 3HR",
+          "yuki.ito@mail.example"
+         ],
+         [
+          "Mr",
+          "David",
+          "Ng",
+          "Flat B12, 3 Harbour Road",
+          "Harbour Town",
+          "HT1 3HR",
+          "d.ng@mail.example"
+         ],
+         [
+          "Mrs",
+          "Amina",
+          "Reed",
+          "Flat C3, 5 Harbour Road",
+          "Harbour Town",
+          "HT1 5HR",
+          "amina.reed@mail.example"
+         ],
+         [
+          "Mr",
+          "Tom",
+          "Moss",
+          "9 Station Street",
+          "Harbour Town",
+          "HT2 9SS",
+          "tom@moss.example"
+         ],
+         [
+          "",
+          "Yuki",
+          "Ito",
+          "Flat 7",
+          "",
+          "",
+          ""
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "tenants.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "tenants.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Email"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Yuki",
+          "Ito",
+          "Flat A7, 3 Harbour Road",
+          "Harbour Town",
+          "HT1 3HR",
+          "yuki.ito@mail.example"
+         ],
+         [
+          "Mr",
+          "David",
+          "Ng",
+          "Flat B12, 3 Harbour Road",
+          "Harbour Town",
+          "HT1 3HR",
+          "d.ng@mail.example"
+         ],
+         [
+          "Mrs",
+          "Amina",
+          "Reed",
+          "Flat C3, 5 Harbour Road",
+          "Harbour Town",
+          "HT1 5HR",
+          "amina.reed@mail.example"
+         ],
+         [
+          "Mr",
+          "Tom",
+          "Moss",
+          "9 Station Street",
+          "Harbour Town",
+          "HT2 9SS",
+          "tom@moss.example"
+         ],
+         [
+          "",
+          "Yuki",
+          "Ito",
+          "Flat 7",
+          "",
+          "",
+          ""
+         ]
+        ]
+       },
+       "rec": {
+        "off": [
+         4
+        ]
+       }
+      }
+     },
+     "explain": "<ol><li>Find Duplicates > take away the second tick > OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Take the tick away from one of the two records.",
+    "Then repair the list itself, or the duplicate comes back."
+   ]
+  },
+  {
+   "id": "check-for-errors",
+   "lesson": "check-for-errors",
+   "title": "Check for Errors",
+   "intro": "<p>A test before you print.</p>",
+   "terms": [
+    {
+     "term": "Check for Errors",
+     "say": "Tests a merge before you print it."
+    },
+    {
+     "term": "Invalid merge field",
+     "say": "A field in the letter that is not in the list."
+    }
+   ],
+   "steps": [
+    "Click <strong>Check for Errors</strong>.",
+    "Choose <strong>Simulate the merge</strong>.",
+    "Repair the field. Check again."
+   ],
+   "word": {
+    "path": "Mailings > Check for Errors",
+    "win": "Alt + Shift + K",
+    "note": "The first choice, Simulate the merge, prints nothing. It is the safest one."
+   },
+   "images": [
+    {
+     "src": "word-expert/check-for-errors.svg",
+     "alt": "Word finds fields that are not in the list. It does not find empty or wrong data",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Fristname",
+    "intro": "<p>Repair the field.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Fristname"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "mmcheck"
+     ],
+     "lists": {
+      "tenants.xlsx": {
+       "f": [
+        "Title",
+        "First_Name",
+        "Last_Name",
+        "Address",
+        "Town",
+        "Postcode",
+        "Email"
+       ],
+       "r": [
+        [
+         "Ms",
+         "Yuki",
+         "Ito",
+         "Flat A7, 3 Harbour Road",
+         "Harbour Town",
+         "HT1 3HR",
+         "yuki.ito@mail.example"
+        ],
+        [
+         "Mr",
+         "David",
+         "Ng",
+         "Flat B12, 3 Harbour Road",
+         "Harbour Town",
+         "HT1 3HR",
+         "d.ng@mail.example"
+        ],
+        [
+         "Mrs",
+         "Amina",
+         "Reed",
+         "Flat C3, 5 Harbour Road",
+         "Harbour Town",
+         "HT1 5HR",
+         "amina.reed@mail.example"
+        ],
+        [
+         "Mr",
+         "Tom",
+         "Moss",
+         "9 Station Street",
+         "Harbour Town",
+         "HT2 9SS",
+         "tom@moss.example"
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "tenants.xlsx"
+     }
+    },
+    "explain": [
+     "Then preview the letters."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Printing at once",
+     "why": "200 wrong letters.",
+     "right": "Check, preview, print"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Repair it",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20Fristname"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "mmcheck"
+      ],
+      "lists": {
+       "tenants.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Email"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Yuki",
+          "Ito",
+          "Flat A7, 3 Harbour Road",
+          "Harbour Town",
+          "HT1 3HR",
+          "yuki.ito@mail.example"
+         ],
+         [
+          "Mr",
+          "David",
+          "Ng",
+          "Flat B12, 3 Harbour Road",
+          "Harbour Town",
+          "HT1 3HR",
+          "d.ng@mail.example"
+         ],
+         [
+          "Mrs",
+          "Amina",
+          "Reed",
+          "Flat C3, 5 Harbour Road",
+          "Harbour Town",
+          "HT1 5HR",
+          "amina.reed@mail.example"
+         ],
+         [
+          "Mr",
+          "Tom",
+          "Moss",
+          "9 Station Street",
+          "Harbour Town",
+          "HT2 9SS",
+          "tom@moss.example"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "tenants.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.3;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       }
+      ],
+      "jobs": {
+       "src": "tenants.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Email"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Yuki",
+          "Ito",
+          "Flat A7, 3 Harbour Road",
+          "Harbour Town",
+          "HT1 3HR",
+          "yuki.ito@mail.example"
+         ],
+         [
+          "Mr",
+          "David",
+          "Ng",
+          "Flat B12, 3 Harbour Road",
+          "Harbour Town",
+          "HT1 3HR",
+          "d.ng@mail.example"
+         ],
+         [
+          "Mrs",
+          "Amina",
+          "Reed",
+          "Flat C3, 5 Harbour Road",
+          "Harbour Town",
+          "HT1 5HR",
+          "amina.reed@mail.example"
+         ],
+         [
+          "Mr",
+          "Tom",
+          "Moss",
+          "9 Station Street",
+          "Harbour Town",
+          "HT2 9SS",
+          "tom@moss.example"
+         ]
+        ]
+       },
+       "chkok": true
+      }
+     },
+     "explain": "<ol><li>Check for Errors > First_Name > OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Check for Errors finds wrong fields, not wrong data.",
+    "Check, then preview, then print."
+   ]
+  },
+  {
+   "id": "merge-to-email",
+   "lesson": "merge-to-email",
+   "title": "Merge to email *",
+   "intro": "<p>A personal message for everybody.</p>",
+   "terms": [
+    {
+     "term": "Merge to email",
+     "say": "Every person gets an e-mail and not a paper letter."
+    },
+    {
+     "term": "Subject line",
+     "say": "The title of an e-mail."
+    },
+    {
+     "term": "Mail format",
+     "say": "HTML keeps the look. Plain text has only the words."
+    }
+   ],
+   "steps": [
+    "Click <strong>Finish &amp; Merge &gt; Send Email Messages</strong>.",
+    "Choose the field with the addresses.",
+    "Type a subject line."
+   ],
+   "word": {
+    "path": "Mailings > Finish & Merge > Send Email Messages",
+    "note": "This needs <strong>classic Outlook</strong> on Windows. When we checked in December 2026, the new Outlook and the web version could not do it reliably. Word for Mac has <strong>Merge to E-Mail</strong> with Outlook for Mac."
+   },
+   "images": [
+    {
+     "src": "word-expert/merge-to-email.svg",
+     "alt": "Word gives each message to Outlook: the To field, the subject line and the format",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "No water",
+    "intro": "<p>To: Email. Subject line: <strong>Water</strong>. HTML.</p>",
+    "doc": {
+     "paras": [
+      {
+       "t": "Dear ￼,",
+       "m": [
+        [
+         5,
+         ""
+        ],
+        [
+         1,
+         "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+        ],
+        [
+         1,
+         ""
+        ]
+       ]
+      },
+      {
+       "t": "No water on Monday."
+      }
+     ],
+     "tools": [
+      "select",
+      "alt",
+      "mail",
+      "mmmail"
+     ],
+     "lists": {
+      "tenants.xlsx": {
+       "f": [
+        "Title",
+        "First_Name",
+        "Last_Name",
+        "Address",
+        "Town",
+        "Postcode",
+        "Email"
+       ],
+       "r": [
+        [
+         "Ms",
+         "Yuki",
+         "Ito",
+         "Flat A7, 3 Harbour Road",
+         "Harbour Town",
+         "HT1 3HR",
+         "yuki.ito@mail.example"
+        ],
+        [
+         "Mr",
+         "David",
+         "Ng",
+         "Flat B12, 3 Harbour Road",
+         "Harbour Town",
+         "HT1 3HR",
+         "d.ng@mail.example"
+        ],
+        [
+         "Mrs",
+         "Amina",
+         "Reed",
+         "Flat C3, 5 Harbour Road",
+         "Harbour Town",
+         "HT1 5HR",
+         "amina.reed@mail.example"
+        ],
+        [
+         "Mr",
+         "Tom",
+         "Moss",
+         "9 Station Street",
+         "Harbour Town",
+         "HT2 9SS",
+         "tom@moss.example"
+        ]
+       ]
+      }
+     },
+     "jobs": {
+      "src": "tenants.xlsx"
+     }
+    },
+    "explain": [
+     "On our page nothing is sent."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "No subject line",
+     "why": "People think it is spam.",
+     "right": "Write a clear one"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Fill the Outbox",
+     "task": "<p>Do the example.</p>",
+     "starter": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "No water on Monday."
+       }
+      ],
+      "tools": [
+       "select",
+       "alt",
+       "mail",
+       "mmmail"
+      ],
+      "lists": {
+       "tenants.xlsx": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Email"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Yuki",
+          "Ito",
+          "Flat A7, 3 Harbour Road",
+          "Harbour Town",
+          "HT1 3HR",
+          "yuki.ito@mail.example"
+         ],
+         [
+          "Mr",
+          "David",
+          "Ng",
+          "Flat B12, 3 Harbour Road",
+          "Harbour Town",
+          "HT1 3HR",
+          "d.ng@mail.example"
+         ],
+         [
+          "Mrs",
+          "Amina",
+          "Reed",
+          "Flat C3, 5 Harbour Road",
+          "Harbour Town",
+          "HT1 5HR",
+          "amina.reed@mail.example"
+         ],
+         [
+          "Mr",
+          "Tom",
+          "Moss",
+          "9 Station Street",
+          "Harbour Town",
+          "HT2 9SS",
+          "tom@moss.example"
+         ]
+        ]
+       }
+      },
+      "jobs": {
+       "src": "tenants.xlsx"
+      }
+     },
+     "solution": {
+      "paras": [
+       {
+        "t": "Dear ￼,",
+        "m": [
+         [
+          5,
+          ""
+         ],
+         [
+          1,
+          "p:fd;2.5;0.1;line;0,0,0,0;MERGEFIELD%20First_Name"
+         ],
+         [
+          1,
+          ""
+         ]
+        ]
+       },
+       {
+        "t": "No water on Monday."
+       }
+      ],
+      "jobs": {
+       "src": "tenants.xlsx",
+       "list": {
+        "f": [
+         "Title",
+         "First_Name",
+         "Last_Name",
+         "Address",
+         "Town",
+         "Postcode",
+         "Email"
+        ],
+        "r": [
+         [
+          "Ms",
+          "Yuki",
+          "Ito",
+          "Flat A7, 3 Harbour Road",
+          "Harbour Town",
+          "HT1 3HR",
+          "yuki.ito@mail.example"
+         ],
+         [
+          "Mr",
+          "David",
+          "Ng",
+          "Flat B12, 3 Harbour Road",
+          "Harbour Town",
+          "HT1 3HR",
+          "d.ng@mail.example"
+         ],
+         [
+          "Mrs",
+          "Amina",
+          "Reed",
+          "Flat C3, 5 Harbour Road",
+          "Harbour Town",
+          "HT1 5HR",
+          "amina.reed@mail.example"
+         ],
+         [
+          "Mr",
+          "Tom",
+          "Moss",
+          "9 Station Street",
+          "Harbour Town",
+          "HT2 9SS",
+          "tom@moss.example"
+         ]
+        ]
+       },
+       "mail": {
+        "to": "Email",
+        "sub": "Water",
+        "fmt": "html"
+       }
+      }
+     },
+     "explain": "<ol><li>Send Email Messages > Email > Water > HTML > OK.</li></ol>"
+    }
+   ],
+   "remember": [
+    "Send one message to yourself first.",
+    "Write a subject line. Never send an e-mail without one."
+   ]
+  }
+ ]
+}
