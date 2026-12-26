@@ -94,7 +94,7 @@
 
   var DOC = typeof document !== "undefined" ? document : null;
   var W = typeof window !== "undefined" && window.WordCourse ? window.WordCourse : typeof require === "function" ? require("./word-course.js") : null;
-  var MORE = (typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}).PowerPointMore || null;   // js/powerpoint-igcse.js, on the pages of PowerPoint for IGCSE ICT only
+  var MORE = (typeof window !== "undefined" ? window : typeof globalThis !== "undefined" ? globalThis : {}).PowerPointMore || null;   // js/powerpoint-igcse.js, on the pages of PowerPoint for IGCSE ICT, and js/powerpoint-advanced.js on those of PowerPoint Advanced
 
   /* ---------- 1. The presentation as data ---------- */
 
@@ -123,6 +123,7 @@
     pics.forEach(function (p) { held[p.box] = true; });
     own.forEach(function (b) { if (!held[b]) { t[b] = text[b] || ""; } });
     Object.keys(text).forEach(function (b) { if (!held[b]) { t[b] = text[b]; } });
+    if (MORE && MORE.tidyPics) { pics = MORE.tidyPics(pics); }   // js/powerpoint-advanced.js: connectors follow their shapes
     return tidyMoves({ id: id || nextId++, lay: lay, text: t, locks: locks || [], from: from === undefined ? -1 : from, fmt: fmt || {}, skin: skin || "", pics: pics, mov: mov || {}, ex: ex || {} });
   }
   function withPics(s, pics) { return makeSlide(s.lay, s.text, s.locks, s.from, s.id, s.fmt, s.skin, pics, s.mov, s.ex); }
@@ -133,9 +134,9 @@
       text[b] = rows.map(function (r) { return r.t; }).join("\n");
       fmt[b] = rows.map(function (r) { return [r.look ? [[r.t.length, r.look]] : r.m || 0, r.f || ""]; });
     });
-    return makeSlide(lay, text, x.lock === true ? LAYOUTS[lay][1].slice() : x.lock || [], i, 0, tidyFmt(lay, text, fmt, x.skin), changeSkin(x.skin, {}), readPics(x.pics), readMov(x.mov), readExtra({ no: x.notes, nu: x.number, ft: x.footer, hd: x.hidden }));
+    return makeSlide(lay, text, x.lock === true ? LAYOUTS[lay][1].slice() : x.lock || [], i, 0, tidyFmt(lay, text, fmt, x.skin), changeSkin(x.skin, {}), readPics(x.pics), readMov(x.mov), readExtra({ no: x.notes, nu: x.number, ft: x.footer, hd: x.hidden, ad: x.ad }));
   }
-  function startSlides(deck) { var l = ((deck && deck.slides) || []).map(deck && deck.master ? function (x, i) { return readSlide(Object.assign({}, x, { skin: ((x.skin || "") + " ma:" + deck.master).trim() }), i); } : readSlide); return l.length ? l : [readSlide({ layout: "title" }, 0)]; }
+  function startSlides(deck) { var l = ((deck && deck.slides) || []).map(deck && deck.master ? function (x, i) { return readSlide(Object.assign({}, x, { skin: ((x.skin || "") + " ma:" + deck.master).trim() }), i); } : readSlide); l = l.length ? l : [readSlide({ layout: "title" }, 0)]; l._ad = deck && deck.ad; return l; }   // _ad: js/powerpoint-advanced.js
   function newSlide(like, lay, ex) { lay = lay || (like && like.lay !== "title" ? like.lay : "content"); return makeSlide(lay, blank(lay), [], -1, 0, null, like ? changeSkin(like.skin, { bg: "" }) : "", null, null, ex); }   // after a Title Slide comes Title and Content. It has the same theme
   function blank(lay) { var t = {}; LAYOUTS[lay][1].forEach(function (b) { t[b] = ""; }); return t; }
   function withText(s, box, t, rows) {   // rows: the formats of its lines, or nothing
@@ -862,6 +863,7 @@
     if (typeof x.no === "string" && x.no.trim()) { o.no = clean(x.no).slice(0, NOTES_MAX); }
     if (x.nu === true) { o.nu = true; }
     if (x.hd === true && MORE) { o.hd = true; }   // a hidden slide
+    if (MORE && MORE.keepSlide) { MORE.keepSlide(o, x); }   // js/powerpoint-advanced.js: more settings of a slide
     if (typeof x.ft === "string" && x.ft.trim()) { o.ft = clean(x.ft).replace(/\s+/g, " ").trim().slice(0, 60); }
     return o;
   }
@@ -1368,8 +1370,8 @@
       if (j[1] === "Notes") { slides[i] = withExtra(slides[i], { no: j[3].replace(/ \/ /g, "\n") }); return; }
       j[3].split(" + ").forEach(function (name) { var k = objAt(slides[i], name); if (k < 0) { throw new Error("Something that is not on the slide: " + j[0]); } slides[i] = withPics(slides[i], orderObjs(slides[i].pics, [k], true)); });
     });
-    after.forEach(function (f) { slides = f(slides); });
-    ends.forEach(function (f) { Object.assign(did, f(slides, did)); });
+    after.forEach(function (f) { slides = f(slides, start._ad); });
+    ends.forEach(function (f) { Object.assign(did, f(slides, did, start._ad)); });
     ["pv", "re"].forEach(function (k) { if (did[k]) { did[k] = [[1, slides.length, slides.length]]; } });
     if (did.pdf) { did.pdf.text = deckText(slides); }
     return { slides: slides, at: at, save: save, ignored: ignored, did: readDid(did), shows: shows.map(function (f) { return [f, slides.length, slides.length]; }),
@@ -1416,7 +1418,7 @@
     return boxesOf(s).map(function (b) {
       var empty = s.text[b].trim() === "";
       return '<span class="ppt-box ppt-box-' + b + " ppt-in-" + placeOf(s, b) + (empty ? " is-empty" : "") + '">' + (empty ? prompts ? '<span class="ppt-prompt">' + PROMPTS[b] + "</span>" : "" : '<span class="ppt-text">' + linesHtml(s, b) + "</span>") + "</span>";
-    }).join("") + s.pics.map(picHtml).join("") + footHtml(s, n);
+    }).join("") + s.pics.map(picHtml).join("") + footHtml(s, n) + (MORE && MORE.slideMark ? MORE.slideMark(s) : "");
   }
   function slideName(s, i) { return "Slide " + (i + 1) + (s.text.title.trim() ? ": " + short(s.text.title) : ", no title yet"); }
 
@@ -1524,6 +1526,11 @@
     if (MORE && hasEnd("setup")) { ribbonButton("ppt-rb-setup wd-rb-menu", "Set Up Slide Show", "", "Set Up Slide Show: choose how the show runs", function () { openSetup(); }).setAttribute("aria-expanded", "false"); }
     if (hasEnd("print")) { ribbonButton("ppt-rb-print", "Print", ICON.print, "Print: choose a layout and look at the pages (Ctrl + P)", function () { E.toggle("print"); }).setAttribute("aria-pressed", "false"); }
     if (hasEnd("pdf")) { ribbonButton("ppt-rb-pdf", "Create PDF", ICON.pdf, "Create a PDF of the slides", function () { openSave(true); }); }
+    // js/powerpoint-advanced.js: more boxes with settings
+    if (MORE && MORE.advanced) {
+      MORE.advanced({ elx: elx, button: button, ribbonButton: ribbonButton, cfg: cfg, root: root, st: function () { return st; }, full: function () { return Object.assign({ adv: cfg.ad }, st); }, here: function () { return here(); }, at: function () { return P && P.at(); }, leave: function () { P.leave(); }, get box() { return textBox; }, openBox: openBox, closeText: closeText, say: say,
+        did: did, redraw: function () { onShow = ""; draw(); }, setSlides: function (l) { setSlides(l, Math.min(st.at, l.length - 1)); }, goTo: function (i) { goTo(i, false); }, after: function (f) { f(); }, phone: function () { return small; }, runShow: runShow });
+    }
     // The slide row: buttons for what a right-click or dragging does, for phones, tablets and keyboards. Then the two views
     var topRow = ribbon, slideRow = elx("div", "wd-ribbon ppt-sliderow"), upBtn, downBtn, delBtn, normalBtn, sorterBtn;
     slideRow.setAttribute("role", "group");
@@ -3722,6 +3729,7 @@
       if (open !== box) { settle(); open = box; last = null; onShow = ""; draw(); }
     }
     function drawThumbs() {
+      if (MORE && MORE.deckLook) { MORE.deckLook(root, Object.assign({ adv: cfg.ad }, st), slideEl, here()); }   // js/powerpoint-advanced.js: the looks of the presentation and of this slide
       st.slides.forEach(function (s, i) {
         var b = thumbs.children[i], html = '<span class="ppt-thumb-n" aria-hidden="true">' + (i + 1) + '</span><span class="ppt-slide' + skinClass(s.skin) + '" aria-hidden="true">' + slideHtml(s, false, i + 1) + "</span>", moves = !!s.mov.tr || !!s.mov.box || s.pics.some(function (p) { return p.an; });
         if (moves) { html = html.replace((i + 1) + "</span>", (i + 1) + '<span class="ppt-star">\u2605</span></span>'); }   // as in PowerPoint: something on this slide moves
@@ -3733,6 +3741,7 @@
         }
         if (b._html !== html) { b.innerHTML = b._html = html; }
         b.classList.toggle("is-hiddenslide", !!s.ex.hd);
+        if (MORE && MORE.secOf) { b.setAttribute("data-sec", MORE.secOf(s, i, st.slides)); }   // js/powerpoint-advanced.js: the name of the section that starts here
         b.setAttribute("aria-label", slideName(s, i) + (s.ex.hd ? ". Hidden slide" : "") + (moves ? ". It has a transition or an animation." : ""));
         if (i === st.at) { b.setAttribute("aria-current", "true"); } else { b.removeAttribute("aria-current"); }
       });
@@ -3975,7 +3984,7 @@
     if (window.ResizeObserver) { new ResizeObserver(resize).observe(app); } else { window.addEventListener("resize", resize); }
 
     return {
-      root: root, tools: tools, say: say, finish: settle, state: function () { return MORE ? Object.assign({ setup: cfg.setup }, st) : st; },
+      root: root, tools: tools, say: say, finish: settle, state: function () { return MORE ? Object.assign({ setup: cfg.setup, adv: cfg.ad }, st) : st; },
       edits: function () { return writeEdits(st, start, first, at0); }, setEdits: setAll,
       apply: function (solution) {   // the help ladder's "Copy it into my editor"
         var s = parseSolution(solution, start);
@@ -4047,7 +4056,7 @@
   function openShow(slides, from, done, view, cfg) {
     var at = from, far = from, over = false, ended = false, wasFull = false, clicks = [], done1 = 0;   // clicks: what the clicks on this slide bring (Section 8). done1: how many have come
     var MP = MORE ? MORE.player({ elx: elx, button: button, images: IMAGES, calm: calm, note: function (t) { note.classList.add("is-shown"); note.textContent = t; } }, slides) : null;   // plays video, sound and animated images
-    function near(i, d) { do { i += d; } while (slides[i] && slides[i].ex.hd); return slides[i] ? i : -1; }   // the next slide, or the one before, that is not hidden. -1: there is none
+    function near(i, d) { var r = MORE && MORE.route ? MORE.route(i, d) : null; if (r !== null) { return r; } do { i += d; } while (slides[i] && slides[i].ex.hd); return slides[i] ? i : -1; }   // the next slide, or the one before, that is not hidden. -1: there is none
     var LK = MORE ? MORE.linkShow({ at: function () { return at; }, near: near, count: slides.length, docs: cfg.docs || [], end: function () { finish(); }, note: function (t) { note.classList.add("is-shown"); note.textContent = t; }, go: function (i) { over = false; at = i; draw("slide"); stage.focus({ preventScroll: true }); } }) : null;   // links and action buttons
     var AT = MORE ? MORE.autoShow({ setup: cfg.setup, view: view, slides: slides, button: button, note: function (t) { note.classList.add("is-shown"); note.textContent = t; }, next: function () { done1 = clicks.length; go(1); } }) : null;   // slides that change by themselves
     if (!from && slides[0].ex.hd) { at = far = Math.max(0, near(0, 1)); }
@@ -4057,6 +4066,7 @@
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-modal", "true");
     box.setAttribute("aria-label", "Slide show");
+    if (MORE && MORE.showLook) { box.className += MORE.showLook(cfg); }   // js/powerpoint-advanced.js
     stage.tabIndex = -1;
     stage.setAttribute("aria-live", "polite");
     scene.appendChild(slide);
@@ -4087,9 +4097,9 @@
         slide.className = "ppt-slide" + skinClass(s.skin);
         slide.innerHTML = slideHtml(s, false, at + 1);
         far = Math.max(far, near(at, 1) < 0 ? slides.length - 1 : at);   // hidden slides at the end do not count
-        clicks = clicksOf(s);
+        clicks = MORE && MORE.timeline && MORE.timeline(s) || clicksOf(s);   // the Animation Pane of js/powerpoint-advanced.js
         done1 = all ? clicks.length : 0;
-        waitFrom(slide, s, clicks, done1);
+        (clicks.tl ? MORE.tlWait : waitFrom)(slide, s, clicks, done1);
         if (was) {
           comeIn(scene, slide, was === "black" ? ["ppt-slide ppt-black", ""] : old, s.mov);
           if (s.mov.tr && calm()) { note.textContent = "Slide " + (at + 1) + " comes in with " + transName(s.mov) + ". Your device asks for less movement, so it is here at once."; }
@@ -4097,6 +4107,7 @@
         if (LK) { LK.draw(slide); }
         if (MP) { MP.draw(slide, s, done1, all); }
       } else if (MP) { MP.stop(); }
+      if (MORE && MORE.showDrawn) { MORE.showDrawn(slide, s, was, over, calm(), note); }
       if (AT) { AT.draw(over ? null : s); back.hidden = next.hidden = AT.kiosk; }
       buttons();
     }
@@ -4174,7 +4185,7 @@
       };
       o.draw = function () {
         var to = near(at, 1), n = slides[to], s = slides[at], step1 = !over && clicks[done1];
-        nextHead.textContent = step1 ? "Next click: " + clickWords(s, step1) : "Next slide";
+        nextHead.textContent = step1 ? "Next click: " + (step1.words || clickWords(s, step1)) : "Next slide";
         nextSlide.hidden = over || !n;
         nextEnd.hidden = !nextSlide.hidden;
         if (n) { nextSlide.className = "ppt-slide" + skinClass(n.skin); nextSlide.innerHTML = slideHtml(n, false, to + 1); }
@@ -4190,6 +4201,7 @@
       if (over) { if (d > 0) { finish(); return; } over = false; draw(null, true); return; }
       if (d > 0 && done1 < clicks.length) {   // the next thing on this slide
         leaveScene(scene, slide);
+        if (clicks.tl) { note.textContent = "Now: " + MORE.tlBring(slide, slides[at], clicks, done1, calm()); done1++; buttons(); return; }
         if (clicks[done1].m.an.k === "play") { note.textContent = "Now playing: " + clickWords(slides[at], clicks[done1]); }
         bring(slide, slides[at], clicks[done1], MP);
         if (clicks[done1].m.an.k !== "play") { note.textContent = "Now on the slide: " + clickWords(slides[at], clicks[done1]) + (calm() && clicks[done1].m.an.k !== "appear" ? " (" + ANIMS[clicks[done1].m.an.k][0] + ")" : ""); }
@@ -4198,7 +4210,7 @@
         buttons();
         return;
       }
-      if (d < 0 && done1) { leaveScene(scene, slide); done1--; if (MP) { MP.stop(); } waitFrom(slide, slides[at], clicks, done1); note.textContent = ""; buttons(); return; }
+      if (d < 0 && done1) { leaveScene(scene, slide); done1--; if (MP) { MP.stop(); } (clicks.tl ? MORE.tlWait : waitFrom)(slide, slides[at], clicks, done1); note.textContent = ""; buttons(); return; }
       if (near(at, d) < 0 && d > 0 && AT && AT.loops) { AT.round(); at = near(-1, 1); draw("slide"); return; }   // the loop starts again
       if (near(at, d) < 0) { if (d > 0) { over = true; draw(); } return; }
       at = near(at, d);
@@ -4207,6 +4219,7 @@
     function finish() {
       if (ended) { return; }
       ended = true;
+      if (MORE && MORE.showDone) { MORE.showDone(); }
       clearInterval(ticking);
       if (AT) { AT.stop(); used.lo = AT.lo(); }
       if (MP) { MP.stop(); }
@@ -4363,8 +4376,8 @@
       holder.classList.add("is-live");
     });
   }
-  var api = { colour: escHtml, editor: makeEditor, buildDeck: buildDeck, runChecks: runChecks, parseSolution: parseSolution, startSlides: startSlides, startSaved: startSaved, startAt: startAt,
-    withMov: withMov, readEdits: readEdits, writeEdits: writeEdits, deckText: deckText, withLayout: withLayout, sameDeck: sameDeck, whereChanged: whereChanged, slideHtml: slideHtml, LAYOUTS: LAYOUTS, SIZES: SIZES, formatsOf: formatsOf, toPage: toPage, fromPage: fromPage, THEMES: THEMES, BACKS: BACKS, PAIRS: PAIRS, skinClass: skinClass, picSrc: picSrc, readSkin: readSkin, changeSkin: changeSkin, PICS: PICS, AREAS: AREAS, isStretched: isStretched, insertPic: insertPic, SHAPES: SHAPES, numOf: numOf, chartTitle: chartTitle, chartInside: chartInside, PAINTS: PAINTS, WEIGHTS: WEIGHTS, insertShape: insertShape, objName: objName, wordsFit: wordsFit, alignObjs: alignObjs, spaceObjs: spaceObjs, groupObjs: groupObjs, TSTYLES: TSTYLES, insertTable: insertTable, editTable: editTable, rowHeights: rowHeights, CHARTS: CHARTS, SAMPLES: SAMPLES, insertChart: insertChart, chartTitle: chartTitle, TRANS: TRANS, ANIMS: ANIMS, PRINTS: PRINTS, movesOf: movesOf, clicksOf: clicksOf, withAn: withAn, turned: turned, issuesOf: issuesOf, readLater: readLater, footForNew: footForNew, withExtra: withExtra, copyObjs: copyObjs, withPics: withPics, picWith: picWith, withLook: withLook, withFmt: function (s, fmt, pics) { return makeSlide(s.lay, s.text, s.locks, s.from, s.id, fmt, s.skin, pics, s.mov, s.ex); } };
+  var api = { pointsOf: pointsOf, colour: escHtml, editor: makeEditor, buildDeck: buildDeck, runChecks: runChecks, parseSolution: parseSolution, startSlides: startSlides, startSaved: startSaved, startAt: startAt,
+    withMov: withMov, readEdits: readEdits, writeEdits: writeEdits, deckText: deckText, withLayout: withLayout, sameDeck: sameDeck, whereChanged: whereChanged, slideHtml: slideHtml, LAYOUTS: LAYOUTS, SIZES: SIZES, formatsOf: formatsOf, toPage: toPage, fromPage: fromPage, THEMES: THEMES, BACKS: BACKS, PAIRS: PAIRS, skinClass: skinClass, picSrc: picSrc, readSkin: readSkin, changeSkin: changeSkin, PICS: PICS, AREAS: AREAS, isStretched: isStretched, insertPic: insertPic, SHAPES: SHAPES, numOf: numOf, chartTitle: chartTitle, chartInside: chartInside, PAINTS: PAINTS, WEIGHTS: WEIGHTS, insertShape: insertShape, objName: objName, wordsFit: wordsFit, alignObjs: alignObjs, spaceObjs: spaceObjs, groupObjs: groupObjs, TSTYLES: TSTYLES, insertTable: insertTable, editTable: editTable, rowHeights: rowHeights, CHARTS: CHARTS, SAMPLES: SAMPLES, insertChart: insertChart, chartTitle: chartTitle, TRANS: TRANS, ANIMS: ANIMS, PRINTS: PRINTS, movesOf: movesOf, clicksOf: clicksOf, withAn: withAn, turned: turned, issuesOf: issuesOf, readLater: readLater, footForNew: footForNew, withExtra: withExtra, copyObjs: copyObjs, withPics: withPics, picWith: picWith, withSkin: withSkin, withText: withText, startSlide: readSlide, withLook: withLook, withFmt: function (s, fmt, pics) { return makeSlide(s.lay, s.text, s.locks, s.from, s.id, fmt, s.skin, pics, s.mov, s.ex); } };
   if (typeof window !== "undefined") { window.PowerPointCourse = api; }
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (DOC) {   // last: js/powerpoint-igcse.js needs window.PowerPointCourse to draw the examples

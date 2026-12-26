@@ -1,0 +1,1564 @@
+{
+ "title": "Section 5 Notes: Charts That Make a Point",
+ "summary": "Detailed notes for PowerPoint Advanced Section 5: combo charts, the secondary axis, gap width and overlap, pictures in columns, chart areas and one clear message.",
+ "concepts": [
+  {
+   "id": "n-columns-and-a-line-in-one-chart",
+   "lesson": "columns-and-a-line-in-one-chart",
+   "title": "Columns and a Line in One Chart",
+   "intro": "<p>A combo chart has a kind for each series. Columns and a line are the most common pair.</p>",
+   "terms": [
+    {
+     "term": "Combo chart",
+     "say": "A chart with two kinds of drawing, such as columns and a line."
+    },
+    {
+     "term": "Data series",
+     "say": "One row of numbers in a chart, with one colour."
+    }
+   ],
+   "steps": [
+    "Click the chart.",
+    "Choose <strong>Chart Design</strong> &gt; <strong>Change Chart Type</strong>.",
+    "Click <strong>Combo</strong>.",
+    "Choose <strong>Line</strong> for one series and click <strong>OK</strong>."
+   ],
+   "powerpoint": {
+    "path": "Chart Design > Change Chart Type > Combo",
+    "note": "In the window, choose a chart type for each series. The tick <strong>Secondary Axis</strong> is next to it."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/combo-chart.svg",
+     "alt": "A combo chart for May to August. The columns show how many visitors came. The line shows how the heat changes. Both are highest in July",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Columns and a line",
+    "intro": "<p>Change the second series back to columns and compare.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "In our cafe",
+       "pics": [
+        {
+         "chart": "column",
+         "id": 1,
+         "x": 2.33,
+         "y": 5.07,
+         "w": 29.21,
+         "h": 12.6,
+         "data": [
+          [
+           "Day",
+           "Ice creams",
+           "Hot drinks"
+          ],
+          [
+           "Thursday",
+           "40",
+           "62"
+          ],
+          [
+           "Friday",
+           "55",
+           "50"
+          ],
+          [
+           "Saturday",
+           "90",
+           "34"
+          ],
+          [
+           "Sunday",
+           "82",
+           "38"
+          ]
+         ],
+         "title": "Sold each day",
+         "leg": true,
+         "ad": {
+          "s2": "line"
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "combo"
+     ]
+    },
+    "explain": [
+     "The columns show the ice creams.",
+     "The line shows the hot drinks.",
+     "The legend explains both."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Making every series a line",
+     "why": "Everything looks the same again.",
+     "right": "Use one line and columns for the rest"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Back to columns",
+     "task": "<p>Show both series as columns.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "In our cafe",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Ice creams",
+            "Hot drinks"
+           ],
+           [
+            "Thursday",
+            "40",
+            "62"
+           ],
+           [
+            "Friday",
+            "55",
+            "50"
+           ],
+           [
+            "Saturday",
+            "90",
+            "34"
+           ],
+           [
+            "Sunday",
+            "82",
+            "38"
+           ]
+          ],
+          "title": "Sold each day",
+          "leg": true,
+          "ad": {
+           "s2": "line"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "combo"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "In our cafe",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Ice creams",
+            "Hot drinks"
+           ],
+           [
+            "Thursday",
+            "40",
+            "62"
+           ],
+           [
+            "Friday",
+            "55",
+            "50"
+           ],
+           [
+            "Saturday",
+            "90",
+            "34"
+           ],
+           [
+            "Sunday",
+            "82",
+            "38"
+           ]
+          ],
+          "title": "Sold each day",
+          "leg": true
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Choose Clustered Column.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The heat as a line",
+     "task": "<p>Show the temperature as a line. Can you see it well? Lesson 2 helps.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A warm summer",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Month",
+            "Visitors",
+            "Temperature"
+           ],
+           [
+            "May",
+            "310",
+            "15"
+           ],
+           [
+            "June",
+            "460",
+            "20"
+           ],
+           [
+            "July",
+            "820",
+            "27"
+           ],
+           [
+            "August",
+            "640",
+            "25"
+           ]
+          ],
+          "title": "Visitors and temperature",
+          "leg": true
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "combo"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A warm summer",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Month",
+            "Visitors",
+            "Temperature"
+           ],
+           [
+            "May",
+            "310",
+            "15"
+           ],
+           [
+            "June",
+            "460",
+            "20"
+           ],
+           [
+            "July",
+            "820",
+            "27"
+           ],
+           [
+            "August",
+            "640",
+            "25"
+           ]
+          ],
+          "title": "Visitors and temperature",
+          "leg": true,
+          "ad": {
+           "s2": "line"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The line is very low, because the visitors have much bigger numbers.</p>"
+    }
+   ],
+   "remember": [
+    "Use columns for how many, and a line for how it changes.",
+    "Two series are enough for a combo chart."
+   ]
+  },
+  {
+   "id": "n-add-a-secondary-axis",
+   "lesson": "add-a-secondary-axis",
+   "title": "Add a Secondary Axis",
+   "intro": "<p>A secondary axis is a second scale on the right. It helps when two series have very different numbers.</p>",
+   "terms": [
+    {
+     "term": "Secondary axis",
+     "say": "A second scale on the right side of the chart."
+    },
+    {
+     "term": "Primary axis",
+     "say": "The scale on the left side of the chart."
+    }
+   ],
+   "steps": [
+    "Right-click the series.",
+    "Choose <strong>Format Data Series</strong>.",
+    "Choose <strong>Secondary Axis</strong>.",
+    "Add a title to both axes."
+   ],
+   "powerpoint": {
+    "path": "Format Data Series > Secondary Axis",
+    "note": "Click the line, then right-click it and choose <strong>Format Data Series</strong>. For the title: <strong>Chart Design</strong> &gt; <strong>Add Chart Element</strong> &gt; <strong>Axis Titles</strong> &gt; <strong>Secondary Vertical</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/one-axis-or-two.svg",
+     "alt": "On the left one axis from 0 to 900: the line for the temperature is flat at the bottom. On the right the temperature has its own axis from 0 to 30 on the right side, and the line goes up and down",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "People and degrees",
+    "intro": "<p>Move the line to the primary axis and look at it.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "A warm summer",
+       "pics": [
+        {
+         "chart": "column",
+         "id": 1,
+         "x": 2.33,
+         "y": 5.07,
+         "w": 29.21,
+         "h": 12.6,
+         "data": [
+          [
+           "Month",
+           "Visitors",
+           "Temperature"
+          ],
+          [
+           "May",
+           "310",
+           "15"
+          ],
+          [
+           "June",
+           "460",
+           "20"
+          ],
+          [
+           "July",
+           "820",
+           "27"
+          ],
+          [
+           "August",
+           "640",
+           "25"
+          ]
+         ],
+         "title": "Visitors and temperature",
+         "leg": true,
+         "vt": "Visitors",
+         "ad": {
+          "s2": "line",
+          "a2": "s",
+          "x2": "Degrees"
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "combo"
+     ]
+    },
+    "explain": [
+     "Visitors: the scale on the left.",
+     "Degrees: the scale on the right.",
+     "Both rise until July."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A second axis for numbers that are almost the same",
+     "why": "People compare the heights, but the scales are different.",
+     "right": "Keep one axis when the numbers are close"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Name the axis",
+     "task": "<p>Give the secondary axis the title <strong>Degrees</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A warm summer",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Month",
+            "Visitors",
+            "Temperature"
+           ],
+           [
+            "May",
+            "310",
+            "15"
+           ],
+           [
+            "June",
+            "460",
+            "20"
+           ],
+           [
+            "July",
+            "820",
+            "27"
+           ],
+           [
+            "August",
+            "640",
+            "25"
+           ]
+          ],
+          "title": "Visitors and temperature",
+          "leg": true,
+          "ad": {
+           "s2": "line",
+           "a2": "s"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "combo"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "A warm summer",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Month",
+            "Visitors",
+            "Temperature"
+           ],
+           [
+            "May",
+            "310",
+            "15"
+           ],
+           [
+            "June",
+            "460",
+            "20"
+           ],
+           [
+            "July",
+            "820",
+            "27"
+           ],
+           [
+            "August",
+            "640",
+            "25"
+           ]
+          ],
+          "title": "Visitors and temperature",
+          "leg": true,
+          "ad": {
+           "s2": "line",
+           "a2": "s",
+           "x2": "Degrees"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Now everybody knows what 27 means.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Not needed",
+     "task": "<p>Ice creams and hot drinks have numbers of the same size. Put the line back on the primary axis.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "In our cafe",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Ice creams",
+            "Hot drinks"
+           ],
+           [
+            "Thursday",
+            "40",
+            "62"
+           ],
+           [
+            "Friday",
+            "55",
+            "50"
+           ],
+           [
+            "Saturday",
+            "90",
+            "34"
+           ],
+           [
+            "Sunday",
+            "82",
+            "38"
+           ]
+          ],
+          "title": "Sold each day",
+          "leg": true,
+          "ad": {
+           "s2": "line",
+           "a2": "s"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "combo"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "In our cafe",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Ice creams",
+            "Hot drinks"
+           ],
+           [
+            "Thursday",
+            "40",
+            "62"
+           ],
+           [
+            "Friday",
+            "55",
+            "50"
+           ],
+           [
+            "Saturday",
+            "90",
+            "34"
+           ],
+           [
+            "Sunday",
+            "82",
+            "38"
+           ]
+          ],
+          "title": "Sold each day",
+          "leg": true,
+          "ad": {
+           "s2": "line"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>With one scale, you can compare the two series.</p>"
+    }
+   ],
+   "remember": [
+    "Use a secondary axis when the numbers are very different.",
+    "Always give both axes a title."
+   ]
+  },
+  {
+   "id": "n-gap-width-and-overlap",
+   "lesson": "gap-width-and-overlap",
+   "title": "Gap Width and Overlap",
+   "intro": "<p>Gap Width is the space between the groups. Series Overlap is about the columns inside a group.</p>",
+   "terms": [
+    {
+     "term": "Gap Width",
+     "say": "The space between the groups of columns."
+    },
+    {
+     "term": "Series Overlap",
+     "say": "How much the columns of one group cover each other."
+    }
+   ],
+   "steps": [
+    "Right-click a column.",
+    "Choose <strong>Format Data Series</strong>.",
+    "Type the <strong>Gap Width</strong>.",
+    "Type the <strong>Series Overlap</strong>."
+   ],
+   "powerpoint": {
+    "path": "Format Data Series > Series Options",
+    "note": "Right-click a column and choose <strong>Format Data Series</strong>. Type a number for <strong>Gap Width</strong> (0% to 500%) or <strong>Series Overlap</strong> (-100% to 100%)."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/gap-and-overlap.svg",
+     "alt": "Four small charts. Gap Width 300 percent: thin columns with wide gaps. Gap Width 50 percent: wide columns with small gaps. Overlap 0 percent: the two series touch. Overlap 40 percent: the second series is partly in front of the first",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Wide columns",
+    "intro": "<p>Change the numbers and watch the columns.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "In our cafe",
+       "pics": [
+        {
+         "chart": "column",
+         "id": 1,
+         "x": 2.33,
+         "y": 5.07,
+         "w": 29.21,
+         "h": 12.6,
+         "data": [
+          [
+           "Day",
+           "Ice creams",
+           "Hot drinks"
+          ],
+          [
+           "Thursday",
+           "40",
+           "62"
+          ],
+          [
+           "Friday",
+           "55",
+           "50"
+          ],
+          [
+           "Saturday",
+           "90",
+           "34"
+          ],
+          [
+           "Sunday",
+           "82",
+           "38"
+          ]
+         ],
+         "title": "Sold each day",
+         "leg": true,
+         "ad": {
+          "gw": 60,
+          "ov": 0
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "series"
+     ]
+    },
+    "explain": [
+     "The groups are easy to see.",
+     "The two columns of a day touch.",
+     "The columns are strong."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Gap Width 0% for every chart",
+     "why": "All the columns become one block.",
+     "right": "Leave a gap of about half a column"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Wider",
+     "task": "<p>Set the Gap Width to <strong>50%</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Lunch for the otters",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Otter",
+            "Fish"
+           ],
+           [
+            "Bubbles",
+            "5"
+           ],
+           [
+            "Pebble",
+            "3"
+           ],
+           [
+            "Twig",
+            "7"
+           ]
+          ],
+          "title": "Fish for lunch",
+          "leg": false
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "series"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Lunch for the otters",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Otter",
+            "Fish"
+           ],
+           [
+            "Bubbles",
+            "5"
+           ],
+           [
+            "Pebble",
+            "3"
+           ],
+           [
+            "Twig",
+            "7"
+           ]
+          ],
+          "title": "Fish for lunch",
+          "leg": false,
+          "ad": {
+           "gw": 50
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The columns are much wider now.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Touching",
+     "task": "<p>The two columns of each day must touch: Series Overlap <strong>0%</strong>. Gap Width: <strong>100%</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "In our cafe",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Ice creams",
+            "Hot drinks"
+           ],
+           [
+            "Thursday",
+            "40",
+            "62"
+           ],
+           [
+            "Friday",
+            "55",
+            "50"
+           ],
+           [
+            "Saturday",
+            "90",
+            "34"
+           ],
+           [
+            "Sunday",
+            "82",
+            "38"
+           ]
+          ],
+          "title": "Sold each day",
+          "leg": true,
+          "ad": {
+           "gw": 400,
+           "ov": -80
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "series"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "In our cafe",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Ice creams",
+            "Hot drinks"
+           ],
+           [
+            "Thursday",
+            "40",
+            "62"
+           ],
+           [
+            "Friday",
+            "55",
+            "50"
+           ],
+           [
+            "Saturday",
+            "90",
+            "34"
+           ],
+           [
+            "Sunday",
+            "82",
+            "38"
+           ]
+          ],
+          "title": "Sold each day",
+          "leg": true,
+          "ad": {
+           "gw": 100,
+           "ov": 0
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>A gap of 100% is as wide as one column.</p>"
+    }
+   ],
+   "remember": [
+    "A small gap makes wide columns.",
+    "Gap Width 50% to 100% often looks best."
+   ]
+  },
+  {
+   "id": "n-pictures-and-colours-in-a-chart",
+   "lesson": "pictures-and-colours-in-a-chart",
+   "title": "Pictures and Colours in a Chart",
+   "intro": "<p>Pictures in columns help people to count. Pale colours in the areas make a chart friendly.</p>",
+   "terms": [
+    {
+     "term": "Stack and Scale",
+     "say": "Puts pictures on top of each other. You choose how much one picture means."
+    },
+    {
+     "term": "Stretch",
+     "say": "Pulls one picture over the whole column."
+    },
+    {
+     "term": "Plot Area",
+     "say": "The part of a chart with the columns or lines."
+    },
+    {
+     "term": "Chart Area",
+     "say": "The whole box of a chart, with its title and words."
+    }
+   ],
+   "steps": [
+    "Right-click a column and choose <strong>Format Data Series</strong>.",
+    "Choose <strong>Fill</strong> &gt; <strong>Picture or texture fill</strong>.",
+    "Insert the picture and choose <strong>Stack and Scale with</strong>.",
+    "Click the plot area or the chart area and choose a colour."
+   ],
+   "powerpoint": {
+    "path": "Format Data Series > Fill > Picture or texture fill",
+    "note": "Choose <strong>Insert</strong> for the picture. Then choose <strong>Stretch</strong>, <strong>Stack</strong> or <strong>Stack and Scale with</strong>. With 1 unit for each picture, seven fish mean 7. For the areas: click an empty place in the chart, or the list at the left of the tab <strong>Format</strong>, and choose <strong>Shape Fill</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/stretch-or-stack.svg",
+     "alt": "On the left Stretch: one long, pulled berry fills each column. On the right Stack and Scale: small round berries stand on each other, five in the first column and three in the second",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Stacked fish",
+    "intro": "<p>Change the picture and the colours.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Lunch for the otters",
+       "pics": [
+        {
+         "chart": "column",
+         "id": 1,
+         "x": 2.33,
+         "y": 5.07,
+         "w": 29.21,
+         "h": 12.6,
+         "data": [
+          [
+           "Otter",
+           "Fish"
+          ],
+          [
+           "Bubbles",
+           "5"
+          ],
+          [
+           "Pebble",
+           "3"
+          ],
+          [
+           "Twig",
+           "7"
+          ]
+         ],
+         "title": "Fish for lunch",
+         "leg": false,
+         "ad": {
+          "gw": 80,
+          "pf": "fishy",
+          "pm": "scale",
+          "pb": "pblue"
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "series",
+      "areas"
+     ]
+    },
+    "explain": [
+     "The fish keep their shape.",
+     "The plot area is pale blue.",
+     "The numbers are still easy to read."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A photo behind the columns",
+     "why": "The columns and the words are hard to see.",
+     "right": "Use one pale colour"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A pale background",
+     "task": "<p>Make the Plot Area <strong>Pale Yellow</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Lunch for the otters",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Otter",
+            "Fish"
+           ],
+           [
+            "Bubbles",
+            "5"
+           ],
+           [
+            "Pebble",
+            "3"
+           ],
+           [
+            "Twig",
+            "7"
+           ]
+          ],
+          "title": "Fish for lunch",
+          "leg": false,
+          "ad": {
+           "gw": 80
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "areas"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Lunch for the otters",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Otter",
+            "Fish"
+           ],
+           [
+            "Bubbles",
+            "5"
+           ],
+           [
+            "Pebble",
+            "3"
+           ],
+           [
+            "Twig",
+            "7"
+           ]
+          ],
+          "title": "Fish for lunch",
+          "leg": false,
+          "ad": {
+           "gw": 80,
+           "pb": "pyellow"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The columns stay strong.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Water drops",
+     "task": "<p>Fill the columns with <strong>Water drop</strong> and choose <strong>Stack and Scale with 1</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Rain this week",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Rain in mm"
+           ],
+           [
+            "Tuesday",
+            "4"
+           ],
+           [
+            "Wednesday",
+            "9"
+           ]
+          ],
+          "title": "Rain",
+          "leg": false,
+          "ad": {
+           "gw": 100
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "series"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Rain this week",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Rain in mm"
+           ],
+           [
+            "Tuesday",
+            "4"
+           ],
+           [
+            "Wednesday",
+            "9"
+           ]
+          ],
+          "title": "Rain",
+          "leg": false,
+          "ad": {
+           "gw": 100,
+           "pf": "drop",
+           "pm": "scale"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>First the picture, then the way to fill.</p>"
+    }
+   ],
+   "remember": [
+    "Choose Stack and Scale when people should count.",
+    "Quiet colours behind the columns, never a busy picture."
+   ]
+  },
+  {
+   "id": "n-one-chart-one-message",
+   "lesson": "one-chart-one-message",
+   "title": "One Chart, One Message",
+   "intro": "<p>Decide what people should remember. Write it as the title and show it with one colour.</p>",
+   "terms": [
+    {
+     "term": "Message title",
+     "say": "A chart title that says what people should see."
+    },
+    {
+     "term": "Data point",
+     "say": "One column, or one point on a line."
+    }
+   ],
+   "steps": [
+    "Say the message in one short sentence.",
+    "Make it the chart title.",
+    "Make all the columns grey.",
+    "Give one column a strong colour.",
+    "Take away gridlines and legends that nobody needs."
+   ],
+   "powerpoint": {
+    "path": "Format Data Point > Fill",
+    "note": "Click a column: the whole series is selected. Click it <strong>again</strong>: only this column is selected. Then choose <strong>Shape Fill</strong>. For the lines behind: the <strong>+</strong> button and take the tick from <strong>Gridlines</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/one-chart-one-message.svg",
+     "alt": "On the left a chart with the title Visitors, four colours and many lines. On the right the same numbers with the title Friday is our quiet day. All columns are grey and Friday is orange",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Friday is quiet",
+    "intro": "<p>Colour another column. Does the title still fit?</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Last week",
+       "pics": [
+        {
+         "chart": "column",
+         "id": 1,
+         "x": 2.33,
+         "y": 5.07,
+         "w": 29.21,
+         "h": 12.6,
+         "data": [
+          [
+           "Day",
+           "Visitors"
+          ],
+          [
+           "Wednesday",
+           "420"
+          ],
+          [
+           "Thursday",
+           "460"
+          ],
+          [
+           "Friday",
+           "170"
+          ],
+          [
+           "Saturday",
+           "480"
+          ]
+         ],
+         "title": "Friday is our quiet day",
+         "leg": false,
+         "ad": {
+          "gw": 60,
+          "hl": "3",
+          "gr": "off"
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "series",
+      "areas"
+     ],
+     "tools": [
+      "celems"
+     ]
+    },
+    "explain": [
+     "The title is the message.",
+     "One column has a strong colour.",
+     "There are no lines behind."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "A different colour for every column",
+     "why": "Nobody knows where to look.",
+     "right": "Grey columns and one strong colour"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Quiet lines",
+     "task": "<p>Turn the chart gridlines off.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Last week",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Visitors"
+           ],
+           [
+            "Wednesday",
+            "420"
+           ],
+           [
+            "Thursday",
+            "460"
+           ],
+           [
+            "Friday",
+            "170"
+           ],
+           [
+            "Saturday",
+            "480"
+           ]
+          ],
+          "title": "Friday is our quiet day",
+          "leg": false,
+          "ad": {
+           "gw": 60,
+           "hl": "3"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "areas"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Last week",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Day",
+            "Visitors"
+           ],
+           [
+            "Wednesday",
+            "420"
+           ],
+           [
+            "Thursday",
+            "460"
+           ],
+           [
+            "Friday",
+            "170"
+           ],
+           [
+            "Saturday",
+            "480"
+           ]
+          ],
+          "title": "Friday is our quiet day",
+          "leg": false,
+          "ad": {
+           "gw": 60,
+           "hl": "3",
+           "gr": "off"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The columns stand alone now.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Twig eats most",
+     "task": "<p>Colour the column for <strong>Twig</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Lunch for the otters",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Otter",
+            "Fish"
+           ],
+           [
+            "Bubbles",
+            "5"
+           ],
+           [
+            "Pebble",
+            "3"
+           ],
+           [
+            "Twig",
+            "7"
+           ]
+          ],
+          "title": "Twig eats the most",
+          "leg": false,
+          "ad": {
+           "gw": 60
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "series"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Lunch for the otters",
+        "pics": [
+         {
+          "chart": "column",
+          "id": 1,
+          "x": 2.33,
+          "y": 5.07,
+          "w": 29.21,
+          "h": 12.6,
+          "data": [
+           [
+            "Otter",
+            "Fish"
+           ],
+           [
+            "Bubbles",
+            "5"
+           ],
+           [
+            "Pebble",
+            "3"
+           ],
+           [
+            "Twig",
+            "7"
+           ]
+          ],
+          "title": "Twig eats the most",
+          "leg": false,
+          "ad": {
+           "gw": 60,
+           "hl": "3"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Twig is column 3.</p>"
+    }
+   ],
+   "remember": [
+    "Write the message as the title.",
+    "Give only the important column a strong colour."
+   ]
+  }
+ ]
+}

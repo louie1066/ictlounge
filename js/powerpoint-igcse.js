@@ -1150,6 +1150,7 @@
       }
       v.src = kit.images + "powerpoint-media/" + MEDIA[p.pic][0];
       v.addEventListener("ended", function () { el.classList.remove("is-playing"); if (now[i]) { now[i].wants = false; now[i].over = true; } if (p.st === "click") { playButton(i, "Play again:"); } });
+      if (ROOT.PowerPointMore.clipPlays) { ROOT.PowerPointMore.clipPlays(v, p); }   // js/powerpoint-advanced.js: Trim, Fade and Play Across Slides
       var go = v.play();
       if (go && go.catch) { go.catch(function () { if (now[i] && now[i].el === v && !now[i].over) { end(i); playButton(i); } }); }
     };

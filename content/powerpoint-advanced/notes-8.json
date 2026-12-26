@@ -1,0 +1,1336 @@
+{
+ "title": "Section 8 Notes: Video, Voice and 3D",
+ "summary": "Detailed notes for PowerPoint Advanced Section 8: online video, trim and fade, music across slides, your voice, screen recordings and 3D models.",
+ "concepts": [
+  {
+   "id": "n-add-an-online-video",
+   "lesson": "add-an-online-video",
+   "title": "Add an Online Video",
+   "intro": "<p>An online video keeps the presentation small, but it needs the internet during the show.</p>",
+   "terms": [
+    {
+     "term": "Online video",
+     "say": "A video that stays on the internet. The slide shows it."
+    },
+    {
+     "term": "Video address",
+     "say": "The link that you copy from the video page."
+    }
+   ],
+   "steps": [
+    "Copy the address of the video.",
+    "Choose <strong>Insert</strong> &gt; <strong>Video</strong> &gt; <strong>Online Videos</strong>.",
+    "Paste the address and click <strong>Insert</strong>.",
+    "Test it in the room."
+   ],
+   "powerpoint": {
+    "path": "Insert > Video > Online Videos",
+    "note": "Paste the address and click <strong>Insert</strong>. It works with a few big video sites. Click the video and set <strong>Start</strong> on the tab <strong>Playback</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/online-video.svg",
+     "alt": "A slide with an online video. A dotted line goes to the internet, where the video is. Good: the presentation stays small. Not so good: without internet, nobody sees the video",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A video on a slide",
+    "intro": "<p>Delete it and insert the other one.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Our otters",
+       "pics": [
+        {
+         "pic": "web",
+         "x": 8.9,
+         "y": 5.6,
+         "w": 16,
+         "h": 9,
+         "alt": "",
+         "ad": {
+          "wa": "https://video.example/otters-at-play",
+          "wt": "Otters at play"
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "online"
+     ],
+     "tools": [
+      "size",
+      "place"
+     ],
+     "ad": {
+      "wv": {
+       "https://video.example/otters-at-play": "Otters at play",
+       "https://video.example/shark-feeding": "Shark feeding"
+      }
+     }
+    },
+    "explain": [
+     "The title of the video is at the top.",
+     "The slide has only the address.",
+     "Without internet, nothing plays."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "No plan B",
+     "why": "The internet can be slow, and everybody waits.",
+     "right": "Have two or three pictures ready"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Bigger",
+     "task": "<p>Make the video <strong>20 cm</strong> wide.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our otters",
+        "pics": [
+         {
+          "pic": "web",
+          "x": 8.9,
+          "y": 5.6,
+          "w": 16,
+          "h": 9,
+          "alt": "",
+          "ad": {
+           "wa": "https://video.example/otters-at-play",
+           "wt": "Otters at play"
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "size",
+       "place"
+      ],
+      "adv": [
+       "online"
+      ],
+      "ad": {
+       "wv": {
+        "https://video.example/otters-at-play": "Otters at play",
+        "https://video.example/shark-feeding": "Shark feeding"
+       }
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our otters",
+        "pics": [
+         {
+          "pic": "web",
+          "x": 6.9,
+          "y": 5.6,
+          "w": 20,
+          "h": 11.25,
+          "alt": "",
+          "ad": {
+           "wa": "https://video.example/otters-at-play",
+           "wt": "Otters at play"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Use the button Size.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Sharks",
+     "task": "<p>Insert the video <strong>Shark feeding</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Dinner for the sharks"
+       }
+      ],
+      "adv": [
+       "online"
+      ],
+      "ad": {
+       "wv": {
+        "https://video.example/otters-at-play": "Otters at play",
+        "https://video.example/shark-feeding": "Shark feeding"
+       }
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Dinner for the sharks",
+        "pics": [
+         {
+          "pic": "web",
+          "x": 8.9,
+          "y": 5.6,
+          "w": 16,
+          "h": 9,
+          "alt": "",
+          "ad": {
+           "wa": "https://video.example/shark-feeding",
+           "wt": "Shark feeding"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Copy the second address.</p>"
+    }
+   ],
+   "remember": [
+    "Test the internet in the room before your talk.",
+    "Copy the address. Do not type it."
+   ]
+  },
+  {
+   "id": "n-trim-and-fade-a-video",
+   "lesson": "trim-and-fade-a-video",
+   "title": "Trim and Fade a Video",
+   "intro": "<p>Trim chooses the part that plays. Fades make the start and the end soft.</p>",
+   "terms": [
+    {
+     "term": "Trim",
+     "say": "To cut the start or the end of a clip."
+    },
+    {
+     "term": "Fade In",
+     "say": "The clip comes slowly at its start."
+    },
+    {
+     "term": "Fade Out",
+     "say": "The clip goes slowly at its end."
+    }
+   ],
+   "steps": [
+    "Click the video.",
+    "Choose <strong>Playback</strong> &gt; <strong>Trim Video</strong>.",
+    "Set the start and the end.",
+    "Type the fades.",
+    "Play it once."
+   ],
+   "powerpoint": {
+    "path": "Playback > Trim Video",
+    "note": "Drag the green and the red mark, or type the <strong>Start Time</strong> and <strong>End Time</strong>. The boxes <strong>Fade In</strong> and <strong>Fade Out</strong> are next to it."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/trim-and-fade.svg",
+     "alt": "A long bar is a video. The green mark is the Start Time and the red mark is the End Time. Only the part between them plays. Under it, Fade In makes the picture come slowly at the start, and Fade Out makes it go slowly at the end",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "From 1 to 4",
+    "intro": "<p>Change the times and play the slide.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Power for the pumps",
+       "pics": [
+        {
+         "pic": "windturbine",
+         "x": 10.5,
+         "y": 6,
+         "w": 12.8,
+         "h": 7.2,
+         "alt": "A wind turbine turns",
+         "st": "click",
+         "ad": {
+          "t1": 1,
+          "t2": 4,
+          "f1": 0.5,
+          "f2": 0.5
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "trim"
+     ],
+     "tools": [
+      "show"
+     ]
+    },
+    "explain": [
+     "The dark part of the bar plays.",
+     "It is 3 seconds long.",
+     "It comes and goes softly."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Showing a whole video and saying: wait, now it comes",
+     "why": "People stop looking.",
+     "right": "Trim it to the good part"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "A soft end",
+     "task": "<p>Set Fade Out to <strong>1</strong> second.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Power for the pumps",
+        "pics": [
+         {
+          "pic": "windturbine",
+          "x": 10.5,
+          "y": 6,
+          "w": 12.8,
+          "h": 7.2,
+          "alt": "A wind turbine turns",
+          "st": "click"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "trim"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Power for the pumps",
+        "pics": [
+         {
+          "pic": "windturbine",
+          "x": 10.5,
+          "y": 6,
+          "w": 12.8,
+          "h": 7.2,
+          "alt": "A wind turbine turns",
+          "st": "click",
+          "ad": {
+           "f2": 1
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>The picture goes slowly.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "The whole clip again",
+     "task": "<p>Show the whole video again: Start Time <strong>0</strong>, and an empty box for End Time.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Power for the pumps",
+        "pics": [
+         {
+          "pic": "windturbine",
+          "x": 10.5,
+          "y": 6,
+          "w": 12.8,
+          "h": 7.2,
+          "alt": "A wind turbine turns",
+          "st": "click",
+          "ad": {
+           "t1": 2,
+           "t2": 3
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "trim"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Power for the pumps",
+        "pics": [
+         {
+          "pic": "windturbine",
+          "x": 10.5,
+          "y": 6,
+          "w": 12.8,
+          "h": 7.2,
+          "alt": "A wind turbine turns",
+          "st": "click"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Nothing was deleted.</p>"
+    }
+   ],
+   "remember": [
+    "Trim first, then add the fades.",
+    "Show only the part that you talk about."
+   ]
+  },
+  {
+   "id": "n-play-music-over-some-slides",
+   "lesson": "play-music-over-some-slides",
+   "title": "Play Music over Some Slides",
+   "intro": "<p>Music can go on over many slides. Give it a loop and a clear end.</p>",
+   "terms": [
+    {
+     "term": "Play Across Slides",
+     "say": "The sound goes on when you change the slide."
+    },
+    {
+     "term": "Loop until Stopped",
+     "say": "The clip starts again when it ends."
+    }
+   ],
+   "steps": [
+    "Click the sound.",
+    "Choose <strong>Playback</strong> &gt; <strong>Play Across Slides</strong> and <strong>Loop until Stopped</strong>.",
+    "Open the <strong>Animation Pane</strong> and <strong>Effect Options</strong>.",
+    "Under <strong>Stop playing</strong>, type the number of slides.",
+    "Choose a low volume."
+   ],
+   "powerpoint": {
+    "path": "Playback > Play in Background",
+    "note": "This button turns on four things at once: Start Automatically, Play Across Slides, Loop until Stopped and Hide During Show. For some slides only: <strong>Animation Pane</strong> &gt; <strong>Effect Options</strong> &gt; <strong>Stop playing: After</strong>, and type the number of slides."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/music-across-slides.svg",
+     "alt": "Five slides. The sound is on slide 2 and starts automatically. With stop after 3 slides, the music plays on slides 2, 3 and 4 and is quiet on slide 5",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Three slides with music",
+    "intro": "<p>Play from slide 2 and click Sound on.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "title",
+       "title": "The penguin parade",
+       "subtitle": "Every day at three"
+      },
+      {
+       "layout": "only",
+       "title": "They walk",
+       "pics": [
+        {
+         "pic": "drumbeat",
+         "x": 30,
+         "y": 15.5,
+         "w": 2.2,
+         "h": 2.2,
+         "alt": "Drum music",
+         "st": "auto",
+         "ad": {
+          "ac": true,
+          "lo": true,
+          "sa": 3
+         }
+        }
+       ]
+      },
+      {
+       "layout": "only",
+       "title": "They jump"
+      },
+      {
+       "layout": "only",
+       "title": "They swim"
+      },
+      {
+       "layout": "only",
+       "title": "Please be quiet now"
+      }
+     ],
+     "adv": [
+      "audio"
+     ],
+     "tools": [
+      "show"
+     ],
+     "at": 2
+    },
+    "explain": [
+     "It starts by itself on slide 2.",
+     "It loops, because it is short.",
+     "Slide 5 is quiet."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Loud music while you speak",
+     "why": "Nobody hears you.",
+     "right": "Stop it, or choose a low volume"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Again and again",
+     "task": "<p>Turn on <strong>Loop until Stopped</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "The penguin parade",
+        "subtitle": "Every day at three"
+       },
+       {
+        "layout": "only",
+        "title": "They walk",
+        "pics": [
+         {
+          "pic": "drumbeat",
+          "x": 30,
+          "y": 15.5,
+          "w": 2.2,
+          "h": 2.2,
+          "alt": "Drum music",
+          "st": "auto",
+          "ad": {
+           "ac": true
+          }
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "They jump"
+       },
+       {
+        "layout": "only",
+        "title": "They swim"
+       },
+       {
+        "layout": "only",
+        "title": "Please be quiet now"
+       }
+      ],
+      "adv": [
+       "audio"
+      ],
+      "tools": [
+       "show"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "The penguin parade",
+        "subtitle": "Every day at three"
+       },
+       {
+        "layout": "only",
+        "title": "They walk",
+        "pics": [
+         {
+          "pic": "drumbeat",
+          "x": 30,
+          "y": 15.5,
+          "w": 2.2,
+          "h": 2.2,
+          "alt": "Drum music",
+          "st": "auto",
+          "ad": {
+           "ac": true,
+           "lo": true
+          }
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "They jump"
+       },
+       {
+        "layout": "only",
+        "title": "They swim"
+       },
+       {
+        "layout": "only",
+        "title": "Please be quiet now"
+       }
+      ]
+     },
+     "explain": "<p>The drum does not stop after 3 seconds now.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "One slide only",
+     "task": "<p>Slide 2 needs the drum, and the other slides do not. Turn <strong>Play Across Slides</strong> off.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "The penguin parade",
+        "subtitle": "Every day at three"
+       },
+       {
+        "layout": "only",
+        "title": "They walk",
+        "pics": [
+         {
+          "pic": "drumbeat",
+          "x": 30,
+          "y": 15.5,
+          "w": 2.2,
+          "h": 2.2,
+          "alt": "Drum music",
+          "st": "auto",
+          "ad": {
+           "ac": true,
+           "lo": true
+          }
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "They jump"
+       },
+       {
+        "layout": "only",
+        "title": "They swim"
+       },
+       {
+        "layout": "only",
+        "title": "Please be quiet now"
+       }
+      ],
+      "adv": [
+       "audio"
+      ],
+      "tools": [
+       "show"
+      ],
+      "at": 2
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "title",
+        "title": "The penguin parade",
+        "subtitle": "Every day at three"
+       },
+       {
+        "layout": "only",
+        "title": "They walk",
+        "pics": [
+         {
+          "pic": "drumbeat",
+          "x": 30,
+          "y": 15.5,
+          "w": 2.2,
+          "h": 2.2,
+          "alt": "Drum music",
+          "st": "auto",
+          "ad": {
+           "lo": true
+          }
+         }
+        ]
+       },
+       {
+        "layout": "only",
+        "title": "They jump"
+       },
+       {
+        "layout": "only",
+        "title": "They swim"
+       },
+       {
+        "layout": "only",
+        "title": "Please be quiet now"
+       }
+      ]
+     },
+     "explain": "<p>The sound stops when slide 3 opens.</p>"
+    }
+   ],
+   "remember": [
+    "Count the slide with the sound too.",
+    "Keep music low when somebody speaks."
+   ]
+  },
+  {
+   "id": "n-record-your-voice",
+   "lesson": "record-your-voice",
+   "title": "Record Your Voice",
+   "intro": "<p>PowerPoint records your voice slide by slide. You can record one slide again.</p>",
+   "terms": [
+    {
+     "term": "Narration",
+     "say": "Your voice, recorded for each slide."
+    },
+    {
+     "term": "Clear Recording",
+     "say": "Deletes the voice and the times of a slide, or of all slides."
+    }
+   ],
+   "steps": [
+    "Write short notes.",
+    "Choose <strong>Record</strong>.",
+    "Wait one second, and then speak.",
+    "Stop, and listen to it.",
+    "Record the slide again if you need to."
+   ],
+   "powerpoint": {
+    "path": "Record > From Current Slide",
+    "note": "In older versions: <strong>Slide Show</strong> &gt; <strong>Record Slide Show</strong>. You see your notes while you speak. The camera has its own button, and you can turn it off. <strong>Clear</strong> is on the same tab."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/one-slide-one-recording.svg",
+     "alt": "On the left slide 1 has a voice of 12 seconds, slide 2 has a voice with a mistake, slide 3 has a voice of 9 seconds. On the right only slide 2 is recorded again",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "Two voices",
+    "intro": "<p>Slide 3 has no voice yet. Record it.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Welcome",
+       "notes": "Hello! This is a tour for people at home.",
+       "ad": {
+        "na": 9
+       }
+      },
+      {
+       "layout": "only",
+       "title": "The reef tank",
+       "notes": "It is six metres deep, and the water is warm.",
+       "ad": {
+        "na": 14
+       }
+      },
+      {
+       "layout": "only",
+       "title": "Goodbye",
+       "notes": "Come and see us soon."
+      }
+     ],
+     "adv": [
+      "record"
+     ],
+     "tools": [
+      "show"
+     ]
+    },
+    "explain": [
+     "The speaker shows a recording.",
+     "Your notes help you to speak.",
+     "Each slide has its own time."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Reading the slide word by word",
+     "why": "People can read faster than you speak.",
+     "right": "Tell them what is not on the slide"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Start again",
+     "task": "<p>Clear the recordings on <strong>all</strong> slides.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Welcome",
+        "notes": "Hello! This is a tour for people at home.",
+        "ad": {
+         "na": 9
+        }
+       },
+       {
+        "layout": "only",
+        "title": "The reef tank",
+        "notes": "It is six metres deep, and the water is warm.",
+        "ad": {
+         "na": 14
+        }
+       },
+       {
+        "layout": "only",
+        "title": "Goodbye",
+        "notes": "Come and see us soon.",
+        "ad": {
+         "na": 6
+        }
+       }
+      ],
+      "adv": [
+       "record"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Welcome",
+        "notes": "Hello! This is a tour for people at home."
+       },
+       {
+        "layout": "only",
+        "title": "The reef tank",
+        "notes": "It is six metres deep, and the water is warm."
+       },
+       {
+        "layout": "only",
+        "title": "Goodbye",
+        "notes": "Come and see us soon."
+       }
+      ]
+     },
+     "explain": "<p>One button does it.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Only the last",
+     "task": "<p>Clear the recording of slide <strong>3</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Welcome",
+        "notes": "Hello! This is a tour for people at home.",
+        "ad": {
+         "na": 9
+        }
+       },
+       {
+        "layout": "only",
+        "title": "The reef tank",
+        "notes": "It is six metres deep, and the water is warm.",
+        "ad": {
+         "na": 14
+        }
+       },
+       {
+        "layout": "only",
+        "title": "Goodbye",
+        "notes": "Come and see us soon.",
+        "ad": {
+         "na": 6
+        }
+       }
+      ],
+      "adv": [
+       "record"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Welcome",
+        "notes": "Hello! This is a tour for people at home.",
+        "ad": {
+         "na": 9
+        }
+       },
+       {
+        "layout": "only",
+        "title": "The reef tank",
+        "notes": "It is six metres deep, and the water is warm.",
+        "ad": {
+         "na": 14
+        }
+       },
+       {
+        "layout": "only",
+        "title": "Goodbye",
+        "notes": "Come and see us soon."
+       }
+      ]
+     },
+     "explain": "<p>Open slide 3 first.</p>"
+    }
+   ],
+   "remember": [
+    "Record one slide at a time.",
+    "A mistake? Record only that slide again."
+   ]
+  },
+  {
+   "id": "n-record-your-screen-safely",
+   "lesson": "record-your-screen-safely",
+   "title": "Record Your Screen Safely",
+   "intro": "<p>A screen recording is a video of your screen. Prepare the screen, so that nothing private is in it.</p>",
+   "terms": [
+    {
+     "term": "Screen recording",
+     "say": "A video of what happens on your screen."
+    },
+    {
+     "term": "Select Area",
+     "say": "Choose the part of the screen that you record."
+    }
+   ],
+   "steps": [
+    "Close mail, chats and private files.",
+    "Turn on <strong>Do not disturb</strong>.",
+    "Choose <strong>Insert</strong> &gt; <strong>Screen Recording</strong>.",
+    "Click <strong>Select Area</strong> and drag over one window.",
+    "Record, stop, and watch it once."
+   ],
+   "powerpoint": {
+    "path": "Insert > Screen Recording",
+    "note": "Click <strong>Select Area</strong> and drag over one window. Turn <strong>Audio</strong> and <strong>Record Pointer</strong> on or off. PowerPoint for Mac does not have this button.",
+    "win": "Windows logo + Shift + Q to stop"
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/record-one-window.svg",
+     "alt": "On the left the whole screen is recorded, with a mail window and a password list. On the right only the window Shop is recorded",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A clean recording",
+    "intro": "<p>Delete it and make one of the whole screen. What do you see?</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "How to buy a ticket online",
+       "pics": [
+        {
+         "pic": "screenrec",
+         "x": 8.9,
+         "y": 5.6,
+         "w": 16,
+         "h": 9,
+         "alt": "",
+         "ad": {
+          "sr": {
+           "see": [
+            "Ticket shop"
+           ],
+           "area": 1,
+           "mic": 1,
+           "ptr": 1
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "screen"
+     ],
+     "tools": [
+      "size",
+      "place"
+     ],
+     "ad": {
+      "wi": [
+       "Ticket shop",
+       "Mail",
+       "Passwords",
+       "Holiday photos"
+      ]
+     }
+    },
+    "explain": [
+     "Only the ticket shop is there.",
+     "No mail, no passwords.",
+     "You can trim it like every video."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Recording first and checking later",
+     "why": "You may share something private and not notice.",
+     "right": "Prepare first, and watch it before you share"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "Too small",
+     "task": "<p>Make the recording <strong>22 cm</strong> wide, so that people can read it.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How to buy a ticket online",
+        "pics": [
+         {
+          "pic": "screenrec",
+          "x": 8.9,
+          "y": 5.6,
+          "w": 16,
+          "h": 9,
+          "alt": "",
+          "ad": {
+           "sr": {
+            "see": [
+             "Ticket shop"
+            ],
+            "area": 1,
+            "mic": 1,
+            "ptr": 1
+           }
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "size",
+       "place"
+      ],
+      "adv": [
+       "screen"
+      ],
+      "ad": {
+       "wi": [
+        "Ticket shop",
+        "Mail",
+        "Passwords",
+        "Holiday photos"
+       ]
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How to buy a ticket online",
+        "pics": [
+         {
+          "pic": "screenrec",
+          "x": 5.9,
+          "y": 5.6,
+          "w": 22,
+          "h": 12.37,
+          "alt": "",
+          "ad": {
+           "sr": {
+            "see": [
+             "Ticket shop"
+            ],
+            "area": 1,
+            "mic": 1,
+            "ptr": 1
+           }
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Use the button Size.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Throw it away",
+     "task": "<p>This recording shows holiday photos. Delete it.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How to buy a ticket online",
+        "pics": [
+         {
+          "pic": "screenrec",
+          "x": 8.9,
+          "y": 5.6,
+          "w": 16,
+          "h": 9,
+          "alt": "",
+          "ad": {
+           "sr": {
+            "see": [
+             "Ticket shop",
+             "Holiday photos"
+            ],
+            "area": 0,
+            "mic": 1,
+            "ptr": 1
+           }
+          }
+         }
+        ]
+       }
+      ],
+      "tools": [
+       "size",
+       "place"
+      ],
+      "adv": [
+       "screen"
+      ],
+      "ad": {
+       "wi": [
+        "Ticket shop",
+        "Mail",
+        "Passwords",
+        "Holiday photos"
+       ]
+      }
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "How to buy a ticket online"
+       }
+      ]
+     },
+     "explain": "<p>A video with private things must go.</p>"
+    }
+   ],
+   "remember": [
+    "Close private windows before you record.",
+    "Record one window, not the whole screen."
+   ]
+  },
+  {
+   "id": "n-use-3d-models",
+   "lesson": "use-3d-models",
+   "title": "Use 3D Models",
+   "intro": "<p>A 3D model can turn, tilt and zoom. Ready views save time.</p>",
+   "terms": [
+    {
+     "term": "3D model",
+     "say": "An object that you can turn to every side."
+    },
+    {
+     "term": "3D view",
+     "say": "A ready-made side of a model, such as Front or Top."
+    },
+    {
+     "term": "Turntable",
+     "say": "An animation that turns a 3D model once around."
+    }
+   ],
+   "steps": [
+    "Choose <strong>Insert</strong> &gt; <strong>3D Models</strong>.",
+    "Drag the round handle, or choose a view.",
+    "Use <strong>Pan &amp; Zoom</strong> to come closer.",
+    "Choose <strong>Turntable</strong> on the tab Animations."
+   ],
+   "powerpoint": {
+    "path": "Insert > 3D Models",
+    "note": "Choose <strong>This Device</strong> or <strong>Stock 3D Models</strong>. Drag the round handle in the middle to turn the model. Ready views are on the tab <strong>3D Model</strong>. The 3D animations are on the tab <strong>Animations</strong>."
+   },
+   "images": [
+    {
+     "src": "powerpoint-advanced/three-d-views.svg",
+     "alt": "The same 3D bottle from three sides: from the front with a yellow label, from the back without the label, and from the top, where you see a round shape with a red cap",
+     "width": 640,
+     "height": 480
+    }
+   ],
+   "example": {
+    "title": "A boat from above",
+    "intro": "<p>Choose other views.</p>",
+    "deck": {
+     "slides": [
+      {
+       "layout": "only",
+       "title": "Our toy boat",
+       "pics": [
+        {
+         "pic": "boat3",
+         "x": 11.9,
+         "y": 6,
+         "w": 10,
+         "h": 10,
+         "alt": "A toy boat",
+         "ad": {
+          "my": -45,
+          "mx": 30
+         }
+        }
+       ]
+      }
+     ],
+     "adv": [
+      "model"
+     ],
+     "tools": [
+      "size",
+      "place",
+      "show"
+     ]
+    },
+    "explain": [
+     "It is turned and tilted.",
+     "You see the deck and the side.",
+     "No new picture is needed."
+    ]
+   },
+   "mistakes": [
+    {
+     "wrong": "Five turning models on one slide",
+     "why": "It is hard to look at, and old computers get slow.",
+     "right": "One model, one turn"
+    }
+   ],
+   "practice": [
+    {
+     "level": "Easy",
+     "title": "From the top",
+     "task": "<p>Choose the view <strong>Top</strong>.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our toy boat",
+        "pics": [
+         {
+          "pic": "boat3",
+          "x": 11.9,
+          "y": 6,
+          "w": 10,
+          "h": 10,
+          "alt": "A toy boat"
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "model"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our toy boat",
+        "pics": [
+         {
+          "pic": "boat3",
+          "x": 11.9,
+          "y": 6,
+          "w": 10,
+          "h": 10,
+          "alt": "A toy boat",
+          "ad": {
+           "my": 0,
+           "mx": 90
+          }
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Now you look down at the boat.</p>"
+    },
+    {
+     "level": "Medium",
+     "title": "Calm down",
+     "task": "<p>Take the animation away and reset the model.</p>",
+     "starter": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our toy boat",
+        "pics": [
+         {
+          "pic": "boat3",
+          "x": 11.9,
+          "y": 6,
+          "w": 10,
+          "h": 10,
+          "alt": "A toy boat",
+          "ad": {
+           "my": 60,
+           "mx": 15,
+           "a3": "swing"
+          }
+         }
+        ]
+       }
+      ],
+      "adv": [
+       "model"
+      ],
+      "tools": [
+       "show"
+      ]
+     },
+     "solution": {
+      "slides": [
+       {
+        "layout": "only",
+        "title": "Our toy boat",
+        "pics": [
+         {
+          "pic": "boat3",
+          "x": 11.9,
+          "y": 6,
+          "w": 10,
+          "h": 10,
+          "alt": "A toy boat"
+         }
+        ]
+       }
+      ]
+     },
+     "explain": "<p>Choose None in the list 3D animation.</p>"
+    }
+   ],
+   "remember": [
+    "Use the blue handle in the middle to turn the model.",
+    "Reset 3D Model brings the first view back."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>Three shapes are enough for a flowchart. Terminator: start and end. Process, a rectangle: one step, do something. Decision, a diamond: a question with yes or no</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320.0" y="38" font-size="26" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Three shapes are enough</text>
+  <rect x="20" y="66" width="600" height="120" rx="12" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="280" y="122" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Terminator</text>
+  <text x="280" y="154" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">Start and end</text>
+  <rect x="50" y="100" width="190" height="54" rx="27.0" fill="#166534" stroke="#1e293b" stroke-width="2" />
+  <text x="145.0" y="133.84" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Start</text>
+  <rect x="20" y="198" width="600" height="120" rx="12" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="280" y="254" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Process</text>
+  <text x="280" y="286" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">One step: do something</text>
+  <rect x="50" y="228" width="190" height="62" rx="2" fill="#156082" stroke="#1e293b" stroke-width="2" />
+  <text x="145.0" y="266.2" font-size="20" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Open the gate</text>
+  <rect x="20" y="330" width="600" height="120" rx="12" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="280" y="386" font-size="24" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Decision</text>
+  <text x="280" y="418" font-size="20" text-anchor="start" fill="#1e293b" xml:space="preserve">A question: yes or no</text>
+  <path d="M145.0 338L245 390.0L145.0 442L45 390.0Z" fill="#9a3412" stroke="#1e293b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+  <text x="145.0" y="397.0" font-size="19" text-anchor="middle" fill="#ffffff" font-weight="700" xml:space="preserve">Ticket?</text>
+</svg>
