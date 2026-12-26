@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>At the start of each letter Word asks: is the town Westhaven? If true, it skips the person. If false, it makes the letter</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Skip Record If: true means NO letter</text>
+  <rect x="24" y="62" width="592" height="54" rx="8" fill="#ede9fe" stroke="#6d28d9" stroke-width="3"/>
+  <text x="38" y="98" font-size="20" text-anchor="start" fill="#1e293b" font-family="Consolas, 'DejaVu Sans Mono', monospace" xml:space="preserve">{ SKIPIF { MERGEFIELD Town } = "Westhaven" }</text>
+  <rect x="40" y="150" width="170" height="60" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="125" y="188" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Ben</text>
+  <rect x="40" y="240" width="170" height="60" rx="3" fill="#ffffff" stroke="#475569" stroke-width="3"/>
+  <text x="125" y="278" font-size="23" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Ana</text>
+  <path d="M216 180L262 180" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M216 270L262 270" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <rect x="270" y="146" width="170" height="68" rx="9" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
+  <text x="355" y="175" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Westhaven?</text>
+  <text x="355" y="202" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">true</text>
+  <rect x="270" y="236" width="170" height="68" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="355" y="265" font-size="19" text-anchor="middle" fill="#1e293b" xml:space="preserve">Westhaven?</text>
+  <text x="355" y="292" font-size="22" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">false</text>
+  <path d="M446 180L484 180" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <path d="M446 270L484 270" fill="none" stroke="#475569" stroke-width="5" marker-end="url(#a)"/>
+  <text x="556" y="187" font-size="22" text-anchor="middle" fill="#b91c1c" font-weight="700" xml:space="preserve">skipped</text>
+  <text x="556" y="277" font-size="22" text-anchor="middle" fill="#15803d" font-weight="700" xml:space="preserve">a letter</text>
+  <rect x="24" y="326" width="592" height="132" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="42" y="358" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Put it at the very start of the letter</text>
+  <text x="42" y="386" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">The preview still shows everybody.</text>
+  <text x="42" y="413" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">Only the finished letters leave people out.</text>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" font-family="Arial, Helvetica, sans-serif">
+  <title>All Markup shows 11 pm crossed out and 10 pm underlined. Simple Markup shows 10 pm and a red line. No Markup shows 10 pm. Original shows 11 pm</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+  <rect width="640" height="480" fill="#ffffff"/>
+  <text x="320" y="40" font-size="27" text-anchor="middle" fill="#1e293b" font-weight="700" xml:space="preserve">Four ways to look at the same changes</text>
+  <rect x="24" y="60" width="592" height="64" rx="9" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="88" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">All Markup</text>
+  <text x="42" y="113" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">everything</text>
+  <text x="270" y="101" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Close at</text>
+  <text x="360" y="101" font-size="22" text-anchor="start" fill="#166534" xml:space="preserve">11 pm</text>
+  <path d="M360 94.4L418.3 94.4" stroke="#166534" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <text x="430" y="101" font-size="22" text-anchor="start" fill="#7e22ce" font-weight="700" xml:space="preserve">10 pm</text>
+  <path d="M430 106L491.6 106" stroke="#7e22ce" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <rect x="24" y="134" width="592" height="64" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="42" y="162" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Simple Markup</text>
+  <text x="42" y="187" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">new text, red line</text>
+  <text x="270" y="175" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Close at</text>
+  <text x="360" y="175" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">10 pm</text>
+  <path d="M258 148L258 186" stroke="#dc2626" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="24" y="208" width="592" height="64" rx="9" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3"/>
+  <text x="42" y="236" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">No Markup</text>
+  <text x="42" y="261" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">if you accept all</text>
+  <text x="270" y="249" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Close at</text>
+  <text x="360" y="249" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">10 pm</text>
+  <rect x="24" y="282" width="592" height="64" rx="9" fill="#dcfce7" stroke="#15803d" stroke-width="3"/>
+  <text x="42" y="310" font-size="21" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">Original</text>
+  <text x="42" y="335" font-size="19" text-anchor="start" fill="#1e293b" xml:space="preserve">before the changes</text>
+  <text x="270" y="323" font-size="22" text-anchor="start" fill="#1e293b" xml:space="preserve">Close at</text>
+  <text x="360" y="323" font-size="22" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">11 pm</text>
+  <rect x="24" y="362" width="592" height="98" rx="10" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
+  <text x="42" y="394" font-size="23" text-anchor="start" fill="#1e293b" font-weight="700" xml:space="preserve">No Markup does not remove anything</text>
+  <text x="42" y="422" font-size="21" text-anchor="start" fill="#1e293b" xml:space="preserve">The changes are only hidden. Accept or reject them.</text>
+</svg>
