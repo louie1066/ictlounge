@@ -65,6 +65,19 @@ JOBS[5] = [("what-a-theme-is", 5, SW("sel:The lift")), ("what-a-theme-is", 6, [*
            ("style-sets", 5, ["p:3", *sty("Heading 1"), "c:ssets", "B:Basic (Simple)"]), ("style-sets", 6, [*thm("colors", "GR Colors"), "c:ssets", "B:Shaded", "c:ssets", "b:Save as a New", "f:name=GR Report", "B:OK"]),
            ("attach-the-company-template", 5, ["c:attach", "x:auto", "B:OK"]), ("attach-the-company-template", 6, ["c:attach", "f:file=company.dotx", "x:auto", "B:OK", "c:themes", "b:Browse", "B:Open"]),
            ("section-5-quiz-and-project", 6, ["c:thcolors", "b:Customize", "f:d2=#3B2A1E", "f:a1=#7A3E1D", "f:a2=#4A6B3A", "f:a3=#8A4B14", "f:name=Ironbark Colors", "B:Save", "c:thfonts", "b:Customize", "f:h=times", "f:b=calibri", "f:name=Ironbark Fonts", "B:OK", "c:themes", "b:Save Current", "f:name=Ironbark", "B:OK", *SW("sel:Prices"), "c:ssets", "B:Basic (Simple)", *save("IRONBARK LOOK")])]
+def bbk(rows, name, m="qparts", w="Save Selection to Quick", **f): return [f"row:{rows}", f"c:{m}", f"b:{w}", f"f:n={name}", *[f"f:{k}={v}" for k, v in f.items()], "B:OK"]
+def f3_(n, t): return [f"p:{n}", "k:Control+End" if n == "last" else "k:End", f"t:{t}", "c:f3"]
+def orgz(i, *a): return ["c:qparts", "b:Building Blocks Organizer", f"js:(()=>{{const s=document.querySelector('.pc-step.is-current [data-k=bb]');s.value=[...s.options].find(o=>o.text.startsWith({i!r}+' ')).value;s.dispatchEvent(new Event('change'))}})()", *a]
+def edt(i, **f): return orgz(i, "b:Edit Prop", *[f"f:{k}={v}" for k, v in f.items()], "B:OK")
+def dele(i): return orgz(i, "B:Delete", "B:Delete", "B:Close")
+def putq(n, w): return [f"p:{n}", "k:End", "c:qparts", f"b:{w} ("]
+AT = "Save Selection to AutoText"
+JOBS[6] = [("autotext-type-less", 5, ["sel:9 Station Street", "t:3 Harbour Road", *bbk("1,1", "gra", w=AT), *f3_(3, "gra")]), ("autotext-type-less", 6, [*bbk("0,0", "gra", w=AT), *bbk("1,1", "grh", w=AT), *f3_(3, "gra"), "p:4", "k:End", "t:grh", "k:F3"]),
+           ("make-a-quick-part", 5, [*bbk("0,2", "Closing", c="Letters"), *putq(4, "Closing")]), ("make-a-quick-part", 6, [*bbk("0,1", "Quiet hours", c="Agreements", d="Heading and rule", o="para"), *putq(2, "Quiet hours")]),
+           ("the-building-blocks-organizer", 5, [*edt("aa", n="Pet rule", c="Agreements"), *dele("Closing 2019"), *putq(2, "Pet rule")]), ("the-building-blocks-organizer", 6, [*edt("gra", g="AutoText"), *edt("Closing", c="Letters"), *dele("Test"), *putq(1, "Closing")]),
+           ("headers-covers-watermarks", 5, [*edt("GR Header", g="Headers"), "p:0", "c:bbhead", "b:GR Header", "c:bbmark", "b:Remove"]), ("headers-covers-watermarks", 6, [*bbk("0,0", "GR Header", "bbhead", "Save Selection", c="Gannet Row"), *bbk("1,1", "GR Sample", "bbmark", "Save Selection", c="Gannet Row"), "row:0,1", "k:Delete", "k:Delete", "c:bbhead", "b:GR Header", "c:bbmark", "b:GR Sample"]),
+           ("share-quick-parts-in-a-template", 5, edt("Closing", s="company.dotx")), ("share-quick-parts-in-a-template", 6, ["c:attach", "f:file=company.dotx", "B:OK", *bbk("0,1", "Rent day", c="Agreements", s="company.dotx"), *putq(2, "Pet rule")]),
+           ("section-6-quiz-and-project", 6, [*bbk("0,0", "gca", w=AT, s="ginger-cat.dotx"), *bbk("1,1", "Food", c="Care", s="ginger-cat.dotx", o="para"), *bbk("3,4", "Goodbye", c="Letters", s="ginger-cat.dotx"), *edt("x", n="Vet", c="Care", s="ginger-cat.dotx"), *dele("Closing 2020"), *putq(8, "Goodbye"), *putq(7, "Food"), *save("LETTER TO MR SATO")])]
 # next section
 ONLY = next((x[1:] for x in argv if x.startswith("=")), "")
 async def main():

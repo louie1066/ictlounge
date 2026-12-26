@@ -197,6 +197,33 @@ def t_serif(x, y, s, size):
     return text(x, y, s, size, bold=True).replace("<text ", '<text font-family="Georgia, serif" ', 1)
 
 
+def block3d(x, y, w, h, s, c, size=20):
+    return [rect(x + 8, y + 8, w, h, c[1], c[1], 1, 8), rect(x, y, w, h, c[0], c[1], 3, 8), text(x + w / 2, y + h / 2 + size * 0.36, s, size, bold=True)]
+
+
+def section_6():
+    pic("section-6-building-blocks", "Four building blocks: address, rent clause, closing and logo line. They go into a letter", [
+        *block3d(18, 24, 170, 54, "Address", BLUE), *block3d(18, 98, 170, 54, "Pet rule", GREEN), *block3d(18, 172, 170, 54, "Closing", AMBER), *block3d(18, 246, 170, 54, "Header", PURPLE), arrow(206, 160, 254, 160), sheet(268, 20, 188, 296, True), rect(282, 34, 160, 24, "#ede9fe", PURPLE[1], 2, 3), rect(282, 68, 100, 42, "#dbeafe", WB, 2, 3), *rows(282, 128, 160, 2, 20), rect(282, 166, 160, 48, "#dcfce7", GREEN[1], 2, 3), *rows(282, 232, 160, 1), rect(282, 252, 110, 42, "#fef3c7", AMBER[1], 2, 3)])
+    write("autotext-f3", "Type the short name gra and press F3. Word replaces it with the full address", [
+        head("Three letters, and F3"), sheet(30, 76, 250, 200, True), left(50, 126, "Our office:", 24), left(50, 168, "gra", 28, bold=True, fill=WB), line(98, 146, 98, 174, INK, 3), rect(296, 144, 74, 60, "#e2e8f0", INK, 3, 8), text(333, 184, "F3", 28, bold=True), arrow(378, 174, 400, 174), sheet(410, 76, 210, 200, True), left(424, 126, "Our office:", 24), left(424, 164, "Gannet Row", 22, bold=True, fill=WB), left(424, 192, "Homes,", 22, bold=True, fill=WB), left(424, 220, "3 Harbour Road", 22, bold=True, fill=WB),
+        *card(24, 300, 284, 120, GREEN, "Good names", "short, and not a real", "word: gra, grclose"), *card(332, 300, 284, 120, RED, "Bad names", "\u201cthe\u201d or \u201crent\u201d: you type", "them all the time")])
+    write("quick-part-settings", "The box for a new building block asks for name, gallery, category, description, save in and options", [
+        head("Five questions about a block"), *window(24, 60, 330, 400, "Create New Building Block"), *[q for k, (a, b) in enumerate((("Name", "Pet rule"), ("Gallery", "Quick Parts"), ("Category", "Agreements"), ("Save in", "company.dotx"), ("Options", "own paragraph"))) for q in (left(40, 128 + k * 62, a, 19, bold=True), rect(140, 106 + k * 62, 196, 34, "#ffffff", LINE, 2, 4), left(150, 130 + k * 62, b, 19))],
+        *[q for k, (a, c) in enumerate((("What do I type?", BLUE), ("In which menu?", GREEN), ("In which group?", AMBER), ("Who can use it?", PURPLE), ("How does it go in?", RED))) for q in (arrow(384, 123 + k * 62, 346, 123 + k * 62), *pill(390, 102 + k * 62, 230, a, c, 20, 44))]])
+    write("building-blocks-organizer", "The Organizer lists all blocks. You can insert, edit the properties of, or delete a block", [
+        head("All blocks in one list"), *window(24, 62, 592, 280, "Building Blocks Organizer"), *grid(44, 112, [150, 150, 140, 112], [["Name", "Gallery", "Category", "Template"], ["Closing", "Quick Parts", "Letters", "company"], ["gra", "AutoText", "General", "Normal"], ["Old closing", "Quick Parts", "General", "Normal"]], 18, 38), *button(44, 286, 100, "Insert", False, 18, 38), *button(158, 286, 170, "Edit Properties", False, 18, 38), *button(342, 286, 100, "Delete", False, 18, 38), *button(500, 286, 96, "Close", True, 18, 38),
+        *card(24, 358, 284, 106, BLUE, "Edit Properties", "changes the name or the", "place, not the text"), *card(332, 358, 284, 106, GREEN, "New text for a block?", "Save it again with the", "same name.", tsize=21)])
+    write("blocks-for-pages", "Three galleries for whole pages: header, cover page and watermark", [
+        head("Blocks that know their place"), *[q for k, (t, c, a, b) in enumerate((("Header", BLUE, "goes to the top", "of every page"), ("Cover Page", GREEN, "comes before", "page 1"), ("Watermark", AMBER, "is behind the", "text"))) for q in (box(20 + k * 206, 62, 190, 360, c, rx=10), text(115 + k * 206, 94, t, 23, bold=True), sheet(48 + k * 206, 110, 134, 190), text(115 + k * 206, 338, a, 20), text(115 + k * 206, 364, b, 20))],
+        rect(58, 122, 114, 24, "#dbeafe", WB, 2, 3), *rows(58, 166, 114, 5, 24), rect(264, 122, 114, 166, GREEN[1], GREEN[1], 1, 3), text(321, 196, "House", 24, bold=True, fill="#ffffff"), text(321, 224, "rules", 24, bold=True, fill="#ffffff"), *rows(470, 132, 114, 6, 26), text(527, 216, "DRAFT", 34, bold=True, fill="#b45309"), text(320, 458, "They are building blocks too, so you can make your own.", 20, bold=True)])
+    write("share-blocks", "A block saved in Normal.dotm is only on your computer. A block saved in the company template is for everybody who uses the template", [
+        head("Who can use this block?"), *[q for k, (t, c, who, say) in enumerate((("Normal.dotm", RED, 1, "only me"), ("company.dotx", GREEN, 3, "everybody with this template"))) for q in (box(24, 66 + k * 176, 592, 160, c, rx=10), *pill(44, 118 + k * 176, 190, t, PURPLE, 21, 56), arrow(244, 146 + k * 176, 300, 146 + k * 176), *[z for n in range(who) for z in person(350 + n * 90, 100 + k * 176)], left(320, 212 + k * 176, say, 20, bold=True))], *card(24, 416, 592, 54, BLUE, "Choose the template in the box Save in.", tsize=21)])
+
+
+def person(x, y):
+    return [rect(x - 13, y - 8, 26, 26, "#fde68a", INK, 3, 13), rect(x - 26, y + 22, 52, 48, "#93c5fd", INK, 3, 12)]
+
+
 n = 1
 while f"section_{n}" in globals() and globals()[f"section_{n}"].__module__ == __name__:   # every import draws the pictures again: they are always the same
     globals()[f"section_{n}"]()

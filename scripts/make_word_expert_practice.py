@@ -175,6 +175,26 @@ def themed(doc, pairs, f):
             at.addprevious(shd) if at is not None else pr.append(shd)
 
 
+def section_6():
+    d, f = step(6, "section-6-quiz-and-project")
+    X.build(page_of(d), "Letter to Mr Sato", "cat-boarding-letter.docx")
+
+    def blocks(doc, pairs):
+        doc.add_page_break()
+        doc.add_heading("The building blocks in ginger-cat.dotx", 2)
+        l = [b for b in f["jobs"]["bb"]]
+        t = doc.add_table(rows=1, cols=5)
+        t.style = "Table Grid"
+        for c, w in zip(t.rows[0].cells, ("Name", "Gallery", "Category", "Options", "Text")):
+            c.text = ""
+            c.paragraphs[0].add_run(w).bold = True
+        for b in l:
+            for c, w in zip(t.add_row().cells, (b["n"], b["g"], b["c"], {"here": "Insert content only", "para": "Insert content in its own paragraph"}[b["o"]], "\n".join(q["t"] for q in b["p"]))):
+                c.text = w
+        doc.add_paragraph("The block x is Vet now. Closing 2020 is deleted.")
+    X.build(page_of(f), "Letter to Mr Sato (model answer)", "section-6-model-answer.docx", blocks)
+
+
 def protect(doc, kind):
     """Restrict Editing with no password."""
     X.protect_forms(doc)

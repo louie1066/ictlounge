@@ -38,3 +38,7 @@
 .is-theme .wd-tc-a3:not([class*="wd-c-"]), .is-theme .wd-tc-a3.wd-c-auto { color: var(--th-a3); }
 .is-theme .wd-tc-hl:not([class*="wd-c-"]), .is-theme .wd-tc-hl.wd-c-auto { color: var(--th-hl); }
 .wd-th-row { display: inline-flex; align-items: center; gap: 0.4rem; margin-left: 0.4rem; font-size: 0.85rem; } .wd-th-sw { width: 1.5rem; height: 1.5rem; border: 1px solid #64748b; border-radius: 4px; }
+
+/* Building blocks */
+.wd-bb-see { max-width: 34rem; padding: 0.4rem 0.6rem; border-left: 3px solid #185abd; background: #f1f5f9; color: #1f1f1f; }
+.has-wm .wd-app .wd-sheet::after { content: var(--wd-wm); position: absolute; inset: 0; display: grid; place-items: center; transform: rotate(-35deg); font: 700 4rem Arial, sans-serif; color: rgba(100, 116, 139, 0.28); pointer-events: none; }

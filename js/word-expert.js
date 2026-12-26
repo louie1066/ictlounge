@@ -11,6 +11,7 @@
    4. Styles and page layout: "xstyles" (paragraph, character and linked styles, Based on, next style, page rules), "tstyle" (table styles), "organizer" (with "from": {"company.docx": {"styles"}}), "hyph" (with "hy": {"documentation": "doc|u|men|ta|tion"}, "slim": true),
       "linenos", "suppress" (this paragraph has no line number, or no hyphens)
    5. One look for every document: "themes" (Themes, Colors, Fonts; with "from": {"company.docx": {"theme": {name, c, f, cset, fset}}} also Browse for Themes), "tlook" (theme colors and fonts for words), "ssets" (style sets), "attach" (Document Template, with "from": {"company.dotx": {"styles"}})
+   6. Building blocks: "blocks" (Quick Parts, AutoText, F3, Building Blocks Organizer; "jobs": {"bb": [...]}, "bbfiles": more templates to save in), "galleries" (Header, Cover Page and Watermark galleries)
       "words": {"es": "Hola casa", "none": "GR-204"}: words of the page that are not English. A word with the wrong proofing language has a red line. "trans": {sentence: translation} */
 (function () {
   "use strict";
@@ -930,7 +931,7 @@
         b.btn("OK", true, function () {
           var n = f.value, a = b.get.auto.checked, s = from[n] && from[n].styles; b.close();
           if (a && s) { p.keep(copyStyles(env.paras, s, Object.keys(s))); }
-          jobs().tpl = { f: n, auto: a }; if (a && s) { jobs().tplup = n; }
+          jobs().tpl = { f: n, auto: a }; if (from[n] && from[n].blocks) { jobs().bb = from[n].blocks.reduce(function (l, x) { return X.saveBlock(l, x); }, jobs().bb || []); } if (a && s) { jobs().tplup = n; }
           p.did("This document belongs to " + n + " now." + (a && s ? " Its styles are updated." : s ? " The styles did not change: the box for the update has no tick." : ""));
         });
         b.btn("Cancel", false, b.close);
@@ -954,5 +955,113 @@
   };
   // A saved style set that was made from one of Word's sets
   MORE.checks.set_like = function (c, paras, ex) { var s = ex.jobs && ex.jobs.ss && ex.jobs.ss[c.name], w = SSETS[c.like], P = function (f) { return JSON.stringify(W.readPara(f)); }, L = function (l) { var o = K.readLook(l); return JSON.stringify(Object.keys(o).sort().map(function (k) { return [k, o[k]]; })); }; return !s ? "has no style set " + q2(c.name) + " yet" : s.h1 && L(s.h1.l) === L(w.h1[0]) && P(s.h1.f) === P(w.h1[1]) ? "" : "has a style set " + c.name + " with other headings"; };
+  /* ---------- 6. Building blocks (Section 6) ----------
+     jobs.bb: [{n: name, g: gallery, c: category, d: description, s: template, o: how (here, para, page), p: [paragraphs], part: only a part of a paragraph}]. jobs.wm: the words of the watermark. jobs.f3: how many times a name and F3 were used */
+  var GALS = ["Quick Parts", "AutoText", "Cover Pages", "Footers", "Headers", "Tables", "Watermarks"], HOWS = { here: "Insert content only", para: "Insert content in its own paragraph", page: "Insert content in its own page" };
+  function blockText(b) { return b.p.map(function (q) { return q.t; }).join(" / "); }
+  function takeBlock(paras, s) {   // the selection as the content of a block
+    var f = K.find(paras, s.a), z = K.find(paras, s.b), part = f.i === z.i && !(f.o === 0 && z.o === paras[z.i].t.length), l = K.copy(paras.slice(f.i, z.i + 1));
+    if (part) { setP(l[0], l[0].t.slice(f.o, z.o), W.unpack(l[0]).slice(f.o, z.o)); delete l[0].f; }
+    return { p: l.map(function (q) { return JSON.parse(JSON.stringify(q)); }), part: part };
+  }
+  function putBlock(paras, pos, b, len) {   // the paragraphs with the block at pos. len: so many letters before pos go (the name that was typed). {paras, at}
+    var f = K.find(paras, pos), out = K.copy(paras), q = out[f.i], ls = W.unpack(q), from = f.o - (len || 0), add = K.copy(W.startParas({ paras: b.p })), base = 0, k;
+    for (k = 0; k < f.i; k++) { base += out[k].t.length + 1; }
+    if (len) { setP(q, q.t.slice(0, from) + q.t.slice(f.o), ls.slice(0, from).concat(ls.slice(f.o))); ls = W.unpack(q); }
+    if (b.g === "Headers" || b.g === "Footers") { return { paras: W.setPage(K.withStyles(out, paras.styles), function (g) { g[b.g === "Headers" ? "h" : "f"] = [b.p[0].t, "left"]; }), at: base + from }; }
+    if (b.g === "Cover Pages") { out.splice.apply(out, [0, 0].concat(add, [K.para("\f")])); return { paras: K.withStyles(out, paras.styles), at: 0 }; }
+    if (b.part && b.o !== "para") { setP(q, q.t.slice(0, from) + add[0].t + q.t.slice(from), ls.slice(0, from).concat(W.unpack(add[0]), ls.slice(from))); return { paras: K.withStyles(out, paras.styles), at: base + from + add[0].t.length }; }
+    if (b.o === "page") { add = [K.para("\f")].concat(add, [K.para("\f")]); }
+    out.splice.apply(out, [q.t.trim() ? f.i + 1 : f.i, q.t.trim() ? 0 : 1].concat(add));
+    if (q.t.trim()) { base += q.t.length + 1; }
+    return { paras: K.withStyles(out, paras.styles), at: base + add.reduce(function (n, x) { return n + x.t.length + 1; }, -1) };
+  }
+  X.takeBlock = takeBlock; X.putBlock = putBlock;
+  X.block = function (paras, name, from, to, set) {   // for scripts: a block from whole lines (their first words), or from words in one line
+    var a = -1, z = -1, at = 0, r;
+    paras.forEach(function (q) { if (a < 0 && q.t.indexOf(from) === 0) { a = at; } if (q.t.indexOf(to || from) === 0) { z = at + q.t.length; } at += q.t.length + 1; });
+    if (set && set.words) { at = 0; paras.forEach(function (q) { var i = q.t.indexOf(set.words); if (i >= 0) { a = at + i; z = a + set.words.length; } at += q.t.length + 1; }); }
+    r = takeBlock(paras, { a: a, b: z });
+    return Object.assign({ n: name, g: "Quick Parts", c: "General", d: "", s: "Building Blocks.dotx", o: "here" }, set && set.is, r);
+  };
+  X.saveBlock = function (list, b) { return (list || []).filter(function (x) { return !(x.n === b.n && x.g === b.g && x.c === b.c); }).concat([b]); };
+
+  part(function (p) {
+    var env = p.env, has = p.has, jobs = p.jobs, r, on = false;
+    function files() { return ["Building Blocks.dotx", "Normal.dotm"].concat(env.cfg.bbfiles || []); }
+    function all() { return jobs().bb || []; }
+    function add(b, len) {
+      var x;
+      p.sel();
+      if (b.g === "Watermarks") { jobs().wm = b.p[0].t; p.did("The watermark is behind the text of every page."); return; }
+      x = putBlock(env.paras, env.sel.a, b, len); p.keep(x.paras, "Word put in the building block " + b.n + "."); env.sel = { a: x.at, b: x.at }; env.showSel();
+    }
+    function fields(b) { return [{ k: "n", label: "Name", type: "text", v: b.n }, { k: "g", label: "Gallery", type: "pick", v: b.g, opts: GALS.map(function (g) { return [g, g]; }) }, { k: "c", label: "Category", type: "text", v: b.c }, { k: "d", label: "Description", type: "text", v: b.d }, { k: "s", label: "Save in", type: "pick", v: b.s, opts: files().map(function (g) { return [g, g]; }) }, { k: "o", label: "Options", type: "pick", v: b.o, opts: Object.keys(HOWS).map(function (k) { return [k, HOWS[k]]; }) }]; }
+    function ok(v) { return !v.n.trim() ? "Type a name." : !v.c.trim() ? "Type a category. Word's own category is General." : ""; }
+    function make(gal) {
+      p.sel();
+      if (env.sel.a === env.sel.b) { env.say("Select the text first. Then save it as a building block.", true); return; }
+      var x = takeBlock(env.paras, env.sel), first = x.p.map(function (q) { return q.t.trim(); }).filter(Boolean)[0] || "";
+      p.form("Create New Building Block", fields({ n: first.split(" ").slice(0, 2).join(" "), g: gal, c: "General", d: "", s: gal === "AutoText" ? "Normal.dotm" : files()[0], o: "here" }), function (v) {
+        var b = { n: v.n.trim(), g: v.g, c: v.c.trim(), d: v.d.trim(), s: v.s, o: v.o, p: x.p, part: x.part }, n = all().length;
+        jobs().bb = X.saveBlock(all(), b);
+        p.did(jobs().bb.length === n ? "Word asks: redefine the building block entry? We say Yes. " + b.n + " has the new content." : "The building block " + b.n + " is in the gallery " + b.g + ".");
+      }, { check: ok });
+    }
+    function f3() {   // the letters before the cursor are the name of a block
+      p.sel();
+      var f = K.find(env.paras, env.sel.a), t = env.paras[f.i].t.slice(0, f.o), b = all().filter(function (x) { return t.length >= x.n.length && t.slice(-x.n.length).toLowerCase() === x.n.toLowerCase() && !/[\p{L}\p{N}]/u.test(t.charAt(t.length - x.n.length - 1)); }).sort(function (x, y) { return y.n.length - x.n.length; })[0];
+      if (!b) { env.say("The letters before the cursor are not the name of a building block.", true); return; }
+      jobs().f3 = (jobs().f3 || 0) + 1; add(b, b.n.length);
+    }
+    function organizer() {
+      var b = p.box("Building Blocks Organizer"), list = b.pick("bb", "Building blocks (name, gallery, category, template)", [], undefined, 8), see = b.add(el("p", "wd-bb-see")), sure = "";
+      function show() { var x = all()[+list.value]; see.textContent = x ? "Preview: " + blockText(x) + (x.d ? " (" + x.d + ")" : "") : ""; sure = ""; b.msg(""); }
+      function fill(n) { var l = all().map(function (x, k) { return [String(k), [x.n, x.g, x.c, x.s].join("  |  ")]; }).sort(function (x, y) { return x[1].toLowerCase() < y[1].toLowerCase() ? -1 : 1; }); b.fill(list, l, n === undefined ? l[0] && l[0][0] : String(n)); show(); }
+      function now() { var x = all()[+list.value]; if (!x || list.selectedIndex < 0) { b.msg("Choose a building block."); return null; } return x; }
+      list.addEventListener("change", show); fill();
+      b.btn("Insert", false, function () { var x = now(); if (x) { b.close(); add(x); } });
+      b.btn("Edit Properties...", false, function () {
+        var x = now(), k = +list.value;
+        if (!x) { return; }
+        b.close();
+        p.form("Modify Building Block", fields(x), function (v) { var l = all().slice(); l[k] = Object.assign({}, x, { n: v.n.trim(), g: v.g, c: v.c.trim(), d: v.d.trim(), s: v.s, o: v.o }); jobs().bb = l; p.did("The building block " + v.n.trim() + " has new properties. Its content is the same."); }, { check: ok });
+      });
+      b.btn("Delete", false, function () { var x = now(), k = +list.value; if (!x) { return; } if (sure !== x.n) { sure = x.n; b.msg("Are you sure you want to delete " + x.n + "? Click Delete again. The text on the page stays."); return; } jobs().bb = all().filter(function (y, i) { return i !== k; }); p.env.changed(); fill(); b.msg(x.n + " is deleted."); });
+      b.btn("Close", true, b.close);
+    }
+    if (has("blocks")) {
+      r = p.row("Insert");
+      p.menu(r, "qparts", "Quick Parts", function () {
+        return all().filter(function (b) { return b.g === "Quick Parts"; }).map(function (b) { return { label: b.n + " (" + b.c + ")", go: function () { add(b); } }; }).concat(all().filter(function (b) { return b.g === "AutoText"; }).map(function (b) { return { label: "AutoText: " + b.n, go: function () { add(b); } }; }), [
+          { label: "Save Selection to AutoText Gallery...", stay: true, go: function () { make("AutoText"); } }, { label: "Building Blocks Organizer...", stay: true, go: organizer }, { label: "Save Selection to Quick Part Gallery...", stay: true, go: function () { make("Quick Parts"); } }]);
+      });
+      p.button(r, "f3", "F3", f3);
+    }
+    if (has("galleries")) {
+      r = p.row("Pages, Header and Footer");
+      [["bbhead", "Header", "Headers"], ["bbcover", "Cover Page", "Cover Pages"], ["bbmark", "Watermark", "Watermarks"]].forEach(function (g) {
+        p.menu(r, g[0], g[1], function () { return all().filter(function (b) { return b.g === g[2]; }).map(function (b) { return { label: b.n + " (" + b.c + ")", go: function () { add(b); } }; }).concat(g[2] === "Watermarks" ? [{ label: "Remove Watermark", go: function () { delete jobs().wm; p.did("There is no watermark."); } }] : [], [{ label: "Save Selection to " + g[1] + " Gallery...", stay: true, go: function () { make(g[2]); } }]); });
+      });
+    }
+    return function () {
+      if (has("blocks") && !on && env.page) { on = true; env.page.addEventListener("keydown", function (e) { if (e.key === "F3" && !e.altKey) { e.preventDefault(); f3(); } else if (e.key === "F3") { e.preventDefault(); make("Quick Parts"); } }); }
+      if (has("galleries")) { env.root.classList.toggle("has-wm", !!jobs().wm); env.root.style.setProperty("--wd-wm", '"' + String(jobs().wm || "").replace(/["\\]/g, "") + '"'); }
+    };
+  });
+  // A building block with this name: "is": {g, c, s, o, d}, "says": texts that it must have, "lacks": texts that it must not have, "gone": it is deleted
+  MORE.checks.block = function (c, paras, ex) {
+    var b = (ex.jobs && ex.jobs.bb || []).filter(function (x) { return x.n.toLowerCase() === c.name.toLowerCase(); }), x = b[0], bad = "", N = { g: "in the gallery", c: "in the category", s: "saved in", o: "with the option", d: "with the description" }, t;
+    if (c.gone) { return x ? "still has the building block " + q2(c.name) : ""; }
+    if (!x) { return "has no building block " + q2(c.name) + " yet"; }
+    if (b.length > 1) { return "has two building blocks with the name " + q2(c.name); }
+    Object.keys(c.is || {}).some(function (k) { if (x[k] === c.is[k]) { return false; } bad = "has " + x.n + " " + N[k] + " " + (k === "o" ? q2(HOWS[x.o]) : x[k] || "(empty)"); return true; });
+    if (bad) { return bad; }
+    t = blockText(x); (c.says || []).some(function (w) { if (t.indexOf(w) >= 0) { return false; } bad = "has " + x.n + " without " + q2(w); return true; });
+    (c.lacks || []).some(function (w) { if (bad || t.indexOf(w) < 0) { return false; } bad = "has " + x.n + " with " + q2(w); return true; });
+    return bad;
+  };
+  // The header ("on": "h") or footer ("f") of the pages
+  MORE.checks.page_head = function (c, paras) { var t = W.setupOf(paras)[c.on || "h"][0].trim(); return t === c.is ? "" : t ? "has " + q2(t) + " in the " + (c.on === "f" ? "footer" : "header") : "has nothing in the " + (c.on === "f" ? "footer" : "header"); };
   /* next part */
 }());
