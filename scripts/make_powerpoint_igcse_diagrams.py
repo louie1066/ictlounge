@@ -549,6 +549,85 @@ def section_5():
     write("a-hidden-slide", "On the left, a slide list with slides 1 to 5. The number 4 has a line through it. On the right, the slide show goes from slide 3 to slide 5, so nobody sees slide 4. Your evidence: the line through the 4, and the last slide is still 5", p)
 
 
+LINK = "#0563c1"
+
+
+def linked(x, y, before, words, after="", size=21, anchor="start"):   # a line with blue, underlined words
+    return f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}" fill="{INK}" xml:space="preserve">{before}<tspan fill="{LINK}" text-decoration="underline" font-weight="700">{words}</tspan>{after}</text>'
+
+
+def pointer(x, y):
+    return f'<path d="M{x} {y}l0 30l8 -7l7 15l8 -4l-7 -14l11 -1z" fill="#ffffff" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+
+
+def sun(cx, cy, r, fill="#156082"):
+    p = [f'<circle cx="{cx}" cy="{cy}" r="{r * 0.5}" fill="{fill}"/>']
+    for k in range(8):
+        a = k * math.pi / 4
+        p.append("<path d=\"M" + "L".join(f"{cx + r * q * math.sin(a + d):.1f} {cy - r * q * math.cos(a + d):.1f}" for q, d in ((1, 0), (0.62, 0.24), (0.62, -0.24))) + f"Z\" fill=\"{fill}\"/>")
+    return "".join(p)
+
+
+def home(x, y, w=64):
+    c, m, g = x + w / 2, y + w / 2, w * 0.28
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{w}" fill="#156082"/><path d="M{c} {m - g}L{c - g} {m}h{g * 0.3}v{g}h{g * 1.4}v{-g}h{g * 0.3}z" fill="#ffffff"/>'
+
+
+def section_6():
+    # Course page picture
+    write("section-6-links-and-buttons", "A slide with a blue link and a home button. An arrow goes from the link to another slide", [
+        rect(14, 24, 270, 190, line=PP, sw=5), left(32, 66, "Our courses", 27, bold=True), linked(32, 112, "Try the ", "bread course", size=22), left(32, 146, "or bake a cake", 22), home(212, 146, 52), pointer(238, 106),
+        f'<path d="M150 218V268H232" fill="none" stroke="{LINE}" stroke-width="5"/>', arrow("M230 268H278", width=5), rect(290, 196, 176, 126, sw=4), left(306, 236, "Bread", 26, bold=True), left(306, 272, "Four evenings", 20)], h=340, w=480)
+
+    # 1. Where a link can go
+    p = [text(320, 34, "Where can a link go?", size=26, bold=True), rect(14, 172, 200, 136, line=PP, sw=4), left(30, 206, "Contact", 22, bold=True), linked(30, 244, "", "Click here", size=22), pointer(116, 244)]
+    for k, (t, a, col) in enumerate((("Another slide", "Place in This Document", BLUE), ("A file", "Existing File or Web Page", AMBER), ("A website", "Existing File or Web Page", AMBER), ("A new email", "E-mail Address", GREEN))):
+        y = 54 + k * 104
+        p += [box(312, y, 314, 90, col, rx=12), left(330, y + 38, t, 24, bold=True), left(330, y + 70, a, 20), arrow(f"M220 {206 + k * 22}L302 {y + 46}", width=4)]
+    write("four-places-for-a-link", "A link on a slide can go to four places. Another slide: choose Place in This Document. A file or a website: choose Existing File or Web Page. A new email: choose E-mail Address", p)
+
+    # 2. Why a link breaks
+    p = [text(320, 34, "The link remembers the name and the place", size=26, bold=True)]
+    folder = lambda x, y, name: [f'<path d="M{x} {y + 18}h70l14 16h188v118h-272z" fill="#fde68a" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/>', text(x + 136, y + 58, name, size=20, bold=True)]   # noqa: E731
+    doc = lambda x, y, name, col=LINE: [rect(x, y, 116, 50, "#ffffff", col, 3), text(x + 58, y + 32, name, size=18)]   # noqa: E731
+    for k, (t, good) in enumerate((("Together in one folder", True), ("The file has a new name", False))):
+        y = 52 + k * 208
+        p += [box(14, y, 612, 196, GREEN if good else RED, rx=12), *folder(32, y + 12, "School"), *doc(44, y + 84, "slides.pptx", PP), *doc(176, y + 84, "menu.docx" if good else "food.docx"), tick(356, y + 40, good), left(384, y + 47, t, 20 if good else 19, bold=True)]
+        p += [left(340, y + 96, "The link looks for", 20), left(340, y + 126, "menu.docx", 21, bold=True), left(340, y + 160, "and finds it." if good else "and finds nothing.", 20)]
+    write("why-a-link-breaks", "Two folders. In the first one, slides.pptx and menu.docx are together. The link looks for menu.docx and finds it. In the second one, the file has the new name food.docx. The link looks for menu.docx and finds nothing, so it is broken", p)
+
+    # 3. An email link
+    p = [text(320, 34, "A click starts a new email", size=26, bold=True), rect(14, 56, 612, 122, line=PP, sw=4), left(36, 98, "Ask us", 26, bold=True), linked(36, 142, "", "Write to the garden team", size=24), pointer(236, 142), arrow("M320 184V220", width=5),
+         rect(60, 228, 520, 238, sw=3), f'<rect x="60" y="228" width="520" height="44" fill="#334155"/>', text(320, 258, "New message", size=21, bold=True, fill="#ffffff"), left(82, 312, "To:", 21, bold=True), left(180, 312, "team@beegarden.example", 21), '<path d="M80 326H560M80 372H560" stroke="#94a3b8" stroke-width="2"/>', left(82, 358, "Subject:", 21, bold=True), left(180, 358, "My question", 21), left(82, 410, "You write the rest", 20), left(82, 440, "and send it yourself.", 20)]
+    write("a-link-to-an-email", "A click on the link Write to the garden team starts a new message. The box To has team@beegarden.example and the box Subject has My question. You write the rest and send it yourself", p)
+
+    # 4. ScreenTip
+    flower = lambda x, y: "".join(f'<ellipse cx="{x}" cy="{y - 26}" rx="15" ry="22" fill="#ec4899" transform="rotate({a} {x} {y})"/>' for a in range(0, 360, 60)) + f'<path d="M{x} {y + 14}v70" stroke="#15803d" stroke-width="8"/><circle cx="{x}" cy="{y}" r="16" fill="#facc15"/>'   # noqa: E731
+    p = [text(320, 34, "A ScreenTip says where the link goes", size=26, bold=True), rect(14, 54, 612, 250, line=PP, sw=4), left(40, 104, "Help the bees", 28, bold=True), *bullets(40, 156, ("They need flowers", "They drink water"), 22, 42), flower(470, 150), pointer(486, 170),
+         rect(396, 256, 216, 38, "#fffbeb", INK, 2), text(504, 282, "See the plants", size=20)]
+    for k, (t, a, col) in enumerate((("ScreenTip", ("For people with a mouse:", "where does it go?"), BLUE), ("Alt text", ("For people who cannot see:", "what is in the picture?"), GREEN))):
+        x = 14 + k * 316
+        p += [box(x, 322, 296, 144, col, rx=12), text(x + 148, 358, t, size=24, bold=True), text(x + 148, 398, a[0], size=20), text(x + 148, 430, a[1], size=20)]
+    write("a-screentip", "The mouse rests on a picture of a flower, and a small label says See the plants. This is a ScreenTip: it tells people with a mouse where the link goes. Alt text is something else: it tells people who cannot see what is in the picture", p)
+
+    # 5. Action buttons
+    p = [text(320, 34, "Any shape can be a button", size=26, bold=True)]
+    tri = lambda x, y, right: f'<rect x="{x}" y="{y}" width="64" height="64" fill="#156082"/><path d="M{x + (20 if right else 44)} {y + 14}v36L{x + (48 if right else 16)} {y + 32}z" fill="#ffffff"/>'   # noqa: E731
+    star = lambda cx, cy, r: '<path d="M' + "L".join(f"{cx + r * (1 if k % 2 == 0 else 0.42) * math.sin(k * math.pi / 5):.1f} {cy - r * (1 if k % 2 == 0 else 0.42) * math.cos(k * math.pi / 5):.1f}" for k in range(10)) + 'Z" fill="#156082"/>'   # noqa: E731
+    p += [box(14, 52, 302, 210, BLUE, rx=12), text(165, 86, "Ready-made", size=22, bold=True), tri(40, 104, False), tri(133, 104, True), home(226, 104), text(72, 194, "Back", size=19), text(165, 194, "Next", size=19), text(258, 194, "Home", size=19), text(165, 238, "Shapes > Action Buttons", size=20)]
+    p += [box(324, 52, 302, 210, AMBER, rx=12), text(475, 86, "Your own shape", size=22, bold=True), sun(400, 146, 46), star(550, 150, 46), text(475, 238, "Shape, then Insert > Action", size=20)]
+    p += [rect(60, 280, 520, 186, sw=3), '<rect x="60" y="280" width="520" height="42" fill="#334155"/>', text(320, 309, "Action Settings", size=21, bold=True, fill="#ffffff"), f'<circle cx="92" cy="358" r="11" fill="#ffffff" stroke="{INK}" stroke-width="3"/><circle cx="92" cy="358" r="5" fill="{INK}"/>', left(116, 365, "Hyperlink to:", 22, bold=True), rect(116, 382, 400, 44, "#ffffff", LINE, 2), left(132, 411, "First Slide", 21), f'<path d="M488 398l9 11l9 -11" fill="none" stroke="{INK}" stroke-width="3"/>', left(116, 452, "Pick the slide that the task names.", 19)]
+    write("action-buttons-and-shapes", "On the left, ready-made action buttons: Back, Next and Home, from Shapes, Action Buttons. On the right, your own shapes: a sun and a star. Draw the shape, then choose Insert, Action. Under them, the Action Settings box with Hyperlink to: First Slide", p)
+
+    # 6. Test
+    p = [text(320, 34, "Click every link once", size=26, bold=True)]
+    for k, (t, a, b, col) in enumerate((("1. Start the show", "Links do not work", "while you edit.", BLUE), ("2. Click", "Does it go to", "the right place?", GREEN), ("3. Repair", "Edit Link: a new place", "Remove Link: words stay", AMBER))):
+        y = 52 + k * 140
+        p += [box(14, y, 612, 130, col, rx=12), left(34, y + 42, t, 24, bold=True), left(34, y + 78, a, 21), left(34, y + 106, b, 21), rect(330, y + 13, 280, 104, "#ffffff", LINE, 3)]
+    p += [play(470, 117, 32), linked(348, 262, "", "park rules", size=22), pointer(420, 262), tick(508, 256, True), tick(562, 256, False), rect(348, 354, 244, 36, "#e2e8f0", LINE, 2), left(364, 379, "Edit Link", 21), rect(348, 394, 244, 36, "#ffffff", LINE, 2), left(364, 419, "Remove Link", 21)]
+    write("test-every-link", "Three steps. 1, start the show, because links do not work while you edit. 2, click: does the link go to the right place? 3, repair: Edit Link gives it a new place, and Remove Link takes it away while the words stay", p)
+
+
 section_1()
 section_2()
 section_2b()
@@ -556,5 +635,6 @@ section_3()
 section_4()
 section_4b()
 section_5()
+section_6()
 if __name__ == "__main__":
     print("wrote", len(ALT), "diagrams to", OUT)

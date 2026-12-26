@@ -128,6 +128,7 @@
       else if (/^c:/.test(x) && COLOURS[v]) { o.c = v; }
       else if (/^h:/.test(x) && HIGHLIGHTS[v]) { o.h = v; }
       else if (/^p:/.test(x) && readPic(v)) { o.pic = writePic(readPic(v)); }
+      else if (/^ln:[\w.%~!-]+$/.test(x)) { o.ln = x.slice(3); }   // a link on a slide: PowerPoint for IGCSE ICT (js/powerpoint-igcse.js, part 6)
       else if (MORE) { MORE.readLook(o, x); }
     });
     return o;
@@ -142,13 +143,14 @@
     if (o.h && !(own && o.h === "none")) { out.push("h:" + o.h); }
     if (o.v) { out.push(o.v); }
     if (MORE) { MORE.writeLook(o, out); }
+    if (o.ln) { out.push("ln:" + o.ln); }
     if (o.pic) { out.push("p:" + o.pic); }
     return out.join(" ");
   }
   var TIDY = {};
   function tidy(l) { if (!l) { return ""; } if (!(l in TIDY)) { TIDY[l] = writeLook(readLook(l)); } return TIDY[l]; }
   function lookClass(l) {   // the classes in css/styles.css that draw a look
-    return l ? l.split(" ").filter(function (x) { return x.indexOf("p:"); }).map(function (x) { return LOOKS.indexOf(x) >= 0 ? "wd-look wd-look-" + x : "wd-" + x.replace(":", "-"); }).join(" ") : "";
+    return l ? l.split(" ").filter(function (x) { return x.indexOf("p:"); }).map(function (x) { return LOOKS.indexOf(x) >= 0 ? "wd-look wd-look-" + x : x.indexOf("ln:") ? "wd-" + x.replace(":", "-") : "wd-ln"; }).join(" ") : "";
   }
   function formatOf(l) {   // what a look comes to: every format, with the page's own where the look says nothing
     var o = readLook(l), b = BASE[o.base] || {};
@@ -158,7 +160,7 @@
   }
   function changeLook(l, set) {   // set: {b: true, s: 16, v: ""...}. {clear: true} leaves only the highlight, as Word does
     var o = readLook(l);
-    if (set.clear) { return writeLook({ h: o.h, pic: o.pic, lk: o.lk, bm: o.bm }); }
+    if (set.clear) { return writeLook({ h: o.h, pic: o.pic, lk: o.lk, bm: o.bm, ln: o.ln }); }
     Object.keys(set).forEach(function (k) { o[k] = set[k]; });
     return writeLook(o);
   }
