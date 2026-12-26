@@ -463,11 +463,280 @@ def section_4b():   # lessons 5 to 7
     write("chart-mark-check", "A finished slide with a column chart on the left and three bullets on the right. Under it are four checks. The chart is on the side that the task says. No words are covered. No word is cut in two. All labels are fully visible", p)
 
 
+def inset(drawing, x, y, w, h):   # a picture of scripts/make_powerpoint_igcse_media.py inside a diagram
+    return re.sub(r'^<svg [^>]*?viewBox="([^"]+)"[^>]*>', rf'<svg x="{x}" y="{y}" width="{w}" height="{h}" viewBox="\1">', drawing)
+
+
+def bullets(x, y, points, size=20, step=32):
+    return [left(x, y + k * step, "\u2022 " + t, size) for k, t in enumerate(points)]
+
+
+def play(x, y, r=20):   # a round Play button
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="#111827" stroke="#ffffff" stroke-width="3"/><path d="M{x - r * 0.32:.1f} {y - r * 0.5:.1f}L{x + r * 0.55:.1f} {y}L{x - r * 0.32:.1f} {y + r * 0.5:.1f}z" fill="#ffffff"/>'
+
+
+def thumb(x, y, n, title, on=False, cut=False, w=104, h=58):   # a slide in the slide list
+    p = [text(x + 14, y + 26, str(n), size=20, bold=True), rect(x + 32, y, w, h, "#ffffff", PP if on else LINE, 4 if on else 2), text(x + 32 + w / 2, y + h / 2 + 6, title, size=17, fill="#94a3b8" if cut else INK)]
+    return p + ([f'<path d="M{x + 1} {y + 8}L{x + 27} {y + 34}" stroke="{RED[1]}" stroke-width="4" stroke-linecap="round"/>'] if cut else [])
+
+
+def section_5():
+    from make_powerpoint_igcse_media import SPEAKER, hot_chocolate, marble_run
+    # Course page picture
+    write("section-5-sound-video-and-movement", "A slide with a video and a speaker icon, and beside it a slide list with a line through the number of slide 3", [
+        *[q for k, t in enumerate(("Start", "Video", "Rota", "Visit")) for q in thumb(6, 20 + k * 78, k + 1, t, on=k == 1, cut=k == 2, w=88, h=60)],
+        rect(146, 20, 320, 296, line=PP, sw=5), left(164, 62, "Marbles roll", 27, bold=True), inset(marble_run(1.4), 164, 82, 284, 160), play(306, 162, 26), inset(SPEAKER, 408, 258, 44, 44), *bullets(166, 278, ["Listen for the bell"], 20)], h=340, w=480)
+
+    # 1. Three kinds
+    p = [text(320, 34, "What does the task ask for?", size=26, bold=True)]
+    for k, (name, file, moves, sound, col) in enumerate((("Still image", "cup.png", False, False, BLUE), ("Animated image", "cup.gif", True, False, AMBER), ("Video clip", "run.mp4", True, True, GREEN))):
+        x = 10 + k * 210
+        p += [box(x, 52, 200, 412, col, rx=12), rect(x + 14, 66, 172, 160, "#ffffff", LINE, 2)]
+        p += [inset(marble_run(2), x + 18, 98, 164, 92), play(x + 100, 144, 20)] if k == 2 else [inset(hot_chocolate(0 if not k else 0.5), x + 36, 74, 128, 146)]
+        p += [text(x + 100, 262, name, size=22, bold=True), text(x + 100, 294, file, size=20)]
+        for j, (w, yes) in enumerate((("moves", moves), ("sound", sound))):
+            p += [tick(x + 38, 340 + j * 56, yes, 17), left(x + 62, 347 + j * 56, ("can have sound" if w == "sound" else w) if yes else "no " + w.replace("moves", "movement"), 19)]
+    write("still-animated-video", "Three cards. A still image, such as cup.png, has no movement and no sound. An animated image, such as cup.gif, moves but has no sound. A video clip, such as run.mp4, moves and can have sound", p)
+
+    # 2. Three ways to start
+    p = [text(320, 34, "How does the video start?", size=26, bold=True)]
+    hand = lambda x, y: f'<path d="M{x} {y}l0 30l8 -7l7 15l8 -4l-7 -14l11 -1z" fill="#ffffff" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'   # noqa: E731
+    for k, (name, say, col) in enumerate((("Automatically", "By itself. No click.", GREEN), ("When Clicked On", "A click on the video", AMBER), ("In Click Sequence", "A click anywhere", BLUE))):
+        y = 50 + k * 140
+        p += [box(14, y, 612, 130, col, rx=12), rect(30, y + 11, 200, 108, "#ffffff", PP, 3), left(44, y + 40, "Our run", 19, bold=True), inset(marble_run(1.2), 128, y + 30, 92, 52)]
+        p += [play(174, y + 56, 15)] if k == 0 else [hand(172, y + 54)] if k == 1 else [hand(66, y + 66)]
+        p += [left(254, y + 58, name, 25, bold=True), left(254, y + 94, say, 22)]
+    write("how-a-video-starts", "Three ways a video can start. Automatically: by itself, with no click. When Clicked On: a click on the video itself. In Click Sequence: a click anywhere on the slide", p)
+
+    # 3. The audio icon
+    p = [text(320, 34, "Where does the audio icon go?", size=26, bold=True)]
+    for k, (t, a) in enumerate((("Good", "An empty corner"), ("Not good", "It covers the words"))):
+        x = 14 + k * 316
+        p += [box(x, 54, 296, 300, GREEN if not k else RED, rx=12), rect(x + 14, 68, 268, 170, "#ffffff", LINE, 3), left(x + 30, 104, "Find the beat", 23, bold=True), *bullets(x + 30, 140, ["Listen first", "Clap with it", "Then move"], 20, 32)]
+        p += [inset(SPEAKER, x + 230, 188, 42, 42) if not k else inset(SPEAKER, x + 68, 130, 48, 48), tick(x + 40, 284, not k), left(x + 72, 292, t, 24, bold=True), left(x + 30, 330, a, 21)]
+    p += [box(14, 370, 612, 96, BLUE, rx=12), text(320, 408, "Hide During Show hides the icon.", size=22, bold=True), text(320, 442, "Use it only if the sound starts automatically.", size=21)]
+    write("place-for-the-audio-icon", "Two slides with an audio icon. On the good slide, the icon is in an empty corner. On the other slide, it covers the words of a bullet. Under them: Hide During Show hides the icon, so use it only if the sound starts automatically", p)
+
+    # 4. Set once, Apply To All
+    p = [text(320, 34, "Set one slide, then share it", size=26, bold=True), box(14, 54, 236, 412, BLUE, rx=12), text(132, 88, "One slide", size=22, bold=True), rect(40, 102, 184, 104, "#ffffff", PP, 5), text(132, 162, "Slide 1", size=23, bold=True)]
+    for k, (n, t) in enumerate((("1", "Fade"), ("2", "Duration: 1 s"), ("3", "Apply To All"))):
+        p += [f'<circle cx="48" cy="{252 + k * 70}" r="19" fill="{PP}"/>', text(48, 259 + k * 70, n, size=20, bold=True, fill="#ffffff"), left(80, 260 + k * 70, t, 23, bold=k == 2)]
+    p += [arrow("M262 260H338", width=6), box(352, 54, 274, 412, GREEN, rx=12), text(489, 88, "Every slide", size=22, bold=True)]
+    for k in range(4):
+        x, y = 368 + k % 2 * 126, 104 + k // 2 * 132
+        p += [rect(x, y, 116, 72, "#ffffff", LINE, 3), text(x + 58, y + 43, f"Slide {k + 1}", size=19), text(x + 58, y + 98, "\u2605 Fade, 1 s", size=18, bold=True)]
+    p += [text(489, 396, "The same effect", size=21), text(489, 426, "and the same time", size=21)]
+    write("set-once-apply-to-all", "On one slide you do three steps: 1 Fade, 2 Duration 1 second, 3 Apply To All. An arrow goes to four slides. Every slide now has a star and Fade, 1 second: the same effect and the same time", p)
+
+    # 5. Animation Painter
+    p = [text(320, 34, "Animation Painter copies the movement", size=26, bold=True)]
+    for k, (t, pts) in enumerate((("What you can see", ("A robot", "A clock", "A bridge")), ("How to vote", ("Look", "Choose", "Vote")))):
+        x = 14 + k * 366
+        p += [rect(x, 60, 246, 214, line=PP if k else LINE, sw=4), left(x + 16, 98, t, 23, bold=True)]
+        for j, b in enumerate(pts):
+            p += [f'<rect x="{x + 12}" y="{118 + j * 48}" width="28" height="28" fill="#ffffff" stroke="{PP}" stroke-width="3"/>', text(x + 26, 139 + j * 48, str(j + 1), size=19, bold=True), left(x + 52, 140 + j * 48, "\u2022 " + b, 21)]
+    p += [f'<path d="M296 128h40v24h-40z" fill="{AMBER[1]}"/><path d="M336 134h12v26h-30v14" fill="none" stroke="{INK}" stroke-width="5"/><path d="M311 172h14v34h-14z" fill="{INK}"/>', arrow("M268 232H368", width=5)]
+    for k, (n, a) in enumerate((("1", "Click the list that moves already."), ("2", "Click Animation Painter."), ("3", "Click the other list."))):
+        p += [box(14, 292 + k * 60, 612, 52, (BLUE, AMBER, GREEN)[k], rx=10), left(34, 326 + k * 60, n, 24, bold=True), left(70, 326 + k * 60, a, 22)]
+    write("animation-painter-two-lists", "Two slides with lists. The points of the first list have the animation numbers 1, 2 and 3. A paint brush and an arrow go to the second list, which now has the same numbers. Steps: 1, click the list that moves already. 2, click Animation Painter. 3, click the other list", p)
+
+    # 6. A hidden slide
+    p = [text(320, 34, "Slide 4 is hidden", size=26, bold=True), box(14, 52, 236, 414, BLUE, rx=12), text(132, 86, "In the slide list", size=22, bold=True)]
+    for k, t in enumerate(("Start", "Visit", "Shop", "Rota", "End")):
+        p += thumb(44, 100 + k * 70, k + 1, t, cut=k == 3)
+    p += [box(268, 52, 358, 260, GREEN, rx=12), text(447, 86, "In the slide show", size=22, bold=True), rect(286, 110, 138, 86, "#ffffff", LINE, 3), text(355, 160, "Slide 3", size=23, bold=True), arrow("M430 153H464", width=5), rect(472, 110, 138, 86, "#ffffff", LINE, 3), text(541, 160, "Slide 5", size=23, bold=True), text(447, 240, "After slide 3 comes slide 5.", size=21), text(447, 274, "Nobody sees slide 4.", size=21),
+          box(268, 326, 358, 140, AMBER, rx=12), text(447, 360, "Your evidence", size=22, bold=True), text(447, 396, "The line through the 4", size=21), text(447, 428, "The last slide is still 5", size=21)]
+    write("a-hidden-slide", "On the left, a slide list with slides 1 to 5. The number 4 has a line through it. On the right, the slide show goes from slide 3 to slide 5, so nobody sees slide 4. Your evidence: the line through the 4, and the last slide is still 5", p)
+
+
+LINK = "#0563c1"
+
+
+def linked(x, y, before, words, after="", size=21, anchor="start"):   # a line with blue, underlined words
+    return f'<text x="{x}" y="{y}" font-size="{size}" text-anchor="{anchor}" fill="{INK}" xml:space="preserve">{before}<tspan fill="{LINK}" text-decoration="underline" font-weight="700">{words}</tspan>{after}</text>'
+
+
+def pointer(x, y):
+    return f'<path d="M{x} {y}l0 30l8 -7l7 15l8 -4l-7 -14l11 -1z" fill="#ffffff" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+
+
+def sun(cx, cy, r, fill="#156082"):
+    p = [f'<circle cx="{cx}" cy="{cy}" r="{r * 0.5}" fill="{fill}"/>']
+    for k in range(8):
+        a = k * math.pi / 4
+        p.append("<path d=\"M" + "L".join(f"{cx + r * q * math.sin(a + d):.1f} {cy - r * q * math.cos(a + d):.1f}" for q, d in ((1, 0), (0.62, 0.24), (0.62, -0.24))) + f"Z\" fill=\"{fill}\"/>")
+    return "".join(p)
+
+
+def home(x, y, w=64):
+    c, m, g = x + w / 2, y + w / 2, w * 0.28
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{w}" fill="#156082"/><path d="M{c} {m - g}L{c - g} {m}h{g * 0.3}v{g}h{g * 1.4}v{-g}h{g * 0.3}z" fill="#ffffff"/>'
+
+
+def section_6():
+    # Course page picture
+    write("section-6-links-and-buttons", "A slide with a blue link and a home button. An arrow goes from the link to another slide", [
+        rect(14, 24, 270, 190, line=PP, sw=5), left(32, 66, "Our courses", 27, bold=True), linked(32, 112, "Try the ", "bread course", size=22), left(32, 146, "or bake a cake", 22), home(212, 146, 52), pointer(238, 106),
+        f'<path d="M150 218V268H232" fill="none" stroke="{LINE}" stroke-width="5"/>', arrow("M230 268H278", width=5), rect(290, 196, 176, 126, sw=4), left(306, 236, "Bread", 26, bold=True), left(306, 272, "Four evenings", 20)], h=340, w=480)
+
+    # 1. Where a link can go
+    p = [text(320, 34, "Where can a link go?", size=26, bold=True), rect(14, 172, 200, 136, line=PP, sw=4), left(30, 206, "Contact", 22, bold=True), linked(30, 244, "", "Click here", size=22), pointer(116, 244)]
+    for k, (t, a, col) in enumerate((("Another slide", "Place in This Document", BLUE), ("A file", "Existing File or Web Page", AMBER), ("A website", "Existing File or Web Page", AMBER), ("A new email", "E-mail Address", GREEN))):
+        y = 54 + k * 104
+        p += [box(312, y, 314, 90, col, rx=12), left(330, y + 38, t, 24, bold=True), left(330, y + 70, a, 20), arrow(f"M220 {206 + k * 22}L302 {y + 46}", width=4)]
+    write("four-places-for-a-link", "A link on a slide can go to four places. Another slide: choose Place in This Document. A file or a website: choose Existing File or Web Page. A new email: choose E-mail Address", p)
+
+    # 2. Why a link breaks
+    p = [text(320, 34, "The link remembers the name and the place", size=26, bold=True)]
+    folder = lambda x, y, name: [f'<path d="M{x} {y + 18}h70l14 16h188v118h-272z" fill="#fde68a" stroke="#92400e" stroke-width="3" stroke-linejoin="round"/>', text(x + 136, y + 58, name, size=20, bold=True)]   # noqa: E731
+    doc = lambda x, y, name, col=LINE: [rect(x, y, 116, 50, "#ffffff", col, 3), text(x + 58, y + 32, name, size=18)]   # noqa: E731
+    for k, (t, good) in enumerate((("Together in one folder", True), ("The file has a new name", False))):
+        y = 52 + k * 208
+        p += [box(14, y, 612, 196, GREEN if good else RED, rx=12), *folder(32, y + 12, "School"), *doc(44, y + 84, "slides.pptx", PP), *doc(176, y + 84, "menu.docx" if good else "food.docx"), tick(356, y + 40, good), left(384, y + 47, t, 20 if good else 19, bold=True)]
+        p += [left(340, y + 96, "The link looks for", 20), left(340, y + 126, "menu.docx", 21, bold=True), left(340, y + 160, "and finds it." if good else "and finds nothing.", 20)]
+    write("why-a-link-breaks", "Two folders. In the first one, slides.pptx and menu.docx are together. The link looks for menu.docx and finds it. In the second one, the file has the new name food.docx. The link looks for menu.docx and finds nothing, so it is broken", p)
+
+    # 3. An email link
+    p = [text(320, 34, "A click starts a new email", size=26, bold=True), rect(14, 56, 612, 122, line=PP, sw=4), left(36, 98, "Ask us", 26, bold=True), linked(36, 142, "", "Write to the garden team", size=24), pointer(236, 142), arrow("M320 184V220", width=5),
+         rect(60, 228, 520, 238, sw=3), f'<rect x="60" y="228" width="520" height="44" fill="#334155"/>', text(320, 258, "New message", size=21, bold=True, fill="#ffffff"), left(82, 312, "To:", 21, bold=True), left(180, 312, "team@beegarden.example", 21), '<path d="M80 326H560M80 372H560" stroke="#94a3b8" stroke-width="2"/>', left(82, 358, "Subject:", 21, bold=True), left(180, 358, "My question", 21), left(82, 410, "You write the rest", 20), left(82, 440, "and send it yourself.", 20)]
+    write("a-link-to-an-email", "A click on the link Write to the garden team starts a new message. The box To has team@beegarden.example and the box Subject has My question. You write the rest and send it yourself", p)
+
+    # 4. ScreenTip
+    flower = lambda x, y: "".join(f'<ellipse cx="{x}" cy="{y - 26}" rx="15" ry="22" fill="#ec4899" transform="rotate({a} {x} {y})"/>' for a in range(0, 360, 60)) + f'<path d="M{x} {y + 14}v70" stroke="#15803d" stroke-width="8"/><circle cx="{x}" cy="{y}" r="16" fill="#facc15"/>'   # noqa: E731
+    p = [text(320, 34, "A ScreenTip says where the link goes", size=26, bold=True), rect(14, 54, 612, 250, line=PP, sw=4), left(40, 104, "Help the bees", 28, bold=True), *bullets(40, 156, ("They need flowers", "They drink water"), 22, 42), flower(470, 150), pointer(486, 170),
+         rect(396, 256, 216, 38, "#fffbeb", INK, 2), text(504, 282, "See the plants", size=20)]
+    for k, (t, a, col) in enumerate((("ScreenTip", ("For people with a mouse:", "where does it go?"), BLUE), ("Alt text", ("For people who cannot see:", "what is in the picture?"), GREEN))):
+        x = 14 + k * 316
+        p += [box(x, 322, 296, 144, col, rx=12), text(x + 148, 358, t, size=24, bold=True), text(x + 148, 398, a[0], size=20), text(x + 148, 430, a[1], size=20)]
+    write("a-screentip", "The mouse rests on a picture of a flower, and a small label says See the plants. This is a ScreenTip: it tells people with a mouse where the link goes. Alt text is something else: it tells people who cannot see what is in the picture", p)
+
+    # 5. Action buttons
+    p = [text(320, 34, "Any shape can be a button", size=26, bold=True)]
+    tri = lambda x, y, right: f'<rect x="{x}" y="{y}" width="64" height="64" fill="#156082"/><path d="M{x + (20 if right else 44)} {y + 14}v36L{x + (48 if right else 16)} {y + 32}z" fill="#ffffff"/>'   # noqa: E731
+    star = lambda cx, cy, r: '<path d="M' + "L".join(f"{cx + r * (1 if k % 2 == 0 else 0.42) * math.sin(k * math.pi / 5):.1f} {cy - r * (1 if k % 2 == 0 else 0.42) * math.cos(k * math.pi / 5):.1f}" for k in range(10)) + 'Z" fill="#156082"/>'   # noqa: E731
+    p += [box(14, 52, 302, 210, BLUE, rx=12), text(165, 86, "Ready-made", size=22, bold=True), tri(40, 104, False), tri(133, 104, True), home(226, 104), text(72, 194, "Back", size=19), text(165, 194, "Next", size=19), text(258, 194, "Home", size=19), text(165, 238, "Shapes > Action Buttons", size=20)]
+    p += [box(324, 52, 302, 210, AMBER, rx=12), text(475, 86, "Your own shape", size=22, bold=True), sun(400, 146, 46), star(550, 150, 46), text(475, 238, "Shape, then Insert > Action", size=20)]
+    p += [rect(60, 280, 520, 186, sw=3), '<rect x="60" y="280" width="520" height="42" fill="#334155"/>', text(320, 309, "Action Settings", size=21, bold=True, fill="#ffffff"), f'<circle cx="92" cy="358" r="11" fill="#ffffff" stroke="{INK}" stroke-width="3"/><circle cx="92" cy="358" r="5" fill="{INK}"/>', left(116, 365, "Hyperlink to:", 22, bold=True), rect(116, 382, 400, 44, "#ffffff", LINE, 2), left(132, 411, "First Slide", 21), f'<path d="M488 398l9 11l9 -11" fill="none" stroke="{INK}" stroke-width="3"/>', left(116, 452, "Pick the slide that the task names.", 19)]
+    write("action-buttons-and-shapes", "On the left, ready-made action buttons: Back, Next and Home, from Shapes, Action Buttons. On the right, your own shapes: a sun and a star. Draw the shape, then choose Insert, Action. Under them, the Action Settings box with Hyperlink to: First Slide", p)
+
+    # 6. Test
+    p = [text(320, 34, "Click every link once", size=26, bold=True)]
+    for k, (t, a, b, col) in enumerate((("1. Start the show", "Links do not work", "while you edit.", BLUE), ("2. Click", "Does it go to", "the right place?", GREEN), ("3. Repair", "Edit Link: a new place", "Remove Link: words stay", AMBER))):
+        y = 52 + k * 140
+        p += [box(14, y, 612, 130, col, rx=12), left(34, y + 42, t, 24, bold=True), left(34, y + 78, a, 21), left(34, y + 106, b, 21), rect(330, y + 13, 280, 104, "#ffffff", LINE, 3)]
+    p += [play(470, 117, 32), linked(348, 262, "", "park rules", size=22), pointer(420, 262), tick(508, 256, True), tick(562, 256, False), rect(348, 354, 244, 36, "#e2e8f0", LINE, 2), left(364, 379, "Edit Link", 21), rect(348, 394, 244, 36, "#ffffff", LINE, 2), left(364, 419, "Remove Link", 21)]
+    write("test-every-link", "Three steps. 1, start the show, because links do not work while you edit. 2, click: does the link go to the right place? 3, repair: Edit Link gives it a new place, and Remove Link takes it away while the words stay", p)
+
+
+MONO, GREY = "#334155", ("#f1f5f9", "#475569")
+
+
+def window(x, y, w, h, name, size=19):   # a window or a box of PowerPoint with its name
+    return [rect(x, y, w, h, "#ffffff", MONO, 3), f'<rect x="{x}" y="{y}" width="{w}" height="38" fill="{MONO}"/>', text(x + w / 2, y + 26, name, size=size, bold=True, fill="#ffffff")]
+
+
+def ticked(x, y, label, on=True, size=20, bold=False, dot=False):   # a check box or a round button with its words
+    shape = f'<circle cx="{x + 11}" cy="{y - 7}" r="11" fill="#ffffff" stroke="{INK}" stroke-width="3"/>' + (f'<circle cx="{x + 11}" cy="{y - 7}" r="5" fill="{INK}"/>' if on else "") if dot else \
+        f'<rect x="{x}" y="{y - 18}" width="22" height="22" fill="#ffffff" stroke="{INK}" stroke-width="3"/>' + (f'<path d="M{x + 4} {y - 8}l6 7l9 -13" fill="none" stroke="{PP}" stroke-width="4"/>' if on else "")
+    return shape + left(x + 32, y, label, size, bold=bold)
+
+
+def person(x, y):   # a speaker
+    return f'<circle cx="{x}" cy="{y}" r="17" fill="#f1c27d" stroke="{INK}" stroke-width="3"/><path d="M{x - 26} {y + 78}v-30q0 -26 26 -26q26 0 26 26v30z" fill="#1d4ed8" stroke="{INK}" stroke-width="3"/><path d="M{x + 22} {y + 40}L{x + 54} {y + 16}" stroke="{INK}" stroke-width="6" stroke-linecap="round"/>'
+
+
+def round_arrow(cx, cy, r, width=6):   # a circle with an arrowhead: it starts again
+    return f'<path d="M{cx + r * 0.5:.1f} {cy - r * 0.87:.1f}A{r} {r} 0 1 1 {cx - r * 0.5:.1f} {cy - r * 0.87:.1f}" fill="none" stroke="{PP}" stroke-width="{width}"/>' + f'<path d="M{cx - r * 0.5 - 4:.1f} {cy - r * 0.87 - 15:.1f}l25 10l-20 18z" fill="{PP}"/>'
+
+
+def page7(x, y, w, h, n=0, lines=0):   # a printed page: n slides one above the other, or one slide with lines of notes
+    p = [rect(x, y, w, h, "#ffffff", LINE, 3)]
+    for k in range(n):
+        sw = w * 0.62
+        sh = sw * 9 / 16
+        gap = (h - n * sh) / (n + 1) if not lines else h * 0.12
+        p.append(f'<rect x="{x + (w - sw) / 2:.1f}" y="{y + gap + k * (sh + gap):.1f}" width="{sw:.1f}" height="{sh:.1f}" fill="#fff7ed" stroke="{PP}" stroke-width="3"/>')
+    for k in range(lines):
+        p.append(f'<path d="M{x + w * 0.19:.1f} {y + h * 0.62 + k * 14:.1f}h{w * (0.62 if k < lines - 1 else 0.38):.1f}" stroke="{INK}" stroke-width="3"/>')
+    return p
+
+
+def media(name, words, parts):   # a screenshot for lesson 6, in the folder of the clips
+    old = OUT / f"{name}.svg"
+    write(name, words, parts, h=400)
+    (OUT.parent / "powerpoint-media" / f"{name}.svg").write_text(old.read_text(encoding="utf-8"), encoding="utf-8")
+    old.unlink()
+
+
+def section_7():
+    # Course page picture
+    write("section-7-showing-and-printing", "A screen with slides that start again, and a printed handout with two slides on the page", [
+        rect(14, 30, 280, 180, line=PP, sw=5), left(34, 78, "Open today", 28, bold=True), left(34, 118, "Come in", 22), round_arrow(222, 138, 38), '<path d="M154 212v46M96 262h116" stroke="#334155" stroke-width="8" stroke-linecap="round"/>', *page7(322, 60, 144, 204, 2), text(394, 300, "2 slides", size=22, bold=True)], h=340, w=480)
+
+    # 1. Presenter or loop
+    p = [text(320, 34, "Is somebody there to speak?", size=26, bold=True)]
+    for k, (t, a, b, col) in enumerate((("Yes", "Presenter controlled", ("The speaker clicks", "for the next slide."), BLUE), ("No", "Looped carousel", ("Slides change by themselves", "and start again."), GREEN))):
+        x = 14 + k * 316
+        p += [box(x, 54, 296, 412, col, rx=12), text(x + 148, 94, t, size=28, bold=True), rect(x + 76, 114, 206, 132, line=PP, sw=4), text(x + 148, 306, a, size=22, bold=True), text(x + 148, 352, b[0], size=19), text(x + 148, 380, b[1], size=19), text(x + 148, 434, ("A talk, a lesson" if k == 0 else "A shop window, a museum"), size=19)]
+    p += [left(114, 160, "Our sea", 24, bold=True), left(114, 196, "Listen to me", 18), person(50, 176), round_arrow(510, 182, 42)]
+    write("presenter-or-loop", "Is somebody there to speak? Yes: a presenter controlled show. The speaker clicks for the next slide, as in a talk or a lesson. No: a looped carousel. The slides change by themselves and start again, as in a shop window or a museum", p)
+
+    # 2. Duration and After
+    p = [text(320, 34, "Two boxes with seconds", size=26, bold=True), *window(14, 54, 612, 156, "Transitions > Timing"), left(36, 136, "Duration:", 21, bold=True), rect(150, 112, 96, 36, "#ffffff", LINE, 2), text(198, 137, "01.00", size=20), left(306, 124, "Advance Slide", 21, bold=True), ticked(306, 156, "On Mouse Click", False), ticked(306, 190, "After:", True), rect(410, 168, 110, 32, "#ffffff", LINE, 2), text(465, 191, "00:08.00", size=20)]
+    p += [text(320, 246, "What you see in the show", size=22, bold=True), box(14, 264, 110, 90, AMBER, rx=0), box(124, 264, 392, 90, GREEN, rx=0), box(516, 264, 110, 90, AMBER, rx=0), text(69, 304, "It comes", size=19), text(69, 330, "in", size=19), text(320, 304, "The slide stays", size=22, bold=True), text(320, 334, "for 8 seconds", size=20), text(571, 304, "The next", size=19), text(571, 330, "one", size=19)]
+    p += [arrow("M69 398V362"), arrow("M320 398V362"), box(14, 402, 210, 64, AMBER, rx=10), text(119, 430, "Duration", size=21, bold=True), text(119, 455, "how fast it comes in", size=19), box(236, 402, 390, 64, GREEN, rx=10), text(431, 430, "After", size=21, bold=True), text(431, 455, "how long it stays", size=19)]
+    write("duration-and-after", "The Timing part of the Transitions tab has two boxes with seconds. Duration, here 1 second, is how fast the slide comes in. After, here 8 seconds, is how long the slide stays. On Mouse Click has no tick, and After has a tick", p)
+
+    # 3. A loop needs two things
+    p = [text(320, 34, "A loop needs two things", size=26, bold=True), box(14, 54, 612, 164, BLUE, rx=12), left(34, 92, "1. A time on every slide", 23, bold=True)]
+    for k in range(4):
+        x = 40 + k * 146
+        p += [rect(x, 108, 104, 60, sw=3), text(x + 52, 146, str(k + 1), size=24, bold=True), text(x + 52, 200, "00:08", size=20)] + ([arrow(f"M{x + 108} 138H{x + 142}", width=4)] if k < 3 else [])
+    p += [box(14, 232, 612, 234, GREEN, rx=12), left(34, 270, "2. The loop", 23, bold=True), *window(34, 288, 440, 164, "Set Up Show"), ticked(52, 356, "Presented by a speaker", True, 19, dot=True), ticked(52, 390, "Browsed at a kiosk", False, 19, dot=True), ticked(52, 432, "Loop continuously until 'Esc'", True, 20, bold=True), round_arrow(552, 366, 48)]
+    write("a-loop-needs-two-things", "A loop needs two things. 1: a time on every slide, here 8 seconds on slides 1 to 4. 2: the loop. In the Set Up Show box, Loop continuously until Esc has a tick, so the show goes back to slide 1", p)
+
+    # 4. Layouts
+    p = [text(320, 34, "What is on each page?", size=26, bold=True)]
+    for k, (t, a, col) in enumerate((("Full Page Slides", "one big slide", GREY), ("Handouts: 2 Slides", "for the audience", GREEN), ("Notes Pages", "for the speaker", BLUE))):
+        x = 10 + k * 210
+        p += [box(x, 54, 200, 282, col, rx=12), text(x + 100, 290, t, size=19, bold=True), text(x + 100, 318, a, size=19)]
+    p += [rect(28, 118, 164, 116, "#ffffff", LINE, 3), f'<rect x="38" y="130" width="144" height="90" fill="#fff7ed" stroke="{PP}" stroke-width="3"/>', *page7(256, 74, 128, 182, 2), *page7(466, 74, 128, 182, 1, 4)]
+    p += [box(10, 350, 620, 118, AMBER, rx=12), rect(40, 364, 62, 88, "#ffffff", LINE, 3), left(122, 402, "Portrait", 22, bold=True), left(122, 432, "taller than wide", 19), rect(330, 378, 90, 62, "#ffffff", LINE, 3), left(440, 402, "Landscape", 22, bold=True), left(440, 432, "wider than tall", 19)]
+    write("three-print-layouts", "Three print layouts. Full Page Slides: one big slide. Handouts, 2 Slides: two slides on each page, for the audience. Notes Pages: one slide with its notes, for the speaker. A portrait page is taller than it is wide. A landscape page is wider than it is tall", p)
+
+    # 5. Notes for one slide, no hidden slides
+    p = [text(320, 34, "Choose what goes on the paper", size=26, bold=True), box(14, 54, 300, 412, BLUE, rx=12), box(326, 54, 300, 412, GREEN, rx=12), text(164, 92, "Notes of slide 4", size=23, bold=True), text(476, 92, "No hidden slides", size=23, bold=True)]
+    p += [left(34, 138, "Slides:", 21, bold=True), rect(112, 112, 70, 38, "#ffffff", LINE, 2), text(147, 139, "4", size=22), left(34, 180, "Notes Pages", 21), *page7(88, 200, 152, 206, 1, 4), text(164, 444, "1 page", size=21, bold=True)]
+    p += [ticked(344, 138, "Print Hidden Slides", False, 20)]
+    for k in range(5):
+        x, y = 350 + (k % 3) * 90, 170 + (k // 3) * 74
+        p += [f'<g opacity="{0.45 if k == 3 else 1}">{rect(x, y, 74, 48, sw=3)}</g>', text(x + 37, y + 33, str(k + 1), size=22, bold=True)] + ([f'<path d="M{x + 14} {y + 44}L{x + 60} {y + 4}" stroke="{PP}" stroke-width="5"/>'] if k == 3 else [])
+    p += [arrow("M476 304V330", width=4), *page7(364, 336, 70, 92, 2), *page7(446, 336, 70, 92, 2), text(476, 454, "4 slides, 2 pages", size=20, bold=True), left(530, 390, "1 2 3 5", 21, bold=True)]
+    write("notes-and-hidden-slides", "Left: for the notes of slide 4, type 4 in the Slides box and choose Notes Pages. The result is one page with the slide and its notes. Right: Print Hidden Slides has no tick. Slide 4 is hidden, so slides 1, 2, 3 and 5 are on two pages", p)
+
+    # 6. Evidence
+    p = [text(320, 34, "Can the examiner read it?", size=26, bold=True)]
+    for k, (good, t) in enumerate(((True, "The setting is there, big and clear"), (False, "Too small to read"))):
+        x, w = (14, 386) if good else (412, 214)
+        p += [box(x, 54, w, 412, GREEN if good else RED, rx=12), rect(x + 14, 70, w - 28, 330, "#ffffff", LINE, 3), tick(x + 32, 432, good), left(x + 54, 439, t, 19, bold=True) if good else left(x + 54, 439, "Too small", 19, bold=True)]
+    p += [left(42, 104, "Name: Ana Reed", 19), left(42, 130, "Centre number: ZZ001", 19), left(42, 156, "Candidate number: 0042", 19), *window(42, 172, 330, 214, "Print"), left(60, 246, "Handouts: 2 Slides", 21, bold=True), left(60, 284, "Portrait Orientation", 21, bold=True), left(60, 322, "Slides: all", 20), left(60, 360, "Hidden slides: no", 20)]
+    p += [rect(446, 96, 64, 46, "#ffffff", MONO, 2), f'<rect x="446" y="96" width="64" height="10" fill="{MONO}"/>', '<path d="M452 116h30M452 124h40M452 132h24" stroke="#64748b" stroke-width="2"/>', left(440, 200, "No name", 20), left(440, 230, "No number", 20)]
+    write("good-and-bad-evidence", "Two pages of an Evidence Document. The good one has the name, the centre number and the candidate number, and a big screenshot of the print settings: Handouts, 2 Slides, Portrait Orientation. The bad one has no name and no number, and its screenshot is too small to read", p)
+
+    # The screenshots of lesson 6, 640 x 400
+    media("print-settings", "Print settings", [f'<rect x="0" y="0" width="640" height="400" fill="#f3f4f6"/>', *window(10, 10, 620, 380, "Print", 24), left(34, 92, "Settings", 28, bold=True), *(x for k, t in enumerate(("Print All Slides", "Handouts: 2 Slides", "Portrait Orientation")) for x in (rect(34, 110 + k * 88, 300, 66, "#ffffff", LINE, 3), left(50, 152 + k * 88, t, 25, bold=True))), *page7(396, 74, 200, 290, 2)])
+    media("set-up-show", "The Set Up Show box", [f'<rect x="0" y="0" width="640" height="400" fill="#f3f4f6"/>', *window(10, 10, 620, 380, "Set Up Show", 24), left(34, 92, "Show type", 26, bold=True), ticked(50, 136, "Presented by a speaker", True, 25, dot=True), ticked(50, 178, "Browsed at a kiosk", False, 25, dot=True), left(34, 238, "Show options", 26, bold=True), ticked(50, 284, "Loop continuously until 'Esc'", True, 25), rect(490, 330, 116, 42, "#e2e8f0", LINE, 3), text(548, 359, "OK", size=24, bold=True)])
+    media("only-the-slide", "Only the first slide", [f'<rect x="0" y="0" width="640" height="400" fill="#e5e7eb"/>', f'<rect x="0" y="0" width="640" height="44" fill="{PP}"/>', left(20, 31, "PowerPoint", 24, bold=True).replace(f'fill="{INK}"', 'fill="#ffffff"'), rect(70, 76, 500, 282, sw=3), text(320, 200, "Welcome", size=52, bold=True), text(320, 256, "Our first slide", size=28)])
+
+
 section_1()
 section_2()
 section_2b()
 section_3()
 section_4()
 section_4b()
+section_5()
+section_6()
+section_7()
 if __name__ == "__main__":
     print("wrote", len(ALT), "diagrams to", OUT)

@@ -54,7 +54,34 @@
    Such a pie is drawn here (pie()), any other pie is still drawn by js/powerpoint-course.js. Name and percentage are on two lines, as in PowerPoint.
    Tools: "clabels" Data Labels, "clegend" Legend and "cpull" Point Explosion (also: click the pie, click a sector, drag it).
    Solution lines: "[Change Chart 1, slide 1: Data Labels Category Name + Percentage, Labels Outside End, Legend Right, Pull out Car by 15%]" ("Pull out all sectors by 0%" puts them back)
-   Check: plot, see CHECKS. */
+   Check: plot, see CHECKS.
+
+   5. Sound, video and movement (Section 5)
+   A clip is a picture in "pics": {"pic": "marblerun", "x", "y", "w", "h", "st": "auto"}. pic: a key of MEDIA. st: how a video or a sound starts: "auto" (Automatically), "click" (When Clicked On), or left out: In Click
+   Sequence. hs: Hide During Show, for a sound. A clip in the click sequence, or one that starts automatically, has the animation "play" in "an", as in PowerPoint, so it has its turn between the other animations.
+   Tools: "video" and "audio" (Insert Video and Insert Audio), "playback" (Start, Hide During Show), "anpaint" (Animation Painter) and "hide" (Hide Slide). "media" in the deck: the clips to choose from. An animated image
+     is in the list of "pic", when "pics" in the deck names it. A hidden slide has "hidden": true.
+   Solution lines: "[Insert marble-run.mp4 on slide 2]", "[Clip marble-run.mp4, slide 2: Start Automatically]" (also "Hide During Show" and "Show the icon"), "[Hide slide 5]", "[Unhide slide 5]" and "[Animation Painter: from slide 2 to slide 4]",
+     which only tells the learner what to do.
+   Checks: media, hidden and moving, see CHECKS.
+
+   6. Links and action buttons (Section 6)
+   A link is one short text. On words it is a part of their look, "ln:s3", and on an object it is the key "ln": "s3". What it says: s3 (slide 3), next, prev, first, last or end (End Show), f.price-list.pdf (a file), w.address (a website),
+   m.address!subject (an email), and after a ~ the ScreenTip. Words in it are encoded, see enc(). s0 is a slide that was deleted. When slides move, relink() changes the numbers. "lt": true: only the words in the shape are linked.
+   Shapes: sunny (its name is Sun) and the action buttons. Any shape or picture can be a button. "docs" in the deck: the files in the folder of the presentation. A link to another file is a broken link.
+   Tools: "link" (Link and Remove Link) and "action" (Action, and the action buttons in the list of shapes).
+   Solution lines: '[Link "bread course", slide 2: slide 3, ScreenTip See more]' (also "Next Slide", "First Slide" ..., "file price-list.pdf" and "email hello@school.example, subject My question"; an object has its name in place of the words:
+     "[Link Apple, slide 1: slide 2]"), "[Action Sun 3, slide 6: First Slide]", '[Remove Link "bread course", slide 2]' and "[Test all the links]": every link was clicked in the slide show.
+   Checks: link and tested, see CHECKS.
+
+   7. Showing and printing (Section 7)
+   Two more keys of "mov" in a slide: af: After, the seconds until the slide changes by itself, and nc: true, On Mouse Click is off. Apply To All copies both. In the show, a slide with a time moves on by itself (autoShow).
+   "setup" in the deck is what the Set Up Slide Show box says at the start, "paper" what the Print pane says: {"t": "speaker", "window" or "kiosk", "lp": loop, "man": Advance slides Manually} and {"l": a key of PAPERS, "o": "p" or "l",
+     "r": "4" (Custom Range), "hd": false (Print Hidden Slides is off)}. What the learner did is in st.did: su (as "setup"), lo (the show started again by itself), pj: what was printed, [{l, o, s: the slides on the paper, n: their notes}].
+   Tools: "ttime" On Mouse Click and After, "setup" Set Up Slide Show, and "print", which has more choices here than in PowerPoint Basic.
+   Solution lines: "[Timing of all slides: After 8 seconds, not On Mouse Click]" (or "Timing of slide 3", "On Mouse Click", "no After"), "[Set Up Slide Show: Browsed at a kiosk]" (also "Presented by a speaker, Loop, Manually"),
+     "[Watch the loop]", and "[Print Notes Pages: slide 4, Portrait]" or "[Print 2 Slides: all slides, Portrait, no hidden slides]".
+   Checks: timing, setup, printout, saynotes and readable, see CHECKS. */
 (function () {
   "use strict";
 
@@ -394,9 +421,10 @@
   /* ---------- 3. Objects on a slide ---------- */
   var SW = 33.87, SH = 19.05;
   // The new kinds of shape, as in SHAPES of js/powerpoint-course.js: the name, the size it starts with (cm) and the part that holds the words. generate.py has the same list (PPT_MORE_SHAPES)
-  var SHAPES = { line: ["Line", 8, 0, [0, 0, 1, 1]], arrow: ["Arrow", 8, 0, [0, 0, 1, 1]], crect: ["Rectangular Callout", 8, 4, [0, 0, 1, 1]], cround: ["Rounded Callout", 8, 4, [0.03, 0.03, 0.97, 0.97]], coval: ["Oval Callout", 8, 5, [0.146, 0.146, 0.854, 0.854]] };
+  var SHAPES = { line: ["Line", 8, 0, [0, 0, 1, 1]], arrow: ["Arrow", 8, 0, [0, 0, 1, 1]], crect: ["Rectangular Callout", 8, 4, [0, 0, 1, 1]], cround: ["Rounded Callout", 8, 4, [0.03, 0.03, 0.97, 0.97]], coval: ["Oval Callout", 8, 5, [0.146, 0.146, 0.854, 0.854]],
+    sunny: ["Sun", 6, 6, [0.3, 0.3, 0.7, 0.7]], abprev: ["Action Button Back", 3, 3, [0, 0, 1, 1]], abnext: ["Action Button Next", 3, 3, [0, 0, 1, 1]], abfirst: ["Action Button Beginning", 3, 3, [0, 0, 1, 1]], ablast: ["Action Button End", 3, 3, [0, 0, 1, 1]], abhome: ["Action Button Home", 3, 3, [0, 0, 1, 1]], abblank: ["Action Button Blank", 5, 2, [0, 0, 1, 1]] };
   var TIP = [0.292, 1.125], HEADS = { "": "No arrowhead", start: "Arrowhead at the start", end: "Arrowhead at the end" };   // TIP: where the tip of a new callout is, as part of its width and height
-  var TOOLS = ["exact", "arrows", "tshade", "tvalign", "ctitles", "cscale", "clabels", "clegend", "cpull"];
+  var TOOLS = ["exact", "arrows", "tshade", "tvalign", "ctitles", "cscale", "clabels", "clegend", "cpull", "video", "audio", "playback", "link", "action"];
   function cm2(n) { return Math.round(n * 100) / 100; }
   function isLine(o) { return !!o && (o.shape === "line" || o.shape === "arrow"); }
   function isCall(o) { return !!o && /^c(rect|round|oval)$/.test(o.shape || ""); }
@@ -426,12 +454,13 @@
       if (sh) { o.sh = sh; }
       if (va) { o.va = va; }
     }
-    return o;
+    if (goodLink(q.ln)) { o.ln = q.ln; if (q.lt === true && o.text) { o.lt = true; } }
+    return o.pic ? keepClip(o, q) : o;
   }
   function extra(p) {   // the same things from a lesson or from saved work, or null
     var out = {}, any = false;
     if (p.chart) { keepChart(out, p); return Object.keys(out).length ? out : null; }
-    ["lk", "alt", "deco", "fx", "fy", "hd", "tx", "ty", "sh", "va"].forEach(function (k) { if (p[k] !== undefined && !(p.pic && (k === "alt" || k === "deco"))) { out[k] = p[k]; any = true; } });
+    ["lk", "alt", "deco", "fx", "fy", "hd", "tx", "ty", "sh", "va", "st", "hs", "ln", "lt"].forEach(function (k) { if (p[k] !== undefined && !(p.pic && (k === "alt" || k === "deco"))) { out[k] = p[k]; any = true; } });
     if (p.table && out.sh === undefined && out.va === undefined && !out.alt && out.lk === undefined && !out.deco) { any = false; }
     return any ? out : null;
   }
@@ -448,6 +477,7 @@
   /* The drawings, in cm. ppt_more_outline() in generate.py is the same */
   function N(v) { return String(Math.round(v * 100) / 100); }
   function outline(k, w, h, o) {
+    if (k === "sunny" || /^ab/.test(k)) { return buttonPath(k, w, h); }
     if (k === "line" || k === "arrow") { return linePath(o || { shape: k, x: 0, y: 0, w: w, h: h, wt: 2.25 }); }
     var tx = o && o.tx !== undefined ? o.tx : TIP[0], ty = o && o.ty !== undefined ? o.ty : TIP[1], dx = (tx - 0.5) * w, dy = (ty - 0.5) * h, tip = N(tx * w) + " " + N(ty * h);
     if (k === "coval") {   // the tip comes out of the oval, 11 degrees to each side
@@ -648,6 +678,7 @@
   function isPlot(o) { return o.chart !== "pie" && (o.chart !== "column" || !!o.ct || !!o.vt || isNum(o.mn) || isNum(o.mx) || isNum(o.mu) || !!o.lp || !!o.lg); }   // a chart that js/powerpoint-course.js cannot draw by itself
   function keepChart(o, q) {   // as keep(), for a chart. ct and vt: the titles of the category axis and the value axis. mn, mx and mu: Minimum, Maximum and Major unit, when the learner typed them
     if (q.lk === true) { o.lk = true; }
+    if (goodLink(q.ln)) { o.ln = q.ln; }
     ["ct", "vt"].forEach(function (k) { var t = typeof q[k] === "string" ? q[k].replace(/\s+/g, " ").trim().slice(0, 60) : ""; if (t) { o[k] = t; } });
     ["mn", "mx", "mu"].forEach(function (k) { if (isNum(q[k]) && q[k] >= 0 && (k !== "mu" || q[k] > 0)) { o[k] = q[k]; } });
     if (q.chart === "pie" && /^(n|np|nv|vp|nvp)$/.test(q.lc || "")) { o.lc = q.lc; }
@@ -1024,6 +1055,490 @@
   }
 
   /* Checks. t: helpers of js/powerpoint-course.js. -> "" when all is well, or what is wrong */
+
+  /* ---------- 5. Sound, video and movement ---------- */
+  // The clips: file name, size on the slide (cm) and kind. scripts/make_powerpoint_igcse_media.py makes them. The first picture of a clip is the .svg file with the same name. generate.py has the same list (PPT_MEDIA)
+  var MEDIA = { marblerun: ["marble-run.mp4", 12.8, 7.2, "video"], windturbine: ["wind-turbine.mp4", 12.8, 7.2, "video"], puppetshow: ["puppet-show.mp4", 12.8, 7.2, "video"],
+    finishbell: ["finish-bell.mp3", 2.2, 2.2, "audio"], trainwhistle: ["train-whistle.mp3", 2.2, 2.2, "audio"], drumbeat: ["drum-beat.mp3", 2.2, 2.2, "audio"],
+    spinningwheel: ["spinning-wheel.gif", 6, 7.2, "gif"], hotchocolate: ["hot-chocolate.gif", 6, 7.2, "gif"], wheelstill: ["spinning-wheel.png", 6, 7.2, "still"], chocolatestill: ["hot-chocolate.png", 6, 7.2, "still"],
+    shotprint: ["print-settings.png", 14.4, 9, "still"], shotsetup: ["set-up-show.png", 14.4, 9, "still"], shotslide: ["only-the-slide.png", 14.4, 9, "still"] };   // the last three are screenshots (Section 7)
+  var STARTS = { "": "In Click Sequence", auto: "Automatically", click: "When Clicked On" }, GIF_TIME = 5000;   // an animated image stops after 5 seconds, so that nobody has to look at something that never stops
+  var CLIP_PICS = {};   // for the list of pictures in js/powerpoint-course.js
+  Object.keys(MEDIA).forEach(function (k) { CLIP_PICS[k] = MEDIA[k].slice(0, 3); });
+  function kindOf(o) { return o.pic && MEDIA[o.pic] ? MEDIA[o.pic][3] : ""; }
+  function isClip(o) { return /^(video|audio)$/.test(kindOf(o)); }   // it has a Start setting
+  function keepClip(o, q) {   // as keep(), for a picture. The animation comes last, so two clips can be compared as text
+    if (!isClip(o)) { return o; }
+    delete o.an;
+    if (q.st === "auto" || q.st === "click") { o.st = q.st; }
+    if (q.hs === true && kindOf(o) === "audio") { o.hs = true; }
+    if (o.st !== "click") { o.an = { k: "play", n: q.an && q.an.k === "play" ? q.an.n : 9999 }; }
+    return o;
+  }
+  function waits(s, m) { return !(m.at.length && s.pics[m.at[0]].st === "auto"); }   // false: this turn on the slide needs no click
+  function clipFile(name) { return MEDIA[name] ? "powerpoint-media/" + (MEDIA[name][3] === "audio" ? "speaker" : MEDIA[name][0].replace(/\.[a-z0-9]+$/, "")) + ".svg" : ""; }   // its first picture, in images/
+  function clipClass(p) { var k = kindOf(p); return k ? " ppt-clip is-" + k + (p.hs ? " is-iconoff" : "") : ""; }
+
+  /* The clips in the slide show. kit: elx, button, images: the folder, note(words), calm(). A video has no sound. A sound waits until the learner has clicked Sound on.
+     People who asked their device for less movement get a Play button in place of a clip that starts by itself. Some phones do not let a video start by itself; then the Play button comes too */
+  function player(kit, slides) {
+    var P = ppt(), slide = null, node = null, now = {}, loud = false, api = {}, any = slides.some(function (s) { return s.pics.some(function (p) { return kindOf(p) === "audio"; }); });   // now: what is playing on this slide: {place in s.pics: {el, end()}}
+    api.button = any ? kit.button("ppt-show-btn ppt-show-sound", "\ud83d\udd0a Sound on", function () {
+      loud = !loud;
+      api.button.textContent = loud ? "\ud83d\udd07 Sound off" : "\ud83d\udd0a Sound on";
+      api.button.setAttribute("aria-pressed", String(loud));
+      Object.keys(now).forEach(function (i) { if (now[i].wants) { if (loud) { api.play(i); } else { now[i].el.pause(); } } });
+    }) : null;
+    if (api.button) { api.button.setAttribute("aria-pressed", "false"); }
+    function name(i) { return MEDIA[slide.pics[i].pic][0]; }
+    function spot(i) { return node.querySelectorAll(".ppt-pic")[i]; }
+    function playButton(i, words) {
+      var el = spot(i), b = el.querySelector(".ppt-clipbtn");
+      if (b) { return; }
+      b = kit.elx("button", "ppt-clipbtn");
+      b.type = "button";
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';
+      b.setAttribute("aria-label", (words || "Play") + " " + name(i));
+      b.setAttribute("data-clip", i);
+      el.appendChild(b);
+    }
+    function noButton(i) { var b = spot(i).querySelector(".ppt-clipbtn"); if (b) { b.parentNode.removeChild(b); } }
+    function end(i) { if (now[i]) { now[i].end(); delete now[i]; } }
+    api.stop = function () { Object.keys(now).forEach(end); };
+    api.draw = function (el, s, done, back) {   // a slide has come. done: how many clicks are over. back: the show went back, and nothing starts
+      api.stop();
+      slide = s;
+      node = el;
+      s.pics.forEach(function (p, i) {
+        if (kindOf(p) === "gif") { if (kit.calm() || back) { playButton(i); } else { api.play(i); } }
+        else if (isClip(p) && p.st === "click" && !p.hs) { playButton(i); }
+      });
+      if (!back) { api.due(done); } else { s.pics.forEach(function (p, i) { if (isClip(p) && p.st === "auto" && !p.hs) { playButton(i); } }); }
+    };
+    api.due = function (done) {   // the clips that start automatically wait for the clicks before their turn
+      slide.pics.forEach(function (p, i) {
+        if (!isClip(p) || p.st !== "auto") { return; }
+        var before = P.clicksOf(slide).filter(function (c) { return c.m.an.n < p.an.n; }).length;
+        if (before === done) { if (kit.calm() && kindOf(p) === "video") { playButton(i); } else { api.play(i); } }
+      });
+    };
+    api.play = function (i) {
+      var p = slide.pics[i], kind = kindOf(p), el = spot(i), v, img, t;
+      end(i);
+      noButton(i);
+      if (kind === "gif") {
+        img = el.querySelector("img");
+        var still = img.getAttribute("src");
+        img.src = kit.images + "powerpoint-media/" + MEDIA[p.pic][0];
+        t = setTimeout(function () { end(i); playButton(i, "Play again:"); }, GIF_TIME);
+        now[i] = { end: function () { clearTimeout(t); img.src = still; } };
+        return;
+      }
+      if (kind === "audio") {
+        kit.note(MEDIA[p.pic][0] + (loud ? " plays now." : " plays now, but the sound is off. Click Sound on to hear it."));
+        v = new Audio();
+        now[i] = { el: v, wants: true, end: function () { v.pause(); el.classList.remove("is-playing"); } };
+        el.classList.add("is-playing");
+        if (!loud) { return; }
+      } else {
+        v = kit.elx("video", "ppt-clipfilm");
+        v.muted = true;
+        v.playsInline = true;
+        v.setAttribute("aria-label", p.alt || MEDIA[p.pic][0]);
+        el.appendChild(v);
+        now[i] = { el: v, end: function () { v.pause(); if (v.parentNode) { v.parentNode.removeChild(v); } } };
+      }
+      v.src = kit.images + "powerpoint-media/" + MEDIA[p.pic][0];
+      v.addEventListener("ended", function () { el.classList.remove("is-playing"); if (now[i]) { now[i].wants = false; now[i].over = true; } if (p.st === "click") { playButton(i, "Play again:"); } });
+      var go = v.play();
+      if (go && go.catch) { go.catch(function () { if (now[i] && now[i].el === v && !now[i].over) { end(i); playButton(i); } }); }
+    };
+    api.click = function (e) {   // a click in the show. true: it was for a clip, so the show does not go on
+      var b = e.target.closest(".ppt-clipbtn"), el = e.target.closest(".ppt-pic"), i = b ? Number(b.getAttribute("data-clip")) : el && node ? Array.prototype.indexOf.call(node.querySelectorAll(".ppt-pic"), el) : -1, p = slide && slide.pics[i], n = now[i];
+      if (!p || !b && !(isClip(p) && (p.st === "click" || n && n.el))) { return false; }
+      if (b || !n || n.over) { api.play(i); } else if (n.el && n.el.src) { if (n.el.paused) { n.el.play(); } else { n.el.pause(); } }
+      return true;
+    };
+    return api;
+  }
+
+  /* The buttons for clips. kit: add, menuButton, at, put, "with", has. sync(p) is called when another object is selected */
+  function clipTools(kit) {
+    var B = {};
+    kit.menuButton("start", "Start", function () { return [["", Object.keys(STARTS).map(function (k) { return { label: STARTS[k], on: function (o) { return (o.st || "") === k; }, go: function () { var p = kit.at(); kit.put(kit["with"](p, { st: k }), MEDIA[p.pic][0] + " starts: " + STARTS[k] + "."); } }; })]]; });
+    B.hide = kit.add("clipicon", "ppt-pb-clipicon", "Hide During Show", "Hide During Show: the audio icon does not show in the slide show", function () { var p = kit.at(); kit.put(kit["with"](p, { hs: !p.hs }), p.hs ? "The audio icon shows in the slide show." : "The audio icon is hidden in the slide show now."); });
+    return { sync: function (p) {
+      var clip = !!p && isClip(p), st = kit.bar.querySelector(".ppt-pb-start");
+      st.hidden = !clip;
+      B.hide.hidden = !clip || kindOf(p) !== "audio";
+      B.hide.setAttribute("aria-pressed", String(!!p && !!p.hs));
+    } };
+  }
+  function clipStep(l) {   // a solution line about a clip or a hidden slide -> what it does to the slides, or null
+    var m = /^\[(Hide|Unhide) slide (\d+)\]$/.exec(l), P = ppt(), i, k, set = {};
+    if (m) { i = m[2] - 1; return function (slides) { return slides.map(function (s, n) { return n === i ? P.withExtra(s, { hd: m[1] === "Hide" }) : s; }); }; }
+    m = /^\[Clip (.+?), slide (\d+): (.+)\]$/.exec(l);
+    if (!m) { return null; }
+    i = m[2] - 1;
+    m[3].split(", ").forEach(function (w) {
+      k = Object.keys(STARTS).filter(function (x) { return "Start " + STARTS[x] === w; })[0];
+      if (k !== undefined) { set.st = k; } else if (w === "Hide During Show" || w === "Show the icon") { set.hs = w.charAt(0) === "H"; } else { throw new Error("A solution line that is not understood: " + l); }
+    });
+    return function (slides) {
+      if (!slides[i] || !slides[i].pics.some(function (p) { return isClip(p) && MEDIA[p.pic][0] === m[1]; })) { throw new Error("A clip that is not there: " + l); }
+      return slides.map(function (s, n) { return n !== i ? s : P.withPics(s, s.pics.map(function (p) { return isClip(p) && MEDIA[p.pic][0] === m[1] ? P.picWith(p, set) : p; })); });
+    };
+  }
+
+  /* ---------- 6. Links and action buttons ---------- */
+  var JUMPS = { next: "Next Slide", prev: "Previous Slide", first: "First Slide", last: "Last Slide", end: "End Show" }, AB_START = { abprev: "prev", abnext: "next", abfirst: "first", ablast: "last", abhome: "first" };   // AB_START: what Action Settings suggests for a new action button
+  function buttonPath(k, w, h) {   // the sun, and the action buttons: a rectangle with a sign that is cut out of it. ppt_button_path() in generate.py is the same
+    var x = w / 2, y = h / 2, g = Math.min(w, h) * 0.28, P = function (l) { return "M" + l.map(function (p) { return N(p[0]) + " " + N(p[1]); }).join("L") + "Z"; }, i, a, out;
+    if (k === "sunny") {
+      out = "M" + N(w * 0.25) + " " + N(y) + "A" + N(w / 4) + " " + N(h / 4) + " 0 1 1 " + N(w * 0.75) + " " + N(y) + "A" + N(w / 4) + " " + N(h / 4) + " 0 1 1 " + N(w * 0.25) + " " + N(y) + "Z";
+      for (i = 0; i < 8; i++) { a = i * Math.PI / 4; out += P([[a, 0.5], [a + 0.24, 0.31], [a - 0.24, 0.31]].map(function (q) { return [x + w * q[1] * Math.sin(q[0]), y - h * q[1] * Math.cos(q[0])]; })); }
+      return out;
+    }
+    out = P([[0, 0], [w, 0], [w, h], [0, h]]);
+    if (k === "abnext") { return out + P([[x - g, y - g], [x - g, y + g], [x + g, y]]); }
+    if (k === "abprev") { return out + P([[x + g, y - g], [x - g, y], [x + g, y + g]]); }
+    if (k === "abfirst") { return out + P([[x + g, y - g], [x - g * 0.6, y], [x + g, y + g]]) + P([[x - g, y - g], [x - g, y + g], [x - g * 0.7, y + g], [x - g * 0.7, y - g]]); }
+    if (k === "ablast") { return out + P([[x - g, y - g], [x - g, y + g], [x + g * 0.6, y]]) + P([[x + g * 0.7, y - g], [x + g * 0.7, y + g], [x + g, y + g], [x + g, y - g]]); }
+    if (k === "abhome") { return out + P([[x, y - g], [x - g, y], [x - g * 0.7, y], [x - g * 0.7, y + g], [x + g * 0.7, y + g], [x + g * 0.7, y], [x + g, y]]); }
+    return out;
+  }
+  function enc(t) { return encodeURIComponent(t).replace(/[!'()*~]/g, function (c) { return "%" + c.charCodeAt(0).toString(16).toUpperCase(); }); }
+  function dec(t) { try { return decodeURIComponent(t); } catch (e) { return ""; } }
+  function goodLink(l) { return typeof l === "string" && /^(s\d{1,3}|next|prev|first|last|end|[fw]\.[\w.%-]+|m\.[\w.%-]+(![\w.%-]*)?)(~[\w.%-]+)?$/.test(l) && l.length < 700; }
+  function readLink(l) {   // -> {k: the kind, to, n: the number of the slide, file, web, mail, subject, tip}
+    var a = String(l || "").split("~"), t = a[0], o = { k: "", to: t, tip: dec(a[1] || ""), subject: "" }, m;
+    if ((m = /^s(\d+)$/.exec(t))) { o.k = "slide"; o.n = Number(m[1]); }
+    else if (JUMPS[t]) { o.k = "jump"; }
+    else if (/^[fwm]\./.test(t)) { m = t.slice(2).split("!"); o.k = { f: "file", w: "web", m: "mail" }[t.charAt(0)]; o[o.k] = dec(m[0]); o.subject = dec(m[1] || ""); }
+    return o;
+  }
+  function writeLink(o) { return (o.k === "slide" ? "s" + o.n : o.k === "jump" ? o.to : o.k === "file" ? "f." + enc(o.file) : o.k === "web" ? "w." + enc(o.web) : "m." + enc(o.mail) + (o.subject ? "!" + enc(o.subject) : "")) + (o.tip ? "~" + enc(o.tip) : ""); }
+  function goal(l) { var o = readLink(l); return o.k === "slide" ? o.n ? "slide " + o.n : "a slide that is not there any more" : o.k === "jump" ? JUMPS[o.to] : o.k === "mail" ? "an email to " + o.mail : "the " + (o.k === "file" ? "file " + o.file : "website " + o.web); }
+  function linkAttr(l) { var o = readLink(l); return ' data-ln="' + esc(l) + '" title="' + esc(o.tip || goal(l)) + '"'; }
+  function linkedPic(h, p) {   // the HTML of an object, with its link
+    if (!p.ln) { return h; }
+    return p.lt ? h.replace('<span class="ppt-otext"', '<span class="ppt-otext is-linked"' + linkAttr(p.ln)) : h.replace('<span class="ppt-pic', "<span" + linkAttr(p.ln) + ' class="ppt-pic is-linked');
+  }
+  function lookLink(look) { var m = /(?:^| )ln:(\S+)/.exec(look || ""); return m ? m[1] : ""; }
+  function onlyLinks(m) { var l = Array.isArray(m) ? m.map(function (x) { var k = lookLink(x[1]); return [x[0], k ? "ln:" + k : ""]; }) : 0; return l && l.some(function (x) { return x[1]; }) ? l : 0; }   // for the Reset button: the looks go away, the links stay
+  function otherLook(m) { return Array.isArray(m) && m.some(function (x) { return String(x[1]).replace(/(^| )ln:\S+/, "").trim(); }); }   // a look that is not only a link
+  function relink(was, now) {   // slides came, went or moved: the links go on to the same slides. A link to a slide that is gone becomes s0
+    var P = ppt(), map = {}, any = false;
+    if (was.length === now.length && was.every(function (s, i) { return s.id === now[i].id; })) { return now; }
+    was.forEach(function (s, i) { var k = now.map(function (x) { return x.id; }).indexOf(s.id) + 1; map[i + 1] = k; if (k !== i + 1) { any = true; } });
+    if (!any) { return now; }
+    var one = function (l) { return l.replace(/^s(\d+)/, function (a, n) { return "s" + (n in map ? map[n] : n); }); };
+    return now.map(function (s) {
+      var fmt = JSON.stringify(s.fmt), f2 = fmt.replace(/((?:"| )ln:)(s\d+)/g, function (a, b, l) { return b + one(l); }), linked = s.pics.some(function (p) { return /^s\d/.test(p.ln || ""); });
+      return fmt === f2 && !linked ? s : P.withFmt(s, JSON.parse(f2), linked ? s.pics.map(function (p) { return p.ln ? P.picWith(p, { ln: one(p.ln) }) : p; }) : s.pics);
+    });
+  }
+  function linksOf(slides) {   // every link: {i: slide, ln, t: the linked words, box, or o: the object}
+    var out = [];
+    slides.forEach(function (s, i) {
+      Object.keys(s.text).forEach(function (b) {
+        s.text[b].split("\n").forEach(function (t, k) {
+          var m = ((s.fmt[b] || [])[k] || [])[0], at = 0, last = null;
+          (Array.isArray(m) ? m : []).forEach(function (x) { var l = lookLink(x[1]), w = t.slice(at, at + x[0]); at += x[0]; if (l && last && last.ln === l) { last.t += w; } else { last = l ? { i: i, ln: l, t: w, box: b, line: k } : null; if (last) { out.push(last); } } });
+        });
+      });
+      s.pics.forEach(function (o) { if (o.ln) { out.push({ i: i, ln: o.ln, o: o, t: "" }); } });
+    });
+    return out;
+  }
+
+  /* The Insert Hyperlink box, and Action Settings ("action"). kit: elx, button, open, close, box, say, small, slides: their names, docs: the files, spot: {name, ln, words: true for words on a slide, put(ln, message), back()} */
+  function linkBox(kit, action) {
+    var elx = kit.elx, spot = kit.spot, now = readLink(spot.ln), kind = action ? "action" : { slide: "place", jump: "place", mail: "mail" }[now.k] || (now.k ? "file" : "place"), F = {}, tabs = elx("div", "wd-menu ppt-linktabs"), form = elx("div", "wd-form"), keys = elx("p", "wd-savebox-buttons"), note = elx("p", "wd-savebox-msg");
+    kit.open(action ? "Action Settings" : spot.ln ? "Edit Hyperlink" : "Insert Hyperlink");
+    kit.box.appendChild(elx("p", "ppt-linkwhat", (spot.words ? "Text to display: " : "Object: ") + spot.name));
+    note.setAttribute("role", "alert");
+    function field(k, label, el, v) { var l = elx("label", "wd-field"); l.appendChild(elx("span", null, label)); el.setAttribute("data-link", k); l.appendChild(el); form.appendChild(l); if (v) { el.value = v; } F[k] = el; return el; }
+    function input(k, label, v, type) { var i = elx("input"); i.type = type || "text"; i.autocomplete = "off"; i.spellcheck = false; i.setAttribute("autocapitalize", "off"); i.maxLength = 120; return field(k, label, i, v); }
+    function select(k, label, list, v) { var s1 = elx("select"); list.forEach(function (x) { var o = elx("option", null, x[1]); o.value = x[0]; s1.appendChild(o); }); return field(k, label, s1, v); }
+    var places = [["", "Choose a place"]].concat(["first", "last", "next", "prev"].map(function (k) { return [k, JUMPS[k]]; }), kit.slides.map(function (t, i) { return ["s" + (i + 1), t]; }));
+    function fill() {
+      form.textContent = "";
+      F = {};
+      note.textContent = "";
+      Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-kind") === kind)); });
+      if (kind === "action") {
+        select("to", "Hyperlink to:", [["", "None"]].concat(["next", "prev", "first", "last", "end"].map(function (k) { return [k, JUMPS[k]]; }), [["slide", "Slide\u2026"]]), now.k === "slide" ? "slide" : now.k === "jump" ? now.to : kit.first || "");
+        select("n", "Slide", kit.slides.map(function (t, i) { return [String(i + 1), t]; }), now.n ? String(now.n) : "1");
+        var show = function () { F.n.parentNode.hidden = F.to.value !== "slide"; };
+        F.to.addEventListener("change", show);
+        show();
+        return;
+      }
+      if (kind === "place") { select("to", "Select a place in this document", places, now.k === "slide" || now.k === "jump" ? now.to : ""); }
+      if (kind === "file") {
+        select("file", "Files in the folder", [["", "Choose a file"]].concat(kit.docs.map(function (t) { return [t, t]; })), now.k === "file" ? now.file : "");
+        input("web", "or the address of a web page", now.k === "web" ? now.web : "");
+      }
+      if (kind === "mail") { input("mail", "E-mail address", now.mail, "email"); input("subject", "Subject", now.subject).setAttribute("autocapitalize", "sentences"); }
+      input("tip", "ScreenTip", now.tip).setAttribute("autocapitalize", "sentences");
+      F.tip.parentNode.classList.add("ppt-linktip");
+    }
+    if (!action) {
+      tabs.setAttribute("role", "group");
+      tabs.setAttribute("aria-label", "Link to");
+      [["file", "Existing File or Web Page"], ["place", "Place in This Document"], ["mail", "E-mail Address"]].forEach(function (x) { var b = kit.button("wd-opt", x[1], function () { kind = x[0]; fill(); }); b.setAttribute("data-kind", x[0]); tabs.appendChild(b); });
+      kit.box.appendChild(tabs);
+    }
+    function clean1(k) { return F[k] ? F[k].value.replace(/\s+/g, " ").trim() : ""; }
+    function go() {
+      var o = { tip: clean1("tip") }, bad = "";
+      if (kind === "action") {
+        if (!F.to.value) { kit.close(); if (spot.ln) { spot.put("", "The object has no action now."); } spot.back(); return; }
+        o = F.to.value === "slide" ? { k: "slide", n: Number(F.n.value) } : { k: "jump", to: F.to.value };
+        o.tip = now.tip;
+      } else if (kind === "place") { bad = F.to.value ? "" : "Choose a slide first."; o = Object.assign(/^s\d/.test(F.to.value) ? { k: "slide", n: Number(F.to.value.slice(1)) } : { k: "jump", to: F.to.value }, { tip: o.tip }); }
+      else if (kind === "file") { bad = clean1("web") || F.file.value ? "" : "Choose a file first."; o = Object.assign(clean1("web") ? { k: "web", web: clean1("web") } : { k: "file", file: F.file.value }, { tip: o.tip }); }
+      else { o.k = "mail"; o.mail = clean1("mail").replace(/^mailto:/i, ""); o.subject = clean1("subject"); bad = /^[^\s@]+@[^\s@]+$/.test(o.mail) ? "" : "Type an email address with an @ in it."; }
+      if (bad) { note.textContent = bad; return; }
+      var l = writeLink(o);
+      if (!goodLink(l)) { note.textContent = "That is too long for a link."; return; }
+      kit.close();
+      spot.put(l, (spot.words ? "\u201c" + spot.name + "\u201d" : spot.name) + " goes to " + goal(l) + ". Test it in the slide show.");
+      spot.back();
+    }
+    fill();
+    form.addEventListener("keydown", function (e) { if (e.key === "Enter" && e.target.tagName === "INPUT") { e.preventDefault(); go(); } });
+    keys.appendChild(kit.button("quiz-button ppt-link-ok", "OK", go));
+    keys.appendChild(kit.button("quiz-button pdf-secondary", "Cancel", function () { kit.close(); spot.back(); }));
+    [form, note, keys].forEach(function (x) { kit.box.appendChild(x); });
+    (tabs.querySelector('[aria-pressed="true"]') || F.to).focus({ preventScroll: true });
+  }
+
+  /* The links in the slide show. kit: at(): the number of the open slide, go(i): a slide, near(i, d), end(), note(words), docs, count. log: what was clicked, for the check "tested" */
+  function linkShow(kit) {
+    var log = [];
+    return {
+      log: log,
+      draw: function (node) { node.querySelectorAll("[data-ln]").forEach(function (e) { e.tabIndex = 0; e.setAttribute("role", "link"); }); },
+      follow: function (el) {   // true: el is in a link
+        var e = el.closest("[data-ln]"), l = e && e.getAttribute("data-ln"), o = l && readLink(l), i = kit.at(), to;
+        if (!o) { return false; }
+        log.push(i + 1 + " " + l);
+        if (o.k === "slide" || o.k === "jump") {
+          if (o.to === "end") { kit.end(); return true; }
+          to = o.k === "slide" ? o.n - 1 : o.to === "first" ? kit.near(-1, 1) : o.to === "last" ? kit.near(kit.count, -1) : kit.near(i, o.to === "next" ? 1 : -1);
+          if (to < 0 || to >= kit.count) { kit.note(o.k === "slide" ? "This link is broken: the slide is not there any more." : "There is no slide in this direction."); } else { kit.go(to); }
+          return true;
+        }
+        kit.note(o.k === "mail" ? "Here an email program opens. To: " + o.mail + (o.subject ? ". Subject: " + o.subject : "") + ". This is practice, so nothing is sent." : o.k === "web" ? "Here a browser opens " + o.web + ". This is practice, so nothing opens." :
+          kit.docs.indexOf(o.file) < 0 ? "This link is broken: there is no file " + o.file + " in the folder." : "Here " + o.file + " opens. This is practice, so nothing opens.");
+        return true;
+      }
+    };
+  }
+
+  /* ---------- Section 7: timings, Set Up Slide Show, a show that runs by itself, and printing ---------- */
+
+  var SHOWS = { speaker: "Presented by a speaker (full screen)", window: "Browsed by an individual (window)", kiosk: "Browsed at a kiosk (full screen)" };
+  var PAPERS = { full: ["Full Page Slides", 1], notes: ["Notes Pages", 1], h2: ["2 Slides", 2], h3: ["3 Slides", 3], h4: ["4 Slides Horizontal", 4], h6: ["6 Slides Horizontal", 6] };   // the name, and how many slides are on a page
+  function secs(n) { return n + (n === 1 ? " second" : " seconds"); }
+  function keepTiming(o, m) { if (m.af >= 0 && m.af <= 3600 && m.af !== null) { o.af = cm2(Number(m.af)); } if (m.nc === true) { o.nc = true; } return o; }
+  function readSetup(u) { u = u && typeof u === "object" ? u : {}; var o = { t: SHOWS[u.t] ? u.t : "speaker" }; if (u.lp === true || o.t === "kiosk") { o.lp = true; } if (u.man === true) { o.man = true; } return o; }
+  function readJob(j) { return j && PAPERS[j.l] && Array.isArray(j.s) ? { l: j.l, o: j.o === "l" ? "l" : "p", s: j.s.map(Number).filter(function (n) { return n > 0; }), n: String(j.n || "") } : null; }
+  function stamp(n) { var m = Math.floor(n / 60), s = cm2(n - m * 60); return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s; }   // 8 -> 00:08, as in the After box
+  function timingWords(m) { return (m.nc ? "On Mouse Click is off" : "On Mouse Click is on") + (m.af === undefined ? ", and there is no time." : ", and the slide changes after " + secs(m.af) + "."); }
+
+  /* On Mouse Click and After, in the row Transitions. kit: elx, row, now(): the mov of the open slide, set(mov, words), say -> draw() */
+  function timeTools(kit) {
+    var elx = kit.elx, tick = function (cls, label) { var l = elx("label", "ppt-timetick"), i = elx("input", cls); i.type = "checkbox"; l.appendChild(i); l.appendChild(elx("span", null, label)); kit.row.appendChild(l); return i; };
+    kit.row.appendChild(elx("span", "wd-picbar-name", "Advance Slide"));
+    var click = tick("ppt-t-click", "On Mouse Click"), after = tick("ppt-t-after", "After"), box = elx("input", "ppt-t-secs");
+    box.type = "text"; box.inputMode = "decimal"; box.maxLength = 8; box.autocomplete = "off";
+    box.setAttribute("aria-label", "After: the time in seconds, or as minutes:seconds");
+    kit.row.appendChild(box);
+    function draw() { var m = kit.now(); click.checked = !m.nc; after.checked = m.af !== undefined; box.value = stamp(m.af || 0); }
+    function set(x) { var m = Object.assign({}, kit.now(), x); if (x.af === null) { delete m.af; } kit.set(m, timingWords(m)); draw(); }
+    click.addEventListener("change", function () { set({ nc: !click.checked }); });
+    after.addEventListener("change", function () { set({ af: after.checked ? 0 : null }); if (after.checked) { box.focus({ preventScroll: true }); box.select(); } });
+    box.addEventListener("change", function () {
+      var p = /^\s*(?:(\d{1,2}):)?(\d{1,4}(?:[.,]\d{1,2})?)\s*s?\s*$/.exec(box.value), v = p ? Number(p[1] || 0) * 60 + Number(p[2].replace(",", ".")) : NaN;
+      if (!(v >= 0 && v <= 3600)) { draw(); kit.say("Type the seconds, such as 8, or minutes and seconds, such as 00:08.", true); return; }
+      set({ af: v });
+    });
+    box.addEventListener("focus", function () { box.select(); });
+    box.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); box.blur(); } });
+    return draw;
+  }
+
+  /* The Set Up Show box. kit: elx, button, box, open(title), close(), now, put(setup, words) */
+  function setupBox(kit) {
+    var elx = kit.elx, u = readSetup(kit.now), keys = elx("p", "wd-savebox-buttons"), pick = function (g, v) { return g.filter(function (x) { return x.i.checked; })[0].v === v; };
+    kit.open("Set Up Show");
+    function group(name, list, now) {
+      var f = elx("fieldset", "ppt-setgroup"), out = [];
+      f.appendChild(elx("legend", null, name));
+      list.forEach(function (x) { var l = elx("label"), i = elx("input"); i.type = x[2] || "radio"; i.name = "ppt-" + name.replace(/ /g, "-"); i.setAttribute("data-set", x[0]); i.checked = now === x[0]; l.appendChild(i); l.appendChild(elx("span", null, x[1])); f.appendChild(l); out.push({ v: x[0], i: i }); });
+      kit.box.appendChild(f);
+      return out;
+    }
+    var types = group("Show type", Object.keys(SHOWS).map(function (k) { return [k, SHOWS[k]]; }), u.t), loop = group("Show options", [["loop", "Loop continuously until 'Esc'", "checkbox"]], u.lp ? "loop" : "")[0].i, adv = group("Advance slides", [["man", "Manually"], ["auto", "Using timings, if present"]], u.man ? "man" : "auto");
+    function kiosk() { var k = pick(types, "kiosk"); if (k) { loop.checked = true; } loop.disabled = k; }   // as in PowerPoint: a kiosk always loops
+    types.forEach(function (x) { x.i.addEventListener("change", kiosk); });
+    kiosk();
+    keys.appendChild(kit.button("quiz-button ppt-setup-ok", "OK", function () {
+      var o = readSetup({ t: types.filter(function (x) { return x.i.checked; })[0].v, lp: loop.checked, man: pick(adv, "man") });
+      kit.close();
+      kit.put(o, SHOWS[o.t] + ". " + (o.lp ? "The show loops until Esc is pressed" : "The show ends after the last slide") + (o.man ? ", and you change the slides yourself." : ", and slides with a time change by themselves."));
+    }));
+    keys.appendChild(kit.button("quiz-button pdf-secondary", "Cancel", kit.close));
+    kit.box.appendChild(keys);
+    types.filter(function (x) { return x.i.checked; })[0].i.focus({ preventScroll: true });
+  }
+
+  /* A show that runs by itself. kit: setup, view, slides, elx, button, next(): the next slide, note(words) -> {button (Pause) or null, draw(slide or null), holds(slide): a click does nothing, loops, kiosk, stop(), round(), lo()} */
+  function autoShow(kit) {
+    var u = readSetup(kit.setup), off = u.man || !!kit.view, timer = 0, halt = false, on = null, seen = false, any = !off && kit.slides.some(function (s) { return s.mov.af !== undefined && !s.ex.hd; });
+    function go() {
+      clearTimeout(timer);
+      if (!on || off || halt) { return; }
+      if (on.mov.af !== undefined) { timer = setTimeout(kit.next, Math.max(on.mov.af, 0.4) * 1000); }
+      else if (u.lp && any) { kit.note("This slide has no time in After, so the show waits here."); }
+    }
+    var btn = any ? kit.button("ppt-show-btn ppt-show-pause", "Pause", function () { halt = !halt; btn.textContent = halt ? "Go on" : "Pause"; kit.note(halt ? "The show waits." : ""); go(); }) : null;
+    return { button: btn, loops: !!u.lp && !kit.view, kiosk: u.t === "kiosk" && !kit.view, draw: function (s) { on = s; go(); }, stop: function () { on = null; clearTimeout(timer); }, round: function () { seen = true; }, lo: function () { return seen; },
+      holds: function (s) { return !kit.view && (u.t === "kiosk" || !!s.mov.nc); } };
+  }
+
+  /* File > Print. kit: pane, elx, button, slides(), at(): the number of the open slide, one(s, i): the HTML of a slide, esc, start: "paper" of the deck, jobs(): what was printed, print(job, words), close() -> draw() */
+  function printPane(kit) {
+    var elx = kit.elx, F = {}, form = elx("div", "wd-form ppt-printform"), note = elx("p", "wd-savebox-msg"), sheet1 = elx("div"), move = elx("p", "ppt-paper-move"), count = elx("span"), keys = elx("p", "wd-savebox-buttons"), done = elx("p", "ppt-printed"), page = 0, old = kit.start || {}, hd = old.hd !== false;
+    function field(k, label, el) { var l = elx("label", "wd-field"); l.appendChild(elx("span", null, label)); el.setAttribute("data-paper", k); l.appendChild(el); form.appendChild(l); F[k] = el; el.addEventListener("change", function () { page = 0; draw(); }); return el; }
+    function select(k, label, list, v) { var s = elx("select"); list.forEach(function (g) { var into = s; if (g[2]) { into = elx("optgroup"); into.label = g[0]; s.appendChild(into); } (g[2] || [g]).forEach(function (x) { var o = elx("option", null, x[1]); o.value = x[0]; into.appendChild(o); }); }); field(k, label, s).value = v; }
+    kit.pane.setAttribute("role", "group");
+    kit.pane.setAttribute("aria-label", "Print");
+    kit.pane.appendChild(elx("p", "ppt-pane-title", "Print"));
+    select("w", "Which slides", [["all", "Print All Slides"], ["now", "Print Current Slide"], ["range", "Custom Range"]], old.r ? "range" : "all");
+    var r = field("r", "Slides", elx("input")); r.type = "text"; r.autocomplete = "off"; r.maxLength = 40; r.placeholder = "1,3,5-7"; r.value = old.r || "";
+    r.addEventListener("input", function () { F.w.value = r.value.trim() ? "range" : "all"; page = 0; draw(); });
+    r.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); r.blur(); } });
+    var hl = elx("label", "ppt-timetick ppt-printhidden"), hi = elx("input"); hi.type = "checkbox"; hi.checked = hd; hi.setAttribute("data-paper", "hd"); hl.appendChild(hi); hl.appendChild(elx("span", null, "Print Hidden Slides")); form.appendChild(hl);
+    hi.addEventListener("change", function () { page = 0; draw(); });
+    var opts = function (l) { return l.map(function (k) { return [k, PAPERS[k][0]]; }); };
+    select("l", "Layout", [["Print Layout", "", opts(["full", "notes"])], ["Handouts", "", opts(["h2", "h3", "h4", "h6"])]], old.l || "full");
+    select("o", "Orientation", [["p", "Portrait Orientation"], ["l", "Landscape Orientation"]], old.o || "p");
+    function chosen() {   // -> {s: numbers of the slides, bad: words}
+      var all = kit.slides(), l = [], bad = "", hides = all.some(function (s) { return s.ex.hd; });
+      if (F.w.value === "now") { l = [kit.at() + 1]; }
+      else if (F.w.value === "range") {
+        if (!r.value.trim()) { bad = "Type the numbers of the slides, such as 4 or 1,3 or 2-5."; }
+        r.value.split(/[,;]/).forEach(function (x) { var m = /^\s*(\d+)\s*(?:-\s*(\d+)\s*)?$/.exec(x), i; if (!m && x.trim()) { bad = "Type numbers such as 4 or 1,3 or 2-5."; } if (m) { for (i = Number(m[1]); i <= Math.min(Number(m[2] || m[1]), all.length); i++) { if (i && l.indexOf(i) < 0) { l.push(i); } } } });
+      } else { l = all.map(function (s, i) { return i + 1; }); }
+      hl.hidden = !hides;
+      if (hides && !hi.checked) { l = l.filter(function (n) { return !all[n - 1].ex.hd; }); }
+      return { s: l, bad: bad || (l.length ? "" : "There is no slide to print with these settings.") };
+    }
+    function told(l) { return (l.length > 1 ? "slides " : "slide ") + (l.length > 1 ? l.slice(0, -1).join(", ") + " and " + l[l.length - 1] : l[0]); }
+    function draw() {
+      var all = kit.slides(), c = chosen(), lay = F.l.value, per = PAPERS[lay][1], many = Math.ceil(c.s.length / per), o = F.o.value, on;
+      note.textContent = c.bad;
+      F.o.parentNode.hidden = lay === "full";
+      okBtn.disabled = !!c.bad;
+      move.hidden = sheet1.hidden = !!c.bad;
+      done.textContent = kit.jobs().length ? "Printed: " + kit.jobs().map(function (j) { return PAPERS[j.l][0] + (j.l === "full" ? "" : ", " + (j.o === "p" ? "Portrait" : "Landscape")) + ", " + told(j.s); }).join(". ") + "." : "";
+      if (c.bad) { return; }
+      page = Math.min(page, many - 1);
+      on = c.s.slice(page * per, page * per + per);
+      sheet1.className = "ppt-paper is-" + (lay === "h3" ? "three" : lay) + (lay !== "full" && o === "l" ? " is-wide" : "");
+      sheet1.innerHTML = on.map(function (n) {
+        var h = kit.one(all[n - 1], n - 1), num = '<div class="ppt-paper-n">' + n + "</div>";
+        return lay === "full" ? h : lay === "notes" ? h + '<div class="ppt-paper-notes">' + kit.esc(all[n - 1].ex.no || "").replace(/\n/g, "<br>") + "</div>" + num : lay === "h3" ? '<div class="ppt-paper-row"><div>' + h + num + '</div><div class="ppt-paper-lines"></div></div>' : "<div>" + h + num + "</div>";
+      }).join("");
+      count.textContent = "Page " + (page + 1) + " of " + many + ": " + told(on) + (lay === "notes" ? all[on[0] - 1].ex.no ? " and its notes" : ". It has no notes" : "");
+      sheet1.setAttribute("aria-label", count.textContent);
+      back.disabled = !page;
+      next.disabled = page === many - 1;
+    }
+    function turn(d) { return function () { page += d; draw(); var b = d < 0 ? back : next; if (b.disabled) { (d < 0 ? next : back).focus({ preventScroll: true }); } }; }
+    var back = kit.button("ppt-pane-add", "\u25c0", turn(-1)), next = kit.button("ppt-pane-add", "\u25b6", turn(1)), okBtn = kit.button("quiz-button ppt-print-ok", "Print", function () {
+      var c = chosen(), lay = F.l.value, many = Math.ceil(c.s.length / PAPERS[lay][1]), all = kit.slides();
+      if (c.bad) { return; }
+      kit.print({ l: lay, o: lay === "full" ? "l" : F.o.value, s: c.s, n: lay === "notes" ? c.s.map(function (n) { return all[n - 1].ex.no || ""; }).join("|") : "" }, "You printed " + PAPERS[lay][0] + ": " + told(c.s) + ", on " + many + (many === 1 ? " page." : " pages.") + " This is practice, so nothing goes to a real printer.");
+      draw();
+    });
+    back.setAttribute("aria-label", "Page before");
+    next.setAttribute("aria-label", "Next page");
+    count.setAttribute("role", "status");
+    note.setAttribute("role", "alert");
+    sheet1.setAttribute("role", "img");
+    [back, count, next].forEach(function (x) { move.appendChild(x); });
+    keys.appendChild(okBtn);
+    keys.appendChild(kit.button("quiz-button pdf-secondary", "Close", kit.close));
+    [form, note, move, sheet1, keys, done].forEach(function (x) { kit.pane.appendChild(x); });
+    return draw;
+  }
+
+  function timeStep(l) {   // "[Timing of all slides: After 8 seconds, not On Mouse Click]" -> what it does to the slides, or null
+    var m = /^\[Timing of (?:slide (\d+)|all slides): (.+)\]$/.exec(l), P = ppt(), x = {};
+    if (!m) { return null; }
+    m[2].split(", ").forEach(function (w) {
+      var q = /^After ([\d.]+) seconds?$/.exec(w);
+      if (q) { x.af = Number(q[1]); } else if (w === "no After") { x.af = undefined; } else if (/^(not )?On Mouse Click$/.test(w)) { x.nc = w.charAt(0) === "n"; } else { throw new Error("A solution line that is not understood: " + l); }
+    });
+    return function (slides) { if (m[1] > slides.length) { throw new Error("No such slide: " + l); } return slides.map(function (s, i) { return m[1] && Number(m[1]) !== i + 1 ? s : P.withMov(s, x); }); };
+  }
+  function showStep(l) {   // a solution line about Set Up Slide Show or Print -> what it puts in st.did, or null
+    var m, w, u;
+    if (l === "[Watch the loop]") { return function () { return { lo: true }; }; }
+    if ((m = /^\[Set Up Slide Show: (.+)\]$/.exec(l))) {
+      w = m[1].split(", ");
+      u = { t: Object.keys(SHOWS).filter(function (k) { return SHOWS[k].replace(/ \(.+/, "") === w[0]; })[0], lp: w.indexOf("Loop") > 0, man: w.indexOf("Manually") > 0 };
+      if (!u.t) { throw new Error("A solution line that is not understood: " + l); }
+      return function () { return { su: readSetup(u) }; };
+    }
+    m = /^\[Print (.+?): (all slides|slides? [\d, ]+)(?:, (Portrait|Landscape))?(, no hidden slides)?\]$/.exec(l);
+    w = m && Object.keys(PAPERS).filter(function (k) { return PAPERS[k][0] === m[1]; })[0];
+    if (!w) { return null; }
+    return function (slides, did) {
+      var s = m[2] === "all slides" ? slides.map(function (x, i) { return i + 1; }) : m[2].match(/\d+/g).map(Number);
+      if (m[4]) { s = s.filter(function (n) { return !slides[n - 1].ex.hd; }); }
+      return { pj: (did.pj || []).concat([{ l: w, o: m[3] === "Landscape" || w === "full" ? "l" : "p", s: s, n: w === "notes" ? s.map(function (n) { return slides[n - 1].ex.no || ""; }).join("|") : "" }]) };
+    };
+  }
+
+  function linkStep(l) {   // a solution line about a link -> what it does to the slides, or null
+    var m = /^\[(Link|Remove Link|Action) (".+?"|.+?), slide (\d+)(?:: (.+))?\]$/.exec(l), P = ppt(), i, o = {}, name, ln;
+    if (!m || (m[1] === "Remove Link") === !!m[4]) { return null; }
+    i = m[3] - 1;
+    name = m[2].replace(/^"|"$/g, "");
+    if (m[4]) {
+      m[4].split(/, (?=subject |ScreenTip )/).forEach(function (w) {
+        var j = Object.keys(JUMPS).filter(function (k) { return JUMPS[k] === w; })[0], q = /^(slide|file|website|email|subject|ScreenTip) (.+)$/.exec(w);
+        if (j) { o.k = "jump"; o.to = j; }
+        else if (!q) { throw new Error("A solution line that is not understood: " + l); }
+        else if (q[1] === "slide") { o.k = "slide"; o.n = Number(q[2]); }
+        else if (q[1] === "subject") { o.subject = q[2]; } else if (q[1] === "ScreenTip") { o.tip = q[2]; }
+        else { o.k = { file: "file", website: "web", email: "mail" }[q[1]]; o[o.k] = q[2]; }
+      });
+    }
+    ln = m[4] ? writeLink(o) : "";
+    return function (slides) {
+      var done = false, out = slides.map(function (s, n) {
+        if (n !== i) { return s; }
+        if (m[2].charAt(0) !== '"') { return P.withPics(s, s.pics.map(function (p) { if (P.objName(p) !== name) { return p; } done = true; return P.picWith(p, { ln: ln, lt: false }); })); }
+        Object.keys(s.text).some(function (b) {
+          if (s.text[b].indexOf(name) < 0) { return false; }
+          s = P.withLook(s, b, s.text[b].indexOf(name), s.text[b].indexOf(name) + name.length, { ln: ln });
+          done = true;
+          return true;
+        });
+        return s;
+      });
+      if (!done) { throw new Error("Something that is not on the slide: " + l); }
+      return out;
+    };
+  }
+
   function objWord(p, v) { return p === "c" ? wordFor("c", v) : p === "n" ? "the picture " + ppt().PICS[v][0] : v / 100 + (p === "wt" ? " pt" : MEASURES[p]); }
   function onTop(p, q) { return p.x + 0.05 < q.x + q.w && q.x + 0.05 < p.x + p.w && p.y + 0.05 < q.y + q.h && q.y + 0.05 < p.y + p.h; }
   function along(o) { var e = endsOf(o), out = []; for (var i = 0; i <= 40; i++) { out.push({ x: e[0].x + (e[1].x - e[0].x) * i / 40, y: e[0].y + (e[1].y - e[0].y) * i / 40 }); } return out; }   // places on a line
@@ -1047,7 +1562,103 @@
     if (!name) { return out.length ? "The sector " + out[0] + " is still pulled out" : ""; }
     return out.length > 1 && out.length === names.length ? "All the sectors are pulled out" : !out.length ? "No sector is pulled out yet" : rest.length ? "The sector " + rest[0] + " is pulled out" + (by ? " too" : "") : by < 5 ? name + " is out by only " + by + "%. Use 5% or more" : by > 30 ? name + " is out by " + by + "%. Use 30% or less" : "";
   }
+  function numbers(l) { return l.length > 1 ? "Slides " + l.join(" and ") : "Slide " + l[0]; }
   var CHECKS = {
+    /* Section 7. "timing": every slide (without the hidden ones), or the slides in "slides", changes by itself after "after" seconds ("min" and "max": any time between them; "none": true, no time), and "click" says if On Mouse Click is on */
+    timing: function (c, st) {
+      var got = "";
+      st.slides.some(function (s, i) {
+        var m = s.mov, n = "Slide " + (i + 1) + " ";
+        if (c.slides ? c.slides.indexOf(i + 1) < 0 : s.ex.hd) { return false; }
+        got = c.none ? m.af !== undefined ? n + "still changes by itself" : "" : m.af === undefined ? n + "has no time in After yet" : "after" in c && m.af !== c.after || m.af < c.min || m.af > c.max ? n + "changes after " + secs(m.af) : "";
+        if (!got && "click" in c && !m.nc !== c.click) { got = n + (c.click ? "does not change on a click any more" : "still changes on a click"); }
+        return !!got;
+      });
+      return got;
+    },
+    // "setup": the box Set Up Slide Show: "is" the type (a key of SHOWS, or a list), "loop": true or false, "auto": true when the slides use their timings. "seen": the show started again by itself
+    setup: function (c, st) {
+      var u = readSetup((st.did || {}).su || st.setup);
+      if (c.is && [].concat(c.is).indexOf(u.t) < 0) { return "The show type is " + SHOWS[u.t]; }
+      if ("loop" in c && !!u.lp !== c.loop) { return u.lp ? "The show still loops" : "The show does not loop yet"; }
+      if ("auto" in c && !u.man !== c.auto) { return u.man ? "Advance slides is still Manually" : "The slides still use their timings"; }
+      return c.seen && !(st.did || {}).lo ? "You have not seen the show start again yet" : "";
+    },
+    // "printout": something was printed with the layout "is" (a key of PAPERS), "portrait" (true or false) and just the slides in "slides"
+    printout: function (c, st) {
+      var l = (st.did || {}).pj || [], notes = function (j) { return j.s.map(function (n) { return (st.slides[n - 1] || { ex: {} }).ex.no || ""; }).join("|"); }, why = function (j) {
+        var more = c.slides && j.s.filter(function (n) { return c.slides.indexOf(n) < 0; }), less = c.slides && c.slides.filter(function (n) { return j.s.indexOf(n) < 0; });
+        return j.l !== c.is ? "You printed " + PAPERS[j.l][0] + ", and not " + PAPERS[c.is][0] : "portrait" in c && (j.o === "p") !== c.portrait ? "It is printed in " + (j.o === "p" ? "Portrait" : "Landscape") : more && more.length ? (more.length > 1 ? "Slides " : "Slide ") + more.join(", ") + (more.length > 1 ? " are" : " is") + " on the paper too" :
+          less && less.length ? (less.length > 1 ? "Slides " : "Slide ") + less.join(", ") + (less.length > 1 ? " are" : " is") + " not on the paper" : j.l === "notes" && j.n !== notes(j) ? "You changed the notes after you printed them. Print them again" : "";
+      };
+      if (!l.length) { return "Nothing is printed yet"; }
+      if (l.some(function (j) { return !why(j); })) { return ""; }
+      return why(l.filter(function (j) { return j.l === c.is; }).slice(-1)[0] || l[l.length - 1]);
+    },
+    // "saynotes": the notes of slide "slide" are exactly "is"
+    saynotes: function (c, st) { return exactly((st.slides[c.slide - 1].ex.no || "").replace(/\s+/g, " ").trim(), c.is, "The notes of slide " + c.slide); },
+    // "readable": one of the screenshots "of" on slide "slide" is at least "min" cm wide, not distorted, and all of it is on the slide
+    readable: function (c, st, t) {
+      return best(c, st, t, function (o) { return ppt().isStretched(o) ? "is distorted" : o.w < c.min - 0.05 ? "is only " + cm2(o.w) + " cm wide. That is too small to read" : o.x < -0.05 || o.y < -0.05 || o.x + o.w > SW + 0.05 || o.y + o.h > SH + 0.05 ? "goes off the slide" : ""; });
+    },
+    /* Section 6. "link": the words "words" (only these words), or one of the objects "of", on slide "slide" have a link. "to": s3, first, next ... (a list is fine), "file", "mail" and "subject" with the same letters, "tip": the ScreenTip, "gone": true: no link */
+    link: function (c, st, t) {
+      var s = st.slides[c.slide - 1], all = linksOf(st.slides).filter(function (x) { return x.i === c.slide - 1; }), its, x, o, bad, q = function (w) { return "\u201c" + w + "\u201d"; }, name = c.words ? q(c.words) : "It";
+      if (c.words) {
+        its = all.filter(function (y) { return !y.o && (y.t.indexOf(c.words) >= 0 || c.words.indexOf(y.t.trim()) >= 0); });
+        if (c.gone) { return its.length ? name + " still has a link" : ""; }
+        if (!its.length) { return Object.keys(s.text).some(function (b) { return s.text[b].indexOf(c.words) >= 0; }) ? all.length && !all[0].o ? "The link is on " + q(all[0].t.trim()) + ", and not on " + name : name + " has no link yet" : "The words " + name + " are not on slide " + c.slide + " any more"; }
+        x = its.filter(function (y) { return y.t.trim() === c.words; })[0] || its[0];
+        if (x.t.trim() !== c.words || its.length > 1) { return "The link is on " + q(its.map(function (y) { return y.t.trim(); }).join(" ")) + ". It should be only on " + name; }
+      } else {
+        its = t.find(s, c.of).map(function (k) { return s.pics[k]; });
+        if (!its.length) { return "The object is not on slide " + c.slide + " yet"; }
+        x = its.filter(function (p) { return p.ln; }).sort(function (a, b) { return (a.lt ? 1 : 0) - (b.lt ? 1 : 0); })[0];
+        name = ppt().objName(x || its[0]);
+        if (c.gone) { return x ? name + " still has a link" : ""; }
+        if (!x) { return name + " has no link yet"; }
+        if (x.lt) { return "Only the words in " + name + " have the link, not the shape itself"; }
+      }
+      o = readLink(x.ln);
+      if (c.to && [].concat(c.to).indexOf(o.to) < 0) { return name + " goes to " + goal(x.ln); }
+      if (c.file && o.file !== c.file) { return name + " goes to " + goal(x.ln); }
+      if (c.mail && (bad = o.k !== "mail" ? name + " goes to " + goal(x.ln) : exactly(o.mail, c.mail, "The address"))) { return bad; }
+      if ("subject" in c && (bad = exactly(o.subject, c.subject, "The subject"))) { return bad; }
+      return "tip" in c ? exactly(o.tip, c.tip, "The ScreenTip") : "";
+    },
+    // "tested": every link of the presentation was clicked in the slide show, as it is now
+    tested: function (c, st) {
+      var did = (st.did || {}).lk || [], all = linksOf(st.slides), left = all.filter(function (x) { return did.indexOf(x.i + 1 + " " + x.ln) < 0; });
+      return !all.length ? "There are no links yet" : left.length ? "On slide " + (left[0].i + 1) + ", the link " + (left[0].o ? "on " + ppt().objName(left[0].o) : "\u201c" + left[0].t.trim() + "\u201d") + " was not clicked in the slide show yet" : "";
+    },
+    /* Section 5. "media": one of the clips "of" on slide "slide" has the Start setting "start" ("seq", "auto" or "click"), "hide": Hide During Show is on or off, "side": it is on the "left" or the "right" half, and "corner": it is in the bottom right corner ("br") */
+    media: function (c, st, t) {
+      return best(c, st, t, function (o) {
+        var sq = STARTS[o.st || ""];
+        if (c.side && (o.x + o.w / 2 < SW / 2 ? "left" : "right") !== c.side) { return "is not on the " + c.side + " side of the slide"; }
+        if (c.corner && (o.x + o.w / 2 < SW * 0.78 || o.y + o.h / 2 < SH * 0.72)) { return "is not in the bottom right corner yet"; }
+        if (o.x < -0.05 || o.y < -0.05 || o.x + o.w > SW + 0.05 || o.y + o.h > SH + 0.05) { return "goes off the slide"; }
+        if (c.start && (o.st || "seq") !== c.start) { return "has the Start setting " + sq; }
+        return "hide" in c && !!o.hs !== c.hide ? o.hs ? "is still hidden during the show" : "still shows its icon in the show" : "";
+      });
+    },
+    // "hidden": the slides in "slides" are hidden, and no others
+    hidden: function (c, st) {
+      var is = st.slides.map(function (s, i) { return s.ex.hd ? i + 1 : 0; }).filter(Boolean), more = is.filter(function (n) { return c.slides.indexOf(n) < 0; }), less = c.slides.filter(function (n) { return is.indexOf(n) < 0; });
+      return more.length ? numbers(more) + (more.length > 1 ? " are" : " is") + " hidden, and should not be" : less.length ? st.slides.length < less[less.length - 1] ? "There is no slide " + less[less.length - 1] + " any more. Undo brings it back" : numbers(less) + (less.length > 1 ? " are" : " is") + " not hidden yet" : "";
+    },
+    // "moving": the things in "of" ([slide number, box or object]) have the animation "is" ("by": true, one point for each click), and nothing else in the presentation is animated. A clip does not count
+    moving: function (c, st, t) {
+      var P = ppt(), want = c.of.map(function (w) { return w[0] + " " + (typeof w[1] === "string" ? w[1] : t.find(st.slides[w[0] - 1], w[1]).join()); }), have = {}, wrong = "";
+      st.slides.forEach(function (s, i) { P.movesOf(s).forEach(function (m) { if (m.an.k !== "play") { have[i + 1 + " " + (m.box || m.at.join())] = m.an; } }); });
+      want.some(function (k, i) {
+        var a = have[k], where = "On slide " + c.of[i][0] + ", ";
+        wrong = !a ? where + "something has no animation yet" : c.is && [].concat(c.is).indexOf(a.k) < 0 ? where + "the animation is " + P.ANIMS[a.k][0] : c.by && !a.by ? where + "the bullets come all at once" : "";
+        return !!wrong;
+      });
+      Object.keys(have).some(function (k) { if (!wrong && want.indexOf(k) < 0) { wrong = "On slide " + k.split(" ")[0] + ", " + (/title/.test(k) ? "the title moves too" : "something else moves too"); } return !!wrong; });
+      return wrong;
+    },
     /* Section 4. "plot": one of the charts on slide "slide" is of the kind "kind", has the grid "cells", the title "title", the axis titles "cat" and "val" (all with the same capital letters; "" is none) and the scale "min", "max", "unit".
        "labels": what the labels say ("v", "np", or "" for none), "place": out, in, ctr or fit, "legend": false, true, or b, r or t for its place, "pull": the name of the only sector that is out, from 5% to 30% ("": none),
        "side": the chart is on the "left" or the "right" half of the slide, "full": no word in the chart is cut off */
@@ -1205,7 +1816,7 @@
     follows: function (c, st) {
       var bad = st.slides.map(function (s, i) { return i + 1; }).filter(function (n) {
         var s = st.slides[n - 1];
-        return (!c.slides || c.slides.indexOf(n) >= 0) && (/(^| )bg:/.test(s.skin) || Object.keys(s.fmt).some(function (b) { return s.fmt[b].some(function (x) { return x[0] || /al:|ls:|li:/.test(x[1]); }); }));
+        return (!c.slides || c.slides.indexOf(n) >= 0) && (/(^| )bg:/.test(s.skin) || Object.keys(s.fmt).some(function (b) { return s.fmt[b].some(function (x) { return otherLook(x[0]) || /al:|ls:|li:/.test(x[1]); }); }));
       });
       return bad.length > 1 ? "Slides " + bad.join(", ") + " have direct formatting" : bad.length ? "Slide " + bad[0] + " has direct formatting" : "";
     }
@@ -1216,7 +1827,18 @@
 
   var api = { SHAPES: SHAPES, TOOLS: TOOLS, HEADS: HEADS, TIP: TIP, isLine: isLine, isCall: isCall, tipOf: tipOf, endsOf: endsOf, headOf: headOf, lockOf: lockOf, keep: keep, extra: extra, fresh: fresh, span: span, outline: outline, inside: inside, said: said, cellStyle: cellStyle, movedCells: movedCells, inScope: inScope, setCells: setCells, pulled: pulled, flipped: flipped, dress: dress,
     CHARTS: CHARTS, CHART_PICS: CHART_PICS, isPlot: isPlot, keepChart: keepChart, axisOf: axisOf, plot: plot, axisWords: axisWords, chartWord: chartWord, chartTools: chartTools, isPie: isPie, pie: pie, legend: legend, dataFile: dataFile,
-    shapeWord: shapeWord, tableWord: tableWord, symbolBox: symbolBox, formatPane: formatPane, SYMBOLS: SYMBOLS, charOf: charOf, masterStep: masterStep, tidyMaster: tidyMaster, readMaster: readMaster, changeMaster: changeMaster, masterLook: masterLook, masterClass: masterClass, masterBack: function (ma) { return readMaster(ma).bg; }, masterView: masterView, lookWords: lookWords, openOutline: openOutline, slidesOf: slidesOf, linesOf: linesOf, fileHtml: fileHtml, checks: CHECKS, isStep: function (l) { return /^\[Slides from Outline: .+, after slide \d+\]$|^\[Symbol . \([0-9A-F]{4}\), slide \d+\]$|^\[Data file [a-z0-9-]+\.csv: .+\]$/.test(l); } };
+    MEDIA: MEDIA, CLIP_PICS: CLIP_PICS, isClip: isClip, waits: waits, clipFile: clipFile, clipClass: clipClass, player: player, clipTools: clipTools, slideStep: function (l) { return clipStep(l) || linkStep(l) || timeStep(l); },
+    didStep: function (l) {   // a solution line about what the learner does with the finished slides -> what is new in st.did, or null
+      return l === "[Test all the links]" ? function (slides) { return { lk: linksOf(slides).map(function (x) { return x.i + 1 + " " + x.ln; }) }; } : showStep(l);
+    },
+    PAPERS: PAPERS, stamp: stamp, keepTiming: keepTiming, timingWords: timingWords, timeTools: timeTools, setupBox: setupBox, autoShow: autoShow, printPane: printPane,
+    keepDid: function (o, x) { if (Array.isArray(x.lk) && x.lk.length) { o.lk = x.lk.map(String).filter(function (l, i, a) { return a.indexOf(l) === i && goodLink(l.replace(/^\d+ /, "")); }).slice(-40); }
+      if (x.su) { o.su = readSetup(x.su); }
+      if (x.lo === true) { o.lo = true; }
+      if (Array.isArray(x.pj)) { var l = x.pj.map(readJob).filter(Boolean).slice(-12); if (l.length) { o.pj = l; } }
+    },
+    linkAttr: linkAttr, linkedPic: linkedPic, lookLink: lookLink, onlyLinks: onlyLinks, relink: relink, linksOf: linksOf, linkBox: linkBox, linkShow: linkShow, AB_START: AB_START,
+    shapeWord: shapeWord, tableWord: tableWord, symbolBox: symbolBox, formatPane: formatPane, SYMBOLS: SYMBOLS, charOf: charOf, masterStep: masterStep, tidyMaster: tidyMaster, readMaster: readMaster, changeMaster: changeMaster, masterLook: masterLook, masterClass: masterClass, masterBack: function (ma) { return readMaster(ma).bg; }, masterView: masterView, lookWords: lookWords, openOutline: openOutline, slidesOf: slidesOf, linesOf: linesOf, fileHtml: fileHtml, checks: CHECKS, isStep: function (l) { return /^\[Slides from Outline: .+, after slide \d+\]$|^\[Symbol . \([0-9A-F]{4}\), slide \d+\]$|^\[Data file [a-z0-9-]+\.csv: .+\]$|^\[Animation Painter: from slide \d+ to slide \d+\]$/.test(l); } };
   ROOT.PowerPointMore = api;
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
 }());
